@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "df997858-6632-5395-0d3a-3f9f9c9e6420")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "76e27d5e-f2eb-1eef-4890-f0aa9338e9d1")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 913826, 913785, 462534, 232360, 155281, 862359, 644520, 880002, 879376, 223280, 575177, 620331, 702800, e => {
@@ -16753,7 +16753,7 @@
                 }
             }
         }),
-        S = "".concat("https://assets.create.roblox.com/4f839de515ce588b1721160782638bc40273d227/assets", "/thumbnails"),
+        S = "".concat("https://assets.create.roblox.com/1acf4bc735b68d321934c086ccab82a1ab23661a/assets", "/thumbnails"),
         z = "".concat(S, "/broken.svg"),
         U = "".concat(S, "/not_approved.svg"),
         A = "".concat(S, "/review_pending.svg"),
@@ -17463,5 +17463,5 @@
     e.s(["f", 0, P], 646555)
 }]);
 
-//# debugId=df997858-6632-5395-0d3a-3f9f9c9e6420
-//# sourceMappingURL=3-keldjpw-d2j.js.map
+//# debugId=76e27d5e-f2eb-1eef-4890-f0aa9338e9d1
+//# sourceMappingURL=3y4tg3m2sdwcm.js.map

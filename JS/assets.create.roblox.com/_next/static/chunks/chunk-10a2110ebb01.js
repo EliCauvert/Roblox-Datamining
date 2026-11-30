@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "0a094fb1-01b2-8a65-4003-f072b7c5bdb7")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "30c5e69c-c0b0-2a72-13d4-ddb697da91fe")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 460423, e => {
@@ -2914,7 +2914,7 @@
                 } catch (n) {
                     let e = n.response,
                         t = e ? await o(e) : null;
-                    (null == t ? void 0 : t.message) === "User is moderated" ? h("moderated"): (null == t ? void 0 : t.code) === 9002 || (null == e ? void 0 : e.status) === 401 ? h("unauthenticated") : h("error")
+                    (null == t ? void 0 : t.message) === "User is moderated" ? h("moderated"): (null == t ? void 0 : t.code) === 9002 || (null == e ? void 0 : e.status) === 401 || (null == e ? void 0 : e.status) === 403 && (null == t ? void 0 : t.message) === "Invalid authentication data provided" ? h("unauthenticated") : h("error")
                 } finally {
                     d(!0)
                 }
@@ -5300,5 +5300,5 @@
     }], 581577)
 }]);
 
-//# debugId=0a094fb1-01b2-8a65-4003-f072b7c5bdb7
-//# sourceMappingURL=26ukkjmzxi1fg.js.map
+//# debugId=30c5e69c-c0b0-2a72-13d4-ddb697da91fe
+//# sourceMappingURL=3tt0-8jdt7ttg.js.map

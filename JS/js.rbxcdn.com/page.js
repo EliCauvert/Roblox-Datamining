@@ -1,5 +1,5 @@
-; // bundle: page___0ed6b18bddab063efc913ca5a00752ef_m
-; // files: Events/ET.js, NumberFormatting.js, utilities/dialog.js, common/deviceMeta.js, AbuseReport/AbuseReportDispatcher.js
+; // bundle: page___4578feaa05546da76329fdf7323e6580_m
+; // files: Events/ET.js, NumberFormatting.js, utilities/dialog.js, common/deviceMeta.js
 
 ; // Events/ET.js
 EventTracker = new function() {
@@ -510,106 +510,6 @@ Roblox.DeviceMeta = (function() {
         }
     };
 })();
-
-; // AbuseReport/AbuseReportDispatcher.js
-var Roblox = Roblox || {};
-Roblox.AbuseReportDispatcher = (function() {
-    var isInitialized = false;
-    var getParamFromQueryString = function(param, url) {
-        param = param.replace(/[\[\]]/g, "\\$&");
-        var regex = new RegExp("[?&]" + param + "(=([^&#]*)|&|#|$)"),
-            results = regex.exec(url);
-        if (!results) {
-            return null;
-        }
-        if (!results[2]) {
-            return "";
-        }
-        return decodeURIComponent(results[2].replace(/\+/g, " "));
-    }
-    var triggerUrlAction = function(url) {
-        if (typeof(url) !== "string") {
-            return false;
-        }
-        url = url.toLowerCase();
-        var parts = url.split("?");
-        var link = parts[0];
-        var action;
-        var pvMeta = Roblox.AbuseReportPVMeta;
-        var deviceMeta = Roblox.DeviceMeta();
-        pvMeta.inApp = deviceMeta.isInApp;
-        if (link && typeof(link) === "string") {
-            action = link.split("abusereport/")[1];
-        }
-        if (action) {
-            var payload = {
-                actionName: action,
-                id: getParamFromQueryString("id", url),
-                redirectUrl: getParamFromQueryString("redirecturl", url)
-            };
-            if (getParamFromQueryString("conversationid", url)) {
-                payload["conversationId"] = getParamFromQueryString("conversationid", url);
-            }
-            if (getParamFromQueryString("stringid", url)) {
-                payload["stringId"] = getParamFromQueryString("stringid", url);
-            }
-            if (getParamFromQueryString("forumPostId", url)) {
-                payload["forumPostId"] = getParamFromQueryString("forumPostId", url);
-            }
-            if (getParamFromQueryString("partyguid", url)) {
-                payload["partyGuid"] = getParamFromQueryString("partyguid", url);
-            }
-            if (payload.id && payload.redirectUrl) {
-                var newQuerystring = $.param(payload);
-                var embedUrlPath = "abusereport/embedded/" + action + "?" + newQuerystring;
-                var embeddedUrl = Roblox.Endpoints.getAbsoluteUrl("/" + embedUrlPath);
-                if (pvMeta.inApp) {
-                    if (pvMeta.inAppEnabled) {
-                        var params = {
-                            urlPath: embedUrlPath,
-                            feature: "Abuse Report"
-                        };
-                        console.debug("Calling navigateToFeature for Hybrid Overlay");
-                        Roblox.Hybrid.Navigation.navigateToFeature(params, function(status) {
-                            console.debug("navigateToFeature ---- status:" + status);
-                        });
-                    } else {
-                        window.location.href = url;
-                    }
-                } else if (pvMeta.phoneEnabled) {
-                    window.location.href = embeddedUrl;
-                } else {
-                    window.location.href = url;
-                }
-            }
-        }
-    }
-    var listener = function(e) {
-        e.preventDefault();
-        var url = $(this).attr("href");
-        if (url) {
-            triggerUrlAction(url);
-        }
-    }
-    var initialize = function() {
-        if (!isInitialized) {
-            $(".abuse-report-modal").click(listener);
-            $(".messages-container").on("click", ".abuse-report-modal", listener);
-            $("#AjaxCommentsContainer").on("click", ".abuse-report-modal", listener);
-            $("#item-context-menu").on("click", ".abuse-report-modal", listener);
-            $(".GroupWallPane").on("click", ".abuse-report-modal", listener);
-            $(".group-details-container").on("click", ".abuse-report-modal", listener);
-            isInitialized = true;
-        }
-    }
-    return {
-        triggerUrlAction: triggerUrlAction,
-        initialize: initialize
-    };
-})();
-$(document).ready(function() {
-    Roblox.AbuseReportDispatcher.initialize();
-});
 
 ; //Bundle detector
 Roblox && Roblox.BundleDetector && Roblox.BundleDetector.bundleDetected('page');

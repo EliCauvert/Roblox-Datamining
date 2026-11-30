@@ -80,7 +80,7 @@ Roblox.LangDynamic["Feature.GroupManagement"] = {
     "Group.UniverseEventsManager.Label": "Manage experience events",
     "Group.UniverseMonetizationManager.Label": "Manage monetization for experiences",
     "Group.UniverseSecretsManager.Label": "Manage secrets for experiences",
-    "Group.UniverseSecretsManager.Subtext": "Members with this role require 'Edit all group experiences' permission to view the Secrets page.",
+    "Group.UniverseSecretsManager.Subtext": "Members with this role require 'Edit experiences' permission to view the Secrets page.",
     "Group.UniverseAnalyticsViewer.Label": "View analytics for experiences",
     "Group.GroupRevenueViewer.Label": "View group revenue",
     "Group.GroupRevenueManager.Label": "Manage and spend group revenue",
