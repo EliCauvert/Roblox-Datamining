@@ -18,11 +18,11 @@ local VoiceDebugDataModule = require(Components.VoiceDebug.VoiceDebugData)
 local GetFFlagVoiceDebugConsoleV2Module = require(Components.VoiceDebug.GetFFlagVoiceDebugConsoleV2)
 local DataContextModule = require(Components.DataContext)
 local DataProvider = RoactModule.Component:extend("DataProvider")
-local VoiceChatDevConsoleTabEnabledEngineFeature = game:GetEngineFeature("VoiceChatDevConsoleTabEnabled")
+local EngineFeature = game:GetEngineFeature(require(script.Parent.Parent.Constants).EngineFeature.VoiceChatDevConsoleTab)
 local DevConsoleStartDataOnMount = game:DefineFastFlag("DevConsoleStartDataOnMount", false)
 
 function DataProvider.init(p1)
-	-- upvalues: LogDataModule (copy), ClientMemoryDataModule (copy), ServerMemoryDataModule (copy), NetworkDataModule (copy), ServerScriptsDataModule (copy), DataStoresDataModule (copy), ServerStatsDataModule (copy), ActionBindingsDataModule (copy), ServerJobsDataModule (copy), DebugVisualizationsDataModule (copy), LuauHeapDataModule (copy), VoiceChatDevConsoleTabEnabledEngineFeature (copy), GetFFlagVoiceDebugConsoleV2Module (copy), VoiceChatDataModule (copy), VoiceDebugDataModule (copy)
+	-- upvalues: LogDataModule (copy), ClientMemoryDataModule (copy), ServerMemoryDataModule (copy), NetworkDataModule (copy), ServerScriptsDataModule (copy), DataStoresDataModule (copy), ServerStatsDataModule (copy), ActionBindingsDataModule (copy), ServerJobsDataModule (copy), DebugVisualizationsDataModule (copy), LuauHeapDataModule (copy), EngineFeature (copy), GetFFlagVoiceDebugConsoleV2Module (copy), VoiceChatDataModule (copy), VoiceDebugDataModule (copy)
 	p1:setState({
 		DevConsoleData = {
 			ClientLogData = LogDataModule.new(true),
@@ -38,23 +38,21 @@ function DataProvider.init(p1)
 			ServerJobsData = ServerJobsDataModule.new(),
 			DebugVisualizationsData = DebugVisualizationsDataModule.new(),
 			LuauHeapData = LuauHeapDataModule.new(),
-			VoiceChatData = if VoiceChatDevConsoleTabEnabledEngineFeature and not GetFFlagVoiceDebugConsoleV2Module() then VoiceChatDataModule.new() else nil,
-			VoiceDebugData = if VoiceChatDevConsoleTabEnabledEngineFeature and GetFFlagVoiceDebugConsoleV2Module() then VoiceDebugDataModule.new() else nil
+			VoiceChatData = if EngineFeature and not GetFFlagVoiceDebugConsoleV2Module() then VoiceChatDataModule.new() else nil,
+			VoiceDebugData = if GetFFlagVoiceDebugConsoleV2Module() then VoiceDebugDataModule.new() else nil
 		}
 	})
 end
 
 function DataProvider.didMount(p1)
-	-- upvalues: VoiceChatDevConsoleTabEnabledEngineFeature (copy), GetFFlagVoiceDebugConsoleV2Module (copy), DevConsoleStartDataOnMount (copy)
+	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), EngineFeature (copy), DevConsoleStartDataOnMount (copy)
 	p1.state.DevConsoleData.ClientLogData:start()
 	p1.state.DevConsoleData.ClientMemoryData:start()
 	
-	if VoiceChatDevConsoleTabEnabledEngineFeature then
-		if GetFFlagVoiceDebugConsoleV2Module() then
-			p1.state.DevConsoleData.VoiceDebugData:start()
-		else
-			p1.state.DevConsoleData.VoiceChatData:start()
-		end
+	if GetFFlagVoiceDebugConsoleV2Module() then
+		p1.state.DevConsoleData.VoiceDebugData:start()
+	elseif EngineFeature then
+		p1.state.DevConsoleData.VoiceChatData:start()
 	end
 	if DevConsoleStartDataOnMount and p1.props.isDeveloperView then
 		for _, value in pairs(p1.state.DevConsoleData) do

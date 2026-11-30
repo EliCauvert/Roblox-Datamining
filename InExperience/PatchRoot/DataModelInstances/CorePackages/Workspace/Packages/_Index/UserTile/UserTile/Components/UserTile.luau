@@ -18,11 +18,14 @@ local FFlagSocialCarouselInGamePlayIcon = require(Parent.SharedFlags).FFlagSocia
 local FFlagUserTileAddContextualInfoIcon = require(Parent.SharedFlags).FFlagUserTileAddContextualInfoIcon
 local FFlagUserTileTitleStackAddExtraInfo = require(Parent.SharedFlags).FFlagUserTileTitleStackAddExtraInfo
 local FFlagUserTileUnfilteredChatIndicator = require(Parent.SharedFlags).FFlagUserTileUnfilteredChatIndicator
+local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
+local FFlagProfilePlatformUniformIdentityBadgeSize = require(Parent.SharedFlags).FFlagProfilePlatformUniformIdentityBadgeSize
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ControlState (copy), View (copy), LayoutModeModule (copy), Enums (copy), FFlagSocialCarouselInGamePlayIcon (copy), AvatarPileModule (copy), AvatarModule (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), TitleStackModule (copy), FFlagUserTileShowBadges (copy), FFlagUserTileAddContextualInfoIcon (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagEnableMobileGameJoinCard (copy), FFlagUserTileUnfilteredChatIndicator (copy), FFlagEnableBlackbirdCheck (copy), FFlagUserTileTitleStackAddExtraInfo (copy)
+	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), ControlState (copy), View (copy), LayoutModeModule (copy), Enums (copy), FFlagSocialCarouselInGamePlayIcon (copy), AvatarPileModule (copy), AvatarModule (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), TitleStackModule (copy), FFlagUserTileShowBadges (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FFlagUserTileAddContextualInfoIcon (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagEnableMobileGameJoinCard (copy), FFlagUserTileUnfilteredChatIndicator (copy), FFlagEnableBlackbirdCheck (copy), FFlagUserTileTitleStackAddExtraInfo (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local HasOnActivated = p1.onActivated ~= nil
+	local IsShowInsignia: boolean = FFlagTrustedFriendStarEnabled and p1.showInsignia == true
 	
 	return ReactModule.createElement(View, {
 		tag = {
@@ -71,9 +74,10 @@ return function(p1)
 			layoutOrder = 2,
 			ZIndex = 1,
 			title = p1.title,
-			isVerified = if FFlagUserTileShowBadges then p1.isVerified else nil,
+			isVerified = if FFlagUserTileShowBadges or IsShowInsignia then p1.isVerified else nil,
 			isPremium = if FFlagUserTileShowBadges then p1.isPremium else nil,
-			isRobloxAdmin = if FFlagUserTileShowBadges then p1.isRobloxAdmin else nil,
+			isRobloxAdmin = if FFlagUserTileShowBadges or IsShowInsignia then p1.isRobloxAdmin else nil,
+			badgeSize = if FFlagProfilePlatformUniformIdentityBadgeSize or IsShowInsignia then p1.badgeSize else nil,
 			subtitle = p1.subtitle,
 			contextualInfo = p1.contextualInfo,
 			contextualInfoIcon = if FFlagUserTileAddContextualInfoIcon then p1.contextualInfoIcon else nil,
@@ -94,7 +98,10 @@ return function(p1)
 			extraInfo = p1.extraInfo,
 			isExtraInfoLoading = if FFlagUserTileTitleStackAddExtraInfo then p1.isExtraInfoLoading else nil,
 			extraInfoStyle = p1.extraInfoStyle,
-			onExtraInfoClicked = p1.onExtraInfoClicked
+			onExtraInfoClicked = p1.onExtraInfoClicked,
+			showInsignia = if FFlagTrustedFriendStarEnabled then p1.showInsignia else nil,
+			showTrustedLabel = if FFlagTrustedFriendStarEnabled then p1.showTrustedLabel else nil,
+			onInsigniaActivated = if FFlagTrustedFriendStarEnabled then p1.onInsigniaActivated else nil
 		})
 	})
 end

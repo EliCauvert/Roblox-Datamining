@@ -12,7 +12,6 @@ local GetLoginByCredentialSsoErrorMessageModule = require(AuthCommon.Utils.GetLo
 local LoginByOtpSSOErrorsTelemetryModule = require(AuthCommon.Utils.LoginByOtpSSOErrorsTelemetry)
 local GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction = require(Parent.SharedFlags).GetFFlagLuaAppUsingSecurityQuestionsForLuaLogin
 local GetFFlagEnableLoginAccountSelectorFunction = require(Parent.SharedFlags).GetFFlagEnableLoginAccountSelector
-local GetFFlagEnableGenericTwoFAMessageFunction = require(Parent.SharedFlags).GetFFlagEnableGenericTwoFAMessage
 local FFlagEnableLastLoginMethodTracking = require(Parent.SharedFlags).FFlagEnableLastLoginMethodTracking
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local GetAppFeaturePoliciesFunction = require(Parent.UniversalAppPolicy).getAppFeaturePolicies
@@ -25,13 +24,13 @@ local function _(p1, p2, p3, p4, p5)
 end
 
 return function(p1, p2, p3, SecurityQuestionsCallback, p4, p5)
-	-- upvalues: FFlagEnableEmailOtpSsoConnectModule (copy), GetAppFeaturePoliciesFunction (copy), LoginRequestsModule (copy), LoginResultModule (copy), PromiseModule (copy), LoginErrorCodesModule (copy), GetFFlagEnableGenericTwoFAMessageFunction (copy), FFlagEnableLastLoginMethodTracking (copy), AppStorageUtilitiesModule (copy), LoginMethodsModule (copy), HttpService (copy), GetLoginByCredentialSsoErrorMessageModule (copy), LoggingProtocolModule (copy), LoginByOtpSSOErrorsTelemetryModule (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (copy), GetFFlagEnableLoginAccountSelectorFunction (copy), GetMultipleUsersPerCredentialErrorDataModule (copy), EnableIllegalChildAccountLinkingErrorMessageOnLoginByOtp (copy)
+	-- upvalues: FFlagEnableEmailOtpSsoConnectModule (copy), GetAppFeaturePoliciesFunction (copy), LoginRequestsModule (copy), LoginResultModule (copy), PromiseModule (copy), LoginErrorCodesModule (copy), FFlagEnableLastLoginMethodTracking (copy), AppStorageUtilitiesModule (copy), LoginMethodsModule (copy), HttpService (copy), GetLoginByCredentialSsoErrorMessageModule (copy), LoggingProtocolModule (copy), LoginByOtpSSOErrorsTelemetryModule (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (copy), GetFFlagEnableLoginAccountSelectorFunction (copy), GetMultipleUsersPerCredentialErrorDataModule (copy), EnableIllegalChildAccountLinkingErrorMessageOnLoginByOtp (copy)
 	return function()
-		-- upvalues: FFlagEnableEmailOtpSsoConnectModule (upval), GetAppFeaturePoliciesFunction (upval), p1 (copy), p2 (copy), p3 (copy), p4 (copy), p5 (copy), LoginRequestsModule (upval), LoginResultModule (upval), PromiseModule (upval), LoginErrorCodesModule (upval), GetFFlagEnableGenericTwoFAMessageFunction (upval), FFlagEnableLastLoginMethodTracking (upval), AppStorageUtilitiesModule (upval), LoginMethodsModule (upval), HttpService (upval), GetLoginByCredentialSsoErrorMessageModule (upval), LoggingProtocolModule (upval), LoginByOtpSSOErrorsTelemetryModule (upval), SecurityQuestionsCallback (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (upval), GetFFlagEnableLoginAccountSelectorFunction (upval), GetMultipleUsersPerCredentialErrorDataModule (upval), EnableIllegalChildAccountLinkingErrorMessageOnLoginByOtp (upval)
+		-- upvalues: FFlagEnableEmailOtpSsoConnectModule (upval), GetAppFeaturePoliciesFunction (upval), p1 (copy), p2 (copy), p3 (copy), p4 (copy), p5 (copy), LoginRequestsModule (upval), LoginResultModule (upval), PromiseModule (upval), LoginErrorCodesModule (upval), FFlagEnableLastLoginMethodTracking (upval), AppStorageUtilitiesModule (upval), LoginMethodsModule (upval), HttpService (upval), GetLoginByCredentialSsoErrorMessageModule (upval), LoggingProtocolModule (upval), LoginByOtpSSOErrorsTelemetryModule (upval), SecurityQuestionsCallback (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (upval), GetFFlagEnableLoginAccountSelectorFunction (upval), GetMultipleUsersPerCredentialErrorDataModule (upval), EnableIllegalChildAccountLinkingErrorMessageOnLoginByOtp (upval)
 		local UseSingleSignOn = FFlagEnableEmailOtpSsoConnectModule and GetAppFeaturePoliciesFunction().getUseSingleSignOn()
 		
 		return (if FFlagEnableEmailOtpSsoConnectModule and GetAppFeaturePoliciesFunction().getUseSingleSignOn() then LoginRequestsModule.singleSignOnConnectWithCredential(p1, p2, p3, "EmailOtpSessionToken") else LoginRequestsModule.logByOtp(p1, p2, p3, p4, p5)):andThen(function(Entry)
-			-- upvalues: LoginResultModule (upval), UseSingleSignOn (copy), GetAppFeaturePoliciesFunction (upval), PromiseModule (upval), LoginErrorCodesModule (upval), GetFFlagEnableGenericTwoFAMessageFunction (upval), FFlagEnableLastLoginMethodTracking (upval), AppStorageUtilitiesModule (upval), LoginMethodsModule (upval)
+			-- upvalues: LoginResultModule (upval), UseSingleSignOn (copy), GetAppFeaturePoliciesFunction (upval), PromiseModule (upval), LoginErrorCodesModule (upval), FFlagEnableLastLoginMethodTracking (upval), AppStorageUtilitiesModule (upval), LoginMethodsModule (upval)
 			assert(Entry, "no login attempt result")
 			assert(#Entry == 1, "no result or more than one result")
 			local FromJsonDataResult = LoginResultModule.fromJsonData(Entry[1])
@@ -42,8 +41,8 @@ return function(p1, p2, p3, SecurityQuestionsCallback, p4, p5)
 				
 				if (not AppFeaturePolicies.getLinkedAuthEndpointsEnabled() or not AppFeaturePolicies.getWebViewSupport()) and LoginResultModule.hasTwoStepData(FromJsonDataResult) then
 					return PromiseModule.reject({
-						errorCode = LoginErrorCodesModule.ServiceUnavailable,
-						errorKey = if GetFFlagEnableGenericTwoFAMessageFunction() then "Authentication.Login.Response.Require2FAGeneric" else "Authentication.Login.Response.Require2FA"
+						errorKey = "Authentication.Login.Response.Require2FAGeneric",
+						errorCode = LoginErrorCodesModule.ServiceUnavailable
 					})
 				end
 			end

@@ -7,9 +7,7 @@ game:DefineFastInt("LuaVoiceVolumeControlsImpressionsThrottleHundredthsPercent",
 game:DefineFastInt("LuaVoiceChatAnalyticsPointsThrottle", 0)
 game:DefineFastFlag("LuaVoiceChatAnalyticsUsePointsV2", false)
 game:DefineFastFlag("LuaVoiceChatAnalyticsUseCounterV2", false)
-game:DefineFastFlag("LuaVoiceChatAnalyticsUseEventsV2", false)
 game:DefineFastFlag("LuaVoiceChatAnalyticsBanMessage", true)
-game:DefineFastFlag("LuaVoiceChatReconnectMissedSequence", false)
 local AnalyticsModule = {}
 AnalyticsModule.__index = AnalyticsModule
 AnalyticsModule.INFO = "info"
@@ -95,9 +93,7 @@ function AnalyticsModule:_report(Text, Text1, Text2, AdditionalArgs)
 		end
 		self._impl:ReportCounter(Text5, 1)
 	end
-	if game:GetFastFlag("LuaVoiceChatAnalyticsUseEventsV2") then
-		self._impl:SendEventDeferred("client", Text, Text1, AdditionalArgs)
-	end
+	self._impl:SendEventDeferred("client", Text, Text1, AdditionalArgs)
 end
 
 function AnalyticsModule:reportVoiceChatJoinResult(Success, Result, p1)
@@ -125,9 +121,7 @@ function AnalyticsModule:reportBanMessageEventV2(EventType, BanReason, UserId, V
 end
 
 function AnalyticsModule:reportReconnectDueToMissedSequence()
-	if game:GetFastFlag("LuaVoiceChatReconnectMissedSequence") then
-		self._impl:ReportCounter("voiceChat-reconnectMissedSequence", 1)
-	end
+	self._impl:ReportCounter("voiceChat-reconnectMissedSequence", 1)
 end
 
 function AnalyticsModule:reportOutOfOrderSequence()

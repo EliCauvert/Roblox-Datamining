@@ -1,6 +1,10 @@
 ﻿local SlimDevConsole2 = game:DefineFastFlag("SlimDevConsole2", false)
 
 return {
+	EngineFeature = {
+		VoiceChatDevConsoleTab = "VoiceChatDevConsoleTabEnabled",
+		VoiceChatDevConsoleTab2 = "VoiceChatDevConsoleTab2Enabled"
+	},
 	MainWindowInit = {
 		Transparency = 0.36,
 		Position = UDim2.new(0.5, -486, 0.02, 16),

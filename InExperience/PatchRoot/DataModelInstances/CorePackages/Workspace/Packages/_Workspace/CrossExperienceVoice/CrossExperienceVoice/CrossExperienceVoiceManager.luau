@@ -215,8 +215,8 @@ function CrossExperienceVoiceManager:getIsBackgroundDMActive()
 end
 
 function CrossExperienceVoiceManager:getPartyVoiceDebugStats()
-	-- upvalues: FlagsModule (copy), Promise (copy), Communication (copy), CrossExperience (copy)
-	return if FlagsModule.FFlagVoiceDebugConsoleV2 then Promise.new(function(Callback1, Callback)
+	-- upvalues: Promise (copy), Communication (copy), CrossExperience (copy)
+	return if game:GetEngineFeature("VoiceChatDevConsoleTab2Enabled") then Promise.new(function(Callback1, Callback)
 		-- upvalues: Communication (upval), CrossExperience (upval)
 		Communication.execute(CrossExperience.Constants.COMMUNICATIONS.EXECUTE_GET_PARTY_VOICE_DEBUG_STATS, {}, function(p1)
 			-- upvalues: Callback1 (copy)

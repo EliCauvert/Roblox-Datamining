@@ -6,7 +6,6 @@ local FFlagEdpGameLeavePromptsHandlerEnabled = SharedFlagsModule.FFlagEdpGameLea
 local FFlagSplitPaneEducationalTour = SharedFlagsModule.FFlagSplitPaneEducationalTour
 local FFlagPlusUpsellSheetHomePromptModule = require(ServerTriggeredModals.Flags.FFlagPlusUpsellSheetHomePrompt)
 local FFlagTTOnboardingSheet = require(Parent.RobloxSubscriptionPurchaseApp).Flags.FFlagTTOnboardingSheet
-local FFlagHomepagePromptsHalloween2026ThemeModule = require(ServerTriggeredModals.Flags.FFlagHomepagePromptsHalloween2026Theme)
 local FFlagAppThemeHalloween2026Module = require(Parent.SharedFlags.FFlagAppThemeHalloween2026)
 local FFlagAppThemeHalloween2026ForAllModule = require(Parent.SharedFlags.FFlagAppThemeHalloween2026ForAll)
 local FFlagUIScaleDiscoveryEducation = SharedFlagsModule.FFlagUIScaleDiscoveryEducation
@@ -54,7 +53,7 @@ local function getUIScaleSavedHundredths()
 end
 
 local function getExistingHomepageClientAttributes()
-	-- upvalues: FFlagSplitPaneEducationalTour (copy), Parent (copy), FFlagPlusUpsellSheetHomePromptModule (copy), FFlagTTOnboardingSheet (copy), GetAppFeaturePoliciesFunction (copy), FFlagUIScaleDiscoveryEducation (copy), getUIScaleSavedHundredths (copy), AppStorageService (copy), FFlagHomepagePromptsHalloween2026ThemeModule (copy), FFlagAppThemeHalloween2026Module (copy), FFlagAppThemeHalloween2026ForAllModule (copy)
+	-- upvalues: FFlagSplitPaneEducationalTour (copy), Parent (copy), FFlagPlusUpsellSheetHomePromptModule (copy), FFlagTTOnboardingSheet (copy), GetAppFeaturePoliciesFunction (copy), FFlagUIScaleDiscoveryEducation (copy), getUIScaleSavedHundredths (copy), AppStorageService (copy), FFlagAppThemeHalloween2026Module (copy), FFlagAppThemeHalloween2026ForAllModule (copy)
 	local t = {}
 	
 	if FFlagSplitPaneEducationalTour and require(Parent.SplitPane).isSplitPaneTourSupported() then
@@ -75,10 +74,9 @@ local function getExistingHomepageClientAttributes()
 	if Success and typeof(Result) == "string" and Result ~= "" then
 		t.KidsAccountHasResetToDefaultTheme = Result
 	end
-	if FFlagHomepagePromptsHalloween2026ThemeModule then
-		t.applicablePlusThemes = if FFlagAppThemeHalloween2026Module then "Halloween2026" else ""
-		t.applicableDeviceThemes = if FFlagAppThemeHalloween2026Module and FFlagAppThemeHalloween2026ForAllModule then "Halloween2026" else ""
-	end
+	t.applicablePlusThemes = if FFlagAppThemeHalloween2026Module then "Halloween2026" else ""
+	t.applicableDeviceThemes = if FFlagAppThemeHalloween2026Module and FFlagAppThemeHalloween2026ForAllModule then "Halloween2026" else ""
+	
 	return t
 end
 
