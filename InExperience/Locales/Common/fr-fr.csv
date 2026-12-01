@@ -587,6 +587,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Activer des codes
 CommonUI.Features.Label.ReportLogs,Rapport de Logs
 CommonUI.Features.Label.ReportLogsSentenceCase,Envoyer les logs
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Envoyé
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Conditions
@@ -594,7 +595,7 @@ CommonUI.Features.Label.TermsOfUse,Conditions d'utilisation
 CommonUI.Features.Label.TheHunt,Événements Roblox
 CommonUI.Features.Label.Trades,Échanges
 CommonUI.Features.Label.Unchecked,Non vérifié
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Connexion via
 CommonUI.Features.NavBar.Build,Construire
@@ -898,9 +899,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Title,Éch
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Body,Les demandes d'assistance aux joueurs ne sont pas disponibles pour les utilisateurs de moins de 13 ans.
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,Fonctionnalité indisponible
 CoreScripts.InGameMenu.Action.DontLeaveGame,Ne pas quitter
-CoreScripts.InGameMenu.Action.DontResetCharacter,Ne pas réinitialiser
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,Ne pas réapparaître
-CoreScripts.InGameMenu.Action.ResetCharacter,
 CoreScripts.InGameMenu.Actions.AcceptFriend,Accepter l'invitation d'un ami
 CoreScripts.InGameMenu.Actions.AddFriend,Ajouter ami
 CoreScripts.InGameMenu.Actions.BlockPlayer,Bloquer joueur
@@ -1099,7 +1098,6 @@ CoreScripts.InGameMenu.PageTitle.VRComfortSettings,Paramètres de confort
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,Changer de serveur
 CoreScripts.InGameMenu.Prompt.BackToHome,"Oui, Retour à la page d'accueil"
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,Es-tu sûr(e) de vouloir quitter l'expérience ?
-CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter,Voulez-vous vraiment réinitialiser le personnage ?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,Veux-tu vraiment faire réapparaître ton personnage ?
 CoreScripts.InGameMenu.Prompt.LeaveGame,"Oui, Quitter"
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,"Si tu quittes l'expérience, tu peux perdre toute progression non enregistrée."
@@ -3707,6 +3705,7 @@ Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend,Retirer des amis de con
 Feature.Friends.TrustedFriend.AddBack.Header,Demande d'ajout aux Amis de confiance
 Feature.Friends.TrustedFriend.Info.Modal.Header,Nouvel ami de confiance
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Ajouter un ami de confiance
+Feature.Friends.TrustedFriend.Label.Title,Ami de confiance
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,L'utilisateur {name} est devenu un ami de confiance
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Ami de confiance supprimé
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Demande d'ajout aux amis de confiance envoyée

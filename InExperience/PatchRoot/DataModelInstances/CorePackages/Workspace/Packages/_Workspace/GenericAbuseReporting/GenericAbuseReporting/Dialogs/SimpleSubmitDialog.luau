@@ -14,6 +14,9 @@ local FrameModule = require(GenericAbuseReporting.Common.Frame)
 local UIListLayoutModule = require(GenericAbuseReporting.Common.UIListLayout)
 local ReasonDropdownModule = require(GenericAbuseReporting.Common.ReasonDropdown)
 local MODALPOSITIONOFFSETModule = require(GenericAbuseReporting.Common.MODAL_POSITION_OFFSET)
+local GetModalPlacementModule = require(GenericAbuseReporting.Common.getModalPlacement)
+local UseOnScreenKeyboardHeightModule = require(GenericAbuseReporting.Common.useOnScreenKeyboardHeight)
+local FFlagAbuseReportCenteredDialogsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportCenteredDialogs)
 local PartialPageModal = UIBloxModule.App.Dialog.Modal.PartialPageModal
 local CloseButtonIcon = UIBloxModule.App.Dialog.Enum.CloseButtonIcon
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
@@ -45,7 +48,7 @@ local _ = function(p1, p2): number
 end
 
 return function(p1)
-	-- upvalues: UseAnalyticsDispatchModule (copy), ReactFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), UseTokensFunction (copy), ReactModule (copy), UseLayerCollectorFunction (copy), OnFormReasonSelectedModule (copy), OnFormCommentUpdatedModule (copy), UseLocalizationFunction (copy), UseLocalizedStringsModule (copy), CreateNextOrderFunction (copy), ReasonDropdownModule (copy), UIListLayoutModule (copy), View (copy), Text (copy), IsShowGenericIllegalContentReportingLink (copy), GenericReportLink (copy), FFlagAddTakeItDownReportLinkToSurfaces (copy), GetTakeItDownReportLinkVisibilityFunction (copy), TakeItDownReportLink (copy), PartialPageModal (copy), MODALPOSITIONOFFSETModule (copy), ButtonType (copy), CloseButtonIcon (copy), ScrollView (copy), FFlagAddAbuseReportOffsetForLandscape (copy), ScrollBarVisibility (copy), FrameModule (copy), StyledTextLabel (copy), CommentTextFieldModule (copy)
+	-- upvalues: UseAnalyticsDispatchModule (copy), ReactFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), UseTokensFunction (copy), ReactModule (copy), UseLayerCollectorFunction (copy), FFlagAbuseReportCenteredDialogsModule (copy), UseOnScreenKeyboardHeightModule (copy), OnFormReasonSelectedModule (copy), OnFormCommentUpdatedModule (copy), UseLocalizationFunction (copy), UseLocalizedStringsModule (copy), CreateNextOrderFunction (copy), ReasonDropdownModule (copy), UIListLayoutModule (copy), View (copy), Text (copy), IsShowGenericIllegalContentReportingLink (copy), GenericReportLink (copy), FFlagAddTakeItDownReportLinkToSurfaces (copy), GetTakeItDownReportLinkVisibilityFunction (copy), TakeItDownReportLink (copy), GetModalPlacementModule (copy), PartialPageModal (copy), MODALPOSITIONOFFSETModule (copy), ButtonType (copy), CloseButtonIcon (copy), ScrollView (copy), FFlagAddAbuseReportOffsetForLandscape (copy), ScrollBarVisibility (copy), FrameModule (copy), StyledTextLabel (copy), CommentTextFieldModule (copy)
 	local UseAnalyticsDispatchModuleResult = UseAnalyticsDispatchModule()
 	local UseFocusGuiObjectResult = ReactFocusNavigationModule.useFocusGuiObject()
 	local UseLastInputModeResult = FocusNavigationUtilsModule.useLastInputMode()
@@ -66,6 +69,7 @@ return function(p1)
 	local UseStateResult11, UseStateResult2_10 = ReactModule.useState(96)
 	local UseLayerCollectorResult = UseLayerCollectorFunction()
 	local AbsoluteSize = UseLayerCollectorResult.absoluteSize
+	local IsKeyboardShowing = if FFlagAbuseReportCenteredDialogsModule then UseOnScreenKeyboardHeightModule(p1.isCentered == true).isKeyboardShowing else false
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult2_10 (copy), UseStateResult5 (copy), UseStateResult9 (copy), UseStateResult8 (copy), UseStateResult7 (copy)
 		UseStateResult2_10((math.max(96, UseStateResult5.Y - (UseStateResult9 - UseStateResult8) - UseStateResult7 - 20)))
@@ -217,11 +221,12 @@ return function(p1)
 		end
 	end, {}) else nil
 	local IsShowGenericIllegalContentReportingLink1 = FFlagAddTakeItDownReportLinkToSurfaces and (IsShowGenericIllegalContentReportingLink or GetTakeItDownReportLinkVisibilityFunction())
+	local ModalPlacementModule = if FFlagAbuseReportCenteredDialogsModule then GetModalPlacementModule(UseLayerCollectorResult.insets.top, p1.isCentered and not IsKeyboardShowing) else nil
 	
 	return ReactModule.createElement(PartialPageModal, {
 		screenSize = Vector2.new(AbsoluteSize.X * (p1.scaleDialog and p1.scaleDialog.X or 1), (AbsoluteSize.Y - UseLayerCollectorResult.insets.top) * (p1.scaleDialog and p1.scaleDialog.Y or 1)),
-		position = UDim2.new(0.5, 0, 0, UseLayerCollectorResult.insets.top + MODALPOSITIONOFFSETModule),
-		anchorPoint = Vector2.new(0.5, 0),
+		position = if FFlagAbuseReportCenteredDialogsModule then ModalPlacementModule.position else UDim2.new(0.5, 0, 0, UseLayerCollectorResult.insets.top + MODALPOSITIONOFFSETModule),
+		anchorPoint = if FFlagAbuseReportCenteredDialogsModule then ModalPlacementModule.anchorPoint else Vector2.new(0.5, 0),
 		title = UseLocalizationResult.formTitle,
 		onCloseClicked = p1.onAbandon,
 		buttonStackProps = {

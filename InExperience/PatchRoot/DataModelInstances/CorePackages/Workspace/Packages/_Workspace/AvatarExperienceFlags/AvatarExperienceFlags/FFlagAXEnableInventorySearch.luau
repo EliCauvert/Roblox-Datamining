@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("AXEnableInventorySearch5", false)
+﻿return game:DefineFastFlag("AXEnableInventorySearch6", false)

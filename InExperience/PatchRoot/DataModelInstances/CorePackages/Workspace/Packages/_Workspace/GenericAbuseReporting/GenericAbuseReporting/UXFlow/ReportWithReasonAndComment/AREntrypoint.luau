@@ -63,10 +63,11 @@ return function(p1)
 						reportCategoryDefaultKey = p1.reportCategoryDefaultKey,
 						isDisabled = p1.isDisabled,
 						isReportCategoryReadonly = p1.isReportCategoryReadonly,
-						scaleDialog = p1.scaleDialog
+						scaleDialog = p1.scaleDialog,
+						isCentered = p1.isCentered
 					}),
-					completeDialog = UseActiveDialogModuleResult == "Complete" and ReactModule.createElement(ReportCompleteDialogModule, { onDismiss = UseResult2 }),
-					errorDialog = UseActiveDialogModuleResult == "Error" and ReactModule.createElement(ReportFailedDialogModule, { onDismiss = UseResult1 })
+					completeDialog = UseActiveDialogModuleResult == "Complete" and ReactModule.createElement(ReportCompleteDialogModule, { onDismiss = UseResult2, isCentered = p1.isCentered }),
+					errorDialog = UseActiveDialogModuleResult == "Error" and ReactModule.createElement(ReportFailedDialogModule, { onDismiss = UseResult1, isCentered = p1.isCentered })
 				})
 			})
 		})

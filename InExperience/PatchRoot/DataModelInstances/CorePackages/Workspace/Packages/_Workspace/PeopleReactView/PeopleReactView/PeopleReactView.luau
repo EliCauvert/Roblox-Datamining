@@ -29,15 +29,14 @@ local FlagsService = PeopleServiceModule.getService("Flags")
 local GetFFlagAddPeoplePageCardLayoutFunction = FlagsService.GetFFlagAddPeoplePageCardLayout
 local GetFFlagPeoplePageLazyRenderCardsFunction = FlagsService.GetFFlagPeoplePageLazyRenderCards
 local FFlagEnablePeopleListLazyRender = FlagsService.FFlagEnablePeopleListLazyRender
-local FFlagPeoplePageRemoveUseMemoElements = FlagsService.FFlagPeoplePageRemoveUseMemoElements
-local FFlagPeopleCardsEnableVirtualizedGrid = FlagsService.FFlagPeopleCardsEnableVirtualizedGrid
+local GetFFlagPeoplePageEnablePersonSignalStoreFunction = FlagsService.GetFFlagPeoplePageEnablePersonSignalStore
 local FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView = FlagsService.FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView
 local FFlagPeoplePageFlipVolumePopoverToFitViewport = FlagsService.FFlagPeoplePageFlipVolumePopoverToFitViewport
 local FFlagPeoplePageDismissCardMenuOnScrollOutOfView = FlagsService.FFlagPeoplePageDismissCardMenuOnScrollOutOfView
 local FFlagFixVirtualizedGridNumItems = FlagsService.FFlagFixVirtualizedGridNumItems
 
 return function(p1)
-	-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (copy), UseGetPeopleServiceModule (copy), ReactModule (copy), PeopleServiceModule (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), FFlagPeopleListButtonOverflowModule (copy), UsePeopleWindowWidthModule (copy), IsPeoplePageCompactModule (copy), GameSettings (copy), GetFFlagPeoplePageLazyRenderCardsFunction (copy), FFlagEnablePeopleListLazyRender (copy), FFlagPeopleCardsEnableVirtualizedGrid (copy), FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView (copy), FFlagPeoplePageFlipVolumePopoverToFitViewport (copy), FFlagPeoplePageDismissCardMenuOnScrollOutOfView (copy), UseScrollingFrameStoreModule (copy), FFlagFixVirtualizedGridNumItems (copy), FFlagPeoplePageRemoveUseMemoElements (copy), PeopleCardsModule (copy), FFlagSideSheetOpenPeoplePage (copy), PeopleListModule (copy), FFlagShowSwitchServerButton (copy), IsSideSheetEnabledModule (copy), MenuButtonsWrapperModule (copy), CoreButtonRowModule (copy), ConstantsModule (copy), SwitchServerTelemetry (copy), TitleBarModule (copy), View (copy), SwitchServerConfirmation (copy), PeoplePageLayoutContextModule (copy)
+	-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (copy), UseGetPeopleServiceModule (copy), ReactModule (copy), PeopleServiceModule (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), FFlagPeopleListButtonOverflowModule (copy), UsePeopleWindowWidthModule (copy), IsPeoplePageCompactModule (copy), GameSettings (copy), GetFFlagPeoplePageLazyRenderCardsFunction (copy), FFlagEnablePeopleListLazyRender (copy), GetFFlagPeoplePageEnablePersonSignalStoreFunction (copy), FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView (copy), FFlagPeoplePageFlipVolumePopoverToFitViewport (copy), FFlagPeoplePageDismissCardMenuOnScrollOutOfView (copy), UseScrollingFrameStoreModule (copy), FFlagFixVirtualizedGridNumItems (copy), PeopleCardsModule (copy), FFlagSideSheetOpenPeoplePage (copy), PeopleListModule (copy), FFlagShowSwitchServerButton (copy), IsSideSheetEnabledModule (copy), MenuButtonsWrapperModule (copy), CoreButtonRowModule (copy), ConstantsModule (copy), SwitchServerTelemetry (copy), TitleBarModule (copy), View (copy), SwitchServerConfirmation (copy), PeoplePageLayoutContextModule (copy)
 	local PeopleAnalyticsManager = if GetFFlagAddPeoplePageCardLayoutFunction() then UseGetPeopleServiceModule("PeopleAnalyticsManager") else nil
 	local PeopleBlockingModalManager = nil
 	PeopleBlockingModalManager = if GetFFlagAddPeoplePageCardLayoutFunction() then UseGetPeopleServiceModule("PeopleBlockingModalManager") else ReactModule.useMemo(function()
@@ -65,14 +64,14 @@ return function(p1)
 		-- upvalues: IsCompact (ref)
 		return { isCompact = IsCompact }
 	end, { IsCompact }) else nil
-	local PeoplePageLayout = nil
+	local Layout = nil
 	local Callback = nil
 	
 	if GetFFlagAddPeoplePageCardLayoutFunction() then
-		PeoplePageLayout, Callback = ReactModule.useState(GameSettings.PeoplePageLayout)
+		Layout, Callback = ReactModule.useState(GameSettings.PeoplePageLayout)
 	end
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local UseScrollingFrameStoreModuleResult = if GetFFlagPeoplePageLazyRenderCardsFunction() or FFlagEnablePeopleListLazyRender or FFlagPeopleCardsEnableVirtualizedGrid or FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView or FFlagPeoplePageFlipVolumePopoverToFitViewport or FFlagPeoplePageDismissCardMenuOnScrollOutOfView then UseScrollingFrameStoreModule(p1.scrollingFrame) else nil
+	local UseScrollingFrameStoreModuleResult = if GetFFlagPeoplePageLazyRenderCardsFunction() or FFlagEnablePeopleListLazyRender or not GetFFlagPeoplePageEnablePersonSignalStoreFunction() or FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView or FFlagPeoplePageFlipVolumePopoverToFitViewport or FFlagPeoplePageDismissCardMenuOnScrollOutOfView then UseScrollingFrameStoreModule(p1.scrollingFrame) else nil
 	local UseResult = if FFlagFixVirtualizedGridNumItems then ReactModule.useCallback(function(Frame)
 		-- upvalues: UseScrollingFrameStoreModuleResult (copy)
 		if UseScrollingFrameStoreModuleResult then
@@ -84,7 +83,7 @@ return function(p1)
 		PeopleAnalyticsManager:trackPeoplePageLayoutChanged(p2)
 		Callback(p2)
 	end, {}) else nil
-	local Element = if FFlagPeoplePageRemoveUseMemoElements then if PeoplePageLayout == Enum.PeoplePageLayout.Card then ReactModule.createElement(PeopleCardsModule, {
+	local Element = if Layout == Enum.PeoplePageLayout.Card then ReactModule.createElement(PeopleCardsModule, {
 		LayoutOrder = 3,
 		getUniversesExposedTo = p1.getUniversesExposedTo,
 		addUniverseToExposureList = p1.addUniverseToExposureList,
@@ -93,23 +92,7 @@ return function(p1)
 	}) else ReactModule.createElement(PeopleListModule, {
 		LayoutOrder = 3,
 		scrollingFrameStore = if FFlagEnablePeopleListLazyRender and p1.scrollingFrame then UseScrollingFrameStoreModuleResult else nil
-	}) elseif GetFFlagAddPeoplePageCardLayoutFunction() then ReactModule.useMemo(function()
-		-- upvalues: PeoplePageLayout (ref), ReactModule (upval), PeopleCardsModule (upval), p1 (copy), FFlagSideSheetOpenPeoplePage (upval), UseScrollingFrameStoreModuleResult (copy), PeopleListModule (upval), FFlagEnablePeopleListLazyRender (upval)
-		return if PeoplePageLayout == Enum.PeoplePageLayout.Card then ReactModule.createElement(PeopleCardsModule, {
-			LayoutOrder = 3,
-			getUniversesExposedTo = p1.getUniversesExposedTo,
-			addUniverseToExposureList = p1.addUniverseToExposureList,
-			minimumCardWidth = if FFlagSideSheetOpenPeoplePage then p1.minimumCardWidth else nil,
-			scrollingFrameStore = if p1.scrollingFrame then UseScrollingFrameStoreModuleResult else nil
-		}) else ReactModule.createElement(PeopleListModule, {
-			LayoutOrder = 3,
-			scrollingFrameStore = if FFlagEnablePeopleListLazyRender and p1.scrollingFrame then UseScrollingFrameStoreModuleResult else nil
-		})
-	end, {
-		PeoplePageLayout, UseScrollingFrameStoreModuleResult, p1.scrollingFrame,
-		p1.getUniversesExposedTo, p1.addUniverseToExposureList,
-		p1.minimumCardWidth or 0
-	}) else nil
+	})
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(true)
@@ -133,11 +116,7 @@ return function(p1)
 				end
 			} else nil
 		}),
-		TitleBar = if GetFFlagAddPeoplePageCardLayoutFunction() then ReactModule.createElement(TitleBarModule, {
-			LayoutOrder = 2,
-			layout = PeoplePageLayout,
-			setLayout = UseResult1
-		}) else nil
+		TitleBar = if GetFFlagAddPeoplePageCardLayoutFunction() then ReactModule.createElement(TitleBarModule, { LayoutOrder = 2, layout = Layout, setLayout = UseResult1 }) else nil
 	})
 	
 	if FFlagFixVirtualizedGridNumItems then

@@ -26,18 +26,22 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagLuaAppFixNotificationBadgeCountsSync = require(Parent.SharedFlags).FFlagLuaAppFixNotificationBadgeCountsSync
 local FFlagEnableFlyoutOnNavRail = require(Parent.SharedFlags).FFlagEnableFlyoutOnNavRail
 local FFlagFlyoutUseOpenHook = require(Parent.SharedFlags).FFlagFlyoutUseOpenHook
-local FFlagFlyoutHeaderFixPadding = require(Parent.SharedFlags).FFlagFlyoutHeaderFixPadding
 local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
+local FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore = require(Parent.SharedFlags).FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore
+local UseFriendRequestsBadgeCountModule = if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore then require(script.Parent.Parent.Hooks.useFriendRequestsBadgeCount) else nil
 
-local function getTotalNotificationCount(p1, Amount: number, Amount1: number): number
-	-- upvalues: FFlagLuaAppFixNotificationBadgeCountsSync (copy)
+local function getTotalNotificationCount(p1, Amount: number, Amount1: number, Amount2: number): number
+	-- upvalues: FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy)
 	local Total = 0
 	
 	if p1.MorePageSettings and p1.MorePageSettings > 0 then
 		Total += p1.MorePageSettings
 	end
+	if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore and Amount2 and Amount2 > 0 then
+		Total += Amount2
+	end
 	if FFlagLuaAppFixNotificationBadgeCountsSync then
-		if Amount > 0 then
+		if not FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore and Amount > 0 then
 			Total += Amount
 		end
 		if Amount1 > 0 then
@@ -46,7 +50,7 @@ local function getTotalNotificationCount(p1, Amount: number, Amount1: number): n
 			return Total
 		end
 	else
-		if p1.MorePageFriends and p1.MorePageFriends > 0 then
+		if not FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore and p1.MorePageFriends and p1.MorePageFriends > 0 then
 			Total += p1.MorePageFriends
 		end
 		if p1.MorePageMessages and p1.MorePageMessages > 0 then
@@ -57,10 +61,11 @@ local function getTotalNotificationCount(p1, Amount: number, Amount1: number): n
 end
 
 return function(p1)
-	-- upvalues: UseSelectorFunction (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy), getTotalNotificationCount (copy), UseTokensFunction (copy), FFlagFlyoutUseOpenHook (copy), UseOpenFlyoutSidePanelModule (copy), UseSetDrawerVisibleFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), FlyoutAnalyticsModule (copy), FlyoutTooltipManagerModule (copy), UseLocalizationFunction (copy), CoreGui (copy), TooltipOrientation (copy), UserInputService (copy), FFlagEnableFlyoutOnNavRail (copy), FFlagFlyoutHeaderFixPadding (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestIdFunction (copy), FoundationModule (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), FlyoutAlternateEntryPointModule (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), WithTooltipFunction (copy)
-	local TotalNotificationCount: number = getTotalNotificationCount(UseSelectorFunction(function(p2)
+	-- upvalues: UseSelectorFunction (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy), FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore (copy), UseFriendRequestsBadgeCountModule (copy), getTotalNotificationCount (copy), UseTokensFunction (copy), FFlagFlyoutUseOpenHook (copy), UseOpenFlyoutSidePanelModule (copy), UseSetDrawerVisibleFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), FlyoutAnalyticsModule (copy), FlyoutTooltipManagerModule (copy), UseLocalizationFunction (copy), CoreGui (copy), TooltipOrientation (copy), UserInputService (copy), FFlagEnableFlyoutOnNavRail (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestIdFunction (copy), FoundationModule (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), FlyoutAlternateEntryPointModule (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), WithTooltipFunction (copy)
+	local UseSelectorResult = UseSelectorFunction(function(p2)
 		return p2.NotificationBadgeCounts or {}
-	end), UseSelectorFunction(function(p2)
+	end)
+	local UseSelectorResult1 = UseSelectorFunction(function(p2)
 		-- upvalues: FFlagLuaAppFixNotificationBadgeCountsSync (upval)
 		if FFlagLuaAppFixNotificationBadgeCountsSync then
 			local FriendsCarousel = p2.FriendsCarousel
@@ -70,10 +75,11 @@ return function(p1)
 		else
 			return 0
 		end
-	end), (UseSelectorFunction(function(p2)
+	end)
+	local TotalNotificationCount: number = getTotalNotificationCount(UseSelectorResult, UseSelectorResult1, UseSelectorFunction(function(p2)
 		-- upvalues: FFlagLuaAppFixNotificationBadgeCountsSync (upval)
 		return FFlagLuaAppFixNotificationBadgeCountsSync and (p2.SocialTab and p2.SocialTab.UnreadConversationCount) or 0
-	end)))
+	end), if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore then UseFriendRequestsBadgeCountModule(if FFlagLuaAppFixNotificationBadgeCountsSync then UseSelectorResult1 else UseSelectorResult.MorePageFriends or 0) else nil)
 	local UseTokensResult = UseTokensFunction()
 	local UseOpenFlyoutSidePanelModuleResult = nil
 	
@@ -138,14 +144,14 @@ return function(p1)
 			end
 		end
 	end, { UseStateResult, UseResult })
-	local _UDim2: UDim2 = if p1.isAlternateEntryPointEnabled then if FFlagEnableFlyoutOnNavRail and p1.isIconCentered then UDim2.new(1, 0, 0, UseTokensResult.Size.Size_100) else UDim2.new(1, if FFlagFlyoutHeaderFixPadding then 0 else -UseTokensResult.Size.Size_100, 0, UseTokensResult.Size.Size_100) elseif FFlagEnableFlyoutOnNavRail and p1.isIconCentered then UDim2.new(1, -UseTokensResult.Size.Size_100, 0, UseTokensResult.Size.Size_150) else UDim2.new(1, if FFlagFlyoutHeaderFixPadding then -UseTokensResult.Size.Size_200 else -UseTokensResult.Size.Size_300, 0, UseTokensResult.Size.Size_150)
+	local _UDim2: UDim2 = if p1.isAlternateEntryPointEnabled then UDim2.new(1, 0, 0, UseTokensResult.Size.Size_100) elseif FFlagEnableFlyoutOnNavRail and p1.isIconCentered then UDim2.new(1, -UseTokensResult.Size.Size_100, 0, UseTokensResult.Size.Size_150) else UDim2.new(1, -UseTokensResult.Size.Size_200, 0, UseTokensResult.Size.Size_150)
 	
 	return ReactModule.createElement("TextButton", {
 		AutoButtonColor = false,
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		Text = "",
-		Size = UDim2.fromOffset(if FFlagFlyoutHeaderFixPadding then UseTokensResult.Size.Size_900 else UseTokensResult.Size.Size_1000, UseTokensResult.Size.Size_1000),
+		Size = UDim2.fromOffset(UseTokensResult.Size.Size_900, UseTokensResult.Size.Size_1000),
 		Selectable = if FFlagEnableFlyoutOnNavRail then p1.selectable else nil,
 		[ReactModule.Event.Activated] = UseOpenFlyoutSidePanelModuleResult,
 		[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow then GetTestIdFunction("core-ui-flyout-hamburger") else nil,

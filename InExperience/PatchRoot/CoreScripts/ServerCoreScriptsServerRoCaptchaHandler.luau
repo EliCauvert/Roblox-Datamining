@@ -7,7 +7,9 @@ local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local Url = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Url
 local PromiseModule = require(CorePackages.Packages.Promise)
+local RoCaptchaTraceModule = require(RobloxGui.Modules.Server.RoCaptcha.RoCaptchaTrace)
 local RoCaptchaUtilsModule = require(RobloxGui.Modules.Server.RoCaptcha.RoCaptchaUtils)
+local FFlagRoCaptchaTraceModule = require(RobloxGui.Modules.Server.RoCaptcha.FFlagRoCaptchaTrace)
 local FStringRoCaptchaUniverseIdsModule = require(RobloxGui.Modules.Common.Flags.FStringRoCaptchaUniverseIds)
 local RoCaptchaExperienceValidate = game:DefineFastFlag("RoCaptchaExperienceValidate", false)
 local RoCaptchaExperienceValidate1 = game:DefineFastFlag("RoCaptchaExperienceKick", false) and RoCaptchaExperienceValidate
@@ -94,6 +96,25 @@ local _ = function(ChallengeId)
 end
 
 local t = {}
+local MountResult = if FFlagRoCaptchaTraceModule then RoCaptchaTraceModule.mount({
+	ServerStorage = ServerStorage,
+	traceUrl = Text .. "trace",
+	postTrace = function(p3, p4): number
+		-- upvalues: HttpRbxApiService (copy)
+		local Success, Result = pcall(HttpRbxApiService.PostAsyncFullUrl, HttpRbxApiService, p3, p4, Enum.ThrottlingPriority.Default, Enum.HttpContentType.ApplicationJson)
+		
+		return if Success then 200 else tonumber(string.match(tostring(Result), "HTTP (%d%d%d)"))
+	end,
+	getJobId = function()
+		return game.JobId
+	end,
+	getPlaceId = function()
+		return game.PlaceId
+	end,
+	bindToClose = function(Function)
+		game:BindToClose(Function)
+	end
+}) else nil
 
 local function createSession(Player: Player)
 	-- upvalues: RoCaptchaUtilsModule (copy)
@@ -136,7 +157,7 @@ local _ = function(Key, Reason, Detail)
 end
 
 local function onPlayerAdded(Player: Player)
-	-- upvalues: createSession (copy), RoCaptchaExperienceValidate1 (copy), t (copy), t1 (copy), withRetry (copy), postJson (copy), Text (copy)
+	-- upvalues: createSession (copy), RoCaptchaExperienceValidate1 (copy), t (copy), t1 (copy), withRetry (copy), postJson (copy), Text (copy), FFlagRoCaptchaTraceModule (copy), MountResult (copy)
 	local Session = createSession(Player)
 	
 	if Session then
@@ -157,14 +178,18 @@ local function onPlayerAdded(Player: Player)
 			warn("[RoCaptcha] validate unavailable - deferring to verify")
 			Session.state = "Ready"
 			
+			if FFlagRoCaptchaTraceModule and MountResult then
+				MountResult.startSession(Player, Session.challengeId)
+			end
 			return
-		end
-		if Validate2.valid == true then
+		elseif Validate2.valid == true then
 			Session.state = "Ready"
 			
+			if FFlagRoCaptchaTraceModule and MountResult then
+				MountResult.startSession(Player, Session.challengeId)
+			end
 			return
-		end
-		if RoCaptchaExperienceValidate1 then
+		elseif RoCaptchaExperienceValidate1 then
 			local FailureReason = Validate2.failureReason
 			warn("[RoCaptcha] Rejecting player, reason:", "validate_failed", FailureReason)
 			t[Player] = nil
@@ -270,10 +295,14 @@ for _, player in Players:GetPlayers() do
 	task.spawn(onPlayerJoined, player)
 end
 Players.PlayerRemoving:Connect(function(Player)
-	-- upvalues: t (copy), NewResults (copy), t1 (copy)
+	-- upvalues: t (copy), NewResults (copy), t1 (copy), FFlagRoCaptchaTraceModule (copy), MountResult (copy)
 	t[Player] = nil
 	NewResults[Player] = nil
 	t1[Player] = nil
+	
+	if FFlagRoCaptchaTraceModule and MountResult then
+		MountResult.endSession(Player)
+	end
 end)
 
 local function teleportBack(Player, p3)

@@ -1,9 +1,6 @@
 ﻿local CorePackages = game:GetService("CorePackages")
 local TModule = require(CorePackages.Packages.t)
 local MessageBus = require(CorePackages.Workspace.Packages.MessageBus).MessageBus
-local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
-local FFlagEnableGameLeftMessage = SharedFlagsModule.FFlagEnableGameLeftMessage
-local FFlagRenameRespawnConfirmationPage = SharedFlagsModule.FFlagRenameRespawnConfirmationPage
 local InputType = {
 	MouseAndKeyboard = "MouseAndKeyboard",
 	Touch = "Touch",
@@ -114,7 +111,7 @@ return {
 		60, 120, 144, 160, 165, 180, 200, 240
 	},
 	FramerateCapsIOS = { 60, 120 },
-	OnAppRatingPromptEventDescriptor = if FFlagEnableGameLeftMessage then {
+	OnAppRatingPromptEventDescriptor = if require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableGameLeftMessage then {
 		mid = MessageBus.getMessageId("AppRatingPrompt", "leftGame"),
 		validateParams = TModule.strictInterface({ gameTime = TModule.number })
 	} else nil,
@@ -131,11 +128,10 @@ return {
 	RespawnLocalizedKey = "CoreScripts.InGameMenu.QuickActions.Respawn",
 	LeaveGameLocalizedKey = "CoreScripts.InGameMenu.LeaveGame",
 	ResumeLocalizedKey = "CoreScripts.InGameMenu.Prompt.ResumeGame",
-	ResetCharacterLocalizedKey = if FFlagRenameRespawnConfirmationPage then nil else "CoreScripts.InGameMenu.Action.ResetCharacter",
 	ConfirmLeaveGameLocalizedKey = "CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame",
-	ConfirmResetCharacterLocalizedKey = if FFlagRenameRespawnConfirmationPage then "CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter" else "CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter",
+	ConfirmResetCharacterLocalizedKey = "CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter",
 	DontLeaveGameLocalizedKey = "CoreScripts.InGameMenu.Action.DontLeaveGame",
-	DontResetCharacterLocalizedKey = if FFlagRenameRespawnConfirmationPage then "CoreScripts.InGameMenu.Action.DontRespawnCharacter" else "CoreScripts.InGameMenu.Action.DontResetCharacter",
+	DontResetCharacterLocalizedKey = "CoreScripts.InGameMenu.Action.DontRespawnCharacter",
 	ConnectionLocalizedKey = "CommonUI.Features.Label.Connection",
 	FriendLocalizedKey = "Feature.Friends.Label.Friend",
 	AddConnectionLocalizedKey = "CommonUI.Features.Label.AddConnection",

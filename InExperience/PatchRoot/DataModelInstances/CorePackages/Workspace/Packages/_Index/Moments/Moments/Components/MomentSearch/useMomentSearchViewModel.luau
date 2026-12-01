@@ -14,6 +14,7 @@ local _ = require(script.Parent.MomentSearchTileView)
 local _ = require(Moments.Components.Feed.FeedTypes)
 local CreateSnapshotFeedSourceModule = require(Moments.Components.Feed.Sources.createSnapshotFeedSource)
 local ToMediaItemModule = require(Moments.Components.Feed.Media.toMediaItem)
+local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local GetMomentsCapabilitiesFunction = MomentsCommonModule.Stores.GetMomentsCapabilities
 local config = {
@@ -30,7 +31,7 @@ local function initialState()
 end
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), LocalizationModule (copy), config (copy), ReactModule (copy), MomentsCommonModule (copy), GetMomentsCapabilitiesFunction (copy), UseSignalStateFunction (copy), initialState (copy), ToMediaItemModule (copy), LocalizationService (copy), CreateSnapshotFeedSourceModule (copy), FocusNavigationUtilsModule (copy), InputHandlersModule (copy)
+	-- upvalues: FoundationModule (copy), LocalizationModule (copy), config (copy), ReactModule (copy), MomentsCommonModule (copy), GetMomentsCapabilitiesFunction (copy), UseSignalStateFunction (copy), initialState (copy), ToMediaItemModule (copy), LocalizationService (copy), CreateSnapshotFeedSourceModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), InputHandlersModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseLocalizationResult = LocalizationModule.Hooks.useLocalization(config)
 	local UseContextResult = ReactModule.useContext(LocalizationModule.LocalizationRoactContext)
@@ -340,7 +341,15 @@ return function(p1)
 	end
 	local ClampedValue = math.clamp(math.floor(UseStateResult3 / 140), 3, 6)
 	local Largest = math.max(0, (UseStateResult3 - (ClampedValue - 1) * 2) / ClampedValue)
+	local IsFocusable: boolean? = nil
 	
+	if FFlagMomentsContextualMenuFocusNavigationModule then
+		local UseRegistryEntryFunction = FocusNavigationUtilsModule.FocusNavigableSurfaceRegistry.useRegistryEntry
+		local UseRegistryEntryResult = UseRegistryEntryFunction(FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.ContextualMenu)
+		local UseRegistryEntryResult1 = UseRegistryEntryFunction(FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.PopUp)
+		local UseRegistryEntryResult2 = UseRegistryEntryFunction(FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.PeekView)
+		IsFocusable = UseRegistryEntryResult == nil and UseRegistryEntryResult1 == nil and UseRegistryEntryResult2 == nil
+	end
 	return {
 		text = UseStateResult1,
 		onChanged = onChanged,
@@ -427,6 +436,7 @@ return function(p1)
 			UseStateResult2_3(nil)
 		end,
 		playbackActive = p1.playbackActive ~= false,
-		bottomInset = p1.bottomInset or 0
+		bottomInset = p1.bottomInset or 0,
+		isFocusable = IsFocusable
 	}
 end

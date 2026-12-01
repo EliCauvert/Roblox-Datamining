@@ -58,7 +58,8 @@ return function(p1)
 			isDisabled = p1.isDisabled,
 			isReportCategoryReadonly = p1.isReportCategoryReadonly,
 			useBackButton = HasPreviousSteps,
-			scaleDialog = p1.scaleDialog
+			scaleDialog = p1.scaleDialog,
+			isCentered = p1.isCentered
 		})
 	})
 end

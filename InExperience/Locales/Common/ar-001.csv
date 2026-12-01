@@ -570,6 +570,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,تحصيل الأكواد
 CommonUI.Features.Label.ReportLogs,سجلات التقرير
 CommonUI.Features.Label.ReportLogsSentenceCase,الإبلاغ عن السجلات
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,تم الإرسال
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,الشروط
@@ -577,7 +578,7 @@ CommonUI.Features.Label.TermsOfUse,شروط الاستخدام
 CommonUI.Features.Label.TheHunt,أحداث Roblox
 CommonUI.Features.Label.Trades,مهن
 CommonUI.Features.Label.Unchecked,لم يتم التحقُّق
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,الاتصال بـ
 CommonUI.Features.NavBar.Build,بناء
@@ -881,9 +882,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Title,تع
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Body,طلبات دعم اللاعبين غير متاحة للمستخدمين الذين تقل أعمارهم عن 13 عامًا.
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,الميزة غير متاحة
 CoreScripts.InGameMenu.Action.DontLeaveGame,عدم الخروج
-CoreScripts.InGameMenu.Action.DontResetCharacter,عدم إعادة التعيين
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,لا تقم بإعادة الظهور
-CoreScripts.InGameMenu.Action.ResetCharacter,إعادة تعيين
 CoreScripts.InGameMenu.Actions.AcceptFriend,قبول طلب الصداقة
 CoreScripts.InGameMenu.Actions.AddFriend,
 CoreScripts.InGameMenu.Actions.BlockPlayer,حظر اللاعب
@@ -1082,7 +1081,6 @@ CoreScripts.InGameMenu.PageTitle.VRComfortSettings,إعدادات الراحة
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,تبديل الخادم
 CoreScripts.InGameMenu.Prompt.BackToHome,نعم، اذهب إلى الصفحة الرئيسية
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,هل أنت متأكد من أنك تريد الخروج من اللعبة؟
-CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter,هل أنت متأكد من أنك تريد إعادة تعيين شخصيتك؟
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,هل أنت متأكد من رغبتك في استرجاع حياة شخصيتك؟
 CoreScripts.InGameMenu.Prompt.LeaveGame,نعم، غادر
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,إذا غادرت التجربة، قد تفقد بعض مراحل التقدم التي لم يتم حفظها.
@@ -1494,7 +1492,7 @@ Feature.Avatar.Action.RemoveAll,إزالة الكل
 Feature.Avatar.Action.RemoveFromSet,إزالة من المجموعة
 Feature.Avatar.Action.Rename,إعادة تسمية
 Feature.Avatar.Action.RenameSet,إعادة تسمية المجموعة
-Feature.Avatar.Action.Reset,
+Feature.Avatar.Action.Reset,إعادة تعيين
 Feature.Avatar.Action.RestoreLastSaved,استعادة الأفاتار المحفوظ آخر مرة
 Feature.Avatar.Action.Retry,
 Feature.Avatar.Action.Revert,
@@ -3643,6 +3641,7 @@ Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend,إزالة صديق م�
 Feature.Friends.TrustedFriend.AddBack.Header,طلب صديق موثوق
 Feature.Friends.TrustedFriend.Info.Modal.Header,صديق موثوق جديد
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,إضافة صديق موثوق
+Feature.Friends.TrustedFriend.Label.Title,صديق موثوق
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,أصبح {name} الآن من أصدقائك الموثوقين
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,تم إزالة الصديق الموثوق
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,تم إرسال طلب إضافة كصديق موثوق

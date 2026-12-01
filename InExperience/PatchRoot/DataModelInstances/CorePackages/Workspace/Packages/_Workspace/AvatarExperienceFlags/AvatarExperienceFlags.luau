@@ -481,6 +481,7 @@
 	FFlagAXPhotoboothMomentsStableCamera = require(script.FFlagAXPhotoboothMomentsStableCamera),
 	FFlagAXSpawnEffects = require(script.FFlagAXSpawnEffects),
 	FFlagAXSpawnEffectAnalytics = require(script.FFlagAXSpawnEffectAnalytics),
+	FFlagAXSpawnEffectTilesForSubscribers = require(script.FFlagAXSpawnEffectTilesForSubscribers),
 	FFlagAXSpawnEffectSheetSubtitle = require(script.FFlagAXSpawnEffectSheetSubtitle),
 	FStringAXPlusSpawnEffectIds = require(script.FStringAXPlusSpawnEffectIds),
 	FFlagAXSduiCatalogLegacyCategoryMenu = require(script.FFlagAXSduiCatalogLegacyCategoryMenu),

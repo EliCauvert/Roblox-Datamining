@@ -26,13 +26,10 @@ local EarlierFetchTimeForFriendsCarouselV1 = game:DefineFastFlag("EarlierFetchTi
 local PrefetchProfileNamesOnStartupV2 = game:DefineFastFlag("PrefetchProfileNamesOnStartup_v2", false)
 local FIntFriendsCarouselInitialFetchSize = require(Parent1.SharedFlags).FIntFriendsCarouselInitialFetchSize
 local FFlagRegisterQRCodeKeyInEngine = require(Parent1.SharedFlags).FFlagRegisterQRCodeKeyInEngine
-local FFlagAddFriendsPageHighlightUnseenTrustedRequests = require(Parent1.SharedFlags).FFlagAddFriendsPageHighlightUnseenTrustedRequests
 local FFlagFriendSortedByPresenceSignalsImplementation = require(Parent1.SharedFlags).FFlagFriendSortedByPresenceSignalsImplementation
 local UseSignalStateFunction = require(Parent1.SignalsReact).useSignalState
 local GetResult = require(Parent1.DataHydration).Friends.FriendsStore.get()
-local FriendsRequestsModule = require(Parent1.DataHydration.FriendsRequests)
-local FriendsRequestsStore = FriendsRequestsModule.FriendsRequestsStore
-local UnseenRequestsStore = FriendsRequestsModule.UnseenRequestsStore
+local UnseenRequestsStore = require(Parent1.DataHydration.FriendsRequests).UnseenRequestsStore
 local FriendsRecommendationsModule = require(Parent1.DataHydration.FriendsRecommendations)
 local FriendsRecommendationsStore = FriendsRecommendationsModule.FriendsRecommendationsStore
 local DataSource = FriendsRecommendationsModule.Enums.DataSource
@@ -52,7 +49,7 @@ return UniversalAppPolicy.connect(function(p1)
 		isContactImporterPolicyEnabled = p1.getContactImporterEnabled()
 	}
 end)(function(p1)
-	-- upvalues: UseLocalUserIdFunction (copy), GetAppFeaturePoliciesFunction (copy), UseFetchContactImporterInfoOnceFunction (copy), EarlierFetchTimeForFriendsCarouselV1 (copy), PaginatedFriendsCarouselIXPModule (copy), ApolloFriendsModule (copy), FFlagFriendSortedByPresenceSignalsImplementation (copy), ReactModule (copy), GetResult (copy), UseSignalStateFunction (copy), UseQueryFunction (copy), Queries (copy), UserIdExistsFunction (copy), CryoModule (copy), FIntFriendsCarouselInitialFetchSize (copy), PrefetchProfileNamesOnStartupV2 (copy), GetResult1 (copy), FriendsRecommendationsStore (copy), DataSource (copy), UseAutoSyncContactsFunction (copy), FFlagAddFriendsPageHighlightUnseenTrustedRequests (copy), UnseenRequestsStore (copy), FriendsRequestsStore (copy), MessageBusService (copy), RealtimeMessageId (copy), AnalyticsFactory (copy), EventStream (copy), DefaultAnalyticsService (copy), AppStorageService (copy), ProfileQrCodeCameraSettingsModalSeen (copy), PermissionsProtocol (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), GetAppFeaturePoliciesFunction (copy), UseFetchContactImporterInfoOnceFunction (copy), EarlierFetchTimeForFriendsCarouselV1 (copy), PaginatedFriendsCarouselIXPModule (copy), ApolloFriendsModule (copy), FFlagFriendSortedByPresenceSignalsImplementation (copy), ReactModule (copy), GetResult (copy), UseSignalStateFunction (copy), UseQueryFunction (copy), Queries (copy), UserIdExistsFunction (copy), CryoModule (copy), FIntFriendsCarouselInitialFetchSize (copy), PrefetchProfileNamesOnStartupV2 (copy), GetResult1 (copy), FriendsRecommendationsStore (copy), DataSource (copy), UseAutoSyncContactsFunction (copy), UnseenRequestsStore (copy), MessageBusService (copy), RealtimeMessageId (copy), AnalyticsFactory (copy), EventStream (copy), DefaultAnalyticsService (copy), AppStorageService (copy), ProfileQrCodeCameraSettingsModalSeen (copy), PermissionsProtocol (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local IsContactImporterPolicyEnabled = p1.isContactImporterPolicyEnabled or GetAppFeaturePoliciesFunction().getContactImporterEnabled()
 	UseFetchContactImporterInfoOnceFunction({ policyIsEnabled = IsContactImporterPolicyEnabled })
@@ -125,29 +122,20 @@ end)(function(p1)
 		end
 	end, { UseLocalUserIdResult })
 	ReactModule.useEffect(function()
-		-- upvalues: UserIdExistsFunction (upval), UseLocalUserIdResult (copy), FFlagAddFriendsPageHighlightUnseenTrustedRequests (upval), UnseenRequestsStore (upval), FriendsRequestsStore (upval), MessageBusService (upval), RealtimeMessageId (upval)
-		if not UserIdExistsFunction(UseLocalUserIdResult) then
-			return function() end
-		end
-		if FFlagAddFriendsPageHighlightUnseenTrustedRequests then
+		-- upvalues: UserIdExistsFunction (upval), UseLocalUserIdResult (copy), UnseenRequestsStore (upval), MessageBusService (upval), RealtimeMessageId (upval)
+		if UserIdExistsFunction(UseLocalUserIdResult) then
 			UnseenRequestsStore.get().getUnseenRequestCount()
-		else
-			FriendsRequestsStore.get().getNewFriendsRequestCount()
-		end
-		local SubscribeResult = MessageBusService:Subscribe(RealtimeMessageId, function()
-			-- upvalues: FFlagAddFriendsPageHighlightUnseenTrustedRequests (upval), UnseenRequestsStore (upval), FriendsRequestsStore (upval)
-			if FFlagAddFriendsPageHighlightUnseenTrustedRequests then
+			local SubscribeResult = MessageBusService:Subscribe(RealtimeMessageId, function()
+				-- upvalues: UnseenRequestsStore (upval)
 				UnseenRequestsStore.get().refetchUnseenRequestCount()
-				
-				return
-			else
-				FriendsRequestsStore.get().refetchNewFriendRequestCount()
+			end, false, true)
+			
+			return function()
+				-- upvalues: SubscribeResult (copy)
+				SubscribeResult:Disconnect()
 			end
-		end, false, true)
-		
-		return function()
-			-- upvalues: SubscribeResult (copy)
-			SubscribeResult:Disconnect()
+		else
+			return function() end
 		end
 	end, { UseLocalUserIdResult })
 	local UseMemoResult = ReactModule.useMemo(function()

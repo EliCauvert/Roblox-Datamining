@@ -598,6 +598,45 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 				return false
 			end
 		end,
+		getHadNoBuildAccess = function(p1): boolean
+			-- upvalues: tryReadData (copy)
+			local _, TryReadDataResult2 = tryReadData()
+			local HadNoBuildAccessByUserId = TryReadDataResult2.hadNoBuildAccessByUserId
+			
+			return type(HadNoBuildAccessByUserId) == "table" and HadNoBuildAccessByUserId[p1] == true
+		end,
+		setHadNoBuildAccess = function(p1, p2)
+			-- upvalues: tryReadData (copy), HttpService (copy), AppStorageService (copy)
+			local function v94(p3)
+				-- upvalues: p1 (copy), p2 (copy)
+				local Copy = if type(p3.hadNoBuildAccessByUserId) == "table" then table.clone(p3.hadNoBuildAccessByUserId) else {}
+				Copy[p1] = if p2 then true else nil
+				p3.hadNoBuildAccessByUserId = if next(Copy) == nil then nil else Copy
+			end
+			
+			local TryReadDataResult, TryReadDataResult2 = tryReadData()
+			local v6 = nil
+			local TryReadDataResult1 = nil
+			
+			if TryReadDataResult then
+				v6 = true
+				TryReadDataResult1 = TryReadDataResult2
+			else
+				v6, TryReadDataResult1 = tryReadData()
+			end
+			if v6 then
+				v94(TryReadDataResult1)
+				local Success, Result = pcall(HttpService.JSONEncode, HttpService, TryReadDataResult1)
+				
+				return if Success and type(Result) == "string" then pcall(function()
+					-- upvalues: AppStorageService (upval), Result (copy)
+					AppStorageService:SetItem("BuildAppStorageKey", Result)
+					AppStorageService:Flush()
+				end) else false
+			else
+				return false
+			end
+		end,
 		getUnpublishedPlaytestModeTooltipDisplayCount = function(): number
 			-- upvalues: tryReadData (copy), v3 (ref)
 			local _, TryReadDataResult2 = tryReadData()
@@ -1084,6 +1123,8 @@ return {
 	getAdCampaignCardStorage = if FFlagBuildAgentAdCampaignCardModule then BuildAppStorage.getAdCampaignCardStorage else nil,
 	getChatDraft = BuildAppStorage.getChatDraft,
 	setChatDraft = BuildAppStorage.setChatDraft,
+	getHadNoBuildAccess = BuildAppStorage.getHadNoBuildAccess,
+	setHadNoBuildAccess = BuildAppStorage.setHadNoBuildAccess,
 	getUnpublishedPlaytestModeTooltipDisplayCount = BuildAppStorage.getUnpublishedPlaytestModeTooltipDisplayCount,
 	incrementUnpublishedPlaytestModeTooltipDisplayCount = BuildAppStorage.incrementUnpublishedPlaytestModeTooltipDisplayCount,
 	wasPushNotificationsUpsellShownToday = BuildAppStorage.wasPushNotificationsUpsellShownToday,

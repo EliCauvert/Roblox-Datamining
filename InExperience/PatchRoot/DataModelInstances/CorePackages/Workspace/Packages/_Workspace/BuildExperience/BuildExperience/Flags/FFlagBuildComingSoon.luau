@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("BuildComingSoon", false)
+﻿return require(script:FindFirstAncestor("BuildExperience").Parent.SharedFlags).FFlagBuildComingSoon

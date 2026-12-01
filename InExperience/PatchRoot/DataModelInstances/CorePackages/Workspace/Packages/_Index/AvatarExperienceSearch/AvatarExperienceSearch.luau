@@ -8,7 +8,11 @@
 	},
 	Features = {
 		SearchLandingPage = require(script.Features.SearchLandingPage.SearchLandingPage),
-		useSearchLandingPageProps = require(script.Features.SearchLandingPage.useSearchLandingPageProps)
+		useSearchLandingPageProps = require(script.Features.SearchLandingPage.useSearchLandingPageProps),
+		InventorySearchLandingPage = {
+			View = require(script.Features.InventorySearchLandingPage.InventorySearchLandingPageView),
+			useViewModel = require(script.Features.InventorySearchLandingPage.useInventorySearchLandingPageViewModel)
+		}
 	},
 	Utils = {
 		RecentSearchTermsAppStorage = require(script.Utils.RecentSearchTermsAppStorage),

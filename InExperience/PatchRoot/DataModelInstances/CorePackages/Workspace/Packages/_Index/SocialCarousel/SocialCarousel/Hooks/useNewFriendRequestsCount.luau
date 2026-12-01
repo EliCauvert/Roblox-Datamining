@@ -3,18 +3,15 @@ local Parent = SocialCarousel.Parent
 local ReactModule = require(Parent.React)
 local RoactAppExperimentModule = require(Parent.RoactAppExperiment)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
-local FriendsRequestsModule = require(Parent.DataHydration.FriendsRequests)
-local FriendsRequestsStore = FriendsRequestsModule.FriendsRequestsStore
-local UnseenRequestsStore = FriendsRequestsModule.UnseenRequestsStore
+local UnseenRequestsStore = require(Parent.DataHydration.FriendsRequests).UnseenRequestsStore
 local FStringNewFriendRequestsBadgeLayer = require(Parent.SharedFlags).FStringNewFriendRequestsBadgeLayer
-local FFlagAddFriendsPageHighlightUnseenTrustedRequests = require(Parent.SharedFlags).FFlagAddFriendsPageHighlightUnseenTrustedRequests
 local FFlagSocialCarouselEnableNewFriendRequestsBadgeForAllModule = require(SocialCarousel.Flags.FFlagSocialCarouselEnableNewFriendRequestsBadgeForAll)
 
 return function()
-	-- upvalues: FFlagSocialCarouselEnableNewFriendRequestsBadgeForAllModule (copy), RoactAppExperimentModule (copy), FStringNewFriendRequestsBadgeLayer (copy), ReactModule (copy), FFlagAddFriendsPageHighlightUnseenTrustedRequests (copy), UnseenRequestsStore (copy), FriendsRequestsStore (copy), UseSignalStateFunction (copy)
+	-- upvalues: FFlagSocialCarouselEnableNewFriendRequestsBadgeForAllModule (copy), RoactAppExperimentModule (copy), FStringNewFriendRequestsBadgeLayer (copy), ReactModule (copy), UnseenRequestsStore (copy), UseSignalStateFunction (copy)
 	local UseSignalStateResult = UseSignalStateFunction(ReactModule.useMemo(function()
-		-- upvalues: FFlagAddFriendsPageHighlightUnseenTrustedRequests (upval), UnseenRequestsStore (upval), FriendsRequestsStore (upval)
-		return if FFlagAddFriendsPageHighlightUnseenTrustedRequests then UnseenRequestsStore.get().getUnseenRequestCount() else FriendsRequestsStore.get().getNewFriendsRequestCount()
+		-- upvalues: UnseenRequestsStore (upval)
+		return UnseenRequestsStore.get().getUnseenRequestCount()
 	end, {}).data) or 0
 	local Text = tostring(UseSignalStateResult)
 	

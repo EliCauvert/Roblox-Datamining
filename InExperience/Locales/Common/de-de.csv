@@ -586,6 +586,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Codes einlösen
 CommonUI.Features.Label.ReportLogs,Fehlerprotokolle
 CommonUI.Features.Label.ReportLogsSentenceCase,Fehler melden
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Gesendet
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Bedingungen
@@ -593,7 +594,7 @@ CommonUI.Features.Label.TermsOfUse,Nutzungsbedingungen
 CommonUI.Features.Label.TheHunt,Roblox-Events
 CommonUI.Features.Label.Trades,Tauschaktionen
 CommonUI.Features.Label.Unchecked,Nicht verifiziert
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Verbinden mit
 CommonUI.Features.NavBar.Build,Build
@@ -3629,6 +3630,7 @@ Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend,Vertrauten Freund entfe
 Feature.Friends.TrustedFriend.AddBack.Header,Anfrage zum Hinzufügen als vertrauter Freund
 Feature.Friends.TrustedFriend.Info.Modal.Header,Neuer vertrauter Freund
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Vertrauten Freund hinzufügen
+Feature.Friends.TrustedFriend.Label.Title,Vertrauter Freund
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} ist jetzt ein vertrauter Freund
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Vertrauter Freund entfernt
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Anfrage zum Hinzufügen als vertrauter Freund gesendet

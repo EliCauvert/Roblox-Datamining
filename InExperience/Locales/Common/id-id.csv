@@ -587,6 +587,7 @@ CommonUI.Features.Label.RM,Momen
 CommonUI.Features.Label.Redeem,Redeem Kode
 CommonUI.Features.Label.ReportLogs,Laporkan Log
 CommonUI.Features.Label.ReportLogsSentenceCase,Laporkan log
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Terkirim
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Ketentuan
@@ -594,7 +595,7 @@ CommonUI.Features.Label.TermsOfUse,Ketentuan Penggunaan
 CommonUI.Features.Label.TheHunt,Acara Roblox
 CommonUI.Features.Label.Trades,Penukaran
 CommonUI.Features.Label.Unchecked,Belum diperiksa
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Terhubung ke
 CommonUI.Features.NavBar.Build,
@@ -898,9 +899,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Title,Peng
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Body,Permintaan dukungan pemain tidak tersedia untuk pengguna berusia di bawah 13 tahun.
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,Fitur tidak tersedia
 CoreScripts.InGameMenu.Action.DontLeaveGame,Jangan Keluar
-CoreScripts.InGameMenu.Action.DontResetCharacter,Jangan Reset
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,Jangan Respawn
-CoreScripts.InGameMenu.Action.ResetCharacter,
 CoreScripts.InGameMenu.Actions.AcceptFriend,Terima Permintaan Teman
 CoreScripts.InGameMenu.Actions.AddFriend,
 CoreScripts.InGameMenu.Actions.BlockPlayer,Blokir Pemain
@@ -1099,7 +1098,6 @@ CoreScripts.InGameMenu.PageTitle.VRComfortSettings,Pengaturan Kenyamanan
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,Beralih Server
 CoreScripts.InGameMenu.Prompt.BackToHome,"Ya, Kembali ke Beranda"
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,Kamu yakin ingin keluar dari game?
-CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter,Kamu yakin ingin mereset karaktermu?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,Kamu yakin ingin me-respawn karaktermu?
 CoreScripts.InGameMenu.Prompt.LeaveGame,"Ya, Keluar"
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,"Jika kamu keluar dari pengalaman virtual, progres yang belum disimpan mungkin hilang."
@@ -3705,6 +3703,7 @@ Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend,Hapus teman tepercaya
 Feature.Friends.TrustedFriend.AddBack.Header,Permintaan pertemanan tepercaya
 Feature.Friends.TrustedFriend.Info.Modal.Header,Teman tepercaya baru
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Tambahkan teman tepercaya
+Feature.Friends.TrustedFriend.Label.Title,Teman tepercaya
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} sekarang adalah teman tepercaya
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Teman tepercaya dihapus
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Permintaan teman tepercaya terkirim

@@ -18,6 +18,7 @@ local Uiblox = BuilderIconsModule.Migration.uiblox
 local InExperienceSideSheetModule = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
 local FFlagKeepSideSheetOpenBesideMenu = InExperienceSideSheetModule.Flags.FFlagKeepSideSheetOpenBesideMenu
 local FFlagSideSheetOpenPeoplePage = InExperienceSideSheetModule.Flags.FFlagSideSheetOpenPeoplePage
+local FFlagDeferPeoplePageContentsBesideSideSheet = InExperienceSideSheetModule.Flags.FFlagDeferPeoplePageContentsBesideSideSheet
 local FocusNavigationUtilsModule = require(CorePackages.Workspace.Packages.FocusNavigationUtils)
 local FocusRoot = FocusNavigationUtilsModule.FocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
@@ -27,7 +28,7 @@ local FlagsService = require(CorePackages.Workspace.Packages.PeopleService).getS
 local GetFFlagAddPeoplePageCardLayoutFunction = FlagsService.GetFFlagAddPeoplePageCardLayout
 local GetFFlagPeoplePageLazyRenderCardsFunction = FlagsService.GetFFlagPeoplePageLazyRenderCards
 local FFlagEnablePeopleListLazyRender = FlagsService.FFlagEnablePeopleListLazyRender
-local FFlagPeopleCardsEnableVirtualizedGrid = FlagsService.FFlagPeopleCardsEnableVirtualizedGrid
+local GetFFlagPeoplePageEnablePersonSignalStoreFunction = FlagsService.GetFFlagPeoplePageEnablePersonSignalStore
 local FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView = FlagsService.FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView
 local FFlagPeoplePageFlipVolumePopoverToFitViewport = FlagsService.FFlagPeoplePageFlipVolumePopoverToFitViewport
 local FFlagPeoplePageDismissCardMenuOnScrollOutOfView = FlagsService.FFlagPeoplePageDismissCardMenuOnScrollOutOfView
@@ -43,10 +44,11 @@ local function PeopleFocusRoot(p1)
 end
 
 local function createPeoplePage()
-	-- upvalues: CorePackages (copy), SettingsPageFactoryModule (copy), Constants (ref), Uiblox (copy), BuilderIconsModule (copy), NewResult (copy), Root (ref), GetFFlagPeoplePageLazyRenderCardsFunction (copy), FFlagEnablePeopleListLazyRender (copy), FFlagPeopleCardsEnableVirtualizedGrid (copy), FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView (copy), FFlagPeoplePageFlipVolumePopoverToFitViewport (copy), FFlagPeoplePageDismissCardMenuOnScrollOutOfView (copy), SignalsReactModule (copy), Signal (copy), FFlagSideSheetOpenPeoplePage (copy), FFlagKeepSideSheetOpenBesideMenu (copy), InExperienceSideSheetModule (copy), ReactModule (copy), CoreScriptsRootProvider (copy), LocalizationProvider (copy), PeopleFocusRoot (copy), BlockingModalScreenModule (copy), EnabledResult (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), LocalStoreModule (copy), ReactRobloxModule (copy), Signal2 (copy), SettingsShowSignal (copy)
+	-- upvalues: CorePackages (copy), SettingsPageFactoryModule (copy), Constants (ref), Uiblox (copy), BuilderIconsModule (copy), NewResult (copy), Root (ref), GetFFlagPeoplePageLazyRenderCardsFunction (copy), FFlagEnablePeopleListLazyRender (copy), GetFFlagPeoplePageEnablePersonSignalStoreFunction (copy), FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView (copy), FFlagPeoplePageFlipVolumePopoverToFitViewport (copy), FFlagPeoplePageDismissCardMenuOnScrollOutOfView (copy), SignalsReactModule (copy), Signal (copy), FFlagSideSheetOpenPeoplePage (copy), FFlagKeepSideSheetOpenBesideMenu (copy), InExperienceSideSheetModule (copy), FFlagDeferPeoplePageContentsBesideSideSheet (copy), ReactModule (copy), CoreScriptsRootProvider (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), LocalizationProvider (copy), PeopleFocusRoot (copy), BlockingModalScreenModule (copy), EnabledResult (copy), LocalStoreModule (copy), ReactRobloxModule (copy), Signal2 (copy), SettingsShowSignal (copy)
 	local PeopleReactViewModule = require(CorePackages.Workspace.Packages.PeopleReactView)
 	local PeopleReactView = PeopleReactViewModule.PeopleReactView
 	local SideSheetFocusContext = PeopleReactViewModule.SideSheetFocusContext
+	local PeoplePagePlaceholder = PeopleReactViewModule.PeoplePagePlaceholder
 	local PeopleServiceModule = require(CorePackages.Workspace.Packages.PeopleService)
 	local NewPage = SettingsPageFactoryModule:CreateNewPage()
 	NewPage.TabHeader.Name = Constants.PEOPLEPAGE.TAB_HEADER.NAME
@@ -69,33 +71,41 @@ local function createPeoplePage()
 	end
 	
 	local function createReactTree()
-		-- upvalues: Root (upval), GetFFlagPeoplePageLazyRenderCardsFunction (upval), FFlagEnablePeopleListLazyRender (upval), FFlagPeopleCardsEnableVirtualizedGrid (upval), FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView (upval), FFlagPeoplePageFlipVolumePopoverToFitViewport (upval), FFlagPeoplePageDismissCardMenuOnScrollOutOfView (upval), NewPage (copy), SignalsReactModule (upval), Signal (upval), FFlagSideSheetOpenPeoplePage (upval), FFlagKeepSideSheetOpenBesideMenu (upval), InExperienceSideSheetModule (upval), ReactModule (upval), CoreScriptsRootProvider (upval), LocalizationProvider (upval), NewResult (upval), PeopleFocusRoot (upval), PeopleReactView (copy), BlockingModalScreenModule (upval), EnabledResult (upval), GetFFlagAddPeoplePageCardLayoutFunction (upval), LocalStoreModule (upval), Constants (upval), SideSheetFocusContext (copy), ReactRobloxModule (upval)
+		-- upvalues: Root (upval), GetFFlagPeoplePageLazyRenderCardsFunction (upval), FFlagEnablePeopleListLazyRender (upval), GetFFlagPeoplePageEnablePersonSignalStoreFunction (upval), FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView (upval), FFlagPeoplePageFlipVolumePopoverToFitViewport (upval), FFlagPeoplePageDismissCardMenuOnScrollOutOfView (upval), NewPage (copy), SignalsReactModule (upval), Signal (upval), FFlagSideSheetOpenPeoplePage (upval), FFlagKeepSideSheetOpenBesideMenu (upval), InExperienceSideSheetModule (upval), FFlagDeferPeoplePageContentsBesideSideSheet (upval), ReactModule (upval), CoreScriptsRootProvider (upval), PeoplePagePlaceholder (copy), Constants (upval), GetFFlagAddPeoplePageCardLayoutFunction (upval), LocalizationProvider (upval), NewResult (upval), PeopleFocusRoot (upval), PeopleReactView (copy), BlockingModalScreenModule (upval), EnabledResult (upval), LocalStoreModule (upval), SideSheetFocusContext (copy), ReactRobloxModule (upval)
 		if Root then return end
-		local ScrollingFrame = if GetFFlagPeoplePageLazyRenderCardsFunction() or FFlagEnablePeopleListLazyRender or FFlagPeopleCardsEnableVirtualizedGrid or FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView or FFlagPeoplePageFlipVolumePopoverToFitViewport or FFlagPeoplePageDismissCardMenuOnScrollOutOfView then NewPage.Page:FindFirstAncestorWhichIsA("ScrollingFrame") else nil
+		local ScrollingFrame = if GetFFlagPeoplePageLazyRenderCardsFunction() or FFlagEnablePeopleListLazyRender or not GetFFlagPeoplePageEnablePersonSignalStoreFunction() or FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView or FFlagPeoplePageFlipVolumePopoverToFitViewport or FFlagPeoplePageDismissCardMenuOnScrollOutOfView then NewPage.Page:FindFirstAncestorWhichIsA("ScrollingFrame") else nil
 		
 		local function PeopleConditionalView()
-			-- upvalues: SignalsReactModule (upval), Signal (upval), FFlagSideSheetOpenPeoplePage (upval), FFlagKeepSideSheetOpenBesideMenu (upval), InExperienceSideSheetModule (upval), ReactModule (upval), CoreScriptsRootProvider (upval), LocalizationProvider (upval), NewResult (upval), PeopleFocusRoot (upval), PeopleReactView (upval), BlockingModalScreenModule (upval), GetFFlagPeoplePageLazyRenderCardsFunction (upval), FFlagEnablePeopleListLazyRender (upval), FFlagPeopleCardsEnableVirtualizedGrid (upval), FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView (upval), FFlagPeoplePageFlipVolumePopoverToFitViewport (upval), FFlagPeoplePageDismissCardMenuOnScrollOutOfView (upval), ScrollingFrame (copy), EnabledResult (upval), GetFFlagAddPeoplePageCardLayoutFunction (upval), LocalStoreModule (upval), Constants (upval), SideSheetFocusContext (upval)
-			local UseSignalStateResult = if FFlagSideSheetOpenPeoplePage then SignalsReactModule.useSignalState(InExperienceSideSheetModule.getDidSideSheetOpenWithPeoplePage) else false
-			local UseSignalStateResult1 = if FFlagKeepSideSheetOpenBesideMenu then SignalsReactModule.useSignalState(InExperienceSideSheetModule.getIsMenuShownBesideSideSheet) else false
-			local UseSignalStateResult2 = (if FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu then SignalsReactModule.useSignalState(InExperienceSideSheetModule.getSideSheetVisibility) else false) and (UseSignalStateResult or UseSignalStateResult1)
-			local Element = if SignalsReactModule.useSignalState(Signal) then ReactModule.createElement(CoreScriptsRootProvider, {}, {
+			-- upvalues: SignalsReactModule (upval), Signal (upval), FFlagSideSheetOpenPeoplePage (upval), FFlagKeepSideSheetOpenBesideMenu (upval), InExperienceSideSheetModule (upval), FFlagDeferPeoplePageContentsBesideSideSheet (upval), ReactModule (upval), CoreScriptsRootProvider (upval), PeoplePagePlaceholder (upval), Constants (upval), GetFFlagAddPeoplePageCardLayoutFunction (upval), LocalizationProvider (upval), NewResult (upval), PeopleFocusRoot (upval), PeopleReactView (upval), BlockingModalScreenModule (upval), GetFFlagPeoplePageLazyRenderCardsFunction (upval), FFlagEnablePeopleListLazyRender (upval), GetFFlagPeoplePageEnablePersonSignalStoreFunction (upval), FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView (upval), FFlagPeoplePageFlipVolumePopoverToFitViewport (upval), FFlagPeoplePageDismissCardMenuOnScrollOutOfView (upval), ScrollingFrame (copy), EnabledResult (upval), LocalStoreModule (upval), SideSheetFocusContext (upval)
+			local UseSignalStateResult = SignalsReactModule.useSignalState(Signal)
+			local UseSignalStateResult1 = if FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu then SignalsReactModule.useSignalState(InExperienceSideSheetModule.getSideSheetVisibility) else false
+			local UseSignalStateResult2 = if FFlagSideSheetOpenPeoplePage then SignalsReactModule.useSignalState(InExperienceSideSheetModule.getDidSideSheetOpenWithPeoplePage) else false
+			local UseSignalStateResult3 = if FFlagKeepSideSheetOpenBesideMenu then SignalsReactModule.useSignalState(InExperienceSideSheetModule.getIsMenuShownBesideSideSheet) else false
+			local UseSignalStateResult2_1 = UseSignalStateResult1 and (UseSignalStateResult2 or UseSignalStateResult3)
+			local NoFFlagDeferPeoplePageContentsBesideSideSheet = not FFlagDeferPeoplePageContentsBesideSideSheet or InExperienceSideSheetModule.useDeferUntilSideSheetSettled(UseSignalStateResult, UseSignalStateResult1 and UseSignalStateResult2)
+			local Element = if UseSignalStateResult then ReactModule.createElement(CoreScriptsRootProvider, {}, if FFlagDeferPeoplePageContentsBesideSideSheet and not NoFFlagDeferPeoplePageContentsBesideSideSheet then {
+				Placeholder = ReactModule.createElement(PeoplePagePlaceholder, {
+					minimumCardWidth = Constants.PEOPLEPAGE.PEOPLE_CARDS.SIDE_SHEET_MINIMUM_CARD_WIDTH,
+					peoplePageLayout = if GetFFlagAddPeoplePageCardLayoutFunction() then UserSettings().GameSettings.PeoplePageLayout else nil
+				})
+			} else {
 				LocalizationProvider = ReactModule.createElement(LocalizationProvider, { localization = NewResult }, {
 					FocusRoot = ReactModule.createElement(PeopleFocusRoot, {}, {
 						PeopleReactView = ReactModule.createElement(PeopleReactView, {
 							blockingModalScreen = BlockingModalScreenModule,
 							blockingFlags = {},
-							scrollingFrame = if GetFFlagPeoplePageLazyRenderCardsFunction() or FFlagEnablePeopleListLazyRender or FFlagPeopleCardsEnableVirtualizedGrid or FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView or FFlagPeoplePageFlipVolumePopoverToFitViewport or FFlagPeoplePageDismissCardMenuOnScrollOutOfView then ScrollingFrame else nil,
+							scrollingFrame = if GetFFlagPeoplePageLazyRenderCardsFunction() or FFlagEnablePeopleListLazyRender or not GetFFlagPeoplePageEnablePersonSignalStoreFunction() or FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView or FFlagPeoplePageFlipVolumePopoverToFitViewport or FFlagPeoplePageDismissCardMenuOnScrollOutOfView then ScrollingFrame else nil,
 							chromeEnabled = EnabledResult,
 							getUniversesExposedTo = if GetFFlagAddPeoplePageCardLayoutFunction() and LocalStoreModule then LocalStoreModule.getUniversesExposedTo else nil,
 							addUniverseToExposureList = if GetFFlagAddPeoplePageCardLayoutFunction() and LocalStoreModule then LocalStoreModule.addUniverseToExposureList else nil,
-							minimumCardWidth = if (FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu) and UseSignalStateResult2 then Constants.PEOPLEPAGE.PEOPLE_CARDS.SIDE_SHEET_MINIMUM_CARD_WIDTH else nil
+							minimumCardWidth = if (FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu) and UseSignalStateResult2_1 then Constants.PEOPLEPAGE.PEOPLE_CARDS.SIDE_SHEET_MINIMUM_CARD_WIDTH else nil
 						})
 					})
 				})
 			}) else nil
 			
 			if (FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu) and Element then
-				Element = ReactModule.createElement(SideSheetFocusContext.Provider, { value = UseSignalStateResult2 }, { People = Element })
+				Element = ReactModule.createElement(SideSheetFocusContext.Provider, { value = UseSignalStateResult2_1 }, { People = Element })
 			end
 			return Element
 		end

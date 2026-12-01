@@ -2,20 +2,39 @@
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ChatAttachmentTileStatusModule = require(script.Parent.ChatAttachmentTileStatus)
+local FoundationProvider = FoundationModule.FoundationProvider
 local Icon = FoundationModule.Icon
 local IconButton = FoundationModule.IconButton
 local Progress = FoundationModule.Progress
 local View = FoundationModule.View
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
+local ColorMode = FoundationModule.Enums.ColorMode
 local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local InputSize = FoundationModule.Enums.InputSize
 local ProgressShape = FoundationModule.Enums.ProgressShape
 local ProgressSize = FoundationModule.Enums.ProgressSize
+local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
+local function ColorModeScope(p1)
+	-- upvalues: UsePreferencesFunction (copy), ReactModule (copy), View (copy), FoundationProvider (copy)
+	local UsePreferencesResult = UsePreferencesFunction()
+	
+	return ReactModule.createElement(View, { Size = UDim2.fromScale(1, 1), ZIndex = p1.ZIndex }, {
+		Provider = ReactModule.createElement(FoundationProvider, {
+			colorMode = p1.colorMode,
+			preferences = {
+				preferredTextSize = UsePreferencesResult.preferredTextSize,
+				preferredTransparency = UsePreferencesResult.preferredTransparency,
+				reducedMotion = UsePreferencesResult.reducedMotion
+			}
+		}, p1.children)
+	})
+end
+
 local function PendingOverlay(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ChatAttachmentTileStatusModule (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ChatAttachmentTileStatusModule (copy), View (copy), ColorModeScope (copy), ColorMode (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy)
 	local UseBindingResult = ReactModule.useBinding(0)
 	local IsStatusMatch = p1.status == ChatAttachmentTileStatusModule.Error
 	
@@ -26,22 +45,24 @@ local function PendingOverlay(p1)
 		onActivated = if IsStatusMatch then p1.onRetry else nil,
 		testId = `{p1.testId}.Scrim`
 	}, {
-		Status = ReactModule.createElement(View, {
-			tag = "position-center-center anchor-center-center auto-xy padding-xsmall stroke-standard stroke-contrast radius-circle bg-over-media-100",
-			testId = `{p1.testId}.Status`
-		}, {
-			Indicator = if IsStatusMatch then ReactModule.createElement(Icon, {
-				name = IconName.TriangleExclamation,
-				size = IconSize.Small,
-				testId = `{p1.testId}.ErrorIcon`
-			}) else ReactModule.createElement(View, {
-				tag = "auto-xy clip",
-				GroupTransparency = UseBindingResult
+		DarkMode = ReactModule.createElement(ColorModeScope, { colorMode = ColorMode.Dark }, {
+			Status = ReactModule.createElement(View, {
+				tag = "position-center-center anchor-center-center auto-xy",
+				testId = `{p1.testId}.Status`
 			}, {
-				Progress = ReactModule.createElement(Progress, {
-					shape = ProgressShape.Circle,
-					size = ProgressSize.Small,
-					testId = `{p1.testId}.Progress`
+				Indicator = if IsStatusMatch then ReactModule.createElement(Icon, {
+					name = IconName.TriangleExclamation,
+					size = IconSize.Small,
+					testId = `{p1.testId}.ErrorIcon`
+				}) else ReactModule.createElement(View, {
+					tag = "auto-xy clip",
+					GroupTransparency = UseBindingResult
+				}, {
+					Progress = ReactModule.createElement(Progress, {
+						shape = ProgressShape.Circle,
+						size = ProgressSize.Small,
+						testId = `{p1.testId}.Progress`
+					})
 				})
 			})
 		})
@@ -49,7 +70,7 @@ local function PendingOverlay(p1)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ChatAttachmentTileStatusModule (copy), ReactModule (copy), View (copy), PendingOverlay (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy)
+	-- upvalues: UseTokensFunction (copy), ChatAttachmentTileStatusModule (copy), ReactModule (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), View (copy), PendingOverlay (copy), ColorModeScope (copy), ColorMode (copy)
 	local UseTokensResult = UseTokensFunction()
 	
 	if p1.aspectRatio <= 0 or p1.aspectRatio >= 1e999 then
@@ -61,6 +82,18 @@ return function(p1)
 	local IsStatusMatch = Status == ChatAttachmentTileStatusModule.Ready
 	local Size2000 = UseTokensResult.Size.Size_2000
 	local XSmall = UseTokensResult.Padding.XSmall
+	local IsMedia = p1.isMedia or not IsStatusMatch
+	local Element = if Tile.onRemove == nil then nil else ReactModule.createElement(IconButton, {
+		isCircular = true,
+		ZIndex = 4,
+		AnchorPoint = Vector2.new(1, 0),
+		icon = IconName.X,
+		onActivated = Tile.onRemove,
+		Position = UDim2.new(1, -XSmall, 0, XSmall),
+		size = InputSize.XSmall,
+		variant = if IsMedia then ButtonVariant.OverMedia else ButtonVariant.Utility,
+		testId = `{TestId}.Remove`
+	})
 	
 	return ReactModule.createElement(View, {
 		tag = "radius-medium clip bg-surface-100",
@@ -76,16 +109,6 @@ return function(p1)
 			onActivated = Tile.onActivated,
 			testId = `{TestId}.Press`
 		}) else nil,
-		Remove = if Tile.onRemove == nil then nil else ReactModule.createElement(IconButton, {
-			isCircular = true,
-			ZIndex = 4,
-			AnchorPoint = Vector2.new(1, 0),
-			icon = IconName.X,
-			onActivated = Tile.onRemove,
-			Position = UDim2.new(1, -XSmall, 0, XSmall),
-			size = InputSize.XSmall,
-			variant = if p1.isMedia or not IsStatusMatch then ButtonVariant.OverMedia else ButtonVariant.Utility,
-			testId = `{TestId}.Remove`
-		})
+		Remove = if IsMedia and Element ~= nil then ReactModule.createElement(ColorModeScope, { ZIndex = 4, colorMode = ColorMode.Light }, { Remove = Element }) else Element
 	})
 end

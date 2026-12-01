@@ -1,16 +1,33 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local MotionModule = require(Parent.Motion)
 local ReactModule = require(Parent.React)
 local _ = require(script.Parent.AnimatedChipGroupView)
+local FFlagBuildFTUXChipInfiniteScrollModule = require(BuildExperience.Flags.FFlagBuildFTUXChipInfiniteScroll)
+local FFlagBuildExperienceKeepFTUXChipSkeletonUntilLoadedModule = require(BuildExperience.Flags.FFlagBuildExperienceKeepFTUXChipSkeletonUntilLoaded)
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(p1)
-	-- upvalues: UsePreferencesFunction (copy), UseTokensFunction (copy), MotionModule (copy), ReactModule (copy)
+	-- upvalues: UsePreferencesFunction (copy), UseTokensFunction (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), FFlagBuildExperienceKeepFTUXChipSkeletonUntilLoadedModule (copy), ReactModule (copy), MotionModule (copy)
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
 	local UseTokensResult = UseTokensFunction()
 	local CountChips = #p1.chips
+	local SkeletonCount = p1.skeletonCount
+	
+	if FFlagBuildFTUXChipInfiniteScrollModule and FFlagBuildExperienceKeepFTUXChipSkeletonUntilLoadedModule then
+		local UseStateResult, UseStateResult2 = ReactModule.useState(0)
+		SkeletonCount = math.max(p1.skeletonCount, UseStateResult)
+		ReactModule.useEffect(function()
+			-- upvalues: p1 (copy), CountChips (copy), UseStateResult (copy), UseStateResult2 (copy)
+			local v1: number = if p1.skeletonCount == 1 and CountChips > 0 then 1 else 0
+			
+			if UseStateResult ~= v1 then
+				UseStateResult2(v1)
+			end
+		end, { p1.skeletonCount, CountChips, UseStateResult })
+	end
 	local NewCountChips: number = if p1.animateChips and CountChips > 0 then (CountChips - 1) * 0.15 + 0.25 else 0
 	local UseMotionResult, UseMotionResult2 = MotionModule.useMotion({ seconds = if ReducedMotion then NewCountChips else 0 })
 	local Current = ReactModule.useRef({ count = 0, duration = 0, startTimes = {} }).current
@@ -66,7 +83,7 @@ return function(p1)
 		chips = p1.chips,
 		chipGroupRef = p1.chipGroupRef,
 		chipAnimationStates = ChipAnimationStates,
-		skeletonCount = p1.skeletonCount,
+		skeletonCount = SkeletonCount,
 		tokens = UseTokensResult
 	}
 end

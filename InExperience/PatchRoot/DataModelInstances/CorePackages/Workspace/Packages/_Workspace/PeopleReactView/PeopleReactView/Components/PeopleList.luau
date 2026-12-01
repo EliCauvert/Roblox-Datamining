@@ -11,7 +11,6 @@ local _ = require(PeopleReactView.Stores.GetScrollingFrameStore)
 local FlagsService = PeopleServiceModule.getService("Flags")
 local GetFFlagAddPeoplePageCardLayoutFunction = FlagsService.GetFFlagAddPeoplePageCardLayout
 local FFlagEnablePeopleListLazyRender = FlagsService.FFlagEnablePeopleListLazyRender
-local FFlagPeoplePageRemoveUseMemoElements = FlagsService.FFlagPeoplePageRemoveUseMemoElements
 
 local function MemoizedPersonRow(p1)
 	-- upvalues: ReactModule (copy), FFlagEnablePeopleListLazyRender (copy), LazyPersonRowModule (copy), PersonRowModule (copy)
@@ -78,7 +77,7 @@ local function buildPersonRows(List, Current, Current1, ScrollingFrameStore)
 	return Elements, t
 end
 
-local function PeopleList(Frame)
+return ReactModule.memo(function(Frame)
 	-- upvalues: ReactModule (copy), PeopleServiceModule (copy), UseSignalStateFunction (copy), buildPersonRows (copy), FFlagEnablePeopleListLazyRender (copy), View (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef({})
@@ -97,6 +96,4 @@ local function PeopleList(Frame)
 			ref = UseRefResult
 		}, { UseRefResult1.current })
 	})
-end
-
-return if FFlagPeoplePageRemoveUseMemoElements then ReactModule.memo(PeopleList) else PeopleList
+end)

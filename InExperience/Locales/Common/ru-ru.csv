@@ -423,8 +423,6 @@ CoreScripts.Feedback.Onboarding.Start,Начать
 CoreScripts.Feedback.SubmissionToastBody,Roblox будет использовать эту информацию для улучшения качества перевода этого плейса
 CoreScripts.Feedback.SubmissionToastHeader,Спасибо за отзыв!
 CoreScripts.InGameMenu.Action.DontLeaveGame,Не выходить
-CoreScripts.InGameMenu.Action.DontResetCharacter,Не сбрасывать
-CoreScripts.InGameMenu.Action.ResetCharacter,Сбросить
 CoreScripts.InGameMenu.Actions.AcceptFriend,Принять запрос в друзья
 CoreScripts.InGameMenu.Actions.AddFriend,Добавить друга
 CoreScripts.InGameMenu.Actions.BlockPlayer,Заблокировать игрока
@@ -587,7 +585,6 @@ CoreScripts.InGameMenu.PageTitle.VRComfortSettings,Комфортные наст
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,Переключить сервер
 CoreScripts.InGameMenu.Prompt.BackToHome,"Да, на главную"
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,Выйти из плейса?
-CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter,Сбросить персонажа?
 CoreScripts.InGameMenu.Prompt.LeaveGame,"Да, выйти"
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,"Если ты покинешь плейс, то потеряешь весь несохранённый прогресс."
 CoreScripts.InGameMenu.Prompt.LeaveGameTitle,Покинуть этот плейс?
@@ -883,7 +880,7 @@ Feature.Avatar.Action.ComposerPreviewAndPost,Предпросмотр и пуб�
 Feature.Avatar.Action.Default,
 Feature.Avatar.Action.DefaultView,Вид по умолчанию
 Feature.Avatar.Action.Delete,
-Feature.Avatar.Action.Discard,
+Feature.Avatar.Action.Discard,Сбросить
 Feature.Avatar.Action.EditProfilePicture,Редактировать фото профиля
 Feature.Avatar.Action.GoBack,
 Feature.Avatar.Action.GotIt,Понятно

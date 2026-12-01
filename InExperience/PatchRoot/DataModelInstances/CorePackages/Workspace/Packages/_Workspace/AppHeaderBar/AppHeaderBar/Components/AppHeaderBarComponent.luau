@@ -9,7 +9,6 @@ local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local HeaderBar = UIBloxModule.App.Bar.HeaderBar
 local UtilityActionIcon = UIBloxModule.App.Button.UtilityActionIcon
 local SharedFlagsModule = require(Parent1.SharedFlags)
-local FFlagEnableConsoleRobloxLogo = SharedFlagsModule.FFlagEnableConsoleRobloxLogo
 local FFlagLuaAppAddTestIdsForArrow = SharedFlagsModule.FFlagLuaAppAddTestIdsForArrow
 local AppHeaderBarUseSizeFull = game:DefineFastFlag("AppHeaderBarUseSizeFull", false)
 local FFlagEnableClassicThemeHeaderBackground = SharedFlagsModule.FFlagEnableClassicThemeHeaderBackground
@@ -99,25 +98,25 @@ local function useRenderLeft(JoinResult)
 end
 
 local function useRenderCenter(JoinResult)
-	-- upvalues: FFlagEnableConsoleRobloxLogo (copy), ReactModule (copy), AppHeaderBarUseSizeFull (copy), BarTitle (copy)
+	-- upvalues: ReactModule (copy), AppHeaderBarUseSizeFull (copy), BarTitle (copy)
 	local RenderCenterFunction = JoinResult.renderCenter
 	local Title = JoinResult.title
 	local TitleTestId = JoinResult.titleTestId
 	local OnMedia = JoinResult.onMedia
 	local TitleFontStyle = JoinResult.titleFontStyle
 	local IsTitleCentered = JoinResult.isTitleCentered
-	local GroupTransparencyCenter = if FFlagEnableConsoleRobloxLogo then JoinResult.groupTransparencyCenter else nil
+	local GroupTransparencyCenter = JoinResult.groupTransparencyCenter
 	
 	return ReactModule.useCallback(function()
-		-- upvalues: RenderCenterFunction (copy), FFlagEnableConsoleRobloxLogo (upval), ReactModule (upval), GroupTransparencyCenter (copy), AppHeaderBarUseSizeFull (upval), Title (copy), IsTitleCentered (copy), BarTitle (upval), TitleFontStyle (copy), OnMedia (copy), TitleTestId (copy)
-		return if RenderCenterFunction then if FFlagEnableConsoleRobloxLogo then ReactModule.createElement(if GroupTransparencyCenter then "CanvasGroup" else "Frame", {
+		-- upvalues: RenderCenterFunction (copy), ReactModule (upval), GroupTransparencyCenter (copy), AppHeaderBarUseSizeFull (upval), Title (copy), IsTitleCentered (copy), BarTitle (upval), TitleFontStyle (copy), OnMedia (copy), TitleTestId (copy)
+		return if RenderCenterFunction then ReactModule.createElement(if GroupTransparencyCenter then "CanvasGroup" else "Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			GroupTransparency = if GroupTransparencyCenter then GroupTransparencyCenter.transparency else nil,
 			ref = if GroupTransparencyCenter then GroupTransparencyCenter.guiObjectRef else nil,
 			Size = if AppHeaderBarUseSizeFull then UDim2.fromScale(1, 1) else nil,
 			AutomaticSize = if AppHeaderBarUseSizeFull then nil else Enum.AutomaticSize.XY
-		}, { CenterContent = RenderCenterFunction() }) else RenderCenterFunction() elseif Title and IsTitleCentered then ReactModule.createElement(BarTitle, {
+		}, { CenterContent = RenderCenterFunction() }) elseif Title and IsTitleCentered then ReactModule.createElement(BarTitle, {
 			title = Title,
 			titleFont = TitleFontStyle,
 			onMedia = OnMedia,

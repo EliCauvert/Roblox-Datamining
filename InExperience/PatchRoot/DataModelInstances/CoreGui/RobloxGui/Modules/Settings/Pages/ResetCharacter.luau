@@ -30,7 +30,6 @@ local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpCon
 local FFlagChromeShortcutRemoveLeaveOnRespawnPage = SharedFlagsModule.FFlagChromeShortcutRemoveLeaveOnRespawnPage
 local FFlagRespawnActionChromeShortcutTelemetryModule = require(RobloxGui.Modules.Chrome.Flags.FFlagRespawnActionChromeShortcutTelemetry)
 local FFlagConfirmationButtonsUseGreyButtonsModule = require(RobloxGui.Modules.Settings.Flags.FFlagConfirmationButtonsUseGreyButtons)
-local FFlagRenameRespawnConfirmationPage = SharedFlagsModule.FFlagRenameRespawnConfirmationPage
 local ConstantsModule1 = require(RobloxGui.Modules:WaitForChild("InGameMenu"):WaitForChild("Resources"):WaitForChild("Constants"))
 local NewResult = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
 local FoundationProvider = FoundationModule.FoundationProvider
@@ -41,13 +40,13 @@ local Text = FoundationModule.Text
 local View = FoundationModule.View
 
 local function ResetCharacterButtonsContainer(p1)
-	-- upvalues: ReactModule (copy), UseLastInputFunction (copy), UseFocusGuiObjectFunction (copy), UseLocalizationFunction (copy), ConstantsModule1 (copy), FFlagRenameRespawnConfirmationPage (copy), Input (copy), UtilityModule (copy), View (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), Text (copy), Button (copy), InputSize (copy), FFlagConfirmationButtonsUseGreyButtonsModule (copy), ButtonVariant (copy)
+	-- upvalues: ReactModule (copy), UseLastInputFunction (copy), UseFocusGuiObjectFunction (copy), UseLocalizationFunction (copy), ConstantsModule1 (copy), Input (copy), UtilityModule (copy), View (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), Text (copy), Button (copy), InputSize (copy), FFlagConfirmationButtonsUseGreyButtonsModule (copy), ButtonVariant (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseLastInputResult = UseLastInputFunction()
 	local UseFocusGuiObjectResult = UseFocusGuiObjectFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		ConfirmResetCharacter = ConstantsModule1.ConfirmResetCharacterLocalizedKey,
-		ResetCharacter = if FFlagRenameRespawnConfirmationPage then ConstantsModule1.RespawnLocalizedKey else ConstantsModule1.ResetCharacterLocalizedKey,
+		ResetCharacter = ConstantsModule1.RespawnLocalizedKey,
 		DontResetCharacter = ConstantsModule1.DontResetCharacterLocalizedKey
 	})
 	ReactModule.useEffect(function()
@@ -150,7 +149,7 @@ v1 = (function()
 	NewPage.ShouldShowBottomBar = false
 	NewPage.ShouldShowHubBar = false
 	
-	local function v46(p1)
+	local function v45(p1)
 		-- upvalues: Players (upval), ConstantsModule1 (upval), FFlagRespawnActionChromeShortcutTelemetryModule (upval), CryoModule (upval), RbxAnalyticsService (upval)
 		local LocalPlayer = Players.LocalPlayer
 		
@@ -180,11 +179,11 @@ v1 = (function()
 	NewPage.ResetBindable = true
 	
 	local function OnResetFunction(p1)
-		-- upvalues: AvatarEditorService (upval), NewPage (copy), v46 (copy)
+		-- upvalues: AvatarEditorService (upval), NewPage (copy), v45 (copy)
 		AvatarEditorService:BustAvatarFetchCache()
 		
 		if NewPage.ResetBindable == true then
-			v46(p1)
+			v45(p1)
 		elseif NewPage.ResetBindable then
 			NewPage.ResetBindable:Fire()
 		end

@@ -7,6 +7,7 @@ local FFlagEnableFlyoutNavRailBumperNavigation = SharedFlagsModule.FFlagEnableFl
 local FFlagFlyoutUseOpenHook = SharedFlagsModule.FFlagFlyoutUseOpenHook
 local FFlagSendLogOutClickTelemetry = SharedFlagsModule.FFlagSendLogOutClickTelemetry
 local FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled = SharedFlagsModule.FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled
+local FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore = SharedFlagsModule.FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore
 
 return {
 	Components = {
@@ -26,7 +27,8 @@ return {
 		logCTAChangeMorePageFlyoutButtonTextExposure = if FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled then require(script.Utils.logCTAChangeMorePageFlyoutButtonTextExposure) else nil
 	},
 	Hooks = {
-		useOpenFlyoutSidePanel = if FFlagEnableFlyoutNavRailBumperNavigation or FFlagFlyoutUseOpenHook then require(script.Hooks.useOpenFlyoutSidePanel) else nil
+		useOpenFlyoutSidePanel = if FFlagEnableFlyoutNavRailBumperNavigation or FFlagFlyoutUseOpenHook then require(script.Hooks.useOpenFlyoutSidePanel) else nil,
+		useFriendRequestsBadgeCount = if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore then require(script.Hooks.useFriendRequestsBadgeCount) else nil
 	},
 	FlyoutScrollAwayControl = require(script.FlyoutScrollAwayControl),
 	["jest.config"] = script["jest.config"]

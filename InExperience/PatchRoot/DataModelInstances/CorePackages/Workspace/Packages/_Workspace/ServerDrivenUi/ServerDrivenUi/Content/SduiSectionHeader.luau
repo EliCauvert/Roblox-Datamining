@@ -13,11 +13,10 @@ local Images = require(Parent.FoundationImages).Images
 local GetImageDataFunction = require(Parent.RobloxAppAssets).GetImageData
 local FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint = require(Parent.SharedFlags).FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint
 local FFlagLuaAppEnableSduiHomePage = require(Parent.SharedFlags).FFlagLuaAppEnableSduiHomePage
-local AddLayoutOrderToSduiSectionHeaderIconComponent = game:DefineFastFlag("AddLayoutOrderToSduiSectionHeaderIconComponent", false)
 local LuaAppSduiSeeAllArrowIconMigration2 = game:DefineFastFlag("LuaAppSduiSeeAllArrowIconMigration2", false)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), LuaAppSduiSeeAllArrowIconMigration2 (copy), GetImageDataFunction (copy), Images (copy), AddLayoutOrderToSduiSectionHeaderIconComponent (copy), ReactModule (copy), View (copy), FFlagLuaAppEnableSduiHomePage (copy), CombineReactTagsFunction (copy), SduiTextIconRowModule (copy), IconWithTooltip (copy), TooltipOrientation (copy), FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint (copy)
+	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), LuaAppSduiSeeAllArrowIconMigration2 (copy), GetImageDataFunction (copy), Images (copy), ReactModule (copy), View (copy), FFlagLuaAppEnableSduiHomePage (copy), CombineReactTagsFunction (copy), SduiTextIconRowModule (copy), IconWithTooltip (copy), TooltipOrientation (copy), FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint (copy)
 	local LayoutOrder = p1.layoutOrder
 	local AnchorPoint = p1.anchorPoint
 	local AutomaticSize = p1.automaticSize
@@ -122,7 +121,7 @@ return ReactModule.memo(function(p1)
 				selectable = HasOnTitleActivated1
 			}) or nil)
 		}),
-		IconWithTooltip = (if AddLayoutOrderToSduiSectionHeaderIconComponent and p1.iconComponent then ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = 2 }, { IconComponent = p1.iconComponent }) else p1.iconComponent) or (HasInfoText and p1.infoText and ReactModule.createElement(IconWithTooltip, {
+		IconWithTooltip = (if p1.iconComponent then ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = 2 }, { IconComponent = p1.iconComponent }) else p1.iconComponent) or (HasInfoText and p1.infoText and ReactModule.createElement(IconWithTooltip, {
 			layoutOrder = 2,
 			triggerPointName = "IconWithTooltip",
 			supportVR = true,

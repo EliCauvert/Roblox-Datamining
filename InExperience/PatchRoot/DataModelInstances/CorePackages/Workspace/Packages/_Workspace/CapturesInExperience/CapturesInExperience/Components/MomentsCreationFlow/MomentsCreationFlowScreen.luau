@@ -7,12 +7,17 @@ if require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation) then
 	local RoactUtilsModule = require(Parent1.RoactUtils)
 	local SignalsModule = require(Parent1.Signals)
 	local CoreGui = game:GetService("CoreGui")
-	local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+	local UseDispatchFunction1 = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 	local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
+	local UseStoreFunction = RoactUtilsModule.Hooks.RoactRodux.useStore
+	local UsePreferredInputFunction = require(Parent1.Responsive).usePreferredInput
 	local ConstantsModule = require(Parent.Constants)
+	local FFlagCapturesInExpMomentsCreationPortraitModule = require(Parent.Flags.FFlagCapturesInExpMomentsCreationPortrait)
 	local FFlagCapturesInExpStickersAndVoiceModule = require(Parent.Flags.FFlagCapturesInExpStickersAndVoice)
+	local IsCompactTouchInPortraitModule = require(Parent.Utils.isCompactTouchInPortrait)
 	local MomentsCreationFlowClosedModule = require(Parent.Actions.MomentsCreationFlowClosed)
 	local UseAnalyticsModule = require(Parent.Analytics.useAnalytics)
+	local UsePortraitOrientationWhileOpenModule = require(Parent.Hooks.usePortraitOrientationWhileOpen)
 	local EventNames = require(Parent1.MomentsCommon).Analytics.EventNames
 	local config = {
 		[EventNames.EditingFlowNextButtonPressed] = true,
@@ -24,7 +29,7 @@ if require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation) then
 	end
 	
 	local function MomentsCreationScreen(p1)
-		-- upvalues: Parent1 (copy), Parent (copy), ReactModule (copy), SignalsModule (copy), UseDispatchFunction (copy), UseAnalyticsModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), config (copy), MomentsCreationFlowClosedModule (copy), FFlagCapturesInExpStickersAndVoiceModule (copy), isTextFiltered (copy), CoreGui (copy)
+		-- upvalues: Parent1 (copy), Parent (copy), ReactModule (copy), SignalsModule (copy), FFlagCapturesInExpMomentsCreationPortraitModule (copy), UseStoreFunction (copy), UsePreferredInputFunction (copy), IsCompactTouchInPortraitModule (copy), UsePortraitOrientationWhileOpenModule (copy), UseDispatchFunction1 (copy), UseAnalyticsModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), config (copy), MomentsCreationFlowClosedModule (copy), FFlagCapturesInExpStickersAndVoiceModule (copy), isTextFiltered (copy), CoreGui (copy)
 		local MomentsCreationModule = require(Parent1.MomentsCreation)
 		local CreateMomentModule = require(Parent.Thunks.CreateMoment)
 		local CreationFlowScreen = MomentsCreationModule.CreationFlowScreen
@@ -41,7 +46,17 @@ if require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation) then
 			end)
 		end, { GetCreationFlowStoreFunction })
 		local IsUseStateResultMatch = UseStateResult == p1.expectedCapture
-		local UseDispatchResult = UseDispatchFunction()
+		
+		if FFlagCapturesInExpMomentsCreationPortraitModule then
+			local UseStoreResult = UseStoreFunction()
+			local UsePreferredInputResult = UsePreferredInputFunction()
+			local UseStateResult1 = ReactModule.useState(function()
+				-- upvalues: IsCompactTouchInPortraitModule (upval), UsePreferredInputResult (copy), UseStoreResult (copy)
+				return IsCompactTouchInPortraitModule(UsePreferredInputResult, UseStoreResult:getState().ScreenSize)
+			end)
+			UsePortraitOrientationWhileOpenModule(IsUseStateResultMatch and UseStateResult1)
+		end
+		local UseDispatchResult = UseDispatchFunction1()
 		local FireEventFunction = UseAnalyticsModule().fireEvent
 		local UseSelectorResult = UseSelectorFunction(function(p2)
 			-- upvalues: ConstantsModule (upval)
@@ -124,7 +139,7 @@ else
 	local _ = require(Parent1.MomentsTypes)
 	local ReactModule1 = require(Parent1.React)
 	local RoactUtilsModule = require(Parent1.RoactUtils)
-	local UseDispatchFunction1 = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+	local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 	local UseLocalizationFunction = require(Parent1.Localization).Hooks.useLocalization
 	local UseSelectorFunction1 = RoactUtilsModule.Hooks.RoactRodux.useSelector
 	local CreateMomentModule = require(Parent.Thunks.CreateMoment)
@@ -164,9 +179,9 @@ else
 	}
 	
 	return function()
-		-- upvalues: UseAnalyticsModule1 (copy), UseDispatchFunction1 (copy), UseLocalizationFunction (copy), config1 (copy), UseSelectorFunction1 (copy), ConstantsModule1 (copy), ReactModule1 (copy), MomentsCreationFlowClosedModule1 (copy), CreateMomentModule (copy), DashModule (copy), CryoModule (copy), CreationFlowContextProvider (copy), CreationFlowScreen (copy)
+		-- upvalues: UseAnalyticsModule1 (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), config1 (copy), UseSelectorFunction1 (copy), ConstantsModule1 (copy), ReactModule1 (copy), MomentsCreationFlowClosedModule1 (copy), CreateMomentModule (copy), DashModule (copy), CryoModule (copy), CreationFlowContextProvider (copy), CreationFlowScreen (copy)
 		local UseAnalyticsModuleResult = UseAnalyticsModule1()
-		local UseDispatchResult = UseDispatchFunction1()
+		local UseDispatchResult = UseDispatchFunction()
 		local UseLocalizationResult = UseLocalizationFunction(config1)
 		local UseSelectorResult = UseSelectorFunction1(function(p1)
 			-- upvalues: ConstantsModule1 (upval)

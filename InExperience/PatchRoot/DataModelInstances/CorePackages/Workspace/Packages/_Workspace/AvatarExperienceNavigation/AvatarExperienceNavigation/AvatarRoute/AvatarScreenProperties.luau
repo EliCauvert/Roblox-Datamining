@@ -13,6 +13,7 @@ local FFlagAXAvatarFoldersEnabled = AvatarExperienceFlagsModule.FFlagAXAvatarFol
 local FFlagAXBackgroundGenerationAnalytics = AvatarExperienceFlagsModule.FFlagAXBackgroundGenerationAnalytics
 local FFlagAXPhotoboothMomentsPage = AvatarExperienceFlagsModule.FFlagAXPhotoboothMomentsPage
 local FFlagAXPhotoboothMomentsLogging = AvatarExperienceFlagsModule.FFlagAXPhotoboothMomentsLogging
+local FFlagAXEnableInventorySearch = AvatarExperienceFlagsModule.FFlagAXEnableInventorySearch
 local FFlagAXFixAvatarScreenVR = AvatarExperienceFlagsModule.FFlagAXFixAvatarScreenVR
 local FFlagAXGifting = AvatarExperienceFlagsModule.FFlagAXGifting
 local FFlagAXMakeupReleaseFTUX = AvatarExperienceFlagsModule.FFlagAXMakeupReleaseFTUX
@@ -396,6 +397,13 @@ if FFlagAXPhotoboothMomentsPage then
 		analyticsData = if FFlagAXPhotoboothMomentsLogging then {
 			unifiedLoggingSurface = UnifiedLoggingSurfaceModule.PHOTOBOOTH_MOMENTS
 		} else nil
+	}
+end
+if FFlagAXEnableInventorySearch then
+	config1[AvatarScreenModule.InventorySearchLanding] = {
+		refinementButtonVisible = true,
+		VRPanelPlacement = "None",
+		VRPanelRoundedCorners = true
 	}
 end
 local AvatarScreenPropertiesModule = {}

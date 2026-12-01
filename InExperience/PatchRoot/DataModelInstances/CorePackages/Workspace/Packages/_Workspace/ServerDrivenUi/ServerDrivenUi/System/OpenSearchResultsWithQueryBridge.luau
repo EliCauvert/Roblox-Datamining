@@ -42,7 +42,7 @@ return {
 		end
 		if Enabled and p7 then
 			for i = #List, 1, -1 do
-				if List[i].confirmSearch(p5, p6, p7) then return end
+				if List[i].confirmSearch(p5, p7) then return end
 			end
 		end
 		NewResult:fire(p5, p6, Enabled == true, p7)

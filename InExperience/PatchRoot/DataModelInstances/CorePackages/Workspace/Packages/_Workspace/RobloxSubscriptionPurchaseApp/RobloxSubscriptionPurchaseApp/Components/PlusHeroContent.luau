@@ -10,12 +10,13 @@ local GuiService = game:GetService("GuiService")
 local FFlagClaimSheetWaitForCampaignStringsModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagClaimSheetWaitForCampaignStrings)
 local FFlagTTOnboardingSheetModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagTTOnboardingSheet)
 local FFlagOnboardingSheetLayout = require(Parent.SharedFlags).FFlagOnboardingSheetLayout
+local FFlagOnboardingSheetCompactHero = require(Parent.SharedFlags).FFlagOnboardingSheetCompactHero
 local _UDim2 = UDim2.fromScale(0.344, 0.574)
 local _UDim2_1 = UDim2.fromScale(0.626, 0.405)
 local _Vector2 = Vector2.new(280, 158)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), GuiService (copy), FFlagOnboardingSheetLayout (copy), FFlagClaimSheetWaitForCampaignStringsModule (copy), FFlagTTOnboardingSheetModule (copy), _Vector2 (copy), ReactModule (copy), View (copy), _UDim2_1 (copy), Image (copy), _UDim2 (copy), Text (copy)
+	-- upvalues: UseTokensFunction (copy), GuiService (copy), FFlagOnboardingSheetLayout (copy), FFlagClaimSheetWaitForCampaignStringsModule (copy), FFlagTTOnboardingSheetModule (copy), _Vector2 (copy), FFlagOnboardingSheetCompactHero (copy), ReactModule (copy), View (copy), _UDim2_1 (copy), Image (copy), _UDim2 (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	local IsNotViewportDisplaySizeMatch = GuiService.ViewportDisplaySize ~= Enum.DisplaySize.Small
 	local FFlagOnboardingSheetLayout1 = FFlagOnboardingSheetLayout or FFlagClaimSheetWaitForCampaignStringsModule and p1.omitsMissingTitle == true
@@ -34,9 +35,14 @@ return function(p1)
 		_UDim = UDim.new(0, XOffset * 0.044)
 		XScale = 0.859375
 	end
+	local IsWidensTitleGap: boolean = FFlagOnboardingSheetCompactHero and p1.widensTitleGap == true
+	
 	return ReactModule.createElement(View, {
-		tag = "col gap-xsmall size-full-0 auto-y",
-		LayoutOrder = p1.layoutOrder
+		LayoutOrder = p1.layoutOrder,
+		tag = {
+			["col gap-small size-full-0 auto-y"] = IsWidensTitleGap,
+			["col gap-xsmall size-full-0 auto-y"] = not IsWidensTitleGap
+		}
 	}, {
 		HeroPictogram = if p1.pictogram then ReactModule.createElement(View, {
 			LayoutOrder = 1,
@@ -85,6 +91,11 @@ return function(p1)
 						Thickness = XOffset * 0.012
 					}
 				}, {
+					BandFill = if FFlagOnboardingSheetCompactHero then ReactModule.createElement(View, {
+						tag = "size-full bg-shift-100",
+						ZIndex = 0,
+						cornerRadius = _UDim
+					}) else nil,
 					Glyph = ReactModule.createElement(Image, {
 						tag = "position-center-center anchor-center-center",
 						Image = p1.pictogram.assetId,

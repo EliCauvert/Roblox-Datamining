@@ -14,6 +14,8 @@ local FFlagEnableBlackbirdCheck = SharedFlagsModule.FFlagEnableBlackbirdCheck
 local FFlagEnableRMOnMorePageGUAC = SharedFlagsModule.FFlagEnableRMOnMorePageGUAC
 local FFlagEnableRMOnMorePageForAll = SharedFlagsModule.FFlagEnableRMOnMorePageForAll
 local FFlagLuaAppFixNotificationBadgeCountsSync = SharedFlagsModule.FFlagLuaAppFixNotificationBadgeCountsSync
+local FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore = SharedFlagsModule.FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore
+local UseFriendRequestsBadgeCountModule = if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore then require(script.Parent.useFriendRequestsBadgeCount) else nil
 local FFlagFlyoutRemoveMomentsForArgoEnabled = SharedFlagsModule.FFlagFlyoutRemoveMomentsForArgoEnabled
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagArgoEnableMoments = SharedFlagsModule.FFlagArgoEnableMoments
@@ -29,14 +31,14 @@ local UseMomentsGatingFunction = MomentsCommonModule.Hooks.useMomentsGating
 local CanRenderNativeMomentsFunction = MomentsCommonModule.canRenderNativeMoments
 local FlyoutContentSettingsModule = require(script.Parent.Parent.Config.FlyoutContentSettings)
 
-local function updateNotifications(p1, p2, p3, p4)
-	-- upvalues: FlyoutContentSettingsModule (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy)
+local function updateNotifications(p1, p2, p3, p4, p5)
+	-- upvalues: FlyoutContentSettingsModule (copy), FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy)
 	local NotificationCount = 0
 	
 	if p1.itemType == FlyoutContentSettingsModule.ItemType.Settings then
 		NotificationCount = p2.MorePageSettings
 	elseif p1.itemType == FlyoutContentSettingsModule.ItemType.Connections then
-		NotificationCount = if FFlagLuaAppFixNotificationBadgeCountsSync then p3 else p2.MorePageFriends
+		NotificationCount = if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore then p5 or 0 elseif FFlagLuaAppFixNotificationBadgeCountsSync then p3 else p2.MorePageFriends
 	elseif p1.itemType == FlyoutContentSettingsModule.ItemType.Messages then
 		NotificationCount = if FFlagLuaAppFixNotificationBadgeCountsSync then p4 else p2.MorePageMessages
 	end
@@ -78,7 +80,7 @@ local function shouldSkipLibraryItem(Premium, Item, p1): boolean
 end
 
 return function()
-	-- upvalues: ConstantsModule (copy), UseSelectorFunction (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy), FFlagLuaAppEnableSduiHomePage (copy), UseHomeSortDropDownOptionsModule (copy), ReactModule (copy), UseAppPolicyFunction (copy), FFlagFlyoutGateLearnPlace (copy), FFlagFlyoutAddAdjustScreenModule (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (copy), FFlagFlyoutSidePanelTradesEntryModule (copy), FFlagEnableBlackbirdCheck (copy), UseMomentsGatingFunction (copy), FFlagEnableRMOnMorePageGUAC (copy), FlyoutContentSettingsModule (copy), shouldSkipLibraryItem (copy), updateNotifications (copy), GetFFlagPlatformEventEnabledFunction (copy), GetFStringPlatformEventUrlFunction (copy), FFlagFlyoutRemoveMomentsForArgoEnabled (copy), FFlagEnableArgus (copy), FFlagArgoEnableMoments (copy), FFlagEnableRMOnMorePageForAll (copy), CanRenderNativeMomentsFunction (copy), AppPage (copy)
+	-- upvalues: ConstantsModule (copy), UseSelectorFunction (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy), FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore (copy), UseFriendRequestsBadgeCountModule (copy), FFlagLuaAppEnableSduiHomePage (copy), UseHomeSortDropDownOptionsModule (copy), ReactModule (copy), UseAppPolicyFunction (copy), FFlagFlyoutGateLearnPlace (copy), FFlagFlyoutAddAdjustScreenModule (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (copy), FFlagFlyoutSidePanelTradesEntryModule (copy), FFlagEnableBlackbirdCheck (copy), UseMomentsGatingFunction (copy), FFlagEnableRMOnMorePageGUAC (copy), FlyoutContentSettingsModule (copy), shouldSkipLibraryItem (copy), updateNotifications (copy), GetFFlagPlatformEventEnabledFunction (copy), GetFStringPlatformEventUrlFunction (copy), FFlagFlyoutRemoveMomentsForArgoEnabled (copy), FFlagEnableArgus (copy), FFlagArgoEnableMoments (copy), FFlagEnableRMOnMorePageForAll (copy), CanRenderNativeMomentsFunction (copy), AppPage (copy)
 	local FLYOUTDEFAULTPOLICY = ConstantsModule.FLYOUT_DEFAULT_POLICY
 	local UseSelectorResult = UseSelectorFunction(function(p1)
 		return p1.NotificationBadgeCounts
@@ -98,6 +100,7 @@ return function()
 		-- upvalues: FFlagLuaAppFixNotificationBadgeCountsSync (upval)
 		return FFlagLuaAppFixNotificationBadgeCountsSync and (p1.SocialTab and p1.SocialTab.UnreadConversationCount) or 0
 	end)
+	local UseFriendRequestsBadgeCountModuleResult = if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore then UseFriendRequestsBadgeCountModule(if FFlagLuaAppFixNotificationBadgeCountsSync then UseSelectorResult1 else UseSelectorResult.MorePageFriends or 0) else nil
 	local UseMemoResult = nil
 	local UseMemoResult2 = nil
 	
@@ -179,7 +182,7 @@ return function()
 	local NoUseAppPolicyResult2: boolean = not UseAppPolicyResult2 or UseAppPolicyResult2 == ""
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult2 (ref), UseMemoResult (ref), UseAppPolicyResult (copy), NoUseAppPolicyResult2 (copy), UseAppPolicyResult3 (copy), UseSelectorResult4 (copy), UseAppPolicyResult1 (copy), NoFFlagFlyoutFilterWebViewsAndBrowserLinks (copy), UseAppPolicyResult5 (copy), UseAppPolicyResult4 (copy), FLYOUTDEFAULTPOLICY (copy), FlyoutContentSettingsModule (upval), shouldSkipLibraryItem (upval), updateNotifications (upval), UseSelectorResult (copy), UseSelectorResult1 (copy), UseSelectorResult2 (copy), GetFFlagPlatformEventEnabledFunction (upval), GetFStringPlatformEventUrlFunction (upval), FFlagFlyoutGateLearnPlace (upval), NoFFlagFlyoutGateLearnPlace (copy), FFlagFlyoutRemoveMomentsForArgoEnabled (upval), FFlagEnableArgus (upval), FFlagArgoEnableMoments (upval), UseMomentsGatingResult (copy), FFlagEnableRMOnMorePageForAll (upval), NoFFlagEnableRMOnMorePageGUAC (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (upval), CanRenderNativeMomentsFunction (upval), AppPage (upval)
+		-- upvalues: UseMemoResult2 (ref), UseMemoResult (ref), UseAppPolicyResult (copy), NoUseAppPolicyResult2 (copy), UseAppPolicyResult3 (copy), UseSelectorResult4 (copy), UseAppPolicyResult1 (copy), NoFFlagFlyoutFilterWebViewsAndBrowserLinks (copy), UseAppPolicyResult5 (copy), UseAppPolicyResult4 (copy), FLYOUTDEFAULTPOLICY (copy), FlyoutContentSettingsModule (upval), shouldSkipLibraryItem (upval), updateNotifications (upval), UseSelectorResult (copy), UseSelectorResult1 (copy), UseSelectorResult2 (copy), UseFriendRequestsBadgeCountModuleResult (copy), GetFFlagPlatformEventEnabledFunction (upval), GetFStringPlatformEventUrlFunction (upval), FFlagFlyoutGateLearnPlace (upval), NoFFlagFlyoutGateLearnPlace (copy), FFlagFlyoutRemoveMomentsForArgoEnabled (upval), FFlagEnableArgus (upval), FFlagArgoEnableMoments (upval), UseMomentsGatingResult (copy), FFlagEnableRMOnMorePageForAll (upval), NoFFlagEnableRMOnMorePageGUAC (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (upval), CanRenderNativeMomentsFunction (upval), AppPage (upval)
 		local MyLibraryItems = {}
 		local AdditionalNavigationItems = {}
 		local config = {
@@ -200,7 +203,7 @@ return function()
 			
 			if not shouldSkipLibraryItem(value, Item, config) then
 				local Copy = table.clone(Item)
-				updateNotifications(Copy, UseSelectorResult, UseSelectorResult1, UseSelectorResult2)
+				updateNotifications(Copy, UseSelectorResult, UseSelectorResult1, UseSelectorResult2, UseFriendRequestsBadgeCountModuleResult)
 				table.insert(MyLibraryItems, Copy)
 			end
 		end
@@ -248,6 +251,7 @@ return function()
 		if FFlagFlyoutAddAdjustScreenModule then UseAppPolicyResult4 else nil,
 		UseMomentsGatingResult,
 		if FFlagLuaAppFixNotificationBadgeCountsSync then UseSelectorResult1 else nil,
-		if FFlagLuaAppFixNotificationBadgeCountsSync then UseSelectorResult2 else nil
+		if FFlagLuaAppFixNotificationBadgeCountsSync then UseSelectorResult2 else nil,
+		if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore then UseFriendRequestsBadgeCountModuleResult else nil
 	})
 end

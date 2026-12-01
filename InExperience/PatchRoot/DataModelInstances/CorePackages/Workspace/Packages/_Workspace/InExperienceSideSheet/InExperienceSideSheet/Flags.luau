@@ -3,6 +3,7 @@
 return {
 	FIntSideSheetLoadBehavior = require(script.FIntSideSheetLoadBehavior),
 	FFlagClosePeoplePageWhenNoRoomBesideSideSheet = require(script.FFlagClosePeoplePageWhenNoRoomBesideSideSheet),
+	FFlagDeferPeoplePageContentsBesideSideSheet = SharedFlagsModule.FFlagDeferPeoplePageContentsBesideSideSheet,
 	FFlagSideSheetEmphasizeLeave = require(script.FFlagSideSheetEmphasizeLeave),
 	FFlagSideSheetFullWidthScrollView = require(script.FFlagSideSheetFullWidthScrollView),
 	FFlagKeepSideSheetOpenBesideMenu = SharedFlagsModule.FFlagKeepSideSheetOpenBesideMenu,

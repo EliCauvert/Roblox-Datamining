@@ -13,7 +13,6 @@ local PopoverSide = FoundationModule.Enums.PopoverSide
 local TraversalHistoryMenuModule = require(RobloxGui.Modules.Settings.Components.Traversal.TraversalHistoryMenu)
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagAddTraversalHistoryReactMenuButtonsModule = require(RobloxGui.Modules.Settings.Flags.FFlagAddTraversalHistoryReactMenuButtons)
-local MenuButtonsIncreaseIconSize = game:DefineFastFlag("MenuButtonsIncreaseIconSize", false)
 local FFlagIEMFocusNavSupportNewButtonsModule = require(RobloxGui.Modules.Settings.Flags.FFlagIEMFocusNavSupportNewButtons)
 local FFlagGamepadIconSupportCheck = SharedFlagsModule.FFlagGamepadIconSupportCheck
 
@@ -64,11 +63,11 @@ local function KeyLabelIcon(KeyboardHint, IsDisabled)
 end
 
 local function Hint(p1)
-	-- upvalues: UtilityModule (copy), ResponsiveModule (copy), MenuButtonsIncreaseIconSize (copy), ReactModule (copy), Image (copy), KeyLabelIcon (copy)
+	-- upvalues: UtilityModule (copy), ResponsiveModule (copy), ReactModule (copy), Image (copy), KeyLabelIcon (copy)
 	if UtilityModule:IsSmallTouchScreen() then
 		return nil
 	elseif p1.lastInput == ResponsiveModule.Input.Pointer or p1.lastInput == ResponsiveModule.Input.Directional then
-		local IsNotLastInputMatch: boolean = MenuButtonsIncreaseIconSize and p1.lastInput ~= ResponsiveModule.Input.Directional
+		local IsNotLastInputMatch = p1.lastInput ~= ResponsiveModule.Input.Directional
 		
 		return ReactModule.createElement(Image, {
 			Image = if p1.lastInput == ResponsiveModule.Input.Directional then p1.gamepadButtonImageHint else p1.keyboardButtonImageHint,
@@ -120,7 +119,7 @@ local function supportsButton(LastInput, GamepadButton)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagIEMFocusNavSupportNewButtonsModule (copy), FFlagAddTraversalHistoryReactMenuButtonsModule (copy), ReactModule (copy), supportsButton (copy), FFlagGamepadIconSupportCheck (copy), UserInputService (copy), MenuButtonsIncreaseIconSize (copy), ResponsiveModule (copy), View (copy), Hint (copy), ButtonText (copy), UtilityModule (copy), Image (copy), KeyLabelIcon (copy), Text (copy), TraversalHistoryMenuModule (copy), PopoverSide (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagIEMFocusNavSupportNewButtonsModule (copy), FFlagAddTraversalHistoryReactMenuButtonsModule (copy), ReactModule (copy), supportsButton (copy), FFlagGamepadIconSupportCheck (copy), UserInputService (copy), ResponsiveModule (copy), View (copy), Hint (copy), ButtonText (copy), UtilityModule (copy), Image (copy), KeyLabelIcon (copy), Text (copy), TraversalHistoryMenuModule (copy), PopoverSide (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ButtonRef = if FFlagIEMFocusNavSupportNewButtonsModule then p1.buttonRef elseif FFlagAddTraversalHistoryReactMenuButtonsModule then ReactModule.useRef(nil) else nil
 	local Background = if p1.isEmphasized then UseTokensResult.Color.ActionSoftEmphasis.Background else UseTokensResult.Color.ActionStandard.Background
@@ -140,7 +139,7 @@ return ReactModule.memo(function(p1)
 			end
 		end
 	end, { p1.gamepadButton, p1.lastInput })
-	local IsNotLastInputMatch: boolean = MenuButtonsIncreaseIconSize and p1.lastInput ~= ResponsiveModule.Input.Directional
+	local IsNotLastInputMatch = p1.lastInput ~= ResponsiveModule.Input.Directional
 	local CreateElementFunction = ReactModule.createElement
 	local config = {
 		onActivated = p1.onActivated,

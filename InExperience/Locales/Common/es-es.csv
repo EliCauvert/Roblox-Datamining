@@ -588,6 +588,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Canjear códigos
 CommonUI.Features.Label.ReportLogs,Reportar registros
 CommonUI.Features.Label.ReportLogsSentenceCase,Registros de reportes
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Enviada
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Términos
@@ -595,7 +596,7 @@ CommonUI.Features.Label.TermsOfUse,Términos de uso
 CommonUI.Features.Label.TheHunt,Eventos de Roblox
 CommonUI.Features.Label.Trades,Intercambios
 CommonUI.Features.Label.Unchecked,Sin verificar
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Conectar a
 CommonUI.Features.NavBar.Build,Build
@@ -899,9 +900,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Title,Erro
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Body,Las solicitudes de soporte para jugadores no están disponibles para usuarios menores de 13 años.
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,Función no disponible
 CoreScripts.InGameMenu.Action.DontLeaveGame,No salir
-CoreScripts.InGameMenu.Action.DontResetCharacter,No restablecer
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,No regenerar
-CoreScripts.InGameMenu.Action.ResetCharacter,
 CoreScripts.InGameMenu.Actions.AcceptFriend,Aceptar solicitud de amistad
 CoreScripts.InGameMenu.Actions.AddFriend,Añadir amistad
 CoreScripts.InGameMenu.Actions.BlockPlayer,Bloquear jugador
@@ -1100,7 +1099,6 @@ CoreScripts.InGameMenu.PageTitle.VRComfortSettings,Ajustes de comodidad
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,Cambiar servidor
 CoreScripts.InGameMenu.Prompt.BackToHome,"Sí, volver a Inicio"
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,¿Confirmas que deseas salir del juego?
-CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter,¿Realmente quieres restablecer tu personaje?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,¿Confirmas que quieres regenerar tu personaje?
 CoreScripts.InGameMenu.Prompt.LeaveGame,"Sí, salir"
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,"Si sales de la experiencia, perderás todos los avances sin guardar."
@@ -3708,6 +3706,7 @@ Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend,Eliminar de amistad de 
 Feature.Friends.TrustedFriend.AddBack.Header,Solicitud de amigo de confianza
 Feature.Friends.TrustedFriend.Info.Modal.Header,Nuevo amigo de confianza
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Agregar como amistad de confianza
+Feature.Friends.TrustedFriend.Label.Title,Amistad de confianza
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} ahora es una amistad de confianza
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Amistad de confianza eliminada
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Solicitud para ser amistad de confianza enviada

@@ -427,6 +427,10 @@ return function(p1)
 			-- upvalues: p1 (copy)
 			return p1.canSeeChatTerminology or false
 		end,
+		getPartyChatReactionsEligible = function(): boolean
+			-- upvalues: p1 (copy)
+			return p1.PartyChatReactionsEligible == true
+		end,
 		getAllowCameraMovements = function()
 			-- upvalues: p1 (copy), IsVRAppBuildFunction (upval)
 			return if p1.AllowCameraMovements == nil then not IsVRAppBuildFunction() else p1.AllowCameraMovements

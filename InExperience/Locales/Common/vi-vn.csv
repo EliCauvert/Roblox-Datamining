@@ -587,6 +587,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Đổi mã
 CommonUI.Features.Label.ReportLogs,Báo Cáo Nhật Ký
 CommonUI.Features.Label.ReportLogsSentenceCase,Gửi báo cáo nhật ký
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Đã gửi
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Điều khoản
@@ -594,7 +595,7 @@ CommonUI.Features.Label.TermsOfUse,Điều khoản sử dụng
 CommonUI.Features.Label.TheHunt,Sự kiện Roblox
 CommonUI.Features.Label.Trades,Trao đổi
 CommonUI.Features.Label.Unchecked,Chưa được kiểm tra
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Kết nối với
 CommonUI.Features.NavBar.Build,Dựng
@@ -898,9 +899,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Title,Gử
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Body,Tính năng gửi yêu cầu hỗ trợ hiện chưa cho phép người chơi dưới 13 tuổi sử dụng.
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,Tính năng không sử dụng được
 CoreScripts.InGameMenu.Action.DontLeaveGame,Đừng rời khỏi
-CoreScripts.InGameMenu.Action.DontResetCharacter,Không đặt lại
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,Không hồi sinh
-CoreScripts.InGameMenu.Action.ResetCharacter,
 CoreScripts.InGameMenu.Actions.AcceptFriend,Chấp Nhận Yêu Cầu Kết Bạn
 CoreScripts.InGameMenu.Actions.AddFriend,Thêm Bạn Bè
 CoreScripts.InGameMenu.Actions.BlockPlayer,Chặn Người Chơi
@@ -1099,7 +1098,6 @@ CoreScripts.InGameMenu.PageTitle.VRComfortSettings,Cài Đặt Thoải Mái
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,Đổi máy chủ
 CoreScripts.InGameMenu.Prompt.BackToHome,"Có, Đi Đến Trang Chủ"
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,Bạn có chắc chắn muốn thoát khỏi trò chơi không?
-CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter,Bạn thật sự muốn đặt lại nhân vật?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,Bạn có chắc chắn muốn hồi sinh nhân vật không?
 CoreScripts.InGameMenu.Prompt.LeaveGame,"Có, Rời Khỏi"
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,"Nếu rời khỏi trải nghiệm, bạn có thể mất bất kỳ tiến trình nào chưa lưu."
@@ -3707,6 +3705,7 @@ Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend,Xóa bạn bè đáng t
 Feature.Friends.TrustedFriend.AddBack.Header,Yêu cầu trở thành Bạn bè đáng tin cậy
 Feature.Friends.TrustedFriend.Info.Modal.Header,Bạn bè đáng tin cậy mới
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Thêm bạn bè đáng tin cậy
+Feature.Friends.TrustedFriend.Label.Title,Bạn bè đáng tin cậy
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} đã trở thành bạn bè đáng tin cậy
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Đã xóa Bạn bè đáng tin cậy
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Đã gửi yêu cầu trở thành bạn bè đáng tin cậy

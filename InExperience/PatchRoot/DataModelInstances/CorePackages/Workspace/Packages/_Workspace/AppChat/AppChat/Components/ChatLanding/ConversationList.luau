@@ -32,6 +32,8 @@ local FFlagEnableScrollAwayContentScrollableFix = SharedFlagsModule.FFlagEnableS
 local AppChatChatLandingInitialFetchMinimumConversations = game:DefineFastInt("AppChatChatLandingInitialFetchMinimumConversations", 30)
 local FFlagAppChatRemoveConversationListDividerIxpEnabledModule = require(AppChat.Flags.FFlagAppChatRemoveConversationListDividerIxpEnabled)
 local FStringAppChatRemoveConversationListDividerIxpLayerModule = require(AppChat.Flags.FStringAppChatRemoveConversationListDividerIxpLayer)
+local FFlagAppChatReactionsIxpEnabledModule = require(AppChat.Flags.FFlagAppChatReactionsIxpEnabled)
+local LogReactionsIxpExposureModule = require(AppChat.Utils.logReactionsIxpExposure)
 local FFlagAppChatTimestampInSubtitleIxpEnabledModule = require(AppChat.Flags.FFlagAppChatTimestampInSubtitleIxpEnabled)
 local FStringAppChatTimestampInSubtitleIxpLayerModule = require(AppChat.Flags.FStringAppChatTimestampInSubtitleIxpLayer)
 local AppChatPerfChatLandingPaginationWindowSize = game:DefineFastInt("AppChatPerfChatLandingPaginationWindowSize", 2)
@@ -72,7 +74,7 @@ local function _(p1): boolean
 end
 
 function ConversationList.init(p1)
-	-- upvalues: ConversationList (copy), FFlagAppChatPerfTrackingModule (copy), Signal (copy), AppPage (copy), Constants (copy), FFlagAppIaScrollAway (copy), FFlagEnableScrollAwayContentScrollableFix (copy), VisibilityControl (copy), PartyPageCarouselExperimentation (copy), MemoizeFunction (copy), Enums (copy), RoactModule (copy), ChatLandingModalContainerModule (copy), ConversationGroupsEntryContainerModule (copy), PartyQuickStartContainerModule (copy), ReactModule (copy), SocialCarouselModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), ConversationRowModule (copy), FocusNavigationService (copy), CoreGui (copy), AppChatPerfExperimentation (copy), SquadQuickStartExperimentation (copy), FFlagAppChatRemoveConversationListDividerIxpEnabledModule (copy), IXPService (copy), FStringAppChatRemoveConversationListDividerIxpLayerModule (copy), FFlagAppChatTimestampInSubtitleIxpEnabledModule (copy), FStringAppChatTimestampInSubtitleIxpLayerModule (copy)
+	-- upvalues: ConversationList (copy), FFlagAppChatPerfTrackingModule (copy), Signal (copy), AppPage (copy), Constants (copy), FFlagAppIaScrollAway (copy), FFlagEnableScrollAwayContentScrollableFix (copy), VisibilityControl (copy), PartyPageCarouselExperimentation (copy), MemoizeFunction (copy), Enums (copy), RoactModule (copy), ChatLandingModalContainerModule (copy), ConversationGroupsEntryContainerModule (copy), PartyQuickStartContainerModule (copy), ReactModule (copy), SocialCarouselModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), ConversationRowModule (copy), FocusNavigationService (copy), CoreGui (copy), AppChatPerfExperimentation (copy), SquadQuickStartExperimentation (copy), FFlagAppChatRemoveConversationListDividerIxpEnabledModule (copy), IXPService (copy), FStringAppChatRemoveConversationListDividerIxpLayerModule (copy), FFlagAppChatReactionsIxpEnabledModule (copy), LogReactionsIxpExposureModule (copy), FFlagAppChatTimestampInSubtitleIxpEnabledModule (copy), FStringAppChatTimestampInSubtitleIxpLayerModule (copy)
 	ConversationList.ENTRY_HEIGHT = p1.props.entryHeight
 	
 	if FFlagAppChatPerfTrackingModule then
@@ -189,6 +191,9 @@ function ConversationList.init(p1)
 	
 	if FFlagAppChatRemoveConversationListDividerIxpEnabledModule then
 		IXPService:LogFlagLinkedUserLayerExposure(FStringAppChatRemoveConversationListDividerIxpLayerModule)
+	end
+	if FFlagAppChatReactionsIxpEnabledModule then
+		LogReactionsIxpExposureModule()
 	end
 	if FFlagAppChatTimestampInSubtitleIxpEnabledModule and game:GetEngineFeature("EnableLogFlagLinkedUserLayerExposure") then
 		IXPService:LogFlagLinkedUserLayerExposure(FStringAppChatTimestampInSubtitleIxpLayerModule)

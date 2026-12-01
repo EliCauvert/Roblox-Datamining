@@ -569,6 +569,7 @@ CommonUI.Features.Label.RM,मोमेंट्स
 CommonUI.Features.Label.Redeem,कोड्स रिडीम करें
 CommonUI.Features.Label.ReportLogs,लॉग की रिपोर्ट करें
 CommonUI.Features.Label.ReportLogsSentenceCase,
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,भेज दिया गया
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,शर्तें
@@ -576,7 +577,7 @@ CommonUI.Features.Label.TermsOfUse,उपयोग की शर्तें
 CommonUI.Features.Label.TheHunt,Roblox इवेंट्स
 CommonUI.Features.Label.Trades,ट्रेड
 CommonUI.Features.Label.Unchecked,अनचेक किया गया
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,इससे कनेक्ट करें
 CommonUI.Features.NavBar.Build,बिल्ड
@@ -880,9 +881,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Title,स�
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Body,13 साल से कम उम्र के यूज़र्स के लिए प्लेयर सपोर्ट की रिक्वेस्ट उपलब्ध नहीं हैं.
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,फ़ीचर उपलब्ध नहीं है
 CoreScripts.InGameMenu.Action.DontLeaveGame,गेम न छोड़ें
-CoreScripts.InGameMenu.Action.DontResetCharacter,रीसेट न करें
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,रीस्पॉन न करें
-CoreScripts.InGameMenu.Action.ResetCharacter,
 CoreScripts.InGameMenu.Actions.AcceptFriend,फ़्रेंड रिक्वेस्ट मंज़ूर करें
 CoreScripts.InGameMenu.Actions.AddFriend,
 CoreScripts.InGameMenu.Actions.BlockPlayer,प्लेयर को ब्लॉक करें
@@ -1081,7 +1080,6 @@ CoreScripts.InGameMenu.PageTitle.VRComfortSettings,कम्फ़र्ट स�
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,सर्वर स्विच करें
 CoreScripts.InGameMenu.Prompt.BackToHome,होमपेज पर जाएँ
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,क्या आपको वाकई गेम छोड़ना है?
-CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter,क्या आपको वाकई अपना कैरेक्टर रीसेट करना है?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,क्या आपको वाकई अपना कैरेक्टर रीस्पॉन करना है?
 CoreScripts.InGameMenu.Prompt.LeaveGame,
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,"एक्सपीरिएंस को छोड़ने पर, आपके सेव नहीं किए गए ऐक्शन वापस नहीं मिलेंगे."
@@ -3688,6 +3686,7 @@ Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend,भरोसेमं�
 Feature.Friends.TrustedFriend.AddBack.Header,भरोसेमंद फ़्रेंड की रिक्वेस्ट
 Feature.Friends.TrustedFriend.Info.Modal.Header,नया भरोसेमंद फ़्रेंड
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,भरोसेमंद फ़्रेंड जोड़ें
+Feature.Friends.TrustedFriend.Label.Title,भरोसेमंद फ़्रेंड
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} अब एक भरोसेमंद फ़्रेंड हैं
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,भरोसेमंद फ़्रेंड को हटाया गया
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,भरोसेमंद फ़्रेंड की रिक्वेस्ट भेजी गई

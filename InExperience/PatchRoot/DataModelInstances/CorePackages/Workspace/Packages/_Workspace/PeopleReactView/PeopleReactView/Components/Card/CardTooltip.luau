@@ -1,7 +1,6 @@
 ﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)
-local PeopleServiceModule = require(Parent.PeopleService)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local UseDeviceOrientationFunction = require(Parent.RobloxAppHooks).useDeviceOrientation
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -14,20 +13,15 @@ local Button = FoundationModule.Button
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local ConstantsModule = require(PeopleReactView.Constants)
-local GetFFlagFixPeoplePageCardTooltipFunction = PeopleServiceModule.getService("Flags").GetFFlagFixPeoplePageCardTooltip
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), GetFFlagFixPeoplePageCardTooltipFunction (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), ReactModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), View (copy), StateLayerMode (copy), Text (copy), Button (copy), InputSize (copy), ButtonVariant (copy)
+	-- upvalues: UseTokensFunction (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), ReactModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), View (copy), StateLayerMode (copy), Text (copy), Button (copy), InputSize (copy), ButtonVariant (copy)
 	local UseTokensResult = UseTokensFunction()
-	local _UDim2 = UDim2.fromScale(1.75, 0)
-	
-	if GetFFlagFixPeoplePageCardTooltipFunction() then
-		local IsUseDeviceOrientationResultMatch = UseDeviceOrientationFunction() == RobloxAppEnumsModule.DeviceOrientationMode.Portrait
-		_UDim2 = ReactModule.useMemo(function(): UDim2
-			-- upvalues: IsUseDeviceOrientationResultMatch (copy)
-			return if IsUseDeviceOrientationResultMatch then UDim2.fromScale(1, 0) else UDim2.fromScale(1.75, 0)
-		end, { IsUseDeviceOrientationResultMatch })
-	end
+	local IsUseDeviceOrientationResultMatch = UseDeviceOrientationFunction() == RobloxAppEnumsModule.DeviceOrientationMode.Portrait
+	local UseMemoResult = ReactModule.useMemo(function(): UDim2
+		-- upvalues: IsUseDeviceOrientationResultMatch (copy)
+		return if IsUseDeviceOrientationResultMatch then UDim2.fromScale(1, 0) else UDim2.fromScale(1.75, 0)
+	end, { IsUseDeviceOrientationResultMatch })
 	local UseLocalizationResult = UseLocalizationFunction({
 		title = ConstantsModule.PEOPLEPAGE.CARD_TOOLTIP.LOCALIZED_STRINGS.BUY_WHAT_THEYRE_WEARING,
 		description = ConstantsModule.PEOPLEPAGE.CARD_TOOLTIP.LOCALIZED_STRINGS.SELECT_AVATAR_TO_CHECKOUT_ITEMS,
@@ -40,7 +34,7 @@ return function(p1)
 		ZIndex = 2,
 		backgroundStyle = UseTokensResult.Inverse.Surface.Surface_0,
 		Position = UDim2.new(1, UseTokensResult.Size.Size_300, 0, 0),
-		Size = _UDim2,
+		Size = UseMemoResult,
 		stateLayer = { mode = StateLayerMode.Inverse }
 	}, {
 		Content = ReactModule.createElement(View, { tag = "size-full-0 auto-y col gap-medium padding-medium" }, {

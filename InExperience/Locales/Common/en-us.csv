@@ -588,6 +588,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Redeem Codes
 CommonUI.Features.Label.ReportLogs,Report Logs
 CommonUI.Features.Label.ReportLogsSentenceCase,Report logs
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Sent
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Terms
@@ -595,7 +596,7 @@ CommonUI.Features.Label.TermsOfUse,Terms of Use
 CommonUI.Features.Label.TheHunt,Roblox Events
 CommonUI.Features.Label.Trades,Trades
 CommonUI.Features.Label.Unchecked,Unchecked
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Connect to
 CommonUI.Features.NavBar.Build,Build
@@ -899,9 +900,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Title,Subm
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Body,Player support requests are unavailable for users under 13.
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,Feature not available
 CoreScripts.InGameMenu.Action.DontLeaveGame,Don't Leave
-CoreScripts.InGameMenu.Action.DontResetCharacter,Don't Reset
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,Don't Respawn
-CoreScripts.InGameMenu.Action.ResetCharacter,
 CoreScripts.InGameMenu.Actions.AcceptFriend,Accept Friend Request
 CoreScripts.InGameMenu.Actions.AddFriend,
 CoreScripts.InGameMenu.Actions.BlockPlayer,Block Player
@@ -1100,7 +1099,6 @@ CoreScripts.InGameMenu.PageTitle.VRComfortSettings,Comfort Settings
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,Switch Server
 CoreScripts.InGameMenu.Prompt.BackToHome,"Yes, Go Home"
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,Are you sure you want to leave the game?
-CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter,Are you sure you want to reset your character?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,Are you sure you want to respawn your character?
 CoreScripts.InGameMenu.Prompt.LeaveGame,"Yes, Leave"
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,"If you leave the experience, you may lose any unsaved progress."
@@ -3710,6 +3708,7 @@ Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend,Remove trusted friend
 Feature.Friends.TrustedFriend.AddBack.Header,Trusted friend request
 Feature.Friends.TrustedFriend.Info.Modal.Header,New trusted friend
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Add trusted friend
+Feature.Friends.TrustedFriend.Label.Title,Trusted friend
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} is a trusted friend now
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Trusted friend removed
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Trusted friend request sent

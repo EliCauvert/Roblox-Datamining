@@ -587,6 +587,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Zrealizuj kody
 CommonUI.Features.Label.ReportLogs,Prześlij dzienniki
 CommonUI.Features.Label.ReportLogsSentenceCase,
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Wysłano
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Warunki
@@ -594,7 +595,7 @@ CommonUI.Features.Label.TermsOfUse,Warunki użytkowania
 CommonUI.Features.Label.TheHunt,Wydarzenia Roblox
 CommonUI.Features.Label.Trades,Wymiany
 CommonUI.Features.Label.Unchecked,Niezaznaczone
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Połącz z
 CommonUI.Features.NavBar.Build,Twórz
@@ -898,9 +899,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Title,Nie 
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Body,Prośby o wsparcie dla graczy są niedostępne dla użytkowników poniżej 13 roku życia.
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,Funkcja niedostępna
 CoreScripts.InGameMenu.Action.DontLeaveGame,Nie opuszczaj
-CoreScripts.InGameMenu.Action.DontResetCharacter,Nie resetuj
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,Nie odradzaj się
-CoreScripts.InGameMenu.Action.ResetCharacter,
 CoreScripts.InGameMenu.Actions.AcceptFriend,Zaakceptuj prośbę o dodanie do znajomych
 CoreScripts.InGameMenu.Actions.AddFriend,
 CoreScripts.InGameMenu.Actions.BlockPlayer,Zablokuj gracza
@@ -1099,7 +1098,6 @@ CoreScripts.InGameMenu.PageTitle.VRComfortSettings,Ustawienia komfortowe
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,Przełącz serwer
 CoreScripts.InGameMenu.Prompt.BackToHome,"Tak, przejdź na stronę główną"
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,Czy na pewno chcesz opuścić grę?
-CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter,Czy na pewno chcesz zresetować postać?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,Czy na pewno chcesz odrodzić swoją postać?
 CoreScripts.InGameMenu.Prompt.LeaveGame,"Tak, opuść"
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,Opuszczenie projektu może spowodować utratę niezapisanych postępów.
@@ -3707,6 +3705,7 @@ Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend,Usuń zaufanego znajome
 Feature.Friends.TrustedFriend.AddBack.Header,Prośba o dodanie do zaufanych znajomych
 Feature.Friends.TrustedFriend.Info.Modal.Header,Nowy zaufany znajomy
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Dodaj zaufanego znajomego
+Feature.Friends.TrustedFriend.Label.Title,Zaufany znajomy
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} jest teraz zaufanym znajomym
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Usunięto zaufanego znajomego
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Wysłano prośbę o dodanie do zaufanych znajomych

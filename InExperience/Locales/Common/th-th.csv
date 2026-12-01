@@ -570,6 +570,7 @@ CommonUI.Features.Label.RM,ช่วงเวลา
 CommonUI.Features.Label.Redeem,แลกใช้รหัส
 CommonUI.Features.Label.ReportLogs,รายงานการบันทึก
 CommonUI.Features.Label.ReportLogsSentenceCase,
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,ส่งแล้ว
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,ข้อกำหนด
@@ -577,7 +578,7 @@ CommonUI.Features.Label.TermsOfUse,ข้อกำหนดการใช้ง
 CommonUI.Features.Label.TheHunt,กิจกรรมของ Roblox
 CommonUI.Features.Label.Trades,การแลกเปลี่ยน
 CommonUI.Features.Label.Unchecked,ไม่ได้ตรวจสอบ
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,เชื่อมต่อกับ
 CommonUI.Features.NavBar.Build,
@@ -881,9 +882,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Title,ส�
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Body,ผู้ใช้ที่มีอายุต่ำกว่า 13 ปีไม่สามารถส่งคำขอบริการช่วยเหลือผู้เล่นได้
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,คุณสมบัติไม่พร้อมใช้งาน
 CoreScripts.InGameMenu.Action.DontLeaveGame,
-CoreScripts.InGameMenu.Action.DontResetCharacter,ไม่ต้องรีเซ็ต
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,ห้ามชุบชีวิต
-CoreScripts.InGameMenu.Action.ResetCharacter,
 CoreScripts.InGameMenu.Actions.AcceptFriend,ยอมรับคำขอเป็นเพื่อน
 CoreScripts.InGameMenu.Actions.AddFriend,
 CoreScripts.InGameMenu.Actions.BlockPlayer,บล็อคผู้เล่น
@@ -1082,7 +1081,6 @@ CoreScripts.InGameMenu.PageTitle.VRComfortSettings,การตั้งค่�
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,สลับเซิร์ฟเวอร์
 CoreScripts.InGameMenu.Prompt.BackToHome,ใช่ กลับไปหน้าหลัก
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,คุณแน่ใจหรือไม่ว่าต้องการออกจากเกมนี้?
-CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter,คุณแน่ใจหรือไม่ว่าคุณต้องการรีเซ็ตตัวละครของคุณ?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,แน่ใจไหมว่าต้องการชุบชีวิตตัวละครของคุณ?
 CoreScripts.InGameMenu.Prompt.LeaveGame,ใช่ ออก
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,หากคุณออกจากประสบการณ์ คุณอาจะสูญเสียความคืบหน้าที่ยังไม่ได้บันทึก
@@ -3690,6 +3688,7 @@ Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend,ลบเพื่อ�
 Feature.Friends.TrustedFriend.AddBack.Header,คำขอเป็นเพื่อนที่เชื่อได้
 Feature.Friends.TrustedFriend.Info.Modal.Header,เพื่อนที่เชื่อได้รายใหม่
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,เพิ่มเพื่อนที่เชื่อได้
+Feature.Friends.TrustedFriend.Label.Title,เพื่อนที่เชื่อได้
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} เป็นเพื่อนที่เชื่อได้แล้ว
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,ลบเพื่อนที่เชื่อได้แล้ว
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,ส่งคำขอเป็นเพื่อนที่เชื่อได้แล้ว

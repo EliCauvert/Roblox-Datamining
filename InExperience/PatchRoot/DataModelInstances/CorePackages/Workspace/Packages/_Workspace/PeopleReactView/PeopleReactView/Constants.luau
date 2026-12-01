@@ -1,9 +1,4 @@
-﻿local Parent = script:FindFirstAncestor("PeopleReactView").Parent
-local IconName = require(Parent.Foundation).Enums.IconName
-local GetFFlagFixPeoplePageCardTooltipFunction = require(Parent.PeopleService).getService("Flags").GetFFlagFixPeoplePageCardTooltip
-local UniversesExposedToPeopleCardsTooltipKey = game:DefineFastString("UniversesExposedToPeopleCardsTooltipKey", "UniversesExposedToCardTooltipKey2")
-
-return {
+﻿return {
 	PEOPLEPAGE = {
 		PAGE_ID = "peoplepage",
 		STACKED_ROW_MAX_WINDOW_WIDTH = 800,
@@ -17,10 +12,12 @@ return {
 			MAX_CARD_COLUMNS = 5,
 			MIN_CARD_COLUMNS = 2,
 			MINIMUM_CARD_WIDTH = 136,
-			SIDE_SHEET_MINIMUM_CARD_WIDTH = 96
+			SIDE_SHEET_MINIMUM_CARD_WIDTH = 96,
+			PLACEHOLDER_CARD_ROW_COUNT = 2
 		},
 		PERSON_ROW = {
-			PLATFORM_LOGO_IMAGE = "rbxasset://textures/ui/Shell/Icons/PlatformLogo@3x.png"
+			PLATFORM_LOGO_IMAGE = "rbxasset://textures/ui/Shell/Icons/PlatformLogo@3x.png",
+			PLACEHOLDER_ROW_COUNT = 6
 		},
 		CORE_BUTTONS = {
 			LOCALIZED_STRINGS = {
@@ -64,7 +61,7 @@ return {
 				REPORT_PLAYER_NEW = "speech-bubble-exclamation",
 				INSPECT_LEGACY = "icons/actions/zoomIn",
 				INSPECT_NEW = "magnifying-glass-plus",
-				REPORT_PLAYER_FLAG = IconName.Flag
+				REPORT_PLAYER_FLAG = require(script:FindFirstAncestor("PeopleReactView").Parent.Foundation).Enums.IconName.Flag
 			}
 		},
 		CARD_MENU = {
@@ -79,7 +76,7 @@ return {
 				SELECT_USERNAME_TO_VIEW_PROFILE = "Feature.SettingsHub.Description.SelectUsernameToViewProfile",
 				OK = "Feature.SettingsHub.Action.Ok"
 			},
-			UNIVERSES_EXPOSED_TO_CARD_TOOLTIP = if GetFFlagFixPeoplePageCardTooltipFunction() then UniversesExposedToPeopleCardsTooltipKey else "UniversesExposedToCardTooltipKey2"
+			UNIVERSES_EXPOSED_TO_CARD_TOOLTIP = game:DefineFastString("UniversesExposedToPeopleCardsTooltipKey", "UniversesExposedToCardTooltipKey2")
 		},
 		BUTTON_ACTIVATED_TABLE_KEYS = { SWITCH_SERVER = "switchServer" }
 	}

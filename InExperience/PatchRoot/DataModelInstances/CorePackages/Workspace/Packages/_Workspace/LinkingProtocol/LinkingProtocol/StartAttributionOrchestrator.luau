@@ -2,7 +2,6 @@
 local _ = require(Parent.LinkingProtocolTypes)
 local AttributionTelemetryModule = require(Parent.AttributionTelemetry)
 local GetFFlagAdConsentSkipOptOutAuthPublishModule = require(Parent.Flags.getFFlagAdConsentSkipOptOutAuthPublish)
-local FFlagAdConsentForwardCachedRegion = require(Parent.Parent.SharedFlags).FFlagAdConsentForwardCachedRegion
 local config = {
 	AT = true,
 	BE = true,
@@ -39,25 +38,25 @@ local config = {
 }
 
 local function _(Text: string): boolean
-	-- upvalues: FFlagAdConsentForwardCachedRegion (copy), config (copy)
-	return Text == nil or (FFlagAdConsentForwardCachedRegion and string.match(Text, "^%a%a$") == nil or config[string.upper(Text)] == true)
+	-- upvalues: config (copy)
+	return Text == nil or (string.match(Text, "^%a%a$") == nil or config[string.upper(Text)] == true)
 end
 
 local _ = function(Consented, Text: string)
-	-- upvalues: FFlagAdConsentForwardCachedRegion (copy), config (copy)
+	-- upvalues: config (copy)
 	return {
-		isSubjectToGdpr = Text == nil or (FFlagAdConsentForwardCachedRegion and string.match(Text, "^%a%a$") == nil or config[string.upper(Text)] == true),
+		isSubjectToGdpr = Text == nil or (string.match(Text, "^%a%a$") == nil or config[string.upper(Text)] == true),
 		consented = Consented
 	}
 end
 
 local StartAttributionOrchestratorModule = {
 	computeDecision = function(Consented, Text: string)
-		-- upvalues: FFlagAdConsentForwardCachedRegion (copy), config (copy)
+		-- upvalues: config (copy)
 		return if Consented == nil then { applySharingFilter = true, dmaConsent = nil } else {
 			applySharingFilter = not Consented,
 			dmaConsent = {
-				isSubjectToGdpr = Text == nil or (FFlagAdConsentForwardCachedRegion and string.match(Text, "^%a%a$") == nil or config[string.upper(Text)] == true),
+				isSubjectToGdpr = Text == nil or (string.match(Text, "^%a%a$") == nil or config[string.upper(Text)] == true),
 				consented = Consented
 			}
 		}

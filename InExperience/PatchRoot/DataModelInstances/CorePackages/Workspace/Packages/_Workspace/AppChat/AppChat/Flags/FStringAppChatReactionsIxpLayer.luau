@@ -1,0 +1,1 @@
+﻿return game:DefineFastString("AppChatReactionsIxpLayer", "Party.Reactions")

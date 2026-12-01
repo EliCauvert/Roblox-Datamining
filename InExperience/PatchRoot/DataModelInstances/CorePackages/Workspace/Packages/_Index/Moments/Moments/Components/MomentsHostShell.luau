@@ -17,6 +17,7 @@ end
 local UseIsTopMomentsShellModule = require(Moments.Hooks.useIsTopMomentsShell)
 local FFlagMomentsCreateAvatarPosts = SharedFlagsModule.FFlagMomentsCreateAvatarPosts
 local FFlagMomentsOverlaysInTopShellOnlyModule = require(Moments.Flags.FFlagMomentsOverlaysInTopShellOnly)
+local FFlagMomentsToastOverlayAboveSheetsModule = require(Moments.Flags.FFlagMomentsToastOverlayAboveSheets)
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsAvatarLookTryOn = SharedFlagsModule.FFlagMomentsAvatarLookTryOn
 local FFlagProfileRenderAvatarMoments = SharedFlagsModule.FFlagProfileRenderAvatarMoments
@@ -48,12 +49,12 @@ end
 local function ignoreTopShellChange(_) end
 
 return function(p1)
-	-- upvalues: FFlagMomentsOverlaysInTopShellOnlyModule (copy), FFlagProfileRenderAvatarMoments (copy), UseIsTopMomentsShellModule (copy), closeSheets (copy), ignoreTopShellChange (copy), ReactModule (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsAvatarLookTryOn (copy), FFlagMomentsEngagementToastsModule (copy), ActivitySubscriptionModule (copy), GetNextToastCoordinatorModule (copy), MomentsSessionContextModule (copy), MomentsHostContextModule (copy), ExperienceDetailsSheet (copy), FFlagMomentsComments (copy), SheetModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), PostInsightsModule (copy), FFlagMomentsPostFeedback (copy), getPostStatusCardContainer (copy), ToastOverlayModule (copy), EngagementToastPresenterModule (copy)
-	local NoFFlagProfileRenderAvatarMoments = not FFlagMomentsOverlaysInTopShellOnlyModule and not FFlagProfileRenderAvatarMoments or UseIsTopMomentsShellModule(if FFlagMomentsOverlaysInTopShellOnlyModule then closeSheets else ignoreTopShellChange)
+	-- upvalues: FFlagMomentsOverlaysInTopShellOnlyModule (copy), FFlagProfileRenderAvatarMoments (copy), FFlagMomentsToastOverlayAboveSheetsModule (copy), UseIsTopMomentsShellModule (copy), closeSheets (copy), ignoreTopShellChange (copy), ReactModule (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsAvatarLookTryOn (copy), FFlagMomentsEngagementToastsModule (copy), ActivitySubscriptionModule (copy), GetNextToastCoordinatorModule (copy), MomentsSessionContextModule (copy), MomentsHostContextModule (copy), ExperienceDetailsSheet (copy), FFlagMomentsComments (copy), SheetModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), PostInsightsModule (copy), FFlagMomentsPostFeedback (copy), getPostStatusCardContainer (copy), ToastOverlayModule (copy), EngagementToastPresenterModule (copy)
+	local NoFFlagMomentsToastOverlayAboveSheetsModule = not FFlagMomentsOverlaysInTopShellOnlyModule and not FFlagProfileRenderAvatarMoments and not FFlagMomentsToastOverlayAboveSheetsModule or UseIsTopMomentsShellModule(if FFlagMomentsOverlaysInTopShellOnlyModule then closeSheets else ignoreTopShellChange)
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: FFlagProfileRenderAvatarMoments (upval), NoFFlagProfileRenderAvatarMoments (ref), p1 (copy), FFlagMomentsCreateAvatarPosts (upval), FFlagMomentsAvatarLookTryOn (upval)
+		-- upvalues: FFlagProfileRenderAvatarMoments (upval), NoFFlagMomentsToastOverlayAboveSheetsModule (ref), p1 (copy), FFlagMomentsCreateAvatarPosts (upval), FFlagMomentsAvatarLookTryOn (upval)
 		return {
-			isTopShell = if FFlagProfileRenderAvatarMoments then NoFFlagProfileRenderAvatarMoments else nil,
+			isTopShell = if FFlagProfileRenderAvatarMoments then NoFFlagMomentsToastOverlayAboveSheetsModule else nil,
 			openProfile = p1.openProfile,
 			openOwnMoments = p1.openOwnMoments,
 			openAvatarMomentsCreation = if FFlagMomentsCreateAvatarPosts then p1.openAvatarMomentsCreation else nil,
@@ -63,7 +64,7 @@ return function(p1)
 			openBlockUser = p1.openBlockUser
 		}
 	end, {
-		if FFlagProfileRenderAvatarMoments then NoFFlagProfileRenderAvatarMoments else nil,
+		if FFlagProfileRenderAvatarMoments then NoFFlagMomentsToastOverlayAboveSheetsModule else nil,
 		p1.openProfile, p1.openOwnMoments,
 		if FFlagMomentsCreateAvatarPosts then p1.openAvatarMomentsCreation else nil,
 		p1.openMomentsFeedReport, p1.openMomentCommentReport, p1.openBlockUser,
@@ -84,11 +85,11 @@ return function(p1)
 			})
 		end, {})
 	end
-	local NoFFlagMomentsOverlaysInTopShellOnlyModule = not FFlagMomentsOverlaysInTopShellOnlyModule or NoFFlagProfileRenderAvatarMoments
+	local NoFFlagMomentsOverlaysInTopShellOnlyModule = not FFlagMomentsOverlaysInTopShellOnlyModule or NoFFlagMomentsToastOverlayAboveSheetsModule
 	
 	return ReactModule.createElement(MomentsSessionContextModule.MomentsSessionContext.Provider, { value = p1.sessionStore }, {
 		Host = ReactModule.createElement(MomentsHostContextModule.MomentsHostContext.Provider, { value = UseMemoResult }, {
-			Content = ReactModule.createElement(ReactModule.Fragment, nil, p1.children, if NoFFlagMomentsOverlaysInTopShellOnlyModule then ReactModule.createElement(ExperienceDetailsSheet) else nil, if FFlagMomentsComments and SheetModule ~= nil and NoFFlagMomentsOverlaysInTopShellOnlyModule then ReactModule.createElement(SheetModule.CommentsSheetContainer) else nil, if FFlagMomentsCreatorAnalyticsModule and PostInsightsModule ~= nil and NoFFlagMomentsOverlaysInTopShellOnlyModule then ReactModule.createElement(PostInsightsModule.PostInsightsPageContainer) else nil, if FFlagMomentsPostFeedback and NoFFlagMomentsOverlaysInTopShellOnlyModule then ReactModule.createElement(getPostStatusCardContainer()) else nil, if NoFFlagMomentsOverlaysInTopShellOnlyModule then ReactModule.createElement(ToastOverlayModule) else nil, if FFlagMomentsEngagementToastsModule and EngagementToastPresenterModule ~= nil and NoFFlagMomentsOverlaysInTopShellOnlyModule then ReactModule.createElement(EngagementToastPresenterModule) else nil)
+			Content = ReactModule.createElement(ReactModule.Fragment, nil, p1.children, if NoFFlagMomentsOverlaysInTopShellOnlyModule then ReactModule.createElement(ExperienceDetailsSheet) else nil, if FFlagMomentsComments and SheetModule ~= nil and NoFFlagMomentsOverlaysInTopShellOnlyModule then ReactModule.createElement(SheetModule.CommentsSheetContainer) else nil, if FFlagMomentsCreatorAnalyticsModule and PostInsightsModule ~= nil and NoFFlagMomentsOverlaysInTopShellOnlyModule then ReactModule.createElement(PostInsightsModule.PostInsightsPageContainer) else nil, if FFlagMomentsPostFeedback and NoFFlagMomentsOverlaysInTopShellOnlyModule then ReactModule.createElement(getPostStatusCardContainer()) else nil, if NoFFlagMomentsOverlaysInTopShellOnlyModule then ReactModule.createElement(ToastOverlayModule, if FFlagMomentsToastOverlayAboveSheetsModule then { isTopShell = NoFFlagMomentsToastOverlayAboveSheetsModule } else nil) else nil, if FFlagMomentsEngagementToastsModule and EngagementToastPresenterModule ~= nil and NoFFlagMomentsOverlaysInTopShellOnlyModule then ReactModule.createElement(EngagementToastPresenterModule) else nil)
 		})
 	})
 end

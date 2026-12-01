@@ -579,6 +579,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,兑换兑换码
 CommonUI.Features.Label.ReportLogs,举报日志
 CommonUI.Features.Label.ReportLogsSentenceCase,报告日志
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,已发送
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,条款
@@ -586,7 +587,7 @@ CommonUI.Features.Label.TermsOfUse,使用条款
 CommonUI.Features.Label.TheHunt,Roblox 活动
 CommonUI.Features.Label.Trades,交易
 CommonUI.Features.Label.Unchecked,未验证
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,连接至
 CommonUI.Features.NavBar.Build,构建
@@ -890,9 +891,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Title,提�
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Body,13 岁以下用户无法提出玩家支持请求。
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,功能不可用
 CoreScripts.InGameMenu.Action.DontLeaveGame,不离开
-CoreScripts.InGameMenu.Action.DontResetCharacter,不重置
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,不要重生
-CoreScripts.InGameMenu.Action.ResetCharacter,
 CoreScripts.InGameMenu.Actions.AcceptFriend,
 CoreScripts.InGameMenu.Actions.AddFriend,
 CoreScripts.InGameMenu.Actions.BlockPlayer,屏蔽玩家
@@ -1091,7 +1090,6 @@ CoreScripts.InGameMenu.PageTitle.VRComfortSettings,舒适度设置
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,切换服务器
 CoreScripts.InGameMenu.Prompt.BackToHome,是，返回首页
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,是否确定要离开体验？
-CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter,确定要重置角色吗？
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,是否确定要重生角色？
 CoreScripts.InGameMenu.Prompt.LeaveGame,是，离开
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,如果你离开体验，你将丢失所有未保存的进度。
@@ -3700,6 +3698,7 @@ Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend,移除信赖的好友
 Feature.Friends.TrustedFriend.AddBack.Header,“信赖的好友”请求
 Feature.Friends.TrustedFriend.Info.Modal.Header,新的信赖好友
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,添加信赖的好友
+Feature.Friends.TrustedFriend.Label.Title,信赖的好友
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name}现已成为你的信赖好友
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,信赖的好友已移除
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,“信赖的好友”请求已发送

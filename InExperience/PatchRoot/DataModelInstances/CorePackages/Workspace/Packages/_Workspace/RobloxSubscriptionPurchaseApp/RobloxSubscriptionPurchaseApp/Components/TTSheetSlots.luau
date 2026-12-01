@@ -28,6 +28,7 @@ local FFlagClaimSheetWaitForCampaignStringsModule = require(RobloxSubscriptionPu
 local FIntClaimSheetCopyWaitSecondsModule = require(RobloxSubscriptionPurchaseApp.Flags.FIntClaimSheetCopyWaitSeconds)
 local FFlagTTOnboardingSheetModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagTTOnboardingSheet)
 local FFlagOnboardingSheetLayout = require(Parent.SharedFlags).FFlagOnboardingSheetLayout
+local FFlagOnboardingSheetCompactHero = require(Parent.SharedFlags).FFlagOnboardingSheetCompactHero
 
 if FFlagTTOnboardingSheetModule then
 	FoundationCloudAssetsModule.preloadAsset("pictograms/gift")
@@ -85,12 +86,19 @@ local list = {
 }
 
 return function(p1)
-	-- upvalues: FFlagOnboardingSheetLayout (copy), UseTokensFunction (copy), SignalsReactModule (copy), CampaignLocalizationsModule (copy), FFlagClaimSheetWaitForCampaignStringsModule (copy), UseCampaignStringsLoadingModule (copy), getRequiredCampaignStrings (copy), FIntClaimSheetCopyWaitSecondsModule (copy), ReactModule (copy), getCampaignCopy (copy), UsePlaceholderLocalizationModule (copy), config (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), TransitionToErrorModule (copy), ErrorReasonModule (copy), list (copy), FeatureRowModule (copy), FoundationCloudAssetsModule (copy), View (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), LegalDisclosureModule (copy), Sheet (copy), PlusHeroContentModule (copy), Loading (copy), IconSize (copy)
+	-- upvalues: FFlagOnboardingSheetLayout (copy), UseTokensFunction (copy), FFlagOnboardingSheetCompactHero (copy), SignalsReactModule (copy), CampaignLocalizationsModule (copy), FFlagClaimSheetWaitForCampaignStringsModule (copy), UseCampaignStringsLoadingModule (copy), getRequiredCampaignStrings (copy), FIntClaimSheetCopyWaitSecondsModule (copy), ReactModule (copy), getCampaignCopy (copy), UsePlaceholderLocalizationModule (copy), config (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), TransitionToErrorModule (copy), ErrorReasonModule (copy), list (copy), FeatureRowModule (copy), FoundationCloudAssetsModule (copy), View (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), LegalDisclosureModule (copy), Sheet (copy), PlusHeroContentModule (copy), Loading (copy), IconSize (copy)
 	local Padding = nil
+	local Offset = 0
 	
 	if FFlagOnboardingSheetLayout then
 		local UseTokensResult = UseTokensFunction()
-		local _UDim = UDim.new(0, UseTokensResult.Padding.Medium - UseTokensResult.Margin.Small)
+		local Medium = UseTokensResult.Padding.Medium
+		
+		if FFlagOnboardingSheetCompactHero then
+			Offset = 180 * UseTokensResult.Config.UI.Scale + UseTokensResult.Padding.XLarge
+			Medium = UseTokensResult.Padding.XLarge
+		end
+		local _UDim = UDim.new(0, Medium - UseTokensResult.Margin.Small)
 		Padding = {
 			top = UDim.new(0, UseTokensResult.Padding.Medium - UseTokensResult.Padding.Small - UseTokensResult.Margin.Small),
 			bottom = _UDim,
@@ -153,8 +161,8 @@ return function(p1)
 	local Element = ReactModule.createElement(View, {
 		LayoutOrder = 1,
 		tag = {
-			["row wrap align-x-center gap-small size-full-0 auto-xy"] = FFlagOnboardingSheetLayout,
-			["row wrap align-x-center gap-medium size-full-0 auto-xy"] = not FFlagOnboardingSheetLayout
+			["row wrap align-x-center gap-small size-full-0 auto-xy"] = FFlagOnboardingSheetLayout and not FFlagOnboardingSheetCompactHero,
+			["row wrap align-x-center gap-medium size-full-0 auto-xy"] = not FFlagOnboardingSheetLayout or FFlagOnboardingSheetCompactHero
 		}
 	}, {
 		Claim = ReactModule.createElement(Button, {
@@ -177,10 +185,17 @@ return function(p1)
 	
 	return {
 		Header = if FFlagOnboardingSheetLayout then nil else ReactModule.createElement(Sheet.Header, { hasCloseAffordance = true }),
-		FullBleed = if FFlagOnboardingSheetLayout then ReactModule.createElement(Sheet.FullBleed, { media = "", aspectRatio = 1.7777777777777777 }, {
+		FullBleed = if FFlagOnboardingSheetLayout then ReactModule.createElement(Sheet.FullBleed, {
+			media = "",
+			height = if FFlagOnboardingSheetCompactHero then UDim.new(0, Offset) else nil,
+			aspectRatio = if FFlagOnboardingSheetCompactHero then nil else 1.7777777777777777
+		}, {
 			Hero = ReactModule.createElement(View, {
-				tag = "row align-x-center align-y-center size-full radius-top-large bg-shift-100",
-				testId = "BlackbirdSheet--tt-hero"
+				testId = "BlackbirdSheet--tt-hero",
+				tag = {
+					["row align-x-center align-y-bottom size-full radius-top-large bg-shift-100"] = FFlagOnboardingSheetCompactHero,
+					["row align-x-center align-y-center size-full radius-top-large bg-shift-100"] = not FFlagOnboardingSheetCompactHero
+				}
 			}, {
 				Pictogram = ReactModule.createElement(PlusHeroContentModule, {
 					layoutOrder = 1,
@@ -195,7 +210,8 @@ return function(p1)
 		}, {
 			Body = ReactModule.createElement(View, {
 				tag = {
-					["col gap-medium size-full-0 auto-y padding-x-medium"] = FFlagOnboardingSheetLayout,
+					["col gap-medium size-full-0 auto-y padding-x-xlarge"] = FFlagOnboardingSheetLayout and FFlagOnboardingSheetCompactHero,
+					["col gap-medium size-full-0 auto-y padding-x-medium"] = FFlagOnboardingSheetLayout and not FFlagOnboardingSheetCompactHero,
 					["col gap-large size-full-0 auto-y"] = not FFlagOnboardingSheetLayout
 				}
 			}, {
@@ -205,7 +221,8 @@ return function(p1)
 					accentPictogram = if FFlagOnboardingSheetLayout then nil else PictogramsPlus,
 					title = if FFlagClaimSheetWaitForCampaignStringsModule and Title == "" then nil else Title,
 					subtitle = if FFlagClaimSheetWaitForCampaignStringsModule and Description == "" then nil else Description,
-					omitsMissingTitle = if FFlagClaimSheetWaitForCampaignStringsModule then true else nil
+					omitsMissingTitle = if FFlagClaimSheetWaitForCampaignStringsModule then true else nil,
+					widensTitleGap = if FFlagOnboardingSheetLayout and FFlagOnboardingSheetCompactHero then true else nil
 				}),
 				CopyLoading = if FFlagClaimSheetWaitForCampaignStringsModule and IsLoading then ReactModule.createElement(View, {
 					LayoutOrder = 2,
@@ -217,8 +234,8 @@ return function(p1)
 				Benefits = ReactModule.createElement(View, {
 					LayoutOrder = 2,
 					tag = {
-						["col align-x-left gap-xsmall size-full-0 auto-y"] = FFlagOnboardingSheetLayout,
-						["col align-x-left gap-small size-full-0 auto-y"] = not FFlagOnboardingSheetLayout
+						["col align-x-left gap-xsmall size-full-0 auto-y"] = FFlagOnboardingSheetLayout and not FFlagOnboardingSheetCompactHero,
+						["col align-x-left gap-small size-full-0 auto-y"] = not FFlagOnboardingSheetLayout or FFlagOnboardingSheetCompactHero
 					}
 				}, Elements)
 			})

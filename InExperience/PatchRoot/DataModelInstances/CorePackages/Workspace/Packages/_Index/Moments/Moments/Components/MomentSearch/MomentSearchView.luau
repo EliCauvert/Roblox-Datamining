@@ -10,6 +10,7 @@ local _ = require(Moments.Components.Feed.FeedTypes)
 local MomentsFeedSurfaceModule = require(Moments.Components.MomentsFeedSurface)
 local MomentsBackHeaderModule = require(Moments.Components.MomentsBackHeader)
 local MomentOverlayInsetContextModule = require(Moments.Components.Feed.Items.Moment.MomentOverlayInsetContext)
+local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
 local View = FoundationModule.View
 local Text = FoundationModule.Text
 local ScrollView = FoundationModule.ScrollView
@@ -22,7 +23,7 @@ local EventMap = {
 local function noop() end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FoundationModule (copy), Enums (copy), View (copy), MomentSearchTileViewModule (copy), Text (copy), MomentsBackHeaderModule (copy), FocusNavigationUtilsModule (copy), EventMap (copy), noop (copy), BuilderIconsModule (copy), ScrollView (copy), MomentOverlayInsetContextModule (copy), MomentsFeedSurfaceModule (copy)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), Enums (copy), View (copy), MomentSearchTileViewModule (copy), Text (copy), MomentsBackHeaderModule (copy), FocusNavigationUtilsModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), EventMap (copy), noop (copy), BuilderIconsModule (copy), ScrollView (copy), MomentOverlayInsetContextModule (copy), MomentsFeedSurfaceModule (copy)
 	local Elements = {}
 	
 	for LayoutOrder, topic in p1.topics do
@@ -79,6 +80,7 @@ return function(p1)
 	return ReactModule.createElement(FocusNavigationUtilsModule.FocusRoot, {
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.CentralOverlay,
+		isFocusable = if FFlagMomentsContextualMenuFocusNavigationModule then p1.isFocusable else nil,
 		eventMap = EventMap,
 		eventHandlers = p1.backEventHandlers
 	}, {

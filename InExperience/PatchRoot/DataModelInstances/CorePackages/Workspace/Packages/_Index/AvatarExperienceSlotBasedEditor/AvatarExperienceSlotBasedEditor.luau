@@ -12,7 +12,8 @@ return {
 		CloseableHeader = require(script.Components.CloseableHeader),
 		AXPartialPageModal = require(script.Components.AXPartialPageModal),
 		OutfitDetailsActionBar = require(script.Components.OutfitDetails.ActionBar.OutfitDetailsActionBarContainer),
-		OutfitDetailsTopBar = require(script.Components.OutfitDetails.TopBar.OutfitDetailsTopBarContainer)
+		OutfitDetailsTopBar = require(script.Components.OutfitDetails.TopBar.OutfitDetailsTopBarContainer),
+		InventorySearchTopBar = require(script.Components.InventorySearchTopBar.InventorySearchTopBarContainer)
 	},
 	Hooks = {
 		useSlotItemCardBreakpoints = require(script.Hooks.useSlotItemCardBreakpoints),

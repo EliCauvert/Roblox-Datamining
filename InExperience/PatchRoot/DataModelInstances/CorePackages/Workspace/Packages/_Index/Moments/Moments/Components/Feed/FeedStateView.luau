@@ -8,6 +8,7 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local _ = require(script.Parent.FeedTypes)
 local FeedMessageViewModule = require(script.Parent.FeedMessageView)
+local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
 local FFlagMomentsFeedErrorStateRedesignModule = require(Moments.Flags.FFlagMomentsFeedErrorStateRedesign)
 local FFlagMomentsParentTimeLimit = MomentsCommonModule.Flags.FFlagMomentsParentTimeLimit
 local FocusRoot = FocusNavigationUtilsModule.FocusRoot
@@ -31,10 +32,11 @@ local function _(p1, p2)
 end
 
 local function CenteredOverlay(p1)
-	-- upvalues: ReactModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), View (copy)
+	-- upvalues: ReactModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), View (copy)
 	return ReactModule.createElement(FocusRoot, {
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay,
+		isFocusable = if FFlagMomentsContextualMenuFocusNavigationModule then p1.isFocusable else nil,
 		frameProps = if p1.zIndex == nil then nil else { ZIndex = p1.zIndex }
 	}, {
 		Content = ReactModule.createElement(View, {
@@ -68,9 +70,9 @@ return function(p1)
 	local UseLocalizationResult = UseLocalizationFunction(config)
 	local Status = p1.status
 	
-	return if FFlagMomentsFeedErrorStateRedesignModule and Status == "Failed" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex }, {
+	return if FFlagMomentsFeedErrorStateRedesignModule and Status == "Failed" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, {
 		Message = ReactModule.createElement(FeedErrorMessage, { localized = UseLocalizationResult, onRetry = p1.onRetry })
-	}) elseif Status == "Failed" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex }, {
+	}) elseif Status == "Failed" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, {
 		Title = ReactModule.createElement(Text, {
 			LayoutOrder = 1,
 			tag = "size-full-0 auto-y text-heading-medium text-wrap text-align-x-center content-emphasis",
@@ -81,7 +83,7 @@ return function(p1)
 			tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-center content-default",
 			Text = UseLocalizationResult.failedMessage
 		})
-	}) elseif Status == "Empty" and p1.emptyState ~= nil then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex }, { EmptyState = p1.emptyState }) elseif Status == "Empty" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex }, {
+	}) elseif Status == "Empty" and p1.emptyState ~= nil then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, { EmptyState = p1.emptyState }) elseif Status == "Empty" then ReactModule.createElement(CenteredOverlay, { zIndex = p1.zIndex, isFocusable = p1.active }, {
 		Message = ReactModule.createElement(Text, {
 			LayoutOrder = 1,
 			tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-center content-emphasis",

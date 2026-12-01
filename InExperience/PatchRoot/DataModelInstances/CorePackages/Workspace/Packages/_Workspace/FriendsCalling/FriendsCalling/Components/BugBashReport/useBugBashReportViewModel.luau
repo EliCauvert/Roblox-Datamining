@@ -1,0 +1,119 @@
+﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
+local Parent = FriendsCalling.Parent
+local Players = game:GetService("Players")
+local ReactModule = require(Parent.React)
+local SignalsReactModule = require(Parent.SignalsReact)
+local GetRecentCallsStoreModule = require(FriendsCalling.Stores.GetRecentCallsStore)
+local LoggerModule = require(FriendsCalling.Logger)
+local GetBugBashParticipantsModule = require(FriendsCalling.Utils.getBugBashParticipants)
+local GetLocalUserIdModule = require(FriendsCalling.Utils.getLocalUserId)
+local SubmitBugBashReportModule = require(FriendsCalling.Utils.submitBugBashReport)
+local _ = require(script.Parent.BugBashReportView)
+local UseSignalStateFunction = SignalsReactModule.useSignalState
+local config = { caller = "Caller", callee = "Callee" }
+
+return function(p1)
+	-- upvalues: UseSignalStateFunction (copy), GetRecentCallsStoreModule (copy), ReactModule (copy), GetLocalUserIdModule (copy), GetBugBashParticipantsModule (copy), config (copy), Players (copy), SubmitBugBashReportModule (copy), LoggerModule (copy)
+	local UseSignalStateResult = UseSignalStateFunction(GetRecentCallsStoreModule(false).getRecentCalls)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
+	local UseStateResult1, UseStateResult2_1 = ReactModule.useState("")
+	local UseStateResult3, UseStateResult2_2 = ReactModule.useState({})
+	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(nil)
+	local UseStateResult5, UseStateResult2_4 = ReactModule.useState(nil)
+	local LocalUserIdModule = GetLocalUserIdModule()
+	local RecentCalls = {}
+	
+	for _, value in UseSignalStateResult do
+		if value.localUserId == LocalUserIdModule then
+			table.insert(RecentCalls, value)
+		end
+	end
+	local BugBashParticipantsModule = GetBugBashParticipantsModule(RecentCalls, LocalUserIdModule)
+	local Participants = {}
+	
+	for _, value1 in BugBashParticipantsModule do
+		local UserId = value1.userId
+		local Entry = config[value1.role]
+		
+		if value1.status ~= "" then
+			Entry = `{Entry} · {value1.status}`
+		end
+		table.insert(Participants, {
+			userId = UserId,
+			label = value1.name,
+			hint = `{Entry} · {value1.callId}`,
+			isChecked = UseStateResult3[UserId] == true,
+			onToggled = function()
+				-- upvalues: UseStateResult2_2 (copy), UserId (copy)
+				UseStateResult2_2(function(Tbl)
+					-- upvalues: UserId (upval)
+					local Copy = table.clone(Tbl)
+					
+					if Tbl[UserId] then
+						Copy[UserId] = nil
+						
+						return Copy
+					else
+						Copy[UserId] = true
+						
+						return Copy
+					end
+				end)
+			end
+		})
+	end
+	return {
+		displayOrder = p1.displayOrder,
+		isAutoFocusRoot = p1.isInExperience,
+		isOpen = UseStateResult,
+		onOpen = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult2_3 (copy), UseStateResult2_4 (copy), UseStateResult2 (copy)
+			UseStateResult2_3(nil)
+			UseStateResult2_4(nil)
+			UseStateResult2(true)
+		end, {}),
+		onClose = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult2 (copy)
+			UseStateResult2(false)
+		end, {}),
+		description = UseStateResult1,
+		onDescriptionChanged = UseStateResult2_1,
+		recentCallCount = #RecentCalls,
+		participants = Participants,
+		isSubmitDisabled = string.match(UseStateResult1, "%S") == nil,
+		onSubmit = function()
+			-- upvalues: BugBashParticipantsModule (copy), UseStateResult3 (copy), Players (upval), p1 (copy), SubmitBugBashReportModule (upval), UseStateResult1 (copy), LocalUserIdModule (copy), RecentCalls (copy), LoggerModule (upval), UseStateResult2_3 (copy), UseStateResult2_4 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy)
+			local ReportedUserIds = {}
+			
+			for _, value in BugBashParticipantsModule do
+				if UseStateResult3[value.userId] then
+					table.insert(ReportedUserIds, value.userId)
+				end
+			end
+			local LocalPlayer = Players.LocalPlayer
+			local Success, Result = pcall(SubmitBugBashReportModule, p1.logReporterService or game:GetService("LogReporterService"), {
+				description = UseStateResult1,
+				userId = LocalUserIdModule,
+				username = if LocalPlayer then LocalPlayer.Name else nil,
+				isInExperience = p1.isInExperience,
+				recentCalls = RecentCalls,
+				reportedUserIds = ReportedUserIds
+			})
+			
+			if Success then
+				LoggerModule:info("{} - submitted bug bash report {}: {}", script.Name, Result.reportId, Result.logUrl)
+				UseStateResult2_3(Result.reportId)
+				UseStateResult2_4(nil)
+				UseStateResult2_1("")
+				UseStateResult2_2({})
+				
+				return
+			else
+				LoggerModule:warning("{} - bug bash report failed: {}", script.Name, (tostring(Result)))
+				UseStateResult2_4("Couldn't send the report. Try again.")
+			end
+		end,
+		submittedReportId = UseStateResult4,
+		errorText = UseStateResult5
+	}
+end

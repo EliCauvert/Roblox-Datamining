@@ -10,6 +10,7 @@
 	pioneerAgeRestrictedActionClicked = require(script.pioneerAgeRestrictedActionClicked),
 	pioneerAgeRestrictedBlocked = require(script.pioneerAgeRestrictedBlocked),
 	pioneerAgeRestrictedInterstitialImpression = require(script.pioneerAgeRestrictedInterstitialImpression),
+	pioneerAgeRestrictedLinkOutFailed = require(script.pioneerAgeRestrictedLinkOutFailed),
 	usernameSuggestionShown = require(script.usernameSuggestionShown),
 	authAccountPickerAccountsFetched = require(script.authAccountPickerAccountsFetched)
 }

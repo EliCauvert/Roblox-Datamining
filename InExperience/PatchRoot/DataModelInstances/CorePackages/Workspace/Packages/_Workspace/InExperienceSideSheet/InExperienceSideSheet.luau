@@ -39,6 +39,9 @@ return {
 	getSideSheetAnimationDuration = function()
 		return require(script.Utils.getSideSheetAnimationDuration)()
 	end,
+	useDeferUntilSideSheetSettled = function(p1, p2)
+		return require(script.Hooks.useDeferUntilSideSheetSettled)(p1, p2)
+	end,
 	getSideSheetDrawerWidth = function(p1)
 		return require(script.Utils.getSideSheetDrawerWidth)(p1)
 	end,

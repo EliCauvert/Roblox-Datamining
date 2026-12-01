@@ -23,6 +23,7 @@ local FFlagCategoryLoggingInShopPurchaseModule = require(InExperienceShop.Flags.
 local FFlagEnableDiscountOnInShopTileModule = require(InExperienceShop.Flags.FFlagEnableDiscountOnInShopTile)
 local FFlagLuaAppEnableGamePassFreeTrialsModule = require(InExperienceShop.Flags.FFlagLuaAppEnableGamePassFreeTrials)
 local FFlagUseOverMediaOnAllFreeTrialBadgesModule = require(InExperienceShop.Flags.FFlagUseOverMediaOnAllFreeTrialBadges)
+local FoundationBadgeOverMediaAdaptive = FoundationModule.Utility.Flags.FoundationBadgeOverMediaAdaptive
 local FFlagEnableFreeTrialTopBarChipModule = require(InExperienceShop.Flags.FFlagEnableFreeTrialTopBarChip)
 local FFlagEnableGamePassTrialUnifiedLoggingModule = require(InExperienceShop.Flags.FFlagEnableGamePassTrialUnifiedLogging)
 local GetIconRichTextFunction = FoundationModule.Utility.getIconRichText
@@ -37,14 +38,14 @@ local config = {
 }
 
 local function TrialBadge(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), UseTokensFunction (copy), FFlagUseOverMediaOnAllFreeTrialBadgesModule (copy), Enums (copy), ReactModule (copy), Badge (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), UseTokensFunction (copy), FFlagUseOverMediaOnAllFreeTrialBadgesModule (copy), Enums (copy), FoundationBadgeOverMediaAdaptive (copy), ReactModule (copy), Badge (copy)
 	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseTokensResult = UseTokensFunction()
 	
 	return ReactModule.createElement(Badge, {
 		testId = "ShopItemTile-TrialBadge",
 		text = if p1.freeTrialStatus == "active" then UseLocalizationResult.active elseif p1.freeTrialStatus == "redeemed" then UseLocalizationResult.keepIt else UseLocalizationResult.trial,
-		variant = if FFlagUseOverMediaOnAllFreeTrialBadgesModule or p1.freeTrialStatus ~= "active" then Enums.BadgeVariant.OverMedia else Enums.BadgeVariant.Emphasis,
+		variant = if FFlagUseOverMediaOnAllFreeTrialBadgesModule or p1.freeTrialStatus ~= "active" then if FoundationBadgeOverMediaAdaptive then Enums.BadgeVariant.OverMediaWhite else Enums.BadgeVariant.OverMedia else Enums.BadgeVariant.Emphasis,
 		size = Enums.BadgeSize.Small,
 		Position = UDim2.fromOffset(UseTokensResult.Gap.Small, UseTokensResult.Gap.Small)
 	})

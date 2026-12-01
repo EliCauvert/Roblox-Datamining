@@ -1,18 +1,26 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
+local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
+local InputHandlersModule = require(Parent.InputHandlers)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local ReactModule = require(Parent.React)
+local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
+local ReactUtilsModule = require(Parent.ReactUtils)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsReactModule = require(Parent.SignalsReact)
 local Speaker = BuilderIconsModule.Icon.Speaker
 local SpeakerSlash = BuilderIconsModule.Icon.SpeakerSlash
 local ThreeDotsVertical = BuilderIconsModule.Icon.ThreeDotsVertical
+local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
+local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local IconButton = FoundationModule.IconButton
 local Menu = FoundationModule.Menu
 local View = FoundationModule.View
+local UseFocusOnMountFunction = FocusNavigationUtilsModule.useFocusOnMount
+local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseToggleStateFunction = MomentsCommonModule.Hooks.useToggleState
 local CheckDebugAccessModule = require(Moments.Utils.checkDebugAccess)
@@ -39,6 +47,7 @@ local FFlagMomentsRenderAvatarPostsInFeed = SharedFlagsModule.FFlagMomentsRender
 local FFlagMomentsServeEDPVideos = SharedFlagsModule.FFlagMomentsServeEDPVideos
 local MomentsUseSmallOverflowMenu = game:DefineFastFlag("MomentsUseSmallOverflowMenu", false)
 local MomentsReportButtonAnalytics = game:DefineFastFlag("MomentsReportButtonAnalytics", false)
+local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
 local FFlagMomentsPersonalizedRecommendationsEntryPointModule = require(Moments.Flags.FFlagMomentsPersonalizedRecommendationsEntryPoint)
 local FFlagMomentsCreatorAnalyticsModule = require(Moments.Flags.FFlagMomentsCreatorAnalytics)
 local FFlagMomentsRecommendationContentTypeModule = require(Moments.Flags.FFlagMomentsRecommendationContentType)
@@ -72,9 +81,66 @@ local config = {
 local Frozen = table.freeze({
 	label = "Feature.AccountSettings.Heading.Tab.PersonalizedRecommendations"
 })
+local EventMap = {
+	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
+	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
+}
+
+local function useContextualMenuFocusNavigation(IsFocusable, IsDisabled, Callback)
+	-- upvalues: ReactFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), EventMap (copy), UseFocusOnMountFunction (copy), ReactUtilsModule (copy)
+	local GuiService = game:GetService("GuiService")
+	local UseFocusGuiObjectResult = ReactFocusNavigationModule.useFocusGuiObject()
+	local UseRegistryEntryResult = FocusNavigationUtilsModule.FocusNavigableSurfaceRegistry.useRegistryEntry(FocusNavigableSurfaceIdentifierEnum.ModerationOverlay)
+	local UseRegistryEntryResult1 = FocusNavigationUtilsModule.FocusNavigableSurfaceRegistry.useRegistryEntry(FocusNavigableSurfaceIdentifierEnum.CentralOverlay)
+	local UseRefResult = ReactModule.useRef(nil)
+	local UseRefResult1 = ReactModule.useRef(nil)
+	local NoCurrent: boolean = UseRegistryEntryResult1 ~= nil and (UseRefResult.current == nil or not UseRefResult.current:IsDescendantOf(UseRegistryEntryResult1))
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: GuiService (copy), UseRefResult1 (copy), Callback (copy), UseRefResult (copy), IsDisabled (copy), UseFocusGuiObjectResult (copy)
+		local SelectedCoreObject = GuiService.SelectedCoreObject
+		local Current = UseRefResult1.current
+		local IsSelectedCoreObjectMatch = Current ~= nil and (SelectedCoreObject ~= nil and (SelectedCoreObject == Current or SelectedCoreObject:IsDescendantOf(Current)))
+		Callback()
+		
+		if IsSelectedCoreObjectMatch and UseRefResult.current ~= nil and not IsDisabled then
+			UseFocusGuiObjectResult(UseRefResult.current, false)
+		end
+	end, {
+		GuiService,
+		Callback,
+		UseFocusGuiObjectResult,
+		IsDisabled
+	})
+	local UseDefaultFocusBehaviorResult, UseDefaultFocusBehaviorResult2 = ReactFocusNavigationModule.useDefaultFocusBehavior((UseFocusRootFunction({
+		shouldRestoreFocus = false,
+		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.ContextualMenu,
+		isFocusable = IsFocusable,
+		isAutoFocusRoot = IsFocusable and (UseRegistryEntryResult == nil and not NoCurrent),
+		eventMap = EventMap,
+		eventHandlers = ReactModule.useMemo(function()
+			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseResult (copy)
+			return {
+				[FocusNavigationEventNameEnum.NavigateBack] = {
+					handler = InputHandlersModule.onRelease(function(p1)
+						-- upvalues: UseResult (upval)
+						UseResult()
+						p1:cancel()
+					end)
+				}
+			}
+		end, { UseResult })
+	})))
+	
+	return {
+		menuRef = ReactUtilsModule.useComposedRef(UseDefaultFocusBehaviorResult2, UseRefResult1),
+		defaultFocusRef = UseFocusOnMountFunction(UseDefaultFocusBehaviorResult),
+		triggerRef = UseRefResult,
+		closeMenu = UseResult
+	}
+end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), FFlagMomentsCreatorAnalyticsModule (copy), PostInsightsStringsModule (copy), FFlagMomentsPersonalizedRecommendationsEntryPointModule (copy), Frozen (copy), UseFeedFunction (copy), SignalsReactModule (copy), GetMomentsCapabilitiesFunction (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsServeEDPVideos (copy), UseMomentsHostFunction (copy), UseToggleStateFunction (copy), ReactModule (copy), FFlagMomentsOverflowButtonAnalyticsModule (copy), MakeFeedActionFieldsModule (copy), LocalPlayer (copy), FireAnalyticsEventFunction (copy), EventNames (copy), UseMomentsSessionFunction (copy), GetMomentsPreferencesStoreModule (copy), GetModeratedItemsStoreModule (copy), GetToastStoreModule (copy), CheckDebugAccessModule (copy), ReportMomentModule (copy), MakeRecommendationAttributionModule (copy), FFlagMomentsRecommendationContentTypeModule (copy), SignalActionTypeModule (copy), MomentsReportButtonAnalytics (copy), ReportMomentsEngagementFunction (copy), GetPostFeedItemIdModule (copy), ReportModalCovering (copy), GetFFlagMomentsCoachmarkPersistenceFunction (copy), DismissPostInsightsCoachmarkModule (copy), GetPostInsightsPageStoreModule (copy), Parent (copy), AccountSettingsCoveringModule (copy), RecommendationSource (copy), FoundationModule (copy), FFlagMomentsOptimisticProfilePending (copy), Menu (copy), MomentsUseSmallOverflowMenu (copy), IconButton (copy), ThreeDotsVertical (copy), PostInsightsCoachmarkModule (copy), ReportMomentDialogModule (copy), IpReportConfirmationDialogModule (copy), Moments (copy), View (copy), SpeakerSlash (copy), Speaker (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), FFlagMomentsCreatorAnalyticsModule (copy), PostInsightsStringsModule (copy), FFlagMomentsPersonalizedRecommendationsEntryPointModule (copy), Frozen (copy), UseFeedFunction (copy), SignalsReactModule (copy), GetMomentsCapabilitiesFunction (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsServeEDPVideos (copy), UseMomentsHostFunction (copy), UseToggleStateFunction (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), useContextualMenuFocusNavigation (copy), ReactModule (copy), FFlagMomentsOverflowButtonAnalyticsModule (copy), MakeFeedActionFieldsModule (copy), LocalPlayer (copy), FireAnalyticsEventFunction (copy), EventNames (copy), UseMomentsSessionFunction (copy), GetMomentsPreferencesStoreModule (copy), GetModeratedItemsStoreModule (copy), GetToastStoreModule (copy), CheckDebugAccessModule (copy), ReportMomentModule (copy), MakeRecommendationAttributionModule (copy), FFlagMomentsRecommendationContentTypeModule (copy), SignalActionTypeModule (copy), MomentsReportButtonAnalytics (copy), ReportMomentsEngagementFunction (copy), GetPostFeedItemIdModule (copy), ReportModalCovering (copy), GetFFlagMomentsCoachmarkPersistenceFunction (copy), DismissPostInsightsCoachmarkModule (copy), GetPostInsightsPageStoreModule (copy), Parent (copy), AccountSettingsCoveringModule (copy), RecommendationSource (copy), FoundationModule (copy), FFlagMomentsOptimisticProfilePending (copy), Menu (copy), MomentsUseSmallOverflowMenu (copy), IconButton (copy), ThreeDotsVertical (copy), PostInsightsCoachmarkModule (copy), ReportMomentDialogModule (copy), IpReportConfirmationDialogModule (copy), Moments (copy), View (copy), SpeakerSlash (copy), Speaker (copy)
 	local UseLocalizationResult = UseLocalizationFunction(config)
 	local Analytics = if FFlagMomentsCreatorAnalyticsModule then UseLocalizationFunction(PostInsightsStringsModule.MENU_KEYS).analytics else ""
 	local Label = if FFlagMomentsPersonalizedRecommendationsEntryPointModule then UseLocalizationFunction(Frozen).label else ""
@@ -84,6 +150,18 @@ return function(p1)
 	local IsEdpVideo: boolean = FFlagMomentsServeEDPVideos and p1.moment.entityType == "edpVideo"
 	local OpenMomentsFeedReportFunction = UseMomentsHostFunction().openMomentsFeedReport
 	local UseToggleStateResult = UseToggleStateFunction()
+	local MenuRef = nil
+	local DefaultFocusRef = nil
+	local TriggerRef = nil
+	local CloseMenuFunction = UseToggleStateResult.disable
+	
+	if FFlagMomentsContextualMenuFocusNavigationModule then
+		local UseContextualMenuFocusNavigationResult = useContextualMenuFocusNavigation(UseToggleStateResult.enabled, p1.isDisabled, UseToggleStateResult.disable)
+		MenuRef = UseContextualMenuFocusNavigationResult.menuRef
+		DefaultFocusRef = UseContextualMenuFocusNavigationResult.defaultFocusRef
+		TriggerRef = UseContextualMenuFocusNavigationResult.triggerRef
+		CloseMenuFunction = UseContextualMenuFocusNavigationResult.closeMenu
+	end
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local v1 = nil
 	local UseStateResult2_1 = nil
@@ -117,9 +195,9 @@ return function(p1)
 	local UseStateResult1, UseStateResult2_2 = ReactModule.useState(false)
 	local ReportCode, v2 = ReactModule.useState("------")
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseToggleStateResult (copy), FFlagMomentsOverflowButtonAnalyticsModule (upval), p1 (copy), MakeFeedActionFieldsModule (upval), LocalPlayer (upval), FireAnalyticsEventFunction (upval), EventNames (upval)
+		-- upvalues: UseToggleStateResult (copy), CloseMenuFunction (ref), FFlagMomentsOverflowButtonAnalyticsModule (upval), p1 (copy), MakeFeedActionFieldsModule (upval), LocalPlayer (upval), FireAnalyticsEventFunction (upval), EventNames (upval)
 		if UseToggleStateResult.enabled then
-			UseToggleStateResult.disable()
+			CloseMenuFunction()
 			
 			return
 		end
@@ -137,7 +215,7 @@ return function(p1)
 	end, {
 		UseToggleStateResult.enabled,
 		UseToggleStateResult.enable,
-		UseToggleStateResult.disable,
+		CloseMenuFunction,
 		if FFlagMomentsOverflowButtonAnalyticsModule then p1.moment else false
 	})
 	local UseMomentsSessionResult = UseMomentsSessionFunction()
@@ -147,33 +225,33 @@ return function(p1)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(UseMomentsSessionResult.getHideDetails)
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState(MomentsPreferencesStoreModule.getMinimized)
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseToggleStateResult (copy), UseMomentsSessionResult (copy), FireAnalyticsEventFunction (upval), EventNames (upval), p1 (copy)
-		UseToggleStateResult.disable()
+		-- upvalues: CloseMenuFunction (ref), UseMomentsSessionResult (copy), FireAnalyticsEventFunction (upval), EventNames (upval), p1 (copy)
+		CloseMenuFunction()
 		UseMomentsSessionResult.toggleFeedDetailVisibility()
 		FireAnalyticsEventFunction(EventNames.FeedHideDetailsButtonPressed, { momentId = p1.moment.momentId })
 	end, {
 		p1.moment,
-		UseToggleStateResult.disable,
+		CloseMenuFunction,
 		UseMomentsSessionResult.toggleFeedDetailVisibility
 	})
 	local UseResult4 = ReactModule.useCallback(function()
-		-- upvalues: UseToggleStateResult (copy), MomentsPreferencesStoreModule (copy), FireAnalyticsEventFunction (upval), EventNames (upval), p1 (copy)
-		UseToggleStateResult.disable()
+		-- upvalues: CloseMenuFunction (ref), MomentsPreferencesStoreModule (copy), FireAnalyticsEventFunction (upval), EventNames (upval), p1 (copy)
+		CloseMenuFunction()
 		MomentsPreferencesStoreModule.toggleFeedScaleType()
 		FireAnalyticsEventFunction(EventNames.FeedMinimizeButtonPressed, { momentId = p1.moment.momentId })
 	end, {
 		p1.moment,
-		UseToggleStateResult.disable,
+		CloseMenuFunction,
 		MomentsPreferencesStoreModule.toggleFeedScaleType
 	})
 	local UseResult5 = ReactModule.useCallback(function()
-		-- upvalues: CheckDebugAccessModule (upval), MomentsPreferencesStoreModule (copy), UseToggleStateResult (copy)
+		-- upvalues: CheckDebugAccessModule (upval), MomentsPreferencesStoreModule (copy), CloseMenuFunction (ref)
 		if CheckDebugAccessModule() then
 			MomentsPreferencesStoreModule.toggleFeedDebugMode()
 		end
-		UseToggleStateResult.disable()
+		CloseMenuFunction()
 	end, {
-		UseToggleStateResult.disable,
+		CloseMenuFunction,
 		MomentsPreferencesStoreModule.toggleFeedDebugMode
 	})
 	local UseResult6 = ReactModule.useCallback(function(p2, p3, p4)
@@ -186,7 +264,7 @@ return function(p1)
 		local v5 = nil
 		
 		if not p4 then
-			v3, v4, v98 = pcall(function()
+			v3, v4, v124 = pcall(function()
 				-- upvalues: ReportMomentModule (upval), p1 (upval), p2 (copy)
 				return ReportMomentModule(p1.moment.recommendationMetadata.feedItemId, p2):await()
 			end)
@@ -224,8 +302,8 @@ return function(p1)
 		UseLocalizationResult
 	})
 	local UseResult7 = ReactModule.useCallback(function()
-		-- upvalues: UseToggleStateResult (copy), MomentsReportButtonAnalytics (upval), ReportMomentsEngagementFunction (upval), GetPostFeedItemIdModule (upval), p1 (copy), FFlagMomentsServeEDPVideos (upval), IsEdpVideo (copy), OpenMomentsFeedReportFunction (copy), ReportModalCovering (upval), UseResult6 (copy), v2 (copy), UseStateResult2_2 (copy), UseResult (ref), UseStateResult2 (copy)
-		UseToggleStateResult.disable()
+		-- upvalues: CloseMenuFunction (ref), MomentsReportButtonAnalytics (upval), ReportMomentsEngagementFunction (upval), GetPostFeedItemIdModule (upval), p1 (copy), FFlagMomentsServeEDPVideos (upval), IsEdpVideo (copy), OpenMomentsFeedReportFunction (copy), ReportModalCovering (upval), UseResult6 (copy), v2 (copy), UseStateResult2_2 (copy), UseResult (ref), UseStateResult2 (copy)
+		CloseMenuFunction()
 		
 		if MomentsReportButtonAnalytics then
 			ReportMomentsEngagementFunction("report_click")
@@ -265,7 +343,7 @@ return function(p1)
 			return
 		end
 	end, {
-		UseToggleStateResult.disable, UseResult6, OpenMomentsFeedReportFunction,
+		CloseMenuFunction, UseResult6, OpenMomentsFeedReportFunction,
 		if FFlagMomentsServeEDPVideos then UseResult else nil, p1.moment,
 		if FFlagMomentsServeEDPVideos then IsEdpVideo else false
 	})
@@ -280,17 +358,17 @@ return function(p1)
 		end
 	end, {})
 	local UseResult10 = ReactModule.useCallback(function()
-		-- upvalues: UseToggleStateResult (copy), UseMomentsSessionResult (copy), p1 (copy)
-		UseToggleStateResult.disable()
+		-- upvalues: CloseMenuFunction (ref), UseMomentsSessionResult (copy), p1 (copy)
+		CloseMenuFunction()
 		UseMomentsSessionResult.requestDeletion(p1.moment.momentId, p1.moment.recommendationMetadata and p1.moment.recommendationMetadata.feedItemId, if p1.moment.recommendationMetadata then p1.moment.recommendationMetadata.tracingId else nil)
 	end, {
 		p1.moment,
-		UseToggleStateResult.disable,
+		CloseMenuFunction,
 		UseMomentsSessionResult.requestDeletion
 	})
 	local UseResult11 = if FFlagMomentsCreatorAnalyticsModule then ReactModule.useCallback(function()
-		-- upvalues: UseToggleStateResult (copy), p1 (copy), MakeFeedActionFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval), GetFFlagMomentsCoachmarkPersistenceFunction (upval), DismissPostInsightsCoachmarkModule (upval), GetPostInsightsPageStoreModule (upval)
-		UseToggleStateResult.disable()
+		-- upvalues: CloseMenuFunction (ref), p1 (copy), MakeFeedActionFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval), GetFFlagMomentsCoachmarkPersistenceFunction (upval), DismissPostInsightsCoachmarkModule (upval), GetPostInsightsPageStoreModule (upval)
+		CloseMenuFunction()
 		local RecommendationMetadata = p1.moment.recommendationMetadata
 		local Analytics = MakeFeedActionFieldsModule(p1.moment.momentId, if RecommendationMetadata == nil then nil else RecommendationMetadata.feedItemId, if RecommendationMetadata == nil then nil else RecommendationMetadata.tracingId, "analytics")
 		
@@ -303,14 +381,10 @@ return function(p1)
 		if p1.momentStore ~= nil then
 			GetPostInsightsPageStoreModule(false).open({ moment = p1.moment, momentStore = p1.momentStore })
 		end
-	end, {
-		p1.moment,
-		p1.momentStore or false,
-		UseToggleStateResult.disable
-	}) else nil
+	end, { p1.moment, p1.momentStore or false, CloseMenuFunction }) else nil
 	local UseResult12 = if FFlagMomentsPersonalizedRecommendationsEntryPointModule then ReactModule.useCallback(function()
-		-- upvalues: UseToggleStateResult (copy), p1 (copy), MakeFeedActionFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval), Parent (upval), AccountSettingsCoveringModule (upval)
-		UseToggleStateResult.disable()
+		-- upvalues: CloseMenuFunction (ref), p1 (copy), MakeFeedActionFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval), Parent (upval), AccountSettingsCoveringModule (upval)
+		CloseMenuFunction()
 		local RecommendationMetadata = p1.moment.recommendationMetadata
 		local PersonalizedRecommendations = MakeFeedActionFieldsModule(p1.moment.momentId, if RecommendationMetadata == nil then nil else RecommendationMetadata.feedItemId, if RecommendationMetadata == nil then nil else RecommendationMetadata.tracingId, "personalized_recommendations")
 		
@@ -326,7 +400,7 @@ return function(p1)
 			end
 		})
 		AccountSettingsCoveringModule.setCovering(true)
-	end, { p1.moment, UseToggleStateResult.disable }) else nil
+	end, { p1.moment, CloseMenuFunction }) else nil
 	local UseResult13 = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy)
 		if not p1.isDisabled then
@@ -350,11 +424,12 @@ return function(p1)
 		align = FoundationModule.Enums.PopoverAlign.End,
 		isOpen = UseToggleStateResult.enabled,
 		items = ReactModule.useMemo(function()
-			-- upvalues: UseSignalStateResult1 (copy), UseLocalizationResult (copy), UseResult3 (copy), IsIsAvatar (copy), UseSignalStateResult2 (copy), UseResult4 (copy), p1 (copy), FFlagMomentsServeEDPVideos (upval), IsEdpVideo (copy), LocalPlayer (upval), FoundationModule (upval), UseResult7 (copy), FFlagMomentsOptimisticProfilePending (upval), UseResult10 (copy), FFlagMomentsCreatorAnalyticsModule (upval), UseFeedResult (copy), RecommendationSource (upval), Analytics (ref), UseResult11 (ref), CheckDebugAccessModule (upval), UseResult5 (copy), UseResult12 (copy), IsRecommendationSourceMatch (copy), Label (ref)
+			-- upvalues: UseSignalStateResult1 (copy), DefaultFocusRef (ref), UseLocalizationResult (copy), UseResult3 (copy), IsIsAvatar (copy), UseSignalStateResult2 (copy), UseResult4 (copy), p1 (copy), FFlagMomentsServeEDPVideos (upval), IsEdpVideo (copy), LocalPlayer (upval), FoundationModule (upval), UseResult7 (copy), FFlagMomentsOptimisticProfilePending (upval), UseResult10 (copy), FFlagMomentsCreatorAnalyticsModule (upval), UseFeedResult (copy), RecommendationSource (upval), Analytics (ref), UseResult11 (ref), CheckDebugAccessModule (upval), UseResult5 (copy), UseResult12 (copy), IsRecommendationSourceMatch (copy), Label (ref)
 			local List = {
 				{
 					id = "details",
 					icon = if UseSignalStateResult1 then "icons/actions/viewOn" else "icons/actions/viewOff",
+					ref = DefaultFocusRef,
 					text = if UseSignalStateResult1 then UseLocalizationResult.showDetails else UseLocalizationResult.hideDetails,
 					onActivated = UseResult3
 				}
@@ -421,9 +496,11 @@ return function(p1)
 			FFlagMomentsCreatorAnalyticsModule and p1.momentStore or false,
 			FFlagMomentsCreatorAnalyticsModule and UseResult11 or false,
 			if FFlagMomentsCreatorAnalyticsModule then Analytics else false,
-			IsRecommendationSourceMatch, UseResult12 or false, Label
+			IsRecommendationSourceMatch, UseResult12 or false, Label,
+			FFlagMomentsContextualMenuFocusNavigationModule and DefaultFocusRef or false
 		}),
 		onPressedOutside = UseToggleStateResult.disable,
+		ref = MenuRef,
 		side = FoundationModule.Enums.PopoverSide.Left,
 		size = if MomentsUseSmallOverflowMenu then FoundationModule.Enums.InputSize.Small else nil
 	}, {
@@ -432,11 +509,12 @@ return function(p1)
 			icon = ThreeDotsVertical,
 			isDisabled = p1.isDisabled,
 			onActivated = UseResult2,
+			ref = TriggerRef,
 			size = FoundationModule.Enums.InputSize.Large
 		})
 	})
 	
-	if FFlagMomentsCreatorAnalyticsModule and (GetFFlagMomentsCoachmarkPersistenceFunction() and p1.momentStore ~= nil) and p1.moment.creatorId == (if LocalPlayer then LocalPlayer.UserId else nil) then
+	if FFlagMomentsCreatorAnalyticsModule and GetFFlagMomentsCoachmarkPersistenceFunction() and p1.momentStore ~= nil and p1.moment.creatorId == (if LocalPlayer then LocalPlayer.UserId else nil) then
 		Element = ReactModule.createElement(PostInsightsCoachmarkModule, {
 			moment = p1.moment,
 			momentStore = p1.momentStore,

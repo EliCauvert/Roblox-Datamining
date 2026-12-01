@@ -571,6 +571,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Codes verzilveren
 CommonUI.Features.Label.ReportLogs,Meldingslogboeken
 CommonUI.Features.Label.ReportLogsSentenceCase,
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Verzonden
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Voorwaarden
@@ -578,7 +579,7 @@ CommonUI.Features.Label.TermsOfUse,Gebruiksvoorwaarden
 CommonUI.Features.Label.TheHunt,Roblox-evenementen
 CommonUI.Features.Label.Trades,Ruilen
 CommonUI.Features.Label.Unchecked,Niet geverifieerd
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Verbinding maken met
 CommonUI.Features.NavBar.Build,Bouwen
@@ -882,9 +883,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.TextFilter.Title,Inze
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Body,Aanvragen van spelers voor ondersteuning zijn niet beschikbaar voor gebruikers jonger dan 13 jaar.
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,Functie niet beschikbaar
 CoreScripts.InGameMenu.Action.DontLeaveGame,Niet verlaten
-CoreScripts.InGameMenu.Action.DontResetCharacter,Niet resetten
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,Niet respawnen
-CoreScripts.InGameMenu.Action.ResetCharacter,
 CoreScripts.InGameMenu.Actions.AcceptFriend,Vriendschapsverzoek accepteren
 CoreScripts.InGameMenu.Actions.AddFriend,Vriend toevoegen
 CoreScripts.InGameMenu.Actions.BlockPlayer,Speler blokkeren
@@ -1083,7 +1082,6 @@ CoreScripts.InGameMenu.PageTitle.VRComfortSettings,Comfortinstellingen
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,Wisselen van server
 CoreScripts.InGameMenu.Prompt.BackToHome,"Ja, ga naar Startpagina"
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,Weet je zeker dat je het spel wilt verlaten?
-CoreScripts.InGameMenu.Prompt.ConfirmResetCharacter,Weet je zeker dat je je personage wilt resetten?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,Weet je zeker dat je je personage opnieuw wilt laten verschijnen?
 CoreScripts.InGameMenu.Prompt.LeaveGame,"Ja, verlaten"
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,"Als je de ervaring verlaat, kun je niet-opgeslagen voortgang verliezen."
@@ -3689,6 +3687,7 @@ Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend,Vertrouwde vriend verwi
 Feature.Friends.TrustedFriend.AddBack.Header,Vriendschapsverzoek voor vertrouwde vrienden gestuurd
 Feature.Friends.TrustedFriend.Info.Modal.Header,Nieuwe vertrouwde vriend
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Vertrouwde vriend toevoegen
+Feature.Friends.TrustedFriend.Label.Title,Vertrouwde vriend
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} is nu een vertrouwde vriend
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Vertrouwde vriend verwijderd
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,

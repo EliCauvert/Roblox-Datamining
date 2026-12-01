@@ -34,6 +34,8 @@ local FFlagFriendsChatSuggestedUsers = SharedFlagsModule.FFlagFriendsChatSuggest
 local AppChatChatLandingInitialFetchMinimumConversations = game:DefineFastInt("AppChatChatLandingInitialFetchMinimumConversations", 30)
 local FFlagAppChatRemoveConversationListDividerIxpEnabledModule = require(AppChat.Flags.FFlagAppChatRemoveConversationListDividerIxpEnabled)
 local FStringAppChatRemoveConversationListDividerIxpLayerModule = require(AppChat.Flags.FStringAppChatRemoveConversationListDividerIxpLayer)
+local FFlagAppChatReactionsIxpEnabledModule = require(AppChat.Flags.FFlagAppChatReactionsIxpEnabled)
+local LogReactionsIxpExposureModule = require(AppChat.Utils.logReactionsIxpExposure)
 local AppChatPerfChatLandingPaginationOnStartReachedUnits = game:DefineFastInt("AppChatPerfChatLandingPaginationOnStartReachedUnits", 1)
 local AppChatPerfChatLandingPaginationOnEndReachedUnits = game:DefineFastInt("AppChatPerfChatLandingPaginationOnEndReachedUnits", 10)
 local PartyPageCarouselExperimentation = require(Parent.SocialExperiments).PartyPageCarouselExperimentation
@@ -409,7 +411,7 @@ local function useLegacyListRef(ListRef, p3, Callback)
 end
 
 return ReactModule.memo(function(p3)
-	-- upvalues: CryoModule (copy), config1 (copy), UseTokensFunction (copy), usePagination (copy), useUnderfillPagination (copy), useConversationListScrollbar (copy), useScrollTracking (copy), ReactModule (copy), ConversationRowLookupModule (copy), FFlagFriendsChatUseViewRecyclerConversationListModule (copy), AppChatPerfExperimentation (copy), PartyPageCarouselExperimentation (copy), SquadQuickStartExperimentation (copy), FFlagAppChatRemoveConversationListDividerIxpEnabledModule (copy), IXPService (copy), FStringAppChatRemoveConversationListDividerIxpLayerModule (copy), FocusNavigationService (copy), CoreGui (copy), AppPage (copy), Constants (copy), Enums (copy), usePresentationSignal (copy), FFlagAppIaScrollAway (copy), ConversationListViewRecyclerItemsModule (copy), buildConversationItems (copy), buildTrailingItems (copy), FFlagFriendsChatSuggestedUsers (copy), concatItems (copy), FFlagAppChatConversationListViewRecyclerConsolePropsModule (copy), useListData (copy), useLegacyListRef (copy), useMeasuredLayout (copy), View (copy), ViewRecyclerModule (copy), AppChatPerfChatLandingPaginationOnStartReachedUnits (copy), AppChatPerfChatLandingPaginationOnEndReachedUnits (copy)
+	-- upvalues: CryoModule (copy), config1 (copy), UseTokensFunction (copy), usePagination (copy), useUnderfillPagination (copy), useConversationListScrollbar (copy), useScrollTracking (copy), ReactModule (copy), ConversationRowLookupModule (copy), FFlagFriendsChatUseViewRecyclerConversationListModule (copy), AppChatPerfExperimentation (copy), PartyPageCarouselExperimentation (copy), SquadQuickStartExperimentation (copy), FFlagAppChatRemoveConversationListDividerIxpEnabledModule (copy), IXPService (copy), FStringAppChatRemoveConversationListDividerIxpLayerModule (copy), FFlagAppChatReactionsIxpEnabledModule (copy), LogReactionsIxpExposureModule (copy), FocusNavigationService (copy), CoreGui (copy), AppPage (copy), Constants (copy), Enums (copy), usePresentationSignal (copy), FFlagAppIaScrollAway (copy), ConversationListViewRecyclerItemsModule (copy), buildConversationItems (copy), buildTrailingItems (copy), FFlagFriendsChatSuggestedUsers (copy), concatItems (copy), FFlagAppChatConversationListViewRecyclerConsolePropsModule (copy), useListData (copy), useLegacyListRef (copy), useMeasuredLayout (copy), View (copy), ViewRecyclerModule (copy), AppChatPerfChatLandingPaginationOnStartReachedUnits (copy), AppChatPerfChatLandingPaginationOnEndReachedUnits (copy)
 	local JoinResult = CryoModule.Dictionary.join(config1, p3)
 	local EntryHeight = JoinResult.entryHeight
 	local ItemList = JoinResult.itemList
@@ -453,7 +455,7 @@ return ReactModule.memo(function(p3)
 		end
 	end, { HandleRef, UseScrollTrackingResult4 })
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagFriendsChatUseViewRecyclerConversationListModule (upval), JoinResult (copy), AppChatPerfExperimentation (upval), PartyPageCarouselExperimentation (upval), SquadQuickStartExperimentation (upval), FFlagAppChatRemoveConversationListDividerIxpEnabledModule (upval), IXPService (upval), FStringAppChatRemoveConversationListDividerIxpLayerModule (upval)
+		-- upvalues: FFlagFriendsChatUseViewRecyclerConversationListModule (upval), JoinResult (copy), AppChatPerfExperimentation (upval), PartyPageCarouselExperimentation (upval), SquadQuickStartExperimentation (upval), FFlagAppChatRemoveConversationListDividerIxpEnabledModule (upval), IXPService (upval), FStringAppChatRemoveConversationListDividerIxpLayerModule (upval), FFlagAppChatReactionsIxpEnabledModule (upval), LogReactionsIxpExposureModule (upval)
 		if not FFlagFriendsChatUseViewRecyclerConversationListModule or JoinResult.shouldLogPerfExposure ~= false then
 			AppChatPerfExperimentation.logExposure()
 		end
@@ -465,6 +467,9 @@ return ReactModule.memo(function(p3)
 			end
 			if FFlagAppChatRemoveConversationListDividerIxpEnabledModule then
 				IXPService:LogFlagLinkedUserLayerExposure(FStringAppChatRemoveConversationListDividerIxpLayerModule)
+			end
+			if FFlagAppChatReactionsIxpEnabledModule then
+				LogReactionsIxpExposureModule()
 			end
 		end
 	end, {})
