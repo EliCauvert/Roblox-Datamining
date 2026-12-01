@@ -4,7 +4,7 @@ self.__BUILD_MANIFEST = function(e, s, t, r, a) {
             afterFiles: [],
             beforeFiles: [{
                 has: void 0,
-                source: "/4cf83f8627d9609709ef5165081e6f27acdfe5d8/_next/:path+",
+                source: "/58233e5042d5f9285b4970b4c11b217a60cf7cd7/_next/:path+",
                 destination: "/_next/:path+"
             }],
             fallback: []
@@ -23,9 +23,9 @@ self.__BUILD_MANIFEST = function(e, s, t, r, a) {
             numHashes: null,
             bitArray: []
         },
-        "/": [r, a, "static/chunks/pages/index-e5ae9ddb406d6be0.js"],
+        "/": [r, a, "static/chunks/pages/index-78f46b5dc7ed9634.js"],
         "/_error": ["static/chunks/pages/_error-5366f00fee9a89ba.js"],
-        "/games/start": [r, a, "static/chunks/pages/games/start-920e79298a9ac7db.js"],
+        "/games/start": [r, a, "static/chunks/pages/games/start-8e293688bd0dbaa5.js"],
         sortedPages: ["/", "/_app", "/_error", "/games/start"]
     }
-}(0, 1e-4, null, "static/chunks/463-eb1bf35b6d125952.js", "static/chunks/774-3688b4b1497af314.js"), self.__BUILD_MANIFEST_CB && self.__BUILD_MANIFEST_CB();
+}(0, 1e-4, null, "static/chunks/713-b06911e1eefb5bdf.js", "static/chunks/955-af66d1a93044c2b1.js"), self.__BUILD_MANIFEST_CB && self.__BUILD_MANIFEST_CB();

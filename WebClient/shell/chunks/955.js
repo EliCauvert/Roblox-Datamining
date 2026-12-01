@@ -1,9 +1,9 @@
 "use strict";
 (self.webpackChunk_N_E = self.webpackChunk_N_E || []).push([
-    [774], {
-        1774: (e, n, t) => {
+    [955], {
+        2955: (e, n, t) => {
             t.r(n), t.d(n, {
-                default: () => A
+                default: () => V
             });
             var a, i = t(7876),
                 r = t(4232),
@@ -21,10 +21,10 @@
                 let n = new URLSearchParams(e);
                 return n.delete(s.uW), n.set("wasmRedirect", "1"), "/games/start?".concat(n.toString())
             }
-            let f = "roblox.com";
-            async function m() {
+            let m = "roblox.com";
+            async function f() {
                 try {
-                    let e = await fetch("https://users.".concat(f, "/v1/users/authenticated"), {
+                    let e = await fetch("https://users.".concat(m, "/v1/users/authenticated"), {
                         credentials: "include"
                     });
                     if (401 === e.status || 403 === e.status) return {
@@ -51,7 +51,7 @@
             async function g(e) {
                 if (!e || !/^[0-9]+$/.test(e)) return !1;
                 try {
-                    let n = await fetch("https://apis.".concat(f, "/guac-v2/v1/playtest-access/").concat(e), {
+                    let n = await fetch("https://apis.".concat(m, "/guac-v2/v1/playtest-access/").concat(e), {
                         credentials: "include"
                     });
                     if (!n.ok) return !1;
@@ -66,7 +66,7 @@
             async function p(e, n) {
                 try {
                     var t, a;
-                    let i = await fetch("https://locale.".concat(f, "/v1/locales/user-localization-locus-supported-locales"), {
+                    let i = await fetch("https://locale.".concat(m, "/v1/locales/user-localization-locus-supported-locales"), {
                             credentials: "include"
                         }),
                         {
@@ -74,7 +74,7 @@
                         } = await i.json(),
                         o = null == r ? void 0 : r.locale;
                     if (!o || "en_us" === o) return;
-                    let s = await fetch("https://translations-cdn.".concat(f, "/10/latest/").concat(encodeURIComponent(o), "/").concat(e, ".json"));
+                    let s = await fetch("https://translations-cdn.".concat(m, "/10/latest/").concat(encodeURIComponent(o), "/").concat(e, ".json"));
                     if (!s.ok) return;
                     let l = null == (t = (await s.json())[n]) ? void 0 : t.localizedString;
                     if (!l) return;
@@ -145,8 +145,8 @@
                 let n = v(e);
                 return void 0 === n ? void 0 : decodeURIComponent(n)
             }
-            async function y() {
-                let e = await fetch("https://apis.".concat(f, "/guac-v2/v1/bundles/cookie-policy"), {
+            async function b() {
+                let e = await fetch("https://apis.".concat(m, "/guac-v2/v1/bundles/cookie-policy"), {
                     credentials: "include",
                     signal: AbortSignal.timeout(1e3)
                 });
@@ -154,7 +154,7 @@
                 return await e.json()
             }
 
-            function b() {
+            function y() {
                 return {
                     consent: function(e, n) {
                         var t;
@@ -169,13 +169,13 @@
             }
             async function x() {
                 try {
-                    let e = b();
+                    let e = y();
                     if (e.restricted || !1 === e.consent) return !1;
-                    let n = await y(),
+                    let n = await b(),
                         {
                             consent: t,
                             restricted: a
-                        } = b();
+                        } = y();
                     if (a || !1 !== n.RestrictNonEssentialTrackingConsent) return !1;
                     if (void 0 !== t) return t;
                     return !1 === n.ShouldDisplayCookieBannerV3
@@ -185,26 +185,26 @@
             }
             let j = ["RBXcb", "RBXcp"];
 
-            function N() {
+            function S() {
                 return j.map(v).join("|")
             }
-            var S = t(5364);
+            var N = t(5364);
             let E = {
                     name: "roblox-wasm-play-page",
                     version: "1.0.0"
                 },
-                _ = Number.parseFloat(null != (a = S.env.NEXT_PUBLIC_SENTRY_UPLOAD_PERCENTAGE) ? a : ""),
+                _ = Number.parseFloat(null != (a = N.env.NEXT_PUBLIC_SENTRY_UPLOAD_PERCENTAGE) ? a : ""),
                 I = Number.isNaN(_) ? 100 : _,
                 R = {
                     info: [],
                     warning: [],
                     error: []
                 },
-                k = new Set,
-                C = 0,
+                T = new Set,
+                k = 0,
                 O = !1;
 
-            function T(e) {
+            function C(e) {
                 if (e instanceof Error) return "".concat(e.name, ": ").concat(e.message);
                 if ("string" == typeof e) return e;
                 try {
@@ -237,10 +237,10 @@
             function U(e, n, t) {
                 var a, i;
                 let r = e instanceof Error ? e.name : "Error",
-                    o = e instanceof Error ? e.message : T(e),
+                    o = e instanceof Error ? e.message : C(e),
                     s = "".concat(r, ": ").concat(o);
-                if (!(e instanceof Error && (e instanceof WebAssembly.RuntimeError || (null != (a = e.stack) ? a : "").includes("wasm-function[")) || C >= 5 || k.has(s))) {
-                    C += 1, k.add(s);
+                if (!(e instanceof Error && (e instanceof WebAssembly.RuntimeError || (null != (a = e.stack) ? a : "").includes("wasm-function[")) || k >= 5 || T.has(s))) {
+                    k += 1, T.add(s);
                     try {
                         let a = e instanceof Error && null != (i = e.stack) ? i : "",
                             s = new URLSearchParams(window.location.search).get("placeId"),
@@ -277,7 +277,7 @@
                                 }
                             }(),
                             u = crypto.randomUUID().replace(/-/g, ""),
-                            f = {
+                            m = {
                                 event_id: u,
                                 timestamp: Date.now() / 1e3,
                                 platform: "javascript",
@@ -315,15 +315,15 @@
                                     rawStack: a
                                 }
                             },
-                            m = () => "".concat([JSON.stringify({
+                            f = () => "".concat([JSON.stringify({
                                 event_id: u,
                                 sent_at: new Date().toISOString()
                             }), JSON.stringify({
                                 type: "event"
-                            }), JSON.stringify(f)].join("\n"), "\n"),
+                            }), JSON.stringify(m)].join("\n"), "\n"),
                             g = e => new TextEncoder().encode(e).byteLength > 61440,
-                            p = m();
-                        for (; g(p) && f.breadcrumbs.values.length > 0;) f.breadcrumbs.values.splice(0, 10), p = m();
+                            p = f();
+                        for (; g(p) && m.breadcrumbs.values.length > 0;) m.breadcrumbs.values.splice(0, 10), p = f();
                         if (g(p)) return;
                         fetch("https://sentry-relay.rbxinfra.com/api/26/envelope/?sentry_key=fd31d5d821fe2ac98694d57ca0c93b76&sentry_version=7&sentry_client=roblox-wasm-play-page/1.0.0", {
                             method: "POST",
@@ -337,19 +337,19 @@
                     } catch (e) {}
                 }
             }
-            var W = t(7418);
-            let P = new(t(7657))._({
-                baseUrl: "https://apis.".concat(f)
+            var P = t(7418);
+            let W = new(t(7657))._({
+                baseUrl: "https://apis.".concat(m)
             });
 
             function D(e, n) {
-                P.sendEvent(l.Vc, {
+                W.sendEvent(l.Vc, {
                     localTimestamp: new Date().toISOString(),
                     url: window.location.href,
                     reason: e
                 });
                 let t = BigInt(Date.now());
-                P.sendEvent(W.l, {
+                W.sendEvent(P.l, {
                     batchTimestampMilliseconds: t,
                     counters: [{
                         name: "WasmPlay_Redirect",
@@ -361,26 +361,27 @@
                             }
                         }
                     }]
-                }), window.location.replace("https://www.".concat(f).concat(n))
+                }), window.location.replace("https://www.".concat(m).concat(n))
             }
-            var B = t(525);
+            var B = t(525),
+                A = t(6811);
             async function J(e) {
                 var n;
                 let {
                     universeId: t
-                } = await (await fetch("https://apis.".concat(f, "/universes/v1/places/").concat(e, "/universe"), {
+                } = await (await fetch("https://apis.".concat(m, "/universes/v1/places/").concat(e, "/universe"), {
                     credentials: "include"
                 })).json();
                 if (!t) return;
                 let {
                     data: a
-                } = await (await fetch("https://games.".concat(f, "/v1/games?universeIds=").concat(t), {
+                } = await (await fetch("https://games.".concat(m, "/v1/games?universeIds=").concat(t), {
                     credentials: "include"
                 })).json();
                 (null == a || null == (n = a[0]) ? void 0 : n.name) && (document.title = a[0].name)
             }
 
-            function A() {
+            function V() {
                 let e = (0, o.useRouter)();
                 return (0, r.useEffect)(() => {
                     if (!e.isReady || !(s.uW in e.query)) return;
@@ -426,7 +427,7 @@
                                         timestamp: Date.now() / 1e3,
                                         category: "console",
                                         level: n[e],
-                                        message: i.map(T).join(" ").slice(0, 500)
+                                        message: i.map(C).join(" ").slice(0, 500)
                                     }), o.length > 20 && o.shift(), t(...i)
                                 }
                             }), window.addEventListener("error", n => {
@@ -434,7 +435,7 @@
                                 return U(null != (t = n.error) ? t : n.message, "onerror", e)
                             }), window.addEventListener("unhandledrejection", n => U(n.reason, "onunhandledrejection", e))
                         }
-                    }(f), P.sendEvent(B.e, {
+                    }(m), W.sendEvent(B.e, {
                         localTimestamp: new Date().toISOString(),
                         url: window.location.href
                     });
@@ -442,17 +443,17 @@
                     window.robloxWasmHostConfig = {
                         server: a,
                         useCdnBinary: !0,
-                        workerStubUrl: "".concat("/4cf83f8627d9609709ef5165081e6f27acdfe5d8/assets", "/webclient/stub.js")
+                        workerStubUrl: "".concat("/58233e5042d5f9285b4970b4c11b217a60cf7cd7/assets", "/webclient/stub.js")
                     };
                     let i = x(),
-                        r = N(),
+                        r = S(),
                         o = "version-f4a4dba57f874ad0";
                     o && localStorage.setItem("clientVersion_".concat(a), JSON.stringify({
                         clientVersionUpload: o,
                         version: "",
                         channelName: "",
                         cachedAt: Date.now()
-                    })), m().then(async t => {
+                    })), f().then(async t => {
                         var a;
                         if ("signedOut" === t.status) {
                             let n = encodeURIComponent(u(e));
@@ -461,13 +462,34 @@
                         }
                         if ("unknown" === t.status) return void D(l.fO.UNKNOWN_AUTHENTICATED_ERROR, u(e));
                         let o = await d(n, t.userId);
-                        if (void 0 !== o && !await g(new URLSearchParams(e).get("placeId"))) return void D(o, u(e));
+                        if (void 0 !== o) {
+                            if (!await g(new URLSearchParams(e).get("placeId"))) return void D(o, u(e));
+                            W.sendEvent(A.g, {
+                                localTimestamp: new Date().toISOString(),
+                                url: window.location.href,
+                                reason: o
+                            });
+                            let n = BigInt(Date.now());
+                            W.sendEvent(P.l, {
+                                batchTimestampMilliseconds: n,
+                                counters: [{
+                                    name: "WasmPlay_PlaytesterBypass",
+                                    value: 1,
+                                    eventTimestampMillisecond: n,
+                                    attributes: {
+                                        stringAttributes: {
+                                            reason: l.fO[o]
+                                        }
+                                    }
+                                }]
+                            })
+                        }
                         let s = new URLSearchParams(window.location.search).get("placeId");
                         s && /^[0-9]+$/.test(s) && J(s).catch(() => {}), null == (a = document.getElementById("loading-overlay")) || a.classList.remove("loading-auth-pending");
                         let c = await i;
                         window.robloxWasmHostConfig && (window.robloxWasmHostConfig.canStoreTelemetry = c);
-                        let f = document.createElement("script");
-                        f.src = "".concat("/4cf83f8627d9609709ef5165081e6f27acdfe5d8/assets", "/webclient/WasmLoader.js"), document.body.appendChild(f),
+                        let m = document.createElement("script");
+                        m.src = "".concat("/58233e5042d5f9285b4970b4c11b217a60cf7cd7/assets", "/webclient/WasmLoader.js"), document.body.appendChild(m),
                             function(e, n, t) {
                                 let a = e,
                                     i = 0,
@@ -477,7 +499,7 @@
                                             e === i && n !== a && (a = n, t(n))
                                         })
                                     },
-                                    o = N(),
+                                    o = S(),
                                     {
                                         cookieStore: s
                                     } = globalThis;
@@ -496,7 +518,7 @@
                                 else {
                                     let e = o;
                                     setInterval(() => {
-                                        let n = N();
+                                        let n = S();
                                         n !== e && (e = n, r())
                                     }, 2e3)
                                 }
