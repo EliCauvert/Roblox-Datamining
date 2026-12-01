@@ -1110,6 +1110,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,兑换兑换码
 CommonUI.Features.Label.ReportLogs,举报日志
 CommonUI.Features.Label.ReportLogsSentenceCase,报告日志
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,启动
 CommonUI.Features.Label.SupportCenter,体验支持历史记录
@@ -1130,7 +1131,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox 现已更名为 Roblox - VN�
 CommonUI.Features.Label.VRFTUX,VR 教程
 CommonUI.Features.Label.Version,版本
 CommonUI.Features.Label.VersionWithNumber,版本：{versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,连接至
 CommonUI.Features.Labels.OrYouCan,或者你可以
@@ -4012,6 +4013,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,“信赖的好友”请求
 Feature.Friends.TrustedFriend.Info.Modal.Header,新的信赖好友
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,添加信赖的好友
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,添加可信好友
+Feature.Friends.TrustedFriend.Label.Title,信赖的好友
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name}现已成为你的信赖好友
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,信赖的好友已移除
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,“信赖的好友”请求已发送
@@ -4329,13 +4331,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,暴力内容和血腥
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,虚拟赌场
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,为避免失去聊天权限，请勿透露个人信息。
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,我们不得不更改或屏蔽了你的部分信息。请记住：请勿透露个人信息。
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,为避免失去聊天权限，在沟通时务必尊重他人。
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,我们不得不更改或屏蔽了你的部分信息。请记住：在沟通时务必尊重他人。
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,为避免失去聊天权限，请勿涉及恋爱或约会话题。
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,我们不得不更改或屏蔽了你的部分信息。请记住：请勿涉及恋爱或约会话题。
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,为避免失去聊天权限，每条信息只能发送一次。
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,我们不得不更改或屏蔽了你的部分信息。请记住：每条信息只能发送一次。
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,你即将失去聊天权限
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,请记住：不要透露你的姓名、学校和住址。
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,请记住：始终使用友善的语言。

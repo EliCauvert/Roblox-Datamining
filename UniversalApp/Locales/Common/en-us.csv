@@ -1119,6 +1119,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Redeem Codes
 CommonUI.Features.Label.ReportLogs,Report Logs
 CommonUI.Features.Label.ReportLogsSentenceCase,Report logs
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Startup
 CommonUI.Features.Label.SupportCenter,Experience Support History
@@ -1139,7 +1140,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox is now Roblox - VN!
 CommonUI.Features.Label.VRFTUX,VR Tutorial
 CommonUI.Features.Label.Version,Version
 CommonUI.Features.Label.VersionWithNumber,Version: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Connect to
 CommonUI.Features.Labels.OrYouCan,Or you can
@@ -4022,6 +4023,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,Trusted friend request
 Feature.Friends.TrustedFriend.Info.Modal.Header,New trusted friend
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Add trusted friend
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,Add Trusted Friends
+Feature.Friends.TrustedFriend.Label.Title,Trusted friend
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} is a trusted friend now
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Trusted friend removed
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Trusted friend request sent
@@ -4340,13 +4342,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,Violent Content and Gore
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,Virtual Casino
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,"To avoid losing access to chat, keep your personal info to yourself."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,We had to change or block some of your messages. Remember: keep your personal info to yourself.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,"To avoid losing access to chat, always keep messages respectful."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,We had to change or block some of your messages. Remember: always keep messages respectful.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,"To avoid losing access to chat, stay away from romance or dating."
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,We had to change or block some of your messages. Remember: stay away from romance or dating.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,"To avoid losing access to chat, send each message only once."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,We had to change or block some of your messages. Remember: send each message only once.
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,You’re close to losing chat
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,"Remember: keep your name, school, and where you live to yourself."
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,Remember: Always use kind words.

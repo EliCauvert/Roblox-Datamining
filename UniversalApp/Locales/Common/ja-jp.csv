@@ -1111,6 +1111,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,コードを引き換える
 CommonUI.Features.Label.ReportLogs,報告ログ
 CommonUI.Features.Label.ReportLogsSentenceCase,
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,スタートアップ
 CommonUI.Features.Label.SupportCenter,バーチャル空間サポート履歴
@@ -1131,7 +1132,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,RobloxがRoblox - VNになりまし�
 CommonUI.Features.Label.VRFTUX,VR チュートリアル
 CommonUI.Features.Label.Version,バージョン
 CommonUI.Features.Label.VersionWithNumber,バージョン: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,接続先
 CommonUI.Features.Labels.OrYouCan,その他の方法：
@@ -4008,6 +4009,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,信頼する友達リクエスト
 Feature.Friends.TrustedFriend.Info.Modal.Header,新しい信頼する友達
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,信頼する友達を追加
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,信頼できる友達に追加
+Feature.Friends.TrustedFriend.Label.Title,信頼する友達
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name}さんが信頼する友達になりました
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,信頼する友達が削除されました
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,信頼する友達リクエストが送信されました
@@ -4324,13 +4326,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,暴力的なコンテンツと流血描写
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,バーチャルカジノ
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,チャットが利用停止にならないよう、個人情報は送信しないでください。
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,一部のメッセージを変更またはブロックしました。個人情報は送信しないでください。
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,チャットが利用停止にならないよう、メッセージでは常に相手を尊重してください。
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,一部のメッセージを変更またはブロックしました。今後は相手を尊重したメッセージを送信してください。
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,チャットが利用停止にならないよう、恋愛や交際に関するメッセージは避けてください。
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,一部のメッセージを変更またはブロックしました。恋愛や交際に関するメッセージは送信しないでください。
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,チャットが利用停止にならないよう、同じメッセージは1回だけ送信してください。
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,一部のメッセージを変更またはブロックしました。同じメッセージは1回だけ送信してください。
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,まもなくチャットが利用停止になる可能性があります
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,名前や学校名、住んでいる場所は他の人に伝えないでください。
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,いつも思いやりのある言葉を使いましょう。

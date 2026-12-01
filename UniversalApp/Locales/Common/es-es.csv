@@ -1112,6 +1112,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Canjear códigos
 CommonUI.Features.Label.ReportLogs,Reportar registros
 CommonUI.Features.Label.ReportLogsSentenceCase,Registros de reportes
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,
 CommonUI.Features.Label.SupportCenter,Historial de soporte de la experiencia
@@ -1132,7 +1133,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,¡Roblox ahora es Roblox - VN!
 CommonUI.Features.Label.VRFTUX,Tutorial de RV
 CommonUI.Features.Label.Version,Versión
 CommonUI.Features.Label.VersionWithNumber,Versión: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Conectar a
 CommonUI.Features.Labels.OrYouCan,O puedes
@@ -4009,6 +4010,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,Solicitud de amigo de confianza
 Feature.Friends.TrustedFriend.Info.Modal.Header,Nuevo amigo de confianza
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Agregar como amistad de confianza
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,Añadir amigos de confianza
+Feature.Friends.TrustedFriend.Label.Title,Amistad de confianza
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} ahora es una amistad de confianza
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Amistad de confianza eliminada
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Solicitud para ser amistad de confianza enviada
@@ -4325,13 +4327,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,Contenido violento y gore
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,Casino virtual
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,"Para evitar perder el acceso al chat, no compartas tu información personal."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,Tuvimos que modificar o bloquear algunos de tus mensajes. Recuerda no compartir tu información personal.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,"Para evitar perder el acceso al chat, los mensajes que envíes siempre deben ser respetuosos."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,Tuvimos que modificar o bloquear algunos de tus mensajes. Recuerda que todos los mensajes que envíes deben ser respetuosos.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,"Para evitar perder el acceso al chat, evita los romances y las solicitudes de cita."
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,Tuvimos que modificar o bloquear algunos de tus mensajes. Recuerda evitar los romances y las solicitudes de cita.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,"Para evitar perder el acceso al chat, envía cada mensaje solo una vez."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,Tuvimos que modificar o bloquear algunos de tus mensajes. Recuerda solo enviar cada mensaje una vez.
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,Estás a punto de perder el chat
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,"Recuerda no compartir tu nombre, tu escuela ni el lugar donde vives."
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,Recuerda que siempre debes ser amable al platicar con alguien.

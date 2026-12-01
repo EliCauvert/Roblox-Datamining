@@ -1111,6 +1111,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Đổi mã
 CommonUI.Features.Label.ReportLogs,Báo Cáo Nhật Ký
 CommonUI.Features.Label.ReportLogsSentenceCase,Gửi báo cáo nhật ký
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Khởi động
 CommonUI.Features.Label.SupportCenter,Lịch sử hỗ trợ trải nghiệm
@@ -1131,7 +1132,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox giờ là Roblox – VN!
 CommonUI.Features.Label.VRFTUX,Hướng dẫn VR
 CommonUI.Features.Label.Version,Phiên bản
 CommonUI.Features.Label.VersionWithNumber,Phiên Bản: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Kết nối với
 CommonUI.Features.Labels.OrYouCan,Hoặc bạn có thể
@@ -4008,6 +4009,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,Yêu cầu trở thành Bạn bè �
 Feature.Friends.TrustedFriend.Info.Modal.Header,Bạn bè đáng tin cậy mới
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Thêm bạn bè đáng tin cậy
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,
+Feature.Friends.TrustedFriend.Label.Title,Bạn bè đáng tin cậy
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} đã trở thành bạn bè đáng tin cậy
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Đã xóa Bạn bè đáng tin cậy
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Đã gửi yêu cầu trở thành bạn bè đáng tin cậy
@@ -4324,13 +4326,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,Nội dung bạo lực và máu me
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,Casino Ảo
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,"Để tránh bị mất quyền trò chuyện, hãy giữ kín thông tin cá nhân của bạn."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,Chúng tôi đã phải thay đổi hoặc chặn một số tin nhắn của bạn. Hãy nhớ: giữ kín thông tin cá nhân của bạn.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,"Để tránh bị mất quyền trò chuyện, hãy luôn giữ thái độ tôn trọng khi nhắn tin."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,Chúng tôi đã phải thay đổi hoặc chặn một số tin nhắn của bạn. Hãy nhớ: luôn giữ thái độ tôn trọng khi nhắn tin.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,"Để tránh bị mất quyền trò chuyện, tuyệt đối không bàn luận các chủ đề tình cảm hay hẹn hò."
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,Chúng tôi đã phải thay đổi hoặc chặn một số tin nhắn của bạn. Hãy nhớ: tuyệt đối không bàn luận các chủ đề tình cảm hay hẹn hò.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,"Để tránh bị mất quyền trò chuyện, hãy chỉ gửi mỗi tin nhắn một lần."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,Chúng tôi đã phải thay đổi hoặc chặn một số tin nhắn của bạn. Hãy nhớ: chỉ gửi mỗi tin nhắn một lần.
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,Bạn sắp mất quyền trò chuyện
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,"Hãy nhớ: giữ kín thông tin về tên, trường học và nơi ở."
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,Hãy nhớ: Luôn sử dụng từ ngữ lịch sự.

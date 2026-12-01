@@ -1111,6 +1111,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Activer des codes
 CommonUI.Features.Label.ReportLogs,Rapport de Logs
 CommonUI.Features.Label.ReportLogsSentenceCase,Envoyer les logs
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Démarrage
 CommonUI.Features.Label.SupportCenter,Historique d'assistance de l'expérience
@@ -1131,7 +1132,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox est maintenant Roblox - VN�
 CommonUI.Features.Label.VRFTUX,Tutoriel RV
 CommonUI.Features.Label.Version,Version
 CommonUI.Features.Label.VersionWithNumber,Version: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Connexion via
 CommonUI.Features.Labels.OrYouCan,Ou tu peux
@@ -4008,6 +4009,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,Demande d'ajout aux Amis de confian
 Feature.Friends.TrustedFriend.Info.Modal.Header,Nouvel ami de confiance
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Ajouter un ami de confiance
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,Ajouter des amis de confiance
+Feature.Friends.TrustedFriend.Label.Title,Ami de confiance
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,L'utilisateur {name} est devenu un ami de confiance
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Ami de confiance supprimé
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Demande d'ajout aux amis de confiance envoyée
@@ -4324,13 +4326,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,Contenu violent et gore
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,Casino virtuel
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,"Pour conserver ton accès au chat, ne divulgue jamais tes informations personnelles."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,Nous avons dû modifier ou bloquer certains de tes messages. N'oublie pas : ne divulgue jamais tes informations personnelles.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,"Pour conserver ton accès au chat, veille à toujours faire preuve de respect dans tes messages."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,Nous avons dû modifier ou bloquer certains de tes messages. N'oublie pas : veille à toujours faire preuve de respect dans tes messages.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,"Pour ne pas perdre l'accès au chat, évite les sujets liés à la romance ou aux rencontres amoureuses."
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,Nous avons dû modifier ou bloquer certains de tes messages. N'oublie pas : évite les sujets liés à la romance ou aux rencontres amoureuses.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,"Pour conserver ton accès au chat, ne répète jamais le même message."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,Nous avons dû modifier ou bloquer certains de tes messages. N'oublie pas : ne répète jamais le même message.
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,Tu es sur le point de perdre l'accès au chat
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,"N'oublie pas : ne divulgue jamais ton nom, ton école et l'endroit où tu habites."
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,N'oublie pas : fais toujours preuve de courtoisie.
@@ -4341,9 +4340,9 @@ Feature.Home.Heading.JoinYourFriends,Rejoins tes amis
 Feature.Home.HeadingFriends,Amis ({friendCount})
 Feature.Home.Label.HappeningNow,Événement en cours
 Feature.Home.PeopleList.ChatWith,Discuter avec {username}
-Feature.Home.TextFilterEducation.General.Body.Pii.Warning.V2,
+Feature.Home.TextFilterEducation.General.Body.Pii.Warning.V2,Nous avons dû modifier ou bloquer certains de tes messages. N'oublie pas : ne divulgue jamais tes informations personnelles.
 Feature.Home.TextFilterEducation.General.Body.Respect.Warning.V2,Nous avons dû modifier ou bloquer certains de tes messages. N'oublie pas : fais toujours preuve de respect dans tes échanges.
-Feature.Home.TextFilterEducation.General.Body.Spam.Warning.V2,
+Feature.Home.TextFilterEducation.General.Body.Spam.Warning.V2,Nous avons dû modifier ou bloquer certains de tes messages. N'oublie pas : ne répète jamais le même message.
 Feature.InAppBugReporting.Message.AppVersion,Version : {value}
 Feature.InAppBugReporting.Message.CommentEmptyError,Les détails ne peuvent pas être vides
 Feature.InAppBugReporting.Message.CommentLabel,Description du ticket

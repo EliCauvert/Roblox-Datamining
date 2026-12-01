@@ -1095,6 +1095,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Codes verzilveren
 CommonUI.Features.Label.ReportLogs,Meldingslogboeken
 CommonUI.Features.Label.ReportLogsSentenceCase,
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Opstarten
 CommonUI.Features.Label.SupportCenter,Ondersteuningsgeschiedenis van de ervaring
@@ -1115,7 +1116,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox is nu Roblox - VN!
 CommonUI.Features.Label.VRFTUX,VR-tutorial
 CommonUI.Features.Label.Version,Versie
 CommonUI.Features.Label.VersionWithNumber,Versie: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Verbinding maken met
 CommonUI.Features.Labels.OrYouCan,Of je kunt
@@ -3990,6 +3991,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,Vriendschapsverzoek voor vertrouwde
 Feature.Friends.TrustedFriend.Info.Modal.Header,Nieuwe vertrouwde vriend
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Vertrouwde vriend toevoegen
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,Vertrouwde vrienden toevoegen
+Feature.Friends.TrustedFriend.Label.Title,Vertrouwde vriend
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} is nu een vertrouwde vriend
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Vertrouwde vriend verwijderd
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,
@@ -4306,13 +4308,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,Gewelddadige en gruwelijke inhoud
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,Virtueel casino
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,Houd je persoonlijke gegevens voor jezelf om te voorkomen dat je de toegang tot de chat verliest.
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,We moesten een aantal van je berichten wijzigen of blokkeren. Vergeet niet: houd je persoonlijke gegevens voor jezelf.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,Stuur altijd respectvolle berichten om te voorkomen dat je de toegang tot de chat verliest.
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,We moesten een aantal van je berichten wijzigen of blokkeren. Vergeet niet: zorg er altijd voor dat je berichten respectvol zijn.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,Vermijd romantiek of daten om te voorkomen dat je de toegang tot de chat verliest.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,We moesten een aantal van je berichten wijzigen of blokkeren. Vergeet niet: vermijd romantiek of daten.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,Stuur elk bericht maar één keer om te voorkomen dat je de toegang tot de chat verliest.
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,We moesten een aantal van je berichten wijzigen of blokkeren. Vergeet niet: stuur elk bericht maar één keer.
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,Je staat op het punt de chat te verliezen
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,"Vergeet niet: houd je naam, school en woonplaats voor jezelf."
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,Vergeet niet: gebruik altijd vriendelijke woorden.

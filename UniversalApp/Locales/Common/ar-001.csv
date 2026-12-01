@@ -1093,6 +1093,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,تحصيل الأكواد
 CommonUI.Features.Label.ReportLogs,سجلات التقرير
 CommonUI.Features.Label.ReportLogsSentenceCase,الإبلاغ عن السجلات
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Startup
 CommonUI.Features.Label.SupportCenter,سجل دعم التجربة
@@ -1113,7 +1114,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,منصّة Roblox أصبحت الآ�
 CommonUI.Features.Label.VRFTUX,دروس VR
 CommonUI.Features.Label.Version,الإصدار
 CommonUI.Features.Label.VersionWithNumber,الإصدار: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,الاتصال بـ
 CommonUI.Features.Labels.OrYouCan,أو يمكنك
@@ -3944,6 +3945,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,طلب صديق موثوق
 Feature.Friends.TrustedFriend.Info.Modal.Header,صديق موثوق جديد
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,إضافة صديق موثوق
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,إضافة أصدقاء موثوق بهم
+Feature.Friends.TrustedFriend.Label.Title,صديق موثوق
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,أصبح {name} الآن من أصدقائك الموثوقين
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,تم إزالة الصديق الموثوق
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,تم إرسال طلب إضافة كصديق موثوق
@@ -4260,13 +4262,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,محتوى عنيف ومشاهد دموية
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,كازينو افتراضي
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,لتجنب فقدان الوصول إلى ميزة الدردشة، لا تشارك معلوماتك الشخصية مع أي شخص.
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,اضطررنا إلى تغيير بعض رسائلك أو حظرها. تذكير: لا تشارك معلوماتك الشخصية مع أي شخص.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,لتجنب فقدان الوصول إلى ميزة الدردشة، احرص دائمًا على أن تكون رسائلك لائقة ومهذبة.
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,اضطررنا إلى تغيير بعض رسائلك أو حظرها. تذكير: احرص دائمًا على أن تكون رسائلك لائقة ومهذبة.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,لتجنب فقدان الوصول إلى ميزة الدردشة، تجنَّب الحديث عن الرومانسية أو المواعدة.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,اضطررنا إلى تغيير بعض رسائلك أو حظرها. تذكير: تجنَّب الحديث عن الرومانسية أو المواعدة.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,لتجنب فقدان الوصول إلى ميزة الدردشة، أرسل كل رسالة مرة واحدة فقط.
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,اضطررنا إلى تغيير بعض رسائلك أو حظرها. تذكير: أرسل كل رسالة مرة واحدة فقط.
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,أنت على وشك فقدان الوصول لميزة الدردشة
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,تذكير: لا تشارك اسمك ومدرستك ومكان إقامتك مع أي شخص.
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,تذكير: احرص دائمًا على استخدام الكلمات اللطيفة.

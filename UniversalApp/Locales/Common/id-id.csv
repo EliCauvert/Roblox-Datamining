@@ -1111,6 +1111,7 @@ CommonUI.Features.Label.RM,Momen
 CommonUI.Features.Label.Redeem,Redeem Kode
 CommonUI.Features.Label.ReportLogs,Laporkan Log
 CommonUI.Features.Label.ReportLogsSentenceCase,Laporkan log
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,
 CommonUI.Features.Label.SupportCenter,Riwayat Dukungan Pengalaman Virtual
@@ -1131,7 +1132,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox beralih ke Roblox - VN!
 CommonUI.Features.Label.VRFTUX,Tutorial VR
 CommonUI.Features.Label.Version,Versi
 CommonUI.Features.Label.VersionWithNumber,Version: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Terhubung ke
 CommonUI.Features.Labels.OrYouCan,atau kamu dapat
@@ -4006,6 +4007,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,Permintaan pertemanan tepercaya
 Feature.Friends.TrustedFriend.Info.Modal.Header,Teman tepercaya baru
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Tambahkan teman tepercaya
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,Tambahkan Teman Tepercaya
+Feature.Friends.TrustedFriend.Label.Title,Teman tepercaya
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} sekarang adalah teman tepercaya
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Teman tepercaya dihapus
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Permintaan teman tepercaya terkirim
@@ -4322,13 +4324,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,Konten Kekerasan dan Berdarah
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,Kasino Virtual
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,"Agar tidak kehilangan akses ke chat, jangan bagikan info pribadimu."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,Kami terpaksa mengubah atau memblokir beberapa pesanmu. Ingat: jangan bagikan info pribadimu.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,"Agar tidak kehilangan akses ke chat, selalu kirim pesan dengan bahasa yang sopan."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,Kami terpaksa mengubah atau memblokir beberapa pesanmu. Ingat: selalu kirim pesan dengan bahasa yang sopan.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,"Agar tidak kehilangan akses ke chat, jangan membahas percintaan atau kencan."
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,Kami terpaksa mengubah atau memblokir beberapa pesanmu. Ingat: jangan membahas percintaan atau kencan.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,"Agar tidak kehilangan akses ke chat, kirim setiap pesan satu kali saja."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,Kami terpaksa mengubah atau memblokir beberapa pesanmu. Ingat: kirim setiap pesan satu kali saja.
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,Kamu akan segera kehilangan akses ke chat
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,"Ingat: jaga kerahasiaan nama, sekolah, dan tempat tinggalmu agar tidak diketahui orang lain."
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,Ingat: Selalu gunakan kata-kata yang baik.

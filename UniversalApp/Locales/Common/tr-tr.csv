@@ -1111,6 +1111,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Kodları kullan
 CommonUI.Features.Label.ReportLogs,Kayıtları Bildir
 CommonUI.Features.Label.ReportLogsSentenceCase,Kayıtları bildir
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Başlangıç
 CommonUI.Features.Label.SupportCenter,Deneyim Destek Geçmişi
@@ -1131,7 +1132,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox artık Roblox-VN oldu!
 CommonUI.Features.Label.VRFTUX,VR Eğitimi
 CommonUI.Features.Label.Version,Sürüm
 CommonUI.Features.Label.VersionWithNumber,Sürüm: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Şuna bağlan:
 CommonUI.Features.Labels.OrYouCan,veya
@@ -3964,6 +3965,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,Güvenilir arkadaş olma talebi
 Feature.Friends.TrustedFriend.Info.Modal.Header,Yeni güvenilir arkadaş
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Güvenilir arkadaş olarak ekle
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,Güvenilir Arkadaş Ekle
+Feature.Friends.TrustedFriend.Label.Title,Güvenilir arkadaş
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} artık güvenilir arkadaşın
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Güvenilir arkadaş kaldırıldı
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Güvenilir arkadaş olma talebi gönderildi
@@ -4280,13 +4282,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,Şiddet İçeriği ve Vahşet
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,Sanal Kumarhane
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,Sohbete erişimini kaybetmemek için kişisel bilgilerini kendine sakla.
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,Mesajlarından bazılarını değiştirmek veya engellemek zorunda kaldık. Unutma: Kişisel bilgilerini kendine sakla.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,Sohbete erişimini kaybetmemek için her zaman saygılı mesajlar gönder.
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,Mesajlarından bazılarını değiştirmek veya engellemek zorunda kaldık. Unutma: Mesajlarında her zaman saygılı ol.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,Sohbete erişimini kaybetmemek için romantizmden veya flörtten uzak dur.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,Mesajlarından bazılarını değiştirmek veya engellemek zorunda kaldık. Unutma: Romantizmden veya flörtten uzak dur.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,Sohbete erişimini kaybetmemek için her mesajı yalnızca bir kez gönder.
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,Mesajlarından bazılarını değiştirmek veya engellemek zorunda kaldık. Unutma: Her mesajı yalnızca bir kez gönder.
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,Yakında sohbeti kaybedebilirsin
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,"Unutma: Adını, okulunu ve yaşadığın yeri kendine sakla."
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,Unutma: Her zaman nazik kelimeler kullan.

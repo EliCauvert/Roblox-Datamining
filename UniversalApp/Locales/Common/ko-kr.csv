@@ -1112,6 +1112,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,코드 사용
 CommonUI.Features.Label.ReportLogs,로그 보고
 CommonUI.Features.Label.ReportLogsSentenceCase,로그 전송
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,시작
 CommonUI.Features.Label.SupportCenter,체험 지원 기록
@@ -1132,7 +1133,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox가 이제 Roblox - VN으로 �
 CommonUI.Features.Label.VRFTUX,VR 튜토리얼
 CommonUI.Features.Label.Version,버전
 CommonUI.Features.Label.VersionWithNumber,버전: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,연결 대상
 CommonUI.Features.Labels.OrYouCan,기타 방법:
@@ -4010,6 +4011,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,
 Feature.Friends.TrustedFriend.Info.Modal.Header,신뢰할 수 있는 새로운 친구
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,신뢰할 수 있는 친구 추가하기
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,신뢰할 수 있는 친구 추가
+Feature.Friends.TrustedFriend.Label.Title,신뢰할 수 있는 친구
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} 님은 이제 신뢰할 수 있는 친구입니다
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,신뢰할 수 있는 친구에서 삭제함
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,신뢰할 수 있는 친구 요청을 보냄
@@ -4326,13 +4328,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,폭력 및 고어 콘텐츠
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,가상 카지노
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,채팅 액세스 권한을 잃지 않으려면 개인 정보를 타인에게 공개하지 마세요.
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,회원님이 보낸 메시지 일부를 불가피하게 변경하거나 차단하였습니다. 개인 정보를 타인에게 공개하면 안 된다는 것을 잊지 마세요.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,채팅 액세스 권한을 잃지 않으려면 항상 메시지에 정중한 표현을 사용하세요.
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,회원님이 보낸 메시지 일부를 불가피하게 변경하거나 차단하였습니다. 항상 메시지에 정중한 표현을 사용하세요.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,채팅 액세스 권한을 잃지 않으려면 로맨스나 연애에 관련된 메시지를 보내지 마세요.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,회원님이 보낸 메시지 일부를 불가피하게 변경하거나 차단하였습니다. 로맨스나 연애에 관련된 메시지를 보내면 안 된다는 것을 잊지 마세요.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,채팅 액세스 권한을 잃지 않으려면 같은 메시지를 한 번만 보내세요.
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,회원님이 보낸 메시지 일부를 불가피하게 변경하거나 차단하였습니다. 같은 메시지를 한 번만 보내야 한다는 것을 잊지 마세요.
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,곧 채팅 액세스 권한을 잃게 될 수 있습니다.
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,"이름, 학교, 거주지를 타인에게 공유하면 안 된다는 것을 잊지 마세요."
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,항상 친절한 단어를 사용해야 한다는 것을 잊지 마세요.

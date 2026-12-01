@@ -1111,6 +1111,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Zrealizuj kody
 CommonUI.Features.Label.ReportLogs,Prześlij dzienniki
 CommonUI.Features.Label.ReportLogsSentenceCase,
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Uruchamianie
 CommonUI.Features.Label.SupportCenter,Historia wsparcia projektu
@@ -1131,7 +1132,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox nazywa się teraz Roblox-VN!
 CommonUI.Features.Label.VRFTUX,Samouczek dotyczący rzeczywistości wirtualnej
 CommonUI.Features.Label.Version,Wersja
 CommonUI.Features.Label.VersionWithNumber,Wersja: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Połącz z
 CommonUI.Features.Labels.OrYouCan,Albo
@@ -4008,6 +4009,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,Prośba o dodanie do zaufanych znaj
 Feature.Friends.TrustedFriend.Info.Modal.Header,Nowy zaufany znajomy
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Dodaj zaufanego znajomego
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,Dodaj zaufanych znajomych
+Feature.Friends.TrustedFriend.Label.Title,Zaufany znajomy
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} jest teraz zaufanym znajomym
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Usunięto zaufanego znajomego
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Wysłano prośbę o dodanie do zaufanych znajomych
@@ -4324,13 +4326,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,Treści brutalne i rozlew krwi
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,Wirtualne kasyno
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,"Aby nie utracić dostępu do czatu, nie udostępniaj swoich danych osobowych."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,Musieliśmy zmienić lub zablokować niektóre z Twoich wiadomości. Pamiętaj: nie udostępniaj swoich danych osobowych.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,"Aby nie utracić dostępu do czatu, zawsze pisz wiadomości w tonie okazującym szacunek."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,Musieliśmy zmienić lub zablokować niektóre z Twoich wiadomości. Pamiętaj: zawsze pisz wiadomości w tonie okazującym szacunek.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,"Aby nie utracić dostępu do czatu, unikaj flirtowania i randkowania."
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,Musieliśmy zmienić lub zablokować niektóre z Twoich wiadomości. Pamiętaj: unikaj flirtowania i randkowania.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,"Aby nie utracić dostępu do czatu, każdą wiadomość wysyłaj tylko raz."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,Musieliśmy zmienić lub zablokować niektóre z Twoich wiadomości. Pamiętaj: każdą wiadomość wysyłaj tylko raz.
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,Niedługo możesz utracić dostęp do czatu
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,"Pamiętaj: nie podawaj nikomu swojego imienia i nazwiska, nazwy szkoły ani miejsca zamieszkania."
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,"Pamiętaj: zawsze używaj słów, które okazują uprzejmość."

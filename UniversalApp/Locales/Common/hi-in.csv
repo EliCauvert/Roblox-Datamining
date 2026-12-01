@@ -1093,6 +1093,7 @@ CommonUI.Features.Label.RM,मोमेंट्स
 CommonUI.Features.Label.Redeem,कोड्स रिडीम करें
 CommonUI.Features.Label.ReportLogs,लॉग की रिपोर्ट करें
 CommonUI.Features.Label.ReportLogsSentenceCase,
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,स्टार्टअप
 CommonUI.Features.Label.SupportCenter,एक्सपीरिएंस सपोर्ट हिस्ट्री
@@ -1113,7 +1114,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox अब Roblox - VN है!
 CommonUI.Features.Label.VRFTUX,VR ट्यूटोरियल
 CommonUI.Features.Label.Version,वर्ज़न
 CommonUI.Features.Label.VersionWithNumber,वर्ज़न: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,इससे कनेक्ट करें
 CommonUI.Features.Labels.OrYouCan,या आप
@@ -3988,6 +3989,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,भरोसेमंद फ़्�
 Feature.Friends.TrustedFriend.Info.Modal.Header,नया भरोसेमंद फ़्रेंड
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,भरोसेमंद फ़्रेंड जोड़ें
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,भरोसेमंद फ़्रेंड्स जोड़ें
+Feature.Friends.TrustedFriend.Label.Title,भरोसेमंद फ़्रेंड
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} अब एक भरोसेमंद फ़्रेंड हैं
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,भरोसेमंद फ़्रेंड को हटाया गया
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,भरोसेमंद फ़्रेंड की रिक्वेस्ट भेजी गई
@@ -4304,13 +4306,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,हिंसा और खूनखराबा दिखाने वाला कॉन्टेंट
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,वर्चुअल कसीनो
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,"अगर आपको चैट का ऐक्सेस नहीं खोना है, तो अपनी निजी जानकारी किसी के साथ शेयर न करें."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,हमें आपके कुछ मैसेज बदलने या ब्लॉक करने पड़े. याद रखें : अपनी निजी जानकारी किसी के साथ शेयर न करें.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,"अगर आपको चैट का ऐक्सेस नहीं खोना है, तो हमेशा मैसेज में विनम्र भाषा का इस्तेमाल करें."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,हमें आपके कुछ मैसेज बदलने या ब्लॉक करने पड़े. याद रखें : हमेशा मैसेज में विनम्र भाषा का इस्तेमाल करें.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,"अगर आपको चैट का ऐक्सेस नहीं खोना है, तो रोमांस या डेटिंग से दूर रहें."
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,हमें आपके कुछ मैसेज बदलने या ब्लॉक करने पड़े. याद रखें : रोमांस या डेटिंग से दूर रहें.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,"अगर आपको चैट का ऐक्सेस नहीं खोना है, तो हर मैसेज सिर्फ़ एक बार भेजें."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,हमें आपके कुछ मैसेज बदलने या ब्लॉक करने पड़े. याद रखें : हर मैसेज सिर्फ़ एक बार भेजें.
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,आपसे चैट का ऐक्सेस वापस लिया जा सकता है
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,"याद रखें : अपना नाम, स्कूल और पता किसी के साथ शेयर न करें."
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,याद रखें : हमेशा विनम्रता से बात करें.

@@ -1094,6 +1094,7 @@ CommonUI.Features.Label.RM,ช่วงเวลา
 CommonUI.Features.Label.Redeem,แลกใช้รหัส
 CommonUI.Features.Label.ReportLogs,รายงานการบันทึก
 CommonUI.Features.Label.ReportLogsSentenceCase,
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,เริ่มต้น
 CommonUI.Features.Label.SupportCenter,ประวัติการบริการช่วยเหลือเกี่ยวกับประสบการณ์
@@ -1114,7 +1115,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox เปลี่ยนเป�
 CommonUI.Features.Label.VRFTUX,คู่มือการใช้งาน VR
 CommonUI.Features.Label.Version,เวอร์ชัน
 CommonUI.Features.Label.VersionWithNumber,Version: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,เชื่อมต่อกับ
 CommonUI.Features.Labels.OrYouCan,หรือคุณสามารถ
@@ -3991,6 +3992,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,
 Feature.Friends.TrustedFriend.Info.Modal.Header,เพื่อนที่เชื่อได้รายใหม่
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,เพิ่มเพื่อนที่เชื่อได้
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,
+Feature.Friends.TrustedFriend.Label.Title,เพื่อนที่เชื่อได้
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} เป็นเพื่อนที่เชื่อได้แล้ว
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,ลบเพื่อนที่เชื่อได้แล้ว
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,ส่งคำขอเป็นเพื่อนที่เชื่อได้แล้ว
@@ -4307,13 +4309,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,เนื้อหารุนแรงและนองเลือด
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,คาสิโนเสมือน
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,เพื่อไม่ให้สูญเสียการเข้าถึงการแชท โปรดเก็บข้อมูลส่วนบุคคลของคุณไว้เป็นความลับ
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,เราต้องเปลี่ยนหรือบล็อคบางข้อความของคุณ โปรดจำไว้ว่าให้เก็บข้อมูลส่วนบุคคลของคุณไว้เป็นความลับ
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,เพื่อไม่ให้สูญเสียการเข้าถึงการแชท โปรดส่งข้อความอย่างให้เกียรติกันเสมอ
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,เราต้องเปลี่ยนหรือบล็อคบางข้อความของคุณ โปรดจำไว้ว่าให้ส่งข้อความอย่างให้เกียรติกันเสมอ
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,เพื่อไม่ให้สูญเสียการเข้าถึงการแชท โปรดอย่าพูดถึงเรื่องชู้สาวหรือการออกเดท
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,เราต้องเปลี่ยนหรือบล็อคบางข้อความของคุณ โปรดจำไว้ว่าอย่าพูดถึงเรื่องชู้สาวหรือการออกเดท
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,เพื่อไม่ให้สูญเสียการเข้าถึงการแชท โปรดส่งแต่ละข้อความเพียงครั้งเดียวเท่านั้น
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,เราต้องเปลี่ยนหรือบล็อคบางข้อความของคุณ โปรดจำไว้ว่าให้ส่งแต่ละข้อความเพียงครั้งเดียวเท่านั้น
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,อีกนิดเดียวคุณจะเสียสิทธิ์ในการแชท
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,โปรดจำไว้ว่าให้เก็บชื่อ โรงเรียน และที่อยู่ของคุณไว้เป็นความลับ
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,โปรดจำไว้ว่าให้ใช้คำพูดที่สุภาพเสมอ

@@ -1111,6 +1111,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Codes einlösen
 CommonUI.Features.Label.ReportLogs,Fehlerprotokolle
 CommonUI.Features.Label.ReportLogsSentenceCase,Fehler melden
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Startup
 CommonUI.Features.Label.SupportCenter,Support-Verlauf der Experience
@@ -1131,7 +1132,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox ist jetzt Roblox – VN!
 CommonUI.Features.Label.VRFTUX,VR-Tutorial
 CommonUI.Features.Label.Version,Version
 CommonUI.Features.Label.VersionWithNumber,Version: {versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Verbinden mit
 CommonUI.Features.Labels.OrYouCan,Oder du kannst
@@ -3998,6 +3999,7 @@ Feature.Friends.TrustedFriend.AddBack.Header,Anfrage zum Hinzufügen als vertrau
 Feature.Friends.TrustedFriend.Info.Modal.Header,Neuer vertrauter Freund
 Feature.Friends.TrustedFriend.Label.AddTrustedFriend,Vertrauten Freund hinzufügen
 Feature.Friends.TrustedFriend.Label.AddTrustedFriendsAltCapitalization,Vertraute Freunde hinzufügen
+Feature.Friends.TrustedFriend.Label.Title,Vertrauter Freund
 Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} ist jetzt ein vertrauter Freund
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Vertrauter Freund entfernt
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Anfrage zum Hinzufügen als vertrauter Freund gesendet
@@ -4314,13 +4316,10 @@ Feature.Home.Experiment.Reminders.ViolationTrademark,
 Feature.Home.Experiment.Reminders.ViolationViolentContentAndGore,Gewalttätiger Inhalt / blutrünstige Darstellungen (Gore)
 Feature.Home.Experiment.Reminders.ViolationVirtualCasino,Virtuelles Casino
 Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Modified,"Damit du den Zugang zum Chat nicht verlierst, musst du deine persönlichen Daten für dich behalten."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Pii.Warning,Wir mussten einige deiner Nachrichten ändern oder blockieren. Denk daran: Behalte deine persönlichen Daten für dich.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Modified,"Damit du den Zugang zum Chat nicht verlierst, solltest du dich in deinen Nachrichten immer respektvoll ausdrücken."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Respect.Warning,Wir mussten einige deiner Nachrichten ändern oder blockieren. Denk daran: Drücke dich in deinen Nachrichten immer respektvoll aus.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Modified,"Damit du den Zugang zum Chat nicht verlierst, musst du dich von Romantik oder Dating fernhalten."
 Feature.Home.Experiment.TextFilterEducation.General.Body.Romance.Warning,Wir mussten einige deiner Nachrichten ändern oder blockieren. Denk daran: Vermeide Romantik oder Dating.
 Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Modified,"Damit du den Zugang zum Chat nicht verlierst, solltest du jede Nachricht nur einmal senden."
-Feature.Home.Experiment.TextFilterEducation.General.Body.Spam.Warning,Wir mussten einige deiner Nachrichten ändern oder blockieren. Denk daran: Sende jede Nachricht nur einmal.
 Feature.Home.Experiment.TextFilterEducation.General.Title.Warning,"Du bist kurz davor, deinen Zugriff auf den Chat zu verlieren"
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Pii,"Denk daran: Behalte deinen Namen, deine Schule und deinen Wohnort für dich."
 Feature.Home.Experiment.TextFilterEducation.Kids.Body.Respect,Denk daran: Drücke dich immer freundlich aus.
