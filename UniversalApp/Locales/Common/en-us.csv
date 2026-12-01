@@ -4155,6 +4155,7 @@ Feature.GameJoin.Label.PlayTogether,You can play together
 Feature.GameJoin.Label.PlayTogetherSoon,You can play together soon
 Feature.GameJoin.Label.Played,played
 Feature.GameJoin.Label.PlayedExperience,played <b>{experienceName}</b>
+Feature.GameJoin.Label.PlayedWith,Played with
 Feature.GameJoin.Label.RecentCoplay,You played together recently
 Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> played <b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,Back to top
@@ -4175,9 +4176,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,"Controller for user ""%s"" has b
 Feature.GamepadDisconnect.Label.Title,Missing Controller
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,Cancel Request
+Feature.Groups.Action.ClaimOwnership,Claim Ownership
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,Configure Community
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,Create Community
+Feature.Groups.Action.DeactivateGroup,Deactivate Group
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,Join Community
 Feature.Groups.Action.LeaveGroup,Leave Community
@@ -4188,46 +4192,75 @@ Feature.Groups.Action.RemovePrimary,Remove Primary
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,Unfollow
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,Your join request is pending review by the community.
+Feature.Groups.Description.LeaveGroupWarning,Are you sure you want to leave this community?
+Feature.Groups.Description.MakePrimaryGroupWarning,Are you sure you want to make this your primary community?
 Feature.Groups.Description.NotEligibleToJoin,Your account cannot join this community.
 Feature.Groups.Description.PremiumMaxGroups,You have joined the maximum number of communities.
+Feature.Groups.Description.RemovePrimaryGroupWarning,Are you sure you want to remove your primary community?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,You must have an account for 1 day before joining this community.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,You must have an account for 30 days before joining this community.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,You must have an account for 7 days before joining this community.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,You must have an account for 3 days before joining this community.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,You must have an account for 90 days before joining this community.
+Feature.Groups.Description.VerificationHigh,Users must be ID verified before joining
+Feature.Groups.Description.VerificationLow,"Users must be phone, email, or ID verified before joining"
+Feature.Groups.Description.VerificationMedium,"Users must be ID verified, or phone and email verified before joining"
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,Make Primary Community
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,My Communities
 Feature.Groups.Heading.Primary,Primary
+Feature.Groups.Heading.Rank,Rank
+Feature.Groups.Heading.RemovePrimaryGroup,Remove Primary Community
 Feature.Groups.Heading.SocialLinksNew,Social links
 Feature.Groups.Heading.SocialMedia,Social Media
 Feature.Groups.Heading.VerificationRequired,Account Verification Required
 Feature.Groups.Label.ByOwnerWithFormat,By {ownerName}
+Feature.Groups.Label.ChangeOwner,Transfer Group
 Feature.Groups.Label.Follower,follower
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,followers
 Feature.Groups.Label.FormerMember,Former Member
 Feature.Groups.Label.GroupClosed,Community Closed
+Feature.Groups.Label.GroupDeactivated,This community has been deactivated
 Feature.Groups.Label.GroupLocked,This community has been locked
 Feature.Groups.Label.Member,Member
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,member
 Feature.Groups.Label.MemberLowerCasePlural,members
+Feature.Groups.Label.NoBioYet,No bio yet.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Previous names
 Feature.Groups.Label.Replies,replies
 Feature.Groups.Label.Reply,reply
 Feature.Groups.Label.SearchMyGroups,Search My Communities
 Feature.Groups.Message.BannedFromGroup,You have been banned from this community.
+Feature.Groups.Message.ClaimOwnershipError,Unable to claim ownership of community.
+Feature.Groups.Message.ClaimOwnershipSuccess,Successfully claimed ownership of community.
+Feature.Groups.Message.DefaultError,An error occurred.
+Feature.Groups.Message.FollowSuccess,Now following {name}
+Feature.Groups.Message.GracefulDegradationCommunities,"Due to high traffic, we're showing a simplified community space. Check back later for the full view."
+Feature.Groups.Message.GracefulDegradationTitle,Communities Features Reduced
 Feature.Groups.Message.GroupClosed,You cannot join a closed community.
+Feature.Groups.Message.GroupMembershipsUnavailableError,The community membership system is temporarily unavailable. Please try again later.
+Feature.Groups.Message.GroupRestricted,This community is not available in your region
+Feature.Groups.Message.JoinGroupError,Unable to join community.
+Feature.Groups.Message.JoinGroupPendingSuccess,"Requested to join community, your request is pending."
+Feature.Groups.Message.JoinGroupSuccess,Successfully joined the community.
+Feature.Groups.Message.LeaveGroupError,Unable to leave community.
 Feature.Groups.Message.LoadGroupListError,Unable to load community list.
+Feature.Groups.Message.MakePrimaryError,Unable to make primary community.
 Feature.Groups.Message.NoGroupsFound,No communities found.
 Feature.Groups.Message.NotInAnyGroups,You are not a member of any communities.
 Feature.Groups.Message.PinLocked,You cannot perform this action with a locked pin. Unlock your pin in the Account Settings page.
+Feature.Groups.Message.RemovePrimaryError,Unable to remove primary community.
+Feature.Groups.Message.UnfollowError,Unable to unfollow.
 Feature.Groups.Modal.ContentTextHigh,"Verify your account to join this community.
 
 1. Go to Account Info > ID Verify

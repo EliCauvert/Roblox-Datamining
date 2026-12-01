@@ -4122,6 +4122,7 @@ Feature.GameJoin.Description.DifferentServer,Inizierai su un server diverso
 Feature.GameJoin.Label.PlayTogether,Potete giocare insieme
 Feature.GameJoin.Label.PlayTogetherSoon,Presto potrete giocare insieme
 Feature.GameJoin.Label.Played,giocato
+Feature.GameJoin.Label.PlayedWith,Giocato con
 Feature.GameJoin.Label.RecentCoplay,Avete giocato insieme di recente
 Feature.GamePage.Action.BackToTop,Torna all'inizio
 Feature.GamePage.Label.Ad,
@@ -4141,9 +4142,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,"Controller per utente ""%s"" è 
 Feature.GamepadDisconnect.Label.Title,Controller mancante
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,Annulla richiesta
+Feature.Groups.Action.ClaimOwnership,Rivendica possesso
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,Configura la community
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,Crea una community
+Feature.Groups.Action.DeactivateGroup,Disattiva il gruppo
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,
 Feature.Groups.Action.LeaveGroup,Lascia la community
@@ -4154,46 +4158,75 @@ Feature.Groups.Action.RemovePrimary,Rimuovi primaria
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,Non seguire più
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,La tua richiesta di adesione è in attesa di revisione da parte della community.
+Feature.Groups.Description.LeaveGroupWarning,Vuoi davvero lasciare questa community?
+Feature.Groups.Description.MakePrimaryGroupWarning,Vuoi davvero renderla la tua community primaria?
 Feature.Groups.Description.NotEligibleToJoin,Il tuo account non può unirsi a questa community.
 Feature.Groups.Description.PremiumMaxGroups,Hai raggiunto il numero massimo di community a cui unirti.
+Feature.Groups.Description.RemovePrimaryGroupWarning,Vuoi davvero rimuovere la tua community primaria?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,Devi avere un account da 1 giorno per far parte di questa community.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,Devi avere un account da 30 giorni per far parte di questa community.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,Devi avere un account da 7 giorni per far parte di questa community.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,Devi avere un account da 3 giorni per far parte di questa community.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,Devi avere un account da 90 giorni per far parte di questa community.
+Feature.Groups.Description.VerificationHigh,Gli utenti devono essere verificati tramite documento d'identità prima di unirsi
+Feature.Groups.Description.VerificationLow,Gli utenti devono essere verificati tramite telefono o email o documento d'identità prima di unirsi
+Feature.Groups.Description.VerificationMedium,"Gli utenti devono essere verificati tramite documento d'identità, oppure telefono e email prima di unirsi"
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,Converti in community primaria
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,Le mie community
 Feature.Groups.Heading.Primary,Primario
+Feature.Groups.Heading.Rank,Grado
+Feature.Groups.Heading.RemovePrimaryGroup,Rimuovi community primaria
 Feature.Groups.Heading.SocialLinksNew,Collegamenti ai social
 Feature.Groups.Heading.SocialMedia,Social media
 Feature.Groups.Heading.VerificationRequired,Verifica dell'account obbligatoria
 Feature.Groups.Label.ByOwnerWithFormat,Di {ownerName}
+Feature.Groups.Label.ChangeOwner,Trasferisci gruppo
 Feature.Groups.Label.Follower,follower
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,
 Feature.Groups.Label.FormerMember,Ex membro
 Feature.Groups.Label.GroupClosed,community chiusa
+Feature.Groups.Label.GroupDeactivated,Questa comunità è stata disattivata
 Feature.Groups.Label.GroupLocked,Questa community è stata bloccata
 Feature.Groups.Label.Member,Membro
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,membro
 Feature.Groups.Label.MemberLowerCasePlural,membri
+Feature.Groups.Label.NoBioYet,Ancora nessuna biografia.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Nomi precedenti
 Feature.Groups.Label.Replies,risposte
 Feature.Groups.Label.Reply,risposta
 Feature.Groups.Label.SearchMyGroups,Cerca le mie community
 Feature.Groups.Message.BannedFromGroup,Hai ricevuto un ban da questa community.
+Feature.Groups.Message.ClaimOwnershipError,Impossibile rivendicare la proprietà della community.
+Feature.Groups.Message.ClaimOwnershipSuccess,La proprietà della community è stata rivendicata con successo.
+Feature.Groups.Message.DefaultError,Si è verificato un errore.
+Feature.Groups.Message.FollowSuccess,Ora segui {name}
+Feature.Groups.Message.GracefulDegradationCommunities,"A causa del traffico elevato, stiamo mostrando una versione semplificata dello spazio della community. Torna più tardi per visualizzare la versione completa."
+Feature.Groups.Message.GracefulDegradationTitle,Funzionalità della community ridotte
 Feature.Groups.Message.GroupClosed,Non puoi unirti a una community chiusa.
+Feature.Groups.Message.GroupMembershipsUnavailableError,Il sistema di partecipazione alla community non è temporaneamente disponibile. Riprova più tardi.
+Feature.Groups.Message.GroupRestricted,Questa community non è disponibile nella tua regione
+Feature.Groups.Message.JoinGroupError,Impossibile unirsi alla community.
+Feature.Groups.Message.JoinGroupPendingSuccess,Hai richiesto di unirti alla community. La tua richiesta è in sospeso.
+Feature.Groups.Message.JoinGroupSuccess,Unione alla community avvenuta con successo.
+Feature.Groups.Message.LeaveGroupError,Impossibile lasciare la community.
 Feature.Groups.Message.LoadGroupListError,Impossibile caricare la lista della community.
+Feature.Groups.Message.MakePrimaryError,Impossibile creare una community primaria.
 Feature.Groups.Message.NoGroupsFound,Nessuna community trovata.
 Feature.Groups.Message.NotInAnyGroups,Non sei parte di nessuna community.
 Feature.Groups.Message.PinLocked,Non è possibile eseguire questa azione con un pin bloccato. Sblocca il tuo Pin nella pagina Impostazioni account.
+Feature.Groups.Message.RemovePrimaryError,Impossibile rimuovere la community primaria.
+Feature.Groups.Message.UnfollowError,Impossibile smettere di seguire l'utente.
 Feature.Groups.Modal.ContentTextHigh,"Verifica il tuo account per unirti a questa community.
 
 1. Vai in Informazioni dell'account > Verifica la tua età tramite documento
@@ -4529,7 +4562,7 @@ Feature.Moments.Label.LinkCopyFailed,Impossibile copiare il link.
 Feature.Moments.Label.ModeratedRodeoBody,"Abbiamo rimosso questo Momento perché viola le nostre norme della community. Per mantenere visibili i tuoi Momenti, assicurati di conoscere e rispettare le regole."
 Feature.Moments.Label.MomentDeletedBody,
 Feature.Moments.Label.MomentDeletedTitle,Vuoi eliminare il Momento?
-Feature.Moments.Label.MomentFailedToPostBody,Si è verificato un errore.
+Feature.Moments.Label.MomentFailedToPostBody,
 Feature.Moments.Label.MomentFailedToPostTitle,Impossibile pubblicare il Momento
 Feature.Moments.Label.MomentNoLongerAvailable,Questo Momento non è più disponibile.
 Feature.Moments.Label.MomentPublishedBody,Il tuo Momento è stato pubblicato con successo.

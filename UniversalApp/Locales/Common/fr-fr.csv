@@ -4140,6 +4140,7 @@ Feature.GameJoin.Description.DifferentServer,Tu commenceras sur un autre serveur
 Feature.GameJoin.Label.PlayTogether,Vous pouvez jouer ensemble
 Feature.GameJoin.Label.PlayTogetherSoon,Vous pourrez bientôt jouer ensemble
 Feature.GameJoin.Label.Played,jouée
+Feature.GameJoin.Label.PlayedWith,Joué avec
 Feature.GameJoin.Label.RecentCoplay,Vous avez joué ensemble récemment
 Feature.GamePage.Action.BackToTop,Haut de la page
 Feature.GamePage.Label.Ad,
@@ -4159,9 +4160,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,"La manette de l'utilisateur ""%s
 Feature.GamepadDisconnect.Label.Title,Manette manquante
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,Annuler la demande
+Feature.Groups.Action.ClaimOwnership,Revendiquer la propriété
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,Configurer la communauté
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,Créer une communauté
+Feature.Groups.Action.DeactivateGroup,Désactiver le groupe
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,
 Feature.Groups.Action.LeaveGroup,Quitter la communauté
@@ -4172,46 +4176,75 @@ Feature.Groups.Action.RemovePrimary,Enlever la communauté principale
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,Ne plus suivre
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,Ta demande d'adhésion est en attente d'examen par la communauté.
+Feature.Groups.Description.LeaveGroupWarning,Es-tu sûr de vouloir quitter cette communauté ?
+Feature.Groups.Description.MakePrimaryGroupWarning,Es-tu sûr de vouloir en faire ta communauté principale ?
 Feature.Groups.Description.NotEligibleToJoin,Ton compte ne peut pas rejoindre cette communauté.
 Feature.Groups.Description.PremiumMaxGroups,Tu as rejoint le nombre maximum de communautés.
+Feature.Groups.Description.RemovePrimaryGroupWarning,Es-tu sûr de vouloir supprimer ta communauté principale ?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,"Pour pouvoir rejoindre cette communauté, tu dois avoir créé un compte depuis au moins 1 jour."
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,"Pour pouvoir rejoindre cette communauté, tu dois avoir créé un compte depuis au moins 30 jours."
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,"Pour pouvoir rejoindre cette communauté, tu dois avoir créé un compte depuis au moins 7 jours."
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,"Pour pouvoir rejoindre cette communauté, tu dois avoir créé un compte depuis au moins 3 jours."
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,"Pour pouvoir rejoindre cette communauté, tu dois avoir créé un compte depuis au moins 90 jours."
+Feature.Groups.Description.VerificationHigh,Les utilisateurs doivent être contrôlés avant de s'inscrire
+Feature.Groups.Description.VerificationLow,"Les utilisateurs doivent être contrôlés au niveau du téléphone, de l'email ou de la carte d'identité avant de s'inscrire"
+Feature.Groups.Description.VerificationMedium,
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,Mettre en communauté principale
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,Mes communautés
 Feature.Groups.Heading.Primary,Principal
+Feature.Groups.Heading.Rank,Rang
+Feature.Groups.Heading.RemovePrimaryGroup,Supprimer la communauté principale
 Feature.Groups.Heading.SocialLinksNew,Liens sociaux
 Feature.Groups.Heading.SocialMedia,
 Feature.Groups.Heading.VerificationRequired,Vérification du compte requise
 Feature.Groups.Label.ByOwnerWithFormat,Par {ownerName}
+Feature.Groups.Label.ChangeOwner,Transférer le groupe
 Feature.Groups.Label.Follower,follower
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,Followers
 Feature.Groups.Label.FollowerPlural,followers
 Feature.Groups.Label.FormerMember,Ancien membre
 Feature.Groups.Label.GroupClosed,Communauté fermée
+Feature.Groups.Label.GroupDeactivated,Cette communauté a été désactivée.
 Feature.Groups.Label.GroupLocked,Cette communauté a été verrouillée
 Feature.Groups.Label.Member,Membre
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,membre
 Feature.Groups.Label.MemberLowerCasePlural,membres
+Feature.Groups.Label.NoBioYet,Pas encore de bio.
 Feature.Groups.Label.Owned,Appartenant
 Feature.Groups.Label.PreviousNames,Noms précédents
 Feature.Groups.Label.Replies,réponses
 Feature.Groups.Label.Reply,réponse
 Feature.Groups.Label.SearchMyGroups,Rechercher dans mes communautés
 Feature.Groups.Message.BannedFromGroup,Tu as été banni de cette communauté.
+Feature.Groups.Message.ClaimOwnershipError,Impossible de revendiquer la propriété de la communauté.
+Feature.Groups.Message.ClaimOwnershipSuccess,A revendiqué avec succès la propriété de la communauté.
+Feature.Groups.Message.DefaultError,Une erreur est survenue.
+Feature.Groups.Message.FollowSuccess,Suivre maintenant {name}
+Feature.Groups.Message.GracefulDegradationCommunities,"En raison du trafic élevé, nous affichons un espace communautaire simplifié. Reviens plus tard pour voir la version complète."
+Feature.Groups.Message.GracefulDegradationTitle,Fonctionnalités des communautés réduites
 Feature.Groups.Message.GroupClosed,Tu ne peux pas rejoindre une communauté fermée.
+Feature.Groups.Message.GroupMembershipsUnavailableError,Le système d'abonnement à la communauté est temporairement indisponible. Réessayer plus tard.
+Feature.Groups.Message.GroupRestricted,Cette communauté n'est pas disponible dans ta région
+Feature.Groups.Message.JoinGroupError,Impossible de rejoindre la communauté.
+Feature.Groups.Message.JoinGroupPendingSuccess,"A demandé à rejoindre la communauté, ta demande est en attente."
+Feature.Groups.Message.JoinGroupSuccess,Rejoint la communauté avec succès.
+Feature.Groups.Message.LeaveGroupError,Impossible de quitter la communauté.
 Feature.Groups.Message.LoadGroupListError,Impossible de charger la liste de la communauté.
+Feature.Groups.Message.MakePrimaryError,Impossible de créer la communauté principale.
 Feature.Groups.Message.NoGroupsFound,Aucune communauté trouvée.
 Feature.Groups.Message.NotInAnyGroups,Tu n'es membre d'aucune communauté.
 Feature.Groups.Message.PinLocked,Tu ne peux pas effectuer cette action avec un pin verrouillé. Déverrouille ton code Pin dans la page Paramètres du compte.
+Feature.Groups.Message.RemovePrimaryError,Impossible de supprimer la communauté principale.
+Feature.Groups.Message.UnfollowError,Impossible de ne pas suivre.
 Feature.Groups.Modal.ContentTextHigh,"Vérifie ton compte pour rejoindre cette communauté.
 
 1. Va dans Infos sur le compte > Vérifier mon identité
@@ -4235,7 +4268,7 @@ Feature.Groups.Notification.FailedToFollow,Impossible de suivre le profil. Rées
 Feature.Groups.Notification.FailedToJoin,Impossible de rejoindre la communauté. Réessaie plus tard.
 Feature.Groups.Notification.FailedToLoad,Impossible de charger la communauté. Réessaie plus tard.
 Feature.Groups.Notification.Following,Suit {groupName}.
-Feature.Groups.Notification.GroupDeactivated,Cette communauté a été désactivée.
+Feature.Groups.Notification.GroupDeactivated,
 Feature.Groups.Notification.GroupDoesNotExist,La communauté n'existe pas.
 Feature.Groups.Notification.GroupModerated,Cette communauté est actuellement modérée.
 Feature.Groups.Notification.JoinRequestPending,Demande de rejoindre la communauté {groupName}.

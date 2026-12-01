@@ -4140,6 +4140,7 @@ Feature.GameJoin.Description.DifferentServer,Rozpoczniesz na innym serwerze
 Feature.GameJoin.Label.PlayTogether,Możecie grać razem
 Feature.GameJoin.Label.PlayTogetherSoon,Wkrótce będziecie mogli grać razem
 Feature.GameJoin.Label.Played,grano
+Feature.GameJoin.Label.PlayedWith,Grano z:
 Feature.GameJoin.Label.RecentCoplay,Niedawno graliście razem
 Feature.GamePage.Action.BackToTop,Powrót na górę strony
 Feature.GamePage.Label.Ad,
@@ -4159,9 +4160,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,Kontroler użytkownika „%s” z
 Feature.GamepadDisconnect.Label.Title,Brak kontrolera
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,Anuluj prośbę
+Feature.Groups.Action.ClaimOwnership,Przejmij na własność
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,Skonfiguruj społeczność
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,Utwórz społeczność
+Feature.Groups.Action.DeactivateGroup,Dezaktywuj grupę
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,
 Feature.Groups.Action.LeaveGroup,Opuść społeczność
@@ -4172,46 +4176,75 @@ Feature.Groups.Action.RemovePrimary,Usuń główną
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,Przestań obserwować
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,Twoja prośba o dołączenie oczekuje na sprawdzenie przez społeczność.
+Feature.Groups.Description.LeaveGroupWarning,Czy na pewno chcesz opuścić tę społeczność?
+Feature.Groups.Description.MakePrimaryGroupWarning,Czy na pewno chcesz ustawić tę społeczność jako główną?
 Feature.Groups.Description.NotEligibleToJoin,Nie możesz dołączyć do tej społeczności za pomocą tego konta.
 Feature.Groups.Description.PremiumMaxGroups,Należysz już do maksymalnej liczby społeczności.
+Feature.Groups.Description.RemovePrimaryGroupWarning,Czy na pewno chcesz usunąć społeczność główną?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,"Aby dołączyć do tej społeczności, musisz mieć konto od co najmniej 1 dnia."
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,"Aby dołączyć do tej społeczności, musisz mieć konto od co najmniej 30 dni."
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,"Aby dołączyć do tej społeczności, musisz mieć konto od co najmniej 7 dni."
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,"Aby dołączyć do tej społeczności, musisz mieć konto od co najmniej 3 dni."
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,"Aby dołączyć do tej społeczności, musisz mieć konto od co najmniej 90 dni."
+Feature.Groups.Description.VerificationHigh,Przed dołączeniem wymagana jest weryfikacja tożsamości użytkowników
+Feature.Groups.Description.VerificationLow,Przed dołączeniem użytkownicy muszą zostać zweryfikowani za pomocą telefonu lub adresu e-mail albo wymagana jest weryfikacja ich tożsamości
+Feature.Groups.Description.VerificationMedium,Przed dołączeniem wymagana jest weryfikacja tożsamości użytkowników lub muszą oni zostać zweryfikowani za pomocą telefonu i adresu e-mail
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,Ustaw jako społeczność główną
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,Moje społeczności
 Feature.Groups.Heading.Primary,Główna
+Feature.Groups.Heading.Rank,Ranga
+Feature.Groups.Heading.RemovePrimaryGroup,Usuń społeczność główną
 Feature.Groups.Heading.SocialLinksNew,Linki do mediów społecznościowych
 Feature.Groups.Heading.SocialMedia,Media społecznościowe
 Feature.Groups.Heading.VerificationRequired,Wymagana jest weryfikacja konta
 Feature.Groups.Label.ByOwnerWithFormat,Właściciel: {ownerName}
+Feature.Groups.Label.ChangeOwner,Przenieś grupę
 Feature.Groups.Label.Follower,obserwujący
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,
 Feature.Groups.Label.FormerMember,Były członek
 Feature.Groups.Label.GroupClosed,Społeczność zamknięta
+Feature.Groups.Label.GroupDeactivated,Ta społeczność została zdezaktywowana
 Feature.Groups.Label.GroupLocked,Ta społeczność została zablokowana
 Feature.Groups.Label.Member,Członek
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,członek
 Feature.Groups.Label.MemberLowerCasePlural,członkowie
+Feature.Groups.Label.NoBioYet,Nie ma jeszcze bio.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Poprzednie nazwy
 Feature.Groups.Label.Replies,odpowiedzi
 Feature.Groups.Label.Reply,odpowiedź
 Feature.Groups.Label.SearchMyGroups,Wyszukaj w moich społecznościach
 Feature.Groups.Message.BannedFromGroup,Zbanowano cię w tej społeczności.
+Feature.Groups.Message.ClaimOwnershipError,Nie można przejąć własności społeczności.
+Feature.Groups.Message.ClaimOwnershipSuccess,Przejęto własność społeczności.
+Feature.Groups.Message.DefaultError,Wystąpił błąd
+Feature.Groups.Message.FollowSuccess,Obserwujesz społeczność {name}
+Feature.Groups.Message.GracefulDegradationCommunities,"Ze względu na duży ruch wyświetlamy uproszczoną przestrzeń społeczności. Wróć później, aby zobaczyć pełny widok."
+Feature.Groups.Message.GracefulDegradationTitle,Ograniczone funkcje społeczności
 Feature.Groups.Message.GroupClosed,Nie możesz dołączyć do społeczności zamkniętej.
+Feature.Groups.Message.GroupMembershipsUnavailableError,System członkostwa w społeczności jest tymczasowo niedostępny. Spróbuj ponownie później.
+Feature.Groups.Message.GroupRestricted,Ta społeczność nie jest dostępna w twoim regionie
+Feature.Groups.Message.JoinGroupError,Nie można dołączyć do społeczności.
+Feature.Groups.Message.JoinGroupPendingSuccess,"Wysłano prośbę o dołączenie do społeczności, prośba oczekuje na zatwierdzenie."
+Feature.Groups.Message.JoinGroupSuccess,Dołączono do społeczności.
+Feature.Groups.Message.LeaveGroupError,Nie można opuścić społeczności.
 Feature.Groups.Message.LoadGroupListError,Nie można wczytać listy społeczności.
+Feature.Groups.Message.MakePrimaryError,Nie można ustawić społeczności jako głównej.
 Feature.Groups.Message.NoGroupsFound,Nie znaleziono społeczności.
 Feature.Groups.Message.NotInAnyGroups,Nie należysz do żadnej społeczności.
 Feature.Groups.Message.PinLocked,Nie możesz wykonać tego działania z zablokowanym PIN-em. Odblokuj PIN na stronie Ustawienia konta.
+Feature.Groups.Message.RemovePrimaryError,Nie można usunąć społeczności głównej.
+Feature.Groups.Message.UnfollowError,Nie można przestać obserwować.
 Feature.Groups.Modal.ContentTextHigh,"Zweryfikuj konto, aby dołączyć do tej społeczności.
 
 1. Przejdź do sekcji Informacje o koncie > Zweryfikuj tożsamość.

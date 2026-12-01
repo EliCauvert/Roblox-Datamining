@@ -2070,7 +2070,9 @@ Feature.GamepadDisconnect.Label.MessageGeneric,Контроллер для по�
 Feature.GamepadDisconnect.Label.Title,Отсутствующий контроллер
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,Отменить запрос
+Feature.Groups.Action.ClaimOwnership,Заявить о праве собственности
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,Настроить сообщество
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,Создать сообщество
 Feature.Groups.Action.Follow,Подписаться
@@ -2082,37 +2084,62 @@ Feature.Groups.Action.RemovePrimary,Удалить основную
 Feature.Groups.Action.SeeAll,Смотреть все
 Feature.Groups.Action.Unfollow,Отписаться
 Feature.Groups.Action.ViewGroup,Просмотреть сообщество
+Feature.Groups.Action.Yes,
+Feature.Groups.Description.LeaveGroupWarning,Действительно покинуть это сообщество?
+Feature.Groups.Description.MakePrimaryGroupWarning,Действительно сделать это сообщество основным?
 Feature.Groups.Description.PremiumMaxGroups,Ты состоишь в максимальном количестве сообществ.
+Feature.Groups.Description.RemovePrimaryGroupWarning,Действительно удалить основное сообщество?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,Невозможно присоединиться. Для вступления в это сообщество аккаунт должен быть создан не менее 1 дня назад.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,Невозможно присоединиться. Для вступления в это сообщество аккаунт должен быть создан не менее 30 дней назад.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,Невозможно присоединиться. Для вступления в это сообщество аккаунт должен быть создан не менее 7 дней назад.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,Невозможно присоединиться. Для вступления в это сообщество аккаунт должен быть создан не менее 3 дней назад.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,Невозможно присоединиться. Для вступления в это сообщество аккаунт должен быть создан не менее 90 дней назад.
+Feature.Groups.Description.VerificationHigh,Необходима верификация по удостоверению личности для входа
+Feature.Groups.Description.VerificationMedium,"Необходима верификация по удостоверению личности, номеру телефона или эл. почте для входа"
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,Сделать основным сообществом
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,Мои сообщества
 Feature.Groups.Heading.Primary,Основная
+Feature.Groups.Heading.Rank,Ранг
+Feature.Groups.Heading.RemovePrimaryGroup,Удалить основное сообщество
 Feature.Groups.Heading.SocialLinksNew,Ссылки на соцсети
 Feature.Groups.Heading.SocialMedia,Соцсети
 Feature.Groups.Heading.VerificationRequired,Требуется подтверждение аккаунта
 Feature.Groups.Label.ByOwnerWithFormat,Автор: {ownerName}
+Feature.Groups.Label.ChangeOwner,Сменить владельца
 Feature.Groups.Label.FormerMember,Бывший участник
 Feature.Groups.Label.GroupClosed,Сообщество закрыто
 Feature.Groups.Label.GroupLocked,Это сообщество было заблокировано
 Feature.Groups.Label.Member,Участник
+Feature.Groups.Label.NoBioYet,Пока нет описания.
 Feature.Groups.Label.Owned,Владелец
 Feature.Groups.Label.PreviousNames,Предыдущие имена
 Feature.Groups.Label.Replies,ответы
 Feature.Groups.Label.Reply,ответ
 Feature.Groups.Label.SearchMyGroups,Поиск по сообществам
 Feature.Groups.Message.BannedFromGroup,Тебя заблокировали в этом сообществе.
+Feature.Groups.Message.ClaimOwnershipError,Невозможно получить право владения на сообщество.
+Feature.Groups.Message.ClaimOwnershipSuccess,Права владения сообществом успешно получены
+Feature.Groups.Message.DefaultError,Произошла ошибка.
+Feature.Groups.Message.FollowSuccess,Теперь подписан(а) на: {name}
 Feature.Groups.Message.GroupClosed,Вы не можете вступить в закрытое коммьюнити.
+Feature.Groups.Message.GroupMembershipsUnavailableError,Система участия в сообществах временно недоступна. Повтори попытку позже.
+Feature.Groups.Message.GroupRestricted,Это сообщество недоступно в твоём регионе
+Feature.Groups.Message.JoinGroupError,Не удаётся присоединиться к сообществу.
+Feature.Groups.Message.JoinGroupPendingSuccess,"Подан запрос на вступление в сообщество, ваш запрос на рассмотрении."
+Feature.Groups.Message.JoinGroupSuccess,Ты вступаешь в сообщество
+Feature.Groups.Message.LeaveGroupError,Не удаётся покинуть сообщество.
 Feature.Groups.Message.LoadGroupListError,Не удалось загрузить список сообщества.
+Feature.Groups.Message.MakePrimaryError,Не удаётся создать основное сообщество.
 Feature.Groups.Message.NoGroupsFound,Сообщества не найдены.
 Feature.Groups.Message.NotInAnyGroups,Ты не состоишь в сообществах.
 Feature.Groups.Message.PinLocked,Ты не можешь выполнить это действие с заблокированным ПИН-кодом. Разблокируй ПИН-код на странице «Настройки аккаунта».
+Feature.Groups.Message.RemovePrimaryError,Не удаётся удалить основное сообщество.
+Feature.Groups.Message.UnfollowError,Не удаётся отписаться.
 Feature.Groups.Modal.ContentTextHigh,"Подтверди свой аккаунт, чтобы присоединиться к сообществу.
 
 1. Перейди в Информация об аккаунте > Подтвердить возраст

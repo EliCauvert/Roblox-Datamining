@@ -4076,6 +4076,7 @@ Feature.GameJoin.Description.DifferentServer,ستبدأ في خادم مختلف
 Feature.GameJoin.Label.PlayTogether,يمكنكما اللعب معًا
 Feature.GameJoin.Label.PlayTogetherSoon,يمكنكما اللعب معًا قريبًا
 Feature.GameJoin.Label.Played,تم اللعب
+Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,لعبتما معًا مؤخرًا
 Feature.GamePage.Action.BackToTop,العودة إلى الأعلى
 Feature.GamePage.Label.Ad,
@@ -4095,9 +4096,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,"تم قطع اتصال وحدة 
 Feature.GamepadDisconnect.Label.Title,وحدة تحكم مفقود
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,إلغاء الطلب
+Feature.Groups.Action.ClaimOwnership,المطالبة بالملكية
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,تهيئة المجتمع
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,إنشاء مجتمع
+Feature.Groups.Action.DeactivateGroup,إلغاء تنشيط المجموعة
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,
 Feature.Groups.Action.LeaveGroup,الخروج من المجتمع
@@ -4108,46 +4112,75 @@ Feature.Groups.Action.RemovePrimary,إزالة الأساسي
 Feature.Groups.Action.SeeAll,مشاهدة الكل
 Feature.Groups.Action.Unfollow,إلغاء المتابعة
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,طلب الانضمام إلى المجموعة قيد المراجعة من قِبل المجتمع.
+Feature.Groups.Description.LeaveGroupWarning,هل تريد بالتأكيد الخروج من هذا المجتمع؟
+Feature.Groups.Description.MakePrimaryGroupWarning,هل تريد بالتأكيد تعيين هذا المجتمع كمجتمعك الأساسي؟
 Feature.Groups.Description.NotEligibleToJoin,لا يمكن لحسابك الانضمام إلى هذا المجتمع.
 Feature.Groups.Description.PremiumMaxGroups,لقد انضممت إلى الحد الأقصى لعدد المجتمعات.
+Feature.Groups.Description.RemovePrimaryGroupWarning,هل تريد بالتأكيد إزالة مجتمعك الأساسي؟
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,يجب أن يكون حسابك نشطًا لمدة يوم واحد قبل أن تتمكن من الانضمام إلى هذا المجتمع.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,يجب أن يكون حسابك نشطًا لمدة 30 يومًا قبل أن تتمكن من الانضمام إلى هذا المجتمع.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,يجب أن يكون حسابك نشطًا لمدة 7 أيام قبل أن تتمكن من الانضمام إلى هذا المجتمع.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,يجب أن يكون حسابك نشطًا لمدة 3 أيام قبل أن تتمكن من الانضمام إلى هذا المجتمع.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,يجب أن يكون حسابك نشطًا لمدة 90 يومًا قبل أن تتمكن من الانضمام إلى هذا المجتمع.
+Feature.Groups.Description.VerificationHigh,يجب على المستخدمين التحقُّق من الهوية قبل الانضمام
+Feature.Groups.Description.VerificationLow,يجب على المستخدمين التحقُّق من رقم الهاتف أو البريد الإلكتروني أو الهوية قبل الانضمام
+Feature.Groups.Description.VerificationMedium,يجب على المستخدمين التحقُّق من الهوية، أو التحقُّق من رقم الهاتف والبريد الإلكتروني معًا قبل الانضمام
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,تعيين كمجتمع أساسي
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,مجتمعاتي
 Feature.Groups.Heading.Primary,اساسي
+Feature.Groups.Heading.Rank,الرتبة
+Feature.Groups.Heading.RemovePrimaryGroup,إزالة المجتمع الأساسي
 Feature.Groups.Heading.SocialLinksNew,روابط التواصل الاجتماعي
 Feature.Groups.Heading.SocialMedia,وسائل التواصل الاجتماعي
 Feature.Groups.Heading.VerificationRequired,التحقُّق من الحساب مطلوب
 Feature.Groups.Label.ByOwnerWithFormat,بواسطة {ownerName}
+Feature.Groups.Label.ChangeOwner,نقل ملكية المجموعة
 Feature.Groups.Label.Follower,المتابعون
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,
 Feature.Groups.Label.FormerMember,عضو سابق
 Feature.Groups.Label.GroupClosed,المجتمع مغلق
+Feature.Groups.Label.GroupDeactivated,تم إلغاء تنشيط هذا المجتمع
 Feature.Groups.Label.GroupLocked,تم إغلاق هذا المجتمع
 Feature.Groups.Label.Member,عضو
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
+Feature.Groups.Label.NoBioYet,لم تتم إضافة سيرة ذاتية حتى الآن.
 Feature.Groups.Label.Owned,ملكك
 Feature.Groups.Label.PreviousNames,الأسماء السابقة
 Feature.Groups.Label.Replies,الردود
 Feature.Groups.Label.Reply,
 Feature.Groups.Label.SearchMyGroups,البحث في مجتمعاتي
 Feature.Groups.Message.BannedFromGroup,تم حظرك من هذا المجتمع.
+Feature.Groups.Message.ClaimOwnershipError,تعذّرت المطالبة بملكية المجتمع.
+Feature.Groups.Message.ClaimOwnershipSuccess,تمت المطالبة بملكية المجتمع بنجاح.
+Feature.Groups.Message.DefaultError,حدث خطأ.
+Feature.Groups.Message.FollowSuccess,أنت الآن تتابع {name}
+Feature.Groups.Message.GracefulDegradationCommunities,نظرًا لارتفاع عدد الزيارات، نعرض مساحة مجتمع مبسطة. تحقَّق لاحقًا للاطّلاع على العرض الكامل.
+Feature.Groups.Message.GracefulDegradationTitle,تم تقليل ميزات المجتمعات
 Feature.Groups.Message.GroupClosed,لا يمكنك الانضمام إلى مجتمع مغلق.
+Feature.Groups.Message.GroupMembershipsUnavailableError,نظام عضوية المجتمع غير متاح مؤقتًا. يُرجى إعادة المحاولة لاحقًا.
+Feature.Groups.Message.GroupRestricted,هذا المجتمع غير متاح في منطقتك
+Feature.Groups.Message.JoinGroupError,تعذّر الانضمام إلى المجتمع.
+Feature.Groups.Message.JoinGroupPendingSuccess,تم طلب الانضمام إلى المجتمع، طلبك معلّق.
+Feature.Groups.Message.JoinGroupSuccess,تم الانضمام إلى المجتمع بنجاح.
+Feature.Groups.Message.LeaveGroupError,تعذّر الخروج من المجتمع.
 Feature.Groups.Message.LoadGroupListError,تعذّر تحميل قائمة المجتمع.
+Feature.Groups.Message.MakePrimaryError,تعذّر التعيين كمجتمع أساسي.
 Feature.Groups.Message.NoGroupsFound,لم يتم العثور على مجتمعات.
 Feature.Groups.Message.NotInAnyGroups,أنت لست عضوًا في أي مجتمعات.
 Feature.Groups.Message.PinLocked,لا يمكنك تنفيذ هذا الإجراء باستخدام رمز شخصي مقفل. افتح قفل الرمز في صفحة إعدادات الحساب.
+Feature.Groups.Message.RemovePrimaryError,تعذّرت إزالة المجتمع الأساسي.
+Feature.Groups.Message.UnfollowError,تعذَّر إلغاء المتابعة.
 Feature.Groups.Modal.ContentTextHigh,"تحقَّق من حسابك للانضمام إلى هذا المجتمع.
 
 1. انتقِل إلى معلومات الحساب > التحقُّق من الهوية

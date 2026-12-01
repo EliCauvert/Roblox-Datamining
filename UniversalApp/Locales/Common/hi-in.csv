@@ -4120,6 +4120,7 @@ Feature.GameJoin.Description.DifferentServer,आपके पास किसी
 Feature.GameJoin.Label.PlayTogether,आपके पास एक साथ खेलने की सुविधा है
 Feature.GameJoin.Label.PlayTogetherSoon,आपके पास जल्द ही एक साथ खेलने की सुविधा होगी
 Feature.GameJoin.Label.Played,खेला गया
+Feature.GameJoin.Label.PlayedWith,इनके साथ गेम खेला
 Feature.GameJoin.Label.RecentCoplay,आपने हाल ही में साथ खेला है
 Feature.GamePage.Action.BackToTop,वापस ऊपर जाएँ
 Feature.GamePage.Label.Ad,
@@ -4139,9 +4140,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,"यूज़र ""%s"" के �
 Feature.GamepadDisconnect.Label.Title,कंट्रोलर मौजूद नहीं हैं
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,रिक्वेस्ट कैंसिल करें
+Feature.Groups.Action.ClaimOwnership,ओनरशिप क्लेम करें
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,कम्यूनिटी को कॉन्फ़िगर करें
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,कम्यूनिटी क्रिएट करें
+Feature.Groups.Action.DeactivateGroup,ग्रुप को डीऐक्टिवेट करें
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,
 Feature.Groups.Action.LeaveGroup,कम्यूनिटी छोड़ें
@@ -4152,46 +4156,75 @@ Feature.Groups.Action.RemovePrimary,प्राइमरी कम्यून�
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,अनफ़ॉलो करें
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,आपकी जॉइन करने की रिक्वेस्ट को कम्यूनिटी की ओर से रिव्यू किया जाना बाकी है.
+Feature.Groups.Description.LeaveGroupWarning,क्या आपको वाकई इस कम्यूनिटी को छोड़ना है?
+Feature.Groups.Description.MakePrimaryGroupWarning,क्या आपको वाकई इसे अपनी प्राइमरी कम्यूनिटी बनाना है?
 Feature.Groups.Description.NotEligibleToJoin,आपका अकाउंट इस कम्यूनिटी में शामिल नहीं हो सकता.
 Feature.Groups.Description.PremiumMaxGroups,आपने कम्यूनिटी जॉइन करने की लिमिट पूरी कर ली है.
+Feature.Groups.Description.RemovePrimaryGroupWarning,क्या आपको वाकई अपनी प्राइमरी कम्यूनिटी को हटाना है?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,इस कम्यूनिटी को जॉइन करने से पहले आपके पास 1 दिन पुराना अकाउंट होना चाहिए.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,"इस कम्यूनिटी को जॉइन करने के लिए, आपके पास 30 दिन पुराना अकाउंट होना चाहिए."
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,"इस कम्यूनिटी को जॉइन करने के लिए, आपके पास 7 दिन पुराना अकाउंट होना चाहिए."
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,"इस कम्यूनिटी को जॉइन करने के लिए, आपके पास 3 दिन पुराना अकाउंट होना चाहिए."
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,"इस कम्यूनिटी को जॉइन करने के लिए, आपके पास 90 दिन पुराना अकाउंट होना चाहिए."
+Feature.Groups.Description.VerificationHigh,यूज़र्स को जॉइन करने से पहले ID वेरिफ़ाइड होना चाहिए
+Feature.Groups.Description.VerificationLow,"यूज़र्स को जॉइन करने से पहले फ़ोन से, ईमेल से या ID से खुद की पहचान वेरिफ़ाई करवानी होगी."
+Feature.Groups.Description.VerificationMedium,यूज़र्स को जॉइन करने से पहले अपनी पहचान ID से या फ़ोन और ईमेल से वेरिफ़ाई करवानी होगी.
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,प्राइमरी कम्यूनिटी बनाएँ
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,मेरी कम्यूनिटी
 Feature.Groups.Heading.Primary,प्राइमरी
+Feature.Groups.Heading.Rank,रैंक
+Feature.Groups.Heading.RemovePrimaryGroup,प्राइमरी कम्यूनिटी को हटाएँ
 Feature.Groups.Heading.SocialLinksNew,सोशल लिंक्स
 Feature.Groups.Heading.SocialMedia,सोशल मीडिया
 Feature.Groups.Heading.VerificationRequired,अकाउंट वेरिफ़िकेशन ज़रूरी है
 Feature.Groups.Label.ByOwnerWithFormat,{ownerName} ने क्रिएट किया
+Feature.Groups.Label.ChangeOwner,ग्रुप ट्रांसफ़र करें
 Feature.Groups.Label.Follower,
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,
 Feature.Groups.Label.FormerMember,पूर्व मेंबर
 Feature.Groups.Label.GroupClosed,कम्यूनिटी बंद है
+Feature.Groups.Label.GroupDeactivated,इस कम्यूनिटी को बंद कर दिया गया है
 Feature.Groups.Label.GroupLocked,इस कम्यूनिटी को लॉक कर दिया गया है
 Feature.Groups.Label.Member,मेंबर
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
+Feature.Groups.Label.NoBioYet,अभी तक कोई बायो नहीं दिया गया है.
 Feature.Groups.Label.Owned,मालिकाना हक
 Feature.Groups.Label.PreviousNames,पिछले नाम
 Feature.Groups.Label.Replies,
 Feature.Groups.Label.Reply,
 Feature.Groups.Label.SearchMyGroups,'मेरी कम्यूनिटी' सर्च करें
 Feature.Groups.Message.BannedFromGroup,आपको इस कम्यूनिटी से बैन कर दिया गया है.
+Feature.Groups.Message.ClaimOwnershipError,कम्यूनिटी की ओनरशिप क्लेम नहीं की जा सकी.
+Feature.Groups.Message.ClaimOwnershipSuccess,कम्यूनिटी की ओनरशिप क्लेम कर ली गई.
+Feature.Groups.Message.DefaultError,कोई गड़बड़ी हुई.
+Feature.Groups.Message.FollowSuccess,आप अब {name} को फ़ॉलो कर रहे हैं
+Feature.Groups.Message.GracefulDegradationCommunities,"बहुत ज़्यादा ट्रैफ़िक की वजह से, हम आसान कम्यूनिटी स्पेस दिखा रहे हैं. पूरे व्यू के लिए बाद में वापस आएँ."
+Feature.Groups.Message.GracefulDegradationTitle,कम्यूनिटी के फ़ीचर कम कर दिए गए हैं
 Feature.Groups.Message.GroupClosed,आप किसी बंद कम्यूनिटी में जॉइन नहीं कर सकते.
+Feature.Groups.Message.GroupMembershipsUnavailableError,"कम्यूनिटी मेंबरशिप सिस्टम अभी उपलब्ध नहीं है. बाद में, फिर से कोशिश करें."
+Feature.Groups.Message.GroupRestricted,यह कम्यूनिटी आपके इलाके में उपलब्ध नहीं है
+Feature.Groups.Message.JoinGroupError,कम्यूनिटी में जॉइन नहीं हो सके.
+Feature.Groups.Message.JoinGroupPendingSuccess,"कम्यूनिटी में जॉइन करने की रिक्वेस्ट की गई, आपकी रिक्वेस्ट पेंडिंग है."
+Feature.Groups.Message.JoinGroupSuccess,कम्यूनिटी में जॉइन कर लिया है.
+Feature.Groups.Message.LeaveGroupError,कम्यूनिटी को नहीं छोड़ा जा सकता.
 Feature.Groups.Message.LoadGroupListError,कम्यूनिटी लिस्ट लोड नहीं की जा सकी.
+Feature.Groups.Message.MakePrimaryError,प्राइमरी कम्यूनिटी नहीं बनाई जा सकी.
 Feature.Groups.Message.NoGroupsFound,कोई कम्यूनिटी नहीं मिली.
 Feature.Groups.Message.NotInAnyGroups,आप किसी कम्यूनिटी के मेंबर नहीं हैं.
 Feature.Groups.Message.PinLocked,लॉक किए गए PIN के साथ यह ऐक्शन नहीं किया जा सकता है. अकाउंट सेटिंग पेज में अपना PIN अनलॉक करें.
+Feature.Groups.Message.RemovePrimaryError,प्राइमरी कम्यूनिटी को हटाया नहीं जा सका.
+Feature.Groups.Message.UnfollowError,यूज़र को अनफ़ॉलो नहीं किया जा सका.
 Feature.Groups.Modal.ContentTextHigh,"इस कम्यूनिटी में शामिल होने के लिए अपना अकाउंट वेरिफ़ाई करें.
 
 1. अकाउंट की जानकारी > 'ID वेरिफ़ाई करें' पर जाएँ
@@ -4527,7 +4560,7 @@ Feature.Moments.Label.LinkCopyFailed,लिंक कॉपी नहीं ह�
 Feature.Moments.Label.ModeratedRodeoBody,"हमने इस Moment को हटा दिया, क्योंकि यह हमारे कम्यूनिटी स्टैंडर्ड के मुताबिक नहीं है. अपने Moments दिखाने के लिए, पक्का करें कि आपको नियम पता हों और उनका पालन किया जा रहा हो."
 Feature.Moments.Label.MomentDeletedBody,"किसी Moment के डिलीट होने के बाद, उसे रिकवर नहीं किया जा सकता."
 Feature.Moments.Label.MomentDeletedTitle,
-Feature.Moments.Label.MomentFailedToPostBody,कोई गड़बड़ी हुई.
+Feature.Moments.Label.MomentFailedToPostBody,
 Feature.Moments.Label.MomentFailedToPostTitle,Moment पोस्ट नहीं किया जा सका
 Feature.Moments.Label.MomentNoLongerAvailable,यह Moment अब उपलब्ध नहीं है.
 Feature.Moments.Label.MomentPublishedBody,आपका Moment पब्लिश हो गया है.

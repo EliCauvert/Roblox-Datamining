@@ -46,19 +46,19 @@ do
 		local v1 = 0
 		while v1 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v215 = ProtoModule.readTag(Buf, v1)
+			Tag, Tag2, v216 = ProtoModule.readTag(Buf, v1)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v215 = ProtoModule.readVarInt(Buf, v1)
+				_, v216 = ProtoModule.readVarInt(Buf, v1)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v215 = ProtoModule.readBuffer(Buf, v1)
+					Buffer1, v216 = ProtoModule.readBuffer(Buf, v1)
 					NewModule.page_entry = PageEntryModule.PageEntry.decode(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v215 = ProtoModule.readBuffer(Buf, v1)
+					Buffer2, v216 = ProtoModule.readBuffer(Buf, v1)
 					NewModule.input_data = t.PageEntryInputData.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
@@ -66,10 +66,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v215 = ProtoModule.readFixed32(Buf, v1)
+				_, v216 = ProtoModule.readFixed32(Buf, v1)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v215 = ProtoModule.readFixed64(Buf, v1)
+				_, v216 = ProtoModule.readFixed64(Buf, v1)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -151,19 +151,19 @@ do
 		local v2 = 0
 		while v2 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v235 = ProtoModule.readTag(Buf, v2)
+			Tag, Tag2, v236 = ProtoModule.readTag(Buf, v2)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v235 = ProtoModule.readVarInt(Buf, v2)
+				_, v236 = ProtoModule.readVarInt(Buf, v2)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v235 = ProtoModule.readBuffer(Buf, v2)
+					Buffer1, v236 = ProtoModule.readBuffer(Buf, v2)
 					NewModule.input_data = t.PageEntryInputData.decode(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v235 = ProtoModule.readBuffer(Buf, v2)
+					Buffer2, v236 = ProtoModule.readBuffer(Buf, v2)
 					NewModule.roblox_component = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
@@ -171,10 +171,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v235 = ProtoModule.readFixed32(Buf, v2)
+				_, v236 = ProtoModule.readFixed32(Buf, v2)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v235 = ProtoModule.readFixed64(Buf, v2)
+				_, v236 = ProtoModule.readFixed64(Buf, v2)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -264,26 +264,26 @@ do
 		local v2 = 0
 		while v2 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v258 = ProtoModule.readTag(Buf, v2)
+			Tag, Tag2, v259 = ProtoModule.readTag(Buf, v2)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v258 = ProtoModule.readVarInt(Buf, v2)
+				_, v259 = ProtoModule.readVarInt(Buf, v2)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v258 = ProtoModule.readBuffer(Buf, v2)
+					Buffer1, v259 = ProtoModule.readBuffer(Buf, v2)
 					NewModule.roblox_component = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v258 = ProtoModule.readBuffer(Buf, v2)
+					Buffer2, v259 = ProtoModule.readBuffer(Buf, v2)
 					NewModule.input_data = {
 						type = "attribution_row",
 						value = t.AttributionRowInputData.decode(Buffer2)
 					}
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v258 = ProtoModule.readBuffer(Buf, v2)
+					Buffer3, v259 = ProtoModule.readBuffer(Buf, v2)
 					NewModule.cta_buttons = t.CtaButtonsInputData.decode(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
@@ -291,10 +291,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v258 = ProtoModule.readFixed32(Buf, v2)
+				_, v259 = ProtoModule.readFixed32(Buf, v2)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v258 = ProtoModule.readFixed64(Buf, v2)
+				_, v259 = ProtoModule.readFixed64(Buf, v2)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -397,23 +397,23 @@ do
 		local v3 = 0
 		while v3 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v282 = ProtoModule.readTag(Buf, v3)
+			Tag, Tag2, v283 = ProtoModule.readTag(Buf, v3)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v282 = ProtoModule.readVarInt(Buf, v3)
+				_, v283 = ProtoModule.readVarInt(Buf, v3)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v282 = ProtoModule.readBuffer(Buf, v3)
+					Buffer1, v283 = ProtoModule.readBuffer(Buf, v3)
 					NewModule.roblox_component = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v282 = ProtoModule.readBuffer(Buf, v3)
+					Buffer2, v283 = ProtoModule.readBuffer(Buf, v3)
 					NewModule.input_data = { type = "image", value = t.ImageInputData.decode(Buffer2) }
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v282 = ProtoModule.readBuffer(Buf, v3)
+					Buffer3, v283 = ProtoModule.readBuffer(Buf, v3)
 					NewModule.input_data = { type = "video", value = t.VideoInputData.decode(Buffer3) }
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
@@ -421,10 +421,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v282 = ProtoModule.readFixed32(Buf, v3)
+				_, v283 = ProtoModule.readFixed32(Buf, v3)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v282 = ProtoModule.readFixed64(Buf, v3)
+				_, v283 = ProtoModule.readFixed64(Buf, v3)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -834,66 +834,70 @@ do
 				local EncodeResult = self.kind.value:encode()
 				local WriteTagResult89, WriteTagResult2_88 = ProtoModule.writeTag(Buf, Count, 1403, ProtoModule.wireTypes.lengthDelimited)
 				Buf, Count = ProtoModule.writeBuffer(WriteTagResult89, WriteTagResult2_88, EncodeResult, buffer.len(EncodeResult))
+			elseif self.kind.type == "group_experiences" then
+				local EncodeResult = self.kind.value:encode()
+				local WriteTagResult90, WriteTagResult2_89 = ProtoModule.writeTag(Buf, Count, 1404, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult90, WriteTagResult2_89, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "settings_row" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult90, WriteTagResult2_89 = ProtoModule.writeTag(Buf, Count, 1500, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult90, WriteTagResult2_89, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult91, WriteTagResult2_90 = ProtoModule.writeTag(Buf, Count, 1500, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult91, WriteTagResult2_90, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "settings_toggle" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult91, WriteTagResult2_90 = ProtoModule.writeTag(Buf, Count, 1501, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult91, WriteTagResult2_90, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult92, WriteTagResult2_91 = ProtoModule.writeTag(Buf, Count, 1501, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult92, WriteTagResult2_91, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "group_sidebar" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult92, WriteTagResult2_91 = ProtoModule.writeTag(Buf, Count, 1600, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult92, WriteTagResult2_91, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult30, WriteTagResult2_29 = ProtoModule.writeTag(Buf, Count, 1600, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult30, WriteTagResult2_29, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "group_overview_pane" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult30, WriteTagResult2_29 = ProtoModule.writeTag(Buf, Count, 1601, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult30, WriteTagResult2_29, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult36, WriteTagResult2_35 = ProtoModule.writeTag(Buf, Count, 1601, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult36, WriteTagResult2_35, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "group_sidebar_section" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult36, WriteTagResult2_35 = ProtoModule.writeTag(Buf, Count, 1602, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult36, WriteTagResult2_35, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult93, WriteTagResult2_92 = ProtoModule.writeTag(Buf, Count, 1602, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult93, WriteTagResult2_92, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "group_header" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult93, WriteTagResult2_92 = ProtoModule.writeTag(Buf, Count, 1603, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult93, WriteTagResult2_92, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult94, WriteTagResult2_93 = ProtoModule.writeTag(Buf, Count, 1603, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult94, WriteTagResult2_93, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "buy_robux_page" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult94, WriteTagResult2_93 = ProtoModule.writeTag(Buf, Count, 1700, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult94, WriteTagResult2_93, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult74, WriteTagResult2_73 = ProtoModule.writeTag(Buf, Count, 1700, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult74, WriteTagResult2_73, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "buy_robux_section" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult74, WriteTagResult2_73 = ProtoModule.writeTag(Buf, Count, 1701, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult74, WriteTagResult2_73, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult95, WriteTagResult2_94 = ProtoModule.writeTag(Buf, Count, 1701, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult95, WriteTagResult2_94, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "user_library_overview" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult95, WriteTagResult2_94 = ProtoModule.writeTag(Buf, Count, 1800, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult95, WriteTagResult2_94, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult85, WriteTagResult2_84 = ProtoModule.writeTag(Buf, Count, 1800, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult85, WriteTagResult2_84, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "user_library_list" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult85, WriteTagResult2_84 = ProtoModule.writeTag(Buf, Count, 1801, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult85, WriteTagResult2_84, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult67, WriteTagResult2_66 = ProtoModule.writeTag(Buf, Count, 1801, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult67, WriteTagResult2_66, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "user_library_header" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult67, WriteTagResult2_66 = ProtoModule.writeTag(Buf, Count, 1802, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult67, WriteTagResult2_66, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult96, WriteTagResult2_95 = ProtoModule.writeTag(Buf, Count, 1802, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult96, WriteTagResult2_95, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "stream_notification_row" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult96, WriteTagResult2_95 = ProtoModule.writeTag(Buf, Count, 1900, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult96, WriteTagResult2_95, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult97, WriteTagResult2_96 = ProtoModule.writeTag(Buf, Count, 1900, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult97, WriteTagResult2_96, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "stream_notification_feed" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult97, WriteTagResult2_96 = ProtoModule.writeTag(Buf, Count, 1901, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult97, WriteTagResult2_96, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult98, WriteTagResult2_97 = ProtoModule.writeTag(Buf, Count, 1901, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult98, WriteTagResult2_97, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "campaign_drops_hero" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult98, WriteTagResult2_97 = ProtoModule.writeTag(Buf, Count, 2000, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult98, WriteTagResult2_97, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult99, WriteTagResult2_98 = ProtoModule.writeTag(Buf, Count, 2000, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult99, WriteTagResult2_98, EncodeResult, buffer.len(EncodeResult))
 			elseif self.kind.type == "campaign_daily_drop" then
 				local EncodeResult = self.kind.value:encode()
-				local WriteTagResult99, WriteTagResult2_98 = ProtoModule.writeTag(Buf, Count, 2001, ProtoModule.wireTypes.lengthDelimited)
-				Buf, Count = ProtoModule.writeBuffer(WriteTagResult99, WriteTagResult2_98, EncodeResult, buffer.len(EncodeResult))
+				local WriteTagResult100, WriteTagResult2_99 = ProtoModule.writeTag(Buf, Count, 2001, ProtoModule.wireTypes.lengthDelimited)
+				Buf, Count = ProtoModule.writeBuffer(WriteTagResult100, WriteTagResult2_99, EncodeResult, buffer.len(EncodeResult))
 			end
 		end
 		local Buf1 = buffer.create(Count)
@@ -908,698 +912,705 @@ do
 		local v4 = 0
 		while v4 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v595 = ProtoModule.readTag(Buf, v4)
+			Tag, Tag2, v599 = ProtoModule.readTag(Buf, v4)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v595 = ProtoModule.readVarInt(Buf, v4)
+				_, v599 = ProtoModule.readVarInt(Buf, v4)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer3
-					Buffer3, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer3, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "badges_grid",
 						value = t.BadgesGridInputData.decode(Buffer3)
 					}
 				elseif Tag == 2 then
 					local Buffer5
-					Buffer5, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer5, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "badge_details",
 						value = t.BadgeDetailsInputData.decode(Buffer5)
 					}
 				elseif Tag == 3 then
 					local Buffer7
-					Buffer7, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer7, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "static_content",
 						value = t.StaticInputData.decode(Buffer7)
 					}
 				elseif Tag == 4 then
 					local Buffer9
-					Buffer9, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer9, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_attribution_row",
 						value = t.ExperienceAttributionRowInputData.decode(Buffer9)
 					}
 				elseif Tag == 5 then
 					local Buffer10
-					Buffer10, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer10, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_action_module",
 						value = t.ExperienceActionModuleInputData.decode(Buffer10)
 					}
 				elseif Tag == 6 then
 					local Buffer11
-					Buffer11, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer11, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_media_gallery",
 						value = t.ExperienceMediaGalleryInputData.decode(Buffer11)
 					}
 				elseif Tag == 7 then
 					local Buffer12
-					Buffer12, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer12, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_description",
 						value = t.ExperienceDescriptionInputData.decode(Buffer12)
 					}
 				elseif Tag == 8 then
 					local Buffer14
-					Buffer14, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer14, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_stat_row",
 						value = t.ExperienceStatRowInputData.decode(Buffer14)
 					}
 				elseif Tag == 9 then
 					local Buffer15
-					Buffer15, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer15, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_info_table",
 						value = t.ExperienceInfoTableInputData.decode(Buffer15)
 					}
 				elseif Tag == 10 then
 					local Buffer18
-					Buffer18, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer18, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "social_link_row",
 						value = t.SocialLinkRowInputData.decode(Buffer18)
 					}
 				elseif Tag == 11 then
 					local Buffer19
-					Buffer19, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer19, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_carousel",
 						value = t.ExperienceCarouselInputData.decode(Buffer19)
 					}
 				elseif Tag == 12 then
 					local Buffer22
-					Buffer22, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer22, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "song_carousel",
 						value = t.SongCarouselInputData.decode(Buffer22)
 					}
 				elseif Tag == 13 then
 					local Buffer23
-					Buffer23, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer23, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "events_carousel",
 						value = t.EventsCarouselInputData.decode(Buffer23)
 					}
 				elseif Tag == 14 then
 					local Buffer24
-					Buffer24, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer24, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "game_pass_collection",
 						value = t.GamePassCollectionInputData.decode(Buffer24)
 					}
 				elseif Tag == 15 then
 					local Buffer25
-					Buffer25, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer25, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "developer_product_collection",
 						value = t.DeveloperProductCollectionInputData.decode(Buffer25)
 					}
 				elseif Tag == 16 then
 					local Buffer26
-					Buffer26, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer26, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "subscription_collection",
 						value = t.SubscriptionCollectionInputData.decode(Buffer26)
 					}
 				elseif Tag == 17 then
 					local Buffer28
-					Buffer28, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer28, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "dynamic_store_category",
 						value = t.DynamicStoreCategoryInputData.decode(Buffer28)
 					}
 				elseif Tag == 20 then
 					local Buffer29
-					Buffer29, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer29, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "card_container",
 						value = t.CardContainerInputData.decode(Buffer29)
 					}
 				elseif Tag == 21 then
 					local Buffer30
-					Buffer30, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer30, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = { type = "card", value = t.CardInputData.decode(Buffer30) }
 				elseif Tag == 22 then
 					local Buffer31
-					Buffer31, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer31, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "dialog",
 						value = t.DialogInputData.decode(Buffer31)
 					}
 				elseif Tag == 23 then
 					local Buffer32
-					Buffer32, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer32, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "banner",
 						value = t.BannerInputData.decode(Buffer32)
 					}
 				elseif Tag == 24 then
 					local Buffer33
-					Buffer33, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer33, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "tooltip",
 						value = t.TooltipInputData.decode(Buffer33)
 					}
 				elseif Tag == 25 then
 					local Buffer34
-					Buffer34, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer34, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "coachmark",
 						value = t.CoachmarkInputData.decode(Buffer34)
 					}
 				elseif Tag == 26 then
 					local Buffer17
-					Buffer17, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer17, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "catalog_item_list",
 						value = t.CatalogItemListInputData.decode(Buffer17)
 					}
 				elseif Tag == 27 then
 					local Buffer35
-					Buffer35, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer35, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "user_list",
 						value = t.UserListInputData.decode(Buffer35)
 					}
 				elseif Tag == 28 then
 					local Buffer16
-					Buffer16, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer16, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "system_banner_prompt",
 						value = t.SystemBannerInputData.decode(Buffer16)
 					}
 				elseif Tag == 29 then
 					local Buffer36
-					Buffer36, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer36, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "age_check_upsell",
 						value = t.AgeCheckUpsellInputData.decode(Buffer36)
 					}
 				elseif Tag == 30 then
 					local Buffer21
-					Buffer21, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer21, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_content_rating_label",
 						value = t.ExperienceContentRatingLabelInputData.decode(Buffer21)
 					}
 				elseif Tag == 31 then
 					local Buffer38
-					Buffer38, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer38, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_refund_policy",
 						value = t.ExperienceRefundPolicyInputData.decode(Buffer38)
 					}
 				elseif Tag == 32 then
 					local Buffer39
-					Buffer39, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer39, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_play_with_reward",
 						value = t.ExperiencePlayWithRewardInputData.decode(Buffer39)
 					}
 				elseif Tag == 33 then
 					local Buffer42
-					Buffer42, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer42, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_guidelines_dialog",
 						value = t.ExperienceGuidelinesDialogInputData.decode(Buffer42)
 					}
 				elseif Tag == 34 then
 					local Buffer2
-					Buffer2, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer2, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "moments_carousel",
 						value = t.MomentsCarouselInputData.decode(Buffer2)
 					}
 				elseif Tag == 35 then
 					local Buffer43
-					Buffer43, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer43, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "community_section",
 						value = t.CommunitySectionInputData.decode(Buffer43)
 					}
 				elseif Tag == 36 then
 					local Buffer44
-					Buffer44, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer44, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_leaderboard",
 						value = t.ExperienceLeaderboardInputData.decode(Buffer44)
 					}
 				elseif Tag == 40 then
 					local Buffer46
-					Buffer46, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer46, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = { type = "text", value = t.TextInputData.decode(Buffer46) }
 				elseif Tag == 41 then
 					local Buffer47
-					Buffer47, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer47, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "vertical_feed",
 						value = t.VerticalFeedInputData.decode(Buffer47)
 					}
 				elseif Tag == 42 then
 					local Buffer48
-					Buffer48, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer48, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "page_header",
 						value = t.PageHeaderInputData.decode(Buffer48)
 					}
 				elseif Tag == 43 then
 					local Buffer4
-					Buffer4, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer4, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "image_cta_section",
 						value = t.ImageCtaSectionInputData.decode(Buffer4)
 					}
 				elseif Tag == 44 then
 					local Buffer49
-					Buffer49, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer49, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "config_driven_form",
 						value = ConfigDrivenFormDataModule.ConfigDrivenFormInputData.decode(Buffer49)
 					}
 				elseif Tag == 45 then
 					local Buffer50
-					Buffer50, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer50, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "media_text_section",
 						value = t.MediaTextSectionInputData.decode(Buffer50)
 					}
 				elseif Tag == 50 then
 					local Buffer51
-					Buffer51, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer51, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "sandbox_content",
 						value = StructModule.Struct.decode(Buffer51)
 					}
 				elseif Tag == 500 then
 					local Buffer27
-					Buffer27, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer27, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_details_feed",
 						value = t.ExperienceDetailsFeedInputData.decode(Buffer27)
 					}
 				elseif Tag == 501 then
 					local Buffer52
-					Buffer52, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer52, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_details_action_bar",
 						value = t.ExperienceDetailsActionBarInputData.decode(Buffer52)
 					}
 				elseif Tag == 502 then
 					local Buffer53
-					Buffer53, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer53, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_details_banner_image",
 						value = t.ExperienceDetailsBannerImageInputData.decode(Buffer53)
 					}
 				elseif Tag == 503 then
 					local Buffer41
-					Buffer41, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer41, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_details_sticky_header",
 						value = t.ExperienceDetailsStickyHeaderInputData.decode(Buffer41)
 					}
 				elseif Tag == 600 then
 					local Buffer54
-					Buffer54, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer54, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "event_details_feed",
 						value = t.EventDetailsFeedInputData.decode(Buffer54)
 					}
 				elseif Tag == 601 then
 					local Buffer55
-					Buffer55, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer55, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "event_details_action_bar",
 						value = t.EventDetailsActionBarInputData.decode(Buffer55)
 					}
 				elseif Tag == 602 then
 					local Buffer56
-					Buffer56, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer56, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "event_attribution_row",
 						value = t.EventAttributionRowInputData.decode(Buffer56)
 					}
 				elseif Tag == 603 then
 					local Buffer57
-					Buffer57, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer57, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "event_description",
 						value = t.EventDescriptionInputData.decode(Buffer57)
 					}
 				elseif Tag == 604 then
 					local Buffer6
-					Buffer6, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer6, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "event_info_table",
 						value = t.EventInfoTableInputData.decode(Buffer6)
 					}
 				elseif Tag == 605 then
 					local Buffer58
-					Buffer58, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer58, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "event_details_sheet_full_bleed",
 						value = t.EventDetailsSheetFullBleedInputData.decode(Buffer58)
 					}
 				elseif Tag == 606 then
 					local Buffer60
-					Buffer60, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer60, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "event_notifications_modal",
 						value = t.EventNotificationsModalInputData.decode(Buffer60)
 					}
 				elseif Tag == 700 then
 					local Buffer61
-					Buffer61, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer61, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "dev_store_feed",
 						value = t.DevStoreFeedInputData.decode(Buffer61)
 					}
 				elseif Tag == 701 then
 					local Buffer62
-					Buffer62, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer62, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "game_item_details",
 						value = t.GameItemDetailsInputData.decode(Buffer62)
 					}
 				elseif Tag == 800 then
 					local Buffer13
-					Buffer13, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer13, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "charts_feed",
 						value = t.ChartsFeedInputData.decode(Buffer13)
 					}
 				elseif Tag == 801 then
 					local Buffer40
-					Buffer40, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer40, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "filter_pills",
 						value = t.FilterPillsInputData.decode(Buffer40)
 					}
 				elseif Tag == 802 then
 					local Buffer63
-					Buffer63, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer63, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "sort_selector",
 						value = t.SortSelectorInputData.decode(Buffer63)
 					}
 				elseif Tag == 803 then
 					local Buffer64
-					Buffer64, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer64, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "genre_selector",
 						value = t.ChartsGenreSelectorInputData.decode(Buffer64)
 					}
 				elseif Tag == 900 then
 					local Buffer65
-					Buffer65, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer65, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "marketplace_catalog_feed",
 						value = t.UAMarketplaceCatalogFeedInputData.decode(Buffer65)
 					}
 				elseif Tag == 901 then
 					local Buffer66
-					Buffer66, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer66, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "marketplace_catalog_category_menu",
 						value = t.UAMarketplaceCatalogCategoryMenuInputData.decode(Buffer66)
 					}
 				elseif Tag == 902 then
 					local Buffer67
-					Buffer67, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer67, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "marketplace_catalog_item_group",
 						value = t.UAMarketplaceCatalogItemGroupInputData.decode(Buffer67)
 					}
 				elseif Tag == 903 then
 					local Buffer45
-					Buffer45, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer45, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "marketplace_catalog_item_carousel",
 						value = t.UAMarketplaceCatalogItemCarouselInputData.decode(Buffer45)
 					}
 				elseif Tag == 904 then
 					local Buffer68
-					Buffer68, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer68, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "marketplace_catalog_hero_unit",
 						value = t.UAMarketplaceCatalogHeroUnitInputData.decode(Buffer68)
 					}
 				elseif Tag == 905 then
 					local Buffer69
-					Buffer69, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer69, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "catalog_item_grid",
 						value = t.CatalogItemGridInputData.decode(Buffer69)
 					}
 				elseif Tag == 906 then
 					local Buffer70
-					Buffer70, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer70, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "marketplace_offer_modal",
 						value = t.MarketplaceOfferModalInputData.decode(Buffer70)
 					}
 				elseif Tag == 907 then
 					local Buffer59
-					Buffer59, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer59, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "marketplace_item_media_header",
 						value = t.MarketplaceItemMediaHeaderInputData.decode(Buffer59)
 					}
 				elseif Tag == 908 then
 					local Buffer71
-					Buffer71, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer71, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "marketplace_item_ownership",
 						value = t.MarketplaceItemOwnershipInputData.decode(Buffer71)
 					}
 				elseif Tag == 909 then
 					local Buffer72
-					Buffer72, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer72, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "marketplace_item_info_table",
 						value = t.MarketplaceItemInfoTableInputData.decode(Buffer72)
 					}
 				elseif Tag == 910 then
 					local Buffer74
-					Buffer74, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer74, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "marketplace_item_experiences_link",
 						value = t.MarketplaceItemExperiencesLinkInputData.decode(Buffer74)
 					}
 				elseif Tag == 1000 then
 					local Buffer75
-					Buffer75, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer75, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "search_results_feed",
 						value = t.SearchResultsFeedInputData.decode(Buffer75)
 					}
 				elseif Tag == 1001 then
 					local Buffer76
-					Buffer76, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer76, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "power_search_ai_overview",
 						value = t.PowerSearchAIOverviewInputData.decode(Buffer76)
 					}
 				elseif Tag == 1002 then
 					local Buffer77
-					Buffer77, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer77, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "experience_emphasis_tile",
 						value = t.ExperienceEmphasisTileInputData.decode(Buffer77)
 					}
 				elseif Tag == 1003 then
 					local Buffer1
-					Buffer1, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer1, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "search_autocomplete",
 						value = t.SearchAutocompleteInputData.decode(Buffer1)
 					}
 				elseif Tag == 1004 then
 					local Buffer78
-					Buffer78, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer78, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "safety_resource_banner",
 						value = t.SafetyResourceBannerInputData.decode(Buffer78)
 					}
 				elseif Tag == 1100 then
 					local Buffer79
-					Buffer79, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer79, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "option_selector_carousel",
 						value = t.OptionSelectorCarouselInputData.decode(Buffer79)
 					}
 				elseif Tag == 1101 then
 					local Buffer20
-					Buffer20, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer20, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "game_items_carousel",
 						value = t.GameItemsCarouselInputData.decode(Buffer20)
 					}
 				elseif Tag == 1102 then
 					local Buffer8
-					Buffer8, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer8, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "hero_unit",
 						value = t.HeroUnitInputData.decode(Buffer8)
 					}
 				elseif Tag == 1103 then
 					local Buffer80
-					Buffer80, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer80, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "friend_recommendation_carousel",
 						value = t.FriendRecommendationCarouselInputData.decode(Buffer80)
 					}
 				elseif Tag == 1200 then
 					local Buffer81
-					Buffer81, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer81, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "party_chat_conversation_upsell",
 						value = t.PartyChatConversationUpsellInputData.decode(Buffer81)
 					}
 				elseif Tag == 1300 then
 					local Buffer37
-					Buffer37, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer37, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "pre_auth_landing_sticky_header",
 						value = t.PreAuthLandingStickyHeaderInputData.decode(Buffer37)
 					}
 				elseif Tag == 1400 then
 					local Buffer82
-					Buffer82, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer82, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "community_announcement",
 						value = t.CommunityAnnouncementInputData.decode(Buffer82)
 					}
 				elseif Tag == 1401 then
 					local Buffer83
-					Buffer83, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer83, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "group_announcement",
 						value = t.GroupAnnouncementInputData.decode(Buffer83)
 					}
 				elseif Tag == 1402 then
 					local Buffer73
-					Buffer73, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer73, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "group_forums_discovery",
 						value = t.GroupForumsDiscoveryInputData.decode(Buffer73)
 					}
 				elseif Tag == 1403 then
 					local Buffer84
-					Buffer84, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer84, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "group_events",
 						value = t.GroupEventsInputData.decode(Buffer84)
 					}
-				elseif Tag == 1500 then
+				elseif Tag == 1404 then
 					local Buffer85
-					Buffer85, v595 = ProtoModule.readBuffer(Buf, v4)
+					Buffer85, v599 = ProtoModule.readBuffer(Buf, v4)
+					NewModule.kind = {
+						type = "group_experiences",
+						value = t.GroupExperiencesInputData.decode(Buffer85)
+					}
+				elseif Tag == 1500 then
+					local Buffer86
+					Buffer86, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "settings_row",
-						value = t.SettingsRowInputData.decode(Buffer85)
+						value = t.SettingsRowInputData.decode(Buffer86)
 					}
 				elseif Tag == 1501 then
-					local Buffer86
-					Buffer86, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer87
+					Buffer87, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "settings_toggle",
-						value = t.SettingsToggleInputData.decode(Buffer86)
+						value = t.SettingsToggleInputData.decode(Buffer87)
 					}
 				elseif Tag == 1600 then
-					local Buffer87
-					Buffer87, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer88
+					Buffer88, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "group_sidebar",
-						value = t.GroupSidebarInputData.decode(Buffer87)
+						value = t.GroupSidebarInputData.decode(Buffer88)
 					}
 				elseif Tag == 1601 then
-					local Buffer88
-					Buffer88, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer89
+					Buffer89, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "group_overview_pane",
-						value = t.GroupOverviewPaneInputData.decode(Buffer88)
+						value = t.GroupOverviewPaneInputData.decode(Buffer89)
 					}
 				elseif Tag == 1602 then
-					local Buffer89
-					Buffer89, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer90
+					Buffer90, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "group_sidebar_section",
-						value = t.GroupSidebarSectionInputData.decode(Buffer89)
+						value = t.GroupSidebarSectionInputData.decode(Buffer90)
 					}
 				elseif Tag == 1603 then
-					local Buffer90
-					Buffer90, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer91
+					Buffer91, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "group_header",
-						value = t.GroupHeaderInputData.decode(Buffer90)
+						value = t.GroupHeaderInputData.decode(Buffer91)
 					}
 				elseif Tag == 1700 then
-					local Buffer91
-					Buffer91, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer92
+					Buffer92, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "buy_robux_page",
-						value = t.BuyRobuxPageInputData.decode(Buffer91)
+						value = t.BuyRobuxPageInputData.decode(Buffer92)
 					}
 				elseif Tag == 1701 then
-					local Buffer92
-					Buffer92, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer93
+					Buffer93, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "buy_robux_section",
-						value = t.BuyRobuxSectionInputData.decode(Buffer92)
+						value = t.BuyRobuxSectionInputData.decode(Buffer93)
 					}
 				elseif Tag == 1800 then
-					local Buffer93
-					Buffer93, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer94
+					Buffer94, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "user_library_overview",
-						value = t.UserLibraryOverviewInputData.decode(Buffer93)
+						value = t.UserLibraryOverviewInputData.decode(Buffer94)
 					}
 				elseif Tag == 1801 then
-					local Buffer94
-					Buffer94, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer95
+					Buffer95, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "user_library_list",
-						value = t.UserLibraryListInputData.decode(Buffer94)
+						value = t.UserLibraryListInputData.decode(Buffer95)
 					}
 				elseif Tag == 1802 then
-					local Buffer95
-					Buffer95, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer96
+					Buffer96, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "user_library_header",
-						value = t.UserLibraryHeaderInputData.decode(Buffer95)
+						value = t.UserLibraryHeaderInputData.decode(Buffer96)
 					}
 				elseif Tag == 1900 then
-					local Buffer96
-					Buffer96, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer97
+					Buffer97, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "stream_notification_row",
-						value = t.StreamNotificationRowInputData.decode(Buffer96)
+						value = t.StreamNotificationRowInputData.decode(Buffer97)
 					}
 				elseif Tag == 1901 then
-					local Buffer97
-					Buffer97, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer98
+					Buffer98, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "stream_notification_feed",
-						value = t.StreamNotificationFeedInputData.decode(Buffer97)
+						value = t.StreamNotificationFeedInputData.decode(Buffer98)
 					}
 				elseif Tag == 2000 then
-					local Buffer98
-					Buffer98, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer99
+					Buffer99, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "campaign_drops_hero",
-						value = t.CampaignDropsHeroInputData.decode(Buffer98)
+						value = t.CampaignDropsHeroInputData.decode(Buffer99)
 					}
 				elseif Tag == 2001 then
-					local Buffer99
-					Buffer99, v595 = ProtoModule.readBuffer(Buf, v4)
+					local Buffer100
+					Buffer100, v599 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.kind = {
 						type = "campaign_daily_drop",
-						value = t.CampaignDailyDropInputData.decode(Buffer99)
+						value = t.CampaignDailyDropInputData.decode(Buffer100)
 					}
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
@@ -1607,10 +1618,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v595 = ProtoModule.readFixed32(Buf, v4)
+				_, v599 = ProtoModule.readFixed32(Buf, v4)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v595 = ProtoModule.readFixed64(Buf, v4)
+				_, v599 = ProtoModule.readFixed64(Buf, v4)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -2039,6 +2050,11 @@ do
 			end
 			if self.kind.type == "group_events" then
 				t.groupEvents = self.kind.value:jsonEncode()
+				
+				return t
+			end
+			if self.kind.type == "group_experiences" then
+				t.groupExperiences = self.kind.value:jsonEncode()
 				
 				return t
 			end
@@ -3095,6 +3111,18 @@ do
 				value = t.GroupEventsInputData.jsonDecode(self.groupEvents)
 			}
 		end
+		if self.group_experiences ~= nil then
+			NewModule.kind = {
+				type = "group_experiences",
+				value = t.GroupExperiencesInputData.jsonDecode(self.group_experiences)
+			}
+		end
+		if self.groupExperiences ~= nil then
+			NewModule.kind = {
+				type = "group_experiences",
+				value = t.GroupExperiencesInputData.jsonDecode(self.groupExperiences)
+			}
+		end
 		if self.settings_row ~= nil then
 			NewModule.kind = {
 				type = "settings_row",
@@ -3340,31 +3368,31 @@ do
 		local v4 = 0
 		while v4 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v718 = ProtoModule.readTag(Buf, v4)
+			Tag, Tag2, v723 = ProtoModule.readTag(Buf, v4)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v718 = ProtoModule.readVarInt(Buf, v4)
+				_, v723 = ProtoModule.readVarInt(Buf, v4)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v718 = ProtoModule.readBuffer(Buf, v4)
+					Buffer1, v723 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.section_title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v718 = ProtoModule.readBuffer(Buf, v4)
+					Buffer2, v723 = ProtoModule.readBuffer(Buf, v4)
 					table.insert(NewModule.badges, t.BadgesGridInputData_BadgeInputData.decode(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v718 = ProtoModule.readBuffer(Buf, v4)
+					Buffer3, v723 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.collection_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v718 = ProtoModule.readBuffer(Buf, v4)
+					Buffer4, v723 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.collection_position = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v718 = ProtoModule.readBuffer(Buf, v4)
+					Buffer5, v723 = ProtoModule.readBuffer(Buf, v4)
 					NewModule.universe_id = buffer.tostring(Buffer5)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
@@ -3372,10 +3400,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v718 = ProtoModule.readFixed32(Buf, v4)
+				_, v723 = ProtoModule.readFixed32(Buf, v4)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v718 = ProtoModule.readFixed64(Buf, v4)
+				_, v723 = ProtoModule.readFixed64(Buf, v4)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -3485,15 +3513,15 @@ do
 		local v5 = 0
 		while v5 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v740 = ProtoModule.readTag(Buf, v5)
+			Tag, Tag2, v745 = ProtoModule.readTag(Buf, v5)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v740 = ProtoModule.readVarInt(Buf, v5)
+				_, v745 = ProtoModule.readVarInt(Buf, v5)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v740 = ProtoModule.readBuffer(Buf, v5)
+					Buffer1, v745 = ProtoModule.readBuffer(Buf, v5)
 					NewModule.badge_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v5)
@@ -3501,10 +3529,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v740 = ProtoModule.readFixed32(Buf, v5)
+				_, v745 = ProtoModule.readFixed32(Buf, v5)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v740 = ProtoModule.readFixed64(Buf, v5)
+				_, v745 = ProtoModule.readFixed64(Buf, v5)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -3587,27 +3615,27 @@ do
 		local v6 = 0
 		while v6 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v763 = ProtoModule.readTag(Buf, v6)
+			Tag, Tag2, v768 = ProtoModule.readTag(Buf, v6)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v763 = ProtoModule.readVarInt(Buf, v6)
+				_, v768 = ProtoModule.readVarInt(Buf, v6)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v763 = ProtoModule.readBuffer(Buf, v6)
+					Buffer1, v768 = ProtoModule.readBuffer(Buf, v6)
 					NewModule.badge_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v763 = ProtoModule.readBuffer(Buf, v6)
+					Buffer2, v768 = ProtoModule.readBuffer(Buf, v6)
 					NewModule.universe_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v763 = ProtoModule.readBuffer(Buf, v6)
+					Buffer3, v768 = ProtoModule.readBuffer(Buf, v6)
 					NewModule.localized_literals = t.BadgeDetailsInputData_LocalizedLiterals.decode(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v763 = ProtoModule.readBuffer(Buf, v6)
+					Buffer4, v768 = ProtoModule.readBuffer(Buf, v6)
 					NewModule.creator_key = buffer.tostring(Buffer4)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v6)
@@ -3615,10 +3643,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v763 = ProtoModule.readFixed32(Buf, v6)
+				_, v768 = ProtoModule.readFixed32(Buf, v6)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v763 = ProtoModule.readFixed64(Buf, v6)
+				_, v768 = ProtoModule.readFixed64(Buf, v6)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -3727,23 +3755,23 @@ do
 		local v6 = 0
 		while v6 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v789 = ProtoModule.readTag(Buf, v6)
+			Tag, Tag2, v794 = ProtoModule.readTag(Buf, v6)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v789 = ProtoModule.readVarInt(Buf, v6)
+				_, v794 = ProtoModule.readVarInt(Buf, v6)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v789 = ProtoModule.readBuffer(Buf, v6)
+					Buffer1, v794 = ProtoModule.readBuffer(Buf, v6)
 					NewModule.info_table = t.BadgeDetailsInputData_LocalizedLiterals_InfoTable.decode(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v789 = ProtoModule.readBuffer(Buf, v6)
+					Buffer2, v794 = ProtoModule.readBuffer(Buf, v6)
 					NewModule.action_module = t.BadgeDetailsInputData_LocalizedLiterals_ActionModule.decode(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v789 = ProtoModule.readBuffer(Buf, v6)
+					Buffer3, v794 = ProtoModule.readBuffer(Buf, v6)
 					NewModule.overflow_menu = t.BadgeDetailsInputData_LocalizedLiterals_OverflowMenu.decode(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v6)
@@ -3751,10 +3779,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v789 = ProtoModule.readFixed32(Buf, v6)
+				_, v794 = ProtoModule.readFixed32(Buf, v6)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v789 = ProtoModule.readFixed64(Buf, v6)
+				_, v794 = ProtoModule.readFixed64(Buf, v6)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -3869,39 +3897,39 @@ do
 		local v7 = 0
 		while v7 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v819 = ProtoModule.readTag(Buf, v7)
+			Tag, Tag2, v824 = ProtoModule.readTag(Buf, v7)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v819 = ProtoModule.readVarInt(Buf, v7)
+				_, v824 = ProtoModule.readVarInt(Buf, v7)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v819 = ProtoModule.readBuffer(Buf, v7)
+					Buffer1, v824 = ProtoModule.readBuffer(Buf, v7)
 					NewModule.type_label = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v819 = ProtoModule.readBuffer(Buf, v7)
+					Buffer2, v824 = ProtoModule.readBuffer(Buf, v7)
 					NewModule.earned_label = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v819 = ProtoModule.readBuffer(Buf, v7)
+					Buffer3, v824 = ProtoModule.readBuffer(Buf, v7)
 					NewModule.updated_label = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v819 = ProtoModule.readBuffer(Buf, v7)
+					Buffer4, v824 = ProtoModule.readBuffer(Buf, v7)
 					NewModule.experience_label = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v819 = ProtoModule.readBuffer(Buf, v7)
+					Buffer5, v824 = ProtoModule.readBuffer(Buf, v7)
 					NewModule.rarity_label = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v819 = ProtoModule.readBuffer(Buf, v7)
+					Buffer6, v824 = ProtoModule.readBuffer(Buf, v7)
 					NewModule.won_yesterday_label = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v819 = ProtoModule.readBuffer(Buf, v7)
+					Buffer7, v824 = ProtoModule.readBuffer(Buf, v7)
 					NewModule.won_ever_label = buffer.tostring(Buffer7)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v7)
@@ -3909,10 +3937,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v819 = ProtoModule.readFixed32(Buf, v7)
+				_, v824 = ProtoModule.readFixed32(Buf, v7)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v819 = ProtoModule.readFixed64(Buf, v7)
+				_, v824 = ProtoModule.readFixed64(Buf, v7)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -4038,19 +4066,19 @@ do
 		local v8 = 0
 		while v8 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v843 = ProtoModule.readTag(Buf, v8)
+			Tag, Tag2, v848 = ProtoModule.readTag(Buf, v8)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v843 = ProtoModule.readVarInt(Buf, v8)
+				_, v848 = ProtoModule.readVarInt(Buf, v8)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v843 = ProtoModule.readBuffer(Buf, v8)
+					Buffer1, v848 = ProtoModule.readBuffer(Buf, v8)
 					NewModule.share = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v843 = ProtoModule.readBuffer(Buf, v8)
+					Buffer2, v848 = ProtoModule.readBuffer(Buf, v8)
 					NewModule.report = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v8)
@@ -4058,10 +4086,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v843 = ProtoModule.readFixed32(Buf, v8)
+				_, v848 = ProtoModule.readFixed32(Buf, v8)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v843 = ProtoModule.readFixed64(Buf, v8)
+				_, v848 = ProtoModule.readFixed64(Buf, v8)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -4138,19 +4166,19 @@ do
 		local v8 = 0
 		while v8 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v862 = ProtoModule.readTag(Buf, v8)
+			Tag, Tag2, v867 = ProtoModule.readTag(Buf, v8)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v862 = ProtoModule.readVarInt(Buf, v8)
+				_, v867 = ProtoModule.readVarInt(Buf, v8)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v862 = ProtoModule.readBuffer(Buf, v8)
+					Buffer1, v867 = ProtoModule.readBuffer(Buf, v8)
 					NewModule.report = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v862 = ProtoModule.readBuffer(Buf, v8)
+					Buffer2, v867 = ProtoModule.readBuffer(Buf, v8)
 					NewModule.remove = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v8)
@@ -4158,10 +4186,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v862 = ProtoModule.readFixed32(Buf, v8)
+				_, v867 = ProtoModule.readFixed32(Buf, v8)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v862 = ProtoModule.readFixed64(Buf, v8)
+				_, v867 = ProtoModule.readFixed64(Buf, v8)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -4221,20 +4249,20 @@ do
 		local v9 = 0
 		while v9 < buffer.len(Buf) do
 			local _, Tag2
-			_, Tag2, v876 = ProtoModule.readTag(Buf, v9)
+			_, Tag2, v881 = ProtoModule.readTag(Buf, v9)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v876 = ProtoModule.readVarInt(Buf, v9)
+				_, v881 = ProtoModule.readVarInt(Buf, v9)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v9)
 				v9 = VarInt2 + VarInt
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v876 = ProtoModule.readFixed32(Buf, v9)
+				_, v881 = ProtoModule.readFixed32(Buf, v9)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v876 = ProtoModule.readFixed64(Buf, v9)
+				_, v881 = ProtoModule.readFixed64(Buf, v9)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -4324,33 +4352,33 @@ do
 		local v10 = 0
 		while v10 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v915 = ProtoModule.readTag(Buf, v10)
+			Tag, Tag2, v920 = ProtoModule.readTag(Buf, v10)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v915 = ProtoModule.readVarInt(Buf, v10)
+				_, v920 = ProtoModule.readVarInt(Buf, v10)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v915 = ProtoModule.readBuffer(Buf, v10)
+					Buffer1, v920 = ProtoModule.readBuffer(Buf, v10)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v915 = ProtoModule.readBuffer(Buf, v10)
+					Buffer2, v920 = ProtoModule.readBuffer(Buf, v10)
 					NewModule.creator_key = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v915 = ProtoModule.readBuffer(Buf, v10)
+					Buffer3, v920 = ProtoModule.readBuffer(Buf, v10)
 					local DecodeResult = t.ExperienceDetailsFeedInputData_EntryMapEntry.decode(Buffer3)
 					local NewResult = t.FeedEntry.new()
 					NewModule.entry_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v915 = ProtoModule.readBuffer(Buf, v10)
+					Buffer4, v920 = ProtoModule.readBuffer(Buf, v10)
 					table.insert(NewModule.entry_order, buffer.tostring(Buffer4))
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v915 = ProtoModule.readBuffer(Buf, v10)
+					Buffer5, v920 = ProtoModule.readBuffer(Buf, v10)
 					local DecodeResult = t.ExperienceDetailsFeedInputData_EntryOrderMapEntry.decode(Buffer5)
 					local NewResult = t.EntryOrder.new()
 					NewModule.entry_order_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
@@ -4360,10 +4388,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v915 = ProtoModule.readFixed32(Buf, v10)
+				_, v920 = ProtoModule.readFixed32(Buf, v10)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v915 = ProtoModule.readFixed64(Buf, v10)
+				_, v920 = ProtoModule.readFixed64(Buf, v10)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -4519,19 +4547,19 @@ do
 		local v11 = 0
 		while v11 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v951 = ProtoModule.readTag(Buf, v11)
+			Tag, Tag2, v956 = ProtoModule.readTag(Buf, v11)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v951 = ProtoModule.readVarInt(Buf, v11)
+				_, v956 = ProtoModule.readVarInt(Buf, v11)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v951 = ProtoModule.readBuffer(Buf, v11)
+					Buffer1, v956 = ProtoModule.readBuffer(Buf, v11)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v951 = ProtoModule.readBuffer(Buf, v11)
+					Buffer2, v956 = ProtoModule.readBuffer(Buf, v11)
 					NewModule.value = t.FeedEntry.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v11)
@@ -4539,10 +4567,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v951 = ProtoModule.readFixed32(Buf, v11)
+				_, v956 = ProtoModule.readFixed32(Buf, v11)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v951 = ProtoModule.readFixed64(Buf, v11)
+				_, v956 = ProtoModule.readFixed64(Buf, v11)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -4618,19 +4646,19 @@ do
 		local v12 = 0
 		while v12 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v971 = ProtoModule.readTag(Buf, v12)
+			Tag, Tag2, v976 = ProtoModule.readTag(Buf, v12)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v971 = ProtoModule.readVarInt(Buf, v12)
+				_, v976 = ProtoModule.readVarInt(Buf, v12)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v971 = ProtoModule.readBuffer(Buf, v12)
+					Buffer1, v976 = ProtoModule.readBuffer(Buf, v12)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v971 = ProtoModule.readBuffer(Buf, v12)
+					Buffer2, v976 = ProtoModule.readBuffer(Buf, v12)
 					NewModule.value = t.EntryOrder.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v12)
@@ -4638,10 +4666,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v971 = ProtoModule.readFixed32(Buf, v12)
+				_, v976 = ProtoModule.readFixed32(Buf, v12)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v971 = ProtoModule.readFixed64(Buf, v12)
+				_, v976 = ProtoModule.readFixed64(Buf, v12)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -4713,15 +4741,15 @@ do
 		local v13 = 0
 		while v13 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v988 = ProtoModule.readTag(Buf, v13)
+			Tag, Tag2, v993 = ProtoModule.readTag(Buf, v13)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v988 = ProtoModule.readVarInt(Buf, v13)
+				_, v993 = ProtoModule.readVarInt(Buf, v13)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v988 = ProtoModule.readBuffer(Buf, v13)
+					Buffer1, v993 = ProtoModule.readBuffer(Buf, v13)
 					table.insert(NewModule.items, buffer.tostring(Buffer1))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v13)
@@ -4729,10 +4757,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v988 = ProtoModule.readFixed32(Buf, v13)
+				_, v993 = ProtoModule.readFixed32(Buf, v13)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v988 = ProtoModule.readFixed64(Buf, v13)
+				_, v993 = ProtoModule.readFixed64(Buf, v13)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -4813,21 +4841,21 @@ do
 		local v14 = 0
 		while v14 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1008 = ProtoModule.readTag(Buf, v14)
+			Tag, Tag2, v1013 = ProtoModule.readTag(Buf, v14)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
 					local VarInt
-					VarInt, v1008 = ProtoModule.readVarInt(Buf, v14)
+					VarInt, v1013 = ProtoModule.readVarInt(Buf, v14)
 					NewModule.user_owns_experience = VarInt ~= 0
 				else
 					local _
-					_, v1008 = ProtoModule.readVarInt(Buf, v14)
+					_, v1013 = ProtoModule.readVarInt(Buf, v14)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1008 = ProtoModule.readBuffer(Buf, v14)
+					Buffer1, v1013 = ProtoModule.readBuffer(Buf, v14)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v14)
@@ -4835,10 +4863,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1008 = ProtoModule.readFixed32(Buf, v14)
+				_, v1013 = ProtoModule.readFixed32(Buf, v14)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1008 = ProtoModule.readFixed64(Buf, v14)
+				_, v1013 = ProtoModule.readFixed64(Buf, v14)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -4914,15 +4942,15 @@ do
 		local v15 = 0
 		while v15 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1025 = ProtoModule.readTag(Buf, v15)
+			Tag, Tag2, v1030 = ProtoModule.readTag(Buf, v15)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1025 = ProtoModule.readVarInt(Buf, v15)
+				_, v1030 = ProtoModule.readVarInt(Buf, v15)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1025 = ProtoModule.readBuffer(Buf, v15)
+					Buffer1, v1030 = ProtoModule.readBuffer(Buf, v15)
 					NewModule.media_asset_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v15)
@@ -4930,10 +4958,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1025 = ProtoModule.readFixed32(Buf, v15)
+				_, v1030 = ProtoModule.readFixed32(Buf, v15)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1025 = ProtoModule.readFixed64(Buf, v15)
+				_, v1030 = ProtoModule.readFixed64(Buf, v15)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -5005,19 +5033,19 @@ do
 		local v16 = 0
 		while v16 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1043 = ProtoModule.readTag(Buf, v16)
+			Tag, Tag2, v1048 = ProtoModule.readTag(Buf, v16)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1043 = ProtoModule.readVarInt(Buf, v16)
+				_, v1048 = ProtoModule.readVarInt(Buf, v16)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1043 = ProtoModule.readBuffer(Buf, v16)
+					Buffer1, v1048 = ProtoModule.readBuffer(Buf, v16)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1043 = ProtoModule.readBuffer(Buf, v16)
+					Buffer2, v1048 = ProtoModule.readBuffer(Buf, v16)
 					NewModule.title = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v16)
@@ -5025,10 +5053,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1043 = ProtoModule.readFixed32(Buf, v16)
+				_, v1048 = ProtoModule.readFixed32(Buf, v16)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1043 = ProtoModule.readFixed64(Buf, v16)
+				_, v1048 = ProtoModule.readFixed64(Buf, v16)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -5113,23 +5141,23 @@ do
 		local v16 = 0
 		while v16 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1064 = ProtoModule.readTag(Buf, v16)
+			Tag, Tag2, v1069 = ProtoModule.readTag(Buf, v16)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1064 = ProtoModule.readVarInt(Buf, v16)
+				_, v1069 = ProtoModule.readVarInt(Buf, v16)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1064 = ProtoModule.readBuffer(Buf, v16)
+					Buffer1, v1069 = ProtoModule.readBuffer(Buf, v16)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1064 = ProtoModule.readBuffer(Buf, v16)
+					Buffer2, v1069 = ProtoModule.readBuffer(Buf, v16)
 					NewModule.creator_key = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v1064 = ProtoModule.readBuffer(Buf, v16)
+					Buffer3, v1069 = ProtoModule.readBuffer(Buf, v16)
 					NewModule.title = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v16)
@@ -5137,10 +5165,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1064 = ProtoModule.readFixed32(Buf, v16)
+				_, v1069 = ProtoModule.readFixed32(Buf, v16)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1064 = ProtoModule.readFixed64(Buf, v16)
+				_, v1069 = ProtoModule.readFixed64(Buf, v16)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -5255,37 +5283,37 @@ do
 		local v17 = 0
 		while v17 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1095 = ProtoModule.readTag(Buf, v17)
+			Tag, Tag2, v1100 = ProtoModule.readTag(Buf, v17)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 6 then
-					NewModule.connection_played_num_others, v1095 = ProtoModule.readVarIntI32(Buf, v17)
+					NewModule.connection_played_num_others, v1100 = ProtoModule.readVarIntI32(Buf, v17)
 				elseif Tag == 7 then
-					NewModule.connection_played_total_count, v1095 = ProtoModule.readVarIntI32(Buf, v17)
+					NewModule.connection_played_total_count, v1100 = ProtoModule.readVarIntI32(Buf, v17)
 				else
 					local _
-					_, v1095 = ProtoModule.readVarInt(Buf, v17)
+					_, v1100 = ProtoModule.readVarInt(Buf, v17)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1095 = ProtoModule.readBuffer(Buf, v17)
+					Buffer1, v1100 = ProtoModule.readBuffer(Buf, v17)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1095 = ProtoModule.readBuffer(Buf, v17)
+					Buffer2, v1100 = ProtoModule.readBuffer(Buf, v17)
 					NewModule.root_place_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v1095 = ProtoModule.readBuffer(Buf, v17)
+					Buffer3, v1100 = ProtoModule.readBuffer(Buf, v17)
 					NewModule.connection_played_display_name = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v1095 = ProtoModule.readBuffer(Buf, v17)
+					Buffer4, v1100 = ProtoModule.readBuffer(Buf, v17)
 					NewModule.upsell_prompt = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v1095 = ProtoModule.readBuffer(Buf, v17)
+					Buffer5, v1100 = ProtoModule.readBuffer(Buf, v17)
 					table.insert(NewModule.connection_played_users, t.ExperienceActionModuleInputData_ConnectionPlayedUser.decode(Buffer5))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v17)
@@ -5293,10 +5321,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1095 = ProtoModule.readFixed32(Buf, v17)
+				_, v1100 = ProtoModule.readFixed32(Buf, v17)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1095 = ProtoModule.readFixed64(Buf, v17)
+				_, v1100 = ProtoModule.readFixed64(Buf, v17)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -5432,15 +5460,15 @@ do
 		local v18 = 0
 		while v18 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1118 = ProtoModule.readTag(Buf, v18)
+			Tag, Tag2, v1123 = ProtoModule.readTag(Buf, v18)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1118 = ProtoModule.readVarInt(Buf, v18)
+				_, v1123 = ProtoModule.readVarInt(Buf, v18)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1118 = ProtoModule.readBuffer(Buf, v18)
+					Buffer1, v1123 = ProtoModule.readBuffer(Buf, v18)
 					NewModule.user_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v18)
@@ -5448,10 +5476,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1118 = ProtoModule.readFixed32(Buf, v18)
+				_, v1123 = ProtoModule.readFixed32(Buf, v18)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1118 = ProtoModule.readFixed64(Buf, v18)
+				_, v1123 = ProtoModule.readFixed64(Buf, v18)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -5533,23 +5561,23 @@ do
 		local v18 = 0
 		while v18 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1139 = ProtoModule.readTag(Buf, v18)
+			Tag, Tag2, v1144 = ProtoModule.readTag(Buf, v18)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1139 = ProtoModule.readVarInt(Buf, v18)
+				_, v1144 = ProtoModule.readVarInt(Buf, v18)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1139 = ProtoModule.readBuffer(Buf, v18)
+					Buffer1, v1144 = ProtoModule.readBuffer(Buf, v18)
 					table.insert(NewModule.media_items, t.ExperienceMediaGalleryInputData_MediaItem.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1139 = ProtoModule.readBuffer(Buf, v18)
+					Buffer2, v1144 = ProtoModule.readBuffer(Buf, v18)
 					NewModule.universe_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v1139 = ProtoModule.readBuffer(Buf, v18)
+					Buffer3, v1144 = ProtoModule.readBuffer(Buf, v18)
 					NewModule.place_id = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v18)
@@ -5557,10 +5585,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1139 = ProtoModule.readFixed32(Buf, v18)
+				_, v1144 = ProtoModule.readFixed32(Buf, v18)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1139 = ProtoModule.readFixed64(Buf, v18)
+				_, v1144 = ProtoModule.readFixed64(Buf, v18)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -5671,23 +5699,23 @@ do
 		local v19 = 0
 		while v19 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1165 = ProtoModule.readTag(Buf, v19)
+			Tag, Tag2, v1170 = ProtoModule.readTag(Buf, v19)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1165 = ProtoModule.readVarInt(Buf, v19)
+				_, v1170 = ProtoModule.readVarInt(Buf, v19)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1165 = ProtoModule.readBuffer(Buf, v19)
+					Buffer1, v1170 = ProtoModule.readBuffer(Buf, v19)
 					NewModule.media_asset_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1165 = ProtoModule.readBuffer(Buf, v19)
+					Buffer2, v1170 = ProtoModule.readBuffer(Buf, v19)
 					NewModule.moment_video_playback = t.ExperienceMediaGalleryInputData_MediaItem_MomentVideoPlayback.decode(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v1165 = ProtoModule.readBuffer(Buf, v19)
+					Buffer3, v1170 = ProtoModule.readBuffer(Buf, v19)
 					NewModule.attribution_user_id = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v19)
@@ -5695,10 +5723,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1165 = ProtoModule.readFixed32(Buf, v19)
+				_, v1170 = ProtoModule.readFixed32(Buf, v19)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1165 = ProtoModule.readFixed64(Buf, v19)
+				_, v1170 = ProtoModule.readFixed64(Buf, v19)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -5808,23 +5836,23 @@ do
 		local v20 = 0
 		while v20 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1193 = ProtoModule.readTag(Buf, v20)
+			Tag, Tag2, v1198 = ProtoModule.readTag(Buf, v20)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1193 = ProtoModule.readVarInt(Buf, v20)
+				_, v1198 = ProtoModule.readVarInt(Buf, v20)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1193 = ProtoModule.readBuffer(Buf, v20)
+					Buffer1, v1198 = ProtoModule.readBuffer(Buf, v20)
 					NewModule.asset_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1193 = ProtoModule.readBuffer(Buf, v20)
+					Buffer2, v1198 = ProtoModule.readBuffer(Buf, v20)
 					NewModule.asset_access_context = buffer.tostring(Buffer2)
 				elseif Tag == 5 then
 					local Buffer3
-					Buffer3, v1193 = ProtoModule.readBuffer(Buf, v20)
+					Buffer3, v1198 = ProtoModule.readBuffer(Buf, v20)
 					NewModule.music_asset_id = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v20)
@@ -5832,18 +5860,18 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				if Tag == 3 then
-					NewModule.trim_start_time, v1193 = ProtoModule.readFloat(Buf, v20)
+					NewModule.trim_start_time, v1198 = ProtoModule.readFloat(Buf, v20)
 				elseif Tag == 4 then
-					NewModule.trim_end_time, v1193 = ProtoModule.readFloat(Buf, v20)
+					NewModule.trim_end_time, v1198 = ProtoModule.readFloat(Buf, v20)
 				elseif Tag == 6 then
-					NewModule.music_start_time, v1193 = ProtoModule.readFloat(Buf, v20)
+					NewModule.music_start_time, v1198 = ProtoModule.readFloat(Buf, v20)
 				else
 					local _
-					_, v1193 = ProtoModule.readFixed32(Buf, v20)
+					_, v1198 = ProtoModule.readFixed32(Buf, v20)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1193 = ProtoModule.readFixed64(Buf, v20)
+				_, v1198 = ProtoModule.readFixed64(Buf, v20)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -5958,15 +5986,15 @@ do
 		local v20 = 0
 		while v20 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1211 = ProtoModule.readTag(Buf, v20)
+			Tag, Tag2, v1216 = ProtoModule.readTag(Buf, v20)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1211 = ProtoModule.readVarInt(Buf, v20)
+				_, v1216 = ProtoModule.readVarInt(Buf, v20)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1211 = ProtoModule.readBuffer(Buf, v20)
+					Buffer1, v1216 = ProtoModule.readBuffer(Buf, v20)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v20)
@@ -5974,10 +6002,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1211 = ProtoModule.readFixed32(Buf, v20)
+				_, v1216 = ProtoModule.readFixed32(Buf, v20)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1211 = ProtoModule.readFixed64(Buf, v20)
+				_, v1216 = ProtoModule.readFixed64(Buf, v20)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -6044,15 +6072,15 @@ do
 		local v21 = 0
 		while v21 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1227 = ProtoModule.readTag(Buf, v21)
+			Tag, Tag2, v1232 = ProtoModule.readTag(Buf, v21)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1227 = ProtoModule.readVarInt(Buf, v21)
+				_, v1232 = ProtoModule.readVarInt(Buf, v21)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1227 = ProtoModule.readBuffer(Buf, v21)
+					Buffer1, v1232 = ProtoModule.readBuffer(Buf, v21)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v21)
@@ -6060,10 +6088,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1227 = ProtoModule.readFixed32(Buf, v21)
+				_, v1232 = ProtoModule.readFixed32(Buf, v21)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1227 = ProtoModule.readFixed64(Buf, v21)
+				_, v1232 = ProtoModule.readFixed64(Buf, v21)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -6150,33 +6178,33 @@ do
 		local v22 = 0
 		while v22 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1251 = ProtoModule.readTag(Buf, v22)
+			Tag, Tag2, v1256 = ProtoModule.readTag(Buf, v22)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
 					local VarInt
-					VarInt, v1251 = ProtoModule.readVarInt(Buf, v22)
+					VarInt, v1256 = ProtoModule.readVarInt(Buf, v22)
 					NewModule.has_store_items = VarInt ~= 0
 				elseif Tag == 3 then
 					local VarInt1
-					VarInt1, v1251 = ProtoModule.readVarInt(Buf, v22)
+					VarInt1, v1256 = ProtoModule.readVarInt(Buf, v22)
 					NewModule.has_badges = VarInt1 ~= 0
 				elseif Tag == 4 then
 					local VarInt2
-					VarInt2, v1251 = ProtoModule.readVarInt(Buf, v22)
+					VarInt2, v1256 = ProtoModule.readVarInt(Buf, v22)
 					NewModule.has_game_passes = VarInt2 ~= 0
 				else
 					local _
-					_, v1251 = ProtoModule.readVarInt(Buf, v22)
+					_, v1256 = ProtoModule.readVarInt(Buf, v22)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1251 = ProtoModule.readBuffer(Buf, v22)
+					Buffer1, v1256 = ProtoModule.readBuffer(Buf, v22)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				elseif Tag == 5 then
 					local Buffer2
-					Buffer2, v1251 = ProtoModule.readBuffer(Buf, v22)
+					Buffer2, v1256 = ProtoModule.readBuffer(Buf, v22)
 					NewModule.community_id = buffer.tostring(Buffer2)
 				else
 					local VarInt3, VarInt2_1 = ProtoModule.readVarInt(Buf, v22)
@@ -6184,10 +6212,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1251 = ProtoModule.readFixed32(Buf, v22)
+				_, v1256 = ProtoModule.readFixed32(Buf, v22)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1251 = ProtoModule.readFixed64(Buf, v22)
+				_, v1256 = ProtoModule.readFixed64(Buf, v22)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -6292,15 +6320,15 @@ do
 		local v22 = 0
 		while v22 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1271 = ProtoModule.readTag(Buf, v22)
+			Tag, Tag2, v1276 = ProtoModule.readTag(Buf, v22)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1271 = ProtoModule.readVarInt(Buf, v22)
+				_, v1276 = ProtoModule.readVarInt(Buf, v22)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1271 = ProtoModule.readBuffer(Buf, v22)
+					Buffer1, v1276 = ProtoModule.readBuffer(Buf, v22)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v22)
@@ -6308,10 +6336,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1271 = ProtoModule.readFixed32(Buf, v22)
+				_, v1276 = ProtoModule.readFixed32(Buf, v22)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1271 = ProtoModule.readFixed64(Buf, v22)
+				_, v1276 = ProtoModule.readFixed64(Buf, v22)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -6383,21 +6411,21 @@ do
 		local v23 = 0
 		while v23 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1289 = ProtoModule.readTag(Buf, v23)
+			Tag, Tag2, v1294 = ProtoModule.readTag(Buf, v23)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
 					local VarInt
-					VarInt, v1289 = ProtoModule.readVarInt(Buf, v23)
+					VarInt, v1294 = ProtoModule.readVarInt(Buf, v23)
 					NewModule.user_owns_experience = VarInt ~= 0
 				else
 					local _
-					_, v1289 = ProtoModule.readVarInt(Buf, v23)
+					_, v1294 = ProtoModule.readVarInt(Buf, v23)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1289 = ProtoModule.readBuffer(Buf, v23)
+					Buffer1, v1294 = ProtoModule.readBuffer(Buf, v23)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v23)
@@ -6405,10 +6433,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1289 = ProtoModule.readFixed32(Buf, v23)
+				_, v1294 = ProtoModule.readFixed32(Buf, v23)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1289 = ProtoModule.readFixed64(Buf, v23)
+				_, v1294 = ProtoModule.readFixed64(Buf, v23)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -6465,7 +6493,8 @@ do
 			product_image_asset_id = if p1 == nil or p1.product_image_asset_id == nil then "" else p1.product_image_asset_id,
 			product_name = if p1 == nil or p1.product_name == nil then "" else p1.product_name,
 			variant_id = if p1 == nil or p1.variant_id == nil then "" else p1.variant_id,
-			is_universe_interstitial_eligible = p1 ~= nil and p1.is_universe_interstitial_eligible ~= nil and p1.is_universe_interstitial_eligible
+			is_universe_interstitial_eligible = p1 ~= nil and p1.is_universe_interstitial_eligible ~= nil and p1.is_universe_interstitial_eligible,
+			robux_reward_amount = if p1 == nil or p1.robux_reward_amount == nil then 0 else p1.robux_reward_amount
 		}, Module31))
 	end
 
@@ -6502,6 +6531,10 @@ do
 			local WriteTagResult7, WriteTagResult2_6 = ProtoModule.writeTag(Buf, Count, 7, ProtoModule.wireTypes.varint)
 			Buf, Count = ProtoModule.writeVarInt(WriteTagResult7, WriteTagResult2_6, if self.is_universe_interstitial_eligible then 1 else 0)
 		end
+		if self.robux_reward_amount ~= nil and self.robux_reward_amount ~= 0 then
+			local WriteTagResult8, WriteTagResult2_7 = ProtoModule.writeTag(Buf, Count, 8, ProtoModule.wireTypes.varint)
+			Buf, Count = ProtoModule.writeVarInt(WriteTagResult8, WriteTagResult2_7, self.robux_reward_amount)
+		end
 		local Buf1 = buffer.create(Count)
 		buffer.copy(Buf1, 0, Buf, 0, Count)
 		
@@ -6514,41 +6547,43 @@ do
 		local v24 = 0
 		while v24 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1318 = ProtoModule.readTag(Buf, v24)
+			Tag, Tag2, v1325 = ProtoModule.readTag(Buf, v24)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 7 then
 					local VarInt
-					VarInt, v1318 = ProtoModule.readVarInt(Buf, v24)
+					VarInt, v1325 = ProtoModule.readVarInt(Buf, v24)
 					NewModule.is_universe_interstitial_eligible = VarInt ~= 0
+				elseif Tag == 8 then
+					NewModule.robux_reward_amount, v1325 = ProtoModule.readVarIntI64(Buf, v24)
 				else
 					local _
-					_, v1318 = ProtoModule.readVarInt(Buf, v24)
+					_, v1325 = ProtoModule.readVarInt(Buf, v24)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1318 = ProtoModule.readBuffer(Buf, v24)
+					Buffer1, v1325 = ProtoModule.readBuffer(Buf, v24)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1318 = ProtoModule.readBuffer(Buf, v24)
+					Buffer2, v1325 = ProtoModule.readBuffer(Buf, v24)
 					NewModule.place_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v1318 = ProtoModule.readBuffer(Buf, v24)
+					Buffer3, v1325 = ProtoModule.readBuffer(Buf, v24)
 					NewModule.product_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v1318 = ProtoModule.readBuffer(Buf, v24)
+					Buffer4, v1325 = ProtoModule.readBuffer(Buf, v24)
 					NewModule.product_image_asset_id = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v1318 = ProtoModule.readBuffer(Buf, v24)
+					Buffer5, v1325 = ProtoModule.readBuffer(Buf, v24)
 					NewModule.product_name = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v1318 = ProtoModule.readBuffer(Buf, v24)
+					Buffer6, v1325 = ProtoModule.readBuffer(Buf, v24)
 					NewModule.variant_id = buffer.tostring(Buffer6)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v24)
@@ -6556,10 +6591,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1318 = ProtoModule.readFixed32(Buf, v24)
+				_, v1325 = ProtoModule.readFixed32(Buf, v24)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1318 = ProtoModule.readFixed64(Buf, v24)
+				_, v1325 = ProtoModule.readFixed64(Buf, v24)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -6590,6 +6625,9 @@ do
 		end
 		if self.is_universe_interstitial_eligible then
 			t.isUniverseInterstitialEligible = self.is_universe_interstitial_eligible
+		end
+		if self.robux_reward_amount ~= nil and self.robux_reward_amount ~= 0 then
+			t.robuxRewardAmount = self.robux_reward_amount
 		end
 		return t
 	end
@@ -6640,6 +6678,12 @@ do
 		if self.isUniverseInterstitialEligible ~= nil then
 			NewModule.is_universe_interstitial_eligible = self.isUniverseInterstitialEligible
 		end
+		if self.robux_reward_amount ~= nil then
+			NewModule.robux_reward_amount = self.robux_reward_amount
+		end
+		if self.robuxRewardAmount ~= nil then
+			NewModule.robux_reward_amount = self.robuxRewardAmount
+		end
 		return NewModule
 	end
 
@@ -6682,15 +6726,15 @@ do
 		local v24 = 0
 		while v24 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1340 = ProtoModule.readTag(Buf, v24)
+			Tag, Tag2, v1347 = ProtoModule.readTag(Buf, v24)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1340 = ProtoModule.readVarInt(Buf, v24)
+				_, v1347 = ProtoModule.readVarInt(Buf, v24)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1340 = ProtoModule.readBuffer(Buf, v24)
+					Buffer1, v1347 = ProtoModule.readBuffer(Buf, v24)
 					NewModule.community_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v24)
@@ -6698,10 +6742,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1340 = ProtoModule.readFixed32(Buf, v24)
+				_, v1347 = ProtoModule.readFixed32(Buf, v24)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1340 = ProtoModule.readFixed64(Buf, v24)
+				_, v1347 = ProtoModule.readFixed64(Buf, v24)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -6820,51 +6864,51 @@ do
 		local v25 = 0
 		while v25 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1377 = ProtoModule.readTag(Buf, v25)
+			Tag, Tag2, v1384 = ProtoModule.readTag(Buf, v25)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 4 then
 					local VarInt
-					VarInt, v1377 = ProtoModule.readVarInt(Buf, v25)
+					VarInt, v1384 = ProtoModule.readVarInt(Buf, v25)
 					NewModule.show_invite_view = VarInt ~= 0
 				elseif Tag == 6 then
-					NewModule.num_friends, v1377 = ProtoModule.readVarIntI32(Buf, v25)
+					NewModule.num_friends, v1384 = ProtoModule.readVarIntI32(Buf, v25)
 				else
 					local _
-					_, v1377 = ProtoModule.readVarInt(Buf, v25)
+					_, v1384 = ProtoModule.readVarInt(Buf, v25)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1377 = ProtoModule.readBuffer(Buf, v25)
+					Buffer1, v1384 = ProtoModule.readBuffer(Buf, v25)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1377 = ProtoModule.readBuffer(Buf, v25)
+					Buffer2, v1384 = ProtoModule.readBuffer(Buf, v25)
 					table.insert(NewModule.friend_users, t.ExperienceLeaderboardInputData_UserItem.decode(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v1377 = ProtoModule.readBuffer(Buf, v25)
+					Buffer3, v1384 = ProtoModule.readBuffer(Buf, v25)
 					table.insert(NewModule.global_users, t.ExperienceLeaderboardInputData_UserItem.decode(Buffer3))
 				elseif Tag == 7 then
 					local Buffer4
-					Buffer4, v1377 = ProtoModule.readBuffer(Buf, v25)
+					Buffer4, v1384 = ProtoModule.readBuffer(Buf, v25)
 					NewModule.global_next_cursor = buffer.tostring(Buffer4)
 				elseif Tag == 8 then
 					local Buffer5
-					Buffer5, v1377 = ProtoModule.readBuffer(Buf, v25)
+					Buffer5, v1384 = ProtoModule.readBuffer(Buf, v25)
 					NewModule.friends_next_cursor = buffer.tostring(Buffer5)
 				elseif Tag == 9 then
 					local Buffer6
-					Buffer6, v1377 = ProtoModule.readBuffer(Buf, v25)
+					Buffer6, v1384 = ProtoModule.readBuffer(Buf, v25)
 					NewModule.initial_tab = buffer.tostring(Buffer6)
 				elseif Tag == 10 then
 					local Buffer7
-					Buffer7, v1377 = ProtoModule.readBuffer(Buf, v25)
+					Buffer7, v1384 = ProtoModule.readBuffer(Buf, v25)
 					NewModule.current_user = t.ExperienceLeaderboardInputData_CurrentUserItem.decode(Buffer7)
 				elseif Tag == 11 then
 					local Buffer8
-					Buffer8, v1377 = ProtoModule.readBuffer(Buf, v25)
+					Buffer8, v1384 = ProtoModule.readBuffer(Buf, v25)
 					NewModule.score_unit = buffer.tostring(Buffer8)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v25)
@@ -6872,10 +6916,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1377 = ProtoModule.readFixed32(Buf, v25)
+				_, v1384 = ProtoModule.readFixed32(Buf, v25)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1377 = ProtoModule.readFixed64(Buf, v25)
+				_, v1384 = ProtoModule.readFixed64(Buf, v25)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -7058,19 +7102,19 @@ do
 		local v26 = 0
 		while v26 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1409 = ProtoModule.readTag(Buf, v26)
+			Tag, Tag2, v1416 = ProtoModule.readTag(Buf, v26)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1409 = ProtoModule.readVarInt(Buf, v26)
+				_, v1416 = ProtoModule.readVarInt(Buf, v26)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1409 = ProtoModule.readBuffer(Buf, v26)
+					Buffer1, v1416 = ProtoModule.readBuffer(Buf, v26)
 					NewModule.user_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1409 = ProtoModule.readBuffer(Buf, v26)
+					Buffer2, v1416 = ProtoModule.readBuffer(Buf, v26)
 					NewModule.stats_id = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v26)
@@ -7078,10 +7122,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1409 = ProtoModule.readFixed32(Buf, v26)
+				_, v1416 = ProtoModule.readFixed32(Buf, v26)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1409 = ProtoModule.readFixed64(Buf, v26)
+				_, v1416 = ProtoModule.readFixed64(Buf, v26)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -7169,23 +7213,23 @@ do
 		local v26 = 0
 		while v26 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1430 = ProtoModule.readTag(Buf, v26)
+			Tag, Tag2, v1437 = ProtoModule.readTag(Buf, v26)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1430 = ProtoModule.readVarInt(Buf, v26)
+				_, v1437 = ProtoModule.readVarInt(Buf, v26)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1430 = ProtoModule.readBuffer(Buf, v26)
+					Buffer1, v1437 = ProtoModule.readBuffer(Buf, v26)
 					NewModule.user_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1430 = ProtoModule.readBuffer(Buf, v26)
+					Buffer2, v1437 = ProtoModule.readBuffer(Buf, v26)
 					NewModule.friends_stats_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v1430 = ProtoModule.readBuffer(Buf, v26)
+					Buffer3, v1437 = ProtoModule.readBuffer(Buf, v26)
 					NewModule.global_stats_id = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v26)
@@ -7193,10 +7237,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1430 = ProtoModule.readFixed32(Buf, v26)
+				_, v1437 = ProtoModule.readFixed32(Buf, v26)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1430 = ProtoModule.readFixed64(Buf, v26)
+				_, v1437 = ProtoModule.readFixed64(Buf, v26)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -7284,15 +7328,15 @@ do
 		local v27 = 0
 		while v27 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1449 = ProtoModule.readTag(Buf, v27)
+			Tag, Tag2, v1456 = ProtoModule.readTag(Buf, v27)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1449 = ProtoModule.readVarInt(Buf, v27)
+				_, v1456 = ProtoModule.readVarInt(Buf, v27)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1449 = ProtoModule.readBuffer(Buf, v27)
+					Buffer1, v1456 = ProtoModule.readBuffer(Buf, v27)
 					table.insert(NewModule.social_link_items, t.SocialLinkRowInputData_SocialLinkItem.decode(Buffer1))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v27)
@@ -7300,10 +7344,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1449 = ProtoModule.readFixed32(Buf, v27)
+				_, v1456 = ProtoModule.readFixed32(Buf, v27)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1449 = ProtoModule.readFixed64(Buf, v27)
+				_, v1456 = ProtoModule.readFixed64(Buf, v27)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -7385,15 +7429,15 @@ do
 		local v28 = 0
 		while v28 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1468 = ProtoModule.readTag(Buf, v28)
+			Tag, Tag2, v1475 = ProtoModule.readTag(Buf, v28)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1468 = ProtoModule.readVarInt(Buf, v28)
+				_, v1475 = ProtoModule.readVarInt(Buf, v28)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1468 = ProtoModule.readBuffer(Buf, v28)
+					Buffer1, v1475 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.social_link_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v28)
@@ -7401,10 +7445,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1468 = ProtoModule.readFixed32(Buf, v28)
+				_, v1475 = ProtoModule.readFixed32(Buf, v28)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1468 = ProtoModule.readFixed64(Buf, v28)
+				_, v1475 = ProtoModule.readFixed64(Buf, v28)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -7596,103 +7640,103 @@ do
 		local v28 = 0
 		while v28 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1533 = ProtoModule.readTag(Buf, v28)
+			Tag, Tag2, v1540 = ProtoModule.readTag(Buf, v28)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 5 then
-					NewModule.secondary_sort_id, v1533 = ProtoModule.readVarIntI32(Buf, v28)
+					NewModule.secondary_sort_id, v1540 = ProtoModule.readVarIntI32(Buf, v28)
 				elseif Tag == 6 then
-					NewModule.max_visible_rows, v1533 = ProtoModule.readVarIntI32(Buf, v28)
+					NewModule.max_visible_rows, v1540 = ProtoModule.readVarIntI32(Buf, v28)
 				elseif Tag == 10 then
 					local VarInt
-					VarInt, v1533 = ProtoModule.readVarInt(Buf, v28)
+					VarInt, v1540 = ProtoModule.readVarInt(Buf, v28)
 					NewModule.is_placeholder = VarInt ~= 0
 				elseif Tag == 11 then
-					NewModule.primary_sort_id, v1533 = ProtoModule.readVarIntI32(Buf, v28)
+					NewModule.primary_sort_id, v1540 = ProtoModule.readVarIntI32(Buf, v28)
 				elseif Tag == 14 then
 					local VarInt1
-					VarInt1, v1533 = ProtoModule.readVarInt(Buf, v28)
+					VarInt1, v1540 = ProtoModule.readVarInt(Buf, v28)
 					NewModule.has_emphasized_tile = VarInt1 ~= 0
 				elseif Tag == 16 then
-					NewModule.initial_feed_visible_rows, v1533 = ProtoModule.readVarIntI32(Buf, v28)
+					NewModule.initial_feed_visible_rows, v1540 = ProtoModule.readVarIntI32(Buf, v28)
 				elseif Tag == 17 then
-					NewModule.visible_rows_per_reveal, v1533 = ProtoModule.readVarIntI32(Buf, v28)
+					NewModule.visible_rows_per_reveal, v1540 = ProtoModule.readVarIntI32(Buf, v28)
 				elseif Tag == 22 then
 					local VarInt2
-					VarInt2, v1533 = ProtoModule.readVarInt(Buf, v28)
+					VarInt2, v1540 = ProtoModule.readVarInt(Buf, v28)
 					NewModule.enable_game_tile_videos = VarInt2 ~= 0
 				elseif Tag == 23 then
 					local VarInt3
-					VarInt3, v1533 = ProtoModule.readVarInt(Buf, v28)
+					VarInt3, v1540 = ProtoModule.readVarInt(Buf, v28)
 					NewModule.continues_previous_section = VarInt3 ~= 0
 				elseif Tag == 25 then
 					local VarInt4
-					VarInt4, v1533 = ProtoModule.readVarInt(Buf, v28)
+					VarInt4, v1540 = ProtoModule.readVarInt(Buf, v28)
 					NewModule.enable_continuous_load = VarInt4 ~= 0
 				else
 					local _
-					_, v1533 = ProtoModule.readVarInt(Buf, v28)
+					_, v1540 = ProtoModule.readVarInt(Buf, v28)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer1, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer2, v1540 = ProtoModule.readBuffer(Buf, v28)
 					table.insert(NewModule.universe_items, t.ExperienceCarouselInputData_UniverseItem.decode(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer3, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.next_page_token = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer4, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.sort_id = buffer.tostring(Buffer4)
 				elseif Tag == 7 then
 					local Buffer5
-					Buffer5, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer5, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.subtitle = buffer.tostring(Buffer5)
 				elseif Tag == 8 then
 					local Buffer6
-					Buffer6, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer6, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.info_text = buffer.tostring(Buffer6)
 				elseif Tag == 9 then
 					local Buffer7
-					Buffer7, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer7, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.subtitle_link_path = buffer.tostring(Buffer7)
 				elseif Tag == 12 then
 					local Buffer8
-					Buffer8, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer8, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.applied_filters = buffer.tostring(Buffer8)
 				elseif Tag == 13 then
 					local Buffer9
-					Buffer9, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer9, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.pool_id = buffer.tostring(Buffer9)
 				elseif Tag == 15 then
 					local Buffer10
-					Buffer10, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer10, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.tile_activation_mode = buffer.tostring(Buffer10)
 				elseif Tag == 18 then
 					local Buffer11
-					Buffer11, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer11, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.sponsored_user_cohort = buffer.tostring(Buffer11)
 				elseif Tag == 19 then
 					local Buffer12
-					Buffer12, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer12, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.anchor_tag = buffer.tostring(Buffer12)
 				elseif Tag == 20 then
 					local Buffer13
-					Buffer13, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer13, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.collection_item_size = buffer.tostring(Buffer13)
 				elseif Tag == 21 then
 					local Buffer14
-					Buffer14, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer14, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.sort_sub_id = buffer.tostring(Buffer14)
 				elseif Tag == 24 then
 					local Buffer15
-					Buffer15, v1533 = ProtoModule.readBuffer(Buf, v28)
+					Buffer15, v1540 = ProtoModule.readBuffer(Buf, v28)
 					NewModule.personalized_recommendations_surface_key = buffer.tostring(Buffer15)
 				else
 					local VarInt5, VarInt2_1 = ProtoModule.readVarInt(Buf, v28)
@@ -7700,10 +7744,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1533 = ProtoModule.readFixed32(Buf, v28)
+				_, v1540 = ProtoModule.readFixed32(Buf, v28)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1533 = ProtoModule.readFixed64(Buf, v28)
+				_, v1540 = ProtoModule.readFixed64(Buf, v28)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -8167,135 +8211,135 @@ do
 		local v29 = 0
 		while v29 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1640 = ProtoModule.readTag(Buf, v29)
+			Tag, Tag2, v1647 = ProtoModule.readTag(Buf, v29)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
 					local VarInt
-					VarInt, v1640 = ProtoModule.readVarInt(Buf, v29)
+					VarInt, v1647 = ProtoModule.readVarInt(Buf, v29)
 					NewModule.is_sponsored = VarInt ~= 0
 				elseif Tag == 5 then
 					local VarInt1
-					VarInt1, v1640 = ProtoModule.readVarInt(Buf, v29)
+					VarInt1, v1647 = ProtoModule.readVarInt(Buf, v29)
 					NewModule.is_content_locked = VarInt1 ~= 0
 				elseif Tag == 11 then
-					NewModule.player_count, v1640 = ProtoModule.readVarIntI64(Buf, v29)
+					NewModule.player_count, v1647 = ProtoModule.readVarIntI64(Buf, v29)
 				elseif Tag == 13 then
-					NewModule.rank, v1640 = ProtoModule.readVarIntI32(Buf, v29)
+					NewModule.rank, v1647 = ProtoModule.readVarIntI32(Buf, v29)
 				elseif Tag == 26 then
-					NewModule.new_game_enum, v1640 = ProtoModule.readVarIntI32(Buf, v29)
+					NewModule.new_game_enum, v1647 = ProtoModule.readVarIntI32(Buf, v29)
 				elseif Tag == 29 then
 					local VarInt2
-					VarInt2, v1640 = ProtoModule.readVarInt(Buf, v29)
+					VarInt2, v1647 = ProtoModule.readVarInt(Buf, v29)
 					NewModule.sponsored_game_preview_video_eligible = VarInt2 ~= 0
 				elseif Tag == 33 then
-					NewModule.connection_played_num_others, v1640 = ProtoModule.readVarIntI32(Buf, v29)
+					NewModule.connection_played_num_others, v1647 = ProtoModule.readVarIntI32(Buf, v29)
 				elseif Tag == 34 then
-					NewModule.connection_played_total_count, v1640 = ProtoModule.readVarIntI32(Buf, v29)
+					NewModule.connection_played_total_count, v1647 = ProtoModule.readVarIntI32(Buf, v29)
 				else
 					local _
-					_, v1640 = ProtoModule.readVarInt(Buf, v29)
+					_, v1647 = ProtoModule.readVarInt(Buf, v29)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer1, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				elseif Tag == 3 then
 					local Buffer2
-					Buffer2, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer2, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.roblox_component = buffer.tostring(Buffer2)
 				elseif Tag == 4 then
 					local Buffer3
-					Buffer3, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer3, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.native_ad_data = buffer.tostring(Buffer3)
 				elseif Tag == 6 then
 					local Buffer4
-					Buffer4, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer4, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.title = buffer.tostring(Buffer4)
 				elseif Tag == 7 then
 					local Buffer5
-					Buffer5, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer5, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.subtitle = buffer.tostring(Buffer5)
 				elseif Tag == 8 then
 					local Buffer6
-					Buffer6, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer6, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.image_asset_id = buffer.tostring(Buffer6)
 				elseif Tag == 9 then
 					local Buffer7
-					Buffer7, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer7, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.video_asset_id = buffer.tostring(Buffer7)
 				elseif Tag == 10 then
 					local Buffer8
-					Buffer8, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer8, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.badge_text = buffer.tostring(Buffer8)
 				elseif Tag == 12 then
 					local Buffer9
-					Buffer9, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer9, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.creator_key = buffer.tostring(Buffer9)
 				elseif Tag == 14 then
 					local Buffer10
-					Buffer10, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer10, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.payer_name = buffer.tostring(Buffer10)
 				elseif Tag == 15 then
 					local Buffer11
-					Buffer11, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer11, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.logo_asset_id = buffer.tostring(Buffer11)
 				elseif Tag == 17 then
 					local Buffer12
-					Buffer12, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer12, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.place_id = buffer.tostring(Buffer12)
 				elseif Tag == 18 then
 					local Buffer14
-					Buffer14, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer14, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.launch_data = buffer.tostring(Buffer14)
 				elseif Tag == 19 then
 					local Buffer15
-					Buffer15, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer15, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.tile_variant = buffer.tostring(Buffer15)
 				elseif Tag == 20 then
 					local Buffer16
-					Buffer16, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer16, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.cta_text = buffer.tostring(Buffer16)
 				elseif Tag == 21 then
 					local Buffer18
-					Buffer18, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer18, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.badge_analytics_id = buffer.tostring(Buffer18)
 				elseif Tag == 22 then
 					local Buffer20
-					Buffer20, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer20, v1647 = ProtoModule.readBuffer(Buf, v29)
 					table.insert(NewModule.game_items, t.GameItemInputData.decode(Buffer20))
 				elseif Tag == 23 then
 					local Buffer21
-					Buffer21, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer21, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.attribution_thumbnail_asset_id = buffer.tostring(Buffer21)
 				elseif Tag == 24 then
 					local Buffer22
-					Buffer22, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer22, v1647 = ProtoModule.readBuffer(Buf, v29)
 					table.insert(NewModule.game_items_compact, t.GameItemInputData.decode(Buffer22))
 				elseif Tag == 25 then
 					local Buffer23
-					Buffer23, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer23, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.source_sort_id = buffer.tostring(Buffer23)
 				elseif Tag == 27 then
 					local Buffer24
-					Buffer24, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer24, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.moment_video_playback = t.ExperienceCarouselInputData_UniverseItem_MomentVideoPlayback.decode(Buffer24)
 				elseif Tag == 28 then
 					local Buffer13
-					Buffer13, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer13, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.thumbnail_list_id = buffer.tostring(Buffer13)
 				elseif Tag == 30 then
 					local Buffer19
-					Buffer19, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer19, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.footnote_text = buffer.tostring(Buffer19)
 				elseif Tag == 31 then
 					local Buffer25
-					Buffer25, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer25, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.personalized_summary = buffer.tostring(Buffer25)
 				elseif Tag == 32 then
 					local Buffer17
-					Buffer17, v1640 = ProtoModule.readBuffer(Buf, v29)
+					Buffer17, v1647 = ProtoModule.readBuffer(Buf, v29)
 					NewModule.connection_played_display_name = buffer.tostring(Buffer17)
 				else
 					local VarInt3, VarInt2_1 = ProtoModule.readVarInt(Buf, v29)
@@ -8303,13 +8347,13 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1640 = ProtoModule.readFixed32(Buf, v29)
+				_, v1647 = ProtoModule.readFixed32(Buf, v29)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				if Tag == 16 then
-					NewModule.logo_aspect_ratio, v1640 = ProtoModule.readDouble(Buf, v29)
+					NewModule.logo_aspect_ratio, v1647 = ProtoModule.readDouble(Buf, v29)
 				else
 					local _
-					_, v1640 = ProtoModule.readFixed64(Buf, v29)
+					_, v1647 = ProtoModule.readFixed64(Buf, v29)
 				end
 			else
 				error("Unsupported wire type: " .. Tag2)
@@ -8721,23 +8765,23 @@ do
 		local v30 = 0
 		while v30 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1699 = ProtoModule.readTag(Buf, v30)
+			Tag, Tag2, v1706 = ProtoModule.readTag(Buf, v30)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1699 = ProtoModule.readVarInt(Buf, v30)
+				_, v1706 = ProtoModule.readVarInt(Buf, v30)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1699 = ProtoModule.readBuffer(Buf, v30)
+					Buffer1, v1706 = ProtoModule.readBuffer(Buf, v30)
 					NewModule.asset_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1699 = ProtoModule.readBuffer(Buf, v30)
+					Buffer2, v1706 = ProtoModule.readBuffer(Buf, v30)
 					NewModule.asset_access_context = buffer.tostring(Buffer2)
 				elseif Tag == 5 then
 					local Buffer3
-					Buffer3, v1699 = ProtoModule.readBuffer(Buf, v30)
+					Buffer3, v1706 = ProtoModule.readBuffer(Buf, v30)
 					NewModule.music_asset_id = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v30)
@@ -8745,18 +8789,18 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				if Tag == 3 then
-					NewModule.trim_start_time, v1699 = ProtoModule.readFloat(Buf, v30)
+					NewModule.trim_start_time, v1706 = ProtoModule.readFloat(Buf, v30)
 				elseif Tag == 4 then
-					NewModule.trim_end_time, v1699 = ProtoModule.readFloat(Buf, v30)
+					NewModule.trim_end_time, v1706 = ProtoModule.readFloat(Buf, v30)
 				elseif Tag == 6 then
-					NewModule.music_start_time, v1699 = ProtoModule.readFloat(Buf, v30)
+					NewModule.music_start_time, v1706 = ProtoModule.readFloat(Buf, v30)
 				else
 					local _
-					_, v1699 = ProtoModule.readFixed32(Buf, v30)
+					_, v1706 = ProtoModule.readFixed32(Buf, v30)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1699 = ProtoModule.readFixed64(Buf, v30)
+				_, v1706 = ProtoModule.readFixed64(Buf, v30)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -8924,53 +8968,53 @@ do
 		local v30 = 0
 		while v30 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1738 = ProtoModule.readTag(Buf, v30)
+			Tag, Tag2, v1745 = ProtoModule.readTag(Buf, v30)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 5 then
-					NewModule.secondary_sort_id, v1738 = ProtoModule.readVarIntI32(Buf, v30)
+					NewModule.secondary_sort_id, v1745 = ProtoModule.readVarIntI32(Buf, v30)
 				elseif Tag == 9 then
 					local VarInt
-					VarInt, v1738 = ProtoModule.readVarInt(Buf, v30)
+					VarInt, v1745 = ProtoModule.readVarInt(Buf, v30)
 					NewModule.is_placeholder = VarInt ~= 0
 				elseif Tag == 10 then
-					NewModule.primary_sort_id, v1738 = ProtoModule.readVarIntI32(Buf, v30)
+					NewModule.primary_sort_id, v1745 = ProtoModule.readVarIntI32(Buf, v30)
 				else
 					local _
-					_, v1738 = ProtoModule.readVarInt(Buf, v30)
+					_, v1745 = ProtoModule.readVarInt(Buf, v30)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1738 = ProtoModule.readBuffer(Buf, v30)
+					Buffer1, v1745 = ProtoModule.readBuffer(Buf, v30)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1738 = ProtoModule.readBuffer(Buf, v30)
+					Buffer2, v1745 = ProtoModule.readBuffer(Buf, v30)
 					table.insert(NewModule.song_items, t.SongCarouselInputData_SongItem.decode(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v1738 = ProtoModule.readBuffer(Buf, v30)
+					Buffer3, v1745 = ProtoModule.readBuffer(Buf, v30)
 					NewModule.next_page_token = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v1738 = ProtoModule.readBuffer(Buf, v30)
+					Buffer4, v1745 = ProtoModule.readBuffer(Buf, v30)
 					NewModule.sort_id = buffer.tostring(Buffer4)
 				elseif Tag == 6 then
 					local Buffer5
-					Buffer5, v1738 = ProtoModule.readBuffer(Buf, v30)
+					Buffer5, v1745 = ProtoModule.readBuffer(Buf, v30)
 					NewModule.subtitle = buffer.tostring(Buffer5)
 				elseif Tag == 7 then
 					local Buffer6
-					Buffer6, v1738 = ProtoModule.readBuffer(Buf, v30)
+					Buffer6, v1745 = ProtoModule.readBuffer(Buf, v30)
 					NewModule.info_text = buffer.tostring(Buffer6)
 				elseif Tag == 8 then
 					local Buffer7
-					Buffer7, v1738 = ProtoModule.readBuffer(Buf, v30)
+					Buffer7, v1745 = ProtoModule.readBuffer(Buf, v30)
 					NewModule.subtitle_link_path = buffer.tostring(Buffer7)
 				elseif Tag == 11 then
 					local Buffer8
-					Buffer8, v1738 = ProtoModule.readBuffer(Buf, v30)
+					Buffer8, v1745 = ProtoModule.readBuffer(Buf, v30)
 					NewModule.applied_filters = buffer.tostring(Buffer8)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v30)
@@ -8978,10 +9022,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1738 = ProtoModule.readFixed32(Buf, v30)
+				_, v1745 = ProtoModule.readFixed32(Buf, v30)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1738 = ProtoModule.readFixed64(Buf, v30)
+				_, v1745 = ProtoModule.readFixed64(Buf, v30)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -9147,15 +9191,15 @@ do
 		local v31 = 0
 		while v31 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1765 = ProtoModule.readTag(Buf, v31)
+			Tag, Tag2, v1772 = ProtoModule.readTag(Buf, v31)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1765 = ProtoModule.readVarInt(Buf, v31)
+				_, v1772 = ProtoModule.readVarInt(Buf, v31)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1765 = ProtoModule.readBuffer(Buf, v31)
+					Buffer1, v1772 = ProtoModule.readBuffer(Buf, v31)
 					NewModule.song_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v31)
@@ -9163,10 +9207,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1765 = ProtoModule.readFixed32(Buf, v31)
+				_, v1772 = ProtoModule.readFixed32(Buf, v31)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1765 = ProtoModule.readFixed64(Buf, v31)
+				_, v1772 = ProtoModule.readFixed64(Buf, v31)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -9261,35 +9305,35 @@ do
 		local v32 = 0
 		while v32 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1792 = ProtoModule.readTag(Buf, v32)
+			Tag, Tag2, v1799 = ProtoModule.readTag(Buf, v32)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1792 = ProtoModule.readVarInt(Buf, v32)
+				_, v1799 = ProtoModule.readVarInt(Buf, v32)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1792 = ProtoModule.readBuffer(Buf, v32)
+					Buffer1, v1799 = ProtoModule.readBuffer(Buf, v32)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1792 = ProtoModule.readBuffer(Buf, v32)
+					Buffer2, v1799 = ProtoModule.readBuffer(Buf, v32)
 					table.insert(NewModule.event_items, t.EventsCarouselInputData_EventItem.decode(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v1792 = ProtoModule.readBuffer(Buf, v32)
+					Buffer3, v1799 = ProtoModule.readBuffer(Buf, v32)
 					NewModule.universe_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v1792 = ProtoModule.readBuffer(Buf, v32)
+					Buffer4, v1799 = ProtoModule.readBuffer(Buf, v32)
 					NewModule.sort_id = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v1792 = ProtoModule.readBuffer(Buf, v32)
+					Buffer5, v1799 = ProtoModule.readBuffer(Buf, v32)
 					NewModule.subtitle = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v1792 = ProtoModule.readBuffer(Buf, v32)
+					Buffer6, v1799 = ProtoModule.readBuffer(Buf, v32)
 					NewModule.info_text = buffer.tostring(Buffer6)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v32)
@@ -9297,10 +9341,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1792 = ProtoModule.readFixed32(Buf, v32)
+				_, v1799 = ProtoModule.readFixed32(Buf, v32)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1792 = ProtoModule.readFixed64(Buf, v32)
+				_, v1799 = ProtoModule.readFixed64(Buf, v32)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -9428,19 +9472,19 @@ do
 		local v33 = 0
 		while v33 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1818 = ProtoModule.readTag(Buf, v33)
+			Tag, Tag2, v1825 = ProtoModule.readTag(Buf, v33)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1818 = ProtoModule.readVarInt(Buf, v33)
+				_, v1825 = ProtoModule.readVarInt(Buf, v33)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1818 = ProtoModule.readBuffer(Buf, v33)
+					Buffer1, v1825 = ProtoModule.readBuffer(Buf, v33)
 					NewModule.event_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1818 = ProtoModule.readBuffer(Buf, v33)
+					Buffer2, v1825 = ProtoModule.readBuffer(Buf, v33)
 					NewModule.universe_id = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v33)
@@ -9448,10 +9492,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1818 = ProtoModule.readFixed32(Buf, v33)
+				_, v1825 = ProtoModule.readFixed32(Buf, v33)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1818 = ProtoModule.readFixed64(Buf, v33)
+				_, v1825 = ProtoModule.readFixed64(Buf, v33)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -9557,33 +9601,33 @@ do
 		local v34 = 0
 		while v34 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1853 = ProtoModule.readTag(Buf, v34)
+			Tag, Tag2, v1860 = ProtoModule.readTag(Buf, v34)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1853 = ProtoModule.readVarInt(Buf, v34)
+				_, v1860 = ProtoModule.readVarInt(Buf, v34)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1853 = ProtoModule.readBuffer(Buf, v34)
+					Buffer1, v1860 = ProtoModule.readBuffer(Buf, v34)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1853 = ProtoModule.readBuffer(Buf, v34)
+					Buffer2, v1860 = ProtoModule.readBuffer(Buf, v34)
 					local DecodeResult = t.DevStoreFeedInputData_EntryMapEntry.decode(Buffer2)
 					local NewResult = t.FeedEntry.new()
 					NewModule.entry_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v1853 = ProtoModule.readBuffer(Buf, v34)
+					Buffer3, v1860 = ProtoModule.readBuffer(Buf, v34)
 					table.insert(NewModule.entry_order, buffer.tostring(Buffer3))
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v1853 = ProtoModule.readBuffer(Buf, v34)
+					Buffer4, v1860 = ProtoModule.readBuffer(Buf, v34)
 					NewModule.creator_key = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v1853 = ProtoModule.readBuffer(Buf, v34)
+					Buffer5, v1860 = ProtoModule.readBuffer(Buf, v34)
 					NewModule.pill_tabs = t.PillTabsInputData.decode(Buffer5)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v34)
@@ -9591,10 +9635,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1853 = ProtoModule.readFixed32(Buf, v34)
+				_, v1860 = ProtoModule.readFixed32(Buf, v34)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1853 = ProtoModule.readFixed64(Buf, v34)
+				_, v1860 = ProtoModule.readFixed64(Buf, v34)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -9733,19 +9777,19 @@ do
 		local v35 = 0
 		while v35 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1884 = ProtoModule.readTag(Buf, v35)
+			Tag, Tag2, v1891 = ProtoModule.readTag(Buf, v35)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1884 = ProtoModule.readVarInt(Buf, v35)
+				_, v1891 = ProtoModule.readVarInt(Buf, v35)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1884 = ProtoModule.readBuffer(Buf, v35)
+					Buffer1, v1891 = ProtoModule.readBuffer(Buf, v35)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1884 = ProtoModule.readBuffer(Buf, v35)
+					Buffer2, v1891 = ProtoModule.readBuffer(Buf, v35)
 					NewModule.value = t.FeedEntry.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v35)
@@ -9753,10 +9797,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1884 = ProtoModule.readFixed32(Buf, v35)
+				_, v1891 = ProtoModule.readFixed32(Buf, v35)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1884 = ProtoModule.readFixed64(Buf, v35)
+				_, v1891 = ProtoModule.readFixed64(Buf, v35)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -9848,31 +9892,31 @@ do
 		local v35 = 0
 		while v35 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1909 = ProtoModule.readTag(Buf, v35)
+			Tag, Tag2, v1916 = ProtoModule.readTag(Buf, v35)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1909 = ProtoModule.readVarInt(Buf, v35)
+				_, v1916 = ProtoModule.readVarInt(Buf, v35)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1909 = ProtoModule.readBuffer(Buf, v35)
+					Buffer1, v1916 = ProtoModule.readBuffer(Buf, v35)
 					NewModule.item_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1909 = ProtoModule.readBuffer(Buf, v35)
+					Buffer2, v1916 = ProtoModule.readBuffer(Buf, v35)
 					NewModule.item_type = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v1909 = ProtoModule.readBuffer(Buf, v35)
+					Buffer3, v1916 = ProtoModule.readBuffer(Buf, v35)
 					NewModule.universe_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v1909 = ProtoModule.readBuffer(Buf, v35)
+					Buffer4, v1916 = ProtoModule.readBuffer(Buf, v35)
 					NewModule.creator_key = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v1909 = ProtoModule.readBuffer(Buf, v35)
+					Buffer5, v1916 = ProtoModule.readBuffer(Buf, v35)
 					NewModule.viewer_user_id = buffer.tostring(Buffer5)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v35)
@@ -9880,10 +9924,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1909 = ProtoModule.readFixed32(Buf, v35)
+				_, v1916 = ProtoModule.readFixed32(Buf, v35)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1909 = ProtoModule.readFixed64(Buf, v35)
+				_, v1916 = ProtoModule.readFixed64(Buf, v35)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -9994,19 +10038,19 @@ do
 		local v36 = 0
 		while v36 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1932 = ProtoModule.readTag(Buf, v36)
+			Tag, Tag2, v1939 = ProtoModule.readTag(Buf, v36)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1932 = ProtoModule.readVarInt(Buf, v36)
+				_, v1939 = ProtoModule.readVarInt(Buf, v36)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1932 = ProtoModule.readBuffer(Buf, v36)
+					Buffer1, v1939 = ProtoModule.readBuffer(Buf, v36)
 					table.insert(NewModule.options, t.PillTabsInputData_PillTabOption.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1932 = ProtoModule.readBuffer(Buf, v36)
+					Buffer2, v1939 = ProtoModule.readBuffer(Buf, v36)
 					NewModule.default_option_id = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v36)
@@ -10014,10 +10058,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1932 = ProtoModule.readFixed32(Buf, v36)
+				_, v1939 = ProtoModule.readFixed32(Buf, v36)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1932 = ProtoModule.readFixed64(Buf, v36)
+				_, v1939 = ProtoModule.readFixed64(Buf, v36)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -10105,19 +10149,19 @@ do
 		local v37 = 0
 		while v37 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1953 = ProtoModule.readTag(Buf, v37)
+			Tag, Tag2, v1960 = ProtoModule.readTag(Buf, v37)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1953 = ProtoModule.readVarInt(Buf, v37)
+				_, v1960 = ProtoModule.readVarInt(Buf, v37)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1953 = ProtoModule.readBuffer(Buf, v37)
+					Buffer1, v1960 = ProtoModule.readBuffer(Buf, v37)
 					NewModule.option_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v1953 = ProtoModule.readBuffer(Buf, v37)
+					Buffer2, v1960 = ProtoModule.readBuffer(Buf, v37)
 					NewModule.display_name = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v37)
@@ -10125,10 +10169,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1953 = ProtoModule.readFixed32(Buf, v37)
+				_, v1960 = ProtoModule.readFixed32(Buf, v37)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1953 = ProtoModule.readFixed64(Buf, v37)
+				_, v1960 = ProtoModule.readFixed64(Buf, v37)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -10181,7 +10225,8 @@ do
 	function Module50.new(p1)
 		-- upvalues: Module50 (copy)
 		return (setmetatable({
-			game_passes = if p1 == nil or p1.game_passes == nil then {} else p1.game_passes
+			game_passes = if p1 == nil or p1.game_passes == nil then {} else p1.game_passes,
+			personalized_recommendations_surface_key = if p1 == nil or p1.personalized_recommendations_surface_key == nil then nil else p1.personalized_recommendations_surface_key
 		}, Module50))
 	end
 
@@ -10197,6 +10242,10 @@ do
 				Buf, Count = ProtoModule.writeBuffer(WriteTagResult, WriteTagResult2, EncodeResult, buffer.len(EncodeResult))
 			end
 		end
+		if self.personalized_recommendations_surface_key ~= nil then
+			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeString(WriteTagResult1, WriteTagResult2_1, self.personalized_recommendations_surface_key)
+		end
 		local Buf1 = buffer.create(Count)
 		buffer.copy(Buf1, 0, Buf, 0, Count)
 		
@@ -10209,26 +10258,30 @@ do
 		local v37 = 0
 		while v37 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1971 = ProtoModule.readTag(Buf, v37)
+			Tag, Tag2, v1980 = ProtoModule.readTag(Buf, v37)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1971 = ProtoModule.readVarInt(Buf, v37)
+				_, v1980 = ProtoModule.readVarInt(Buf, v37)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1971 = ProtoModule.readBuffer(Buf, v37)
+					Buffer1, v1980 = ProtoModule.readBuffer(Buf, v37)
 					table.insert(NewModule.game_passes, t.GamePassCollectionInputData_GamePassItem.decode(Buffer1))
+				elseif Tag == 2 then
+					local Buffer2
+					Buffer2, v1980 = ProtoModule.readBuffer(Buf, v37)
+					NewModule.personalized_recommendations_surface_key = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v37)
 					v37 = VarInt2 + VarInt
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1971 = ProtoModule.readFixed32(Buf, v37)
+				_, v1980 = ProtoModule.readFixed32(Buf, v37)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1971 = ProtoModule.readFixed64(Buf, v37)
+				_, v1980 = ProtoModule.readFixed64(Buf, v37)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -10246,6 +10299,9 @@ do
 				table.insert(GamePasses, gamePass:jsonEncode())
 			end
 			t.gamePasses = GamePasses
+		end
+		if self.personalized_recommendations_surface_key ~= nil then
+			t.personalizedRecommendationsSurfaceKey = self.personalized_recommendations_surface_key
 		end
 		return t
 	end
@@ -10269,6 +10325,12 @@ do
 				table.insert(Game_passes, t.GamePassCollectionInputData_GamePassItem.jsonDecode(gamePass1))
 			end
 			NewModule.game_passes = Game_passes
+		end
+		if self.personalized_recommendations_surface_key ~= nil then
+			NewModule.personalized_recommendations_surface_key = self.personalized_recommendations_surface_key
+		end
+		if self.personalizedRecommendationsSurfaceKey ~= nil then
+			NewModule.personalized_recommendations_surface_key = self.personalizedRecommendationsSurfaceKey
 		end
 		return NewModule
 	end
@@ -10310,15 +10372,15 @@ do
 		local v38 = 0
 		while v38 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v1990 = ProtoModule.readTag(Buf, v38)
+			Tag, Tag2, v2000 = ProtoModule.readTag(Buf, v38)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v1990 = ProtoModule.readVarInt(Buf, v38)
+				_, v2000 = ProtoModule.readVarInt(Buf, v38)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v1990 = ProtoModule.readBuffer(Buf, v38)
+					Buffer1, v2000 = ProtoModule.readBuffer(Buf, v38)
 					NewModule.game_pass_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v38)
@@ -10326,10 +10388,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v1990 = ProtoModule.readFixed32(Buf, v38)
+				_, v2000 = ProtoModule.readFixed32(Buf, v38)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v1990 = ProtoModule.readFixed64(Buf, v38)
+				_, v2000 = ProtoModule.readFixed64(Buf, v38)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -10399,15 +10461,15 @@ do
 		local v39 = 0
 		while v39 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2007 = ProtoModule.readTag(Buf, v39)
+			Tag, Tag2, v2017 = ProtoModule.readTag(Buf, v39)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2007 = ProtoModule.readVarInt(Buf, v39)
+				_, v2017 = ProtoModule.readVarInt(Buf, v39)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2007 = ProtoModule.readBuffer(Buf, v39)
+					Buffer1, v2017 = ProtoModule.readBuffer(Buf, v39)
 					table.insert(NewModule.developer_products, t.DeveloperProductCollectionInputData_DeveloperProductItem.decode(Buffer1))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v39)
@@ -10415,10 +10477,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2007 = ProtoModule.readFixed32(Buf, v39)
+				_, v2017 = ProtoModule.readFixed32(Buf, v39)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2007 = ProtoModule.readFixed64(Buf, v39)
+				_, v2017 = ProtoModule.readFixed64(Buf, v39)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -10502,15 +10564,15 @@ do
 		local v40 = 0
 		while v40 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2026 = ProtoModule.readTag(Buf, v40)
+			Tag, Tag2, v2036 = ProtoModule.readTag(Buf, v40)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2026 = ProtoModule.readVarInt(Buf, v40)
+				_, v2036 = ProtoModule.readVarInt(Buf, v40)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2026 = ProtoModule.readBuffer(Buf, v40)
+					Buffer1, v2036 = ProtoModule.readBuffer(Buf, v40)
 					NewModule.developer_product_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v40)
@@ -10518,10 +10580,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2026 = ProtoModule.readFixed32(Buf, v40)
+				_, v2036 = ProtoModule.readFixed32(Buf, v40)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2026 = ProtoModule.readFixed64(Buf, v40)
+				_, v2036 = ProtoModule.readFixed64(Buf, v40)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -10591,15 +10653,15 @@ do
 		local v41 = 0
 		while v41 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2043 = ProtoModule.readTag(Buf, v41)
+			Tag, Tag2, v2053 = ProtoModule.readTag(Buf, v41)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2043 = ProtoModule.readVarInt(Buf, v41)
+				_, v2053 = ProtoModule.readVarInt(Buf, v41)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2043 = ProtoModule.readBuffer(Buf, v41)
+					Buffer1, v2053 = ProtoModule.readBuffer(Buf, v41)
 					table.insert(NewModule.subscriptions, t.SubscriptionCollectionInputData_SubscriptionItem.decode(Buffer1))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v41)
@@ -10607,10 +10669,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2043 = ProtoModule.readFixed32(Buf, v41)
+				_, v2053 = ProtoModule.readFixed32(Buf, v41)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2043 = ProtoModule.readFixed64(Buf, v41)
+				_, v2053 = ProtoModule.readFixed64(Buf, v41)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -10684,15 +10746,15 @@ do
 		local v42 = 0
 		while v42 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2061 = ProtoModule.readTag(Buf, v42)
+			Tag, Tag2, v2071 = ProtoModule.readTag(Buf, v42)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2061 = ProtoModule.readVarInt(Buf, v42)
+				_, v2071 = ProtoModule.readVarInt(Buf, v42)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2061 = ProtoModule.readBuffer(Buf, v42)
+					Buffer1, v2071 = ProtoModule.readBuffer(Buf, v42)
 					NewModule.subscription_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v42)
@@ -10700,10 +10762,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2061 = ProtoModule.readFixed32(Buf, v42)
+				_, v2071 = ProtoModule.readFixed32(Buf, v42)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2061 = ProtoModule.readFixed64(Buf, v42)
+				_, v2071 = ProtoModule.readFixed64(Buf, v42)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -10756,7 +10818,8 @@ do
 			experience_store_product_type = if p1 == nil or p1.experience_store_product_type == nil then "" else p1.experience_store_product_type,
 			content_type = if p1 == nil or p1.content_type == nil then "" else p1.content_type,
 			item_type = if p1 == nil or p1.item_type == nil then "" else p1.item_type,
-			filter_category_id = if p1 == nil or p1.filter_category_id == nil then "" else p1.filter_category_id
+			filter_category_id = if p1 == nil or p1.filter_category_id == nil then "" else p1.filter_category_id,
+			personalized_recommendations_surface_key = if p1 == nil or p1.personalized_recommendations_surface_key == nil then nil else p1.personalized_recommendations_surface_key
 		}, Module56))
 	end
 
@@ -10808,6 +10871,10 @@ do
 			local WriteTagResult10, WriteTagResult2_9 = ProtoModule.writeTag(Buf, Count, 10, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeString(WriteTagResult10, WriteTagResult2_9, self.filter_category_id)
 		end
+		if self.personalized_recommendations_surface_key ~= nil then
+			local WriteTagResult11, WriteTagResult2_10 = ProtoModule.writeTag(Buf, Count, 11, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeString(WriteTagResult11, WriteTagResult2_10, self.personalized_recommendations_surface_key)
+		end
 		local Buf1 = buffer.create(Count)
 		buffer.copy(Buf1, 0, Buf, 0, Count)
 		
@@ -10820,62 +10887,66 @@ do
 		local v42 = 0
 		while v42 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2096 = ProtoModule.readTag(Buf, v42)
+			Tag, Tag2, v2108 = ProtoModule.readTag(Buf, v42)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2096 = ProtoModule.readVarInt(Buf, v42)
+				_, v2108 = ProtoModule.readVarInt(Buf, v42)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2096 = ProtoModule.readBuffer(Buf, v42)
+					Buffer1, v2108 = ProtoModule.readBuffer(Buf, v42)
 					table.insert(NewModule.items, t.DynamicStoreCategoryInputData_DynamicStoreCategoryItem.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2096 = ProtoModule.readBuffer(Buf, v42)
+					Buffer2, v2108 = ProtoModule.readBuffer(Buf, v42)
 					NewModule.universe_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2096 = ProtoModule.readBuffer(Buf, v42)
+					Buffer3, v2108 = ProtoModule.readBuffer(Buf, v42)
 					NewModule.section_title = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v2096 = ProtoModule.readBuffer(Buf, v42)
+					Buffer4, v2108 = ProtoModule.readBuffer(Buf, v42)
 					NewModule.creator_key = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v2096 = ProtoModule.readBuffer(Buf, v42)
+					Buffer5, v2108 = ProtoModule.readBuffer(Buf, v42)
 					NewModule.collection_item_size = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
-					local Buffer6
-					Buffer6, v2096 = ProtoModule.readBuffer(Buf, v42)
-					NewModule.item_height_mode = buffer.tostring(Buffer6)
-				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v2096 = ProtoModule.readBuffer(Buf, v42)
-					NewModule.experience_store_product_type = buffer.tostring(Buffer7)
-				elseif Tag == 8 then
+					Buffer7, v2108 = ProtoModule.readBuffer(Buf, v42)
+					NewModule.item_height_mode = buffer.tostring(Buffer7)
+				elseif Tag == 7 then
 					local Buffer8
-					Buffer8, v2096 = ProtoModule.readBuffer(Buf, v42)
-					NewModule.content_type = buffer.tostring(Buffer8)
-				elseif Tag == 9 then
+					Buffer8, v2108 = ProtoModule.readBuffer(Buf, v42)
+					NewModule.experience_store_product_type = buffer.tostring(Buffer8)
+				elseif Tag == 8 then
 					local Buffer9
-					Buffer9, v2096 = ProtoModule.readBuffer(Buf, v42)
-					NewModule.item_type = buffer.tostring(Buffer9)
-				elseif Tag == 10 then
+					Buffer9, v2108 = ProtoModule.readBuffer(Buf, v42)
+					NewModule.content_type = buffer.tostring(Buffer9)
+				elseif Tag == 9 then
 					local Buffer10
-					Buffer10, v2096 = ProtoModule.readBuffer(Buf, v42)
-					NewModule.filter_category_id = buffer.tostring(Buffer10)
+					Buffer10, v2108 = ProtoModule.readBuffer(Buf, v42)
+					NewModule.item_type = buffer.tostring(Buffer10)
+				elseif Tag == 10 then
+					local Buffer11
+					Buffer11, v2108 = ProtoModule.readBuffer(Buf, v42)
+					NewModule.filter_category_id = buffer.tostring(Buffer11)
+				elseif Tag == 11 then
+					local Buffer6
+					Buffer6, v2108 = ProtoModule.readBuffer(Buf, v42)
+					NewModule.personalized_recommendations_surface_key = buffer.tostring(Buffer6)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v42)
 					v42 = VarInt2 + VarInt
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2096 = ProtoModule.readFixed32(Buf, v42)
+				_, v2108 = ProtoModule.readFixed32(Buf, v42)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2096 = ProtoModule.readFixed64(Buf, v42)
+				_, v2108 = ProtoModule.readFixed64(Buf, v42)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -10920,6 +10991,9 @@ do
 		end
 		if self.filter_category_id ~= nil and self.filter_category_id ~= "" then
 			t.filterCategoryId = self.filter_category_id
+		end
+		if self.personalized_recommendations_surface_key ~= nil then
+			t.personalizedRecommendationsSurfaceKey = self.personalized_recommendations_surface_key
 		end
 		return t
 	end
@@ -10990,6 +11064,12 @@ do
 		if self.filterCategoryId ~= nil then
 			NewModule.filter_category_id = self.filterCategoryId
 		end
+		if self.personalized_recommendations_surface_key ~= nil then
+			NewModule.personalized_recommendations_surface_key = self.personalized_recommendations_surface_key
+		end
+		if self.personalizedRecommendationsSurfaceKey ~= nil then
+			NewModule.personalized_recommendations_surface_key = self.personalizedRecommendationsSurfaceKey
+		end
 		return NewModule
 	end
 
@@ -11035,21 +11115,21 @@ do
 		local v43 = 0
 		while v43 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2125 = ProtoModule.readTag(Buf, v43)
+			Tag, Tag2, v2138 = ProtoModule.readTag(Buf, v43)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
 					local VarIntI32
-					VarIntI32, v2125 = ProtoModule.readVarIntI32(Buf, v43)
+					VarIntI32, v2138 = ProtoModule.readVarIntI32(Buf, v43)
 					NewModule.identifier = t.DynamicStoreCategoryInputData_DynamicStoreCategoryItemType.fromNumber(VarIntI32) or VarIntI32
 				else
 					local _
-					_, v2125 = ProtoModule.readVarInt(Buf, v43)
+					_, v2138 = ProtoModule.readVarInt(Buf, v43)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2125 = ProtoModule.readBuffer(Buf, v43)
+					Buffer1, v2138 = ProtoModule.readBuffer(Buf, v43)
 					NewModule.item_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v43)
@@ -11057,10 +11137,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2125 = ProtoModule.readFixed32(Buf, v43)
+				_, v2138 = ProtoModule.readFixed32(Buf, v43)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2125 = ProtoModule.readFixed64(Buf, v43)
+				_, v2138 = ProtoModule.readFixed64(Buf, v43)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -11185,47 +11265,47 @@ do
 		local v44 = 0
 		while v44 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2158 = ProtoModule.readTag(Buf, v44)
+			Tag, Tag2, v2171 = ProtoModule.readTag(Buf, v44)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2158 = ProtoModule.readVarInt(Buf, v44)
+				_, v2171 = ProtoModule.readVarInt(Buf, v44)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2158 = ProtoModule.readBuffer(Buf, v44)
+					Buffer1, v2171 = ProtoModule.readBuffer(Buf, v44)
 					NewModule.roblox_component = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2158 = ProtoModule.readBuffer(Buf, v44)
+					Buffer2, v2171 = ProtoModule.readBuffer(Buf, v44)
 					NewModule.identifier = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2158 = ProtoModule.readBuffer(Buf, v44)
+					Buffer3, v2171 = ProtoModule.readBuffer(Buf, v44)
 					NewModule.title = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v2158 = ProtoModule.readBuffer(Buf, v44)
+					Buffer4, v2171 = ProtoModule.readBuffer(Buf, v44)
 					NewModule.user_id = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v2158 = ProtoModule.readBuffer(Buf, v44)
+					Buffer5, v2171 = ProtoModule.readBuffer(Buf, v44)
 					NewModule.description = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v2158 = ProtoModule.readBuffer(Buf, v44)
+					Buffer6, v2171 = ProtoModule.readBuffer(Buf, v44)
 					NewModule.cta_text = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v2158 = ProtoModule.readBuffer(Buf, v44)
+					Buffer7, v2171 = ProtoModule.readBuffer(Buf, v44)
 					NewModule.prompt_id = buffer.tostring(Buffer7)
 				elseif Tag == 8 then
 					local Buffer8
-					Buffer8, v2158 = ProtoModule.readBuffer(Buf, v44)
+					Buffer8, v2171 = ProtoModule.readBuffer(Buf, v44)
 					NewModule.prompt_type = buffer.tostring(Buffer8)
 				elseif Tag == 9 then
 					local Buffer9
-					Buffer9, v2158 = ProtoModule.readBuffer(Buf, v44)
+					Buffer9, v2171 = ProtoModule.readBuffer(Buf, v44)
 					NewModule.entity_id = buffer.tostring(Buffer9)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v44)
@@ -11233,10 +11313,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2158 = ProtoModule.readFixed32(Buf, v44)
+				_, v2171 = ProtoModule.readFixed32(Buf, v44)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2158 = ProtoModule.readFixed64(Buf, v44)
+				_, v2171 = ProtoModule.readFixed64(Buf, v44)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -11373,19 +11453,19 @@ do
 		local v44 = 0
 		while v44 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2184 = ProtoModule.readTag(Buf, v44)
+			Tag, Tag2, v2197 = ProtoModule.readTag(Buf, v44)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2184 = ProtoModule.readVarInt(Buf, v44)
+				_, v2197 = ProtoModule.readVarInt(Buf, v44)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2184 = ProtoModule.readBuffer(Buf, v44)
+					Buffer1, v2197 = ProtoModule.readBuffer(Buf, v44)
 					NewModule.group_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2184 = ProtoModule.readBuffer(Buf, v44)
+					Buffer2, v2197 = ProtoModule.readBuffer(Buf, v44)
 					NewModule.experience_id = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v44)
@@ -11393,10 +11473,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2184 = ProtoModule.readFixed32(Buf, v44)
+				_, v2197 = ProtoModule.readFixed32(Buf, v44)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2184 = ProtoModule.readFixed64(Buf, v44)
+				_, v2197 = ProtoModule.readFixed64(Buf, v44)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -11521,54 +11601,54 @@ do
 		local v45 = 0
 		while v45 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2221 = ProtoModule.readTag(Buf, v45)
+			Tag, Tag2, v2234 = ProtoModule.readTag(Buf, v45)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2221 = ProtoModule.readVarInt(Buf, v45)
+				_, v2234 = ProtoModule.readVarInt(Buf, v45)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2221 = ProtoModule.readBuffer(Buf, v45)
+					Buffer1, v2234 = ProtoModule.readBuffer(Buf, v45)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2221 = ProtoModule.readBuffer(Buf, v45)
+					Buffer2, v2234 = ProtoModule.readBuffer(Buf, v45)
 					NewModule.dismiss_text = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2221 = ProtoModule.readBuffer(Buf, v45)
+					Buffer3, v2234 = ProtoModule.readBuffer(Buf, v45)
 					NewModule.user_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v2221 = ProtoModule.readBuffer(Buf, v45)
+					Buffer4, v2234 = ProtoModule.readBuffer(Buf, v45)
 					table.insert(NewModule.cards, t.CardContainerCardInputData.decode(Buffer4))
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v2221 = ProtoModule.readBuffer(Buf, v45)
+					Buffer5, v2234 = ProtoModule.readBuffer(Buf, v45)
 					NewModule.prompt_id = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v2221 = ProtoModule.readBuffer(Buf, v45)
+					Buffer6, v2234 = ProtoModule.readBuffer(Buf, v45)
 					NewModule.prompt_type = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v2221 = ProtoModule.readBuffer(Buf, v45)
+					Buffer7, v2234 = ProtoModule.readBuffer(Buf, v45)
 					NewModule.sort_id = buffer.tostring(Buffer7)
 				elseif Tag == 8 then
 					local Buffer8
-					Buffer8, v2221 = ProtoModule.readBuffer(Buf, v45)
+					Buffer8, v2234 = ProtoModule.readBuffer(Buf, v45)
 					NewModule.feed_item_key = buffer.tostring(Buffer8)
 				elseif Tag == 9 then
 					local Buffer9
-					Buffer9, v2221 = ProtoModule.readBuffer(Buf, v45)
+					Buffer9, v2234 = ProtoModule.readBuffer(Buf, v45)
 					NewModule.client_attributes = {
 						type = "communities_client_attributes",
 						value = t.CommunitiesCardClientAttributes.decode(Buffer9)
 					}
 				elseif Tag == 10 then
 					local Buffer10
-					Buffer10, v2221 = ProtoModule.readBuffer(Buf, v45)
+					Buffer10, v2234 = ProtoModule.readBuffer(Buf, v45)
 					NewModule.cta_text = buffer.tostring(Buffer10)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v45)
@@ -11576,10 +11656,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2221 = ProtoModule.readFixed32(Buf, v45)
+				_, v2234 = ProtoModule.readFixed32(Buf, v45)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2221 = ProtoModule.readFixed64(Buf, v45)
+				_, v2234 = ProtoModule.readFixed64(Buf, v45)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -11767,39 +11847,39 @@ do
 		local v46 = 0
 		while v46 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2260 = ProtoModule.readTag(Buf, v46)
+			Tag, Tag2, v2273 = ProtoModule.readTag(Buf, v46)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2260 = ProtoModule.readVarInt(Buf, v46)
+				_, v2273 = ProtoModule.readVarInt(Buf, v46)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2260 = ProtoModule.readBuffer(Buf, v46)
+					Buffer1, v2273 = ProtoModule.readBuffer(Buf, v46)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2260 = ProtoModule.readBuffer(Buf, v46)
+					Buffer2, v2273 = ProtoModule.readBuffer(Buf, v46)
 					NewModule.user_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2260 = ProtoModule.readBuffer(Buf, v46)
+					Buffer3, v2273 = ProtoModule.readBuffer(Buf, v46)
 					NewModule.description = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v2260 = ProtoModule.readBuffer(Buf, v46)
+					Buffer4, v2273 = ProtoModule.readBuffer(Buf, v46)
 					NewModule.cta_text = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v2260 = ProtoModule.readBuffer(Buf, v46)
+					Buffer5, v2273 = ProtoModule.readBuffer(Buf, v46)
 					NewModule.prompt_id = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v2260 = ProtoModule.readBuffer(Buf, v46)
+					Buffer6, v2273 = ProtoModule.readBuffer(Buf, v46)
 					NewModule.prompt_type = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v2260 = ProtoModule.readBuffer(Buf, v46)
+					Buffer7, v2273 = ProtoModule.readBuffer(Buf, v46)
 					NewModule.entity_id = buffer.tostring(Buffer7)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v46)
@@ -11807,10 +11887,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2260 = ProtoModule.readFixed32(Buf, v46)
+				_, v2273 = ProtoModule.readFixed32(Buf, v46)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2260 = ProtoModule.readFixed64(Buf, v46)
+				_, v2273 = ProtoModule.readFixed64(Buf, v46)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -11942,27 +12022,27 @@ do
 		local v46 = 0
 		while v46 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2288 = ProtoModule.readTag(Buf, v46)
+			Tag, Tag2, v2301 = ProtoModule.readTag(Buf, v46)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2288 = ProtoModule.readVarInt(Buf, v46)
+				_, v2301 = ProtoModule.readVarInt(Buf, v46)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2288 = ProtoModule.readBuffer(Buf, v46)
+					Buffer1, v2301 = ProtoModule.readBuffer(Buf, v46)
 					NewModule.prompt_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2288 = ProtoModule.readBuffer(Buf, v46)
+					Buffer2, v2301 = ProtoModule.readBuffer(Buf, v46)
 					NewModule.prompt_type = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2288 = ProtoModule.readBuffer(Buf, v46)
+					Buffer3, v2301 = ProtoModule.readBuffer(Buf, v46)
 					NewModule.user_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v2288 = ProtoModule.readBuffer(Buf, v46)
+					Buffer4, v2301 = ProtoModule.readBuffer(Buf, v46)
 					NewModule.audit_data = buffer.tostring(Buffer4)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v46)
@@ -11970,10 +12050,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2288 = ProtoModule.readFixed32(Buf, v46)
+				_, v2301 = ProtoModule.readFixed32(Buf, v46)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2288 = ProtoModule.readFixed64(Buf, v46)
+				_, v2301 = ProtoModule.readFixed64(Buf, v46)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -12072,26 +12152,26 @@ do
 		local v47 = 0
 		while v47 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2309 = ProtoModule.readTag(Buf, v47)
+			Tag, Tag2, v2322 = ProtoModule.readTag(Buf, v47)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 1 then
-					NewModule.sender_count, v2309 = ProtoModule.readVarIntI32(Buf, v47)
+					NewModule.sender_count, v2322 = ProtoModule.readVarIntI32(Buf, v47)
 				elseif Tag == 2 then
-					NewModule.total_robux_amount, v2309 = ProtoModule.readVarIntI64(Buf, v47)
+					NewModule.total_robux_amount, v2322 = ProtoModule.readVarIntI64(Buf, v47)
 				else
 					local _
-					_, v2309 = ProtoModule.readVarInt(Buf, v47)
+					_, v2322 = ProtoModule.readVarInt(Buf, v47)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v47)
 				v47 = VarInt2 + VarInt
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2309 = ProtoModule.readFixed32(Buf, v47)
+				_, v2322 = ProtoModule.readFixed32(Buf, v47)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2309 = ProtoModule.readFixed64(Buf, v47)
+				_, v2322 = ProtoModule.readFixed64(Buf, v47)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -12213,54 +12293,54 @@ do
 		local v48 = 0
 		while v48 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2343 = ProtoModule.readTag(Buf, v48)
+			Tag, Tag2, v2356 = ProtoModule.readTag(Buf, v48)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 7 then
-					NewModule.times_seen, v2343 = ProtoModule.readVarIntI32(Buf, v48)
+					NewModule.times_seen, v2356 = ProtoModule.readVarIntI32(Buf, v48)
 				else
 					local _
-					_, v2343 = ProtoModule.readVarInt(Buf, v48)
+					_, v2356 = ProtoModule.readVarInt(Buf, v48)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2343 = ProtoModule.readBuffer(Buf, v48)
+					Buffer1, v2356 = ProtoModule.readBuffer(Buf, v48)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2343 = ProtoModule.readBuffer(Buf, v48)
+					Buffer2, v2356 = ProtoModule.readBuffer(Buf, v48)
 					NewModule.description = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2343 = ProtoModule.readBuffer(Buf, v48)
+					Buffer3, v2356 = ProtoModule.readBuffer(Buf, v48)
 					NewModule.primary_text = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v2343 = ProtoModule.readBuffer(Buf, v48)
+					Buffer4, v2356 = ProtoModule.readBuffer(Buf, v48)
 					NewModule.secondary_text = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v2343 = ProtoModule.readBuffer(Buf, v48)
+					Buffer5, v2356 = ProtoModule.readBuffer(Buf, v48)
 					NewModule.prompt_id = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v2343 = ProtoModule.readBuffer(Buf, v48)
+					Buffer6, v2356 = ProtoModule.readBuffer(Buf, v48)
 					NewModule.prompt_type = buffer.tostring(Buffer6)
 				elseif Tag == 8 then
 					local Buffer7
-					Buffer7, v2343 = ProtoModule.readBuffer(Buf, v48)
+					Buffer7, v2356 = ProtoModule.readBuffer(Buf, v48)
 					NewModule.content = {
 						type = "incoming_transfer_content",
 						value = t.IncomingTransferContent.decode(Buffer7)
 					}
 				elseif Tag == 9 then
 					local Buffer8
-					Buffer8, v2343 = ProtoModule.readBuffer(Buf, v48)
+					Buffer8, v2356 = ProtoModule.readBuffer(Buf, v48)
 					NewModule.sort_id = buffer.tostring(Buffer8)
 				elseif Tag == 10 then
 					local Buffer9
-					Buffer9, v2343 = ProtoModule.readBuffer(Buf, v48)
+					Buffer9, v2356 = ProtoModule.readBuffer(Buf, v48)
 					NewModule.feed_item_key = buffer.tostring(Buffer9)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v48)
@@ -12268,10 +12348,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2343 = ProtoModule.readFixed32(Buf, v48)
+				_, v2356 = ProtoModule.readFixed32(Buf, v48)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2343 = ProtoModule.readFixed64(Buf, v48)
+				_, v2356 = ProtoModule.readFixed64(Buf, v48)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -12431,23 +12511,23 @@ do
 		local v48 = 0
 		while v48 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2371 = ProtoModule.readTag(Buf, v48)
+			Tag, Tag2, v2384 = ProtoModule.readTag(Buf, v48)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2371 = ProtoModule.readVarInt(Buf, v48)
+				_, v2384 = ProtoModule.readVarInt(Buf, v48)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2371 = ProtoModule.readBuffer(Buf, v48)
+					Buffer1, v2384 = ProtoModule.readBuffer(Buf, v48)
 					NewModule.tooltip_text = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2371 = ProtoModule.readBuffer(Buf, v48)
+					Buffer2, v2384 = ProtoModule.readBuffer(Buf, v48)
 					NewModule.prompt_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2371 = ProtoModule.readBuffer(Buf, v48)
+					Buffer3, v2384 = ProtoModule.readBuffer(Buf, v48)
 					NewModule.prompt_type = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v48)
@@ -12455,10 +12535,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2371 = ProtoModule.readFixed32(Buf, v48)
+				_, v2384 = ProtoModule.readFixed32(Buf, v48)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2371 = ProtoModule.readFixed64(Buf, v48)
+				_, v2384 = ProtoModule.readFixed64(Buf, v48)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -12568,35 +12648,35 @@ do
 		local v49 = 0
 		while v49 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2399 = ProtoModule.readTag(Buf, v49)
+			Tag, Tag2, v2412 = ProtoModule.readTag(Buf, v49)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2399 = ProtoModule.readVarInt(Buf, v49)
+				_, v2412 = ProtoModule.readVarInt(Buf, v49)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2399 = ProtoModule.readBuffer(Buf, v49)
+					Buffer1, v2412 = ProtoModule.readBuffer(Buf, v49)
 					NewModule.media_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2399 = ProtoModule.readBuffer(Buf, v49)
+					Buffer2, v2412 = ProtoModule.readBuffer(Buf, v49)
 					NewModule.title = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2399 = ProtoModule.readBuffer(Buf, v49)
+					Buffer3, v2412 = ProtoModule.readBuffer(Buf, v49)
 					NewModule.description = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v2399 = ProtoModule.readBuffer(Buf, v49)
+					Buffer4, v2412 = ProtoModule.readBuffer(Buf, v49)
 					NewModule.prompt_id = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v2399 = ProtoModule.readBuffer(Buf, v49)
+					Buffer5, v2412 = ProtoModule.readBuffer(Buf, v49)
 					NewModule.prompt_type = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v2399 = ProtoModule.readBuffer(Buf, v49)
+					Buffer6, v2412 = ProtoModule.readBuffer(Buf, v49)
 					NewModule.anchor_tag = buffer.tostring(Buffer6)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v49)
@@ -12604,10 +12684,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2399 = ProtoModule.readFixed32(Buf, v49)
+				_, v2412 = ProtoModule.readFixed32(Buf, v49)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2399 = ProtoModule.readFixed64(Buf, v49)
+				_, v2412 = ProtoModule.readFixed64(Buf, v49)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -12718,19 +12798,19 @@ do
 		local v50 = 0
 		while v50 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2422 = ProtoModule.readTag(Buf, v50)
+			Tag, Tag2, v2435 = ProtoModule.readTag(Buf, v50)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2422 = ProtoModule.readVarInt(Buf, v50)
+				_, v2435 = ProtoModule.readVarInt(Buf, v50)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2422 = ProtoModule.readBuffer(Buf, v50)
+					Buffer1, v2435 = ProtoModule.readBuffer(Buf, v50)
 					NewModule.prompt_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2422 = ProtoModule.readBuffer(Buf, v50)
+					Buffer2, v2435 = ProtoModule.readBuffer(Buf, v50)
 					NewModule.prompt_type = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v50)
@@ -12738,10 +12818,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2422 = ProtoModule.readFixed32(Buf, v50)
+				_, v2435 = ProtoModule.readFixed32(Buf, v50)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2422 = ProtoModule.readFixed64(Buf, v50)
+				_, v2435 = ProtoModule.readFixed64(Buf, v50)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -12819,15 +12899,15 @@ do
 		local v50 = 0
 		while v50 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2439 = ProtoModule.readTag(Buf, v50)
+			Tag, Tag2, v2452 = ProtoModule.readTag(Buf, v50)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2439 = ProtoModule.readVarInt(Buf, v50)
+				_, v2452 = ProtoModule.readVarInt(Buf, v50)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2439 = ProtoModule.readBuffer(Buf, v50)
+					Buffer1, v2452 = ProtoModule.readBuffer(Buf, v50)
 					NewModule.upsell_prompt = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v50)
@@ -12835,10 +12915,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2439 = ProtoModule.readFixed32(Buf, v50)
+				_, v2452 = ProtoModule.readFixed32(Buf, v50)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2439 = ProtoModule.readFixed64(Buf, v50)
+				_, v2452 = ProtoModule.readFixed64(Buf, v50)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -12920,27 +13000,27 @@ do
 		local v51 = 0
 		while v51 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2461 = ProtoModule.readTag(Buf, v51)
+			Tag, Tag2, v2474 = ProtoModule.readTag(Buf, v51)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2461 = ProtoModule.readVarInt(Buf, v51)
+				_, v2474 = ProtoModule.readVarInt(Buf, v51)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2461 = ProtoModule.readBuffer(Buf, v51)
+					Buffer1, v2474 = ProtoModule.readBuffer(Buf, v51)
 					NewModule.modal_variant = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2461 = ProtoModule.readBuffer(Buf, v51)
+					Buffer2, v2474 = ProtoModule.readBuffer(Buf, v51)
 					NewModule.modal_sequence = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2461 = ProtoModule.readBuffer(Buf, v51)
+					Buffer3, v2474 = ProtoModule.readBuffer(Buf, v51)
 					NewModule.conversation_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v2461 = ProtoModule.readBuffer(Buf, v51)
+					Buffer4, v2474 = ProtoModule.readBuffer(Buf, v51)
 					NewModule.friend_id = buffer.tostring(Buffer4)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v51)
@@ -12948,10 +13028,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2461 = ProtoModule.readFixed32(Buf, v51)
+				_, v2474 = ProtoModule.readFixed32(Buf, v51)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2461 = ProtoModule.readFixed64(Buf, v51)
+				_, v2474 = ProtoModule.readFixed64(Buf, v51)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -13069,29 +13149,29 @@ do
 		local v52 = 0
 		while v52 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2495 = ProtoModule.readTag(Buf, v52)
+			Tag, Tag2, v2508 = ProtoModule.readTag(Buf, v52)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2495 = ProtoModule.readVarInt(Buf, v52)
+				_, v2508 = ProtoModule.readVarInt(Buf, v52)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2495 = ProtoModule.readBuffer(Buf, v52)
+					Buffer1, v2508 = ProtoModule.readBuffer(Buf, v52)
 					NewModule.event_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2495 = ProtoModule.readBuffer(Buf, v52)
+					Buffer2, v2508 = ProtoModule.readBuffer(Buf, v52)
 					NewModule.universe_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2495 = ProtoModule.readBuffer(Buf, v52)
+					Buffer3, v2508 = ProtoModule.readBuffer(Buf, v52)
 					local DecodeResult = t.EventDetailsFeedInputData_EntryMapEntry.decode(Buffer3)
 					local NewResult = t.FeedEntry.new()
 					NewModule.entry_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v2495 = ProtoModule.readBuffer(Buf, v52)
+					Buffer4, v2508 = ProtoModule.readBuffer(Buf, v52)
 					table.insert(NewModule.entry_order, buffer.tostring(Buffer4))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v52)
@@ -13099,10 +13179,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2495 = ProtoModule.readFixed32(Buf, v52)
+				_, v2508 = ProtoModule.readFixed32(Buf, v52)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2495 = ProtoModule.readFixed64(Buf, v52)
+				_, v2508 = ProtoModule.readFixed64(Buf, v52)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -13234,19 +13314,19 @@ do
 		local v53 = 0
 		while v53 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2525 = ProtoModule.readTag(Buf, v53)
+			Tag, Tag2, v2538 = ProtoModule.readTag(Buf, v53)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2525 = ProtoModule.readVarInt(Buf, v53)
+				_, v2538 = ProtoModule.readVarInt(Buf, v53)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2525 = ProtoModule.readBuffer(Buf, v53)
+					Buffer1, v2538 = ProtoModule.readBuffer(Buf, v53)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2525 = ProtoModule.readBuffer(Buf, v53)
+					Buffer2, v2538 = ProtoModule.readBuffer(Buf, v53)
 					NewModule.value = t.FeedEntry.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v53)
@@ -13254,10 +13334,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2525 = ProtoModule.readFixed32(Buf, v53)
+				_, v2538 = ProtoModule.readFixed32(Buf, v53)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2525 = ProtoModule.readFixed64(Buf, v53)
+				_, v2538 = ProtoModule.readFixed64(Buf, v53)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -13332,19 +13412,19 @@ do
 		local v54 = 0
 		while v54 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2544 = ProtoModule.readTag(Buf, v54)
+			Tag, Tag2, v2557 = ProtoModule.readTag(Buf, v54)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2544 = ProtoModule.readVarInt(Buf, v54)
+				_, v2557 = ProtoModule.readVarInt(Buf, v54)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2544 = ProtoModule.readBuffer(Buf, v54)
+					Buffer1, v2557 = ProtoModule.readBuffer(Buf, v54)
 					NewModule.event_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2544 = ProtoModule.readBuffer(Buf, v54)
+					Buffer2, v2557 = ProtoModule.readBuffer(Buf, v54)
 					NewModule.universe_id = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v54)
@@ -13352,10 +13432,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2544 = ProtoModule.readFixed32(Buf, v54)
+				_, v2557 = ProtoModule.readFixed32(Buf, v54)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2544 = ProtoModule.readFixed64(Buf, v54)
+				_, v2557 = ProtoModule.readFixed64(Buf, v54)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -13431,15 +13511,15 @@ do
 		local v55 = 0
 		while v55 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2561 = ProtoModule.readTag(Buf, v55)
+			Tag, Tag2, v2574 = ProtoModule.readTag(Buf, v55)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2561 = ProtoModule.readVarInt(Buf, v55)
+				_, v2574 = ProtoModule.readVarInt(Buf, v55)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2561 = ProtoModule.readBuffer(Buf, v55)
+					Buffer1, v2574 = ProtoModule.readBuffer(Buf, v55)
 					NewModule.event_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v55)
@@ -13447,10 +13527,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2561 = ProtoModule.readFixed32(Buf, v55)
+				_, v2574 = ProtoModule.readFixed32(Buf, v55)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2561 = ProtoModule.readFixed64(Buf, v55)
+				_, v2574 = ProtoModule.readFixed64(Buf, v55)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -13532,23 +13612,23 @@ do
 		local v55 = 0
 		while v55 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2582 = ProtoModule.readTag(Buf, v55)
+			Tag, Tag2, v2595 = ProtoModule.readTag(Buf, v55)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2582 = ProtoModule.readVarInt(Buf, v55)
+				_, v2595 = ProtoModule.readVarInt(Buf, v55)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2582 = ProtoModule.readBuffer(Buf, v55)
+					Buffer1, v2595 = ProtoModule.readBuffer(Buf, v55)
 					NewModule.event_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2582 = ProtoModule.readBuffer(Buf, v55)
+					Buffer2, v2595 = ProtoModule.readBuffer(Buf, v55)
 					NewModule.universe_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2582 = ProtoModule.readBuffer(Buf, v55)
+					Buffer3, v2595 = ProtoModule.readBuffer(Buf, v55)
 					table.insert(NewModule.rsvp_users, t.EventAttributionRowInputData_RsvpUser.decode(Buffer3))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v55)
@@ -13556,10 +13636,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2582 = ProtoModule.readFixed32(Buf, v55)
+				_, v2595 = ProtoModule.readFixed32(Buf, v55)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2582 = ProtoModule.readFixed64(Buf, v55)
+				_, v2595 = ProtoModule.readFixed64(Buf, v55)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -13659,24 +13739,24 @@ do
 		local v56 = 0
 		while v56 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2603 = ProtoModule.readTag(Buf, v56)
+			Tag, Tag2, v2616 = ProtoModule.readTag(Buf, v56)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 1 then
-					NewModule.user_id, v2603 = ProtoModule.readVarIntI64(Buf, v56)
+					NewModule.user_id, v2616 = ProtoModule.readVarIntI64(Buf, v56)
 				else
 					local _
-					_, v2603 = ProtoModule.readVarInt(Buf, v56)
+					_, v2616 = ProtoModule.readVarInt(Buf, v56)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v56)
 				v56 = VarInt2 + VarInt
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2603 = ProtoModule.readFixed32(Buf, v56)
+				_, v2616 = ProtoModule.readFixed32(Buf, v56)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2603 = ProtoModule.readFixed64(Buf, v56)
+				_, v2616 = ProtoModule.readFixed64(Buf, v56)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -13743,15 +13823,15 @@ do
 		local v57 = 0
 		while v57 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2618 = ProtoModule.readTag(Buf, v57)
+			Tag, Tag2, v2631 = ProtoModule.readTag(Buf, v57)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2618 = ProtoModule.readVarInt(Buf, v57)
+				_, v2631 = ProtoModule.readVarInt(Buf, v57)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2618 = ProtoModule.readBuffer(Buf, v57)
+					Buffer1, v2631 = ProtoModule.readBuffer(Buf, v57)
 					NewModule.event_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v57)
@@ -13759,10 +13839,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2618 = ProtoModule.readFixed32(Buf, v57)
+				_, v2631 = ProtoModule.readFixed32(Buf, v57)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2618 = ProtoModule.readFixed64(Buf, v57)
+				_, v2631 = ProtoModule.readFixed64(Buf, v57)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -13831,15 +13911,15 @@ do
 		local v57 = 0
 		while v57 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2634 = ProtoModule.readTag(Buf, v57)
+			Tag, Tag2, v2647 = ProtoModule.readTag(Buf, v57)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2634 = ProtoModule.readVarInt(Buf, v57)
+				_, v2647 = ProtoModule.readVarInt(Buf, v57)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2634 = ProtoModule.readBuffer(Buf, v57)
+					Buffer1, v2647 = ProtoModule.readBuffer(Buf, v57)
 					NewModule.event_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v57)
@@ -13847,10 +13927,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2634 = ProtoModule.readFixed32(Buf, v57)
+				_, v2647 = ProtoModule.readFixed32(Buf, v57)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2634 = ProtoModule.readFixed64(Buf, v57)
+				_, v2647 = ProtoModule.readFixed64(Buf, v57)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -13922,19 +14002,19 @@ do
 		local v58 = 0
 		while v58 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2652 = ProtoModule.readTag(Buf, v58)
+			Tag, Tag2, v2665 = ProtoModule.readTag(Buf, v58)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2652 = ProtoModule.readVarInt(Buf, v58)
+				_, v2665 = ProtoModule.readVarInt(Buf, v58)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2652 = ProtoModule.readBuffer(Buf, v58)
+					Buffer1, v2665 = ProtoModule.readBuffer(Buf, v58)
 					NewModule.event_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2652 = ProtoModule.readBuffer(Buf, v58)
+					Buffer2, v2665 = ProtoModule.readBuffer(Buf, v58)
 					NewModule.universe_id = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v58)
@@ -13942,10 +14022,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2652 = ProtoModule.readFixed32(Buf, v58)
+				_, v2665 = ProtoModule.readFixed32(Buf, v58)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2652 = ProtoModule.readFixed64(Buf, v58)
+				_, v2665 = ProtoModule.readFixed64(Buf, v58)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -14051,33 +14131,33 @@ do
 		local v59 = 0
 		while v59 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2687 = ProtoModule.readTag(Buf, v59)
+			Tag, Tag2, v2700 = ProtoModule.readTag(Buf, v59)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2687 = ProtoModule.readVarInt(Buf, v59)
+				_, v2700 = ProtoModule.readVarInt(Buf, v59)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2687 = ProtoModule.readBuffer(Buf, v59)
+					Buffer1, v2700 = ProtoModule.readBuffer(Buf, v59)
 					local DecodeResult = t.ChartsFeedInputData_EntryMapEntry.decode(Buffer1)
 					local NewResult = t.FeedEntry.new()
 					NewModule.entry_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2687 = ProtoModule.readBuffer(Buf, v59)
+					Buffer2, v2700 = ProtoModule.readBuffer(Buf, v59)
 					table.insert(NewModule.entry_order, buffer.tostring(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2687 = ProtoModule.readBuffer(Buf, v59)
+					Buffer3, v2700 = ProtoModule.readBuffer(Buf, v59)
 					NewModule.next_page_token = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v2687 = ProtoModule.readBuffer(Buf, v59)
+					Buffer4, v2700 = ProtoModule.readBuffer(Buf, v59)
 					NewModule.sticky_filter_pills = t.FilterPillsInputData.decode(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v2687 = ProtoModule.readBuffer(Buf, v59)
+					Buffer5, v2700 = ProtoModule.readBuffer(Buf, v59)
 					NewModule.applied_filters = buffer.tostring(Buffer5)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v59)
@@ -14085,10 +14165,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2687 = ProtoModule.readFixed32(Buf, v59)
+				_, v2700 = ProtoModule.readFixed32(Buf, v59)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2687 = ProtoModule.readFixed64(Buf, v59)
+				_, v2700 = ProtoModule.readFixed64(Buf, v59)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -14229,19 +14309,19 @@ do
 		local v60 = 0
 		while v60 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2718 = ProtoModule.readTag(Buf, v60)
+			Tag, Tag2, v2731 = ProtoModule.readTag(Buf, v60)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2718 = ProtoModule.readVarInt(Buf, v60)
+				_, v2731 = ProtoModule.readVarInt(Buf, v60)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2718 = ProtoModule.readBuffer(Buf, v60)
+					Buffer1, v2731 = ProtoModule.readBuffer(Buf, v60)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2718 = ProtoModule.readBuffer(Buf, v60)
+					Buffer2, v2731 = ProtoModule.readBuffer(Buf, v60)
 					NewModule.value = t.FeedEntry.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v60)
@@ -14249,10 +14329,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2718 = ProtoModule.readFixed32(Buf, v60)
+				_, v2731 = ProtoModule.readFixed32(Buf, v60)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2718 = ProtoModule.readFixed64(Buf, v60)
+				_, v2731 = ProtoModule.readFixed64(Buf, v60)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -14350,33 +14430,33 @@ do
 		local v61 = 0
 		while v61 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2746 = ProtoModule.readTag(Buf, v61)
+			Tag, Tag2, v2759 = ProtoModule.readTag(Buf, v61)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
-					NewModule.secondary_sort_id, v2746 = ProtoModule.readVarIntI32(Buf, v61)
+					NewModule.secondary_sort_id, v2759 = ProtoModule.readVarIntI32(Buf, v61)
 				elseif Tag == 5 then
-					NewModule.primary_sort_id, v2746 = ProtoModule.readVarIntI32(Buf, v61)
+					NewModule.primary_sort_id, v2759 = ProtoModule.readVarIntI32(Buf, v61)
 				else
 					local _
-					_, v2746 = ProtoModule.readVarInt(Buf, v61)
+					_, v2759 = ProtoModule.readVarInt(Buf, v61)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2746 = ProtoModule.readBuffer(Buf, v61)
+					Buffer1, v2759 = ProtoModule.readBuffer(Buf, v61)
 					table.insert(NewModule.filter_groups, t.FilterPillsInputData_FilterGroup.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2746 = ProtoModule.readBuffer(Buf, v61)
+					Buffer2, v2759 = ProtoModule.readBuffer(Buf, v61)
 					NewModule.sort_id = buffer.tostring(Buffer2)
 				elseif Tag == 4 then
 					local Buffer3
-					Buffer3, v2746 = ProtoModule.readBuffer(Buf, v61)
+					Buffer3, v2759 = ProtoModule.readBuffer(Buf, v61)
 					NewModule.title = buffer.tostring(Buffer3)
 				elseif Tag == 6 then
 					local Buffer4
-					Buffer4, v2746 = ProtoModule.readBuffer(Buf, v61)
+					Buffer4, v2759 = ProtoModule.readBuffer(Buf, v61)
 					NewModule.applied_filters = buffer.tostring(Buffer4)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v61)
@@ -14384,10 +14464,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2746 = ProtoModule.readFixed32(Buf, v61)
+				_, v2759 = ProtoModule.readFixed32(Buf, v61)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2746 = ProtoModule.readFixed64(Buf, v61)
+				_, v2759 = ProtoModule.readFixed64(Buf, v61)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -14551,43 +14631,43 @@ do
 		local v62 = 0
 		while v62 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2783 = ProtoModule.readTag(Buf, v62)
+			Tag, Tag2, v2796 = ProtoModule.readTag(Buf, v62)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2783 = ProtoModule.readVarInt(Buf, v62)
+				_, v2796 = ProtoModule.readVarInt(Buf, v62)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2783 = ProtoModule.readBuffer(Buf, v62)
+					Buffer1, v2796 = ProtoModule.readBuffer(Buf, v62)
 					NewModule.filter_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2783 = ProtoModule.readBuffer(Buf, v62)
+					Buffer2, v2796 = ProtoModule.readBuffer(Buf, v62)
 					NewModule.display_name = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2783 = ProtoModule.readBuffer(Buf, v62)
+					Buffer3, v2796 = ProtoModule.readBuffer(Buf, v62)
 					table.insert(NewModule.options, t.FilterPillsInputData_FilterOption.decode(Buffer3))
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v2783 = ProtoModule.readBuffer(Buf, v62)
+					Buffer4, v2796 = ProtoModule.readBuffer(Buf, v62)
 					NewModule.default_option_id = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v2783 = ProtoModule.readBuffer(Buf, v62)
+					Buffer5, v2796 = ProtoModule.readBuffer(Buf, v62)
 					NewModule.selected_option_id = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v2783 = ProtoModule.readBuffer(Buf, v62)
+					Buffer6, v2796 = ProtoModule.readBuffer(Buf, v62)
 					NewModule.filter_type = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v2783 = ProtoModule.readBuffer(Buf, v62)
+					Buffer7, v2796 = ProtoModule.readBuffer(Buf, v62)
 					table.insert(NewModule.inactive_option_ids, buffer.tostring(Buffer7))
 				elseif Tag == 8 then
 					local Buffer8
-					Buffer8, v2783 = ProtoModule.readBuffer(Buf, v62)
+					Buffer8, v2796 = ProtoModule.readBuffer(Buf, v62)
 					NewModule.info_text = buffer.tostring(Buffer8)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v62)
@@ -14595,10 +14675,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2783 = ProtoModule.readFixed32(Buf, v62)
+				_, v2796 = ProtoModule.readFixed32(Buf, v62)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2783 = ProtoModule.readFixed64(Buf, v62)
+				_, v2796 = ProtoModule.readFixed64(Buf, v62)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -14762,23 +14842,23 @@ do
 		local v63 = 0
 		while v63 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2815 = ProtoModule.readTag(Buf, v63)
+			Tag, Tag2, v2828 = ProtoModule.readTag(Buf, v63)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2815 = ProtoModule.readVarInt(Buf, v63)
+				_, v2828 = ProtoModule.readVarInt(Buf, v63)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2815 = ProtoModule.readBuffer(Buf, v63)
+					Buffer1, v2828 = ProtoModule.readBuffer(Buf, v63)
 					NewModule.option_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2815 = ProtoModule.readBuffer(Buf, v63)
+					Buffer2, v2828 = ProtoModule.readBuffer(Buf, v63)
 					NewModule.display_name = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2815 = ProtoModule.readBuffer(Buf, v63)
+					Buffer3, v2828 = ProtoModule.readBuffer(Buf, v63)
 					NewModule.option_context_tag = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v63)
@@ -14786,10 +14866,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2815 = ProtoModule.readFixed32(Buf, v63)
+				_, v2828 = ProtoModule.readFixed32(Buf, v63)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2815 = ProtoModule.readFixed64(Buf, v63)
+				_, v2828 = ProtoModule.readFixed64(Buf, v63)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -14882,19 +14962,19 @@ do
 		local v64 = 0
 		while v64 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2836 = ProtoModule.readTag(Buf, v64)
+			Tag, Tag2, v2849 = ProtoModule.readTag(Buf, v64)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2836 = ProtoModule.readVarInt(Buf, v64)
+				_, v2849 = ProtoModule.readVarInt(Buf, v64)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2836 = ProtoModule.readBuffer(Buf, v64)
+					Buffer1, v2849 = ProtoModule.readBuffer(Buf, v64)
 					table.insert(NewModule.sort_options, t.SortSelectorInputData_SortOption.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2836 = ProtoModule.readBuffer(Buf, v64)
+					Buffer2, v2849 = ProtoModule.readBuffer(Buf, v64)
 					NewModule.selected_sort_id = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v64)
@@ -14902,10 +14982,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2836 = ProtoModule.readFixed32(Buf, v64)
+				_, v2849 = ProtoModule.readFixed32(Buf, v64)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2836 = ProtoModule.readFixed64(Buf, v64)
+				_, v2849 = ProtoModule.readFixed64(Buf, v64)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -15006,23 +15086,23 @@ do
 		local v65 = 0
 		while v65 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2860 = ProtoModule.readTag(Buf, v65)
+			Tag, Tag2, v2873 = ProtoModule.readTag(Buf, v65)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2860 = ProtoModule.readVarInt(Buf, v65)
+				_, v2873 = ProtoModule.readVarInt(Buf, v65)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2860 = ProtoModule.readBuffer(Buf, v65)
+					Buffer1, v2873 = ProtoModule.readBuffer(Buf, v65)
 					NewModule.sort_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2860 = ProtoModule.readBuffer(Buf, v65)
+					Buffer2, v2873 = ProtoModule.readBuffer(Buf, v65)
 					NewModule.display_name = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2860 = ProtoModule.readBuffer(Buf, v65)
+					Buffer3, v2873 = ProtoModule.readBuffer(Buf, v65)
 					NewModule.content_type = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v65)
@@ -15030,10 +15110,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2860 = ProtoModule.readFixed32(Buf, v65)
+				_, v2873 = ProtoModule.readFixed32(Buf, v65)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2860 = ProtoModule.readFixed64(Buf, v65)
+				_, v2873 = ProtoModule.readFixed64(Buf, v65)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -15134,23 +15214,23 @@ do
 		local v65 = 0
 		while v65 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2884 = ProtoModule.readTag(Buf, v65)
+			Tag, Tag2, v2897 = ProtoModule.readTag(Buf, v65)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2884 = ProtoModule.readVarInt(Buf, v65)
+				_, v2897 = ProtoModule.readVarInt(Buf, v65)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2884 = ProtoModule.readBuffer(Buf, v65)
+					Buffer1, v2897 = ProtoModule.readBuffer(Buf, v65)
 					NewModule.selected_option = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2884 = ProtoModule.readBuffer(Buf, v65)
+					Buffer2, v2897 = ProtoModule.readBuffer(Buf, v65)
 					table.insert(NewModule.options, t.SelectorOption.decode(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2884 = ProtoModule.readBuffer(Buf, v65)
+					Buffer3, v2897 = ProtoModule.readBuffer(Buf, v65)
 					NewModule.experience_carousel = t.ExperienceCarouselInputData.decode(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v65)
@@ -15158,10 +15238,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2884 = ProtoModule.readFixed32(Buf, v65)
+				_, v2897 = ProtoModule.readFixed32(Buf, v65)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2884 = ProtoModule.readFixed64(Buf, v65)
+				_, v2897 = ProtoModule.readFixed64(Buf, v65)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -15274,31 +15354,31 @@ do
 		local v66 = 0
 		while v66 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2913 = ProtoModule.readTag(Buf, v66)
+			Tag, Tag2, v2926 = ProtoModule.readTag(Buf, v66)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 4 then
-					NewModule.preview_rows, v2913 = ProtoModule.readVarIntI64(Buf, v66)
+					NewModule.preview_rows, v2926 = ProtoModule.readVarIntI64(Buf, v66)
 				elseif Tag == 5 then
 					local VarInt
-					VarInt, v2913 = ProtoModule.readVarInt(Buf, v66)
+					VarInt, v2926 = ProtoModule.readVarInt(Buf, v66)
 					NewModule.see_all_button = VarInt ~= 0
 				else
 					local _
-					_, v2913 = ProtoModule.readVarInt(Buf, v66)
+					_, v2926 = ProtoModule.readVarInt(Buf, v66)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2913 = ProtoModule.readBuffer(Buf, v66)
+					Buffer1, v2926 = ProtoModule.readBuffer(Buf, v66)
 					NewModule.id = buffer.tostring(Buffer1)
 				elseif Tag == 3 then
 					local Buffer2
-					Buffer2, v2913 = ProtoModule.readBuffer(Buf, v66)
+					Buffer2, v2926 = ProtoModule.readBuffer(Buf, v66)
 					NewModule.widget_style = t.WidgetStyleData.decode(Buffer2)
 				elseif Tag == 6 then
 					local Buffer3
-					Buffer3, v2913 = ProtoModule.readBuffer(Buf, v66)
+					Buffer3, v2926 = ProtoModule.readBuffer(Buf, v66)
 					NewModule.information_popover_text = buffer.tostring(Buffer3)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v66)
@@ -15306,10 +15386,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2913 = ProtoModule.readFixed32(Buf, v66)
+				_, v2926 = ProtoModule.readFixed32(Buf, v66)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2913 = ProtoModule.readFixed64(Buf, v66)
+				_, v2926 = ProtoModule.readFixed64(Buf, v66)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -15430,31 +15510,31 @@ do
 		local v67 = 0
 		while v67 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2941 = ProtoModule.readTag(Buf, v67)
+			Tag, Tag2, v2954 = ProtoModule.readTag(Buf, v67)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 5 then
-					NewModule.num_items_to_show, v2941 = ProtoModule.readVarIntI64(Buf, v67)
+					NewModule.num_items_to_show, v2954 = ProtoModule.readVarIntI64(Buf, v67)
 				elseif Tag == 6 then
 					local VarInt
-					VarInt, v2941 = ProtoModule.readVarInt(Buf, v67)
+					VarInt, v2954 = ProtoModule.readVarInt(Buf, v67)
 					NewModule.see_all_button = VarInt ~= 0
 				else
 					local _
-					_, v2941 = ProtoModule.readVarInt(Buf, v67)
+					_, v2954 = ProtoModule.readVarInt(Buf, v67)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2941 = ProtoModule.readBuffer(Buf, v67)
+					Buffer1, v2954 = ProtoModule.readBuffer(Buf, v67)
 					NewModule.id = buffer.tostring(Buffer1)
 				elseif Tag == 3 then
 					local Buffer2
-					Buffer2, v2941 = ProtoModule.readBuffer(Buf, v67)
+					Buffer2, v2954 = ProtoModule.readBuffer(Buf, v67)
 					NewModule.widget_style = t.WidgetStyleData.decode(Buffer2)
 				elseif Tag == 7 then
 					local Buffer3
-					Buffer3, v2941 = ProtoModule.readBuffer(Buf, v67)
+					Buffer3, v2954 = ProtoModule.readBuffer(Buf, v67)
 					NewModule.information_popover_text = buffer.tostring(Buffer3)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v67)
@@ -15462,10 +15542,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2941 = ProtoModule.readFixed32(Buf, v67)
+				_, v2954 = ProtoModule.readFixed32(Buf, v67)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2941 = ProtoModule.readFixed64(Buf, v67)
+				_, v2954 = ProtoModule.readFixed64(Buf, v67)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -15570,15 +15650,15 @@ do
 		local v67 = 0
 		while v67 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2961 = ProtoModule.readTag(Buf, v67)
+			Tag, Tag2, v2974 = ProtoModule.readTag(Buf, v67)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2961 = ProtoModule.readVarInt(Buf, v67)
+				_, v2974 = ProtoModule.readVarInt(Buf, v67)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2961 = ProtoModule.readBuffer(Buf, v67)
+					Buffer1, v2974 = ProtoModule.readBuffer(Buf, v67)
 					table.insert(NewModule.background_layers, BackgroundLayerModule.BackgroundLayer.decode(Buffer1))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v67)
@@ -15586,10 +15666,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2961 = ProtoModule.readFixed32(Buf, v67)
+				_, v2974 = ProtoModule.readFixed32(Buf, v67)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2961 = ProtoModule.readFixed64(Buf, v67)
+				_, v2974 = ProtoModule.readFixed64(Buf, v67)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -15693,31 +15773,31 @@ do
 		local v68 = 0
 		while v68 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v2990 = ProtoModule.readTag(Buf, v68)
+			Tag, Tag2, v3003 = ProtoModule.readTag(Buf, v68)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v2990 = ProtoModule.readVarInt(Buf, v68)
+				_, v3003 = ProtoModule.readVarInt(Buf, v68)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v2990 = ProtoModule.readBuffer(Buf, v68)
+					Buffer1, v3003 = ProtoModule.readBuffer(Buf, v68)
 					NewModule.id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v2990 = ProtoModule.readBuffer(Buf, v68)
+					Buffer2, v3003 = ProtoModule.readBuffer(Buf, v68)
 					NewModule.available_until = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v2990 = ProtoModule.readBuffer(Buf, v68)
+					Buffer3, v3003 = ProtoModule.readBuffer(Buf, v68)
 					NewModule.widget_style = t.WidgetStyleData.decode(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v2990 = ProtoModule.readBuffer(Buf, v68)
+					Buffer4, v3003 = ProtoModule.readBuffer(Buf, v68)
 					NewModule.background_image = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v2990 = ProtoModule.readBuffer(Buf, v68)
+					Buffer5, v3003 = ProtoModule.readBuffer(Buf, v68)
 					NewModule.cta = t.UAMarketplaceCatalogHeroUnitInputData_MarketplaceHeroCta.decode(Buffer5)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v68)
@@ -15725,10 +15805,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v2990 = ProtoModule.readFixed32(Buf, v68)
+				_, v3003 = ProtoModule.readFixed32(Buf, v68)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v2990 = ProtoModule.readFixed64(Buf, v68)
+				_, v3003 = ProtoModule.readFixed64(Buf, v68)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -15835,23 +15915,23 @@ do
 		local v69 = 0
 		while v69 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3014 = ProtoModule.readTag(Buf, v69)
+			Tag, Tag2, v3027 = ProtoModule.readTag(Buf, v69)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3014 = ProtoModule.readVarInt(Buf, v69)
+				_, v3027 = ProtoModule.readVarInt(Buf, v69)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3014 = ProtoModule.readBuffer(Buf, v69)
+					Buffer1, v3027 = ProtoModule.readBuffer(Buf, v69)
 					NewModule.text = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3014 = ProtoModule.readBuffer(Buf, v69)
+					Buffer2, v3027 = ProtoModule.readBuffer(Buf, v69)
 					NewModule.kind = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v3014 = ProtoModule.readBuffer(Buf, v69)
+					Buffer3, v3027 = ProtoModule.readBuffer(Buf, v69)
 					NewModule.target = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v69)
@@ -15859,10 +15939,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3014 = ProtoModule.readFixed32(Buf, v69)
+				_, v3027 = ProtoModule.readFixed32(Buf, v69)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3014 = ProtoModule.readFixed64(Buf, v69)
+				_, v3027 = ProtoModule.readFixed64(Buf, v69)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -15954,21 +16034,21 @@ do
 		local v69 = 0
 		while v69 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3043 = ProtoModule.readTag(Buf, v69)
+			Tag, Tag2, v3056 = ProtoModule.readTag(Buf, v69)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3043 = ProtoModule.readVarInt(Buf, v69)
+				_, v3056 = ProtoModule.readVarInt(Buf, v69)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3043 = ProtoModule.readBuffer(Buf, v69)
+					Buffer1, v3056 = ProtoModule.readBuffer(Buf, v69)
 					local DecodeResult = t.UAMarketplaceCatalogFeedInputData_EntryMapEntry.decode(Buffer1)
 					local NewResult = t.FeedEntry.new()
 					NewModule.entry_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3043 = ProtoModule.readBuffer(Buf, v69)
+					Buffer2, v3056 = ProtoModule.readBuffer(Buf, v69)
 					table.insert(NewModule.entry_order, buffer.tostring(Buffer2))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v69)
@@ -15976,10 +16056,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3043 = ProtoModule.readFixed32(Buf, v69)
+				_, v3056 = ProtoModule.readFixed32(Buf, v69)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3043 = ProtoModule.readFixed64(Buf, v69)
+				_, v3056 = ProtoModule.readFixed64(Buf, v69)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -16091,19 +16171,19 @@ do
 		local v70 = 0
 		while v70 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3071 = ProtoModule.readTag(Buf, v70)
+			Tag, Tag2, v3084 = ProtoModule.readTag(Buf, v70)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3071 = ProtoModule.readVarInt(Buf, v70)
+				_, v3084 = ProtoModule.readVarInt(Buf, v70)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3071 = ProtoModule.readBuffer(Buf, v70)
+					Buffer1, v3084 = ProtoModule.readBuffer(Buf, v70)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3071 = ProtoModule.readBuffer(Buf, v70)
+					Buffer2, v3084 = ProtoModule.readBuffer(Buf, v70)
 					NewModule.value = t.FeedEntry.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v70)
@@ -16111,10 +16191,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3071 = ProtoModule.readFixed32(Buf, v70)
+				_, v3084 = ProtoModule.readFixed32(Buf, v70)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3071 = ProtoModule.readFixed64(Buf, v70)
+				_, v3084 = ProtoModule.readFixed64(Buf, v70)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -16197,23 +16277,23 @@ do
 		local v71 = 0
 		while v71 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3093 = ProtoModule.readTag(Buf, v71)
+			Tag, Tag2, v3106 = ProtoModule.readTag(Buf, v71)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
-					NewModule.active_tooltip_idx, v3093 = ProtoModule.readVarIntI64(Buf, v71)
+					NewModule.active_tooltip_idx, v3106 = ProtoModule.readVarIntI64(Buf, v71)
 				else
 					local _
-					_, v3093 = ProtoModule.readVarInt(Buf, v71)
+					_, v3106 = ProtoModule.readVarInt(Buf, v71)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3093 = ProtoModule.readBuffer(Buf, v71)
+					Buffer1, v3106 = ProtoModule.readBuffer(Buf, v71)
 					table.insert(NewModule.marketplace_catalog_category_items, t.UAMarketplaceCatalogCategoryMenuInputData_MarketplaceCatalogCategoryItem.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3093 = ProtoModule.readBuffer(Buf, v71)
+					Buffer2, v3106 = ProtoModule.readBuffer(Buf, v71)
 					NewModule.active_category_id = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v71)
@@ -16221,10 +16301,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3093 = ProtoModule.readFixed32(Buf, v71)
+				_, v3106 = ProtoModule.readFixed32(Buf, v71)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3093 = ProtoModule.readFixed64(Buf, v71)
+				_, v3106 = ProtoModule.readFixed64(Buf, v71)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -16326,15 +16406,15 @@ do
 		local v72 = 0
 		while v72 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3113 = ProtoModule.readTag(Buf, v72)
+			Tag, Tag2, v3126 = ProtoModule.readTag(Buf, v72)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3113 = ProtoModule.readVarInt(Buf, v72)
+				_, v3126 = ProtoModule.readVarInt(Buf, v72)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3113 = ProtoModule.readBuffer(Buf, v72)
+					Buffer1, v3126 = ProtoModule.readBuffer(Buf, v72)
 					NewModule.marketplace_catalog_category_item_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v72)
@@ -16342,10 +16422,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3113 = ProtoModule.readFixed32(Buf, v72)
+				_, v3126 = ProtoModule.readFixed32(Buf, v72)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3113 = ProtoModule.readFixed64(Buf, v72)
+				_, v3126 = ProtoModule.readFixed64(Buf, v72)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -16452,47 +16532,47 @@ do
 		local v73 = 0
 		while v73 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3145 = ProtoModule.readTag(Buf, v73)
+			Tag, Tag2, v3158 = ProtoModule.readTag(Buf, v73)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3145 = ProtoModule.readVarInt(Buf, v73)
+				_, v3158 = ProtoModule.readVarInt(Buf, v73)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3145 = ProtoModule.readBuffer(Buf, v73)
+					Buffer1, v3158 = ProtoModule.readBuffer(Buf, v73)
 					NewModule.hero_icon = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3145 = ProtoModule.readBuffer(Buf, v73)
+					Buffer2, v3158 = ProtoModule.readBuffer(Buf, v73)
 					NewModule.body_dismiss_button_text = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v3145 = ProtoModule.readBuffer(Buf, v73)
+					Buffer3, v3158 = ProtoModule.readBuffer(Buf, v73)
 					NewModule.body_title = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v3145 = ProtoModule.readBuffer(Buf, v73)
+					Buffer4, v3158 = ProtoModule.readBuffer(Buf, v73)
 					NewModule.body_rich_text = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v3145 = ProtoModule.readBuffer(Buf, v73)
+					Buffer5, v3158 = ProtoModule.readBuffer(Buf, v73)
 					NewModule.terms_link_text = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v3145 = ProtoModule.readBuffer(Buf, v73)
+					Buffer6, v3158 = ProtoModule.readBuffer(Buf, v73)
 					NewModule.terms_title = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v3145 = ProtoModule.readBuffer(Buf, v73)
+					Buffer7, v3158 = ProtoModule.readBuffer(Buf, v73)
 					NewModule.terms_body_rich_text = buffer.tostring(Buffer7)
 				elseif Tag == 8 then
 					local Buffer8
-					Buffer8, v3145 = ProtoModule.readBuffer(Buf, v73)
+					Buffer8, v3158 = ProtoModule.readBuffer(Buf, v73)
 					NewModule.terms_dismiss_button_text = buffer.tostring(Buffer8)
 				elseif Tag == 9 then
 					local Buffer9
-					Buffer9, v3145 = ProtoModule.readBuffer(Buf, v73)
+					Buffer9, v3158 = ProtoModule.readBuffer(Buf, v73)
 					NewModule.offer_id = buffer.tostring(Buffer9)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v73)
@@ -16500,10 +16580,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3145 = ProtoModule.readFixed32(Buf, v73)
+				_, v3158 = ProtoModule.readFixed32(Buf, v73)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3145 = ProtoModule.readFixed64(Buf, v73)
+				_, v3158 = ProtoModule.readFixed64(Buf, v73)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -16670,37 +16750,37 @@ do
 		local v74 = 0
 		while v74 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3180 = ProtoModule.readTag(Buf, v74)
+			Tag, Tag2, v3193 = ProtoModule.readTag(Buf, v74)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
 					local VarInt
-					VarInt, v3180 = ProtoModule.readVarInt(Buf, v74)
+					VarInt, v3193 = ProtoModule.readVarInt(Buf, v74)
 					NewModule.prefer_three_dimensional = VarInt ~= 0
 				elseif Tag == 6 then
 					local VarInt1
-					VarInt1, v3180 = ProtoModule.readVarInt(Buf, v74)
+					VarInt1, v3193 = ProtoModule.readVarInt(Buf, v74)
 					NewModule.try_on_available = VarInt1 ~= 0
 				else
 					local _
-					_, v3180 = ProtoModule.readVarInt(Buf, v74)
+					_, v3193 = ProtoModule.readVarInt(Buf, v74)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3180 = ProtoModule.readBuffer(Buf, v74)
+					Buffer1, v3193 = ProtoModule.readBuffer(Buf, v74)
 					NewModule.item_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3180 = ProtoModule.readBuffer(Buf, v74)
+					Buffer2, v3193 = ProtoModule.readBuffer(Buf, v74)
 					NewModule.item_type = buffer.tostring(Buffer2)
 				elseif Tag == 4 then
 					local Buffer3
-					Buffer3, v3180 = ProtoModule.readBuffer(Buf, v74)
+					Buffer3, v3193 = ProtoModule.readBuffer(Buf, v74)
 					NewModule.bundle_type = buffer.tostring(Buffer3)
 				elseif Tag == 5 then
 					local Buffer4
-					Buffer4, v3180 = ProtoModule.readBuffer(Buf, v74)
+					Buffer4, v3193 = ProtoModule.readBuffer(Buf, v74)
 					table.insert(NewModule.bundle_items, t.MarketplaceItemMediaHeaderInputData_BundleItem.decode(Buffer4))
 				else
 					local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v74)
@@ -16708,10 +16788,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3180 = ProtoModule.readFixed32(Buf, v74)
+				_, v3193 = ProtoModule.readFixed32(Buf, v74)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3180 = ProtoModule.readFixed64(Buf, v74)
+				_, v3193 = ProtoModule.readFixed64(Buf, v74)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -16845,19 +16925,19 @@ do
 		local v75 = 0
 		while v75 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3206 = ProtoModule.readTag(Buf, v75)
+			Tag, Tag2, v3219 = ProtoModule.readTag(Buf, v75)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3206 = ProtoModule.readVarInt(Buf, v75)
+				_, v3219 = ProtoModule.readVarInt(Buf, v75)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3206 = ProtoModule.readBuffer(Buf, v75)
+					Buffer1, v3219 = ProtoModule.readBuffer(Buf, v75)
 					NewModule.id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3206 = ProtoModule.readBuffer(Buf, v75)
+					Buffer2, v3219 = ProtoModule.readBuffer(Buf, v75)
 					NewModule.type = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v75)
@@ -16865,10 +16945,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3206 = ProtoModule.readFixed32(Buf, v75)
+				_, v3219 = ProtoModule.readFixed32(Buf, v75)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3206 = ProtoModule.readFixed64(Buf, v75)
+				_, v3219 = ProtoModule.readFixed64(Buf, v75)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -17008,67 +17088,67 @@ do
 		local v76 = 0
 		while v76 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3251 = ProtoModule.readTag(Buf, v76)
+			Tag, Tag2, v3264 = ProtoModule.readTag(Buf, v76)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
 					local VarInt
-					VarInt, v3251 = ProtoModule.readVarInt(Buf, v76)
+					VarInt, v3264 = ProtoModule.readVarInt(Buf, v76)
 					NewModule.user_can_purchase_from_stock = VarInt ~= 0
 				elseif Tag == 4 then
 					local VarInt1
-					VarInt1, v3251 = ProtoModule.readVarInt(Buf, v76)
+					VarInt1, v3264 = ProtoModule.readVarInt(Buf, v76)
 					NewModule.resale_listings_available = VarInt1 ~= 0
 				elseif Tag == 5 then
 					local VarInt2
-					VarInt2, v3251 = ProtoModule.readVarInt(Buf, v76)
+					VarInt2, v3264 = ProtoModule.readVarInt(Buf, v76)
 					NewModule.creating_experience_available = VarInt2 ~= 0
 				elseif Tag == 10 then
 					local VarInt3
-					VarInt3, v3251 = ProtoModule.readVarInt(Buf, v76)
+					VarInt3, v3264 = ProtoModule.readVarInt(Buf, v76)
 					NewModule.resellable = VarInt3 ~= 0
 				elseif Tag == 11 then
-					NewModule.sold_count, v3251 = ProtoModule.readVarIntI64(Buf, v76)
+					NewModule.sold_count, v3264 = ProtoModule.readVarIntI64(Buf, v76)
 				elseif Tag == 12 then
-					NewModule.stock, v3251 = ProtoModule.readVarIntI64(Buf, v76)
+					NewModule.stock, v3264 = ProtoModule.readVarIntI64(Buf, v76)
 				elseif Tag == 13 then
-					NewModule.recent_average_price, v3251 = ProtoModule.readVarIntI64(Buf, v76)
+					NewModule.recent_average_price, v3264 = ProtoModule.readVarIntI64(Buf, v76)
 				elseif Tag == 14 then
 					local VarInt4
-					VarInt4, v3251 = ProtoModule.readVarInt(Buf, v76)
+					VarInt4, v3264 = ProtoModule.readVarInt(Buf, v76)
 					NewModule.rent_option_row_available = VarInt4 ~= 0
 				elseif Tag == 15 then
 					local VarInt5
-					VarInt5, v3251 = ProtoModule.readVarInt(Buf, v76)
+					VarInt5, v3264 = ProtoModule.readVarInt(Buf, v76)
 					NewModule.high_definition_row_available = VarInt5 ~= 0
 				else
 					local _
-					_, v3251 = ProtoModule.readVarInt(Buf, v76)
+					_, v3264 = ProtoModule.readVarInt(Buf, v76)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3251 = ProtoModule.readBuffer(Buf, v76)
+					Buffer1, v3264 = ProtoModule.readBuffer(Buf, v76)
 					NewModule.item_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3251 = ProtoModule.readBuffer(Buf, v76)
+					Buffer2, v3264 = ProtoModule.readBuffer(Buf, v76)
 					NewModule.item_type = buffer.tostring(Buffer2)
 				elseif Tag == 6 then
 					local Buffer3
-					Buffer3, v3251 = ProtoModule.readBuffer(Buf, v76)
+					Buffer3, v3264 = ProtoModule.readBuffer(Buf, v76)
 					NewModule.creating_universe_id = buffer.tostring(Buffer3)
 				elseif Tag == 7 then
 					local Buffer4
-					Buffer4, v3251 = ProtoModule.readBuffer(Buf, v76)
+					Buffer4, v3264 = ProtoModule.readBuffer(Buf, v76)
 					NewModule.collectible_item_id = buffer.tostring(Buffer4)
 				elseif Tag == 8 then
 					local Buffer5
-					Buffer5, v3251 = ProtoModule.readBuffer(Buf, v76)
+					Buffer5, v3264 = ProtoModule.readBuffer(Buf, v76)
 					NewModule.category_type = buffer.tostring(Buffer5)
 				elseif Tag == 9 then
 					local Buffer6
-					Buffer6, v3251 = ProtoModule.readBuffer(Buf, v76)
+					Buffer6, v3264 = ProtoModule.readBuffer(Buf, v76)
 					NewModule.placement = buffer.tostring(Buffer6)
 				else
 					local VarInt6, VarInt2_1 = ProtoModule.readVarInt(Buf, v76)
@@ -17076,10 +17156,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3251 = ProtoModule.readFixed32(Buf, v76)
+				_, v3264 = ProtoModule.readFixed32(Buf, v76)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3251 = ProtoModule.readFixed64(Buf, v76)
+				_, v3264 = ProtoModule.readFixed64(Buf, v76)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -17278,27 +17358,27 @@ do
 		local v77 = 0
 		while v77 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3284 = ProtoModule.readTag(Buf, v77)
+			Tag, Tag2, v3297 = ProtoModule.readTag(Buf, v77)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
-					NewModule.experience_count, v3284 = ProtoModule.readVarIntI32(Buf, v77)
+					NewModule.experience_count, v3297 = ProtoModule.readVarIntI32(Buf, v77)
 				else
 					local _
-					_, v3284 = ProtoModule.readVarInt(Buf, v77)
+					_, v3297 = ProtoModule.readVarInt(Buf, v77)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3284 = ProtoModule.readBuffer(Buf, v77)
+					Buffer1, v3297 = ProtoModule.readBuffer(Buf, v77)
 					NewModule.item_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3284 = ProtoModule.readBuffer(Buf, v77)
+					Buffer2, v3297 = ProtoModule.readBuffer(Buf, v77)
 					NewModule.item_type = buffer.tostring(Buffer2)
 				elseif Tag == 4 then
 					local Buffer3
-					Buffer3, v3284 = ProtoModule.readBuffer(Buf, v77)
+					Buffer3, v3297 = ProtoModule.readBuffer(Buf, v77)
 					NewModule.experience_name = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v77)
@@ -17306,10 +17386,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3284 = ProtoModule.readFixed32(Buf, v77)
+				_, v3297 = ProtoModule.readFixed32(Buf, v77)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3284 = ProtoModule.readFixed64(Buf, v77)
+				_, v3297 = ProtoModule.readFixed64(Buf, v77)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -17426,31 +17506,31 @@ do
 		local v77 = 0
 		while v77 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3311 = ProtoModule.readTag(Buf, v77)
+			Tag, Tag2, v3324 = ProtoModule.readTag(Buf, v77)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
 					local VarInt
-					VarInt, v3311 = ProtoModule.readVarInt(Buf, v77)
+					VarInt, v3324 = ProtoModule.readVarInt(Buf, v77)
 					NewModule.user_owns_resellable_copy = VarInt ~= 0
 				elseif Tag == 4 then
-					NewModule.resellable_copy_count, v3311 = ProtoModule.readVarIntI32(Buf, v77)
+					NewModule.resellable_copy_count, v3324 = ProtoModule.readVarIntI32(Buf, v77)
 				else
 					local _
-					_, v3311 = ProtoModule.readVarInt(Buf, v77)
+					_, v3324 = ProtoModule.readVarInt(Buf, v77)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3311 = ProtoModule.readBuffer(Buf, v77)
+					Buffer1, v3324 = ProtoModule.readBuffer(Buf, v77)
 					NewModule.item_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3311 = ProtoModule.readBuffer(Buf, v77)
+					Buffer2, v3324 = ProtoModule.readBuffer(Buf, v77)
 					NewModule.item_type = buffer.tostring(Buffer2)
 				elseif Tag == 5 then
 					local Buffer3
-					Buffer3, v3311 = ProtoModule.readBuffer(Buf, v77)
+					Buffer3, v3324 = ProtoModule.readBuffer(Buf, v77)
 					NewModule.owned_copy_expiration_time = TimestampModule.Timestamp.decode(Buffer3)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v77)
@@ -17458,10 +17538,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3311 = ProtoModule.readFixed32(Buf, v77)
+				_, v3324 = ProtoModule.readFixed32(Buf, v77)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3311 = ProtoModule.readFixed64(Buf, v77)
+				_, v3324 = ProtoModule.readFixed64(Buf, v77)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -17577,23 +17657,23 @@ do
 		local v78 = 0
 		while v78 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3335 = ProtoModule.readTag(Buf, v78)
+			Tag, Tag2, v3348 = ProtoModule.readTag(Buf, v78)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
-					NewModule.preview_columns, v3335 = ProtoModule.readVarIntI32(Buf, v78)
+					NewModule.preview_columns, v3348 = ProtoModule.readVarIntI32(Buf, v78)
 				else
 					local _
-					_, v3335 = ProtoModule.readVarInt(Buf, v78)
+					_, v3348 = ProtoModule.readVarInt(Buf, v78)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3335 = ProtoModule.readBuffer(Buf, v78)
+					Buffer1, v3348 = ProtoModule.readBuffer(Buf, v78)
 					table.insert(NewModule.items, t.CatalogItemGridInputData_CatalogItem.decode(Buffer1))
 				elseif Tag == 3 then
 					local Buffer2
-					Buffer2, v3335 = ProtoModule.readBuffer(Buf, v78)
+					Buffer2, v3348 = ProtoModule.readBuffer(Buf, v78)
 					NewModule.impression_id = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v78)
@@ -17601,10 +17681,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3335 = ProtoModule.readFixed32(Buf, v78)
+				_, v3348 = ProtoModule.readFixed32(Buf, v78)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3335 = ProtoModule.readFixed64(Buf, v78)
+				_, v3348 = ProtoModule.readFixed64(Buf, v78)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -17701,19 +17781,19 @@ do
 		local v79 = 0
 		while v79 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3356 = ProtoModule.readTag(Buf, v79)
+			Tag, Tag2, v3369 = ProtoModule.readTag(Buf, v79)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3356 = ProtoModule.readVarInt(Buf, v79)
+				_, v3369 = ProtoModule.readVarInt(Buf, v79)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3356 = ProtoModule.readBuffer(Buf, v79)
+					Buffer1, v3369 = ProtoModule.readBuffer(Buf, v79)
 					NewModule.id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3356 = ProtoModule.readBuffer(Buf, v79)
+					Buffer2, v3369 = ProtoModule.readBuffer(Buf, v79)
 					NewModule.type = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v79)
@@ -17721,10 +17801,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3356 = ProtoModule.readFixed32(Buf, v79)
+				_, v3369 = ProtoModule.readFixed32(Buf, v79)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3356 = ProtoModule.readFixed64(Buf, v79)
+				_, v3369 = ProtoModule.readFixed64(Buf, v79)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -17837,41 +17917,41 @@ do
 		local v79 = 0
 		while v79 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3401 = ProtoModule.readTag(Buf, v79)
+			Tag, Tag2, v3414 = ProtoModule.readTag(Buf, v79)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 6 then
 					local VarInt
-					VarInt, v3401 = ProtoModule.readVarInt(Buf, v79)
+					VarInt, v3414 = ProtoModule.readVarInt(Buf, v79)
 					NewModule.use_compact_gap_after_first_feed_item = VarInt ~= 0
 				else
 					local _
-					_, v3401 = ProtoModule.readVarInt(Buf, v79)
+					_, v3414 = ProtoModule.readVarInt(Buf, v79)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3401 = ProtoModule.readBuffer(Buf, v79)
+					Buffer1, v3414 = ProtoModule.readBuffer(Buf, v79)
 					local DecodeResult = t.SearchResultsFeedInputData_EntryMapEntry.decode(Buffer1)
 					local NewResult = t.FeedEntry.new()
 					NewModule.entry_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3401 = ProtoModule.readBuffer(Buf, v79)
+					Buffer2, v3414 = ProtoModule.readBuffer(Buf, v79)
 					table.insert(NewModule.entry_order, buffer.tostring(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v3401 = ProtoModule.readBuffer(Buf, v79)
+					Buffer3, v3414 = ProtoModule.readBuffer(Buf, v79)
 					local DecodeResult = t.SearchResultsFeedInputData_ContentPoolsEntry.decode(Buffer3)
 					local NewResult = t.ContentPool.new()
 					NewModule.content_pools[DecodeResult.key or ""] = DecodeResult.value or NewResult
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v3401 = ProtoModule.readBuffer(Buf, v79)
+					Buffer4, v3414 = ProtoModule.readBuffer(Buf, v79)
 					NewModule.search_session_id = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v3401 = ProtoModule.readBuffer(Buf, v79)
+					Buffer5, v3414 = ProtoModule.readBuffer(Buf, v79)
 					NewModule.search_query = buffer.tostring(Buffer5)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v79)
@@ -17879,10 +17959,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3401 = ProtoModule.readFixed32(Buf, v79)
+				_, v3414 = ProtoModule.readFixed32(Buf, v79)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3401 = ProtoModule.readFixed64(Buf, v79)
+				_, v3414 = ProtoModule.readFixed64(Buf, v79)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -18045,19 +18125,19 @@ do
 		local v80 = 0
 		while v80 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3438 = ProtoModule.readTag(Buf, v80)
+			Tag, Tag2, v3451 = ProtoModule.readTag(Buf, v80)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3438 = ProtoModule.readVarInt(Buf, v80)
+				_, v3451 = ProtoModule.readVarInt(Buf, v80)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3438 = ProtoModule.readBuffer(Buf, v80)
+					Buffer1, v3451 = ProtoModule.readBuffer(Buf, v80)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3438 = ProtoModule.readBuffer(Buf, v80)
+					Buffer2, v3451 = ProtoModule.readBuffer(Buf, v80)
 					NewModule.value = t.FeedEntry.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v80)
@@ -18065,10 +18145,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3438 = ProtoModule.readFixed32(Buf, v80)
+				_, v3451 = ProtoModule.readFixed32(Buf, v80)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3438 = ProtoModule.readFixed64(Buf, v80)
+				_, v3451 = ProtoModule.readFixed64(Buf, v80)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -18144,19 +18224,19 @@ do
 		local v81 = 0
 		while v81 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3458 = ProtoModule.readTag(Buf, v81)
+			Tag, Tag2, v3471 = ProtoModule.readTag(Buf, v81)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3458 = ProtoModule.readVarInt(Buf, v81)
+				_, v3471 = ProtoModule.readVarInt(Buf, v81)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3458 = ProtoModule.readBuffer(Buf, v81)
+					Buffer1, v3471 = ProtoModule.readBuffer(Buf, v81)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3458 = ProtoModule.readBuffer(Buf, v81)
+					Buffer2, v3471 = ProtoModule.readBuffer(Buf, v81)
 					NewModule.value = t.ContentPool.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v81)
@@ -18164,10 +18244,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3458 = ProtoModule.readFixed32(Buf, v81)
+				_, v3471 = ProtoModule.readFixed32(Buf, v81)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3458 = ProtoModule.readFixed64(Buf, v81)
+				_, v3471 = ProtoModule.readFixed64(Buf, v81)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -18259,31 +18339,31 @@ do
 		local v81 = 0
 		while v81 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3483 = ProtoModule.readTag(Buf, v81)
+			Tag, Tag2, v3496 = ProtoModule.readTag(Buf, v81)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3483 = ProtoModule.readVarInt(Buf, v81)
+				_, v3496 = ProtoModule.readVarInt(Buf, v81)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3483 = ProtoModule.readBuffer(Buf, v81)
+					Buffer1, v3496 = ProtoModule.readBuffer(Buf, v81)
 					NewModule.text = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3483 = ProtoModule.readBuffer(Buf, v81)
+					Buffer2, v3496 = ProtoModule.readBuffer(Buf, v81)
 					NewModule.url = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v3483 = ProtoModule.readBuffer(Buf, v81)
+					Buffer3, v3496 = ProtoModule.readBuffer(Buf, v81)
 					NewModule.moderation_category = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v3483 = ProtoModule.readBuffer(Buf, v81)
+					Buffer4, v3496 = ProtoModule.readBuffer(Buf, v81)
 					NewModule.surface = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v3483 = ProtoModule.readBuffer(Buf, v81)
+					Buffer5, v3496 = ProtoModule.readBuffer(Buf, v81)
 					NewModule.text_filter_request_id = buffer.tostring(Buffer5)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v81)
@@ -18291,10 +18371,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3483 = ProtoModule.readFixed32(Buf, v81)
+				_, v3496 = ProtoModule.readFixed32(Buf, v81)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3483 = ProtoModule.readFixed64(Buf, v81)
+				_, v3496 = ProtoModule.readFixed64(Buf, v81)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -18406,27 +18486,27 @@ do
 		local v82 = 0
 		while v82 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3510 = ProtoModule.readTag(Buf, v82)
+			Tag, Tag2, v3523 = ProtoModule.readTag(Buf, v82)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
-					NewModule.max_results, v3510 = ProtoModule.readVarIntU32(Buf, v82)
+					NewModule.max_results, v3523 = ProtoModule.readVarIntU32(Buf, v82)
 				else
 					local _
-					_, v3510 = ProtoModule.readVarInt(Buf, v82)
+					_, v3523 = ProtoModule.readVarInt(Buf, v82)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3510 = ProtoModule.readBuffer(Buf, v82)
+					Buffer1, v3523 = ProtoModule.readBuffer(Buf, v82)
 					NewModule.prefix = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3510 = ProtoModule.readBuffer(Buf, v82)
+					Buffer2, v3523 = ProtoModule.readBuffer(Buf, v82)
 					NewModule.algorithm_name = buffer.tostring(Buffer2)
 				elseif Tag == 4 then
 					local Buffer3
-					Buffer3, v3510 = ProtoModule.readBuffer(Buf, v82)
+					Buffer3, v3523 = ProtoModule.readBuffer(Buf, v82)
 					table.insert(NewModule.suggestions, t.SearchAutocompleteInputData_Suggestion.decode(Buffer3))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v82)
@@ -18434,10 +18514,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3510 = ProtoModule.readFixed32(Buf, v82)
+				_, v3523 = ProtoModule.readFixed32(Buf, v82)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3510 = ProtoModule.readFixed64(Buf, v82)
+				_, v3523 = ProtoModule.readFixed64(Buf, v82)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -18560,31 +18640,31 @@ do
 		local v83 = 0
 		while v83 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3540 = ProtoModule.readTag(Buf, v83)
+			Tag, Tag2, v3553 = ProtoModule.readTag(Buf, v83)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
 					local VarIntI32
-					VarIntI32, v3540 = ProtoModule.readVarIntI32(Buf, v83)
+					VarIntI32, v3553 = ProtoModule.readVarIntI32(Buf, v83)
 					NewModule.suggestion_type = t.SearchAutocompleteInputData_Suggestion_SuggestionType.fromNumber(VarIntI32) or VarIntI32
 				elseif Tag == 4 then
-					NewModule.position, v3540 = ProtoModule.readVarIntU32(Buf, v83)
+					NewModule.position, v3553 = ProtoModule.readVarIntU32(Buf, v83)
 				else
 					local _
-					_, v3540 = ProtoModule.readVarInt(Buf, v83)
+					_, v3553 = ProtoModule.readVarInt(Buf, v83)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3540 = ProtoModule.readBuffer(Buf, v83)
+					Buffer1, v3553 = ProtoModule.readBuffer(Buf, v83)
 					NewModule.search_query = buffer.tostring(Buffer1)
 				elseif Tag == 5 then
 					local Buffer2
-					Buffer2, v3540 = ProtoModule.readBuffer(Buf, v83)
+					Buffer2, v3553 = ProtoModule.readBuffer(Buf, v83)
 					NewModule.canonical_title = buffer.tostring(Buffer2)
 				elseif Tag == 6 then
 					local Buffer3
-					Buffer3, v3540 = ProtoModule.readBuffer(Buf, v83)
+					Buffer3, v3553 = ProtoModule.readBuffer(Buf, v83)
 					NewModule.universe_id = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v83)
@@ -18592,13 +18672,13 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3540 = ProtoModule.readFixed32(Buf, v83)
+				_, v3553 = ProtoModule.readFixed32(Buf, v83)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				if Tag == 3 then
-					NewModule.score, v3540 = ProtoModule.readDouble(Buf, v83)
+					NewModule.score, v3553 = ProtoModule.readDouble(Buf, v83)
 				else
 					local _
-					_, v3540 = ProtoModule.readFixed64(Buf, v83)
+					_, v3553 = ProtoModule.readFixed64(Buf, v83)
 				end
 			else
 				error("Unsupported wire type: " .. Tag2)
@@ -18724,21 +18804,21 @@ do
 		local v83 = 0
 		while v83 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3561 = ProtoModule.readTag(Buf, v83)
+			Tag, Tag2, v3574 = ProtoModule.readTag(Buf, v83)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
 					local VarInt
-					VarInt, v3561 = ProtoModule.readVarInt(Buf, v83)
+					VarInt, v3574 = ProtoModule.readVarInt(Buf, v83)
 					NewModule.is_content_locked = VarInt ~= 0
 				else
 					local _
-					_, v3561 = ProtoModule.readVarInt(Buf, v83)
+					_, v3574 = ProtoModule.readVarInt(Buf, v83)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3561 = ProtoModule.readBuffer(Buf, v83)
+					Buffer1, v3574 = ProtoModule.readBuffer(Buf, v83)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v83)
@@ -18746,10 +18826,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3561 = ProtoModule.readFixed32(Buf, v83)
+				_, v3574 = ProtoModule.readFixed32(Buf, v83)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3561 = ProtoModule.readFixed64(Buf, v83)
+				_, v3574 = ProtoModule.readFixed64(Buf, v83)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -18858,41 +18938,41 @@ do
 		local v84 = 0
 		while v84 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3591 = ProtoModule.readTag(Buf, v84)
+			Tag, Tag2, v3604 = ProtoModule.readTag(Buf, v84)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 4 then
 					local VarInt
-					VarInt, v3591 = ProtoModule.readVarInt(Buf, v84)
+					VarInt, v3604 = ProtoModule.readVarInt(Buf, v84)
 					NewModule.show_loading = VarInt ~= 0
 				else
 					local _
-					_, v3591 = ProtoModule.readVarInt(Buf, v84)
+					_, v3604 = ProtoModule.readVarInt(Buf, v84)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3591 = ProtoModule.readBuffer(Buf, v84)
+					Buffer1, v3604 = ProtoModule.readBuffer(Buf, v84)
 					NewModule.overview_rich_text = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3591 = ProtoModule.readBuffer(Buf, v84)
+					Buffer2, v3604 = ProtoModule.readBuffer(Buf, v84)
 					NewModule.result_entry = t.FeedEntry.decode(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v3591 = ProtoModule.readBuffer(Buf, v84)
+					Buffer3, v3604 = ProtoModule.readBuffer(Buf, v84)
 					table.insert(NewModule.follow_up_queries, buffer.tostring(Buffer3))
 				elseif Tag == 5 then
 					local Buffer4
-					Buffer4, v3591 = ProtoModule.readBuffer(Buf, v84)
+					Buffer4, v3604 = ProtoModule.readBuffer(Buf, v84)
 					NewModule.title = buffer.tostring(Buffer4)
 				elseif Tag == 6 then
 					local Buffer5
-					Buffer5, v3591 = ProtoModule.readBuffer(Buf, v84)
+					Buffer5, v3604 = ProtoModule.readBuffer(Buf, v84)
 					NewModule.search_query = buffer.tostring(Buffer5)
 				elseif Tag == 8 then
 					local Buffer6
-					Buffer6, v3591 = ProtoModule.readBuffer(Buf, v84)
+					Buffer6, v3604 = ProtoModule.readBuffer(Buf, v84)
 					NewModule.universe_ids = buffer.tostring(Buffer6)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v84)
@@ -18900,10 +18980,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3591 = ProtoModule.readFixed32(Buf, v84)
+				_, v3604 = ProtoModule.readFixed32(Buf, v84)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3591 = ProtoModule.readFixed64(Buf, v84)
+				_, v3604 = ProtoModule.readFixed64(Buf, v84)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -19059,29 +19139,29 @@ do
 		local v85 = 0
 		while v85 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3625 = ProtoModule.readTag(Buf, v85)
+			Tag, Tag2, v3638 = ProtoModule.readTag(Buf, v85)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
-					NewModule.max_visible_rows, v3625 = ProtoModule.readVarIntI32(Buf, v85)
+					NewModule.max_visible_rows, v3638 = ProtoModule.readVarIntI32(Buf, v85)
 				elseif Tag == 5 then
-					NewModule.total_items, v3625 = ProtoModule.readVarIntI32(Buf, v85)
+					NewModule.total_items, v3638 = ProtoModule.readVarIntI32(Buf, v85)
 				else
 					local _
-					_, v3625 = ProtoModule.readVarInt(Buf, v85)
+					_, v3638 = ProtoModule.readVarInt(Buf, v85)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3625 = ProtoModule.readBuffer(Buf, v85)
+					Buffer1, v3638 = ProtoModule.readBuffer(Buf, v85)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3625 = ProtoModule.readBuffer(Buf, v85)
+					Buffer2, v3638 = ProtoModule.readBuffer(Buf, v85)
 					table.insert(NewModule.user_items, t.UserListInputData_UserItem.decode(Buffer2))
 				elseif Tag == 4 then
 					local Buffer3
-					Buffer3, v3625 = ProtoModule.readBuffer(Buf, v85)
+					Buffer3, v3638 = ProtoModule.readBuffer(Buf, v85)
 					NewModule.sort_id = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v85)
@@ -19089,10 +19169,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3625 = ProtoModule.readFixed32(Buf, v85)
+				_, v3638 = ProtoModule.readFixed32(Buf, v85)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3625 = ProtoModule.readFixed64(Buf, v85)
+				_, v3638 = ProtoModule.readFixed64(Buf, v85)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -19221,25 +19301,25 @@ do
 		local v86 = 0
 		while v86 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3650 = ProtoModule.readTag(Buf, v86)
+			Tag, Tag2, v3663 = ProtoModule.readTag(Buf, v86)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
 					local VarInt
-					VarInt, v3650 = ProtoModule.readVarInt(Buf, v86)
+					VarInt, v3663 = ProtoModule.readVarInt(Buf, v86)
 					NewModule.is_previous_username_match = VarInt ~= 0
 				else
 					local _
-					_, v3650 = ProtoModule.readVarInt(Buf, v86)
+					_, v3663 = ProtoModule.readVarInt(Buf, v86)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3650 = ProtoModule.readBuffer(Buf, v86)
+					Buffer1, v3663 = ProtoModule.readBuffer(Buf, v86)
 					NewModule.user_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3650 = ProtoModule.readBuffer(Buf, v86)
+					Buffer2, v3663 = ProtoModule.readBuffer(Buf, v86)
 					table.insert(NewModule.previous_usernames, buffer.tostring(Buffer2))
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v86)
@@ -19247,10 +19327,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3650 = ProtoModule.readFixed32(Buf, v86)
+				_, v3663 = ProtoModule.readFixed32(Buf, v86)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3650 = ProtoModule.readFixed64(Buf, v86)
+				_, v3663 = ProtoModule.readFixed64(Buf, v86)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -19373,31 +19453,31 @@ do
 		local v87 = 0
 		while v87 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3680 = ProtoModule.readTag(Buf, v87)
+			Tag, Tag2, v3693 = ProtoModule.readTag(Buf, v87)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
-					NewModule.max_visible_rows, v3680 = ProtoModule.readVarIntI32(Buf, v87)
+					NewModule.max_visible_rows, v3693 = ProtoModule.readVarIntI32(Buf, v87)
 				else
 					local _
-					_, v3680 = ProtoModule.readVarInt(Buf, v87)
+					_, v3693 = ProtoModule.readVarInt(Buf, v87)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3680 = ProtoModule.readBuffer(Buf, v87)
+					Buffer1, v3693 = ProtoModule.readBuffer(Buf, v87)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3680 = ProtoModule.readBuffer(Buf, v87)
+					Buffer2, v3693 = ProtoModule.readBuffer(Buf, v87)
 					table.insert(NewModule.items, t.CatalogItemListInputData_CatalogItem.decode(Buffer2))
 				elseif Tag == 4 then
 					local Buffer3
-					Buffer3, v3680 = ProtoModule.readBuffer(Buf, v87)
+					Buffer3, v3693 = ProtoModule.readBuffer(Buf, v87)
 					NewModule.sort_id = buffer.tostring(Buffer3)
 				elseif Tag == 5 then
 					local Buffer4
-					Buffer4, v3680 = ProtoModule.readBuffer(Buf, v87)
+					Buffer4, v3693 = ProtoModule.readBuffer(Buf, v87)
 					NewModule.personalized_recommendations_surface_key = buffer.tostring(Buffer4)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v87)
@@ -19405,10 +19485,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3680 = ProtoModule.readFixed32(Buf, v87)
+				_, v3693 = ProtoModule.readFixed32(Buf, v87)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3680 = ProtoModule.readFixed64(Buf, v87)
+				_, v3693 = ProtoModule.readFixed64(Buf, v87)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -19520,19 +19600,19 @@ do
 		local v88 = 0
 		while v88 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3703 = ProtoModule.readTag(Buf, v88)
+			Tag, Tag2, v3716 = ProtoModule.readTag(Buf, v88)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3703 = ProtoModule.readVarInt(Buf, v88)
+				_, v3716 = ProtoModule.readVarInt(Buf, v88)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3703 = ProtoModule.readBuffer(Buf, v88)
+					Buffer1, v3716 = ProtoModule.readBuffer(Buf, v88)
 					NewModule.item_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3703 = ProtoModule.readBuffer(Buf, v88)
+					Buffer2, v3716 = ProtoModule.readBuffer(Buf, v88)
 					NewModule.item_type = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v88)
@@ -19540,10 +19620,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3703 = ProtoModule.readFixed32(Buf, v88)
+				_, v3716 = ProtoModule.readFixed32(Buf, v88)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3703 = ProtoModule.readFixed64(Buf, v88)
+				_, v3716 = ProtoModule.readFixed64(Buf, v88)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -19621,15 +19701,15 @@ do
 		local v88 = 0
 		while v88 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3720 = ProtoModule.readTag(Buf, v88)
+			Tag, Tag2, v3733 = ProtoModule.readTag(Buf, v88)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3720 = ProtoModule.readVarInt(Buf, v88)
+				_, v3733 = ProtoModule.readVarInt(Buf, v88)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3720 = ProtoModule.readBuffer(Buf, v88)
+					Buffer1, v3733 = ProtoModule.readBuffer(Buf, v88)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v88)
@@ -19637,10 +19717,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3720 = ProtoModule.readFixed32(Buf, v88)
+				_, v3733 = ProtoModule.readFixed32(Buf, v88)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3720 = ProtoModule.readFixed64(Buf, v88)
+				_, v3733 = ProtoModule.readFixed64(Buf, v88)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -19720,23 +19800,23 @@ do
 		local v89 = 0
 		while v89 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3741 = ProtoModule.readTag(Buf, v89)
+			Tag, Tag2, v3754 = ProtoModule.readTag(Buf, v89)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3741 = ProtoModule.readVarInt(Buf, v89)
+				_, v3754 = ProtoModule.readVarInt(Buf, v89)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3741 = ProtoModule.readBuffer(Buf, v89)
+					Buffer1, v3754 = ProtoModule.readBuffer(Buf, v89)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3741 = ProtoModule.readBuffer(Buf, v89)
+					Buffer2, v3754 = ProtoModule.readBuffer(Buf, v89)
 					NewModule.subtitle = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v3741 = ProtoModule.readBuffer(Buf, v89)
+					Buffer3, v3754 = ProtoModule.readBuffer(Buf, v89)
 					table.insert(NewModule.moment_items, t.MomentsCarouselInputData_MomentItem.decode(Buffer3))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v89)
@@ -19744,10 +19824,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3741 = ProtoModule.readFixed32(Buf, v89)
+				_, v3754 = ProtoModule.readFixed32(Buf, v89)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3741 = ProtoModule.readFixed64(Buf, v89)
+				_, v3754 = ProtoModule.readFixed64(Buf, v89)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -19866,35 +19946,35 @@ do
 		local v90 = 0
 		while v90 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3772 = ProtoModule.readTag(Buf, v90)
+			Tag, Tag2, v3785 = ProtoModule.readTag(Buf, v90)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3772 = ProtoModule.readVarInt(Buf, v90)
+				_, v3785 = ProtoModule.readVarInt(Buf, v90)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3772 = ProtoModule.readBuffer(Buf, v90)
+					Buffer1, v3785 = ProtoModule.readBuffer(Buf, v90)
 					NewModule.moment_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3772 = ProtoModule.readBuffer(Buf, v90)
+					Buffer2, v3785 = ProtoModule.readBuffer(Buf, v90)
 					NewModule.video_asset_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v3772 = ProtoModule.readBuffer(Buf, v90)
+					Buffer3, v3785 = ProtoModule.readBuffer(Buf, v90)
 					NewModule.target_universe_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v3772 = ProtoModule.readBuffer(Buf, v90)
+					Buffer4, v3785 = ProtoModule.readBuffer(Buf, v90)
 					NewModule.target_place_id = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v3772 = ProtoModule.readBuffer(Buf, v90)
+					Buffer5, v3785 = ProtoModule.readBuffer(Buf, v90)
 					NewModule.feed_item_id = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v3772 = ProtoModule.readBuffer(Buf, v90)
+					Buffer6, v3785 = ProtoModule.readBuffer(Buf, v90)
 					NewModule.capture_universe_id = buffer.tostring(Buffer6)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v90)
@@ -19902,10 +19982,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3772 = ProtoModule.readFixed32(Buf, v90)
+				_, v3785 = ProtoModule.readFixed32(Buf, v90)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3772 = ProtoModule.readFixed64(Buf, v90)
+				_, v3785 = ProtoModule.readFixed64(Buf, v90)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -20029,25 +20109,25 @@ do
 		local v90 = 0
 		while v90 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3797 = ProtoModule.readTag(Buf, v90)
+			Tag, Tag2, v3810 = ProtoModule.readTag(Buf, v90)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
 					local VarInt
-					VarInt, v3797 = ProtoModule.readVarInt(Buf, v90)
+					VarInt, v3810 = ProtoModule.readVarInt(Buf, v90)
 					NewModule.show_download_button = VarInt ~= 0
 				else
 					local _
-					_, v3797 = ProtoModule.readVarInt(Buf, v90)
+					_, v3810 = ProtoModule.readVarInt(Buf, v90)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3797 = ProtoModule.readBuffer(Buf, v90)
+					Buffer1, v3810 = ProtoModule.readBuffer(Buf, v90)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3797 = ProtoModule.readBuffer(Buf, v90)
+					Buffer2, v3810 = ProtoModule.readBuffer(Buf, v90)
 					NewModule.subtitle = buffer.tostring(Buffer2)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v90)
@@ -20055,10 +20135,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3797 = ProtoModule.readFixed32(Buf, v90)
+				_, v3810 = ProtoModule.readFixed32(Buf, v90)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3797 = ProtoModule.readFixed64(Buf, v90)
+				_, v3810 = ProtoModule.readFixed64(Buf, v90)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -20157,33 +20237,33 @@ do
 		local v91 = 0
 		while v91 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3823 = ProtoModule.readTag(Buf, v91)
+			Tag, Tag2, v3836 = ProtoModule.readTag(Buf, v91)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 5 then
 					local VarInt
-					VarInt, v3823 = ProtoModule.readVarInt(Buf, v91)
+					VarInt, v3836 = ProtoModule.readVarInt(Buf, v91)
 					NewModule.hide_secondary_cta = VarInt ~= 0
 				else
 					local _
-					_, v3823 = ProtoModule.readVarInt(Buf, v91)
+					_, v3836 = ProtoModule.readVarInt(Buf, v91)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3823 = ProtoModule.readBuffer(Buf, v91)
+					Buffer1, v3836 = ProtoModule.readBuffer(Buf, v91)
 					NewModule.primary_cta_button_text = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3823 = ProtoModule.readBuffer(Buf, v91)
+					Buffer2, v3836 = ProtoModule.readBuffer(Buf, v91)
 					NewModule.secondary_cta_button_text = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v3823 = ProtoModule.readBuffer(Buf, v91)
+					Buffer3, v3836 = ProtoModule.readBuffer(Buf, v91)
 					NewModule.primary_cta_type = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v3823 = ProtoModule.readBuffer(Buf, v91)
+					Buffer4, v3836 = ProtoModule.readBuffer(Buf, v91)
 					NewModule.secondary_cta_type = buffer.tostring(Buffer4)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v91)
@@ -20191,10 +20271,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3823 = ProtoModule.readFixed32(Buf, v91)
+				_, v3836 = ProtoModule.readFixed32(Buf, v91)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3823 = ProtoModule.readFixed64(Buf, v91)
+				_, v3836 = ProtoModule.readFixed64(Buf, v91)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -20297,15 +20377,15 @@ do
 		local v92 = 0
 		while v92 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3843 = ProtoModule.readTag(Buf, v92)
+			Tag, Tag2, v3856 = ProtoModule.readTag(Buf, v92)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3843 = ProtoModule.readVarInt(Buf, v92)
+				_, v3856 = ProtoModule.readVarInt(Buf, v92)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3843 = ProtoModule.readBuffer(Buf, v92)
+					Buffer1, v3856 = ProtoModule.readBuffer(Buf, v92)
 					NewModule.image_asset_id = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v92)
@@ -20313,10 +20393,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3843 = ProtoModule.readFixed32(Buf, v92)
+				_, v3856 = ProtoModule.readFixed32(Buf, v92)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3843 = ProtoModule.readFixed64(Buf, v92)
+				_, v3856 = ProtoModule.readFixed64(Buf, v92)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -20400,29 +20480,29 @@ do
 		local v92 = 0
 		while v92 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3865 = ProtoModule.readTag(Buf, v92)
+			Tag, Tag2, v3878 = ProtoModule.readTag(Buf, v92)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 4 then
 					local VarInt
-					VarInt, v3865 = ProtoModule.readVarInt(Buf, v92)
+					VarInt, v3878 = ProtoModule.readVarInt(Buf, v92)
 					NewModule.adaptive_resolution = VarInt ~= 0
 				else
 					local _
-					_, v3865 = ProtoModule.readVarInt(Buf, v92)
+					_, v3878 = ProtoModule.readVarInt(Buf, v92)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3865 = ProtoModule.readBuffer(Buf, v92)
+					Buffer1, v3878 = ProtoModule.readBuffer(Buf, v92)
 					NewModule.video_asset_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3865 = ProtoModule.readBuffer(Buf, v92)
+					Buffer2, v3878 = ProtoModule.readBuffer(Buf, v92)
 					NewModule.loading_image_asset_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v3865 = ProtoModule.readBuffer(Buf, v92)
+					Buffer3, v3878 = ProtoModule.readBuffer(Buf, v92)
 					NewModule.max_quality = buffer.tostring(Buffer3)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v92)
@@ -20430,10 +20510,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3865 = ProtoModule.readFixed32(Buf, v92)
+				_, v3878 = ProtoModule.readFixed32(Buf, v92)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3865 = ProtoModule.readFixed64(Buf, v92)
+				_, v3878 = ProtoModule.readFixed64(Buf, v92)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -20537,25 +20617,25 @@ do
 		local v93 = 0
 		while v93 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3888 = ProtoModule.readTag(Buf, v93)
+			Tag, Tag2, v3901 = ProtoModule.readTag(Buf, v93)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
 					local VarInt
-					VarInt, v3888 = ProtoModule.readVarInt(Buf, v93)
+					VarInt, v3901 = ProtoModule.readVarInt(Buf, v93)
 					NewModule.is_rendered_text = VarInt ~= 0
 				else
 					local _
-					_, v3888 = ProtoModule.readVarInt(Buf, v93)
+					_, v3901 = ProtoModule.readVarInt(Buf, v93)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3888 = ProtoModule.readBuffer(Buf, v93)
+					Buffer1, v3901 = ProtoModule.readBuffer(Buf, v93)
 					NewModule.text = buffer.tostring(Buffer1)
 				elseif Tag == 3 then
 					local Buffer2
-					Buffer2, v3888 = ProtoModule.readBuffer(Buf, v93)
+					Buffer2, v3901 = ProtoModule.readBuffer(Buf, v93)
 					NewModule.url = buffer.tostring(Buffer2)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v93)
@@ -20563,10 +20643,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3888 = ProtoModule.readFixed32(Buf, v93)
+				_, v3901 = ProtoModule.readFixed32(Buf, v93)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3888 = ProtoModule.readFixed64(Buf, v93)
+				_, v3901 = ProtoModule.readFixed64(Buf, v93)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -20683,31 +20763,31 @@ do
 		local v94 = 0
 		while v94 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3939 = ProtoModule.readTag(Buf, v94)
+			Tag, Tag2, v3952 = ProtoModule.readTag(Buf, v94)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3939 = ProtoModule.readVarInt(Buf, v94)
+				_, v3952 = ProtoModule.readVarInt(Buf, v94)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3939 = ProtoModule.readBuffer(Buf, v94)
+					Buffer1, v3952 = ProtoModule.readBuffer(Buf, v94)
 					local DecodeResult = t.VerticalFeedInputData_EntryMapEntry.decode(Buffer1)
 					local NewResult = t.FeedEntry.new()
 					NewModule.entry_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3939 = ProtoModule.readBuffer(Buf, v94)
+					Buffer2, v3952 = ProtoModule.readBuffer(Buf, v94)
 					table.insert(NewModule.entry_order, buffer.tostring(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v3939 = ProtoModule.readBuffer(Buf, v94)
+					Buffer3, v3952 = ProtoModule.readBuffer(Buf, v94)
 					local DecodeResult = t.VerticalFeedInputData_EntryOrderMapEntry.decode(Buffer3)
 					local NewResult = t.EntryOrder.new()
 					NewModule.entry_order_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v3939 = ProtoModule.readBuffer(Buf, v94)
+					Buffer4, v3952 = ProtoModule.readBuffer(Buf, v94)
 					local DecodeResult = t.VerticalFeedInputData_ContentPoolsEntry.decode(Buffer4)
 					local NewResult = t.ContentPool.new()
 					NewModule.content_pools[DecodeResult.key or ""] = DecodeResult.value or NewResult
@@ -20717,10 +20797,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3939 = ProtoModule.readFixed32(Buf, v94)
+				_, v3952 = ProtoModule.readFixed32(Buf, v94)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3939 = ProtoModule.readFixed64(Buf, v94)
+				_, v3952 = ProtoModule.readFixed64(Buf, v94)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -20882,19 +20962,19 @@ do
 		local v95 = 0
 		while v95 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3979 = ProtoModule.readTag(Buf, v95)
+			Tag, Tag2, v3992 = ProtoModule.readTag(Buf, v95)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3979 = ProtoModule.readVarInt(Buf, v95)
+				_, v3992 = ProtoModule.readVarInt(Buf, v95)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3979 = ProtoModule.readBuffer(Buf, v95)
+					Buffer1, v3992 = ProtoModule.readBuffer(Buf, v95)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3979 = ProtoModule.readBuffer(Buf, v95)
+					Buffer2, v3992 = ProtoModule.readBuffer(Buf, v95)
 					NewModule.value = t.FeedEntry.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v95)
@@ -20902,10 +20982,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3979 = ProtoModule.readFixed32(Buf, v95)
+				_, v3992 = ProtoModule.readFixed32(Buf, v95)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3979 = ProtoModule.readFixed64(Buf, v95)
+				_, v3992 = ProtoModule.readFixed64(Buf, v95)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -20981,19 +21061,19 @@ do
 		local v96 = 0
 		while v96 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v3999 = ProtoModule.readTag(Buf, v96)
+			Tag, Tag2, v4012 = ProtoModule.readTag(Buf, v96)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v3999 = ProtoModule.readVarInt(Buf, v96)
+				_, v4012 = ProtoModule.readVarInt(Buf, v96)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v3999 = ProtoModule.readBuffer(Buf, v96)
+					Buffer1, v4012 = ProtoModule.readBuffer(Buf, v96)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v3999 = ProtoModule.readBuffer(Buf, v96)
+					Buffer2, v4012 = ProtoModule.readBuffer(Buf, v96)
 					NewModule.value = t.EntryOrder.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v96)
@@ -21001,10 +21081,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v3999 = ProtoModule.readFixed32(Buf, v96)
+				_, v4012 = ProtoModule.readFixed32(Buf, v96)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v3999 = ProtoModule.readFixed64(Buf, v96)
+				_, v4012 = ProtoModule.readFixed64(Buf, v96)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -21080,19 +21160,19 @@ do
 		local v97 = 0
 		while v97 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4019 = ProtoModule.readTag(Buf, v97)
+			Tag, Tag2, v4032 = ProtoModule.readTag(Buf, v97)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4019 = ProtoModule.readVarInt(Buf, v97)
+				_, v4032 = ProtoModule.readVarInt(Buf, v97)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4019 = ProtoModule.readBuffer(Buf, v97)
+					Buffer1, v4032 = ProtoModule.readBuffer(Buf, v97)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4019 = ProtoModule.readBuffer(Buf, v97)
+					Buffer2, v4032 = ProtoModule.readBuffer(Buf, v97)
 					NewModule.value = t.ContentPool.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v97)
@@ -21100,10 +21180,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4019 = ProtoModule.readFixed32(Buf, v97)
+				_, v4032 = ProtoModule.readFixed32(Buf, v97)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4019 = ProtoModule.readFixed64(Buf, v97)
+				_, v4032 = ProtoModule.readFixed64(Buf, v97)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -21187,23 +21267,23 @@ do
 		local v97 = 0
 		while v97 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4042 = ProtoModule.readTag(Buf, v97)
+			Tag, Tag2, v4055 = ProtoModule.readTag(Buf, v97)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4042 = ProtoModule.readVarInt(Buf, v97)
+				_, v4055 = ProtoModule.readVarInt(Buf, v97)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4042 = ProtoModule.readBuffer(Buf, v97)
+					Buffer1, v4055 = ProtoModule.readBuffer(Buf, v97)
 					NewModule.foreground_header_entry = t.ForegroundHeaderEntry.decode(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4042 = ProtoModule.readBuffer(Buf, v97)
+					Buffer2, v4055 = ProtoModule.readBuffer(Buf, v97)
 					NewModule.background_header_entry = t.BackgroundHeaderEntry.decode(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4042 = ProtoModule.readBuffer(Buf, v97)
+					Buffer3, v4055 = ProtoModule.readBuffer(Buf, v97)
 					NewModule.layout_variant = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v97)
@@ -21211,10 +21291,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4042 = ProtoModule.readFixed32(Buf, v97)
+				_, v4055 = ProtoModule.readFixed32(Buf, v97)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4042 = ProtoModule.readFixed64(Buf, v97)
+				_, v4055 = ProtoModule.readFixed64(Buf, v97)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -21304,19 +21384,19 @@ do
 		local v98 = 0
 		while v98 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4062 = ProtoModule.readTag(Buf, v98)
+			Tag, Tag2, v4075 = ProtoModule.readTag(Buf, v98)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4062 = ProtoModule.readVarInt(Buf, v98)
+				_, v4075 = ProtoModule.readVarInt(Buf, v98)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4062 = ProtoModule.readBuffer(Buf, v98)
+					Buffer1, v4075 = ProtoModule.readBuffer(Buf, v98)
 					NewModule.cta_button_text = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4062 = ProtoModule.readBuffer(Buf, v98)
+					Buffer2, v4075 = ProtoModule.readBuffer(Buf, v98)
 					NewModule.cta_type = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v98)
@@ -21324,10 +21404,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4062 = ProtoModule.readFixed32(Buf, v98)
+				_, v4075 = ProtoModule.readFixed32(Buf, v98)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4062 = ProtoModule.readFixed64(Buf, v98)
+				_, v4075 = ProtoModule.readFixed64(Buf, v98)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -21418,27 +21498,27 @@ do
 		local v99 = 0
 		while v99 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4085 = ProtoModule.readTag(Buf, v99)
+			Tag, Tag2, v4098 = ProtoModule.readTag(Buf, v99)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4085 = ProtoModule.readVarInt(Buf, v99)
+				_, v4098 = ProtoModule.readVarInt(Buf, v99)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4085 = ProtoModule.readBuffer(Buf, v99)
+					Buffer1, v4098 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4085 = ProtoModule.readBuffer(Buf, v99)
+					Buffer2, v4098 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.cta_button_text = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4085 = ProtoModule.readBuffer(Buf, v99)
+					Buffer3, v4098 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.image_asset_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v4085 = ProtoModule.readBuffer(Buf, v99)
+					Buffer4, v4098 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.cta_type = buffer.tostring(Buffer4)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v99)
@@ -21446,10 +21526,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4085 = ProtoModule.readFixed32(Buf, v99)
+				_, v4098 = ProtoModule.readFixed32(Buf, v99)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4085 = ProtoModule.readFixed64(Buf, v99)
+				_, v4098 = ProtoModule.readFixed64(Buf, v99)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -21587,51 +21667,51 @@ do
 		local v99 = 0
 		while v99 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4122 = ProtoModule.readTag(Buf, v99)
+			Tag, Tag2, v4135 = ProtoModule.readTag(Buf, v99)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 10 then
-					NewModule.section_id, v4122 = ProtoModule.readVarIntI32(Buf, v99)
+					NewModule.section_id, v4135 = ProtoModule.readVarIntI32(Buf, v99)
 				else
 					local _
-					_, v4122 = ProtoModule.readVarInt(Buf, v99)
+					_, v4135 = ProtoModule.readVarInt(Buf, v99)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4122 = ProtoModule.readBuffer(Buf, v99)
+					Buffer1, v4135 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.overline = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4122 = ProtoModule.readBuffer(Buf, v99)
+					Buffer2, v4135 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.title = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4122 = ProtoModule.readBuffer(Buf, v99)
+					Buffer3, v4135 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.subtitle = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v4122 = ProtoModule.readBuffer(Buf, v99)
+					Buffer4, v4135 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.image_asset_id = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v4122 = ProtoModule.readBuffer(Buf, v99)
+					Buffer5, v4135 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.video_asset_id = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v4122 = ProtoModule.readBuffer(Buf, v99)
+					Buffer6, v4135 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.media_position = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v4122 = ProtoModule.readBuffer(Buf, v99)
+					Buffer7, v4135 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.cta_button_text = buffer.tostring(Buffer7)
 				elseif Tag == 8 then
 					local Buffer8
-					Buffer8, v4122 = ProtoModule.readBuffer(Buf, v99)
+					Buffer8, v4135 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.cta_type = buffer.tostring(Buffer8)
 				elseif Tag == 9 then
 					local Buffer9
-					Buffer9, v4122 = ProtoModule.readBuffer(Buf, v99)
+					Buffer9, v4135 = ProtoModule.readBuffer(Buf, v99)
 					NewModule.analytics_id = buffer.tostring(Buffer9)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v99)
@@ -21639,10 +21719,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4122 = ProtoModule.readFixed32(Buf, v99)
+				_, v4135 = ProtoModule.readFixed32(Buf, v99)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4122 = ProtoModule.readFixed64(Buf, v99)
+				_, v4135 = ProtoModule.readFixed64(Buf, v99)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -21796,27 +21876,27 @@ do
 		local v100 = 0
 		while v100 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4152 = ProtoModule.readTag(Buf, v100)
+			Tag, Tag2, v4165 = ProtoModule.readTag(Buf, v100)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4152 = ProtoModule.readVarInt(Buf, v100)
+				_, v4165 = ProtoModule.readVarInt(Buf, v100)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4152 = ProtoModule.readBuffer(Buf, v100)
+					Buffer1, v4165 = ProtoModule.readBuffer(Buf, v100)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4152 = ProtoModule.readBuffer(Buf, v100)
+					Buffer2, v4165 = ProtoModule.readBuffer(Buf, v100)
 					NewModule.url = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4152 = ProtoModule.readBuffer(Buf, v100)
+					Buffer3, v4165 = ProtoModule.readBuffer(Buf, v100)
 					NewModule.destination = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v4152 = ProtoModule.readBuffer(Buf, v100)
+					Buffer4, v4165 = ProtoModule.readBuffer(Buf, v100)
 					NewModule.row_id = buffer.tostring(Buffer4)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v100)
@@ -21824,10 +21904,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4152 = ProtoModule.readFixed32(Buf, v100)
+				_, v4165 = ProtoModule.readFixed32(Buf, v100)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4152 = ProtoModule.readFixed64(Buf, v100)
+				_, v4165 = ProtoModule.readFixed64(Buf, v100)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -21937,37 +22017,37 @@ do
 		local v101 = 0
 		while v101 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4181 = ProtoModule.readTag(Buf, v101)
+			Tag, Tag2, v4194 = ProtoModule.readTag(Buf, v101)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 4 then
 					local VarInt
-					VarInt, v4181 = ProtoModule.readVarInt(Buf, v101)
+					VarInt, v4194 = ProtoModule.readVarInt(Buf, v101)
 					NewModule.is_checked = VarInt ~= 0
 				elseif Tag == 5 then
 					local VarInt1
-					VarInt1, v4181 = ProtoModule.readVarInt(Buf, v101)
+					VarInt1, v4194 = ProtoModule.readVarInt(Buf, v101)
 					NewModule.is_disabled = VarInt1 ~= 0
 				else
 					local _
-					_, v4181 = ProtoModule.readVarInt(Buf, v101)
+					_, v4194 = ProtoModule.readVarInt(Buf, v101)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4181 = ProtoModule.readBuffer(Buf, v101)
+					Buffer1, v4194 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.setting_key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4181 = ProtoModule.readBuffer(Buf, v101)
+					Buffer2, v4194 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.label = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4181 = ProtoModule.readBuffer(Buf, v101)
+					Buffer3, v4194 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.description = buffer.tostring(Buffer3)
 				elseif Tag == 6 then
 					local Buffer4
-					Buffer4, v4181 = ProtoModule.readBuffer(Buf, v101)
+					Buffer4, v4194 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.audit_data = buffer.tostring(Buffer4)
 				else
 					local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v101)
@@ -21975,10 +22055,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4181 = ProtoModule.readFixed32(Buf, v101)
+				_, v4194 = ProtoModule.readFixed32(Buf, v101)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4181 = ProtoModule.readFixed64(Buf, v101)
+				_, v4194 = ProtoModule.readFixed64(Buf, v101)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -22190,97 +22270,97 @@ do
 		local v101 = 0
 		while v101 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4246 = ProtoModule.readTag(Buf, v101)
+			Tag, Tag2, v4259 = ProtoModule.readTag(Buf, v101)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 18 then
 					local VarInt
-					VarInt, v4246 = ProtoModule.readVarInt(Buf, v101)
+					VarInt, v4259 = ProtoModule.readVarInt(Buf, v101)
 					NewModule.is_sponsored = VarInt ~= 0
 				else
 					local _
-					_, v4246 = ProtoModule.readVarInt(Buf, v101)
+					_, v4259 = ProtoModule.readVarInt(Buf, v101)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer1, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer2, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.title = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer3, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.subtitle = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer4, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.badge_text = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer5, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.foreground = t.HeroUnitInputData_VisualAsset.decode(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer6, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.background = t.HeroUnitInputData_VisualAsset.decode(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer7, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.title_image = t.HeroUnitInputData_VisualAsset.decode(Buffer7)
 				elseif Tag == 8 then
 					local Buffer8
-					Buffer8, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer8, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.asset_title = buffer.tostring(Buffer8)
 				elseif Tag == 9 then
 					local Buffer9
-					Buffer9, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer9, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.asset_subtitle = buffer.tostring(Buffer9)
 				elseif Tag == 10 then
 					local Buffer10
-					Buffer10, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer10, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.gradient = t.HeroUnitInputData_Gradient.decode(Buffer10)
 				elseif Tag == 11 then
 					local Buffer11
-					Buffer11, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer11, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.playable_text = buffer.tostring(Buffer11)
 				elseif Tag == 12 then
 					local Buffer12
-					Buffer12, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer12, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.collection_id = buffer.tostring(Buffer12)
 				elseif Tag == 13 then
 					local Buffer13
-					Buffer13, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer13, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.campaign_id = buffer.tostring(Buffer13)
 				elseif Tag == 14 then
 					local Buffer14
-					Buffer14, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer14, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.cohort_id = buffer.tostring(Buffer14)
 				elseif Tag == 15 then
 					local Buffer15
-					Buffer15, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer15, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.sort_id = buffer.tostring(Buffer15)
 				elseif Tag == 16 then
 					local Buffer16
-					Buffer16, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer16, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.hero_unit_id = buffer.tostring(Buffer16)
 				elseif Tag == 17 then
 					local Buffer17
-					Buffer17, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer17, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.analytics_id = buffer.tostring(Buffer17)
 				elseif Tag == 19 then
 					local Buffer18
-					Buffer18, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer18, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.advertiser_disclosure = buffer.tostring(Buffer18)
 				elseif Tag == 20 then
 					local Buffer19
-					Buffer19, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer19, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.payer_name = buffer.tostring(Buffer19)
 				elseif Tag == 21 then
 					local Buffer20
-					Buffer20, v4246 = ProtoModule.readBuffer(Buf, v101)
+					Buffer20, v4259 = ProtoModule.readBuffer(Buf, v101)
 					NewModule.sponsored_user_cohort = buffer.tostring(Buffer20)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v101)
@@ -22288,10 +22368,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4246 = ProtoModule.readFixed32(Buf, v101)
+				_, v4259 = ProtoModule.readFixed32(Buf, v101)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4246 = ProtoModule.readFixed64(Buf, v101)
+				_, v4259 = ProtoModule.readFixed64(Buf, v101)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -22533,21 +22613,21 @@ do
 		local v102 = 0
 		while v102 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4286 = ProtoModule.readTag(Buf, v102)
+			Tag, Tag2, v4299 = ProtoModule.readTag(Buf, v102)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
 					local VarInt
-					VarInt, v4286 = ProtoModule.readVarInt(Buf, v102)
+					VarInt, v4299 = ProtoModule.readVarInt(Buf, v102)
 					NewModule.enable_animation = VarInt ~= 0
 				else
 					local _
-					_, v4286 = ProtoModule.readVarInt(Buf, v102)
+					_, v4299 = ProtoModule.readVarInt(Buf, v102)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4286 = ProtoModule.readBuffer(Buf, v102)
+					Buffer1, v4299 = ProtoModule.readBuffer(Buf, v102)
 					NewModule.asset_id = buffer.tostring(Buffer1)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v102)
@@ -22555,13 +22635,13 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4286 = ProtoModule.readFixed32(Buf, v102)
+				_, v4299 = ProtoModule.readFixed32(Buf, v102)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				if Tag == 2 then
-					NewModule.aspect_ratio, v4286 = ProtoModule.readDouble(Buf, v102)
+					NewModule.aspect_ratio, v4299 = ProtoModule.readDouble(Buf, v102)
 				else
 					local _
-					_, v4286 = ProtoModule.readFixed64(Buf, v102)
+					_, v4299 = ProtoModule.readFixed64(Buf, v102)
 				end
 			else
 				error("Unsupported wire type: " .. Tag2)
@@ -22668,19 +22748,19 @@ do
 		local v103 = 0
 		while v103 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4311 = ProtoModule.readTag(Buf, v103)
+			Tag, Tag2, v4324 = ProtoModule.readTag(Buf, v103)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4311 = ProtoModule.readVarInt(Buf, v103)
+				_, v4324 = ProtoModule.readVarInt(Buf, v103)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4311 = ProtoModule.readBuffer(Buf, v103)
+					Buffer1, v4324 = ProtoModule.readBuffer(Buf, v103)
 					NewModule.start_color = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4311 = ProtoModule.readBuffer(Buf, v103)
+					Buffer2, v4324 = ProtoModule.readBuffer(Buf, v103)
 					NewModule.end_color = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v103)
@@ -22688,17 +22768,17 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4311 = ProtoModule.readFixed32(Buf, v103)
+				_, v4324 = ProtoModule.readFixed32(Buf, v103)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				if Tag == 3 then
-					NewModule.start_opacity, v4311 = ProtoModule.readDouble(Buf, v103)
+					NewModule.start_opacity, v4324 = ProtoModule.readDouble(Buf, v103)
 				elseif Tag == 4 then
-					NewModule.end_opacity, v4311 = ProtoModule.readDouble(Buf, v103)
+					NewModule.end_opacity, v4324 = ProtoModule.readDouble(Buf, v103)
 				elseif Tag == 5 then
-					NewModule.degree, v4311 = ProtoModule.readDouble(Buf, v103)
+					NewModule.degree, v4324 = ProtoModule.readDouble(Buf, v103)
 				else
 					local _
-					_, v4311 = ProtoModule.readFixed64(Buf, v103)
+					_, v4324 = ProtoModule.readFixed64(Buf, v103)
 				end
 			else
 				error("Unsupported wire type: " .. Tag2)
@@ -22820,27 +22900,27 @@ do
 		local v103 = 0
 		while v103 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4335 = ProtoModule.readTag(Buf, v103)
+			Tag, Tag2, v4348 = ProtoModule.readTag(Buf, v103)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 4 then
-					NewModule.seed_user_id, v4335 = ProtoModule.readVarIntI64(Buf, v103)
+					NewModule.seed_user_id, v4348 = ProtoModule.readVarIntI64(Buf, v103)
 				else
 					local _
-					_, v4335 = ProtoModule.readVarInt(Buf, v103)
+					_, v4348 = ProtoModule.readVarInt(Buf, v103)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4335 = ProtoModule.readBuffer(Buf, v103)
+					Buffer1, v4348 = ProtoModule.readBuffer(Buf, v103)
 					table.insert(NewModule.items, t.FriendRecommendationCarouselInputData_RecommendationItem.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4335 = ProtoModule.readBuffer(Buf, v103)
+					Buffer2, v4348 = ProtoModule.readBuffer(Buf, v103)
 					NewModule.sort_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4335 = ProtoModule.readBuffer(Buf, v103)
+					Buffer3, v4348 = ProtoModule.readBuffer(Buf, v103)
 					NewModule.recommendation_request_id = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v103)
@@ -22848,10 +22928,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4335 = ProtoModule.readFixed32(Buf, v103)
+				_, v4348 = ProtoModule.readFixed32(Buf, v103)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4335 = ProtoModule.readFixed64(Buf, v103)
+				_, v4348 = ProtoModule.readFixed64(Buf, v103)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -22962,25 +23042,25 @@ do
 		local v104 = 0
 		while v104 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4359 = ProtoModule.readTag(Buf, v104)
+			Tag, Tag2, v4372 = ProtoModule.readTag(Buf, v104)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
 					local VarInt
-					VarInt, v4359 = ProtoModule.readVarInt(Buf, v104)
+					VarInt, v4372 = ProtoModule.readVarInt(Buf, v104)
 					NewModule.has_pending_friend_request = VarInt ~= 0
 				elseif Tag == 3 then
 					local VarInt1
-					VarInt1, v4359 = ProtoModule.readVarInt(Buf, v104)
+					VarInt1, v4372 = ProtoModule.readVarInt(Buf, v104)
 					NewModule.is_seed_user_friend = VarInt1 ~= 0
 				else
 					local _
-					_, v4359 = ProtoModule.readVarInt(Buf, v104)
+					_, v4372 = ProtoModule.readVarInt(Buf, v104)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4359 = ProtoModule.readBuffer(Buf, v104)
+					Buffer1, v4372 = ProtoModule.readBuffer(Buf, v104)
 					NewModule.item_id = buffer.tostring(Buffer1)
 				else
 					local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v104)
@@ -22988,10 +23068,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4359 = ProtoModule.readFixed32(Buf, v104)
+				_, v4372 = ProtoModule.readFixed32(Buf, v104)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4359 = ProtoModule.readFixed64(Buf, v104)
+				_, v4372 = ProtoModule.readFixed64(Buf, v104)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -23110,39 +23190,39 @@ do
 		local v105 = 0
 		while v105 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4391 = ProtoModule.readTag(Buf, v105)
+			Tag, Tag2, v4404 = ProtoModule.readTag(Buf, v105)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4391 = ProtoModule.readVarInt(Buf, v105)
+				_, v4404 = ProtoModule.readVarInt(Buf, v105)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4391 = ProtoModule.readBuffer(Buf, v105)
+					Buffer1, v4404 = ProtoModule.readBuffer(Buf, v105)
 					NewModule.selected_option = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4391 = ProtoModule.readBuffer(Buf, v105)
+					Buffer2, v4404 = ProtoModule.readBuffer(Buf, v105)
 					NewModule.sort_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4391 = ProtoModule.readBuffer(Buf, v105)
+					Buffer3, v4404 = ProtoModule.readBuffer(Buf, v105)
 					table.insert(NewModule.options, t.SelectorOption.decode(Buffer3))
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v4391 = ProtoModule.readBuffer(Buf, v105)
+					Buffer4, v4404 = ProtoModule.readBuffer(Buf, v105)
 					NewModule.experience_carousel = t.ExperienceCarouselInputData.decode(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v4391 = ProtoModule.readBuffer(Buf, v105)
+					Buffer5, v4404 = ProtoModule.readBuffer(Buf, v105)
 					NewModule.feed_item_key = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v4391 = ProtoModule.readBuffer(Buf, v105)
+					Buffer6, v4404 = ProtoModule.readBuffer(Buf, v105)
 					NewModule.title = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v4391 = ProtoModule.readBuffer(Buf, v105)
+					Buffer7, v4404 = ProtoModule.readBuffer(Buf, v105)
 					NewModule.personalized_recommendations_surface_key = buffer.tostring(Buffer7)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v105)
@@ -23150,10 +23230,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4391 = ProtoModule.readFixed32(Buf, v105)
+				_, v4404 = ProtoModule.readFixed32(Buf, v105)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4391 = ProtoModule.readFixed64(Buf, v105)
+				_, v4404 = ProtoModule.readFixed64(Buf, v105)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -23295,29 +23375,29 @@ do
 		local v106 = 0
 		while v106 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4421 = ProtoModule.readTag(Buf, v106)
+			Tag, Tag2, v4434 = ProtoModule.readTag(Buf, v106)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
 					local VarInt
-					VarInt, v4421 = ProtoModule.readVarInt(Buf, v106)
+					VarInt, v4434 = ProtoModule.readVarInt(Buf, v106)
 					NewModule.is_selected = VarInt ~= 0
 				else
 					local _
-					_, v4421 = ProtoModule.readVarInt(Buf, v106)
+					_, v4434 = ProtoModule.readVarInt(Buf, v106)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4421 = ProtoModule.readBuffer(Buf, v106)
+					Buffer1, v4434 = ProtoModule.readBuffer(Buf, v106)
 					NewModule.id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4421 = ProtoModule.readBuffer(Buf, v106)
+					Buffer2, v4434 = ProtoModule.readBuffer(Buf, v106)
 					NewModule.display_name = buffer.tostring(Buffer2)
 				elseif Tag == 4 then
 					local Buffer3
-					Buffer3, v4421 = ProtoModule.readBuffer(Buf, v106)
+					Buffer3, v4434 = ProtoModule.readBuffer(Buf, v106)
 					NewModule.anchor_tag = buffer.tostring(Buffer3)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v106)
@@ -23325,10 +23405,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4421 = ProtoModule.readFixed32(Buf, v106)
+				_, v4434 = ProtoModule.readFixed32(Buf, v106)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4421 = ProtoModule.readFixed64(Buf, v106)
+				_, v4434 = ProtoModule.readFixed64(Buf, v106)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -23437,27 +23517,27 @@ do
 		local v107 = 0
 		while v107 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4447 = ProtoModule.readTag(Buf, v107)
+			Tag, Tag2, v4460 = ProtoModule.readTag(Buf, v107)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4447 = ProtoModule.readVarInt(Buf, v107)
+				_, v4460 = ProtoModule.readVarInt(Buf, v107)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4447 = ProtoModule.readBuffer(Buf, v107)
+					Buffer1, v4460 = ProtoModule.readBuffer(Buf, v107)
 					table.insert(NewModule.cards, t.GameItemsCardInputData.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4447 = ProtoModule.readBuffer(Buf, v107)
+					Buffer2, v4460 = ProtoModule.readBuffer(Buf, v107)
 					NewModule.title = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4447 = ProtoModule.readBuffer(Buf, v107)
+					Buffer3, v4460 = ProtoModule.readBuffer(Buf, v107)
 					NewModule.sort_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v4447 = ProtoModule.readBuffer(Buf, v107)
+					Buffer4, v4460 = ProtoModule.readBuffer(Buf, v107)
 					NewModule.personalized_recommendations_surface_key = buffer.tostring(Buffer4)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v107)
@@ -23465,10 +23545,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4447 = ProtoModule.readFixed32(Buf, v107)
+				_, v4460 = ProtoModule.readFixed32(Buf, v107)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4447 = ProtoModule.readFixed64(Buf, v107)
+				_, v4460 = ProtoModule.readFixed64(Buf, v107)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -23574,19 +23654,19 @@ do
 		local v108 = 0
 		while v108 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4471 = ProtoModule.readTag(Buf, v108)
+			Tag, Tag2, v4484 = ProtoModule.readTag(Buf, v108)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4471 = ProtoModule.readVarInt(Buf, v108)
+				_, v4484 = ProtoModule.readVarInt(Buf, v108)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4471 = ProtoModule.readBuffer(Buf, v108)
+					Buffer1, v4484 = ProtoModule.readBuffer(Buf, v108)
 					NewModule.universe_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4471 = ProtoModule.readBuffer(Buf, v108)
+					Buffer2, v4484 = ProtoModule.readBuffer(Buf, v108)
 					table.insert(NewModule.items, t.GameItemInputData.decode(Buffer2))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v108)
@@ -23594,10 +23674,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4471 = ProtoModule.readFixed32(Buf, v108)
+				_, v4484 = ProtoModule.readFixed32(Buf, v108)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4471 = ProtoModule.readFixed64(Buf, v108)
+				_, v4484 = ProtoModule.readFixed64(Buf, v108)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -23687,19 +23767,19 @@ do
 		local v109 = 0
 		while v109 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4492 = ProtoModule.readTag(Buf, v109)
+			Tag, Tag2, v4505 = ProtoModule.readTag(Buf, v109)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4492 = ProtoModule.readVarInt(Buf, v109)
+				_, v4505 = ProtoModule.readVarInt(Buf, v109)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4492 = ProtoModule.readBuffer(Buf, v109)
+					Buffer1, v4505 = ProtoModule.readBuffer(Buf, v109)
 					NewModule.item_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4492 = ProtoModule.readBuffer(Buf, v109)
+					Buffer2, v4505 = ProtoModule.readBuffer(Buf, v109)
 					NewModule.item_type = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v109)
@@ -23707,10 +23787,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4492 = ProtoModule.readFixed32(Buf, v109)
+				_, v4505 = ProtoModule.readFixed32(Buf, v109)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4492 = ProtoModule.readFixed64(Buf, v109)
+				_, v4505 = ProtoModule.readFixed64(Buf, v109)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -23856,67 +23936,67 @@ do
 		local v110 = 0
 		while v110 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4537 = ProtoModule.readTag(Buf, v110)
+			Tag, Tag2, v4550 = ProtoModule.readTag(Buf, v110)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4537 = ProtoModule.readVarInt(Buf, v110)
+				_, v4550 = ProtoModule.readVarInt(Buf, v110)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer1, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.clickout_url = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer2, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.native_ad_data = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer3, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.payer_name = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer4, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.logo_asset_id = buffer.tostring(Buffer4)
 				elseif Tag == 6 then
 					local Buffer5
-					Buffer5, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer5, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.cta_text = buffer.tostring(Buffer5)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer7, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.title = buffer.tostring(Buffer7)
 				elseif Tag == 8 then
 					local Buffer9
-					Buffer9, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer9, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.subtitle = buffer.tostring(Buffer9)
 				elseif Tag == 9 then
 					local Buffer11
-					Buffer11, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer11, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.image_asset_id = buffer.tostring(Buffer11)
 				elseif Tag == 10 then
 					local Buffer12
-					Buffer12, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer12, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.video_asset_id = buffer.tostring(Buffer12)
 				elseif Tag == 11 then
 					local Buffer13
-					Buffer13, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer13, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.badge_text = buffer.tostring(Buffer13)
 				elseif Tag == 12 then
 					local Buffer14
-					Buffer14, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer14, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.badge_analytics_id = buffer.tostring(Buffer14)
 				elseif Tag == 13 then
 					local Buffer6
-					Buffer6, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer6, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.roblox_component = buffer.tostring(Buffer6)
 				elseif Tag == 14 then
 					local Buffer8
-					Buffer8, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer8, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.attribution_thumbnail_asset_id = buffer.tostring(Buffer8)
 				elseif Tag == 15 then
 					local Buffer10
-					Buffer10, v4537 = ProtoModule.readBuffer(Buf, v110)
+					Buffer10, v4550 = ProtoModule.readBuffer(Buf, v110)
 					NewModule.footnote_text = buffer.tostring(Buffer10)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v110)
@@ -23924,13 +24004,13 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4537 = ProtoModule.readFixed32(Buf, v110)
+				_, v4550 = ProtoModule.readFixed32(Buf, v110)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				if Tag == 5 then
-					NewModule.logo_aspect_ratio, v4537 = ProtoModule.readDouble(Buf, v110)
+					NewModule.logo_aspect_ratio, v4550 = ProtoModule.readDouble(Buf, v110)
 				else
 					local _
-					_, v4537 = ProtoModule.readFixed64(Buf, v110)
+					_, v4550 = ProtoModule.readFixed64(Buf, v110)
 				end
 			else
 				error("Unsupported wire type: " .. Tag2)
@@ -24132,26 +24212,26 @@ do
 		local v111 = 0
 		while v111 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4573 = ProtoModule.readTag(Buf, v111)
+			Tag, Tag2, v4586 = ProtoModule.readTag(Buf, v111)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4573 = ProtoModule.readVarInt(Buf, v111)
+				_, v4586 = ProtoModule.readVarInt(Buf, v111)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4573 = ProtoModule.readBuffer(Buf, v111)
+					Buffer1, v4586 = ProtoModule.readBuffer(Buf, v111)
 					NewModule.layout = t.ItemLayout.decode(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4573 = ProtoModule.readBuffer(Buf, v111)
+					Buffer2, v4586 = ProtoModule.readBuffer(Buf, v111)
 					NewModule.kind = {
 						type = "universe",
 						value = t.ExperienceCarouselInputData_UniverseItem.decode(Buffer2)
 					}
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4573 = ProtoModule.readBuffer(Buf, v111)
+					Buffer3, v4586 = ProtoModule.readBuffer(Buf, v111)
 					NewModule.kind = { type = "ad_link", value = t.AdLinkItem.decode(Buffer3) }
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v111)
@@ -24159,10 +24239,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4573 = ProtoModule.readFixed32(Buf, v111)
+				_, v4586 = ProtoModule.readFixed32(Buf, v111)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4573 = ProtoModule.readFixed64(Buf, v111)
+				_, v4586 = ProtoModule.readFixed64(Buf, v111)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -24264,19 +24344,19 @@ do
 		local v111 = 0
 		while v111 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4594 = ProtoModule.readTag(Buf, v111)
+			Tag, Tag2, v4607 = ProtoModule.readTag(Buf, v111)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4594 = ProtoModule.readVarInt(Buf, v111)
+				_, v4607 = ProtoModule.readVarInt(Buf, v111)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4594 = ProtoModule.readBuffer(Buf, v111)
+					Buffer1, v4607 = ProtoModule.readBuffer(Buf, v111)
 					table.insert(NewModule.items, t.ItemWithLayout.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4594 = ProtoModule.readBuffer(Buf, v111)
+					Buffer2, v4607 = ProtoModule.readBuffer(Buf, v111)
 					NewModule.collection_item_size = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v111)
@@ -24284,10 +24364,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4594 = ProtoModule.readFixed32(Buf, v111)
+				_, v4607 = ProtoModule.readFixed32(Buf, v111)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4594 = ProtoModule.readFixed64(Buf, v111)
+				_, v4607 = ProtoModule.readFixed64(Buf, v111)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -24385,23 +24465,23 @@ do
 		local v112 = 0
 		while v112 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4619 = ProtoModule.readTag(Buf, v112)
+			Tag, Tag2, v4632 = ProtoModule.readTag(Buf, v112)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 1 then
-					NewModule.col_span, v4619 = ProtoModule.readVarIntI32(Buf, v112)
+					NewModule.col_span, v4632 = ProtoModule.readVarIntI32(Buf, v112)
 				elseif Tag == 2 then
-					NewModule.row_span, v4619 = ProtoModule.readVarIntI32(Buf, v112)
+					NewModule.row_span, v4632 = ProtoModule.readVarIntI32(Buf, v112)
 				elseif Tag == 4 then
-					NewModule.min_row_padding, v4619 = ProtoModule.readVarIntI32(Buf, v112)
+					NewModule.min_row_padding, v4632 = ProtoModule.readVarIntI32(Buf, v112)
 				else
 					local _
-					_, v4619 = ProtoModule.readVarInt(Buf, v112)
+					_, v4632 = ProtoModule.readVarInt(Buf, v112)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 3 then
 					local Buffer1
-					Buffer1, v4619 = ProtoModule.readBuffer(Buf, v112)
+					Buffer1, v4632 = ProtoModule.readBuffer(Buf, v112)
 					NewModule.alignment_type = buffer.tostring(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v112)
@@ -24409,10 +24489,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4619 = ProtoModule.readFixed32(Buf, v112)
+				_, v4632 = ProtoModule.readFixed32(Buf, v112)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4619 = ProtoModule.readFixed64(Buf, v112)
+				_, v4632 = ProtoModule.readFixed64(Buf, v112)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -24532,33 +24612,33 @@ do
 		local v113 = 0
 		while v113 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4645 = ProtoModule.readTag(Buf, v113)
+			Tag, Tag2, v4658 = ProtoModule.readTag(Buf, v113)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 4 then
 					local VarInt
-					VarInt, v4645 = ProtoModule.readVarInt(Buf, v113)
+					VarInt, v4658 = ProtoModule.readVarInt(Buf, v113)
 					NewModule.can_create_group = VarInt ~= 0
 				else
 					local _
-					_, v4645 = ProtoModule.readVarInt(Buf, v113)
+					_, v4658 = ProtoModule.readVarInt(Buf, v113)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4645 = ProtoModule.readBuffer(Buf, v113)
+					Buffer1, v4658 = ProtoModule.readBuffer(Buf, v113)
 					table.insert(NewModule.groups, t.GroupSidebarInputData_GroupItem.decode(Buffer1))
 				elseif Tag == 3 then
 					local Buffer2
-					Buffer2, v4645 = ProtoModule.readBuffer(Buf, v113)
+					Buffer2, v4658 = ProtoModule.readBuffer(Buf, v113)
 					NewModule.selected_group_id = buffer.tostring(Buffer2)
 				elseif Tag == 5 then
 					local Buffer3
-					Buffer3, v4645 = ProtoModule.readBuffer(Buf, v113)
+					Buffer3, v4658 = ProtoModule.readBuffer(Buf, v113)
 					table.insert(NewModule.visiting_groups, t.GroupSidebarInputData_GroupItem.decode(Buffer3))
 				elseif Tag == 6 then
 					local Buffer4
-					Buffer4, v4645 = ProtoModule.readBuffer(Buf, v113)
+					Buffer4, v4658 = ProtoModule.readBuffer(Buf, v113)
 					NewModule.initially_expanded_group_id = buffer.tostring(Buffer4)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v113)
@@ -24566,10 +24646,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4645 = ProtoModule.readFixed32(Buf, v113)
+				_, v4658 = ProtoModule.readFixed32(Buf, v113)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4645 = ProtoModule.readFixed64(Buf, v113)
+				_, v4658 = ProtoModule.readFixed64(Buf, v113)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -24671,7 +24751,8 @@ do
 	function Module149.new(p1)
 		-- upvalues: Module149 (copy)
 		return (setmetatable({
-			group_id = if p1 == nil or p1.group_id == nil then "" else p1.group_id
+			group_id = if p1 == nil or p1.group_id == nil then "" else p1.group_id,
+			has_no_rows = p1 ~= nil and p1.has_no_rows ~= nil and p1.has_no_rows
 		}, Module149))
 	end
 
@@ -24683,6 +24764,10 @@ do
 		if self.group_id ~= nil and self.group_id ~= "" then
 			local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeString(WriteTagResult, WriteTagResult2, self.group_id)
+		end
+		if self.has_no_rows then
+			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.varint)
+			Buf, Count = ProtoModule.writeVarInt(WriteTagResult1, WriteTagResult2_1, if self.has_no_rows then 1 else 0)
 		end
 		local Buf1 = buffer.create(Count)
 		buffer.copy(Buf1, 0, Buf, 0, Count)
@@ -24696,26 +24781,32 @@ do
 		local v114 = 0
 		while v114 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4670 = ProtoModule.readTag(Buf, v114)
+			Tag, Tag2, v4685 = ProtoModule.readTag(Buf, v114)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
-				local _
-				_, v4670 = ProtoModule.readVarInt(Buf, v114)
+				if Tag == 3 then
+					local VarInt
+					VarInt, v4685 = ProtoModule.readVarInt(Buf, v114)
+					NewModule.has_no_rows = VarInt ~= 0
+				else
+					local _
+					_, v4685 = ProtoModule.readVarInt(Buf, v114)
+				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4670 = ProtoModule.readBuffer(Buf, v114)
+					Buffer1, v4685 = ProtoModule.readBuffer(Buf, v114)
 					NewModule.group_id = buffer.tostring(Buffer1)
 				else
-					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v114)
-					v114 = VarInt2 + VarInt
+					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v114)
+					v114 = VarInt2 + VarInt1
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4670 = ProtoModule.readFixed32(Buf, v114)
+				_, v4685 = ProtoModule.readFixed32(Buf, v114)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4670 = ProtoModule.readFixed64(Buf, v114)
+				_, v4685 = ProtoModule.readFixed64(Buf, v114)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -24729,6 +24820,9 @@ do
 		if self.group_id ~= nil and self.group_id ~= "" then
 			t.groupId = self.group_id
 		end
+		if self.has_no_rows then
+			t.hasNoRows = self.has_no_rows
+		end
 		return t
 	end
 
@@ -24741,6 +24835,12 @@ do
 		end
 		if self.groupId ~= nil then
 			NewModule.group_id = self.groupId
+		end
+		if self.has_no_rows ~= nil then
+			NewModule.has_no_rows = self.has_no_rows
+		end
+		if self.hasNoRows ~= nil then
+			NewModule.has_no_rows = self.hasNoRows
 		end
 		return NewModule
 	end
@@ -24806,25 +24906,25 @@ do
 		local v115 = 0
 		while v115 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4708 = ProtoModule.readTag(Buf, v115)
+			Tag, Tag2, v4724 = ProtoModule.readTag(Buf, v115)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4708 = ProtoModule.readVarInt(Buf, v115)
+				_, v4724 = ProtoModule.readVarInt(Buf, v115)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4708 = ProtoModule.readBuffer(Buf, v115)
+					Buffer1, v4724 = ProtoModule.readBuffer(Buf, v115)
 					NewModule.group_id = buffer.tostring(Buffer1)
 				elseif Tag == 5 then
 					local Buffer2
-					Buffer2, v4708 = ProtoModule.readBuffer(Buf, v115)
+					Buffer2, v4724 = ProtoModule.readBuffer(Buf, v115)
 					local DecodeResult = t.GroupOverviewPaneInputData_EntryMapEntry.decode(Buffer2)
 					local NewResult = t.FeedEntry.new()
 					NewModule.entry_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
 				elseif Tag == 6 then
 					local Buffer3
-					Buffer3, v4708 = ProtoModule.readBuffer(Buf, v115)
+					Buffer3, v4724 = ProtoModule.readBuffer(Buf, v115)
 					local DecodeResult = t.GroupOverviewPaneInputData_EntryOrderMapEntry.decode(Buffer3)
 					local NewResult = t.EntryOrder.new()
 					NewModule.entry_order_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
@@ -24834,10 +24934,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4708 = ProtoModule.readFixed32(Buf, v115)
+				_, v4724 = ProtoModule.readFixed32(Buf, v115)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4708 = ProtoModule.readFixed64(Buf, v115)
+				_, v4724 = ProtoModule.readFixed64(Buf, v115)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -24958,19 +25058,19 @@ do
 		local v116 = 0
 		while v116 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4739 = ProtoModule.readTag(Buf, v116)
+			Tag, Tag2, v4755 = ProtoModule.readTag(Buf, v116)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4739 = ProtoModule.readVarInt(Buf, v116)
+				_, v4755 = ProtoModule.readVarInt(Buf, v116)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4739 = ProtoModule.readBuffer(Buf, v116)
+					Buffer1, v4755 = ProtoModule.readBuffer(Buf, v116)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4739 = ProtoModule.readBuffer(Buf, v116)
+					Buffer2, v4755 = ProtoModule.readBuffer(Buf, v116)
 					NewModule.value = t.FeedEntry.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v116)
@@ -24978,10 +25078,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4739 = ProtoModule.readFixed32(Buf, v116)
+				_, v4755 = ProtoModule.readFixed32(Buf, v116)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4739 = ProtoModule.readFixed64(Buf, v116)
+				_, v4755 = ProtoModule.readFixed64(Buf, v116)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -25059,19 +25159,19 @@ do
 		local v116 = 0
 		while v116 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4759 = ProtoModule.readTag(Buf, v116)
+			Tag, Tag2, v4775 = ProtoModule.readTag(Buf, v116)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4759 = ProtoModule.readVarInt(Buf, v116)
+				_, v4775 = ProtoModule.readVarInt(Buf, v116)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4759 = ProtoModule.readBuffer(Buf, v116)
+					Buffer1, v4775 = ProtoModule.readBuffer(Buf, v116)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4759 = ProtoModule.readBuffer(Buf, v116)
+					Buffer2, v4775 = ProtoModule.readBuffer(Buf, v116)
 					NewModule.value = t.EntryOrder.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v116)
@@ -25079,10 +25179,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4759 = ProtoModule.readFixed32(Buf, v116)
+				_, v4775 = ProtoModule.readFixed32(Buf, v116)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4759 = ProtoModule.readFixed64(Buf, v116)
+				_, v4775 = ProtoModule.readFixed64(Buf, v116)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -25167,23 +25267,23 @@ do
 		local v117 = 0
 		while v117 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4781 = ProtoModule.readTag(Buf, v117)
+			Tag, Tag2, v4797 = ProtoModule.readTag(Buf, v117)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4781 = ProtoModule.readVarInt(Buf, v117)
+				_, v4797 = ProtoModule.readVarInt(Buf, v117)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4781 = ProtoModule.readBuffer(Buf, v117)
+					Buffer1, v4797 = ProtoModule.readBuffer(Buf, v117)
 					NewModule.group_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4781 = ProtoModule.readBuffer(Buf, v117)
+					Buffer2, v4797 = ProtoModule.readBuffer(Buf, v117)
 					table.insert(NewModule.rows, buffer.tostring(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4781 = ProtoModule.readBuffer(Buf, v117)
+					Buffer3, v4797 = ProtoModule.readBuffer(Buf, v117)
 					table.insert(NewModule.forum_categories, t.GroupSidebarSectionInputData_ForumCategory.decode(Buffer3))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v117)
@@ -25191,10 +25291,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4781 = ProtoModule.readFixed32(Buf, v117)
+				_, v4797 = ProtoModule.readFixed32(Buf, v117)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4781 = ProtoModule.readFixed64(Buf, v117)
+				_, v4797 = ProtoModule.readFixed64(Buf, v117)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -25316,29 +25416,29 @@ do
 		local v118 = 0
 		while v118 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4810 = ProtoModule.readTag(Buf, v118)
+			Tag, Tag2, v4826 = ProtoModule.readTag(Buf, v118)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 4 then
 					local VarInt
-					VarInt, v4810 = ProtoModule.readVarInt(Buf, v118)
+					VarInt, v4826 = ProtoModule.readVarInt(Buf, v118)
 					NewModule.is_restricted = VarInt ~= 0
 				else
 					local _
-					_, v4810 = ProtoModule.readVarInt(Buf, v118)
+					_, v4826 = ProtoModule.readVarInt(Buf, v118)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4810 = ProtoModule.readBuffer(Buf, v118)
+					Buffer1, v4826 = ProtoModule.readBuffer(Buf, v118)
 					NewModule.category_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4810 = ProtoModule.readBuffer(Buf, v118)
+					Buffer2, v4826 = ProtoModule.readBuffer(Buf, v118)
 					NewModule.short_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4810 = ProtoModule.readBuffer(Buf, v118)
+					Buffer3, v4826 = ProtoModule.readBuffer(Buf, v118)
 					NewModule.name = buffer.tostring(Buffer3)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v118)
@@ -25346,10 +25446,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4810 = ProtoModule.readFixed32(Buf, v118)
+				_, v4826 = ProtoModule.readFixed32(Buf, v118)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4810 = ProtoModule.readFixed64(Buf, v118)
+				_, v4826 = ProtoModule.readFixed64(Buf, v118)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -25448,19 +25548,19 @@ do
 		local v118 = 0
 		while v118 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4832 = ProtoModule.readTag(Buf, v118)
+			Tag, Tag2, v4848 = ProtoModule.readTag(Buf, v118)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4832 = ProtoModule.readVarInt(Buf, v118)
+				_, v4848 = ProtoModule.readVarInt(Buf, v118)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4832 = ProtoModule.readBuffer(Buf, v118)
+					Buffer1, v4848 = ProtoModule.readBuffer(Buf, v118)
 					NewModule.group_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4832 = ProtoModule.readBuffer(Buf, v118)
+					Buffer2, v4848 = ProtoModule.readBuffer(Buf, v118)
 					NewModule.header = t.GroupHeaderData.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v118)
@@ -25468,10 +25568,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4832 = ProtoModule.readFixed32(Buf, v118)
+				_, v4848 = ProtoModule.readFixed32(Buf, v118)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4832 = ProtoModule.readFixed64(Buf, v118)
+				_, v4848 = ProtoModule.readFixed64(Buf, v118)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -25531,7 +25631,10 @@ do
 			member_count = if p1 == nil or p1.member_count == nil then nil else p1.member_count,
 			is_verified = p1 ~= nil and p1.is_verified ~= nil and p1.is_verified,
 			name = if p1 == nil or p1.name == nil then "" else p1.name,
-			owner_is_verified = p1 ~= nil and p1.owner_is_verified ~= nil and p1.owner_is_verified
+			owner_is_verified = p1 ~= nil and p1.owner_is_verified ~= nil and p1.owner_is_verified,
+			is_graceful_degradation_enabled = p1 ~= nil and p1.is_graceful_degradation_enabled ~= nil and p1.is_graceful_degradation_enabled,
+			owner_user_id = if p1 == nil or p1.owner_user_id == nil then nil else p1.owner_user_id,
+			is_verification_required_to_join = p1 ~= nil and p1.is_verification_required_to_join ~= nil and p1.is_verification_required_to_join
 		}, Module156))
 	end
 
@@ -25549,52 +25652,64 @@ do
 			Buf, Count = ProtoModule.writeVarInt(WriteTagResult1, WriteTagResult2_1, self.cover_photo_id)
 		end
 		if self.owner_name ~= nil then
-			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult4, WriteTagResult2_3, self.owner_name)
+			local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, self.owner_name)
 		end
 		if self.role_name ~= nil then
-			local WriteTagResult6, WriteTagResult2_5 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult6, WriteTagResult2_5, self.role_name)
+			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeString(WriteTagResult4, WriteTagResult2_3, self.role_name)
 		end
 		if self.buttons ~= nil and #self.buttons > 0 then
 			for _, button in self.buttons do
-				local WriteTagResult7, WriteTagResult2_6 = ProtoModule.writeTag(Buf, Count, 5, ProtoModule.wireTypes.varint)
-				Buf, Count = ProtoModule.writeVarInt(WriteTagResult7, WriteTagResult2_6, t.GroupHeaderAction.toNumber(button))
+				local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 5, ProtoModule.wireTypes.varint)
+				Buf, Count = ProtoModule.writeVarInt(WriteTagResult5, WriteTagResult2_4, t.GroupHeaderAction.toNumber(button))
 			end
 		end
 		if self.menu_items ~= nil and #self.menu_items > 0 then
 			for _, menuItem in self.menu_items do
-				local WriteTagResult9, WriteTagResult2_8 = ProtoModule.writeTag(Buf, Count, 6, ProtoModule.wireTypes.varint)
-				Buf, Count = ProtoModule.writeVarInt(WriteTagResult9, WriteTagResult2_8, t.GroupHeaderAction.toNumber(menuItem))
+				local WriteTagResult6, WriteTagResult2_5 = ProtoModule.writeTag(Buf, Count, 6, ProtoModule.wireTypes.varint)
+				Buf, Count = ProtoModule.writeVarInt(WriteTagResult6, WriteTagResult2_5, t.GroupHeaderAction.toNumber(menuItem))
 			end
 		end
 		if self.join_disabled_reason ~= nil then
-			local WriteTagResult10, WriteTagResult2_9 = ProtoModule.writeTag(Buf, Count, 7, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult10, WriteTagResult2_9, self.join_disabled_reason)
+			local WriteTagResult7, WriteTagResult2_6 = ProtoModule.writeTag(Buf, Count, 7, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeString(WriteTagResult7, WriteTagResult2_6, self.join_disabled_reason)
 		end
 		if self.state ~= nil and (self.state ~= nil and self.state ~= 0 or self.state ~= t.GroupAccessState.fromNumber(0)) then
 			local WriteTagResult8, WriteTagResult2_7 = ProtoModule.writeTag(Buf, Count, 8, ProtoModule.wireTypes.varint)
 			Buf, Count = ProtoModule.writeVarInt(WriteTagResult8, WriteTagResult2_7, t.GroupAccessState.toNumber(self.state))
 		end
 		if self.discovery_type ~= nil and (self.discovery_type ~= nil and self.discovery_type ~= 0 or self.discovery_type ~= t.GroupDiscoveryType.fromNumber(0)) then
-			local WriteTagResult11, WriteTagResult2_10 = ProtoModule.writeTag(Buf, Count, 9, ProtoModule.wireTypes.varint)
-			Buf, Count = ProtoModule.writeVarInt(WriteTagResult11, WriteTagResult2_10, t.GroupDiscoveryType.toNumber(self.discovery_type))
+			local WriteTagResult9, WriteTagResult2_8 = ProtoModule.writeTag(Buf, Count, 9, ProtoModule.wireTypes.varint)
+			Buf, Count = ProtoModule.writeVarInt(WriteTagResult9, WriteTagResult2_8, t.GroupDiscoveryType.toNumber(self.discovery_type))
 		end
 		if self.member_count ~= nil then
-			local WriteTagResult12, WriteTagResult2_11 = ProtoModule.writeTag(Buf, Count, 10, ProtoModule.wireTypes.varint)
-			Buf, Count = ProtoModule.writeVarInt(WriteTagResult12, WriteTagResult2_11, self.member_count)
+			local WriteTagResult10, WriteTagResult2_9 = ProtoModule.writeTag(Buf, Count, 10, ProtoModule.wireTypes.varint)
+			Buf, Count = ProtoModule.writeVarInt(WriteTagResult10, WriteTagResult2_9, self.member_count)
 		end
 		if self.is_verified then
-			local WriteTagResult13, WriteTagResult2_12 = ProtoModule.writeTag(Buf, Count, 11, ProtoModule.wireTypes.varint)
-			Buf, Count = ProtoModule.writeVarInt(WriteTagResult13, WriteTagResult2_12, if self.is_verified then 1 else 0)
+			local WriteTagResult11, WriteTagResult2_10 = ProtoModule.writeTag(Buf, Count, 11, ProtoModule.wireTypes.varint)
+			Buf, Count = ProtoModule.writeVarInt(WriteTagResult11, WriteTagResult2_10, if self.is_verified then 1 else 0)
 		end
 		if self.name ~= nil and self.name ~= "" then
-			local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(Buf, Count, 12, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, self.name)
+			local WriteTagResult12, WriteTagResult2_11 = ProtoModule.writeTag(Buf, Count, 12, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeString(WriteTagResult12, WriteTagResult2_11, self.name)
 		end
 		if self.owner_is_verified then
-			local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 13, ProtoModule.wireTypes.varint)
-			Buf, Count = ProtoModule.writeVarInt(WriteTagResult5, WriteTagResult2_4, if self.owner_is_verified then 1 else 0)
+			local WriteTagResult14, WriteTagResult2_13 = ProtoModule.writeTag(Buf, Count, 13, ProtoModule.wireTypes.varint)
+			Buf, Count = ProtoModule.writeVarInt(WriteTagResult14, WriteTagResult2_13, if self.owner_is_verified then 1 else 0)
+		end
+		if self.is_graceful_degradation_enabled then
+			local WriteTagResult15, WriteTagResult2_14 = ProtoModule.writeTag(Buf, Count, 14, ProtoModule.wireTypes.varint)
+			Buf, Count = ProtoModule.writeVarInt(WriteTagResult15, WriteTagResult2_14, if self.is_graceful_degradation_enabled then 1 else 0)
+		end
+		if self.owner_user_id ~= nil then
+			local WriteTagResult13, WriteTagResult2_12 = ProtoModule.writeTag(Buf, Count, 15, ProtoModule.wireTypes.varint)
+			Buf, Count = ProtoModule.writeVarInt(WriteTagResult13, WriteTagResult2_12, self.owner_user_id)
+		end
+		if self.is_verification_required_to_join then
+			local WriteTagResult16, WriteTagResult2_15 = ProtoModule.writeTag(Buf, Count, 16, ProtoModule.wireTypes.varint)
+			Buf, Count = ProtoModule.writeVarInt(WriteTagResult16, WriteTagResult2_15, if self.is_verification_required_to_join then 1 else 0)
 		end
 		local Buf1 = buffer.create(Count)
 		buffer.copy(Buf1, 0, Buf, 0, Count)
@@ -25608,72 +25723,82 @@ do
 		local v119 = 0
 		while v119 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4873 = ProtoModule.readTag(Buf, v119)
+			Tag, Tag2, v4895 = ProtoModule.readTag(Buf, v119)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
-					NewModule.cover_photo_id, v4873 = ProtoModule.readVarIntI64(Buf, v119)
+					NewModule.cover_photo_id, v4895 = ProtoModule.readVarIntI64(Buf, v119)
 				elseif Tag == 5 then
 					local VarIntI32
-					VarIntI32, v4873 = ProtoModule.readVarIntI32(Buf, v119)
+					VarIntI32, v4895 = ProtoModule.readVarIntI32(Buf, v119)
 					table.insert(NewModule.buttons, t.GroupHeaderAction.fromNumber(VarIntI32) or VarIntI32)
 				elseif Tag == 6 then
 					local VarIntI32_1
-					VarIntI32_1, v4873 = ProtoModule.readVarIntI32(Buf, v119)
+					VarIntI32_1, v4895 = ProtoModule.readVarIntI32(Buf, v119)
 					table.insert(NewModule.menu_items, t.GroupHeaderAction.fromNumber(VarIntI32_1) or VarIntI32_1)
 				elseif Tag == 8 then
 					local VarIntI32_2
-					VarIntI32_2, v4873 = ProtoModule.readVarIntI32(Buf, v119)
+					VarIntI32_2, v4895 = ProtoModule.readVarIntI32(Buf, v119)
 					NewModule.state = t.GroupAccessState.fromNumber(VarIntI32_2) or VarIntI32_2
 				elseif Tag == 9 then
 					local VarIntI32_3
-					VarIntI32_3, v4873 = ProtoModule.readVarIntI32(Buf, v119)
+					VarIntI32_3, v4895 = ProtoModule.readVarIntI32(Buf, v119)
 					NewModule.discovery_type = t.GroupDiscoveryType.fromNumber(VarIntI32_3) or VarIntI32_3
 				elseif Tag == 10 then
-					NewModule.member_count, v4873 = ProtoModule.readVarIntI64(Buf, v119)
+					NewModule.member_count, v4895 = ProtoModule.readVarIntI64(Buf, v119)
 				elseif Tag == 11 then
 					local VarInt
-					VarInt, v4873 = ProtoModule.readVarInt(Buf, v119)
+					VarInt, v4895 = ProtoModule.readVarInt(Buf, v119)
 					NewModule.is_verified = VarInt ~= 0
 				elseif Tag == 13 then
 					local VarInt1
-					VarInt1, v4873 = ProtoModule.readVarInt(Buf, v119)
+					VarInt1, v4895 = ProtoModule.readVarInt(Buf, v119)
 					NewModule.owner_is_verified = VarInt1 ~= 0
+				elseif Tag == 14 then
+					local VarInt3
+					VarInt3, v4895 = ProtoModule.readVarInt(Buf, v119)
+					NewModule.is_graceful_degradation_enabled = VarInt3 ~= 0
+				elseif Tag == 15 then
+					NewModule.owner_user_id, v4895 = ProtoModule.readVarIntI64(Buf, v119)
+				elseif Tag == 16 then
+					local VarInt4
+					VarInt4, v4895 = ProtoModule.readVarInt(Buf, v119)
+					NewModule.is_verification_required_to_join = VarInt4 ~= 0
 				else
 					local _
-					_, v4873 = ProtoModule.readVarInt(Buf, v119)
+					_, v4895 = ProtoModule.readVarInt(Buf, v119)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
-					local Buffer3
-					Buffer3, v4873 = ProtoModule.readBuffer(Buf, v119)
-					NewModule.description = buffer.tostring(Buffer3)
-				elseif Tag == 3 then
-					local Buffer4
-					Buffer4, v4873 = ProtoModule.readBuffer(Buf, v119)
-					NewModule.owner_name = buffer.tostring(Buffer4)
-				elseif Tag == 4 then
-					local Buffer5
-					Buffer5, v4873 = ProtoModule.readBuffer(Buf, v119)
-					NewModule.role_name = buffer.tostring(Buffer5)
-				elseif Tag == 7 then
 					local Buffer1
-					Buffer1, v4873 = ProtoModule.readBuffer(Buf, v119)
-					NewModule.join_disabled_reason = buffer.tostring(Buffer1)
-				elseif Tag == 12 then
+					Buffer1, v4895 = ProtoModule.readBuffer(Buf, v119)
+					NewModule.description = buffer.tostring(Buffer1)
+				elseif Tag == 3 then
 					local Buffer2
-					Buffer2, v4873 = ProtoModule.readBuffer(Buf, v119)
-					NewModule.name = buffer.tostring(Buffer2)
+					Buffer2, v4895 = ProtoModule.readBuffer(Buf, v119)
+					NewModule.owner_name = buffer.tostring(Buffer2)
+				elseif Tag == 4 then
+					local Buffer3
+					Buffer3, v4895 = ProtoModule.readBuffer(Buf, v119)
+					NewModule.role_name = buffer.tostring(Buffer3)
+				elseif Tag == 7 then
+					local Buffer4
+					Buffer4, v4895 = ProtoModule.readBuffer(Buf, v119)
+					NewModule.join_disabled_reason = buffer.tostring(Buffer4)
+				elseif Tag == 12 then
+					local Buffer5
+					Buffer5, v4895 = ProtoModule.readBuffer(Buf, v119)
+					NewModule.name = buffer.tostring(Buffer5)
 				else
 					local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v119)
 					v119 = VarInt2_1 + VarInt2
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4873 = ProtoModule.readFixed32(Buf, v119)
+				_, v4895 = ProtoModule.readFixed32(Buf, v119)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4873 = ProtoModule.readFixed64(Buf, v119)
+				_, v4895 = ProtoModule.readFixed64(Buf, v119)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -25733,6 +25858,15 @@ do
 		end
 		if self.owner_is_verified then
 			t1.ownerIsVerified = self.owner_is_verified
+		end
+		if self.is_graceful_degradation_enabled then
+			t1.isGracefulDegradationEnabled = self.is_graceful_degradation_enabled
+		end
+		if self.owner_user_id ~= nil then
+			t1.ownerUserId = self.owner_user_id
+		end
+		if self.is_verification_required_to_join then
+			t1.isVerificationRequiredToJoin = self.is_verification_required_to_join
 		end
 		return t1
 	end
@@ -25822,6 +25956,24 @@ do
 		if self.ownerIsVerified ~= nil then
 			NewModule.owner_is_verified = self.ownerIsVerified
 		end
+		if self.is_graceful_degradation_enabled ~= nil then
+			NewModule.is_graceful_degradation_enabled = self.is_graceful_degradation_enabled
+		end
+		if self.isGracefulDegradationEnabled ~= nil then
+			NewModule.is_graceful_degradation_enabled = self.isGracefulDegradationEnabled
+		end
+		if self.owner_user_id ~= nil then
+			NewModule.owner_user_id = self.owner_user_id
+		end
+		if self.ownerUserId ~= nil then
+			NewModule.owner_user_id = self.ownerUserId
+		end
+		if self.is_verification_required_to_join ~= nil then
+			NewModule.is_verification_required_to_join = self.is_verification_required_to_join
+		end
+		if self.isVerificationRequiredToJoin ~= nil then
+			NewModule.is_verification_required_to_join = self.isVerificationRequiredToJoin
+		end
 		return NewModule
 	end
 
@@ -25903,47 +26055,47 @@ do
 		local v120 = 0
 		while v120 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4921 = ProtoModule.readTag(Buf, v120)
+			Tag, Tag2, v4945 = ProtoModule.readTag(Buf, v120)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4921 = ProtoModule.readVarInt(Buf, v120)
+				_, v4945 = ProtoModule.readVarInt(Buf, v120)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4921 = ProtoModule.readBuffer(Buf, v120)
+					Buffer1, v4945 = ProtoModule.readBuffer(Buf, v120)
 					NewModule.community_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4921 = ProtoModule.readBuffer(Buf, v120)
+					Buffer2, v4945 = ProtoModule.readBuffer(Buf, v120)
 					NewModule.announcement_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v4921 = ProtoModule.readBuffer(Buf, v120)
+					Buffer3, v4945 = ProtoModule.readBuffer(Buf, v120)
 					NewModule.message_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v4921 = ProtoModule.readBuffer(Buf, v120)
+					Buffer4, v4945 = ProtoModule.readBuffer(Buf, v120)
 					NewModule.title = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v4921 = ProtoModule.readBuffer(Buf, v120)
+					Buffer5, v4945 = ProtoModule.readBuffer(Buf, v120)
 					NewModule.body = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v4921 = ProtoModule.readBuffer(Buf, v120)
+					Buffer6, v4945 = ProtoModule.readBuffer(Buf, v120)
 					NewModule.creator_key = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v4921 = ProtoModule.readBuffer(Buf, v120)
+					Buffer7, v4945 = ProtoModule.readBuffer(Buf, v120)
 					NewModule.creator_role_name = buffer.tostring(Buffer7)
 				elseif Tag == 8 then
 					local Buffer8
-					Buffer8, v4921 = ProtoModule.readBuffer(Buf, v120)
+					Buffer8, v4945 = ProtoModule.readBuffer(Buf, v120)
 					NewModule.media_asset_id = buffer.tostring(Buffer8)
 				elseif Tag == 9 then
 					local Buffer9
-					Buffer9, v4921 = ProtoModule.readBuffer(Buf, v120)
+					Buffer9, v4945 = ProtoModule.readBuffer(Buf, v120)
 					NewModule.created_time = TimestampModule.Timestamp.decode(Buffer9)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v120)
@@ -25951,10 +26103,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4921 = ProtoModule.readFixed32(Buf, v120)
+				_, v4945 = ProtoModule.readFixed32(Buf, v120)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4921 = ProtoModule.readFixed64(Buf, v120)
+				_, v4945 = ProtoModule.readFixed64(Buf, v120)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -26104,27 +26256,27 @@ do
 		local v120 = 0
 		while v120 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4951 = ProtoModule.readTag(Buf, v120)
+			Tag, Tag2, v4975 = ProtoModule.readTag(Buf, v120)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
-					NewModule.reaction_count, v4951 = ProtoModule.readVarIntI32(Buf, v120)
+					NewModule.reaction_count, v4975 = ProtoModule.readVarIntI32(Buf, v120)
 				elseif Tag == 4 then
 					local VarInt
-					VarInt, v4951 = ProtoModule.readVarInt(Buf, v120)
+					VarInt, v4975 = ProtoModule.readVarInt(Buf, v120)
 					NewModule.has_user_applied_reaction = VarInt ~= 0
 				else
 					local _
-					_, v4951 = ProtoModule.readVarInt(Buf, v120)
+					_, v4975 = ProtoModule.readVarInt(Buf, v120)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4951 = ProtoModule.readBuffer(Buf, v120)
+					Buffer1, v4975 = ProtoModule.readBuffer(Buf, v120)
 					NewModule.reaction_type = buffer.tostring(Buffer1)
 				elseif Tag == 3 then
 					local Buffer2
-					Buffer2, v4951 = ProtoModule.readBuffer(Buf, v120)
+					Buffer2, v4975 = ProtoModule.readBuffer(Buf, v120)
 					NewModule.emote_id = buffer.tostring(Buffer2)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v120)
@@ -26132,10 +26284,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4951 = ProtoModule.readFixed32(Buf, v120)
+				_, v4975 = ProtoModule.readFixed32(Buf, v120)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4951 = ProtoModule.readFixed64(Buf, v120)
+				_, v4975 = ProtoModule.readFixed64(Buf, v120)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -26234,19 +26386,19 @@ do
 		local v121 = 0
 		while v121 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v4971 = ProtoModule.readTag(Buf, v121)
+			Tag, Tag2, v4995 = ProtoModule.readTag(Buf, v121)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v4971 = ProtoModule.readVarInt(Buf, v121)
+				_, v4995 = ProtoModule.readVarInt(Buf, v121)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v4971 = ProtoModule.readBuffer(Buf, v121)
+					Buffer1, v4995 = ProtoModule.readBuffer(Buf, v121)
 					NewModule.reaction_type = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v4971 = ProtoModule.readBuffer(Buf, v121)
+					Buffer2, v4995 = ProtoModule.readBuffer(Buf, v121)
 					NewModule.emote_id = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v121)
@@ -26254,10 +26406,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v4971 = ProtoModule.readFixed32(Buf, v121)
+				_, v4995 = ProtoModule.readFixed32(Buf, v121)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v4971 = ProtoModule.readFixed64(Buf, v121)
+				_, v4995 = ProtoModule.readFixed64(Buf, v121)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -26411,73 +26563,73 @@ do
 		local v122 = 0
 		while v122 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5020 = ProtoModule.readTag(Buf, v122)
+			Tag, Tag2, v5044 = ProtoModule.readTag(Buf, v122)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 12 then
 					local VarInt
-					VarInt, v5020 = ProtoModule.readVarInt(Buf, v122)
+					VarInt, v5044 = ProtoModule.readVarInt(Buf, v122)
 					NewModule.are_reaction_counts_visible = VarInt ~= 0
 				elseif Tag == 15 then
 					local VarInt1
-					VarInt1, v5020 = ProtoModule.readVarInt(Buf, v122)
+					VarInt1, v5044 = ProtoModule.readVarInt(Buf, v122)
 					NewModule.can_react = VarInt1 ~= 0
 				else
 					local _
-					_, v5020 = ProtoModule.readVarInt(Buf, v122)
+					_, v5044 = ProtoModule.readVarInt(Buf, v122)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer1, v5044 = ProtoModule.readBuffer(Buf, v122)
 					NewModule.group_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer2, v5044 = ProtoModule.readBuffer(Buf, v122)
 					NewModule.announcement_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer3, v5044 = ProtoModule.readBuffer(Buf, v122)
 					NewModule.message_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer4, v5044 = ProtoModule.readBuffer(Buf, v122)
 					NewModule.title = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer5, v5044 = ProtoModule.readBuffer(Buf, v122)
 					NewModule.body = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer6, v5044 = ProtoModule.readBuffer(Buf, v122)
 					NewModule.creator_key = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer8
-					Buffer8, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer8, v5044 = ProtoModule.readBuffer(Buf, v122)
 					NewModule.creator_role_name = buffer.tostring(Buffer8)
 				elseif Tag == 8 then
 					local Buffer9
-					Buffer9, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer9, v5044 = ProtoModule.readBuffer(Buf, v122)
 					NewModule.media_asset_id = buffer.tostring(Buffer9)
 				elseif Tag == 9 then
 					local Buffer10
-					Buffer10, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer10, v5044 = ProtoModule.readBuffer(Buf, v122)
 					NewModule.created_time = TimestampModule.Timestamp.decode(Buffer10)
 				elseif Tag == 10 then
 					local Buffer11
-					Buffer11, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer11, v5044 = ProtoModule.readBuffer(Buf, v122)
 					NewModule.custom_form = CustomFormDataModule.CustomFormData.decode(Buffer11)
 				elseif Tag == 11 then
 					local Buffer12
-					Buffer12, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer12, v5044 = ProtoModule.readBuffer(Buf, v122)
 					table.insert(NewModule.reactions, t.ReactionInputData.decode(Buffer12))
 				elseif Tag == 13 then
 					local Buffer7
-					Buffer7, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer7, v5044 = ProtoModule.readBuffer(Buf, v122)
 					table.insert(NewModule.available_reactions, t.AvailableReactionInputData.decode(Buffer7))
 				elseif Tag == 14 then
 					local Buffer13
-					Buffer13, v5020 = ProtoModule.readBuffer(Buf, v122)
+					Buffer13, v5044 = ProtoModule.readBuffer(Buf, v122)
 					NewModule.reaction_entity_id = buffer.tostring(Buffer13)
 				else
 					local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v122)
@@ -26485,10 +26637,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5020 = ProtoModule.readFixed32(Buf, v122)
+				_, v5044 = ProtoModule.readFixed32(Buf, v122)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5020 = ProtoModule.readFixed64(Buf, v122)
+				_, v5044 = ProtoModule.readFixed64(Buf, v122)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -26762,59 +26914,59 @@ do
 		local v123 = 0
 		while v123 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5088 = ProtoModule.readTag(Buf, v123)
+			Tag, Tag2, v5112 = ProtoModule.readTag(Buf, v123)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 7 then
 					local VarInt
-					VarInt, v5088 = ProtoModule.readVarInt(Buf, v123)
+					VarInt, v5112 = ProtoModule.readVarInt(Buf, v123)
 					NewModule.use_promotional_platform_messaging = VarInt ~= 0
 				else
 					local _
-					_, v5088 = ProtoModule.readVarInt(Buf, v123)
+					_, v5112 = ProtoModule.readVarInt(Buf, v123)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5088 = ProtoModule.readBuffer(Buf, v123)
+					Buffer1, v5112 = ProtoModule.readBuffer(Buf, v123)
 					local DecodeResult = t.BuyRobuxPageInputData_SectionMapEntry.decode(Buffer1)
 					local NewResult = t.FeedEntry.new()
 					NewModule.section_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5088 = ProtoModule.readBuffer(Buf, v123)
+					Buffer2, v5112 = ProtoModule.readBuffer(Buf, v123)
 					table.insert(NewModule.section_order, buffer.tostring(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v5088 = ProtoModule.readBuffer(Buf, v123)
+					Buffer3, v5112 = ProtoModule.readBuffer(Buf, v123)
 					NewModule.terms_url_path = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v5088 = ProtoModule.readBuffer(Buf, v123)
+					Buffer4, v5112 = ProtoModule.readBuffer(Buf, v123)
 					NewModule.payment_session_id = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v5088 = ProtoModule.readBuffer(Buf, v123)
+					Buffer5, v5112 = ProtoModule.readBuffer(Buf, v123)
 					NewModule.purchase_flow_id = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v5088 = ProtoModule.readBuffer(Buf, v123)
+					Buffer6, v5112 = ProtoModule.readBuffer(Buf, v123)
 					NewModule.login_redirect_pathname = buffer.tostring(Buffer6)
 				elseif Tag == 8 then
 					local Buffer7
-					Buffer7, v5088 = ProtoModule.readBuffer(Buf, v123)
+					Buffer7, v5112 = ProtoModule.readBuffer(Buf, v123)
 					NewModule.transfers = t.BuyRobuxTransfersInputData.decode(Buffer7)
 				elseif Tag == 9 then
 					local Buffer8
-					Buffer8, v5088 = ProtoModule.readBuffer(Buf, v123)
+					Buffer8, v5112 = ProtoModule.readBuffer(Buf, v123)
 					NewModule.system_banner = t.TextInputData.decode(Buffer8)
 				elseif Tag == 10 then
 					local Buffer9
-					Buffer9, v5088 = ProtoModule.readBuffer(Buf, v123)
+					Buffer9, v5112 = ProtoModule.readBuffer(Buf, v123)
 					NewModule.faq = t.BuyRobuxFaqInputData.decode(Buffer9)
 				elseif Tag == 11 then
 					local Buffer10
-					Buffer10, v5088 = ProtoModule.readBuffer(Buf, v123)
+					Buffer10, v5112 = ProtoModule.readBuffer(Buf, v123)
 					NewModule.analytics = t.BuyRobuxPageAnalyticsData.decode(Buffer10)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v123)
@@ -26822,10 +26974,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5088 = ProtoModule.readFixed32(Buf, v123)
+				_, v5112 = ProtoModule.readFixed32(Buf, v123)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5088 = ProtoModule.readFixed64(Buf, v123)
+				_, v5112 = ProtoModule.readFixed64(Buf, v123)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -27009,19 +27161,19 @@ do
 		local v124 = 0
 		while v124 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5125 = ProtoModule.readTag(Buf, v124)
+			Tag, Tag2, v5149 = ProtoModule.readTag(Buf, v124)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5125 = ProtoModule.readVarInt(Buf, v124)
+				_, v5149 = ProtoModule.readVarInt(Buf, v124)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5125 = ProtoModule.readBuffer(Buf, v124)
+					Buffer1, v5149 = ProtoModule.readBuffer(Buf, v124)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5125 = ProtoModule.readBuffer(Buf, v124)
+					Buffer2, v5149 = ProtoModule.readBuffer(Buf, v124)
 					NewModule.value = t.FeedEntry.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v124)
@@ -27029,10 +27181,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5125 = ProtoModule.readFixed32(Buf, v124)
+				_, v5149 = ProtoModule.readFixed32(Buf, v124)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5125 = ProtoModule.readFixed64(Buf, v124)
+				_, v5149 = ProtoModule.readFixed64(Buf, v124)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -27122,31 +27274,31 @@ do
 		local v125 = 0
 		while v125 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5150 = ProtoModule.readTag(Buf, v125)
+			Tag, Tag2, v5174 = ProtoModule.readTag(Buf, v125)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5150 = ProtoModule.readVarInt(Buf, v125)
+				_, v5174 = ProtoModule.readVarInt(Buf, v125)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5150 = ProtoModule.readBuffer(Buf, v125)
+					Buffer1, v5174 = ProtoModule.readBuffer(Buf, v125)
 					NewModule.section_names = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5150 = ProtoModule.readBuffer(Buf, v125)
+					Buffer2, v5174 = ProtoModule.readBuffer(Buf, v125)
 					NewModule.robux_package_ids = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v5150 = ProtoModule.readBuffer(Buf, v125)
+					Buffer3, v5174 = ProtoModule.readBuffer(Buf, v125)
 					NewModule.subscription_product_ids = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v5150 = ProtoModule.readBuffer(Buf, v125)
+					Buffer4, v5174 = ProtoModule.readBuffer(Buf, v125)
 					NewModule.limited_time_bonus_item_ids = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v5150 = ProtoModule.readBuffer(Buf, v125)
+					Buffer5, v5174 = ProtoModule.readBuffer(Buf, v125)
 					NewModule.personalized_bonus_item = buffer.tostring(Buffer5)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v125)
@@ -27154,10 +27306,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5150 = ProtoModule.readFixed32(Buf, v125)
+				_, v5174 = ProtoModule.readFixed32(Buf, v125)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5150 = ProtoModule.readFixed64(Buf, v125)
+				_, v5174 = ProtoModule.readFixed64(Buf, v125)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -27270,19 +27422,19 @@ do
 		local v125 = 0
 		while v125 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5173 = ProtoModule.readTag(Buf, v125)
+			Tag, Tag2, v5197 = ProtoModule.readTag(Buf, v125)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5173 = ProtoModule.readVarInt(Buf, v125)
+				_, v5197 = ProtoModule.readVarInt(Buf, v125)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5173 = ProtoModule.readBuffer(Buf, v125)
+					Buffer1, v5197 = ProtoModule.readBuffer(Buf, v125)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5173 = ProtoModule.readBuffer(Buf, v125)
+					Buffer2, v5197 = ProtoModule.readBuffer(Buf, v125)
 					table.insert(NewModule.items, t.BuyRobuxFaqItemInputData.decode(Buffer2))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v125)
@@ -27290,10 +27442,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5173 = ProtoModule.readFixed32(Buf, v125)
+				_, v5197 = ProtoModule.readFixed32(Buf, v125)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5173 = ProtoModule.readFixed64(Buf, v125)
+				_, v5197 = ProtoModule.readFixed64(Buf, v125)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -27379,19 +27531,19 @@ do
 		local v126 = 0
 		while v126 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5195 = ProtoModule.readTag(Buf, v126)
+			Tag, Tag2, v5219 = ProtoModule.readTag(Buf, v126)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5195 = ProtoModule.readVarInt(Buf, v126)
+				_, v5219 = ProtoModule.readVarInt(Buf, v126)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5195 = ProtoModule.readBuffer(Buf, v126)
+					Buffer1, v5219 = ProtoModule.readBuffer(Buf, v126)
 					NewModule.question = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5195 = ProtoModule.readBuffer(Buf, v126)
+					Buffer2, v5219 = ProtoModule.readBuffer(Buf, v126)
 					NewModule.answer = t.TextInputData.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v126)
@@ -27399,10 +27551,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5195 = ProtoModule.readFixed32(Buf, v126)
+				_, v5219 = ProtoModule.readFixed32(Buf, v126)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5195 = ProtoModule.readFixed64(Buf, v126)
+				_, v5219 = ProtoModule.readFixed64(Buf, v126)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -27533,90 +27685,90 @@ do
 		local v127 = 0
 		while v127 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5246 = ProtoModule.readTag(Buf, v127)
+			Tag, Tag2, v5270 = ProtoModule.readTag(Buf, v127)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 1 then
 					local VarInt
-					VarInt, v5246 = ProtoModule.readVarInt(Buf, v127)
+					VarInt, v5270 = ProtoModule.readVarInt(Buf, v127)
 					NewModule.is_primary = VarInt ~= 0
 				elseif Tag == 4 then
 					local VarInt1
-					VarInt1, v5246 = ProtoModule.readVarInt(Buf, v127)
+					VarInt1, v5270 = ProtoModule.readVarInt(Buf, v127)
 					NewModule.show_personalized_recommendations_menu = VarInt1 ~= 0
 				else
 					local _
-					_, v5246 = ProtoModule.readVarInt(Buf, v127)
+					_, v5270 = ProtoModule.readVarInt(Buf, v127)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 2 then
 					local Buffer1
-					Buffer1, v5246 = ProtoModule.readBuffer(Buf, v127)
+					Buffer1, v5270 = ProtoModule.readBuffer(Buf, v127)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 3 then
 					local Buffer2
-					Buffer2, v5246 = ProtoModule.readBuffer(Buf, v127)
+					Buffer2, v5270 = ProtoModule.readBuffer(Buf, v127)
 					NewModule.subtitle = buffer.tostring(Buffer2)
 				elseif Tag == 5 then
 					local Buffer3
-					Buffer3, v5246 = ProtoModule.readBuffer(Buf, v127)
+					Buffer3, v5270 = ProtoModule.readBuffer(Buf, v127)
 					NewModule.personalized_recommendations_menu_text = buffer.tostring(Buffer3)
 				elseif Tag == 6 then
 					local Buffer4
-					Buffer4, v5246 = ProtoModule.readBuffer(Buf, v127)
+					Buffer4, v5270 = ProtoModule.readBuffer(Buf, v127)
 					NewModule.report_item_menu_text = buffer.tostring(Buffer4)
 				elseif Tag == 10 then
 					local Buffer6
-					Buffer6, v5246 = ProtoModule.readBuffer(Buf, v127)
+					Buffer6, v5270 = ProtoModule.readBuffer(Buf, v127)
 					NewModule.section = {
 						type = "products_list",
 						value = t.BuyRobuxProductsListSectionInputData.decode(Buffer6)
 					}
 				elseif Tag == 11 then
 					local Buffer7
-					Buffer7, v5246 = ProtoModule.readBuffer(Buf, v127)
+					Buffer7, v5270 = ProtoModule.readBuffer(Buf, v127)
 					NewModule.section = {
 						type = "personalized_bonus",
 						value = t.BuyRobuxPersonalizedBonusSectionInputData.decode(Buffer7)
 					}
 				elseif Tag == 12 then
 					local Buffer8
-					Buffer8, v5246 = ProtoModule.readBuffer(Buf, v127)
+					Buffer8, v5270 = ProtoModule.readBuffer(Buf, v127)
 					NewModule.section = {
 						type = "robux_gift",
 						value = t.BuyRobuxGiftSectionInputData.decode(Buffer8)
 					}
 				elseif Tag == 13 then
 					local Buffer9
-					Buffer9, v5246 = ProtoModule.readBuffer(Buf, v127)
+					Buffer9, v5270 = ProtoModule.readBuffer(Buf, v127)
 					NewModule.section = {
 						type = "gift_card",
 						value = t.BuyRobuxGiftCardSectionInputData.decode(Buffer9)
 					}
 				elseif Tag == 14 then
 					local Buffer5
-					Buffer5, v5246 = ProtoModule.readBuffer(Buf, v127)
+					Buffer5, v5270 = ProtoModule.readBuffer(Buf, v127)
 					NewModule.section = {
 						type = "recommended",
 						value = t.BuyRobuxProductsListSectionInputData.decode(Buffer5)
 					}
 				elseif Tag == 15 then
 					local Buffer10
-					Buffer10, v5246 = ProtoModule.readBuffer(Buf, v127)
+					Buffer10, v5270 = ProtoModule.readBuffer(Buf, v127)
 					NewModule.section = {
 						type = "redirect",
 						value = t.BuyRobuxProductsListSectionInputData.decode(Buffer10)
 					}
 				elseif Tag == 16 then
 					local Buffer11
-					Buffer11, v5246 = ProtoModule.readBuffer(Buf, v127)
+					Buffer11, v5270 = ProtoModule.readBuffer(Buf, v127)
 					NewModule.section = {
 						type = "subscription",
 						value = t.BuyRobuxSubscriptionSectionInputData.decode(Buffer11)
 					}
 				elseif Tag == 17 then
 					local Buffer12
-					Buffer12, v5246 = ProtoModule.readBuffer(Buf, v127)
+					Buffer12, v5270 = ProtoModule.readBuffer(Buf, v127)
 					NewModule.section = {
 						type = "limited_time_bonus",
 						value = t.BuyRobuxLimitedTimeBonusSectionInputData.decode(Buffer12)
@@ -27627,10 +27779,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5246 = ProtoModule.readFixed32(Buf, v127)
+				_, v5270 = ProtoModule.readFixed32(Buf, v127)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5246 = ProtoModule.readFixed64(Buf, v127)
+				_, v5270 = ProtoModule.readFixed64(Buf, v127)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -27861,30 +28013,30 @@ do
 		local v127 = 0
 		while v127 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5277 = ProtoModule.readTag(Buf, v127)
+			Tag, Tag2, v5301 = ProtoModule.readTag(Buf, v127)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 1 then
 					local VarInt
-					VarInt, v5277 = ProtoModule.readVarInt(Buf, v127)
+					VarInt, v5301 = ProtoModule.readVarInt(Buf, v127)
 					NewModule.has_inline_badges = VarInt ~= 0
 				elseif Tag == 2 then
 					local VarInt1
-					VarInt1, v5277 = ProtoModule.readVarInt(Buf, v127)
+					VarInt1, v5301 = ProtoModule.readVarInt(Buf, v127)
 					NewModule.has_bonus_robux = VarInt1 ~= 0
 				else
 					local _
-					_, v5277 = ProtoModule.readVarInt(Buf, v127)
+					_, v5301 = ProtoModule.readVarInt(Buf, v127)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v127)
 				v127 = VarInt2_1 + VarInt2
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5277 = ProtoModule.readFixed32(Buf, v127)
+				_, v5301 = ProtoModule.readFixed32(Buf, v127)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5277 = ProtoModule.readFixed64(Buf, v127)
+				_, v5301 = ProtoModule.readFixed64(Buf, v127)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -27970,25 +28122,25 @@ do
 		local v128 = 0
 		while v128 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5298 = ProtoModule.readTag(Buf, v128)
+			Tag, Tag2, v5322 = ProtoModule.readTag(Buf, v128)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
 					local VarInt
-					VarInt, v5298 = ProtoModule.readVarInt(Buf, v128)
+					VarInt, v5322 = ProtoModule.readVarInt(Buf, v128)
 					NewModule.is_emphasized = VarInt ~= 0
 				else
 					local _
-					_, v5298 = ProtoModule.readVarInt(Buf, v128)
+					_, v5322 = ProtoModule.readVarInt(Buf, v128)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5298 = ProtoModule.readBuffer(Buf, v128)
+					Buffer1, v5322 = ProtoModule.readBuffer(Buf, v128)
 					NewModule.product_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5298 = ProtoModule.readBuffer(Buf, v128)
+					Buffer2, v5322 = ProtoModule.readBuffer(Buf, v128)
 					NewModule.roblox_component = buffer.tostring(Buffer2)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v128)
@@ -27996,10 +28148,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5298 = ProtoModule.readFixed32(Buf, v128)
+				_, v5322 = ProtoModule.readFixed32(Buf, v128)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5298 = ProtoModule.readFixed64(Buf, v128)
+				_, v5322 = ProtoModule.readFixed64(Buf, v128)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -28126,45 +28278,45 @@ do
 		local v129 = 0
 		while v129 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5333 = ProtoModule.readTag(Buf, v129)
+			Tag, Tag2, v5357 = ProtoModule.readTag(Buf, v129)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
 					local VarIntI32
-					VarIntI32, v5333 = ProtoModule.readVarIntI32(Buf, v129)
+					VarIntI32, v5357 = ProtoModule.readVarIntI32(Buf, v129)
 					NewModule.display_state = t.BuyRobuxSectionDisplayState.fromNumber(VarIntI32) or VarIntI32
 				elseif Tag == 5 then
 					local VarInt
-					VarInt, v5333 = ProtoModule.readVarInt(Buf, v129)
+					VarInt, v5357 = ProtoModule.readVarInt(Buf, v129)
 					NewModule.is_redirect = VarInt ~= 0
 				else
 					local _
-					_, v5333 = ProtoModule.readVarInt(Buf, v129)
+					_, v5357 = ProtoModule.readVarInt(Buf, v129)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5333 = ProtoModule.readBuffer(Buf, v129)
+					Buffer1, v5357 = ProtoModule.readBuffer(Buf, v129)
 					table.insert(NewModule.always_visible_products, t.BuyRobuxProductItemInputData.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5333 = ProtoModule.readBuffer(Buf, v129)
+					Buffer2, v5357 = ProtoModule.readBuffer(Buf, v129)
 					table.insert(NewModule.collapsible_products, t.BuyRobuxProductItemInputData.decode(Buffer2))
 				elseif Tag == 4 then
 					local Buffer3
-					Buffer3, v5333 = ProtoModule.readBuffer(Buf, v129)
+					Buffer3, v5357 = ProtoModule.readBuffer(Buf, v129)
 					NewModule.promotion_expiration_text = buffer.tostring(Buffer3)
 				elseif Tag == 6 then
 					local Buffer4
-					Buffer4, v5333 = ProtoModule.readBuffer(Buf, v129)
+					Buffer4, v5357 = ProtoModule.readBuffer(Buf, v129)
 					NewModule.page_product_summary = t.BuyRobuxPageProductSummaryInputData.decode(Buffer4)
 				elseif Tag == 7 then
 					local Buffer5
-					Buffer5, v5333 = ProtoModule.readBuffer(Buf, v129)
+					Buffer5, v5357 = ProtoModule.readBuffer(Buf, v129)
 					NewModule.show_more_text = buffer.tostring(Buffer5)
 				elseif Tag == 8 then
 					local Buffer6
-					Buffer6, v5333 = ProtoModule.readBuffer(Buf, v129)
+					Buffer6, v5357 = ProtoModule.readBuffer(Buf, v129)
 					NewModule.show_less_text = buffer.tostring(Buffer6)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v129)
@@ -28172,10 +28324,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5333 = ProtoModule.readFixed32(Buf, v129)
+				_, v5357 = ProtoModule.readFixed32(Buf, v129)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5333 = ProtoModule.readFixed64(Buf, v129)
+				_, v5357 = ProtoModule.readFixed64(Buf, v129)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -28339,15 +28491,15 @@ do
 		local v130 = 0
 		while v130 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5363 = ProtoModule.readTag(Buf, v130)
+			Tag, Tag2, v5387 = ProtoModule.readTag(Buf, v130)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5363 = ProtoModule.readVarInt(Buf, v130)
+				_, v5387 = ProtoModule.readVarInt(Buf, v130)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5363 = ProtoModule.readBuffer(Buf, v130)
+					Buffer1, v5387 = ProtoModule.readBuffer(Buf, v130)
 					NewModule.products = t.BuyRobuxProductCollectionInputData.decode(Buffer1)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v130)
@@ -28355,10 +28507,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5363 = ProtoModule.readFixed32(Buf, v130)
+				_, v5387 = ProtoModule.readFixed32(Buf, v130)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5363 = ProtoModule.readFixed64(Buf, v130)
+				_, v5387 = ProtoModule.readFixed64(Buf, v130)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -28430,19 +28582,19 @@ do
 		local v131 = 0
 		while v131 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5382 = ProtoModule.readTag(Buf, v131)
+			Tag, Tag2, v5406 = ProtoModule.readTag(Buf, v131)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5382 = ProtoModule.readVarInt(Buf, v131)
+				_, v5406 = ProtoModule.readVarInt(Buf, v131)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5382 = ProtoModule.readBuffer(Buf, v131)
+					Buffer1, v5406 = ProtoModule.readBuffer(Buf, v131)
 					NewModule.products = t.BuyRobuxProductCollectionInputData.decode(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5382 = ProtoModule.readBuffer(Buf, v131)
+					Buffer2, v5406 = ProtoModule.readBuffer(Buf, v131)
 					table.insert(NewModule.bonus_ids, buffer.tostring(Buffer2))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v131)
@@ -28450,10 +28602,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5382 = ProtoModule.readFixed32(Buf, v131)
+				_, v5406 = ProtoModule.readFixed32(Buf, v131)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5382 = ProtoModule.readFixed64(Buf, v131)
+				_, v5406 = ProtoModule.readFixed64(Buf, v131)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -28546,19 +28698,19 @@ do
 		local v132 = 0
 		while v132 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5404 = ProtoModule.readTag(Buf, v132)
+			Tag, Tag2, v5428 = ProtoModule.readTag(Buf, v132)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5404 = ProtoModule.readVarInt(Buf, v132)
+				_, v5428 = ProtoModule.readVarInt(Buf, v132)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5404 = ProtoModule.readBuffer(Buf, v132)
+					Buffer1, v5428 = ProtoModule.readBuffer(Buf, v132)
 					NewModule.gifting_url = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5404 = ProtoModule.readBuffer(Buf, v132)
+					Buffer2, v5428 = ProtoModule.readBuffer(Buf, v132)
 					NewModule.button_text = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v132)
@@ -28566,10 +28718,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5404 = ProtoModule.readFixed32(Buf, v132)
+				_, v5428 = ProtoModule.readFixed32(Buf, v132)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5404 = ProtoModule.readFixed64(Buf, v132)
+				_, v5428 = ProtoModule.readFixed64(Buf, v132)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -28657,23 +28809,23 @@ do
 		local v132 = 0
 		while v132 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5425 = ProtoModule.readTag(Buf, v132)
+			Tag, Tag2, v5449 = ProtoModule.readTag(Buf, v132)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5425 = ProtoModule.readVarInt(Buf, v132)
+				_, v5449 = ProtoModule.readVarInt(Buf, v132)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5425 = ProtoModule.readBuffer(Buf, v132)
+					Buffer1, v5449 = ProtoModule.readBuffer(Buf, v132)
 					NewModule.redirect_url = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5425 = ProtoModule.readBuffer(Buf, v132)
+					Buffer2, v5449 = ProtoModule.readBuffer(Buf, v132)
 					NewModule.button_text = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v5425 = ProtoModule.readBuffer(Buf, v132)
+					Buffer3, v5449 = ProtoModule.readBuffer(Buf, v132)
 					NewModule.title = buffer.tostring(Buffer3)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v132)
@@ -28681,10 +28833,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5425 = ProtoModule.readFixed32(Buf, v132)
+				_, v5449 = ProtoModule.readFixed32(Buf, v132)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5425 = ProtoModule.readFixed64(Buf, v132)
+				_, v5449 = ProtoModule.readFixed64(Buf, v132)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -28789,31 +28941,31 @@ do
 		local v133 = 0
 		while v133 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5452 = ProtoModule.readTag(Buf, v133)
+			Tag, Tag2, v5476 = ProtoModule.readTag(Buf, v133)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5452 = ProtoModule.readVarInt(Buf, v133)
+				_, v5476 = ProtoModule.readVarInt(Buf, v133)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5452 = ProtoModule.readBuffer(Buf, v133)
+					Buffer1, v5476 = ProtoModule.readBuffer(Buf, v133)
 					table.insert(NewModule.pending_transfer_ids, buffer.tostring(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5452 = ProtoModule.readBuffer(Buf, v133)
+					Buffer2, v5476 = ProtoModule.readBuffer(Buf, v133)
 					NewModule.robux_gift = t.BuyRobuxGiftSectionInputData.decode(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v5452 = ProtoModule.readBuffer(Buf, v133)
+					Buffer3, v5476 = ProtoModule.readBuffer(Buf, v133)
 					NewModule.send_button_text = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v5452 = ProtoModule.readBuffer(Buf, v133)
+					Buffer4, v5476 = ProtoModule.readBuffer(Buf, v133)
 					NewModule.pending_transfers_text = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v5452 = ProtoModule.readBuffer(Buf, v133)
+					Buffer5, v5476 = ProtoModule.readBuffer(Buf, v133)
 					NewModule.accept_transfers_text = buffer.tostring(Buffer5)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v133)
@@ -28821,10 +28973,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5452 = ProtoModule.readFixed32(Buf, v133)
+				_, v5476 = ProtoModule.readFixed32(Buf, v133)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5452 = ProtoModule.readFixed64(Buf, v133)
+				_, v5476 = ProtoModule.readFixed64(Buf, v133)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -28948,19 +29100,19 @@ do
 		local v134 = 0
 		while v134 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5478 = ProtoModule.readTag(Buf, v134)
+			Tag, Tag2, v5502 = ProtoModule.readTag(Buf, v134)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5478 = ProtoModule.readVarInt(Buf, v134)
+				_, v5502 = ProtoModule.readVarInt(Buf, v134)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5478 = ProtoModule.readBuffer(Buf, v134)
+					Buffer1, v5502 = ProtoModule.readBuffer(Buf, v134)
 					NewModule.products = t.BuyRobuxProductCollectionInputData.decode(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5478 = ProtoModule.readBuffer(Buf, v134)
+					Buffer2, v5502 = ProtoModule.readBuffer(Buf, v134)
 					NewModule.learn_more_text = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v134)
@@ -28968,10 +29120,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5478 = ProtoModule.readFixed32(Buf, v134)
+				_, v5502 = ProtoModule.readFixed32(Buf, v134)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5478 = ProtoModule.readFixed64(Buf, v134)
+				_, v5502 = ProtoModule.readFixed64(Buf, v134)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -29054,19 +29206,19 @@ do
 		local v134 = 0
 		while v134 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5498 = ProtoModule.readTag(Buf, v134)
+			Tag, Tag2, v5522 = ProtoModule.readTag(Buf, v134)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5498 = ProtoModule.readVarInt(Buf, v134)
+				_, v5522 = ProtoModule.readVarInt(Buf, v134)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5498 = ProtoModule.readBuffer(Buf, v134)
+					Buffer1, v5522 = ProtoModule.readBuffer(Buf, v134)
 					table.insert(NewModule.cards, t.BuyRobuxLimitedTimeBonusCardInputData.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5498 = ProtoModule.readBuffer(Buf, v134)
+					Buffer2, v5522 = ProtoModule.readBuffer(Buf, v134)
 					NewModule.promotion_expiration_text = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v134)
@@ -29074,10 +29226,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5498 = ProtoModule.readFixed32(Buf, v134)
+				_, v5522 = ProtoModule.readFixed32(Buf, v134)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5498 = ProtoModule.readFixed64(Buf, v134)
+				_, v5522 = ProtoModule.readFixed64(Buf, v134)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -29166,19 +29318,19 @@ do
 		local v135 = 0
 		while v135 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5520 = ProtoModule.readTag(Buf, v135)
+			Tag, Tag2, v5544 = ProtoModule.readTag(Buf, v135)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5520 = ProtoModule.readVarInt(Buf, v135)
+				_, v5544 = ProtoModule.readVarInt(Buf, v135)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5520 = ProtoModule.readBuffer(Buf, v135)
+					Buffer1, v5544 = ProtoModule.readBuffer(Buf, v135)
 					NewModule.bonus_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5520 = ProtoModule.readBuffer(Buf, v135)
+					Buffer2, v5544 = ProtoModule.readBuffer(Buf, v135)
 					NewModule.products = t.BuyRobuxProductCollectionInputData.decode(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v135)
@@ -29186,10 +29338,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5520 = ProtoModule.readFixed32(Buf, v135)
+				_, v5544 = ProtoModule.readFixed32(Buf, v135)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5520 = ProtoModule.readFixed64(Buf, v135)
+				_, v5544 = ProtoModule.readFixed64(Buf, v135)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -29269,22 +29421,22 @@ do
 		local v136 = 0
 		while v136 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5541 = ProtoModule.readTag(Buf, v136)
+			Tag, Tag2, v5565 = ProtoModule.readTag(Buf, v136)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5541 = ProtoModule.readVarInt(Buf, v136)
+				_, v5565 = ProtoModule.readVarInt(Buf, v136)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5541 = ProtoModule.readBuffer(Buf, v136)
+					Buffer1, v5565 = ProtoModule.readBuffer(Buf, v136)
 					NewModule.content = {
 						type = "featured_event",
 						value = t.EventsCarouselInputData_EventItem.decode(Buffer1)
 					}
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5541 = ProtoModule.readBuffer(Buf, v136)
+					Buffer2, v5565 = ProtoModule.readBuffer(Buf, v136)
 					NewModule.content = {
 						type = "carousel",
 						value = t.EventsCarouselInputData.decode(Buffer2)
@@ -29295,10 +29447,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5541 = ProtoModule.readFixed32(Buf, v136)
+				_, v5565 = ProtoModule.readFixed32(Buf, v136)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5541 = ProtoModule.readFixed64(Buf, v136)
+				_, v5565 = ProtoModule.readFixed64(Buf, v136)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -29361,13 +29513,133 @@ do
 	function Module179.new(p1)
 		-- upvalues: Module179 (copy)
 		return (setmetatable({
+			carousel = if p1 == nil or p1.carousel == nil then nil else p1.carousel,
 			group_id = if p1 == nil or p1.group_id == nil then "" else p1.group_id,
-			see_all_url = if p1 == nil or p1.see_all_url == nil then "" else p1.see_all_url,
-			posts = if p1 == nil or p1.posts == nil then {} else p1.posts
+			viewer_key = if p1 == nil or p1.viewer_key == nil then "" else p1.viewer_key
 		}, Module179))
 	end
 
 	function Module179:encode()
+		-- upvalues: ProtoModule (copy)
+		local Buf = buffer.create(0)
+		local Count = 0
+		
+		if self.carousel ~= nil then
+			local EncodeResult = self.carousel:encode()
+			local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeBuffer(WriteTagResult, WriteTagResult2, EncodeResult, buffer.len(EncodeResult))
+		end
+		if self.group_id ~= nil and self.group_id ~= "" then
+			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeString(WriteTagResult1, WriteTagResult2_1, self.group_id)
+		end
+		if self.viewer_key ~= nil and self.viewer_key ~= "" then
+			local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, self.viewer_key)
+		end
+		local Buf1 = buffer.create(Count)
+		buffer.copy(Buf1, 0, Buf, 0, Count)
+		
+		return Buf1
+	end
+
+	function Module179.decode(Buf)
+		-- upvalues: Module179 (copy), ProtoModule (copy), t (copy)
+		local NewModule = Module179.new()
+		local v136 = 0
+		while v136 < buffer.len(Buf) do
+			local Tag, Tag2
+			Tag, Tag2, v5587 = ProtoModule.readTag(Buf, v136)
+			
+			if Tag2 == ProtoModule.wireTypes.varint then
+				local _
+				_, v5587 = ProtoModule.readVarInt(Buf, v136)
+			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
+				if Tag == 1 then
+					local Buffer1
+					Buffer1, v5587 = ProtoModule.readBuffer(Buf, v136)
+					NewModule.carousel = t.ExperienceCarouselInputData.decode(Buffer1)
+				elseif Tag == 2 then
+					local Buffer2
+					Buffer2, v5587 = ProtoModule.readBuffer(Buf, v136)
+					NewModule.group_id = buffer.tostring(Buffer2)
+				elseif Tag == 3 then
+					local Buffer3
+					Buffer3, v5587 = ProtoModule.readBuffer(Buf, v136)
+					NewModule.viewer_key = buffer.tostring(Buffer3)
+				else
+					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v136)
+					v136 = VarInt2 + VarInt
+				end
+			elseif Tag2 == ProtoModule.wireTypes.i32 then
+				local _
+				_, v5587 = ProtoModule.readFixed32(Buf, v136)
+			elseif Tag2 == ProtoModule.wireTypes.i64 then
+				local _
+				_, v5587 = ProtoModule.readFixed64(Buf, v136)
+			else
+				error("Unsupported wire type: " .. Tag2)
+			end
+		end
+		return NewModule
+	end
+
+	function Module179:jsonEncode()
+		local t = {}
+		
+		if self.carousel ~= nil then
+			t.carousel = self.carousel:jsonEncode()
+		end
+		if self.group_id ~= nil and self.group_id ~= "" then
+			t.groupId = self.group_id
+		end
+		if self.viewer_key ~= nil and self.viewer_key ~= "" then
+			t.viewerKey = self.viewer_key
+		end
+		return t
+	end
+
+	function Module179:jsonDecode()
+		-- upvalues: Module179 (copy), t (copy)
+		local NewModule = Module179.new()
+		
+		if self.carousel ~= nil then
+			NewModule.carousel = t.ExperienceCarouselInputData.jsonDecode(self.carousel)
+		end
+		if self.group_id ~= nil then
+			NewModule.group_id = self.group_id
+		end
+		if self.groupId ~= nil then
+			NewModule.group_id = self.groupId
+		end
+		if self.viewer_key ~= nil then
+			NewModule.viewer_key = self.viewer_key
+		end
+		if self.viewerKey ~= nil then
+			NewModule.viewer_key = self.viewerKey
+		end
+		return NewModule
+	end
+
+	Module179.descriptor = {
+		name = "GroupExperiencesInputData",
+		fullName = "roblox.apppageplatform.shared.v1beta1.GroupExperiencesInputData"
+	}
+	t.GroupExperiencesInputData = Module179
+	TypeRegistryModule.default:register(t.GroupExperiencesInputData)
+	local Module180 = {}
+	Module180.__index = Module180
+
+	function Module180.new(p1)
+		-- upvalues: Module180 (copy)
+		return (setmetatable({
+			group_id = if p1 == nil or p1.group_id == nil then "" else p1.group_id,
+			see_all_url = if p1 == nil or p1.see_all_url == nil then "" else p1.see_all_url,
+			posts = if p1 == nil or p1.posts == nil then {} else p1.posts
+		}, Module180))
+	end
+
+	function Module180:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -29393,40 +29665,40 @@ do
 		return Buf1
 	end
 
-	function Module179.decode(Buf)
-		-- upvalues: Module179 (copy), ProtoModule (copy), t (copy)
-		local NewModule = Module179.new()
-		local v136 = 0
-		while v136 < buffer.len(Buf) do
+	function Module180.decode(Buf)
+		-- upvalues: Module180 (copy), ProtoModule (copy), t (copy)
+		local NewModule = Module180.new()
+		local v137 = 0
+		while v137 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5563 = ProtoModule.readTag(Buf, v136)
+			Tag, Tag2, v5610 = ProtoModule.readTag(Buf, v137)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5563 = ProtoModule.readVarInt(Buf, v136)
+				_, v5610 = ProtoModule.readVarInt(Buf, v137)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5563 = ProtoModule.readBuffer(Buf, v136)
+					Buffer1, v5610 = ProtoModule.readBuffer(Buf, v137)
 					NewModule.group_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5563 = ProtoModule.readBuffer(Buf, v136)
+					Buffer2, v5610 = ProtoModule.readBuffer(Buf, v137)
 					NewModule.see_all_url = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v5563 = ProtoModule.readBuffer(Buf, v136)
+					Buffer3, v5610 = ProtoModule.readBuffer(Buf, v137)
 					table.insert(NewModule.posts, t.GroupForumsDiscoveryInputData_PostPreview.decode(Buffer3))
 				else
-					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v136)
-					v136 = VarInt2 + VarInt
+					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v137)
+					v137 = VarInt2 + VarInt
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5563 = ProtoModule.readFixed32(Buf, v136)
+				_, v5610 = ProtoModule.readFixed32(Buf, v137)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5563 = ProtoModule.readFixed64(Buf, v136)
+				_, v5610 = ProtoModule.readFixed64(Buf, v137)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -29434,7 +29706,7 @@ do
 		return NewModule
 	end
 
-	function Module179:jsonEncode()
+	function Module180:jsonEncode()
 		local t = {}
 		
 		if self.group_id ~= nil and self.group_id ~= "" then
@@ -29454,9 +29726,9 @@ do
 		return t
 	end
 
-	function Module179:jsonDecode()
-		-- upvalues: Module179 (copy), t (copy)
-		local NewModule = Module179.new()
+	function Module180:jsonDecode()
+		-- upvalues: Module180 (copy), t (copy)
+		local NewModule = Module180.new()
 		
 		if self.group_id ~= nil then
 			NewModule.group_id = self.group_id
@@ -29481,17 +29753,17 @@ do
 		return NewModule
 	end
 
-	Module179.descriptor = {
+	Module180.descriptor = {
 		name = "GroupForumsDiscoveryInputData",
 		fullName = "roblox.apppageplatform.shared.v1beta1.GroupForumsDiscoveryInputData"
 	}
-	t.GroupForumsDiscoveryInputData = Module179
+	t.GroupForumsDiscoveryInputData = Module180
 	TypeRegistryModule.default:register(t.GroupForumsDiscoveryInputData)
-	local Module180 = {}
-	Module180.__index = Module180
+	local Module181 = {}
+	Module181.__index = Module181
 
-	function Module180.new(p1)
-		-- upvalues: Module180 (copy)
+	function Module181.new(p1)
+		-- upvalues: Module181 (copy)
 		return (setmetatable({
 			post_id = if p1 == nil or p1.post_id == nil then "" else p1.post_id,
 			post_short_id = if p1 == nil or p1.post_short_id == nil then "" else p1.post_short_id,
@@ -29506,10 +29778,10 @@ do
 			reply_count = if p1 == nil or p1.reply_count == nil then 0 else p1.reply_count,
 			post_url = if p1 == nil or p1.post_url == nil then "" else p1.post_url,
 			created_time = if p1 == nil or p1.created_time == nil then nil else p1.created_time
-		}, Module180))
+		}, Module181))
 	end
 
-	function Module180:encode()
+	function Module181:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -29573,80 +29845,80 @@ do
 		return Buf1
 	end
 
-	function Module180.decode(Buf)
-		-- upvalues: Module180 (copy), ProtoModule (copy), TimestampModule (copy)
-		local NewModule = Module180.new()
-		local v137 = 0
-		while v137 < buffer.len(Buf) do
+	function Module181.decode(Buf)
+		-- upvalues: Module181 (copy), ProtoModule (copy), TimestampModule (copy)
+		local NewModule = Module181.new()
+		local v138 = 0
+		while v138 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5608 = ProtoModule.readTag(Buf, v137)
+			Tag, Tag2, v5655 = ProtoModule.readTag(Buf, v138)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 11 then
-					NewModule.reply_count, v5608 = ProtoModule.readVarIntI32(Buf, v137)
+					NewModule.reply_count, v5655 = ProtoModule.readVarIntI32(Buf, v138)
 				else
 					local _
-					_, v5608 = ProtoModule.readVarInt(Buf, v137)
+					_, v5655 = ProtoModule.readVarInt(Buf, v138)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5608 = ProtoModule.readBuffer(Buf, v137)
+					Buffer1, v5655 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.post_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5608 = ProtoModule.readBuffer(Buf, v137)
+					Buffer2, v5655 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.post_short_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v5608 = ProtoModule.readBuffer(Buf, v137)
+					Buffer3, v5655 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.category_id = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v5608 = ProtoModule.readBuffer(Buf, v137)
+					Buffer4, v5655 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.category_short_id = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v5608 = ProtoModule.readBuffer(Buf, v137)
+					Buffer5, v5655 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.category_name = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v5608 = ProtoModule.readBuffer(Buf, v137)
+					Buffer6, v5655 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.title = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v5608 = ProtoModule.readBuffer(Buf, v137)
+					Buffer7, v5655 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.body = buffer.tostring(Buffer7)
 				elseif Tag == 8 then
 					local Buffer8
-					Buffer8, v5608 = ProtoModule.readBuffer(Buf, v137)
+					Buffer8, v5655 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.creator_key = buffer.tostring(Buffer8)
 				elseif Tag == 9 then
 					local Buffer9
-					Buffer9, v5608 = ProtoModule.readBuffer(Buf, v137)
+					Buffer9, v5655 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.creator_user_id = buffer.tostring(Buffer9)
 				elseif Tag == 10 then
 					local Buffer10
-					Buffer10, v5608 = ProtoModule.readBuffer(Buf, v137)
+					Buffer10, v5655 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.creator_role_name = buffer.tostring(Buffer10)
 				elseif Tag == 12 then
 					local Buffer11
-					Buffer11, v5608 = ProtoModule.readBuffer(Buf, v137)
+					Buffer11, v5655 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.post_url = buffer.tostring(Buffer11)
 				elseif Tag == 13 then
 					local Buffer12
-					Buffer12, v5608 = ProtoModule.readBuffer(Buf, v137)
+					Buffer12, v5655 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.created_time = TimestampModule.Timestamp.decode(Buffer12)
 				else
-					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v137)
-					v137 = VarInt2 + VarInt
+					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v138)
+					v138 = VarInt2 + VarInt
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5608 = ProtoModule.readFixed32(Buf, v137)
+				_, v5655 = ProtoModule.readFixed32(Buf, v138)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5608 = ProtoModule.readFixed64(Buf, v137)
+				_, v5655 = ProtoModule.readFixed64(Buf, v138)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -29654,7 +29926,7 @@ do
 		return NewModule
 	end
 
-	function Module180:jsonEncode()
+	function Module181:jsonEncode()
 		local t = {}
 		
 		if self.post_id ~= nil and self.post_id ~= "" then
@@ -29699,9 +29971,9 @@ do
 		return t
 	end
 
-	function Module180:jsonDecode()
-		-- upvalues: Module180 (copy), TimestampModule (copy)
-		local NewModule = Module180.new()
+	function Module181:jsonDecode()
+		-- upvalues: Module181 (copy), TimestampModule (copy)
+		local NewModule = Module181.new()
 		
 		if self.post_id ~= nil then
 			NewModule.post_id = self.post_id
@@ -29778,17 +30050,19 @@ do
 		return NewModule
 	end
 
-	Module180.descriptor = {
+	Module181.descriptor = {
 		name = "GroupForumsDiscoveryInputData_PostPreview",
 		fullName = "roblox.apppageplatform.shared.v1beta1.PostPreview"
 	}
-	t.GroupForumsDiscoveryInputData_PostPreview = Module180
+	t.GroupForumsDiscoveryInputData_PostPreview = Module181
+end
+do
 	TypeRegistryModule.default:register(t.GroupForumsDiscoveryInputData_PostPreview)
-	local Module181 = {}
-	Module181.__index = Module181
+	local Module182 = {}
+	Module182.__index = Module182
 
-	function Module181.new(p1)
-		-- upvalues: t (copy), Module181 (copy)
+	function Module182.new(p1)
+		-- upvalues: t (copy), Module182 (copy)
 		return (setmetatable({
 			target_type = if p1 == nil or p1.target_type == nil then assert(t.UserLibraryTargetType.fromNumber(0), "Enum has no 0 default") else p1.target_type,
 			target_id = if p1 == nil or p1.target_id == nil then "" else p1.target_id,
@@ -29806,10 +30080,10 @@ do
 			look_asset_ids = if p1 == nil or p1.look_asset_ids == nil then {} else p1.look_asset_ids,
 			album_art_asset_id = if p1 == nil or p1.album_art_asset_id == nil then nil else p1.album_art_asset_id,
 			target_key = if p1 == nil or p1.target_key == nil then "" else p1.target_key
-		}, Module181))
+		}, Module182))
 	end
 
-	function Module181:encode()
+	function Module182:encode()
 		-- upvalues: t (copy), ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -29886,81 +30160,81 @@ do
 		return Buf1
 	end
 
-	function Module181.decode(Buf)
-		-- upvalues: Module181 (copy), ProtoModule (copy), t (copy)
-		local NewModule = Module181.new()
+	function Module182.decode(Buf)
+		-- upvalues: Module182 (copy), ProtoModule (copy), t (copy)
+		local NewModule = Module182.new()
 		local v138 = 0
 		while v138 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5665 = ProtoModule.readTag(Buf, v138)
+			Tag, Tag2, v5712 = ProtoModule.readTag(Buf, v138)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 1 then
 					local VarIntI32
-					VarIntI32, v5665 = ProtoModule.readVarIntI32(Buf, v138)
+					VarIntI32, v5712 = ProtoModule.readVarIntI32(Buf, v138)
 					NewModule.target_type = t.UserLibraryTargetType.fromNumber(VarIntI32) or VarIntI32
 				elseif Tag == 7 then
-					NewModule.price, v5665 = ProtoModule.readVarIntI64(Buf, v138)
+					NewModule.price, v5712 = ProtoModule.readVarIntI64(Buf, v138)
 				else
 					local _
-					_, v5665 = ProtoModule.readVarInt(Buf, v138)
+					_, v5712 = ProtoModule.readVarInt(Buf, v138)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 2 then
 					local Buffer1
-					Buffer1, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer1, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.target_id = buffer.tostring(Buffer1)
 				elseif Tag == 3 then
 					local Buffer2
-					Buffer2, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer2, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.universe_id = buffer.tostring(Buffer2)
 				elseif Tag == 4 then
 					local Buffer3
-					Buffer3, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer3, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.place_id = buffer.tostring(Buffer3)
 				elseif Tag == 5 then
 					local Buffer4
-					Buffer4, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer4, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.song_id = buffer.tostring(Buffer4)
 				elseif Tag == 6 then
 					local Buffer5
-					Buffer5, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer5, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.item_name = buffer.tostring(Buffer5)
 				elseif Tag == 8 then
 					local Buffer6
-					Buffer6, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer6, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.thumbnail = buffer.tostring(Buffer6)
 				elseif Tag == 9 then
 					local Buffer8
-					Buffer8, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer8, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.details_url = buffer.tostring(Buffer8)
 				elseif Tag == 10 then
 					local Buffer9
-					Buffer9, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer9, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.collection_id = buffer.tostring(Buffer9)
 				elseif Tag == 11 then
 					local Buffer11
-					Buffer11, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer11, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.saved_id = buffer.tostring(Buffer11)
 				elseif Tag == 12 then
 					local Buffer12
-					Buffer12, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer12, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.asset_type_name = buffer.tostring(Buffer12)
 				elseif Tag == 13 then
 					local Buffer13
-					Buffer13, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer13, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.look_abuse_vector = buffer.tostring(Buffer13)
 				elseif Tag == 14 then
 					local Buffer14
-					Buffer14, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer14, v5712 = ProtoModule.readBuffer(Buf, v138)
 					table.insert(NewModule.look_asset_ids, buffer.tostring(Buffer14))
 				elseif Tag == 15 then
 					local Buffer7
-					Buffer7, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer7, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.album_art_asset_id = buffer.tostring(Buffer7)
 				elseif Tag == 16 then
 					local Buffer10
-					Buffer10, v5665 = ProtoModule.readBuffer(Buf, v138)
+					Buffer10, v5712 = ProtoModule.readBuffer(Buf, v138)
 					NewModule.target_key = buffer.tostring(Buffer10)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v138)
@@ -29968,10 +30242,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5665 = ProtoModule.readFixed32(Buf, v138)
+				_, v5712 = ProtoModule.readFixed32(Buf, v138)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5665 = ProtoModule.readFixed64(Buf, v138)
+				_, v5712 = ProtoModule.readFixed64(Buf, v138)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -29979,7 +30253,7 @@ do
 		return NewModule
 	end
 
-	function Module181:jsonEncode()
+	function Module182:jsonEncode()
 		-- upvalues: t (copy)
 		local t3 = {}
 		
@@ -30039,9 +30313,9 @@ do
 		return t3
 	end
 
-	function Module181:jsonDecode()
-		-- upvalues: Module181 (copy), t (copy)
-		local NewModule = Module181.new()
+	function Module182:jsonDecode()
+		-- upvalues: Module182 (copy), t (copy)
+		local NewModule = Module182.new()
 		
 		if self.target_type ~= nil then
 			NewModule.target_type = (if typeof(self.target_type) == "number" then t.UserLibraryTargetType.fromNumber(self.target_type) else t.UserLibraryTargetType.fromName(self.target_type)) or self.target_type
@@ -30146,19 +30420,17 @@ do
 		return NewModule
 	end
 
-	Module181.descriptor = {
+	Module182.descriptor = {
 		name = "UserLibraryTargetRow",
 		fullName = "roblox.apppageplatform.shared.v1beta1.UserLibraryTargetRow"
 	}
-	t.UserLibraryTargetRow = Module181
-end
-do
+	t.UserLibraryTargetRow = Module182
 	TypeRegistryModule.default:register(t.UserLibraryTargetRow)
-	local Module182 = {}
-	Module182.__index = Module182
+	local Module183 = {}
+	Module183.__index = Module183
 
-	function Module182.new(p1)
-		-- upvalues: t (copy), Module182 (copy)
+	function Module183.new(p1)
+		-- upvalues: t (copy), Module183 (copy)
 		return (setmetatable({
 			collection_id = if p1 == nil or p1.collection_id == nil then "" else p1.collection_id,
 			collection_name = if p1 == nil or p1.collection_name == nil then "" else p1.collection_name,
@@ -30170,10 +30442,10 @@ do
 			thumb_2 = if p1 == nil or p1.thumb_2 == nil then nil else p1.thumb_2,
 			thumb_3 = if p1 == nil or p1.thumb_3 == nil then nil else p1.thumb_3,
 			thumb_4 = if p1 == nil or p1.thumb_4 == nil then nil else p1.thumb_4
-		}, Module182))
+		}, Module183))
 	end
 
-	function Module182:encode()
+	function Module183:encode()
 		-- upvalues: ProtoModule (copy), t (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -30224,59 +30496,59 @@ do
 		return Buf1
 	end
 
-	function Module182.decode(Buf)
-		-- upvalues: Module182 (copy), ProtoModule (copy), t (copy)
-		local NewModule = Module182.new()
+	function Module183.decode(Buf)
+		-- upvalues: Module183 (copy), ProtoModule (copy), t (copy)
+		local NewModule = Module183.new()
 		local v139 = 0
 		while v139 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5716 = ProtoModule.readTag(Buf, v139)
+			Tag, Tag2, v5763 = ProtoModule.readTag(Buf, v139)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 11 then
 					local VarIntI32
-					VarIntI32, v5716 = ProtoModule.readVarIntI32(Buf, v139)
+					VarIntI32, v5763 = ProtoModule.readVarIntI32(Buf, v139)
 					NewModule.collection_kind = t.UserLibraryCollectionKind.fromNumber(VarIntI32) or VarIntI32
 				else
 					local _
-					_, v5716 = ProtoModule.readVarInt(Buf, v139)
+					_, v5763 = ProtoModule.readVarInt(Buf, v139)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5716 = ProtoModule.readBuffer(Buf, v139)
+					Buffer1, v5763 = ProtoModule.readBuffer(Buf, v139)
 					NewModule.collection_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5716 = ProtoModule.readBuffer(Buf, v139)
+					Buffer2, v5763 = ProtoModule.readBuffer(Buf, v139)
 					NewModule.collection_name = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v5716 = ProtoModule.readBuffer(Buf, v139)
+					Buffer3, v5763 = ProtoModule.readBuffer(Buf, v139)
 					NewModule.visibility_label = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v5716 = ProtoModule.readBuffer(Buf, v139)
+					Buffer4, v5763 = ProtoModule.readBuffer(Buf, v139)
 					NewModule.visibility_icon = buffer.tostring(Buffer4)
 				elseif Tag == 6 then
 					local Buffer5
-					Buffer5, v5716 = ProtoModule.readBuffer(Buf, v139)
+					Buffer5, v5763 = ProtoModule.readBuffer(Buf, v139)
 					NewModule.placeholder_icon = buffer.tostring(Buffer5)
 				elseif Tag == 7 then
 					local Buffer6
-					Buffer6, v5716 = ProtoModule.readBuffer(Buf, v139)
+					Buffer6, v5763 = ProtoModule.readBuffer(Buf, v139)
 					NewModule.thumb_1 = buffer.tostring(Buffer6)
 				elseif Tag == 8 then
 					local Buffer7
-					Buffer7, v5716 = ProtoModule.readBuffer(Buf, v139)
+					Buffer7, v5763 = ProtoModule.readBuffer(Buf, v139)
 					NewModule.thumb_2 = buffer.tostring(Buffer7)
 				elseif Tag == 9 then
 					local Buffer8
-					Buffer8, v5716 = ProtoModule.readBuffer(Buf, v139)
+					Buffer8, v5763 = ProtoModule.readBuffer(Buf, v139)
 					NewModule.thumb_3 = buffer.tostring(Buffer8)
 				elseif Tag == 10 then
 					local Buffer9
-					Buffer9, v5716 = ProtoModule.readBuffer(Buf, v139)
+					Buffer9, v5763 = ProtoModule.readBuffer(Buf, v139)
 					NewModule.thumb_4 = buffer.tostring(Buffer9)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v139)
@@ -30284,10 +30556,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5716 = ProtoModule.readFixed32(Buf, v139)
+				_, v5763 = ProtoModule.readFixed32(Buf, v139)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5716 = ProtoModule.readFixed64(Buf, v139)
+				_, v5763 = ProtoModule.readFixed64(Buf, v139)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -30295,7 +30567,7 @@ do
 		return NewModule
 	end
 
-	function Module182:jsonEncode()
+	function Module183:jsonEncode()
 		-- upvalues: t (copy)
 		local t4 = {}
 		
@@ -30332,9 +30604,9 @@ do
 		return t4
 	end
 
-	function Module182:jsonDecode()
-		-- upvalues: Module182 (copy), t (copy)
-		local NewModule = Module182.new()
+	function Module183:jsonDecode()
+		-- upvalues: Module183 (copy), t (copy)
+		local NewModule = Module183.new()
 		
 		if self.collection_id ~= nil then
 			NewModule.collection_id = self.collection_id
@@ -30399,27 +30671,27 @@ do
 		return NewModule
 	end
 
-	Module182.descriptor = {
+	Module183.descriptor = {
 		name = "UserLibraryCollectionRow",
 		fullName = "roblox.apppageplatform.shared.v1beta1.UserLibraryCollectionRow"
 	}
-	t.UserLibraryCollectionRow = Module182
+	t.UserLibraryCollectionRow = Module183
 	TypeRegistryModule.default:register(t.UserLibraryCollectionRow)
-	local Module183 = {}
-	Module183.__index = Module183
+	local Module184 = {}
+	Module184.__index = Module184
 
-	function Module183.new(p1)
-		-- upvalues: Module183 (copy)
+	function Module184.new(p1)
+		-- upvalues: Module184 (copy)
 		return (setmetatable({
 			collections = if p1 == nil or p1.collections == nil then {} else p1.collections,
 			games = if p1 == nil or p1.games == nil then {} else p1.games,
 			avatars = if p1 == nil or p1.avatars == nil then {} else p1.avatars,
 			avatar_items = if p1 == nil or p1.avatar_items == nil then {} else p1.avatar_items,
 			songs = if p1 == nil or p1.songs == nil then {} else p1.songs
-		}, Module183))
+		}, Module184))
 	end
 
-	function Module183:encode()
+	function Module184:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -30465,37 +30737,37 @@ do
 		return Buf1
 	end
 
-	function Module183.decode(Buf)
-		-- upvalues: Module183 (copy), ProtoModule (copy), t (copy)
-		local NewModule = Module183.new()
+	function Module184.decode(Buf)
+		-- upvalues: Module184 (copy), ProtoModule (copy), t (copy)
+		local NewModule = Module184.new()
 		local v140 = 0
 		while v140 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5754 = ProtoModule.readTag(Buf, v140)
+			Tag, Tag2, v5801 = ProtoModule.readTag(Buf, v140)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5754 = ProtoModule.readVarInt(Buf, v140)
+				_, v5801 = ProtoModule.readVarInt(Buf, v140)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5754 = ProtoModule.readBuffer(Buf, v140)
+					Buffer1, v5801 = ProtoModule.readBuffer(Buf, v140)
 					table.insert(NewModule.collections, t.UserLibraryCollectionRow.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5754 = ProtoModule.readBuffer(Buf, v140)
+					Buffer2, v5801 = ProtoModule.readBuffer(Buf, v140)
 					table.insert(NewModule.games, t.UserLibraryTargetRow.decode(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v5754 = ProtoModule.readBuffer(Buf, v140)
+					Buffer3, v5801 = ProtoModule.readBuffer(Buf, v140)
 					table.insert(NewModule.avatars, t.UserLibraryTargetRow.decode(Buffer3))
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v5754 = ProtoModule.readBuffer(Buf, v140)
+					Buffer4, v5801 = ProtoModule.readBuffer(Buf, v140)
 					table.insert(NewModule.avatar_items, t.UserLibraryTargetRow.decode(Buffer4))
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v5754 = ProtoModule.readBuffer(Buf, v140)
+					Buffer5, v5801 = ProtoModule.readBuffer(Buf, v140)
 					table.insert(NewModule.songs, t.UserLibraryTargetRow.decode(Buffer5))
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v140)
@@ -30503,10 +30775,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5754 = ProtoModule.readFixed32(Buf, v140)
+				_, v5801 = ProtoModule.readFixed32(Buf, v140)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5754 = ProtoModule.readFixed64(Buf, v140)
+				_, v5801 = ProtoModule.readFixed64(Buf, v140)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -30514,7 +30786,7 @@ do
 		return NewModule
 	end
 
-	function Module183:jsonEncode()
+	function Module184:jsonEncode()
 		local t = {}
 		
 		if self.collections ~= nil and #self.collections > 0 then
@@ -30560,9 +30832,9 @@ do
 		return t
 	end
 
-	function Module183:jsonDecode()
-		-- upvalues: Module183 (copy), t (copy)
-		local NewModule = Module183.new()
+	function Module184:jsonDecode()
+		-- upvalues: Module184 (copy), t (copy)
+		local NewModule = Module184.new()
 		
 		if self.collections ~= nil then
 			local Collections = {}
@@ -30615,17 +30887,19 @@ do
 		return NewModule
 	end
 
-	Module183.descriptor = {
+	Module184.descriptor = {
 		name = "UserLibraryOverviewInputData",
 		fullName = "roblox.apppageplatform.shared.v1beta1.UserLibraryOverviewInputData"
 	}
-	t.UserLibraryOverviewInputData = Module183
+	t.UserLibraryOverviewInputData = Module184
+end
+do
 	TypeRegistryModule.default:register(t.UserLibraryOverviewInputData)
-	local Module184 = {}
-	Module184.__index = Module184
+	local Module185 = {}
+	Module185.__index = Module185
 
-	function Module184.new(p1)
-		-- upvalues: Module184 (copy)
+	function Module185.new(p1)
+		-- upvalues: Module185 (copy)
 		return (setmetatable({
 			targets = if p1 == nil or p1.targets == nil then {} else p1.targets,
 			collections = if p1 == nil or p1.collections == nil then {} else p1.collections,
@@ -30634,10 +30908,10 @@ do
 			surface_key = if p1 == nil or p1.surface_key == nil then "" else p1.surface_key,
 			category_id = if p1 == nil or p1.category_id == nil then "" else p1.category_id,
 			is_owner = p1 ~= nil and p1.is_owner ~= nil and p1.is_owner
-		}, Module184))
+		}, Module185))
 	end
 
-	function Module184:encode()
+	function Module185:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -30682,47 +30956,47 @@ do
 		return Buf1
 	end
 
-	function Module184.decode(Buf)
-		-- upvalues: Module184 (copy), ProtoModule (copy), t (copy)
-		local NewModule = Module184.new()
+	function Module185.decode(Buf)
+		-- upvalues: Module185 (copy), ProtoModule (copy), t (copy)
+		local NewModule = Module185.new()
 		local v141 = 0
 		while v141 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5799 = ProtoModule.readTag(Buf, v141)
+			Tag, Tag2, v5846 = ProtoModule.readTag(Buf, v141)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 7 then
 					local VarInt
-					VarInt, v5799 = ProtoModule.readVarInt(Buf, v141)
+					VarInt, v5846 = ProtoModule.readVarInt(Buf, v141)
 					NewModule.is_owner = VarInt ~= 0
 				else
 					local _
-					_, v5799 = ProtoModule.readVarInt(Buf, v141)
+					_, v5846 = ProtoModule.readVarInt(Buf, v141)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5799 = ProtoModule.readBuffer(Buf, v141)
+					Buffer1, v5846 = ProtoModule.readBuffer(Buf, v141)
 					table.insert(NewModule.targets, t.UserLibraryTargetRow.decode(Buffer1))
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5799 = ProtoModule.readBuffer(Buf, v141)
+					Buffer2, v5846 = ProtoModule.readBuffer(Buf, v141)
 					table.insert(NewModule.collections, t.UserLibraryCollectionRow.decode(Buffer2))
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v5799 = ProtoModule.readBuffer(Buf, v141)
+					Buffer3, v5846 = ProtoModule.readBuffer(Buf, v141)
 					NewModule.next_cursor = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v5799 = ProtoModule.readBuffer(Buf, v141)
+					Buffer4, v5846 = ProtoModule.readBuffer(Buf, v141)
 					NewModule.config_key = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v5799 = ProtoModule.readBuffer(Buf, v141)
+					Buffer5, v5846 = ProtoModule.readBuffer(Buf, v141)
 					NewModule.surface_key = buffer.tostring(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v5799 = ProtoModule.readBuffer(Buf, v141)
+					Buffer6, v5846 = ProtoModule.readBuffer(Buf, v141)
 					NewModule.category_id = buffer.tostring(Buffer6)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v141)
@@ -30730,10 +31004,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5799 = ProtoModule.readFixed32(Buf, v141)
+				_, v5846 = ProtoModule.readFixed32(Buf, v141)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5799 = ProtoModule.readFixed64(Buf, v141)
+				_, v5846 = ProtoModule.readFixed64(Buf, v141)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -30741,7 +31015,7 @@ do
 		return NewModule
 	end
 
-	function Module184:jsonEncode()
+	function Module185:jsonEncode()
 		local t = {}
 		
 		if self.targets ~= nil and #self.targets > 0 then
@@ -30778,9 +31052,9 @@ do
 		return t
 	end
 
-	function Module184:jsonDecode()
-		-- upvalues: Module184 (copy), t (copy)
-		local NewModule = Module184.new()
+	function Module185:jsonDecode()
+		-- upvalues: Module185 (copy), t (copy)
+		local NewModule = Module185.new()
 		
 		if self.targets ~= nil then
 			local Targets = {}
@@ -30831,26 +31105,24 @@ do
 		return NewModule
 	end
 
-	Module184.descriptor = {
+	Module185.descriptor = {
 		name = "UserLibraryListInputData",
 		fullName = "roblox.apppageplatform.shared.v1beta1.UserLibraryListInputData"
 	}
-	t.UserLibraryListInputData = Module184
-end
-do
+	t.UserLibraryListInputData = Module185
 	TypeRegistryModule.default:register(t.UserLibraryListInputData)
-	local Module185 = {}
-	Module185.__index = Module185
+	local Module186 = {}
+	Module186.__index = Module186
 
-	function Module185.new(p1)
-		-- upvalues: Module185 (copy)
+	function Module186.new(p1)
+		-- upvalues: Module186 (copy)
 		return (setmetatable({
 			collection_id = if p1 == nil or p1.collection_id == nil then nil else p1.collection_id,
 			can_manage = p1 ~= nil and p1.can_manage ~= nil and p1.can_manage
-		}, Module185))
+		}, Module186))
 	end
 
-	function Module185:encode()
+	function Module186:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -30869,27 +31141,27 @@ do
 		return Buf1
 	end
 
-	function Module185.decode(Buf)
-		-- upvalues: Module185 (copy), ProtoModule (copy)
-		local NewModule = Module185.new()
+	function Module186.decode(Buf)
+		-- upvalues: Module186 (copy), ProtoModule (copy)
+		local NewModule = Module186.new()
 		local v142 = 0
 		while v142 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5827 = ProtoModule.readTag(Buf, v142)
+			Tag, Tag2, v5874 = ProtoModule.readTag(Buf, v142)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 2 then
 					local VarInt
-					VarInt, v5827 = ProtoModule.readVarInt(Buf, v142)
+					VarInt, v5874 = ProtoModule.readVarInt(Buf, v142)
 					NewModule.can_manage = VarInt ~= 0
 				else
 					local _
-					_, v5827 = ProtoModule.readVarInt(Buf, v142)
+					_, v5874 = ProtoModule.readVarInt(Buf, v142)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5827 = ProtoModule.readBuffer(Buf, v142)
+					Buffer1, v5874 = ProtoModule.readBuffer(Buf, v142)
 					NewModule.collection_id = buffer.tostring(Buffer1)
 				else
 					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v142)
@@ -30897,10 +31169,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5827 = ProtoModule.readFixed32(Buf, v142)
+				_, v5874 = ProtoModule.readFixed32(Buf, v142)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5827 = ProtoModule.readFixed64(Buf, v142)
+				_, v5874 = ProtoModule.readFixed64(Buf, v142)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -30908,7 +31180,7 @@ do
 		return NewModule
 	end
 
-	function Module185:jsonEncode()
+	function Module186:jsonEncode()
 		local t = {}
 		
 		if self.collection_id ~= nil then
@@ -30920,9 +31192,9 @@ do
 		return t
 	end
 
-	function Module185:jsonDecode()
-		-- upvalues: Module185 (copy)
-		local NewModule = Module185.new()
+	function Module186:jsonDecode()
+		-- upvalues: Module186 (copy)
+		local NewModule = Module186.new()
 		
 		if self.collection_id ~= nil then
 			NewModule.collection_id = self.collection_id
@@ -30939,17 +31211,17 @@ do
 		return NewModule
 	end
 
-	Module185.descriptor = {
+	Module186.descriptor = {
 		name = "UserLibraryHeaderInputData",
 		fullName = "roblox.apppageplatform.shared.v1beta1.UserLibraryHeaderInputData"
 	}
-	t.UserLibraryHeaderInputData = Module185
+	t.UserLibraryHeaderInputData = Module186
 	TypeRegistryModule.default:register(t.UserLibraryHeaderInputData)
-	local Module186 = {}
-	Module186.__index = Module186
+	local Module187 = {}
+	Module187.__index = Module187
 
-	function Module186.new(p1)
-		-- upvalues: Module186 (copy)
+	function Module187.new(p1)
+		-- upvalues: Module187 (copy)
 		return (setmetatable({
 			notification_id = if p1 == nil or p1.notification_id == nil then "" else p1.notification_id,
 			notification_type = if p1 == nil or p1.notification_type == nil then "" else p1.notification_type,
@@ -30978,10 +31250,10 @@ do
 			bundle_size = if p1 == nil or p1.bundle_size == nil then 0 else p1.bundle_size,
 			bundle_hidden = p1 ~= nil and p1.bundle_hidden ~= nil and p1.bundle_hidden,
 			bundle_title = if p1 == nil or p1.bundle_title == nil then "" else p1.bundle_title
-		}, Module186))
+		}, Module187))
 	end
 
-	function Module186:encode()
+	function Module187:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -31113,122 +31385,122 @@ do
 		return Buf1
 	end
 
-	function Module186.decode(Buf)
-		-- upvalues: Module186 (copy), ProtoModule (copy), TimestampModule (copy), t (copy)
-		local NewModule = Module186.new()
+	function Module187.decode(Buf)
+		-- upvalues: Module187 (copy), ProtoModule (copy), TimestampModule (copy), t (copy)
+		local NewModule = Module187.new()
 		local v143 = 0
 		while v143 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5909 = ProtoModule.readTag(Buf, v143)
+			Tag, Tag2, v5956 = ProtoModule.readTag(Buf, v143)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 13 then
 					local VarInt
-					VarInt, v5909 = ProtoModule.readVarInt(Buf, v143)
+					VarInt, v5956 = ProtoModule.readVarInt(Buf, v143)
 					NewModule.is_read = VarInt ~= 0
 				elseif Tag == 18 then
 					local VarInt1
-					VarInt1, v5909 = ProtoModule.readVarInt(Buf, v143)
+					VarInt1, v5956 = ProtoModule.readVarInt(Buf, v143)
 					NewModule.supports_report = VarInt1 ~= 0
 				elseif Tag == 20 then
 					local VarInt2
-					VarInt2, v5909 = ProtoModule.readVarInt(Buf, v143)
+					VarInt2, v5956 = ProtoModule.readVarInt(Buf, v143)
 					NewModule.starts_section = VarInt2 ~= 0
 				elseif Tag == 21 then
-					NewModule.bundle_position, v5909 = ProtoModule.readVarIntI32(Buf, v143)
+					NewModule.bundle_position, v5956 = ProtoModule.readVarIntI32(Buf, v143)
 				elseif Tag == 22 then
-					NewModule.bundle_more_count, v5909 = ProtoModule.readVarIntI32(Buf, v143)
+					NewModule.bundle_more_count, v5956 = ProtoModule.readVarIntI32(Buf, v143)
 				elseif Tag == 23 then
 					local VarInt3
-					VarInt3, v5909 = ProtoModule.readVarInt(Buf, v143)
+					VarInt3, v5956 = ProtoModule.readVarInt(Buf, v143)
 					NewModule.bundle_expanded = VarInt3 ~= 0
 				elseif Tag == 24 then
 					local VarInt4
-					VarInt4, v5909 = ProtoModule.readVarInt(Buf, v143)
+					VarInt4, v5956 = ProtoModule.readVarInt(Buf, v143)
 					NewModule.supports_clear = VarInt4 ~= 0
 				elseif Tag == 25 then
-					NewModule.bundle_size, v5909 = ProtoModule.readVarIntI32(Buf, v143)
+					NewModule.bundle_size, v5956 = ProtoModule.readVarIntI32(Buf, v143)
 				elseif Tag == 26 then
 					local VarInt5
-					VarInt5, v5909 = ProtoModule.readVarInt(Buf, v143)
+					VarInt5, v5956 = ProtoModule.readVarInt(Buf, v143)
 					NewModule.bundle_hidden = VarInt5 ~= 0
 				else
 					local _
-					_, v5909 = ProtoModule.readVarInt(Buf, v143)
+					_, v5956 = ProtoModule.readVarInt(Buf, v143)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer1, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.notification_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer2, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.notification_type = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer3, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.current_state = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer4, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.created_time = TimestampModule.Timestamp.decode(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer5, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.body = t.StreamNotificationRowInputData_InteractiveItem.decode(Buffer5)
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer6, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.title = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer7, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.thumbnail_target_id = buffer.tostring(Buffer7)
 				elseif Tag == 8 then
 					local Buffer8
-					Buffer8, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer8, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.thumbnail_type = buffer.tostring(Buffer8)
 				elseif Tag == 9 then
 					local Buffer9
-					Buffer9, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer9, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.primary_button = t.StreamNotificationRowInputData_InteractiveItem.decode(Buffer9)
 				elseif Tag == 10 then
 					local Buffer11
-					Buffer11, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer11, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.secondary_button = t.StreamNotificationRowInputData_InteractiveItem.decode(Buffer11)
 				elseif Tag == 11 then
 					local Buffer12
-					Buffer12, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer12, v5956 = ProtoModule.readBuffer(Buf, v143)
 					table.insert(NewModule.overflow_items, t.StreamNotificationRowInputData_InteractiveItem.decode(Buffer12))
 				elseif Tag == 12 then
 					local Buffer14
-					Buffer14, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer14, v5956 = ProtoModule.readBuffer(Buf, v143)
 					local DecodeResult = t.StreamNotificationRowInputData_ClientEventsPayloadEntry.decode(Buffer14)
 					NewModule.client_events_payload[DecodeResult.key or ""] = DecodeResult.value or ""
 				elseif Tag == 14 then
 					local Buffer15
-					Buffer15, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer15, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.timestamp_text = buffer.tostring(Buffer15)
 				elseif Tag == 15 then
 					local Buffer17
-					Buffer17, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer17, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.thumbnail_url = buffer.tostring(Buffer17)
 				elseif Tag == 16 then
 					local Buffer13
-					Buffer13, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer13, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.bundle_key = buffer.tostring(Buffer13)
 				elseif Tag == 17 then
 					local Buffer10
-					Buffer10, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer10, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.visual_item_type = buffer.tostring(Buffer10)
 				elseif Tag == 19 then
 					local Buffer18
-					Buffer18, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer18, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.page_entry_identifier = buffer.tostring(Buffer18)
 				elseif Tag == 27 then
 					local Buffer16
-					Buffer16, v5909 = ProtoModule.readBuffer(Buf, v143)
+					Buffer16, v5956 = ProtoModule.readBuffer(Buf, v143)
 					NewModule.bundle_title = buffer.tostring(Buffer16)
 				else
 					local VarInt6, VarInt2_1 = ProtoModule.readVarInt(Buf, v143)
@@ -31236,10 +31508,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5909 = ProtoModule.readFixed32(Buf, v143)
+				_, v5956 = ProtoModule.readFixed32(Buf, v143)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5909 = ProtoModule.readFixed64(Buf, v143)
+				_, v5956 = ProtoModule.readFixed64(Buf, v143)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -31247,7 +31519,7 @@ do
 		return NewModule
 	end
 
-	function Module186:jsonEncode()
+	function Module187:jsonEncode()
 		local t = {}
 		
 		if self.notification_id ~= nil and self.notification_id ~= "" then
@@ -31344,9 +31616,9 @@ do
 		return t
 	end
 
-	function Module186:jsonDecode()
-		-- upvalues: Module186 (copy), TimestampModule (copy), t (copy)
-		local NewModule = Module186.new()
+	function Module187:jsonDecode()
+		-- upvalues: Module187 (copy), TimestampModule (copy), t (copy)
+		local NewModule = Module187.new()
 		
 		if self.notification_id ~= nil then
 			NewModule.notification_id = self.notification_id
@@ -31527,27 +31799,29 @@ do
 		return NewModule
 	end
 
-	Module186.descriptor = {
+	Module187.descriptor = {
 		name = "StreamNotificationRowInputData",
 		fullName = "roblox.apppageplatform.shared.v1beta1.StreamNotificationRowInputData"
 	}
-	t.StreamNotificationRowInputData = Module186
+	t.StreamNotificationRowInputData = Module187
+end
+do
 	TypeRegistryModule.default:register(t.StreamNotificationRowInputData)
-	local Module187 = {}
-	Module187.__index = Module187
+	local Module188 = {}
+	Module188.__index = Module188
 
-	function Module187.new(p1)
-		-- upvalues: Module187 (copy)
+	function Module188.new(p1)
+		-- upvalues: Module188 (copy)
 		return (setmetatable({
 			action_type = if p1 == nil or p1.action_type == nil then "" else p1.action_type,
 			path = if p1 == nil or p1.path == nil then "" else p1.path,
 			parameters = if p1 == nil or p1.parameters == nil then nil else p1.parameters,
 			next_state = if p1 == nil or p1.next_state == nil then nil else p1.next_state,
 			fallback_state = if p1 == nil or p1.fallback_state == nil then nil else p1.fallback_state
-		}, Module187))
+		}, Module188))
 	end
 
-	function Module187:encode()
+	function Module188:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -31578,37 +31852,37 @@ do
 		return Buf1
 	end
 
-	function Module187.decode(Buf)
-		-- upvalues: Module187 (copy), ProtoModule (copy)
-		local NewModule = Module187.new()
+	function Module188.decode(Buf)
+		-- upvalues: Module188 (copy), ProtoModule (copy)
+		local NewModule = Module188.new()
 		local v144 = 0
 		while v144 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v5963 = ProtoModule.readTag(Buf, v144)
+			Tag, Tag2, v6010 = ProtoModule.readTag(Buf, v144)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v5963 = ProtoModule.readVarInt(Buf, v144)
+				_, v6010 = ProtoModule.readVarInt(Buf, v144)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v5963 = ProtoModule.readBuffer(Buf, v144)
+					Buffer1, v6010 = ProtoModule.readBuffer(Buf, v144)
 					NewModule.action_type = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v5963 = ProtoModule.readBuffer(Buf, v144)
+					Buffer2, v6010 = ProtoModule.readBuffer(Buf, v144)
 					NewModule.path = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v5963 = ProtoModule.readBuffer(Buf, v144)
+					Buffer3, v6010 = ProtoModule.readBuffer(Buf, v144)
 					NewModule.parameters = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v5963 = ProtoModule.readBuffer(Buf, v144)
+					Buffer4, v6010 = ProtoModule.readBuffer(Buf, v144)
 					NewModule.next_state = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v5963 = ProtoModule.readBuffer(Buf, v144)
+					Buffer5, v6010 = ProtoModule.readBuffer(Buf, v144)
 					NewModule.fallback_state = buffer.tostring(Buffer5)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v144)
@@ -31616,10 +31890,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v5963 = ProtoModule.readFixed32(Buf, v144)
+				_, v6010 = ProtoModule.readFixed32(Buf, v144)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v5963 = ProtoModule.readFixed64(Buf, v144)
+				_, v6010 = ProtoModule.readFixed64(Buf, v144)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -31627,7 +31901,7 @@ do
 		return NewModule
 	end
 
-	function Module187:jsonEncode()
+	function Module188:jsonEncode()
 		local t = {}
 		
 		if self.action_type ~= nil and self.action_type ~= "" then
@@ -31648,9 +31922,9 @@ do
 		return t
 	end
 
-	function Module187:jsonDecode()
-		-- upvalues: Module187 (copy)
-		local NewModule = Module187.new()
+	function Module188:jsonDecode()
+		-- upvalues: Module188 (copy)
+		local NewModule = Module188.new()
 		
 		if self.action_type ~= nil then
 			NewModule.action_type = self.action_type
@@ -31679,19 +31953,17 @@ do
 		return NewModule
 	end
 
-	Module187.descriptor = {
+	Module188.descriptor = {
 		name = "StreamNotificationRowInputData_RowAction",
 		fullName = "roblox.apppageplatform.shared.v1beta1.RowAction"
 	}
-	t.StreamNotificationRowInputData_RowAction = Module187
-end
-do
+	t.StreamNotificationRowInputData_RowAction = Module188
 	TypeRegistryModule.default:register(t.StreamNotificationRowInputData_RowAction)
-	local Module188 = {}
-	Module188.__index = Module188
+	local Module189 = {}
+	Module189.__index = Module189
 
-	function Module188.new(p1)
-		-- upvalues: Module188 (copy)
+	function Module189.new(p1)
+		-- upvalues: Module189 (copy)
 		return (setmetatable({
 			visual_item_name = if p1 == nil or p1.visual_item_name == nil then "" else p1.visual_item_name,
 			label = if p1 == nil or p1.label == nil then "" else p1.label,
@@ -31702,10 +31974,10 @@ do
 			client_events_payload = if p1 == nil or p1.client_events_payload == nil then {} else p1.client_events_payload,
 			event_visual_item_type = if p1 == nil or p1.event_visual_item_type == nil then nil else p1.event_visual_item_type,
 			event_visual_item_name = if p1 == nil or p1.event_visual_item_name == nil then nil else p1.event_visual_item_name
-		}, Module188))
+		}, Module189))
 	end
 
-	function Module188:encode()
+	function Module189:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -31761,65 +32033,65 @@ do
 		return Buf1
 	end
 
-	function Module188.decode(Buf)
-		-- upvalues: Module188 (copy), ProtoModule (copy), t (copy)
-		local NewModule = Module188.new()
-		local v144 = 0
-		while v144 < buffer.len(Buf) do
+	function Module189.decode(Buf)
+		-- upvalues: Module189 (copy), ProtoModule (copy), t (copy)
+		local NewModule = Module189.new()
+		local v145 = 0
+		while v145 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v6008 = ProtoModule.readTag(Buf, v144)
+			Tag, Tag2, v6055 = ProtoModule.readTag(Buf, v145)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v6008 = ProtoModule.readVarInt(Buf, v144)
+				_, v6055 = ProtoModule.readVarInt(Buf, v145)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v6008 = ProtoModule.readBuffer(Buf, v144)
+					Buffer1, v6055 = ProtoModule.readBuffer(Buf, v145)
 					NewModule.visual_item_name = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v6008 = ProtoModule.readBuffer(Buf, v144)
+					Buffer2, v6055 = ProtoModule.readBuffer(Buf, v145)
 					NewModule.label = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v6008 = ProtoModule.readBuffer(Buf, v144)
+					Buffer3, v6055 = ProtoModule.readBuffer(Buf, v145)
 					NewModule.style = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v6008 = ProtoModule.readBuffer(Buf, v144)
+					Buffer4, v6055 = ProtoModule.readBuffer(Buf, v145)
 					NewModule.icon = buffer.tostring(Buffer4)
 				elseif Tag == 5 then
 					local Buffer5
-					Buffer5, v6008 = ProtoModule.readBuffer(Buf, v144)
+					Buffer5, v6055 = ProtoModule.readBuffer(Buf, v145)
 					table.insert(NewModule.actions, t.StreamNotificationRowInputData_RowAction.decode(Buffer5))
 				elseif Tag == 6 then
 					local Buffer6
-					Buffer6, v6008 = ProtoModule.readBuffer(Buf, v144)
+					Buffer6, v6055 = ProtoModule.readBuffer(Buf, v145)
 					NewModule.event_name = buffer.tostring(Buffer6)
 				elseif Tag == 7 then
 					local Buffer7
-					Buffer7, v6008 = ProtoModule.readBuffer(Buf, v144)
+					Buffer7, v6055 = ProtoModule.readBuffer(Buf, v145)
 					local DecodeResult = t.StreamNotificationRowInputData_InteractiveItem_ClientEventsPayloadEntry.decode(Buffer7)
 					NewModule.client_events_payload[DecodeResult.key or ""] = DecodeResult.value or ""
 				elseif Tag == 8 then
 					local Buffer8
-					Buffer8, v6008 = ProtoModule.readBuffer(Buf, v144)
+					Buffer8, v6055 = ProtoModule.readBuffer(Buf, v145)
 					NewModule.event_visual_item_type = buffer.tostring(Buffer8)
 				elseif Tag == 9 then
 					local Buffer9
-					Buffer9, v6008 = ProtoModule.readBuffer(Buf, v144)
+					Buffer9, v6055 = ProtoModule.readBuffer(Buf, v145)
 					NewModule.event_visual_item_name = buffer.tostring(Buffer9)
 				else
-					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v144)
-					v144 = VarInt2 + VarInt
+					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v145)
+					v145 = VarInt2 + VarInt
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v6008 = ProtoModule.readFixed32(Buf, v144)
+				_, v6055 = ProtoModule.readFixed32(Buf, v145)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v6008 = ProtoModule.readFixed64(Buf, v144)
+				_, v6055 = ProtoModule.readFixed64(Buf, v145)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -31827,7 +32099,7 @@ do
 		return NewModule
 	end
 
-	function Module188:jsonEncode()
+	function Module189:jsonEncode()
 		local t = {}
 		
 		if self.visual_item_name ~= nil and self.visual_item_name ~= "" then
@@ -31870,9 +32142,9 @@ do
 		return t
 	end
 
-	function Module188:jsonDecode()
-		-- upvalues: Module188 (copy), t (copy)
-		local NewModule = Module188.new()
+	function Module189:jsonDecode()
+		-- upvalues: Module189 (copy), t (copy)
+		local NewModule = Module189.new()
 		
 		if self.visual_item_name ~= nil then
 			NewModule.visual_item_name = self.visual_item_name
@@ -31934,110 +32206,12 @@ do
 		return NewModule
 	end
 
-	Module188.descriptor = {
+	Module189.descriptor = {
 		name = "StreamNotificationRowInputData_InteractiveItem",
 		fullName = "roblox.apppageplatform.shared.v1beta1.InteractiveItem"
 	}
-	t.StreamNotificationRowInputData_InteractiveItem = Module188
+	t.StreamNotificationRowInputData_InteractiveItem = Module189
 	TypeRegistryModule.default:register(t.StreamNotificationRowInputData_InteractiveItem)
-	local Module189 = {}
-	Module189.__index = Module189
-
-	function Module189.new(p1)
-		-- upvalues: Module189 (copy)
-		return (setmetatable({
-			key = if p1 == nil or p1.key == nil then "" else p1.key,
-			value = if p1 == nil or p1.value == nil then "" else p1.value
-		}, Module189))
-	end
-
-	function Module189:encode()
-		-- upvalues: ProtoModule (copy)
-		local Buf = buffer.create(0)
-		local Count = 0
-		
-		if self.key ~= nil and self.key ~= "" then
-			local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult, WriteTagResult2, self.key)
-		end
-		if self.value ~= nil and self.value ~= "" then
-			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult1, WriteTagResult2_1, self.value)
-		end
-		local Buf1 = buffer.create(Count)
-		buffer.copy(Buf1, 0, Buf, 0, Count)
-		
-		return Buf1
-	end
-
-	function Module189.decode(Buf)
-		-- upvalues: Module189 (copy), ProtoModule (copy)
-		local NewModule = Module189.new()
-		local v145 = 0
-		while v145 < buffer.len(Buf) do
-			local Tag, Tag2
-			Tag, Tag2, v6040 = ProtoModule.readTag(Buf, v145)
-			
-			if Tag2 == ProtoModule.wireTypes.varint then
-				local _
-				_, v6040 = ProtoModule.readVarInt(Buf, v145)
-			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-				if Tag == 1 then
-					local Buffer1
-					Buffer1, v6040 = ProtoModule.readBuffer(Buf, v145)
-					NewModule.key = buffer.tostring(Buffer1)
-				elseif Tag == 2 then
-					local Buffer2
-					Buffer2, v6040 = ProtoModule.readBuffer(Buf, v145)
-					NewModule.value = buffer.tostring(Buffer2)
-				else
-					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v145)
-					v145 = VarInt2 + VarInt
-				end
-			elseif Tag2 == ProtoModule.wireTypes.i32 then
-				local _
-				_, v6040 = ProtoModule.readFixed32(Buf, v145)
-			elseif Tag2 == ProtoModule.wireTypes.i64 then
-				local _
-				_, v6040 = ProtoModule.readFixed64(Buf, v145)
-			else
-				error("Unsupported wire type: " .. Tag2)
-			end
-		end
-		return NewModule
-	end
-
-	function Module189:jsonEncode()
-		local t = {}
-		
-		if self.key ~= nil and self.key ~= "" then
-			t.key = self.key
-		end
-		if self.value ~= nil and self.value ~= "" then
-			t.value = self.value
-		end
-		return t
-	end
-
-	function Module189:jsonDecode()
-		-- upvalues: Module189 (copy)
-		local NewModule = Module189.new()
-		
-		if self.key ~= nil then
-			NewModule.key = self.key
-		end
-		if self.value ~= nil then
-			NewModule.value = self.value
-		end
-		return NewModule
-	end
-
-	Module189.descriptor = {
-		name = "StreamNotificationRowInputData_InteractiveItem_ClientEventsPayloadEntry",
-		fullName = "roblox.apppageplatform.shared.v1beta1.ClientEventsPayloadEntry"
-	}
-	t.StreamNotificationRowInputData_InteractiveItem_ClientEventsPayloadEntry = Module189
-	TypeRegistryModule.default:register(t.StreamNotificationRowInputData_InteractiveItem_ClientEventsPayloadEntry)
 	local Module190 = {}
 	Module190.__index = Module190
 
@@ -32074,19 +32248,19 @@ do
 		local v146 = 0
 		while v146 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v6059 = ProtoModule.readTag(Buf, v146)
+			Tag, Tag2, v6087 = ProtoModule.readTag(Buf, v146)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v6059 = ProtoModule.readVarInt(Buf, v146)
+				_, v6087 = ProtoModule.readVarInt(Buf, v146)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v6059 = ProtoModule.readBuffer(Buf, v146)
+					Buffer1, v6087 = ProtoModule.readBuffer(Buf, v146)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v6059 = ProtoModule.readBuffer(Buf, v146)
+					Buffer2, v6087 = ProtoModule.readBuffer(Buf, v146)
 					NewModule.value = buffer.tostring(Buffer2)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v146)
@@ -32094,10 +32268,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v6059 = ProtoModule.readFixed32(Buf, v146)
+				_, v6087 = ProtoModule.readFixed32(Buf, v146)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v6059 = ProtoModule.readFixed64(Buf, v146)
+				_, v6087 = ProtoModule.readFixed64(Buf, v146)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -32131,26 +32305,124 @@ do
 	end
 
 	Module190.descriptor = {
-		name = "StreamNotificationRowInputData_ClientEventsPayloadEntry",
+		name = "StreamNotificationRowInputData_InteractiveItem_ClientEventsPayloadEntry",
 		fullName = "roblox.apppageplatform.shared.v1beta1.ClientEventsPayloadEntry"
 	}
-	t.StreamNotificationRowInputData_ClientEventsPayloadEntry = Module190
+	t.StreamNotificationRowInputData_InteractiveItem_ClientEventsPayloadEntry = Module190
 end
 do
-	TypeRegistryModule.default:register(t.StreamNotificationRowInputData_ClientEventsPayloadEntry)
+	TypeRegistryModule.default:register(t.StreamNotificationRowInputData_InteractiveItem_ClientEventsPayloadEntry)
 	local Module191 = {}
 	Module191.__index = Module191
 
 	function Module191.new(p1)
 		-- upvalues: Module191 (copy)
 		return (setmetatable({
-			entry_map = if p1 == nil or p1.entry_map == nil then {} else p1.entry_map,
-			entry_order = if p1 == nil or p1.entry_order == nil then {} else p1.entry_order,
-			has_new = p1 ~= nil and p1.has_new ~= nil and p1.has_new
+			key = if p1 == nil or p1.key == nil then "" else p1.key,
+			value = if p1 == nil or p1.value == nil then "" else p1.value
 		}, Module191))
 	end
 
 	function Module191:encode()
+		-- upvalues: ProtoModule (copy)
+		local Buf = buffer.create(0)
+		local Count = 0
+		
+		if self.key ~= nil and self.key ~= "" then
+			local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeString(WriteTagResult, WriteTagResult2, self.key)
+		end
+		if self.value ~= nil and self.value ~= "" then
+			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeString(WriteTagResult1, WriteTagResult2_1, self.value)
+		end
+		local Buf1 = buffer.create(Count)
+		buffer.copy(Buf1, 0, Buf, 0, Count)
+		
+		return Buf1
+	end
+
+	function Module191.decode(Buf)
+		-- upvalues: Module191 (copy), ProtoModule (copy)
+		local NewModule = Module191.new()
+		local v146 = 0
+		while v146 < buffer.len(Buf) do
+			local Tag, Tag2
+			Tag, Tag2, v6106 = ProtoModule.readTag(Buf, v146)
+			
+			if Tag2 == ProtoModule.wireTypes.varint then
+				local _
+				_, v6106 = ProtoModule.readVarInt(Buf, v146)
+			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
+				if Tag == 1 then
+					local Buffer1
+					Buffer1, v6106 = ProtoModule.readBuffer(Buf, v146)
+					NewModule.key = buffer.tostring(Buffer1)
+				elseif Tag == 2 then
+					local Buffer2
+					Buffer2, v6106 = ProtoModule.readBuffer(Buf, v146)
+					NewModule.value = buffer.tostring(Buffer2)
+				else
+					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v146)
+					v146 = VarInt2 + VarInt
+				end
+			elseif Tag2 == ProtoModule.wireTypes.i32 then
+				local _
+				_, v6106 = ProtoModule.readFixed32(Buf, v146)
+			elseif Tag2 == ProtoModule.wireTypes.i64 then
+				local _
+				_, v6106 = ProtoModule.readFixed64(Buf, v146)
+			else
+				error("Unsupported wire type: " .. Tag2)
+			end
+		end
+		return NewModule
+	end
+
+	function Module191:jsonEncode()
+		local t = {}
+		
+		if self.key ~= nil and self.key ~= "" then
+			t.key = self.key
+		end
+		if self.value ~= nil and self.value ~= "" then
+			t.value = self.value
+		end
+		return t
+	end
+
+	function Module191:jsonDecode()
+		-- upvalues: Module191 (copy)
+		local NewModule = Module191.new()
+		
+		if self.key ~= nil then
+			NewModule.key = self.key
+		end
+		if self.value ~= nil then
+			NewModule.value = self.value
+		end
+		return NewModule
+	end
+
+	Module191.descriptor = {
+		name = "StreamNotificationRowInputData_ClientEventsPayloadEntry",
+		fullName = "roblox.apppageplatform.shared.v1beta1.ClientEventsPayloadEntry"
+	}
+	t.StreamNotificationRowInputData_ClientEventsPayloadEntry = Module191
+	TypeRegistryModule.default:register(t.StreamNotificationRowInputData_ClientEventsPayloadEntry)
+	local Module192 = {}
+	Module192.__index = Module192
+
+	function Module192.new(p1)
+		-- upvalues: Module192 (copy)
+		return (setmetatable({
+			entry_map = if p1 == nil or p1.entry_map == nil then {} else p1.entry_map,
+			entry_order = if p1 == nil or p1.entry_order == nil then {} else p1.entry_order,
+			has_new = p1 ~= nil and p1.has_new ~= nil and p1.has_new
+		}, Module192))
+	end
+
+	function Module192:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -32182,44 +32454,44 @@ do
 		return Buf1
 	end
 
-	function Module191.decode(Buf)
-		-- upvalues: Module191 (copy), ProtoModule (copy), t (copy)
-		local NewModule = Module191.new()
-		local v146 = 0
-		while v146 < buffer.len(Buf) do
+	function Module192.decode(Buf)
+		-- upvalues: Module192 (copy), ProtoModule (copy), t (copy)
+		local NewModule = Module192.new()
+		local v147 = 0
+		while v147 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v6089 = ProtoModule.readTag(Buf, v146)
+			Tag, Tag2, v6136 = ProtoModule.readTag(Buf, v147)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
 					local VarInt
-					VarInt, v6089 = ProtoModule.readVarInt(Buf, v146)
+					VarInt, v6136 = ProtoModule.readVarInt(Buf, v147)
 					NewModule.has_new = VarInt ~= 0
 				else
 					local _
-					_, v6089 = ProtoModule.readVarInt(Buf, v146)
+					_, v6136 = ProtoModule.readVarInt(Buf, v147)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v6089 = ProtoModule.readBuffer(Buf, v146)
+					Buffer1, v6136 = ProtoModule.readBuffer(Buf, v147)
 					local DecodeResult = t.StreamNotificationFeedInputData_EntryMapEntry.decode(Buffer1)
 					local NewResult = t.FeedEntry.new()
 					NewModule.entry_map[DecodeResult.key or ""] = DecodeResult.value or NewResult
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v6089 = ProtoModule.readBuffer(Buf, v146)
+					Buffer2, v6136 = ProtoModule.readBuffer(Buf, v147)
 					table.insert(NewModule.entry_order, buffer.tostring(Buffer2))
 				else
-					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v146)
-					v146 = VarInt2 + VarInt1
+					local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v147)
+					v147 = VarInt2 + VarInt1
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v6089 = ProtoModule.readFixed32(Buf, v146)
+				_, v6136 = ProtoModule.readFixed32(Buf, v147)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v6089 = ProtoModule.readFixed64(Buf, v146)
+				_, v6136 = ProtoModule.readFixed64(Buf, v147)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -32227,7 +32499,7 @@ do
 		return NewModule
 	end
 
-	function Module191:jsonEncode()
+	function Module192:jsonEncode()
 		local t = {}
 		
 		if self.entry_map ~= nil and next(self.entry_map) ~= nil then
@@ -32252,9 +32524,9 @@ do
 		return t
 	end
 
-	function Module191:jsonDecode()
-		-- upvalues: Module191 (copy), t (copy)
-		local NewModule = Module191.new()
+	function Module192:jsonDecode()
+		-- upvalues: Module192 (copy), t (copy)
+		local NewModule = Module192.new()
 		
 		if self.entry_map ~= nil then
 			local Entry_map = {}
@@ -32297,24 +32569,24 @@ do
 		return NewModule
 	end
 
-	Module191.descriptor = {
+	Module192.descriptor = {
 		name = "StreamNotificationFeedInputData",
 		fullName = "roblox.apppageplatform.shared.v1beta1.StreamNotificationFeedInputData"
 	}
-	t.StreamNotificationFeedInputData = Module191
+	t.StreamNotificationFeedInputData = Module192
 	TypeRegistryModule.default:register(t.StreamNotificationFeedInputData)
-	local Module192 = {}
-	Module192.__index = Module192
+	local Module193 = {}
+	Module193.__index = Module193
 
-	function Module192.new(p1)
-		-- upvalues: Module192 (copy)
+	function Module193.new(p1)
+		-- upvalues: Module193 (copy)
 		return (setmetatable({
 			key = if p1 == nil or p1.key == nil then "" else p1.key,
 			value = if p1 == nil or p1.value == nil then nil else p1.value
-		}, Module192))
+		}, Module193))
 	end
 
-	function Module192:encode()
+	function Module193:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -32334,36 +32606,36 @@ do
 		return Buf1
 	end
 
-	function Module192.decode(Buf)
-		-- upvalues: Module192 (copy), ProtoModule (copy), t (copy)
-		local NewModule = Module192.new()
-		local v147 = 0
-		while v147 < buffer.len(Buf) do
+	function Module193.decode(Buf)
+		-- upvalues: Module193 (copy), ProtoModule (copy), t (copy)
+		local NewModule = Module193.new()
+		local v148 = 0
+		while v148 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v6118 = ProtoModule.readTag(Buf, v147)
+			Tag, Tag2, v6165 = ProtoModule.readTag(Buf, v148)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				local _
-				_, v6118 = ProtoModule.readVarInt(Buf, v147)
+				_, v6165 = ProtoModule.readVarInt(Buf, v148)
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v6118 = ProtoModule.readBuffer(Buf, v147)
+					Buffer1, v6165 = ProtoModule.readBuffer(Buf, v148)
 					NewModule.key = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v6118 = ProtoModule.readBuffer(Buf, v147)
+					Buffer2, v6165 = ProtoModule.readBuffer(Buf, v148)
 					NewModule.value = t.FeedEntry.decode(Buffer2)
 				else
-					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v147)
-					v147 = VarInt2 + VarInt
+					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v148)
+					v148 = VarInt2 + VarInt
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v6118 = ProtoModule.readFixed32(Buf, v147)
+				_, v6165 = ProtoModule.readFixed32(Buf, v148)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v6118 = ProtoModule.readFixed64(Buf, v147)
+				_, v6165 = ProtoModule.readFixed64(Buf, v148)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -32371,7 +32643,7 @@ do
 		return NewModule
 	end
 
-	function Module192:jsonEncode()
+	function Module193:jsonEncode()
 		local t = {}
 		
 		if self.key ~= nil and self.key ~= "" then
@@ -32383,9 +32655,9 @@ do
 		return t
 	end
 
-	function Module192:jsonDecode()
-		-- upvalues: Module192 (copy), t (copy)
-		local NewModule = Module192.new()
+	function Module193:jsonDecode()
+		-- upvalues: Module193 (copy), t (copy)
+		local NewModule = Module193.new()
 		
 		if self.key ~= nil then
 			NewModule.key = self.key
@@ -32396,17 +32668,19 @@ do
 		return NewModule
 	end
 
-	Module192.descriptor = {
+	Module193.descriptor = {
 		name = "StreamNotificationFeedInputData_EntryMapEntry",
 		fullName = "roblox.apppageplatform.shared.v1beta1.EntryMapEntry"
 	}
-	t.StreamNotificationFeedInputData_EntryMapEntry = Module192
+	t.StreamNotificationFeedInputData_EntryMapEntry = Module193
+end
+do
 	TypeRegistryModule.default:register(t.StreamNotificationFeedInputData_EntryMapEntry)
-	local Module193 = {}
-	Module193.__index = Module193
+	local Module194 = {}
+	Module194.__index = Module194
 
-	function Module193.new(p1)
-		-- upvalues: Module193 (copy)
+	function Module194.new(p1)
+		-- upvalues: Module194 (copy)
 		return (setmetatable({
 			title = if p1 == nil or p1.title == nil then nil else p1.title,
 			description = if p1 == nil or p1.description == nil then nil else p1.description,
@@ -32418,10 +32692,10 @@ do
 			drops = if p1 == nil or p1.drops == nil then {} else p1.drops,
 			sort_id = if p1 == nil or p1.sort_id == nil then nil else p1.sort_id,
 			start_index = if p1 == nil or p1.start_index == nil then nil else p1.start_index
-		}, Module193))
+		}, Module194))
 	end
 
-	function Module193:encode()
+	function Module194:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -32476,55 +32750,55 @@ do
 		return Buf1
 	end
 
-	function Module193.decode(Buf)
-		-- upvalues: Module193 (copy), ProtoModule (copy), t (copy)
-		local NewModule = Module193.new()
+	function Module194.decode(Buf)
+		-- upvalues: Module194 (copy), ProtoModule (copy), t (copy)
+		local NewModule = Module194.new()
 		local v148 = 0
 		while v148 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v6155 = ProtoModule.readTag(Buf, v148)
+			Tag, Tag2, v6202 = ProtoModule.readTag(Buf, v148)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 3 then
-					NewModule.event_ends_at, v6155 = ProtoModule.readVarIntI64(Buf, v148)
+					NewModule.event_ends_at, v6202 = ProtoModule.readVarIntI64(Buf, v148)
 				elseif Tag == 10 then
-					NewModule.start_index, v6155 = ProtoModule.readVarIntI32(Buf, v148)
+					NewModule.start_index, v6202 = ProtoModule.readVarIntI32(Buf, v148)
 				else
 					local _
-					_, v6155 = ProtoModule.readVarInt(Buf, v148)
+					_, v6202 = ProtoModule.readVarInt(Buf, v148)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v6155 = ProtoModule.readBuffer(Buf, v148)
+					Buffer1, v6202 = ProtoModule.readBuffer(Buf, v148)
 					NewModule.title = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v6155 = ProtoModule.readBuffer(Buf, v148)
+					Buffer2, v6202 = ProtoModule.readBuffer(Buf, v148)
 					NewModule.description = buffer.tostring(Buffer2)
 				elseif Tag == 4 then
 					local Buffer3
-					Buffer3, v6155 = ProtoModule.readBuffer(Buf, v148)
+					Buffer3, v6202 = ProtoModule.readBuffer(Buf, v148)
 					NewModule.event_countdown_format = buffer.tostring(Buffer3)
 				elseif Tag == 5 then
 					local Buffer4
-					Buffer4, v6155 = ProtoModule.readBuffer(Buf, v148)
+					Buffer4, v6202 = ProtoModule.readBuffer(Buf, v148)
 					NewModule.event_countdown_default = buffer.tostring(Buffer4)
 				elseif Tag == 6 then
 					local Buffer5
-					Buffer5, v6155 = ProtoModule.readBuffer(Buf, v148)
+					Buffer5, v6202 = ProtoModule.readBuffer(Buf, v148)
 					NewModule.cta_text = buffer.tostring(Buffer5)
 				elseif Tag == 7 then
 					local Buffer6
-					Buffer6, v6155 = ProtoModule.readBuffer(Buf, v148)
+					Buffer6, v6202 = ProtoModule.readBuffer(Buf, v148)
 					NewModule.background = t.HeroUnitInputData_VisualAsset.decode(Buffer6)
 				elseif Tag == 8 then
 					local Buffer7
-					Buffer7, v6155 = ProtoModule.readBuffer(Buf, v148)
+					Buffer7, v6202 = ProtoModule.readBuffer(Buf, v148)
 					table.insert(NewModule.drops, t.CampaignDropsHeroInputData_Drop.decode(Buffer7))
 				elseif Tag == 9 then
 					local Buffer8
-					Buffer8, v6155 = ProtoModule.readBuffer(Buf, v148)
+					Buffer8, v6202 = ProtoModule.readBuffer(Buf, v148)
 					NewModule.sort_id = buffer.tostring(Buffer8)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v148)
@@ -32532,10 +32806,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v6155 = ProtoModule.readFixed32(Buf, v148)
+				_, v6202 = ProtoModule.readFixed32(Buf, v148)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v6155 = ProtoModule.readFixed64(Buf, v148)
+				_, v6202 = ProtoModule.readFixed64(Buf, v148)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -32543,7 +32817,7 @@ do
 		return NewModule
 	end
 
-	function Module193:jsonEncode()
+	function Module194:jsonEncode()
 		local t = {}
 		
 		if self.title ~= nil then
@@ -32584,9 +32858,9 @@ do
 		return t
 	end
 
-	function Module193:jsonDecode()
-		-- upvalues: Module193 (copy), t (copy)
-		local NewModule = Module193.new()
+	function Module194:jsonDecode()
+		-- upvalues: Module194 (copy), t (copy)
+		local NewModule = Module194.new()
 		
 		if self.title ~= nil then
 			NewModule.title = self.title
@@ -32644,19 +32918,17 @@ do
 		return NewModule
 	end
 
-	Module193.descriptor = {
+	Module194.descriptor = {
 		name = "CampaignDropsHeroInputData",
 		fullName = "roblox.apppageplatform.shared.v1beta1.CampaignDropsHeroInputData"
 	}
-	t.CampaignDropsHeroInputData = Module193
-end
-do
+	t.CampaignDropsHeroInputData = Module194
 	TypeRegistryModule.default:register(t.CampaignDropsHeroInputData)
-	local Module194 = {}
-	Module194.__index = Module194
+	local Module195 = {}
+	Module195.__index = Module195
 
-	function Module194.new(p1)
-		-- upvalues: Module194 (copy)
+	function Module195.new(p1)
+		-- upvalues: Module195 (copy)
 		return (setmetatable({
 			roblox_component = if p1 == nil or p1.roblox_component == nil then "" else p1.roblox_component,
 			item_id = if p1 == nil or p1.item_id == nil then "" else p1.item_id,
@@ -32667,10 +32939,10 @@ do
 			subtitle = if p1 == nil or p1.subtitle == nil then nil else p1.subtitle,
 			countdown_format = if p1 == nil or p1.countdown_format == nil then nil else p1.countdown_format,
 			countdown_default = if p1 == nil or p1.countdown_default == nil then nil else p1.countdown_default
-		}, Module194))
+		}, Module195))
 	end
 
-	function Module194:encode()
+	function Module195:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -32717,51 +32989,51 @@ do
 		return Buf1
 	end
 
-	function Module194.decode(Buf)
-		-- upvalues: Module194 (copy), ProtoModule (copy)
-		local NewModule = Module194.new()
+	function Module195.decode(Buf)
+		-- upvalues: Module195 (copy), ProtoModule (copy)
+		local NewModule = Module195.new()
 		local v149 = 0
 		while v149 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v6196 = ProtoModule.readTag(Buf, v149)
+			Tag, Tag2, v6243 = ProtoModule.readTag(Buf, v149)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 4 then
-					NewModule.starts_at, v6196 = ProtoModule.readVarIntI64(Buf, v149)
+					NewModule.starts_at, v6243 = ProtoModule.readVarIntI64(Buf, v149)
 				elseif Tag == 5 then
-					NewModule.ends_at, v6196 = ProtoModule.readVarIntI64(Buf, v149)
+					NewModule.ends_at, v6243 = ProtoModule.readVarIntI64(Buf, v149)
 				else
 					local _
-					_, v6196 = ProtoModule.readVarInt(Buf, v149)
+					_, v6243 = ProtoModule.readVarInt(Buf, v149)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v6196 = ProtoModule.readBuffer(Buf, v149)
+					Buffer1, v6243 = ProtoModule.readBuffer(Buf, v149)
 					NewModule.roblox_component = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v6196 = ProtoModule.readBuffer(Buf, v149)
+					Buffer2, v6243 = ProtoModule.readBuffer(Buf, v149)
 					NewModule.item_id = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v6196 = ProtoModule.readBuffer(Buf, v149)
+					Buffer3, v6243 = ProtoModule.readBuffer(Buf, v149)
 					NewModule.item_type = buffer.tostring(Buffer3)
 				elseif Tag == 6 then
 					local Buffer4
-					Buffer4, v6196 = ProtoModule.readBuffer(Buf, v149)
+					Buffer4, v6243 = ProtoModule.readBuffer(Buf, v149)
 					NewModule.title = buffer.tostring(Buffer4)
 				elseif Tag == 7 then
 					local Buffer5
-					Buffer5, v6196 = ProtoModule.readBuffer(Buf, v149)
+					Buffer5, v6243 = ProtoModule.readBuffer(Buf, v149)
 					NewModule.subtitle = buffer.tostring(Buffer5)
 				elseif Tag == 8 then
 					local Buffer6
-					Buffer6, v6196 = ProtoModule.readBuffer(Buf, v149)
+					Buffer6, v6243 = ProtoModule.readBuffer(Buf, v149)
 					NewModule.countdown_format = buffer.tostring(Buffer6)
 				elseif Tag == 9 then
 					local Buffer7
-					Buffer7, v6196 = ProtoModule.readBuffer(Buf, v149)
+					Buffer7, v6243 = ProtoModule.readBuffer(Buf, v149)
 					NewModule.countdown_default = buffer.tostring(Buffer7)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v149)
@@ -32769,10 +33041,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v6196 = ProtoModule.readFixed32(Buf, v149)
+				_, v6243 = ProtoModule.readFixed32(Buf, v149)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v6196 = ProtoModule.readFixed64(Buf, v149)
+				_, v6243 = ProtoModule.readFixed64(Buf, v149)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -32780,7 +33052,7 @@ do
 		return NewModule
 	end
 
-	function Module194:jsonEncode()
+	function Module195:jsonEncode()
 		local t = {}
 		
 		if self.roblox_component ~= nil and self.roblox_component ~= "" then
@@ -32813,9 +33085,9 @@ do
 		return t
 	end
 
-	function Module194:jsonDecode()
-		-- upvalues: Module194 (copy)
-		local NewModule = Module194.new()
+	function Module195:jsonDecode()
+		-- upvalues: Module195 (copy)
+		local NewModule = Module195.new()
 		
 		if self.roblox_component ~= nil then
 			NewModule.roblox_component = self.roblox_component
@@ -32868,17 +33140,17 @@ do
 		return NewModule
 	end
 
-	Module194.descriptor = {
+	Module195.descriptor = {
 		name = "CampaignDropsHeroInputData_Drop",
 		fullName = "roblox.apppageplatform.shared.v1beta1.Drop"
 	}
-	t.CampaignDropsHeroInputData_Drop = Module194
+	t.CampaignDropsHeroInputData_Drop = Module195
 	TypeRegistryModule.default:register(t.CampaignDropsHeroInputData_Drop)
-	local Module195 = {}
-	Module195.__index = Module195
+	local Module196 = {}
+	Module196.__index = Module196
 
-	function Module195.new(p1)
-		-- upvalues: Module195 (copy)
+	function Module196.new(p1)
+		-- upvalues: Module196 (copy)
 		return (setmetatable({
 			item_id = if p1 == nil or p1.item_id == nil then "" else p1.item_id,
 			item_type = if p1 == nil or p1.item_type == nil then "" else p1.item_type,
@@ -32892,10 +33164,10 @@ do
 			sort_id = if p1 == nil or p1.sort_id == nil then nil else p1.sort_id,
 			claim = if p1 == nil or p1.claim == nil then nil else p1.claim,
 			claimed_cta_text = if p1 == nil or p1.claimed_cta_text == nil then nil else p1.claimed_cta_text
-		}, Module195))
+		}, Module196))
 	end
 
-	function Module195:encode()
+	function Module196:encode()
 		-- upvalues: ProtoModule (copy)
 		local Buf = buffer.create(0)
 		local Count = 0
@@ -32956,65 +33228,65 @@ do
 		return Buf1
 	end
 
-	function Module195.decode(Buf)
-		-- upvalues: Module195 (copy), ProtoModule (copy), t (copy)
-		local NewModule = Module195.new()
+	function Module196.decode(Buf)
+		-- upvalues: Module196 (copy), ProtoModule (copy), t (copy)
+		local NewModule = Module196.new()
 		local v150 = 0
 		while v150 < buffer.len(Buf) do
 			local Tag, Tag2
-			Tag, Tag2, v6242 = ProtoModule.readTag(Buf, v150)
+			Tag, Tag2, v6289 = ProtoModule.readTag(Buf, v150)
 			
 			if Tag2 == ProtoModule.wireTypes.varint then
 				if Tag == 5 then
-					NewModule.ends_at, v6242 = ProtoModule.readVarIntI64(Buf, v150)
+					NewModule.ends_at, v6289 = ProtoModule.readVarIntI64(Buf, v150)
 				else
 					local _
-					_, v6242 = ProtoModule.readVarInt(Buf, v150)
+					_, v6289 = ProtoModule.readVarInt(Buf, v150)
 				end
 			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 				if Tag == 1 then
 					local Buffer1
-					Buffer1, v6242 = ProtoModule.readBuffer(Buf, v150)
+					Buffer1, v6289 = ProtoModule.readBuffer(Buf, v150)
 					NewModule.item_id = buffer.tostring(Buffer1)
 				elseif Tag == 2 then
 					local Buffer2
-					Buffer2, v6242 = ProtoModule.readBuffer(Buf, v150)
+					Buffer2, v6289 = ProtoModule.readBuffer(Buf, v150)
 					NewModule.item_type = buffer.tostring(Buffer2)
 				elseif Tag == 3 then
 					local Buffer3
-					Buffer3, v6242 = ProtoModule.readBuffer(Buf, v150)
+					Buffer3, v6289 = ProtoModule.readBuffer(Buf, v150)
 					NewModule.title = buffer.tostring(Buffer3)
 				elseif Tag == 4 then
 					local Buffer4
-					Buffer4, v6242 = ProtoModule.readBuffer(Buf, v150)
+					Buffer4, v6289 = ProtoModule.readBuffer(Buf, v150)
 					NewModule.subtitle = buffer.tostring(Buffer4)
 				elseif Tag == 6 then
 					local Buffer5
-					Buffer5, v6242 = ProtoModule.readBuffer(Buf, v150)
+					Buffer5, v6289 = ProtoModule.readBuffer(Buf, v150)
 					NewModule.countdown_format = buffer.tostring(Buffer5)
 				elseif Tag == 7 then
 					local Buffer6
-					Buffer6, v6242 = ProtoModule.readBuffer(Buf, v150)
+					Buffer6, v6289 = ProtoModule.readBuffer(Buf, v150)
 					NewModule.countdown_default = buffer.tostring(Buffer6)
 				elseif Tag == 8 then
 					local Buffer7
-					Buffer7, v6242 = ProtoModule.readBuffer(Buf, v150)
+					Buffer7, v6289 = ProtoModule.readBuffer(Buf, v150)
 					NewModule.cta_text = buffer.tostring(Buffer7)
 				elseif Tag == 9 then
 					local Buffer8
-					Buffer8, v6242 = ProtoModule.readBuffer(Buf, v150)
+					Buffer8, v6289 = ProtoModule.readBuffer(Buf, v150)
 					NewModule.background = t.HeroUnitInputData_VisualAsset.decode(Buffer8)
 				elseif Tag == 10 then
 					local Buffer9
-					Buffer9, v6242 = ProtoModule.readBuffer(Buf, v150)
+					Buffer9, v6289 = ProtoModule.readBuffer(Buf, v150)
 					NewModule.sort_id = buffer.tostring(Buffer9)
 				elseif Tag == 11 then
 					local Buffer10
-					Buffer10, v6242 = ProtoModule.readBuffer(Buf, v150)
+					Buffer10, v6289 = ProtoModule.readBuffer(Buf, v150)
 					NewModule.claim = t.CampaignDailyDropInputData_Claim.decode(Buffer10)
 				elseif Tag == 12 then
 					local Buffer11
-					Buffer11, v6242 = ProtoModule.readBuffer(Buf, v150)
+					Buffer11, v6289 = ProtoModule.readBuffer(Buf, v150)
 					NewModule.claimed_cta_text = buffer.tostring(Buffer11)
 				else
 					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v150)
@@ -33022,10 +33294,10 @@ do
 				end
 			elseif Tag2 == ProtoModule.wireTypes.i32 then
 				local _
-				_, v6242 = ProtoModule.readFixed32(Buf, v150)
+				_, v6289 = ProtoModule.readFixed32(Buf, v150)
 			elseif Tag2 == ProtoModule.wireTypes.i64 then
 				local _
-				_, v6242 = ProtoModule.readFixed64(Buf, v150)
+				_, v6289 = ProtoModule.readFixed64(Buf, v150)
 			else
 				error("Unsupported wire type: " .. Tag2)
 			end
@@ -33033,7 +33305,7 @@ do
 		return NewModule
 	end
 
-	function Module195:jsonEncode()
+	function Module196:jsonEncode()
 		local t = {}
 		
 		if self.item_id ~= nil and self.item_id ~= "" then
@@ -33075,9 +33347,9 @@ do
 		return t
 	end
 
-	function Module195:jsonDecode()
-		-- upvalues: Module195 (copy), t (copy)
-		local NewModule = Module195.new()
+	function Module196:jsonDecode()
+		-- upvalues: Module196 (copy), t (copy)
+		local NewModule = Module196.new()
 		
 		if self.item_id ~= nil then
 			NewModule.item_id = self.item_id
@@ -33142,170 +33414,170 @@ do
 		return NewModule
 	end
 
-	Module195.descriptor = {
+	Module196.descriptor = {
 		name = "CampaignDailyDropInputData",
 		fullName = "roblox.apppageplatform.shared.v1beta1.CampaignDailyDropInputData"
 	}
-	t.CampaignDailyDropInputData = Module195
-	TypeRegistryModule.default:register(t.CampaignDailyDropInputData)
-	local Module196 = {}
-	Module196.__index = Module196
-
-	function Module196.new(p1)
-		-- upvalues: Module196 (copy)
-		return (setmetatable({
-			event_type = if p1 == nil or p1.event_type == nil then "" else p1.event_type,
-			subscription_product_type = if p1 == nil or p1.subscription_product_type == nil then "" else p1.subscription_product_type,
-			subscription_product_id = if p1 == nil or p1.subscription_product_id == nil then "" else p1.subscription_product_id,
-			failure_message = if p1 == nil or p1.failure_message == nil then nil else p1.failure_message,
-			success_message = if p1 == nil or p1.success_message == nil then nil else p1.success_message
-		}, Module196))
-	end
-
-	function Module196:encode()
-		-- upvalues: ProtoModule (copy)
-		local Buf = buffer.create(0)
-		local Count = 0
-		
-		if self.event_type ~= nil and self.event_type ~= "" then
-			local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult, WriteTagResult2, self.event_type)
-		end
-		if self.subscription_product_type ~= nil and self.subscription_product_type ~= "" then
-			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult1, WriteTagResult2_1, self.subscription_product_type)
-		end
-		if self.subscription_product_id ~= nil and self.subscription_product_id ~= "" then
-			local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, self.subscription_product_id)
-		end
-		if self.failure_message ~= nil then
-			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult4, WriteTagResult2_3, self.failure_message)
-		end
-		if self.success_message ~= nil then
-			local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 5, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, self.success_message)
-		end
-		local Buf1 = buffer.create(Count)
-		buffer.copy(Buf1, 0, Buf, 0, Count)
-		
-		return Buf1
-	end
-
-	function Module196.decode(Buf)
-		-- upvalues: Module196 (copy), ProtoModule (copy)
-		local NewModule = Module196.new()
-		local v151 = 0
-		while v151 < buffer.len(Buf) do
-			local Tag, Tag2
-			Tag, Tag2, v6276 = ProtoModule.readTag(Buf, v151)
-			
-			if Tag2 == ProtoModule.wireTypes.varint then
-				local _
-				_, v6276 = ProtoModule.readVarInt(Buf, v151)
-			elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-				if Tag == 1 then
-					local Buffer1
-					Buffer1, v6276 = ProtoModule.readBuffer(Buf, v151)
-					NewModule.event_type = buffer.tostring(Buffer1)
-				elseif Tag == 2 then
-					local Buffer2
-					Buffer2, v6276 = ProtoModule.readBuffer(Buf, v151)
-					NewModule.subscription_product_type = buffer.tostring(Buffer2)
-				elseif Tag == 3 then
-					local Buffer3
-					Buffer3, v6276 = ProtoModule.readBuffer(Buf, v151)
-					NewModule.subscription_product_id = buffer.tostring(Buffer3)
-				elseif Tag == 4 then
-					local Buffer4
-					Buffer4, v6276 = ProtoModule.readBuffer(Buf, v151)
-					NewModule.failure_message = buffer.tostring(Buffer4)
-				elseif Tag == 5 then
-					local Buffer5
-					Buffer5, v6276 = ProtoModule.readBuffer(Buf, v151)
-					NewModule.success_message = buffer.tostring(Buffer5)
-				else
-					local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v151)
-					v151 = VarInt2 + VarInt
-				end
-			elseif Tag2 == ProtoModule.wireTypes.i32 then
-				local _
-				_, v6276 = ProtoModule.readFixed32(Buf, v151)
-			elseif Tag2 == ProtoModule.wireTypes.i64 then
-				local _
-				_, v6276 = ProtoModule.readFixed64(Buf, v151)
-			else
-				error("Unsupported wire type: " .. Tag2)
-			end
-		end
-		return NewModule
-	end
-
-	function Module196:jsonEncode()
-		local t = {}
-		
-		if self.event_type ~= nil and self.event_type ~= "" then
-			t.eventType = self.event_type
-		end
-		if self.subscription_product_type ~= nil and self.subscription_product_type ~= "" then
-			t.subscriptionProductType = self.subscription_product_type
-		end
-		if self.subscription_product_id ~= nil and self.subscription_product_id ~= "" then
-			t.subscriptionProductId = self.subscription_product_id
-		end
-		if self.failure_message ~= nil then
-			t.failureMessage = self.failure_message
-		end
-		if self.success_message ~= nil then
-			t.successMessage = self.success_message
-		end
-		return t
-	end
-
-	function Module196:jsonDecode()
-		-- upvalues: Module196 (copy)
-		local NewModule = Module196.new()
-		
-		if self.event_type ~= nil then
-			NewModule.event_type = self.event_type
-		end
-		if self.eventType ~= nil then
-			NewModule.event_type = self.eventType
-		end
-		if self.subscription_product_type ~= nil then
-			NewModule.subscription_product_type = self.subscription_product_type
-		end
-		if self.subscriptionProductType ~= nil then
-			NewModule.subscription_product_type = self.subscriptionProductType
-		end
-		if self.subscription_product_id ~= nil then
-			NewModule.subscription_product_id = self.subscription_product_id
-		end
-		if self.subscriptionProductId ~= nil then
-			NewModule.subscription_product_id = self.subscriptionProductId
-		end
-		if self.failure_message ~= nil then
-			NewModule.failure_message = self.failure_message
-		end
-		if self.failureMessage ~= nil then
-			NewModule.failure_message = self.failureMessage
-		end
-		if self.success_message ~= nil then
-			NewModule.success_message = self.success_message
-		end
-		if self.successMessage ~= nil then
-			NewModule.success_message = self.successMessage
-		end
-		return NewModule
-	end
-
-	Module196.descriptor = {
-		name = "CampaignDailyDropInputData_Claim",
-		fullName = "roblox.apppageplatform.shared.v1beta1.Claim"
-	}
-	t.CampaignDailyDropInputData_Claim = Module196
+	t.CampaignDailyDropInputData = Module196
 end
+TypeRegistryModule.default:register(t.CampaignDailyDropInputData)
+local Module197 = {}
+Module197.__index = Module197
+
+function Module197.new(p1)
+	-- upvalues: Module197 (copy)
+	return (setmetatable({
+		event_type = if p1 == nil or p1.event_type == nil then "" else p1.event_type,
+		subscription_product_type = if p1 == nil or p1.subscription_product_type == nil then "" else p1.subscription_product_type,
+		subscription_product_id = if p1 == nil or p1.subscription_product_id == nil then "" else p1.subscription_product_id,
+		failure_message = if p1 == nil or p1.failure_message == nil then nil else p1.failure_message,
+		success_message = if p1 == nil or p1.success_message == nil then nil else p1.success_message
+	}, Module197))
+end
+
+function Module197:encode()
+	-- upvalues: ProtoModule (copy)
+	local Buf = buffer.create(0)
+	local Count = 0
+	
+	if self.event_type ~= nil and self.event_type ~= "" then
+		local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult, WriteTagResult2, self.event_type)
+	end
+	if self.subscription_product_type ~= nil and self.subscription_product_type ~= "" then
+		local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult1, WriteTagResult2_1, self.subscription_product_type)
+	end
+	if self.subscription_product_id ~= nil and self.subscription_product_id ~= "" then
+		local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, self.subscription_product_id)
+	end
+	if self.failure_message ~= nil then
+		local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult4, WriteTagResult2_3, self.failure_message)
+	end
+	if self.success_message ~= nil then
+		local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 5, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, self.success_message)
+	end
+	local Buf1 = buffer.create(Count)
+	buffer.copy(Buf1, 0, Buf, 0, Count)
+	
+	return Buf1
+end
+
+function Module197.decode(Buf)
+	-- upvalues: Module197 (copy), ProtoModule (copy)
+	local NewModule = Module197.new()
+	local v150 = 0
+	while v150 < buffer.len(Buf) do
+		local Tag, Tag2
+		Tag, Tag2, v6323 = ProtoModule.readTag(Buf, v150)
+		
+		if Tag2 == ProtoModule.wireTypes.varint then
+			local _
+			_, v6323 = ProtoModule.readVarInt(Buf, v150)
+		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
+			if Tag == 1 then
+				local Buffer1
+				Buffer1, v6323 = ProtoModule.readBuffer(Buf, v150)
+				NewModule.event_type = buffer.tostring(Buffer1)
+			elseif Tag == 2 then
+				local Buffer2
+				Buffer2, v6323 = ProtoModule.readBuffer(Buf, v150)
+				NewModule.subscription_product_type = buffer.tostring(Buffer2)
+			elseif Tag == 3 then
+				local Buffer3
+				Buffer3, v6323 = ProtoModule.readBuffer(Buf, v150)
+				NewModule.subscription_product_id = buffer.tostring(Buffer3)
+			elseif Tag == 4 then
+				local Buffer4
+				Buffer4, v6323 = ProtoModule.readBuffer(Buf, v150)
+				NewModule.failure_message = buffer.tostring(Buffer4)
+			elseif Tag == 5 then
+				local Buffer5
+				Buffer5, v6323 = ProtoModule.readBuffer(Buf, v150)
+				NewModule.success_message = buffer.tostring(Buffer5)
+			else
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v150)
+				v150 = VarInt2 + VarInt
+			end
+		elseif Tag2 == ProtoModule.wireTypes.i32 then
+			local _
+			_, v6323 = ProtoModule.readFixed32(Buf, v150)
+		elseif Tag2 == ProtoModule.wireTypes.i64 then
+			local _
+			_, v6323 = ProtoModule.readFixed64(Buf, v150)
+		else
+			error("Unsupported wire type: " .. Tag2)
+		end
+	end
+	return NewModule
+end
+
+function Module197:jsonEncode()
+	local t = {}
+	
+	if self.event_type ~= nil and self.event_type ~= "" then
+		t.eventType = self.event_type
+	end
+	if self.subscription_product_type ~= nil and self.subscription_product_type ~= "" then
+		t.subscriptionProductType = self.subscription_product_type
+	end
+	if self.subscription_product_id ~= nil and self.subscription_product_id ~= "" then
+		t.subscriptionProductId = self.subscription_product_id
+	end
+	if self.failure_message ~= nil then
+		t.failureMessage = self.failure_message
+	end
+	if self.success_message ~= nil then
+		t.successMessage = self.success_message
+	end
+	return t
+end
+
+function Module197:jsonDecode()
+	-- upvalues: Module197 (copy)
+	local NewModule = Module197.new()
+	
+	if self.event_type ~= nil then
+		NewModule.event_type = self.event_type
+	end
+	if self.eventType ~= nil then
+		NewModule.event_type = self.eventType
+	end
+	if self.subscription_product_type ~= nil then
+		NewModule.subscription_product_type = self.subscription_product_type
+	end
+	if self.subscriptionProductType ~= nil then
+		NewModule.subscription_product_type = self.subscriptionProductType
+	end
+	if self.subscription_product_id ~= nil then
+		NewModule.subscription_product_id = self.subscription_product_id
+	end
+	if self.subscriptionProductId ~= nil then
+		NewModule.subscription_product_id = self.subscriptionProductId
+	end
+	if self.failure_message ~= nil then
+		NewModule.failure_message = self.failure_message
+	end
+	if self.failureMessage ~= nil then
+		NewModule.failure_message = self.failureMessage
+	end
+	if self.success_message ~= nil then
+		NewModule.success_message = self.success_message
+	end
+	if self.successMessage ~= nil then
+		NewModule.success_message = self.successMessage
+	end
+	return NewModule
+end
+
+Module197.descriptor = {
+	name = "CampaignDailyDropInputData_Claim",
+	fullName = "roblox.apppageplatform.shared.v1beta1.Claim"
+}
+t.CampaignDailyDropInputData_Claim = Module197
 TypeRegistryModule.default:register(t.CampaignDailyDropInputData_Claim)
 t.PageEntryFormat = {
 	fromNumber = function(p1)
@@ -33553,6 +33825,7 @@ return {
 	BuyRobuxLimitedTimeBonusSectionInputData = t.BuyRobuxLimitedTimeBonusSectionInputData,
 	BuyRobuxLimitedTimeBonusCardInputData = t.BuyRobuxLimitedTimeBonusCardInputData,
 	GroupEventsInputData = t.GroupEventsInputData,
+	GroupExperiencesInputData = t.GroupExperiencesInputData,
 	GroupForumsDiscoveryInputData = t.GroupForumsDiscoveryInputData,
 	GroupForumsDiscoveryInputData_PostPreview = t.GroupForumsDiscoveryInputData_PostPreview,
 	UserLibraryTargetRow = t.UserLibraryTargetRow,

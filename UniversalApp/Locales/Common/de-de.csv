@@ -4130,6 +4130,7 @@ Feature.GameJoin.Description.DifferentServer,Ihr werdet auf einem anderen Server
 Feature.GameJoin.Label.PlayTogether,Ihr könnt zusammen spielen
 Feature.GameJoin.Label.PlayTogetherSoon,Ihr könnt bald zusammen spielen
 Feature.GameJoin.Label.Played,Gespielt
+Feature.GameJoin.Label.PlayedWith,Gespielt mit
 Feature.GameJoin.Label.RecentCoplay,Ihr habt kürzlich zusammen gespielt
 Feature.GamePage.Action.BackToTop,Zurück zum Seitenanfang
 Feature.GamePage.Label.Ad,
@@ -4149,9 +4150,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,"Controller für Benutzer ""%s"" 
 Feature.GamepadDisconnect.Label.Title,Controller fehlt
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,Anfrage abbrechen
+Feature.Groups.Action.ClaimOwnership,Besitz beanspruchen
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,Community anpassen
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,Community erstellen
+Feature.Groups.Action.DeactivateGroup,Gruppe deaktivieren
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,Community beitreten
 Feature.Groups.Action.LeaveGroup,Community verlassen
@@ -4162,46 +4166,75 @@ Feature.Groups.Action.RemovePrimary,Hauptgruppe entfernen
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,Entfolgen
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,Deine Beitrittsanfrage muss noch von der Community überprüft werden.
+Feature.Groups.Description.LeaveGroupWarning,Möchtest du diese Community wirklich verlassen?
+Feature.Groups.Description.MakePrimaryGroupWarning,Möchtest du diese Community wirklich zu deiner Hauptcommunity machen?
 Feature.Groups.Description.NotEligibleToJoin,Dein Konto kann dieser Community nicht beitreten.
 Feature.Groups.Description.PremiumMaxGroups,Du bist der maximalen Anzahl an Communitys beigetreten.
+Feature.Groups.Description.RemovePrimaryGroupWarning,Möchtest du deine Hauptcommunity wirklich entfernen?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,"Du musst seit 1 Tag ein Konto haben, bevor du dieser Community beitreten kannst."
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,"Du musst seit 30 Tagen ein Konto haben, bevor du dieser Community beitreten kannst."
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,"Du musst seit 7 Tagen ein Konto haben, bevor du dieser Community beitreten kannst."
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,"Du musst seit 3 Tagen ein Konto haben, bevor du dieser Community beitreten kannst."
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,"Du musst seit 90 Tagen ein Konto haben, bevor du dieser Community beitreten kannst."
+Feature.Groups.Description.VerificationHigh,"Benutzer müssen sich mit einem Ausweisdokument verifizieren, bevor sie beitreten können"
+Feature.Groups.Description.VerificationLow,"Benutzer müssen ihre Telefonnummer, E-Mail-Adresse oder ihr Ausweisdokument verifizieren, bevor sie beitreten können"
+Feature.Groups.Description.VerificationMedium,"Benutzer müssen sich mit einem Ausweisdokument verifizieren oder ihre Telefonnummer und E-Mail-Adresse bestätigen, bevor sie beitreten können"
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,Als Hauptcommunity festlegen
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,Meine Communitys
 Feature.Groups.Heading.Primary,Hauptgruppe
+Feature.Groups.Heading.Rank,Rang
+Feature.Groups.Heading.RemovePrimaryGroup,Hauptcommunity entfernen
 Feature.Groups.Heading.SocialLinksNew,Links zu sozialen Netzwerken
 Feature.Groups.Heading.SocialMedia,Soziale Medien
 Feature.Groups.Heading.VerificationRequired,Kontoverifizierung erforderlich
 Feature.Groups.Label.ByOwnerWithFormat,Von {ownerName}
+Feature.Groups.Label.ChangeOwner,Gruppe übertragen
 Feature.Groups.Label.Follower,
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,
 Feature.Groups.Label.FormerMember,Ehemaliges Mitglied
 Feature.Groups.Label.GroupClosed,Community geschlossen
+Feature.Groups.Label.GroupDeactivated,Diese Community wurde deaktiviert
 Feature.Groups.Label.GroupLocked,Diese Community wurde gesperrt
 Feature.Groups.Label.Member,Mitglied
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
+Feature.Groups.Label.NoBioYet,Noch keine Bio.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Vorherige Namen
 Feature.Groups.Label.Replies,
 Feature.Groups.Label.Reply,Antwort
 Feature.Groups.Label.SearchMyGroups,Meine Communitys durchsuchen
 Feature.Groups.Message.BannedFromGroup,Du wurdest für diese Community gesperrt.
+Feature.Groups.Message.ClaimOwnershipError,Der Besitz dieser Community konnte nicht beansprucht werden.
+Feature.Groups.Message.ClaimOwnershipSuccess,Der Besitz dieser Community wurde beansprucht.
+Feature.Groups.Message.DefaultError,Ein Fehler ist aufgetreten.
+Feature.Groups.Message.FollowSuccess,Du folgst jetzt {name}
+Feature.Groups.Message.GracefulDegradationCommunities,"Aufgrund des hohen Datenverkehrs zeigen wir einen vereinfachten Community-Bereich an. Schau später noch einmal vorbei, um die vollständige Ansicht zu erhalten."
+Feature.Groups.Message.GracefulDegradationTitle,Community-Funktionen reduziert
 Feature.Groups.Message.GroupClosed,Du kannst keiner geschlossenen Community beitreten.
+Feature.Groups.Message.GroupMembershipsUnavailableError,Das Community-Mitgliedschaftssystem ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.
+Feature.Groups.Message.GroupRestricted,Diese Community ist in deiner Region nicht verfügbar
+Feature.Groups.Message.JoinGroupError,Beitritt zur Community nicht möglich.
+Feature.Groups.Message.JoinGroupPendingSuccess,Du hast eine Beitrittsanfrage zur Community versendet. Deine Anfrage ist ausstehend.
+Feature.Groups.Message.JoinGroupSuccess,Du bist der Community beigetreten.
+Feature.Groups.Message.LeaveGroupError,Community kann nicht verlassen werden.
 Feature.Groups.Message.LoadGroupListError,Community-Liste kann nicht geladen werden.
+Feature.Groups.Message.MakePrimaryError,Kann nicht als Hauptcommunity festgelegt werden.
 Feature.Groups.Message.NoGroupsFound,Keine Communitys gefunden.
 Feature.Groups.Message.NotInAnyGroups,Du bist kein Mitglied einer Community.
 Feature.Groups.Message.PinLocked,Du kannst diese Aktion nicht mit einer gesperrten PIN ausführen. Entsperre deine PIN in den Kontoeinstellungen.
+Feature.Groups.Message.RemovePrimaryError,Hauptcommunity kann nicht entfernt werden.
+Feature.Groups.Message.UnfollowError,Entfolgen nicht möglich.
 Feature.Groups.Modal.ContentTextHigh,"Verifiziere dein Konto, um dieser Community beizutreten.
 
 1. Gehe zu Kontodetails > Identität verifizieren

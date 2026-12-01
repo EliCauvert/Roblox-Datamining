@@ -4122,6 +4122,7 @@ Feature.GameJoin.Description.DifferentServer,Je begint op een andere server
 Feature.GameJoin.Label.PlayTogether,Jullie kunnen samen spelen
 Feature.GameJoin.Label.PlayTogetherSoon,Jullie kunnen binnenkort samen spelen
 Feature.GameJoin.Label.Played,gespeeld
+Feature.GameJoin.Label.PlayedWith,Gespeeld met
 Feature.GameJoin.Label.RecentCoplay,Jullie hebben onlangs samen gespeeld
 Feature.GamePage.Action.BackToTop,Terug naar boven
 Feature.GamePage.Label.Ad,
@@ -4141,9 +4142,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,De verbinding met de controller v
 Feature.GamepadDisconnect.Label.Title,Ontbrekende controller
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,Verzoek annuleren
+Feature.Groups.Action.ClaimOwnership,Eigenaarschap claimen
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,Community configureren
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,Community maken
+Feature.Groups.Action.DeactivateGroup,Groep deactiveren
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,Lid worden van community
 Feature.Groups.Action.LeaveGroup,Community verlaten
@@ -4154,46 +4158,75 @@ Feature.Groups.Action.RemovePrimary,Primair verwijderen
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,Ontvolgen
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,Je lidmaatschapsverzoek is in behandeling bij de community.
+Feature.Groups.Description.LeaveGroupWarning,Weet je zeker dat je deze community wilt verlaten?
+Feature.Groups.Description.MakePrimaryGroupWarning,Weet je zeker dat je dit je primaire community wilt maken?
 Feature.Groups.Description.NotEligibleToJoin,Je account kan geen lid worden van deze community.
 Feature.Groups.Description.PremiumMaxGroups,Je bent al lid van het maximale aantal communities.
+Feature.Groups.Description.RemovePrimaryGroupWarning,Weet je zeker dat je je primaire community wilt verwijderen?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,Je moet al 1 dag een account hebben voordat je lid kunt worden van deze community.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,Je moet al 3 dagen een account hebben voordat je lid kunt worden van deze community.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,
+Feature.Groups.Description.VerificationHigh,Gebruikers moeten een geverifieerd legitimatiebewijs hebben voordat ze lid kunnen worden
+Feature.Groups.Description.VerificationLow,"Gebruikers moeten een geverifieerd telefoonnummer, e-mailadres of legitimatiebewijs hebben voordat ze lid kunnen worden"
+Feature.Groups.Description.VerificationMedium,Gebruikers moeten een geverifieerd legitimatiebewijs of een geverifieerd telefoonnummer en e-mailadres hebben voordat ze lid kunnen worden
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,Community primair maken
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,Mijn community's
 Feature.Groups.Heading.Primary,Primair
+Feature.Groups.Heading.Rank,Rangschikking
+Feature.Groups.Heading.RemovePrimaryGroup,Primaire community verwijderen
 Feature.Groups.Heading.SocialLinksNew,Sociale links
 Feature.Groups.Heading.SocialMedia,Sociale media
 Feature.Groups.Heading.VerificationRequired,Accountverificatie vereist
 Feature.Groups.Label.ByOwnerWithFormat,Door {ownerName}
+Feature.Groups.Label.ChangeOwner,Groep overdragen
 Feature.Groups.Label.Follower,volger
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,volgers
 Feature.Groups.Label.FormerMember,Voormalig lid
 Feature.Groups.Label.GroupClosed,Community gesloten
+Feature.Groups.Label.GroupDeactivated,Deze community is gedeactiveerd
 Feature.Groups.Label.GroupLocked,Deze community is vergrendeld
 Feature.Groups.Label.Member,Lid
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,lid
 Feature.Groups.Label.MemberLowerCasePlural,leden
+Feature.Groups.Label.NoBioYet,Nog geen biografie.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Vorige namen
 Feature.Groups.Label.Replies,antwoorden
 Feature.Groups.Label.Reply,
 Feature.Groups.Label.SearchMyGroups,Mijn community's doorzoeken
 Feature.Groups.Message.BannedFromGroup,Je bent verbannen uit deze community.
+Feature.Groups.Message.ClaimOwnershipError,Kan eigenaarschap van community niet claimen.
+Feature.Groups.Message.ClaimOwnershipSuccess,Eigenaarschap van community is geclaimd.
+Feature.Groups.Message.DefaultError,Er is een fout opgetreden.
+Feature.Groups.Message.FollowSuccess,Je volgt nu {name} 
+Feature.Groups.Message.GracefulDegradationCommunities,Vanwege het hoge verkeer tonen we een vereenvoudigde communityruimte. Probeer het later opnieuw voor de volledige weergave.
+Feature.Groups.Message.GracefulDegradationTitle,Community-functies beperkt
 Feature.Groups.Message.GroupClosed,Je kunt geen lid worden van een gesloten community.
+Feature.Groups.Message.GroupMembershipsUnavailableError,Het community-lidmaatschapssysteem is tijdelijk niet beschikbaar. Probeer het later opnieuw.
+Feature.Groups.Message.GroupRestricted,Deze community is niet beschikbaar in jouw regio
+Feature.Groups.Message.JoinGroupError,Kan geen lid worden van community.
+Feature.Groups.Message.JoinGroupPendingSuccess,"Verzoek ingediend om lid te worden van community, je verzoek is in behandeling."
+Feature.Groups.Message.JoinGroupSuccess,Je bent lid geworden van de community.
+Feature.Groups.Message.LeaveGroupError,Kan community niet verlaten.
 Feature.Groups.Message.LoadGroupListError,Kan communitylijst niet laden.
+Feature.Groups.Message.MakePrimaryError,Kan community niet primair maken.
 Feature.Groups.Message.NoGroupsFound,Geen community's gevonden.
 Feature.Groups.Message.NotInAnyGroups,Je bent van geen enkele community lid.
 Feature.Groups.Message.PinLocked,Je kunt deze actie niet uitvoeren met een vergrendelde PIN. Ontgrendel je PIN op de pagina Accountinstellingen.
+Feature.Groups.Message.RemovePrimaryError,Kan primaire community niet verwijderen.
+Feature.Groups.Message.UnfollowError,Kan niet ontvolgen.
 Feature.Groups.Modal.ContentTextHigh,"Verifieer je account om lid te worden van deze community.
 
 1. Ga naar Accountinformatie > Identiteitsverificatie

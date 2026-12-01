@@ -4119,6 +4119,7 @@ Feature.GameJoin.Description.DifferentServer,你们将在不同的服务器上�
 Feature.GameJoin.Label.PlayTogether,你们可以一起游玩
 Feature.GameJoin.Label.PlayTogetherSoon,你们很快就可以一起游玩了
 Feature.GameJoin.Label.Played,玩过
+Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,你们最近一起玩过
 Feature.GamePage.Action.BackToTop,返回顶部
 Feature.GamePage.Label.Ad,
@@ -4138,9 +4139,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,用户“%s”的控制器已断�
 Feature.GamepadDisconnect.Label.Title,找不到控制器
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,取消请求
+Feature.Groups.Action.ClaimOwnership,成为群主
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,配置社区
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,创建社区
+Feature.Groups.Action.DeactivateGroup,停用群组
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,
 Feature.Groups.Action.LeaveGroup,离开社区
@@ -4151,46 +4155,75 @@ Feature.Groups.Action.RemovePrimary,移除主要群组
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,取消关注
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,你的加入请求正在等待社区审核。
+Feature.Groups.Description.LeaveGroupWarning,确定要离开此社区？
+Feature.Groups.Description.MakePrimaryGroupWarning,确定要将此社区设为你的主要社区？
 Feature.Groups.Description.NotEligibleToJoin,你的帐户无法加入此社区。
 Feature.Groups.Description.PremiumMaxGroups,你加入的社区数量已达上限。
+Feature.Groups.Description.RemovePrimaryGroupWarning,确定要移除此社区？
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,你的帐户必须注册满 1 天才能加入此社区。
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,你的帐户必须注册满 30 天才能加入此社区。
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,你的帐户必须注册满 7 天才能加入此社区。
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,你的帐户必须注册满 3 天才能加入此社区。
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,你的帐户必须注册满 90 天才能加入此社区。
+Feature.Groups.Description.VerificationHigh,用户必须在加入之前通过身份验证
+Feature.Groups.Description.VerificationLow,用户必须在加入之前通过电话、电子邮件或身份验证
+Feature.Groups.Description.VerificationMedium,用户在加入前必须完成身份验证，或通过手机号和邮箱验证
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,设为主要社区
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,我的社区
 Feature.Groups.Heading.Primary,主要
+Feature.Groups.Heading.Rank,等级
+Feature.Groups.Heading.RemovePrimaryGroup,移除主要社区
 Feature.Groups.Heading.SocialLinksNew,社交链接
 Feature.Groups.Heading.SocialMedia,社交媒体
 Feature.Groups.Heading.VerificationRequired,需要帐户验证
 Feature.Groups.Label.ByOwnerWithFormat,所有者：{ownerName}
+Feature.Groups.Label.ChangeOwner,变更群主
 Feature.Groups.Label.Follower,
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,
 Feature.Groups.Label.FormerMember,前任成员
 Feature.Groups.Label.GroupClosed,社区已关闭
+Feature.Groups.Label.GroupDeactivated,此社区已被停用
 Feature.Groups.Label.GroupLocked,此社区已被锁定
 Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
+Feature.Groups.Label.NoBioYet,暂时没有描述。
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,先前名称
 Feature.Groups.Label.Replies,
 Feature.Groups.Label.Reply,
 Feature.Groups.Label.SearchMyGroups,搜索我的社区
 Feature.Groups.Message.BannedFromGroup,你被此社区封禁。
+Feature.Groups.Message.ClaimOwnershipError,无法获取该社区的所有权。
+Feature.Groups.Message.ClaimOwnershipSuccess,已成功获取该社区的所有权。
+Feature.Groups.Message.DefaultError,发生错误。
+Feature.Groups.Message.FollowSuccess,正在关注 {name}
+Feature.Groups.Message.GracefulDegradationCommunities,由于流量较大，目前显示的是简化版社区空间。请稍后再来查看完整内容。
+Feature.Groups.Message.GracefulDegradationTitle,社区功能减少
 Feature.Groups.Message.GroupClosed,你不能加入已关闭的社区。
+Feature.Groups.Message.GroupMembershipsUnavailableError,社区会员系统当前不可用。请稍后重试。
+Feature.Groups.Message.GroupRestricted,此社区无法在你所在的国家/地区使用
+Feature.Groups.Message.JoinGroupError,无法加入社区。
+Feature.Groups.Message.JoinGroupPendingSuccess,加入社区请求已发送，请等待审核。
+Feature.Groups.Message.JoinGroupSuccess,成功加入社区。
+Feature.Groups.Message.LeaveGroupError,无法离开社区。
 Feature.Groups.Message.LoadGroupListError,无法加载社区列表。
+Feature.Groups.Message.MakePrimaryError,无法设为主要社区。
 Feature.Groups.Message.NoGroupsFound,未找到社区。
 Feature.Groups.Message.NotInAnyGroups,你不是任何社区的成员。
 Feature.Groups.Message.PinLocked,你的 pin 已锁定，无法进行此操作。请在帐户设置页面解锁你的 pin。
+Feature.Groups.Message.RemovePrimaryError,无法移除主要社区。
+Feature.Groups.Message.UnfollowError,无法取消关注。
 Feature.Groups.Modal.ContentTextHigh,"请验证你的帐户以加入此社区。
 
 1. 前往“帐户信息”>“验证我的年龄”
@@ -5584,7 +5617,7 @@ Feature.SocialShare.Label.CopyLinkToShareWithPeople,复制链接以分享给你�
 Feature.SocialShare.Label.InvalidLinkError,
 Feature.SocialShare.Label.InviteExpiredError,邀请链接已过期
 Feature.SocialShare.Label.InviterNotHereError,邀请者不在这里
-Feature.SocialShare.Response.Error,发生错误。
+Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,请稍后重试。
 Feature.SocialShare.ShareWithPeopleYouKnow,分享给你认识的人
 Feature.SocialTab.Label.AddFriendHint,按此添加好友
