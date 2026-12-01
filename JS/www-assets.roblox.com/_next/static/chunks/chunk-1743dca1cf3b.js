@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "5a3f5e4c-6731-3827-5052-defb26542bac")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "a8a9a734-ed76-c2d7-4b51-9ff534ee6f0b")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 596391, (e, t, n) => {
@@ -3254,7 +3254,7 @@
             })
         }
         return t
-    }(e0 = {})[e0.UNSET = 0] = "UNSET", e0[e0.OK = 1] = "OK", e0[e0.ERROR = 2] = "ERROR";
+    }(e1 = {})[e1.UNSET = 0] = "UNSET", e1[e1.OK = 1] = "OK", e1[e1.ERROR = 2] = "ERROR";
     let es = e => null == e || "" === e ? void 0 : e;
 
     function eu(e) {
@@ -3290,39 +3290,40 @@
         ev = [/extensions\//i, /^chrome(-extensions?)?:\/\//i, /^moz-extension:\/\//i, /^safari(-web)?-extension:\/\//i, /^blob:/i, /^https?:\/\/arkoselabs\.(roblox\.com|sitetest\d\.robloxlabs\.com)\//i, /^https?:\/\/([a-z0-9-]+\.)*(arkoselabs|funcaptcha)\.com\//i, ...eg],
         ey = [...eg, /Failed to fetch \(get663\.com\)/i, /WKWebView API client did not respond to this postMessage/i, /ResizeObserver loop limit exceeded/i, /ResizeObserver loop completed with undelivered notifications/i, /^Script error\.?$/i, /Non-Error promise rejection captured with value: (undefined|null)$/i],
         eb = /^(?:Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.) \(([^)]+)\)$/i,
-        ew = [...em.defaultUrlOptions.domainAllowlist, ".rbxcdn.com", ".simulpong.com"];
-    var e_ = e.i(880983),
-        eS = e.i(577896);
-    let ek = e => null == e ? void 0 : (0, m.parseFloat)(e) ?? void 0,
-        ex = "__rbxSentryInitedByRuntime__",
-        eE = {
+        ew = [...em.defaultUrlOptions.domainAllowlist, ".rbxcdn.com", ".simulpong.com"],
+        e_ = /\b(?:CriOS|GSA)\//;
+    var eS = e.i(880983),
+        ek = e.i(577896);
+    let ex = e => null == e ? void 0 : (0, m.parseFloat)(e) ?? void 0,
+        eE = "__rbxSentryInitedByRuntime__",
+        eT = {
             sitetest3: "https://d63b2496d92bbb319e70a0e8dfa139a1@sentry.stage.rbx.com/23",
             sitetest2: "https://d63b2496d92bbb319e70a0e8dfa139a1@sentry.stage.rbx.com/23",
             sitetest1: "https://d63b2496d92bbb319e70a0e8dfa139a1@sentry.stage.rbx.com/23",
             production: "https://ea57fbe3ed0871c1ff6377cdd8d21405@sentry-relay.rbxinfra.com/23"
         } [e.i(152972).robloxEnv];
-    var eT = e.i(473897),
-        eN = e.i(358239),
-        eC = e.i(673518),
-        eO = e.i(126392);
+    var eN = e.i(473897),
+        eC = e.i(358239),
+        eO = e.i(673518),
+        eR = e.i(126392);
 
-    function eR(e) {
+    function eP(e) {
         return document.getElementById("rbx-sentry-config")?.getAttribute(e) ?? void 0
     }
 
-    function eP(e, t) {
-        let n = eR(e);
+    function eI(e, t) {
+        let n = eP(e);
         return (n ? (0, m.parseFloat)(n) : null) ?? t
     }
-    let eI = {
+    let eA = {
         deviceInfo: {
-            deviceType: (0, eN.getDeviceClient)().deviceType,
-            browser: (0, eC.browserFromUserAgent)(navigator.userAgent)
+            deviceType: (0, eC.getDeviceClient)().deviceType,
+            browser: (0, eO.browserFromUserAgent)(navigator.userAgent)
         },
-        requestCountryCode: (r = eR("data-request-country-code") ?? "", (0, eT.downcast)(/^[A-Za-z]{2}$/.test(r) ? r.toUpperCase() : ""))
+        requestCountryCode: (r = eP("data-request-country-code") ?? "", (0, eN.downcast)(/^[A-Za-z]{2}$/.test(r) ? r.toUpperCase() : ""))
     };
     (0, h.setUser)({
-        id: ((0, eO.getCurrentUser)()?.id ?? -1).toString()
+        id: ((0, eR.getCurrentUser)()?.id ?? -1).toString()
     }), ! function(e) {
         let {
             appName: t,
@@ -3332,7 +3333,7 @@
             traceSamplerRegexSettings: i,
             tracingResources: o
         } = e;
-        if (globalThis[ex]) return;
+        if (globalThis[eE]) return;
         let l = function(e) {
             let t, n, r, a, i, o, {
                     appName: l,
@@ -3341,7 +3342,7 @@
                     traceSamplerRegexSettings: c,
                     tracingResources: d
                 } = e,
-                f = (t = g.default.env.SENTRY_DSN, n = g.default.env.ROBLOX_ENVIRONMENT ?? g.default.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT ?? "production", r = g.default.env.SENTRY_RELEASE ?? "www-nextjs@master-d225e87aec0f7567a6f2a05a4bc734132a1c6f39" ?? "unknown", a = ek(g.default.env.SENTRY_SERVER_SAMPLE_RATE), i = ek(g.default.env.SENTRY_SERVER_TRACES_SAMPLE_RATE), o = !!t && "false" !== g.default.env.SENTRY_ENABLED && "false" !== g.default.env.NEXT_PUBLIC_SENTRY_ENABLED, {
+                f = (t = g.default.env.SENTRY_DSN, n = g.default.env.ROBLOX_ENVIRONMENT ?? g.default.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT ?? "production", r = g.default.env.SENTRY_RELEASE ?? "www-nextjs@master-9f496ae5509dadfbc3363a836b70eb9c90e45264" ?? "unknown", a = ex(g.default.env.SENTRY_SERVER_SAMPLE_RATE), i = ex(g.default.env.SENTRY_SERVER_TRACES_SAMPLE_RATE), o = !!t && "false" !== g.default.env.SENTRY_ENABLED && "false" !== g.default.env.NEXT_PUBLIC_SENTRY_ENABLED, {
                     dsn: t ?? void 0,
                     environment: n,
                     release: r,
@@ -3371,7 +3372,7 @@
                     tracesSampler: e => {
                         if (void 0 !== e.parentSampled) return +!!e.parentSampled;
                         if (b >= 1) return 1;
-                        let t = (0, e_.stripLocalePrefix)((e.name || window.location.pathname || "").toLowerCase()),
+                        let t = (0, eS.stripLocalePrefix)((e.name || window.location.pathname || "").toLowerCase()),
                             n = c ? Object.values(c).find(e => e.pattern.test(t))?.sampleRate : void 0;
                         return n ? n : b < 0 ? 0 : b > 1 ? 1 : b
                     },
@@ -3392,7 +3393,12 @@
                             if ("TypeError" !== e.type) return !1;
                             let n = eb.exec(e.value ?? "")?.[1];
                             return null != n && (t = n.replace(/:\d+$/, "").toLowerCase(), !ew.some(e => e.startsWith(".") ? t === e.slice(1) || t.endsWith(e) : t === e))
-                        })
+                        }) || function(e) {
+                            let t = e.exception?.values;
+                            if (null == t || 0 === t.length) return !1;
+                            let n = e.request?.headers?.["User-Agent"] ?? "";
+                            return e_.test(n) && t.every(e => "Error" === e.type && "Na" === e.value)
+                        }(e)
                     }(e) ? e : null
                 };
             return "client" === s && (_.denyUrls = ev, _.ignoreErrors = ey, _.beforeSendTransaction = e => (! function(e, t, n) {
@@ -3543,7 +3549,7 @@
                     }
                 }(e, void 0);
                 return t ? "https://tracing.roblox.com/v1/traces" : eh[n.toLowerCase()] ?? ep
-            }(eS.defaultRootDomain), e, d), e)), _
+            }(ek.defaultRootDomain), e, d), e)), _
         }({
             appName: t,
             runtime: n,
@@ -3614,17 +3620,17 @@
                 try {
                     (0, w.getGlobalScope)().setTag("turbopack", !0)
                 } catch {}
-            }(l), globalThis[ex] = !0
+            }(l), globalThis[eE] = !0
     }({
         appName: "www-nextjs",
         runtime: "client",
         overrides: {
-            dsn: eE,
-            environment: eR("data-env"),
-            release: eR("data-release"),
-            enabled: !!(a = eR("data-enabled")) && ("true" === a || "1" === a),
-            sampleRate: eP("data-sample-rate", 0),
-            tracesSampleRate: eP("data-traces-sample-rate", 0)
+            dsn: eT,
+            environment: eP("data-env"),
+            release: eP("data-release"),
+            enabled: !!(a = eP("data-enabled")) && ("true" === a || "1" === a),
+            sampleRate: eI("data-sample-rate", 0),
+            tracesSampleRate: eI("data-traces-sample-rate", 0)
         },
         traceSamplerRegexSettings: {
             downloadPageRegex: {
@@ -3640,24 +3646,24 @@
                 sampleRate: .05
             }
         },
-        tracingResources: eI,
+        tracingResources: eA,
         configure: e => ({
             ...e,
             transport: (0, f.makeBrowserOfflineTransport)(p.makeFetchTransport),
             beforeSendTransaction: (t, n) => (e.beforeSendTransaction?.(t, n), null)
         })
     });
-    var eA = e.i(332507),
-        eL = e.i(84193),
-        eD = e.i(459557),
-        eM = e.i(682259),
-        ez = e.i(360702),
-        eF = e.i(646424),
-        ej = e.i(849735),
-        eU = e.i(874775),
-        eB = e.i(734899),
-        eq = function(e, t) {
-            return (eq = Object.setPrototypeOf || ({
+    var eL = e.i(332507),
+        eD = e.i(84193),
+        eM = e.i(459557),
+        ez = e.i(682259),
+        eF = e.i(360702),
+        ej = e.i(646424),
+        eU = e.i(849735),
+        eB = e.i(874775),
+        eq = e.i(734899),
+        e$ = function(e, t) {
+            return (e$ = Object.setPrototypeOf || ({
                 __proto__: []
             }) instanceof Array && function(e, t) {
                 e.__proto__ = t
@@ -3666,23 +3672,23 @@
             })(e, t)
         };
 
-    function e$(e, t) {
+    function eV(e, t) {
         if ("function" != typeof t && null !== t) throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
 
         function n() {
             this.constructor = e
         }
-        eq(e, t), e.prototype = null === t ? Object.create(t) : (n.prototype = t.prototype, new n)
+        e$(e, t), e.prototype = null === t ? Object.create(t) : (n.prototype = t.prototype, new n)
     }
-    var eV = function() {
-        return (eV = Object.assign || function(e) {
+    var eW = function() {
+        return (eW = Object.assign || function(e) {
             for (var t, n = 1, r = arguments.length; n < r; n++)
                 for (var a in t = arguments[n]) Object.prototype.hasOwnProperty.call(t, a) && (e[a] = t[a]);
             return e
         }).apply(this, arguments)
     };
 
-    function eW(e, t, n, r) {
+    function eK(e, t, n, r) {
         return new(n || (n = Promise))(function(a, i) {
             function o(e) {
                 try {
@@ -3710,7 +3716,7 @@
         })
     }
 
-    function eK(e, t) {
+    function eH(e, t) {
         var n, r, a, i = {
                 label: 0,
                 sent: function() {
@@ -3782,7 +3788,7 @@
         }
     }
     "function" == typeof SuppressedError && SuppressedError;
-    var eH = function() {
+    var eZ = function() {
             function e(e) {
                 void 0 === e && (e = {}), this.configuration = e
             }
@@ -3858,8 +3864,8 @@
                     var e = this,
                         t = this.configuration.accessToken;
                     if (t) return "function" == typeof t ? t : function() {
-                        return eW(e, void 0, void 0, function() {
-                            return eK(this, function(e) {
+                        return eK(e, void 0, void 0, function() {
+                            return eH(this, function(e) {
                                 return [2, t]
                             })
                         })
@@ -3881,15 +3887,15 @@
                 configurable: !0
             }), e
         }(),
-        eZ = new eH,
-        eG = function() {
+        eG = new eZ,
+        eQ = function() {
             function e(e) {
-                void 0 === e && (e = eZ);
+                void 0 === e && (e = eG);
                 var t = this;
                 this.configuration = e, this.fetchApi = function(e, n) {
-                    return eW(t, void 0, void 0, function() {
+                    return eK(t, void 0, void 0, function() {
                         var t, r, a, i, o, l, s, u, c, d, f, p;
-                        return eK(this, function(h) {
+                        return eH(this, function(h) {
                             switch (h.label) {
                                 case 0:
                                     t = {
@@ -3897,7 +3903,7 @@
                                         init: n
                                     }, r = 0, a = this.middleware, h.label = 1;
                                 case 1:
-                                    return r < a.length ? (p = a[r]).pre ? [4, p.pre(eV({
+                                    return r < a.length ? (p = a[r]).pre ? [4, p.pre(eW({
                                         fetch: this.fetchApi
                                     }, t))] : [3, 3] : [3, 4];
                                 case 2:
@@ -3925,7 +3931,7 @@
                                 case 10:
                                     return u++, [3, 8];
                                 case 11:
-                                    if (void 0 === i) throw s instanceof Error ? new eY(s, "The request failed and the interceptors did not return an alternative response") : s;
+                                    if (void 0 === i) throw s instanceof Error ? new eX(s, "The request failed and the interceptors did not return an alternative response") : s;
                                     return [3, 12];
                                 case 12:
                                     d = 0, f = this.middleware, h.label = 13;
@@ -3971,9 +3977,9 @@
             }, e.prototype.isJsonMime = function(t) {
                 return !!t && e.jsonRegex.test(t)
             }, e.prototype.request = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r, a, i;
-                    return eK(this, function(o) {
+                    return eH(this, function(o) {
                         switch (o.label) {
                             case 0:
                                 return [4, this.createFetchParams(e, t)];
@@ -3981,22 +3987,22 @@
                                 return r = (n = o.sent()).url, a = n.init, [4, this.fetchApi(r, a)];
                             case 2:
                                 if ((i = o.sent()) && i.status >= 200 && i.status < 300) return [2, i];
-                                throw new eQ(i, "Response from ".concat(i.url, " returned an error code ").concat(i.status))
+                                throw new eY(i, "Response from ".concat(i.url, " returned an error code ").concat(i.status))
                         }
                     })
                 })
             }, e.prototype.createFetchParams = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r, a, i, o, l, s, u = this;
-                    return eK(this, function(c) {
+                    return eH(this, function(c) {
                         var d, f;
                         switch (c.label) {
                             case 0:
                                 return n = this.configuration.basePath + e.path, void 0 !== e.query && 0 !== Object.keys(e.query).length && (n += "?" + this.configuration.queryParamsStringify(e.query)), Object.keys(r = Object.assign({}, this.configuration.headers, e.headers)).forEach(function(e) {
                                     return void 0 === r[e] ? delete r[e] : {}
                                 }), a = "function" == typeof t ? t : function() {
-                                    return eW(u, void 0, void 0, function() {
-                                        return eK(this, function(e) {
+                                    return eK(u, void 0, void 0, function() {
+                                        return eH(this, function(e) {
                                             return [2, t]
                                         })
                                     })
@@ -4005,12 +4011,12 @@
                                     headers: r,
                                     body: e.body,
                                     credentials: this.configuration.credentials
-                                }, l = [eV({}, i)], [4, a({
+                                }, l = [eW({}, i)], [4, a({
                                     init: i,
                                     context: e
                                 })];
                             case 1:
-                                return o = eV.apply(void 0, l.concat([c.sent()])), s = eV(eV({}, o), {
+                                return o = eW.apply(void 0, l.concat([c.sent()])), s = eW(eW({}, o), {
                                     body: (d = o.body, "u" > typeof FormData && d instanceof FormData || o.body instanceof URLSearchParams || (f = o.body, "u" > typeof Blob && f instanceof Blob) ? o.body : JSON.stringify(o.body))
                                 }), [2, {
                                     url: n,
@@ -4024,41 +4030,41 @@
                 return e.middleware = this.middleware.slice(), e
             }, e.jsonRegex = RegExp("^(:?application/json|[^;/ 	]+/[^;/ 	]+[+]json)[ 	]*(:?;.*)?$", "i"), e
         }(),
-        eQ = function(e) {
+        eY = function(e) {
             function t(t, n) {
                 var r = e.call(this, n) || this;
                 return r.response = t, r.name = "ResponseError", r
             }
-            return e$(t, e), t
-        }(Error),
-        eY = function(e) {
-            function t(t, n) {
-                var r = e.call(this, n) || this;
-                return r.cause = t, r.name = "FetchError", r
-            }
-            return e$(t, e), t
+            return eV(t, e), t
         }(Error),
         eX = function(e) {
             function t(t, n) {
                 var r = e.call(this, n) || this;
+                return r.cause = t, r.name = "FetchError", r
+            }
+            return eV(t, e), t
+        }(Error),
+        eJ = function(e) {
+            function t(t, n) {
+                var r = e.call(this, n) || this;
                 return r.field = t, r.name = "RequiredError", r
             }
-            return e$(t, e), t
+            return eV(t, e), t
         }(Error);
 
-    function eJ(e, t) {
+    function e0(e, t) {
         return null != e[t]
     }
-    var e0, e1, e2 = function() {
+    var e1, e2, e4 = function() {
             function e(e, t) {
                 void 0 === t && (t = function(e) {
                     return e
                 }), this.raw = e, this.transformer = t
             }
             return e.prototype.value = function() {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var e;
-                    return eK(this, function(t) {
+                    return eH(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return e = this.transformer, [4, this.raw.json()];
@@ -4069,19 +4075,19 @@
                 })
             }, e
         }(),
-        e4 = ((function(e) {
+        e3 = ((function(e) {
             this.raw = e
         }).prototype.value = function() {
-            return eW(this, void 0, void 0, function() {
-                return eK(this, function(e) {
+            return eK(this, void 0, void 0, function() {
+                return eH(this, function(e) {
                     return [2, void 0]
                 })
             })
         }, (function(e) {
             this.raw = e
         }).prototype.value = function() {
-            return eW(this, void 0, void 0, function() {
-                return eK(this, function(e) {
+            return eK(this, void 0, void 0, function() {
+                return eH(this, function(e) {
                     switch (e.label) {
                         case 0:
                             return [4, this.raw.blob()];
@@ -4095,8 +4101,8 @@
                 this.raw = e
             }
             return e.prototype.value = function() {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(e) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(e) {
                         switch (e.label) {
                             case 0:
                                 return [4, this.raw.text()];
@@ -4107,29 +4113,29 @@
                 })
             }, e
         }()),
-        e3 = "x-csrf-token",
-        e5 = function() {
+        e5 = "x-csrf-token",
+        e9 = function() {
             function e() {
                 var e;
                 try {
-                    if ("u" > typeof window) return void(this.currentToken = null != (e = localStorage.getItem(e3)) ? e : "")
+                    if ("u" > typeof window) return void(this.currentToken = null != (e = localStorage.getItem(e5)) ? e : "")
                 } catch (e) {
-                    console.warn("Error reading localStorage key “".concat(e3, "”:"), e)
+                    console.warn("Error reading localStorage key “".concat(e5, "”:"), e)
                 }
                 this.currentToken = ""
             }
             return e.prototype.storeCRSFToken = function(e) {
                 this.currentToken = e;
                 try {
-                    "u" > typeof window && localStorage.setItem(e3, e)
+                    "u" > typeof window && localStorage.setItem(e5, e)
                 } catch (e) {
-                    console.warn("Error setting localStorage key “".concat(e3, "”:"), e)
+                    console.warn("Error setting localStorage key “".concat(e5, "”:"), e)
                 }
             }, e.prototype.pre = function(e) {
                 var t = e.url,
                     n = e.init,
                     r = this.currentToken;
-                return n.headers && "object" == typeof n.headers && e3 in n.headers && (r = n.headers[e3]) && this.storeCRSFToken(r), "POST" === n.method || "PATCH" === n.method || "DELETE" === n.method || "PUT" === n.method ? Promise.resolve({
+                return n.headers && "object" == typeof n.headers && e5 in n.headers && (r = n.headers[e5]) && this.storeCRSFToken(r), "POST" === n.method || "PATCH" === n.method || "DELETE" === n.method || "PUT" === n.method ? Promise.resolve({
                     url: t,
                     init: this.prepareRequestInit(n)
                 }) : Promise.resolve({
@@ -4141,31 +4147,31 @@
                     n = e.url,
                     r = e.init,
                     a = e.response,
-                    i = a.headers.get(e3);
-                return 403 === a.status && a.headers.has(e3) && null !== i ? (this.storeCRSFToken(i), t(n, this.prepareRequestInit(r))) : Promise.resolve(a)
+                    i = a.headers.get(e5);
+                return 403 === a.status && a.headers.has(e5) && null !== i ? (this.storeCRSFToken(i), t(n, this.prepareRequestInit(r))) : Promise.resolve(a)
             }, e.prototype.prepareRequestInit = function(e) {
                 var t;
-                return eV(eV({}, e), {
-                    headers: eV(eV({}, e.headers), ((t = {})[e3] = this.currentToken, t))
+                return eW(eW({}, e), {
+                    headers: eW(eW({}, e.headers), ((t = {})[e5] = this.currentToken, t))
                 })
             }, e
         }(),
-        e9 = "rblx-challenge-id",
-        e6 = "rblx-challenge-type",
-        e8 = "rblx-challenge-metadata";
-    (tv = e1 || (e1 = {})).UNKNOWN = "unknown", tv.INVALIDATED = "invalidated", tv.ABANDONED = "abandoned", tv.LOADFAILED = "loadfailed";
-    var e7 = function(e) {
+        e6 = "rblx-challenge-id",
+        e8 = "rblx-challenge-type",
+        e7 = "rblx-challenge-metadata";
+    (ty = e2 || (e2 = {})).UNKNOWN = "unknown", ty.INVALIDATED = "invalidated", ty.ABANDONED = "abandoned", ty.LOADFAILED = "loadfailed";
+    var te = function(e) {
             function t(t) {
                 var n = e.call(this, "challenge error for challenge kind ".concat(t.kind)) || this;
                 return n.parameters = t, n
             }
-            return e$(t, e), t.prototype.match = function(e) {
+            return eV(t, e), t.prototype.match = function(e) {
                 return this.parameters.kind === e.parameters.kind && JSON.stringify(this.parameters.data) === JSON.stringify(e.parameters.data)
             }, t.prototype.matchAbandoned = function(e) {
-                return this.match(e) && e.parameters.kind === e1.ABANDONED
+                return this.match(e) && e.parameters.kind === e2.ABANDONED
             }, t
         }(Error),
-        te = function() {
+        tt = function() {
             function e(e, t) {
                 void 0 === t && (t = "iframe"), this.robloxSiteDomain = e, this.genericChallengeMiddlewareType = t, this.challengeLifecycleListener = null
             }
@@ -4176,9 +4182,9 @@
                     ["challenge-type", "generic"],
                     ["dark-mode", "true"],
                     ["barista-mode", "true"],
-                    ["generic-challenge-type", null != (t = e.headers.get(e6)) ? t : ""],
-                    ["generic-challenge-id", null != (n = e.headers.get(e9)) ? n : ""],
-                    ["challenge-metadata-json", null != (r = e.headers.get(e8)) ? r : ""],
+                    ["generic-challenge-type", null != (t = e.headers.get(e8)) ? t : ""],
+                    ["generic-challenge-id", null != (n = e.headers.get(e6)) ? n : ""],
+                    ["challenge-metadata-json", null != (r = e.headers.get(e7)) ? r : ""],
                     ["origin", null != (a = this.getTargetSubdomain()) ? a : ""]
                 ]);
                 return new URL("https://www.".concat(this.robloxSiteDomain, "/challenge/cdn/hybrid?").concat(i.toString()))
@@ -4195,57 +4201,57 @@
                             w = t.response;
                         switch (i.data.genericChallengeResponse.type) {
                             case "challengeAbandoned":
-                                a.removeChallengeLifecycleListener(), e.remove(), r(new e7({
-                                    kind: e1.ABANDONED,
+                                a.removeChallengeLifecycleListener(), e.remove(), r(new te({
+                                    kind: e2.ABANDONED,
                                     data: {
-                                        challengeType: null != (o = w.headers.get(e6)) ? o : ""
+                                        challengeType: null != (o = w.headers.get(e8)) ? o : ""
                                     }
                                 }));
                                 break;
                             case "challengeDisplayed":
                                 break;
                             case "challengeCompleted":
-                                a.removeChallengeLifecycleListener(), e.remove(), (g = i.data.genericChallengeResponse.data).challengeType && g.metadata ? n(v(y, (f = g.metadata, eV(eV({}, b), {
-                                    headers: eV(eV({}, b.headers), ((p = {})[e9] = null != (h = w.headers.get(e9)) ? h : "", p[e8] = btoa(JSON.stringify(f)), p[e6] = null != (m = w.headers.get(e6)) ? m : "", p))
-                                })))) : r(new e7({
-                                    kind: e1.UNKNOWN,
+                                a.removeChallengeLifecycleListener(), e.remove(), (g = i.data.genericChallengeResponse.data).challengeType && g.metadata ? n(v(y, (f = g.metadata, eW(eW({}, b), {
+                                    headers: eW(eW({}, b.headers), ((p = {})[e6] = null != (h = w.headers.get(e6)) ? h : "", p[e7] = btoa(JSON.stringify(f)), p[e8] = null != (m = w.headers.get(e8)) ? m : "", p))
+                                })))) : r(new te({
+                                    kind: e2.UNKNOWN,
                                     data: {
-                                        challengeType: null != (l = w.headers.get(e6)) ? l : ""
+                                        challengeType: null != (l = w.headers.get(e8)) ? l : ""
                                     }
                                 }));
                                 break;
                             case "challengeInvalidated":
-                                a.removeChallengeLifecycleListener(), e.remove(), (g = i.data.genericChallengeResponse.data) && g.challengeType && g.metadata ? r(new e7({
-                                    kind: e1.INVALIDATED,
+                                a.removeChallengeLifecycleListener(), e.remove(), (g = i.data.genericChallengeResponse.data) && g.challengeType && g.metadata ? r(new te({
+                                    kind: e2.INVALIDATED,
                                     data: g
-                                })) : r(new e7({
-                                    kind: e1.INVALIDATED,
+                                })) : r(new te({
+                                    kind: e2.INVALIDATED,
                                     data: {
-                                        challengeType: null != (s = w.headers.get(e6)) ? s : ""
+                                        challengeType: null != (s = w.headers.get(e8)) ? s : ""
                                     }
                                 }));
                                 break;
                             case "challengeParsed":
-                                !1 === (g = i.data.genericChallengeResponse.data).parsed && (a.removeChallengeLifecycleListener(), e.remove(), r(new e7({
-                                    kind: e1.UNKNOWN,
+                                !1 === (g = i.data.genericChallengeResponse.data).parsed && (a.removeChallengeLifecycleListener(), e.remove(), r(new te({
+                                    kind: e2.UNKNOWN,
                                     data: {
-                                        challengeType: null != (u = w.headers.get(e6)) ? u : ""
+                                        challengeType: null != (u = w.headers.get(e8)) ? u : ""
                                     }
                                 })));
                                 break;
                             case "challengeInitialized":
-                                !1 === (g = i.data.genericChallengeResponse.data).initialized && (a.removeChallengeLifecycleListener(), e.remove(), r(new e7({
-                                    kind: e1.UNKNOWN,
+                                !1 === (g = i.data.genericChallengeResponse.data).initialized && (a.removeChallengeLifecycleListener(), e.remove(), r(new te({
+                                    kind: e2.UNKNOWN,
                                     data: {
-                                        challengeType: null != (c = w.headers.get(e6)) ? c : ""
+                                        challengeType: null != (c = w.headers.get(e8)) ? c : ""
                                     }
                                 })));
                                 break;
                             case "challengePageLoaded":
-                                !1 === (g = i.data.genericChallengeResponse.data).pageLoaded && (a.removeChallengeLifecycleListener(), e.remove(), r(new e7({
-                                    kind: e1.LOADFAILED,
+                                !1 === (g = i.data.genericChallengeResponse.data).pageLoaded && (a.removeChallengeLifecycleListener(), e.remove(), r(new te({
+                                    kind: e2.LOADFAILED,
                                     data: {
-                                        challengeType: null != (d = w.headers.get(e6)) ? d : ""
+                                        challengeType: null != (d = w.headers.get(e8)) ? d : ""
                                     }
                                 })))
                         }
@@ -4256,7 +4262,7 @@
             }, e.prototype.post = function(e) {
                 var t = this,
                     n = e.response;
-                return 403 === n.status && n.headers.has(e9) && n.headers.has(e6) && n.headers.has(e8) && "iframe" === this.genericChallengeMiddlewareType ? new Promise(function(r, a) {
+                return 403 === n.status && n.headers.has(e6) && n.headers.has(e8) && n.headers.has(e7) && "iframe" === this.genericChallengeMiddlewareType ? new Promise(function(r, a) {
                     var i, o, l;
                     t.startChallengeLifecycleListener((i = t.constructHybridChallengeFrameURL(n), (o = document.createElement("iframe")).id = "challenge-frame", o.allowFullscreen = !0, o.setAttribute("allowtransparency", "true"), o.setAttribute("allow", "publickey-credentials-get;publickey-credentials-create"), o.style.cssText = "position: fixed; top: 0; left: 0; width: 100%; height: 100%; visibility: hidden; color-scheme: normal; border: none; z-index: 2147483647;", o.src = i.toString(), o.onload = function() {
                         o.style.visibility = "visible"
@@ -4264,11 +4270,11 @@
                 }) : Promise.resolve(n)
             }, e
         }(),
-        tt = function() {
+        tn = function() {
             var e = window.location.hostname.split(".").slice(0, -2).join(".");
             return e.includes("create") ? "creator_hub" : e.includes("advertise") ? "ads_manager" : "creator_hub"
         },
-        tn = function(e, t) {
+        tr = function(e, t) {
             try {
                 fetch("https://apis.".concat(e, "/account-security-service/v1/metrics/record"), {
                     method: "POST",
@@ -4276,13 +4282,13 @@
                         name: "load_time_hba_frame",
                         value: t,
                         labelValues: {
-                            origin_site: tt()
+                            origin_site: tn()
                         }
                     })
                 })
             } catch (e) {}
         },
-        tr = function(e, t) {
+        ta = function(e, t) {
             try {
                 fetch("https://apis.".concat(e, "/account-security-service/v1/metrics/record"), {
                     method: "POST",
@@ -4290,18 +4296,18 @@
                         name: "response_time_hba_frame",
                         value: t,
                         labelValues: {
-                            origin_site: tt()
+                            origin_site: tn()
                         }
                     })
                 })
             } catch (e) {}
         },
-        ta = function(e, t, n, r, a, i, o) {
+        ti = function(e, t, n, r, a, i, o) {
             var l;
-            if (void 0 === o && (o = ti), window) {
+            if (void 0 === o && (o = to), window) {
                 var s, u = performance.now(),
                     c = window.setTimeout(function() {
-                        tr(n, performance.now() - u),
+                        ta(n, performance.now() - u),
                             function(e) {
                                 try {
                                     fetch("https://apis.".concat(e, "/account-security-service/v1/metrics/record"), {
@@ -4311,7 +4317,7 @@
                                             value: 1,
                                             labelValues: {
                                                 event_type: "FrameResponseTimedOut",
-                                                origin_site: tt()
+                                                origin_site: tn()
                                             }
                                         })
                                     })
@@ -4327,17 +4333,17 @@
                             l = a.init;
                         if (t.origin === "https://www.".concat(n) && "dataFromHbaFrame" === r.msg && "batHeader" === r.data.type && (!r.data.identifier || r.data.identifier === i))
                             if (!r.data.isError && r.data.batHeader) {
-                                window.clearTimeout(c), window.removeEventListener("message", s, !1), tr(n, performance.now() - u);
+                                window.clearTimeout(c), window.removeEventListener("message", s, !1), ta(n, performance.now() - u);
                                 var d = r.data.batHeader;
                                 e({
                                     url: o,
-                                    init: eV(eV({}, l), {
-                                        headers: eV(eV({}, l.headers), {
+                                    init: eW(eW({}, l), {
+                                        headers: eW(eW({}, l.headers), {
                                             "x-bound-auth-token": d["x-bound-auth-token"]
                                         })
                                     })
                                 })
-                            } else window.clearTimeout(c), window.removeEventListener("message", s, !1), tr(n, performance.now() - u), e({
+                            } else window.clearTimeout(c), window.removeEventListener("message", s, !1), ta(n, performance.now() - u), e({
                                 url: o,
                                 init: l
                             })
@@ -4352,10 +4358,10 @@
                 }, "https://www.".concat(n))
             }
         },
-        ti = 100,
-        to = function() {
+        to = 100,
+        tl = function() {
             function e(e, t, n) {
-                void 0 === t && (t = 1500), void 0 === n && (n = ti);
+                void 0 === t && (t = 1500), void 0 === n && (n = to);
                 var r = this;
                 this.getOrCreateHbaFrame = function() {
                     if (document) {
@@ -4372,13 +4378,13 @@
                         i = e.init;
                     if (t.hbaFrame = t.getOrCreateHbaFrame(), null !== t.hbaFrame) {
                         var o, l, s, u = crypto.randomUUID();
-                        t.hbaFrameAlreadyLoaded ? ta(n, 0, t.robloxSiteDomain, t.hbaFrame, e, u, t.dataTimeOut) : t.hbaFrameLoadFailed ? n({
+                        t.hbaFrameAlreadyLoaded ? ti(n, 0, t.robloxSiteDomain, t.hbaFrame, e, u, t.dataTimeOut) : t.hbaFrameLoadFailed ? n({
                             url: a,
                             init: i
                         }) : (o = t.robloxSiteDomain, l = t.hbaFrame, void 0 === (s = t.loadTimeOut) && (s = 1500), new Promise(function(e, t) {
                             var n, r, a = performance.now(),
                                 i = window.setTimeout(function() {
-                                    tn(o, performance.now() - a),
+                                    tr(o, performance.now() - a),
                                         function(e) {
                                             try {
                                                 fetch("https://apis.".concat(e, "/account-security-service/v1/metrics/record"), {
@@ -4388,7 +4394,7 @@
                                                         value: 1,
                                                         labelValues: {
                                                             event_type: "FrameLoadTimedOut",
-                                                            origin_site: tt()
+                                                            origin_site: tn()
                                                         }
                                                     })
                                                 })
@@ -4397,13 +4403,13 @@
                                 }, s),
                                 u = n = function(t) {
                                     var r = t.data;
-                                    t.origin === "https://www.".concat(o) && "dataFromHbaFrame" === r.msg && "loaded" === r.data.type && (window.removeEventListener("message", n, !1), window.clearTimeout(i), tn(o, performance.now() - a), e())
+                                    t.origin === "https://www.".concat(o) && "dataFromHbaFrame" === r.msg && "loaded" === r.data.type && (window.removeEventListener("message", n, !1), window.clearTimeout(i), tr(o, performance.now() - a), e())
                                 };
                             window.addEventListener("message", u, !1), null == (r = l.contentWindow) || r.postMessage({
                                 msg: "checkLoadedRequest"
                             }, "https://www.".concat(o))
                         })).then(function() {
-                            t.hbaFrame ? (t.hbaFrameAlreadyLoaded = !0, ta(n, 0, t.robloxSiteDomain, t.hbaFrame, e, u, t.dataTimeOut)) : n({
+                            t.hbaFrame ? (t.hbaFrameAlreadyLoaded = !0, ti(n, 0, t.robloxSiteDomain, t.hbaFrame, e, u, t.dataTimeOut)) : n({
                                 url: a,
                                 init: i
                             })
@@ -4420,7 +4426,7 @@
                 })
             }, e
         }(),
-        tl = function() {
+        ts = function() {
             function e(e) {
                 this.unifiedLogger = e
             }
@@ -4435,7 +4441,7 @@
                 }), Promise.resolve(e.response)
             }, e
         }(),
-        ts = function() {
+        tu = function() {
             function e() {
                 this.observers = []
             }
@@ -4457,7 +4463,7 @@
                 }), Promise.resolve(n)
             }, e
         }(),
-        tu = function() {
+        tc = function() {
             function t() {}
             return t.prototype.parseUrl = function(e) {
                 return e.replace(/#.*$/, "").replace(/\?.*$/, "").replace(/\/\d+/, "/number")
@@ -4487,42 +4493,42 @@
                 })
             }, t
         }(),
-        tc = new e5,
-        td = new ts,
-        tf = [function(e) {
-            return !0 === e.enableSentry ? new tu : void 0
+        td = new e9,
+        tf = new tu,
+        tp = [function(e) {
+            return !0 === e.enableSentry ? new tc : void 0
         }, function(e) {
-            return e.robloxSiteDomain && e.enableBoundAuthToken ? new to(e.robloxSiteDomain, e.boundAuthTokenLoadTimeout, e.boundAuthTokenDataTimeout) : void 0
+            return e.robloxSiteDomain && e.enableBoundAuthToken ? new tl(e.robloxSiteDomain, e.boundAuthTokenLoadTimeout, e.boundAuthTokenDataTimeout) : void 0
         }, function(e) {
-            return e.robloxSiteDomain ? new te(e.robloxSiteDomain, e.genericChallengeMiddlewareType) : void 0
+            return e.robloxSiteDomain ? new tt(e.robloxSiteDomain, e.genericChallengeMiddlewareType) : void 0
         }, function(e) {
-            return e.unifiedLogger ? new tl(e.unifiedLogger) : void 0
-        }, function() {
-            return tc
+            return e.unifiedLogger ? new ts(e.unifiedLogger) : void 0
         }, function() {
             return td
+        }, function() {
+            return tf
         }],
-        tp = function(e) {
+        th = function(e) {
             function t(t) {
                 void 0 === t && (t = {});
-                var n = eV({}, t),
+                var n = eW({}, t),
                     r = n.middleware || [];
-                return r.unshift.apply(r, tf.map(function(e) {
+                return r.unshift.apply(r, tp.map(function(e) {
                     return e(n)
                 }).filter(function(e) {
                     return void 0 !== e
                 })), n.middleware = r, e.call(this, n) || this
             }
-            return e$(t, e), t
-        }(eH),
-        th = function(e) {
+            return eV(t, e), t
+        }(eZ),
+        tm = function(e) {
             function t() {
                 return null !== e && e.apply(this, arguments) || this
             }
-            return e$(t, e), t.prototype.registrationRegisterRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+            return eV(t, e), t.prototype.registrationRegisterRaw = function(e, t) {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
                                 return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (r["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
@@ -4538,18 +4544,18 @@
                                     }(e.registrationRegisterRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent(), function(e) {
+                                return [2, new e4(a.sent(), function(e) {
                                     return null == e ? e : {
-                                        robloxApiKeyBase64: eJ(e, "robloxApiKeyBase64") ? e.robloxApiKeyBase64 : void 0,
-                                        robloxSignature: eJ(e, "robloxSignature") ? e.robloxSignature : void 0
+                                        robloxApiKeyBase64: e0(e, "robloxApiKeyBase64") ? e.robloxApiKeyBase64 : void 0,
+                                        robloxSignature: e0(e, "robloxSignature") ? e.robloxSignature : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, t.prototype.registrationRegister = function() {
-                return eW(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), eK(this, function(n) {
+                return eK(this, arguments, void 0, function(e, t) {
+                    return void 0 === e && (e = {}), eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.registrationRegisterRaw(e, t)];
@@ -4561,15 +4567,15 @@
                     })
                 })
             }, t
-        }(eG),
-        tm = function(e) {
+        }(eQ),
+        tg = function(e) {
             function t() {
                 return null !== e && e.apply(this, arguments) || this
             }
-            return e$(t, e), t.prototype.challengeFetchRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+            return eV(t, e), t.prototype.challengeFetchRaw = function(e, t) {
+                return eK(this, void 0, void 0, function() {
                     var n, r, a;
-                    return eK(this, function(i) {
+                    return eH(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return n = {}, void 0 !== e.challengeId && (n.challengeId = e.challengeId), void 0 !== e.identifier && (n.identifier = e.identifier), r = {}, void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (r["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
@@ -4579,13 +4585,13 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return a = i.sent(), this.isJsonMime(a.headers.get("content-type")) ? [2, new e2(a)] : [2, new e4(a)]
+                                return a = i.sent(), this.isJsonMime(a.headers.get("content-type")) ? [2, new e4(a)] : [2, new e3(a)]
                         }
                     })
                 })
             }, t.prototype.challengeFetch = function() {
-                return eW(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), eK(this, function(n) {
+                return eK(this, arguments, void 0, function(e, t) {
+                    return void 0 === e && (e = {}), eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.challengeFetchRaw(e, t)];
@@ -4597,9 +4603,9 @@
                     })
                 })
             }, t.prototype.challengeInitSessionRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
                                 return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (r["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
@@ -4617,20 +4623,20 @@
                                     }(e.challengeInitSessionRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent(), function(e) {
+                                return [2, new e4(a.sent(), function(e) {
                                     return null == e ? e : {
-                                        content: eJ(e, "content") ? e.content : void 0,
-                                        expectedNumCalls: eJ(e, "expectedNumCalls") ? e.expectedNumCalls : void 0,
-                                        expectedSymbols: eJ(e, "expectedSymbols") ? e.expectedSymbols : void 0,
-                                        identifiersToFetch: eJ(e, "identifiersToFetch") ? e.identifiersToFetch : void 0
+                                        content: e0(e, "content") ? e.content : void 0,
+                                        expectedNumCalls: e0(e, "expectedNumCalls") ? e.expectedNumCalls : void 0,
+                                        expectedSymbols: e0(e, "expectedSymbols") ? e.expectedSymbols : void 0,
+                                        identifiersToFetch: e0(e, "identifiersToFetch") ? e.identifiersToFetch : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, t.prototype.challengeInitSession = function() {
-                return eW(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), eK(this, function(n) {
+                return eK(this, arguments, void 0, function(e, t) {
+                    return void 0 === e && (e = {}), eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.challengeInitSessionRaw(e, t)];
@@ -4642,9 +4648,9 @@
                     })
                 })
             }, t.prototype.challengeRedeemSessionRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
                                 return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (r["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
@@ -4661,13 +4667,13 @@
                                     }(e.challengeRedeemSessionRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent())]
+                                return [2, new e4(a.sent())]
                         }
                     })
                 })
             }, t.prototype.challengeRedeemSession = function() {
-                return eW(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), eK(this, function(n) {
+                return eK(this, arguments, void 0, function(e, t) {
+                    return void 0 === e && (e = {}), eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.challengeRedeemSessionRaw(e, t)];
@@ -4679,9 +4685,9 @@
                     })
                 })
             }, t.prototype.challengeSubmitRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
                                 return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", void 0 !== e.referer && null !== e.referer && (r.Referer = String(e.referer)), [4, this.request({
@@ -4706,13 +4712,13 @@
                                     }(e.challengeSubmitRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent())]
+                                return [2, new e4(a.sent())]
                         }
                     })
                 })
             }, t.prototype.challengeSubmit = function() {
-                return eW(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), eK(this, function(n) {
+                return eK(this, arguments, void 0, function(e, t) {
+                    return void 0 === e && (e = {}), eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.challengeSubmitRaw(e, t)];
@@ -4724,9 +4730,9 @@
                     })
                 })
             }, t.prototype.challengeUploadRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
                                 return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (r["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
@@ -4743,17 +4749,17 @@
                                     }(e.challengeUploadRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent(), function(e) {
+                                return [2, new e4(a.sent(), function(e) {
                                     return null == e ? e : {
-                                        scriptLocation: eJ(e, "scriptLocation") ? e.scriptLocation : void 0
+                                        scriptLocation: e0(e, "scriptLocation") ? e.scriptLocation : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, t.prototype.challengeUpload = function() {
-                return eW(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), eK(this, function(n) {
+                return eK(this, arguments, void 0, function(e, t) {
+                    return void 0 === e && (e = {}), eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.challengeUploadRaw(e, t)];
@@ -4765,41 +4771,41 @@
                     })
                 })
             }, t
-        }(eG);
+        }(eQ);
 
-    function tg(e) {
+    function tv(e) {
         var t, n;
         return null == (t = e) ? t : {
-            isGeneric: eJ(t, "isGeneric") ? t.isGeneric : void 0,
-            metadata: eJ(t, "metadata") ? null == (n = t.metadata) ? n : {
-                accountRestoresPolicyEffectiveTimestamp: eJ(n, "accountRestoresPolicyEffectiveTimestamp") ? n.accountRestoresPolicyEffectiveTimestamp : void 0,
-                bodyResource: eJ(n, "bodyResource") ? n.bodyResource : void 0,
-                controllableGroupRobuxBalance: eJ(n, "controllableGroupRobuxBalance") ? n.controllableGroupRobuxBalance : void 0,
-                dismissalCount: eJ(n, "dismissalCount") ? n.dismissalCount : void 0,
-                displayType: eJ(n, "displayType") ? n.displayType : void 0,
-                forceResetTimestamp: eJ(n, "forceResetTimestamp") ? n.forceResetTimestamp : void 0,
-                headerResource: eJ(n, "headerResource") ? n.headerResource : void 0,
-                pageRestriction: eJ(n, "pageRestriction") ? n.pageRestriction : void 0,
-                robuxBalance: eJ(n, "robuxBalance") ? n.robuxBalance : void 0,
-                showAlertIcon: eJ(n, "showAlertIcon") ? n.showAlertIcon : void 0,
-                showBanner: eJ(n, "showBanner") ? n.showBanner : void 0,
-                showXButtonForDisable: eJ(n, "showXButtonForDisable") ? n.showXButtonForDisable : void 0,
-                tradableItemValue: eJ(n, "tradableItemValue") ? n.tradableItemValue : void 0
+            isGeneric: e0(t, "isGeneric") ? t.isGeneric : void 0,
+            metadata: e0(t, "metadata") ? null == (n = t.metadata) ? n : {
+                accountRestoresPolicyEffectiveTimestamp: e0(n, "accountRestoresPolicyEffectiveTimestamp") ? n.accountRestoresPolicyEffectiveTimestamp : void 0,
+                bodyResource: e0(n, "bodyResource") ? n.bodyResource : void 0,
+                controllableGroupRobuxBalance: e0(n, "controllableGroupRobuxBalance") ? n.controllableGroupRobuxBalance : void 0,
+                dismissalCount: e0(n, "dismissalCount") ? n.dismissalCount : void 0,
+                displayType: e0(n, "displayType") ? n.displayType : void 0,
+                forceResetTimestamp: e0(n, "forceResetTimestamp") ? n.forceResetTimestamp : void 0,
+                headerResource: e0(n, "headerResource") ? n.headerResource : void 0,
+                pageRestriction: e0(n, "pageRestriction") ? n.pageRestriction : void 0,
+                robuxBalance: e0(n, "robuxBalance") ? n.robuxBalance : void 0,
+                showAlertIcon: e0(n, "showAlertIcon") ? n.showAlertIcon : void 0,
+                showBanner: e0(n, "showBanner") ? n.showBanner : void 0,
+                showXButtonForDisable: e0(n, "showXButtonForDisable") ? n.showXButtonForDisable : void 0,
+                tradableItemValue: e0(n, "tradableItemValue") ? n.tradableItemValue : void 0
             } : void 0,
-            promptType: eJ(t, "promptType") ? t.promptType : void 0
+            promptType: e0(t, "promptType") ? t.promptType : void 0
         }
     }
-    var tv, ty, tb, tw, t_ = function(e) {
+    var ty, tb, tw, t_, tS = function(e) {
             function t() {
                 return null !== e && e.apply(this, arguments) || this
             }
-            return e$(t, e), t.prototype.answerSecurityQuestionRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+            return eV(t, e), t.prototype.answerSecurityQuestionRaw = function(e, t) {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
-                                if (null === e.answerSecurityQuestionRequest || void 0 === e.answerSecurityQuestionRequest) throw new eX("answerSecurityQuestionRequest", "Required parameter requestParameters.answerSecurityQuestionRequest was null or undefined when calling answerSecurityQuestion.");
+                                if (null === e.answerSecurityQuestionRequest || void 0 === e.answerSecurityQuestionRequest) throw new eJ("answerSecurityQuestionRequest", "Required parameter requestParameters.answerSecurityQuestionRequest was null or undefined when calling answerSecurityQuestion.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
                                     path: "/v1/security-question",
                                     method: "POST",
@@ -4814,20 +4820,20 @@
                                     }(e.answerSecurityQuestionRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent(), function(e) {
+                                return [2, new e4(a.sent(), function(e) {
                                     return null == e ? e : {
-                                        answerCorrect: eJ(e, "answerCorrect") ? e.answerCorrect : void 0,
-                                        redemptionToken: eJ(e, "redemptionToken") ? e.redemptionToken : void 0,
-                                        shouldRequestNewQuestion: eJ(e, "shouldRequestNewQuestion") ? e.shouldRequestNewQuestion : void 0,
-                                        userWasForceReset: eJ(e, "userWasForceReset") ? e.userWasForceReset : void 0
+                                        answerCorrect: e0(e, "answerCorrect") ? e.answerCorrect : void 0,
+                                        redemptionToken: e0(e, "redemptionToken") ? e.redemptionToken : void 0,
+                                        shouldRequestNewQuestion: e0(e, "shouldRequestNewQuestion") ? e.shouldRequestNewQuestion : void 0,
+                                        userWasForceReset: e0(e, "userWasForceReset") ? e.userWasForceReset : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, t.prototype.answerSecurityQuestion = function(e, t) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(n) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.answerSecurityQuestionRaw(e, t)];
@@ -4839,12 +4845,12 @@
                     })
                 })
             }, t.prototype.createBotActivityTicketRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
-                                if (null === e.createBotActivityTicketRequest || void 0 === e.createBotActivityTicketRequest) throw new eX("createBotActivityTicketRequest", "Required parameter requestParameters.createBotActivityTicketRequest was null or undefined when calling createBotActivityTicket.");
+                                if (null === e.createBotActivityTicketRequest || void 0 === e.createBotActivityTicketRequest) throw new eJ("createBotActivityTicketRequest", "Required parameter requestParameters.createBotActivityTicketRequest was null or undefined when calling createBotActivityTicket.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
                                     path: "/v1/arkose/bot-activity-ticket",
                                     method: "POST",
@@ -4861,13 +4867,13 @@
                                     }(e.createBotActivityTicketRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent())]
+                                return [2, new e4(a.sent())]
                         }
                     })
                 })
             }, t.prototype.createBotActivityTicket = function(e, t) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(n) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.createBotActivityTicketRaw(e, t)];
@@ -4879,12 +4885,12 @@
                     })
                 })
             }, t.prototype.getPromptAssignmentsRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
-                                if (null === e.robloxctxAuthenticatedUserid || void 0 === e.robloxctxAuthenticatedUserid) throw new eX("robloxctxAuthenticatedUserid", "Required parameter requestParameters.robloxctxAuthenticatedUserid was null or undefined when calling getPromptAssignments.");
+                                if (null === e.robloxctxAuthenticatedUserid || void 0 === e.robloxctxAuthenticatedUserid) throw new eJ("robloxctxAuthenticatedUserid", "Required parameter requestParameters.robloxctxAuthenticatedUserid was null or undefined when calling getPromptAssignments.");
                                 return n = {}, void 0 !== e.shouldReturnMetadata && (n.shouldReturnMetadata = e.shouldReturnMetadata), r = {}, void 0 !== e.robloxctxAuthenticatedUserid && null !== e.robloxctxAuthenticatedUserid && (r["robloxctx-authenticated-userid"] = String(e.robloxctxAuthenticatedUserid)), [4, this.request({
                                     path: "/v1/prompt-assignments",
                                     method: "GET",
@@ -4892,15 +4898,15 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent(), function(e) {
-                                    return e.map(tg)
+                                return [2, new e4(a.sent(), function(e) {
+                                    return e.map(tv)
                                 })]
                         }
                     })
                 })
             }, t.prototype.getPromptAssignments = function(e, t) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(n) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.getPromptAssignmentsRaw(e, t)];
@@ -4912,13 +4918,13 @@
                     })
                 })
             }, t.prototype.getSecurityQuestionRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
-                                if (null === e.userId || void 0 === e.userId) throw new eX("userId", "Required parameter requestParameters.userId was null or undefined when calling getSecurityQuestion.");
-                                if (null === e.sessionId || void 0 === e.sessionId) throw new eX("sessionId", "Required parameter requestParameters.sessionId was null or undefined when calling getSecurityQuestion.");
+                                if (null === e.userId || void 0 === e.userId) throw new eJ("userId", "Required parameter requestParameters.userId was null or undefined when calling getSecurityQuestion.");
+                                if (null === e.sessionId || void 0 === e.sessionId) throw new eJ("sessionId", "Required parameter requestParameters.sessionId was null or undefined when calling getSecurityQuestion.");
                                 return n = {}, void 0 !== e.userId && (n.userId = e.userId), void 0 !== e.sessionId && (n.sessionId = e.sessionId), r = {}, [4, this.request({
                                     path: "/v1/security-question",
                                     method: "GET",
@@ -4926,20 +4932,20 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent(), function(e) {
+                                return [2, new e4(a.sent(), function(e) {
                                     return null == e ? e : {
-                                        answerChoices: eJ(e, "answerChoices") ? e.answerChoices : void 0,
-                                        answerPrompt: eJ(e, "answerPrompt") ? e.answerPrompt : void 0,
-                                        correctAnswerChoiceCount: eJ(e, "correctAnswerChoiceCount") ? e.correctAnswerChoiceCount : void 0,
-                                        questionType: eJ(e, "questionType") ? e.questionType : void 0
+                                        answerChoices: e0(e, "answerChoices") ? e.answerChoices : void 0,
+                                        answerPrompt: e0(e, "answerPrompt") ? e.answerPrompt : void 0,
+                                        correctAnswerChoiceCount: e0(e, "correctAnswerChoiceCount") ? e.correctAnswerChoiceCount : void 0,
+                                        questionType: e0(e, "questionType") ? e.questionType : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, t.prototype.getSecurityQuestion = function(e, t) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(n) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.getSecurityQuestionRaw(e, t)];
@@ -4951,9 +4957,9 @@
                     })
                 })
             }, t.prototype.handleHealthCheckRaw = function(e) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var t, n;
-                    return eK(this, function(r) {
+                    return eH(this, function(r) {
                         switch (r.label) {
                             case 0:
                                 return t = {}, n = {}, [4, this.request({
@@ -4963,13 +4969,13 @@
                                     query: t
                                 }, e)];
                             case 1:
-                                return [2, new e2(r.sent())]
+                                return [2, new e4(r.sent())]
                         }
                     })
                 })
             }, t.prototype.handleHealthCheck = function(e) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(t) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.handleHealthCheckRaw(e)];
@@ -4981,12 +4987,12 @@
                     })
                 })
             }, t.prototype.recordMetricRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
-                                if (null === e.recordMetricRequest || void 0 === e.recordMetricRequest) throw new eX("recordMetricRequest", "Required parameter requestParameters.recordMetricRequest was null or undefined when calling recordMetric.");
+                                if (null === e.recordMetricRequest || void 0 === e.recordMetricRequest) throw new eJ("recordMetricRequest", "Required parameter requestParameters.recordMetricRequest was null or undefined when calling recordMetric.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
                                     path: "/v1/metrics/record",
                                     method: "POST",
@@ -5002,13 +5008,13 @@
                                     }(e.recordMetricRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent())]
+                                return [2, new e4(a.sent())]
                         }
                     })
                 })
             }, t.prototype.recordMetric = function(e, t) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(n) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.recordMetricRaw(e, t)];
@@ -5020,13 +5026,13 @@
                     })
                 })
             }, t.prototype.updatePromptAssignmentsRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
-                                if (null === e.robloxctxAuthenticatedUserid || void 0 === e.robloxctxAuthenticatedUserid) throw new eX("robloxctxAuthenticatedUserid", "Required parameter requestParameters.robloxctxAuthenticatedUserid was null or undefined when calling updatePromptAssignments.");
-                                if (null === e.updatePromptAssignmentRequest || void 0 === e.updatePromptAssignmentRequest) throw new eX("updatePromptAssignmentRequest", "Required parameter requestParameters.updatePromptAssignmentRequest was null or undefined when calling updatePromptAssignments.");
+                                if (null === e.robloxctxAuthenticatedUserid || void 0 === e.robloxctxAuthenticatedUserid) throw new eJ("robloxctxAuthenticatedUserid", "Required parameter requestParameters.robloxctxAuthenticatedUserid was null or undefined when calling updatePromptAssignments.");
+                                if (null === e.updatePromptAssignmentRequest || void 0 === e.updatePromptAssignmentRequest) throw new eJ("updatePromptAssignmentRequest", "Required parameter requestParameters.updatePromptAssignmentRequest was null or undefined when calling updatePromptAssignments.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", void 0 !== e.robloxctxAuthenticatedUserid && null !== e.robloxctxAuthenticatedUserid && (r["robloxctx-authenticated-userid"] = String(e.robloxctxAuthenticatedUserid)), [4, this.request({
                                     path: "/v1/prompt-assignments",
                                     method: "POST",
@@ -5057,13 +5063,13 @@
                                     }(e.updatePromptAssignmentRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent())]
+                                return [2, new e4(a.sent())]
                         }
                     })
                 })
             }, t.prototype.updatePromptAssignments = function(e, t) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(n) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.updatePromptAssignmentsRaw(e, t)];
@@ -5075,9 +5081,9 @@
                     })
                 })
             }, t.prototype.verifyRaw = function(e) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var t, n;
-                    return eK(this, function(r) {
+                    return eH(this, function(r) {
                         switch (r.label) {
                             case 0:
                                 return t = {}, n = {}, [4, this.request({
@@ -5087,17 +5093,17 @@
                                     query: t
                                 }, e)];
                             case 1:
-                                return [2, new e2(r.sent(), function(e) {
+                                return [2, new e4(r.sent(), function(e) {
                                     return null == e ? e : {
-                                        authenticated: eJ(e, "authenticated") ? e.authenticated : void 0
+                                        authenticated: e0(e, "authenticated") ? e.authenticated : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, t.prototype.verify = function(e) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(t) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.verifyRaw(e)];
@@ -5109,18 +5115,18 @@
                     })
                 })
             }, t
-        }(eG),
-        tS = function(e) {
+        }(eQ),
+        tk = function(e) {
             function t() {
                 return null !== e && e.apply(this, arguments) || this
             }
-            return e$(t, e), t.prototype._continueRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+            return eV(t, e), t.prototype._continueRaw = function(e, t) {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
-                                if (null === e.continueRequest || void 0 === e.continueRequest) throw new eX("continueRequest", "Required parameter requestParameters.continueRequest was null or undefined when calling _continue.");
+                                if (null === e.continueRequest || void 0 === e.continueRequest) throw new eJ("continueRequest", "Required parameter requestParameters.continueRequest was null or undefined when calling _continue.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
                                     path: "/v1/continue",
                                     method: "POST",
@@ -5135,19 +5141,19 @@
                                     }(e.continueRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent(), function(e) {
+                                return [2, new e4(a.sent(), function(e) {
                                     return null == e ? e : {
-                                        challengeId: eJ(e, "challengeId") ? e.challengeId : void 0,
-                                        challengeMetadata: eJ(e, "challengeMetadata") ? e.challengeMetadata : void 0,
-                                        challengeType: eJ(e, "challengeType") ? e.challengeType : void 0
+                                        challengeId: e0(e, "challengeId") ? e.challengeId : void 0,
+                                        challengeMetadata: e0(e, "challengeMetadata") ? e.challengeMetadata : void 0,
+                                        challengeType: e0(e, "challengeType") ? e.challengeType : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, t.prototype._continue = function(e, t) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(n) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this._continueRaw(e, t)];
@@ -5159,12 +5165,12 @@
                     })
                 })
             }, t.prototype.challengeUserRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
-                                if (null === e.challengeUserRequest || void 0 === e.challengeUserRequest) throw new eX("challengeUserRequest", "Required parameter requestParameters.challengeUserRequest was null or undefined when calling challengeUser.");
+                                if (null === e.challengeUserRequest || void 0 === e.challengeUserRequest) throw new eJ("challengeUserRequest", "Required parameter requestParameters.challengeUserRequest was null or undefined when calling challengeUser.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
                                     path: "/v1/challengeUser",
                                     method: "POST",
@@ -5178,13 +5184,13 @@
                                     }(e.challengeUserRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent())]
+                                return [2, new e4(a.sent())]
                         }
                     })
                 })
             }, t.prototype.challengeUser = function(e, t) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(n) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.challengeUserRaw(e, t)];
@@ -5196,9 +5202,9 @@
                     })
                 })
             }, t.prototype.getXboxTokenRaw = function(e) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var t, n;
-                    return eK(this, function(r) {
+                    return eH(this, function(r) {
                         switch (r.label) {
                             case 0:
                                 return t = {}, n = {}, [4, this.request({
@@ -5208,17 +5214,17 @@
                                     query: t
                                 }, e)];
                             case 1:
-                                return [2, new e2(r.sent(), function(e) {
+                                return [2, new e4(r.sent(), function(e) {
                                     return null == e ? e : {
-                                        token: eJ(e, "token") ? e.token : void 0
+                                        token: e0(e, "token") ? e.token : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, t.prototype.getXboxToken = function(e) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(t) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.getXboxTokenRaw(e)];
@@ -5230,9 +5236,9 @@
                     })
                 })
             }, t.prototype.handleHealthCheckRaw = function(e) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var t, n;
-                    return eK(this, function(r) {
+                    return eH(this, function(r) {
                         switch (r.label) {
                             case 0:
                                 return t = {}, n = {}, [4, this.request({
@@ -5242,13 +5248,13 @@
                                     query: t
                                 }, e)];
                             case 1:
-                                return [2, new e2(r.sent())]
+                                return [2, new e4(r.sent())]
                         }
                     })
                 })
             }, t.prototype.handleHealthCheck = function(e) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(t) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.handleHealthCheckRaw(e)];
@@ -5260,12 +5266,12 @@
                     })
                 })
             }, t.prototype.initializeChallengeRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
-                                if (null === e.initializeChallengeRequest || void 0 === e.initializeChallengeRequest) throw new eX("initializeChallengeRequest", "Required parameter requestParameters.initializeChallengeRequest was null or undefined when calling initializeChallenge.");
+                                if (null === e.initializeChallengeRequest || void 0 === e.initializeChallengeRequest) throw new eJ("initializeChallengeRequest", "Required parameter requestParameters.initializeChallengeRequest was null or undefined when calling initializeChallenge.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
                                     path: "/v1/initializeChallenge",
                                     method: "POST",
@@ -5279,17 +5285,17 @@
                                     }(e.initializeChallengeRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent(), function(e) {
+                                return [2, new e4(a.sent(), function(e) {
                                     return null == e ? e : {
-                                        challengeSessionId: eJ(e, "challengeSessionId") ? e.challengeSessionId : void 0
+                                        challengeSessionId: e0(e, "challengeSessionId") ? e.challengeSessionId : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, t.prototype.initializeChallenge = function(e, t) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(n) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.initializeChallengeRaw(e, t)];
@@ -5301,12 +5307,12 @@
                     })
                 })
             }, t.prototype.verifyChallengePassedRaw = function(e, t) {
-                return eW(this, void 0, void 0, function() {
+                return eK(this, void 0, void 0, function() {
                     var n, r;
-                    return eK(this, function(a) {
+                    return eH(this, function(a) {
                         switch (a.label) {
                             case 0:
-                                if (null === e.verifyChallengePassedRequest || void 0 === e.verifyChallengePassedRequest) throw new eX("verifyChallengePassedRequest", "Required parameter requestParameters.verifyChallengePassedRequest was null or undefined when calling verifyChallengePassed.");
+                                if (null === e.verifyChallengePassedRequest || void 0 === e.verifyChallengePassedRequest) throw new eJ("verifyChallengePassedRequest", "Required parameter requestParameters.verifyChallengePassedRequest was null or undefined when calling verifyChallengePassed.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
                                     path: "/v1/verifyChallengePassed",
                                     method: "POST",
@@ -5321,17 +5327,17 @@
                                     }(e.verifyChallengePassedRequest)
                                 }, t)];
                             case 1:
-                                return [2, new e2(a.sent(), function(e) {
+                                return [2, new e4(a.sent(), function(e) {
                                     return null == e ? e : {
-                                        passed: eJ(e, "passed") ? e.passed : void 0
+                                        passed: e0(e, "passed") ? e.passed : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, t.prototype.verifyChallengePassed = function(e, t) {
-                return eW(this, void 0, void 0, function() {
-                    return eK(this, function(n) {
+                return eK(this, void 0, void 0, function() {
+                    return eH(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.verifyChallengePassedRaw(e, t)];
@@ -5343,16 +5349,16 @@
                     })
                 })
             }, t
-        }(eG),
-        tk = function() {
-            return (tk = Object.assign || function(e) {
+        }(eQ),
+        tx = function() {
+            return (tx = Object.assign || function(e) {
                 for (var t, n = 1, r = arguments.length; n < r; n++)
                     for (var a in t = arguments[n]) Object.prototype.hasOwnProperty.call(t, a) && (e[a] = t[a]);
                 return e
             }).apply(this, arguments)
         };
 
-    function tx(e, t, n, r) {
+    function tE(e, t, n, r) {
         return new(n || (n = Promise))(function(a, i) {
             function o(e) {
                 try {
@@ -5380,7 +5386,7 @@
         })
     }
 
-    function tE(e, t) {
+    function tT(e, t) {
         var n, r, a, i = {
                 label: 0,
                 sent: function() {
@@ -5451,16 +5457,16 @@
             }
         }
     }
-    "function" == typeof SuppressedError && SuppressedError, (tT = ty || (ty = {})).Login = "Login", tT.AppLogin = "AppLogin", tT.Signup = "Signup", tT.AppSignup = "AppSignup", tT.JoinGroup = "JoinGroup", tT.GroupWallPost = "GroupWallPost", tT.ResetPassword = "ResetPassword", tT.ToyCodeRedeem = "ToyCodeRedeem", tT.GameCardRedeem = "GameCardRedeem", tT.FollowUser = "FollowUser", tT.Generic = "Generic", tT.SupportRequest = "SupportRequest", tT.AssetComment = "AssetComment", tT.Marketplace = "Marketplace", (tN = tb || (tb = {}))[tN.UNKNOWN = 0] = "UNKNOWN", (tC = tw || (tw = {}))[tC.UNKNOWN = 0] = "UNKNOWN", tC[tC.FAILED_PREP = 1] = "FAILED_PREP", tC[tC.FAILED_MIREPOIX = 2] = "FAILED_MIREPOIX", tC[tC.FAILED_SIMMER = 3] = "FAILED_SIMMER";
-    var tT, tN, tC, tO, tR, tP, tI, tA, tL, tD, tM, tz, tF, tj, tU, tB, tq, t$, tV, tW = Object.freeze({
+    "function" == typeof SuppressedError && SuppressedError, (tN = tb || (tb = {})).Login = "Login", tN.AppLogin = "AppLogin", tN.Signup = "Signup", tN.AppSignup = "AppSignup", tN.JoinGroup = "JoinGroup", tN.GroupWallPost = "GroupWallPost", tN.ResetPassword = "ResetPassword", tN.ToyCodeRedeem = "ToyCodeRedeem", tN.GameCardRedeem = "GameCardRedeem", tN.FollowUser = "FollowUser", tN.Generic = "Generic", tN.SupportRequest = "SupportRequest", tN.AssetComment = "AssetComment", tN.Marketplace = "Marketplace", (tC = tw || (tw = {}))[tC.UNKNOWN = 0] = "UNKNOWN", (tO = t_ || (t_ = {}))[tO.UNKNOWN = 0] = "UNKNOWN", tO[tO.FAILED_PREP = 1] = "FAILED_PREP", tO[tO.FAILED_MIREPOIX = 2] = "FAILED_MIREPOIX", tO[tO.FAILED_SIMMER = 3] = "FAILED_SIMMER";
+    var tN, tC, tO, tR, tP, tI, tA, tL, tD, tM, tz, tF, tj, tU, tB, tq, t$, tV, tW, tK = Object.freeze({
         __proto__: null,
         get ErrorCode() {
-            return tw
+            return t_
         }
     });
-    (tK = tO || (tO = {}))[tK.UNKNOWN = 0] = "UNKNOWN", (tH = tR || (tR = {}))[tH.UNKNOWN = 0] = "UNKNOWN", (tZ = tP || (tP = {})).ForceAuthenticator = "ForceAuthenticator", tZ.ForceTwoStepVerification = "ForceTwoStepVerification", tZ.BlockSession = "BlockSession", (tG = tI || (tI = {}))[tG.UNKNOWN = 0] = "UNKNOWN", (tQ = tA || (tA = {}))[tQ.UNKNOWN = 0] = "UNKNOWN", tQ[tQ.SESSION_INVALID = 1] = "SESSION_INVALID", tQ[tQ.ANSWER_INVALID = 2] = "ANSWER_INVALID", tQ[tQ.WORKER_LOAD_ERROR = 3] = "WORKER_LOAD_ERROR", tQ[tQ.TIMEOUT = 4] = "TIMEOUT", (tY = tL || (tL = {})).INVALID = "PROOF_OF_SPACE_PUZZLE_TYPE_INVALID", tY.NONINTERACTIVE = "PROOF_OF_SPACE_PUZZLE_TYPE_NONINTERACTIVE", tY.INTERACTIVE = "PROOF_OF_SPACE_PUZZLE_TYPE_INTERACTIVE", (tX = tD || (tD = {}))[tX.UNKNOWN = 0] = "UNKNOWN", tX[tX.SESSION_INVALID = 1] = "SESSION_INVALID", tX[tX.ANSWER_INVALID = 2] = "ANSWER_INVALID", tX[tX.WORKER_LOAD_ERROR = 3] = "WORKER_LOAD_ERROR", (tJ = tM || (tM = {}))[tJ.UNKNOWN = 0] = "UNKNOWN", tJ[tJ.OTP_CODE_EXPIRED = 1] = "OTP_CODE_EXPIRED", (t0 = tz || (tz = {})).Password = "Password", t0.OtpEmail = "Otp_Email", t0.Passkey = "Passkey", (t1 = tF || (tF = {}))[t1.UNKNOWN = 0] = "UNKNOWN", t1[t1.INVALID_SESSION = 1] = "INVALID_SESSION", (t2 = tj || (tj = {})).INVALID = "ROSTILE_PUZZLE_TYPE_INVALID", t2.VISIBLE = "ROSTILE_PUZZLE_TYPE_VISIBLE", t2.INVISIBLE = "ROSTILE_PUZZLE_TYPE_INVISIBLE", (t4 = tU || (tU = {}))[t4.UNKNOWN = 0] = "UNKNOWN", t4[t4.SESSION_EXPIRED = 1] = "SESSION_EXPIRED", t4[t4.USER_WAS_FORCE_RESET = 2] = "USER_WAS_FORCE_RESET", (t3 = tB || (tB = {})).Unknown = "Unknown", t3.Login = "Login", t3.RobuxSpend = "RobuxSpend", t3.ItemTrade = "ItemTrade", t3.Resale = "Resale", t3.PasswordReset = "PasswordReset", t3.RevertAccount = "RevertAccount", t3.Generic = "Generic", t3.GenericWithRecoveryCodes = "GenericWithRecoveryCodes", (t5 = tq || (tq = {})).Email = "Email", t5.Authenticator = "Authenticator", t5.RecoveryCode = "RecoveryCode", t5.SMS = "SMS", t5.SecurityKey = "SecurityKey", t5.CrossDevice = "CrossDevice", t5.Password = "Password", t5.Passkey = "Passkey", (t9 = t$ || (t$ = {}))[t9.UNKNOWN = 0] = "UNKNOWN", t9[t9.SESSION_EXPIRED = 1] = "SESSION_EXPIRED", (t6 = tV || (tV = {}))[t6.UNKNOWN = 0] = "UNKNOWN";
-    var tK, tH, tZ, tG, tQ, tY, tX, tJ, t0, t1, t2, t4, t3, t5, t9, t6, t8, t7, ne = function(e, t) {
-        return (ne = Object.setPrototypeOf || ({
+    (tH = tR || (tR = {}))[tH.UNKNOWN = 0] = "UNKNOWN", (tZ = tP || (tP = {}))[tZ.UNKNOWN = 0] = "UNKNOWN", (tG = tI || (tI = {})).ForceAuthenticator = "ForceAuthenticator", tG.ForceTwoStepVerification = "ForceTwoStepVerification", tG.BlockSession = "BlockSession", (tQ = tA || (tA = {}))[tQ.UNKNOWN = 0] = "UNKNOWN", (tY = tL || (tL = {}))[tY.UNKNOWN = 0] = "UNKNOWN", tY[tY.SESSION_INVALID = 1] = "SESSION_INVALID", tY[tY.ANSWER_INVALID = 2] = "ANSWER_INVALID", tY[tY.WORKER_LOAD_ERROR = 3] = "WORKER_LOAD_ERROR", tY[tY.TIMEOUT = 4] = "TIMEOUT", (tX = tD || (tD = {})).INVALID = "PROOF_OF_SPACE_PUZZLE_TYPE_INVALID", tX.NONINTERACTIVE = "PROOF_OF_SPACE_PUZZLE_TYPE_NONINTERACTIVE", tX.INTERACTIVE = "PROOF_OF_SPACE_PUZZLE_TYPE_INTERACTIVE", (tJ = tM || (tM = {}))[tJ.UNKNOWN = 0] = "UNKNOWN", tJ[tJ.SESSION_INVALID = 1] = "SESSION_INVALID", tJ[tJ.ANSWER_INVALID = 2] = "ANSWER_INVALID", tJ[tJ.WORKER_LOAD_ERROR = 3] = "WORKER_LOAD_ERROR", (t0 = tz || (tz = {}))[t0.UNKNOWN = 0] = "UNKNOWN", t0[t0.OTP_CODE_EXPIRED = 1] = "OTP_CODE_EXPIRED", (t1 = tF || (tF = {})).Password = "Password", t1.OtpEmail = "Otp_Email", t1.Passkey = "Passkey", (t2 = tj || (tj = {}))[t2.UNKNOWN = 0] = "UNKNOWN", t2[t2.INVALID_SESSION = 1] = "INVALID_SESSION", (t4 = tU || (tU = {})).INVALID = "ROSTILE_PUZZLE_TYPE_INVALID", t4.VISIBLE = "ROSTILE_PUZZLE_TYPE_VISIBLE", t4.INVISIBLE = "ROSTILE_PUZZLE_TYPE_INVISIBLE", (t3 = tB || (tB = {}))[t3.UNKNOWN = 0] = "UNKNOWN", t3[t3.SESSION_EXPIRED = 1] = "SESSION_EXPIRED", t3[t3.USER_WAS_FORCE_RESET = 2] = "USER_WAS_FORCE_RESET", (t5 = tq || (tq = {})).Unknown = "Unknown", t5.Login = "Login", t5.RobuxSpend = "RobuxSpend", t5.ItemTrade = "ItemTrade", t5.Resale = "Resale", t5.PasswordReset = "PasswordReset", t5.RevertAccount = "RevertAccount", t5.Generic = "Generic", t5.GenericWithRecoveryCodes = "GenericWithRecoveryCodes", (t9 = t$ || (t$ = {})).Email = "Email", t9.Authenticator = "Authenticator", t9.RecoveryCode = "RecoveryCode", t9.SMS = "SMS", t9.SecurityKey = "SecurityKey", t9.CrossDevice = "CrossDevice", t9.Password = "Password", t9.Passkey = "Passkey", (t6 = tV || (tV = {}))[t6.UNKNOWN = 0] = "UNKNOWN", t6[t6.SESSION_EXPIRED = 1] = "SESSION_EXPIRED", (t8 = tW || (tW = {}))[t8.UNKNOWN = 0] = "UNKNOWN";
+    var tH, tZ, tG, tQ, tY, tX, tJ, t0, t1, t2, t4, t3, t5, t9, t6, t8, t7, ne, nt = function(e, t) {
+        return (nt = Object.setPrototypeOf || ({
             __proto__: []
         }) instanceof Array && function(e, t) {
             e.__proto__ = t
@@ -5468,12 +5474,12 @@
             for (var n in t) Object.prototype.hasOwnProperty.call(t, n) && (e[n] = t[n])
         })(e, t)
     };
-    "function" == typeof SuppressedError && SuppressedError, (nt = t8 || (t8 = {})).UNKNOWN = "unknown", nt.INVALIDATED = "invalidated", nt.ABANDONED = "abandoned", nt.LOADFAILED = "loadfailed", (nn = t7 || (t7 = {}))[nn.UNKNOWN = 0] = "UNKNOWN";
-    var nt, nn, nr, na = "generic-challenge-error",
-        ni = function(e) {
+    "function" == typeof SuppressedError && SuppressedError, (nn = t7 || (t7 = {})).UNKNOWN = "unknown", nn.INVALIDATED = "invalidated", nn.ABANDONED = "abandoned", nn.LOADFAILED = "loadfailed", (nr = ne || (ne = {}))[nr.UNKNOWN = 0] = "UNKNOWN";
+    var nn, nr, na, ni = "generic-challenge-error",
+        no = function(e) {
             function t(t) {
                 var n = e.call(this, "challenge error for challenge kind ".concat(t.kind)) || this;
-                return n.parameters = t, n._className = na, n
+                return n.parameters = t, n._className = ni, n
             }
             return function(e, t) {
                 if ("function" != typeof t && null !== t) throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
@@ -5481,21 +5487,21 @@
                 function n() {
                     this.constructor = e
                 }
-                ne(e, t), e.prototype = null === t ? Object.create(t) : (n.prototype = t.prototype, new n)
+                nt(e, t), e.prototype = null === t ? Object.create(t) : (n.prototype = t.prototype, new n)
             }(t, e), t.prototype.match = function(e) {
-                return this.parameters.kind === e.parameters.kind && (JSON.stringify(this.parameters.data) === JSON.stringify(e.parameters.data) || this._className === na)
+                return this.parameters.kind === e.parameters.kind && (JSON.stringify(this.parameters.data) === JSON.stringify(e.parameters.data) || this._className === ni)
             }, t.prototype.matchAbandoned = function(e) {
-                return this.match(e) && e.parameters.kind === t8.ABANDONED
+                return this.match(e) && e.parameters.kind === t7.ABANDONED
             }, t
         }(Error);
-    (nM = nr || (nr = {})).UNKNOWN = "unknown", nM.CHEF = "chef";
-    var no = function(e, t, n) {
+    (nz = na || (na = {})).UNKNOWN = "unknown", nz.CHEF = "chef";
+    var nl = function(e, t, n) {
         if (n || 2 == arguments.length)
             for (var r, a = 0, i = t.length; a < i; a++) !r && a in t || (r || (r = Array.prototype.slice.call(t, 0, a)), r[a] = t[a]);
         return e.concat(r || Array.prototype.slice.call(t))
     };
 
-    function nl(e, t, n, r, a, i, o, l, s) {
+    function ns(e, t, n, r, a, i, o, l, s) {
         switch (arguments.length) {
             case 1:
                 return e;
@@ -5534,7 +5540,7 @@
         }
     }
 
-    function ns(e, t, n, r, a, i, o, l, s) {
+    function nu(e, t, n, r, a, i, o, l, s) {
         switch (arguments.length) {
             case 1:
                 return e;
@@ -5559,87 +5565,87 @@
                 return u
         }
     }
-    var nu = function(e, t) {
+    var nc = function(e, t) {
             return t
         },
-        nc = function(e, t) {
+        nd = function(e, t) {
             var n = "number" == typeof e ? function(t) {
                 return t.length >= e
             } : e;
             return function() {
                 var e = Array.from(arguments);
                 return n(arguments) ? t.apply(this, e) : function(n) {
-                    return t.apply(void 0, no([n], e, !1))
+                    return t.apply(void 0, nl([n], e, !1))
                 }
             }
         },
-        nd = function(e) {
+        nf = function(e) {
             return {
                 _tag: "Left",
                 left: e
             }
         },
-        nf = function(e) {
+        np = function(e) {
             return {
                 _tag: "Right",
                 right: e
             }
         },
-        np = function(e) {
+        nh = function(e) {
             return "Left" === e._tag
         },
-        nh = function(e, t) {
+        nm = function(e, t) {
             try {
-                return nf(e())
+                return np(e())
             } catch (e) {
-                return nd(t(e))
+                return nf(t(e))
             }
         },
-        nm = {
+        ng = {
             _tag: "None"
         },
-        ng = function(e) {
+        nv = function(e) {
             return {
                 _tag: "Some",
                 value: e
             }
         },
-        nv = function(e) {
+        ny = function(e) {
             return "None" === e._tag
         },
-        ny = function(e) {
+        nb = function(e) {
             return function(t) {
-                return nv(t) ? e() : t.value
+                return ny(t) ? e() : t.value
             }
         },
-        nb = function(e, t) {
-            return ns(e, nw(t))
+        nw = function(e, t) {
+            return nu(e, n_(t))
         },
-        nw = function(e) {
+        n_ = function(e) {
             return function(t) {
                 return function() {
                     return Promise.resolve().then(t).then(e)
                 }
             }
         },
-        n_ = function(e) {
+        nS = function(e) {
             return function() {
                 return Promise.resolve(e)
             }
         },
-        nS = nc(2, function(e, t) {
+        nk = nd(2, function(e, t) {
             return function() {
                 return Promise.resolve().then(e).then(function(e) {
                     return t(e)()
                 })
             }
         }),
-        nk = "Task",
-        nx = {
-            URI: nk,
-            map: nb
+        nx = "Task",
+        nE = {
+            URI: nx,
+            map: nw
         },
-        nE = function(e, t) {
+        nT = function(e, t) {
             var n, r, a, i, o = {
                 label: 0,
                 sent: function() {
@@ -5713,13 +5719,13 @@
                 }
             }
         },
-        nT = nl(nf, n_),
-        nN = (nz = {
-            URI: nk,
-            map: nb,
-            of: n_,
+        nN = ns(np, nS),
+        nC = (nF = {
+            URI: nx,
+            map: nw,
+            of: nS,
             ap: function(e, t) {
-                return ns(e, function(e) {
+                return nu(e, function(e) {
                     return function() {
                         return Promise.all([Promise.resolve().then(e), Promise.resolve().then(t)]).then(function(e) {
                             return (0, e[0])(e[1])
@@ -5727,27 +5733,27 @@
                     }
                 })
             },
-            chain: nS
+            chain: nk
         }, function(e) {
             return function(t) {
                 var n;
-                return nz.chain(t, (n = nz.of, function(t) {
-                    return np(t) ? e(t.left) : n(t.right)
+                return nF.chain(t, (n = nF.of, function(t) {
+                    return nh(t) ? e(t.left) : n(t.right)
                 }))
             }
         }),
-        nC = function(e, t) {
+        nO = function(e, t) {
             return function() {
                 var n, r, a, i;
                 return n = void 0, r = void 0, a = void 0, i = function() {
-                    return nE(this, function(n) {
+                    return nT(this, function(n) {
                         switch (n.label) {
                             case 0:
-                                return n.trys.push([0, 2, , 3]), [4, e().then(nf)];
+                                return n.trys.push([0, 2, , 3]), [4, e().then(np)];
                             case 1:
                                 return [2, n.sent()];
                             case 2:
-                                return [2, nd(t(n.sent()))];
+                                return [2, nf(t(n.sent()))];
                             case 3:
                                 return [2]
                         }
@@ -5779,28 +5785,28 @@
                 })
             }
         },
-        nO = (nF = {
+        nR = (nj = {
             URI: "Either",
             map: function(e, t) {
-                return ns(e, function(e) {
-                    return np(e) ? e : nf(t(e.right))
+                return nu(e, function(e) {
+                    return nh(e) ? e : np(t(e.right))
                 })
             }
         }, function(e) {
             return function(t) {
-                return nx.map(t, function(t) {
-                    return nF.map(t, e)
+                return nE.map(t, function(t) {
+                    return nj.map(t, e)
                 })
             }
         }),
-        nR = nc(3, function(e, t, n) {
-            return nx.map(e, function(e) {
-                return np(e) ? nd(t(e.left)) : nf(n(e.right))
+        nP = nd(3, function(e, t, n) {
+            return nE.map(e, function(e) {
+                return nh(e) ? nf(t(e.left)) : np(n(e.right))
             })
         }),
-        nP = nT([]),
-        nI = function(e) {
-            return nl(function(t) {
+        nI = nN([]),
+        nA = function(e) {
+            return ns(function(t) {
                 return function() {
                     return Promise.all(t.map(function(t, n) {
                         return Promise.resolve().then(function() {
@@ -5808,30 +5814,30 @@
                         })
                     }))
                 }
-            }, nw(function(e) {
-                var t = nu(0, e[0]);
-                if (np(t)) return t;
+            }, n_(function(e) {
+                var t = nc(0, e[0]);
+                if (nh(t)) return t;
                 for (var n = [t.right], r = 1; r < e.length; r++) {
-                    var a = nu(r, e[r]);
-                    if (np(a)) return a;
+                    var a = nc(r, e[r]);
+                    if (nh(a)) return a;
                     n.push(a.right)
                 }
-                return nf(n)
+                return np(n)
             }))
         },
-        nA = function(e) {
+        nL = function(e) {
             var t;
-            return t = nI(function(t, n) {
+            return t = nA(function(t, n) {
                     return e(n)
                 }),
                 function(e) {
-                    return e.length > 0 ? t(e) : nP
+                    return e.length > 0 ? t(e) : nI
                 }
         },
-        nL = "u" > typeof globalThis ? globalThis : "u" > typeof window ? window : e.g,
-        nD = {};
+        nD = "u" > typeof globalThis ? globalThis : "u" > typeof window ? window : e.g,
+        nM = {};
     ! function(e) {
-        var t = nL && nL.__spreadArray || function(e, t, n) {
+        var t = nD && nD.__spreadArray || function(e, t, n) {
             if (n || 2 == arguments.length)
                 for (var r, a = 0, i = t.length; a < i; a++) !r && a in t || (r || (r = Array.prototype.slice.call(t, 0, a)), r[a] = t[a]);
             return e.concat(r || Array.prototype.slice.call(t))
@@ -6049,48 +6055,48 @@
                 }
             }
         }
-    }(nD);
-    var nM, nz, nF, nj, nU = ["sitetest1", "sitetest2", "sitetest3"],
-        nB = ["roblox.com", "simulprod.com", "rblx.org"],
-        nq = function(e) {
+    }(nM);
+    var nz, nF, nj, nU, nB = ["sitetest1", "sitetest2", "sitetest3"],
+        nq = ["roblox.com", "simulprod.com", "rblx.org"],
+        n$ = function(e) {
             void 0 === e && (e = window.location.hostname);
-            var t, n = nU.filter(function(t) {
+            var t, n = nB.filter(function(t) {
                 return e.includes(t)
             });
             if (n.length > 0) return "https://apis.".concat(n[0], ".robloxlabs.com");
             var r = (t = e).startsWith("www.") ? t.slice(4) : t;
-            return "localhost" === r || nB.some(function(e) {
+            return "localhost" === r || nq.some(function(e) {
                 return r === e || r.endsWith(".".concat(e))
             }) ? "https://apis.roblox.com" : "https://apis.".concat(r)
         };
-    (nj || (nj = {})).EventGeneric = "event_generic";
-    var n$ = "go/at-playbook",
-        nV = {};
-    Object.defineProperty(nV, "__esModule", {
+    (nU || (nU = {})).EventGeneric = "event_generic";
+    var nV = "go/at-playbook",
+        nW = {};
+    Object.defineProperty(nW, "__esModule", {
         value: !0
-    }), nV.getIdentifiers = nV.getBtid = nV.getUserId = void 0, nV.getUserId = () => {
+    }), nW.getIdentifiers = nW.getBtid = nW.getUserId = void 0, nW.getUserId = () => {
         var e;
         let t = document.querySelector('meta[name="user-data"]');
         return null != (e = null == t ? void 0 : t.getAttribute("data-userid")) ? e : null
-    }, nV.getBtid = () => {
+    }, nW.getBtid = () => {
         let e = document.cookie.split(";").find(e => e.trim().startsWith("RBXEventTrackerV2="));
         if (!e) return null;
         let t = e.split("=").slice(1).join("=").split("&").find(e => "browserid" === e.split("=")[0]);
         return t ? t.split("=")[1] : null
-    }, nV.getIdentifiers = () => ({
-        userId: (0, nV.getUserId)(),
-        btid: (0, nV.getBtid)()
+    }, nW.getIdentifiers = () => ({
+        userId: (0, nW.getUserId)(),
+        btid: (0, nW.getBtid)()
     });
-    var nW, nK, nH = new t_(new tp({
-            basePath: "".concat(nq(), "/account-security-service"),
+    var nK, nH, nZ = new tS(new th({
+            basePath: "".concat(n$(), "/account-security-service"),
             genericChallengeMiddlewareType: "native",
             credentials: "include"
         })),
-        nZ = function(e) {
-            nC(function() {
-                return nH.recordMetric({
+        nG = function(e) {
+            nO(function() {
+                return nZ.recordMetric({
                     recordMetricRequest: {
-                        name: nj.EventGeneric,
+                        name: nU.EventGeneric,
                         value: 1,
                         labelValues: {
                             event_type: "Success",
@@ -6102,11 +6108,11 @@
                 return e
             })()
         },
-        nG = function(e) {
-            nC(function() {
-                return nH.recordMetric({
+        nQ = function(e) {
+            nO(function() {
+                return nZ.recordMetric({
                     recordMetricRequest: {
-                        name: nj.EventGeneric,
+                        name: nU.EventGeneric,
                         value: 1,
                         labelValues: {
                             event_type: "ParseFailure",
@@ -6118,11 +6124,11 @@
                 return e
             })()
         },
-        nQ = function(e) {
-            nC(function() {
-                return nH.recordMetric({
+        nY = function(e) {
+            nO(function() {
+                return nZ.recordMetric({
                     recordMetricRequest: {
-                        name: nj.EventGeneric,
+                        name: nU.EventGeneric,
                         value: 1,
                         labelValues: {
                             event_type: "ContinueFailure",
@@ -6134,10 +6140,10 @@
                 return e
             })()
         },
-        nY = function(e, t) {
-            var n = nV.getUserId() || nV.getBtid() || "unknown";
-            nC(function() {
-                return nH.recordMetric({
+        nX = function(e, t) {
+            var n = nW.getUserId() || nW.getBtid() || "unknown";
+            nO(function() {
+                return nZ.recordMetric({
                     recordMetricRequest: {
                         name: e,
                         value: 1,
@@ -6149,17 +6155,17 @@
                 return e
             })()
         },
-        nX = new th(new tp({
-            basePath: "".concat(nq(), "/rotating-client-service"),
+        nJ = new tm(new th({
+            basePath: "".concat(n$(), "/rotating-client-service"),
             genericChallengeMiddlewareType: "native",
             credentials: "include"
         })),
-        nJ = function(e) {
+        n0 = function(e) {
             var t = e.nonce,
                 n = e.thunk;
             return null !== document.getElementById("prelude") ? Promise.resolve() : new Promise(function(e) {
                 var r = document.createElement("script");
-                r.src = "".concat(nq(), "/rotating-client-service/v1/prelude/latest"), r.id = "prelude", null != t && (r.nonce = t), r.onload = function() {
+                r.src = "".concat(n$(), "/rotating-client-service/v1/prelude/latest"), r.id = "prelude", null != t && (r.nonce = t), r.onload = function() {
                     n().then(function() {
                         return e()
                     }, function() {
@@ -6170,22 +6176,22 @@
                 }, r.crossOrigin = "use-credentials", document.body.appendChild(r)
             })
         },
-        n0 = function() {
+        n1 = function() {
             for (var e = [], t = 0; t < arguments.length; t++) e[t] = arguments[t];
-            return tx(void 0, function(e, t) {
+            return tE(void 0, function(e, t) {
                 for (var n, r = 0, a = t.length; r < a; r++) !n && r in t || (n || (n = Array.prototype.slice.call(t, 0, r)), n[r] = t[r]);
                 return e.concat(n || Array.prototype.slice.call(t))
             }([], e), void 0, function(e) {
                 var t, n, r, a, i, o, l, s, u;
-                return void 0 === e && (e = nX), tE(this, function(c) {
+                return void 0 === e && (e = nJ), tT(this, function(c) {
                     switch (c.label) {
                         case 0:
-                            return [4, tx(void 0, void 0, void 0, function() {
+                            return [4, tE(void 0, void 0, void 0, function() {
                                 var e, t;
-                                return tE(this, function(n) {
+                                return tT(this, function(n) {
                                     switch (n.label) {
                                         case 0:
-                                            return [4, nC(function() {
+                                            return [4, nO(function() {
                                                 return window.crypto.subtle.generateKey({
                                                     name: "ECDSA",
                                                     namedCurve: "P-256"
@@ -6194,17 +6200,17 @@
                                                 return e
                                             })()];
                                         case 1:
-                                            return np(e = n.sent()) ? (nY("foo", {
-                                                f: n$
-                                            }), [2, nd(null)]) : [4, nC(function() {
+                                            return nh(e = n.sent()) ? (nX("foo", {
+                                                f: nV
+                                            }), [2, nf(null)]) : [4, nO(function() {
                                                 return window.crypto.subtle.exportKey("spki", e.right.publicKey)
                                             }, function(e) {
                                                 return e
                                             })()];
                                         case 2:
-                                            return np(t = n.sent()) ? (nY("foo", {
-                                                g: n$
-                                            }), [2, nd(null)]) : [2, nf({
+                                            return nh(t = n.sent()) ? (nX("foo", {
+                                                g: nV
+                                            }), [2, nf(null)]) : [2, np({
                                                 publicKeySerialized: btoa(new Uint8Array(t.right).reduce(function(e, t) {
                                                     return e + String.fromCharCode(t)
                                                 }, "")),
@@ -6214,14 +6220,14 @@
                                 })
                             })];
                         case 1:
-                            return np(t = c.sent()) ? (ChefScript.prelude.signingKeys = nm, ChefScript.prelude.publicKeySerialized = nm, [2]) : (r = (n = t.right).publicKeySerialized, a = n.keyPair, ChefScript.prelude.signingKeys = ng(a), ChefScript.prelude.publicKeySerialized = ng(r), i = null == (u = null == ChefScript ? void 0 : ChefScript.prelude) ? void 0 : u.nonce, [4, e.registrationRegister({
+                            return nh(t = c.sent()) ? (ChefScript.prelude.signingKeys = ng, ChefScript.prelude.publicKeySerialized = ng, [2]) : (r = (n = t.right).publicKeySerialized, a = n.keyPair, ChefScript.prelude.signingKeys = nv(a), ChefScript.prelude.publicKeySerialized = nv(r), i = null == (u = null == ChefScript ? void 0 : ChefScript.prelude) ? void 0 : u.nonce, [4, e.registrationRegister({
                                 registrationRegisterRequest: {
                                     identifier: i,
                                     key: r
                                 }
                             })]);
                         case 2:
-                            return l = (o = c.sent()).robloxApiKeyBase64, [4, tx(void 0, [{
+                            return l = (o = c.sent()).robloxApiKeyBase64, [4, tE(void 0, [{
                                 robloxSignature: null != (s = o.robloxSignature) ? s : "",
                                 robloxVerificationKeyBase64: null != l ? l : "",
                                 publicKeySerialized: r
@@ -6229,32 +6235,32 @@
                                 var t, n, r, a, i, o, l, s = e.publicKeySerialized,
                                     u = e.robloxVerificationKeyBase64,
                                     c = e.robloxSignature;
-                                return tE(this, function(e) {
+                                return tT(this, function(e) {
                                     switch (e.label) {
                                         case 0:
-                                            return np(t = nh(function() {
+                                            return nh(t = nm(function() {
                                                 return atob(c)
                                             }, function(e) {
                                                 return e
                                             })) ? [2, {
-                                                i: n$
-                                            }] : np(n = nh(function() {
+                                                i: nV
+                                            }] : nh(n = nm(function() {
                                                 return atob(u)
                                             }, function(e) {
                                                 return e
                                             })) ? [2, {
-                                                j: n$
-                                            }] : (r = n.right.substring(26, n.right.length - 24 - 1), np(a = nh(function() {
+                                                j: nV
+                                            }] : (r = n.right.substring(26, n.right.length - 24 - 1), nh(a = nm(function() {
                                                 return atob(r)
                                             }, function(e) {
                                                 return e
                                             })) ? [2, {
-                                                k: n$
+                                                k: nV
                                             }] : (i = Uint8Array.from(a.right, function(e) {
                                                 return e.charCodeAt(0)
-                                            }), [4, nC(function() {
-                                                return tx(void 0, void 0, void 0, function() {
-                                                    return tE(this, function(e) {
+                                            }), [4, nO(function() {
+                                                return tE(void 0, void 0, void 0, function() {
+                                                    return tT(this, function(e) {
                                                         return [2, window.crypto.subtle.importKey("spki", i, {
                                                             name: "ECDSA",
                                                             namedCurve: "P-256"
@@ -6265,9 +6271,9 @@
                                                 return e
                                             })()]));
                                         case 1:
-                                            return np(o = e.sent()) ? [2, {
-                                                l: n$
-                                            }] : [4, nC(function() {
+                                            return nh(o = e.sent()) ? [2, {
+                                                l: nV
+                                            }] : [4, nO(function() {
                                                 return window.crypto.subtle.verify({
                                                     name: "ECDSA",
                                                     hash: "SHA-256"
@@ -6280,51 +6286,51 @@
                                                 return e
                                             })()];
                                         case 2:
-                                            return np(l = e.sent()) ? [2, {
-                                                m: n$
+                                            return nh(l = e.sent()) ? [2, {
+                                                m: nV
                                             }] : l.right ? [2, {
-                                                o: n$
+                                                o: nV
                                             }] : [2, {
-                                                n: n$
+                                                n: nV
                                             }]
                                     }
                                 })
                             })];
                         case 3:
-                            return nY("foo", c.sent()), [2]
+                            return nX("foo", c.sent()), [2]
                     }
                 })
             })
         },
-        n1 = new tm(new tp({
-            basePath: "".concat(nq(), "/rotating-client-service"),
+        n2 = new tg(new th({
+            basePath: "".concat(n$(), "/rotating-client-service"),
             genericChallengeMiddlewareType: "native",
             credentials: "include"
         })),
-        n2 = null,
-        n4 = function(e) {
+        n4 = null,
+        n3 = function(e) {
             var t = e.nonce;
-            if (null != n2) return n2;
-            if (null != document.getElementById("chef-boy-ardee")) return n2 = Promise.resolve();
+            if (null != n4) return n4;
+            if (null != document.getElementById("chef-boy-ardee")) return n4 = Promise.resolve();
             var n = document.createElement("script");
-            return n.id = "chef-boy-ardee", null != t && (n.nonce = t), n.innerHTML = "const ChefScript = { thunks: {}, prelude: {}, protect: {} }", document.body.appendChild(n), n2 = Promise.race([nJ({
+            return n.id = "chef-boy-ardee", null != t && (n.nonce = t), n.innerHTML = "const ChefScript = { thunks: {}, prelude: {}, protect: {} }", document.body.appendChild(n), n4 = Promise.race([n0({
                 nonce: null != t ? t : null,
                 thunk: function() {
-                    return n0()
+                    return n1()
                 }
             }), new Promise(function(e) {
                 setTimeout(e, 1e4)
             })])
         },
-        n3 = function(e) {
-            return Object.values(nr).includes(e)
+        n5 = function(e) {
+            return Object.values(na).includes(e)
         },
-        n5 = Object.freeze({
+        n9 = Object.freeze({
             __proto__: null,
-            isSupportedByGrasshopper: n3
+            isSupportedByGrasshopper: n5
         }),
-        n9 = "Generic Challenge:";
-    (o = nW || (nW = {})).assertEqual = e => {}, o.assertIs = function(e) {}, o.assertNever = function(e) {
+        n6 = "Generic Challenge:";
+    (o = nK || (nK = {})).assertEqual = e => {}, o.assertIs = function(e) {}, o.assertNever = function(e) {
         throw Error()
     }, o.arrayToEnum = e => {
         let t = {};
@@ -6347,35 +6353,35 @@
     }, o.isInteger = "function" == typeof Number.isInteger ? e => Number.isInteger(e) : e => "number" == typeof e && Number.isFinite(e) && Math.floor(e) === e, o.joinValues = function(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : " | ";
         return e.map(e => "string" == typeof e ? `'${e}'` : e).join(t)
-    }, o.jsonStringifyReplacer = (e, t) => "bigint" == typeof t ? t.toString() : t, (nK || (nK = {})).mergeShapes = (e, t) => ({
+    }, o.jsonStringifyReplacer = (e, t) => "bigint" == typeof t ? t.toString() : t, (nH || (nH = {})).mergeShapes = (e, t) => ({
         ...e,
         ...t
     });
-    let n6 = nW.arrayToEnum(["string", "nan", "number", "integer", "float", "boolean", "date", "bigint", "symbol", "function", "undefined", "null", "array", "object", "unknown", "promise", "void", "never", "map", "set"]),
-        n8 = e => {
+    let n8 = nK.arrayToEnum(["string", "nan", "number", "integer", "float", "boolean", "date", "bigint", "symbol", "function", "undefined", "null", "array", "object", "unknown", "promise", "void", "never", "map", "set"]),
+        n7 = e => {
             switch (typeof e) {
                 case "undefined":
-                    return n6.undefined;
+                    return n8.undefined;
                 case "string":
-                    return n6.string;
+                    return n8.string;
                 case "number":
-                    return Number.isNaN(e) ? n6.nan : n6.number;
+                    return Number.isNaN(e) ? n8.nan : n8.number;
                 case "boolean":
-                    return n6.boolean;
+                    return n8.boolean;
                 case "function":
-                    return n6.function;
+                    return n8.function;
                 case "bigint":
-                    return n6.bigint;
+                    return n8.bigint;
                 case "symbol":
-                    return n6.symbol;
+                    return n8.symbol;
                 case "object":
-                    return Array.isArray(e) ? n6.array : null === e ? n6.null : e.then && "function" == typeof e.then && e.catch && "function" == typeof e.catch ? n6.promise : "u" > typeof Map && e instanceof Map ? n6.map : "u" > typeof Set && e instanceof Set ? n6.set : "u" > typeof Date && e instanceof Date ? n6.date : n6.object;
+                    return Array.isArray(e) ? n8.array : null === e ? n8.null : e.then && "function" == typeof e.then && e.catch && "function" == typeof e.catch ? n8.promise : "u" > typeof Map && e instanceof Map ? n8.map : "u" > typeof Set && e instanceof Set ? n8.set : "u" > typeof Date && e instanceof Date ? n8.date : n8.object;
                 default:
-                    return n6.unknown
+                    return n8.unknown
             }
         },
-        n7 = nW.arrayToEnum(["invalid_type", "invalid_literal", "custom", "invalid_union", "invalid_union_discriminator", "invalid_enum_value", "unrecognized_keys", "invalid_arguments", "invalid_return_type", "invalid_date", "invalid_string", "too_small", "too_big", "invalid_intersection_types", "not_multiple_of", "not_finite"]);
-    class re extends Error {
+        re = nK.arrayToEnum(["invalid_type", "invalid_literal", "custom", "invalid_union", "invalid_union_discriminator", "invalid_enum_value", "unrecognized_keys", "invalid_arguments", "invalid_return_type", "invalid_date", "invalid_string", "too_small", "too_big", "invalid_intersection_types", "not_multiple_of", "not_finite"]);
+    class rt extends Error {
         get errors() {
             return this.issues
         }
@@ -6408,13 +6414,13 @@
             return r(this), n
         }
         static assert(e) {
-            if (!(e instanceof re)) throw Error(`Not a ZodError: ${e}`)
+            if (!(e instanceof rt)) throw Error(`Not a ZodError: ${e}`)
         }
         toString() {
             return this.message
         }
         get message() {
-            return JSON.stringify(this.issues, nW.jsonStringifyReplacer, 2)
+            return JSON.stringify(this.issues, nK.jsonStringifyReplacer, 2)
         }
         get isEmpty() {
             return 0 === this.issues.length
@@ -6444,67 +6450,67 @@
             Object.setPrototypeOf ? Object.setPrototypeOf(this, n) : this.__proto__ = n, this.name = "ZodError", this.issues = e
         }
     }
-    re.create = e => new re(e);
-    let rt = (e, t) => {
+    rt.create = e => new rt(e);
+    let rn = (e, t) => {
         let n;
         switch (e.code) {
-            case n7.invalid_type:
-                n = e.received === n6.undefined ? "Required" : `Expected ${e.expected}, received ${e.received}`;
+            case re.invalid_type:
+                n = e.received === n8.undefined ? "Required" : `Expected ${e.expected}, received ${e.received}`;
                 break;
-            case n7.invalid_literal:
-                n = `Invalid literal value, expected ${JSON.stringify(e.expected,nW.jsonStringifyReplacer)}`;
+            case re.invalid_literal:
+                n = `Invalid literal value, expected ${JSON.stringify(e.expected,nK.jsonStringifyReplacer)}`;
                 break;
-            case n7.unrecognized_keys:
-                n = `Unrecognized key(s) in object: ${nW.joinValues(e.keys,", ")}`;
+            case re.unrecognized_keys:
+                n = `Unrecognized key(s) in object: ${nK.joinValues(e.keys,", ")}`;
                 break;
-            case n7.invalid_union:
+            case re.invalid_union:
                 n = "Invalid input";
                 break;
-            case n7.invalid_union_discriminator:
-                n = `Invalid discriminator value. Expected ${nW.joinValues(e.options)}`;
+            case re.invalid_union_discriminator:
+                n = `Invalid discriminator value. Expected ${nK.joinValues(e.options)}`;
                 break;
-            case n7.invalid_enum_value:
-                n = `Invalid enum value. Expected ${nW.joinValues(e.options)}, received '${e.received}'`;
+            case re.invalid_enum_value:
+                n = `Invalid enum value. Expected ${nK.joinValues(e.options)}, received '${e.received}'`;
                 break;
-            case n7.invalid_arguments:
+            case re.invalid_arguments:
                 n = "Invalid function arguments";
                 break;
-            case n7.invalid_return_type:
+            case re.invalid_return_type:
                 n = "Invalid function return type";
                 break;
-            case n7.invalid_date:
+            case re.invalid_date:
                 n = "Invalid date";
                 break;
-            case n7.invalid_string:
-                "object" == typeof e.validation ? "includes" in e.validation ? (n = `Invalid input: must include "${e.validation.includes}"`, "number" == typeof e.validation.position && (n = `${n} at one or more positions greater than or equal to ${e.validation.position}`)) : "startsWith" in e.validation ? n = `Invalid input: must start with "${e.validation.startsWith}"` : "endsWith" in e.validation ? n = `Invalid input: must end with "${e.validation.endsWith}"` : nW.assertNever(e.validation) : n = "regex" !== e.validation ? `Invalid ${e.validation}` : "Invalid";
+            case re.invalid_string:
+                "object" == typeof e.validation ? "includes" in e.validation ? (n = `Invalid input: must include "${e.validation.includes}"`, "number" == typeof e.validation.position && (n = `${n} at one or more positions greater than or equal to ${e.validation.position}`)) : "startsWith" in e.validation ? n = `Invalid input: must start with "${e.validation.startsWith}"` : "endsWith" in e.validation ? n = `Invalid input: must end with "${e.validation.endsWith}"` : nK.assertNever(e.validation) : n = "regex" !== e.validation ? `Invalid ${e.validation}` : "Invalid";
                 break;
-            case n7.too_small:
+            case re.too_small:
                 n = "array" === e.type ? `Array must contain ${e.exact?"exactly":e.inclusive?"at least":"more than"} ${e.minimum} element(s)` : "string" === e.type ? `String must contain ${e.exact?"exactly":e.inclusive?"at least":"over"} ${e.minimum} character(s)` : "number" === e.type ? `Number must be ${e.exact?"exactly equal to ":e.inclusive?"greater than or equal to ":"greater than "}${e.minimum}` : "date" === e.type ? `Date must be ${e.exact?"exactly equal to ":e.inclusive?"greater than or equal to ":"greater than "}${new Date(Number(e.minimum))}` : "Invalid input";
                 break;
-            case n7.too_big:
+            case re.too_big:
                 n = "array" === e.type ? `Array must contain ${e.exact?"exactly":e.inclusive?"at most":"less than"} ${e.maximum} element(s)` : "string" === e.type ? `String must contain ${e.exact?"exactly":e.inclusive?"at most":"under"} ${e.maximum} character(s)` : "number" === e.type ? `Number must be ${e.exact?"exactly":e.inclusive?"less than or equal to":"less than"} ${e.maximum}` : "bigint" === e.type ? `BigInt must be ${e.exact?"exactly":e.inclusive?"less than or equal to":"less than"} ${e.maximum}` : "date" === e.type ? `Date must be ${e.exact?"exactly":e.inclusive?"smaller than or equal to":"smaller than"} ${new Date(Number(e.maximum))}` : "Invalid input";
                 break;
-            case n7.custom:
+            case re.custom:
                 n = "Invalid input";
                 break;
-            case n7.invalid_intersection_types:
+            case re.invalid_intersection_types:
                 n = "Intersection results could not be merged";
                 break;
-            case n7.not_multiple_of:
+            case re.not_multiple_of:
                 n = `Number must be a multiple of ${e.multipleOf}`;
                 break;
-            case n7.not_finite:
+            case re.not_finite:
                 n = "Number must be finite";
                 break;
             default:
-                n = t.defaultError, nW.assertNever(e)
+                n = t.defaultError, nK.assertNever(e)
         }
         return {
             message: n
         }
     };
 
-    function rn(e, t) {
+    function rr(e, t) {
         let n = (e => {
             let {
                 data: t,
@@ -6534,11 +6540,11 @@
             issueData: t,
             data: e.data,
             path: e.path,
-            errorMaps: [e.common.contextualErrorMap, e.schemaErrorMap, rt, void 0].filter(e => !!e)
+            errorMaps: [e.common.contextualErrorMap, e.schemaErrorMap, rn, void 0].filter(e => !!e)
         });
         e.common.issues.push(n)
     }
-    class rr {
+    class ra {
         dirty() {
             "valid" === this.value && (this.value = "dirty")
         }
@@ -6548,7 +6554,7 @@
         static mergeArray(e, t) {
             let n = [];
             for (let r of t) {
-                if ("aborted" === r.status) return ra;
+                if ("aborted" === r.status) return ri;
                 "dirty" === r.status && e.dirty(), n.push(r.value)
             }
             return {
@@ -6566,7 +6572,7 @@
                     value: r
                 })
             }
-            return rr.mergeObjectSync(e, n)
+            return ra.mergeObjectSync(e, n)
         }
         static mergeObjectSync(e, t) {
             let n = {};
@@ -6575,7 +6581,7 @@
                     key: t,
                     value: a
                 } = r;
-                if ("aborted" === t.status || "aborted" === a.status) return ra;
+                if ("aborted" === t.status || "aborted" === a.status) return ri;
                 "dirty" === t.status && e.dirty(), "dirty" === a.status && e.dirty(), "__proto__" !== t.value && (void 0 !== a.value || r.alwaysSet) && (n[t.value] = a.value)
             }
             return {
@@ -6587,22 +6593,22 @@
             this.value = "valid"
         }
     }
-    let ra = Object.freeze({
+    let ri = Object.freeze({
             status: "aborted"
         }),
-        ri = e => ({
+        ro = e => ({
             status: "dirty",
             value: e
         }),
-        ro = e => ({
+        rl = e => ({
             status: "valid",
             value: e
         }),
-        rl = e => "u" > typeof Promise && e instanceof Promise;
+        rs = e => "u" > typeof Promise && e instanceof Promise;
     (l = u || (u = {})).errToObj = e => "string" == typeof e ? {
         message: e
     } : e || {}, l.toString = e => "string" == typeof e ? e : e?.message;
-    class rs {
+    class ru {
         get path() {
             return this._cachedPath.length || (Array.isArray(this._key) ? this._cachedPath.push(...this._path, ...this._key) : this._cachedPath.push(...this._path, this._key)), this._cachedPath
         }
@@ -6610,7 +6616,7 @@
             this._cachedPath = [], this.parent = e, this.data = t, this._path = n, this._key = r
         }
     }
-    let ru = (e, t) => {
+    let rc = (e, t) => {
         if ("valid" === t.status) return {
             success: !0,
             data: t.value
@@ -6620,13 +6626,13 @@
             success: !1,
             get error() {
                 if (this._error) return this._error;
-                let t = new re(e.common.issues);
+                let t = new rt(e.common.issues);
                 return this._error = t, this._error
             }
         }
     };
 
-    function rc(e) {
+    function rd(e) {
         if (!e) return {};
         let {
             errorMap: t,
@@ -6656,18 +6662,18 @@
             description: a
         }
     }
-    class rd {
+    class rf {
         get description() {
             return this._def.description
         }
         _getType(e) {
-            return n8(e.data)
+            return n7(e.data)
         }
         _getOrReturnCtx(e, t) {
             return t || {
                 common: e.parent.common,
                 data: e.data,
-                parsedType: n8(e.data),
+                parsedType: n7(e.data),
                 schemaErrorMap: this._def.errorMap,
                 path: e.path,
                 parent: e.parent
@@ -6675,11 +6681,11 @@
         }
         _processInputParams(e) {
             return {
-                status: new rr,
+                status: new ra,
                 ctx: {
                     common: e.parent.common,
                     data: e.data,
-                    parsedType: n8(e.data),
+                    parsedType: n7(e.data),
                     schemaErrorMap: this._def.errorMap,
                     path: e.path,
                     parent: e.parent
@@ -6688,7 +6694,7 @@
         }
         _parseSync(e) {
             let t = this._parse(e);
-            if (rl(t)) throw Error("Synchronous parse encountered promise.");
+            if (rs(t)) throw Error("Synchronous parse encountered promise.");
             return t
         }
         _parseAsync(e) {
@@ -6710,14 +6716,14 @@
                     schemaErrorMap: this._def.errorMap,
                     parent: null,
                     data: e,
-                    parsedType: n8(e)
+                    parsedType: n7(e)
                 },
                 r = this._parseSync({
                     data: e,
                     path: n.path,
                     parent: n
                 });
-            return ru(n, r)
+            return rc(n, r)
         }
         "~validate"(e) {
             let t = {
@@ -6729,7 +6735,7 @@
                 schemaErrorMap: this._def.errorMap,
                 parent: null,
                 data: e,
-                parsedType: n8(e)
+                parsedType: n7(e)
             };
             if (!this["~standard"].async) try {
                 let n = this._parseSync({
@@ -6774,20 +6780,20 @@
                     schemaErrorMap: this._def.errorMap,
                     parent: null,
                     data: e,
-                    parsedType: n8(e)
+                    parsedType: n7(e)
                 },
                 r = this._parse({
                     data: e,
                     path: n.path,
                     parent: n
                 });
-            return ru(n, await (rl(r) ? r : Promise.resolve(r)))
+            return rc(n, await (rs(r) ? r : Promise.resolve(r)))
         }
         refine(e, t) {
             return this._refinement((n, r) => {
                 let a = e(n),
                     i = () => r.addIssue({
-                        code: n7.custom,
+                        code: re.custom,
                         ..."string" == typeof t || void 0 === t ? {
                             message: t
                         } : "function" == typeof t ? t(n) : t
@@ -6799,7 +6805,7 @@
             return this._refinement((n, r) => !!e(n) || (r.addIssue("function" == typeof t ? t(n, r) : t), !1))
         }
         _refinement(e) {
-            return new r0({
+            return new r1({
                 schema: this,
                 typeName: c.ZodEffects,
                 effect: {
@@ -6812,29 +6818,29 @@
             return this._refinement(e)
         }
         optional() {
-            return r1.create(this, this._def)
+            return r2.create(this, this._def)
         }
         nullable() {
-            return r2.create(this, this._def)
+            return r4.create(this, this._def)
         }
         nullish() {
             return this.nullable().optional()
         }
         array() {
-            return rB.create(this)
+            return rq.create(this)
         }
         promise() {
-            return rJ.create(this, this._def)
+            return r0.create(this, this._def)
         }
         or(e) {
-            return r$.create([this, e], this._def)
+            return rV.create([this, e], this._def)
         }
         and(e) {
-            return rV.create(this, e, this._def)
+            return rW.create(this, e, this._def)
         }
         transform(e) {
-            return new r0({
-                ...rc(this._def),
+            return new r1({
+                ...rd(this._def),
                 schema: this,
                 typeName: c.ZodEffects,
                 effect: {
@@ -6844,22 +6850,22 @@
             })
         }
         default (e) {
-            return new r4({
-                ...rc(this._def),
+            return new r3({
+                ...rd(this._def),
                 innerType: this,
                 defaultValue: "function" == typeof e ? e : () => e,
                 typeName: c.ZodDefault
             })
         }
         brand() {
-            return new r9({
+            return new r6({
                 typeName: c.ZodBranded,
                 type: this,
-                ...rc(this._def)
+                ...rd(this._def)
             })
         } catch (e) {
-            return new r3({
-                ...rc(this._def),
+            return new r5({
+                ...rd(this._def),
                 innerType: this,
                 catchValue: "function" == typeof e ? e : () => e,
                 typeName: c.ZodCatch
@@ -6872,10 +6878,10 @@
             })
         }
         pipe(e) {
-            return r6.create(this, e)
+            return r8.create(this, e)
         }
         readonly() {
-            return r8.create(this)
+            return r7.create(this)
         }
         isOptional() {
             return this.safeParse(void 0).success
@@ -6891,51 +6897,51 @@
             }
         }
     }
-    let rf = /^c[^\s-]{8,}$/i,
-        rp = /^[0-9a-z]+$/,
-        rh = /^[0-9A-HJKMNP-TV-Z]{26}$/i,
-        rm = /^[0-9a-fA-F]{8}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{12}$/i,
-        rg = /^[a-z0-9_-]{21}$/i,
-        rv = /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*$/,
-        ry = /^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/,
-        rb = /^(?!\.)(?!.*\.\.)([A-Z0-9_'+\-\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\-]*\.)+[A-Z]{2,}$/i,
-        rw = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/,
-        r_ = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/(3[0-2]|[12]?[0-9])$/,
-        rS = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$/,
-        rk = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/,
-        rx = /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/,
-        rE = /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/,
-        rT = "((\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-((0[13578]|1[02])-(0[1-9]|[12]\\d|3[01])|(0[469]|11)-(0[1-9]|[12]\\d|30)|(02)-(0[1-9]|1\\d|2[0-8])))",
-        rN = RegExp(`^${rT}$`);
+    let rp = /^c[^\s-]{8,}$/i,
+        rh = /^[0-9a-z]+$/,
+        rm = /^[0-9A-HJKMNP-TV-Z]{26}$/i,
+        rg = /^[0-9a-fA-F]{8}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{12}$/i,
+        rv = /^[a-z0-9_-]{21}$/i,
+        ry = /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*$/,
+        rb = /^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/,
+        rw = /^(?!\.)(?!.*\.\.)([A-Z0-9_'+\-\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\-]*\.)+[A-Z]{2,}$/i,
+        r_ = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/,
+        rS = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/(3[0-2]|[12]?[0-9])$/,
+        rk = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$/,
+        rx = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/,
+        rE = /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/,
+        rT = /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/,
+        rN = "((\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-((0[13578]|1[02])-(0[1-9]|[12]\\d|3[01])|(0[469]|11)-(0[1-9]|[12]\\d|30)|(02)-(0[1-9]|1\\d|2[0-8])))",
+        rC = RegExp(`^${rN}$`);
 
-    function rC(e) {
+    function rO(e) {
         let t = "[0-5]\\d";
         return e.precision ? t = `${t}\\.\\d{${e.precision}}` : null == e.precision && (t = `${t}(\\.\\d+)?`), `([01]\\d|2[0-3]):[0-5]\\d(:${t})${e.precision?"+":"?"}`
     }
-    class rO extends rd {
+    class rR extends rf {
         _parse(e) {
             var n, r, a, i;
             let o;
-            if (this._def.coerce && (e.data = String(e.data)), this._getType(e) !== n6.string) {
+            if (this._def.coerce && (e.data = String(e.data)), this._getType(e) !== n8.string) {
                 let t = this._getOrReturnCtx(e);
-                return rn(t, {
-                    code: n7.invalid_type,
-                    expected: n6.string,
+                return rr(t, {
+                    code: re.invalid_type,
+                    expected: n8.string,
                     received: t.parsedType
-                }), ra
+                }), ri
             }
-            let l = new rr;
+            let l = new ra;
             for (let s of this._def.checks)
-                if ("min" === s.kind) e.data.length < s.value && (rn(o = this._getOrReturnCtx(e, o), {
-                    code: n7.too_small,
+                if ("min" === s.kind) e.data.length < s.value && (rr(o = this._getOrReturnCtx(e, o), {
+                    code: re.too_small,
                     minimum: s.value,
                     type: "string",
                     inclusive: !0,
                     exact: !1,
                     message: s.message
                 }), l.dirty());
-                else if ("max" === s.kind) e.data.length > s.value && (rn(o = this._getOrReturnCtx(e, o), {
-                code: n7.too_big,
+                else if ("max" === s.kind) e.data.length > s.value && (rr(o = this._getOrReturnCtx(e, o), {
+                code: re.too_big,
                 maximum: s.value,
                 type: "string",
                 inclusive: !0,
@@ -6945,136 +6951,136 @@
             else if ("length" === s.kind) {
                 let t = e.data.length > s.value,
                     n = e.data.length < s.value;
-                (t || n) && (o = this._getOrReturnCtx(e, o), t ? rn(o, {
-                    code: n7.too_big,
+                (t || n) && (o = this._getOrReturnCtx(e, o), t ? rr(o, {
+                    code: re.too_big,
                     maximum: s.value,
                     type: "string",
                     inclusive: !0,
                     exact: !0,
                     message: s.message
-                }) : n && rn(o, {
-                    code: n7.too_small,
+                }) : n && rr(o, {
+                    code: re.too_small,
                     minimum: s.value,
                     type: "string",
                     inclusive: !0,
                     exact: !0,
                     message: s.message
                 }), l.dirty())
-            } else if ("email" === s.kind) rb.test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
+            } else if ("email" === s.kind) rw.test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "email",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
             }), l.dirty());
-            else if ("emoji" === s.kind) t || (t = RegExp("^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$", "u")), t.test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
+            else if ("emoji" === s.kind) t || (t = RegExp("^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$", "u")), t.test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "emoji",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
             }), l.dirty());
-            else if ("uuid" === s.kind) rm.test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
+            else if ("uuid" === s.kind) rg.test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "uuid",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
             }), l.dirty());
-            else if ("nanoid" === s.kind) rg.test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
+            else if ("nanoid" === s.kind) rv.test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "nanoid",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
             }), l.dirty());
-            else if ("cuid" === s.kind) rf.test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
+            else if ("cuid" === s.kind) rp.test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "cuid",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
             }), l.dirty());
-            else if ("cuid2" === s.kind) rp.test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
+            else if ("cuid2" === s.kind) rh.test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "cuid2",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
             }), l.dirty());
-            else if ("ulid" === s.kind) rh.test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
+            else if ("ulid" === s.kind) rm.test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "ulid",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
             }), l.dirty());
             else if ("url" === s.kind) try {
                 new URL(e.data)
             } catch {
-                rn(o = this._getOrReturnCtx(e, o), {
+                rr(o = this._getOrReturnCtx(e, o), {
                     validation: "url",
-                    code: n7.invalid_string,
+                    code: re.invalid_string,
                     message: s.message
                 }), l.dirty()
-            } else "regex" === s.kind ? (s.regex.lastIndex = 0, s.regex.test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
+            } else "regex" === s.kind ? (s.regex.lastIndex = 0, s.regex.test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "regex",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
-            }), l.dirty())) : "trim" === s.kind ? e.data = e.data.trim() : "includes" === s.kind ? e.data.includes(s.value, s.position) || (rn(o = this._getOrReturnCtx(e, o), {
-                code: n7.invalid_string,
+            }), l.dirty())) : "trim" === s.kind ? e.data = e.data.trim() : "includes" === s.kind ? e.data.includes(s.value, s.position) || (rr(o = this._getOrReturnCtx(e, o), {
+                code: re.invalid_string,
                 validation: {
                     includes: s.value,
                     position: s.position
                 },
                 message: s.message
-            }), l.dirty()) : "toLowerCase" === s.kind ? e.data = e.data.toLowerCase() : "toUpperCase" === s.kind ? e.data = e.data.toUpperCase() : "startsWith" === s.kind ? e.data.startsWith(s.value) || (rn(o = this._getOrReturnCtx(e, o), {
-                code: n7.invalid_string,
+            }), l.dirty()) : "toLowerCase" === s.kind ? e.data = e.data.toLowerCase() : "toUpperCase" === s.kind ? e.data = e.data.toUpperCase() : "startsWith" === s.kind ? e.data.startsWith(s.value) || (rr(o = this._getOrReturnCtx(e, o), {
+                code: re.invalid_string,
                 validation: {
                     startsWith: s.value
                 },
                 message: s.message
-            }), l.dirty()) : "endsWith" === s.kind ? e.data.endsWith(s.value) || (rn(o = this._getOrReturnCtx(e, o), {
-                code: n7.invalid_string,
+            }), l.dirty()) : "endsWith" === s.kind ? e.data.endsWith(s.value) || (rr(o = this._getOrReturnCtx(e, o), {
+                code: re.invalid_string,
                 validation: {
                     endsWith: s.value
                 },
                 message: s.message
             }), l.dirty()) : "datetime" === s.kind ? (function(e) {
-                let t = `${rT}T${rC(e)}`,
+                let t = `${rN}T${rO(e)}`,
                     n = [];
                 return n.push(e.local ? "Z?" : "Z"), e.offset && n.push("([+-]\\d{2}:?\\d{2})"), t = `${t}(${n.join("|")})`, RegExp(`^${t}$`)
-            })(s).test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
-                code: n7.invalid_string,
+            })(s).test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
+                code: re.invalid_string,
                 validation: "datetime",
                 message: s.message
-            }), l.dirty()) : "date" === s.kind ? rN.test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
-                code: n7.invalid_string,
+            }), l.dirty()) : "date" === s.kind ? rC.test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
+                code: re.invalid_string,
                 validation: "date",
                 message: s.message
-            }), l.dirty()) : "time" === s.kind ? RegExp(`^${rC(s)}$`).test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
-                code: n7.invalid_string,
+            }), l.dirty()) : "time" === s.kind ? RegExp(`^${rO(s)}$`).test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
+                code: re.invalid_string,
                 validation: "time",
                 message: s.message
-            }), l.dirty()) : "duration" === s.kind ? ry.test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
+            }), l.dirty()) : "duration" === s.kind ? rb.test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "duration",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
-            }), l.dirty()) : "ip" === s.kind ? (n = e.data, ("v4" !== (r = s.version) && r || !rw.test(n)) && ("v6" !== r && r || !rS.test(n)) && (rn(o = this._getOrReturnCtx(e, o), {
+            }), l.dirty()) : "ip" === s.kind ? (n = e.data, ("v4" !== (r = s.version) && r || !r_.test(n)) && ("v6" !== r && r || !rk.test(n)) && (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "ip",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
             }), l.dirty())) : "jwt" === s.kind ? function(e, t) {
-                if (!rv.test(e)) return !1;
+                if (!ry.test(e)) return !1;
                 try {
                     let [n] = e.split("."), r = n.replace(/-/g, "+").replace(/_/g, "/").padEnd(n.length + (4 - n.length % 4) % 4, "="), a = JSON.parse(atob(r));
                     return "object" == typeof a && null !== a && (!("typ" in a) || "JWT" === a?.typ) && !!a.alg && (!t || a.alg === t)
                 } catch {
                     return !1
                 }
-            }(e.data, s.alg) || (rn(o = this._getOrReturnCtx(e, o), {
+            }(e.data, s.alg) || (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "jwt",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
-            }), l.dirty()) : "cidr" === s.kind ? (a = e.data, ("v4" !== (i = s.version) && i || !r_.test(a)) && ("v6" !== i && i || !rk.test(a)) && (rn(o = this._getOrReturnCtx(e, o), {
+            }), l.dirty()) : "cidr" === s.kind ? (a = e.data, ("v4" !== (i = s.version) && i || !rS.test(a)) && ("v6" !== i && i || !rx.test(a)) && (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "cidr",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
-            }), l.dirty())) : "base64" === s.kind ? rx.test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
+            }), l.dirty())) : "base64" === s.kind ? rE.test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "base64",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
-            }), l.dirty()) : "base64url" === s.kind ? rE.test(e.data) || (rn(o = this._getOrReturnCtx(e, o), {
+            }), l.dirty()) : "base64url" === s.kind ? rT.test(e.data) || (rr(o = this._getOrReturnCtx(e, o), {
                 validation: "base64url",
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 message: s.message
-            }), l.dirty()) : nW.assertNever(s);
+            }), l.dirty()) : nK.assertNever(s);
             return {
                 status: l.value,
                 value: e.data
@@ -7083,12 +7089,12 @@
         _regex(e, t, n) {
             return this.refinement(t => e.test(t), {
                 validation: t,
-                code: n7.invalid_string,
+                code: re.invalid_string,
                 ...u.errToObj(n)
             })
         }
         _addCheck(e) {
-            return new rO({
+            return new rR({
                 ...this._def,
                 checks: [...this._def.checks, e]
             })
@@ -7263,7 +7269,7 @@
             return this.min(1, u.errToObj(e))
         }
         trim() {
-            return new rO({
+            return new rR({
                 ...this._def,
                 checks: [...this._def.checks, {
                     kind: "trim"
@@ -7271,7 +7277,7 @@
             })
         }
         toLowerCase() {
-            return new rO({
+            return new rR({
                 ...this._def,
                 checks: [...this._def.checks, {
                     kind: "toLowerCase"
@@ -7279,7 +7285,7 @@
             })
         }
         toUpperCase() {
-            return new rO({
+            return new rR({
                 ...this._def,
                 checks: [...this._def.checks, {
                     kind: "toUpperCase"
@@ -7345,38 +7351,38 @@
             return e
         }
     }
-    rO.create = e => new rO({
+    rR.create = e => new rR({
         checks: [],
         typeName: c.ZodString,
         coerce: e?.coerce ?? !1,
-        ...rc(e)
+        ...rd(e)
     });
-    class rR extends rd {
+    class rP extends rf {
         _parse(e) {
             let t;
-            if (this._def.coerce && (e.data = Number(e.data)), this._getType(e) !== n6.number) {
+            if (this._def.coerce && (e.data = Number(e.data)), this._getType(e) !== n8.number) {
                 let t = this._getOrReturnCtx(e);
-                return rn(t, {
-                    code: n7.invalid_type,
-                    expected: n6.number,
+                return rr(t, {
+                    code: re.invalid_type,
+                    expected: n8.number,
                     received: t.parsedType
-                }), ra
+                }), ri
             }
-            let n = new rr;
-            for (let r of this._def.checks) "int" === r.kind ? nW.isInteger(e.data) || (rn(t = this._getOrReturnCtx(e, t), {
-                code: n7.invalid_type,
+            let n = new ra;
+            for (let r of this._def.checks) "int" === r.kind ? nK.isInteger(e.data) || (rr(t = this._getOrReturnCtx(e, t), {
+                code: re.invalid_type,
                 expected: "integer",
                 received: "float",
                 message: r.message
-            }), n.dirty()) : "min" === r.kind ? (r.inclusive ? e.data < r.value : e.data <= r.value) && (rn(t = this._getOrReturnCtx(e, t), {
-                code: n7.too_small,
+            }), n.dirty()) : "min" === r.kind ? (r.inclusive ? e.data < r.value : e.data <= r.value) && (rr(t = this._getOrReturnCtx(e, t), {
+                code: re.too_small,
                 minimum: r.value,
                 type: "number",
                 inclusive: r.inclusive,
                 exact: !1,
                 message: r.message
-            }), n.dirty()) : "max" === r.kind ? (r.inclusive ? e.data > r.value : e.data >= r.value) && (rn(t = this._getOrReturnCtx(e, t), {
-                code: n7.too_big,
+            }), n.dirty()) : "max" === r.kind ? (r.inclusive ? e.data > r.value : e.data >= r.value) && (rr(t = this._getOrReturnCtx(e, t), {
+                code: re.too_big,
                 maximum: r.value,
                 type: "number",
                 inclusive: r.inclusive,
@@ -7387,14 +7393,14 @@
                     r = (t.toString().split(".")[1] || "").length,
                     a = n > r ? n : r;
                 return Number.parseInt(e.toFixed(a).replace(".", "")) % Number.parseInt(t.toFixed(a).replace(".", "")) / 10 ** a
-            }(e.data, r.value) && (rn(t = this._getOrReturnCtx(e, t), {
-                code: n7.not_multiple_of,
+            }(e.data, r.value) && (rr(t = this._getOrReturnCtx(e, t), {
+                code: re.not_multiple_of,
                 multipleOf: r.value,
                 message: r.message
-            }), n.dirty()) : "finite" === r.kind ? Number.isFinite(e.data) || (rn(t = this._getOrReturnCtx(e, t), {
-                code: n7.not_finite,
+            }), n.dirty()) : "finite" === r.kind ? Number.isFinite(e.data) || (rr(t = this._getOrReturnCtx(e, t), {
+                code: re.not_finite,
                 message: r.message
-            }), n.dirty()) : nW.assertNever(r);
+            }), n.dirty()) : nK.assertNever(r);
             return {
                 status: n.value,
                 value: e.data
@@ -7413,7 +7419,7 @@
             return this.setLimit("max", e, !1, u.toString(t))
         }
         setLimit(e, t, n, r) {
-            return new rR({
+            return new rP({
                 ...this._def,
                 checks: [...this._def.checks, {
                     kind: e,
@@ -7424,7 +7430,7 @@
             })
         }
         _addCheck(e) {
-            return new rR({
+            return new rP({
                 ...this._def,
                 checks: [...this._def.checks, e]
             })
@@ -7504,7 +7510,7 @@
             return e
         }
         get isInt() {
-            return !!this._def.checks.find(e => "int" === e.kind || "multipleOf" === e.kind && nW.isInteger(e.value))
+            return !!this._def.checks.find(e => "int" === e.kind || "multipleOf" === e.kind && nK.isInteger(e.value))
         }
         get isFinite() {
             let e = null,
@@ -7519,13 +7525,13 @@
             super(...arguments), this.min = this.gte, this.max = this.lte, this.step = this.multipleOf
         }
     }
-    rR.create = e => new rR({
+    rP.create = e => new rP({
         checks: [],
         typeName: c.ZodNumber,
         coerce: e?.coerce || !1,
-        ...rc(e)
+        ...rd(e)
     });
-    class rP extends rd {
+    class rI extends rf {
         _parse(e) {
             let t;
             if (this._def.coerce) try {
@@ -7533,25 +7539,25 @@
             } catch {
                 return this._getInvalidInput(e)
             }
-            if (this._getType(e) !== n6.bigint) return this._getInvalidInput(e);
-            let n = new rr;
-            for (let r of this._def.checks) "min" === r.kind ? (r.inclusive ? e.data < r.value : e.data <= r.value) && (rn(t = this._getOrReturnCtx(e, t), {
-                code: n7.too_small,
+            if (this._getType(e) !== n8.bigint) return this._getInvalidInput(e);
+            let n = new ra;
+            for (let r of this._def.checks) "min" === r.kind ? (r.inclusive ? e.data < r.value : e.data <= r.value) && (rr(t = this._getOrReturnCtx(e, t), {
+                code: re.too_small,
                 type: "bigint",
                 minimum: r.value,
                 inclusive: r.inclusive,
                 message: r.message
-            }), n.dirty()) : "max" === r.kind ? (r.inclusive ? e.data > r.value : e.data >= r.value) && (rn(t = this._getOrReturnCtx(e, t), {
-                code: n7.too_big,
+            }), n.dirty()) : "max" === r.kind ? (r.inclusive ? e.data > r.value : e.data >= r.value) && (rr(t = this._getOrReturnCtx(e, t), {
+                code: re.too_big,
                 type: "bigint",
                 maximum: r.value,
                 inclusive: r.inclusive,
                 message: r.message
-            }), n.dirty()) : "multipleOf" === r.kind ? e.data % r.value !== BigInt(0) && (rn(t = this._getOrReturnCtx(e, t), {
-                code: n7.not_multiple_of,
+            }), n.dirty()) : "multipleOf" === r.kind ? e.data % r.value !== BigInt(0) && (rr(t = this._getOrReturnCtx(e, t), {
+                code: re.not_multiple_of,
                 multipleOf: r.value,
                 message: r.message
-            }), n.dirty()) : nW.assertNever(r);
+            }), n.dirty()) : nK.assertNever(r);
             return {
                 status: n.value,
                 value: e.data
@@ -7559,11 +7565,11 @@
         }
         _getInvalidInput(e) {
             let t = this._getOrReturnCtx(e);
-            return rn(t, {
-                code: n7.invalid_type,
-                expected: n6.bigint,
+            return rr(t, {
+                code: re.invalid_type,
+                expected: n8.bigint,
                 received: t.parsedType
-            }), ra
+            }), ri
         }
         gte(e, t) {
             return this.setLimit("min", e, !0, u.toString(t))
@@ -7578,7 +7584,7 @@
             return this.setLimit("max", e, !1, u.toString(t))
         }
         setLimit(e, t, n, r) {
-            return new rP({
+            return new rI({
                 ...this._def,
                 checks: [...this._def.checks, {
                     kind: e,
@@ -7589,7 +7595,7 @@
             })
         }
         _addCheck(e) {
-            return new rP({
+            return new rI({
                 ...this._def,
                 checks: [...this._def.checks, e]
             })
@@ -7647,67 +7653,67 @@
             super(...arguments), this.min = this.gte, this.max = this.lte
         }
     }
-    rP.create = e => new rP({
+    rI.create = e => new rI({
         checks: [],
         typeName: c.ZodBigInt,
         coerce: e?.coerce ?? !1,
-        ...rc(e)
+        ...rd(e)
     });
-    class rI extends rd {
+    class rA extends rf {
         _parse(e) {
-            if (this._def.coerce && (e.data = !!e.data), this._getType(e) !== n6.boolean) {
+            if (this._def.coerce && (e.data = !!e.data), this._getType(e) !== n8.boolean) {
                 let t = this._getOrReturnCtx(e);
-                return rn(t, {
-                    code: n7.invalid_type,
-                    expected: n6.boolean,
+                return rr(t, {
+                    code: re.invalid_type,
+                    expected: n8.boolean,
                     received: t.parsedType
-                }), ra
+                }), ri
             }
-            return ro(e.data)
+            return rl(e.data)
         }
     }
-    rI.create = e => new rI({
+    rA.create = e => new rA({
         typeName: c.ZodBoolean,
         coerce: e?.coerce || !1,
-        ...rc(e)
+        ...rd(e)
     });
-    class rA extends rd {
+    class rL extends rf {
         _parse(e) {
             let t;
-            if (this._def.coerce && (e.data = new Date(e.data)), this._getType(e) !== n6.date) {
+            if (this._def.coerce && (e.data = new Date(e.data)), this._getType(e) !== n8.date) {
                 let t = this._getOrReturnCtx(e);
-                return rn(t, {
-                    code: n7.invalid_type,
-                    expected: n6.date,
+                return rr(t, {
+                    code: re.invalid_type,
+                    expected: n8.date,
                     received: t.parsedType
-                }), ra
+                }), ri
             }
-            if (Number.isNaN(e.data.getTime())) return rn(this._getOrReturnCtx(e), {
-                code: n7.invalid_date
-            }), ra;
-            let n = new rr;
-            for (let r of this._def.checks) "min" === r.kind ? e.data.getTime() < r.value && (rn(t = this._getOrReturnCtx(e, t), {
-                code: n7.too_small,
+            if (Number.isNaN(e.data.getTime())) return rr(this._getOrReturnCtx(e), {
+                code: re.invalid_date
+            }), ri;
+            let n = new ra;
+            for (let r of this._def.checks) "min" === r.kind ? e.data.getTime() < r.value && (rr(t = this._getOrReturnCtx(e, t), {
+                code: re.too_small,
                 message: r.message,
                 inclusive: !0,
                 exact: !1,
                 minimum: r.value,
                 type: "date"
-            }), n.dirty()) : "max" === r.kind ? e.data.getTime() > r.value && (rn(t = this._getOrReturnCtx(e, t), {
-                code: n7.too_big,
+            }), n.dirty()) : "max" === r.kind ? e.data.getTime() > r.value && (rr(t = this._getOrReturnCtx(e, t), {
+                code: re.too_big,
                 message: r.message,
                 inclusive: !0,
                 exact: !1,
                 maximum: r.value,
                 type: "date"
-            }), n.dirty()) : nW.assertNever(r);
+            }), n.dirty()) : nK.assertNever(r);
             return {
                 status: n.value,
                 value: new Date(e.data.getTime())
             }
         }
         _addCheck(e) {
-            return new rA({
+            return new rL({
                 ...this._def,
                 checks: [...this._def.checks, e]
             })
@@ -7737,134 +7743,134 @@
             return null != e ? new Date(e) : null
         }
     }
-    rA.create = e => new rA({
+    rL.create = e => new rL({
         checks: [],
         coerce: e?.coerce || !1,
         typeName: c.ZodDate,
-        ...rc(e)
+        ...rd(e)
     });
-    class rL extends rd {
+    class rD extends rf {
         _parse(e) {
-            if (this._getType(e) !== n6.symbol) {
+            if (this._getType(e) !== n8.symbol) {
                 let t = this._getOrReturnCtx(e);
-                return rn(t, {
-                    code: n7.invalid_type,
-                    expected: n6.symbol,
+                return rr(t, {
+                    code: re.invalid_type,
+                    expected: n8.symbol,
                     received: t.parsedType
-                }), ra
+                }), ri
             }
-            return ro(e.data)
-        }
-    }
-    rL.create = e => new rL({
-        typeName: c.ZodSymbol,
-        ...rc(e)
-    });
-    class rD extends rd {
-        _parse(e) {
-            if (this._getType(e) !== n6.undefined) {
-                let t = this._getOrReturnCtx(e);
-                return rn(t, {
-                    code: n7.invalid_type,
-                    expected: n6.undefined,
-                    received: t.parsedType
-                }), ra
-            }
-            return ro(e.data)
+            return rl(e.data)
         }
     }
     rD.create = e => new rD({
-        typeName: c.ZodUndefined,
-        ...rc(e)
+        typeName: c.ZodSymbol,
+        ...rd(e)
     });
-    class rM extends rd {
+    class rM extends rf {
         _parse(e) {
-            if (this._getType(e) !== n6.null) {
+            if (this._getType(e) !== n8.undefined) {
                 let t = this._getOrReturnCtx(e);
-                return rn(t, {
-                    code: n7.invalid_type,
-                    expected: n6.null,
+                return rr(t, {
+                    code: re.invalid_type,
+                    expected: n8.undefined,
                     received: t.parsedType
-                }), ra
+                }), ri
             }
-            return ro(e.data)
+            return rl(e.data)
         }
     }
     rM.create = e => new rM({
-        typeName: c.ZodNull,
-        ...rc(e)
+        typeName: c.ZodUndefined,
+        ...rd(e)
     });
-    class rz extends rd {
+    class rz extends rf {
         _parse(e) {
-            return ro(e.data)
+            if (this._getType(e) !== n8.null) {
+                let t = this._getOrReturnCtx(e);
+                return rr(t, {
+                    code: re.invalid_type,
+                    expected: n8.null,
+                    received: t.parsedType
+                }), ri
+            }
+            return rl(e.data)
+        }
+    }
+    rz.create = e => new rz({
+        typeName: c.ZodNull,
+        ...rd(e)
+    });
+    class rF extends rf {
+        _parse(e) {
+            return rl(e.data)
         }
         constructor() {
             super(...arguments), this._any = !0
         }
     }
-    rz.create = e => new rz({
+    rF.create = e => new rF({
         typeName: c.ZodAny,
-        ...rc(e)
+        ...rd(e)
     });
-    class rF extends rd {
+    class rj extends rf {
         _parse(e) {
-            return ro(e.data)
+            return rl(e.data)
         }
         constructor() {
             super(...arguments), this._unknown = !0
         }
     }
-    rF.create = e => new rF({
+    rj.create = e => new rj({
         typeName: c.ZodUnknown,
-        ...rc(e)
+        ...rd(e)
     });
-    class rj extends rd {
+    class rU extends rf {
         _parse(e) {
             let t = this._getOrReturnCtx(e);
-            return rn(t, {
-                code: n7.invalid_type,
-                expected: n6.never,
+            return rr(t, {
+                code: re.invalid_type,
+                expected: n8.never,
                 received: t.parsedType
-            }), ra
-        }
-    }
-    rj.create = e => new rj({
-        typeName: c.ZodNever,
-        ...rc(e)
-    });
-    class rU extends rd {
-        _parse(e) {
-            if (this._getType(e) !== n6.undefined) {
-                let t = this._getOrReturnCtx(e);
-                return rn(t, {
-                    code: n7.invalid_type,
-                    expected: n6.void,
-                    received: t.parsedType
-                }), ra
-            }
-            return ro(e.data)
+            }), ri
         }
     }
     rU.create = e => new rU({
-        typeName: c.ZodVoid,
-        ...rc(e)
+        typeName: c.ZodNever,
+        ...rd(e)
     });
-    class rB extends rd {
+    class rB extends rf {
+        _parse(e) {
+            if (this._getType(e) !== n8.undefined) {
+                let t = this._getOrReturnCtx(e);
+                return rr(t, {
+                    code: re.invalid_type,
+                    expected: n8.void,
+                    received: t.parsedType
+                }), ri
+            }
+            return rl(e.data)
+        }
+    }
+    rB.create = e => new rB({
+        typeName: c.ZodVoid,
+        ...rd(e)
+    });
+    class rq extends rf {
         _parse(e) {
             let {
                 ctx: t,
                 status: n
             } = this._processInputParams(e), r = this._def;
-            if (t.parsedType !== n6.array) return rn(t, {
-                code: n7.invalid_type,
-                expected: n6.array,
+            if (t.parsedType !== n8.array) return rr(t, {
+                code: re.invalid_type,
+                expected: n8.array,
                 received: t.parsedType
-            }), ra;
+            }), ri;
             if (null !== r.exactLength) {
                 let e = t.data.length > r.exactLength.value,
                     a = t.data.length < r.exactLength.value;
-                (e || a) && (rn(t, {
-                    code: e ? n7.too_big : n7.too_small,
+                (e || a) && (rr(t, {
+                    code: e ? re.too_big : re.too_small,
                     minimum: a ? r.exactLength.value : void 0,
                     maximum: e ? r.exactLength.value : void 0,
                     type: "array",
@@ -7873,29 +7879,29 @@
                     message: r.exactLength.message
                 }), n.dirty())
             }
-            if (null !== r.minLength && t.data.length < r.minLength.value && (rn(t, {
-                    code: n7.too_small,
+            if (null !== r.minLength && t.data.length < r.minLength.value && (rr(t, {
+                    code: re.too_small,
                     minimum: r.minLength.value,
                     type: "array",
                     inclusive: !0,
                     exact: !1,
                     message: r.minLength.message
-                }), n.dirty()), null !== r.maxLength && t.data.length > r.maxLength.value && (rn(t, {
-                    code: n7.too_big,
+                }), n.dirty()), null !== r.maxLength && t.data.length > r.maxLength.value && (rr(t, {
+                    code: re.too_big,
                     maximum: r.maxLength.value,
                     type: "array",
                     inclusive: !0,
                     exact: !1,
                     message: r.maxLength.message
-                }), n.dirty()), t.common.async) return Promise.all([...t.data].map((e, n) => r.type._parseAsync(new rs(t, e, t.path, n)))).then(e => rr.mergeArray(n, e));
-            let a = [...t.data].map((e, n) => r.type._parseSync(new rs(t, e, t.path, n)));
-            return rr.mergeArray(n, a)
+                }), n.dirty()), t.common.async) return Promise.all([...t.data].map((e, n) => r.type._parseAsync(new ru(t, e, t.path, n)))).then(e => ra.mergeArray(n, e));
+            let a = [...t.data].map((e, n) => r.type._parseSync(new ru(t, e, t.path, n)));
+            return ra.mergeArray(n, a)
         }
         get element() {
             return this._def.type
         }
         min(e, t) {
-            return new rB({
+            return new rq({
                 ...this._def,
                 minLength: {
                     value: e,
@@ -7904,7 +7910,7 @@
             })
         }
         max(e, t) {
-            return new rB({
+            return new rq({
                 ...this._def,
                 maxLength: {
                     value: e,
@@ -7913,7 +7919,7 @@
             })
         }
         length(e, t) {
-            return new rB({
+            return new rq({
                 ...this._def,
                 exactLength: {
                     value: e,
@@ -7925,32 +7931,32 @@
             return this.min(1, e)
         }
     }
-    rB.create = (e, t) => new rB({
+    rq.create = (e, t) => new rq({
         type: e,
         minLength: null,
         maxLength: null,
         exactLength: null,
         typeName: c.ZodArray,
-        ...rc(t)
+        ...rd(t)
     });
-    class rq extends rd {
+    class r$ extends rf {
         _getCached() {
             if (null !== this._cached) return this._cached;
             let e = this._def.shape(),
-                t = nW.objectKeys(e);
+                t = nK.objectKeys(e);
             return this._cached = {
                 shape: e,
                 keys: t
             }, this._cached
         }
         _parse(e) {
-            if (this._getType(e) !== n6.object) {
+            if (this._getType(e) !== n8.object) {
                 let t = this._getOrReturnCtx(e);
-                return rn(t, {
-                    code: n7.invalid_type,
-                    expected: n6.object,
+                return rr(t, {
+                    code: re.invalid_type,
+                    expected: n8.object,
                     received: t.parsedType
-                }), ra
+                }), ri
             }
             let {
                 status: t,
@@ -7959,7 +7965,7 @@
                 shape: r,
                 keys: a
             } = this._getCached(), i = [];
-            if (!(this._def.catchall instanceof rj && "strip" === this._def.unknownKeys))
+            if (!(this._def.catchall instanceof rU && "strip" === this._def.unknownKeys))
                 for (let e in n.data) a.includes(e) || i.push(e);
             let o = [];
             for (let e of a) {
@@ -7970,11 +7976,11 @@
                         status: "valid",
                         value: e
                     },
-                    value: t._parse(new rs(n, a, n.path, e)),
+                    value: t._parse(new ru(n, a, n.path, e)),
                     alwaysSet: e in n.data
                 })
             }
-            if (this._def.catchall instanceof rj) {
+            if (this._def.catchall instanceof rU) {
                 let e = this._def.unknownKeys;
                 if ("passthrough" === e)
                     for (let e of i) o.push({
@@ -7987,8 +7993,8 @@
                             value: n.data[e]
                         }
                     });
-                else if ("strict" === e) i.length > 0 && (rn(n, {
-                    code: n7.unrecognized_keys,
+                else if ("strict" === e) i.length > 0 && (rr(n, {
+                    code: re.unrecognized_keys,
                     keys: i
                 }), t.dirty());
                 else if ("strip" !== e) throw Error("Internal ZodObject error: invalid unknownKeys value.")
@@ -8001,7 +8007,7 @@
                             status: "valid",
                             value: t
                         },
-                        value: e._parse(new rs(n, r, n.path, t)),
+                        value: e._parse(new ru(n, r, n.path, t)),
                         alwaysSet: t in n.data
                     })
                 }
@@ -8018,13 +8024,13 @@
                     })
                 }
                 return e
-            }).then(e => rr.mergeObjectSync(t, e)) : rr.mergeObjectSync(t, o)
+            }).then(e => ra.mergeObjectSync(t, e)) : ra.mergeObjectSync(t, o)
         }
         get shape() {
             return this._def.shape()
         }
         strict(e) {
-            return u.errToObj, new rq({
+            return u.errToObj, new r$({
                 ...this._def,
                 unknownKeys: "strict",
                 ...void 0 !== e ? {
@@ -8040,19 +8046,19 @@
             })
         }
         strip() {
-            return new rq({
+            return new r$({
                 ...this._def,
                 unknownKeys: "strip"
             })
         }
         passthrough() {
-            return new rq({
+            return new r$({
                 ...this._def,
                 unknownKeys: "passthrough"
             })
         }
         extend(e) {
-            return new rq({
+            return new r$({
                 ...this._def,
                 shape: () => ({
                     ...this._def.shape(),
@@ -8061,7 +8067,7 @@
             })
         }
         merge(e) {
-            return new rq({
+            return new r$({
                 unknownKeys: e._def.unknownKeys,
                 catchall: e._def.catchall,
                 shape: () => ({
@@ -8077,97 +8083,97 @@
             })
         }
         catchall(e) {
-            return new rq({
+            return new r$({
                 ...this._def,
                 catchall: e
             })
         }
         pick(e) {
             let t = {};
-            for (let n of nW.objectKeys(e)) e[n] && this.shape[n] && (t[n] = this.shape[n]);
-            return new rq({
+            for (let n of nK.objectKeys(e)) e[n] && this.shape[n] && (t[n] = this.shape[n]);
+            return new r$({
                 ...this._def,
                 shape: () => t
             })
         }
         omit(e) {
             let t = {};
-            for (let n of nW.objectKeys(this.shape)) e[n] || (t[n] = this.shape[n]);
-            return new rq({
+            for (let n of nK.objectKeys(this.shape)) e[n] || (t[n] = this.shape[n]);
+            return new r$({
                 ...this._def,
                 shape: () => t
             })
         }
         deepPartial() {
             return function e(t) {
-                if (t instanceof rq) {
+                if (t instanceof r$) {
                     let n = {};
                     for (let r in t.shape) {
                         let a = t.shape[r];
-                        n[r] = r1.create(e(a))
+                        n[r] = r2.create(e(a))
                     }
-                    return new rq({
+                    return new r$({
                         ...t._def,
                         shape: () => n
                     })
                 }
-                return t instanceof rB ? new rB({
+                return t instanceof rq ? new rq({
                     ...t._def,
                     type: e(t.element)
-                }) : t instanceof r1 ? r1.create(e(t.unwrap())) : t instanceof r2 ? r2.create(e(t.unwrap())) : t instanceof rW ? rW.create(t.items.map(t => e(t))) : t
+                }) : t instanceof r2 ? r2.create(e(t.unwrap())) : t instanceof r4 ? r4.create(e(t.unwrap())) : t instanceof rK ? rK.create(t.items.map(t => e(t))) : t
             }(this)
         }
         partial(e) {
             let t = {};
-            for (let n of nW.objectKeys(this.shape)) {
+            for (let n of nK.objectKeys(this.shape)) {
                 let r = this.shape[n];
                 e && !e[n] ? t[n] = r : t[n] = r.optional()
             }
-            return new rq({
+            return new r$({
                 ...this._def,
                 shape: () => t
             })
         }
         required(e) {
             let t = {};
-            for (let n of nW.objectKeys(this.shape))
+            for (let n of nK.objectKeys(this.shape))
                 if (e && !e[n]) t[n] = this.shape[n];
                 else {
                     let e = this.shape[n];
-                    for (; e instanceof r1;) e = e._def.innerType;
+                    for (; e instanceof r2;) e = e._def.innerType;
                     t[n] = e
-                } return new rq({
+                } return new r$({
                 ...this._def,
                 shape: () => t
             })
         }
         keyof() {
-            return rQ(nW.objectKeys(this.shape))
+            return rY(nK.objectKeys(this.shape))
         }
         constructor() {
             super(...arguments), this._cached = null, this.nonstrict = this.passthrough, this.augment = this.extend
         }
     }
-    rq.create = (e, t) => new rq({
+    r$.create = (e, t) => new r$({
         shape: () => e,
         unknownKeys: "strip",
-        catchall: rj.create(),
+        catchall: rU.create(),
         typeName: c.ZodObject,
-        ...rc(t)
-    }), rq.strictCreate = (e, t) => new rq({
+        ...rd(t)
+    }), r$.strictCreate = (e, t) => new r$({
         shape: () => e,
         unknownKeys: "strict",
-        catchall: rj.create(),
+        catchall: rU.create(),
         typeName: c.ZodObject,
-        ...rc(t)
-    }), rq.lazycreate = (e, t) => new rq({
+        ...rd(t)
+    }), r$.lazycreate = (e, t) => new r$({
         shape: e,
         unknownKeys: "strip",
-        catchall: rj.create(),
+        catchall: rU.create(),
         typeName: c.ZodObject,
-        ...rc(t)
+        ...rd(t)
     });
-    class r$ extends rd {
+    class rV extends rf {
         _parse(e) {
             let {
                 ctx: t
@@ -8194,11 +8200,11 @@
                     if ("valid" === t.result.status) return t.result;
                 for (let n of e)
                     if ("dirty" === n.result.status) return t.common.issues.push(...n.ctx.common.issues), n.result;
-                let n = e.map(e => new re(e.ctx.common.issues));
-                return rn(t, {
-                    code: n7.invalid_union,
+                let n = e.map(e => new rt(e.ctx.common.issues));
+                return rr(t, {
+                    code: re.invalid_union,
                     unionErrors: n
-                }), ra
+                }), ri
             });
             {
                 let e, r = [];
@@ -8223,39 +8229,39 @@
                     }), n.common.issues.length && r.push(n.common.issues)
                 }
                 if (e) return t.common.issues.push(...e.ctx.common.issues), e.result;
-                let a = r.map(e => new re(e));
-                return rn(t, {
-                    code: n7.invalid_union,
+                let a = r.map(e => new rt(e));
+                return rr(t, {
+                    code: re.invalid_union,
                     unionErrors: a
-                }), ra
+                }), ri
             }
         }
         get options() {
             return this._def.options
         }
     }
-    r$.create = (e, t) => new r$({
+    rV.create = (e, t) => new rV({
         options: e,
         typeName: c.ZodUnion,
-        ...rc(t)
+        ...rd(t)
     });
-    class rV extends rd {
+    class rW extends rf {
         _parse(e) {
             let {
                 status: t,
                 ctx: n
             } = this._processInputParams(e), r = (e, r) => {
-                if ("aborted" === e.status || "aborted" === r.status) return ra;
+                if ("aborted" === e.status || "aborted" === r.status) return ri;
                 let a = function e(t, n) {
-                    let r = n8(t),
-                        a = n8(n);
+                    let r = n7(t),
+                        a = n7(n);
                     if (t === n) return {
                         valid: !0,
                         data: t
                     };
-                    if (r === n6.object && a === n6.object) {
-                        let r = nW.objectKeys(n),
-                            a = nW.objectKeys(t).filter(e => -1 !== r.indexOf(e)),
+                    if (r === n8.object && a === n8.object) {
+                        let r = nK.objectKeys(n),
+                            a = nK.objectKeys(t).filter(e => -1 !== r.indexOf(e)),
                             i = {
                                 ...t,
                                 ...n
@@ -8272,7 +8278,7 @@
                             data: i
                         }
                     }
-                    if (r === n6.array && a === n6.array) {
+                    if (r === n8.array && a === n8.array) {
                         if (t.length !== n.length) return {
                             valid: !1
                         };
@@ -8289,7 +8295,7 @@
                             data: r
                         }
                     }
-                    return r === n6.date && a === n6.date && +t == +n ? {
+                    return r === n8.date && a === n8.date && +t == +n ? {
                         valid: !0,
                         data: t
                     } : {
@@ -8299,9 +8305,9 @@
                 return a.valid ? (("dirty" === e.status || "dirty" === r.status) && t.dirty(), {
                     status: t.value,
                     value: a.data
-                }) : (rn(n, {
-                    code: n7.invalid_intersection_types
-                }), ra)
+                }) : (rr(n, {
+                    code: re.invalid_intersection_types
+                }), ri)
             };
             return n.common.async ? Promise.all([this._def.left._parseAsync({
                 data: n.data,
@@ -8325,32 +8331,32 @@
             }))
         }
     }
-    rV.create = (e, t, n) => new rV({
+    rW.create = (e, t, n) => new rW({
         left: e,
         right: t,
         typeName: c.ZodIntersection,
-        ...rc(n)
+        ...rd(n)
     });
-    class rW extends rd {
+    class rK extends rf {
         _parse(e) {
             let {
                 status: t,
                 ctx: n
             } = this._processInputParams(e);
-            if (n.parsedType !== n6.array) return rn(n, {
-                code: n7.invalid_type,
-                expected: n6.array,
+            if (n.parsedType !== n8.array) return rr(n, {
+                code: re.invalid_type,
+                expected: n8.array,
                 received: n.parsedType
-            }), ra;
-            if (n.data.length < this._def.items.length) return rn(n, {
-                code: n7.too_small,
+            }), ri;
+            if (n.data.length < this._def.items.length) return rr(n, {
+                code: re.too_small,
                 minimum: this._def.items.length,
                 inclusive: !0,
                 exact: !1,
                 type: "array"
-            }), ra;
-            !this._def.rest && n.data.length > this._def.items.length && (rn(n, {
-                code: n7.too_big,
+            }), ri;
+            !this._def.rest && n.data.length > this._def.items.length && (rr(n, {
+                code: re.too_big,
                 maximum: this._def.items.length,
                 inclusive: !0,
                 exact: !1,
@@ -8358,30 +8364,30 @@
             }), t.dirty());
             let r = [...n.data].map((e, t) => {
                 let r = this._def.items[t] || this._def.rest;
-                return r ? r._parse(new rs(n, e, n.path, t)) : null
+                return r ? r._parse(new ru(n, e, n.path, t)) : null
             }).filter(e => !!e);
-            return n.common.async ? Promise.all(r).then(e => rr.mergeArray(t, e)) : rr.mergeArray(t, r)
+            return n.common.async ? Promise.all(r).then(e => ra.mergeArray(t, e)) : ra.mergeArray(t, r)
         }
         get items() {
             return this._def.items
         }
         rest(e) {
-            return new rW({
+            return new rK({
                 ...this._def,
                 rest: e
             })
         }
     }
-    rW.create = (e, t) => {
+    rK.create = (e, t) => {
         if (!Array.isArray(e)) throw Error("You must pass an array of schemas to z.tuple([ ... ])");
-        return new rW({
+        return new rK({
             items: e,
             typeName: c.ZodTuple,
             rest: null,
-            ...rc(t)
+            ...rd(t)
         })
     };
-    class rK extends rd {
+    class rH extends rf {
         get keySchema() {
             return this._def.keyType
         }
@@ -8393,18 +8399,18 @@
                 status: t,
                 ctx: n
             } = this._processInputParams(e);
-            if (n.parsedType !== n6.map) return rn(n, {
-                code: n7.invalid_type,
-                expected: n6.map,
+            if (n.parsedType !== n8.map) return rr(n, {
+                code: re.invalid_type,
+                expected: n8.map,
                 received: n.parsedType
-            }), ra;
+            }), ri;
             let r = this._def.keyType,
                 a = this._def.valueType,
                 i = [...n.data.entries()].map((e, t) => {
                     let [i, o] = e;
                     return {
-                        key: r._parse(new rs(n, i, n.path, [t, "key"])),
-                        value: a._parse(new rs(n, o, n.path, [t, "value"]))
+                        key: r._parse(new ru(n, i, n.path, [t, "key"])),
+                        value: a._parse(new ru(n, o, n.path, [t, "value"]))
                     }
                 });
             if (n.common.async) {
@@ -8413,7 +8419,7 @@
                     for (let n of i) {
                         let r = await n.key,
                             a = await n.value;
-                        if ("aborted" === r.status || "aborted" === a.status) return ra;
+                        if ("aborted" === r.status || "aborted" === a.status) return ri;
                         "dirty" !== r.status && "dirty" !== a.status || t.dirty(), e.set(r.value, a.value)
                     }
                     return {
@@ -8426,7 +8432,7 @@
                 for (let n of i) {
                     let r = n.key,
                         a = n.value;
-                    if ("aborted" === r.status || "aborted" === a.status) return ra;
+                    if ("aborted" === r.status || "aborted" === a.status) return ri;
                     "dirty" !== r.status && "dirty" !== a.status || t.dirty(), e.set(r.value, a.value)
                 }
                 return {
@@ -8436,33 +8442,33 @@
             }
         }
     }
-    rK.create = (e, t, n) => new rK({
+    rH.create = (e, t, n) => new rH({
         valueType: t,
         keyType: e,
         typeName: c.ZodMap,
-        ...rc(n)
+        ...rd(n)
     });
-    class rH extends rd {
+    class rZ extends rf {
         _parse(e) {
             let {
                 status: t,
                 ctx: n
             } = this._processInputParams(e);
-            if (n.parsedType !== n6.set) return rn(n, {
-                code: n7.invalid_type,
-                expected: n6.set,
+            if (n.parsedType !== n8.set) return rr(n, {
+                code: re.invalid_type,
+                expected: n8.set,
                 received: n.parsedType
-            }), ra;
+            }), ri;
             let r = this._def;
-            null !== r.minSize && n.data.size < r.minSize.value && (rn(n, {
-                code: n7.too_small,
+            null !== r.minSize && n.data.size < r.minSize.value && (rr(n, {
+                code: re.too_small,
                 minimum: r.minSize.value,
                 type: "set",
                 inclusive: !0,
                 exact: !1,
                 message: r.minSize.message
-            }), t.dirty()), null !== r.maxSize && n.data.size > r.maxSize.value && (rn(n, {
-                code: n7.too_big,
+            }), t.dirty()), null !== r.maxSize && n.data.size > r.maxSize.value && (rr(n, {
+                code: re.too_big,
                 maximum: r.maxSize.value,
                 type: "set",
                 inclusive: !0,
@@ -8474,7 +8480,7 @@
             function i(e) {
                 let n = new Set;
                 for (let r of e) {
-                    if ("aborted" === r.status) return ra;
+                    if ("aborted" === r.status) return ri;
                     "dirty" === r.status && t.dirty(), n.add(r.value)
                 }
                 return {
@@ -8482,11 +8488,11 @@
                     value: n
                 }
             }
-            let o = [...n.data.values()].map((e, t) => a._parse(new rs(n, e, n.path, t)));
+            let o = [...n.data.values()].map((e, t) => a._parse(new ru(n, e, n.path, t)));
             return n.common.async ? Promise.all(o).then(e => i(e)) : i(o)
         }
         min(e, t) {
-            return new rH({
+            return new rZ({
                 ...this._def,
                 minSize: {
                     value: e,
@@ -8495,7 +8501,7 @@
             })
         }
         max(e, t) {
-            return new rH({
+            return new rZ({
                 ...this._def,
                 maxSize: {
                     value: e,
@@ -8510,14 +8516,14 @@
             return this.min(1, e)
         }
     }
-    rH.create = (e, t) => new rH({
+    rZ.create = (e, t) => new rZ({
         valueType: e,
         minSize: null,
         maxSize: null,
         typeName: c.ZodSet,
-        ...rc(t)
+        ...rd(t)
     });
-    class rZ extends rd {
+    class rG extends rf {
         get schema() {
             return this._def.getter()
         }
@@ -8532,20 +8538,20 @@
             })
         }
     }
-    rZ.create = (e, t) => new rZ({
+    rG.create = (e, t) => new rG({
         getter: e,
         typeName: c.ZodLazy,
-        ...rc(t)
+        ...rd(t)
     });
-    class rG extends rd {
+    class rQ extends rf {
         _parse(e) {
             if (e.data !== this._def.value) {
                 let t = this._getOrReturnCtx(e);
-                return rn(t, {
+                return rr(t, {
                     received: t.data,
-                    code: n7.invalid_literal,
+                    code: re.invalid_literal,
                     expected: this._def.value
-                }), ra
+                }), ri
             }
             return {
                 status: "valid",
@@ -8557,39 +8563,39 @@
         }
     }
 
-    function rQ(e, t) {
-        return new rY({
+    function rY(e, t) {
+        return new rX({
             values: e,
             typeName: c.ZodEnum,
-            ...rc(t)
+            ...rd(t)
         })
     }
-    rG.create = (e, t) => new rG({
+    rQ.create = (e, t) => new rQ({
         value: e,
         typeName: c.ZodLiteral,
-        ...rc(t)
+        ...rd(t)
     });
-    class rY extends rd {
+    class rX extends rf {
         _parse(e) {
             if ("string" != typeof e.data) {
                 let t = this._getOrReturnCtx(e),
                     n = this._def.values;
-                return rn(t, {
-                    expected: nW.joinValues(n),
+                return rr(t, {
+                    expected: nK.joinValues(n),
                     received: t.parsedType,
-                    code: n7.invalid_type
-                }), ra
+                    code: re.invalid_type
+                }), ri
             }
             if (this._cache || (this._cache = new Set(this._def.values)), !this._cache.has(e.data)) {
                 let t = this._getOrReturnCtx(e),
                     n = this._def.values;
-                return rn(t, {
+                return rr(t, {
                     received: t.data,
-                    code: n7.invalid_enum_value,
+                    code: re.invalid_enum_value,
                     options: n
-                }), ra
+                }), ri
             }
-            return ro(e.data)
+            return rl(e.data)
         }
         get options() {
             return this._def.values
@@ -8611,52 +8617,52 @@
         }
         extract(e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : this._def;
-            return rY.create(e, {
+            return rX.create(e, {
                 ...this._def,
                 ...t
             })
         }
         exclude(e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : this._def;
-            return rY.create(this.options.filter(t => !e.includes(t)), {
+            return rX.create(this.options.filter(t => !e.includes(t)), {
                 ...this._def,
                 ...t
             })
         }
     }
-    rY.create = rQ;
-    class rX extends rd {
+    rX.create = rY;
+    class rJ extends rf {
         _parse(e) {
-            let t = nW.getValidEnumValues(this._def.values),
+            let t = nK.getValidEnumValues(this._def.values),
                 n = this._getOrReturnCtx(e);
-            if (n.parsedType !== n6.string && n.parsedType !== n6.number) {
-                let e = nW.objectValues(t);
-                return rn(n, {
-                    expected: nW.joinValues(e),
+            if (n.parsedType !== n8.string && n.parsedType !== n8.number) {
+                let e = nK.objectValues(t);
+                return rr(n, {
+                    expected: nK.joinValues(e),
                     received: n.parsedType,
-                    code: n7.invalid_type
-                }), ra
+                    code: re.invalid_type
+                }), ri
             }
-            if (this._cache || (this._cache = new Set(nW.getValidEnumValues(this._def.values))), !this._cache.has(e.data)) {
-                let e = nW.objectValues(t);
-                return rn(n, {
+            if (this._cache || (this._cache = new Set(nK.getValidEnumValues(this._def.values))), !this._cache.has(e.data)) {
+                let e = nK.objectValues(t);
+                return rr(n, {
                     received: n.data,
-                    code: n7.invalid_enum_value,
+                    code: re.invalid_enum_value,
                     options: e
-                }), ra
+                }), ri
             }
-            return ro(e.data)
+            return rl(e.data)
         }
         get enum() {
             return this._def.values
         }
     }
-    rX.create = (e, t) => new rX({
+    rJ.create = (e, t) => new rJ({
         values: e,
         typeName: c.ZodNativeEnum,
-        ...rc(t)
+        ...rd(t)
     });
-    class rJ extends rd {
+    class r0 extends rf {
         unwrap() {
             return this._def.type
         }
@@ -8664,22 +8670,22 @@
             let {
                 ctx: t
             } = this._processInputParams(e);
-            return t.parsedType !== n6.promise && !1 === t.common.async ? (rn(t, {
-                code: n7.invalid_type,
-                expected: n6.promise,
+            return t.parsedType !== n8.promise && !1 === t.common.async ? (rr(t, {
+                code: re.invalid_type,
+                expected: n8.promise,
                 received: t.parsedType
-            }), ra) : ro((t.parsedType === n6.promise ? t.data : Promise.resolve(t.data)).then(e => this._def.type.parseAsync(e, {
+            }), ri) : rl((t.parsedType === n8.promise ? t.data : Promise.resolve(t.data)).then(e => this._def.type.parseAsync(e, {
                 path: t.path,
                 errorMap: t.common.contextualErrorMap
             })))
         }
     }
-    rJ.create = (e, t) => new rJ({
+    r0.create = (e, t) => new r0({
         type: e,
         typeName: c.ZodPromise,
-        ...rc(t)
+        ...rd(t)
     });
-    class r0 extends rd {
+    class r1 extends rf {
         innerType() {
             return this._def.schema
         }
@@ -8692,7 +8698,7 @@
                 ctx: n
             } = this._processInputParams(e), r = this._def.effect || null, a = {
                 addIssue: e => {
-                    rn(n, e), e.fatal ? t.abort() : t.dirty()
+                    rr(n, e), e.fatal ? t.abort() : t.dirty()
                 },
                 get path() {
                     return n.path
@@ -8701,22 +8707,22 @@
             if (a.addIssue = a.addIssue.bind(a), "preprocess" === r.type) {
                 let e = r.transform(n.data, a);
                 if (n.common.async) return Promise.resolve(e).then(async e => {
-                    if ("aborted" === t.value) return ra;
+                    if ("aborted" === t.value) return ri;
                     let r = await this._def.schema._parseAsync({
                         data: e,
                         path: n.path,
                         parent: n
                     });
-                    return "aborted" === r.status ? ra : "dirty" === r.status || "dirty" === t.value ? ri(r.value) : r
+                    return "aborted" === r.status ? ri : "dirty" === r.status || "dirty" === t.value ? ro(r.value) : r
                 });
                 {
-                    if ("aborted" === t.value) return ra;
+                    if ("aborted" === t.value) return ri;
                     let r = this._def.schema._parseSync({
                         data: e,
                         path: n.path,
                         parent: n
                     });
-                    return "aborted" === r.status ? ra : "dirty" === r.status || "dirty" === t.value ? ri(r.value) : r
+                    return "aborted" === r.status ? ri : "dirty" === r.status || "dirty" === t.value ? ro(r.value) : r
                 }
             }
             if ("refinement" === r.type) {
@@ -8732,7 +8738,7 @@
                         path: n.path,
                         parent: n
                     });
-                    return "aborted" === r.status ? ra : ("dirty" === r.status && t.dirty(), e(r.value), {
+                    return "aborted" === r.status ? ri : ("dirty" === r.status && t.dirty(), e(r.value), {
                         status: t.value,
                         value: r.value
                     })
@@ -8741,7 +8747,7 @@
                     data: n.data,
                     path: n.path,
                     parent: n
-                }).then(n => "aborted" === n.status ? ra : ("dirty" === n.status && t.dirty(), e(n.value).then(() => ({
+                }).then(n => "aborted" === n.status ? ri : ("dirty" === n.status && t.dirty(), e(n.value).then(() => ({
                     status: t.value,
                     value: n.value
                 }))))
@@ -8753,7 +8759,7 @@
                         path: n.path,
                         parent: n
                     });
-                    if ("valid" !== e.status) return ra;
+                    if ("valid" !== e.status) return ri;
                     let i = r.transform(e.value, a);
                     if (i instanceof Promise) throw Error("Asynchronous transform encountered during synchronous parse operation. Use .parseAsync instead.");
                     return {
@@ -8768,41 +8774,28 @@
                 }).then(e => "valid" === e.status ? Promise.resolve(r.transform(e.value, a)).then(e => ({
                     status: t.value,
                     value: e
-                })) : ra)
+                })) : ri)
             }
-            nW.assertNever(r)
+            nK.assertNever(r)
         }
     }
-    r0.create = (e, t, n) => new r0({
+    r1.create = (e, t, n) => new r1({
         schema: e,
         typeName: c.ZodEffects,
         effect: t,
-        ...rc(n)
-    }), r0.createWithPreprocess = (e, t, n) => new r0({
+        ...rd(n)
+    }), r1.createWithPreprocess = (e, t, n) => new r1({
         schema: t,
         effect: {
             type: "preprocess",
             transform: e
         },
         typeName: c.ZodEffects,
-        ...rc(n)
+        ...rd(n)
     });
-    class r1 extends rd {
+    class r2 extends rf {
         _parse(e) {
-            return this._getType(e) === n6.undefined ? ro(void 0) : this._def.innerType._parse(e)
-        }
-        unwrap() {
-            return this._def.innerType
-        }
-    }
-    r1.create = (e, t) => new r1({
-        innerType: e,
-        typeName: c.ZodOptional,
-        ...rc(t)
-    });
-    class r2 extends rd {
-        _parse(e) {
-            return this._getType(e) === n6.null ? ro(null) : this._def.innerType._parse(e)
+            return this._getType(e) === n8.undefined ? rl(void 0) : this._def.innerType._parse(e)
         }
         unwrap() {
             return this._def.innerType
@@ -8810,15 +8803,28 @@
     }
     r2.create = (e, t) => new r2({
         innerType: e,
-        typeName: c.ZodNullable,
-        ...rc(t)
+        typeName: c.ZodOptional,
+        ...rd(t)
     });
-    class r4 extends rd {
+    class r4 extends rf {
+        _parse(e) {
+            return this._getType(e) === n8.null ? rl(null) : this._def.innerType._parse(e)
+        }
+        unwrap() {
+            return this._def.innerType
+        }
+    }
+    r4.create = (e, t) => new r4({
+        innerType: e,
+        typeName: c.ZodNullable,
+        ...rd(t)
+    });
+    class r3 extends rf {
         _parse(e) {
             let {
                 ctx: t
             } = this._processInputParams(e), n = t.data;
-            return t.parsedType === n6.undefined && (n = this._def.defaultValue()), this._def.innerType._parse({
+            return t.parsedType === n8.undefined && (n = this._def.defaultValue()), this._def.innerType._parse({
                 data: n,
                 path: t.path,
                 parent: t
@@ -8828,13 +8834,13 @@
             return this._def.innerType
         }
     }
-    r4.create = (e, t) => new r4({
+    r3.create = (e, t) => new r3({
         innerType: e,
         typeName: c.ZodDefault,
         defaultValue: "function" == typeof t.default ? t.default : () => t.default,
-        ...rc(t)
+        ...rd(t)
     });
-    class r3 extends rd {
+    class r5 extends rf {
         _parse(e) {
             let {
                 ctx: t
@@ -8851,11 +8857,11 @@
                     ...n
                 }
             });
-            return rl(r) ? r.then(e => ({
+            return rs(r) ? r.then(e => ({
                 status: "valid",
                 value: "valid" === e.status ? e.value : this._def.catchValue({
                     get error() {
-                        return new re(n.common.issues)
+                        return new rt(n.common.issues)
                     },
                     input: n.data
                 })
@@ -8863,7 +8869,7 @@
                 status: "valid",
                 value: "valid" === r.status ? r.value : this._def.catchValue({
                     get error() {
-                        return new re(n.common.issues)
+                        return new rt(n.common.issues)
                     },
                     input: n.data
                 })
@@ -8873,21 +8879,21 @@
             return this._def.innerType
         }
     }
-    r3.create = (e, t) => new r3({
+    r5.create = (e, t) => new r5({
         innerType: e,
         typeName: c.ZodCatch,
         catchValue: "function" == typeof t.catch ? t.catch : () => t.catch,
-        ...rc(t)
+        ...rd(t)
     });
-    class r5 extends rd {
+    class r9 extends rf {
         _parse(e) {
-            if (this._getType(e) !== n6.nan) {
+            if (this._getType(e) !== n8.nan) {
                 let t = this._getOrReturnCtx(e);
-                return rn(t, {
-                    code: n7.invalid_type,
-                    expected: n6.nan,
+                return rr(t, {
+                    code: re.invalid_type,
+                    expected: n8.nan,
                     received: t.parsedType
-                }), ra
+                }), ri
             }
             return {
                 status: "valid",
@@ -8895,11 +8901,11 @@
             }
         }
     }
-    r5.create = e => new r5({
+    r9.create = e => new r9({
         typeName: c.ZodNaN,
-        ...rc(e)
+        ...rd(e)
     });
-    class r9 extends rd {
+    class r6 extends rf {
         _parse(e) {
             let {
                 ctx: t
@@ -8914,7 +8920,7 @@
             return this._def.type
         }
     }
-    class r6 extends rd {
+    class r8 extends rf {
         _parse(e) {
             let {
                 status: t,
@@ -8926,7 +8932,7 @@
                     path: n.path,
                     parent: n
                 });
-                return "aborted" === e.status ? ra : "dirty" === e.status ? (t.dirty(), ri(e.value)) : this._def.out._parseAsync({
+                return "aborted" === e.status ? ri : "dirty" === e.status ? (t.dirty(), ro(e.value)) : this._def.out._parseAsync({
                     data: e.value,
                     path: n.path,
                     parent: n
@@ -8938,7 +8944,7 @@
                     path: n.path,
                     parent: n
                 });
-                return "aborted" === e.status ? ra : "dirty" === e.status ? (t.dirty(), {
+                return "aborted" === e.status ? ri : "dirty" === e.status ? (t.dirty(), {
                     status: "dirty",
                     value: e.value
                 }) : this._def.out._parseSync({
@@ -8949,95 +8955,95 @@
             }
         }
         static create(e, t) {
-            return new r6({
+            return new r8({
                 in: e,
                 out: t,
                 typeName: c.ZodPipeline
             })
         }
     }
-    class r8 extends rd {
+    class r7 extends rf {
         _parse(e) {
             let t = this._def.innerType._parse(e),
                 n = e => ("valid" === e.status && (e.value = Object.freeze(e.value)), e);
-            return rl(t) ? t.then(e => n(e)) : n(t)
+            return rs(t) ? t.then(e => n(e)) : n(t)
         }
         unwrap() {
             return this._def.innerType
         }
     }
-    r8.create = (e, t) => new r8({
+    r7.create = (e, t) => new r7({
         innerType: e,
         typeName: c.ZodReadonly,
-        ...rc(t)
-    }), rq.lazycreate, (s = c || (c = {})).ZodString = "ZodString", s.ZodNumber = "ZodNumber", s.ZodNaN = "ZodNaN", s.ZodBigInt = "ZodBigInt", s.ZodBoolean = "ZodBoolean", s.ZodDate = "ZodDate", s.ZodSymbol = "ZodSymbol", s.ZodUndefined = "ZodUndefined", s.ZodNull = "ZodNull", s.ZodAny = "ZodAny", s.ZodUnknown = "ZodUnknown", s.ZodNever = "ZodNever", s.ZodVoid = "ZodVoid", s.ZodArray = "ZodArray", s.ZodObject = "ZodObject", s.ZodUnion = "ZodUnion", s.ZodDiscriminatedUnion = "ZodDiscriminatedUnion", s.ZodIntersection = "ZodIntersection", s.ZodTuple = "ZodTuple", s.ZodRecord = "ZodRecord", s.ZodMap = "ZodMap", s.ZodSet = "ZodSet", s.ZodFunction = "ZodFunction", s.ZodLazy = "ZodLazy", s.ZodLiteral = "ZodLiteral", s.ZodEnum = "ZodEnum", s.ZodEffects = "ZodEffects", s.ZodNativeEnum = "ZodNativeEnum", s.ZodOptional = "ZodOptional", s.ZodNullable = "ZodNullable", s.ZodDefault = "ZodDefault", s.ZodCatch = "ZodCatch", s.ZodPromise = "ZodPromise", s.ZodBranded = "ZodBranded", s.ZodPipeline = "ZodPipeline", s.ZodReadonly = "ZodReadonly";
-    let r7 = rO.create,
-        ae = rI.create;
-    rj.create;
-    let at = rB.create,
-        an = rq.create;
-    rq.strictCreate, r$.create, rV.create, rW.create, rY.create, rJ.create;
-    let ar = r1.create;
-    r2.create;
-    var aa = an({
-            sharedParameters: an({
-                shouldAnalyze: ae().optional(),
-                useContinueMode: ae().optional(),
-                genericChallengeId: r7().optional()
+        ...rd(t)
+    }), r$.lazycreate, (s = c || (c = {})).ZodString = "ZodString", s.ZodNumber = "ZodNumber", s.ZodNaN = "ZodNaN", s.ZodBigInt = "ZodBigInt", s.ZodBoolean = "ZodBoolean", s.ZodDate = "ZodDate", s.ZodSymbol = "ZodSymbol", s.ZodUndefined = "ZodUndefined", s.ZodNull = "ZodNull", s.ZodAny = "ZodAny", s.ZodUnknown = "ZodUnknown", s.ZodNever = "ZodNever", s.ZodVoid = "ZodVoid", s.ZodArray = "ZodArray", s.ZodObject = "ZodObject", s.ZodUnion = "ZodUnion", s.ZodDiscriminatedUnion = "ZodDiscriminatedUnion", s.ZodIntersection = "ZodIntersection", s.ZodTuple = "ZodTuple", s.ZodRecord = "ZodRecord", s.ZodMap = "ZodMap", s.ZodSet = "ZodSet", s.ZodFunction = "ZodFunction", s.ZodLazy = "ZodLazy", s.ZodLiteral = "ZodLiteral", s.ZodEnum = "ZodEnum", s.ZodEffects = "ZodEffects", s.ZodNativeEnum = "ZodNativeEnum", s.ZodOptional = "ZodOptional", s.ZodNullable = "ZodNullable", s.ZodDefault = "ZodDefault", s.ZodCatch = "ZodCatch", s.ZodPromise = "ZodPromise", s.ZodBranded = "ZodBranded", s.ZodPipeline = "ZodPipeline", s.ZodReadonly = "ZodReadonly";
+    let ae = rR.create,
+        at = rA.create;
+    rU.create;
+    let an = rq.create,
+        ar = r$.create;
+    r$.strictCreate, rV.create, rW.create, rK.create, rX.create, r0.create;
+    let aa = r2.create;
+    r4.create;
+    var ai = ar({
+            sharedParameters: ar({
+                shouldAnalyze: at().optional(),
+                useContinueMode: at().optional(),
+                genericChallengeId: ae().optional()
             }).optional()
         }),
-        ai = an({
-            userId: r7(),
-            challengeId: r7(),
-            contentInlineBase64: r7(),
-            expectedSymbols: at(r7()),
-            scriptIdentifiers: ar(at(r7())),
-            btid: ar(r7())
-        }).and(aa),
-        ao = ((d = {})[nr.UNKNOWN] = an({}), d[nr.CHEF] = ai, d),
-        al = function(e, t, n) {
-            if ("" === e || "" === n || "" === t) return nm;
-            var r = nD.pipe(function(e) {
+        ao = ar({
+            userId: ae(),
+            challengeId: ae(),
+            contentInlineBase64: ae(),
+            expectedSymbols: an(ae()),
+            scriptIdentifiers: aa(an(ae())),
+            btid: aa(ae())
+        }).and(ai),
+        al = ((d = {})[na.UNKNOWN] = ar({}), d[na.CHEF] = ao, d),
+        as = function(e, t, n) {
+            if ("" === e || "" === n || "" === t) return ng;
+            var r = nM.pipe(function(e) {
                 try {
-                    return ng(e())
+                    return nv(e())
                 } catch (e) {
-                    return nm
+                    return ng
                 }
             }(function() {
                 return atob(n)
-            }), ny(function() {
+            }), nb(function() {
                 return n
             }));
-            if (!Object.values(nr).includes(t)) return nm;
-            var a = nh(function() {
+            if (!Object.values(na).includes(t)) return ng;
+            var a = nm(function() {
                 return JSON.parse(r)
             }, function() {
                 return null
             });
-            if (np(a)) return nm;
-            var i = ao[t].safeParse(a.right);
-            return i.success ? ng({
+            if (nh(a)) return ng;
+            var i = al[t].safeParse(a.right);
+            return i.success ? nv({
                 challengeId: e,
                 challengeType: t,
                 challengeMetadata: a.right
-            }) : (console.error(n9, i.error), nm)
+            }) : (console.error(n6, i.error), ng)
         },
-        as = function(e) {
-            return tx(void 0, [e], void 0, function(e) {
+        au = function(e) {
+            return tE(void 0, [e], void 0, function(e) {
                 var t = e.challengeBaseProperties,
                     n = e.challengeSpecificProperties,
                     r = e.nonce;
-                return tE(this, function(e) {
-                    return [2, nD.pipe(nC(function() {
+                return tT(this, function(e) {
+                    return [2, nM.pipe(nO(function() {
                         switch (n.challengeType) {
-                            case nr.CHEF:
+                            case na.CHEF:
                                 var e = n.challengeMetadata;
-                                return tx(void 0, [tk(tk(tk({}, t), e), {
+                                return tE(void 0, [tx(tx(tx({}, t), e), {
                                     onChallengeInvalidated: function(e) {
-                                        return t.onChallengeInvalidated(tk({}, e))
+                                        return t.onChallengeInvalidated(tx({}, e))
                                     },
                                     onChallengeCompleted: function(e) {
-                                        return t.onChallengeCompleted(tk({}, e))
+                                        return t.onChallengeCompleted(tx({}, e))
                                     },
                                     nonce: r
                                 })], void 0, function(e) {
@@ -9049,28 +9055,28 @@
                                         p = e.onChallengeCompleted,
                                         h = e.onChallengeInvalidated,
                                         m = e.browserTrackerId;
-                                    return tE(this, function(e) {
+                                    return tT(this, function(e) {
                                         switch (e.label) {
                                             case 0:
-                                                return [4, n4({
+                                                return [4, n3({
                                                     nonce: c
                                                 })];
                                             case 1:
-                                                return e.sent(), ChefScript.thunks[u] = [], [4, tx(void 0, [{
+                                                return e.sent(), ChefScript.thunks[u] = [], [4, tE(void 0, [{
                                                     challengeId: u,
                                                     nonce: null != c ? c : null,
-                                                    fetchable: n1,
+                                                    fetchable: n2,
                                                     scriptIdentifiers: d
                                                 }], void 0, function(e) {
                                                     var t, n, r, a, i, o = e.challengeId,
                                                         l = e.nonce,
                                                         s = e.fetchable,
                                                         u = e.scriptIdentifiers;
-                                                    return tE(this, function(e) {
+                                                    return tT(this, function(e) {
                                                         switch (e.label) {
                                                             case 0:
-                                                                return nv(t = null == u ? nm : ng(u)) ? (nY("foo", {
-                                                                    a: n$
+                                                                return ny(t = null == u ? ng : nv(u)) ? (nX("foo", {
+                                                                    a: nV
                                                                 }), [2, !1]) : 0 === t.value.length ? [2, !1] : (n = function(e) {
                                                                     return function() {
                                                                         return s.challengeFetch({
@@ -9078,26 +9084,26 @@
                                                                             challengeId: o
                                                                         })
                                                                     }
-                                                                }, r = nA(function(e) {
-                                                                    return nC(e, function(e) {
+                                                                }, r = nL(function(e) {
+                                                                    return nO(e, function(e) {
                                                                         return e
                                                                     })
                                                                 }), a = function(e) {
                                                                     return e.map(function(e) {
-                                                                        return nh(function() {
+                                                                        return nm(function() {
                                                                             return atob(e)
                                                                         }, function(e) {
                                                                             return e
                                                                         })
                                                                     })
-                                                                }, [4, nD.pipe(t.value, function(e) {
+                                                                }, [4, nM.pipe(t.value, function(e) {
                                                                     return e.map(n)
-                                                                }, r, nO(a))()]);
+                                                                }, r, nR(a))()]);
                                                             case 1:
-                                                                return np(i = e.sent()) ? (nY("foo", {
-                                                                    b: n$
+                                                                return nh(i = e.sent()) ? (nX("foo", {
+                                                                    b: nV
                                                                 }), [2, !1]) : [2, i.right.map(function(e) {
-                                                                    if (np(e)) return !1;
+                                                                    if (nh(e)) return !1;
                                                                     var t = document.createElement("script");
                                                                     return null != l && (t.nonce = l), t.innerHTML = e.right, document.body.append(t), t.remove(), !0
                                                                 }).reduce(function(e, t) {
@@ -9110,29 +9116,29 @@
                                                 var g;
                                                 return e.sent() ? (t = f.map(function(e) {
                                                     return function(t) {
-                                                        return window[e](tk(tk({}, t), {
+                                                        return window[e](tx(tx({}, t), {
                                                             expectedSymbol: e
                                                         }))
                                                     }
-                                                }), r = (n = null == ChefScript ? void 0 : ChefScript.thunks) && n[u] && n[u].length > 0, a = nD.pipe((null == (l = null == ChefScript ? void 0 : ChefScript.prelude) ? void 0 : l.signingKeys) || nm, (g = function(e) {
+                                                }), r = (n = null == ChefScript ? void 0 : ChefScript.thunks) && n[u] && n[u].length > 0, a = nM.pipe((null == (l = null == ChefScript ? void 0 : ChefScript.prelude) ? void 0 : l.signingKeys) || ng, (g = function(e) {
                                                     return function(t) {
-                                                        return tx(void 0, void 0, void 0, function() {
+                                                        return tE(void 0, void 0, void 0, function() {
                                                             var n;
-                                                            return tE(this, function(r) {
+                                                            return tT(this, function(r) {
                                                                 switch (r.label) {
                                                                     case 0:
                                                                         var a;
                                                                         return a = function() {
                                                                             return ""
                                                                         }, n = function(e) {
-                                                                            return np(e) ? a(e.left) : e.right
-                                                                        }, [4, tx(void 0, [e, t], void 0, function(e, t) {
+                                                                            return nh(e) ? a(e.left) : e.right
+                                                                        }, [4, tE(void 0, [e, t], void 0, function(e, t) {
                                                                             var n, r, a = t.symbolEntry,
                                                                                 i = t.nonce;
-                                                                            return tE(this, function(t) {
+                                                                            return tT(this, function(t) {
                                                                                 switch (t.label) {
                                                                                     case 0:
-                                                                                        return n = (new TextEncoder).encode("".concat(a, "|").concat(i)), [4, nC(function() {
+                                                                                        return n = (new TextEncoder).encode("".concat(a, "|").concat(i)), [4, nO(function() {
                                                                                             return window.crypto.subtle.sign({
                                                                                                 name: "ECDSA",
                                                                                                 hash: {
@@ -9143,9 +9149,9 @@
                                                                                             return e
                                                                                         })()];
                                                                                     case 1:
-                                                                                        return np(r = t.sent()) ? (nY("foo", {
-                                                                                            h: n$
-                                                                                        }), [2, nd("")]) : [2, nf(btoa(new Uint8Array(r.right).reduce(function(e, t) {
+                                                                                        return nh(r = t.sent()) ? (nX("foo", {
+                                                                                            h: nV
+                                                                                        }), [2, nf("")]) : [2, np(btoa(new Uint8Array(r.right).reduce(function(e, t) {
                                                                                             return e + String.fromCharCode(t)
                                                                                         }, "")))]
                                                                                 }
@@ -9158,52 +9164,52 @@
                                                         })
                                                     }
                                                 }, function(e) {
-                                                    return nv(e) ? nm : ng(g(e.value))
-                                                }), ny(function() {
+                                                    return ny(e) ? ng : nv(g(e.value))
+                                                }), nb(function() {
                                                     return function(e) {
-                                                        return tx(void 0, void 0, void 0, function() {
-                                                            return tE(this, function(e) {
+                                                        return tE(void 0, void 0, void 0, function() {
+                                                            return tT(this, function(e) {
                                                                 return [2, "sus"]
                                                             })
                                                         })
                                                     }
-                                                })), i = null != m ? m : "", [4, nD.pipe(r ? n[u] : t, nA(function(e) {
-                                                    return nC(function() {
+                                                })), i = null != m ? m : "", [4, nM.pipe(r ? n[u] : t, nL(function(e) {
+                                                    return nO(function() {
                                                         return e({
                                                             userId: s,
                                                             btid: i,
                                                             challengeId: u,
-                                                            rcsClient: n1,
+                                                            rcsClient: n2,
                                                             sign: a
                                                         })
                                                     }, function(e) {
                                                         return e
                                                     })
-                                                }), nR(function(e) {
-                                                    return nY("foo", {
-                                                        d: n$,
+                                                }), nP(function(e) {
+                                                    return nX("foo", {
+                                                        d: nV,
                                                         e: e instanceof Error ? e.message : JSON.stringify(e)
                                                     }), h({
-                                                        challengeType: nr.CHEF,
-                                                        errorCode: tW.ErrorCode.FAILED_SIMMER,
+                                                        challengeType: na.CHEF,
+                                                        errorCode: tK.ErrorCode.FAILED_SIMMER,
                                                         errorMessage: "Simmer was too short!"
                                                     }), !1
                                                 }, function() {
                                                     return p({
-                                                        challengeType: nr.CHEF,
+                                                        challengeType: na.CHEF,
                                                         metadata: {
                                                             userId: s,
                                                             challengeId: u,
                                                             browserTrackerId: m
                                                         }
-                                                    }), nY("foo", {
-                                                        e: n$
+                                                    }), nX("foo", {
+                                                        e: nV
                                                     }), !0
-                                                }))()]) : (nY("foo", {
-                                                    c: n$
+                                                }))()]) : (nX("foo", {
+                                                    c: nV
                                                 }), h({
-                                                    challengeType: nr.CHEF,
-                                                    errorCode: tW.ErrorCode.FAILED_PREP,
+                                                    challengeType: na.CHEF,
+                                                    errorCode: tK.ErrorCode.FAILED_PREP,
                                                     errorMessage: "Could not prep the cook successfully"
                                                 }), delete ChefScript.thunks[u], [2, !1]);
                                             case 3:
@@ -9211,20 +9217,20 @@
                                         }
                                     })
                                 });
-                            case nr.UNKNOWN:
+                            case na.UNKNOWN:
                                 return Promise.resolve(!0);
                             default:
                                 return Promise.resolve(!1)
                         }
                     }, function(e) {
-                        return console.error(n9, "Failed to render challenge due to: ".concat(JSON.stringify(e instanceof Error ? e.message : e))), e
-                    }), nN(function() {
-                        return n_(!1)
+                        return console.error(n6, "Failed to render challenge due to: ".concat(JSON.stringify(e instanceof Error ? e.message : e))), e
+                    }), nC(function() {
+                        return nS(!1)
                     }))()]
                 })
             })
         },
-        au = function(e) {
+        ac = function(e) {
             var t = e.containerId,
                 n = e.challengeTypeRaw,
                 r = "".concat(t, "-").concat(n);
@@ -9234,12 +9240,12 @@
             }
             return r
         },
-        ac = new tS(new tp({
-            basePath: "".concat(nq(), "/challenge"),
+        ad = new tk(new th({
+            basePath: "".concat(n$(), "/challenge"),
             genericChallengeMiddlewareType: "native",
             credentials: "include"
         })),
-        ad = function(e) {
+        af = function(e) {
             var t = e.challengeBaseProperties,
                 n = e.challengeSpecificProperties,
                 r = e.nonce,
@@ -9247,13 +9253,13 @@
                 i = n.challengeType,
                 o = t.onChallengeCompleted;
             return function(e) {
-                return tx(void 0, void 0, void 0, function() {
+                return tE(void 0, void 0, void 0, function() {
                     var l, s;
-                    return tE(this, function(u) {
+                    return tT(this, function(u) {
                         switch (u.label) {
                             case 0:
-                                return l = nC(function() {
-                                    return ac._continue({
+                                return l = nO(function() {
+                                    return ad._continue({
                                         continueRequest: {
                                             challengeID: (null == a ? void 0 : a.genericChallengeId) || n.challengeId,
                                             challengeType: e.challengeType,
@@ -9263,42 +9269,42 @@
                                 }, function(e) {
                                     return e instanceof Error ? e.message : JSON.stringify(e)
                                 }), s = function(n) {
-                                    return tx(void 0, void 0, void 0, function() {
+                                    return tE(void 0, void 0, void 0, function() {
                                         var a, l, s, u, c, d, f, p, h;
-                                        return tE(this, function(m) {
+                                        return tT(this, function(m) {
                                             switch (m.label) {
                                                 case 0:
-                                                    return n.challengeType ? n3(n.challengeType) ? nv(u = al(null != (f = n.challengeId) ? f : "", n.challengeType, null != (p = n.challengeMetadata) ? p : "")) ? (nG(n.challengeType), t.onChallengeInvalidated({
+                                                    return n.challengeType ? n5(n.challengeType) ? ny(u = as(null != (f = n.challengeId) ? f : "", n.challengeType, null != (p = n.challengeMetadata) ? p : "")) ? (nQ(n.challengeType), t.onChallengeInvalidated({
                                                         challengeType: i,
-                                                        errorCode: t7.UNKNOWN,
+                                                        errorCode: ne.UNKNOWN,
                                                         errorMessage: ""
-                                                    }), [2]) : (c = ad({
+                                                    }), [2]) : (c = af({
                                                         challengeBaseProperties: t,
                                                         challengeSpecificProperties: u.value,
                                                         nonce: r
-                                                    }), au({
+                                                    }), ac({
                                                         containerId: t.containerId,
                                                         challengeTypeRaw: null != (h = n.challengeType) ? h : ""
-                                                    }), [4, as({
-                                                        challengeBaseProperties: tk(tk({}, t), {
+                                                    }), [4, au({
+                                                        challengeBaseProperties: tx(tx({}, t), {
                                                             onChallengeCompleted: c
                                                         }),
-                                                        challengeSpecificProperties: tk({}, u.value),
+                                                        challengeSpecificProperties: tx({}, u.value),
                                                         nonce: r
                                                     })]) : (t.legacyGenericRender ? (a = n.challengeType, l = function(e) {
-                                                        nQ(a), t.onChallengeInvalidated({
+                                                        nY(a), t.onChallengeInvalidated({
                                                             challengeType: a,
-                                                            errorCode: t7.UNKNOWN,
+                                                            errorCode: ne.UNKNOWN,
                                                             errorMessage: e
                                                         })
-                                                    }, np(s = nh(function() {
+                                                    }, nh(s = nm(function() {
                                                         var e;
                                                         return JSON.parse(null != (e = n.challengeMetadata) ? e : "")
                                                     }, function() {
                                                         return null
-                                                    })) ? (nG(a), t.onChallengeInvalidated({
+                                                    })) ? (nQ(a), t.onChallengeInvalidated({
                                                         challengeType: a,
-                                                        errorCode: t7.UNKNOWN,
+                                                        errorCode: ne.UNKNOWN,
                                                         errorMessage: "Failed to parse subsequent legacy challenge metadata"
                                                     })) : t.legacyGenericRender({
                                                         challengeBaseProperties: t,
@@ -9308,20 +9314,20 @@
                                                             challengeMetadata: s.right
                                                         }
                                                     }).then(function(e) {
-                                                        e ? nZ(a) : l("Subsequent challenges failed!")
+                                                        e ? nG(a) : l("Subsequent challenges failed!")
                                                     }, function() {
                                                         return l("Subsequent challenges failed!")
                                                     })) : (console.warn("[new middleware] legacy challenge type found but no fallback registered!"), t.onChallengeInvalidated({
                                                         challengeType: n.challengeType,
-                                                        errorCode: t7.UNKNOWN,
+                                                        errorCode: ne.UNKNOWN,
                                                         errorMessage: "Subsequent challenges failed!"
                                                     })), [2]) : (o(e), [2]);
                                                 case 1:
                                                     var g;
-                                                    return m.sent() ? nZ(n.challengeType) : (g = n.challengeType, nC(function() {
-                                                        return nH.recordMetric({
+                                                    return m.sent() ? nG(n.challengeType) : (g = n.challengeType, nO(function() {
+                                                        return nZ.recordMetric({
                                                             recordMetricRequest: {
-                                                                name: nj.EventGeneric,
+                                                                name: nU.EventGeneric,
                                                                 value: 1,
                                                                 labelValues: {
                                                                     event_type: "RenderFailure",
@@ -9333,16 +9339,16 @@
                                                         return e
                                                     })(), t.onChallengeInvalidated({
                                                         challengeType: n.challengeType,
-                                                        errorCode: t7.UNKNOWN,
+                                                        errorCode: ne.UNKNOWN,
                                                         errorMessage: "Subsequent challenges failed!"
                                                     })), [2]
                                             }
                                         })
                                     })
-                                }, [4, nD.pipe(l, nR(function(e) {
-                                    nQ(i), t.onChallengeInvalidated({
+                                }, [4, nM.pipe(l, nP(function(e) {
+                                    nY(i), t.onChallengeInvalidated({
                                         challengeType: i,
-                                        errorCode: t7.UNKNOWN,
+                                        errorCode: ne.UNKNOWN,
                                         errorMessage: "Unable to continue challenge due to: ".concat(e)
                                     })
                                 }, function(e) {
@@ -9355,26 +9361,26 @@
                 })
             }
         },
-        af = e.i(110584),
-        ap = e.i(49646);
-    let ah = (e, t) => ez.AsyncResult.fromPromise(e, e => e instanceof Error ? e : t).andThen(e => e);
-    var am = e.i(357355),
-        ag = e.i(380952),
-        av = e.i(519003),
-        ay = e.i(889375),
-        ab = e.i(645180),
-        aw = e.i(55336);
+        ap = e.i(110584),
+        ah = e.i(49646);
+    let am = (e, t) => eF.AsyncResult.fromPromise(e, e => e instanceof Error ? e : t).andThen(e => e);
+    var ag = e.i(357355),
+        av = e.i(380952),
+        ay = e.i(519003),
+        ab = e.i(889375),
+        aw = e.i(645180),
+        a_ = e.i(55336);
     globalThis._sentryRouteManifest = '{"dynamicRoutes":[{"path":"/:locale","regex":"^/([^/]+)$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/my/avatar","regex":"^/([^/]+)/my/avatar$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/my/messages","regex":"^/([^/]+)/my/messages$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/wallet","regex":"^/([^/]+)/wallet$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/avatar-item/:referralCode","regex":"^/([^/]+)/avatar-item/([^/]+)$","paramNames":["locale","referralCode"],"hasOptionalPrefix":true},{"path":"/:locale/download","regex":"^/([^/]+)/download$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/download/@header","regex":"^/([^/]+)/download/@header$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/giftcards","regex":"^/([^/]+)/giftcards$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/giftcards/@header","regex":"^/([^/]+)/giftcards/@header$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/home","regex":"^/([^/]+)/home$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/login","regex":"^/([^/]+)/login$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/login-redirect/v2","regex":"^/([^/]+)/login-redirect/v2$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/plus-referral","regex":"^/([^/]+)/plus-referral$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/spotlight/:pageSlug","regex":"^/([^/]+)/spotlight/([^/]+)$","paramNames":["locale","pageSlug"],"hasOptionalPrefix":true},{"path":"/:locale/supported-browsers","regex":"^/([^/]+)/supported-browsers$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/upgrades/robux","regex":"^/([^/]+)/upgrades/robux$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/upgrades/robux/v2","regex":"^/([^/]+)/upgrades/robux/v2$","paramNames":["locale"],"hasOptionalPrefix":true}],"staticRoutes":[],"isrRoutes":[]}', globalThis._sentryNextJsVersion = "16.2.6";
-    let a_ = () => (0, eO.getCurrentUser)()?.id ?? null,
-        aS = async () => await e.A(26582), ak = async e => {
+    let aS = () => (0, eR.getCurrentUser)()?.id ?? null,
+        ak = async () => await e.A(26582), ax = async e => {
             let {
                 interceptChallenge: t
-            } = await aS();
+            } = await ak();
             return t(e)
-        }, ax = async e => {
+        }, aE = async e => {
             let {
                 renderChallenge: t
-            } = await aS();
+            } = await ak();
             return t(e)
         };
     if (globalThis._sentryRouteManifest = '{"dynamicRoutes":[{"path":"/:locale","regex":"^/([^/]+)$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/my/avatar","regex":"^/([^/]+)/my/avatar$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/my/messages","regex":"^/([^/]+)/my/messages$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/wallet","regex":"^/([^/]+)/wallet$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/avatar-item/:referralCode","regex":"^/([^/]+)/avatar-item/([^/]+)$","paramNames":["locale","referralCode"],"hasOptionalPrefix":true},{"path":"/:locale/download","regex":"^/([^/]+)/download$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/download/@header","regex":"^/([^/]+)/download/@header$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/giftcards","regex":"^/([^/]+)/giftcards$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/giftcards/@header","regex":"^/([^/]+)/giftcards/@header$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/home","regex":"^/([^/]+)/home$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/login","regex":"^/([^/]+)/login$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/login-redirect/v2","regex":"^/([^/]+)/login-redirect/v2$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/plus-referral","regex":"^/([^/]+)/plus-referral$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/spotlight/:pageSlug","regex":"^/([^/]+)/spotlight/([^/]+)$","paramNames":["locale","pageSlug"],"hasOptionalPrefix":true},{"path":"/:locale/supported-browsers","regex":"^/([^/]+)/supported-browsers$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/upgrades/robux","regex":"^/([^/]+)/upgrades/robux$","paramNames":["locale"],"hasOptionalPrefix":true},{"path":"/:locale/upgrades/robux/v2","regex":"^/([^/]+)/upgrades/robux/v2$","paramNames":["locale"],"hasOptionalPrefix":true}],"staticRoutes":[],"isrRoutes":[]}', globalThis._sentryNextJsVersion = "16.2.6", (e => {
@@ -9386,14 +9392,14 @@
                 legacyInterceptChallenge: i,
                 legacyRenderChallenge: o
             } = e, l = null, s = !1, u = "x-csrf-token", c = "x-bound-auth-token", d = ["POST", "PATCH", "PUT", "DELETE"];
-            eF.setInterceptors([eU.retryInterceptor, e => ez.AsyncResult.fn(async (f, p) => {
+            ej.setInterceptors([eB.retryInterceptor, e => eF.AsyncResult.fn(async (f, p) => {
                 let h;
-                null != l && (0, eM.arrayIncludes)(d, p.method) && p.headers.set(u, l);
+                null != l && (0, ez.arrayIncludes)(d, p.method) && p.headers.set(u, l);
                 let m = em.Url.parse(f.href).isOk(),
                     g = t();
                 if (m && null == g) {
                     let e = n();
-                    p.headers.set("Accept-Language", `${(0,e_.localeToUppercaseDash)(e)};q=0.01`), ("GET" === p.method || "POST" === p.method) && (f = f.withSearchParamsAppended({
+                    p.headers.set("Accept-Language", `${(0,eS.localeToUppercaseDash)(e)};q=0.01`), ("GET" === p.method || "POST" === p.method) && (f = f.withSearchParamsAppended({
                         urlLocale: e
                     }))
                 }
@@ -9404,14 +9410,14 @@
                     },
                     {
                         headers: y
-                    } = await (0, af.buildConfigBoundAuthToken)(v, null != g),
+                    } = await (0, ap.buildConfigBoundAuthToken)(v, null != g),
                     b = y?.[c];
                 if (null != b && p.headers.set(c, String(b)), m && !p.headers.has("traceparent") && null != (0, w.getClient)()) {
                     let {
                         traceId: e,
                         spanId: t,
                         traceFlags: n
-                    } = (h = (0, eD.startInactiveSpan)({
+                    } = (h = (0, eM.startInactiveSpan)({
                         name: `${p.method} ${f.href}`,
                         op: "http.client",
                         attributes: {
@@ -9426,8 +9432,8 @@
                         includeBodyOnError: !0
                     },
                     S = await e(f, _).orElse(t => {
-                        let n = t => null != a && (0, ap.isHbaUnauthorizedError)(t) && (s || a()) ? (s = !0, ez.AsyncResult.fromPromise((0, eB.withResolvers)().promise, () => t)) : (t => {
-                            if (t instanceof ej.HttpError) {
+                        let n = t => null != a && (0, ah.isHbaUnauthorizedError)(t) && (s || a()) ? (s = !0, eF.AsyncResult.fromPromise((0, eq.withResolvers)().promise, () => t)) : (t => {
+                            if (t instanceof eU.HttpError) {
                                 let n = "rblx-challenge-id",
                                     a = "rblx-challenge-type",
                                     l = "rblx-challenge-metadata",
@@ -9437,7 +9443,7 @@
                                     d = s.get(l);
                                 if (null != u && null != c && null != d) {
                                     let s = (t, r) => (p.headers.set(n, t), p.headers.set(a, c), p.headers.set(l, r), e(f, _));
-                                    if (n5.isSupportedByGrasshopper(c)) return ah(tx(void 0, [{
+                                    if (n9.isSupportedByGrasshopper(c)) return am(tE(void 0, [{
                                         retryRequest: s,
                                         containerId: r,
                                         nonce: document.querySelector("script[nonce]")?.nonce,
@@ -9453,25 +9459,25 @@
                                             d = e.challengeTypeRaw,
                                             f = e.challengeMetadataJsonBase64,
                                             p = e.legacyGenericRender;
-                                        return tE(this, function(e) {
+                                        return tT(this, function(e) {
                                             switch (e.label) {
                                                 case 0:
-                                                    return nv(t = al(c, d, f)) ? (nG(d), [2, Promise.reject(new ni({
-                                                        kind: t8.UNKNOWN,
+                                                    return ny(t = as(c, d, f)) ? (nQ(d), [2, Promise.reject(new no({
+                                                        kind: t7.UNKNOWN,
                                                         data: {}
-                                                    }))]) : (n = au({
+                                                    }))]) : (n = ac({
                                                         containerId: s,
                                                         challengeTypeRaw: d
                                                     }), i = new Promise(function(e, t) {
                                                         r = e, a = t
-                                                    }), [4, as({
-                                                        challengeBaseProperties: tk(tk({}, o = {
+                                                    }), [4, au({
+                                                        challengeBaseProperties: tx(tx({}, o = {
                                                             containerId: n,
                                                             renderInline: !1,
                                                             onChallengeCompleted: function(e) {
-                                                                nC(function() {
-                                                                    return tx(void 0, void 0, void 0, function() {
-                                                                        return tE(this, function(t) {
+                                                                nO(function() {
+                                                                    return tE(void 0, void 0, void 0, function() {
+                                                                        return tT(this, function(t) {
                                                                             return [2, r(l(c, btoa(JSON.stringify(e.metadata))))]
                                                                         })
                                                                     })
@@ -9480,14 +9486,14 @@
                                                                 })()
                                                             },
                                                             onChallengeInvalidated: function(e) {
-                                                                return a(new ni({
-                                                                    kind: t8.INVALIDATED,
+                                                                return a(new no({
+                                                                    kind: t7.INVALIDATED,
                                                                     data: e
                                                                 }))
                                                             },
                                                             onModalChallengeAbandoned: function() {
-                                                                return a(new ni({
-                                                                    kind: t8.ABANDONED,
+                                                                return a(new no({
+                                                                    kind: t7.ABANDONED,
                                                                     data: {
                                                                         challengeType: t.value
                                                                     }
@@ -9496,7 +9502,7 @@
                                                             onChallengeAbandoned: null,
                                                             legacyGenericRender: p
                                                         }), {
-                                                            onChallengeCompleted: ad({
+                                                            onChallengeCompleted: af({
                                                                 challengeBaseProperties: o,
                                                                 challengeSpecificProperties: t.value,
                                                                 nonce: u
@@ -9508,26 +9514,26 @@
                                                 case 1:
                                                     return e.sent() || o.onChallengeInvalidated({
                                                         challengeType: t.value.challengeType,
-                                                        errorCode: t7.UNKNOWN,
+                                                        errorCode: ne.UNKNOWN,
                                                         errorMessage: "Failed to render initial challenge"
                                                     }), [2, i]
                                             }
                                         })
                                     }), t);
-                                    if (null != i) return ah(i({
+                                    if (null != i) return am(i({
                                         retryRequest: s,
                                         containerId: r,
                                         challengeId: u,
                                         challengeTypeRaw: c,
                                         challengeMetadataJsonBase64: d,
-                                        newRenderChallenge: as,
-                                        newParseChallenge: al
+                                        newRenderChallenge: au,
+                                        newParseChallenge: as
                                     }), t)
                                 }
                             }
-                            return (0, ez.errAsync)(t)
+                            return (0, eF.errAsync)(t)
                         })(t);
-                        if (t instanceof ej.HttpError && 403 === t.response.status && (0, eM.arrayIncludes)(d, t.request.method)) {
+                        if (t instanceof eU.HttpError && 403 === t.response.status && (0, ez.arrayIncludes)(d, t.request.method)) {
                             let r = t.response.headers.get(u);
                             if (null != r) return l = r, p.headers.set(u, l), e(f, _).orElse(n)
                         }
@@ -9535,24 +9541,24 @@
                     });
                 return null != h && (h.setStatus({
                     code: S.isOk() ? 1 : 2
-                }), S.isOk() ? h.setAttribute("http.status_code", S.value.status) : S.error instanceof ej.HttpError && h.setAttribute("http.status_code", S.error.response.status), h.end()), S
+                }), S.isOk() ? h.setAttribute("http.status_code", S.value.status) : S.error instanceof eU.HttpError && h.setAttribute("http.status_code", S.error.response.status), h.end()), S
             })])
         })({
-            getUserId: a_,
-            getLocale: ag.getLocale,
+            getUserId: aS,
+            getLocale: av.getLocale,
             challengeContainerId: "generic-challenge",
-            onHbaUnauthorized: aw.showHbaUnauthorized,
-            legacyInterceptChallenge: ak,
-            legacyRenderChallenge: ax
-        }), (0, eL.setChallengeMounter)({
-            mount: ab.showChallenge,
-            unmount: ab.hideChallenge
-        }), (0, eA.setChallengeModalLoaders)({
+            onHbaUnauthorized: a_.showHbaUnauthorized,
+            legacyInterceptChallenge: ax,
+            legacyRenderChallenge: aE
+        }), (0, eD.setChallengeMounter)({
+            mount: aw.showChallenge,
+            unmount: aw.hideChallenge
+        }), (0, eL.setChallengeModalLoaders)({
             EmailVerifyCodeModal: () => e.A(824788),
             PhoneUpsell: () => e.A(505658)
-        }), null != a_()) {
+        }), null != aS()) {
         try {
-            i = new Worker((0, av.getPageBaseUrls)().wwwRoblox.withPath("/worker-resources/script/").withSearchParams({
+            i = new Worker((0, ay.getPageBaseUrls)().wwwRoblox.withPath("/worker-resources/script/").withSearchParams({
                 component: "PageHeartbeatWorker",
                 v: "1"
             }).href)
@@ -9561,11 +9567,11 @@
             let e = 0,
                 t = Date.now();
             ["click", "dblclick", "focus", "hover", "keypress", "mousedown", "mouseenter", "mouseover", "scroll", "touchmove", "touchstart"].forEach(e => {
-                am.window?.addEventListener(e, () => {
+                ag.window?.addEventListener(e, () => {
                     t = Date.now()
                 })
             }), i.onmessage = () => {
-                Date.now() - t > 6e5 || ((0, ay.sendEvent)("pageHeartbeat_v2", `heartbeat${e+1}`), e += 1)
+                Date.now() - t > 6e5 || ((0, ab.sendEvent)("pageHeartbeat_v2", `heartbeat${e+1}`), e += 1)
             }, i.postMessage(2e4)
         }
     }
@@ -19875,5 +19881,5 @@
     }), Object.assign(n.default, n), t.exports = n.default)
 }]);
 
-//# debugId=5a3f5e4c-6731-3827-5052-defb26542bac
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0uv9sslki1d07.js.map
+//# debugId=a8a9a734-ed76-c2d7-4b51-9ff534ee6f0b
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0aud70.8iovxr.js.map
