@@ -283,7 +283,7 @@ Roblox.LangDynamic["Feature.RobloxSubscription"] = {
     "Description.FreePlusUntil": "Free Plus until {date}",
     "Description.KeepPlusBenefits": "Keep your Plus benefits for {price}/month",
     "Action.Upgrade": "Upgrade",
-    "Description.PlusDaysBannerTitle": "Plus Days are here",
+    "Description.PlusDaysBannerTitle": "Plus Days is here",
     "Description.PlusDaysBannerBody": "3 new items every day, 24 hours only. Try Plus for free until {date} and explore its benefits.",
     "Description.PlusDaysRestartTitle": "Restart Roblox",
     "Description.PlusDaysRestartBody": "Close and reopen Roblox to see Plus Days. If you still don't see it, update the app.",

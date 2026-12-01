@@ -844,6 +844,13 @@
     margin-top: var(--size-200)
 }
 
+.phone-upsell-dialog .two-step-warning .text-warning,
+.phone-upsell-dialog .two-step-warning .text-warning:hover,
+.phone-upsell-dialog .two-step-warning .text-warning:active {
+    font-size: 12px;
+    font-weight: 400
+}
+
 :where(.phone-upsell-dialog) .phone-upsell-code-input input {
     text-align: center
 }

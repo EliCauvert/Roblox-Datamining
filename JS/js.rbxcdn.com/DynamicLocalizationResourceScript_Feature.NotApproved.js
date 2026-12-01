@@ -430,6 +430,8 @@ Roblox.LangDynamic["Feature.NotApproved"] = {
     "Label.Sublabel.TCSBypassWarning.Note": "Your experience is not properly integrated with Roblox’s TextChat Service API. Please refer to https://create.roblox.com/docs/chat/guidelines to bring your experience within Terms of Use. \nCommon culprits are Signs, Bulletin Boards, Pet names, License plates, Trading systems, Announcement systems, Admin Tools, Comment Systems, and other free-text inputs. Some admin modules include messaging features that may bypass chat rules. Such features must be changed, removed, or rate limited to 1 update per minute.",
     "Label.MessageToUser.AltConsequence.Reset": "This account is linked to an account (reset to @{account}) banned for a severe violation of our Community Standards. Only the banned account can appeal that violation. \n\nIf the two accounts shouldn't be linked to each other, send an appeal using this account from Violations & Appeals.",
     "Description.WalletInformation": "You can access your Wallet from the top-right menu.",
-    "Label.MyWallet": "My Wallet"
+    "Label.MyWallet": "My Wallet",
+    "Label.AbuseType.IPViolation.NoteV2": "Your content has been removed due to a copyright takedown notice. Please see more information in your Roblox or verified email inbox, including how to submit an appeal.",
+    "Label.Sublabel.UnsafeChatBehavior": "Unsafe Chat Behavior"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.NotApproved");

@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "52a59876-06bd-7bb7-a84e-891bd54da931")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "f8ed772a-83e8-ee0f-5840-5798e3156e50")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 749490, (e, t, n) => {
@@ -13630,14 +13630,18 @@
         })), ch
     }
     let cv = (0, oB.lazy)(() => e.A(586594)),
-        cy = () => {
-            let [e, t] = (0, oB.useState)(!1);
+        cy = e => {
+            let {
+                priority: t
+            } = e, [n, r] = (0, oB.useState)(!1);
             return (0, oB.useEffect)(() => {
-                cp().then(t, () => t(!1))
-            }, []), e ? (0, b.jsx)(oV.f, {
+                cp().then(r, () => r(!1))
+            }, []), n ? (0, b.jsx)(oV.f, {
                 children: (0, b.jsx)(oB.Suspense, {
                     fallback: null,
-                    children: (0, b.jsx)(cv, {})
+                    children: (0, b.jsx)(cv, {
+                        priority: t
+                    })
                 })
             }) : null
         };
@@ -13784,22 +13788,26 @@
     };
     var cM = e.i(37819),
         cN = e.i(673386);
-    let cU = "".concat("".concat("https://assets.create.roblox.com/0bd436fc7a78748a251e2429e0c3ee9b0215f264/assets", "/opengraph"), "/global_og_image.png"),
+    let cU = "".concat("".concat("https://assets.create.roblox.com/adf21fbf62a18064e0281842e6d15a784dcb1a4d/assets", "/opengraph"), "/global_og_image.png"),
         cB = (0, o0.K)(e => {
             let {
                 openGraphMetadata: {
                     title: t,
                     description: n,
-                    defaultLocale: r
+                    defaultLocale: r,
+                    canonical: i,
+                    ogUrl: a
                 }
             } = e, {
-                translate: i
-            } = (0, o0.A)(), a = new URL(cU, "https://create.roblox.com").href, o = (0, cN.i)();
+                translate: o
+            } = (0, o0.A)(), s = new URL(cU, "https://create.roblox.com").href, u = (0, cN.i)();
             return (0, b.jsxs)(cM.i, {
-                seoTitle: i("Label.CreatorDashboard"),
+                seoTitle: o("Label.CreatorDashboard"),
                 ogTitle: t,
                 description: n,
-                ogImage: a,
+                canonical: i,
+                ogUrl: null != a ? a : "https://create.roblox.com",
+                ogImage: s,
                 children: [(0, b.jsx)("link", {
                     rel: "icon",
                     type: "image/svg+xml",
@@ -13814,7 +13822,7 @@
                     href: "https://cdn.foundation.".concat("roblox.com", "/current/roblox-tilt/apple-touch-icon.png")
                 }), (0, b.jsx)("meta", {
                     name: "theme-color",
-                    content: o.palette.surface[0]
+                    content: u.palette.surface[0]
                 }, "theme-color"), (0, b.jsx)("meta", {
                     name: "viewport",
                     content: "minimum-scale=1, initial-scale=1, width=device-width"
@@ -13822,9 +13830,6 @@
                     name: "zd-site-verification",
                     content: "8ou4bshfpgbc1pk5x0qqt"
                 }), (0, b.jsx)("meta", {
-                    property: "og:url",
-                    content: "https://create.roblox.com"
-                }, "og:url"), (0, b.jsx)("meta", {
                     property: "og:type",
                     content: "website"
                 }, "og:type"), (0, b.jsx)("meta", {
@@ -16110,37 +16115,39 @@
         }, e.id)
     }
     var fZ = e.i(428993),
-        f0 = e.i(943758);
-    let f1 = (0, oB.createContext)({
+        f0 = e.i(691075),
+        f1 = e.i(657833),
+        f2 = e.i(943758);
+    let f4 = (0, oB.createContext)({
         primarySidebarExpanded: !1,
         setPrimarySidebarExpanded: () => {
             throw Error("Function not implemented. You may be trying to use this context outside of a provider.")
         }
     });
-    f1.displayName = "LeftNavigationStateContext";
-    let f2 = e => {
+    f4.displayName = "LeftNavigationStateContext";
+    let f6 = e => {
         let {
             children: t
         } = e, [n, r] = (0, oB.useState)(!0), i = (0, oB.useMemo)(() => ({
             primarySidebarExpanded: n,
             setPrimarySidebarExpanded: r
         }), [n]);
-        return (0, b.jsx)(f1.Provider, {
+        return (0, b.jsx)(f4.Provider, {
             value: i,
             children: t
         })
     };
-    var f4 = e.i(623127),
-        f6 = e.i(47277),
-        f3 = e.i(148792),
-        f8 = e.i(373488),
-        f5 = e.i(446475),
-        f7 = e.i(196990),
-        f9 = e.i(533968),
-        he = e.i(210205),
-        ht = e.i(616931),
-        hn = e.i(407881);
-    let hr = (0, o0.K)(e => {
+    var f3 = e.i(623127),
+        f8 = e.i(47277),
+        f5 = e.i(148792),
+        f7 = e.i(373488),
+        f9 = e.i(446475),
+        he = e.i(196990),
+        ht = e.i(533968),
+        hn = e.i(210205),
+        hr = e.i(616931),
+        hi = e.i(407881);
+    let ha = (0, o0.K)(e => {
             var t, n;
             let {
                 onDialogCompletion: r
@@ -16151,23 +16158,23 @@
                 logout: s
             } = (0, lL.f)(), u = (0, oB.useRef)(!1), [l, c] = (0, oB.useState)(!1), {
                 completeCheck: d
-            } = (0, hn.c)(), {
+            } = (0, hi.c)(), {
                 captureError: f,
                 error: h,
                 info: p
-            } = (0, he.f)(), [v, y] = (0, oB.useState)(!1), [m, g] = (0, oB.useState)(!1), [w, x] = (0, oB.useState)([]), P = (0, oB.useCallback)(async e => {
+            } = (0, hn.f)(), [v, y] = (0, oB.useState)(!1), [m, g] = (0, oB.useState)(!1), [w, x] = (0, oB.useState)([]), P = (0, oB.useCallback)(async e => {
                 async function t(e, n) {
-                    if (n <= 0) return void h("User Agreement accept failed after retried ".concat(ht.N, " times"));
+                    if (n <= 0) return void h("User Agreement accept failed after retried ".concat(hr.N, " times"));
                     try {
                         var r;
-                        let i = null == (r = (await f7.f.acceptUserAgreements(e)).results) ? void 0 : r.filter(e => 0 !== e.errorCode).map(e => e.agreementId);
+                        let i = null == (r = (await he.f.acceptUserAgreements(e)).results) ? void 0 : r.filter(e => 0 !== e.errorCode).map(e => e.agreementId);
                         i && i.length > 0 && await t(i, n - 1)
                     } catch (i) {
-                        let r = (0, f9.f)(i);
+                        let r = (0, ht.f)(i);
                         (null == r ? void 0 : r.status) === uz.R.UNAUTHORIZED ? (p("User Agreement accept failed with 401 from backend"), await oF.default.push("/login")) : (h("User Agreement accept failed with status code ".concat(null == r ? void 0 : r.status)), await t(e, n - 1))
                     }
                 }
-                await t(e, ht.N)
+                await t(e, hr.N)
             }, [h, p]), S = (0, oB.useCallback)(async () => {
                 try {
                     await s()
@@ -16181,8 +16188,8 @@
                 g(!0), await P(e), c(!0), g(!1), y(!1), null == r || r()
             }, [P, w, r]), T = (0, oB.useCallback)(async () => {
                 try {
-                    let e = f7.f.getUserAgreements({
-                            clientType: f4.m.Studio
+                    let e = he.f.getUserAgreements({
+                            clientType: f3.m.Studio
                         }),
                         t = await e;
                     t.length > 0 ? (x([...t]), y(!0)) : (d(), null == r || r())
@@ -16195,16 +16202,16 @@
                 }
             }), [d, l]);
             return (0, oB.useEffect)(() => {
-                (null == o ? void 0 : o.id) === void 0 || u.current || !i.isReady || ht.y.some(e => i.pathname.startsWith(e)) || (T(), u.current = !0)
-            }, [o, T, i.isReady, i.pathname]), (0, b.jsx)(f3.f, {
+                (null == o ? void 0 : o.id) === void 0 || u.current || !i.isReady || hr.y.some(e => i.pathname.startsWith(e)) || (T(), u.current = !0)
+            }, [o, T, i.isReady, i.pathname]), (0, b.jsx)(f5.f, {
                 open: v,
                 TransitionProps: E,
-                children: (0, b.jsx)(f8.f, {
+                children: (0, b.jsx)(f7.f, {
                     onConfirm: R,
                     onCancel: S,
                     title: a("Heading.AgreementsUpdate"),
                     content: (0, b.jsxs)(b.Fragment, {
-                        children: [(0, b.jsx)(f6.f, {
+                        children: [(0, b.jsx)(f8.f, {
                             component: "p",
                             variant: "body1",
                             children: null != (t = null == (n = w.find(e => null != e.agreementBodyText)) ? void 0 : n.agreementBodyText) ? t : a("Description.AgreementsUpdate")
@@ -16213,10 +16220,10 @@
                                 var t;
                                 let n;
                                 return (0, b.jsx)("li", {
-                                    children: (0, b.jsx)(f5.f, {
+                                    children: (0, b.jsx)(f9.f, {
                                         href: e.displayUrl,
                                         target: "__blank",
-                                        children: (t = e.agreementType, void 0 === (n = ht.M[t]) ? a(n) : t)
+                                        children: (t = e.agreementType, void 0 === (n = hr.M[t]) ? a(n) : t)
                                     })
                                 }, e.id)
                             })
@@ -16229,17 +16236,17 @@
             })
         }, [lZ.f.AgreementsUpdate]),
         {
-            authenticationApi: hi
+            authenticationApi: ho
         } = {
             authenticationApi: lk
         },
         {
-            discoveryApi: ha
+            discoveryApi: hs
         } = u2.Z,
         {
-            usersApi: ho
+            usersApi: hu
         } = lq.V,
-        hs = (r = cg.f, e => {
+        hl = (r = cg.f, e => {
             var t, n, i, a, o, s, u, l, c;
             let d, f;
             return r.logWebVitalsEvent({
@@ -16266,7 +16273,7 @@
     (0, oY.c)({
         unifiedLogger: cg.f
     }), cf(), (0, oz.f)(() => window.location.reload());
-    let hu = (uD && (y = null != (p = document.querySelector('meta[name="'.concat("emotion-insertion-point-mui", '"]'))) ? p : void 0, m = null != (v = document.querySelector('meta[name="'.concat("emotion-insertion-point-tss", '"]'))) ? v : void 0), {
+    let hc = (uD && (y = null != (p = document.querySelector('meta[name="'.concat("emotion-insertion-point-mui", '"]'))) ? p : void 0, m = null != (v = document.querySelector('meta[name="'.concat("emotion-insertion-point-tss", '"]'))) ? v : void 0), {
         muiCache: (0, o4.c)({
             key: uO,
             prepend: !0,
@@ -16278,18 +16285,18 @@
         })
     });
     (0, o1.g)((0, lj.V)("thumbnails"));
-    let hl = {
+    let hd = {
             locale: cI.J,
             nativeName: cI.n
         },
-        hc = new cC.f(hl, cI.E),
-        hd = {
+        hf = new cC.f(hd, cI.E),
+        hh = {
             defaultLocale: cI.J,
             title: cI.y["OpenGraph.Title"],
             description: cI.y["OpenGraph.Description"]
         },
-        hf = e => e,
-        hh = () => ((() => {
+        hp = e => e,
+        hv = () => ((() => {
             let {
                 trackerClient: e
             } = (0, cm.l)(), t = (0, oB.useCallback)(() => {
@@ -16306,12 +16313,12 @@
                     oF.default.events.off("routeChangeStart", e.start), oF.default.events.off("routeChangeComplete", e.complete), oF.default.events.off("routeChangeError", e.cancel)
                 }
             }, [])
-        })(), (0, oH.useReportWebVitals)(hs), null),
-        hp = {
+        })(), (0, oH.useReportWebVitals)(hl), null),
+        hy = {
             enabled: !0,
             isFetched: !0
         },
-        hv = e => {
+        hm = e => {
             let {
                 children: t
             } = e, {
@@ -16320,10 +16327,18 @@
                 let {
                     ready: e,
                     value: t
-                } = (0, oZ.f)(fZ.E);
+                } = (0, oZ.f)(fZ.E), {
+                    isInRobloxApp: n,
+                    openInSystemBrowser: r
+                } = (0, f1.$)();
                 return (0, oB.useMemo)(() => ({
-                    visible: e && t
-                }), [e, t])
+                    visible: e && t,
+                    ...n ? {
+                        onWalletClick: () => {
+                            r(f0.n, "all_tools").catch(() => void 0)
+                        }
+                    } : {}
+                }), [n, r, e, t])
             })();
             return (0, b.jsx)(oQ.b, {
                 currentProduct: "CreatorDashboard",
@@ -16331,13 +16346,13 @@
                 robloxEnvironment: "production",
                 target: "global",
                 drawerVariant: "belowAppBar",
-                signalRCrossTab: hp,
+                signalRCrossTab: hy,
                 creatorWalletsNavigation: r,
                 enableGroupModeration: null != n && n,
                 children: t
             })
         },
-        hy = new oG.f({
+        hg = new oG.f({
             defaultOptions: {
                 queries: {
                     refetchOnWindowFocus: !1,
@@ -16345,67 +16360,69 @@
                 }
             }
         }),
-        hm = (0, oK.x)(),
-        hg = e => {
-            var t;
+        hb = (0, oK.x)(),
+        hw = e => {
+            var t, n;
             let {
-                Component: n,
-                pageProps: r,
-                cache: i
+                Component: r,
+                pageProps: i,
+                cache: a
             } = e, {
-                query: a
-            } = (0, oF.useRouter)(), o = null != (t = n.getPageLayout) ? t : hf, s = (0, oB.useMemo)(() => ({
-                ...hd,
-                ...n.pageMetadata
-            }), [n.pageMetadata]), [u, l] = (0, oB.useState)(!1), c = (0, oB.useCallback)(() => l(!0), []);
+                query: o
+            } = (0, oF.useRouter)(), s = null != (t = r.getPageLayout) ? t : hp, u = (0, oB.useMemo)(() => ({
+                ...hh,
+                ...r.pageMetadata
+            }), [r.pageMetadata]), [l, c] = (0, oB.useState)(!1), d = (0, oB.useCallback)(() => c(!0), []);
             return (0, o$.A)("https://create.roblox.com"), (0, oB.useEffect)(() => {
                 uM()
             }, []), lY.U.setUnifiedLoggerClient(cg.f), (0, b.jsx)(oV.f, {
                 children: (0, b.jsx)(uN, {
-                    cache: null != i ? i : hu,
+                    cache: null != a ? a : hc,
                     children: (0, b.jsxs)(cT, {
-                        providers: [(0, b.jsx)(f0.U, {}), (0, b.jsx)(oW.P, {
-                            client: hy
+                        providers: [(0, b.jsx)(f2.U, {}), (0, b.jsx)(oW.P, {
+                            client: hg
                         }), (0, b.jsx)(oJ.C, {
                             client: lA.f
                         }), (0, b.jsx)(c_, {
-                            pageLoggerConfig: n.loggerConfig
+                            pageLoggerConfig: r.loggerConfig
                         }), (0, b.jsx)(cm.e, {
                             trackerClient: lY.U
                         }), (0, b.jsx)(oK.R, {
                             clientId: "4273917941353191905",
-                            authenticationClient: hi,
-                            discoveryClient: ha,
-                            usersClient: ho,
-                            store: hm
+                            authenticationClient: ho,
+                            discoveryClient: hs,
+                            usersClient: hu,
+                            store: hb
                         }), (0, b.jsx)(cx.e, {}), (0, b.jsx)(lD, {}), (0, b.jsx)(lN, {
                             themeElement: "u" > typeof document ? document.documentElement : void 0
                         }), (0, b.jsx)(o0.N, {
-                            provider: hc
+                            provider: hf
                         }), (0, b.jsx)(u1, {}), (0, b.jsx)(uU.f, {}), (0, b.jsx)(uB.f, {}), (0, b.jsx)(o1.z, {
                             baseUrl: lY.u
-                        }), (0, b.jsx)(hv, {}), (0, b.jsx)(cE.L, {}), (0, b.jsx)(cD, {}), (0, b.jsx)(cR.f, {}), (0, b.jsx)(f2, {}), (0, b.jsx)(oX.b, {
+                        }), (0, b.jsx)(hm, {}), (0, b.jsx)(cE.L, {}), (0, b.jsx)(cD, {}), (0, b.jsx)(cR.f, {}), (0, b.jsx)(f6, {}), (0, b.jsx)(oX.b, {
                             robloxSiteDomain: "roblox.com"
-                        }), (0, b.jsx)(uV.G, {}), (0, b.jsx)(fK, {}), (0, b.jsx)(hn.U, {}), (0, b.jsx)(uW, {})],
-                        children: [(0, b.jsx)(hh, {}), (0, b.jsx)(lI, {
-                            provider: hc
+                        }), (0, b.jsx)(uV.G, {}), (0, b.jsx)(fK, {}), (0, b.jsx)(hi.U, {}), (0, b.jsx)(uW, {})],
+                        children: [(0, b.jsx)(hv, {}), (0, b.jsx)(lI, {
+                            provider: hf
                         }), (0, b.jsx)(fJ, {}), (0, b.jsx)(f$, {}), (0, b.jsx)(fV, {}), (0, b.jsx)(cu, {
-                            isSuppressed: !u
-                        }), (0, b.jsx)(hr, {
-                            onDialogCompletion: c
-                        }), (0, b.jsx)(cS, {}), (0, b.jsx)(cy, {}), (0, b.jsx)(cB, {
-                            openGraphMetadata: s
-                        }), o((0, b.jsx)(n, {
-                            ...r
+                            isSuppressed: !l
+                        }), (0, b.jsx)(ha, {
+                            onDialogCompletion: d
+                        }), (0, b.jsx)(cS, {}), (0, b.jsx)(cy, {
+                            priority: null == (n = r.loggerConfig) ? void 0 : n.priority
+                        }), (0, b.jsx)(cB, {
+                            openGraphMetadata: u
+                        }), s((0, b.jsx)(r, {
+                            ...i
                         }), {
-                            query: a
+                            query: o
                         })]
                     })
                 })
             })
         };
-    e.s(["CustomApp", 0, hg, "default", 0, hg, "reportWebVitals", 0, hs], 656350)
+    e.s(["CustomApp", 0, hw, "default", 0, hw, "reportWebVitals", 0, hl], 656350)
 }]);
 
-//# debugId=52a59876-06bd-7bb7-a84e-891bd54da931
-//# sourceMappingURL=34nxnm75bo572.js.map
+//# debugId=f8ed772a-83e8-ee0f-5840-5798e3156e50
+//# sourceMappingURL=3ged6ghpnq48-.js.map

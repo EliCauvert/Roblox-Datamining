@@ -47,6 +47,11 @@ Roblox.LangDynamic["Feature.Tracking"] = {
     "Description.InformationPartnerCollection": "We use the following third parties to better improve your experience on Roblox. They may use cookies and other mechanisms to track usage statistics on our website. You may opt-out of this information collection by turning the analytics toggle to the off position.",
     "Heading.AnalyticsCookies": "Analytics Cookies",
     "Description.CookieT": "User authentication token cookie",
-    "Description.RBXcp": "Stores whether non-essential tracking is limited for your account, so we can apply that on future visits."
+    "Description.RBXcp": "Stores whether non-essential tracking is limited for your account, so we can apply that on future visits.",
+    "Description.RbxWasmDeviceProbe": "Stores the result of a quick check of whether this device can run Roblox in the browser, so we can offer Play in browser. It doesn't identify you or your device. Kept in your browser for up to 7 days.",
+    "Description.RbxIxpSettings": "Stores the feature settings Roblox needs to start in your browser, including A/B tests. Updated each time you play, and kept until you clear your browser data.",
+    "Description.RbxAssetCaching": "Stores game files in your browser so experiences load faster when you play Roblox in the browser. Older files are removed automatically when the cache is full.",
+    "Description.RbxUserSettings": "Remembers your settings, such as graphics quality and volume, when you play Roblox in the browser. Kept until you clear your browser data.",
+    "Description.RBXSessionTracking": "Analytics: measures how your play sessions in the browser go, such as session length and crashes, so we can improve performance and stability. Kept in your browser until it's sent at the start of your next session."
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.Tracking");

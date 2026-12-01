@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "b14745bd-f0df-ab24-7ee2-5c8d4f31a6bb")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "81c51717-1bd4-706b-1523-3671c4e81190")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 81849, e => {
@@ -14015,8 +14015,9 @@
                     list: g
                 }
             } = na(), y = (0, n.useCallback)((e, n) => {
-                no(e.nativeEvent) || t(n)
-            }, [t]), v = r.href, b = o === r.key, C = n.default.createElement(i.f, {
+                var o, a, i;
+                no(e.nativeEvent) || (t(n), null == (i = r.items) || null == (a = i.find(e => e.key === n)) || null == (o = a.onClick) || o.call(a))
+            }, [t, r.items]), v = r.href, b = o === r.key, C = n.default.createElement(i.f, {
                 variant: "smallLabel2",
                 classes: {
                     root: a(u, c)
@@ -14248,7 +14249,10 @@
                             wallet: {
                                 key: "robloxWallet",
                                 label: t.wallet,
-                                href: e.robloxWallet
+                                href: e.robloxWallet,
+                                ...m.onWalletClick ? {
+                                    onClick: m.onWalletClick
+                                } : {}
                             }
                         } : {}
                     }, [m, r.financeOverview, r.robloxWallet, g]),
@@ -25714,10 +25718,10 @@
         }
         static async getDataset(e) {
             let n;
-            if ("titles" === t.default.env.recommendedSearchType) n = nI("https://assets.create.roblox.com/0bd436fc7a78748a251e2429e0c3ee9b0215f264", "data", "searchRecommendations", "titles", "".concat(e.toLocaleLowerCase(), ".json"));
+            if ("titles" === t.default.env.recommendedSearchType) n = nI("https://assets.create.roblox.com/adf21fbf62a18064e0281842e6d15a784dcb1a4d", "data", "searchRecommendations", "titles", "".concat(e.toLocaleLowerCase(), ".json"));
             else {
                 if (!nx()) return [];
-                n = nI("https://assets.create.roblox.com/0bd436fc7a78748a251e2429e0c3ee9b0215f264", "data", "searchRecommendations", "scoredTitles", "".concat(e.toLocaleLowerCase(), ".json"))
+                n = nI("https://assets.create.roblox.com/adf21fbf62a18064e0281842e6d15a784dcb1a4d", "data", "searchRecommendations", "scoredTitles", "".concat(e.toLocaleLowerCase(), ".json"))
             }
             let r = await fetch(n),
                 o = await r.json();
@@ -31536,5 +31540,5 @@
     }])
 }]);
 
-//# debugId=b14745bd-f0df-ab24-7ee2-5c8d4f31a6bb
-//# sourceMappingURL=3l0mq925x_wud.js.map
+//# debugId=81c51717-1bd4-706b-1523-3671c4e81190
+//# sourceMappingURL=1d9naoaezod2p.js.map

@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "7883c1d0-859c-229d-2b0a-209b715dba28")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "325ad94d-8e8e-99f0-b646-8bd0b83a8424")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 550934, e => {
@@ -763,7 +763,7 @@
                 currentUrl: String(t),
                 additionalProperties: {
                     ...r,
-                    loggerVersion: "1.14.0",
+                    loggerVersion: "1.15.0",
                     viewportWidth: i,
                     viewportHeight: n
                 }
@@ -1262,5 +1262,5 @@
     }])
 }]);
 
-//# debugId=7883c1d0-859c-229d-2b0a-209b715dba28
-//# sourceMappingURL=35eq7af_c3mm7.js.map
+//# debugId=325ad94d-8e8e-99f0-b646-8bd0b83a8424
+//# sourceMappingURL=054uwligxwgnm.js.map
