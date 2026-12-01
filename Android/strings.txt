@@ -994,7 +994,7 @@
 94% 评分
 99
 99+
-999+
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‏‎‏‏‏‎‎‎‏‏‏‏‎‎‏‎‎‏‏‎‏‎‏‏‎‎‏‎‏‏‎‎‎‏‎‎‎‎‎‎‎‏‎‎‎‎‏‎‏‎‏‎‎‎‎‏‎‎‎‎‎‎999+‎‏‎‎‏‎
 ९९९+
 ৯৯৯+
 ၉၉၉+
@@ -1101,7 +1101,7 @@ ACTIVAT
 Activați blițul
 Activează
 Activează serviciile Google Play
-Activer
+ACTIVER
 Activer le flash
 Activer les services Google Play
 Activer les services Google Play
@@ -1246,7 +1246,7 @@ Alles tonen
 Allgemeine Benachrichtigungen
 Allinea il codice QR dei tuoi amici nella cornice per aggiungerli rapidamente su Roblox!
 Als je annuleert, kan je voortgang verloren gaan.
-Alt +
+ALT +
 Alt sayfayı daralt
 Alt sayfayı genişlet
 Alt மற்றும்
@@ -1440,7 +1440,7 @@ Astăzi, la %1$s
 Atbildēt
 Atcelt
 Atender
-atgal
+Atgal
 Atidaryti naršyklėje
 Atidaryti telefone
 Atingeți pentru a comuta la afișarea An
@@ -1605,7 +1605,7 @@ Başlangıç tarihi – %1$s
 Başlangıç tarihi - Bitiş tarihi
 Başlangıç tarihi seçimi: %1$s – Bitiş tarihi seçimi: %2$s
 Başlangıç tarihi: %1$s
-BẬT
+Bật
 Bật đèn flash
 Bật dịch vụ của Google Play
 bat ere ez
@@ -1798,7 +1798,7 @@ Búsqueda
 Búsqueda por voz
 Butang
 Buton
-Button
+button
 button path
 Buyekeza amasevisi we-Google Play
 By clicking “Continue,” you will be redirected to a website that is not owned or operated by Roblox. They may have different terms and privacy policies.
@@ -1816,7 +1816,7 @@ Bytt til klokkemodus for tidsinndata.
 Bytt til tekstinndatamodus
 Bytt til tekstinndatamodus for tidsinndata.
 Cadwch yn gyson.
-Cài đặt
+Cài đặt
 Cài đặt dịch vụ của Google Play
 Cal una nova versió de Serveis de Google Play. S'actualitzarà automàticament aviat.
 Calendar को इनपुट मोडमा बदल्नुहोस्
@@ -1996,7 +1996,7 @@ Chọn phút
 Chọn SA hoặc CH
 Chọn tệp
 Chọn thời gian
-Choose an app
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‎‏‏‏‏‏‎‎‎‎‎‏‏‏‎‎‏‏‎‎‏‎‏‎‎‏‏‎‏‏‎‏‏‏‏‏‏‎‎‏‎‎‏‏‎‎‏‎‏‎‎‏‎‏‎‎‎‎‎‎‎‎‎‎Choose an app‎‏‎‎‏‎
 Choose file
 Chưa chọn tệp nào
 Chưa đăng ký vân tay.
@@ -2051,7 +2051,7 @@ Coba Lagi
 Cochée
 Çok fazla deneme yapıldı. Lütfen daha sonra tekrar deneyin.
 Colgar
-Collapse
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‎‏‏‎‏‏‎‏‏‏‏‏‏‏‎‎‏‎‏‎‎‏‎‏‎‎‏‏‎‏‏‏‎‏‏‏‏‏‏‏‏‎‎‎‎‏‏‎‎‎‎‏‎‎‎‏‏‎‏‎‎‏‎‎Collapse‎‏‎‎‏‎
 Collapse the bottom sheet
 Coloque a frente de sua identidade no enquadramento. Segure o telefone a uma distância de 12 a 25 centímetros do centro da frente de sua identidade.
 Coloque a frente do seu ID no quadro. Segure o telefone cerca de cinco a dez polegadas do centro da frente do seu ID.
@@ -2161,11 +2161,11 @@ Copy
 ‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‏‏‏‏‎‏‏‎‎‎‎‎‏‏‏‏‏‏‎‏‏‏‏‎‏‎‏‏‎‏‏‏‏‎‏‏‎‎‏‎‏‏‎‎‎‏‏‎‎‎‎‏‏‎‏‎‏‎‏‏‎Copy link‎‏‎‎‏‎
 Could not launch Play Store!
 Csúszka
-Ctrl +
+CTRL +
 Ctrl மற்றும்
 Ctrl +
 Ctrl + 
-‎Ctrl+‎
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‎‏‏‏‏‏‎‏‏‎‏‏‎‏‎‏‏‎‎‎‎‎‏‎‏‎‏‎‎‏‏‏‏‎‎‏‎‎‎‏‎‎‏‎‏‎‎‎‎‎‏‎‏‎‎‏‎‏‎‏‎‏‎‎Ctrl+‎‏‎‎‏‎
 Cuba semula
 cubic-bezier(0, 0, 0, 1)
 cubic-bezier(0, 0, 0.2, 1)
@@ -2348,7 +2348,7 @@ Dê sua avaliação!
 de.
 DEAKTİV
 Debes actualizar con la versión más reciente, descarga la versión nueva para iniciar sesión.
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‎‏‏‎‎‏‏‎‏‎‎‎‏‏‎‎‎‎‏‎‎‏‏‏‎‏‎‎‏‏‎‎‎‎‏‎‎‏‏‎‎‏‏‏‏‏‎‎‏‎‎‏‎‎‎‎‏‎‎‏‎‎Decline‎‏‎‎‏‎
+Decline
 Déconnexion
 Déconnexion du compte.
 Déconnexion.
@@ -2380,7 +2380,7 @@ Dela med
 Dela med %s
 Delen met
 Delen met %s
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‎‎‏‎‏‏‏‎‏‎‎‎‎‏‎‎‏‎‏‏‎‏‏‎‏‎‏‏‏‏‏‎‏‏‎‎‏‎‏‎‎‏‏‏‎‏‏‏‏‏‏‎‎‎‎‏‏‏‎‏‎‎‎delete‎‏‎‎‏‎
+Delete
 Delete 鍵
 Delete 键
 Deli link
@@ -2560,7 +2560,7 @@ Doigt non reconnu
 Dois toques no indicador para arrastar
 Dokumento peržiūra
 Dolazni poziv
-Done
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‎‎‎‎‏‎‎‎‏‏‏‏‎‎‎‎‎‎‎‎‎‎‏‏‎‏‏‏‎‎‏‏‎‏‎‎‏‏‏‎‎‎‎‏‎‎‎‏‏‏‎‎‏‎‎‎‏‎‎‎‎‎Done‎‏‎‎‏‎
 Đóng
 Đồng ý, hủy
 Donne-nous une note !
@@ -2742,7 +2742,7 @@ Enheten har inte stöd för pinkod, lösenord eller grafiskt lösenord.
 Enlace copiado en el portapapeles
 Enregistrer
 Enrere
-enter
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‎‏‏‏‎‏‏‎‏‎‏‎‏‏‏‎‏‎‏‏‏‏‏‏‏‎‏‏‎‎‎‎‏‏‎‎‏‏‎‏‏‎‏‏‏‏‏‎‏‏‏‎‏‎‏‎‎‎‎‏‏‎enter‎‏‎‎‏‎
 Enter your local settings here
 Enter 鍵
 Enter 键
@@ -2818,7 +2818,7 @@ Error desconocido
 Error encountered when saving JSON: %1$s
 Error sa Mga Serbisyo ng Google Play
 Error tidak diketahui
-Error: invalid
+Error: Invalid
 Error: no vàlid
 Error: no válida
 Error: No válido
@@ -2855,7 +2855,7 @@ Escolher uma app
 Esempio: %1$s
 Esimerkki: %1$s
 espace
-espacio
+Espacio
 espaço
 Espai
 Espandi a metà
@@ -3110,7 +3110,7 @@ Función +
 Función+
 Functie +
 Function மற்றும்
-Function+‎
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‎‏‏‏‎‏‎‎‏‏‎‏‎‏‎‎‎‎‎‏‏‏‏‎‎‎‎‎‏‏‎‎‎‏‏‎‎‏‎‎‏‏‎‎‏‎‎‏‎‎‎‏‏‎‎‏‎‎‎‏‏‏‎Function+‎‏‎‎‏‎
 Fungsi+
 Fungua katika kivinjari
 Fungua kwenye simu
@@ -3566,7 +3566,7 @@ Handgreep voor slepen
 Handtag
 Håndtag
 Håndtak
-Hang Up
+Hang up
 Hangalapú keresés
 Hape në shfletues
 Hape në telefon
@@ -4280,7 +4280,7 @@ Kezdés dátuma: %1$s
 Khansela
 Khetha amaminithi
 Khetha Ibanga
-Khetha Idethi
+Khetha idethi
 Khetha ihora
 Khetha insiza
 Khetha isikhathi
@@ -4815,11 +4815,11 @@ Mensagens
 Mensaje de chat
 Mensajes
 Mentés
-Menu +
+MENU +
 Menú +
 Menu மற்றும்
 Menú +
-Menu+‎
+Menu+
 Menú+
 Menü+
 Menua +
@@ -4849,12 +4849,12 @@ Messages
 Messaggi
 Messaggio Chat
 Messaggio non inviato
-META +
+Meta +
 Meta taustiņš +
 Meta மற்றும்
 Meta +
 Meta + 
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‏‎‏‎‎‎‏‎‏‏‎‏‏‎‏‏‏‎‎‎‏‎‎‎‏‎‎‎‎‏‏‏‏‎‎‏‏‎‎‏‎‎‎‎‎‏‎‏‎‎‏‎‎‏‏‏‏‏‏‎‎Meta+‎‏‎‎‏‎
+‎Meta+‎
 Méta+
 Meta-Taste +
 Methu tynnu llun. Trio eto os gwelwch yn dda.
@@ -4916,7 +4916,7 @@ Mở trên điện thoại
 Mở trong trình duyệt
 Möchtest du dich abmelden?
 Möchtest du die App verlassen?
-More options
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‎‏‏‎‏‎‏‎‎‏‎‎‎‎‏‎‎‎‏‎‏‎‏‎‏‏‏‏‏‏‏‎‏‏‎‎‏‏‎‏‏‎‎‎‎‏‎‎‏‎‏‏‏‏‏‎‏‎‎‏‎More options‎‏‎‎‏‎
 More than %1$d new notifications
 Mostra el menú desplegable
 Mostra il menu a discesa
@@ -5030,10 +5030,10 @@ Navigasi ke atas
 Navigasi ke tahun %1$d
 Navigasi ke tahun semasa %1$d
 Navigasi laman utama
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‏‎‎‏‎‏‏‏‏‎‎‎‏‎‎‏‎‎‏‎‏‎‎‎‎‏‏‎‏‎‏‏‎‎‏‎‎‎‏‎‏‎‏‏‏‎‏‎‎‎‎‏‏‎‏‏‏‏‏‏‎‎Navigate home‎‏‎‎‏‎
+Navigate home
 Navigate to current year %1$d
 Navigate to year %1$d
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‏‎‏‎‎‎‏‏‎‏‎‎‎‏‏‎‎‎‏‏‏‏‎‏‎‎‎‎‏‏‎‏‏‎‏‎‎‏‎‎‏‎‎‎‎‎‎‏‎‏‎‎‎‎‏‏‏‎‎‎‎‎Navigate up‎‏‎‎‏‎
+Navigate up
 Navigați la anul %1$d
 Navigați la anul actual %1$d
 Navigeerige praegusele aastale %1$d
@@ -5241,12 +5241,12 @@ No
 No commits found for this branch.
 No es posible ejecutar la aplicación %1$s sin los Servicios de Google Play, que no son compatibles con tu dispositivo.
 No file chosen
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‎‏‎‎‎‎‏‎‏‏‏‏‎‏‏‏‏‎‎‎‎‎‏‏‏‎‎‎‏‎‎‏‏‏‏‎‎‎‏‏‏‏‎‎‏‏‎‏‎‎‏‏‏‏‏‏‎‎‎‎‎‎No fingerprints enrolled.‎‏‎‎‏‎
+No fingerprints enrolled.
 No fue posible completar la solicitud. Inténtalo de nuevo.
 No hay experiencias jugadas recientemente. Abre la aplicación de Roblox para encontrar nuevas.
 No momento, esta experiência não pode ser compartilhada.
 No PIN, pattern or password set.
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‎‏‎‎‏‎‎‏‏‏‏‏‎‎‏‎‎‎‎‎‏‎‏‎‏‎‎‎‎‏‏‏‏‎‎‎‏‎‏‏‏‏‏‏‎‎‏‎‎‏‎‏‏‏‎‎‏‎‎‏‎No PIN, pattern, or password set.‎‏‎‎‏‎
+No PIN, pattern, or password set.
 No se estableció ningún PIN, patrón ni contraseña.
 No se ha definido el PIN, el patrón o la contraseña.
 No se ha registrado ninguna huella digital.
@@ -5277,7 +5277,7 @@ No, resume
 No, riprendi
 Nog opsies
 Nombre maximal de caractères dépassé : %1$d sur %2$d
-Non
+NON
 Non ci sono esperienze a cui hai giocato di recente. Apri l'app Roblox per scoprirne di nuove.
 Non cochée
 Non compresa nell'intervallo: %1$s
@@ -5309,7 +5309,7 @@ Not available
 Not checked
 Not now
 Not recognised
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‎‏‎‏‏‏‎‎‎‎‎‎‏‏‏‎‏‏‏‏‏‏‏‎‏‎‎‏‎‎‏‎‏‏‎‎‏‎‎‏‏‎‎‎‏‎‏‏‏‏‏‏‏‎‎‏‎‎‎‏‎Not recognized‎‏‎‎‏‎
+Not recognized
 Not ticked
 Not working?
 Nota aðgangsorð
@@ -5445,7 +5445,7 @@ Odaberite prijepodne ili poslijepodne
 Odaberite raspon
 Odaberite sat
 Odabir aplikacije
-Odabir datuma početka: %1$s – Odabir datuma završetka: %2$s
+Odabir datuma početka: %1$s – odabir datuma završetka: %2$s
 Odabir vremena
 Odabrani datum
 Odbaci
@@ -5472,14 +5472,14 @@ Odstranite %1$s
 Ödülünü kazanmaya çok yaklaştın! Çıkmak istediğinden emin misin?
 Odustani
 Of margar tilraunir. Reyndu aftur síðar.
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‏‎‏‎‏‎‎‎‎‎‏‎‎‎‏‏‏‎‏‏‎‎‏‏‎‏‏‎‏‎‎‎‎‎‏‏‎‏‎‏‏‎‏‏‏‎‎‏‎‎‏‏‎‎‏‏‏‎‏‏‎OFF‎‏‎‎‏‎
+OFF
 Oggi %1$s
 Ógilt snið.
 Ógilt svið.
 Ogiltigt format.
 Ogiltigt intervall.
 Ograničenje broja znakova premašuje %1$d od %2$d
-Ok
+OK
 Okänt fel
 Okay
 Oke
@@ -5493,7 +5493,7 @@ Omhoog navigeren
 Omogočanje storitev Google Play
 Omogoči
 Omogući
-Omogućite Google Play usluge
+Omogućite Google Play usluge
 Omogućivanje usluga Google Playa
 ON
 Ön
@@ -5506,7 +5506,7 @@ Ongeldige formaat.
 Ongeldige indeling.
 Ongeldige reeks.
 Onglet
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‏‎‏‏‏‏‎‏‎‏‏‎‏‏‏‏‏‏‏‎‏‎‎‎‏‎‏‏‎‎‏‏‏‏‏‎‎‎‎‎‏‎‏‏‏‎‎‎‏‎‏‎‎‏‎‏‏‏‏‏‎‎Ongoing call‎‏‎‎‏‎
+Ongoing call
 On-going call
 Onyesha menyu kunjuzi
 Onyesha nenosiri
@@ -5514,7 +5514,7 @@ Onyesha nenosiri
 Oortjie
 Opdater
 Opdater Google Play-tjenester
-Open in browser
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‎‏‏‏‏‎‏‎‏‏‏‏‎‎‎‎‏‎‎‏‏‎‏‎‏‏‏‎‎‎‏‏‎‎‎‏‏‏‎‎‏‎‏‎‏‎‏‏‎‎‏‏‏‎‎‎‏‎‏‎‏‎Open in browser‎‏‎‎‏‎
 Open on phone
 Openen in browser
 Openen op telefoon
@@ -5583,7 +5583,7 @@ Otvoriť v telefóne
 Otvoriť v prehliadači
 Otwórz na telefonie
 Otwórz w przeglądarce
-Oui
+OUI
 Oui, annuler
 Out of range: %1$s
 Ouvrir dans le navigateur
@@ -5746,10 +5746,10 @@ Passer au mois précédent
 Passer au mois suivant
 Passer en mode horloge pour la saisie de l'heure.
 Passer en mode saisie de texte pour la saisie de l'heure.
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‎‏‏‎‏‎‎‎‎‏‏‎‏‎‏‎‏‎‏‎‎‏‏‎‎‏‏‏‎‎‏‎‏‏‏‎‎‎‎‏‏‏‎‎‏‎‏‎‏‎‏‏‏‏‏‏‎‏‏‎‎Passkey‎‏‎‎‏‎
+Passkey
 Passnøkkel
 Passord
-Password
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‏‎‏‎‎‏‎‎‎‏‎‎‎‎‎‏‏‎‎‎‏‎‎‏‎‎‏‎‏‏‎‏‏‏‎‎‏‏‎‏‎‏‎‏‏‎‏‏‏‏‏‏‏‏‎‏‎‎‎‏‏‎Password‎‏‎‎‏‎
 Passwort
 Passwort anzeigen
 Passwort nutzen
@@ -6116,7 +6116,7 @@ Prikaz gesla
 Prikaz spustnega menija
 Prikaži lozinku
 Prikaži padajući izbornik
-Prikaži padajući meni
+Prikaži padajući meni
 Prikaži sve
 Prikaži zaporku
 Príklad: %1$s
@@ -6337,7 +6337,7 @@ Resmi kimliğinizin net bir fotoğrafını çekin. Bir mobil cihazla kamera çek
 Resmi kimliğinizin net bir fotoğrafını gönderin.
 Respinge
 Respon
-Responder
+RESPONDER
 Respostas do fórum
 Respuestas en el foro
 Restart App Required
@@ -6586,7 +6586,7 @@ Scheda secondaria
 Schließen
 Scopri %1$s su Roblox
 Scopri di più sul sito esterno
-Screening an incoming call
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‎‎‎‏‏‎‏‎‎‎‏‏‏‎‎‏‎‎‏‎‏‎‎‎‏‏‎‎‏‎‎‎‏‏‏‎‎‏‎‏‎‏‏‏‏‏‎‏‏‏‏‎‏‎‏‏‏‎‎‎Screening an incoming call‎‏‎‎‏‎
 SCV41
 SCV42
 SCV45
@@ -6620,7 +6620,7 @@ Search communities
 Search Experiences
 Search players
 ‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‎‎‏‎‎‏‏‎‎‏‏‏‏‏‎‎‏‎‎‏‎‎‎‎‎‎‏‎‏‎‎‏‏‏‎‏‏‎‏‎‎‎‏‏‎‎‎‎‎‎‏‏‎‎‏‏‎‏‏‎‏‏‎Search query‎‏‎‎‏‎
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‎‎‏‎‎‎‎‎‎‏‎‎‎‎‎‏‏‏‎‏‏‏‎‏‏‎‏‎‎‎‏‎‎‎‏‏‏‏‏‏‎‎‎‎‏‏‏‏‏‎‏‏‏‏‎‏‏‎‏‎‎‎Search…‎‏‎‎‏‎
+Search…
 Sebahagiannya ditandai
 Sebenzisa iphasiwedi
 Sebenzisa: %1$s
@@ -6749,7 +6749,7 @@ S'ha copiat l'enllaç al porta-retalls
 S'ha superat el límit de caràcters (%1$d de %2$d)
 Share link
 ‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‏‏‎‏‏‎‎‏‎‏‎‏‎‏‏‎‏‎‎‏‏‎‎‏‎‎‏‎‎‏‎‎‏‏‏‏‏‏‎‏‏‏‎‏‎‏‎‎‏‎‏‏‏‏‎‏‏‎‏‏‏‎Share with‎‏‎‎‏‎
-Share with %s
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‏‏‏‎‏‏‎‏‎‏‎‏‎‏‏‎‎‎‏‏‎‏‏‏‎‎‏‎‏‎‎‏‎‏‏‏‎‎‏‏‏‏‏‎‎‏‎‎‏‏‏‏‎‎‎‎‏‏‏‎‎‎Share with ‎‏‎‎‏‏‎%s‎‏‎‎‏‏‏‎‎‏‎‎‏‎
 Sheet Samping
 Shembull: %1$s
 Shfaq çdo gjë
@@ -6794,7 +6794,7 @@ Sien alles
 Şifre
 Şifre kullan
 Şifreyi göster
-Sign In
+Sign in
 Sign in with Google
 Signaler un contenu illégal ou un contenu préjudiciable aux enfants
 Signaler une annonce
@@ -6814,7 +6814,7 @@ Silent delivery during your Roblox 'Do Not Disturb' window. Turn off to stop rec
 Silent Notifications
 silin
 Sim
-Sim, Cancelar
+Sim, cancelar
 Simbolu taustiņš +
 Simbool+
 Şimdi değil
@@ -6949,7 +6949,7 @@ Sot %1$s
 Soumettez une photo claire de votre pièce d'identité gouvernementale.
 SourceSansPro-Regular.ttf
 Sovelluksella %1$s on ongelmia Google Play Palveluiden kanssa. Yritä uudelleen.
-Space
+space
 spacja
 Spara
 spasi
@@ -7078,10 +7078,10 @@ Switch to clock mode for the time input.
 Switch to next camera
 Switch to text input mode
 Switch to text input mode for the time input.
-SYM +
+Sym +
 Sym மற்றும்
 Sym +
-Sym+‎
+‎Sym+‎
 Symbol + 
 Sym-Taste +
 Sýna aðgangsorð
@@ -7270,9 +7270,9 @@ The IP address should be the local address of the machine running Studio and the
 
 IMPORTANT: This requires the "StudioUA" version of the Client to be installed from AppCenter. It WILL NOT work with any other version.
 Studio also must have the correct flags enabled.
-This device does not have a fingerprint sensor
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‏‎‏‏‏‏‎‎‎‎‏‏‎‏‏‏‎‏‏‎‎‏‏‏‏‏‎‎‏‏‏‎‎‏‏‎‎‎‎‎‎‎‏‏‏‏‎‏‏‏‏‎‏‎‎‏‏‏‏‏‎‎This device does not have a fingerprint sensor‎‏‎‎‏‎
 This device does not support PIN, pattern or password.
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‎‏‏‏‎‎‏‎‎‎‏‎‏‎‏‎‏‎‎‏‏‎‏‏‏‎‎‏‏‎‏‎‎‎‏‎‎‏‏‏‏‎‎‏‏‎‏‎‎‏‏‏‏‎‎‎‏‎‏‏‏‎‎‎This device does not support PIN, pattern, or password.‎‏‎‎‏‎
+This device does not support PIN, pattern, or password.
 This experience cannot be shared at this moment.
 This purchase was not completed.
 This will apply the fast flags of the loaded branch
@@ -7327,7 +7327,7 @@ TIL
 Til baka
 Tilbage
 Tilbake
-tillbaka
+Tillbaka
 Tillgänglighet för Google Plays tjänster
 Tilt your head to the left.
 Tilt your head to the right.
@@ -7400,7 +7400,7 @@ Tome una foto clara de su identificación gubernamental. La captura de cámara c
 Tome una foto clara del código de barras de su licencia de conducir.
 Tome una foto clara del reverso de su licencia de conducir.
 Ton message a été modéré et n'a pas été envoyé à %1$s
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‎‎‏‎‏‎‎‏‏‎‎‎‏‏‎‏‎‎‎‎‏‏‏‎‎‏‎‏‏‎‏‎‏‏‎‎‎‎‎‎‎‎‏‏‎‎‏‎‎‎‎‏‏‏‎‏‎‎‏‎‏‎Too many attempts. Please try again later.‎‏‎‎‏‎
+Too many attempts. Please try again later.
 Topluluklar
 Toplulukları ara
 Toque no sensor de digital
@@ -7631,7 +7631,7 @@ Usar senha
 Usar: %1$s
 Use Google Wallet
 Use Google Wallet?
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‏‎‎‏‎‎‎‎‎‏‏‏‎‎‏‎‎‎‎‎‎‎‎‎‏‏‏‏‎‎‎‎‎‏‎‏‏‏‎‏‏‎‏‏‏‏‎‏‎‏‏‏‏‏‏‎‎‏‎‎‏‎Use password‎‏‎‎‏‎
+Use password
 Use this photo
 Use: %1$s
 User Agent Settings
@@ -7830,7 +7830,7 @@ Veza je kopirana u međuspremnik
 Ví dụ: %1$s
 Viac než %1$d nových upozornení
 Více než %1$d nových oznámení
-Video
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‏‏‎‏‎‎‎‎‎‏‎‎‏‏‏‎‎‎‏‎‎‎‏‎‏‎‏‎‎‏‏‎‎‏‏‎‎‏‎‎‎‎‏‎‏‎‏‎‎‏‏‎‏‎‎‏‎‎‎‎‎‎Video‎‏‎‎‏‎
 Vídeo
 Vidéo
 Videó
@@ -7868,7 +7868,7 @@ Više od %1$d novih obavijesti
 Više opcija
 Vissa fil(er) kunde inte laddas upp på grund av ett oväntat fel.
 Vissa filer kunde inte läggas till på grund av ett oväntat fel.
-vissza
+Vissza
 Vista
 Vista previa del documento
 Visualização do documento
@@ -8159,12 +8159,8 @@ Zgjidh gamën
 Zgjidh një aplikacion
 Zgjidh orën
 Zgjidh paradite ose pasdite
-zgooglebinaryaaudiobatch4x747
-zgooglebinaryaaudionone747
-zgooglebinaryaaudiopowersaving747
-zgooglebinarycontrol747
-zgooglebinarymimalloc747
-zgooglebinaryrefreshmatching747
+zgooglebinarycontrol748
+zgooglebinaryrefreshmatching748
 Ziehpunkt
 Zijblad
 zintegration
@@ -9029,7 +9025,7 @@ Zwiń planszę dolną
 оруулах
 Отваряне в браузър
 Отваряне на телефона
-Ответить
+ОТВЕТИТЬ
 Отвори во прелистувач
 Отвори на телефонот
 Отвори на телефону
@@ -9591,7 +9587,7 @@ Zwiń planszę dolną
 Մեկնարկի ամսաթիվը – Ավարտի ամսաթիվը
 Մեկնարկի ամսաթվի ընտրություն՝ %1$s – Ավարտի ամսաթվի ընտրություն՝ %2$s
 Մերժել
-Միացնել
+ՄԻԱՑՆԵԼ
 Միացնել Google Play ծառայությունները
 Մուտք գործել
 Մուտք գործել Google-ով

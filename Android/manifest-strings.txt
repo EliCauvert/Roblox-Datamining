@@ -15,7 +15,7 @@
 :isolate
 :personaIsolate
 16
-2.747.1486
+2.748.1527
 9.0.0
 action
 activity
@@ -46,6 +46,7 @@ android.intent.action.MAIN
 android.intent.action.VIEW
 android.intent.category.BROWSABLE
 android.intent.category.DEFAULT
+android.intent.category.HOME
 android.intent.category.LAUNCHER
 android.max_aspect
 android.media.action.IMAGE_CAPTURE
@@ -115,7 +116,6 @@ authorities
 autoVerify
 backend:com.google.android.datatransport.cct.CctBackendFactory
 base,personasdk
-base__abi
 ca-app-pub-6934957019599250~2990093015
 category
 cct
@@ -129,7 +129,6 @@ com.android.vending.BILLING
 com.android.vending.billing.InAppBillingService.BIND
 com.android.vending.derived.apk.id
 com.android.vending.splits
-com.android.vending.splits.required
 com.appsflyer.referrer.INSTALL_PROVIDER
 com.facebook.ads.AudienceNetworkActivity
 com.facebook.katana
@@ -206,6 +205,7 @@ com.roblox.client.gmasdk.rewarded.RemoteRewardedAdActivity
 com.roblox.client.gmasdk.rewarded.RemoteRewardedAdService
 com.roblox.client.IncomingCallActivity
 com.roblox.client.NotificationStreamActivity
+com.roblox.client.ossearch.ActivityOSSearchShortcut
 com.roblox.client.permission.CONFIGURATION
 com.roblox.client.persona.provider
 com.roblox.client.personasdk.isolate.init
@@ -296,7 +296,6 @@ provider
 queries
 receiver
 required
-requiredSplitTypes
 requiresSmallestWidthDp
 resizeableActivity
 resource
@@ -313,8 +312,7 @@ showForAllUsers
 showOnLockScreen
 smallScreens
 sms
-splitTypes
-STAMP_TYPE_DISTRIBUTION_APK
+STAMP_TYPE_STANDALONE_APK
 stateNotNeeded
 supports-screens
 targetActivity
