@@ -74,7 +74,7 @@ rbxfsindex 1
 25	pirateIdleAnimation.rbxm	1989
 14	models/AccessoryAdjustment/Ring.rbxm	62028
 22	vatarContextMenu/AvatarContextArrow.rbxm	5220
-21	InExperience/InExperience.rbxm	15401092
+21	InExperience/InExperience.rbxm	15714082
 46	_checksum	128
 14	places/AbuseReportingTest.rbxl	54159
 21	Maquettes.rbxl	129262
@@ -799,7 +799,7 @@ rbxfsindex 1
 48	4.ktx	43804
 48	5.ktx	43804
 17	pc/fonts/NotoSansCJKjp-Regular.otf	16427228
-20	shared_compression_dictionaries/06a11b9007aec583915468186bc3ce7251250c16a99abf9d626c481e046d3ff9.dict	1559106
+20	shared_compression_dictionaries/a2efd5754a08f408724fb4ddddc139a9ece835ccb7fd620517255ab955187eee.dict	1584287
 20	terrain/materialTransitions.json	22721
 36	s.json	8910
 37	2022.json	15979
@@ -2910,5 +2910,5 @@ rbxfsindex 1
 24	idle.png	5324
 21	waypoint.png	14457
 18	whiteCircle.png	2593
-1	shaders/shaders_glsles3_web.pack	4930577
-17	webgpu.pack	31705416
+1	shaders/shaders_glsles3_web.pack	5171229
+17	webgpu.pack	32337360
