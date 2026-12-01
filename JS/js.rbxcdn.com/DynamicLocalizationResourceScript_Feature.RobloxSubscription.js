@@ -282,6 +282,13 @@ Roblox.LangDynamic["Feature.RobloxSubscription"] = {
     "Action.ViewAccount": "View account",
     "Description.FreePlusUntil": "Free Plus until {date}",
     "Description.KeepPlusBenefits": "Keep your Plus benefits for {price}/month",
-    "Action.Upgrade": "Upgrade"
+    "Action.Upgrade": "Upgrade",
+    "Description.PlusDaysBannerTitle": "Plus Days are here",
+    "Description.PlusDaysBannerBody": "3 new items every day, 24 hours only. Try Plus for free until {date} and explore its benefits.",
+    "Description.PlusDaysRestartTitle": "Restart Roblox",
+    "Description.PlusDaysRestartBody": "Close and reopen Roblox to see Plus Days. If you still don't see it, update the app.",
+    "Description.PlusDaysItemBody": "Free for Plus subscribers. Tap to redeem.",
+    "Description.PlusDaysItemClaimedBody": "Redeemed. Tap to equip item.",
+    "Description.PlusDaysItemTitle": "Today's Plus Days item"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.RobloxSubscription");

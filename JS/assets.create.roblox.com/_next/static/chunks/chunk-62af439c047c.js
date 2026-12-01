@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "ff6518b3-b825-e134-a1d7-62dcb273ae5c")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "b14745bd-f0df-ab24-7ee2-5c8d4f31a6bb")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 81849, e => {
@@ -15298,27 +15298,28 @@
                 collapsed: i,
                 onCreate: l,
                 onSortUpdate: s,
-                onWorkspaceSelect: u
+                onWorkspaceSelect: u,
+                onMenuOpenChange: c
             } = e, {
-                translate: c
-            } = (0, eV.A)(), [d, p] = (0, n.useState)(!1), [m, f] = (0, n.useState)(!1), [h, g] = (0, n.useState)(""), y = (0, n.useRef)(null), v = (0, n.useRef)(null), b = (0, n.useRef)(null), C = (0, n.useRef)(null), {
-                currentProduct: E,
-                sendEvent: w
+                translate: d
+            } = (0, eV.A)(), [p, m] = (0, n.useState)(!1), [f, h] = (0, n.useState)(!1), [g, y] = (0, n.useState)(""), v = (0, n.useRef)(null), b = (0, n.useRef)(null), C = (0, n.useRef)(null), E = (0, n.useRef)(null), {
+                currentProduct: w,
+                sendEvent: S
             } = tE(), {
-                drawerVariant: S,
-                enableCollapsedLabels: I,
-                isReady: A
-            } = nJ(), [x, T] = (0, n.useState)(!i);
-            i && x ? T(!1) : i || x || A || T(!0), (0, n.useEffect)(() => {
-                if (i || x) return;
-                let e = setTimeout(() => T(!0), 200);
+                drawerVariant: I,
+                enableCollapsedLabels: A,
+                isReady: x
+            } = nJ(), [T, k] = (0, n.useState)(!i);
+            i && T ? k(!1) : i || T || x || k(!0), (0, n.useEffect)(() => {
+                if (i || T) return;
+                let e = setTimeout(() => k(!0), 200);
                 return () => clearTimeout(e)
-            }, [i, x]);
-            let k = (0, n.useCallback)(() => {
-                    g(""), f(!1), p(!1)
-                }, []),
-                D = (0, n.useCallback)(() => {
-                    p(!0), w((e => {
+            }, [i, T]);
+            let D = (0, n.useCallback)(() => {
+                    y(""), h(!1), m(!1), null == c || c(!1)
+                }, [c]),
+                j = (0, n.useCallback)(() => {
+                    m(!0), null == c || c(!0), S((e => {
                         let {
                             surfaceProduct: t,
                             entrySource: n
@@ -15332,27 +15333,28 @@
                             }
                         }
                     })({
-                        surfaceProduct: E,
+                        surfaceProduct: w,
                         entrySource: nW
                     }))
-                }, [E, w]),
-                j = (0, n.useCallback)(e => {
-                    if (!e && m) {
-                        let e = C.current,
+                }, [w, c, S]);
+            (0, n.useEffect)(() => () => null == c ? void 0 : c(!1), [c]);
+            let _ = (0, n.useCallback)(e => {
+                    if (!e && f) {
+                        let e = E.current,
                             t = document.activeElement,
                             n = e => {
                                 var t, n, r;
-                                return e instanceof Node && (null != (t = null == (n = b.current) ? void 0 : n.contains(e)) ? t : null == (r = y.current) ? void 0 : r.contains(e))
+                                return e instanceof Node && (null != (t = null == (n = C.current) ? void 0 : n.contains(e)) ? t : null == (r = v.current) ? void 0 : r.contains(e))
                             };
                         if (n(e) || n(t)) return
                     }
-                    e ? D() : k()
-                }, [k, m, D]),
-                _ = (0, n.useCallback)(e => {
+                    e ? j() : D()
+                }, [D, f, j]),
+                F = (0, n.useCallback)(e => {
                     "Escape" === e.key && e.stopPropagation()
                 }, []),
-                F = (0, n.useCallback)(() => {
-                    k(), w((e => {
+                L = (0, n.useCallback)(() => {
+                    D(), S((e => {
                         let {
                             surfaceProduct: t,
                             entrySource: n
@@ -15366,96 +15368,96 @@
                             }
                         }
                     })({
-                        surfaceProduct: E,
+                        surfaceProduct: w,
                         entrySource: nW
                     })), l()
-                }, [k, l, E, w]),
-                L = (0, n.useCallback)(e => {
+                }, [D, l, w, S]),
+                R = (0, n.useCallback)(e => {
                     var t;
-                    f(e), e || null == (t = v.current) || t.focus()
+                    h(e), e || null == (t = b.current) || t.focus()
                 }, []),
-                R = (0, n.useCallback)(() => {
+                N = (0, n.useCallback)(() => {
                     var e;
-                    f(!1), null == (e = v.current) || e.focus()
+                    h(!1), null == (e = b.current) || e.focus()
                 }, []),
-                N = (0, n.useCallback)(e => {
-                    s(e), R()
-                }, [R, s]);
+                M = (0, n.useCallback)(e => {
+                    s(e), N()
+                }, [N, s]);
             (0, n.useEffect)(() => {
                 let e = e => {
-                    C.current = e.target
+                    E.current = e.target
                 };
                 return window.addEventListener("pointerdown", e, !0), () => window.removeEventListener("pointerdown", e, !0)
             }, []), (0, n.useEffect)(() => {
-                if (!m) return;
+                if (!f) return;
                 let e = e => {
-                    "Escape" === e.key && (e.preventDefault(), e.stopPropagation(), R())
+                    "Escape" === e.key && (e.preventDefault(), e.stopPropagation(), N())
                 };
                 return window.addEventListener("keydown", e, !0), () => window.removeEventListener("keydown", e, !0)
-            }, [R, m]);
-            let M = (0, n.useCallback)(e => {
-                    k(), u(e)
-                }, [k, u]),
-                P = (0, n.useCallback)(e => {
-                    g(e.target.value)
-                }, []),
+            }, [N, f]);
+            let P = (0, n.useCallback)(e => {
+                    D(), u(e)
+                }, [D, u]),
                 B = (0, n.useCallback)(e => {
-                    "Escape" !== e.key && e.stopPropagation()
+                    y(e.target.value)
                 }, []),
                 O = (0, n.useCallback)(e => {
-                    var t, n;
-                    e.preventDefault(), null == (n = y.current) || null == (t = n.querySelector('[role="menuitemcheckbox"][aria-checked="true"]')) || t.focus()
+                    "Escape" !== e.key && e.stopPropagation()
                 }, []),
-                H = n.default.createElement(n7, {
+                H = (0, n.useCallback)(e => {
+                    var t, n;
+                    e.preventDefault(), null == (n = v.current) || null == (t = n.querySelector('[role="menuitemcheckbox"][aria-checked="true"]')) || t.focus()
+                }, []),
+                U = n.default.createElement(n7, {
                     currentWorkspace: r,
-                    isSortMenuOpen: m,
-                    menuCardRef: y,
-                    searchText: h,
-                    sortButtonRef: v,
-                    sortContentRef: b,
+                    isSortMenuOpen: f,
+                    menuCardRef: v,
+                    searchText: g,
+                    sortButtonRef: b,
+                    sortContentRef: C,
                     sortBy: a,
-                    sortPopoverClassName: "temporary" === S ? re : void 0,
+                    sortPopoverClassName: "temporary" === I ? re : void 0,
                     workspaces: o,
-                    onClose: k,
-                    onCreate: F,
-                    onSearchChange: P,
-                    onSearchKeyDown: B,
-                    onSelect: M,
-                    onSortOpenChange: L,
-                    onSortSelect: N
+                    onClose: D,
+                    onCreate: L,
+                    onSearchChange: B,
+                    onSearchKeyDown: O,
+                    onSelect: P,
+                    onSortOpenChange: R,
+                    onSortSelect: M
                 }),
-                U = i && I;
+                z = i && A;
             return n.default.createElement("div", {
-                className: U ? void 0 : "width-full",
-                style: U ? n9 : void 0
+                className: z ? void 0 : "width-full",
+                style: z ? n9 : void 0
             }, n.default.createElement(e3.V, {
-                open: d,
-                onOpenChange: j
+                open: p,
+                onOpenChange: _
             }, n.default.createElement(e3.J, {
-                className: (0, e0.q)("group/interactable clip radius-medium relative flex height-[40px] min-height-[40px] max-height-[40px] items-center padding-y-none stroke-none bg-none content-inherit cursor-pointer text-align-x-left [transition:padding-left_200ms_var(--ease-standard-out)] focus-visible:[outline:2px_solid_var(--color-system-emphasis)] focus-visible:[outline-offset:-2px]", U ? "width-full min-width-[0px] padding-left-[0px] padding-right-[0px] justify-center" : "width-full padding-right-[28px]", i && !U && "padding-left-[var(--size-250)]", !i && "padding-left-[var(--size-350)]")
+                className: (0, e0.q)("group/interactable clip radius-medium relative flex height-[40px] min-height-[40px] max-height-[40px] items-center padding-y-none stroke-none bg-none content-inherit cursor-pointer text-align-x-left [transition:padding-left_200ms_var(--ease-standard-out)] focus-visible:[outline:2px_solid_var(--color-system-emphasis)] focus-visible:[outline-offset:-2px]", z ? "width-full min-width-[0px] padding-left-[0px] padding-right-[0px] justify-center" : "width-full padding-right-[28px]", i && !z && "padding-left-[var(--size-250)]", !i && "padding-left-[var(--size-350)]")
             }, n.default.createElement("span", {
                 "aria-hidden": !0,
                 className: "pointer-events-none absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)]"
             }), n.default.createElement(n2, {
-                centerIcon: i && I,
+                centerIcon: i && A,
                 collapsed: i,
                 variant: "smallLabel2",
                 workspace: r
-            }), x ? n.default.createElement(e6.f, {
+            }), T ? n.default.createElement(e6.f, {
                 "aria-hidden": !0,
                 className: "content-emphasis pointer-events-none absolute right-[12px] top-[50%] [transform:translateY(-50%)]",
-                name: d ? "icon-filled-chevron-small-up" : "icon-filled-chevron-small-down",
+                name: p ? "icon-filled-chevron-small-up" : "icon-filled-chevron-small-down",
                 size: "Small"
             }) : null), n.default.createElement(e3.T, {
                 align: "start",
-                "aria-label": null != (t = r.creatorName) ? t : c("Label.SortGroupsBy"),
-                className: (0, e0.q)("outline-none", "temporary" === S && re),
+                "aria-label": null != (t = r.creatorName) ? t : d("Label.SortGroupsBy"),
+                className: (0, e0.q)("outline-none", "temporary" === I && re),
                 collisionPadding: 8,
                 side: "bottom",
                 sideOffset: 4,
-                onKeyDown: _,
-                onOpenAutoFocus: O
-            }, d ? H : null)))
+                onKeyDown: F,
+                onOpenAutoFocus: H
+            }, p ? U : null)))
         },
         rn = (0, a.f)()(() => ({
             loading: {
@@ -15464,37 +15466,39 @@
         })),
         rr = e => {
             let {
-                collapsed: t
+                collapsed: t,
+                onMenuOpenChange: r
             } = e, {
                 classes: {
-                    loading: r
+                    loading: o
                 }
             } = rn(), {
                 Dashboard: {
-                    createGroups: o
+                    createGroups: a
                 }
             } = t2(), {
-                sort: a,
-                setSort: i,
-                workspaces: l,
-                currentWorkspace: s,
-                isLoading: u,
-                setCurrentWorkspace: c
-            } = nn(), d = (0, n.useCallback)(() => {
-                /^https?:\/\//.test(o) ? window.location.assign(o) : eU.default.push(o)
-            }, [o]);
-            return null === l || u ? n.default.createElement("div", {
-                className: r
+                sort: i,
+                setSort: l,
+                workspaces: s,
+                currentWorkspace: u,
+                isLoading: c,
+                setCurrentWorkspace: d
+            } = nn(), p = (0, n.useCallback)(() => {
+                /^https?:\/\//.test(a) ? window.location.assign(a) : eU.default.push(a)
+            }, [a]);
+            return null === s || c ? n.default.createElement("div", {
+                className: o
             }, n.default.createElement(f.f, {
                 color: "secondary"
             })) : n.default.createElement(rt, {
                 collapsed: t,
-                currentWorkspace: s,
-                workspaces: l,
-                sortBy: a,
-                onSortUpdate: i,
-                onCreate: d,
-                onWorkspaceSelect: c
+                currentWorkspace: u,
+                workspaces: s,
+                sortBy: i,
+                onSortUpdate: l,
+                onCreate: p,
+                onWorkspaceSelect: d,
+                onMenuOpenChange: r
             })
         },
         ro = new Set(["GB", "GG", "IM", "JE"]),
@@ -16028,115 +16032,116 @@
                 stickyHeader: i = !1,
                 openStudio: s,
                 sendEvent: u,
-                login: c
+                login: c,
+                onWorkspaceMenuOpenChange: d
             } = e, {
-                cx: d,
+                cx: m,
                 classes: {
-                    railBody: m,
-                    railContainer: f,
-                    railHeader: h,
-                    railContainerIconOnly: g,
-                    railContainerLabeledCollapse: y,
-                    railContainerLabels: I,
-                    railContainerSticky: A,
-                    railContainerTransition: x,
-                    railFooter: T
+                    railBody: f,
+                    railContainer: h,
+                    railHeader: g,
+                    railContainerIconOnly: y,
+                    railContainerLabeledCollapse: I,
+                    railContainerLabels: A,
+                    railContainerSticky: x,
+                    railContainerTransition: T,
+                    railFooter: k
                 }
             } = rS(), {
                 classes: {
-                    scroll: k
+                    scroll: D
                 }
             } = tw(), {
-                iconOnly: D,
-                primaryRailCompact: j,
-                drawerVariant: _,
-                enableCollapsedLabels: F,
-                allToolsOpen: L,
-                learnOpen: R,
-                isReady: N,
-                shouldAnimate: M,
-                setIconOnly: P,
-                setLearnOpen: B,
-                setAllToolsOpen: O,
-                setPrimaryRailOpen: H
+                iconOnly: j,
+                primaryRailCompact: _,
+                drawerVariant: F,
+                enableCollapsedLabels: L,
+                allToolsOpen: R,
+                learnOpen: N,
+                isReady: M,
+                shouldAnimate: P,
+                setIconOnly: B,
+                setLearnOpen: O,
+                setAllToolsOpen: H,
+                setPrimaryRailOpen: U
             } = nJ(), {
-                creatorWalletsNavigation: U,
-                currentProduct: z,
-                disableProducts: V,
-                enableNavigationReorder: q
+                creatorWalletsNavigation: z,
+                currentProduct: V,
+                disableProducts: q,
+                enableNavigationReorder: W
             } = tE(), {
                 currentWorkspace: {
-                    creatorType: W
+                    creatorType: G
                 }
             } = nn(), {
-                translate: G
-            } = (0, eV.A)(), K = (0, p.f)(e => e.breakpoints.down("Medium")), [J, Z] = (0, n.useState)(D);
+                translate: K
+            } = (0, eV.A)(), J = (0, p.f)(e => e.breakpoints.down("Medium")), [Z, X] = (0, n.useState)(j);
             (0, n.useEffect)(() => {
-                if (D === J) return;
-                let e = setTimeout(() => Z(D), 47 * !!M);
+                if (j === Z) return;
+                let e = setTimeout(() => X(j), 47 * !!P);
                 return () => clearTimeout(e)
-            }, [D, M, J]);
+            }, [j, P, Z]);
             let {
-                Dashboard: X,
-                Store: Y,
-                Forum: $,
-                Ads: Q,
-                Roblox: ee,
-                Documentation: et
-            } = t2(), en = ["Documentation", "Assistant"].includes(z), [er, eo] = (0, n.useState)(null), ea = (0, n.useCallback)((e, t) => {
-                u(n_(e)), null != t && eo(t), "temporary" === _ && "Learn" !== e && H(!1), "Learn" === e ? en && B(!0) : B(!1)
-            }, [_, u, B, H, en]), ei = (0, n.useMemo)(() => {
-                if (R) return "Documentation";
-                if (t.startsWith(X.updates)) return t$;
-                if (z === tX) {
+                Dashboard: Y,
+                Store: $,
+                Forum: Q,
+                Ads: ee,
+                Roblox: et,
+                Documentation: en
+            } = t2(), er = ["Documentation", "Assistant"].includes(V), [eo, ea] = (0, n.useState)(null), ei = (0, n.useCallback)((e, t) => {
+                u(n_(e)), null != t && ea(t), "temporary" === F && "Learn" !== e && U(!1), "Learn" === e ? er && O(!0) : O(!1)
+            }, [F, u, O, U, er]), el = (0, n.useMemo)(() => {
+                if (N) return "Documentation";
+                if (t.startsWith(Y.updates)) return t$;
+                if (V === tX) {
                     let e;
-                    if (t.startsWith(X.creations)) return "Creations";
-                    if (t.startsWith(X.analytics)) return "Analytics";
-                    if (e = (null == U ? void 0 : U.visible) === !0, rF.includes(t) || e && rL.some(e => t === e || t.startsWith("".concat(e, "/")))) return "Finances";
-                    if (t.startsWith(X.collaborations)) return "Collaboration"
+                    if (t.startsWith(Y.creations)) return "Creations";
+                    if (t.startsWith(Y.analytics)) return "Analytics";
+                    if (e = (null == z ? void 0 : z.visible) === !0, rF.includes(t) || e && rL.some(e => t === e || t.startsWith("".concat(e, "/")))) return "Finances";
+                    if (t.startsWith(Y.collaborations)) return "Collaboration"
                 }
-                return [tZ, "Documentation", tY, "Forum", tQ, t$, "Talent"].includes(z) ? z : null
-            }, [R, z, t, X.creations, X.analytics, X.collaborations, X.updates, null == U ? void 0 : U.visible]);
-            null != er && ei === er && eo(null);
-            let el = null != er ? er : ei;
+                return [tZ, "Documentation", tY, "Forum", tQ, t$, "Talent"].includes(V) ? V : null
+            }, [N, V, t, Y.creations, Y.analytics, Y.collaborations, Y.updates, null == z ? void 0 : z.visible]);
+            null != eo && el === eo && ea(null);
+            let es = null != eo ? eo : el;
             if ((0, n.useEffect)(() => {
                     let e = eU.default.events;
                     if (!e) return;
                     let t = () => {
-                        eo(null)
+                        ea(null)
                     };
                     return e.on("routeChangeError", t), () => {
                         e.off("routeChangeError", t)
                     }
                 }, []), o) return n.default.createElement(l.f, {
                 classes: {
-                    root: d(k, f, {
-                        [x]: N,
-                        [g]: j || D,
-                        [y]: F && (j || D)
+                    root: m(D, h, {
+                        [T]: M,
+                        [y]: _ || j,
+                        [I]: L && (_ || j)
                     })
                 }
             }, n.default.createElement(rI, {
-                compact: j,
+                compact: _,
                 icon: n.default.createElement(v.f, null),
-                label: G("Label.Creator"),
-                onClick: () => ea("Header"),
-                href: X.home
+                label: K("Label.Creator"),
+                onClick: () => ei("Header"),
+                href: Y.home
             }));
-            let es = {
+            let eu = {
                     Home: n.default.createElement(rx, {
-                        enableAnimation: N && M,
-                        compact: j,
+                        enableAnimation: M && P,
+                        compact: _,
                         icon: n.default.createElement(w.f, null),
-                        active: "Home" === el,
+                        active: "Home" === es,
                         activeIcon: n.default.createElement(E.f, null),
-                        label: G("Heading.Home"),
-                        onClick: () => ea("Home", "Home"),
-                        href: X.home
+                        label: K("Heading.Home"),
+                        onClick: () => ei("Home", "Home"),
+                        href: Y.home
                     }),
                     Creations: r && n.default.createElement(rx, {
-                        enableAnimation: N && M,
-                        compact: j,
+                        enableAnimation: M && P,
+                        compact: _,
                         icon: n.default.createElement(e6.f, {
                             name: "icon-regular-folder",
                             size: "Medium"
@@ -16145,14 +16150,14 @@
                             name: "icon-filled-folder",
                             size: "Medium"
                         }),
-                        active: "Creations" === el,
-                        label: G("Heading.Creations"),
-                        onClick: () => ea("Creations", "Creations"),
-                        href: X.creations
+                        active: "Creations" === es,
+                        label: K("Heading.Creations"),
+                        onClick: () => ei("Creations", "Creations"),
+                        href: Y.creations
                     }),
                     Learn: n.default.createElement(rx, {
-                        enableAnimation: N && M,
-                        compact: j,
+                        enableAnimation: M && P,
+                        compact: _,
                         icon: n.default.createElement(e6.f, {
                             name: "icon-regular-book-open",
                             size: "Medium"
@@ -16161,14 +16166,14 @@
                             name: "icon-filled-book-open",
                             size: "Medium"
                         }),
-                        active: "Documentation" === el,
-                        label: G("Heading.Learn"),
-                        onClick: () => ea("Learn", "Documentation"),
-                        href: et.home
+                        active: "Documentation" === es,
+                        label: K("Heading.Learn"),
+                        onClick: () => ei("Learn", "Documentation"),
+                        href: en.home
                     }),
-                    Store: !(null == V ? void 0 : V.includes(tY)) && n.default.createElement(rx, {
-                        enableAnimation: N && M,
-                        compact: j,
+                    Store: !(null == q ? void 0 : q.includes(tY)) && n.default.createElement(rx, {
+                        enableAnimation: M && P,
+                        compact: _,
                         icon: n.default.createElement(e6.f, {
                             name: "icon-regular-shopping-basket",
                             size: "Medium"
@@ -16177,24 +16182,24 @@
                             name: "icon-filled-shopping-basket",
                             size: "Medium"
                         }),
-                        active: "Store" === el,
-                        label: G("Heading.Store"),
-                        onClick: () => ea("Store", "Store"),
-                        href: Y.home
-                    }),
-                    Forum: n.default.createElement(rx, {
-                        enableAnimation: N && M,
-                        compact: j,
-                        icon: n.default.createElement(C.f, null),
-                        activeIcon: n.default.createElement(b.f, null),
-                        active: "Forum" === el,
-                        label: G("Heading.Forums"),
-                        onClick: () => ea("Forum", "Forum"),
+                        active: "Store" === es,
+                        label: K("Heading.Store"),
+                        onClick: () => ei("Store", "Store"),
                         href: $.home
                     }),
+                    Forum: n.default.createElement(rx, {
+                        enableAnimation: M && P,
+                        compact: _,
+                        icon: n.default.createElement(C.f, null),
+                        activeIcon: n.default.createElement(b.f, null),
+                        active: "Forum" === es,
+                        label: K("Heading.Forums"),
+                        onClick: () => ei("Forum", "Forum"),
+                        href: Q.home
+                    }),
                     Updates: n.default.createElement(rx, {
-                        enableAnimation: N && M,
-                        compact: j,
+                        enableAnimation: M && P,
+                        compact: _,
                         icon: n.default.createElement(e6.f, {
                             name: "icon-regular-megaphone-cheer",
                             size: "Medium"
@@ -16203,24 +16208,24 @@
                             name: "icon-filled-megaphone-cheer",
                             size: "Medium"
                         }),
-                        active: el === t$,
-                        label: G("Heading.Updates"),
-                        onClick: () => ea(t$, t$),
-                        href: X.updates
+                        active: es === t$,
+                        label: K("Heading.Updates"),
+                        onClick: () => ei(t$, t$),
+                        href: Y.updates
                     }),
                     Finances: r && n.default.createElement(rx, {
-                        enableAnimation: N && M,
-                        compact: j,
+                        enableAnimation: M && P,
+                        compact: _,
                         icon: n.default.createElement(rl, null),
                         activeIcon: n.default.createElement(rs, null),
-                        active: "Finances" === el,
-                        label: G("Heading.Finances"),
-                        onClick: () => ea("Finances", "Finances"),
-                        href: W === t4 ? X.groupPayouts : X.finances
+                        active: "Finances" === es,
+                        label: K("Heading.Finances"),
+                        onClick: () => ei("Finances", "Finances"),
+                        href: G === t4 ? Y.groupPayouts : Y.finances
                     }),
                     Analytics: r && n.default.createElement(rx, {
-                        enableAnimation: N && M,
-                        compact: j,
+                        enableAnimation: M && P,
+                        compact: _,
                         icon: n.default.createElement(e6.f, {
                             name: "icon-regular-chart-three-vertical-bars",
                             size: "Medium"
@@ -16229,14 +16234,14 @@
                             name: "icon-filled-chart-three-vertical-bars",
                             size: "Medium"
                         }),
-                        active: "Analytics" === el,
-                        label: G("Title.Analytics"),
-                        onClick: () => ea("Analytics", "Analytics"),
-                        href: X.analytics
+                        active: "Analytics" === es,
+                        label: K("Title.Analytics"),
+                        onClick: () => ei("Analytics", "Analytics"),
+                        href: Y.analytics
                     }),
-                    Collaboration: r && W === t4 && n.default.createElement(rx, {
-                        enableAnimation: N && M,
-                        compact: j,
+                    Collaboration: r && G === t4 && n.default.createElement(rx, {
+                        enableAnimation: M && P,
+                        compact: _,
                         icon: n.default.createElement(e6.f, {
                             name: "icon-regular-two-people",
                             size: "Medium"
@@ -16245,15 +16250,15 @@
                             name: "icon-filled-two-people",
                             size: "Medium"
                         }),
-                        active: "Collaboration" === el,
-                        label: G("Heading.Collaboration"),
-                        onClick: () => ea("Collaboration", "Collaboration"),
-                        href: X.groupProfile
+                        active: "Collaboration" === es,
+                        label: K("Heading.Collaboration"),
+                        onClick: () => ei("Collaboration", "Collaboration"),
+                        href: Y.groupProfile
                     }),
                     Ads: r && n.default.createElement(rx, {
-                        enableAnimation: N && M,
-                        compact: j,
-                        active: el === tQ,
+                        enableAnimation: M && P,
+                        compact: _,
+                        active: es === tQ,
                         icon: n.default.createElement(e6.f, {
                             name: "icon-regular-circle-line-target-cursor",
                             size: "Medium"
@@ -16262,123 +16267,124 @@
                             name: "icon-filled-circle-line-target-cursor",
                             size: "Medium"
                         }),
-                        label: G("Heading.Ads"),
-                        onClick: () => ea("Ads", tQ),
-                        href: Q.home
+                        label: K("Heading.Ads"),
+                        onClick: () => ei("Ads", tQ),
+                        href: ee.home
                     }),
-                    MainDivider: r && "temporary" !== _ && n.default.createElement("div", {
+                    MainDivider: r && "temporary" !== F && n.default.createElement("div", {
                         className: "padding-y-small width-full"
                     }, n.default.createElement(e7.f, null)),
-                    ToolsDivider: r && "temporary" !== _ && n.default.createElement("div", {
+                    ToolsDivider: r && "temporary" !== F && n.default.createElement("div", {
                         className: "padding-y-small width-full"
                     }, n.default.createElement(e7.f, null))
                 },
-                eu = r ? n.default.createElement(rr, {
-                    collapsed: j
+                ec = r ? n.default.createElement(rr, {
+                    collapsed: _,
+                    onMenuOpenChange: d
                 }) : null,
-                ec = n.default.createElement(n.default.Fragment, null, n.default.createElement(rI, {
-                    compact: j,
-                    enableAnimation: N,
+                ed = n.default.createElement(n.default.Fragment, null, n.default.createElement(rI, {
+                    compact: _,
+                    enableAnimation: M,
                     icon: n.default.createElement(v.f, null),
-                    label: G("Label.Creator"),
-                    onClick: () => ea("Header"),
-                    href: X.home
-                }), i && eu),
-                ed = n.default.createElement(n.default.Fragment, null, !i && eu, (q ? rc : ru).map(e => n.default.createElement(n.default.Fragment, {
+                    label: K("Label.Creator"),
+                    onClick: () => ei("Header"),
+                    href: Y.home
+                }), i && ec),
+                ep = n.default.createElement(n.default.Fragment, null, !i && ec, (W ? rc : ru).map(e => n.default.createElement(n.default.Fragment, {
                     key: e
-                }, es[e])), r ? n.default.createElement(rx, {
-                    enableAnimation: N && M,
-                    compact: j,
+                }, eu[e])), r ? n.default.createElement(rx, {
+                    enableAnimation: M && P,
+                    compact: _,
                     icon: n.default.createElement(e6.f, {
                         name: "icon-regular-three-dots-horizontal",
                         size: "Medium"
                     }),
-                    label: G("Heading.AllTools"),
+                    label: K("Heading.AllTools"),
                     onClick: () => {
-                        u(n_("AllTools")), O(!L)
+                        u(n_("AllTools")), H(!R)
                     }
-                }) : F ? n.default.createElement(rx, {
-                    enableAnimation: N && M,
-                    compact: j,
+                }) : L ? n.default.createElement(rx, {
+                    enableAnimation: M && P,
+                    compact: _,
                     icon: n.default.createElement(e6.f, {
                         name: "icon-regular-arrow-right-to-portrait-rectangle",
                         size: "Medium"
                     }),
-                    label: G("Action.LogIn"),
+                    label: K("Action.LogIn"),
                     onClick: () => {
                         u(n_("AllToolsLogin")), c()
                     }
                 }) : n.default.createElement(r_, {
-                    enableAnimation: N && M,
+                    enableAnimation: M && P,
                     onClick: () => {
                         u(n_("AllToolsLogin")), c()
                     }
                 })),
-                ep = n.default.createElement(n.default.Fragment, null, n.default.createElement(rx, {
-                    enableAnimation: N && M,
+                em = n.default.createElement(n.default.Fragment, null, n.default.createElement(rx, {
+                    enableAnimation: M && P,
                     bottom: !0,
-                    compact: j,
+                    compact: _,
                     icon: n.default.createElement(v.f, null),
-                    label: G("Label.RobloxWebsite"),
-                    onClick: () => ea("RobloxWebsite"),
-                    href: ee.home
-                }), !K && n.default.createElement(rx, {
-                    enableAnimation: N && M,
-                    compact: j,
+                    label: K("Label.RobloxWebsite"),
+                    onClick: () => ei("RobloxWebsite"),
+                    href: et.home
+                }), !J && n.default.createElement(rx, {
+                    enableAnimation: M && P,
+                    compact: _,
                     icon: n.default.createElement(S.f, null),
-                    label: G("Heading.Studio"),
+                    label: K("Heading.Studio"),
                     onClick: () => {
-                        ea("studio"), s()
+                        ei("studio"), s()
                     }
-                }), "persistent" === _ && n.default.createElement(rx, {
-                    enableAnimation: N && M,
-                    compact: j,
+                }), "persistent" === F && n.default.createElement(rx, {
+                    enableAnimation: M && P,
+                    compact: _,
                     icon: n.default.createElement(e6.f, {
-                        name: D ? "icon-regular-sidebar" : "icon-filled-sidebar",
+                        name: j ? "icon-regular-sidebar" : "icon-filled-sidebar",
                         size: "Medium"
                     }),
-                    label: G(J ? "Label.Show" : "Label.HideSidebar"),
-                    tooltip: J ? G("Label.ShowSidebar") : void 0,
+                    label: K(Z ? "Label.Show" : "Label.HideSidebar"),
+                    tooltip: Z ? K("Label.ShowSidebar") : void 0,
                     onClick: () => {
-                        let e = !D;
+                        let e = !j;
                         u({
                             eventType: "clickNavPrimaryRailCollapse",
                             context: "click",
                             eventValue: e ? "collapse" : "expand"
-                        }), P(e);
+                        }), B(e);
                         try {
                             localStorage.setItem(tN, String(e))
                         } catch (e) {}
                     }
                 })),
-                em = i || a,
-                ef = n.default.createElement(n.default.Fragment, null, !i && ec, ed, !a && ep);
+                ef = i || a,
+                eh = n.default.createElement(n.default.Fragment, null, !i && ed, ep, !a && em);
             return n.default.createElement(l.f, {
                 classes: {
-                    root: d({
-                        [k]: !em
-                    }, f, {
-                        [A]: em,
-                        [x]: N,
-                        [g]: j || D,
-                        [y]: F && (j || D),
-                        [I]: F
+                    root: m({
+                        [D]: !ef
+                    }, h, {
+                        [x]: ef,
+                        [T]: M,
+                        [y]: _ || j,
+                        [I]: L && (_ || j),
+                        [A]: L
                     })
                 }
             }, i && n.default.createElement("div", {
                 "data-testid": "primary-rail-header",
-                className: h
-            }, ec), em ? n.default.createElement("div", {
+                className: g
+            }, ed), ef ? n.default.createElement("div", {
                 "data-testid": "primary-rail-body",
-                className: d(m, {
-                    [I]: F
+                className: m(f, {
+                    [A]: L
                 })
-            }, ef) : ef, a && n.default.createElement("div", {
+            }, eh) : eh, a && n.default.createElement("div", {
                 "data-testid": "primary-rail-footer",
-                className: d(T, {
-                    [I]: F
+                className: m(k, {
+                    [A]: L
                 })
-            }, ep))
+            }, em))
         },
         rN = (0, a.f)()(e => ({
             container: {
@@ -16440,7 +16446,10 @@
                 width: 293
             }
         })),
-        rM = e => {
+        rM = {
+            disableEnforceFocus: !0
+        },
+        rP = e => {
             let {
                 pathname: t,
                 secondarySize: r = "small",
@@ -16502,9 +16511,11 @@
                     parameters: n
                 })), N()
             }, [N, a]);
-            return (0, n.useEffect)(() => {
+            (0, n.useEffect)(() => {
                 f(y)
-            }, [y, f]), n.default.createElement(l.f, {
+            }, [y, f]);
+            let [P, B] = (0, n.useState)(!1), O = P ? rM : void 0;
+            return n.default.createElement(l.f, {
                 classes: {
                     root: I
                 }
@@ -16515,6 +16526,7 @@
                 classes: {
                     docked: j
                 },
+                ModalProps: O,
                 SlideProps: E,
                 PaperProps: {
                     classes: {
@@ -16533,7 +16545,8 @@
                 openStudio: o,
                 sendEvent: a,
                 stickyFooter: m,
-                stickyHeader: m
+                stickyHeader: m,
+                onWorkspaceMenuOpenChange: B
             })), i && n.default.createElement(l.f, {
                 classes: {
                     root: S(_, {
@@ -16549,6 +16562,7 @@
                 classes: {
                     root: k
                 },
+                ModalProps: O,
                 SlideProps: w,
                 PaperProps: {
                     classes: {
@@ -16564,8 +16578,8 @@
                 onClose: () => g(!1)
             }))))
         },
-        rP = (0, n.createContext)({}),
-        rB = e => {
+        rB = (0, n.createContext)({}),
+        rO = e => {
             let {
                 children: t
             } = e, {
@@ -16582,16 +16596,16 @@
             }, [r, o]), i = (0, n.useMemo)(() => ({
                 notificationClient: a
             }), [a]);
-            return n.default.createElement(rP.Provider, {
+            return n.default.createElement(rB.Provider, {
                 value: i
             }, t)
         },
-        rO = () => {
-            let e = (0, n.useContext)(rP);
+        rH = () => {
+            let e = (0, n.useContext)(rB);
             if (null == e.notificationClient) throw Error("useNotificationClient must be used within a NotificationClientProvider");
             return e
         },
-        rH = new class {
+        rU = new class {
             on(e, t) {
                 this.listeners[e].add(t)
             }
@@ -16614,7 +16628,7 @@
                 })
             }
         },
-        rU = e => {
+        rz = e => {
             let {
                 content: t
             } = e, {
@@ -16622,7 +16636,7 @@
             } = (0, eV.A)();
             return n.default.createElement(n.default.Fragment, null, r(t))
         },
-        rz = (0, n.createContext)({
+        rV = (0, n.createContext)({
             anchorRef: null,
             buttonId: "",
             isLastMovementKeyboard: !1,
@@ -16642,8 +16656,8 @@
                 throw Error("Not implemented")
             }
         });
-    rz.displayName = "TopNavigationDropdownTab";
-    let rV = e => {
+    rV.displayName = "TopNavigationDropdownTab";
+    let rq = e => {
             let {
                 anchorRef: t,
                 buttonId: r,
@@ -16668,11 +16682,11 @@
                 onMouseLeaveMenu: d,
                 onKeyDownMenu: p
             }), [t, r, a, i, l, s, u, c, d, p]);
-            return n.default.createElement(rz.Provider, {
+            return n.default.createElement(rV.Provider, {
                 value: m
             }, o)
         },
-        rq = (0, a.f)()((e, t) => {
+        rW = (0, a.f)()((e, t) => {
             let {
                 menuMinWidth: n
             } = t;
@@ -16682,7 +16696,7 @@
                 }
             }
         }),
-        rW = (0, a.f)()(() => ({
+        rG = (0, a.f)()(() => ({
             menuList: {
                 pointerEvents: "auto"
             },
@@ -16690,9 +16704,9 @@
                 pointerEvents: "none"
             }
         })),
-        rG = (e, t) => null != e && null !== t,
-        rK = (e, t) => "" === t || "/" === t ? e : "".concat(e, "/").concat(t.replace(/^\//, "")),
-        rJ = e => {
+        rK = (e, t) => null != e && null !== t,
+        rJ = (e, t) => "" === t || "/" === t ? e : "".concat(e, "/").concat(t.replace(/^\//, "")),
+        rZ = e => {
             let {
                 items: t
             } = e, {
@@ -16706,18 +16720,18 @@
                 onMouseEnterMenu: d,
                 onMouseLeaveMenu: p,
                 onKeyDownMenu: m
-            } = (0, n.useContext)(rz), {
+            } = (0, n.useContext)(rV), {
                 sendEvent: f
             } = tE(), {
                 classes: {
                     popoverStyle: h,
                     menuList: g
                 }
-            } = rW(), y = (0, n.useCallback)(() => {
+            } = rG(), y = (0, n.useCallback)(() => {
                 c(!1)
             }, [c]), v = (0, n.useCallback)(e => {
-                rG(e.path, u) && (f(nH(u.key, e.path)), setTimeout(() => {
-                    y(), window.open(rK(u.href, e.path), "_self")
+                rK(e.path, u) && (f(nH(u.key, e.path)), setTimeout(() => {
+                    y(), window.open(rJ(u.href, e.path), "_self")
                 }, 100))
             }, [y, f, u]);
             return n.default.createElement(x.f, {
@@ -16755,10 +16769,10 @@
                 },
                 key: e.title,
                 component: "a",
-                href: rG(e.path, u) ? rK(u.href, e.path) : void 0
+                href: rK(e.path, u) ? rJ(u.href, e.path) : void 0
             }, e.title)), r < t.length - 1 ? n.default.createElement(s.f, null) : null]))
         },
-        rZ = (0, a.f)()(e => ({
+        rX = (0, a.f)()(e => ({
             listItem: {
                 paddingTop: e.spacing(1.5),
                 paddingBottom: e.spacing(1.5)
@@ -16767,7 +16781,7 @@
                 padding: e.spacing(.5, 0)
             }
         })),
-        rX = e => {
+        rY = e => {
             let {
                 translatedItems: t,
                 tab: r
@@ -16776,11 +16790,11 @@
                     listItem: o,
                     dividerContainer: a
                 }
-            } = rZ(), {
+            } = rX(), {
                 sendEvent: l
             } = tE(), u = (0, n.useCallback)(e => {
                 l(nH(r.key, e.path)), setTimeout(() => {
-                    window.open(rK(r.href, e.path), "_self")
+                    window.open(rJ(r.href, e.path), "_self")
                 }, 100)
             }, [l, r]);
             return n.default.createElement(k.f, null, t.map((e, l) => n.default.createElement(n.default.Fragment, {
@@ -16792,7 +16806,7 @@
                     root: o
                 }
             }, n.default.createElement(j.f, {
-                href: rK(r.href, e.path),
+                href: rJ(r.href, e.path),
                 color: "inherit",
                 underline: "none"
             }, n.default.createElement(i.f, {
@@ -16802,7 +16816,7 @@
                 className: a
             }, n.default.createElement(s.f, null)))))
         },
-        rY = [
+        r$ = [
             [{
                 translationKey: "Heading.Licenses",
                 path: "/explore/licenses"
@@ -16814,45 +16828,37 @@
                 path: "/roadmap"
             }]
         ],
-        r$ = e => {
+        rQ = e => {
             let {
                 tab: t
             } = e, {
                 translate: r
             } = (0, eV.A)(), {
                 isCompact: o
-            } = tE(), a = (0, n.useMemo)(() => rY.map(e => e.map(e => ({
+            } = tE(), a = (0, n.useMemo)(() => r$.map(e => e.map(e => ({
                 path: e.path,
                 title: r(e.translationKey)
             }))), [r]);
-            return o ? n.default.createElement(rX, {
+            return o ? n.default.createElement(rY, {
                 translatedItems: a,
                 tab: t
-            }) : n.default.createElement(rJ, {
+            }) : n.default.createElement(rZ, {
                 items: a
             })
         };
-    var rQ = ((nv = {}).Dropdown = "Dropdown", nv.Basic = "Basic", nv);
-    let r0 = {
+    var r0 = ((nv = {}).Dropdown = "Dropdown", nv.Basic = "Basic", nv);
+    let r1 = {
             key: "CreatorHub",
             title: "Heading.Creator",
             href: tB,
             path: ""
-        },
-        r1 = {
-            icon: n.default.createElement(B.f, null),
-            activeIcon: n.default.createElement(P.f, null),
-            key: "Home",
-            title: "Heading.Home",
-            href: tB,
-            path: "/"
         },
         r2 = {
             icon: n.default.createElement(B.f, null),
             activeIcon: n.default.createElement(P.f, null),
             key: "Home",
             title: "Heading.Home",
-            href: tO,
+            href: tB,
             path: "/"
         },
         r3 = {
@@ -16860,10 +16866,18 @@
             activeIcon: n.default.createElement(P.f, null),
             key: "Home",
             title: "Heading.Home",
-            href: tH,
+            href: tO,
             path: "/"
         },
         r4 = {
+            icon: n.default.createElement(B.f, null),
+            activeIcon: n.default.createElement(P.f, null),
+            key: "Home",
+            title: "Heading.Home",
+            href: tH,
+            path: "/"
+        },
+        r5 = {
             icon: n.default.createElement(H.f, null),
             activeIcon: n.default.createElement(O.f, null),
             key: "Documentation",
@@ -16871,13 +16885,13 @@
             href: "".concat(tB, "/docs"),
             path: "/docs"
         },
-        r5 = {
+        r6 = {
             key: "Assistant",
             title: "Heading.Assistant",
             href: "".concat(tB, "/docs/assistant"),
             path: "/docs/assistant"
         },
-        r6 = {
+        r8 = {
             icon: n.default.createElement(H.f, null),
             activeIcon: n.default.createElement(O.f, null),
             key: "Documentation",
@@ -16885,7 +16899,7 @@
             href: "".concat(tO, "/docs"),
             path: "/docs"
         },
-        r8 = {
+        r7 = {
             icon: n.default.createElement(H.f, null),
             activeIcon: n.default.createElement(O.f, null),
             key: "Documentation",
@@ -16893,23 +16907,13 @@
             href: "".concat(tH, "/docs"),
             path: "/docs"
         },
-        r7 = {
-            icon: n.default.createElement(U.f, null),
-            activeIcon: n.default.createElement(U.f, null),
-            key: "Explore",
-            title: "Heading.Explore",
-            href: tB,
-            dropdownContentComponent: r$,
-            path: "/",
-            tabPath: "/explore/licenses"
-        },
         r9 = {
             icon: n.default.createElement(U.f, null),
             activeIcon: n.default.createElement(U.f, null),
             key: "Explore",
             title: "Heading.Explore",
-            href: tO,
-            dropdownContentComponent: r$,
+            href: tB,
+            dropdownContentComponent: rQ,
             path: "/",
             tabPath: "/explore/licenses"
         },
@@ -16918,47 +16922,57 @@
             activeIcon: n.default.createElement(U.f, null),
             key: "Explore",
             title: "Heading.Explore",
-            href: tH,
-            dropdownContentComponent: r$,
+            href: tO,
+            dropdownContentComponent: rQ,
             path: "/",
             tabPath: "/explore/licenses"
         },
         ot = {
-            icon: n.default.createElement(V.f, null),
-            activeIcon: n.default.createElement(z.f, null),
-            key: "Forum",
-            title: "Heading.Forums",
-            href: "https://devforum.roblox.com/"
+            icon: n.default.createElement(U.f, null),
+            activeIcon: n.default.createElement(U.f, null),
+            key: "Explore",
+            title: "Heading.Explore",
+            href: tH,
+            dropdownContentComponent: rQ,
+            path: "/",
+            tabPath: "/explore/licenses"
         },
         on = {
             icon: n.default.createElement(V.f, null),
             activeIcon: n.default.createElement(z.f, null),
             key: "Forum",
             title: "Heading.Forums",
-            href: "https://forum.robloxdev.cn/"
+            href: "https://devforum.roblox.com/"
         },
         or = {
             icon: n.default.createElement(V.f, null),
             activeIcon: n.default.createElement(z.f, null),
             key: "Forum",
             title: "Heading.Forums",
-            href: "https://devforum.sitetest1.robloxlabs.com"
+            href: "https://forum.robloxdev.cn/"
         },
         oo = {
             icon: n.default.createElement(V.f, null),
             activeIcon: n.default.createElement(z.f, null),
             key: "Forum",
             title: "Heading.Forums",
-            href: "https://devforum.sitetest3.robloxlabs.com"
+            href: "https://devforum.sitetest1.robloxlabs.com"
         },
         oa = {
+            icon: n.default.createElement(V.f, null),
+            activeIcon: n.default.createElement(z.f, null),
+            key: "Forum",
+            title: "Heading.Forums",
+            href: "https://devforum.sitetest3.robloxlabs.com"
+        },
+        oi = {
             icon: n.default.createElement(q.f, null),
             activeIcon: n.default.createElement(q.f, null),
             key: "CreatorEvents",
             title: "Heading.CreatorEvents",
             href: "https://events.roblox.com"
         },
-        oi = {
+        ol = {
             key: "Community",
             title: "Label.Community",
             href: "https://devforum.roblox.com",
@@ -16969,13 +16983,13 @@
                     isMenuOpen: t,
                     setIsMenuOpen: r,
                     tab: o
-                } = (0, n.useContext)(rz), {
+                } = (0, n.useContext)(rV), {
                     sendEvent: a
                 } = tE(), [i, l] = (0, n.useState)(), {
                     classes: {
                         menu: s
                     }
-                } = rq({
+                } = rW({
                     menuMinWidth: i
                 }), u = (null == o ? void 0 : o.subTabs) || [];
                 (0, n.useEffect)(() => {
@@ -17010,20 +17024,20 @@
                     },
                     key: e.key,
                     value: e.key
-                }, n.default.createElement(rU, {
+                }, n.default.createElement(rz, {
                     content: e.title
                 }))))
             },
-            subTabs: [ot, oa]
+            subTabs: [on, oi]
         },
-        ol = [r1, {
+        os = [r2, {
             icon: n.default.createElement(F.f, null),
             activeIcon: n.default.createElement(_.f, null),
             key: "CreatorDashboard",
             title: "Heading.Dashboard",
             href: "".concat(tB, "/dashboard/creations"),
             path: "/dashboard/creations"
-        }, r4, r7, {
+        }, r5, r9, {
             icon: n.default.createElement(R.f, null),
             activeIcon: n.default.createElement(L.f, null),
             key: "Store",
@@ -17037,15 +17051,15 @@
             title: "Heading.CommunityEvents",
             href: "".concat(tB, "/events"),
             path: "/events"
-        }, ot],
-        os = [r2, {
+        }, on],
+        ou = [r3, {
             icon: n.default.createElement(F.f, null),
             activeIcon: n.default.createElement(_.f, null),
             key: "CreatorDashboard",
             title: "Heading.Dashboard",
             href: "".concat(tO, "/dashboard/creations"),
             path: "/dashboard/creations"
-        }, r6, r9, {
+        }, r8, oe, {
             icon: n.default.createElement(R.f, null),
             activeIcon: n.default.createElement(L.f, null),
             key: "Store",
@@ -17059,15 +17073,15 @@
             title: "Heading.CommunityEvents",
             href: "".concat(tO, "/events"),
             path: "/events"
-        }, or],
-        ou = [r3, {
+        }, oo],
+        oc = [r4, {
             icon: n.default.createElement(F.f, null),
             activeIcon: n.default.createElement(_.f, null),
             key: "CreatorDashboard",
             title: "Heading.Dashboard",
             href: "".concat(tH, "/dashboard/creations"),
             path: "/dashboard/creations"
-        }, r8, oe, {
+        }, r7, ot, {
             icon: n.default.createElement(R.f, null),
             activeIcon: n.default.createElement(L.f, null),
             key: "Store",
@@ -17081,30 +17095,30 @@
             title: "Heading.CommunityEvents",
             href: "".concat(tH, "/events"),
             path: "/events"
-        }, oo],
-        oc = [{
-            icon: n.default.createElement(F.f, null),
-            activeIcon: n.default.createElement(_.f, null),
-            key: "CreatorDashboard",
-            title: "Heading.Dashboard",
-            href: "".concat(tz, "/creations")
-        }, on],
+        }, oa],
         od = [{
             icon: n.default.createElement(F.f, null),
             activeIcon: n.default.createElement(_.f, null),
             key: "CreatorDashboard",
             title: "Heading.Dashboard",
-            href: "".concat(tV, "/creations")
-        }, on],
+            href: "".concat(tz, "/creations")
+        }, or],
         op = [{
             icon: n.default.createElement(F.f, null),
             activeIcon: n.default.createElement(_.f, null),
             key: "CreatorDashboard",
             title: "Heading.Dashboard",
+            href: "".concat(tV, "/creations")
+        }, or],
+        om = [{
+            icon: n.default.createElement(F.f, null),
+            activeIcon: n.default.createElement(_.f, null),
+            key: "CreatorDashboard",
+            title: "Heading.Dashboard",
             href: "".concat(tU, "/creations")
-        }, on],
-        om = [r0, ...ol, r5].reduce((e, t) => (e.set(t.key, t.title), e), new Map),
-        of = [r0, {
+        }, or],
+        of = [r1, ...os, r6].reduce((e, t) => (e.set(t.key, t.title), e), new Map),
+        oh = [r1, {
             key: "Advertise",
             title: "Heading.AdsManager",
             href: tB,
@@ -17114,9 +17128,9 @@
             title: "Heading.Talent",
             href: tB,
             path: "/talent"
-        }, ...ol].reduce((e, t) => (e.set(t.key, t), e), new Map),
-        oh = "Small",
-        og = (0, a.f)()(e => ({
+        }, ...os].reduce((e, t) => (e.set(t.key, t), e), new Map),
+        og = "Small",
+        oy = (0, a.f)()(e => ({
             container: {
                 borderRadius: 8,
                 height: "100%",
@@ -17163,7 +17177,7 @@
                 pointerEvents: "none"
             }
         })),
-        oy = (0, a.f)()(e => ({
+        ov = (0, a.f)()(e => ({
             container: {
                 borderRadius: 8,
                 display: "flex",
@@ -17223,19 +17237,19 @@
                 paddingBottom: 6
             }
         })),
-        ov = ["get", "put", "post", "delete", "options", "head", "patch", "trace"],
-        ob = (0, eX.a)({}),
-        oC = async function(e) {
+        ob = ["get", "put", "post", "delete", "options", "head", "patch", "trace"],
+        oC = (0, eX.a)({}),
+        oE = async function(e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 5e3,
                 n = e.method.toLowerCase();
-            if (!ov.includes(n)) throw Error("Unsupported notification CTA HTTP method: ".concat(e.method));
+            if (!ob.includes(n)) throw Error("Unsupported notification CTA HTTP method: ".concat(e.method));
             let r = new AbortController,
                 o = setTimeout(() => r.abort(), t);
             try {
                 var a, i;
                 let {
                     response: t
-                } = await ob.request(n, e.url, {
+                } = await oC.request(n, e.url, {
                     credentials: "include",
                     headers: null != (a = e.headers) ? a : void 0,
                     body: null != (i = e.body) ? i : void 0,
@@ -17247,15 +17261,15 @@
             } finally {
                 clearTimeout(o)
             }
-        }, oE = {
+        }, ow = {
             development: "roblox-studio",
             production: "roblox-studio",
             sitetest1: "roblox-studio-sitetest1",
             sitetest2: "roblox-studio-sitetest2",
             sitetest3: "roblox-studio-sitetest3"
-        }, ow = e => {
-            e.stopPropagation()
         }, oS = e => {
+            e.stopPropagation()
+        }, oI = e => {
             let {
                 button: t,
                 onCtaClick: r
@@ -17324,7 +17338,7 @@
                         open: n => l(n, {
                             userId: null == e ? void 0 : e.id,
                             locale: null != t ? t : eV.v.English,
-                            protocolScheme: "luobu" === r && (0, tc.W)() === tc.o.Windows ? "roblox-studio-qq" : oE[o],
+                            protocolScheme: "luobu" === r && (0, tc.W)() === tc.o.Windows ? "roblox-studio-qq" : ow[o],
                             distributorType: "Global"
                         })
                     }
@@ -17386,7 +17400,7 @@
                         httpRequest: t,
                         timeoutMs: n
                     } = e;
-                    return oC(t, n)
+                    return oE(t, n)
                 }
             }), b = (0, n.useCallback)(e => {
                 if (e.stopPropagation(), e.preventDefault(), null == r || r(t), i) {
@@ -17409,27 +17423,27 @@
                 title: o,
                 shouldAutoDismiss: !0,
                 onClose: f,
-                onClick: ow
+                onClick: oS
             }), document.body) : null, p)
         };
-    oS.displayName = "NotificationCtaButtonContent";
-    let oI = () => null;
-    oI.displayName = "HiddenFallback";
-    let oA = e => {
+    oI.displayName = "NotificationCtaButtonContent";
+    let oA = () => null;
+    oA.displayName = "HiddenFallback";
+    let ox = e => {
         let {
             button: t,
             onCtaClick: r
         } = e;
         return n.default.createElement(ts.f, {
-            fallback: n.default.createElement(oI, null)
-        }, n.default.createElement(oS, {
+            fallback: n.default.createElement(oA, null)
+        }, n.default.createElement(oI, {
             button: t,
             onCtaClick: r
         }))
     };
-    oA.displayName = "NotificationCtaButton";
-    var ox = ((nb = ox || {})[nb.Invalid = 0] = "Invalid", nb[nb.Universe = 1] = "Universe", nb[nb.User = 2] = "User", nb[nb.Static = 3] = "Static", nb[nb.Asset = 4] = "Asset", nb[nb.Group = 5] = "Group", nb);
-    let oT = {
+    ox.displayName = "NotificationCtaButton";
+    var oT = ((nb = oT || {})[nb.Invalid = 0] = "Invalid", nb[nb.Universe = 1] = "Universe", nb[nb.User = 2] = "User", nb[nb.Static = 3] = "Static", nb[nb.Asset = 4] = "Asset", nb[nb.Group = 5] = "Group", nb);
+    let ok = {
             CampaignFilledNeutral: n.default.createElement(el.f, {
                 color: "action"
             }),
@@ -17528,7 +17542,7 @@
                 size: "XLarge"
             })
         },
-        ok = {
+        oD = {
             FilledBell: n.default.createElement(e6.f, {
                 name: "icon-filled-bell",
                 size: "XLarge",
@@ -17578,21 +17592,21 @@
                 }
             })
         },
-        oD = e => {
+        oj = e => {
             let {
                 targetId: t = "RegularBell",
                 enableNotificationsM2: r = !1
             } = e, {
                 translate: o
             } = (0, eV.A)(), a = null;
-            return a = r ? ok[t] || ok.FilledBell : oT[t] || oT.NotificationBell, n.default.cloneElement(a, {
+            return a = r ? oD[t] || oD.FilledBell : ok[t] || ok.NotificationBell, n.default.cloneElement(a, {
                 alt: o("Label.Icon"),
                 style: {
                     fontSize: 28
                 }
             })
         },
-        oj = (0, a.f)()(() => ({
+        o_ = (0, a.f)()(() => ({
             m2Thumbnail: {
                 width: 48,
                 height: 48
@@ -17602,7 +17616,7 @@
                 height: 24
             }
         })),
-        o_ = e => {
+        oF = e => {
             let {
                 size: t = 48
             } = e;
@@ -17628,18 +17642,18 @@
                 fill: "white"
             }))))
         },
-        oF = e => {
+        oL = e => {
             let {
                 children: t
             } = e, {
                 classes: r,
                 cx: o
-            } = oj();
+            } = o_();
             return n.default.createElement("div", {
                 className: o("bg-surface-300 radius-medium flex items-center justify-center", r.m2Thumbnail)
             }, t)
         },
-        oL = e => {
+        oR = e => {
             var t, r, o, a, i, l;
             let {
                 targetType: s,
@@ -17649,13 +17663,13 @@
                 translate: d
             } = (0, eV.A)(), {
                 classes: p
-            } = oj();
-            if ("RobloxLogo" === u) return n.default.createElement(o_, {
+            } = o_();
+            if ("RobloxLogo" === u) return n.default.createElement(oF, {
                 size: 48
             });
             switch (s) {
-                case ox.Universe:
-                    if (c) return n.default.createElement(oF, null, n.default.createElement(tr.x, {
+                case oT.Universe:
+                    if (c) return n.default.createElement(oL, null, n.default.createElement(tr.x, {
                         "data-target-id": u,
                         targetId: null != (t = Number(u)) ? t : 0,
                         type: tr.V.gameIcon,
@@ -17672,7 +17686,7 @@
                         imgClassName: "radius-medium",
                         alt: d("Label.UniverseThumbnailAltString")
                     }));
-                case ox.User:
+                case oT.User:
                     if (c) return n.default.createElement(m.f, {
                         className: p.m2Thumbnail
                     }, n.default.createElement(tr.x, {
@@ -17692,21 +17706,21 @@
                         imgClassName: "radius-medium",
                         alt: d("Label.AvatarThumbnail")
                     }));
-                case ox.Static:
-                    return n.default.createElement(oF, null, n.default.createElement(oD, {
+                case oT.Static:
+                    return n.default.createElement(oL, null, n.default.createElement(oj, {
                         targetId: u,
                         enableNotificationsM2: c
                     }));
-                case ox.Asset:
-                    return n.default.createElement(oF, null, n.default.createElement(tr.x, {
+                case oT.Asset:
+                    return n.default.createElement(oL, null, n.default.createElement(tr.x, {
                         "data-target-id": u,
                         targetId: null != (i = Number(u)) ? i : 0,
                         type: tr.V.assetThumbnail,
                         imgClassName: "radius-medium",
                         alt: d("Label.AssetIconAltString")
                     }));
-                case ox.Group:
-                    return n.default.createElement(oF, null, n.default.createElement(tr.x, {
+                case oT.Group:
+                    return n.default.createElement(oL, null, n.default.createElement(tr.x, {
                         "data-target-id": u,
                         targetId: null != (l = Number(u)) ? l : 0,
                         type: tr.V.groupIcon,
@@ -17714,13 +17728,13 @@
                         alt: d("Label.GroupIconAltString")
                     }));
                 default:
-                    return n.default.createElement(oF, null, n.default.createElement(oD, {
+                    return n.default.createElement(oL, null, n.default.createElement(oj, {
                         enableNotificationsM2: c
                     }))
             }
         },
-        oR = "env(safe-area-inset-bottom, 0px)",
-        oN = (0, a.f)()(e => ({
+        oN = "env(safe-area-inset-bottom, 0px)",
+        oM = (0, a.f)()(e => ({
             skeleton: {
                 position: "fixed",
                 height: "100vh",
@@ -17821,14 +17835,14 @@
                 boxSizing: "content-box",
                 height: "calc(100vh - 72px) !important",
                 "@supports (height: 100dvh)": {
-                    height: "calc(100dvh - 72px - ".concat(oR, ") !important")
+                    height: "calc(100dvh - 72px - ".concat(oN, ") !important")
                 },
                 overflowY: "auto",
-                [e.breakpoints.down(oh)]: {
+                [e.breakpoints.down(og)]: {
                     maxHeight: 712,
                     height: "calc(100vh - 72px) !important",
                     "@supports (height: 100dvh)": {
-                        height: "calc(100dvh - 62px - ".concat(oR, ") !important"),
+                        height: "calc(100dvh - 62px - ".concat(oN, ") !important"),
                         boxSizing: "border-box",
                         maxHeight: "none"
                     },
@@ -17915,8 +17929,8 @@
                 }
             }
         })),
-        oM = "calc(var(--font-size-350) * 1.4)",
-        oP = (0, a.f)()(e => ({
+        oP = "calc(var(--font-size-350) * 1.4)",
+        oB = (0, a.f)()(e => ({
             card: {
                 borderRadius: 8,
                 backgroundColor: "transparent"
@@ -17984,7 +17998,7 @@
             root: {
                 maxWidth: 360,
                 outlineOffset: -5,
-                [e.breakpoints.down(oh)]: {
+                [e.breakpoints.down(og)]: {
                     width: "100%"
                 }
             },
@@ -18011,7 +18025,7 @@
                 WebkitLineClamp: 4
             },
             titleMeta: {
-                height: oM
+                height: oP
             },
             readIndicator: {
                 position: "relative",
@@ -18029,7 +18043,7 @@
             },
             overflowBtnClickable: {
                 position: "absolute !important",
-                top: "calc(16px + (".concat(oM, " - 20px) / 2)"),
+                top: "calc(16px + (".concat(oP, " - 20px) / 2)"),
                 right: 20,
                 pointerEvents: "auto",
                 cursor: "pointer",
@@ -18057,7 +18071,7 @@
                 zIndex: "".concat(e.zIndex.drawer + 3, " !important")
             }
         })),
-        oB = e => {
+        oO = e => {
             var t, r;
             let {
                 notification: o,
@@ -18073,8 +18087,8 @@
                 underline: "none"
             }, i)) : n.default.createElement(n.default.Fragment, null, i)
         },
-        oO = "relative content-default flex focus-visible:bg-surface-200 focus-visible:outline-focus -margin-top-xsmall margin-bottom-xsmall",
-        oH = e => {
+        oH = "relative content-default flex focus-visible:bg-surface-200 focus-visible:outline-focus -margin-top-xsmall margin-bottom-xsmall",
+        oU = e => {
             let {
                 className: t,
                 ariaHidden: r
@@ -18082,7 +18096,7 @@
                 translate: o
             } = (0, eV.A)(), {
                 cx: a
-            } = oP();
+            } = oB();
             return n.default.createElement(e4.f, {
                 size: "Large",
                 as: "button",
@@ -18093,7 +18107,7 @@
                 className: a("shrink-0", t)
             })
         },
-        oU = (0, n.forwardRef)((e, t) => {
+        oz = (0, n.forwardRef)((e, t) => {
             var r, o, a, s, u, c, d, p, m, f, h, g, y, v, b, C;
             let {
                 notificationContent: E,
@@ -18110,7 +18124,7 @@
             } = tE(), {
                 classes: M,
                 cx: P
-            } = oP(), [B, O] = (0, n.useState)(null), [H, U] = (0, n.useState)(!1), [z, V] = (0, n.useState)(!1), q = (0, n.useRef)(null), W = (0, n.useRef)(null), G = (0, n.useRef)(null), K = (0, n.useCallback)(e => {
+            } = oB(), [B, O] = (0, n.useState)(null), [H, U] = (0, n.useState)(!1), [z, V] = (0, n.useState)(!1), q = (0, n.useRef)(null), W = (0, n.useRef)(null), G = (0, n.useRef)(null), K = (0, n.useCallback)(e => {
                 W.current = e, t && "current" in t && (t.current = e)
             }, [t]), J = (0, n.useCallback)(() => {
                 S && E.notificationId && !E.read && S(E.notificationId, !0)
@@ -18316,7 +18330,7 @@
                     o = n.default.createElement("div", {
                         ref: G,
                         className: P("flex", M.contentWrapper)
-                    }, n.default.createElement(oL, {
+                    }, n.default.createElement(oR, {
                         targetType: null == E || null == (g = E.creatorStreamNotificationContent) ? void 0 : g.targetType,
                         targetId: null == E || null == (y = E.creatorStreamNotificationContent) ? void 0 : y.targetId,
                         enableNotificationsM2: A
@@ -18344,7 +18358,7 @@
                     }, $), e && n.default.createElement(es.f, {
                         className: M.readIndicator,
                         variant: "dot"
-                    }), n.default.createElement(oH, {
+                    }), n.default.createElement(oU, {
                         className: P(M.overflowBtnHidden, M.overflowBtn),
                         ariaHidden: !0
                     }))), ec && n.default.createElement("p", {
@@ -18358,7 +18372,7 @@
                         }
                     }), !!(null == E || null == (b = E.creatorStreamNotificationContent) || null == (v = b.buttons) ? void 0 : v.length) && n.default.createElement("div", {
                         className: "flex gap-small padding-top-medium"
-                    }, E.creatorStreamNotificationContent.buttons.map(e => n.default.createElement(oA, {
+                    }, E.creatorStreamNotificationContent.buttons.map(e => n.default.createElement(ox, {
                         key: e.buttonText,
                         button: e,
                         onCtaClick: Y
@@ -18370,7 +18384,7 @@
                         asChild: !0
                     }, n.default.createElement("div", {
                         className: M.overflowBtnClickableWrapper
-                    }, n.default.createElement(oH, {
+                    }, n.default.createElement(oU, {
                         className: P("padding-large", M.overflowBtnClickable, M.overflowBtn),
                         ariaHidden: !1
                     }))), n.default.createElement(e3.T, {
@@ -18406,7 +18420,7 @@
                         }
                     })))));
                 return t ? n.default.createElement("div", {
-                    className: P(oO, "hover:bg-surface-200", M.root, {
+                    className: P(oH, "hover:bg-surface-200", M.root, {
                         [M.isOnOverflowingList]: D
                     })
                 }, n.default.createElement("div", {
@@ -18424,7 +18438,7 @@
                     tabIndex: 0,
                     role: "alert",
                     ref: K,
-                    className: P(oO, M.root, {
+                    className: P(oH, M.root, {
                         [M.isOnOverflowingList]: D
                     })
                 }, n.default.createElement("div", {
@@ -18435,7 +18449,7 @@
                 classes: {
                     root: M.card
                 }
-            }, n.default.createElement(oB, {
+            }, n.default.createElement(oO, {
                 notification: E,
                 onNotificationClick: Z
             }, n.default.createElement(l.f, {
@@ -18448,7 +18462,7 @@
             }, n.default.createElement(l.f, {
                 item: !0,
                 XSmall: "auto"
-            }, n.default.createElement(oL, {
+            }, n.default.createElement(oR, {
                 targetType: null == E || null == (c = E.creatorStreamNotificationContent) ? void 0 : c.targetType,
                 targetId: null == E || null == (d = E.creatorStreamNotificationContent) ? void 0 : d.targetId,
                 enableNotificationsM2: A
@@ -18515,15 +18529,15 @@
                 color: "primary"
             }, R("Action.TurnOffNotifications")))))
         });
-    oU.displayName = "Notification";
-    let oz = e => {
+    oz.displayName = "Notification";
+    let oV = e => {
             let {
                 notificationGroup: t,
                 notificationGroupIndex: r,
                 markReadStatus: o
             } = e, {
                 classes: a
-            } = oy(), [s, u] = (0, n.useState)(!1), c = (0, n.useRef)(null), [d, p] = (0, n.useState)(0);
+            } = ov(), [s, u] = (0, n.useState)(!1), c = (0, n.useRef)(null), [d, p] = (0, n.useState)(0);
             (0, n.useEffect)(() => {
                 var e;
                 p((null == (e = c.current) ? void 0 : e.offsetHeight) || 0), c.current && (c.current.style.height = "0px", c.current.style.transition = "all 500ms")
@@ -18531,7 +18545,7 @@
             let m = () => {
                 u(!s), c.current && (c.current.style.height = s ? "0px" : "".concat(d, "px"))
             };
-            return 0 === t.children.length ? n.default.createElement(oU, {
+            return 0 === t.children.length ? n.default.createElement(oz, {
                 markReadStatus: o,
                 enableNotificationsM2: !1,
                 notificationGroupIndex: r,
@@ -18551,7 +18565,7 @@
                     s || m(), t.titleNotification.read || o(t.titleNotification.notificationId, !0)
                 },
                 className: "".concat(a.rootNotif, " ").concat(s ? a.paddingBottom : "")
-            }, n.default.createElement(oU, {
+            }, n.default.createElement(oz, {
                 enableNotificationsM2: !1,
                 notificationContent: t.titleNotification
             }), n.default.createElement("div", {
@@ -18569,12 +18583,12 @@
                     transform: s ? "translateY(0%)" : "translateY(-".concat((t + 1) * 110, "%)"),
                     zIndex: -t - 1
                 }
-            }, n.default.createElement(oU, {
+            }, n.default.createElement(oz, {
                 enableNotificationsM2: !1,
                 notificationContent: e
             })))))
         },
-        oV = e => {
+        oq = e => {
             let {
                 size: t,
                 enableNotificationsM2: r
@@ -18626,7 +18640,7 @@
                 fill: o.palette.content.muted
             }))
         },
-        oq = e => {
+        oW = e => {
             let {
                 size: t,
                 enableNotificationsM2: r
@@ -18689,7 +18703,7 @@
                 fill: o.palette.content.muted
             }))
         },
-        oW = (0, a.f)()({
+        oG = (0, a.f)()({
             header: {
                 paddingLeft: 12,
                 paddingRight: 6,
@@ -18716,7 +18730,7 @@
                 marginRight: -2
             }
         }),
-        oG = e => {
+        oK = e => {
             let {
                 notifications: t,
                 newNotificationExists: r,
@@ -18735,10 +18749,10 @@
                 target: v
             } = tE(), {
                 notificationClient: b
-            } = rO(), {
+            } = rH(), {
                 classes: C,
                 cx: E
-            } = oW(), w = (0, n.useCallback)(() => {
+            } = oG(), w = (0, n.useCallback)(() => {
                 var e, n;
                 u ? u() : window.open("".concat("luobu" === v ? "production" === y ? tU : "staging" === y ? tz : tV : (null == (n = window) || null == (e = n.location) ? void 0 : e.origin) ? window.location.host.startsWith("devforum") || window.location.host.startsWith("music") ? window.location.origin.replace(/(devforum|music)/, "create") : window.location.origin : "production" === y ? tB : "staging" === y ? tO : tH, "/settings/notifications"), "_self"), s(!1), g({
                     eventType: "ClickNotificationSettingsButton",
@@ -18811,7 +18825,7 @@
                 color: "secondary"
             }))))
         },
-        oK = e => {
+        oJ = e => {
             let {
                 handler: t
             } = e, r = (0, n.useRef)(null);
@@ -18836,7 +18850,7 @@
                 }
             })
         },
-        oJ = n.default.forwardRef((e, t) => {
+        oZ = n.default.forwardRef((e, t) => {
             let {
                 failedToLoadPage: r,
                 loadingMoreNotifs: o,
@@ -18874,7 +18888,7 @@
             } = (0, eV.A)(), [D, j] = (0, n.useState)(!1), {
                 classes: _,
                 cx: F
-            } = oN(), [L, R] = (0, n.useState)(!1), N = (0, n.useCallback)(e => {
+            } = oM(), [L, R] = (0, n.useState)(!1), N = (0, n.useCallback)(e => {
                 m.current = e, j(!!e)
             }, [m]), M = (0, n.useCallback)(() => {
                 let e = m.current;
@@ -18918,7 +18932,7 @@
             i && 0 !== i.length ? H = n.default.createElement("div", {
                 ref: N,
                 className: F(_.scrollableY, _.scrollableYM2)
-            }, n.default.createElement(oK, {
+            }, n.default.createElement(oJ, {
                 handler: O
             }), i.map((e, t) => {
                 let r = {
@@ -18930,11 +18944,11 @@
                     reportNewUnseenNotifFrontier: b,
                     unseenNotifFrontierIndex: E
                 };
-                return 0 === t ? n.default.createElement(oU, {
+                return 0 === t ? n.default.createElement(oz, {
                     ...r,
                     key: e.titleNotification.notificationId,
                     ref: w
-                }) : n.default.createElement(oU, {
+                }) : n.default.createElement(oz, {
                     key: e.titleNotification.notificationId,
                     ...r
                 })
@@ -18956,7 +18970,7 @@
                 className: P
             }, n.default.createElement("div", {
                 className: "flex flex-col items-center gap-2"
-            }, n.default.createElement(oV, {
+            }, n.default.createElement(oq, {
                 enableNotificationsM2: !0,
                 size: 72
             }), n.default.createElement("h4", {
@@ -18972,7 +18986,7 @@
                 }
             }, k("Label.Retry") || "Retry"))) : H = n.default.createElement("div", {
                 className: P
-            }, n.default.createElement(oq, {
+            }, n.default.createElement(oW, {
                 enableNotificationsM2: !0,
                 size: 128
             }), n.default.createElement("h2", {
@@ -19006,7 +19020,7 @@
                     onKeyDown: e => {
                         e.stopPropagation(), ("Enter" === e.key || " " === e.key) && B()
                     }
-                })), n.default.createElement(oG, {
+                })), n.default.createElement(oK, {
                     markAllIsDisabled: q,
                     markAllReadRef: q ? void 0 : w,
                     notifications: i,
@@ -19030,9 +19044,9 @@
                 asChild: !0
             }, W))
         });
-    oJ.displayName = "NotificationListM2";
-    var oZ = ((nC = oZ || {}).Refresh = "refresh", nC.Paginate = "paginate", nC.ReloadAll = "reloadAll", nC);
-    let oX = n.default.forwardRef((e, t) => {
+    oZ.displayName = "NotificationListM2";
+    var oX = ((nC = oX || {}).Refresh = "refresh", nC.Paginate = "paginate", nC.ReloadAll = "reloadAll", nC);
+    let oY = n.default.forwardRef((e, t) => {
         let {
             failedToLoad: r,
             listRef: o,
@@ -19061,10 +19075,10 @@
         } = (0, eV.A)(), {
             classes: j,
             cx: _
-        } = oN(), {
+        } = oM(), {
             notificationClient: F
-        } = rO(), [L, R] = (0, n.useState)(!1), N = r && 0 === d.length, M = !N && !c && (!d || 0 === d.length), P = !N && !M, B = (0, n.useCallback)(() => {
-            p(!1), m([]), y(oZ.ReloadAll)
+        } = rH(), [L, R] = (0, n.useState)(!1), N = r && 0 === d.length, M = !N && !c && (!d || 0 === d.length), P = !N && !M, B = (0, n.useCallback)(() => {
+            p(!1), m([]), y(oX.ReloadAll)
         }, [y, p, m]), O = (0, n.useCallback)(() => {
             m(e => e.map(e => {
                 var t;
@@ -19099,8 +19113,8 @@
         return ((0, n.useEffect)(() => {
             let e = e => H(!0, e),
                 t = e => H(!1, e);
-            return rH.on("notificationRead", e), rH.on("notificationUnread", t), rH.on("allNotificationsRead", O), () => {
-                rH.removeListener("notificationRead", e), rH.removeListener("notificationUnread", t), rH.removeListener("allNotificationsRead", O)
+            return rU.on("notificationRead", e), rU.on("notificationUnread", t), rU.on("allNotificationsRead", O), () => {
+                rU.removeListener("notificationRead", e), rU.removeListener("notificationUnread", t), rU.removeListener("allNotificationsRead", O)
             }
         }, [O, H]), (0, n.useEffect)(() => {
             if (!P) return () => {};
@@ -19111,14 +19125,14 @@
                             scrollTop: t,
                             clientHeight: n
                         } = o.current;
-                        e - t - n <= 250 && y(oZ.Paginate)
+                        e - t - n <= 250 && y(oX.Paginate)
                     }
                 },
                 t = o.current;
             return t && t.addEventListener("scroll", e), () => {
                 t && t.removeEventListener("scroll", e)
             }
-        }, [P, o, y]), C) ? n.default.createElement(oJ, {
+        }, [P, o, y]), C) ? n.default.createElement(oZ, {
             ref: t,
             showNewLookTooltip: k,
             trayContentFirstFocusableElRef: T,
@@ -19164,7 +19178,7 @@
             className: j.snackbarContent
         }, n.default.createElement(i.f, {
             variant: "body1"
-        }, D("Action.ViewNewNotifications"))))), n.default.createElement(oG, {
+        }, D("Action.ViewNewNotifications"))))), n.default.createElement(oK, {
             notifications: d,
             newNotificationExists: u,
             userId: g,
@@ -19189,7 +19203,7 @@
             item: !0
         }, n.default.createElement(l.f, {
             item: !0
-        }, n.default.createElement(oV, {
+        }, n.default.createElement(oq, {
             size: 128
         })), n.default.createElement(l.f, {
             item: !0
@@ -19217,13 +19231,13 @@
         }, d.map((e, t) => n.default.createElement(l.f, {
             className: j.notificationContainer,
             key: "group-".concat(e.titleNotification.notificationId)
-        }, ("None" === e.groupingType || "Summarized" === e.groupingType) && n.default.createElement(oU, {
+        }, ("None" === e.groupingType || "Summarized" === e.groupingType) && n.default.createElement(oz, {
             enableNotificationsM2: null != C && C,
             reportNewUnseenNotifFrontier: w,
             notificationContent: e.titleNotification,
             notificationGroupIndex: t,
             markReadStatus: U
-        }), "Bundled" === e.groupingType && n.default.createElement(oz, {
+        }), "Bundled" === e.groupingType && n.default.createElement(oV, {
             notificationGroup: e,
             notificationGroupIndex: t,
             markReadStatus: U
@@ -19241,7 +19255,7 @@
             className: j.fullCenter
         }, n.default.createElement(l.f, {
             item: !0
-        }, n.default.createElement(oq, {
+        }, n.default.createElement(oW, {
             size: 128
         })), n.default.createElement(l.f, {
             item: !0
@@ -19250,14 +19264,14 @@
             color: "secondary"
         }, D("Label.NoNotificationsAvailable")))))))
     });
-    oX.displayName = "NotificationList";
-    let oY = e => {
+    oY.displayName = "NotificationList";
+    let o$ = e => {
             let {
                 count: t
             } = e, {
                 classes: r,
                 cx: o
-            } = og(), {
+            } = oy(), {
                 translate: a
             } = (0, eV.A)(), i = (0, n.useMemo)(() => t >= 99 ? "99+" : t.toString(), [t]), l = (0, n.useMemo)(() => a("Message.UnreadNotificationsWithCount", {
                 count: i
@@ -19268,7 +19282,7 @@
                 "aria-label": l
             }, i)
         },
-        o$ = e => {
+        oQ = e => {
             let {
                 userId: t,
                 size: r = "large",
@@ -19278,11 +19292,11 @@
             } = e, {
                 classes: s,
                 cx: u
-            } = og(), {
+            } = oy(), {
                 translate: d
             } = (0, eV.A)(), {
                 notificationClient: m
-            } = rO(), [f, h] = (0, eq.j)("NotificationTrayNewLookSeen.".concat(t), "false"), [g, y] = (0, n.useState)(!1), [v, b] = (0, n.useState)(!1), [C, E] = (0, n.useState)([]), [w, S] = (0, n.useState)(""), [I, A] = (0, n.useState)(!1), [x, T] = (0, n.useState)(!1), [k, D] = (0, n.useState)(!1), [j, _] = (0, n.useState)(0), [F, L] = (0, n.useState)(0), [R, N] = (0, n.useState)(!1), [M, P] = (0, n.useState)(void 0), [B, O] = (0, n.useState)(!1), H = (0, n.useRef)({
+            } = rH(), [f, h] = (0, eq.j)("NotificationTrayNewLookSeen.".concat(t), "false"), [g, y] = (0, n.useState)(!1), [v, b] = (0, n.useState)(!1), [C, E] = (0, n.useState)([]), [w, S] = (0, n.useState)(""), [I, A] = (0, n.useState)(!1), [x, T] = (0, n.useState)(!1), [k, D] = (0, n.useState)(!1), [j, _] = (0, n.useState)(0), [F, L] = (0, n.useState)(0), [R, N] = (0, n.useState)(!1), [M, P] = (0, n.useState)(void 0), [B, O] = (0, n.useState)(!1), H = (0, n.useRef)({
                 scrollTop: 0,
                 scrollHeight: 0
             }), U = (0, n.useRef)(!0), z = (0, n.useRef)(!1), V = (0, n.useRef)(null), q = (0, n.useRef)(null), W = (0, n.useRef)(null), G = (0, n.useRef)(null), K = (0, n.useRef)(0), J = (0, n.useRef)(""), Z = (0, n.useRef)(!0), X = (0, n.useRef)(!1), Y = (0, n.useRef)({}), $ = (0, n.useRef)({}), Q = (0, n.useRef)(!1), et = (0, n.useRef)(!1), en = (0, n.useRef)(!1), er = (0, n.useRef)(g), eo = (0, n.useRef)(null), ea = (0, n.useRef)(null), {
@@ -19312,7 +19326,7 @@
             }({
                 notifications: C,
                 userId: t
-            }), ep = (0, p.f)(e => e.breakpoints.down("Medium")), em = (0, p.f)(e => e.breakpoints.down(oh)), eh = (e => {
+            }), ep = (0, p.f)(e => e.breakpoints.down("Medium")), em = (0, p.f)(e => e.breakpoints.down(og)), eh = (e => {
                 let [t, r] = (0, n.useState)(0), o = (0, n.useCallback)(() => {
                     let e = document.getElementById(tx);
                     e ? r(Math.max(0, window.innerWidth - e.getBoundingClientRect().right)) : r(0)
@@ -19329,11 +19343,11 @@
                     }), t
                 }))
             }, []), ey = (0, n.useCallback)(async e => {
-                if (!I && (!k || e !== oZ.Paginate) && !Y.current[e]) try {
+                if (!I && (!k || e !== oX.Paginate) && !Y.current[e]) try {
                     var n, r, o, l;
                     Y.current[e] = !0, U.current = !1, A(!0), T(!1);
                     let s = Z.current,
-                        u = 0 === C.length || e === oZ.Refresh || e === oZ.ReloadAll || !J.current,
+                        u = 0 === C.length || e === oX.Refresh || e === oX.ReloadAll || !J.current,
                         c = u ? "" : J.current,
                         d = await (null == m ? void 0 : m.creatorStreamNotificationsGetCreatorStreamNotificationsByUser({
                             userId: t,
@@ -19362,15 +19376,15 @@
                             freshNotifications: []
                         };
                     switch (e) {
-                        case oZ.Paginate:
+                        case oX.Paginate:
                             E(e => ((f = [...e, ...p]).length > 150 + F && D(!0), f)), p && 0 !== p.length && (null == d ? void 0 : d.nextCursor) || D(!0), J.current = null != (o = null == d ? void 0 : d.nextCursor) ? o : "";
                             break;
-                        case oZ.ReloadAll:
+                        case oX.ReloadAll:
                             E(p), er.current && p.length > 0 && eu(p[0].titleNotification.notificationId), L(0), D(!(null == d ? void 0 : d.nextCursor) || p.length >= 150), J.current = null != (l = null == d ? void 0 : d.nextCursor) ? l : "", requestAnimationFrame(() => {
                                 W.current && (W.current.scrollTop = 0)
                             });
                             break;
-                        case oZ.Refresh:
+                        case oX.Refresh:
                             let g, y;
                             (null == d ? void 0 : d.nextCursor) || D(!0), g = new Set(C.map(e => e.titleNotification.notificationId)), f = (h = {
                                 merged: [...y = p.filter(e => !g.has(e.titleNotification.notificationId)), ...C],
@@ -19383,7 +19397,7 @@
                 } catch (e) {
                     T(!0)
                 } finally {
-                    Y.current[e] = !1, A(!1), O(!0), en.current = er.current && e === oZ.Refresh
+                    Y.current[e] = !1, A(!1), O(!0), en.current = er.current && e === oX.Refresh
                 }
             }, [i, eu, I, F, k, m, C, a, R, t]), ev = (0, n.useCallback)(e => {
                 let t = $.current[e];
@@ -19391,7 +19405,7 @@
                     delete $.current[e], await ey(e)
                 }, 250)
             }, [ey]), eb = (0, n.useCallback)(e => {
-                i || S(e), i && ev(oZ.Refresh)
+                i || S(e), i && ev(oX.Refresh)
             }, [i, ev, S]), eC = (0, n.useMemo)(() => !ep && "true" !== f && C.length > 0, [ep, f, C.length]);
             (0, n.useEffect)(() => {
                 !i && g && C.length > 0 && el(null == C ? void 0 : C[0].titleNotification.notificationId)
@@ -19480,10 +19494,10 @@
                 return document.addEventListener("click", e), () => {
                     document.removeEventListener("click", e)
                 }
-            }, [g, eE, ew]), (0, n.useEffect)(() => (rH.on("newNotification", eb), () => {
-                rH.removeListener("newNotification", eb)
+            }, [g, eE, ew]), (0, n.useEffect)(() => (rU.on("newNotification", eb), () => {
+                rU.removeListener("newNotification", eb)
             }), [eb]), (0, n.useEffect)(() => {
-                x || I || 0 !== C.length || k || ev(oZ.ReloadAll)
+                x || I || 0 !== C.length || k || ev(oX.ReloadAll)
             }, [x, I, ev, C, k]);
             let eS = g ? ee.f : ef.f;
             (0, n.useEffect)(() => {
@@ -19524,7 +19538,7 @@
                 onKeyDown: e => {
                     ("Enter" === e.key || " " === e.key) && (e.preventDefault(), eE(!0))
                 }
-            }), n.default.createElement(oY, {
+            }), n.default.createElement(o$, {
                 count: eA
             }))), (0, to.createPortal)(n.default.createElement("div", {
                 tabIndex: -1,
@@ -19537,7 +19551,7 @@
                     display: g ? "block" : "none",
                     right: eh
                 }
-            }, n.default.createElement(oX, {
+            }, n.default.createElement(oY, {
                 ref: V,
                 showNewLookTooltip: eC,
                 trayContentFirstFocusableElRef: q,
@@ -19582,7 +19596,7 @@
             }, v && n.default.createElement(es.f, {
                 variant: "dot",
                 color: "primary"
-            }, n.default.createElement(eS, null)), !v && n.default.createElement(eS, null))), g && n.default.createElement(oX, {
+            }, n.default.createElement(eS, null)), !v && n.default.createElement(eS, null))), g && n.default.createElement(oY, {
                 showNewLookTooltip: eC,
                 trayContentFirstFocusableElRef: q,
                 unseenNotifFrontierIndex: ec,
@@ -19615,7 +19629,7 @@
                 }
             }))
         },
-        oQ = e => {
+        o0 = e => {
             let {
                 children: t
             } = e, {
@@ -19628,7 +19642,7 @@
                     if (!(null == e ? void 0 : e.Action)) {
                         "production" !== r && console.warn("Empty Notification Tray SignalR Message:", t);
                         return
-                    }(!e.Action || "New" === e.Action) && e.NotificationId ? rH.emit("newNotification", e.NotificationId) : "MarkRead" === e.Action && e.NotificationId ? rH.emit("notificationRead", e.NotificationId) : "MarkUnread" === e.Action && e.NotificationId ? rH.emit("notificationUnread", e.NotificationId) : "MarkAllRead" === e.Action ? rH.emit("allNotificationsRead") : "production" !== r && console.warn("Unhandled Notification Tray message:", e)
+                    }(!e.Action || "New" === e.Action) && e.NotificationId ? rU.emit("newNotification", e.NotificationId) : "MarkRead" === e.Action && e.NotificationId ? rU.emit("notificationRead", e.NotificationId) : "MarkUnread" === e.Action && e.NotificationId ? rU.emit("notificationUnread", e.NotificationId) : "MarkAllRead" === e.Action ? rU.emit("allNotificationsRead") : "production" !== r && console.warn("Unhandled Notification Tray message:", e)
                 }
             }, [r]), (0, ta.A)(r), {
                 crossTab: {
@@ -19637,7 +19651,7 @@
                 }
             }), n.default.createElement(n.default.Fragment, null, t)
         },
-        o0 = e => {
+        o1 = e => {
             let {
                 user: t,
                 ...r
@@ -19645,14 +19659,14 @@
                 sendEvent: o,
                 enableNotificationsM2: a
             } = tE();
-            return null !== t && t.id ? n.default.createElement(rB, null, n.default.createElement(oQ, null, n.default.createElement(o$, {
+            return null !== t && t.id ? n.default.createElement(rO, null, n.default.createElement(o0, null, n.default.createElement(oQ, {
                 userId: t.id,
                 sendEvent: o,
                 enableNotificationsM2: a,
                 ...r
             }))) : null
         },
-        o1 = e => {
+        o2 = e => {
             let {
                 user: t
             } = e, {
@@ -19691,7 +19705,7 @@
                 name: "icon-regular-nebula"
             })) : null
         },
-        o2 = e => {
+        o3 = e => {
             let {
                 text: t,
                 onSelect: r,
@@ -19712,7 +19726,7 @@
                 ...i
             }) : n.default.createElement(e1.d, i))
         },
-        o3 = (e, t) => {
+        o4 = (e, t) => {
             let n = {
                 ...e
             };
@@ -19725,27 +19739,27 @@
             return n
         };
 
-    function o4(e, t) {
+    function o5(e, t) {
         var n;
-        let r = r0;
-        return e && (r = null != (n = of.get(e)) ? n : r0), o3(r, t).href
+        let r = r1;
+        return e && (r = null != (n = oh.get(e)) ? n : r1), o4(r, t).href
     }
-    let o5 = "creatorHubSwitchedAccounts",
-        o6 = "RBXASBlob",
-        o8 = "RBXASBlobSynced";
-    var o7 = ((nE = {}).CheckLoaded = "checkLoadedRequest", nE.ReadLocalStorage = "readLocalStorageRequest", nE.SetLocalStorage = "setLocalStorageRequest", nE),
-        o9 = ((nw = {}).Loaded = "loaded", nw.LocalStorageValue = "localStorageValue", nw.SetLocalStorageValueAck = "setLocalStorageValueAck", nw);
-    class ae extends Error {
+    let o6 = "creatorHubSwitchedAccounts",
+        o8 = "RBXASBlob",
+        o7 = "RBXASBlobSynced";
+    var o9 = ((nE = {}).CheckLoaded = "checkLoadedRequest", nE.ReadLocalStorage = "readLocalStorageRequest", nE.SetLocalStorage = "setLocalStorageRequest", nE),
+        ae = ((nw = {}).Loaded = "loaded", nw.LocalStorageValue = "localStorageValue", nw.SetLocalStorageValueAck = "setLocalStorageValueAck", nw);
+    class at extends Error {
         constructor(e, n) {
             super("Operation: ".concat(e, " timed out after ").concat(n, " ms.")), (0, t._)(this, "operation", void 0), this.name = "TimeoutError", this.operation = e
         }
     }
 
-    function at(e, t) {
+    function an(e, t) {
         let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 2e4;
         return new Promise((r, o) => {
             let a, i = setTimeout(() => {
-                null == a || a(), o(new ae(e, n))
+                null == a || a(), o(new at(e, n))
             }, n);
             t({
                 onSuccess: e => {
@@ -19760,15 +19774,15 @@
             })
         })
     }
-    let an = (e, t) => "https://www.".concat(tM(e, t)),
-        ar = (e, t) => {
+    let ar = (e, t) => "https://www.".concat(tM(e, t)),
+        ao = (e, t) => {
             if (document) {
                 let r = document.getElementById("account-switcher-frame");
                 if (null === r) {
                     var n;
                     let r;
                     return {
-                        accountSwitcherFrame: ((r = document.createElement("iframe")).id = "account-switcher-frame", r.style.cssText = "position: fixed; top: 0; left: 0; width: 0; height: 0; border: none;", r.src = "".concat(an(e, t), "/account-switcher/iframe"), r.sandbox = "allow-scripts allow-same-origin allow-popups", (null == (n = document) ? void 0 : n.body) ? document.body.appendChild(r) : null),
+                        accountSwitcherFrame: ((r = document.createElement("iframe")).id = "account-switcher-frame", r.style.cssText = "position: fixed; top: 0; left: 0; width: 0; height: 0; border: none;", r.src = "".concat(ar(e, t), "/account-switcher/iframe"), r.sandbox = "allow-scripts allow-same-origin allow-popups", (null == (n = document) ? void 0 : n.body) ? document.body.appendChild(r) : null),
                         wasCreated: !0
                     }
                 }
@@ -19783,13 +19797,13 @@
             }
         };
 
-    function ao(e, t, n, r) {
+    function aa(e, t, n, r) {
         var o;
-        null == e || null == (o = e.contentWindow) || o.postMessage(r, an(t, n))
+        null == e || null == (o = e.contentWindow) || o.postMessage(r, ar(t, n))
     }
 
-    function aa(e, t, n, r, o) {
-        let a = an(t, n),
+    function ai(e, t, n, r, o) {
+        let a = ar(t, n),
             i = null == e ? void 0 : e.contentWindow,
             l = e => {
                 if (e.origin !== a || e.source !== i) return;
@@ -19801,70 +19815,70 @@
             };
         return window.addEventListener("message", l), l
     }
-    async function ai(e, t) {
+    async function al(e, t) {
         let {
             accountSwitcherFrame: n,
             wasCreated: r
-        } = ar(e, t);
-        return r ? at("checkAccountSwitcherFrameReady", r => {
+        } = ao(e, t);
+        return r ? an("checkAccountSwitcherFrameReady", r => {
             let {
                 onSuccess: o,
                 onTimeout: a
-            } = r, i = aa(n, e, t, o9.Loaded, (e, t) => {
+            } = r, i = ai(n, e, t, ae.Loaded, (e, t) => {
                 window.removeEventListener("message", t), o(n)
             });
             a(() => {
                 window.removeEventListener("message", i)
-            }), ao(n, e, t, {
-                msg: o7.CheckLoaded
+            }), aa(n, e, t, {
+                msg: o9.CheckLoaded
             })
         }) : n
     }
-    async function al(e, t) {
-        let n = await ai(e, t);
-        return at("readRBXASBlob", r => {
+    async function as(e, t) {
+        let n = await al(e, t);
+        return an("readRBXASBlob", r => {
             let {
                 onSuccess: o,
                 onTimeout: a
-            } = r, i = aa(n, e, t, o9.LocalStorageValue, (e, t) => {
-                if (e.key === o6) {
+            } = r, i = ai(n, e, t, ae.LocalStorageValue, (e, t) => {
+                if (e.key === o8) {
                     let n = null !== e.value ? e.value.replaceAll('"', "") : "";
                     window.removeEventListener("message", t), o(n)
                 }
             });
             a(() => {
                 window.removeEventListener("message", i)
-            }), ao(n, e, t, {
-                msg: o7.ReadLocalStorage,
-                key: o6
+            }), aa(n, e, t, {
+                msg: o9.ReadLocalStorage,
+                key: o8
             })
         })
     }
-    async function as(e, t, n) {
-        let r = await ai(e, t);
-        return at("syncRBXASBlob", o => {
+    async function au(e, t, n) {
+        let r = await al(e, t);
+        return an("syncRBXASBlob", o => {
             let {
                 onSuccess: a,
                 onTimeout: i
-            } = o, l = !1, s = !1, u = aa(r, e, t, o9.SetLocalStorageValueAck, (e, t) => {
-                e.key === o6 ? l = !0 : e.key === o8 && (s = !0), l && s && (window.removeEventListener("message", t), a())
+            } = o, l = !1, s = !1, u = ai(r, e, t, ae.SetLocalStorageValueAck, (e, t) => {
+                e.key === o8 ? l = !0 : e.key === o7 && (s = !0), l && s && (window.removeEventListener("message", t), a())
             });
             i(() => {
                 window.removeEventListener("message", u)
-            }), ao(r, e, t, {
-                msg: o7.SetLocalStorage,
-                key: o6,
-                value: '"'.concat(n, '"')
-            }), ao(r, e, t, {
-                msg: o7.SetLocalStorage,
+            }), aa(r, e, t, {
+                msg: o9.SetLocalStorage,
                 key: o8,
+                value: '"'.concat(n, '"')
+            }), aa(r, e, t, {
+                msg: o9.SetLocalStorage,
+                key: o7,
                 value: "true"
             })
         })
     }
-    let au = "accountSwitcher_";
+    let ac = "accountSwitcher_";
 
-    function ac() {
+    function ad() {
         let {
             target: e,
             robloxEnvironment: t
@@ -19876,9 +19890,9 @@
         })), [e, t])
     }
 
-    function ad(e) {
+    function ap(e) {
         var t;
-        let n = ac(),
+        let n = ad(),
             {
                 user: r,
                 isFetched: o
@@ -19890,21 +19904,21 @@
         return (0, eW.f)({
             enabled: (null == e ? void 0 : e.enabled) && o && null !== r,
             queryFn: async () => {
-                let e = await al(a, i),
+                let e = await as(a, i),
                     t = await n.accountSwitchGetLoggedInUsersMetadata({
                         post: {
                             encryptedUsersDataBlob: e,
                             removeInvalidActiveUser: !1
                         }
                     });
-                return t.encryptedUsersDataBlob && e !== t.encryptedUsersDataBlob && await as(a, i, t.encryptedUsersDataBlob), t
+                return t.encryptedUsersDataBlob && e !== t.encryptedUsersDataBlob && await au(a, i, t.encryptedUsersDataBlob), t
             },
-            queryKey: ["".concat(au, "getLoggedInUsersMetadata")],
+            queryKey: ["".concat(ac, "getLoggedInUsersMetadata")],
             retry: null == e ? void 0 : e.retry,
             staleTime: null != (t = null == e ? void 0 : e.staleTime) ? t : 1e4
         })
     }
-    let ap = e => {
+    let am = e => {
             var t, r, o, a;
             let {
                 isLoaded: i,
@@ -19925,7 +19939,7 @@
                 variables: b
             } = function(e, t) {
                 let n = (0, eJ.d)(),
-                    r = ac(),
+                    r = ad(),
                     {
                         translate: o
                     } = (0, eV.A)(),
@@ -19935,10 +19949,10 @@
                         environment: l,
                         sendEvent: s
                     } = tE(),
-                    [, u] = (0, eq._)(o5, null);
+                    [, u] = (0, eq._)(o6, null);
                 return (0, eK.f)({
                     mutationFn: async e => {
-                        let t = await al(i, l),
+                        let t = await as(i, l),
                             n = await r.accountSwitch({
                                 post: {
                                     ...e,
@@ -19947,7 +19961,7 @@
                             });
                         if (!n.encryptedUsersDataBlob) throw Error("Switch accounts failed: encryptedUsersDataBlob was null");
                         if (n.errors && n.errors.length > 0) throw Error("Switch accounts failed: ".concat(n.errors.map(e => "Error code ".concat(e.code, ": ").concat(e.message)).join(", ")));
-                        return await as(i, l, n.encryptedUsersDataBlob), {
+                        return await au(i, l, n.encryptedUsersDataBlob), {
                             ...n,
                             encryptedUsersDataBlob: n.encryptedUsersDataBlob
                         }
@@ -19977,7 +19991,7 @@
                             title: o("Message.AccountSwitchFailed"),
                             isError: !0
                         }), n.resetQueries({
-                            queryKey: ["".concat(au, "getLoggedInUsersMetadata")]
+                            queryKey: ["".concat(ac, "getLoggedInUsersMetadata")]
                         })
                     },
                     onSuccess: (e, t) => {
@@ -20002,18 +20016,18 @@
                             switchedFromUserId: Number(t.switchedFromUserId),
                             switchedToUserId: Number(t.switchedToUserId)
                         }), setTimeout(() => {
-                            window.open(o4(a, window.location.origin), "_self")
+                            window.open(o5(a, window.location.origin), "_self")
                         }, 100)
                     },
-                    mutationKey: ["".concat(au, "useSwitchAccounts")]
+                    mutationKey: ["".concat(ac, "useSwitchAccounts")]
                 })
             }(s, u), {
                 data: C,
                 isSuccess: E,
                 error: w
-            } = ad({
+            } = ap({
                 enabled: i && l
-            }), [S, I] = (0, n.useState)(!1), A = y || v, x = "https://www.".concat(tM(p, f), "/login?returnUrl=").concat(encodeURIComponent(o4(d, window.location.origin))), T = null != (t = null == C || null == (o = C.loggedInUsersMetadata) ? void 0 : o.map(e => e.userId).sort((e, t) => Number(null != e ? e : 0) - Number(null != t ? t : 0)).join(",")) ? t : "";
+            }), [S, I] = (0, n.useState)(!1), A = y || v, x = "https://www.".concat(tM(p, f), "/login?returnUrl=").concat(encodeURIComponent(o5(d, window.location.origin))), T = null != (t = null == C || null == (o = C.loggedInUsersMetadata) ? void 0 : o.map(e => e.userId).sort((e, t) => Number(null != e ? e : 0) - Number(null != t ? t : 0)).join(",")) ? t : "";
             (0, n.useEffect)(() => {
                 l && w && (h((e => {
                     let {
@@ -20175,7 +20189,7 @@
                 "data-testid": "add-account-button"
             }, c("Action.AddAccount")))))
         },
-        am = e => {
+        af = e => {
             let {
                 config: t,
                 setConfig: r
@@ -20192,13 +20206,13 @@
                 title: o
             })
         },
-        af = () => {
+        ah = () => {
             var e;
             if (!window.navigator) return !1;
             let t = null != (e = window.navigator.userAgent) ? e : "";
             return /RobloxApp\/|ROBLOX\s+\w+\s+App/i.test(t)
         },
-        ah = e => {
+        ag = e => {
             var t;
             let {
                 desktopDropdownContent: r,
@@ -20238,7 +20252,7 @@
                     await b()
                 } catch (e) {}
                 l && l(), u(!1)
-            }, [b, l, v, u]), x = !af();
+            }, [b, l, v, u]), x = !ah();
             return n.default.createElement(e1.k, {
                 size: "Medium",
                 className: "min-width-[260px]"
@@ -20247,25 +20261,25 @@
                     username: null != (t = null == C ? void 0 : C.name) ? t : ""
                 }),
                 disabled: !0
-            }), n.default.createElement(o2, {
+            }), n.default.createElement(o3, {
                 text: f("Heading.Settings"),
                 onSelect: w,
                 href: E
-            })), n.default.createElement(e1.Z, null), r && r.length > 0 && n.default.createElement(n.default.Fragment, null, n.default.createElement(e1.T, null, r), n.default.createElement(e1.Z, null)), n.default.createElement(e1.T, null, n.default.createElement(o2, {
+            })), n.default.createElement(e1.Z, null), r && r.length > 0 && n.default.createElement(n.default.Fragment, null, n.default.createElement(e1.T, null, r), n.default.createElement(e1.Z, null)), n.default.createElement(e1.T, null, n.default.createElement(o3, {
                 key: "CopyUserId",
                 text: f("Action.CopyUserId"),
                 onSelect: S
-            }), i && (!o || a) ? n.default.createElement(o2, {
+            }), i && (!o || a) ? n.default.createElement(o3, {
                 key: "SwitchAccounts",
                 text: f("Action.SwitchAccounts"),
                 onSelect: I
-            }) : null), x && n.default.createElement(n.default.Fragment, null, n.default.createElement(e1.Z, null), n.default.createElement(e1.T, null, n.default.createElement(o2, {
+            }) : null), x && n.default.createElement(n.default.Fragment, null, n.default.createElement(e1.Z, null), n.default.createElement(e1.T, null, n.default.createElement(o3, {
                 key: "LogOut",
                 text: f("Action.LogOut"),
                 onSelect: A
             }))))
         },
-        ag = e => {
+        ay = e => {
             let {
                 isOpen: t,
                 switchedFromUserId: r,
@@ -20341,8 +20355,8 @@
                 "data-testid": "refresh-dialog-button"
             }, a("Action.Ok")))))
         },
-        ay = "flex justify-center items-center min-width-1900 min-height-1200",
-        av = e => {
+        av = "flex justify-center items-center min-width-1900 min-height-1200",
+        ab = e => {
             var t;
             let {
                 desktopDropdownContent: r,
@@ -20391,7 +20405,7 @@
             })({
                 enabled: d && null !== c && "Forum" !== l,
                 refetchOnWindowFocus: !0
-            }), f = !af() && !(() => {
+            }), f = !ah() && !(() => {
                 var e;
                 if (!window.navigator) return !1;
                 let t = null != (e = window.navigator.userAgent) ? e : "",
@@ -20417,24 +20431,24 @@
                     let {
                         accountSwitcherFrame: n,
                         wasCreated: o
-                    } = ar(t, r);
-                    aa(n, t, r, o9.Loaded, (e, t) => {
+                    } = ao(t, r);
+                    ai(n, t, r, ae.Loaded, (e, t) => {
                         let {
                             enabled: n
                         } = e;
                         a(!0), l(n), window.removeEventListener("message", t)
-                    }), o || ao(n, t, r, {
-                        msg: o7.CheckLoaded
+                    }), o || aa(n, t, r, {
+                        msg: o9.CheckLoaded
                     })
                 }, [e, t, r]), {
                     isLoaded: o,
                     isEnabled: i
                 }
             }(f && y);
-            ad({
+            ap({
                 enabled: f && b
             });
-            let [E, w] = (0, n.useState)(void 0), [S, I] = (0, n.useState)(0), [A, x] = (0, n.useState)(!1), [T, k] = (0, eq._)(o5, null), D = !d || A;
+            let [E, w] = (0, n.useState)(void 0), [S, I] = (0, n.useState)(0), [A, x] = (0, n.useState)(!1), [T, k] = (0, eq._)(o6, null), D = !d || A;
             (0, n.useEffect)(() => {
                 d && m && (null == c ? void 0 : c.id) !== (null == p ? void 0 : p.id) && I(2)
             }, [null == p ? void 0 : p.id, m, d, null == c ? void 0 : c.id]), (0, n.useEffect)(() => {
@@ -20456,31 +20470,31 @@
                     e && (s(nN), v(!0)), g(e)
                 }, [s]);
             return D ? n.default.createElement("div", {
-                className: ay
+                className: av
             }, n.default.createElement(te.f, {
                 ariaLabel: "Loading Navigation",
                 variant: "Indeterminate",
                 size: "Medium"
             })) : null === c ? n.default.createElement("div", {
-                className: ay
+                className: av
             }, n.default.createElement(e5.f, {
                 size: "Large",
                 variant: "Utility",
                 onClick: () => u()
-            }, i("Action.LogIn"))) : n.default.createElement(n.default.Fragment, null, n.default.createElement(am, {
+            }, i("Action.LogIn"))) : n.default.createElement(n.default.Fragment, null, n.default.createElement(af, {
                 config: E,
                 setConfig: w
-            }), n.default.createElement(ap, {
+            }), n.default.createElement(am, {
                 isLoaded: b,
                 isOpen: 1 === S,
                 setIsOpen: j,
                 setSnackbarConfig: w
-            }), n.default.createElement(ag, {
+            }), n.default.createElement(ay, {
                 isOpen: 2 === S,
                 switchedFromUserId: c.id,
                 switchedToUserId: null == p ? void 0 : p.id
             }), n.default.createElement("div", {
-                className: ay
+                className: av
             }, n.default.createElement(e3.V, {
                 open: h,
                 onOpenChange: F
@@ -20500,7 +20514,7 @@
                 align: "end",
                 ariaLabel: i("Label.NavigationMenu"),
                 onKeyDown: _
-            }, n.default.createElement(ah, {
+            }, n.default.createElement(ag, {
                 desktopDropdownContent: r,
                 isAccountSwitcherFrameLoaded: b,
                 isAccountSwitcherEnabled: C,
@@ -20512,7 +20526,7 @@
                 setSnackbarConfig: w
             })))))
         },
-        ab = e => {
+        aC = e => {
             let {
                 menuItems: t,
                 onLogout: r
@@ -20522,19 +20536,19 @@
                     onClick: r,
                     label: o
                 } = e;
-                return n.default.createElement(o2, {
+                return n.default.createElement(o3, {
                     key: t,
                     text: o,
                     onSelect: r,
                     href: t
                 })
             });
-            return n.default.createElement(av, {
+            return n.default.createElement(ab, {
                 desktopDropdownContent: o,
                 onLogout: r
             })
         },
-        aC = (0, a.f)()(e => ({
+        aE = (0, a.f)()(e => ({
             header: {
                 fontSize: "24px",
                 fontWeight: 600,
@@ -20578,7 +20592,7 @@
                 marginLeft: "0px"
             }
         })),
-        aE = [{
+        aw = [{
             path: "https://www.roblox.com/info/terms",
             title: "Label.Terms"
         }, {
@@ -20591,16 +20605,16 @@
             path: "https://www.roblox.com/info/help",
             title: "Label.Support"
         }],
-        aw = [...aE, {
+        aS = [...aw, {
             path: "https://en.help.roblox.com/hc/de/articles/4401758349844-Impressum",
             title: "Label.Impressum"
         }],
-        aS = {
+        aI = {
             path: "https://www.youtube.com/@RobloxCreators",
             title: "YouTube",
             icon: eE.f
         },
-        aI = [{
+        aA = [{
             path: "https://x.com/Roblox",
             title: "X",
             icon: ey.f
@@ -20616,8 +20630,8 @@
             path: "https://www.instagram.com/roblox/",
             title: "Instagram",
             icon: eC.f
-        }, aS],
-        aA = (0, a.f)()(e => ({
+        }, aI],
+        ax = (0, a.f)()(e => ({
             root: {
                 backgroundColor: e.palette.surface[0],
                 width: "100%",
@@ -20676,9 +20690,9 @@
             }
         }));
 
-    function ax() {}
+    function aT() {}
 
-    function aT(e) {
+    function ak(e) {
         let {
             className: t,
             behavior: r,
@@ -20704,7 +20718,7 @@
                 social: C
             },
             cx: E
-        } = aA();
+        } = ax();
         return n.default.createElement(l.f, {
             classes: {
                 root: E(f, t)
@@ -20724,7 +20738,7 @@
             copyrightYear: "".concat((0, tc.O)())
         })), n.default.createElement(l.f, {
             className: b
-        }, ((null == r ? void 0 : r.showGermanyOnlyLink) === !0 ? aw : aE).reduce((e, t, r, o) => {
+        }, ((null == r ? void 0 : r.showGermanyOnlyLink) === !0 ? aS : aw).reduce((e, t, r, o) => {
             let {
                 path: l,
                 title: s
@@ -20750,7 +20764,7 @@
             color: "secondary"
         }, "·"), o))), n.default.createElement(l.f, {
             className: C
-        }, aI.map(e => {
+        }, aA.map(e => {
             let {
                 path: t,
                 title: o,
@@ -20777,10 +20791,10 @@
             avatar: n.default.createElement(m.f, {
                 alt: "language"
             }, n.default.createElement(U.f, null)),
-            onClick: ax
+            onClick: aT
         })))))
     }
-    let ak = [{
+    let aD = [{
             title: "Label.CreatorHub",
             links: [{
                 path: "https://create.roblox.com",
@@ -20859,7 +20873,7 @@
                 title: "Heading.Licenses"
             }]
         }],
-        aD = (0, a.f)()(e => ({
+        aj = (0, a.f)()(e => ({
             root: {
                 backgroundColor: e.palette.surface[0],
                 width: "100%",
@@ -20883,7 +20897,7 @@
             }
         }));
 
-    function aj(e) {
+    function a_(e) {
         let {
             className: t
         } = e, {
@@ -20897,10 +20911,10 @@
                 accordion: u
             },
             cx: c
-        } = aD(), d = (0, n.useMemo)(() => (null == o ? void 0 : o.includes("Store")) ? ak.map(e => ({
+        } = aj(), d = (0, n.useMemo)(() => (null == o ? void 0 : o.includes("Store")) ? aD.map(e => ({
             ...e,
             links: e.links.filter(e => "Heading.Store" !== e.title)
-        })) : ak, [o]), m = (0, p.f)(e => e.breakpoints.down("Medium"));
+        })) : aD, [o]), m = (0, p.f)(e => e.breakpoints.down("Medium"));
         return n.default.createElement(l.f, {
             classes: {
                 root: c(a, t)
@@ -20964,7 +20978,7 @@
             }))
         })))
     }
-    class a_ extends eX._ {
+    class aF extends eX._ {
         async loadBehavior(e) {
             return (await this.request({
                 path: "/v1/bundles/".concat(e),
@@ -20981,11 +20995,11 @@
             }))
         }
     }
-    let aF = {
+    let aL = {
             showGermanyOnlyLink: !1
         },
-        aL = eV.v.German,
-        aR = (0, a.f)()(e => ({
+        aR = eV.v.German,
+        aN = (0, a.f)()(e => ({
             root: {
                 display: "flex",
                 flexDirection: "column",
@@ -21028,7 +21042,7 @@
                 zIndex: e.zIndex.mobileStepper
             }
         })),
-        aN = n.default.forwardRef((e, t) => {
+        aM = n.default.forwardRef((e, t) => {
             let {
                 children: r,
                 stickyContent: o,
@@ -21049,7 +21063,7 @@
                     let {
                         target: e,
                         robloxEnvironment: t
-                    } = tE(), r = (0, n.useMemo)(() => new a_(tG("guac-v2", e, t)), [t, e]);
+                    } = tE(), r = (0, n.useMemo)(() => new aF(tG("guac-v2", e, t)), [t, e]);
                     return (0, eW.f)({
                         queryKey: ["guac", "loadBehavior"],
                         queryFn: () => r.loadBehavior("creator-hub-footer-link")
@@ -21073,7 +21087,7 @@
                 })();
                 return (0, n.useMemo)(() => {
                     let n = ["Documentation", "Assistant"].includes(e) ? t.creatorSettings : r.accountSettings,
-                        s = aS.path;
+                        s = aI.path;
                     if (a && l) return {
                         showGermanyOnlyLink: !0,
                         youTubeLink: s,
@@ -21090,11 +21104,11 @@
                         return {
                             settingsLink: n,
                             youTubeLink: s,
-                            showGermanyOnlyLink: void 0 !== e && (0, eV.a)(e) === aL
+                            showGermanyOnlyLink: void 0 !== e && (0, eV.a)(e) === aR
                         }
                     }
                     return {
-                        ...aF,
+                        ...aL,
                         youTubeLink: s,
                         settingsLink: n
                     }
@@ -21107,7 +21121,7 @@
                     sticky: f,
                     banner: h
                 }
-            } = aR(), {
+            } = aN(), {
                 classes: {
                     scroll: g
                 }
@@ -21131,13 +21145,13 @@
                 classes: {
                     root: m
                 }
-            }, r), a && n.default.createElement(aj, null), n.default.createElement(aT, {
+            }, r), a && n.default.createElement(a_, null), n.default.createElement(ak, {
                 behavior: c,
                 additionalLinks: u
             }))
         });
-    aN.displayName = "PageContent";
-    let aM = (0, a.f)()(() => ({
+    aM.displayName = "PageContent";
+    let aP = (0, a.f)()(() => ({
             container: {
                 display: "grid",
                 height: "100vh",
@@ -21148,14 +21162,14 @@
                 gridTemplateColumns: "auto 1fr"
             }
         })),
-        aP = e => {
+        aB = e => {
             let {
                 children: t
             } = e, {
                 classes: {
                     container: o
                 }
-            } = aM(), a = (0, r.usePathname)(), {
+            } = aP(), a = (0, r.usePathname)(), {
                 drawerVariant: i,
                 setPrimaryRailOpen: s,
                 setAllToolsOpen: u
@@ -21168,7 +21182,7 @@
                 }
             }, t)
         },
-        aB = e => {
+        aO = e => {
             let {
                 children: t
             } = e, {
@@ -21182,20 +21196,20 @@
                 robloxSiteDomain: u,
                 currentProduct: l,
                 creatorHubSearchIxpParams: s
-            }, n.default.createElement(o.c, null, n.default.createElement(aP, null, n.default.createElement(r ? o.l : o.d, null), t)))
+            }, n.default.createElement(o.c, null, n.default.createElement(aB, null, n.default.createElement(r ? o.l : o.d, null), t)))
         },
-        aO = e => {
+        aH = e => {
             let {
                 children: t
             } = e;
-            return n.default.createElement(n$, null, n.default.createElement(nr, null, n.default.createElement(aB, null, t)))
+            return n.default.createElement(n$, null, n.default.createElement(nr, null, n.default.createElement(aO, null, t)))
         };
 
-    function aH(e) {
+    function aU(e) {
         var t;
-        return e ? "Forum" === e ? "Heading.DeveloperForum" : null != (t = om.get(e)) ? t : r0.title : r0.title
+        return e ? "Forum" === e ? "Heading.DeveloperForum" : null != (t = of.get(e)) ? t : r1.title : r1.title
     }
-    aO.Header = e => {
+    aH.Header = e => {
         let {
             children: t,
             menuItems: r,
@@ -21209,7 +21223,7 @@
                 hamburgerTitle: m,
                 container: f
             }
-        } = aC(), {
+        } = aE(), {
             primaryRailOpen: h,
             drawerVariant: g,
             setPrimaryRailOpen: y
@@ -21242,18 +21256,18 @@
             classes: {
                 root: d
             }
-        }, n.default.createElement(o1, {
+        }, n.default.createElement(o2, {
             user: v
         }), n.default.createElement(o.S, {
             enableNotificationsM2: b
-        }), n.default.createElement(o0, {
+        }), n.default.createElement(o1, {
             user: v,
             size: "medium"
-        }), n.default.createElement(ab, {
+        }), n.default.createElement(aC, {
             onLogout: a,
             menuItems: r
         }))))
-    }, aO.PageContent = aN, aO.Rail = e => {
+    }, aH.PageContent = aM, aH.Rail = e => {
         let {
             children: t,
             ...r
@@ -21264,13 +21278,13 @@
         })(), {
             pathname: a
         } = (0, eU.useRouter)();
-        return n.default.createElement(rM, {
+        return n.default.createElement(rP, {
             pathname: a,
             sendEvent: o,
             ...r
         }, t)
     };
-    let aU = e => {
+    let az = e => {
             let {
                 navigationDropdownTabs: t,
                 ...r
@@ -21285,20 +21299,20 @@
                     position: c
                 } = e, d = (0, n.useMemo)(() => {
                     var e;
-                    return e = "luobu" === i ? "production" === l ? op : "staging" === l ? oc : od : "production" === l ? ol : "staging" === l ? os : ou, s ? e.filter(e => !s.includes(e.key)) : e
+                    return e = "luobu" === i ? "production" === l ? om : "staging" === l ? od : op : "production" === l ? os : "staging" === l ? ou : oc, s ? e.filter(e => !s.includes(e.key)) : e
                 }, [s, l, i]), p = null == (t = window) ? void 0 : t.location.origin;
                 ((null == (r = window) ? void 0 : r.location.host.startsWith("devforum")) || (null == (o = window) ? void 0 : o.location.host.startsWith("music"))) && (p = null == p ? void 0 : p.replace(/(devforum|music)/, "create"));
-                let m = (a = p, d.map(e => o3(e, a)));
+                let m = (a = p, d.map(e => o4(e, a)));
                 if ("luobu" === i) return d;
                 let f = m.findIndex(e => "Forum" === e.key);
-                return "dropdown" === u ? "topNav" === c ? m = m.map(e => "Forum" === e.key ? oi : e) : m.splice(f + 1, 0, oa) : "tab" === u && m.splice(f + 1, 0, oa), m
+                return "dropdown" === u ? "topNav" === c ? m = m.map(e => "Forum" === e.key ? ol : e) : m.splice(f + 1, 0, oi) : "tab" === u && m.splice(f + 1, 0, oi), m
             })(r).map(e => ({
                 ...e,
-                type: (null == t ? void 0 : t.includes(e.key)) ? rQ.Dropdown : "Basic"
+                type: (null == t ? void 0 : t.includes(e.key)) ? r0.Dropdown : "Basic"
             }))
         },
-        az = /^\/docs\/([a-z]{2}-[a-z]{2,3})/,
-        aV = (0, a.f)()(e => ({
+        aV = /^\/docs\/([a-z]{2}-[a-z]{2,3})/,
+        aq = (0, a.f)()(e => ({
             button: {
                 paddingTop: "18px",
                 paddingBottom: "18px",
@@ -21319,7 +21333,7 @@
                 color: e.palette.content.muted
             }
         })),
-        aq = e => {
+        aW = e => {
             let {
                 tab: t,
                 focused: r
@@ -21335,9 +21349,9 @@
                     title: w
                 },
                 cx: S
-            } = aV(), I = (0, n.useRef)(null), A = (0, n.useCallback)(() => {
+            } = aq(), I = (0, n.useRef)(null), A = (0, n.useCallback)(() => {
                 u(!1), o(nj(t.key)), setTimeout(() => {
-                    let e, n = (null == (e = window.location.pathname.match(az)) ? void 0 : e[1]) || "",
+                    let e, n = (null == (e = window.location.pathname.match(aV)) ? void 0 : e[1]) || "",
                         r = t.tabPath ? "".concat(t.href).concat(t.tabPath) : t.href,
                         o = n ? "".concat(r, "/").concat(n) : r;
                     window.open(o, "_self")
@@ -21382,7 +21396,7 @@
                 variant: "largeLabel1"
             }, l), n.default.createElement(eT.f, {
                 className: r ? b : C
-            })), t.dropdownContentComponent && n.default.createElement(rV, {
+            })), t.dropdownContentComponent && n.default.createElement(rq, {
                 anchorRef: I.current,
                 buttonId: y,
                 isLastMovementKeyboard: f,
@@ -21395,11 +21409,11 @@
                 onKeyDownMenu: N
             }, n.default.createElement(t.dropdownContentComponent)))
         },
-        aW = e => e.split("-").reduce((e, t) => {
+        aG = e => e.split("-").reduce((e, t) => {
             var n;
             return e + (null != (n = t[0]) ? n : "").toUpperCase() + t.slice(1)
         }, ""),
-        aG = (0, a.f)()({
+        aK = (0, a.f)()({
             flex: {
                 display: "flex"
             },
@@ -21446,7 +21460,7 @@
                 flexWrap: "nowrap"
             }
         }),
-        aK = (0, n.forwardRef)((e, t) => {
+        aJ = (0, n.forwardRef)((e, t) => {
             let {
                 classes: r,
                 flexDirection: o,
@@ -21460,14 +21474,14 @@
                     ...c
                 },
                 cx: d
-            } = aG();
+            } = aK();
             return n.default.createElement("div", {
                 ref: t,
-                className: d(u, null == r ? void 0 : r.root, c["flexDirection".concat(aW(null != o ? o : ""))], c["flexWrap".concat(aW(null != a ? a : ""))], c["alignItems".concat(aW(null != l ? l : ""))], c["justifyContent".concat(aW(null != i ? i : ""))])
+                className: d(u, null == r ? void 0 : r.root, c["flexDirection".concat(aG(null != o ? o : ""))], c["flexWrap".concat(aG(null != a ? a : ""))], c["alignItems".concat(aG(null != l ? l : ""))], c["justifyContent".concat(aG(null != i ? i : ""))])
             }, s)
         });
-    aK.displayName = "Flex";
-    let aJ = (0, a.f)()(e => ({
+    aJ.displayName = "Flex";
+    let aZ = (0, a.f)()(e => ({
             drawerPaper: {
                 width: "100%",
                 [e.breakpoints.up("Medium")]: {
@@ -21497,7 +21511,7 @@
                 backgroundColor: e.palette.backdropOverlay
             }
         })),
-        aZ = e => {
+        aX = e => {
             let {
                 open: t,
                 className: r,
@@ -21509,7 +21523,7 @@
                     drawerPaperBelowAppBar: l,
                     backdrop: s
                 }
-            } = aJ(), {
+            } = aZ(), {
                 drawerVariant: u
             } = tE(), c = "belowAppBar" === u;
             return n.default.createElement(A.f, {
@@ -21528,7 +21542,7 @@
                 }
             }, a)
         },
-        aX = (0, a.f)()(e => ({
+        aY = (0, a.f)()(e => ({
             root: {
                 width: "100%",
                 height: 60,
@@ -21542,7 +21556,7 @@
                 }
             }
         })),
-        aY = e => {
+        a$ = e => {
             let {
                 className: t,
                 children: r
@@ -21551,7 +21565,7 @@
                     root: o
                 },
                 cx: a
-            } = aX();
+            } = aY();
             return n.default.createElement(l.f, {
                 className: a(o, t),
                 container: !0,
@@ -21559,12 +21573,12 @@
                 wrap: "nowrap"
             }, r)
         },
-        a$ = (0, a.f)()(e => ({
+        aQ = (0, a.f)()(e => ({
             heading: {
                 padding: e.spacing(0, 0, 0, .5)
             }
         })),
-        aQ = e => {
+        a0 = e => {
             let {
                 header: t,
                 onClickClose: r
@@ -21572,8 +21586,8 @@
                 classes: {
                     heading: o
                 }
-            } = a$();
-            return n.default.createElement(aY, null, n.default.createElement(l.f, {
+            } = aQ();
+            return n.default.createElement(a$, null, n.default.createElement(l.f, {
                 container: !0,
                 alignItems: "center",
                 wrap: "nowrap",
@@ -21597,7 +21611,7 @@
                 size: "large"
             }, n.default.createElement(d.f, null)))))
         },
-        a0 = (0, a.f)()(e => ({
+        a1 = (0, a.f)()(e => ({
             drawerContent: {
                 padding: e.spacing(0, 3)
             },
@@ -21608,7 +21622,7 @@
                 padding: e.spacing(0, 3)
             }
         })),
-        a1 = e => {
+        a2 = e => {
             let {
                 open: t,
                 onClickClose: r,
@@ -21622,18 +21636,18 @@
                     backButtonContainer: d,
                     dividerContainer: p
                 }
-            } = a0(), {
+            } = a1(), {
                 translate: m
-            } = (0, eV.A)(), f = aH(u);
-            return n.default.createElement(aZ, {
+            } = (0, eV.A)(), f = aU(u);
+            return n.default.createElement(aX, {
                 open: t,
                 onClose: r
-            }, n.default.createElement(aQ, {
-                header: n.default.createElement(rU, {
+            }, n.default.createElement(a0, {
+                header: n.default.createElement(rz, {
                     content: f
                 }),
                 onClickClose: r
-            }), n.default.createElement(aK, {
+            }), n.default.createElement(aJ, {
                 flexDirection: "row",
                 alignItems: "center",
                 classes: {
@@ -21653,12 +21667,12 @@
                 className: c
             }, a))
         },
-        a2 = (0, a.f)()(e => ({
+        a3 = (0, a.f)()(e => ({
             drawerContent: {
                 padding: e.spacing(2, 3)
             }
         })),
-        a3 = e => {
+        a4 = e => {
             let {
                 open: t,
                 onClickClose: r,
@@ -21668,12 +21682,12 @@
                 classes: {
                     drawerContent: i
                 }
-            } = a2(), l = aH(a);
-            return n.default.createElement(aZ, {
+            } = a3(), l = aU(a);
+            return n.default.createElement(aX, {
                 open: t,
                 onClose: r
-            }, n.default.createElement(aQ, {
-                header: n.default.createElement(rU, {
+            }, n.default.createElement(a0, {
+                header: n.default.createElement(rz, {
                     content: l
                 }),
                 onClickClose: r
@@ -21681,7 +21695,7 @@
                 className: i
             }, o))
         },
-        a4 = (0, a.f)()(e => ({
+        a5 = (0, a.f)()(e => ({
             listItem: {
                 padding: e.spacing(1.5, 1)
             },
@@ -21712,7 +21726,7 @@
                 minWidth: 40
             }
         })),
-        a5 = e => {
+        a6 = e => {
             let {
                 open: t,
                 onClickClose: r
@@ -21725,7 +21739,7 @@
                 drawerVariant: c,
                 navigationDropdownTabs: d,
                 sendEvent: p
-            } = tE(), m = aU({
+            } = tE(), m = az({
                 target: a,
                 environment: o,
                 position: "drawer",
@@ -21738,12 +21752,12 @@
                     listItemNew: h,
                     listItemIcon: g
                 }
-            } = a4(), [y, v] = (0, n.useState)(new Map), b = (0, n.useCallback)(e => {
+            } = a5(), [y, v] = (0, n.useState)(new Map), b = (0, n.useCallback)(e => {
                 p({
                     eventType: "clickNavList",
                     context: "click",
                     eventValue: e.key
-                }), e.type === rQ.Dropdown && e.dropdownContentComponent ? v(t => new Map(t).set(e.key, !0)) : (v(new Map), setTimeout(() => {
+                }), e.type === r0.Dropdown && e.dropdownContentComponent ? v(t => new Map(t).set(e.key, !0)) : (v(new Map), setTimeout(() => {
                     let t = e.tabPath ? "".concat(e.href).concat(e.tabPath) : e.href;
                     window.open(t, "_self")
                 }, 100))
@@ -21752,7 +21766,7 @@
             }, []), E = (0, n.useCallback)(() => {
                 v(new Map), r()
             }, [r]), w = "belowAppBar" === c;
-            return n.default.createElement(a3, {
+            return n.default.createElement(a4, {
                 open: t,
                 onClickClose: E,
                 productKey: "CreatorHub"
@@ -21783,9 +21797,9 @@
                 }, n.default.createElement(i.f, {
                     color: "primary",
                     variant: "largeLabel1"
-                }, n.default.createElement(rU, {
+                }, n.default.createElement(rz, {
                     content: e.title
-                })))), e.type === rQ.Dropdown && e.dropdownContentComponent && n.default.createElement(a1, {
+                })))), e.type === r0.Dropdown && e.dropdownContentComponent && n.default.createElement(a2, {
                     open: t && (y.get(e.key) || !1),
                     onClickBack: () => C(e.key),
                     onClickClose: E,
@@ -21796,13 +21810,13 @@
                 })))
             })))
         },
-        a6 = (0, a.f)()(e => ({
+        a8 = (0, a.f)()(e => ({
             drawerContent: {
                 padding: e.spacing(2, 3),
                 flexGrow: 1
             }
         })),
-        a8 = e => {
+        a7 = e => {
             let {
                 open: t,
                 onClickClose: r,
@@ -21812,11 +21826,11 @@
                 classes: {
                     drawerContent: i
                 }
-            } = a6();
-            return n.default.createElement(aZ, {
+            } = a8();
+            return n.default.createElement(aX, {
                 open: t,
                 onClose: r
-            }, n.default.createElement(aY, null, n.default.createElement(l.f, {
+            }, n.default.createElement(a$, null, n.default.createElement(l.f, {
                 container: !0,
                 alignItems: "center",
                 wrap: "nowrap",
@@ -21827,7 +21841,7 @@
             }, n.default.createElement(h.f, {
                 startIcon: n.default.createElement(eL.f, null),
                 onClick: o
-            }, n.default.createElement(rU, {
+            }, n.default.createElement(rz, {
                 content: "Heading.Creator"
             }))), n.default.createElement(l.f, {
                 item: !0
@@ -21840,7 +21854,7 @@
                 className: i
             }, a))
         },
-        a7 = (0, a.f)()(e => ({
+        a9 = (0, a.f)()(e => ({
             root: {
                 width: "100%",
                 height: 60,
@@ -21893,7 +21907,7 @@
                 }
             }
         })),
-        a9 = (0, a.f)()(e => ({
+        ie = (0, a.f)()(e => ({
             tabs: {
                 padding: "6px 0"
             },
@@ -21920,7 +21934,7 @@
                 }
             }
         }));
-    async function ie(e) {
+    async function it(e) {
         try {
             var t;
             let n = await fetch("".concat(e, "/v1/bundles/creator-hub-store"), {
@@ -21932,9 +21946,9 @@
             return !0
         }
     }
-    var it = ((nS = it || {}).disableProducts = "disableProducts", nS.enableLuobu = "enableLuobu", nS.creatorEventsVariant = "creatorEventsVariant", nS.enableAssistant = "enableAssistant", nS.enableNotificationsM2 = "enableNotificationsM2", nS.updateIA2026Q4 = "UpdatedIA", nS),
-        ir = ((nI = ir || {}).enableTalentHubV2M2 = "enableTalentHubV2M2", nI);
-    let io = tm.z.object({
+    var ir = ((nS = ir || {}).disableProducts = "disableProducts", nS.enableLuobu = "enableLuobu", nS.creatorEventsVariant = "creatorEventsVariant", nS.enableAssistant = "enableAssistant", nS.enableNotificationsM2 = "enableNotificationsM2", nS.updateIA2026Q4 = "UpdatedIA", nS),
+        io = ((nI = io || {}).enableTalentHubV2M2 = "enableTalentHubV2M2", nI);
+    let ia = tm.z.object({
             enableNavigationReorder: tf.z.boolean().default(!1),
             enableNotificationsM2: tf.z.boolean().nullable().default(!1),
             enableAssistant: tf.z.boolean().default(!1),
@@ -21944,7 +21958,7 @@
             enableTalentHubV2M2: ty.z.union([tf.z.boolean(), tv.z.number()]).nullable().default(!1),
             creatorHubSearchIxpParams: tv.z.number().nullable().default(o.i)
         }),
-        ia = tm.z.object({
+        ii = tm.z.object({
             enableNavigationReorder: tf.z.boolean().default(!1),
             disableProducts: th.z.array(tg.z.string()).default([]),
             enableLuobu: tf.z.boolean().default(!1),
@@ -21955,27 +21969,27 @@
             enableTalentHubV2M2: ty.z.union([tf.z.boolean(), tv.z.number()]).default(!1),
             creatorHubSearchIxpParams: tv.z.number().nullable().default(o.i)
         }),
-        ii = tb.z.preprocess(e => null != e ? e : void 0, tf.z.boolean().optional()).catch(void 0),
-        il = tb.z.preprocess(e => null != e ? e : void 0, tv.z.number().optional()).catch(void 0),
-        is = tb.z.preprocess(e => null != e ? e : void 0, tg.z.string().optional()).catch(void 0),
-        iu = tm.z.object({
-            UpdatedIA: ii,
-            disableProducts: tb.z.preprocess(e => null != e ? e : void 0, th.z.array(tg.z.string()).optional()).catch(void 0),
-            enableLuobu: ii,
-            enableNotificationsM2: ii,
-            enableAssistant: ii,
-            creatorEventsVariant: is,
-            layoutVariant: is
-        }).catch({}),
+        il = tb.z.preprocess(e => null != e ? e : void 0, tf.z.boolean().optional()).catch(void 0),
+        is = tb.z.preprocess(e => null != e ? e : void 0, tv.z.number().optional()).catch(void 0),
+        iu = tb.z.preprocess(e => null != e ? e : void 0, tg.z.string().optional()).catch(void 0),
         ic = tm.z.object({
-            searchVersion: il
+            UpdatedIA: il,
+            disableProducts: tb.z.preprocess(e => null != e ? e : void 0, th.z.array(tg.z.string()).optional()).catch(void 0),
+            enableLuobu: il,
+            enableNotificationsM2: il,
+            enableAssistant: il,
+            creatorEventsVariant: iu,
+            layoutVariant: iu
         }).catch({}),
         id = tm.z.object({
+            searchVersion: is
+        }).catch({}),
+        ip = tm.z.object({
             enableTalentHubV2M2: tb.z.preprocess(e => null != e ? e : void 0, ty.z.union([tf.z.boolean(), tv.z.number()]).optional()).catch(void 0)
         }).catch({}),
-        ip = "_navigation_v3",
-        im = io.parse({});
-    async function ih(e, t, n, r) {
+        im = "_navigation_v3",
+        ih = ia.parse({});
+    async function ig(e, t, n, r) {
         let o = tP("product-experimentation-platform", t, n),
             a = Object.values(r).join(","),
             i = "".concat(o, "/v1/projects/1/layers/").concat(e, "/values?parameters=").concat(a),
@@ -21984,19 +21998,19 @@
             });
         return await l.json()
     }
-    async function ig(e, t, n) {
-        let [r, o, a, i] = await Promise.allSettled([ih("CreatorHub.Navigation", e, t, n), ih("CreatorHub.Navigation.User", e, t, n), ih("CreatorHub.CreatorDocumentation.Search.UserId", e, t, {
+    async function iy(e, t, n) {
+        let [r, o, a, i] = await Promise.allSettled([ig("CreatorHub.Navigation", e, t, n), ig("CreatorHub.Navigation.User", e, t, n), ig("CreatorHub.CreatorDocumentation.Search.UserId", e, t, {
             searchVersion: "searchVersion"
-        }), ih("CreatorHub.TalentHub.UserId", e, t, ir)]);
+        }), ig("CreatorHub.TalentHub.UserId", e, t, io)]);
         return "fulfilled" === r.status && "fulfilled" === o.status && "fulfilled" === a.status && "fulfilled" === i.status ? {
-            ixpParamsValue: iu.parse(r.value),
-            ixpParamsByUserValue: iu.parse(o.value),
-            ixpParamsCreatorHubSearchValue: ic.parse(a.value),
-            ixpParamsTalentHubValue: id.parse(i.value)
+            ixpParamsValue: ic.parse(r.value),
+            ixpParamsByUserValue: ic.parse(o.value),
+            ixpParamsCreatorHubSearchValue: id.parse(a.value),
+            ixpParamsTalentHubValue: ip.parse(i.value)
         } : null
     }
-    async function iy(e, t) {
-        let n = await ig(e, t, it);
+    async function iv(e, t) {
+        let n = await iy(e, t, ir);
         if (n) {
             var r, o, a;
             let {
@@ -22005,7 +22019,7 @@
                 ixpParamsCreatorHubSearchValue: i,
                 ixpParamsTalentHubValue: l
             } = n;
-            return ia.parse({
+            return ii.parse({
                 enableNavigationReorder: !0 === e.UpdatedIA,
                 disableProducts: null != (r = e.disableProducts) ? r : t.disableProducts,
                 enableLuobu: e.enableLuobu || t.enableLuobu,
@@ -22019,30 +22033,30 @@
         }
         return null
     }
-    let iv = n.useLayoutEffect,
-        ib = new Map;
+    let ib = n.useLayoutEffect,
+        iC = new Map;
 
-    function iC(e, t, r) {
+    function iE(e, t, r) {
         let o = (0, n.useMemo)(() => (function(e, t) {
             let n, r = (n = tM(e, t), "https://ecsv2.".concat(n)),
-                o = ib.get(r);
+                o = iC.get(r);
             if (o) return o;
             let a = new eQ.f({
                 eventBaseUrl: r,
                 product: "CreatorHubShell",
                 sessionProductGroup: "CreatorHub"
             });
-            return ib.set(r, a), a
+            return iC.set(r, a), a
         })(t, r), [r, t]);
         return (0, n.useCallback)(t => {
             nX(o, e, t)
         }, [e, o])
     }
-    let iE = {
+    let iw = {
             enabled: !1,
             isFetched: !1
         },
-        iw = ((0, a.f)()(e => ({
+        iS = ((0, a.f)()(e => ({
             column: {
                 padding: "16px 24px"
             },
@@ -22069,33 +22083,33 @@
                 color: e.palette.text.primary
             }
         })), "navTreeLabel"),
-        iS = "navTreeContentWithTrailing",
-        iI = "navTreeExpandOnly",
-        iA = "var(--gap-xsmall)",
-        ix = "var(--padding-medium)",
-        iT = (0, a.f)()(e => ({
+        iI = "navTreeContentWithTrailing",
+        iA = "navTreeExpandOnly",
+        ix = "var(--gap-xsmall)",
+        iT = "var(--padding-medium)",
+        ik = (0, a.f)()(e => ({
             root: {
                 display: "flex",
                 flexDirection: "column",
-                gap: iA,
+                gap: ix,
                 ["& .".concat(eP.f.groupTransition)]: {
                     paddingTop: "var(--padding-xsmall)",
                     marginLeft: 0
                 },
-                ["& .".concat(iw)]: {
-                    paddingLeft: ix
+                ["& .".concat(iS)]: {
+                    paddingLeft: iT
                 },
-                ["& .".concat(eP.f.groupTransition, " .").concat(iw)]: {
-                    paddingLeft: "calc(".concat(ix, " * 2)")
+                ["& .".concat(eP.f.groupTransition, " .").concat(iS)]: {
+                    paddingLeft: "calc(".concat(iT, " * 2)")
                 },
-                ["& .".concat(eP.f.groupTransition, " .").concat(eP.f.groupTransition, " .").concat(iw)]: {
-                    paddingLeft: "calc(".concat(ix, " * 3)")
+                ["& .".concat(eP.f.groupTransition, " .").concat(eP.f.groupTransition, " .").concat(iS)]: {
+                    paddingLeft: "calc(".concat(iT, " * 3)")
                 },
-                ["& .".concat(eP.f.groupTransition, " .").concat(eP.f.groupTransition, " .").concat(eP.f.groupTransition, " .").concat(iw)]: {
-                    paddingLeft: "calc(".concat(ix, " * 4)")
+                ["& .".concat(eP.f.groupTransition, " .").concat(eP.f.groupTransition, " .").concat(eP.f.groupTransition, " .").concat(iS)]: {
+                    paddingLeft: "calc(".concat(iT, " * 4)")
                 },
-                ["& .".concat(eP.f.groupTransition, " .").concat(eP.f.groupTransition, " .").concat(eP.f.groupTransition, " .").concat(eP.f.groupTransition, " .").concat(iw)]: {
-                    paddingLeft: "calc(".concat(ix, " * 5)")
+                ["& .".concat(eP.f.groupTransition, " .").concat(eP.f.groupTransition, " .").concat(eP.f.groupTransition, " .").concat(eP.f.groupTransition, " .").concat(iS)]: {
+                    paddingLeft: "calc(".concat(iT, " * 5)")
                 },
                 ["& .".concat(eP.f.content)]: {
                     minHeight: 40,
@@ -22150,7 +22164,7 @@
                         color: "inherit"
                     }
                 },
-                ["& .".concat(eP.f.content, ".").concat(iS, " .").concat(eP.f.iconContainer, ":not(:empty)")]: {
+                ["& .".concat(eP.f.content, ".").concat(iI, " .").concat(eP.f.iconContainer, ":not(:empty)")]: {
                     paddingLeft: 4
                 },
                 ["& .".concat(eP.f.iconContainer, ":empty")]: {
@@ -22159,13 +22173,13 @@
                     margin: 0,
                     padding: 0
                 },
-                ["&& .".concat(eP.f.content, ".").concat(iI, "[data-focused]:not([data-selected])")]: {
+                ["&& .".concat(eP.f.content, ".").concat(iA, "[data-focused]:not([data-selected])")]: {
                     backgroundColor: "transparent"
                 },
-                ["&& .".concat(eP.f.content, ":hover, && .").concat(eP.f.content, ".").concat(iI, "[data-focused]:not([data-selected]):hover, && .").concat(eP.f.content, "[data-selected], && .").concat(eP.f.content, "[data-selected][data-focused], && .").concat(eP.f.content, "[data-focused]:not(.").concat(iI, ")")]: {
+                ["&& .".concat(eP.f.content, ":hover, && .").concat(eP.f.content, ".").concat(iA, "[data-focused]:not([data-selected]):hover, && .").concat(eP.f.content, "[data-selected], && .").concat(eP.f.content, "[data-selected][data-focused], && .").concat(eP.f.content, "[data-focused]:not(.").concat(iA, ")")]: {
                     backgroundColor: "var(--color-shift-200)"
                 },
-                ["&& .".concat(eP.f.content, ":active:hover, && .").concat(eP.f.content, ".").concat(iI, "[data-focused]:not([data-selected]):active:hover, && .").concat(eP.f.content, "[data-selected]:hover, && .").concat(eP.f.content, "[data-selected][data-focused]:hover, && .").concat(eP.f.content, "[data-focused]:not(.").concat(iI, "):hover")]: {
+                ["&& .".concat(eP.f.content, ":active:hover, && .").concat(eP.f.content, ".").concat(iA, "[data-focused]:not([data-selected]):active:hover, && .").concat(eP.f.content, "[data-selected]:hover, && .").concat(eP.f.content, "[data-selected][data-focused]:hover, && .").concat(eP.f.content, "[data-focused]:not(.").concat(iA, "):hover")]: {
                     backgroundColor: "var(--color-shift-300)"
                 },
                 ["& .".concat(eP.f.label)]: {
@@ -22182,7 +22196,7 @@
                 ["& .".concat(eM.f.wrapperInner)]: {
                     display: "flex",
                     flexDirection: "column",
-                    gap: iA
+                    gap: ix
                 }
             },
             collapseIcon: {
@@ -22194,7 +22208,7 @@
                 color: "inherit"
             }
         })),
-        ik = (0, a.f)()(() => ({
+        iD = (0, a.f)()(() => ({
             link: {
                 fontWeight: "inherit",
                 color: "inherit",
@@ -22300,10 +22314,10 @@
                 }
             }
         })),
-        iD = e => {
+        ij = e => {
             no(e.nativeEvent) && e.stopPropagation()
         },
-        ij = {
+        i_ = {
             timeout: 100,
             easing: {
                 enter: "ease-out",
@@ -22321,7 +22335,7 @@
                 tab: i,
                 labelText: l
             }
-        } = a9(), {
+        } = ie(), {
             currentProduct: s,
             enableAssistant: u
         } = tE();
@@ -22333,7 +22347,7 @@
                 hidden: !0
             }
         }, "g", n.default.createElement(eR.f, {
-            value: r5.key,
+            value: r6.key,
             className: i,
             label: n.default.createElement("div", null, n.default.createElement(e6.f, {
                 name: "icon-regular-nebula",
@@ -22341,17 +22355,17 @@
                 size: "Medium"
             }), n.default.createElement("span", {
                 className: l
-            }, n.default.createElement(rU, {
-                content: r5.title
+            }, n.default.createElement(rz, {
+                content: r6.title
             }))),
             component: "a",
-            href: r5.href
+            href: r6.href
         })) : null
-    }, "v", 0, ab, "p", 0, aO, "$", 0, () => {
+    }, "v", 0, aC, "p", 0, aH, "$", 0, () => {
         let {
             currentProduct: e
-        } = tE(), t = aH(e);
-        return n.default.createElement(rU, {
+        } = tE(), t = aU(e);
+        return n.default.createElement(rz, {
             content: t
         })
     }, "G", 0, e => {
@@ -22361,7 +22375,7 @@
             analyticsAssistantChatHref: o,
             analyticsAssistantChatUniverseId: a,
             children: i
-        } = e, l = tE(), s = iC(t, l.target, l.environment), u = (0, n.useMemo)(() => ({
+        } = e, l = tE(), s = iE(t, l.target, l.environment), u = (0, n.useMemo)(() => ({
             ...l,
             currentProduct: t,
             drawerVariant: null != r ? r : l.drawerVariant,
@@ -22381,7 +22395,7 @@
             compactBreakpoint: s,
             drawerVariant: u = "fullScreen",
             children: c,
-            signalRCrossTab: d = iE,
+            signalRCrossTab: d = iw,
             useStaticTranslations: m = !1,
             enableGroupModeration: f = !1,
             analyticsAssistantChatHref: h,
@@ -22401,12 +22415,12 @@
         (0, n.useEffect)(() => {
             if ("luobu" === i) return;
             let e = !1;
-            return ie(tG("guac-v2", i, E)).then(t => {
+            return it(tG("guac-v2", i, E)).then(t => {
                 e || D(t)
             }), () => {
                 e = !0
             }
-        }, [E, i]), iv(() => {
+        }, [E, i]), ib(() => {
             let {
                 enableNavigationReorder: e,
                 creatorEventsVariant: n,
@@ -22416,7 +22430,7 @@
                 creatorHubSearchIxpParams: l
             } = function(e, t) {
                 var n;
-                let r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : im,
+                let r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : ih,
                     o = null != (n = function(e) {
                         try {
                             let t = window.localStorage.getItem(e);
@@ -22424,14 +22438,14 @@
                         } catch (t) {
                             return console.warn("Error reading localStorage key “".concat(e, "”:"), t), null
                         }
-                    }(ip)) ? n : r;
-                return iy(e, t).then(e => (function(e, t) {
+                    }(im)) ? n : r;
+                return iv(e, t).then(e => (function(e, t) {
                     try {
                         window.localStorage.setItem(e, JSON.stringify(t))
                     } catch (t) {
                         console.warn("Error setting localStorage key “".concat(e, "”:"), t)
                     }
-                })(ip, null != e ? e : r)), o
+                })(im, null != e ? e : r)), o
             }(i, t);
             I({
                 ...S,
@@ -22443,7 +22457,7 @@
                 creatorHubSearchIxpParams: l
             }), "dropdown" === n && T(e => [...e, "Community"])
         }, []);
-        let _ = iC(l, i, t),
+        let _ = iE(l, i, t),
             F = function() {
                 let e = (0, r.usePathname)(),
                     [t, o] = (0, n.useState)({
@@ -22527,7 +22541,7 @@
                 expandIcon: c,
                 collapseIcon: d
             }
-        } = iT(), [p, m] = (0, n.useState)(null != a ? a : []), f = (0, n.useCallback)((e, t) => {
+        } = ik(), [p, m] = (0, n.useState)(null != a ? a : []), f = (0, n.useCallback)((e, t) => {
             r && t.filter(e => !p.includes(e)).forEach(r), o && p.filter(e => !t.includes(e)).forEach(o), m(t)
         }, [p, o, r]), h = (0, n.useCallback)((e, t) => {
             s && e && t && s(e, t)
@@ -22579,14 +22593,14 @@
                 category: w,
                 subheading: S
             }
-        } = ik(), I = "smallLabel2" === s, A = l ? rA(l) : void 0, x = null != d ? d : null == r, T = n.default.Children.count(a) > 0, k = (0, n.useCallback)(e => {
+        } = iD(), I = "smallLabel2" === s, A = l ? rA(l) : void 0, x = null != d ? d : null == r, T = n.default.Children.count(a) > 0, k = (0, n.useCallback)(e => {
             let t = e.target instanceof Element ? e.target : null;
             T && (null == t ? void 0 : t.closest(".".concat(eP.f.iconContainer))) || null == p || p(e)
         }, [T, p]), D = n.default.createElement("div", {
             className: f(y, r ? v : void 0, T ? b : void 0)
         }, n.default.createElement(i.f, {
             classes: {
-                root: f(iw, C, I ? w : S)
+                root: f(iS, C, I ? w : S)
             },
             variant: s
         }, o), A ? n.default.createElement("span", {
@@ -22595,23 +22609,23 @@
         return r && (D = n.default.createElement(e$.default, {
             className: f(h, T ? g : void 0),
             href: r,
-            onClick: iD
+            onClick: ij
         }, D)), n.default.createElement(eH.f, {
             nodeId: t,
             label: D,
             classes: {
                 ...u,
-                content: f(null == u ? void 0 : u.content, l ? iS : void 0, x ? iI : void 0)
+                content: f(null == u ? void 0 : u.content, l ? iI : void 0, x ? iA : void 0)
             },
             slotProps: {
                 ...c,
-                groupTransition: ij
+                groupTransition: i_
             },
             ...m,
             onClick: k,
             disableSelection: x
         }, a)
-    }, "J", 0, o0, "w", 0, aT, "r", 0, aj, "d", 0, ["CreatorDashboard.Navigation", "CreatorDocumentation.Navigation", "CreatorDashboard.Controls", "CreatorDashboard.AssetTypes", "CreatorDocumentation.Search"], "x", 0, e => {
+    }, "J", 0, o1, "w", 0, ak, "r", 0, a_, "d", 0, ["CreatorDashboard.Navigation", "CreatorDocumentation.Navigation", "CreatorDashboard.Controls", "CreatorDashboard.AssetTypes", "CreatorDocumentation.Search"], "x", 0, e => {
         let {
             rightContent: t,
             bottomContent: r,
@@ -22626,7 +22640,7 @@
                 heading: m
             },
             cx: f
-        } = a7(), {
+        } = a9(), {
             homeDrawerOpen: h,
             productNavigationDrawerOpen: g,
             environment: y,
@@ -22639,14 +22653,14 @@
             sendEvent: A,
             toggleHomeDrawerOpen: x,
             toggleProductNavigationDrawer: T
-        } = tE(), k = (0, n.useMemo)(() => "production" === y ? r1.href : "staging" === y ? r2.href : r3.href, [y]), D = aU({
+        } = tE(), k = (0, n.useMemo)(() => "production" === y ? r2.href : "staging" === y ? r3.href : r4.href, [y]), D = az({
             target: b,
             environment: y,
             position: "topNav",
             disableProducts: E,
             creatorEventsVariant: w,
             navigationDropdownTabs: S
-        }), _ = aH(C), F = C === tZ ? tX : C;
+        }), _ = aU(C), F = C === tZ ? tX : C;
         (0, n.useEffect)(() => {
             A(nD)
         }, [A]);
@@ -22667,11 +22681,11 @@
                         key: e.key,
                         value: e.key,
                         tabIndex: 0,
-                        label: n.default.createElement(rU, {
+                        label: n.default.createElement(rz, {
                             content: t
                         })
                     });
-                return e.type === rQ.Dropdown ? n.default.createElement(aq, {
+                return e.type === r0.Dropdown ? n.default.createElement(aW, {
                     focused: e.key === F,
                     key: e.key,
                     tab: e
@@ -22705,11 +22719,11 @@
             classes: {
                 root: p
             },
-            href: o4(C, window.location.origin)
+            href: o5(C, window.location.origin)
         }, n.default.createElement(i.f, {
             variant: "h5",
             className: m
-        }, n.default.createElement(rU, {
+        }, n.default.createElement(rz, {
             content: _
         }))))), n.default.createElement(l.f, {
             container: !0,
@@ -22717,7 +22731,7 @@
             wrap: "nowrap"
         }, t)), r, n.default.createElement(l.f, {
             id: "top-navigation-drawer"
-        }, o ? n.default.createElement(a8, {
+        }, o ? n.default.createElement(a7, {
             open: g,
             onClickClose: () => {
                 T(!1)
@@ -22725,13 +22739,13 @@
             onClickBack: () => {
                 x(!0), A(nR)
             }
-        }, o) : null, n.default.createElement(a5, {
+        }, o) : null, n.default.createElement(a6, {
             open: h,
             onClickClose: () => {
                 x(!1)
             }
         })));
-        let N = (null == D ? void 0 : D.find(e => e.key === F && e.type === rQ.Dropdown)) !== void 0;
+        let N = (null == D ? void 0 : D.find(e => e.key === F && e.type === r0.Dropdown)) !== void 0;
         return n.default.createElement("header", {
             className: d
         }, n.default.createElement(l.f, {
@@ -22759,7 +22773,7 @@
         }, n.default.createElement(v.f, null), n.default.createElement(i.f, {
             variant: "hero",
             className: m
-        }, n.default.createElement(rU, {
+        }, n.default.createElement(rz, {
             content: "Label.Creator"
         }))), n.default.createElement(l.f, {
             item: !0,
@@ -25700,10 +25714,10 @@
         }
         static async getDataset(e) {
             let n;
-            if ("titles" === t.default.env.recommendedSearchType) n = nI("https://assets.create.roblox.com/1acf4bc735b68d321934c086ccab82a1ab23661a", "data", "searchRecommendations", "titles", "".concat(e.toLocaleLowerCase(), ".json"));
+            if ("titles" === t.default.env.recommendedSearchType) n = nI("https://assets.create.roblox.com/0bd436fc7a78748a251e2429e0c3ee9b0215f264", "data", "searchRecommendations", "titles", "".concat(e.toLocaleLowerCase(), ".json"));
             else {
                 if (!nx()) return [];
-                n = nI("https://assets.create.roblox.com/1acf4bc735b68d321934c086ccab82a1ab23661a", "data", "searchRecommendations", "scoredTitles", "".concat(e.toLocaleLowerCase(), ".json"))
+                n = nI("https://assets.create.roblox.com/0bd436fc7a78748a251e2429e0c3ee9b0215f264", "data", "searchRecommendations", "scoredTitles", "".concat(e.toLocaleLowerCase(), ".json"))
             }
             let r = await fetch(n),
                 o = await r.json();
@@ -31522,5 +31536,5 @@
     }])
 }]);
 
-//# debugId=ff6518b3-b825-e134-a1d7-62dcb273ae5c
-//# sourceMappingURL=3hkjvvn43sjg8.js.map
+//# debugId=b14745bd-f0df-ab24-7ee2-5c8d4f31a6bb
+//# sourceMappingURL=3l0mq925x_wud.js.map
