@@ -1,4 +1,5 @@
-﻿local Parent = script:FindFirstAncestor("ProgressLoading").Parent
+﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+local Parent = ProgressLoading.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -17,10 +18,11 @@ local TiltLockupModule = require(script.Parent.Components.TiltLockup)
 local TiltLoadingScreenStatusPanelModule = require(script.Parent.Components.TiltLoadingScreenStatusPanel)
 local FFlagTiltLoadingScreenConsoleHints = require(Parent.SharedFlags).FFlagTiltLoadingScreenConsoleHints
 local FFlagTiltLoadingScreenNoRootCanvasGroup = require(Parent.SharedFlags).FFlagTiltLoadingScreenNoRootCanvasGroup
+local FFlagTiltLoadingScreenDelayCancelButtonModule = require(ProgressLoading.Flags.FFlagTiltLoadingScreenDelayCancelButton)
 local _ = require(script.Parent.Types)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagTiltLoadingScreenConsoleHints (copy), FFlagTiltLoadingScreenNoRootCanvasGroup (copy), ReactModule (copy), View (copy), IsPioneerLaunchFunction (copy), IconButton (copy), Enums (copy), Icon (copy), IconSize (copy), Text (copy), TiltLockupModule (copy), Badge (copy), TiltLoadingScreenStatusPanelModule (copy), Progress (copy), ProgressShape (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagTiltLoadingScreenConsoleHints (copy), FFlagTiltLoadingScreenNoRootCanvasGroup (copy), ReactModule (copy), View (copy), IsPioneerLaunchFunction (copy), FFlagTiltLoadingScreenDelayCancelButtonModule (copy), IconButton (copy), Enums (copy), Icon (copy), IconSize (copy), Text (copy), TiltLockupModule (copy), Badge (copy), TiltLoadingScreenStatusPanelModule (copy), Progress (copy), ProgressShape (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		autoTranslate = "CoreScripts.TopBar.LoadingScreen.AutoTranslate",
@@ -61,7 +63,7 @@ return ReactModule.memo(function(p1)
 				return p2 >= 1
 			end) else nil
 		}, {
-			CancelButton = if IsPioneerLaunchFunction() or p1.isDirectionalInput then nil else ReactModule.createElement(View, {
+			CancelButton = if IsPioneerLaunchFunction() or p1.isDirectionalInput or FFlagTiltLoadingScreenDelayCancelButtonModule and not p1.showCancelButton then nil else ReactModule.createElement(View, {
 				tag = "col align-x-left align-y-top size-full padding-xlarge",
 				ZIndex = 2
 			}, {

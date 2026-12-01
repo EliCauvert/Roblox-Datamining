@@ -1,8 +1,7 @@
 ﻿local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local FFlagResponsiveUnitsDeprecateTenFoot = require(CorePackages.Workspace.Packages.SharedFlags).FFlagResponsiveUnitsDeprecateTenFoot
-local NoFFlagResponsiveUnitsDeprecateTenFoot: boolean = require(RobloxGui.Modules.TenFootInterface):IsEnabled() and not FFlagResponsiveUnitsDeprecateTenFoot
+local NoFFlagResponsiveUnitsDeprecateTenFoot: boolean = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.TenFootInterface):IsEnabled() and not FFlagResponsiveUnitsDeprecateTenFoot
 local AppFonts = require(CorePackages.Workspace.Packages.Style).AppFonts
 local DarkTheme = require(CorePackages.Workspace.Packages.Style).Themes.DarkTheme
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
@@ -12,7 +11,6 @@ local IconSize = UIBloxModule.App.ImageSet.Enum.IconSize
 local GetUIScaleFunction = require(CorePackages.Workspace.Packages.Display).GetDisplayStore(false).getUIScale
 local InGameMenu = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Constants.InGameMenu
 local IsInExperienceUIVREnabled = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
-local FIntRelocateMobileMenuButtonsVariantModule = require(RobloxGui.Modules.Settings.Flags.FIntRelocateMobileMenuButtonsVariant)
 local config = {
 	[Enum.FontSize.Size14] = Enum.FontSize.Size11,
 	[Enum.FontSize.Size18] = Enum.FontSize.Size14,
@@ -163,7 +161,7 @@ local config5 = {
 	PaddingTop = UDim.new(0, 0),
 	PaddingLeft = UDim.new(0, 12),
 	PaddingRight = UDim.new(0, 12),
-	PaddingBottom = if FIntRelocateMobileMenuButtonsVariantModule == 1 or FIntRelocateMobileMenuButtonsVariantModule == 3 then UDim.new(0, 24) else UDim.new(0, 12)
+	PaddingBottom = UDim.new(0, 12)
 }
 local config6 = {
 	AnchorPoint = Vector2.new(0.5, 0.5),
@@ -182,7 +180,6 @@ return {
 	DefaultScrollBarThickness = 1,
 	DefaultStokeThickness = 1,
 	TabHeaderIconPadding = 5,
-	ExtraHubBottomPaddingMobile = 12,
 	ExtraPageBottomPaddingMobile = 48,
 	ButtonHeight = 36,
 	LargeButtonHeight = 48,
@@ -199,22 +196,18 @@ return {
 		return IsYBelow
 	end,
 	HubPadding = function()
-		-- upvalues: FIntRelocateMobileMenuButtonsVariantModule (copy), getViewportSize (copy), UserInputService (copy), config5 (copy), config4 (copy), IsYBelow (ref)
-		if FIntRelocateMobileMenuButtonsVariantModule == 0 then
-			return if IsYBelow then config5 else config4
-		else
-			local function _(): boolean
-				-- upvalues: getViewportSize (upval), UserInputService (upval)
-				local ViewportSize = getViewportSize()
-				
-				return ViewportSize and (UserInputService.TouchEnabled and (ViewportSize.Y < 500 or ViewportSize.X < 700))
-			end
-			
+		-- upvalues: getViewportSize (copy), UserInputService (copy), config5 (copy), config4 (copy)
+		local function _(): boolean
+			-- upvalues: getViewportSize (upval), UserInputService (upval)
 			local ViewportSize = getViewportSize()
-			local IsYBelow1: boolean = ViewportSize and (UserInputService.TouchEnabled and (ViewportSize.Y < 500 or ViewportSize.X < 700))
 			
-			return if IsYBelow1 then config5 else config4
+			return ViewportSize and (UserInputService.TouchEnabled and (ViewportSize.Y < 500 or ViewportSize.X < 700))
 		end
+		
+		local ViewportSize = getViewportSize()
+		local IsYBelow: boolean = ViewportSize and (UserInputService.TouchEnabled and (ViewportSize.Y < 500 or ViewportSize.X < 700))
+		
+		return if IsYBelow then config5 else config4
 	end,
 	MenuContainerPosition = function(p1)
 		-- upvalues: IsInExperienceUIVREnabled (copy), IsYBelow (ref), config7 (copy), config6 (copy)

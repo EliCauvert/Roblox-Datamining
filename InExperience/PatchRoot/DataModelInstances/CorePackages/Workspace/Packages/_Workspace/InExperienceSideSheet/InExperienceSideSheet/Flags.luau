@@ -1,6 +1,7 @@
 ﻿local SharedFlagsModule = require(script:FindFirstAncestor("InExperienceSideSheet").Parent.SharedFlags)
 
 return {
+	FIntSideSheetLoadBehavior = require(script.FIntSideSheetLoadBehavior),
 	FFlagClosePeoplePageWhenNoRoomBesideSideSheet = require(script.FFlagClosePeoplePageWhenNoRoomBesideSideSheet),
 	FFlagSideSheetEmphasizeLeave = require(script.FFlagSideSheetEmphasizeLeave),
 	FFlagSideSheetFullWidthScrollView = require(script.FFlagSideSheetFullWidthScrollView),

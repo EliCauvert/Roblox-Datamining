@@ -7,6 +7,7 @@ local PromiseModule = require(Parent.Promise)
 local Url = require(Parent.Http).Url
 local Default = require(Parent.CredentialsProtocol).CredentialsProtocol.default
 local Logger = require(Parent.Loggers).Logger
+local FFlagPasskeyRegistrationTimeoutGuardModule = require(AuthCommon.Flags.FFlagPasskeyRegistrationTimeoutGuard)
 local PasskeyConstantsModule = require(AuthCommon.Common.PasskeyConstants)
 
 local function _(): string
@@ -32,9 +33,9 @@ local function startPreauthPasskeyRegistration(Callback, Username)
 end
 
 return function(p1, Username)
-	-- upvalues: startPreauthPasskeyRegistration (copy), HttpService (copy), PasskeyConstantsModule (copy), UserInputService (copy), Base64Module (copy), Default (copy), PromiseModule (copy), Logger (copy)
+	-- upvalues: startPreauthPasskeyRegistration (copy), HttpService (copy), PasskeyConstantsModule (copy), UserInputService (copy), Base64Module (copy), Default (copy), FFlagPasskeyRegistrationTimeoutGuardModule (copy), PromiseModule (copy), Logger (copy)
 	return startPreauthPasskeyRegistration(p1, Username):andThen(function(Result)
-		-- upvalues: HttpService (upval), PasskeyConstantsModule (upval), UserInputService (upval), Base64Module (upval), Default (upval), PromiseModule (upval), Logger (upval)
+		-- upvalues: HttpService (upval), PasskeyConstantsModule (upval), UserInputService (upval), Base64Module (upval), Default (upval), FFlagPasskeyRegistrationTimeoutGuardModule (upval), PromiseModule (upval), Logger (upval)
 		local Data = HttpService:JSONDecode(Result.creationOptions)
 		local Number: number? = tonumber(Data.publicKey.timeout)
 		Data.keyType = PasskeyConstantsModule.PLATFORM
@@ -45,7 +46,14 @@ return function(p1, Username)
 			Data.publicKey.user.id = Base64Module.FromUrlSafeBase64(Data.publicKey.user.id)
 		end
 		return Default:registerCredentials(Default.CredentialsTypes.FIDO2, HttpService:JSONEncode(Data), Number / PasskeyConstantsModule.PASSKEY_TIMEOUT_DURATION):andThen(function(Result1)
-			-- upvalues: HttpService (upval), PromiseModule (upval), PasskeyConstantsModule (upval), Logger (upval), Base64Module (upval), Result (copy)
+			-- upvalues: FFlagPasskeyRegistrationTimeoutGuardModule (upval), PromiseModule (upval), PasskeyConstantsModule (upval), HttpService (upval), Logger (upval), Base64Module (upval), Result (copy)
+			if FFlagPasskeyRegistrationTimeoutGuardModule and Result1 == nil then
+				return PromiseModule.reject({
+					body = "Null result",
+					name = PasskeyConstantsModule.USER_OS_DIALOG_ERROR_NAME,
+					source = PasskeyConstantsModule.CREDENTIALS_PROTOCOL_REGISTER_CREDENTIALS_EMPTY_RESPONSE
+				})
+			end
 			local Data = HttpService:JSONDecode(Result1)
 			
 			if Data == nil or next(Data) == nil then

@@ -129,6 +129,7 @@
 	PasskeyUpsellScreen = "PasskeyUpsellScreen",
 	PlatformLockedPage = "PlatformLockedPage",
 	BirthdayCompliancePage = "BirthdayCompliancePage",
+	SsoAccountLink = "SsoAccountLink",
 	TutorialUpsellScreen = "TutorialUpsellScreen",
 	SponsoredTooltipPeekView = "SponsoredTooltipPeekView",
 	InfoPeekView = "InfoPeekView",

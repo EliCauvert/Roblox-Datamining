@@ -11,7 +11,6 @@ local MenuButtonModule = require(script.Parent.MenuButton)
 local UseSignalStateFunction = require(CorePackages.Packages.SignalsReact).useSignalState
 local UseLastInputFunction = require(CorePackages.Workspace.Packages.Responsive).useLastInput
 local View = require(CorePackages.Packages.Foundation).View
-local FIntRelocateMobileMenuButtonsVariantModule = require(RobloxGui.Modules.Settings.Flags.FIntRelocateMobileMenuButtonsVariant)
 local FFlagAddTraversalHistoryReactMenuButtonsModule = require(RobloxGui.Modules.Settings.Flags.FFlagAddTraversalHistoryReactMenuButtons)
 local FFlagGamepadIconSupportCheck = require(CorePackages.Workspace.Packages.SharedFlags).FFlagGamepadIconSupportCheck
 local MenuButtonsUseGreyResumeButton = game:DefineFastFlag("MenuButtonsUseGreyResumeButton", false)
@@ -53,7 +52,7 @@ local function createMenuButtons(UseMemoResult, LastInput, IsSmall)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UtilityModule (copy), UseSignalStateFunction (copy), FFlagIEMFocusNavSupportNewButtonsModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UseLastInputFunction (copy), FFlagAddTraversalHistoryReactMenuButtonsModule (copy), MenuButtonsUseGreyResumeButton (copy), FIntRelocateMobileMenuButtonsVariantModule (copy), ContextActionService (copy), UserInputService (copy), View (copy), createMenuButtons (copy)
+	-- upvalues: ReactModule (copy), UtilityModule (copy), UseSignalStateFunction (copy), FFlagIEMFocusNavSupportNewButtonsModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UseLastInputFunction (copy), FFlagAddTraversalHistoryReactMenuButtonsModule (copy), MenuButtonsUseGreyResumeButton (copy), ContextActionService (copy), UserInputService (copy), View (copy), createMenuButtons (copy)
 	local UseStateResult, _ = ReactModule.useState(UtilityModule:IsSmallTouchScreen())
 	local _ = UseSignalStateFunction(p1.getCanRespawn)
 	local UseRefResult = ReactModule.useRef(nil)
@@ -77,7 +76,7 @@ return function(p1)
 	})
 	local UseLastInputResult = UseLastInputFunction()
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseLocalizationResult (copy), UseBindingResult (copy), UseBindingResult2 (copy), p1 (copy), ConstantsModule (upval), FFlagAddTraversalHistoryReactMenuButtonsModule (upval), UseRefResult (copy), UseBindingResult1 (copy), UseBindingResult2_1 (copy), UseBindingResult3 (copy), UseBindingResult2_2 (copy), MenuButtonsUseGreyResumeButton (upval), FIntRelocateMobileMenuButtonsVariantModule (upval), FFlagIEMFocusNavSupportNewButtonsModule (upval), UseRefResult1 (copy)
+		-- upvalues: UseLocalizationResult (copy), UseBindingResult (copy), UseBindingResult2 (copy), p1 (copy), ConstantsModule (upval), FFlagAddTraversalHistoryReactMenuButtonsModule (upval), UseRefResult (copy), UseBindingResult1 (copy), UseBindingResult2_1 (copy), UseBindingResult3 (copy), UseBindingResult2_2 (copy), MenuButtonsUseGreyResumeButton (upval), FFlagIEMFocusNavSupportNewButtonsModule (upval), UseRefResult1 (copy)
 		return {
 			{
 				name = "LeaveGameButton",
@@ -141,7 +140,7 @@ return function(p1)
 					gamepadButtonImage = UseBindingResult3,
 					setGamepadButtonImage = UseBindingResult2_2
 				},
-				isEmphasized = not MenuButtonsUseGreyResumeButton and not (FIntRelocateMobileMenuButtonsVariantModule == 1),
+				isEmphasized = not MenuButtonsUseGreyResumeButton,
 				getIsDisabled = function(): boolean
 					return false
 				end,

@@ -6,7 +6,6 @@ local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local RoactUtilsModule = require(Parent.RoactUtils)
 local UseEffectOnMountFunction = RoactUtilsModule.Hooks.useEffectOnMount
-local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local OpenGameDetailsFunction = require(Parent.GameDetail).OpenGameDetails
@@ -16,9 +15,7 @@ local Images = UIBloxModule.App.ImageSet.Images
 local IconSize = UIBloxModule.App.ImageSet.Enum.IconSize
 local GetIconSizeFunction = UIBloxModule.App.ImageSet.getIconSize
 local PlayerContext = UIBloxModule.App.Indicator.PlayerContext
-local PresenceModule = require(ProfilePlatform.Rodux.Presence)
-local PresenceType = PresenceModule.Enums.PresenceType
-local NetworkingPresenceModule = require(ProfilePlatform.Networking.NetworkingPresence)
+local PresenceType = require(ProfilePlatform.Rodux.Presence).Enums.PresenceType
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
@@ -27,9 +24,8 @@ local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
 local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
 local ConvertPresenceEnumModule = require(ProfilePlatform.Utils.convertPresenceEnum)
 local FFlagProfilePlatformImproveGameDetailsAnalytics = require(Parent.SharedFlags).FFlagProfilePlatformImproveGameDetailsAnalytics
-local FFlagProfilePlatformPresenceStoreMigrationModule = require(ProfilePlatform.Flags.FFlagProfilePlatformPresenceStoreMigration)
-local UseGetPresenceByUserId = if FFlagProfilePlatformPresenceStoreMigrationModule then require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId else nil
-local GetResult = if FFlagProfilePlatformPresenceStoreMigrationModule then require(Parent.DataHydration).Presence.PresenceStore.get() else nil
+local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
+local GetResult = require(Parent.DataHydration).Presence.PresenceStore.get()
 local config = {
 	lastLocation = "",
 	universeId = "",
@@ -45,71 +41,39 @@ local config2 = {
 }
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), UseStyleFunction (copy), UseProfileAnalyticsContextModule (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), ReactModule (copy), UseProfileWrapperContextModule (copy), FFlagProfilePlatformPresenceStoreMigrationModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserId (copy), config1 (copy), config (copy), ConvertPresenceEnumModule (copy), EventNamesModule (copy), NetworkingPresenceModule (copy), UseSelectorFunction (copy), PresenceModule (copy), PresenceType (copy), AppPage (copy), OpenGameDetailsFunction (copy), UseLocalizationFunction (copy), EnumsModule (copy), TextKeysModule (copy), config2 (copy), GetIconSizeFunction (copy), IconSize (copy), PlayerContext (copy)
+	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), UseStyleFunction (copy), UseProfileAnalyticsContextModule (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), ReactModule (copy), UseProfileWrapperContextModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserIdFunction (copy), config1 (copy), config (copy), ConvertPresenceEnumModule (copy), EventNamesModule (copy), AppPage (copy), OpenGameDetailsFunction (copy), UseLocalizationFunction (copy), EnumsModule (copy), TextKeysModule (copy), config2 (copy), GetIconSizeFunction (copy), IconSize (copy), PlayerContext (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
 	local UseStyleResult = UseStyleFunction()
 	local UseProfileAnalyticsContextModuleResult = UseProfileAnalyticsContextModule()
 	local UseRoactServiceResult = if FFlagProfilePlatformImproveGameDetailsAnalytics then UseRoactServiceFunction(RoactAnalyticsCommonGameEvents) else nil
 	local UseRefResult = ReactModule.useRef(false)
-	local UseRefResult1 = ReactModule.useRef(false)
 	local ProfileId = UseProfileWrapperContextModule().profileId
 	local UseGetPresenceByUserIdResult1 = nil
-	
-	if FFlagProfilePlatformPresenceStoreMigrationModule then
-		UseEffectOnMountFunction(function()
-			-- upvalues: GetResult (upval), ProfileId (copy)
-			GetResult.RefreshPresenceByUserId((tostring(ProfileId)))
-		end)
-		local UseGetPresenceByUserIdResult, UseGetPresenceByUserIdResult2 = UseGetPresenceByUserId(ProfileId, config1)
-		UseGetPresenceByUserIdResult1 = if UseGetPresenceByUserIdResult then UseGetPresenceByUserIdResult else p1.presenceInfoOverride or config
-		ReactModule.useEffect(function()
-			-- upvalues: UseRefResult1 (copy), UseGetPresenceByUserIdResult2 (copy), ConvertPresenceEnumModule (upval), UseGetPresenceByUserIdResult1 (ref), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval)
-			if UseRefResult1.current then return end
-			if UseGetPresenceByUserIdResult2 == "Ready" or UseGetPresenceByUserIdResult2 == "Failed" then
-				UseRefResult1.current = true
-				UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.ProfilePresenceLoaded, {
-					presenceType = ConvertPresenceEnumModule(UseGetPresenceByUserIdResult1.userPresenceType, if UseGetPresenceByUserIdResult1.universeId then tonumber(UseGetPresenceByUserIdResult1.universeId) else nil),
-					universeId = UseGetPresenceByUserIdResult1.universeId
-				})
-				
-				return
-			end
-		end, {
-			UseGetPresenceByUserIdResult1,
-			UseGetPresenceByUserIdResult2,
-			UseProfileAnalyticsContextModuleResult
-		})
-	else
-		UseEffectOnMountFunction(function()
-			-- upvalues: UseDispatchResult (copy), NetworkingPresenceModule (upval), ProfileId (copy), UseRefResult (copy)
-			UseDispatchResult(NetworkingPresenceModule.GetPresencesFromUserIds.API({ ProfileId })):andThen(function()
-				-- upvalues: UseRefResult (upval)
-				UseRefResult.current = true
-			end):catch(function(_) end)
-		end)
-		local UseSelectorResult = UseSelectorFunction(function(p2)
-			-- upvalues: PresenceModule (upval), ProfileId (copy), PresenceType (upval)
-			return PresenceModule.Selectors.getUserPresenceByUserId(p2, ProfileId) or {
-				lastLocation = "",
-				userPresenceType = PresenceType.Offline
-			}
-		end)
-		UseGetPresenceByUserIdResult1 = if UseRefResult.current then UseSelectorResult else p1.presenceInfoOverride or UseSelectorResult
-		ReactModule.useEffect(function()
-			-- upvalues: UseRefResult (copy), UseRefResult1 (copy), ConvertPresenceEnumModule (upval), UseGetPresenceByUserIdResult1 (ref), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval)
-			if UseRefResult.current and not UseRefResult1.current then
-				UseRefResult1.current = true
-				UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.ProfilePresenceLoaded, {
-					presenceType = ConvertPresenceEnumModule(UseGetPresenceByUserIdResult1.userPresenceType, UseGetPresenceByUserIdResult1.universeId),
-					universeId = UseGetPresenceByUserIdResult1.universeId
-				})
-				
-				return
-			end
-		end, { UseGetPresenceByUserIdResult1 })
-	end
-	local ConvertPresenceEnumModuleResult = ConvertPresenceEnumModule(UseGetPresenceByUserIdResult1.userPresenceType, if FFlagProfilePlatformPresenceStoreMigrationModule then if UseGetPresenceByUserIdResult1.universeId then tonumber(UseGetPresenceByUserIdResult1.universeId) else nil else UseGetPresenceByUserIdResult1.universeId)
+	UseEffectOnMountFunction(function()
+		-- upvalues: GetResult (upval), ProfileId (copy)
+		GetResult.RefreshPresenceByUserId((tostring(ProfileId)))
+	end)
+	local UseGetPresenceByUserIdResult, UseGetPresenceByUserIdResult2 = UseGetPresenceByUserIdFunction(ProfileId, config1)
+	UseGetPresenceByUserIdResult1 = if UseGetPresenceByUserIdResult then UseGetPresenceByUserIdResult else p1.presenceInfoOverride or config
+	ReactModule.useEffect(function()
+		-- upvalues: UseRefResult (copy), UseGetPresenceByUserIdResult2 (copy), ConvertPresenceEnumModule (upval), UseGetPresenceByUserIdResult1 (ref), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval)
+		if UseRefResult.current then return end
+		if UseGetPresenceByUserIdResult2 == "Ready" or UseGetPresenceByUserIdResult2 == "Failed" then
+			UseRefResult.current = true
+			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.ProfilePresenceLoaded, {
+				presenceType = ConvertPresenceEnumModule(UseGetPresenceByUserIdResult1.userPresenceType, if UseGetPresenceByUserIdResult1.universeId then tonumber(UseGetPresenceByUserIdResult1.universeId) else nil),
+				universeId = UseGetPresenceByUserIdResult1.universeId
+			})
+			
+			return
+		end
+	end, {
+		UseGetPresenceByUserIdResult1,
+		UseGetPresenceByUserIdResult2,
+		UseProfileAnalyticsContextModuleResult
+	})
+	local ConvertPresenceEnumModuleResult = ConvertPresenceEnumModule(UseGetPresenceByUserIdResult1.userPresenceType, if UseGetPresenceByUserIdResult1.universeId then tonumber(UseGetPresenceByUserIdResult1.universeId) else nil)
 	local LastLocation = UseGetPresenceByUserIdResult1.lastLocation
 	local UniverseId = UseGetPresenceByUserIdResult1.universeId
 	local UseResult = ReactModule.useCallback(function()

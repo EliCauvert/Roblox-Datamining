@@ -8,12 +8,9 @@ local ReactModule = require(Parent.React)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseEffectOnceFunction = RoactUtilsModule.Hooks.useEffectOnce
-local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
-local NetworkingPresenceModule = require(ProfilePlatform.Networking.NetworkingPresence)
-local NetworkStatus = require(ProfilePlatform.Networking.myRoduxNetworking).Enum.NetworkStatus
 local UseProfileActionsModule = require(ProfilePlatform.Hooks.useProfileActions)
 local UseProfileJsonComponentModule = require(ProfilePlatform.Hooks.useProfileJsonComponent)
 local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
@@ -23,9 +20,8 @@ local FFlagEnableCommunityVerificationModalModule = require(ProfilePlatform.Flag
 local FFlagPortEnableCommunityVerificationModalModule = require(ProfilePlatform.Flags.FFlagPortEnableCommunityVerificationModal)
 local FFlagEnableProfilePlatformDisabledReasonTextModule = require(ProfilePlatform.Flags.FFlagEnableProfilePlatformDisabledReasonText)
 local FFlagProfilePlatformAddCurrentlyPlayingModule = require(ProfilePlatform.Flags.FFlagProfilePlatformAddCurrentlyPlaying)
-local FFlagProfilePlatformPresenceStoreMigrationModule = require(ProfilePlatform.Flags.FFlagProfilePlatformPresenceStoreMigration)
 local FFlagJoinabilityCTARefactor = require(Parent.SharedFlags).FFlagJoinabilityCTARefactor
-local GetResult = if FFlagProfilePlatformPresenceStoreMigrationModule then require(Parent.DataHydration).Presence.PresenceStore.get() else nil
+local GetResult = require(Parent.DataHydration).Presence.PresenceStore.get()
 local UseProfileAnalyticsContextModule = require(ProfilePlatform.Contexts.useProfileAnalyticsContext)
 local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
 
@@ -85,27 +81,18 @@ local function hasJoinExperience(Buttons): boolean
 end
 
 return function(p2)
-	-- upvalues: UseDispatchFunction (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), UseProfileActionsModule (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), FFlagProfilePlatformPresenceStoreMigrationModule (copy), UseSelectorFunction (copy), NetworkingPresenceModule (copy), NetworkStatus (copy), FFlagProfilePlatformAddCurrentlyPlayingModule (copy), ReactModule (copy), hasJoinExperience (copy), GetResult (copy), UseEffectOnceFunction (copy), contextualMenuItemsFromJsonActions (copy), FFlagEnableProfilePlatformDisabledActions (copy), FFlagEnableCommunityVerificationModalModule (copy), FFlagPortEnableCommunityVerificationModalModule (copy), IconName (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), FFlagEnableProfilePlatformDisabledReasonTextModule (copy), ButtonVariant (copy), profileMenuItemFromResolvedAction (copy), EventNamesModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), UseProfileActionsModule (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), FFlagProfilePlatformAddCurrentlyPlayingModule (copy), ReactModule (copy), hasJoinExperience (copy), GetResult (copy), UseEffectOnceFunction (copy), contextualMenuItemsFromJsonActions (copy), FFlagEnableProfilePlatformDisabledActions (copy), FFlagEnableCommunityVerificationModalModule (copy), FFlagPortEnableCommunityVerificationModalModule (copy), IconName (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), FFlagEnableProfilePlatformDisabledReasonTextModule (copy), ButtonVariant (copy), profileMenuItemFromResolvedAction (copy), EventNamesModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(EnumsModule.Components.Actions) or {}
 	local UseProfileActionsModuleResult = UseProfileActionsModule(EnumsModule.ButtonSurface.Actions)
 	local ProfileType = UseProfileWrapperContextModule().profileType
 	local UseProfileAnalyticsContextModuleResult = UseProfileAnalyticsContextModule()
-	local UseSelectorResult = if FFlagProfilePlatformPresenceStoreMigrationModule then nil else UseSelectorFunction(function(p3): boolean
-		-- upvalues: NetworkingPresenceModule (upval), p2 (copy), NetworkStatus (upval)
-		return NetworkingPresenceModule.GetPresencesFromUserIds.getStatus(p3, p2) == NetworkStatus.NotStarted
-	end)
 	
 	if FFlagProfilePlatformAddCurrentlyPlayingModule then
 		ReactModule.useEffect(function()
-			-- upvalues: UseProfileJsonComponentModuleResult (copy), hasJoinExperience (upval), FFlagProfilePlatformPresenceStoreMigrationModule (upval), GetResult (upval), p2 (copy), UseDispatchResult (copy), NetworkingPresenceModule (upval)
+			-- upvalues: UseProfileJsonComponentModuleResult (copy), hasJoinExperience (upval), GetResult (upval), p2 (copy)
 			if UseProfileJsonComponentModuleResult.buttons and hasJoinExperience(UseProfileJsonComponentModuleResult.buttons) then
-				if FFlagProfilePlatformPresenceStoreMigrationModule then
-					GetResult.RefreshPresenceByUserId(p2)
-					
-					return
-				end
-				UseDispatchResult(NetworkingPresenceModule.GetPresencesFromUserIds.API({ p2 }))
+				GetResult.RefreshPresenceByUserId(p2)
 			end
 		end, {
 			UseProfileJsonComponentModuleResult.buttons,
@@ -114,15 +101,9 @@ return function(p2)
 		})
 	else
 		UseEffectOnceFunction(function()
-			-- upvalues: FFlagProfilePlatformPresenceStoreMigrationModule (upval), GetResult (upval), p2 (copy), UseDispatchResult (copy), NetworkingPresenceModule (upval)
-			if FFlagProfilePlatformPresenceStoreMigrationModule then
-				GetResult.RefreshPresenceByUserId(p2)
-				
-				return
-			else
-				UseDispatchResult(NetworkingPresenceModule.GetPresencesFromUserIds.API({ p2 }))
-			end
-		end, UseProfileJsonComponentModuleResult.buttons ~= nil and (hasJoinExperience(UseProfileJsonComponentModuleResult.buttons) and (if FFlagProfilePlatformPresenceStoreMigrationModule then true else UseSelectorResult)))
+			-- upvalues: GetResult (upval), p2 (copy)
+			GetResult.RefreshPresenceByUserId(p2)
+		end, UseProfileJsonComponentModuleResult.buttons ~= nil and (hasJoinExperience(UseProfileJsonComponentModuleResult.buttons) and true))
 	end
 	return (ReactModule.useMemo(function()
 		-- upvalues: UseProfileJsonComponentModuleResult (copy), UseProfileActionsModuleResult (copy), contextualMenuItemsFromJsonActions (upval), ProfileType (copy), FFlagEnableProfilePlatformDisabledActions (upval), FFlagEnableCommunityVerificationModalModule (upval), EnumsModule (upval), FFlagPortEnableCommunityVerificationModalModule (upval), IconName (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), FFlagEnableProfilePlatformDisabledReasonTextModule (upval), ButtonVariant (upval), profileMenuItemFromResolvedAction (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval)

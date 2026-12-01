@@ -26,7 +26,7 @@ local _ = function(Current, LeftItemId, ToIndex)
 end
 
 return function(Pager, p1)
-	-- upvalues: ReactModule (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), SignalsModule (copy), HttpService (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), Moments (copy)
+	-- upvalues: ReactModule (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), SignalsModule (copy), HttpService (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), Parent (copy)
 	local Active = p1.active
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(1)
@@ -199,7 +199,7 @@ return function(Pager, p1)
 	if FFlagMomentsEndDwellWhenAppHiddenModule then
 		local GetIsAway = p1.getIsAway
 		ReactModule.useEffect(function()
-			-- upvalues: GetIsAway (copy), UseRefResult14 (copy), UseRefResult13 (copy), UseRefResult9 (copy), UseRefResult (copy), UseRefResult3 (copy), UseRefResult8 (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult4 (copy), FFlagMomentsNavigationEventModule (upval), HttpService (upval), Moments (upval), UseResult (copy), NavigationDestinationTypeModule (upval)
+			-- upvalues: GetIsAway (copy), UseRefResult14 (copy), UseRefResult13 (copy), UseRefResult9 (copy), UseRefResult (copy), UseRefResult3 (copy), UseRefResult8 (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult4 (copy), FFlagMomentsNavigationEventModule (upval), HttpService (upval), Parent (upval), UseResult (copy), NavigationDestinationTypeModule (upval)
 			if GetIsAway == nil then return end
 			local Current = UseRefResult14.current
 			
@@ -210,7 +210,7 @@ return function(Pager, p1)
 				end
 			end
 			
-			return require(Moments.Stores.GetAppAttentionStore.observeAway)(GetIsAway, {
+			return require(Parent.AppAttention.observeAway)(GetIsAway, {
 				onLeave = function()
 					-- upvalues: UseResult (upval), NavigationDestinationTypeModule (upval)
 					UseResult(NavigationDestinationTypeModule.Exit)

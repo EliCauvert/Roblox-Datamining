@@ -22,13 +22,10 @@ local FFlagAppIaScrollAway = SharedFlagsModule.FFlagAppIaScrollAway
 local FFlagEnableStickyShortcutBarOnAllPlatforms = SharedFlagsModule.FFlagEnableStickyShortcutBarOnAllPlatforms
 local GetShortcutBarStatusStore = if FFlagEnableStickyShortcutBarOnAllPlatforms then require(Parent.AppShortcutBar).GetShortcutBarStatusStore else nil
 local PartyPageCarouselExperimentation = require(Parent.SocialExperiments).PartyPageCarouselExperimentation
-local SignalsMigrationConfigModule = require(AppChat.Flags.SignalsMigrationConfig)
 local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local FFlagAppChatKeepConversationListScrollOnVRModule = require(AppChat.Flags.FFlagAppChatKeepConversationListScrollOnVR)
 local FFlagAppChatUseViewRecyclerConversationListModule = require(AppChat.Flags.FFlagAppChatUseViewRecyclerConversationList)
 local ConversationListWithTopBar = RoactModule.PureComponent:extend("ConversationListWithTopBar")
-local ShouldUseFoundationConversationRow = SignalsMigrationConfigModule.shouldUseFoundationConversationRow
-local FFlagAppChatUseViewRecyclerConversationListModule1 = ShouldUseFoundationConversationRow and FFlagAppChatUseViewRecyclerConversationListModule
 local ConversationListModule = require(script.Parent.ConversationList)
 local SearchLoadingModule = require(script.Parent.SearchLoading)
 local SearchNoResultsModule = require(script.Parent.SearchNoResults)
@@ -182,18 +179,18 @@ function ConversationListWithTopBar.init(p1)
 end
 
 function ConversationListWithTopBar.render(p1)
-	-- upvalues: WithAnalyticsModule (copy), WithTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), FFlagEnableStickyShortcutBarOnAllPlatforms (copy), PartyPageCarouselExperimentation (copy), ShouldUseFoundationConversationRow (copy), FFlagAppChatConsoleFocusFixesModule (copy), FFlagAppIaScrollAway (copy), FFlagAppChatUseViewRecyclerConversationListModule1 (copy), ConversationListModule (copy), Flag (ref), v1 (ref), RoactModule (copy), SearchLoadingModule (copy), SearchNoResultsModule (copy)
+	-- upvalues: WithAnalyticsModule (copy), WithTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), FFlagEnableStickyShortcutBarOnAllPlatforms (copy), PartyPageCarouselExperimentation (copy), FFlagAppChatConsoleFocusFixesModule (copy), FFlagAppIaScrollAway (copy), FFlagAppChatUseViewRecyclerConversationListModule (copy), ConversationListModule (copy), Flag (ref), v1 (ref), RoactModule (copy), SearchLoadingModule (copy), SearchNoResultsModule (copy)
 	return WithAnalyticsModule(function(p2)
-		-- upvalues: WithTelemetryModule (upval), ChatLandingTelemetryLayerModule (upval), p1 (copy), FFlagEnableStickyShortcutBarOnAllPlatforms (upval), PartyPageCarouselExperimentation (upval), ShouldUseFoundationConversationRow (upval), FFlagAppChatConsoleFocusFixesModule (upval), FFlagAppIaScrollAway (upval), FFlagAppChatUseViewRecyclerConversationListModule1 (upval), ConversationListModule (upval), Flag (upval), v1 (upval), RoactModule (upval), SearchLoadingModule (upval), SearchNoResultsModule (upval)
+		-- upvalues: WithTelemetryModule (upval), ChatLandingTelemetryLayerModule (upval), p1 (copy), FFlagEnableStickyShortcutBarOnAllPlatforms (upval), PartyPageCarouselExperimentation (upval), FFlagAppChatConsoleFocusFixesModule (upval), FFlagAppIaScrollAway (upval), FFlagAppChatUseViewRecyclerConversationListModule (upval), ConversationListModule (upval), Flag (upval), v1 (upval), RoactModule (upval), SearchLoadingModule (upval), SearchNoResultsModule (upval)
 		return WithTelemetryModule(ChatLandingTelemetryLayerModule.Context)(function(p3)
-			-- upvalues: p1 (upval), FFlagEnableStickyShortcutBarOnAllPlatforms (upval), p2 (copy), PartyPageCarouselExperimentation (upval), ShouldUseFoundationConversationRow (upval), FFlagAppChatConsoleFocusFixesModule (upval), FFlagAppIaScrollAway (upval), FFlagAppChatUseViewRecyclerConversationListModule1 (upval), ConversationListModule (upval), Flag (upval), v1 (upval), RoactModule (upval), SearchLoadingModule (upval), SearchNoResultsModule (upval)
+			-- upvalues: p1 (upval), FFlagEnableStickyShortcutBarOnAllPlatforms (upval), p2 (copy), PartyPageCarouselExperimentation (upval), FFlagAppChatConsoleFocusFixesModule (upval), FFlagAppIaScrollAway (upval), FFlagAppChatUseViewRecyclerConversationListModule (upval), ConversationListModule (upval), Flag (upval), v1 (upval), RoactModule (upval), SearchLoadingModule (upval), SearchNoResultsModule (upval)
 			local IsShortcutBarVisible = if FFlagEnableStickyShortcutBarOnAllPlatforms then p1.props.isShortcutBarVisible else false
 			local config = {
 				Size = UDim2.fromScale(1, 1),
 				itemList = p1.props.filterText and p1.props.filterText:match("%S") and p1.state.filteredItemList or p1.props.itemList,
 				loadNext = p1.loadNext(p2),
 				isDebugEnabled = p1.props.isDebugEnabled,
-				isWideMode = if PartyPageCarouselExperimentation.getPartyPageCarouselEnabled() or ShouldUseFoundationConversationRow then p1.props.isWideMode else nil,
+				isWideMode = p1.props.isWideMode,
 				filterText = p1.props.filterText,
 				onActivated = p1.onActivated,
 				entryHeight = p1.props.entryHeight,
@@ -214,20 +211,18 @@ function ConversationListWithTopBar.render(p1)
 				scrollEnabled = if FFlagAppChatConsoleFocusFixesModule then p1.props.scrollEnabled else nil,
 				fireConversationImpressionEvent = p1.fireConversationImpressionEvent(p3),
 				isPartyQuickStartEnabled = p1.props.isPartyQuickStartEnabled,
-				fireConversationClickedEvent = p1.fireClickEvent
+				fireConversationClickedEvent = p1.fireClickEvent,
+				canAccessParty = p1.props.canAccessParty
 			}
 			
-			if ShouldUseFoundationConversationRow then
-				config.canAccessParty = p1.props.canAccessParty
-			end
-			if FFlagAppChatUseViewRecyclerConversationListModule1 then
+			if FFlagAppChatUseViewRecyclerConversationListModule then
 				config.isLoadingNext = p1.props.conversationsIsFetching
 				config.isLoadingPrevious = p1.props.conversationsIsFetching
 				config.oldestConversationIsFetched = p1.props.oldestConversationIsFetched
 			end
 			local ConversationListModule1 = ConversationListModule
 			
-			if FFlagAppChatUseViewRecyclerConversationListModule1 then
+			if FFlagAppChatUseViewRecyclerConversationListModule then
 				local v2 = nil
 				if Flag then
 					v2 = v1

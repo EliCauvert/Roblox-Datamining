@@ -11,7 +11,8 @@
 			Root = "Avatar.Inventory.Body.Root",
 			FullBody = "Avatar.Inventory.Body.FullBody",
 			Head = "Avatar.Inventory.Body.Head",
-			Hair = "Avatar.Inventory.Body.Hair"
+			Hair = "Avatar.Inventory.Body.Hair",
+			Skin = "Avatar.Inventory.Body.Skin"
 		},
 		Clothing = {
 			Root = "Avatar.Inventory.Clothing.Root",
@@ -45,5 +46,14 @@
 			Climb = "Avatar.Inventory.Animations.Climb",
 			Swim = "Avatar.Inventory.Animations.Swim"
 		}
+	},
+	SkinColor = {
+		All = "Avatar.SkinColor.All",
+		Head = "Avatar.SkinColor.Head",
+		Torso = "Avatar.SkinColor.Torso",
+		LeftArm = "Avatar.SkinColor.LeftArm",
+		RightArm = "Avatar.SkinColor.RightArm",
+		LeftLeg = "Avatar.SkinColor.LeftLeg",
+		RightLeg = "Avatar.SkinColor.RightLeg"
 	}
 }

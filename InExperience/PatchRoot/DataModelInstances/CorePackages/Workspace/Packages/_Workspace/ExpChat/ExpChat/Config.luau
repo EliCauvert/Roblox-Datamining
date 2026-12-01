@@ -1,6 +1,8 @@
-﻿local Parent = script:FindFirstAncestor("ExpChat").Parent
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+local Parent = ExpChat.Parent
 local IsTenFootInterfaceFunction = require(Parent.AppCommonLib).isTenFootInterface
 local Config1 = require(Parent.ExpChatShared).Config
+local FFlagExpChatWindowLayoutRulesModule = require(ExpChat.Flags.FFlagExpChatWindowLayoutRules)
 local Config = {
 	ChatInputBarFont = Enum.Font.BuilderSansMedium,
 	ChatInputBarFontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal),
@@ -160,4 +162,17 @@ if IsTenFootInterfaceFunction() then
 	Config.ChatWindowMaxWidth = 768
 	Config.ChatWindowMaxHeight = 432
 end
-return Config
+if FFlagExpChatWindowLayoutRulesModule then
+	local Copy = table.clone(Config)
+	
+	function Copy.resetToDefaults()
+		-- upvalues: Config (copy), Copy (copy)
+		for i, value in Config do
+			Copy[i] = value
+		end
+	end
+	
+	return Copy
+else
+	return Config
+end

@@ -1,27 +1,41 @@
 ﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local SignalsReactModule = require(Parent.SignalsReact)
-local ExpChatOpenChatWindowHasChatAccessExperimentation = require(Parent.SocialExperiments).ExpChatOpenChatWindowHasChatAccessExperimentation
+local SocialExperimentsModule = require(Parent.SocialExperiments)
+local ExpChatOpenChatWindowHasChatAccessExperimentation = SocialExperimentsModule.ExpChatOpenChatWindowHasChatAccessExperimentation
+local ExpChatFriendsTabFewFriendsUserExperimentation = SocialExperimentsModule.ExpChatFriendsTabFewFriendsUserExperimentation
+local GetFriendsTabVisibilityStoreModule = require(Parent.FriendsChat.GetFriendsTabVisibilityStore)
 local GetChatStatusStoreModule = require(ExpChat.Stores.GetChatStatusStore)
 local IsUserChatEnabledModule = require(ExpChat.isUserChatEnabled)
-local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
+local FFlagExpChatOpenChatWindowHasChatAccessExposureModule = require(ExpChat.Flags.FFlagExpChatOpenChatWindowHasChatAccessExposure)
+local FFlagExpChatFriendsTabFewFriendsUserExposure = require(Parent.SharedFlags).FFlagExpChatFriendsTabFewFriendsUserExposure
+local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 
 local function selectIsChatWindowVisible(p1)
 	return p1.ChatVisibility.isChatWindowEnabled.value
 end
 
 return function()
-	-- upvalues: UseSelectorFunction (copy), selectIsChatWindowVisible (copy), SignalsReactModule (copy), GetChatStatusStoreModule (copy), IsUserChatEnabledModule (copy), ReactModule (copy), ExpChatOpenChatWindowHasChatAccessExperimentation (copy)
+	-- upvalues: UseSelectorFunction (copy), selectIsChatWindowVisible (copy), SignalsReactModule (copy), GetChatStatusStoreModule (copy), IsUserChatEnabledModule (copy), FFlagExpChatFriendsTabFewFriendsUserExposure (copy), GetFriendsTabVisibilityStoreModule (copy), ReactModule (copy), FFlagExpChatOpenChatWindowHasChatAccessExposureModule (copy), ExpChatOpenChatWindowHasChatAccessExperimentation (copy), ExpChatFriendsTabFewFriendsUserExperimentation (copy)
 	local UseSelectorResult = UseSelectorFunction(selectIsChatWindowVisible)
 	local IsUserChatEnabledModule1 = IsUserChatEnabledModule((SignalsReactModule.useSignalState(GetChatStatusStoreModule(false).getChatStatus)))
+	local UseSignalStateResult = if FFlagExpChatFriendsTabFewFriendsUserExposure then SignalsReactModule.useSignalState(GetFriendsTabVisibilityStoreModule(false).getIsEligibleForFewFriendsUserExposure) else false
 	ReactModule.useEffect(function()
-		-- upvalues: UseSelectorResult (copy), IsUserChatEnabledModule1 (copy), ExpChatOpenChatWindowHasChatAccessExperimentation (upval)
+		-- upvalues: UseSelectorResult (copy), IsUserChatEnabledModule1 (copy), FFlagExpChatOpenChatWindowHasChatAccessExposureModule (upval), ExpChatOpenChatWindowHasChatAccessExperimentation (upval), UseSignalStateResult (copy), ExpChatFriendsTabFewFriendsUserExperimentation (upval)
 		if UseSelectorResult and IsUserChatEnabledModule1 then
-			ExpChatOpenChatWindowHasChatAccessExperimentation.logExposure()
+			if FFlagExpChatOpenChatWindowHasChatAccessExposureModule then
+				ExpChatOpenChatWindowHasChatAccessExperimentation.logExposure()
+			end
+			if UseSignalStateResult then
+				ExpChatFriendsTabFewFriendsUserExperimentation.logExposure()
+			end
 		end
-	end, { UseSelectorResult, IsUserChatEnabledModule1 })
+	end, {
+		UseSelectorResult,
+		IsUserChatEnabledModule1,
+		UseSignalStateResult
+	})
 	
 	return nil
 end

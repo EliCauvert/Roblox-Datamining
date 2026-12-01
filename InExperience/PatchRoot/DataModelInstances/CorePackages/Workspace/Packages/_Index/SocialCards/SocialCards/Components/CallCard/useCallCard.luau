@@ -92,10 +92,14 @@ return function(p1)
 		end
 		UseRefResult1.current = CallId1
 	end, { CallId, Status, UseResult })
-	RealtimeDeliveryModule.useRealtimeNamespace("CallV2", function(p2)
+	RealtimeDeliveryModule.useRealtimeNamespace("CallV2", function(List)
 		-- upvalues: CallId (copy), UseResult (copy)
-		if p2.type == "CallCardUpdated" and p2.callId == CallId then
-			UseResult()
+		if typeof(List) ~= "table" then return end
+		for _, value in ipairs(List) do
+			if typeof(value) == "table" and value.type == "CallCardUpdated" and value.callId == CallId then
+				UseResult()
+				break
+			end
 		end
 	end, { CallId, UseResult })
 	RealtimeDeliveryModule.useRealtimeConnectionStateChanged("CallV2", function(ConnectionState, p2)

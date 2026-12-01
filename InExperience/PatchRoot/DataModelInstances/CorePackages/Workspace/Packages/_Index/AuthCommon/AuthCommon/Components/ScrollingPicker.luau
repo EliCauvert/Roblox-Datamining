@@ -6,6 +6,7 @@ local WithStyleFunction = require(Parent.UIBlox).Style.withStyle
 local ScrollingPickerDirectionModule = require(AuthCommon.Enums.ScrollingPickerDirection)
 local OtterModule = require(Parent.Otter)
 local FitChildrenModule = require(AuthCommon.Components.FitChildren)
+local FFlagScrollingPickerWheelFixesModule = require(AuthCommon.Flags.FFlagScrollingPickerWheelFixes)
 local config = {
 	[ScrollingPickerDirectionModule.Horizontal] = "X",
 	[ScrollingPickerDirectionModule.Vertical] = "Y"
@@ -40,7 +41,7 @@ local self = setmetatable({
 })
 
 function ScrollingPicker.init(p1)
-	-- upvalues: config (copy), config1 (copy), RoactModule (copy), OtterModule (copy), self (copy), ScrollingPickerMaximumPickerChangePerInput (copy), ScrollingPicker (copy), ScrollingPickerSmallInputDecayFactor (copy), ScrollingPickerSlowScrollStepWaitMs (copy)
+	-- upvalues: config (copy), config1 (copy), RoactModule (copy), OtterModule (copy), self (copy), ScrollingPickerMaximumPickerChangePerInput (copy), ScrollingPicker (copy), ScrollingPickerSmallInputDecayFactor (copy), FFlagScrollingPickerWheelFixesModule (copy), ScrollingPickerSlowScrollStepWaitMs (copy)
 	local ParentSpecifiedTarget = p1.props.parentSpecifiedTarget
 	local ScrollDirection = p1.props.scrollDirection
 	local ShouldExpandTapTarget = p1.props.shouldExpandTapTarget
@@ -161,15 +162,21 @@ function ScrollingPicker.init(p1)
 	end
 	
 	function ScrollingPicker:restrictInputChangeDelta(Value: number)
-		-- upvalues: ScrollingPickerMaximumPickerChangePerInput (upval), ScrollingPicker (upval), ScrollingPickerSmallInputDecayFactor (upval)
+		-- upvalues: ScrollingPickerMaximumPickerChangePerInput (upval), ScrollingPicker (upval), ScrollingPickerSmallInputDecayFactor (upval), FFlagScrollingPickerWheelFixesModule (upval)
 		local v1: number = if Value > 0 then 1 else -1
 		local Smallest = math.min(math.abs(Value), ScrollingPickerMaximumPickerChangePerInput * ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD)
 		
-		return if Smallest < ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD then math.pow(Smallest / ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD, ScrollingPickerSmallInputDecayFactor) * ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD else Smallest * v1
+		if Smallest < ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD then
+			local ScaledPowered = math.pow(Smallest / ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD, ScrollingPickerSmallInputDecayFactor) * ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD
+			
+			return if FFlagScrollingPickerWheelFixesModule then ScaledPowered * v1 else ScaledPowered
+		else
+			return Smallest * v1
+		end
 	end
 	
 	function p1:onInputChanged(Input)
-		-- upvalues: p1 (copy), ScrollingPicker (upval), ScrollingPickerSlowScrollStepWaitMs (upval), OtterModule (upval)
+		-- upvalues: p1 (copy), ScrollingPicker (upval), FFlagScrollingPickerWheelFixesModule (upval), ScrollingPickerSlowScrollStepWaitMs (upval), OtterModule (upval)
 		local Entries = p1.props.entries
 		local EntrySizeOnScrollingAxis = p1.props.entrySizeOnScrollingAxis
 		local ScrollingAxis = p1.state.scrollingAxis
@@ -187,12 +194,17 @@ function ScrollingPicker.init(p1)
 				local v1: number = if p1.scrollDeltaAccumulator > 0 then 1 else -1
 				p1.updateTargetIndex({
 					isSetByUserInput = true,
-					OtterAnimationType = "spring",
+					otterAnimationType = "spring",
 					newTargetIndex = p1.targetIndex - v1
 				})
 				p1.scrollDeltaAccumulator -= ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD * v1
 				
-				if IsMagnitudeBelow then
+				if not IsMagnitudeBelow then continue end
+				if FFlagScrollingPickerWheelFixesModule then
+					task.wait(ScrollingPickerSlowScrollStepWaitMs / 1000)
+					
+					if not p1.isMounted then break end
+				else
 					task.wait(ScrollingPickerSlowScrollStepWaitMs)
 				end
 			end
@@ -302,9 +314,9 @@ function ScrollingPicker.render(p2)
 		local EntrySizeOnScrollingAxis = p2.props.entrySizeOnScrollingAxis
 		local ClipsDescendants = p2.props.clipsDescendants
 		local GetEntryWrapperPropsFunction = p2.props.getEntryWrapperProps
-		local Width = nil
 		local _UDim2_1 = nil
 		local Horizontal = nil
+		local Width = nil
 		local _UDim2 = nil
 		local _UDim2_2 = nil
 		

@@ -1,5 +1,4 @@
 ﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
-local ThirdPartyUserService = game:GetService("ThirdPartyUserService")
 local Parent = SocialCarousel.Parent
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local CryoModule = require(Parent.Cryo)
@@ -23,8 +22,6 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagShowRequestsInCarouselForAllUsers = SharedFlagsModule.FFlagShowRequestsInCarouselForAllUsers
 local FFlagSocialCarouselShareQREnabled = SharedFlagsModule.FFlagSocialCarouselShareQREnabled
 local FIntFriendsCarouselInitialFetchSize = SharedFlagsModule.FIntFriendsCarouselInitialFetchSize
-local FFlagEnableRecommendationsForPCGDK = require(Parent.SharedFlags).FFlagEnableRecommendationsForPCGDK
-local FFlagFixIsConsoleCheckForSocialCarousel = require(Parent.SharedFlags).FFlagFixIsConsoleCheckForSocialCarousel
 local PrefetchFriendGameMedia = game:DefineFastFlag("PrefetchFriendGameMedia", false)
 local FFlagSocialCarouselStableSelectorsModule = require(SocialCarousel.Flags.FFlagSocialCarouselStableSelectors)
 local Tile = EnumsModule.Tile
@@ -40,7 +37,7 @@ end
 local config = { skipFetch = true }
 
 return function(p1, p2)
-	-- upvalues: List (copy), UseLocalUserIdFunction (copy), UseGetRecommendationsModule (copy), UseFriendsListOrderedByPresenceFunction (copy), FIntFriendsCarouselInitialFetchSize (copy), PrefetchFriendGameMedia (copy), UsePrefetchInGameFriendsMediaFunction (copy), FFlagFixIsConsoleCheckForSocialCarousel (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagEnableRecommendationsForPCGDK (copy), ThirdPartyUserService (copy), FFlagSocialCarouselShareQREnabled (copy), UseIsSpatialFunction (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), ConstantsModule (copy), FFlagSocialCarouselStableSelectorsModule (copy), TutilsModule (copy), UseGetFriendsCountByUserIdFunction (copy), config (copy), FFlagShowRequestsInCarouselForAllUsers (copy), ReactModule (copy), TileGroup (copy), UseGetFriendRequestsModule (copy), FIntSocialCarouselShowRecsLimit (copy), Tile (copy), CryoModule (copy), FFlagSocialCarouselShowLoadingSkeletonModule (copy)
+	-- upvalues: List (copy), UseLocalUserIdFunction (copy), UseGetRecommendationsModule (copy), UseFriendsListOrderedByPresenceFunction (copy), FIntFriendsCarouselInitialFetchSize (copy), PrefetchFriendGameMedia (copy), UsePrefetchInGameFriendsMediaFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagSocialCarouselShareQREnabled (copy), UseIsSpatialFunction (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), ConstantsModule (copy), FFlagSocialCarouselStableSelectorsModule (copy), TutilsModule (copy), UseGetFriendsCountByUserIdFunction (copy), config (copy), FFlagShowRequestsInCarouselForAllUsers (copy), ReactModule (copy), TileGroup (copy), UseGetFriendRequestsModule (copy), FIntSocialCarouselShowRecsLimit (copy), Tile (copy), CryoModule (copy), FFlagSocialCarouselShowLoadingSkeletonModule (copy)
 	local P1 = p2 or List
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseGetRecommendationsModuleResult = UseGetRecommendationsModule(UseLocalUserIdResult)
@@ -52,7 +49,7 @@ return function(p1, p2)
 	if PrefetchFriendGameMedia then
 		UsePrefetchInGameFriendsMediaFunction(UseFriendsListOrderedByPresenceResult.onlineFriends)
 	end
-	local IsUsePreferredInputResultMatch = if FFlagFixIsConsoleCheckForSocialCarousel then UsePreferredInputFunction() == ResponsiveModule.Input.Directional elseif FFlagEnableRecommendationsForPCGDK and ThirdPartyUserService then ThirdPartyUserService:HaveActiveUser() else UsePreferredInputFunction() == ResponsiveModule.Input.Directional
+	local IsUsePreferredInputResultMatch = UsePreferredInputFunction() == ResponsiveModule.Input.Directional
 	local UseIsSpatialResult = if FFlagSocialCarouselShareQREnabled then UseIsSpatialFunction() else false
 	local UseSelectorResult = UseSelectorFunction(function(p3)
 		-- upvalues: GetDeepValueModule (upval), p1 (copy), ConstantsModule (upval)

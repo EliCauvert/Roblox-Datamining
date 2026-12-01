@@ -143,7 +143,6 @@ return function(p1: number, p2, p3)
 	local UiMessageChangedConnection = nil
 	local DeferredThread = nil
 	local DeferredThread1 = nil
-	local DeferredThread2 = nil
 	local Flag3 = false
 	local Flag4 = false
 	
@@ -354,13 +353,8 @@ return function(p1: number, p2, p3)
 	end
 	
 	local _ = function()
-		-- upvalues: DeferredThread2 (ref), FetchIsSubjectToChinaPolicies (copy), Flag2 (ref), Signal2_6 (copy)
-		local Thread = DeferredThread2
-		
-		if Thread and coroutine.status(Thread) ~= "dead" then
-			task.cancel(Thread)
-		end
-		DeferredThread2 = task.defer(function()
+		-- upvalues: FetchIsSubjectToChinaPolicies (copy), Flag2 (ref), Signal2_6 (copy)
+		task.defer(function()
 			-- upvalues: FetchIsSubjectToChinaPolicies (upval), Flag2 (upval), Signal2_6 (upval)
 			local Success, Result = pcall(FetchIsSubjectToChinaPolicies)
 			
@@ -553,7 +547,7 @@ return function(p1: number, p2, p3)
 			end
 		end,
 		start = function()
-			-- upvalues: Flag1 (ref), Flag2 (ref), p3 (copy), DeferredThread2 (ref), FetchIsSubjectToChinaPolicies (copy), Signal2_6 (copy), Signal (copy), DeferredThread (ref), FetchProductInfo (copy), MarketplaceGetMarketplaceAssetStoreModuleResult (copy), Signal1 (copy), DeferredThread1 (ref), FetchUniverseId (copy), Signal2_1 (copy), Connection1 (ref), Connection (ref), DataModel (copy), Signal2 (copy), watchUniverseId (copy), Signal2_5 (copy), FFlagEnableLuaAppsFollowUserId1 (upval), ExperienceService1 (copy), GuiService1 (copy), UiMessageChangedConnection (ref), Signal2_4 (copy), QueueExperimentation (upval), Signal2_2 (copy), ConstantsModule (upval), Signal2_3 (copy), Flag3 (ref), PlaceJoinStateChangedConnection (ref), updateJoinState (copy), QueuePositionEnabledEngineFeature (upval), QueuePositionChangedConnection (ref), updateQueuePosition (copy)
+			-- upvalues: Flag1 (ref), Flag2 (ref), p3 (copy), FetchIsSubjectToChinaPolicies (copy), Signal2_6 (copy), Signal (copy), DeferredThread (ref), FetchProductInfo (copy), MarketplaceGetMarketplaceAssetStoreModuleResult (copy), Signal1 (copy), DeferredThread1 (ref), FetchUniverseId (copy), Signal2_1 (copy), Connection1 (ref), Connection (ref), DataModel (copy), Signal2 (copy), watchUniverseId (copy), Signal2_5 (copy), FFlagEnableLuaAppsFollowUserId1 (upval), ExperienceService1 (copy), GuiService1 (copy), UiMessageChangedConnection (ref), Signal2_4 (copy), QueueExperimentation (upval), Signal2_2 (copy), ConstantsModule (upval), Signal2_3 (copy), Flag3 (ref), PlaceJoinStateChangedConnection (ref), updateJoinState (copy), QueuePositionEnabledEngineFeature (upval), QueuePositionChangedConnection (ref), updateQueuePosition (copy)
 			if Flag1 or Flag2 then return end
 			Flag1 = true
 			
@@ -625,12 +619,7 @@ return function(p1: number, p2, p3)
 					end)
 				end
 				watchUniverseId()
-				local Thread4 = DeferredThread2
-				
-				if Thread4 and coroutine.status(Thread4) ~= "dead" then
-					task.cancel(Thread4)
-				end
-				DeferredThread2 = task.defer(function()
+				task.defer(function()
 					-- upvalues: FetchIsSubjectToChinaPolicies (upval), Flag2 (upval), Signal2_6 (upval)
 					local Success, Result = pcall(FetchIsSubjectToChinaPolicies)
 					
@@ -721,10 +710,10 @@ return function(p1: number, p2, p3)
 						Connection = nil
 						
 						if PlaceId <= 0 then return end
-						local Thread5 = DeferredThread
+						local Thread4 = DeferredThread
 						
-						if Thread5 and coroutine.status(Thread5) ~= "dead" then
-							task.cancel(Thread5)
+						if Thread4 and coroutine.status(Thread4) ~= "dead" then
+							task.cancel(Thread4)
 						end
 						DeferredThread = task.defer(function()
 							-- upvalues: FetchProductInfo (upval), PlaceId (copy), Flag2 (upval), Signal (upval), MarketplaceGetMarketplaceAssetStoreModuleResult (upval)
@@ -748,10 +737,10 @@ return function(p1: number, p2, p3)
 						end)
 						
 						if Signal1(false) > 0 then return end
-						local Thread6 = DeferredThread1
+						local Thread = DeferredThread1
 						
-						if Thread6 and coroutine.status(Thread6) ~= "dead" then
-							task.cancel(Thread6)
+						if Thread and coroutine.status(Thread) ~= "dead" then
+							task.cancel(Thread)
 						end
 						DeferredThread1 = task.defer(function()
 							-- upvalues: FetchUniverseId (upval), PlaceId (copy), Flag2 (upval), Signal (upval), Signal1 (upval), Signal2_1 (upval), Connection1 (upval)
@@ -775,10 +764,10 @@ return function(p1: number, p2, p3)
 					local SignalResult1: number = Signal(false)
 					
 					if SignalResult1 <= 0 then return end
-					local Thread7 = DeferredThread
+					local Thread2 = DeferredThread
 					
-					if Thread7 and coroutine.status(Thread7) ~= "dead" then
-						task.cancel(Thread7)
+					if Thread2 and coroutine.status(Thread2) ~= "dead" then
+						task.cancel(Thread2)
 					end
 					DeferredThread = task.defer(function()
 						-- upvalues: FetchProductInfo (upval), SignalResult1 (copy), Flag2 (upval), Signal (upval), MarketplaceGetMarketplaceAssetStoreModuleResult (upval)
@@ -802,10 +791,10 @@ return function(p1: number, p2, p3)
 					end)
 					
 					if Signal1(false) > 0 then return end
-					local Thread = DeferredThread1
+					local Thread5 = DeferredThread1
 					
-					if Thread and coroutine.status(Thread) ~= "dead" then
-						task.cancel(Thread)
+					if Thread5 and coroutine.status(Thread5) ~= "dead" then
+						task.cancel(Thread5)
 					end
 					DeferredThread1 = task.defer(function()
 						-- upvalues: FetchUniverseId (upval), SignalResult1 (copy), Flag2 (upval), Signal (upval), Signal1 (upval), Signal2_1 (upval), Connection1 (upval)
@@ -825,12 +814,7 @@ return function(p1: number, p2, p3)
 				end
 				return
 			else
-				local Thread1 = DeferredThread2
-				
-				if Thread1 and coroutine.status(Thread1) ~= "dead" then
-					task.cancel(Thread1)
-				end
-				DeferredThread2 = task.defer(function()
+				task.defer(function()
 					-- upvalues: FetchIsSubjectToChinaPolicies (upval), Flag2 (upval), Signal2_6 (upval)
 					local Success, Result = pcall(FetchIsSubjectToChinaPolicies)
 					
@@ -841,10 +825,10 @@ return function(p1: number, p2, p3)
 				local SignalResult: number = Signal(false)
 				
 				if SignalResult <= 0 then return end
-				local Thread2 = DeferredThread
+				local Thread1 = DeferredThread
 				
-				if Thread2 and coroutine.status(Thread2) ~= "dead" then
-					task.cancel(Thread2)
+				if Thread1 and coroutine.status(Thread1) ~= "dead" then
+					task.cancel(Thread1)
 				end
 				DeferredThread = task.defer(function()
 					-- upvalues: FetchProductInfo (upval), SignalResult (copy), Flag2 (upval), Signal (upval), MarketplaceGetMarketplaceAssetStoreModuleResult (upval)
@@ -891,7 +875,7 @@ return function(p1: number, p2, p3)
 			end
 		end,
 		destroy = function()
-			-- upvalues: Flag2 (ref), Connection (ref), Connection1 (ref), PlaceJoinStateChangedConnection (ref), QueuePositionChangedConnection (ref), UiMessageChangedConnection (ref), DeferredThread (ref), DeferredThread1 (ref), DeferredThread2 (ref), DataResolver (copy), DataCache (copy), Flag4 (ref), GuiService1 (copy), UserInputService (upval)
+			-- upvalues: Flag2 (ref), Connection (ref), Connection1 (ref), PlaceJoinStateChangedConnection (ref), QueuePositionChangedConnection (ref), UiMessageChangedConnection (ref), DeferredThread (ref), DeferredThread1 (ref), DataResolver (copy), DataCache (copy), Flag4 (ref), GuiService1 (copy), UserInputService (upval)
 			if Flag2 then return end
 			Flag2 = true
 			local Connection2 = Connection
@@ -933,11 +917,6 @@ return function(p1: number, p2, p3)
 			
 			if Thread1 and coroutine.status(Thread1) ~= "dead" then
 				task.cancel(Thread1)
-			end
-			local Thread2 = DeferredThread2
-			
-			if Thread2 and coroutine.status(Thread2) ~= "dead" then
-				task.cancel(Thread2)
 			end
 			DataResolver.clear()
 			DataCache.clear()

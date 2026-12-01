@@ -13,7 +13,7 @@ local FFlagLoadingScreenMilestones = require(Parent.SharedFlags).FFlagLoadingScr
 local FFlagLoadingScreenControlMilestones = require(Parent.SharedFlags).FFlagLoadingScreenControlMilestones
 local FFlagTiltLoadingScreenEnterExitHold = require(Parent.SharedFlags).FFlagTiltLoadingScreenEnterExitHold
 local FFlagTiltLoadingScreenDismissOnLoaded = require(Parent.SharedFlags).FFlagTiltLoadingScreenDismissOnLoaded
-local FFlagEnableTiltLoadingScreen = require(Parent.SharedFlags).FFlagEnableTiltLoadingScreen
+local IsTiltLoadingScreenEnabledFunction = require(Parent.ProgressLoading).isTiltLoadingScreenEnabled
 local CoreGui = game:GetService("CoreGui")
 local Game1 = require(Parent.MockableProxyServices).game
 local WaitProxyFunction = require(Parent.MockableProxyServices).waitProxy
@@ -107,8 +107,8 @@ end
 
 local _ = nil
 
-local function v26(PlaceId, p1)
-	-- upvalues: GenerateDevGUIBlackoutCurtain (copy), Parent (copy), LoadingScreenReducerModule (copy), LoadingScreenModule (copy), FFlagLoadingScreenControlMilestones (copy), UiModeStyleProvider (copy), ColorMode (copy), Constants (copy), CoreGui (copy), RunService (copy), FFlagTiltLoadingScreenDismissOnLoaded (copy), WaitProxyFunction (copy), LoadingScreenMilestonesModule (copy), SplashScreenManager (copy), ExperienceLoadingScript (copy), Players (copy), Game1 (copy), VRService (copy), IsVRAppBuildFunction (copy), FFlagEnableTiltLoadingScreen (copy), ReplicatedFirst (copy), LoggingProtocolModule (copy), FFlagLoadingScreenMilestones (copy), FFlagTiltLoadingScreenEnterExitHold (copy), mountTiltLoadingScreen (copy), AbortReason (copy), v26 (ref), SettingsProxyFunction (copy)
+local function v25(PlaceId, p1)
+	-- upvalues: GenerateDevGUIBlackoutCurtain (copy), Parent (copy), LoadingScreenReducerModule (copy), LoadingScreenModule (copy), FFlagLoadingScreenControlMilestones (copy), UiModeStyleProvider (copy), ColorMode (copy), Constants (copy), CoreGui (copy), RunService (copy), FFlagTiltLoadingScreenDismissOnLoaded (copy), WaitProxyFunction (copy), LoadingScreenMilestonesModule (copy), SplashScreenManager (copy), ExperienceLoadingScript (copy), Players (copy), Game1 (copy), VRService (copy), IsVRAppBuildFunction (copy), IsTiltLoadingScreenEnabledFunction (copy), ReplicatedFirst (copy), LoggingProtocolModule (copy), FFlagLoadingScreenMilestones (copy), FFlagTiltLoadingScreenEnterExitHold (copy), mountTiltLoadingScreen (copy), AbortReason (copy), v25 (ref), SettingsProxyFunction (copy)
 	local Flag = true
 	local Flag1 = false
 	local Flag2 = false
@@ -129,7 +129,7 @@ local function v26(PlaceId, p1)
 		end
 	end
 	
-	local function v41(PlaceId)
+	local function v40(PlaceId)
 		-- upvalues: RoactModule (ref), Parent (upval), LoadingScreenReducerModule (upval), LoadingScreenModule (upval), FFlagLoadingScreenControlMilestones (upval), StartResult (ref), UiModeStyleProvider (upval), ColorMode (upval), Constants (upval), CoreGui (upval), RunService (upval), DevGUIBlackoutCurtain (ref)
 		RoactModule = require(Parent.Roact)
 		local RoduxModule = require(Parent.Rodux)
@@ -154,7 +154,7 @@ local function v26(PlaceId, p1)
 		return RobloxLoadingGUI
 	end
 	
-	local function v42()
+	local function v41()
 		-- upvalues: FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), RoactModule (ref), WaitProxyFunction (upval), v1 (ref), FFlagLoadingScreenControlMilestones (upval), StartResult (ref), LoadingScreenMilestonesModule (upval)
 		if FFlagTiltLoadingScreenDismissOnLoaded and Callback then
 			Callback()
@@ -176,10 +176,10 @@ local function v26(PlaceId, p1)
 		end
 	end
 	
-	local function v43(p2: number)
-		-- upvalues: Flag (ref), v42 (copy), SplashScreenManager (upval), Callback1 (ref), DevGUIBlackoutCurtain (ref), ExperienceLoadingScript (upval)
+	local function v42(p2: number)
+		-- upvalues: Flag (ref), v41 (copy), SplashScreenManager (upval), Callback1 (ref), DevGUIBlackoutCurtain (ref), ExperienceLoadingScript (upval)
 		Flag = false
-		v42()
+		v41()
 		SplashScreenManager.initialize(p2 / 2, game:GetFastInt("FPSAwareSplashScreenTimeout"), p2)
 		SplashScreenManager.addStatusChangeListener(function(p3)
 			-- upvalues: Flag (upval), Callback1 (upval)
@@ -263,8 +263,8 @@ local function v26(PlaceId, p1)
 	end
 	
 	if VRService.VREnabled or IsVRAppBuildFunction() then
-		v43(p1)
-	elseif FFlagEnableTiltLoadingScreen then
+		v42(p1)
+	elseif IsTiltLoadingScreenEnabledFunction() then
 		if ReplicatedFirst:IsDefaultLoadingGuiRemoved() then
 			if DevGUIBlackoutCurtain then
 				DevGUIBlackoutCurtain.Enabled = false
@@ -345,7 +345,7 @@ local function v26(PlaceId, p1)
 				end
 			end
 			local _ = function()
-				-- upvalues: Flag4 (ref), FFlagLoadingScreenMilestones (upval), StartResult1 (ref), AbortReason (upval), Connection (ref), DevGUIBlackoutCurtain (ref), MountTiltLoadingScreenResult (copy), FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), Callback1 (ref), v26 (upval), PlaceId (copy), p1 (copy)
+				-- upvalues: Flag4 (ref), FFlagLoadingScreenMilestones (upval), StartResult1 (ref), AbortReason (upval), Connection (ref), DevGUIBlackoutCurtain (ref), MountTiltLoadingScreenResult (copy), FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), Callback1 (ref), v25 (upval), PlaceId (copy), p1 (copy)
 				if not Flag4 then return end
 				if FFlagLoadingScreenMilestones and StartResult1 then
 					StartResult1.abort(AbortReason.VRHandoff)
@@ -367,11 +367,11 @@ local function v26(PlaceId, p1)
 					Callback = nil
 					Callback1 = nil
 				end
-				v26(PlaceId, p1)
+				v25(PlaceId, p1)
 			end
 			
 			Connection = VRService:GetPropertyChangedSignal("VREnabled"):Connect(function()
-				-- upvalues: VRService (upval), Flag4 (ref), FFlagLoadingScreenMilestones (upval), StartResult1 (ref), AbortReason (upval), Connection (ref), DevGUIBlackoutCurtain (ref), MountTiltLoadingScreenResult (copy), FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), Callback1 (ref), v26 (upval), PlaceId (copy), p1 (copy)
+				-- upvalues: VRService (upval), Flag4 (ref), FFlagLoadingScreenMilestones (upval), StartResult1 (ref), AbortReason (upval), Connection (ref), DevGUIBlackoutCurtain (ref), MountTiltLoadingScreenResult (copy), FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), Callback1 (ref), v25 (upval), PlaceId (copy), p1 (copy)
 				if VRService.VREnabled then
 					if not Flag4 then return end
 					if FFlagLoadingScreenMilestones and StartResult1 then
@@ -394,7 +394,7 @@ local function v26(PlaceId, p1)
 						Callback = nil
 						Callback1 = nil
 					end
-					v26(PlaceId, p1)
+					v25(PlaceId, p1)
 				end
 			end)
 			
@@ -419,7 +419,7 @@ local function v26(PlaceId, p1)
 					Callback = nil
 					Callback1 = nil
 				end
-				v26(PlaceId, p1)
+				v25(PlaceId, p1)
 			end
 			if Flag4 then
 				RunService.Heartbeat:Wait()
@@ -432,12 +432,12 @@ local function v26(PlaceId, p1)
 		end
 	else
 		VRService:GetPropertyChangedSignal("VREnabled"):Connect(function()
-			-- upvalues: VRService (upval), FFlagLoadingScreenControlMilestones (upval), StartResult (ref), AbortReason (upval), v43 (copy), p1 (copy)
+			-- upvalues: VRService (upval), FFlagLoadingScreenControlMilestones (upval), StartResult (ref), AbortReason (upval), v42 (copy), p1 (copy)
 			if VRService.VREnabled then
 				if FFlagLoadingScreenControlMilestones and StartResult then
 					StartResult.abort(AbortReason.VRHandoff)
 				end
-				v43(p1)
+				v42(p1)
 			end
 		end)
 		
@@ -448,10 +448,10 @@ local function v26(PlaceId, p1)
 				reducedMotion = UserSettings():GetService("UserGameSettings").ReducedMotion
 			})
 		end
-		v1 = v41(PlaceId)
+		v1 = v40(PlaceId)
 	end
 	Callback1 = function()
-		-- upvalues: VRService (upval), Flag (ref), SettingsProxyFunction (upval), DevGUIBlackoutCurtain (ref), ReplicatedFirst (upval), LoggingProtocolModule (upval), Flag1 (ref), Flag2 (ref), FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), Flag3 (ref), v42 (copy)
+		-- upvalues: VRService (upval), Flag (ref), SettingsProxyFunction (upval), DevGUIBlackoutCurtain (ref), ReplicatedFirst (upval), LoggingProtocolModule (upval), Flag1 (ref), Flag2 (ref), FFlagTiltLoadingScreenDismissOnLoaded (upval), Callback (ref), Flag3 (ref), v41 (copy)
 		if VRService.VREnabled then
 			if Flag or SettingsProxyFunction().Rendering.QualityLevel ~= Enum.QualityLevel.Automatic then
 				if DevGUIBlackoutCurtain then
@@ -466,7 +466,7 @@ local function v26(PlaceId, p1)
 			end
 		elseif Flag1 or Flag2 then
 			if FFlagTiltLoadingScreenDismissOnLoaded and Callback and not Flag3 then return end
-			v42()
+			v41()
 			
 			if DevGUIBlackoutCurtain then
 				DevGUIBlackoutCurtain.Enabled = false
@@ -507,4 +507,4 @@ local function v26(PlaceId, p1)
 	end
 end
 
-return v26
+return v25

@@ -21,9 +21,10 @@ function LoginResultModule.new(p1)
 			config.user.name = p1.user.name or config.user.name
 		end
 		if p1.twoStepVerificationData then
-			config.twoStepVerificationData = {}
-			config.twoStepVerificationData.mediaType = p1.twoStepVerificationData.mediaType or ""
-			config.twoStepVerificationData.ticket = p1.twoStepVerificationData.ticket or ""
+			config.twoStepVerificationData = {
+				mediaType = p1.twoStepVerificationData.mediaType or "",
+				ticket = p1.twoStepVerificationData.ticket or ""
+			}
 		end
 		if FFlagEnableLuaAccountSwitch and p1.accountBlob then
 			config.accountBlob = p1.accountBlob

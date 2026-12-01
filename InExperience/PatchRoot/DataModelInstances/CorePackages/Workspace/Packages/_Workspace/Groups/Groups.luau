@@ -1,4 +1,6 @@
 ﻿local v1 = script
+local _ = require(v1.Analytics.EventNames)
+local _ = require(v1.Common.Types)
 
 return {
 	GroupsInExperienceApp = require(v1.GroupsInExperienceApp),
@@ -13,6 +15,10 @@ return {
 	getGroupSidebar = function()
 		-- upvalues: v1 (copy)
 		return require(v1.Common.GroupSidebar)
+	end,
+	getGroupHeader = function()
+		-- upvalues: v1 (copy)
+		return require(v1.Common.GroupHeader)
 	end,
 	["jest.config"] = script["jest.config"]
 }

@@ -3771,6 +3771,7 @@ Feature.GameJoin.Description.DifferentServer,다른 서버에서 시작하게 �
 Feature.GameJoin.Label.PlayTogether,함께 플레이하실 수 있습니다
 Feature.GameJoin.Label.PlayTogetherSoon,곧 함께 플레이하실 수 있습니다
 Feature.GameJoin.Label.Played,사용자가 플레이함
+Feature.GameJoin.Label.PlayedWith,함께 플레이한 사용자
 Feature.GameJoin.Label.RecentCoplay,최근에 함께 플레이했습니다
 Feature.GamePage.Action.BackToTop,맨 위로 돌아가기
 Feature.GamePage.Label.Ad,
@@ -3787,9 +3788,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,사용자의 컨트롤러 '%s'에
 Feature.GamepadDisconnect.Label.Title,컨트롤러 없음
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,요청 취소
+Feature.Groups.Action.ClaimOwnership,소유권 주장
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,커뮤니티 구성
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,커뮤니티 만들기
+Feature.Groups.Action.DeactivateGroup,그룹 비활성화
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,커뮤니티 가입
 Feature.Groups.Action.LeaveGroup,커뮤니티 나가기
@@ -3800,43 +3804,72 @@ Feature.Groups.Action.RemovePrimary,기본 커뮤니티 설정 해제
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,언팔로우
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,네
 Feature.Groups.Description.JoinGroupPending,커뮤니티에서 참가 요청을 검토하고 있습니다.
+Feature.Groups.Description.LeaveGroupWarning,이 커뮤니티에서 정말 나가시겠어요?
+Feature.Groups.Description.MakePrimaryGroupWarning,이 커뮤니티를 정말 기본 커뮤니티로 설정하시겠어요?
 Feature.Groups.Description.NotEligibleToJoin,이 커뮤니티에 가입할 수 없는 계정입니다.
 Feature.Groups.Description.PremiumMaxGroups,가입한 커뮤니티 수가 한도에 도달했어요.
+Feature.Groups.Description.RemovePrimaryGroupWarning,기본 커뮤니티를 정말 제거하시겠어요?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,이 커뮤니티에 가입하려면 1일 동안 계정을 보유해야 해요.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,이 커뮤니티에 가입하려면 30일 동안 계정을 보유해야 해요.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,이 커뮤니티에 가입하려면 7일 동안 계정을 보유해야 해요.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,이 커뮤니티에 가입하려면 3일 동안 계정을 보유해야 해요.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,이 커뮤니티에 가입하려면 90일 동안 계정을 보유해야 해요.
+Feature.Groups.Description.VerificationHigh,사용자는 참가 전에 신분증을 이용한 본인 인증을 완료해야 합니다
+Feature.Groups.Description.VerificationLow,"사용자는 참가 전에 전화번호, 이메일, 또는 신분증을 이용한 본인 인증을 완료해야 합니다"
+Feature.Groups.Description.VerificationMedium,사용자는 참가 전에 신분증을 이용한 본인 인증을 완료하거나 전화번호 및 이메일 인증을 완료해야 합니다
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,기본 커뮤니티 설정
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,내 커뮤니티
 Feature.Groups.Heading.Primary,
+Feature.Groups.Heading.Rank,등급
+Feature.Groups.Heading.RemovePrimaryGroup,기본 커뮤니티 제거
 Feature.Groups.Heading.SocialLinksNew,소셜 링크
 Feature.Groups.Heading.SocialMedia,소셜 미디어
 Feature.Groups.Heading.VerificationRequired,계정 인증 필요
 Feature.Groups.Label.ByOwnerWithFormat,소유자: {ownerName}
+Feature.Groups.Label.ChangeOwner,그룹 이전
 Feature.Groups.Label.Follower,
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,
 Feature.Groups.Label.GroupClosed,커뮤니티가 닫힘
+Feature.Groups.Label.GroupDeactivated,이 커뮤니티가 비활성화되었습니다
 Feature.Groups.Label.GroupLocked,커뮤니티가 잠겼습니다
 Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
+Feature.Groups.Label.NoBioYet,아직 소개가 없습니다.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,이전 이름
 Feature.Groups.Label.SearchMyGroups,내 커뮤니티 검색
 Feature.Groups.Message.BannedFromGroup,이 커뮤니티에서 차단되었습니다.
+Feature.Groups.Message.ClaimOwnershipError,커뮤니티의 소유권을 주장하지 못했습니다.
+Feature.Groups.Message.ClaimOwnershipSuccess,커뮤니티 소유권 주장을 완료했습니다.
+Feature.Groups.Message.DefaultError,오류가 발생했어요.
+Feature.Groups.Message.FollowSuccess,{name} 님 팔로잉
+Feature.Groups.Message.GracefulDegradationCommunities,트래픽이 많아 커뮤니티 공간을 간단하게 보여드립니다. 전체 보기는 나중에 다시 확인해 보세요.
+Feature.Groups.Message.GracefulDegradationTitle,커뮤니티 기능 축소됨
 Feature.Groups.Message.GroupClosed,닫힌 커뮤니티에는 가입할 수 없습니다.
+Feature.Groups.Message.GroupMembershipsUnavailableError,커뮤니티 멤버십 시스템을 일시적으로 이용할 수 없습니다. 나중에 다시 시도하세요.
+Feature.Groups.Message.GroupRestricted,해당 지역에서는 이 커뮤니티를 이용할 수 없습니다
+Feature.Groups.Message.JoinGroupError,커뮤니티에 가입하지 못했습니다.
+Feature.Groups.Message.JoinGroupPendingSuccess,"커뮤니티 가입을 요청했으며, 요청이 대기 중입니다."
+Feature.Groups.Message.JoinGroupSuccess,커뮤니티에 가입했습니다.
+Feature.Groups.Message.LeaveGroupError,커뮤니티를 나가지 못했습니다.
 Feature.Groups.Message.LoadGroupListError,커뮤니티 목록을 불러오지 못했습니다.
+Feature.Groups.Message.MakePrimaryError,기본 커뮤니티로 설정하지 못했습니다.
 Feature.Groups.Message.NoGroupsFound,커뮤니티를 찾을 수 없음.
 Feature.Groups.Message.NotInAnyGroups,커뮤니티의 멤버가 아닙니다.
 Feature.Groups.Message.PinLocked,잠긴 핀으로는 이 작업을 수행할 수 없습니다. 계정 설정 페이지에서 핀을 잠금 해제하세요.
+Feature.Groups.Message.RemovePrimaryError,기본 커뮤니티를 제거하지 못했습니다.
+Feature.Groups.Message.UnfollowError,언팔로우할 수 없습니다.
 Feature.Groups.Modal.ContentTextHigh,"계정을 인증하고 커뮤니티에 가입하세요.
 
 1. '계정 정보' > '나이 인증'으로 이동하세요.

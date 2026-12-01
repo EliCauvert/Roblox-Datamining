@@ -13,6 +13,10 @@ return {
 		equippedAssetTypes = { Enum.AvatarAssetType.DynamicHead }
 	},
 	[Inventory.Body.Hair] = { placeholderIcon = IconName.HeadFemale },
+	[Inventory.Body.Skin] = {
+		showsSkinColors = true,
+		placeholderIcon = IconName.PaintBucket
+	},
 	[Inventory.Clothing.Top] = { placeholderIcon = IconName.Tshirt },
 	[Inventory.Clothing.Outterwear] = { placeholderIcon = IconName.Jacket },
 	[Inventory.Clothing.Bottom] = { placeholderIcon = IconName.Pants },

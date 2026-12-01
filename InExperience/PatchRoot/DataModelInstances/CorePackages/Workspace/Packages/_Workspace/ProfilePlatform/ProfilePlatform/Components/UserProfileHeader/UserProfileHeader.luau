@@ -16,7 +16,7 @@ local FFlagMoveInExperienceModeToEditProfile = require(Parent.SharedFlags).FFlag
 local DisableStreamerModeToggle = game:DefineFastFlag("DisableStreamerModeToggle", false)
 local FFlagProfilePlatformNewProfileHeader = SharedFlagsModule.FFlagProfilePlatformNewProfileHeader
 local FFlagSwitchProfileWidthHookToSocialCommon = SharedFlagsModule.FFlagSwitchProfileWidthHookToSocialCommon
-local FFlagAddPlatformNameToProfileHeader = SharedFlagsModule.FFlagAddPlatformNameToProfileHeader
+local FFlagTrustedFriendStarEnabled = SharedFlagsModule.FFlagTrustedFriendStarEnabled
 local UseProfileFormFactorModule = require(ProfilePlatform.Hooks.useProfileFormFactor)
 local UseProfileCardWidthModule = require(ProfilePlatform.Hooks.useProfileCardWidth)
 local UseProfileCardWidthFunction = require(Parent.ProfilePlatformCommon).Hooks.useProfileCardWidth
@@ -26,18 +26,13 @@ local UseShouldResizeAvatarModule = require(ProfilePlatform.Hooks.useShouldResiz
 local FFlagProfilePlatformMeTabMobileProfileHero = SharedFlagsModule.FFlagProfilePlatformMeTabMobileProfileHero
 local PresenceModule = require(ProfilePlatform.Rodux.Presence)
 local ConvertPresenceEnumModule = require(ProfilePlatform.Utils.convertPresenceEnum)
-local RoactUtilsModule = require(Parent.RoactUtils)
-local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
-local UseEffectOnMountFunction = RoactUtilsModule.Hooks.useEffectOnMount
-local NetworkingPresenceModule = require(ProfilePlatform.Networking.NetworkingPresence)
+local UseEffectOnMountFunction = require(Parent.RoactUtils).Hooks.useEffectOnMount
 local FFlagSocialEnableProfileInspectAndBuy = require(Parent.SharedFlags).FFlagSocialEnableProfileInspectAndBuy
 local FFlagProfileInspectAvatarCWEntryModule = require(ProfilePlatform.Flags.FFlagProfileInspectAvatarCWEntry)
 local FFlagSocialEnableProfileInspectAndBuyAnalytics = require(Parent.SharedFlags).FFlagSocialEnableProfileInspectAndBuyAnalytics
 local FFlagEnableSocialTabsPage = require(Parent.SharedFlags).FFlagEnableSocialTabsPage
-local FFlagProfilePlatformPresenceStoreMigrationModule = require(ProfilePlatform.Flags.FFlagProfilePlatformPresenceStoreMigration)
-local UseGetPresenceByUserId = if FFlagProfilePlatformPresenceStoreMigrationModule then require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId else nil
-local GetResult = if FFlagProfilePlatformPresenceStoreMigrationModule then require(Parent.DataHydration).Presence.PresenceStore.get() else nil
+local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
+local GetResult = require(Parent.DataHydration).Presence.PresenceStore.get()
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseProfileAnalyticsContextModule = require(ProfilePlatform.Contexts.useProfileAnalyticsContext)
@@ -45,7 +40,7 @@ local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
 local config = { skipFetch = true }
 
 return function(p1)
-	-- upvalues: FFlagSocialEnableProfileInspectAndBuy (copy), UseLocalUserIdFunction (copy), UseNavigationFunction (copy), ReactModule (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (copy), UseProfileAnalyticsContextModule (copy), UseProfileWrapperContextModule (copy), EventNamesModule (copy), EnumsModule (copy), FFlagProfilePlatformNewProfileHeader (copy), UseProfileFormFactorModule (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), FFlagProfilePlatformPresenceStoreMigrationModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserId (copy), config (copy), ConvertPresenceEnumModule (copy), PresenceModule (copy), UseDispatchFunction (copy), NetworkingPresenceModule (copy), UseSelectorFunction (copy), UseShouldShowContextualInformationModule (copy), FFlagProfilePlatformMeTabMobileProfileHero (copy), UseShouldResizeAvatarModule (copy), ConstantsModule (copy), View (copy), UserProfileAvatarModule (copy), FFlagProfileInspectAvatarCWEntryModule (copy), InspectAvatarTooltipModule (copy), AvatarHeadshotComponentModule (copy), FFlagAddPlatformNameToProfileHeader (copy), ContextualInformationModule (copy), SocialChipCountsRowContainer (copy), FFlagEnableSocialTabsPage (copy), SocialIdentityContainerModule (copy), FFlagMoveInExperienceModeToEditProfile (copy), DisableStreamerModeToggle (copy), UserProfileSettingsToggleModule (copy)
+	-- upvalues: FFlagSocialEnableProfileInspectAndBuy (copy), UseLocalUserIdFunction (copy), UseNavigationFunction (copy), ReactModule (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (copy), UseProfileAnalyticsContextModule (copy), UseProfileWrapperContextModule (copy), EventNamesModule (copy), EnumsModule (copy), FFlagProfilePlatformNewProfileHeader (copy), UseProfileFormFactorModule (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserIdFunction (copy), config (copy), ConvertPresenceEnumModule (copy), PresenceModule (copy), UseShouldShowContextualInformationModule (copy), FFlagProfilePlatformMeTabMobileProfileHero (copy), UseShouldResizeAvatarModule (copy), ConstantsModule (copy), View (copy), UserProfileAvatarModule (copy), FFlagProfileInspectAvatarCWEntryModule (copy), InspectAvatarTooltipModule (copy), AvatarHeadshotComponentModule (copy), FFlagTrustedFriendStarEnabled (copy), ContextualInformationModule (copy), SocialChipCountsRowContainer (copy), FFlagEnableSocialTabsPage (copy), SocialIdentityContainerModule (copy), FFlagMoveInExperienceModeToEditProfile (copy), DisableStreamerModeToggle (copy), UserProfileSettingsToggleModule (copy)
 	local UserThumbnail = p1.userThumbnail
 	local IsPeekView: boolean? = nil
 	local Height = nil
@@ -81,29 +76,12 @@ return function(p1)
 		local IsFormFactorMatch = UseProfileFormFactorModuleResult.formFactor == EnumsModule.ProfileFormFactor.Wide
 		local UseProfileCardWidthResult = if FFlagSwitchProfileWidthHookToSocialCommon then UseProfileCardWidthFunction() else UseProfileCardWidthModule(IsFormFactorMatch)
 		local ProfileId = UseProfileWrapperContextModule().profileId
-		
-		if FFlagProfilePlatformPresenceStoreMigrationModule then
-			UseEffectOnMountFunction(function()
-				-- upvalues: GetResult (upval), ProfileId (copy)
-				GetResult.RefreshPresenceByUserId((tostring(ProfileId)))
-			end)
-			local UseGetPresenceByUserIdResult = UseGetPresenceByUserId(ProfileId, config)
-			UserPresenceType = ConvertPresenceEnumModule(if UseGetPresenceByUserIdResult then UseGetPresenceByUserIdResult.userPresenceType else PresenceModule.Enums.PresenceType.Offline, if UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.universeId ~= "" then tonumber(UseGetPresenceByUserIdResult.universeId) else nil)
-		else
-			local UseDispatchResult = UseDispatchFunction()
-			UseEffectOnMountFunction(function()
-				-- upvalues: UseDispatchResult (copy), NetworkingPresenceModule (upval), ProfileId (copy)
-				UseDispatchResult(NetworkingPresenceModule.GetPresencesFromUserIds.API({ ProfileId })):catch(function(_) end)
-			end)
-			local UseSelectorResult = UseSelectorFunction(function(p2)
-				-- upvalues: PresenceModule (upval), ProfileId (copy)
-				return PresenceModule.Selectors.getUserPresenceByUserId(p2, ProfileId) or {
-					lastLocation = "",
-					userPresenceType = PresenceModule.Enums.PresenceType.Offline
-				}
-			end)
-			UserPresenceType = ConvertPresenceEnumModule(UseSelectorResult.userPresenceType, UseSelectorResult.universeId)
-		end
+		UseEffectOnMountFunction(function()
+			-- upvalues: GetResult (upval), ProfileId (copy)
+			GetResult.RefreshPresenceByUserId((tostring(ProfileId)))
+		end)
+		local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(ProfileId, config)
+		UserPresenceType = ConvertPresenceEnumModule(if UseGetPresenceByUserIdResult then UseGetPresenceByUserIdResult.userPresenceType else PresenceModule.Enums.PresenceType.Offline, if UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.universeId ~= "" then tonumber(UseGetPresenceByUserIdResult.universeId) else nil)
 		v1 = UseShouldShowContextualInformationModule(UserPresenceType)
 		local UseShouldResizeAvatarModuleResult = if FFlagProfilePlatformMeTabMobileProfileHero then UseShouldResizeAvatarModule() else false
 		Height = if FFlagProfilePlatformMeTabMobileProfileHero and UseShouldResizeAvatarModuleResult then UseProfileCardWidthResult * (ConstantsModule.ME_TAB_MOBILE_AVATAR_HEIGHT_ASPECT + ConstantsModule.ME_TAB_MOBILE_TOP_BACKGROUND_INSET_RATIO) else UseProfileCardWidthResult * 0.75
@@ -157,7 +135,8 @@ return function(p1)
 				isPremium = p1.isPremium,
 				isVerified = p1.isVerified,
 				isRobloxAdmin = p1.isRobloxAdmin,
-				platformName = if FFlagAddPlatformNameToProfileHeader then p1.platformName else nil
+				platformName = p1.platformName,
+				showInsignia = if FFlagTrustedFriendStarEnabled then true else nil
 			})
 		}),
 		ContextualInformation = if v1 then ReactModule.createElement(ContextualInformationModule, { layoutOrder = 3, size = UDim2.fromScale(1, 0) }) else nil,
@@ -207,7 +186,7 @@ return function(p1)
 				isVerified = p1.isVerified,
 				isEdited = p1.isEdited,
 				openEditName = p1.openEditName,
-				platformName = if FFlagAddPlatformNameToProfileHeader then p1.platformName else nil
+				platformName = p1.platformName
 			}),
 			UserProfileSettingsToggle = if FFlagMoveInExperienceModeToEditProfile or DisableStreamerModeToggle or not p1.shouldDisplayUserProfileSettings then nil else ReactModule.createElement(UserProfileSettingsToggleModule, {
 				layoutOrder = 2,

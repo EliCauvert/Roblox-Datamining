@@ -33,7 +33,6 @@ local RenamedGroupConversationModule = require(AppChat.Conversations.Actions.Ren
 local RequestPageConversationsModule = require(AppChat.Conversations.Actions.RequestPageConversations)
 local ReceivedMessages = require(AppChat.Conversations).Actions.ReceivedMessages
 local SetUserTypingModule = require(AppChat.Conversations.Actions.SetUserTyping)
-local FFlagAppChatConversationStoreModule = require(AppChat.Flags.FFlagAppChatConversationStore)
 local FFlagAppChatConversationLoadRetryModule = require(AppChat.Flags.FFlagAppChatConversationLoadRetry)
 local FFlagAppChatAnyServerSideConversationSearchModule = require(AppChat.Flags.FFlagAppChatAnyServerSideConversationSearch)
 local AppChatBatchConversationPageUpsert = game:DefineFastFlag("AppChatBatchConversationPageUpsert", false)
@@ -583,14 +582,10 @@ local config1 = {
 }
 
 return function(Callback, _)
-	-- upvalues: FFlagAppChatConversationStoreModule (copy), config1 (copy), GetConversationStoreModule (copy)
+	-- upvalues: config1 (copy), GetConversationStoreModule (copy)
 	return function(p10)
-		-- upvalues: Callback (copy), FFlagAppChatConversationStoreModule (upval), config1 (upval), GetConversationStoreModule (upval)
+		-- upvalues: Callback (copy), config1 (upval), GetConversationStoreModule (upval)
 		local CallbackResult = Callback(p10)
-		
-		if not FFlagAppChatConversationStoreModule then
-			return CallbackResult
-		end
 		local Entry: (any, any) -> () = config1[p10.type]
 		
 		if Entry then

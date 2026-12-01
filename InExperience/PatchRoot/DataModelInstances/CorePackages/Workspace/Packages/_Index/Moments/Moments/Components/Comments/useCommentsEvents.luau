@@ -23,7 +23,7 @@ local FFlagMomentsCommentDeepLinks = require(Parent.SharedFlags).FFlagMomentsCom
 local GetDeepLinkStoreModule = if FFlagMomentsCommentDeepLinks then require(Moments.Stores.GetDeepLinkStore) else nil
 
 return function(p1, Callback, p2)
-	-- upvalues: UseFeedOptionalFunction (copy), UseRoactServiceFunction (copy), AppAppLifecycleObserverService (copy), GetCommentsSheetStoreModule (copy), ReactModule (copy), SignalsModule (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), Moments (copy), UseCommentCapabilitiesModule (copy), MakeRecommendationAttributionModule (copy), FFlagMomentsRecommendationContentTypeModule (copy), CreateCommentsRecommendationSessionModule (copy), MomentsGetMomentsCommentsStoreModule (copy), MomentsCommonModule (copy), FFlagMomentsCommentsCountAnalyticsModule (copy), MakeCommentCountFieldsModule (copy), CreateCommentsAnalyticsSessionModule (copy), FFlagMomentsCommentDeepLinks (copy), GetDeepLinkStoreModule (copy)
+	-- upvalues: UseFeedOptionalFunction (copy), UseRoactServiceFunction (copy), AppAppLifecycleObserverService (copy), GetCommentsSheetStoreModule (copy), ReactModule (copy), SignalsModule (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), Parent (copy), UseCommentCapabilitiesModule (copy), MakeRecommendationAttributionModule (copy), FFlagMomentsRecommendationContentTypeModule (copy), CreateCommentsRecommendationSessionModule (copy), MomentsGetMomentsCommentsStoreModule (copy), MomentsCommonModule (copy), FFlagMomentsCommentsCountAnalyticsModule (copy), MakeCommentCountFieldsModule (copy), CreateCommentsAnalyticsSessionModule (copy), FFlagMomentsCommentDeepLinks (copy), GetDeepLinkStoreModule (copy)
 	local UseFeedOptionalResult = UseFeedOptionalFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(AppAppLifecycleObserverService)
 	local CommentsSheetStoreModule = GetCommentsSheetStoreModule(false)
@@ -54,7 +54,7 @@ return function(p1, Callback, p2)
 			OnUnhideConnection:Disconnect()
 		end
 	end, { UseRoactServiceResult, UseMemoResult })
-	local GetIsAway = if FFlagMomentsEndDwellWhenAppHiddenModule then require(Moments.Stores.GetAppAttentionStore)(false).getIsAway else nil
+	local GetIsAway = if FFlagMomentsEndDwellWhenAppHiddenModule then require(Parent.AppAttention.GetAppAttentionStore)(false).getIsAway else nil
 	ReactModule.useEffect(function()
 		-- upvalues: SignalsModule (upval), UseMemoResult (copy), FFlagMomentsEndDwellWhenAppHiddenModule (upval), GetIsAway (copy), CommentsSheetStoreModule (copy), UseRefResult (copy), UseRefResult1 (copy), IsPlaybackActive (copy)
 		return SignalsModule.createEffect(function(p3)

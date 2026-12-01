@@ -8,6 +8,7 @@ local Default = require(game:GetService("CorePackages").Workspace.Packages.Cross
 local InExperience = VoiceDebugSourceModule.InExperience
 local Party = VoiceDebugSourceModule.Party
 local GetFFlagVoiceDebugConsoleV2Module = require(script.Parent.GetFFlagVoiceDebugConsoleV2)
+local GetFFlagDevConsoleVoiceDebugPlayerVisibleModule = require(script.Parent.Parent.GetFFlagDevConsoleVoiceDebugPlayerVisible)
 
 local function parseCodecFromSdp(Text: string)
 	if Text and Text ~= "" then
@@ -71,6 +72,10 @@ local function computeLossPercent(p2, p3)
 	else
 		return nil
 	end
+end
+
+local function computeOutgoingLossPercent(p2: number, p3)
+	return if type(p2) == "number" and type(p3) == "number" and p2 > 0 then math.min(p3 / p2 * 100, 100) else nil
 end
 
 local function computeIntervalJitterBufferDelayMs(p2: number, p3: number)
@@ -249,10 +254,10 @@ function VoiceDebugDataModule:_updateSeriesValue(p3, p4, Time)
 end
 
 function VoiceDebugDataModule:start()
-	-- upvalues: VoiceChatService (copy), GetFFlagVoiceDebugConsoleV2Module (copy), decorateRemoteOperationsPayload (copy), computeSubscriptionBitrates (copy), countActiveIncomingStreams (copy), VoiceDebugFieldMetaModule (copy), InExperience (copy)
+	-- upvalues: VoiceChatService (copy), GetFFlagVoiceDebugConsoleV2Module (copy), decorateRemoteOperationsPayload (copy), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), computeSubscriptionBitrates (copy), countActiveIncomingStreams (copy), VoiceDebugFieldMetaModule (copy), InExperience (copy)
 	if VoiceChatService and not self._statsListenerConnection then
 		self._statsListenerConnection = VoiceChatService.VoiceChatStatsCollected:Connect(function()
-			-- upvalues: self (copy), VoiceChatService (upval), GetFFlagVoiceDebugConsoleV2Module (upval), decorateRemoteOperationsPayload (upval), computeSubscriptionBitrates (upval), countActiveIncomingStreams (upval), VoiceDebugFieldMetaModule (upval), InExperience (upval)
+			-- upvalues: self (copy), VoiceChatService (upval), GetFFlagVoiceDebugConsoleV2Module (upval), decorateRemoteOperationsPayload (upval), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (upval), computeSubscriptionBitrates (upval), countActiveIncomingStreams (upval), VoiceDebugFieldMetaModule (upval), InExperience (upval)
 			self._statsData = VoiceChatService:lastVoiceChatStats()
 			self._connectivityData = VoiceChatService:lastVoiceChatConnectivity()
 			self._subscriptionsData = VoiceChatService:lastVoiceChatSubscriptions() or {}
@@ -295,6 +300,12 @@ function VoiceDebugDataModule:start()
 					IncomingLossPercent = nil
 				end
 				StatsData1.incomingLossPercent = IncomingLossPercent
+				
+				if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then
+					local OutgoingPackets: number = self._statsData.outgoingPackets
+					local OutgoingPacketsLost = self._statsData.outgoingPacketsLost
+					self._statsData.outgoingLossPercent = if type(OutgoingPackets) == "number" and type(OutgoingPacketsLost) == "number" and OutgoingPackets > 0 then math.min(OutgoingPacketsLost / OutgoingPackets * 100, 100) else nil
+				end
 				local JitterBufferDelayMs: number = self._statsData.jitterBufferDelayMs
 				local JitterBufferEmittedCount: number = self._statsData.jitterBufferEmittedCount
 				self._statsData.jitterBufferDelayMs = if type(JitterBufferDelayMs) == "number" and type(JitterBufferEmittedCount) == "number" and JitterBufferEmittedCount > 0 then JitterBufferDelayMs * 1000 / JitterBufferEmittedCount else nil
@@ -327,7 +338,7 @@ function VoiceDebugDataModule:_correctPartyJitterBufferDelay()
 end
 
 function VoiceDebugDataModule:_correctPartyAggregateStats(p3: number)
-	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy)
+	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy)
 	if not GetFFlagVoiceDebugConsoleV2Module() then return end
 	local IncomingBytes: number = self._partyStatsData.incomingBytes
 	self._partyStatsData.incomingBitrateKbps = if type(IncomingBytes) == "number" and type(p3) == "number" and p3 > 0 then IncomingBytes * 8 / p3 / 1000 else nil
@@ -356,6 +367,12 @@ function VoiceDebugDataModule:_correctPartyAggregateStats(p3: number)
 		IncomingLossPercent = nil
 	end
 	PartyStatsData1.incomingLossPercent = IncomingLossPercent
+	
+	if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then
+		local OutgoingPackets: number = self._partyStatsData.outgoingPackets
+		local OutgoingPacketsLost = self._partyStatsData.outgoingPacketsLost
+		self._partyStatsData.outgoingLossPercent = if type(OutgoingPackets) == "number" and type(OutgoingPacketsLost) == "number" and OutgoingPackets > 0 then math.min(OutgoingPacketsLost / OutgoingPackets * 100, 100) else nil
+	end
 end
 
 function VoiceDebugDataModule:_clearPartyDataOnDisconnect()
@@ -465,6 +482,7 @@ VoiceDebugDataModule._parseCodecFromSdp = parseCodecFromSdp
 VoiceDebugDataModule._computeBitrateKbps = computeBitrateKbps
 VoiceDebugDataModule._computeIntervalBitrateKbps = computeIntervalBitrateKbps
 VoiceDebugDataModule._computeLossPercent = computeLossPercent
+VoiceDebugDataModule._computeOutgoingLossPercent = computeOutgoingLossPercent
 VoiceDebugDataModule._computeIntervalJitterBufferDelayMs = computeIntervalJitterBufferDelayMs
 VoiceDebugDataModule._computeSubscriptionBitrates = computeSubscriptionBitrates
 VoiceDebugDataModule._countActiveIncomingStreams = countActiveIncomingStreams

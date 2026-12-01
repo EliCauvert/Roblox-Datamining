@@ -230,6 +230,28 @@ return function(p1)
 				
 				return
 			end
+		end,
+		fetchLandingMusic = function(p5)
+			-- upvalues: P0 (copy), Signal (copy), Signal2 (copy)
+			local Success, Result = pcall(function()
+				-- upvalues: P0 (upval), p5 (copy)
+				return (P0.searchMusic("", p5))
+			end)
+			
+			if not Success then
+				return {}
+			end
+			if #Result == 0 then
+				return Result
+			end
+			local Copy = table.clone(Signal(false))
+			
+			for _, value in Result do
+				Copy[value.AssetId] = value
+			end
+			Signal2(Copy)
+			
+			return Result
 		end
 	}
 end

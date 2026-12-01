@@ -2,8 +2,7 @@
 local Parent = ProfilePlatform.Parent
 local AppNotificationService = require(Parent.RoactServiceTags).AppNotificationService
 local ConvertPresenceEnumModule = require(ProfilePlatform.Utils.convertPresenceEnum)
-local PresenceModule = require(ProfilePlatform.Rodux.Presence)
-local PresenceType = PresenceModule.Enums.PresenceType
+local PresenceType = require(ProfilePlatform.Rodux.Presence).Enums.PresenceType
 local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
 local RefreshProfilePlatformUserInfoModule = require(ProfilePlatform.Networking.refreshProfilePlatformUserInfo)
 local RefreshProfilePlatformActionInfoModule = require(ProfilePlatform.Networking.refreshProfilePlatformActionInfo)
@@ -12,18 +11,15 @@ local FFlagProfilePlatformRefreshActionsRespectPoliciesModule = require(ProfileP
 local RobloxEventReceiver = require(Parent.RealtimeDelivery).RobloxEventReceiver
 local ReactModule = require(Parent.React)
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local UseLocalUserIdFunction = RobloxAppHooksModule.useLocalUserId
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseRoactServiceFunction = RobloxAppHooksModule.useRoactService
-local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local EnumsModule = require(ProfilePlatform.Common.Enums)
-local FFlagProfilePlatformPresenceStoreMigrationModule = require(ProfilePlatform.Flags.FFlagProfilePlatformPresenceStoreMigration)
-local UseGetPresenceByUserId = if FFlagProfilePlatformPresenceStoreMigrationModule then require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId else nil
+local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
 local config = { skipFetch = true }
 
 return function()
-	-- upvalues: UseProfileWrapperContextModule (copy), UseRoactServiceFunction (copy), AppNotificationService (copy), ReactModule (copy), RobloxEventReceiver (copy), UseDispatchFunction (copy), UseLocalUserIdFunction (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), UseActionsComponentRequestModule (copy), FFlagProfilePlatformPresenceStoreMigrationModule (copy), UseGetPresenceByUserId (copy), config (copy), ConvertPresenceEnumModule (copy), PresenceType (copy), UseSelectorFunction (copy), PresenceModule (copy), EnumsModule (copy), RefreshProfilePlatformActionInfoModule (copy), RefreshProfilePlatformUserInfoModule (copy)
+	-- upvalues: UseProfileWrapperContextModule (copy), UseRoactServiceFunction (copy), AppNotificationService (copy), ReactModule (copy), RobloxEventReceiver (copy), UseDispatchFunction (copy), UseLocalUserIdFunction (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), UseActionsComponentRequestModule (copy), UseGetPresenceByUserIdFunction (copy), config (copy), ConvertPresenceEnumModule (copy), PresenceType (copy), EnumsModule (copy), RefreshProfilePlatformActionInfoModule (copy), RefreshProfilePlatformUserInfoModule (copy)
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
 	local UseRoactServiceResult = UseRoactServiceFunction(AppNotificationService)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -36,20 +32,8 @@ return function()
 	local ProfileType = UseProfileWrapperContextModuleResult.profileType
 	local UseActionsComponentRequestModuleResult = if FFlagProfilePlatformRefreshActionsRespectPoliciesModule then UseActionsComponentRequestModule() else nil
 	local ConvertPresenceEnumModuleResult = nil
-	
-	if FFlagProfilePlatformPresenceStoreMigrationModule then
-		local UseGetPresenceByUserIdResult = UseGetPresenceByUserId(ProfileId, config)
-		ConvertPresenceEnumModuleResult = ConvertPresenceEnumModule(if UseGetPresenceByUserIdResult then UseGetPresenceByUserIdResult.userPresenceType else PresenceType.Offline, if UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.universeId ~= "" then tonumber(UseGetPresenceByUserIdResult.universeId) else nil)
-	else
-		local UseSelectorResult = UseSelectorFunction(function(p1)
-			-- upvalues: PresenceModule (upval), ProfileId (copy), PresenceType (upval)
-			return PresenceModule.Selectors.getUserPresenceByUserId(p1, ProfileId) or {
-				lastLocation = "",
-				userPresenceType = PresenceType.Offline
-			}
-		end)
-		ConvertPresenceEnumModuleResult = ConvertPresenceEnumModule(UseSelectorResult.userPresenceType, UseSelectorResult.universeId)
-	end
+	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(ProfileId, config)
+	ConvertPresenceEnumModuleResult = ConvertPresenceEnumModule(if UseGetPresenceByUserIdResult then UseGetPresenceByUserIdResult.userPresenceType else PresenceType.Offline, if UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.universeId ~= "" then tonumber(UseGetPresenceByUserIdResult.universeId) else nil)
 	local UseRefResult = ReactModule.useRef(ConvertPresenceEnumModuleResult)
 	ReactModule.useEffect(function()
 		-- upvalues: ProfileType (copy), EnumsModule (upval), UseRefResult (copy), ConvertPresenceEnumModuleResult (ref), UseDispatchResult (copy), RefreshProfilePlatformActionInfoModule (upval), ProfileId (copy), UseActionsComponentRequestModuleResult (copy)

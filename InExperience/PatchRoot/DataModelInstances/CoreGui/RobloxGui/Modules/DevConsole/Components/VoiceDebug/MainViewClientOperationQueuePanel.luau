@@ -105,7 +105,7 @@ function ClientOperationQueuePanel.render(p1)
 	return RoactModule.createElement(CollapsibleSectionModule, { title = "Client Activity", layoutOrder = LayoutOrder }, {
 		CaptureNotice = RemoteOperations.operations ~= nil and not IsOpQueueCaptureEnabled and RoactModule.createElement(InfoBannerModule, {
 			layoutOrder = 1,
-			text = "Operation capture is off (FFlag::VoiceMetricsDataEnabled). Enable it to see executed operations here."
+			text = "Operation capture is off. Executed operations appear here once it is on."
 		}) or nil,
 		Filters = RoactModule.createElement("Frame", {
 			LayoutOrder = 2,

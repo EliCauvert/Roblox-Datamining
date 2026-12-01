@@ -11,6 +11,7 @@ return {
 	[Inventory.Body.FullBody] = "Feature.Catalog.Label.FullBody",
 	[Inventory.Body.Head] = "Feature.Avatar.Label.Head",
 	[Inventory.Body.Hair] = "Feature.Avatar.Label.Hair",
+	[Inventory.Body.Skin] = "Feature.Avatar.Label.Skin",
 	[Inventory.Clothing.Root] = "Feature.Avatar.Heading.Clothing",
 	[Inventory.Clothing.Top] = "Feature.Avatar.Label.Top",
 	[Inventory.Clothing.Outterwear] = "Feature.Avatar.Label.Outerwear",
@@ -36,5 +37,12 @@ return {
 	[Inventory.Animations.Jump] = "Feature.Avatar.Label.Jump",
 	[Inventory.Animations.Fall] = "Feature.Avatar.Label.Fall",
 	[Inventory.Animations.Climb] = "Feature.Avatar.Label.Climb",
-	[Inventory.Animations.Swim] = "Feature.Avatar.Label.Swim"
+	[Inventory.Animations.Swim] = "Feature.Avatar.Label.Swim",
+	[ScreensModule.SkinColor.All] = "Feature.Avatar.Label.BodyColorAllLimbs",
+	[ScreensModule.SkinColor.Head] = "Feature.Avatar.Label.BodyColorHead",
+	[ScreensModule.SkinColor.Torso] = "Feature.Avatar.Label.BodyColorTorso",
+	[ScreensModule.SkinColor.LeftArm] = "Feature.Avatar.Label.BodyColorLeftArm",
+	[ScreensModule.SkinColor.RightArm] = "Feature.Avatar.Label.BodyColorRightArm",
+	[ScreensModule.SkinColor.LeftLeg] = "Feature.Avatar.Label.BodyColorLeftLeg",
+	[ScreensModule.SkinColor.RightLeg] = "Feature.Avatar.Label.BodyColorRightLeg"
 }

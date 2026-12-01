@@ -19,6 +19,7 @@ local FFlagExpChatDictationStopOnSafetyIntervention = SharedFlagsModule.FFlagExp
 local FFlagEnableRetryForLinkingProtocolFetch = SharedFlagsModule.FFlagEnableRetryForLinkingProtocolFetch
 local FIntLinkingProtocolFetchRetries = SharedFlagsModule.FIntLinkingProtocolFetchRetries
 local FIntLinkingProtocolFetchTimeoutMS = SharedFlagsModule.FIntLinkingProtocolFetchTimeoutMS
+local FFlagDictationTranscriptionFinished = SharedFlagsModule.FFlagDictationTranscriptionFinished
 local GetFFlagTextChatEnableUniverseChatTabsFunction = require(Parent.ExpChatShared).Flags.GetFFlagTextChatEnableUniverseChatTabs
 local FFlagExpChatDictationFTUXModule = require(ExpChat.Flags.FFlagExpChatDictationFTUX)
 local FFlagExpChatDictationU13PolicyToastModule = require(ExpChat.Flags.FFlagExpChatDictationU13PolicyToast)
@@ -69,7 +70,7 @@ local _ = function(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), FFlagExpChatDictationFTUXModule (copy), UseDictationTelemetryModule (copy), ExpChatDictationMicToastAnalytics (copy), UseDictationEligibilityModule (copy), UseIsLocalUserUnder13Module (copy), U13PolicyToastStorageModule (copy), UseAsyncFunction (copy), LinkingResumeOnDataModelThreadEngineFeature (copy), FFlagEnableRetryForLinkingProtocolFetch (copy), FIntLinkingProtocolFetchRetries (copy), Default (copy), SettingsRoute (copy), FIntLinkingProtocolFetchTimeoutMS (copy), LocalizationModule (copy), Entry (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetMessagesStoreModule (copy), DictationErrorReason (copy), DictationAnalyticsModule (copy), SetUIBloxToastFunction (copy), UseTranscribedSamplesModule (copy), DictationModeModule (copy), FFlagExpChatDictationContinuousSafetyReminder (copy), DictationSafetyReminderModule (copy), FFlagExpChatDictationU13PolicyToastModule (copy), PermissionStatus (copy), UseDictationFunction (copy), SignalsReactModule (copy), DictationState (copy), FFlagExpChatContinuousDictationIxpExposureModule (copy), IXPServiceWrapper (copy), ExpChatContinuousDictationIxpLayer (copy), FFlagExpChatDictationStopOnSafetyIntervention (copy), ExperienceChatInterventionShownSignalModule (copy), FFlagExpChatDictationExplicitFinishModule (copy), FFlagExpChatDictationStopOnRateLimitModule (copy), DictationRateLimitModule (copy), FFlagExpChatLongPressContinuousDictation (copy), FFlagExpChatContinuousDictation (copy), FFlagExpChatDictationVoiceTypingModeSetting (copy), GetDictationModeSettingStoreModule (copy), UseDictationFTUXModule (copy), UseLongPressModule (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), FFlagExpChatDictationFTUXModule (copy), UseDictationTelemetryModule (copy), ExpChatDictationMicToastAnalytics (copy), UseDictationEligibilityModule (copy), UseIsLocalUserUnder13Module (copy), U13PolicyToastStorageModule (copy), UseAsyncFunction (copy), LinkingResumeOnDataModelThreadEngineFeature (copy), FFlagEnableRetryForLinkingProtocolFetch (copy), FIntLinkingProtocolFetchRetries (copy), Default (copy), SettingsRoute (copy), FIntLinkingProtocolFetchTimeoutMS (copy), LocalizationModule (copy), Entry (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetMessagesStoreModule (copy), DictationErrorReason (copy), DictationAnalyticsModule (copy), SetUIBloxToastFunction (copy), FFlagDictationTranscriptionFinished (copy), UseTranscribedSamplesModule (copy), DictationModeModule (copy), FFlagExpChatDictationContinuousSafetyReminder (copy), DictationSafetyReminderModule (copy), FFlagExpChatDictationU13PolicyToastModule (copy), PermissionStatus (copy), UseDictationFunction (copy), SignalsReactModule (copy), DictationState (copy), FFlagExpChatContinuousDictationIxpExposureModule (copy), IXPServiceWrapper (copy), ExpChatContinuousDictationIxpLayer (copy), FFlagExpChatDictationStopOnSafetyIntervention (copy), ExperienceChatInterventionShownSignalModule (copy), FFlagExpChatDictationExplicitFinishModule (copy), FFlagExpChatDictationStopOnRateLimitModule (copy), DictationRateLimitModule (copy), FFlagExpChatLongPressContinuousDictation (copy), FFlagExpChatContinuousDictation (copy), FFlagExpChatDictationVoiceTypingModeSetting (copy), GetDictationModeSettingStoreModule (copy), UseDictationFTUXModule (copy), UseLongPressModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseCursorResult = FoundationModule.Hooks.useCursor({
 		radius = UDim.new(0, UseTokensResult.Radius.Circle),
@@ -160,8 +161,8 @@ return function(p1)
 		local IsGlobalChatTabActive = p1.isGlobalChatTabActive
 		GetMessagesStoreModule(false).addSystemMessage(p2, if GetFFlagTextChatEnableUniverseChatTabsFunction() and IsGlobalChatTabActive then "RBXGlobal" elseif TargetTextChannel then TargetTextChannel.Name else "RBXGeneral", "Roblox.Dictation.Error", nil, true)
 	end, { p1.targetTextChannel, p1.isGlobalChatTabActive })
-	local UseResult3 = ReactModule.useCallback(function(Current, LanguageUnsupported)
-		-- upvalues: UseRefResult (copy), DictationErrorReason (upval), NoMicAccessToastHeader (copy), NoMicAccessToastBody (copy), LinkingResumeOnDataModelThreadEngineFeature (upval), UseAsyncResult (copy), Default (upval), SettingsRoute (upval), ExpChatDictationMicToastAnalytics (upval), UseRefResult4 (copy), UseDictationTelemetryModuleResult (copy), UseResult (copy), DictationAnalyticsModule (upval), SetUIBloxToastFunction (upval), UseResult2 (copy), TranscriptionLanguageUnsupportedText (copy), TranscriptionFailedText (copy)
+	local UseResult3 = ReactModule.useCallback(function(Current, LanguageUnsupported, p2)
+		-- upvalues: UseRefResult (copy), DictationErrorReason (upval), NoMicAccessToastHeader (copy), NoMicAccessToastBody (copy), LinkingResumeOnDataModelThreadEngineFeature (upval), UseAsyncResult (copy), Default (upval), SettingsRoute (upval), ExpChatDictationMicToastAnalytics (upval), UseRefResult4 (copy), UseDictationTelemetryModuleResult (copy), UseResult (copy), DictationAnalyticsModule (upval), SetUIBloxToastFunction (upval), FFlagDictationTranscriptionFinished (upval), UseResult2 (copy), TranscriptionLanguageUnsupportedText (copy), TranscriptionFailedText (copy)
 		UseRefResult.current = false
 		
 		if LanguageUnsupported == DictationErrorReason.PermissionDenied then
@@ -209,8 +210,11 @@ return function(p1)
 			
 			return
 		else
-			UseDictationTelemetryModuleResult.logTranscriptionFailed(Current)
-			
+			if FFlagDictationTranscriptionFinished then
+				UseDictationTelemetryModuleResult.logTranscriptionFailed(Current, p2)
+			else
+				UseDictationTelemetryModuleResult.logTranscriptionFailed(Current)
+			end
 			if LanguageUnsupported == DictationErrorReason.LanguageUnsupported then
 				UseResult2(TranscriptionLanguageUnsupportedText)
 				

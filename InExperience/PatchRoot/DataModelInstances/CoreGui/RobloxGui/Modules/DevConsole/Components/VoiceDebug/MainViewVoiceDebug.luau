@@ -20,13 +20,15 @@ local config = {
 	incomingJitterMs = true,
 	outgoingJitterMs = true,
 	jitterBufferDelayMs = true,
-	incomingLossPercent = true
+	incomingLossPercent = true,
+	outgoingLossPercent = true
 }
 local list = { "Connection", "Incoming", "Outgoing" }
 local ConvertTimeStampModule = require(script.Parent.Parent.Parent.Util.convertTimeStamp)
 local VoiceDebugFieldMetaModule = require(script.Parent.VoiceDebugFieldMeta)
 local VoiceDebugFieldDisplayOrderModule = require(script.Parent.VoiceDebugFieldDisplayOrder)
 local GetFFlagVoiceDebugConsoleV2Module = require(script.Parent.GetFFlagVoiceDebugConsoleV2)
+local GetFFlagDevConsoleVoiceDebugPlayerVisibleModule = require(script.Parent.Parent.GetFFlagDevConsoleVoiceDebugPlayerVisible)
 local FreezeToggleModule = require(script.Parent.FreezeToggle)
 local VoiceSourceToggleModule = require(script.Parent.VoiceSourceToggle)
 local config1 = {
@@ -43,6 +45,14 @@ for _, value in {
 } do
 	table.insert(Copy, value)
 end
+local Copy1 = table.clone(Copy)
+table.insert(Copy1, table.find(Copy1, "incomingLossPercent") + 1, "outgoingLossPercent")
+
+local function _()
+	-- upvalues: GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), Copy1 (copy), Copy (copy)
+	return if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then Copy1 else Copy
+end
+
 local function getX(p1)
 	return p1.time
 end
@@ -51,7 +61,7 @@ local function getY(p1)
 	return p1.value
 end
 
-local function _(p1)
+local _ = function(p1)
 	-- upvalues: VoiceDebugFieldMetaModule (copy)
 	local Unit = VoiceDebugFieldMetaModule[p1] and VoiceDebugFieldMetaModule[p1].unit
 	
@@ -595,13 +605,13 @@ function MainViewVoiceDebug.renderGraphs(p2, List)
 end
 
 function MainViewVoiceDebug.render(p3)
-	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), Copy (copy), VoiceDebugFieldDisplayOrderModule (copy), LineGraphHeight (copy), MainRowPadding (copy), RoactModule (copy), UtilAndTabModule (copy), ConstantsModule (copy), VoiceSourceToggleModule (copy), FreezeToggleModule (copy), CollapsibleSectionModule (copy), MainViewConnectivityPanelModule (copy), MainViewSubscriptionsPanelModule (copy), MainViewRemoteOperationsPanelModule (copy), MainViewClientOperationQueuePanelModule (copy)
+	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), Copy1 (copy), Copy (copy), VoiceDebugFieldDisplayOrderModule (copy), LineGraphHeight (copy), MainRowPadding (copy), RoactModule (copy), UtilAndTabModule (copy), ConstantsModule (copy), VoiceSourceToggleModule (copy), FreezeToggleModule (copy), CollapsibleSectionModule (copy), MainViewConnectivityPanelModule (copy), MainViewSubscriptionsPanelModule (copy), MainViewRemoteOperationsPanelModule (copy), MainViewClientOperationQueuePanelModule (copy)
 	local Size = p3.props.size
 	local FormFactor = p3.props.formFactor
 	local TabList = p3.props.tabList
-	local Copy1 = GetFFlagVoiceDebugConsoleV2Module() and Copy or VoiceDebugFieldDisplayOrderModule
-	local RenderStatLabelsResult, RenderStatLabelsResult2 = p3:renderStatLabels(Copy1)
-	local RenderGraphsResult, RenderGraphsResult2 = p3:renderGraphs(Copy1)
+	local Copy2 = GetFFlagVoiceDebugConsoleV2Module() and (if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then Copy1 else Copy) or VoiceDebugFieldDisplayOrderModule
+	local RenderStatLabelsResult, RenderStatLabelsResult2 = p3:renderStatLabels(Copy2)
+	local RenderGraphsResult, RenderGraphsResult2 = p3:renderGraphs(Copy2)
 	local NewRenderGraphsResult = RenderGraphsResult2 * LineGraphHeight + math.max(0, RenderGraphsResult2 - 1) * MainRowPadding
 	
 	return RoactModule.createElement("Frame", { BackgroundTransparency = 1, LayoutOrder = 3, Size = Size }, {
@@ -615,6 +625,7 @@ function MainViewVoiceDebug.render(p3)
 		FramePadding = RoactModule.createElement("UIPadding", { PaddingLeft = UDim.new(0, 16) }),
 		UtilAndTab = RoactModule.createElement(UtilAndTabModule, {
 			layoutOrder = 1,
+			hideSearch = true,
 			windowWidth = Size.X.Offset,
 			formFactor = FormFactor,
 			tabList = TabList,

@@ -3771,6 +3771,7 @@ Feature.GameJoin.Description.DifferentServer,Você começará em um servidor dif
 Feature.GameJoin.Label.PlayTogether,Vocês podem jogar juntos
 Feature.GameJoin.Label.PlayTogetherSoon,Vocês poderão jogar juntos em breve
 Feature.GameJoin.Label.Played,jogou
+Feature.GameJoin.Label.PlayedWith,Jogou com
 Feature.GameJoin.Label.RecentCoplay,Vocês jogaram juntos recentemente
 Feature.GamePage.Action.BackToTop,Voltar para o topo
 Feature.GamePage.Label.Ad,
@@ -3787,9 +3788,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,"O controle para o usuário ""%s"
 Feature.GamepadDisconnect.Label.Title,Controle desconectado
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,Cancelar solicitação
+Feature.Groups.Action.ClaimOwnership,Reivindicar propriedade
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,Configurar comunidade
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,Criar comunidade
+Feature.Groups.Action.DeactivateGroup,Desativar grupo
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,Juntar-se à comunidade
 Feature.Groups.Action.LeaveGroup,Sair da comunidade
@@ -3800,43 +3804,72 @@ Feature.Groups.Action.RemovePrimary,Remover principal
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,Deixar de seguir
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,Seu pedido para entrar precisa ser avaliado pela comunidade.
+Feature.Groups.Description.LeaveGroupWarning,Você tem certeza que deseja sair desta comunidade?
+Feature.Groups.Description.MakePrimaryGroupWarning,Tem certeza de que deseja tornar esta sua comunidade principal?
 Feature.Groups.Description.NotEligibleToJoin,Sua conta não pode entrar nesta comunidade.
 Feature.Groups.Description.PremiumMaxGroups,Você ingressou no número máximo de comunidades.
+Feature.Groups.Description.RemovePrimaryGroupWarning,Você tem certeza que deseja remover sua comunidade principal?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,Sua conta deve ter 1 dia para você poder entrar nesta comunidade.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,Sua conta deve ter 30 dias para você poder entrar nesta comunidade.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,Sua conta deve ter 7 dias para você poder entrar nesta comunidade.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,Sua conta deve ter 3 dias para você poder entrar nesta comunidade.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,Sua conta deve ter 90 dias para você poder entrar nesta comunidade.
+Feature.Groups.Description.VerificationHigh,Os usuários devem ser verificados antes de ingressar
+Feature.Groups.Description.VerificationLow,"Os usuários devem ter seu telefone, e-mail ou ID verificados antes de entrar"
+Feature.Groups.Description.VerificationMedium,Os usuários devem ter sua identidade ou telefone e e-mail verificados antes de entrar
 Feature.Groups.Heading.Community,Comunidade
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,Tornar comunidade primária
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,Minhas comunidades
 Feature.Groups.Heading.Primary,Principal
+Feature.Groups.Heading.Rank,
+Feature.Groups.Heading.RemovePrimaryGroup,Remover comunidade primária
 Feature.Groups.Heading.SocialLinksNew,Links sociais
 Feature.Groups.Heading.SocialMedia,
 Feature.Groups.Heading.VerificationRequired,Verificação de conta necessária
 Feature.Groups.Label.ByOwnerWithFormat,Por {ownerName}
+Feature.Groups.Label.ChangeOwner,Trocar de proprietário(a)
 Feature.Groups.Label.Follower,seguidor
 Feature.Groups.Label.FollowerCapital,Seguidor
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,seguidores
 Feature.Groups.Label.GroupClosed,Comunidade fechada
+Feature.Groups.Label.GroupDeactivated,Esta comunidade foi desativada
 Feature.Groups.Label.GroupLocked,Esta comunidade foi bloqueada
 Feature.Groups.Label.Member,Membro
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,membro
 Feature.Groups.Label.MemberLowerCasePlural,membros
+Feature.Groups.Label.NoBioYet,Nenhuma biografia ainda.
 Feature.Groups.Label.Owned,Adquirido
 Feature.Groups.Label.PreviousNames,Nomes anteriores
 Feature.Groups.Label.SearchMyGroups,Pesquisar minhas comunidades
 Feature.Groups.Message.BannedFromGroup,Você foi banido desta comunidade.
+Feature.Groups.Message.ClaimOwnershipError,Não foi possível reivindicar a propriedade da comunidade.
+Feature.Groups.Message.ClaimOwnershipSuccess,A propriedade da comunidade foi reivindicada com sucesso.
+Feature.Groups.Message.DefaultError,Ocorreu um erro.
+Feature.Groups.Message.FollowSuccess,Agora seguindo {name}
+Feature.Groups.Message.GracefulDegradationCommunities,"Devido ao alto tráfego, estamos exibindo um espaço simplificado da comunidade. Volte mais tarde para ver a versão completa."
+Feature.Groups.Message.GracefulDegradationTitle,Recursos de comunidades reduzidos
 Feature.Groups.Message.GroupClosed,Você não pode participar de uma comunidade fechada.
+Feature.Groups.Message.GroupMembershipsUnavailableError,O sistema de membros da comunidade está temporariamente indisponível. Tente novamente mais tarde.
+Feature.Groups.Message.GroupRestricted,Esta comunidade não está disponível na sua região
+Feature.Groups.Message.JoinGroupError,Não é possível entrar na comunidade.
+Feature.Groups.Message.JoinGroupPendingSuccess,"Solicitou se juntar à comunidade, seu pedido está pendente."
+Feature.Groups.Message.JoinGroupSuccess,Juntou-se à comunidade com sucesso.
+Feature.Groups.Message.LeaveGroupError,Não é possível sair da comunidade.
 Feature.Groups.Message.LoadGroupListError,Não foi possível carregar a lista da comunidade.
+Feature.Groups.Message.MakePrimaryError,Não é possível tornar a comunidade primária
 Feature.Groups.Message.NoGroupsFound,Nenhuma comunidade encontrada.
 Feature.Groups.Message.NotInAnyGroups,Você não é membro de nenhuma comunidade.
 Feature.Groups.Message.PinLocked,Você não pode executar esta ação com um PIN bloqueado. Desbloqueie seu PIN nas Configurações de conta.
+Feature.Groups.Message.RemovePrimaryError,Não é possível remover a comunidade primária
+Feature.Groups.Message.UnfollowError,Não é possível deixar de seguir.
 Feature.Groups.Modal.ContentTextHigh,"Faça a verificação da sua conta para ingressar nesta comunidade.
 
 1. Acesse informações de conta > fazer a verificação de identidade.

@@ -3727,6 +3727,7 @@ Feature.GameJoin.Description.DifferentServer,Farklı bir sunucuda başlayacaksı
 Feature.GameJoin.Label.PlayTogether,Birlikte oynayabilirsiniz
 Feature.GameJoin.Label.PlayTogetherSoon,Yakında birlikte oynayabileceksiniz
 Feature.GameJoin.Label.Played,oynandı
+Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,Yakın zamanda beraber oynadınız
 Feature.GamePage.Action.BackToTop,Başa dön
 Feature.GamePage.Label.Ad,
@@ -3743,9 +3744,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,"""%s"" adlı kullanıcının kon
 Feature.GamepadDisconnect.Label.Title,Kontrol cihazı Yok
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,Talebi İptal Et
+Feature.Groups.Action.ClaimOwnership,Sahiplik Talep Et
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,Topluluğu yapılandır
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,Topluluk oluştur
+Feature.Groups.Action.DeactivateGroup,Grubu Devre Dışı Bırak
 Feature.Groups.Action.Follow,Takip Et
 Feature.Groups.Action.JoinGroup,Topluluğa katıl
 Feature.Groups.Action.LeaveGroup,Topluluktan ayrıl
@@ -3756,43 +3760,72 @@ Feature.Groups.Action.RemovePrimary,Ana Grubu Kaldır
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,Takipten Çık
 Feature.Groups.Action.ViewGroup,Topluluğu görüntüle
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,Katılma isteğin topluluk tarafından incelenmeyi bekliyor.
+Feature.Groups.Description.LeaveGroupWarning,Topluluktan ayrılmak istediğinden emin misin?
+Feature.Groups.Description.MakePrimaryGroupWarning,Bunu ana topluluğun yapmak istediğinden emin misin?
 Feature.Groups.Description.NotEligibleToJoin,Hesabın bu topluluğa katılamaz.
 Feature.Groups.Description.PremiumMaxGroups,Maksimum sayıda topluluğa katıldın.
+Feature.Groups.Description.RemovePrimaryGroupWarning,Bunu ana topluluktan kaldırmak istediğinden emin misin?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,Bu topluluğa katılabilmek için 1 gün önce bir hesabının bulunuyor olması gerekir.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,Bu topluluğa katılabilmek için 30 gün önce bir hesabının bulunuyor olması gerekir.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,Bu topluluğa katılabilmek için 7 gün önce bir hesabının bulunuyor olması gerekir.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,Bu topluluğa katılabilmek için 3 gün önce bir hesabının bulunuyor olması gerekir.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,Bu topluluğa katılabilmek için 90 gün önce bir hesabının bulunuyor olması gerekir.
+Feature.Groups.Description.VerificationHigh,Kullanıcıların katılmadan önce kimlik doğrulaması yapması gerekir
+Feature.Groups.Description.VerificationLow,"Kullanıcıların katılmadan önce telefon, e-posta veya kimlik doğrulaması yapması gerekir"
+Feature.Groups.Description.VerificationMedium,
 Feature.Groups.Heading.Community,Topluluk
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,Ana Topluluk yap
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,Topluluklarım
 Feature.Groups.Heading.Primary,Ana
+Feature.Groups.Heading.Rank,Rütbe
+Feature.Groups.Heading.RemovePrimaryGroup,Ana Topluluktan kaldır
 Feature.Groups.Heading.SocialLinksNew,Sosyal bağlantılar
 Feature.Groups.Heading.SocialMedia,Sosyal Medya
 Feature.Groups.Heading.VerificationRequired,Hesap doğrulaması gerekli
 Feature.Groups.Label.ByOwnerWithFormat,Oluşturan: {ownerName}
+Feature.Groups.Label.ChangeOwner,Grubu Devret
 Feature.Groups.Label.Follower,takipçi
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,takipçiler
 Feature.Groups.Label.GroupClosed,Topluluk kapalı
+Feature.Groups.Label.GroupDeactivated,Bu topluluk devre dışı bırakıldı
 Feature.Groups.Label.GroupLocked,Bu topluluk kilitlendi
 Feature.Groups.Label.Member,Üye
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,üye
 Feature.Groups.Label.MemberLowerCasePlural,üyeler
+Feature.Groups.Label.NoBioYet,Henüz biyografi yok.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Önceki adlar
 Feature.Groups.Label.SearchMyGroups,Topluluklarımı ara
 Feature.Groups.Message.BannedFromGroup,Topluluk tarafından engellendin.
+Feature.Groups.Message.ClaimOwnershipError,Topluluk sahipliği talep edilemiyor.
+Feature.Groups.Message.ClaimOwnershipSuccess,Topluluk sahipliği başarıyla alındı.
+Feature.Groups.Message.DefaultError,Bir hata oluştu.
+Feature.Groups.Message.FollowSuccess,{name} adlı kullanıcıyı artık takip ediyorsun
+Feature.Groups.Message.GracefulDegradationCommunities,Yüksek trafik nedeniyle basitleştirilmiş bir topluluk alanı gösteriyoruz. Tam görünüm için daha sonra tekrar kontrol et.
+Feature.Groups.Message.GracefulDegradationTitle,Topluluk Özellikleri Azaltıldı
 Feature.Groups.Message.GroupClosed,Kapalı bir topluluğa katılamazsın.
+Feature.Groups.Message.GroupMembershipsUnavailableError,Topluluk üyelik sistemi geçici bir süreliğine kullanılamıyor. Lütfen daha sonra tekrar dene.
+Feature.Groups.Message.GroupRestricted,Bu topluluğa bölgenden erişilemiyor
+Feature.Groups.Message.JoinGroupError,Topluluğa katılma başarısız.
+Feature.Groups.Message.JoinGroupPendingSuccess,"Topluluğa katılma isteğinde bulundun, isteğin beklemede."
+Feature.Groups.Message.JoinGroupSuccess,Topluluğa katılım başarılı.
+Feature.Groups.Message.LeaveGroupError,Topluluktan ayrılma başarısız.
 Feature.Groups.Message.LoadGroupListError,Topluluk listesi yüklenemiyor.
+Feature.Groups.Message.MakePrimaryError,Ana topluluk yapılamadı.
 Feature.Groups.Message.NoGroupsFound,Topluluk bulunamadı.
 Feature.Groups.Message.NotInAnyGroups,Herhangi bir topluluğun üyesi değilsiniz.
 Feature.Groups.Message.PinLocked,Bu işlemi kilitli bir pin ile gerçekleştiremezsin. Hesap Ayarları sayfasında PIN'inin kilidini aç.
+Feature.Groups.Message.RemovePrimaryError,Ana topluluk kaldırılamadı.
+Feature.Groups.Message.UnfollowError,Takipten çıkarılamadı.
 Feature.Groups.Modal.ContentTextHigh,"Bu topluluğa katılmak için hesabını doğrula.
 
 1. Hesap Bilgileri > Kimlik Doğrulama'ya git
@@ -5517,7 +5550,7 @@ InGame.PlayerList.FriendsEmpty,Henüz hiçbir arkadaşın bu deneyimi oynamadı.
 InGame.PlayerList.Leaderboard,
 InGame.PlayerList.LeaderboardUnavailable,Liderlik tablosu kullanılamıyor. Lütfen daha sonra tekrar dene.
 InGame.PlayerList.Players,
-InGame.PlayerList.RankHeader,Rütbe
+InGame.PlayerList.RankHeader,
 InGame.PlayerList.Retry,
 InGame.Presence.Label.InGame,
 InGame.Presence.Label.InStudio,Studio'da

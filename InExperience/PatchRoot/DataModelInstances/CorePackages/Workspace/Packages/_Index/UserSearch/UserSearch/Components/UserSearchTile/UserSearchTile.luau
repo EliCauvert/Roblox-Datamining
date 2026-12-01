@@ -32,7 +32,6 @@ local FFlagUserSearchAddFocusActionsSupport = require(Parent.SharedFlags).FFlagU
 local FFlagLuaAppSearchPeopleUnifiedSchemaFields = require(Parent.SharedFlags).FFlagLuaAppSearchPeopleUnifiedSchemaFields
 local FFlagUserSearchPresenceStoreMigrationModule = require(UserSearch.Flags.FFlagUserSearchPresenceStoreMigration)
 local FFlagUserSearchUseProfileFrameThumbnailModule = require(UserSearch.Flags.FFlagUserSearchUseProfileFrameThumbnail)
-local FFlagUserSearchCancelTileActivationOnHoldIntent = require(Parent.SharedFlags).FFlagUserSearchCancelTileActivationOnHoldIntent
 local FFlagSduiUserSearchTile = require(Parent.SharedFlags).FFlagSduiUserSearchTile
 local FFlagPlayerSearchEnableOnlineFrequentsForAll = require(Parent.SharedFlags).FFlagPlayerSearchEnableOnlineFrequentsForAll
 local FFlagUserSearchUsePreviousUsernameMatch = require(Parent.SharedFlags).FFlagUserSearchUsePreviousUsernameMatch
@@ -47,19 +46,15 @@ local function _(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: FFlagUserSearchAddFocusActionsSupport (copy), ReactModule (copy), FFlagUserSearchCancelTileActivationOnHoldIntent (copy), UseStyleFunction (copy), FFlagSduiUserSearchTile (copy), FFlagPlayerSearchEnableOnlineFrequentsForAll (copy), ProfileInsightsStore (copy), FFlagUserSearchClassmatesInsight (copy), SignalsReactModule (copy), UseUserExperimentFunction (copy), AppUserLayers (copy), UseLastInputModeFunction (copy), FFlagUserSearchPresenceStoreMigrationModule (copy), UseGetPresenceByUserIdFunction (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), RODUXKEY (copy), UseContextualInfoModule (copy), FFlagUserSearchUsePreviousUsernameMatch (copy), ResponsiveModule (copy), CryoModule (copy), FFlagLuaAppSearchPeopleUnifiedSchemaFields (copy), HttpService (copy), EventNamesModule (copy), UseSearchTileButtonsModule (copy), UseProfileNamesModule (copy), PresenceHelpersModule (copy), PlayerTile (copy), FFlagBlendedSerpUserPresenceInLineEnabled (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), FFlagUserSearchUseProfileFrameThumbnailModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), UserTileEventHandlers (copy), RoundCTAButtonModule (copy)
+	-- upvalues: FFlagUserSearchAddFocusActionsSupport (copy), ReactModule (copy), UseStyleFunction (copy), FFlagSduiUserSearchTile (copy), FFlagPlayerSearchEnableOnlineFrequentsForAll (copy), ProfileInsightsStore (copy), FFlagUserSearchClassmatesInsight (copy), SignalsReactModule (copy), UseUserExperimentFunction (copy), AppUserLayers (copy), UseLastInputModeFunction (copy), FFlagUserSearchPresenceStoreMigrationModule (copy), UseGetPresenceByUserIdFunction (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), RODUXKEY (copy), UseContextualInfoModule (copy), FFlagUserSearchUsePreviousUsernameMatch (copy), ResponsiveModule (copy), CryoModule (copy), FFlagLuaAppSearchPeopleUnifiedSchemaFields (copy), HttpService (copy), EventNamesModule (copy), UseSearchTileButtonsModule (copy), UseProfileNamesModule (copy), PresenceHelpersModule (copy), PlayerTile (copy), FFlagBlendedSerpUserPresenceInLineEnabled (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), FFlagUserSearchUseProfileFrameThumbnailModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), UserTileEventHandlers (copy), RoundCTAButtonModule (copy)
 	local UseRefResult = if FFlagUserSearchAddFocusActionsSupport then ReactModule.useRef(nil) else nil
-	local v1 = nil
-	local UseResult = nil
-	
-	if FFlagUserSearchCancelTileActivationOnHoldIntent then
-		local UseRefResult1 = ReactModule.useRef(false)
-		v1 = UseRefResult1
-		UseResult = ReactModule.useCallback(function(Current)
-			-- upvalues: UseRefResult1 (copy)
-			UseRefResult1.current = Current
-		end, {})
-	end
+	local UseRefResult2 = nil
+	local UseRefResult1 = ReactModule.useRef(false)
+	UseRefResult2 = UseRefResult1
+	local UseResult = ReactModule.useCallback(function(Current)
+		-- upvalues: UseRefResult1 (copy)
+		UseRefResult1.current = Current
+	end, {})
 	local User = p1.user
 	local UseStyleResult = UseStyleFunction()
 	local NoShouldUseCompactTiles: boolean = p1.enablePresenceIndicator and not p1.shouldUseCompactTiles
@@ -109,9 +104,9 @@ return function(p1)
 	end
 	
 	local function OnActivated()
-		-- upvalues: FFlagUserSearchCancelTileActivationOnHoldIntent (upval), v1 (ref), p1 (copy), User (copy), UseContextualInfoModuleResult2 (copy), UseContextualInfoModuleResult (copy), v48 (copy), EventNamesModule (upval)
-		if FFlagUserSearchCancelTileActivationOnHoldIntent and v1.current then
-			v1.current = false
+		-- upvalues: UseRefResult2 (ref), p1 (copy), User (copy), UseContextualInfoModuleResult2 (copy), UseContextualInfoModuleResult (copy), v48 (copy), EventNamesModule (upval)
+		if UseRefResult2.current then
+			UseRefResult2.current = false
 			
 			return
 		else
@@ -184,11 +179,11 @@ return function(p1)
 				openTypeFeatures = if GetFFlagLuaAppEnableOpenTypeSupportFunction() then OpenTypeSupport:getUserNameStylisticAlternative() else nil
 			}),
 			UserTileEventHandlers = if FFlagUserSearchAddFocusActionsSupport and IsUsePreferredInputResultMatch then ReactModule.createElement(UserTileEventHandlers, {
+				disableRegularActionOnHoldIntent = true,
 				buttons = UseSearchTileButtonsModuleResult,
 				onTileActivated = OnActivated,
 				tileRef = UseRefResult,
-				setDisabledForHold = if FFlagUserSearchCancelTileActivationOnHoldIntent then UseResult else nil,
-				disableRegularActionOnHoldIntent = if FFlagUserSearchCancelTileActivationOnHoldIntent then true else nil
+				setDisabledForHold = UseResult
 			}) else nil
 		}),
 		UserTileRoundCTAButton = if p1.shouldUseCompactTiles and UseSearchTileButtonsModuleResult and #UseSearchTileButtonsModuleResult > 0 and (not FFlagUserSearchAddFocusActionsSupport or not IsUsePreferredInputResultMatch) then if FFlagSduiUserSearchTile then ReactModule.createElement("Frame", {

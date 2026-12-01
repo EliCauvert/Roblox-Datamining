@@ -8,21 +8,38 @@ local IconSize = FoundationModule.Enums.IconSize
 local StatusIndicator = FoundationModule.StatusIndicator
 local StatusIndicatorVariant = FoundationModule.Enums.StatusIndicatorVariant
 local ConstantsModule = require(script.Parent.Parent.Constants)
-local GetTestIdFunction = require(Parent.RoactUtils).getTestId
+local FFlagFlyoutUseFoundationPrimaryNavItemModule = require(script.Parent.Parent.Flags.FFlagFlyoutUseFoundationPrimaryNavItem)
+local GetTestId = if FFlagFlyoutUseFoundationPrimaryNavItemModule then nil else require(Parent.RoactUtils).getTestId
 local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestIdFunction (copy), Icon (copy), IconSize (copy), Text (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), ConstantsModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), Icon (copy), IconSize (copy), Text (copy), FFlagFlyoutUseFoundationPrimaryNavItemModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestId (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), ConstantsModule (copy)
 	local UseTokensResult = UseTokensFunction()
+	local Element = if p1.icon then ReactModule.createElement(FoundationModule.View, { tag = "auto-xy padding-small", LayoutOrder = 1 }, {
+		Icon = ReactModule.createElement(Icon, {
+			style = UseTokensResult.Color.Content.Emphasis,
+			name = p1.icon,
+			size = IconSize.Medium
+		})
+	}) else nil
+	local Element1 = if p1.text then ReactModule.createElement(Text, {
+		LayoutOrder = 2,
+		tag = "auto-xy padding-y-small text-align-x-left text-truncate-end text-title-large text-wrap content-emphasis",
+		Text = p1.text
+	}) else nil
 	
 	return ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", LayoutOrder = p1.layoutOrder }, {
-		PrimaryNavigationButton = ReactModule.createElement("TextButton", {
+		PrimaryNavigationButton = if FFlagFlyoutUseFoundationPrimaryNavItemModule then ReactModule.createElement(FoundationModule.View, {
+			tag = "row align-y-center gap-small size-full-0 auto-y radius-medium",
+			onActivated = p1.onActivated,
+			testId = if FFlagLuaAppAddTestIdsForArrow and p1.testId then `--core-ui-flyout-nav-item-{p0.testId}` else nil
+		}, { IconContainer = Element, Text = Element1 }) else ReactModule.createElement("TextButton", {
 			Size = UDim2.new(1, 0, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
 			BackgroundTransparency = 1,
 			Text = "",
 			[ReactModule.Event.Activated] = p1.onActivated,
-			[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow then GetTestIdFunction("core-ui-flyout-nav-item", p1.testId) else nil
+			[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow then GetTestId("core-ui-flyout-nav-item", p1.testId) else nil
 		}, {
 			UIListLayout = ReactModule.createElement("UIListLayout", {
 				FillDirection = Enum.FillDirection.Horizontal,
@@ -31,18 +48,8 @@ return function(p1)
 				VerticalAlignment = Enum.VerticalAlignment.Center,
 				Padding = UDim.new(0, UseTokensResult.Gap.Small)
 			}),
-			IconContainer = if p1.icon then ReactModule.createElement(FoundationModule.View, { tag = "auto-xy padding-small", LayoutOrder = 1 }, {
-				Icon = ReactModule.createElement(Icon, {
-					style = UseTokensResult.Color.Content.Emphasis,
-					name = p1.icon,
-					size = IconSize.Medium
-				})
-			}) else nil,
-			Text = if p1.text then ReactModule.createElement(Text, {
-				LayoutOrder = 2,
-				tag = "auto-xy padding-y-small text-align-x-left text-truncate-end text-title-large text-wrap content-emphasis",
-				Text = p1.text
-			}) else nil
+			IconContainer = Element,
+			Text = Element1
 		}),
 		StatusIndicator = if p1.notificationCount then ReactModule.createElement(StatusIndicator, {
 			LayoutOrder = 3,

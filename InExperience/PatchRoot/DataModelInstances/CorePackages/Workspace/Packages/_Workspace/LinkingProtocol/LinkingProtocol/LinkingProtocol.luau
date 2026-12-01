@@ -3,7 +3,6 @@ local MessageBusService = game:GetService("MessageBusService")
 local _ = require(Parent.MessageBus)
 local PromiseModule = require(Parent.Promise)
 local GetFFlagEnableToSwitchToSettingsAppWithRouteLuaModule = require(script.Parent.Flags.getFFlagEnableToSwitchToSettingsAppWithRouteLua)
-local GetFFlagEnableAdConsentAttributionModule = require(script.Parent.Flags.getFFlagEnableAdConsentAttribution)
 local _ = require(script.Parent.LinkingProtocolTypes)
 local _ = require(script.Parent.Enums.SettingsRoute)
 local LinkingService = require(Parent.MockableProxyServices).LinkingService
@@ -68,12 +67,8 @@ function LinkingProtocolModule:detectDeeplinkIntent(p1)
 end
 
 function LinkingProtocolModule:adConsentResolved(p1)
-	-- upvalues: GetFFlagEnableAdConsentAttributionModule (copy), MessageBusService (copy)
-	if GetFFlagEnableAdConsentAttributionModule() then
-		MessageBusService:Publish("Linking.adConsentResolved", p1)
-		
-		return
-	end
+	-- upvalues: MessageBusService (copy)
+	MessageBusService:Publish("Linking.adConsentResolved", p1)
 end
 
 function LinkingProtocolModule:getLastLuaURL()

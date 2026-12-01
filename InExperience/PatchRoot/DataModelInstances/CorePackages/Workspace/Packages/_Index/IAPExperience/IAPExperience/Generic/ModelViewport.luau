@@ -5,10 +5,9 @@ local CharacterUtility = require(Parent.Thumbnailing).CharacterUtility
 local CameraUtility = require(Parent.Thumbnailing).CameraUtility
 local CFrameUtility = require(Parent.Thumbnailing).CFrameUtility
 local EmoteUtility = require(Parent.Thumbnailing).EmoteUtility
-local PurchasePromptPreviewMakeupHead2 = game:DefineFastFlag("PurchasePromptPreviewMakeupHead2", false)
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), EmoteUtility (copy), RunService (copy), CFrameUtility (copy), CharacterUtility (copy), CameraUtility (copy), PurchasePromptPreviewMakeupHead2 (copy)
+	-- upvalues: ReactModule (copy), EmoteUtility (copy), RunService (copy), CFrameUtility (copy), CharacterUtility (copy), CameraUtility (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(nil)
 	local UseRefResult1 = ReactModule.useRef(false)
@@ -22,9 +21,9 @@ return function(Frame)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: Frame (copy), UseRefResult (copy), EmoteUtility (upval), RunService (upval), UseRefResult1 (copy), CFrameUtility (upval), CharacterUtility (upval), CameraUtility (upval), UseBindingResult2 (copy), PurchasePromptPreviewMakeupHead2 (upval)
+		-- upvalues: Frame (copy), UseRefResult (copy), EmoteUtility (upval), RunService (upval), UseRefResult1 (copy), CFrameUtility (upval), CharacterUtility (upval), CameraUtility (upval), UseBindingResult2 (copy)
 		task.spawn(function()
-			-- upvalues: Frame (upval), UseRefResult (upval), EmoteUtility (upval), RunService (upval), UseRefResult1 (upval), CFrameUtility (upval), CharacterUtility (upval), CameraUtility (upval), UseBindingResult2 (upval), PurchasePromptPreviewMakeupHead2 (upval)
+			-- upvalues: Frame (upval), UseRefResult (upval), EmoteUtility (upval), RunService (upval), UseRefResult1 (upval), CFrameUtility (upval), CharacterUtility (upval), CameraUtility (upval), UseBindingResult2 (upval)
 			local Model = Frame.model:Clone()
 			local Camera = Instance.new("Camera")
 			Camera.CameraType = Enum.CameraType.Scriptable
@@ -66,12 +65,6 @@ return function(Frame)
 					Model1 = Instance.new("Model")
 					Model.Parent = Model1
 					Model1.Parent = UseRefResult.current
-				end
-				if not PurchasePromptPreviewMakeupHead2 then
-					CameraUtility.SetupAccessoryCamera(Model1, Camera)
-					UseBindingResult2(Camera)
-					
-					return
 				end
 				local Head = Model1:FindFirstChild("Head")
 				

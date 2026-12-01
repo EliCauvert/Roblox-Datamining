@@ -89,7 +89,7 @@ return function(p2)
 		return if UseStateResult then PinEquippedItemsModule(UseSignalStateResult2, UseStateResult.ids) else UseSignalStateResult2
 	end, { UseSignalStateResult2, UseStateResult })
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult (copy), IsPageDataMatch (copy), InventoryGridConstantsModule (upval), UseStartSaveAvatarFlowModuleResult (copy), InventoryPageStoreModule (copy), doNothing (upval), GetOutfitKindModule (upval), UseSignalStateResult10 (copy), IsWearingOutfitModule (upval), GetOutfitAvatarStateModule (upval), UseSignalStateResult1 (copy), AssetTypeFromId (upval), UseStateResult (copy), UseSignalStateResult9 (copy), GetRbxThumbFunction (upval), ThumbnailType (upval), ThumbnailSize (upval), IsShowTitles (copy)
+		-- upvalues: UseMemoResult (copy), IsPageDataMatch (copy), InventoryGridConstantsModule (upval), UseStartSaveAvatarFlowModuleResult (copy), InventoryPageStoreModule (copy), doNothing (upval), GetOutfitKindModule (upval), UseSignalStateResult10 (copy), IsWearingOutfitModule (upval), GetOutfitAvatarStateModule (upval), UseSignalStateResult1 (copy), AssetTypeFromId (upval), UseStateResult (copy), UseSignalStateResult9 (copy), AssetTypes (copy), GetRbxThumbFunction (upval), ThumbnailType (upval), ThumbnailSize (upval), IsShowTitles (copy)
 		local Buffer = table.create(#UseMemoResult + (if IsPageDataMatch then 1 else 0))
 		
 		if IsPageDataMatch then
@@ -129,8 +129,8 @@ return function(p2)
 					IsSelected = UseSignalStateResult9[Number] == true
 					
 					OnActivated = function()
-						-- upvalues: UseSignalStateResult1 (upval), Number (copy), AssetTypeFromIdEntry (copy)
-						UseSignalStateResult1.toggleAsset(Number, AssetTypeFromIdEntry)
+						-- upvalues: UseSignalStateResult1 (upval), Number (copy), AssetTypeFromIdEntry (copy), AssetTypes (upval)
+						UseSignalStateResult1.toggleAsset(Number, AssetTypeFromIdEntry, AssetTypes)
 					end
 				end
 			end
@@ -146,7 +146,7 @@ return function(p2)
 	end, {
 		UseMemoResult, UseStateResult, InventoryPageStoreModule, UseSignalStateResult1,
 		UseSignalStateResult9, UseSignalStateResult10, IsPageDataMatch,
-		UseStartSaveAvatarFlowModuleResult, IsShowTitles
+		UseStartSaveAvatarFlowModuleResult, IsShowTitles, AssetTypes
 	})
 	local V44 = v1 or IsPageDataMatch and UseSignalStateResult5
 	

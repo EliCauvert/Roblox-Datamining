@@ -1,7 +1,6 @@
 ﻿local Players = game:GetService("Players")
 local _ = game:GetService("CoreGui")
 local UserProfileStore = require(game:GetService("CorePackages").Workspace.Packages.UserProfiles).Stores.UserProfileStore
-local FixCharacterNameHandlerNilProfileCrash = game:DefineFastFlag("FixCharacterNameHandlerNilProfileCrash", false)
 local t = {}
 
 local function setName(Player: Player, p1, p2)
@@ -60,13 +59,13 @@ local function setNameOnCharacterAdded(Player: Player, p1)
 end
 
 local function onPlayerAdded(Player: Player)
-	-- upvalues: UserProfileStore (copy), FixCharacterNameHandlerNilProfileCrash (copy), setNameOnCharacterAdded (copy)
+	-- upvalues: UserProfileStore (copy), setNameOnCharacterAdded (copy)
 	UserProfileStore.get().fetchNamesByUserIds({ (tostring(Player.UserId)) }, function(p1)
-		-- upvalues: FixCharacterNameHandlerNilProfileCrash (upval), setNameOnCharacterAdded (upval), Player (copy)
+		-- upvalues: setNameOnCharacterAdded (upval), Player (copy)
 		local Data = p1.data
-		local NoFixCharacterNameHandlerNilProfileCrash: boolean = not FixCharacterNameHandlerNilProfileCrash or #Data > 0 and Data[1].names ~= nil
+		local HasNames: boolean = #Data > 0 and Data[1].names ~= nil
 		
-		if p1.status == "success" and NoFixCharacterNameHandlerNilProfileCrash then
+		if p1.status == "success" and HasNames then
 			local Entry = Data[1]
 			setNameOnCharacterAdded(Player, {
 				names = {
@@ -92,7 +91,7 @@ local function onPlayerRemoving(Player)
 end
 
 ;(function()
-	-- upvalues: Players (copy), UserProfileStore (copy), FixCharacterNameHandlerNilProfileCrash (copy), setNameOnCharacterAdded (copy)
+	-- upvalues: Players (copy), UserProfileStore (copy), setNameOnCharacterAdded (copy)
 	local List = {}
 	local Players1 = {}
 	
@@ -101,14 +100,14 @@ end
 		Players1[tostring(player.UserId)] = player
 	end
 	UserProfileStore.get().fetchNamesByUserIds(List, function(p1)
-		-- upvalues: Players1 (copy), FixCharacterNameHandlerNilProfileCrash (upval), setNameOnCharacterAdded (upval)
+		-- upvalues: Players1 (copy), setNameOnCharacterAdded (upval)
 		local Data = p1.data
 		
 		if p1.status == "success" then
 			for _, entry in Data do
 				local Player = Players1[entry.userId]
 				
-				if not FixCharacterNameHandlerNilProfileCrash or Player and entry.names ~= nil then
+				if Player and entry.names ~= nil then
 					setNameOnCharacterAdded(Player, {
 						names = {
 							inExperienceCombinedName = entry.names.getInExperienceCombinedName(false),

@@ -4,14 +4,17 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local FoundationModule = require(Parent.Foundation)
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local ButtonSize = FoundationModule.Enums.ButtonSize
+local InputSize = FoundationModule.Enums.InputSize
 local FlyoutAnalyticsModule = require(script.Parent.Parent.Analytics.FlyoutAnalytics)
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local AppEventIngestService = require(Parent.RoactServiceTags).AppEventIngestService
 local FlyoutContentSettingsModule = require(script.Parent.Parent.Config.FlyoutContentSettings)
-local FFlagCTAChangeMorePageFlyoutButtonText = require(Parent.SharedFlags).FFlagCTAChangeMorePageFlyoutButtonText
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagCTAChangeMorePageFlyoutButtonText = SharedFlagsModule.FFlagCTAChangeMorePageFlyoutButtonText
+local FFlagFlyoutMediumBottomActionButtons = SharedFlagsModule.FFlagFlyoutMediumBottomActionButtons
 
 return function(p1)
-	-- upvalues: UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), FlyoutContentSettingsModule (copy), FlyoutAnalyticsModule (copy), UseLocalizationFunction (copy), FFlagCTAChangeMorePageFlyoutButtonText (copy), FoundationModule (copy), ButtonVariant (copy), ButtonSize (copy)
+	-- upvalues: UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), FlyoutContentSettingsModule (copy), FlyoutAnalyticsModule (copy), UseLocalizationFunction (copy), FFlagCTAChangeMorePageFlyoutButtonText (copy), FoundationModule (copy), ButtonVariant (copy), FFlagFlyoutMediumBottomActionButtons (copy), InputSize (copy), ButtonSize (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(AppEventIngestService)
 	
 	return ReactModule.createElement(FoundationModule.Button, {
@@ -22,7 +25,7 @@ return function(p1)
 		}).text,
 		variant = ButtonVariant.Standard,
 		LayoutOrder = p1.layoutOrder,
-		size = ButtonSize.Large,
+		size = if FFlagFlyoutMediumBottomActionButtons then InputSize.Medium else ButtonSize.Large,
 		width = UDim.new(1, 0),
 		onActivated = ReactModule.useCallback(function()
 			-- upvalues: p1 (copy), FlyoutContentSettingsModule (upval), FlyoutAnalyticsModule (upval), UseRoactServiceResult (copy)

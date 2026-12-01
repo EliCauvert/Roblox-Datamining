@@ -7,12 +7,13 @@ local UseLoadingScreenAnimationModule = require(script.Parent.Hooks.useLoadingSc
 local UseScreenSizeModule = require(script.Parent.Hooks.useScreenSize)
 local UseViewportSettledModule = require(script.Parent.Hooks.useViewportSettled)
 local FFlagLoadingScreenMilestones = require(Parent.SharedFlags).FFlagLoadingScreenMilestones
+local FFlagTiltLoadingScreenDelayCancelButtonModule = require(ProgressLoading.Flags.FFlagTiltLoadingScreenDelayCancelButton)
 local _ = require(ProgressLoading.LoadingScreenMilestones.Types)
 local ContentId = require(ProgressLoading.LoadingScreenMilestones.Constants).ContentId
 local _ = require(script.Parent.Types)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseScreenSizeModule (copy), UseTiltLoadingScreenViewModelModule (copy), UseViewportSettledModule (copy), FFlagLoadingScreenMilestones (copy), ReactModule (copy), ContentId (copy), UseLoadingScreenAnimationModule (copy), TiltLoadingScreenViewModule (copy)
+	-- upvalues: UseScreenSizeModule (copy), UseTiltLoadingScreenViewModelModule (copy), UseViewportSettledModule (copy), FFlagLoadingScreenMilestones (copy), ReactModule (copy), ContentId (copy), UseLoadingScreenAnimationModule (copy), TiltLoadingScreenViewModule (copy), FFlagTiltLoadingScreenDelayCancelButtonModule (copy)
 	local UseScreenSizeModuleResult = UseScreenSizeModule()
 	local UseTiltLoadingScreenViewModelModuleResult = UseTiltLoadingScreenViewModelModule(p1.placeId, UseScreenSizeModuleResult, p1.destinationUniverseId)
 	local UseViewportSettledModuleResult = UseViewportSettledModule(UseScreenSizeModuleResult)
@@ -20,7 +21,7 @@ return ReactModule.memo(function(p1)
 	local v1 = nil
 	
 	if FFlagLoadingScreenMilestones then
-		ThumbnailUrl, v16 = ReactModule.useState(nil)
+		ThumbnailUrl, v17 = ReactModule.useState(nil)
 	end
 	local NoIsDismissing: boolean = FFlagLoadingScreenMilestones and (UseViewportSettledModuleResult and not p1.isDismissing)
 	local IsNotNameMatch: boolean = UseTiltLoadingScreenViewModelModuleResult.gameData ~= nil and UseTiltLoadingScreenViewModelModuleResult.gameData.name ~= ""
@@ -66,6 +67,7 @@ return ReactModule.memo(function(p1)
 		isMobile = UseTiltLoadingScreenViewModelModuleResult.isMobile,
 		isDirectionalInput = p1.isDirectionalInput,
 		gamepadCancelIcon = p1.gamepadCancelIcon,
+		showCancelButton = if FFlagTiltLoadingScreenDelayCancelButtonModule then p1.showCancelButton else nil,
 		chromeReveal = p1.chromeReveal,
 		animation = UseLoadingScreenAnimationModuleResult,
 		gameData = UseTiltLoadingScreenViewModelModuleResult.gameData,

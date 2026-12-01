@@ -3754,6 +3754,7 @@ Feature.GameJoin.Description.DifferentServer,คุณจะเริ่มใ�
 Feature.GameJoin.Label.PlayTogether,คุณเล่นด้วยกันได้
 Feature.GameJoin.Label.PlayTogetherSoon,คุณจะเล่นด้วยกันได้เร็วๆ นี้
 Feature.GameJoin.Label.Played,เล่นแล้ว
+Feature.GameJoin.Label.PlayedWith,เล่นกับ
 Feature.GameJoin.Label.RecentCoplay,คุณเพิ่งเล่นด้วยกันเมื่อไม่นานมานี้
 Feature.GamePage.Action.BackToTop,กลับไปด้านบน
 Feature.GamePage.Label.Ad,
@@ -3770,9 +3771,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,"คอนโทรลเลอ�
 Feature.GamepadDisconnect.Label.Title,ไม่พบคอนโทรลเลอร์
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,ยกเลิกคำขอ
+Feature.Groups.Action.ClaimOwnership,อ้างสิทธิ์การเป็นเจ้าของ
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,กำหนดค่าชุมชน
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,สร้างชุมชน
+Feature.Groups.Action.DeactivateGroup,ปิดใช้งานกลุ่ม
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,เข้าร่วมชุมชน
 Feature.Groups.Action.LeaveGroup,ออกจากชุมชน
@@ -3783,43 +3787,72 @@ Feature.Groups.Action.RemovePrimary,ลบชุมชนหลัก
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,คำขอเข้าร่วมของคุณอยู่ระหว่างการตรวจสอบโดยชุมชน
+Feature.Groups.Description.LeaveGroupWarning,คุณแน่ใจหรือไม่ว่าต้องการออกจากชุมชนนี้?
+Feature.Groups.Description.MakePrimaryGroupWarning,คุณแน่ใจหรือไม่ว่าต้องการกำหนดให้ชุมชนนี้เป็นชุมชนหลักของคุณ?
 Feature.Groups.Description.NotEligibleToJoin,บัญชีของคุณไม่สามารถเข้าร่วมชุมชนนี้ได้
 Feature.Groups.Description.PremiumMaxGroups,คุณได้เข้าร่วมชุมชนถึงจำนวนสูงสุดแล้ว
+Feature.Groups.Description.RemovePrimaryGroupWarning,คุณแน่ใจหรือไม่ว่าต้องการลบชุมชนหลักของคุณ?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,คุณต้องมีบัญชีมาแล้ว 1 วัน จึงจะเข้าร่วมชุมชนนี้ได้
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,คุณต้องมีบัญชีมาแล้ว 30 วัน จึงจะเข้าร่วมชุมชนนี้ได้
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,คุณต้องมีบัญชีมาแล้ว 7 วัน จึงจะเข้าร่วมชุมชนนี้ได้
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,คุณต้องมีบัญชีมาแล้ว 3 วัน จึงจะเข้าร่วมชุมชนนี้ได้
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,คุณต้องมีบัญชีมาแล้ว 90 วัน จึงจะเข้าร่วมชุมชนนี้ได้
+Feature.Groups.Description.VerificationHigh,ผู้ใช้ต้องตรวจสอบยืนยันตัวตนด้วยบัตรประจำตัวที่รัฐบาลออกให้ก่อนเข้าร่วม
+Feature.Groups.Description.VerificationLow,ผู้ใช้ต้องตรวจสอบยืนยันตัวตนด้วยหมายเลขโทรศัพท์ อีเมล หรือบัตรประจำตัวที่รัฐบาลออกให้ก่อนเข้าร่วม
+Feature.Groups.Description.VerificationMedium,ผู้ใช้ต้องตรวจสอบยืนยันตัวตนด้วยบัตรประจำตัวที่รัฐบาลออกให้ หรือหมายเลขโทรศัพท์และอีเมลก่อนเข้าร่วม
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,ชุมชนของฉัน
 Feature.Groups.Heading.Primary,กลุ่มหลัก
+Feature.Groups.Heading.Rank,สถานะ
+Feature.Groups.Heading.RemovePrimaryGroup,
 Feature.Groups.Heading.SocialLinksNew,ลิงก์โซเชียล
 Feature.Groups.Heading.SocialMedia,โซเชียลมีเดีย
 Feature.Groups.Heading.VerificationRequired,ต้องตรวจสอบยืนยันบัญชี
 Feature.Groups.Label.ByOwnerWithFormat,โดย {ownerName}
+Feature.Groups.Label.ChangeOwner,โอนกลุ่ม
 Feature.Groups.Label.Follower,
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,
 Feature.Groups.Label.GroupClosed,ปิดชุมชนแล้ว
+Feature.Groups.Label.GroupDeactivated,ชุมชนนี้ปิดใช้งานแล้ว
 Feature.Groups.Label.GroupLocked,ชุมชนนี้ถูกล็อค
 Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
+Feature.Groups.Label.NoBioYet,ยังไม่ได้ลงประวัติ
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,ชื่อเดิม
 Feature.Groups.Label.SearchMyGroups,ค้นหาชุมชนของฉัน
 Feature.Groups.Message.BannedFromGroup,คุณถูกแบนจากชุมชนนี้แล้ว
+Feature.Groups.Message.ClaimOwnershipError,ไม่สามารถอ้างสิทธิ์การเป็นเจ้าของชุมชนได้
+Feature.Groups.Message.ClaimOwnershipSuccess,อ้างสิทธิ์การเป็นเจ้าของชุมชนสำเร็จเรียบร้อยแล้ว
+Feature.Groups.Message.DefaultError,เกิดข้อผิดพลาด
+Feature.Groups.Message.FollowSuccess,กำลังติดตาม {name} อยู่ในตอนนี้
+Feature.Groups.Message.GracefulDegradationCommunities,เนื่องจากมีการเข้าชมสูง เราจึงแสดงพื้นที่ชุมชนแบบย่อ โปรดกลับมาอีกครั้งในภายหลังเพื่อดูแบบเต็ม
+Feature.Groups.Message.GracefulDegradationTitle,ลดคุณสมบัติสำหรับชุมชน
 Feature.Groups.Message.GroupClosed,คุณไม่สามารถเข้าร่วมชุมชนที่ปิดแล้วได้
+Feature.Groups.Message.GroupMembershipsUnavailableError,ระบบสมาชิกชุมชนไม่สามารถใช้งานได้ชั่วคราว โปรดลองอีกครั้งในภายหลัง
+Feature.Groups.Message.GroupRestricted,ไม่สามารถใช้งานชุมชนนี้ได้ในภูมิภาคของคุณ
+Feature.Groups.Message.JoinGroupError,ไม่สามารถเข้าร่วมชุมชนได้
+Feature.Groups.Message.JoinGroupPendingSuccess,ขอเข้าร่วมชุมชนแล้ว คำขอของคุณอยู่ระหว่างดำเนินการ
+Feature.Groups.Message.JoinGroupSuccess,เข้าร่วมชุมชนสำเร็จเรียบร้อยแล้ว
+Feature.Groups.Message.LeaveGroupError,ไม่สามารถออกจากชุมชนได้
 Feature.Groups.Message.LoadGroupListError,ไม่สามารถโหลดรายชื่อชุมชนได้
+Feature.Groups.Message.MakePrimaryError,ไม่สามารถกำหนดให้เป็นชุมชนหลักได้
 Feature.Groups.Message.NoGroupsFound,ไม่พบชุมชน
 Feature.Groups.Message.NotInAnyGroups,คุณไม่ได้เป็นสมาชิกของชุมชนใดเลย
 Feature.Groups.Message.PinLocked,คุณไม่สามารถดำเนินการนี้ได้หาก PIN ถูกล็อคอยู่ ปลดล็อค PIN ของคุณในหน้าการตั้งค่าบัญชี
+Feature.Groups.Message.RemovePrimaryError,ไม่สามารถลบชุมชนหลักได้
+Feature.Groups.Message.UnfollowError,ไม่สามารถเลิกติดตามได้
 Feature.Groups.Modal.ContentTextHigh,"ตรวจสอบยืนยันบัญชีของคุณเพื่อเข้าร่วมชุมชนนี้
 
 1. ไปที่ข้อมูลบัญชี > ตรวจสอบยืนยันตัวตน
@@ -3843,7 +3876,7 @@ Feature.Groups.Notification.FailedToFollow,ติดตามโปรไฟล�
 Feature.Groups.Notification.FailedToJoin,เข้าร่วมชุมชนไม่สำเร็จ โปรดลองอีกครั้งในภายหลัง
 Feature.Groups.Notification.FailedToLoad,โหลดชุมชนไม่สำเร็จ โปรดลองอีกครั้งในภายหลัง
 Feature.Groups.Notification.Following,กำลังติดตาม {groupName}
-Feature.Groups.Notification.GroupDeactivated,ชุมชนนี้ปิดใช้งานแล้ว
+Feature.Groups.Notification.GroupDeactivated,
 Feature.Groups.Notification.GroupDoesNotExist,ไม่มีชุมชนนี้อยู่
 Feature.Groups.Notification.GroupModerated,ชุมชนนี้อยู่ระหว่างการกลั่นกรอง
 Feature.Groups.Notification.JoinRequestPending,ขอเข้าร่วม {groupName} แล้ว
@@ -4392,7 +4425,7 @@ Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
 Feature.Profile.Label.IsMakingGameIn,กำลังสร้างเกมใน
 Feature.Profile.Label.IsMakingGameInBuild,กำลังสร้างเกมใน Build
-Feature.Profile.Label.NoBioYet,ยังไม่ได้ลงประวัติ
+Feature.Profile.Label.NoBioYet,
 Feature.Profile.Label.NoPreviousName,ไม่มีชื่อเดิม
 Feature.Profile.Label.NoSocialLink,ยังไม่มีลิงก์โซเชียล
 Feature.Profile.Label.PlayedTogetherInGameDescription,เคยเล่นด้วยกันใน {experience_name}

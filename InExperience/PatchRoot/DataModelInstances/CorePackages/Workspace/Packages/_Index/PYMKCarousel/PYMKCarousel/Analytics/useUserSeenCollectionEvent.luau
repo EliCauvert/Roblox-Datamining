@@ -16,14 +16,13 @@ local EventNamesModule = require(script.Parent.EventNames)
 local GetFriendStatusModule = require(script.Parent.getFriendStatus)
 local UseBatchedImpressionsFunction = ImpressionsModule.useBatchedImpressions
 local FFlagMigrateFriendshipStatusesPYMKModule = require(Parent.Flags.FFlagMigrateFriendshipStatusesPYMK)
-local FFlagPymkCarouselPresenceStoreMigrationModule = require(Parent.Flags.FFlagPymkCarouselPresenceStoreMigration)
 local FIntUserSeenCollectionBatchTimeMs = SharedFlagsModule.FIntUserSeenCollectionBatchTimeMs
 local FFlagLuaAppUserSeenCollectionUnifiedFields = SharedFlagsModule.FFlagLuaAppUserSeenCollectionUnifiedFields
 local FFlagLuaAppEnableSduiHomePage = SharedFlagsModule.FFlagLuaAppEnableSduiHomePage
 local FFlagPYMKCarouselStableSelectorsModule = require(Parent.Flags.FFlagPYMKCarouselStableSelectors)
 local FFlagPymkCarouselExtendProps = SharedFlagsModule.FFlagPymkCarouselExtendProps
 local Frozen = table.freeze({})
-local GetResult = if FFlagPymkCarouselPresenceStoreMigrationModule then DataHydrationModule.Presence.PresenceStore.get() else nil
+local GetResult = DataHydrationModule.Presence.PresenceStore.get()
 local GetResult1 = if FFlagMigrateFriendshipStatusesPYMKModule then DataHydrationModule.Friends.FriendsStore.get() else nil
 
 local function _(p1)
@@ -34,7 +33,7 @@ local function _(p1)
 end
 
 return function(Callback, p1)
-	-- upvalues: FFlagMigrateFriendshipStatusesPYMKModule (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), ConstantsModule (copy), FFlagPYMKCarouselStableSelectorsModule (copy), Frozen (copy), FFlagLuaAppEnableSduiHomePage (copy), FFlagPymkCarouselPresenceStoreMigrationModule (copy), React (copy), BuildUserSeenCollectionPayloadFunction (copy), EventNamesModule (copy), FFlagLuaAppUserSeenCollectionUnifiedFields (copy), HttpService (copy), RepeatValueFunction (copy), GetResult (copy), GetFriendStatusModule (copy), GetResult1 (copy), FFlagPymkCarouselExtendProps (copy), FormatRecommendationContextTypeFunction (copy), UseBatchedImpressionsFunction (copy), FIntUserSeenCollectionBatchTimeMs (copy)
+	-- upvalues: FFlagMigrateFriendshipStatusesPYMKModule (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), ConstantsModule (copy), FFlagPYMKCarouselStableSelectorsModule (copy), Frozen (copy), FFlagLuaAppEnableSduiHomePage (copy), React (copy), BuildUserSeenCollectionPayloadFunction (copy), EventNamesModule (copy), FFlagLuaAppUserSeenCollectionUnifiedFields (copy), HttpService (copy), RepeatValueFunction (copy), GetResult (copy), GetFriendStatusModule (copy), GetResult1 (copy), FFlagPymkCarouselExtendProps (copy), FormatRecommendationContextTypeFunction (copy), UseBatchedImpressionsFunction (copy), FIntUserSeenCollectionBatchTimeMs (copy)
 	local UseSelectorResult = if FFlagMigrateFriendshipStatusesPYMKModule then nil else UseSelectorFunction(function(p2)
 		-- upvalues: GetDeepValueFunction (upval), ConstantsModule (upval), FFlagPYMKCarouselStableSelectorsModule (upval), Frozen (upval)
 		local DeepValue = GetDeepValueFunction(p2, string.format("%s.Friends.friendshipStatus", ConstantsModule.RODUX_KEY))
@@ -59,26 +58,14 @@ return function(Callback, p1)
 		end
 		return DeepValue
 	end)
-	local UseSelectorResult2 = if FFlagPymkCarouselPresenceStoreMigrationModule then nil else UseSelectorFunction(function(p2)
-		-- upvalues: GetDeepValueFunction (upval), FFlagPYMKCarouselStableSelectorsModule (upval), Frozen (upval)
-		local PYMKCarouselPresenceByUserId = GetDeepValueFunction(p2, "PYMKCarousel.Presence.byUserId")
-		
-		if not PYMKCarouselPresenceByUserId then
-			if FFlagPYMKCarouselStableSelectorsModule then
-				return Frozen
-			end
-			PYMKCarouselPresenceByUserId = {}
-		end
-		return PYMKCarouselPresenceByUserId
-	end)
 	local UseBatchedImpressionsResult = UseBatchedImpressionsFunction({
 		batchTimeMs = FIntUserSeenCollectionBatchTimeMs,
 		mapItem = React.useCallback(function(UserId, p2, p3)
-			-- upvalues: FFlagPymkCarouselPresenceStoreMigrationModule (upval), GetResult (upval), UseSelectorResult2 (copy), GetFriendStatusModule (upval), FFlagMigrateFriendshipStatusesPYMKModule (upval), GetResult1 (upval), UseSelectorResult (ref), FFlagPymkCarouselExtendProps (upval), FFlagLuaAppEnableSduiHomePage (upval), UseSelectorResult1 (ref), FormatRecommendationContextTypeFunction (upval)
+			-- upvalues: GetResult (upval), GetFriendStatusModule (upval), FFlagMigrateFriendshipStatusesPYMKModule (upval), GetResult1 (upval), UseSelectorResult (ref), FFlagPymkCarouselExtendProps (upval), FFlagLuaAppEnableSduiHomePage (upval), UseSelectorResult1 (ref), FormatRecommendationContextTypeFunction (upval)
 			if not p3 or p3.isButtonTile or p3.isTooltip then
 				return nil
 			end
-			local DataResult = if FFlagPymkCarouselPresenceStoreMigrationModule then GetResult.GetPresenceByUserId(tostring(UserId), { skipFetch = true }).data(false) or {} else UseSelectorResult2 and UseSelectorResult2[UserId] or {}
+			local DataResult = GetResult.GetPresenceByUserId(tostring(UserId), { skipFetch = true }).data(false) or {}
 			local UniverseId = if DataResult.universeId == nil or tostring(DataResult.universeId) == "" then -1 else DataResult.universeId
 			local config = {
 				isRecommendation = true,
@@ -102,8 +89,7 @@ return function(Callback, p1)
 			return config
 		end, {
 			if FFlagMigrateFriendshipStatusesPYMKModule then nil else UseSelectorResult,
-			UseSelectorResult1,
-			if FFlagPymkCarouselPresenceStoreMigrationModule then nil else UseSelectorResult2
+			UseSelectorResult1
 		}),
 		onFlush = React.useCallback(function(p2, p3)
 			-- upvalues: BuildUserSeenCollectionPayloadFunction (upval), Callback (copy), EventNamesModule (upval), FFlagLuaAppUserSeenCollectionUnifiedFields (upval), HttpService (upval), p1 (copy), RepeatValueFunction (upval)

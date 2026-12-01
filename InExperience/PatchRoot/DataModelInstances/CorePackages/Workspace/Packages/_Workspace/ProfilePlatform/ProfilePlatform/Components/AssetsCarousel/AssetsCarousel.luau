@@ -29,16 +29,15 @@ local FFlagAXEnableProfileTab = require(Parent.SharedFlags).FFlagAXEnableProfile
 local FFlagSplitPaneProfileMaxWidth = require(Parent.SharedFlags).FFlagSplitPaneProfileMaxWidth
 local SeeMoreCurrentlyWearingCompact = game:DefineFastFlag("SeeMoreCurrentlyWearingCompact", false)
 local SeeMoreCurrentlyWearingWide = game:DefineFastFlag("SeeMoreCurrentlyWearingWide", false)
-local ProfilePlatformUseNewLayoutForAssetsCarousel = game:DefineFastFlag("ProfilePlatformUseNewLayoutForAssetsCarousel", false)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local v1 = 2
 
 return function(p1)
-	-- upvalues: FFlagAXEnableProfileTab (copy), EnumsModule (copy), UseProfileFormFactorModule (copy), FFlagAddIEMProfilePage (copy), UseProfileWrapperContextModule (copy), ProfilePlatformUseNewLayoutForAssetsCarousel (copy), UseTokensFunction (copy), FFlagProfilePlatformEnableVRModule (copy), UseIsSpatialFunction (copy), FFlagProfilePlatformDisableCurrentlyWearingOnConsoleModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UseScreenSizeFunction1 (copy), UseScreenSizeFunction (copy), UseDynamicSizeMarginModule (copy), ReactModule (copy), FFlagProfilePlatformEnableInventory (copy), UseLocalizationFunction (copy), TextKeysModule (copy), SeeMoreCurrentlyWearingCompact (copy), SeeMoreCurrentlyWearingWide (copy), UseSelectorFunction (copy), FormFactor (copy), v1 (ref), UseBreakpointXFunction (copy), MarketplaceAssetTileModule (copy), AssetTileModule (copy), FFlagProfilePlatformFixResaleLimitedPriceModule (copy), FFlagSplitPaneProfileMaxWidth (copy), CollectionCarousel (copy)
+	-- upvalues: FFlagAXEnableProfileTab (copy), EnumsModule (copy), UseProfileFormFactorModule (copy), FFlagAddIEMProfilePage (copy), UseProfileWrapperContextModule (copy), UseTokensFunction (copy), FFlagProfilePlatformEnableVRModule (copy), UseIsSpatialFunction (copy), FFlagProfilePlatformDisableCurrentlyWearingOnConsoleModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UseScreenSizeFunction1 (copy), UseScreenSizeFunction (copy), UseDynamicSizeMarginModule (copy), ReactModule (copy), FFlagProfilePlatformEnableInventory (copy), UseLocalizationFunction (copy), TextKeysModule (copy), SeeMoreCurrentlyWearingCompact (copy), SeeMoreCurrentlyWearingWide (copy), UseSelectorFunction (copy), FormFactor (copy), v1 (ref), UseBreakpointXFunction (copy), MarketplaceAssetTileModule (copy), AssetTileModule (copy), FFlagProfilePlatformFixResaleLimitedPriceModule (copy), FFlagSplitPaneProfileMaxWidth (copy), CollectionCarousel (copy)
 	local IsTileVariantMatch: boolean = FFlagAXEnableProfileTab and p1.tileVariant == EnumsModule.ProfileTabVariants.MeTab
 	local IsFormFactorMatch = if FFlagAXEnableProfileTab then UseProfileFormFactorModule().formFactor == EnumsModule.ProfileFormFactor.Wide else nil
 	local Source = if FFlagAddIEMProfilePage then UseProfileWrapperContextModule().sourceInfo.source else nil
-	local UseTokensResult = if ProfilePlatformUseNewLayoutForAssetsCarousel then UseTokensFunction() else nil
+	local UseTokensResult = UseTokensFunction()
 	local UseIsSpatialResult = if FFlagProfilePlatformEnableVRModule then UseIsSpatialFunction() else nil
 	local IsUsePreferredInputResultMatch: boolean = if FFlagProfilePlatformDisableCurrentlyWearingOnConsoleModule then UsePreferredInputFunction() == ResponsiveModule.Input.Directional else false
 	local UseIsSpatialResult1 = FFlagProfilePlatformEnableVRModule and UseIsSpatialResult or FFlagProfilePlatformDisableCurrentlyWearingOnConsoleModule and IsUsePreferredInputResultMatch
@@ -128,7 +127,7 @@ return function(p1)
 				renderItem = UseResult,
 				getItemHeight = UseResult1,
 				numColumns = if FFlagAXEnableProfileTab then v2 else v1,
-				columnGap = if FFlagAXEnableProfileTab and IsTileVariantMatch and IsFormFactorMatch then 12 elseif ProfilePlatformUseNewLayoutForAssetsCarousel then UseTokensResult.Gap.Medium else 8,
+				columnGap = if FFlagAXEnableProfileTab and IsTileVariantMatch and IsFormFactorMatch then 12 else UseTokensResult.Gap.Medium,
 				sideMargin = UseDynamicSizeMarginModuleResult,
 				onActivateHeader = p1.onActivateHeader
 			})
@@ -141,7 +140,7 @@ return function(p1)
 			renderItem = UseResult,
 			getItemHeight = UseResult1,
 			numColumns = if FFlagAXEnableProfileTab then v2 else v1,
-			columnGap = if FFlagAXEnableProfileTab and IsTileVariantMatch and IsFormFactorMatch then 12 elseif ProfilePlatformUseNewLayoutForAssetsCarousel then UseTokensResult.Gap.Medium else 8,
+			columnGap = if FFlagAXEnableProfileTab and IsTileVariantMatch and IsFormFactorMatch then 12 else UseTokensResult.Gap.Medium,
 			sideMargin = UseDynamicSizeMarginModuleResult,
 			onActivateHeader = p1.onActivateHeader
 		})

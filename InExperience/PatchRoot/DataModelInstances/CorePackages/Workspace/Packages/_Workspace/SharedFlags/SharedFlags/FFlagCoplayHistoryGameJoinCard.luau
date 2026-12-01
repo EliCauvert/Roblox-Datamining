@@ -1,3 +1,4 @@
 ﻿local FFlagJoinabilityCTARefactorModule = require(script.Parent.FFlagJoinabilityCTARefactor)
+local FFlagProfileInsightsKeyByRankingStrategyModule = require(script.Parent.FFlagProfileInsightsKeyByRankingStrategy)
 
-return game:DefineFastFlag("CoplayHistoryGameJoinCard_DEV", false) and FFlagJoinabilityCTARefactorModule
+return game:DefineFastFlag("CoplayHistoryGameJoinCard_DEV", false) and (FFlagJoinabilityCTARefactorModule and FFlagProfileInsightsKeyByRankingStrategyModule)

@@ -1,7 +1,6 @@
 ﻿local Parent = script.Parent
 local _ = require(Parent.LinkingProtocolTypes)
 local AttributionTelemetryModule = require(Parent.AttributionTelemetry)
-local GetFFlagEnableStartAttributionTelemetryModule = require(Parent.Flags.getFFlagEnableStartAttributionTelemetry)
 local GetFFlagAdConsentSkipOptOutAuthPublishModule = require(Parent.Flags.getFFlagAdConsentSkipOptOutAuthPublish)
 local FFlagAdConsentForwardCachedRegion = require(Parent.Parent.SharedFlags).FFlagAdConsentForwardCachedRegion
 local config = {
@@ -75,14 +74,14 @@ local _ = function(p1): boolean
 end
 
 function StartAttributionOrchestratorModule.resolveAndPublish(p1, p2, Enabled, p3)
-	-- upvalues: GetFFlagAdConsentSkipOptOutAuthPublishModule (copy), StartAttributionOrchestratorModule (copy), GetFFlagEnableStartAttributionTelemetryModule (copy), AttributionTelemetryModule (copy)
+	-- upvalues: GetFFlagAdConsentSkipOptOutAuthPublishModule (copy), StartAttributionOrchestratorModule (copy), AttributionTelemetryModule (copy)
 	if GetFFlagAdConsentSkipOptOutAuthPublishModule() and p2 == "Auth" and Enabled == false then return end
-	if Enabled == nil then return end
-	local Decision = StartAttributionOrchestratorModule.computeDecision(Enabled, p3)
-	p1:adConsentResolved(Decision)
-	
-	if GetFFlagEnableStartAttributionTelemetryModule() then
+	if Enabled ~= nil then
+		local Decision = StartAttributionOrchestratorModule.computeDecision(Enabled, p3)
+		p1:adConsentResolved(Decision)
 		AttributionTelemetryModule.logDecisionPublished(p2, Decision.applySharingFilter)
+		
+		return
 	end
 end
 

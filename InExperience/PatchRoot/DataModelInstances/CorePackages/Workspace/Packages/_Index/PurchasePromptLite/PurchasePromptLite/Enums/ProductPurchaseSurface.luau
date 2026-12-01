@@ -3,6 +3,7 @@
 	InExperience = "InExperience",
 	EDP = "EDP",
 	EDPPreview = "EDPPreview",
+	ExperienceStore = "ExperienceStore",
 	PaidAccess = "PaidAccess",
 	Catalog = "Catalog",
 	InExperienceShopHome = "InExperienceShopHome",

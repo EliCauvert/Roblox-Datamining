@@ -253,10 +253,6 @@ function SettingsUIDelegateModule:getDarkBackgroundTheme()
 	}
 end
 
-function SettingsUIDelegateModule.getBottomButtonSize(p1, p2: number): number
-	return if p1._vrEnabled then math.min(p2, 233) else p2
-end
-
 function SettingsUIDelegateModule.updatePanelVisibility(p1, p2)
 	-- upvalues: InExperienceUIVRIXP (copy), FFlagSpatialUIFixMenuPanelChatExclusiveModule (copy), ChatSelectorModule (copy), PanelType (copy)
 	for _, windowsVisibilityValue in p1._windowsVisibilityValues do

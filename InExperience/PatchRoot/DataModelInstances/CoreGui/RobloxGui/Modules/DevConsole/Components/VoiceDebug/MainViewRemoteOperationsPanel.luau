@@ -108,7 +108,7 @@ function RemoteOperationsPanel.render(p1)
 	return RoactModule.createElement(CollapsibleSectionModule, { title = "Message Log", layoutOrder = LayoutOrder }, {
 		Banner = HasSent and not IsReceivedCaptureEnabled and RoactModule.createElement(InfoBannerModule, {
 			layoutOrder = 1,
-			text = "Remote operation capture is off (FFlag::VoiceMetricsDataEnabled). Enable it to see sent/received events here."
+			text = "Remote operation capture is off. Sent and received events appear here once it is on."
 		}) or (HasSent and not IsSentCaptureEnabled and RoactModule.createElement(InfoBannerModule, {
 			layoutOrder = 1,
 			text = "Sent-event capture is off (FFlag::VoiceChatEventReplicatorWrapperEnabled). Received events are still shown below."

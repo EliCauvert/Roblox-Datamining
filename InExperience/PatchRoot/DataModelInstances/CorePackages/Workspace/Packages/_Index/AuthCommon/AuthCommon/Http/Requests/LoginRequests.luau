@@ -13,12 +13,12 @@ local FFlagEnableLuaAccountSwitch = require(Parent.SharedFlags).FFlagEnableLuaAc
 local FFlagClearAccountBlobForPioneerLoginModule = require(AuthCommon.Flags.FFlagClearAccountBlobForPioneerLogin)
 local IsPioneerLaunchFunction = require(Parent.PioneerUtils).isPioneerLaunch
 
-function getLoginUrl(): string
+local function _(): string
 	-- upvalues: Url (copy)
 	return string.format("%sv2/login", Url.AUTH_URL)
 end
 
-local function _()
+local _ = function()
 	-- upvalues: FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy)
 	if FFlagClearAccountBlobForPioneerLoginModule and IsPioneerLaunchFunction() then
 		AppStorageUtilitiesModule.setAccountBlob("")
@@ -29,7 +29,7 @@ end
 
 return {
 	logByPasskey = function(Callback, Input, Password)
-		-- upvalues: HttpService (copy), FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy)
+		-- upvalues: HttpService (copy), FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy), Url (copy)
 		local config = {
 			ctype = "Passkey",
 			cvalue = HttpService:JSONEncode(Input),
@@ -42,13 +42,13 @@ return {
 		end
 		config.accountBlob = FFlagEnableLuaAccountSwitch and AppStorageUtilitiesModule.getAccountBlob() or nil
 		
-		return Callback(getLoginUrl(), "POST", {
+		return Callback(string.format("%sv2/login", Url.AUTH_URL), "POST", {
 			maxRetryCount = 0,
 			postBody = HttpService:JSONEncode(config)
 		})
 	end,
 	logByUsername = function(Callback, Cvalue, Password, Input, p1)
-		-- upvalues: HttpService (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (copy), FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy)
+		-- upvalues: HttpService (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (copy), FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy), Url (copy)
 		local config = {
 			ctype = "Username",
 			cvalue = Cvalue,
@@ -66,13 +66,13 @@ return {
 		end
 		config.accountBlob = FFlagEnableLuaAccountSwitch and AppStorageUtilitiesModule.getAccountBlob() or nil
 		
-		return Callback(getLoginUrl(), "POST", {
+		return Callback(string.format("%sv2/login", Url.AUTH_URL), "POST", {
 			maxRetryCount = 0,
 			postBody = HttpService:JSONEncode(config)
 		})
 	end,
 	logByEmail = function(Callback, Cvalue, Password, Input, p1, p2)
-		-- upvalues: HttpService (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (copy), GetFFlagEnableLoginAccountSelectorFunction (copy), FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy)
+		-- upvalues: HttpService (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (copy), GetFFlagEnableLoginAccountSelectorFunction (copy), FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy), Url (copy)
 		local config = {
 			ctype = "Email",
 			cvalue = Cvalue,
@@ -91,13 +91,13 @@ return {
 		end
 		config.accountBlob = FFlagEnableLuaAccountSwitch and AppStorageUtilitiesModule.getAccountBlob() or nil
 		
-		return Callback(getLoginUrl(), "POST", {
+		return Callback(string.format("%sv2/login", Url.AUTH_URL), "POST", {
 			maxRetryCount = 0,
 			postBody = HttpService:JSONEncode(config)
 		})
 	end,
 	logByPhone = function(Callback, Cvalue, Password, Input, p1, p2)
-		-- upvalues: HttpService (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (copy), GetFFlagEnableLoginAccountSelectorFunction (copy), FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy)
+		-- upvalues: HttpService (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (copy), GetFFlagEnableLoginAccountSelectorFunction (copy), FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy), Url (copy)
 		local config = {
 			ctype = "PhoneNumber",
 			cvalue = Cvalue,
@@ -116,13 +116,13 @@ return {
 		end
 		config.accountBlob = FFlagEnableLuaAccountSwitch and AppStorageUtilitiesModule.getAccountBlob() or nil
 		
-		return Callback(getLoginUrl(), "POST", {
+		return Callback(string.format("%sv2/login", Url.AUTH_URL), "POST", {
 			maxRetryCount = 0,
 			postBody = HttpService:JSONEncode(config)
 		})
 	end,
 	loginWithCode = function(Callback, Cvalue, Password, Input, p1)
-		-- upvalues: HttpService (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (copy), FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy)
+		-- upvalues: HttpService (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (copy), FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy), Url (copy)
 		local config = {
 			ctype = "AuthToken",
 			cvalue = Cvalue,
@@ -140,13 +140,13 @@ return {
 		end
 		config.accountBlob = FFlagEnableLuaAccountSwitch and AppStorageUtilitiesModule.getAccountBlob() or nil
 		
-		return Callback(getLoginUrl(), "POST", {
+		return Callback(string.format("%sv2/login", Url.AUTH_URL), "POST", {
 			maxRetryCount = 0,
 			postBody = HttpService:JSONEncode(config)
 		})
 	end,
 	logByOtp = function(Callback, Cvalue, Password, p1, p2)
-		-- upvalues: HttpService (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (copy), GetFFlagEnableLoginAccountSelectorFunction (copy), FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy)
+		-- upvalues: HttpService (copy), GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction (copy), GetFFlagEnableLoginAccountSelectorFunction (copy), FFlagClearAccountBlobForPioneerLoginModule (copy), IsPioneerLaunchFunction (copy), AppStorageUtilitiesModule (copy), FFlagEnableLuaAccountSwitch (copy), Url (copy)
 		local config = {
 			ctype = "EmailOtpSessionToken",
 			cvalue = Cvalue,
@@ -162,7 +162,7 @@ return {
 		end
 		config.accountBlob = FFlagEnableLuaAccountSwitch and AppStorageUtilitiesModule.getAccountBlob() or nil
 		
-		return Callback(getLoginUrl(), "POST", {
+		return Callback(string.format("%sv2/login", Url.AUTH_URL), "POST", {
 			maxRetryCount = 0,
 			postBody = HttpService:JSONEncode(config)
 		})

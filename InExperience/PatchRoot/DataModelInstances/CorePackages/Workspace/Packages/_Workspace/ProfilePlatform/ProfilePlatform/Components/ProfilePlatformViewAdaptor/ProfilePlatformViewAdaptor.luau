@@ -18,9 +18,7 @@ local UseProfilePeekViewHeightModule = require(ProfilePlatform.Hooks.useProfileP
 local UseShouldShowContextualInformationModule = require(ProfilePlatform.Hooks.useShouldShowContextualInformation)
 local ConstantsModule = require(ProfilePlatform.Common.Constants)
 local PresenceModule = require(ProfilePlatform.Rodux.Presence)
-local NetworkingPresenceModule = require(ProfilePlatform.Networking.NetworkingPresence)
 local ConvertPresenceEnumModule = require(ProfilePlatform.Utils.convertPresenceEnum)
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseEffectOnMountFunction = RoactUtilsModule.Hooks.useEffectOnMount
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local ProfileModalViewModule = require(script.Parent.ProfileModalView)
@@ -34,16 +32,15 @@ local FFlagProfilePlatformNewProfileHeader = require(Parent.SharedFlags).FFlagPr
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
 local FFlagSwitchProfileWidthHookToSocialCommon = require(Parent.SharedFlags).FFlagSwitchProfileWidthHookToSocialCommon
 local FFlagEnableMobileGameJoinCard = require(Parent.SharedFlags).FFlagEnableMobileGameJoinCard
-local FFlagProfilePlatformPresenceStoreMigrationModule = require(ProfilePlatform.Flags.FFlagProfilePlatformPresenceStoreMigration)
-local UseGetPresenceByUserId = if FFlagProfilePlatformPresenceStoreMigrationModule then require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId else nil
-local GetResult = if FFlagProfilePlatformPresenceStoreMigrationModule then require(Parent.DataHydration).Presence.PresenceStore.get() else nil
+local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
+local GetResult = require(Parent.DataHydration).Presence.PresenceStore.get()
 local FFlagEnableSplitPane = require(Parent.SharedFlags).FFlagEnableSplitPane
 local SplitPaneModule = if FFlagEnableSplitPane then require(Parent.SplitPane) else nil
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local config = { skipFetch = true }
 
 return function(_)
-	-- upvalues: UseProfileWrapperContextModule (copy), UseProfileScrollContextModule (copy), UseScreenSizeFunction (copy), UseTopBarHeightFunction (copy), FFlagEnableMobileGameJoinCard (copy), ReactModule (copy), UseSelectorFunction (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagEnableSplitPane (copy), SplitPaneModule (copy), UseSignalStateFunction (copy), ProfilePlatformPageModule (copy), ProfileTopBarModule (copy), GetSafeAreaSizeFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), FFlagProfilePlatformPresenceStoreMigrationModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserId (copy), config (copy), ConvertPresenceEnumModule (copy), PresenceModule (copy), UseDispatchFunction (copy), NetworkingPresenceModule (copy), UseShouldShowContextualInformationModule (copy), UseProfilePeekViewHeightModule (copy), GetPeekViewOpenHeightByProfileTypeModule (copy), ProfileFullViewModule (copy), ProfileModalViewModule (copy), ProfilePeekViewModule (copy), FFlagProfileInspectAvatarSlideIn (copy), FFlagProfileInspectAvatarShopChip (copy), FFlagProfilePlatformSeededPymk (copy), IsPeekViewStateFullyOpenModule (copy)
+	-- upvalues: UseProfileWrapperContextModule (copy), UseProfileScrollContextModule (copy), UseScreenSizeFunction (copy), UseTopBarHeightFunction (copy), FFlagEnableMobileGameJoinCard (copy), ReactModule (copy), UseSelectorFunction (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagEnableSplitPane (copy), SplitPaneModule (copy), UseSignalStateFunction (copy), ProfilePlatformPageModule (copy), ProfileTopBarModule (copy), GetSafeAreaSizeFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserIdFunction (copy), config (copy), ConvertPresenceEnumModule (copy), PresenceModule (copy), UseShouldShowContextualInformationModule (copy), UseProfilePeekViewHeightModule (copy), GetPeekViewOpenHeightByProfileTypeModule (copy), ProfileFullViewModule (copy), ProfileModalViewModule (copy), ProfilePeekViewModule (copy), FFlagProfileInspectAvatarSlideIn (copy), FFlagProfileInspectAvatarShopChip (copy), FFlagProfilePlatformSeededPymk (copy), IsPeekViewStateFullyOpenModule (copy)
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
 	local UseProfileScrollContextModuleResult = UseProfileScrollContextModule()
 	local ProfileType = UseProfileWrapperContextModuleResult.profileType
@@ -90,31 +87,12 @@ return function(_)
 	
 	if FFlagProfilePlatformNewProfileHeader then
 		local ProfileId = UseProfileWrapperContextModuleResult.profileId
-		local ConvertPresenceEnumModuleResult = nil
-		
-		if FFlagProfilePlatformPresenceStoreMigrationModule then
-			UseEffectOnMountFunction(function()
-				-- upvalues: GetResult (upval), ProfileId (copy)
-				GetResult.RefreshPresenceByUserId((tostring(ProfileId)))
-			end)
-			local UseGetPresenceByUserIdResult = UseGetPresenceByUserId(ProfileId, config)
-			ConvertPresenceEnumModuleResult = ConvertPresenceEnumModule(UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.userPresenceType or PresenceModule.Enums.PresenceType.Offline, UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.universeId ~= "" and tonumber(UseGetPresenceByUserIdResult.universeId) or nil)
-		else
-			local UseDispatchResult = UseDispatchFunction()
-			UseEffectOnMountFunction(function()
-				-- upvalues: UseDispatchResult (copy), NetworkingPresenceModule (upval), ProfileId (copy)
-				UseDispatchResult(NetworkingPresenceModule.GetPresencesFromUserIds.API({ ProfileId })):catch(function(_) end)
-			end)
-			local UseSelectorResult1 = UseSelectorFunction(function(p1)
-				-- upvalues: PresenceModule (upval), ProfileId (copy)
-				return PresenceModule.Selectors.getUserPresenceByUserId(p1, ProfileId) or {
-					lastLocation = "",
-					userPresenceType = PresenceModule.Enums.PresenceType.Offline
-				}
-			end)
-			ConvertPresenceEnumModuleResult = ConvertPresenceEnumModule(UseSelectorResult1.userPresenceType, UseSelectorResult1.universeId)
-		end
-		v1 = UseProfilePeekViewHeightModule(UseProfileCardWidthResult, (UseShouldShowContextualInformationModule(ConvertPresenceEnumModuleResult)))
+		UseEffectOnMountFunction(function()
+			-- upvalues: GetResult (upval), ProfileId (copy)
+			GetResult.RefreshPresenceByUserId((tostring(ProfileId)))
+		end)
+		local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(ProfileId, config)
+		v1 = UseProfilePeekViewHeightModule(UseProfileCardWidthResult, (UseShouldShowContextualInformationModule((ConvertPresenceEnumModule(UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.userPresenceType or PresenceModule.Enums.PresenceType.Offline, UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.universeId ~= "" and tonumber(UseGetPresenceByUserIdResult.universeId) or nil)))))
 	end
 	local PeekViewOpenHeightByProfileTypeModule = if FFlagProfilePlatformNewProfileHeader and ProfileType == EnumsModule.ProfileTypes.User then v1 else GetPeekViewOpenHeightByProfileTypeModule(ProfileType)
 	local _UDim: UDim = if PeekViewOpenHeightByProfileTypeModule > SafeAreaSize.Y.Offset - UseTopBarHeightResult then UDim.new(1, 0) else UDim.new(0, PeekViewOpenHeightByProfileTypeModule)

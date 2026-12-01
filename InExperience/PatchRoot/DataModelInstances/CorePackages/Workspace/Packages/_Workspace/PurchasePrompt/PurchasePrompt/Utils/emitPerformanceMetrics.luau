@@ -10,6 +10,7 @@ local ProductPurchaseContainerFPSDuration = game:DefineFastInt("ProductPurchaseC
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FIntTTIUnifiedPurchaseSamplingRate = SharedFlagsModule.FIntTTIUnifiedPurchaseSamplingRate
 local FFlagEnableEdpPreviewPurchaseSurface = SharedFlagsModule.FFlagEnableEdpPreviewPurchaseSurface
+local FFlagEnableExperienceStorePurchaseSurface = SharedFlagsModule.FFlagEnableExperienceStorePurchaseSurface
 local FFlagEnableInExperiencePurchaseModalMetricsModule = require(PurchasePrompt.Flags.FFlagEnableInExperiencePurchaseModalMetrics)
 local config = {
 	[Enums.ProductPurchaseSurface.Catalog] = true,
@@ -21,6 +22,9 @@ if FFlagEnableInExperiencePurchaseModalMetricsModule then
 end
 if FFlagEnableEdpPreviewPurchaseSurface then
 	config[Enums.ProductPurchaseSurface.EDPPreview] = true
+end
+if FFlagEnableExperienceStorePurchaseSurface then
+	config[Enums.ProductPurchaseSurface.ExperienceStore] = true
 end
 function emitPerformanceMetrics(p1, p2)
 	-- upvalues: config (copy)

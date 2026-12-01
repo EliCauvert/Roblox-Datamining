@@ -66,6 +66,7 @@
 	Icon = "Icon",
 	IconButton = "IconButton",
 	GroupForumPostPreview = "GroupForumPostPreview",
+	GroupHeader = "GroupHeader",
 	GroupSection = "GroupSection",
 	GroupSidebar = "GroupSidebar",
 	Image = "Image",

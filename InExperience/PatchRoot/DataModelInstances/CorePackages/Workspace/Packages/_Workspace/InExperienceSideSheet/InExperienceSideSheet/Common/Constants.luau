@@ -17,5 +17,6 @@ return {
 		LogoutConfirmation = "Feature.SettingsHub.Label.LogoutConfirmation",
 		Resume = "InGame.HelpMenu.Resume"
 	},
-	SessionActionButtonNames = { SwitchServer = "SwitchServerButton" }
+	SessionActionButtonNames = { SwitchServer = "SwitchServerButton" },
+	SideSheetLoadBehavior = { Startup = 0, AfterGameLoaded = 1, FirstOpen = 2 }
 }

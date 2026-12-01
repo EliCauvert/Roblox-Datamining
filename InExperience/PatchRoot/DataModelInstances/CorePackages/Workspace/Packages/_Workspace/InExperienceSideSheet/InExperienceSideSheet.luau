@@ -1,18 +1,27 @@
 ﻿local Parent = script.Parent
 local _ = require(Parent.Chrome)
 local _ = require(Parent.Signals)
+local CreateLazyComponentFunction = require(Parent.RoactUtils).Components.createLazyComponent
+local ConstantsModule = require(script.Common.Constants)
 local FlagsModule = require(script.Flags)
+local IsFIntSideSheetLoadBehaviorMatch = FlagsModule.FIntSideSheetLoadBehavior == ConstantsModule.SideSheetLoadBehavior.Startup
 
 return {
 	Enums = require(script.Common.Enums),
-	Constants = require(script.Common.Constants),
+	Constants = ConstantsModule,
 	Analytics = require(script.Analytics.AnalyticsConstants),
 	Flags = FlagsModule,
-	SideSheet = require(script.SideSheet),
-	AccountUpsell = require(script.Components.AccountUpsell),
-	RobuxWidget = require(Parent.RoactUtils).Components.createLazyComponent(function()
+	SideSheet = if IsFIntSideSheetLoadBehaviorMatch then require(script.SideSheet) else nil,
+	AccountUpsell = if IsFIntSideSheetLoadBehaviorMatch then require(script.Components.AccountUpsell) else CreateLazyComponentFunction(function()
+		return require(script.Components.AccountUpsell)
+	end),
+	RobuxWidget = CreateLazyComponentFunction(function()
 		return require(script.RobuxWidget)
 	end),
+	createSideSheet = function(p1, p2, p3)
+		return require(script.SideSheet).createSideSheet(p1, p2, p3)
+	end,
+	scheduleSideSheetCreation = require(script.Utils.scheduleSideSheetCreation),
 	toggleSideSheet = require(script.Utils.toggleSideSheet),
 	getDidSideSheetOpenWithPeoplePage = function(p1)
 		return require(script.Utils.getDidSideSheetOpenWithPeoplePage)(p1)

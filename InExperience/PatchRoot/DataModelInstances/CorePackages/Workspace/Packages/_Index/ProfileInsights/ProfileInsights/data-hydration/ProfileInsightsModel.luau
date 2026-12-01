@@ -5,6 +5,7 @@ local FFlagPlayerSearchEnableOnlineFrequents = require(Parent.SharedFlags).FFlag
 local FFlagProfileInsightsParseClassmates = require(Parent.SharedFlags).FFlagProfileInsightsParseClassmates
 local FFlagProfileInsightsKeyByRankingStrategy = require(Parent.SharedFlags).FFlagProfileInsightsKeyByRankingStrategy
 local FFlagTrustedFriendCandidatesSection = require(Parent.SharedFlags).FFlagTrustedFriendCandidatesSection
+local FFlagCoplayHistoryGameJoinCard = require(Parent.SharedFlags).FFlagCoplayHistoryGameJoinCard
 
 local function _(p1): boolean
 	return p1 ~= nil and p1 ~= -1
@@ -91,7 +92,7 @@ local function getRankedInsightKeys(ProfileInsights, p1)
 end
 
 local function createProfileInsight(UserId, p2)
-	-- upvalues: CryoModule (copy), FFlagPlayerSearchEnableOnlineFrequents (copy), FFlagProfileInsightsParseClassmates (copy), FFlagProfileInsightsKeyByRankingStrategy (copy), getRankedInsightKeys (copy)
+	-- upvalues: CryoModule (copy), FFlagPlayerSearchEnableOnlineFrequents (copy), FFlagCoplayHistoryGameJoinCard (copy), FFlagProfileInsightsParseClassmates (copy), FFlagProfileInsightsKeyByRankingStrategy (copy), getRankedInsightKeys (copy)
 	local config = {
 		targetUserId = "",
 		isOfflineFrequents = false,
@@ -126,6 +127,17 @@ local function createProfileInsight(UserId, p2)
 		if FFlagPlayerSearchEnableOnlineFrequents and profileInsight.playedTogetherInsight then
 			local PlayedTogetherInsight = profileInsight.playedTogetherInsight
 			config.isOfflineFrequents = config.isOfflineFrequents or PlayedTogetherInsight.havePlayedTogether
+		end
+		if FFlagCoplayHistoryGameJoinCard then
+			local PlayedTogetherInsight = profileInsight.playedTogetherInsight
+			
+			if PlayedTogetherInsight and PlayedTogetherInsight.havePlayedTogether then
+				local Number: number? = tonumber(PlayedTogetherInsight.mostFrequentUniverseId)
+				
+				if Number ~= nil and Number > 0 then
+					config.mostFrequentUniverseId = tostring(PlayedTogetherInsight.mostFrequentUniverseId)
+				end
+			end
 		end
 		if profileInsight.friendshipAgeInsight then
 			local FriendshipAgeInsight = profileInsight.friendshipAgeInsight

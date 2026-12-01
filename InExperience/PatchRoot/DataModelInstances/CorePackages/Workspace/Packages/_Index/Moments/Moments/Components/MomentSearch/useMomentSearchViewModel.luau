@@ -19,7 +19,7 @@ local GetMomentsCapabilitiesFunction = MomentsCommonModule.Stores.GetMomentsCapa
 local config = {
 	search = "Feature.Moments.Label.Search",
 	empty = "CommonUI.Controls.NoResultsFound",
-	error = "Feature.Moments.Label.FeedFailedToLoad",
+	error = "Feature.Moments.Label.Error",
 	retry = "Feature.Moments.Action.TryAgain",
 	more = "Feature.Moments.Action.LoadMore",
 	recommended = "Feature.Moments.Label.FeedRecommended"
@@ -117,22 +117,22 @@ return function(p1)
 					
 					return
 				end
-				local Copy = table.clone(Current.ids)
+				local T = if Result.reset then {} else table.clone(Current.ids)
 				local t = {}
 				
-				for _, value in Copy do
+				for _, value in T do
 					t[value] = true
 				end
 				for _, momentId in Result.momentIds do
 					if not t[momentId] then
 						t[momentId] = true
-						table.insert(Copy, momentId)
+						table.insert(T, momentId)
 					end
 				end
 				local Current3 = {
 					status = "ready",
 					query = Query,
-					ids = Copy,
+					ids = T,
 					cursor = Result.nextCursor
 				}
 				UseRefResult.current = Current3
@@ -291,7 +291,7 @@ return function(p1)
 		if UseStateResult4 ~= nil and UseMemoResult == nil then
 			UseStateResult2_3(nil)
 		end
-	end, { UseStateResult4, UseMemoResult })
+	end, { UseStateResult4, UseMemoResult, UseStateResult2_3 })
 	
 	local function clearToLanding()
 		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2_1 (copy), UseStateResult2_3 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult4 (copy), UseRefResult5 (copy)

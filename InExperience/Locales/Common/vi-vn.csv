@@ -3771,6 +3771,7 @@ Feature.GameJoin.Description.DifferentServer,Bạn sẽ bắt đầu ở máy ch
 Feature.GameJoin.Label.PlayTogether,Các bạn có thể chơi cùng nhau
 Feature.GameJoin.Label.PlayTogetherSoon,Các bạn sẽ sớm có thể chơi cùng nhau
 Feature.GameJoin.Label.Played,đã chơi
+Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,Gần đây hai bạn đã chơi cùng nhau
 Feature.GamePage.Action.BackToTop,Về đầu trang
 Feature.GamePage.Label.Ad,
@@ -3787,9 +3788,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,"Bộ điều khiển điều khi
 Feature.GamepadDisconnect.Label.Title,Thiếu bộ điều khiển
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,Hủy yêu cầu
+Feature.Groups.Action.ClaimOwnership,Nhận Quyền Sở Hữu
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,Điều Chỉnh Cộng Đồng
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,Tạo Cộng Đồng
+Feature.Groups.Action.DeactivateGroup,Vô hiệu hóa nhóm
 Feature.Groups.Action.Follow,Theo dõi
 Feature.Groups.Action.JoinGroup,Tham Gia Cộng Đồng
 Feature.Groups.Action.LeaveGroup,Rời Khỏi Cộng Đồng
@@ -3800,43 +3804,72 @@ Feature.Groups.Action.RemovePrimary,Bỏ Làm Chính
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,Hủy theo dõi
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,Yêu cầu tham gia của bạn đang chờ cộng đồng xét duyệt.
+Feature.Groups.Description.LeaveGroupWarning,Bạn có chắc muốn rời khỏi cộng đồng này không?
+Feature.Groups.Description.MakePrimaryGroupWarning,Bạn có chắc muốn đặt nhóm này làm cộng đồng chính không?
 Feature.Groups.Description.NotEligibleToJoin,Tài khoản của bạn không thể tham gia cộng đồng này.
 Feature.Groups.Description.PremiumMaxGroups,Bạn đã tham gia số lượng cộng đồng tối đa.
+Feature.Groups.Description.RemovePrimaryGroupWarning,Bạn có chắc muốn xóa bỏ cộng đồng chính của mình không?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,Bạn phải có tài khoản hoạt động đủ 1 ngày mới có thể tham gia cộng đồng này.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,Bạn phải có tài khoản hoạt động đủ 30 ngày mới có thể tham gia cộng đồng này.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,Bạn phải có tài khoản hoạt động đủ 7 ngày mới có thể tham gia cộng đồng này.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,Bạn phải có tài khoản hoạt động đủ 3 ngày mới có thể tham gia cộng đồng này.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,Bạn phải có tài khoản hoạt động đủ 90 ngày mới có thể tham gia cộng đồng này.
+Feature.Groups.Description.VerificationHigh,Người dùng phải được xác thực ID trước khi tham gia
+Feature.Groups.Description.VerificationLow,"Người dùng phải thực hiện quy trình xác minh số điện thoại, email hoặc giấy tờ tùy thân trước khi tham gia"
+Feature.Groups.Description.VerificationMedium,"Người dùng phải thực hiện quy trình xác minh giấy tờ tùy thân, số điện thoại hoặc email trước khi tham gia"
 Feature.Groups.Heading.Community,Cộng đồng
 Feature.Groups.Heading.Followers,Người theo dõi
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,Đặt làm Cộng Đồng Chính
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,Cộng Đồng của Tôi
 Feature.Groups.Heading.Primary,Chính
+Feature.Groups.Heading.Rank,Xếp Hạng
+Feature.Groups.Heading.RemovePrimaryGroup,Xóa Bỏ Cộng Đồng Chính
 Feature.Groups.Heading.SocialLinksNew,Liên kết mạng xã hội
 Feature.Groups.Heading.SocialMedia,Mạng xã hội
 Feature.Groups.Heading.VerificationRequired,Yêu cầu xác minh tài khoản
 Feature.Groups.Label.ByOwnerWithFormat,Người sở hữu: {ownerName}
+Feature.Groups.Label.ChangeOwner,Chuyển giao nhóm
 Feature.Groups.Label.Follower,người theo dõi
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,
 Feature.Groups.Label.GroupClosed,Cộng Đồng Đã Đóng
+Feature.Groups.Label.GroupDeactivated,Cộng đồng này đã bị vô hiệu hóa
 Feature.Groups.Label.GroupLocked,Cộng đồng này đã bị khóa
 Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,Thành viên
 Feature.Groups.Label.MemberLowerCase,thành viên
 Feature.Groups.Label.MemberLowerCasePlural,
+Feature.Groups.Label.NoBioYet,Chưa có tiểu sử.
 Feature.Groups.Label.Owned,Hiện có
 Feature.Groups.Label.PreviousNames,Tên cũ
 Feature.Groups.Label.SearchMyGroups,Tìm Kiếm Cộng Đồng của Tôi
 Feature.Groups.Message.BannedFromGroup,Bạn đã bị cấm khỏi cộng đồng này.
+Feature.Groups.Message.ClaimOwnershipError,Không thể nhận quyền sở hữu cộng đồng.
+Feature.Groups.Message.ClaimOwnershipSuccess,Đã nhận thành công quyền sở hữu cộng đồng.
+Feature.Groups.Message.DefaultError,Đã xảy ra lỗi.
+Feature.Groups.Message.FollowSuccess,Hiện đang theo dõi {name}
+Feature.Groups.Message.GracefulDegradationCommunities,"Do lưu lượng truy cập cao, chúng tôi đang hiển thị không gian cộng đồng rút gọn. Vui lòng quay lại sau để xem phiên bản đầy đủ."
+Feature.Groups.Message.GracefulDegradationTitle,Các tính năng cộng đồng đã bị giới hạn
 Feature.Groups.Message.GroupClosed,Bạn không thể tham gia một cộng đồng đã đóng.
+Feature.Groups.Message.GroupMembershipsUnavailableError,Hệ thống thành viên cộng đồng tạm thời không khả dụng. Vui lòng thử lại sau.
+Feature.Groups.Message.GroupRestricted,Cộng đồng này không có sẵn ở khu vực của bạn
+Feature.Groups.Message.JoinGroupError,Không thể tham gia cộng đồng.
+Feature.Groups.Message.JoinGroupPendingSuccess,"Đã yêu cầu tham gia cộng đồng, yêu cầu của bạn đang chờ xử lý."
+Feature.Groups.Message.JoinGroupSuccess,Đã tham gia cộng đồng thành công.
+Feature.Groups.Message.LeaveGroupError,Không thể rời khỏi cộng đồng.
 Feature.Groups.Message.LoadGroupListError,Không thể tải danh sách cộng đồng.
+Feature.Groups.Message.MakePrimaryError,Không thể đặt thành cộng đồng chính.
 Feature.Groups.Message.NoGroupsFound,Không tìm thấy cộng đồng nào.
 Feature.Groups.Message.NotInAnyGroups,Bạn chưa tham gia cộng đồng nào.
 Feature.Groups.Message.PinLocked,Bạn không thể thực hiện hành động này khi mã pin còn hoạt động. Mở khóa mã pin ở trang Cài Đặt Tài Khoản.
+Feature.Groups.Message.RemovePrimaryError,Không thể gỡ bỏ cộng đồng chính.
+Feature.Groups.Message.UnfollowError,Không thể hủy theo dõi.
 Feature.Groups.Modal.ContentTextHigh,"Xác minh tài khoản của bạn để tham gia cộng đồng này.
 
 1. Vào Thông tin tài khoản > Xác minh danh tính

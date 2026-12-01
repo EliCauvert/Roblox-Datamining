@@ -16,7 +16,7 @@ local _ = require(script.Parent.ModelPickerTypes)
 local _ = require(script.Parent.ModelPickerView)
 
 return function(Frame)
-	-- upvalues: IsEnabled (copy), LocalizationModule (copy), LocalizationStringsModule (copy), ReactModule (copy), SignalsModule (copy), CreatorAgentChatModule (copy), FFlagBuildExperienceModelPickerModule (copy), UserInputService (copy), UseClosableFocusRootModule (copy), FocusNavigationUtilsModule (copy), ResponsiveModule (copy), FFlagBuildExperienceModelPickerChipHashModule (copy)
+	-- upvalues: IsEnabled (copy), LocalizationModule (copy), LocalizationStringsModule (copy), ReactModule (copy), FFlagBuildExperienceModelPickerModule (copy), SignalsModule (copy), CreatorAgentChatModule (copy), UserInputService (copy), UseClosableFocusRootModule (copy), FocusNavigationUtilsModule (copy), ResponsiveModule (copy), FFlagBuildExperienceModelPickerChipHashModule (copy)
 	local InternalTesting = if IsEnabled then Frame.internalTesting else nil
 	local UseLocalizationResult = LocalizationModule.Hooks.useLocalization({
 		title = LocalizationStringsModule.MODEL_PICKER_TITLE,
@@ -33,17 +33,18 @@ return function(Frame)
 	})
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local IsSelected = InternalTesting ~= nil and InternalTesting.isSelected
-	local IsPicker = UseStateResult == "picker"
-	local IsSelected1 = UseStateResult == "spec" and IsSelected
+	local IsDisabled = FFlagBuildExperienceModelPickerModule and Frame.isDisabled
+	local NoIsDisabled: boolean = UseStateResult == "picker" and not IsDisabled
+	local NoIsDisabled1: boolean = UseStateResult == "spec" and (IsSelected and not IsDisabled)
 	
 	if IsEnabled then
 		ReactModule.useEffect(function()
-			-- upvalues: IsPicker (copy), SignalsModule (upval), CreatorAgentChatModule (upval)
-			return if IsPicker then SignalsModule.createEffect(function(p1)
+			-- upvalues: NoIsDisabled (copy), SignalsModule (upval), CreatorAgentChatModule (upval)
+			return if NoIsDisabled then SignalsModule.createEffect(function(p1)
 				-- upvalues: CreatorAgentChatModule (upval)
 				CreatorAgentChatModule.PreviewSpecs.getPreviewSpecsStore(false).getAndFetchPreviewSpecs(p1)
 			end) else nil
-		end, { IsPicker })
+		end, { NoIsDisabled })
 	end
 	if FFlagBuildExperienceModelPickerModule then
 		ReactModule.useEffect(function()
@@ -54,29 +55,39 @@ return function(Frame)
 		end, { UseStateResult, IsSelected, Frame.isDisabled })
 	end
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: IsPicker (copy), Frame (copy), InternalTesting (copy)
-		if IsPicker and not Frame.isDisabled and InternalTesting then
+		-- upvalues: NoIsDisabled (copy), Frame (copy), InternalTesting (copy)
+		if NoIsDisabled and not Frame.isDisabled and InternalTesting then
 			InternalTesting.onSelect()
 		end
-	end, { IsPicker, Frame.isDisabled, InternalTesting })
+	end, { NoIsDisabled, Frame.isDisabled, InternalTesting })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: IsPicker (copy), IsSelected (copy), Frame (copy), InternalTesting (copy), UseStateResult2 (copy)
-		if IsPicker and IsSelected and not Frame.isDisabled and InternalTesting then
+		-- upvalues: NoIsDisabled (copy), IsSelected (copy), Frame (copy), InternalTesting (copy), UseStateResult2 (copy)
+		if NoIsDisabled and IsSelected and not Frame.isDisabled and InternalTesting then
 			UseStateResult2("spec")
 		end
-	end, { IsPicker, IsSelected, Frame.isDisabled, InternalTesting })
+	end, {
+		NoIsDisabled,
+		IsSelected,
+		Frame.isDisabled,
+		InternalTesting
+	})
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: IsPicker (copy), IsSelected (copy), Frame (copy), InternalTesting (copy)
-		if IsPicker and IsSelected and not Frame.isDisabled and InternalTesting and InternalTesting.previewHash ~= nil and InternalTesting.previewHash ~= "" then
+		-- upvalues: NoIsDisabled (copy), IsSelected (copy), Frame (copy), InternalTesting (copy)
+		if NoIsDisabled and IsSelected and not Frame.isDisabled and InternalTesting and InternalTesting.previewHash ~= nil and InternalTesting.previewHash ~= "" then
 			InternalTesting.onSaveSpec(nil, InternalTesting.previewSpecName)
 		end
-	end, { IsPicker, IsSelected, Frame.isDisabled, InternalTesting })
+	end, {
+		NoIsDisabled,
+		IsSelected,
+		Frame.isDisabled,
+		InternalTesting
+	})
 	local UseResult3 = ReactModule.useCallback(function(p1, p2)
-		-- upvalues: IsSelected1 (copy), Frame (copy), InternalTesting (copy)
-		if IsSelected1 and not Frame.isDisabled and InternalTesting then
+		-- upvalues: NoIsDisabled1 (copy), Frame (copy), InternalTesting (copy)
+		if NoIsDisabled1 and not Frame.isDisabled and InternalTesting then
 			InternalTesting.onSaveSpec(p1, p2)
 		end
-	end, { IsSelected1, Frame.isDisabled, InternalTesting })
+	end, { NoIsDisabled1, Frame.isDisabled, InternalTesting })
 	local UseResult4 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2("picker")
@@ -99,8 +110,8 @@ return function(Frame)
 		UseStateResult2(nil)
 	end, {})
 	local UseResult7 = ReactModule.useCallback(function(Id)
-		-- upvalues: IsPicker (copy), Frame (copy), UseStateResult2 (copy)
-		if not IsPicker or Frame.isDisabled then return end
+		-- upvalues: NoIsDisabled (copy), Frame (copy), UseStateResult2 (copy)
+		if not NoIsDisabled or Frame.isDisabled then return end
 		for _, option in Frame.data.options do
 			if option.id == Id and option.isAvailable then
 				UseStateResult2(nil)
@@ -108,50 +119,55 @@ return function(Frame)
 				break
 			end
 		end
-	end, { IsPicker, Frame.isDisabled, Frame.data, Frame.onSelect })
+	end, {
+		NoIsDisabled,
+		Frame.isDisabled,
+		Frame.data,
+		Frame.onSelect
+	})
 	local UseClosableFocusRootModuleResult = UseClosableFocusRootModule({
 		surfaceIdentifier = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.PopUp,
-		isOpen = IsPicker or IsSelected1,
-		onClose = if IsSelected1 then UseResult4 else UseResult6
+		isOpen = NoIsDisabled or NoIsDisabled1,
+		onClose = if NoIsDisabled1 then UseResult4 else UseResult6
 	})
 	local UsePreferredInputResult = ResponsiveModule.usePreferredInput()
 	local Options = {}
 	
-	for _, option1 in Frame.data.options do
-		local AdvancedLabel = UseLocalizationResult.unavailable
-		local AdvancedDescription = nil
+	for _, option in Frame.data.options do
+		local DefaultLabel = UseLocalizationResult.unavailable
+		local DefaultDescription = nil
 		
-		if option1.model == "Default" then
-			AdvancedLabel = UseLocalizationResult.defaultLabel
-			AdvancedDescription = UseLocalizationResult.defaultDescription
-		elseif option1.model == "Advanced" then
-			AdvancedLabel = UseLocalizationResult.advancedLabel
-			AdvancedDescription = UseLocalizationResult.advancedDescription
+		if option.model == "Default" then
+			DefaultLabel = UseLocalizationResult.defaultLabel
+			DefaultDescription = UseLocalizationResult.defaultDescription
+		elseif option.model == "Advanced" then
+			DefaultLabel = UseLocalizationResult.advancedLabel
+			DefaultDescription = UseLocalizationResult.advancedDescription
 		end
 		table.insert(Options, {
-			id = option1.id,
-			model = option1.model,
-			isAvailable = option1.isAvailable,
-			label = AdvancedLabel,
-			description = AdvancedDescription
+			id = option.id,
+			model = option.model,
+			isAvailable = option.isAvailable,
+			label = DefaultLabel,
+			description = DefaultDescription
 		})
 	end
-	local Title = UseLocalizationResult.title
+	local InternalLabel = UseLocalizationResult.title
 	
 	if Frame.selectedId ~= nil then
-		Title = UseLocalizationResult.unavailable
+		InternalLabel = UseLocalizationResult.unavailable
 		
-		for _, option in Options do
-			if option.id == Frame.selectedId then
-				Title = option.label
+		for _, option1 in Options do
+			if option1.id == Frame.selectedId then
+				InternalLabel = option1.label
 				break
 			end
 		end
 	end
 	if FFlagBuildExperienceModelPickerChipHashModule and IsSelected and InternalTesting then
-		Title = if InternalTesting.previewHash == "" then UseLocalizationResult.internalLabel else InternalTesting.previewHash or UseLocalizationResult.internalLabel
+		InternalLabel = if InternalTesting.previewHash == "" then UseLocalizationResult.internalLabel else InternalTesting.previewHash or UseLocalizationResult.internalLabel
 	elseif IsSelected then
-		Title = UseLocalizationResult.internalLabel
+		InternalLabel = UseLocalizationResult.internalLabel
 	end
 	return {
 		internalTesting = if InternalTesting then {
@@ -168,16 +184,16 @@ return function(Frame)
 			placeholder = UseLocalizationResult.internalSpecPlaceholder,
 			hint = UseLocalizationResult.internalSpecHint
 		} else nil,
-		isSpecOpen = IsSelected1,
+		isSpecOpen = NoIsDisabled1,
 		onCloseSpec = UseResult4,
 		data = { options = Options },
 		selectedId = Frame.selectedId,
 		isDisabled = Frame.isDisabled,
 		LayoutOrder = Frame.LayoutOrder,
-		label = Title,
+		label = InternalLabel,
 		title = UseLocalizationResult.title,
 		unavailableText = UseLocalizationResult.unavailable,
-		isOpen = IsPicker,
+		isOpen = NoIsDisabled,
 		onOpen = UseResult5,
 		onClose = UseResult6,
 		onSelect = UseResult7,

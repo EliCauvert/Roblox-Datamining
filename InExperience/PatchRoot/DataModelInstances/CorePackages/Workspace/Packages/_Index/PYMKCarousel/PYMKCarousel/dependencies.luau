@@ -5,7 +5,6 @@ local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local HttpRequest = LuaSocialLibrariesDepsModule.httpRequest
 local MigratePymkCarouselHttpRequestToRequestInternal = game:DefineFastFlag("MigratePymkCarouselHttpRequestToRequestInternal", false)
 local ChallengeRequestWrapperFunction = require(Parent.GenericChallenges).Middleware.ChallengeRequestWrapper
-local FFlagPymkCarouselPresenceStoreMigrationModule = require(PYMKCarousel.Flags.FFlagPymkCarouselPresenceStoreMigration)
 local PYMKCarouselNetworking = require(Parent.Lumberyak).Logger.new(nil, "PYMKCarousel"):new("PYMKCarousel Networking")
 local ConfigResult = HttpRequest.config({
 	requestFunction = function(p1, p2, p3)
@@ -56,6 +55,5 @@ return {
 	},
 	LocalizationProvider = require(Parent.Localization).LocalizationProvider,
 	enumerate = require(Parent.enumerate),
-	getFFlagPYMKAddFriendsEntry = require(Parent.SharedFlags).getFFlagPYMKAddFriendsEntry,
-	NetworkingPresence = if FFlagPymkCarouselPresenceStoreMigrationModule then nil else LuaSocialLibrariesDepsModule.NetworkingPresence.config({ roduxNetworking = ConfigResult1 })
+	getFFlagPYMKAddFriendsEntry = require(Parent.SharedFlags).getFFlagPYMKAddFriendsEntry
 }

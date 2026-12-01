@@ -1,4 +1,5 @@
 ﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
+local FFlagViewRecyclerReact085 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact085
 local ViewRecyclerRoblox = script:FindFirstAncestor("ViewRecyclerRoblox")
 local ViewRecyclerModule = require(ViewRecyclerRoblox.Parent.ViewRecycler)
 local CanvasItemPlacerModule = require(ViewRecyclerRoblox.RobloxAdapter.CanvasItemPlacer)
@@ -30,7 +31,7 @@ local function createStackFrame(p1, IsYMatch, Offset, ViewRecyclerStack)
 end
 
 function StackPlacementModule.new(Parent, Y, p1, p2)
-	-- upvalues: Axis (copy), TransparentFrameModule (copy), createStackFrame (copy), FFlagViewRecyclerReact084 (copy), StackPlacementModule (copy), ViewRecyclerModule (copy), HostPresentationPhaseModule (copy), CanvasItemPlacerModule (copy), _UDim2 (copy)
+	-- upvalues: Axis (copy), TransparentFrameModule (copy), createStackFrame (copy), FFlagViewRecyclerReact084 (copy), StackPlacementModule (copy), FFlagViewRecyclerReact085 (copy), ViewRecyclerModule (copy), HostPresentationPhaseModule (copy), CanvasItemPlacerModule (copy), _UDim2 (copy)
 	local IsYMatch = Y == Axis.Y
 	local ViewRecyclerStack = TransparentFrameModule("ViewRecyclerStack")
 	ViewRecyclerStack.Size = UDim2.fromScale(1, 1)
@@ -44,14 +45,15 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 	local v2 = 0
 	local ClampedValue = 1
 	local t = {}
+	local Tbl = {}
 	local NewStartOffsets = {}
 	local OriginOffset = 0
-	local Tbl = {}
-	local self = if FFlagViewRecyclerReact084 then setmetatable({}, { __mode = "k" }) else nil
 	local Tbl1 = {}
+	local self = if FFlagViewRecyclerReact084 then setmetatable({}, { __mode = "k" }) else nil
+	local Tbl2 = {}
 	local Placeholders = {}
 	local List = {}
-	local Tbl2 = {}
+	local Tbl3 = {}
 	local Flag = false
 	local Flag1 = true
 	local NewAbsoluteContentSize = nil
@@ -78,8 +80,8 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 	end
 	
 	local function refresh(LayoutOrder)
-		-- upvalues: v1 (ref), v2 (ref), Tbl1 (copy), Placeholders (copy), List (copy), TransparentFrameModule (upval), NewStartOffsets (copy), t (ref), IsYMatch (copy), ClampedValue (ref), Leading (copy), Trailing (copy)
-		if v1 <= LayoutOrder and LayoutOrder <= v2 and (Tbl1[LayoutOrder] or 0) <= 0 then
+		-- upvalues: v1 (ref), v2 (ref), Tbl2 (copy), Placeholders (copy), List (copy), TransparentFrameModule (upval), NewStartOffsets (copy), Tbl (copy), t (ref), IsYMatch (copy), ClampedValue (ref), Leading (copy), Trailing (copy)
+		if v1 <= LayoutOrder and LayoutOrder <= v2 and (Tbl2[LayoutOrder] or 0) <= 0 then
 			local Placeholder1 = Placeholders[LayoutOrder]
 			
 			if Placeholder1 == nil then
@@ -91,7 +93,7 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 				Placeholders[LayoutOrder] = Placeholder1
 			end
 			local NewStartOffset = NewStartOffsets[LayoutOrder] or 0
-			local RoundedDelta = math.round(NewStartOffset + (t[LayoutOrder] or 0)) - math.round(NewStartOffset)
+			local RoundedDelta: number = if Tbl[LayoutOrder] then 0 else math.round(NewStartOffset + (t[LayoutOrder] or 0)) - math.round(NewStartOffset)
 			local _UDim2: UDim2 = if IsYMatch then UDim2.new(1, 0, 0, RoundedDelta) else UDim2.new(0, RoundedDelta, 1, 0)
 			
 			if Placeholder1.Size ~= _UDim2 then
@@ -145,19 +147,19 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 	end
 	
 	local _ = function(Key, Key1)
-		-- upvalues: Tbl1 (copy), Tbl2 (copy)
+		-- upvalues: Tbl2 (copy), Tbl3 (copy)
 		if Key1 == Key then return end
 		if Key1 ~= nil then
-			Tbl1[Key1] -= 1
+			Tbl2[Key1] -= 1
 			
-			if Tbl1[Key1] == 0 then
-				Tbl1[Key1] = nil
+			if Tbl2[Key1] == 0 then
+				Tbl2[Key1] = nil
 			end
-			Tbl2[Key1] = true
+			Tbl3[Key1] = true
 		end
 		if Key ~= nil then
-			Tbl1[Key] = (Tbl1[Key] or 0) + 1
-			Tbl2[Key] = true
+			Tbl2[Key] = (Tbl2[Key] or 0) + 1
+			Tbl3[Key] = true
 		end
 	end
 	
@@ -167,11 +169,12 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 			return ViewRecyclerStack.Parent == Parent and (Y1 == Y and p3 == p1) and p4 == p2
 		end,
 		setWindow = function(p3, Value)
-			-- upvalues: StackPlacementModule (upval), ViewRecyclerModule (upval), v1 (ref), v2 (ref), t (ref), ClampedValue (ref), NewStartOffsets (copy), p1 (copy), OriginOffset (ref), Flag (ref), Flag1 (ref), Leading (copy), IsYMatch (copy), Trailing (copy)
+			-- upvalues: Tbl (copy), StackPlacementModule (upval), FFlagViewRecyclerReact085 (upval), ViewRecyclerModule (upval), v1 (ref), v2 (ref), t (ref), ClampedValue (ref), NewStartOffsets (copy), p1 (copy), OriginOffset (ref), Flag (ref), Flag1 (ref), Leading (copy), IsYMatch (copy), Trailing (copy)
 			local MinValue = 1e999
 			local Largest = -1e999
 			local NewStartOffset = 0
 			local Lengths = {}
+			table.clear(Tbl)
 			local MountedRange = p3.mountedRange
 			
 			for _, mountedView in p3.mountedViews do
@@ -181,6 +184,9 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 				if Index ~= nil and (StackPlacementModule.isPlacedFromLayoutOffsets(State) or MountedRange.firstIndex <= Index and Index <= MountedRange.lastIndex) then
 					Lengths[Index] = State.itemLayout.length
 					
+					if FFlagViewRecyclerReact085 and State.arriving then
+						Tbl[Index] = true
+					end
 					if Index < MinValue then
 						MinValue = Index
 						NewStartOffset = State.itemLayout.startOffset + State.contentStartOffset
@@ -242,9 +248,9 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 			end
 		end,
 		place = function(Frame: Frame, p4, Geometry, Presented): boolean
-			-- upvalues: Tbl (copy), FFlagViewRecyclerReact084 (upval), self (ref), HostPresentationPhaseModule (upval), v1 (ref), v2 (ref), CanvasItemPlacerModule (upval), Y (copy), p2 (copy), _UDim2 (upval), ClampedValue (ref), Leading (copy), Trailing (copy), Tbl1 (copy), Tbl2 (copy), Flag1 (ref)
+			-- upvalues: Tbl1 (copy), FFlagViewRecyclerReact084 (upval), self (ref), HostPresentationPhaseModule (upval), v1 (ref), v2 (ref), CanvasItemPlacerModule (upval), Y (copy), p2 (copy), _UDim2 (upval), ClampedValue (ref), Leading (copy), Trailing (copy), Tbl2 (copy), Tbl3 (copy), Flag1 (ref)
 			local Index = Geometry.index
-			local Entry = Tbl[Frame]
+			local Entry = Tbl1[Frame]
 			
 			if Entry == nil then
 				Entry = {
@@ -254,7 +260,7 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 					geometry = {},
 					restoreLayoutOrder = Frame.LayoutOrder
 				}
-				Tbl[Frame] = Entry
+				Tbl1[Frame] = Entry
 				
 				if FFlagViewRecyclerReact084 then
 					self[Frame] = nil
@@ -269,16 +275,16 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 			
 			if Index2 ~= Index1 then
 				if Index2 ~= nil then
-					Tbl1[Index2] -= 1
+					Tbl2[Index2] -= 1
 					
-					if Tbl1[Index2] == 0 then
-						Tbl1[Index2] = nil
+					if Tbl2[Index2] == 0 then
+						Tbl2[Index2] = nil
 					end
-					Tbl2[Index2] = true
+					Tbl3[Index2] = true
 				end
 				if Index1 ~= nil then
-					Tbl1[Index1] = (Tbl1[Index1] or 0) + 1
-					Tbl2[Index1] = true
+					Tbl2[Index1] = (Tbl2[Index1] or 0) + 1
+					Tbl3[Index1] = true
 				end
 			end
 			Entry.index = Index
@@ -293,11 +299,11 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 			return IsIndexBelow
 		end,
 		remove = function(Key)
-			-- upvalues: Tbl (copy), FFlagViewRecyclerReact084 (upval), self (ref), Tbl1 (copy), Tbl2 (copy), Flag1 (ref)
-			local Entry = Tbl[Key]
+			-- upvalues: Tbl1 (copy), FFlagViewRecyclerReact084 (upval), self (ref), Tbl2 (copy), Tbl3 (copy), Flag1 (ref)
+			local Entry = Tbl1[Key]
 			
 			if Entry == nil then return end
-			Tbl[Key] = nil
+			Tbl1[Key] = nil
 			
 			if FFlagViewRecyclerReact084 then
 				self[Key] = true
@@ -305,29 +311,29 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 			local Index = if Entry.visible then Entry.index else nil
 			
 			if Index ~= nil and Index ~= nil then
-				Tbl1[Index] -= 1
+				Tbl2[Index] -= 1
 				
-				if Tbl1[Index] == 0 then
-					Tbl1[Index] = nil
+				if Tbl2[Index] == 0 then
+					Tbl2[Index] = nil
 				end
-				Tbl2[Index] = true
+				Tbl3[Index] = true
 			end
 			Key.LayoutOrder = Entry.restoreLayoutOrder
 			Flag1 = true
 		end,
 		isStacked = function(p4): boolean
-			-- upvalues: Tbl (copy)
-			return Tbl[p4] ~= nil
+			-- upvalues: Tbl1 (copy)
+			return Tbl1[p4] ~= nil
 		end,
 		isStackFrame = if FFlagViewRecyclerReact084 then function(Leading1): boolean
 			-- upvalues: Leading (copy), Trailing (copy)
 			return Leading1 == Leading or Leading1 == Trailing
 		end else nil,
 		getStaleHosts = function()
-			-- upvalues: Tbl (copy), v1 (ref), v2 (ref), ClampedValue (ref), Leading (copy), Trailing (copy)
+			-- upvalues: Tbl1 (copy), v1 (ref), v2 (ref), ClampedValue (ref), Leading (copy), Trailing (copy)
 			local List = {}
 			
-			for i, value in Tbl do
+			for i, value in Tbl1 do
 				local Index = value.index
 				
 				if (v1 <= Index and Index <= v2) ~= value.inWindow or i.Parent ~= (if value.index < ClampedValue then Leading else Trailing) then
@@ -346,7 +352,7 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 			return Flag1_1
 		end,
 		commit = function()
-			-- upvalues: Flag (ref), Placeholders (copy), v1 (ref), v2 (ref), List (copy), refresh (copy), Tbl2 (copy)
+			-- upvalues: Flag (ref), Placeholders (copy), v1 (ref), v2 (ref), List (copy), refresh (copy), Tbl3 (copy)
 			if Flag then
 				Flag = false
 				
@@ -367,19 +373,19 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 				for i = v1, v2 do
 					refresh(i)
 				end
-				table.clear(Tbl2)
+				table.clear(Tbl3)
 				
 				return
 			else
-				for i1 in Tbl2 do
+				for i1 in Tbl3 do
 					refresh(i1)
 				end
-				table.clear(Tbl2)
+				table.clear(Tbl3)
 			end
 		end,
 		destroy = function()
-			-- upvalues: Tbl (copy), FFlagViewRecyclerReact084 (upval), self (ref), Leading (copy), Trailing (copy), Parent (copy), Tbl1 (copy), Placeholders (copy), List (copy), Tbl2 (copy), ViewRecyclerStack (copy)
-			for i, value in Tbl do
+			-- upvalues: Tbl1 (copy), FFlagViewRecyclerReact084 (upval), self (ref), Leading (copy), Trailing (copy), Parent (copy), Tbl2 (copy), Placeholders (copy), List (copy), Tbl (copy), Tbl3 (copy), ViewRecyclerStack (copy)
+			for i, value in Tbl1 do
 				i.LayoutOrder = value.restoreLayoutOrder
 			end
 			if FFlagViewRecyclerReact084 then
@@ -390,11 +396,12 @@ function StackPlacementModule.new(Parent, Y, p1, p2)
 				end
 				table.clear(self)
 			end
-			table.clear(Tbl)
 			table.clear(Tbl1)
+			table.clear(Tbl2)
 			table.clear(Placeholders)
 			table.clear(List)
-			table.clear(Tbl2)
+			table.clear(Tbl)
+			table.clear(Tbl3)
 			ViewRecyclerStack:Destroy()
 		end
 	}

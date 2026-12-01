@@ -8,10 +8,9 @@ local AppShortcutBarContext = require(Parent.AppShortcutBar).AppShortcutBarConte
 local UseButtonHoldFunction = FocusNavigationUtilsModule.useButtonHold
 local ButtonHoldStateEnum = FocusNavigationUtilsModule.ButtonHoldStateEnum
 local ConstantsModule = require(HoldToPlay.Constants)
-local FFlagUserSearchCancelTileActivationOnHoldIntent = require(Parent.SharedFlags).FFlagUserSearchCancelTileActivationOnHoldIntent
 
 local function HoldDetectorForSelectedObject(p1)
-	-- upvalues: ReactModule (copy), UseButtonHoldFunction (copy), ConstantsModule (copy), AppShortcutBarContext (copy), ButtonHoldStateEnum (copy), FFlagUserSearchCancelTileActivationOnHoldIntent (copy), ReactFocusNavigationModule (copy)
+	-- upvalues: ReactModule (copy), UseButtonHoldFunction (copy), ConstantsModule (copy), AppShortcutBarContext (copy), ButtonHoldStateEnum (copy), ReactFocusNavigationModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local UseStateResult3 = UseStateResult or p1.keyCode
@@ -22,10 +21,10 @@ local function HoldDetectorForSelectedObject(p1)
 	local UseDispatchButtonHoldStartedResult = AppShortcutBarContext.useDispatchButtonHoldStarted()
 	local UseDispatchButtonHoldEndedResult = AppShortcutBarContext.useDispatchButtonHoldEnded()
 	local IsHoldStateMatch: boolean = UseButtonHoldResult.holdState == ButtonHoldStateEnum.HOLDING or (UseButtonHoldResult.holdState == ButtonHoldStateEnum.JUST_PRESSED or UseButtonHoldResult.holdState == ButtonHoldStateEnum.COMPLETED)
-	local IsHoldStateMatch1: boolean = FFlagUserSearchCancelTileActivationOnHoldIntent and (UseButtonHoldResult.holdState == ButtonHoldStateEnum.HOLDING or UseButtonHoldResult.holdState == ButtonHoldStateEnum.COMPLETED)
-	local IsDisableRegularActionOnHoldIntent: boolean = FFlagUserSearchCancelTileActivationOnHoldIntent and p1.disableRegularActionOnHoldIntent == true
+	local IsHoldStateMatch1: boolean = UseButtonHoldResult.holdState == ButtonHoldStateEnum.HOLDING or UseButtonHoldResult.holdState == ButtonHoldStateEnum.COMPLETED
+	local IsDisableRegularActionOnHoldIntent = p1.disableRegularActionOnHoldIntent == true
 	ReactModule.useEffect(function()
-		-- upvalues: IsDisableRegularActionOnHoldIntent (copy), p1 (copy), IsHoldStateMatch1 (copy), IsHoldStateMatch (copy), FFlagUserSearchCancelTileActivationOnHoldIntent (upval)
+		-- upvalues: IsDisableRegularActionOnHoldIntent (copy), p1 (copy), IsHoldStateMatch1 (copy), IsHoldStateMatch (copy)
 		if IsDisableRegularActionOnHoldIntent then
 			if p1.setDisabledForHold then
 				p1.setDisabledForHold(IsHoldStateMatch1)
@@ -34,8 +33,8 @@ local function HoldDetectorForSelectedObject(p1)
 			p1.setDisabledForHold(false)
 		end
 		return function()
-			-- upvalues: p1 (upval), FFlagUserSearchCancelTileActivationOnHoldIntent (upval), IsDisableRegularActionOnHoldIntent (upval), IsHoldStateMatch1 (upval)
-			if p1.setDisabledForHold and (not FFlagUserSearchCancelTileActivationOnHoldIntent or (not IsDisableRegularActionOnHoldIntent or not IsHoldStateMatch1)) then
+			-- upvalues: p1 (upval), IsDisableRegularActionOnHoldIntent (upval), IsHoldStateMatch1 (upval)
+			if p1.setDisabledForHold and (not IsDisableRegularActionOnHoldIntent or not IsHoldStateMatch1) then
 				p1.setDisabledForHold(false)
 			end
 		end

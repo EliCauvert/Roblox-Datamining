@@ -7,6 +7,8 @@ local PasswordBoxModule = require(AuthCommon.Components.PasswordBox)
 local GenericTextBoxModule = require(AuthCommon.Components.GenericTextBox)
 local AuthStatefulRoundCornerBorderModule = require(AuthCommon.Components.AuthStatefulRoundCornerBorder)
 local GetFFlagEnableAuthStatefulTextInputUpdatesFunction = require(Parent.SharedFlags).GetFFlagEnableAuthStatefulTextInputUpdates
+local FFlagPasswordFieldPlaceholderColorModule = require(AuthCommon.Flags.FFlagPasswordFieldPlaceholderColor)
+local FFlagAuthTextInputHideEmptyErrorLabel = require(Parent.SharedFlags).FFlagAuthTextInputHideEmptyErrorLabel
 local ExtendResult = RoactModule.PureComponent:extend(script.Name)
 ExtendResult.defaultProps = {
 	text = "",
@@ -17,7 +19,7 @@ ExtendResult.defaultProps = {
 }
 
 function ExtendResult.render(p1)
-	-- upvalues: GetFFlagEnableAuthStatefulTextInputUpdatesFunction (copy), WithStyleFunction (copy), RoactModule (copy), NormalizeFontFaceFunction (copy), AuthStatefulRoundCornerBorderModule (copy), PasswordBoxModule (copy), GenericTextBoxModule (copy)
+	-- upvalues: GetFFlagEnableAuthStatefulTextInputUpdatesFunction (copy), FFlagAuthTextInputHideEmptyErrorLabel (copy), WithStyleFunction (copy), RoactModule (copy), NormalizeFontFaceFunction (copy), AuthStatefulRoundCornerBorderModule (copy), PasswordBoxModule (copy), FFlagPasswordFieldPlaceholderColorModule (copy), GenericTextBoxModule (copy)
 	local Text = p1.props.text
 	local TextInputType = p1.props.textInputType
 	local TextInputHeight = p1.props.textInputHeight
@@ -30,11 +32,15 @@ function ExtendResult.render(p1)
 	local OnFocusLost = p1.props.onFocusLost
 	local LabelText = p1.props.labelText
 	local ErrorText = p1.props.errorText
+	
+	if FFlagAuthTextInputHideEmptyErrorLabel and ErrorText == "" then
+		ErrorText = nil
+	end
 	local MaxLength = p1.props.maxLength
 	local IsTextInputTypeMatch = p1.props.textInputType == Enum.TextInputType.Password
 	
 	return WithStyleFunction(function(p2)
-		-- upvalues: p1 (copy), RoactModule (upval), LayoutOrder (copy), TextInputListPadding (copy), LabelText (copy), NormalizeFontFaceFunction (upval), AuthStatefulRoundCornerBorderModule (upval), TextInputHeight (copy), GetFFlagEnableAuthStatefulTextInputUpdatesFunction (upval), BorderState (copy), IsTextInputTypeMatch (copy), PasswordBoxModule (upval), Text (copy), PlaceholderText (copy), OnChangeTextCallback (copy), GenericTextBoxModule (upval), TextInputType (copy), OnFocused (copy), OnFocusLost (copy), MaxLength (copy), ErrorText (copy)
+		-- upvalues: p1 (copy), RoactModule (upval), LayoutOrder (copy), TextInputListPadding (copy), LabelText (copy), NormalizeFontFaceFunction (upval), AuthStatefulRoundCornerBorderModule (upval), TextInputHeight (copy), GetFFlagEnableAuthStatefulTextInputUpdatesFunction (upval), BorderState (copy), IsTextInputTypeMatch (copy), PasswordBoxModule (upval), Text (copy), PlaceholderText (copy), FFlagPasswordFieldPlaceholderColorModule (upval), OnChangeTextCallback (copy), GenericTextBoxModule (upval), TextInputType (copy), OnFocused (copy), OnFocusLost (copy), MaxLength (copy), ErrorText (ref)
 		local BodyFont = p2.Font.Body.Font
 		local ScaledBaseSize = p2.Font.BaseSize * p2.Font.Body.RelativeSize
 		local Color = p2.Theme.TextDefault.Color
@@ -95,7 +101,8 @@ function ExtendResult.render(p1)
 					TextXAlignment = Enum.TextXAlignment.Left,
 					Text = Text,
 					PlaceholderText = PlaceholderText,
-					PlaceholderColor3 = Color2,
+					PlaceholderColor3 = if FFlagPasswordFieldPlaceholderColorModule then nil else Color2,
+					PlaceholderColor = if FFlagPasswordFieldPlaceholderColorModule then Color2 else nil,
 					onChangeText = OnChangeTextCallback
 				}),
 				GenericTextBox = not IsTextInputTypeMatch and RoactModule.createElement(GenericTextBoxModule, {

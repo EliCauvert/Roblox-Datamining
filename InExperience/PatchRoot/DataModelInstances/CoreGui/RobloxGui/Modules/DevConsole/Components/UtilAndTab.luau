@@ -74,7 +74,7 @@ function UtilAndTab.init(p1)
 end
 
 function UtilAndTab.render(p2)
-	-- upvalues: TabOverlapThreshold (copy), ConstantsModule (copy), SmallFrameHeight (copy), FrameHeight1 (copy), RoactModule (copy), ClientServerButtonWidth (copy), MainRowPadding (copy), SmallUtilPadding (copy), TabDropDownWidth (copy), ClientServerDropDownWidth (copy), TextService (copy), TabRowContainerModule (copy), ClientServerButtonModule (copy), CheckboxContainerModule (copy), GetFFlagVoiceDebugConsoleV2Module (copy), SearchBarModule (copy), FrameHeight (copy)
+	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), TabOverlapThreshold (copy), ConstantsModule (copy), SmallFrameHeight (copy), FrameHeight1 (copy), RoactModule (copy), ClientServerButtonWidth (copy), MainRowPadding (copy), SmallUtilPadding (copy), TabDropDownWidth (copy), ClientServerDropDownWidth (copy), TextService (copy), TabRowContainerModule (copy), ClientServerButtonModule (copy), CheckboxContainerModule (copy), SearchBarModule (copy), FrameHeight (copy)
 	local WindowWidth: number = p2.props.windowWidth
 	local FormFactor = p2.props.formFactor
 	local TabList = p2.props.tabList
@@ -82,6 +82,7 @@ function UtilAndTab.render(p2)
 	local LayoutOrder = p2.props.layoutOrder
 	local IsClientView = p2.props.isClientView
 	local SearchTerm = p2.props.searchTerm
+	local HideSearch = GetFFlagVoiceDebugConsoleV2Module() and p2.props.hideSearch
 	local OnClientButton = p2.props.onClientButton
 	local OnServerButton = p2.props.onServerButton
 	local OnCheckboxChanged = p2.props.onCheckboxChanged
@@ -164,7 +165,7 @@ function UtilAndTab.render(p2)
 						onCheckboxChanged = OnCheckboxChanged
 					})
 				}),
-				SearchButton = RoactModule.createElement("ImageButton", {
+				SearchButton = not HideSearch and RoactModule.createElement("ImageButton", {
 					Size = UDim2.new(0, SmallFrameHeight, 0, SmallFrameHeight),
 					Position = UDim2.new(1, -SmallFrameHeight, 0, 0),
 					BackgroundTransparency = 1,

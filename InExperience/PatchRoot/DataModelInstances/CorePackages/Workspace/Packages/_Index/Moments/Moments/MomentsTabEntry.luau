@@ -285,8 +285,30 @@ local _ = function(p3, p4, p5, p6)
 	p3.setDeepLinkedMoment(p4, p5, p6)
 end
 
+local function SearchProviderLifecycle(p3)
+	-- upvalues: Moments (copy), ReactModule (copy), MomentSearchProviderModule (copy)
+	local CreateMomentSearchProviderModule = require(Moments.Components.MomentSearch.createMomentSearchProvider)
+	local UseRefResult = ReactModule.useRef(nil)
+	
+	if p3.provider == nil and UseRefResult.current == nil then
+		UseRefResult.current = CreateMomentSearchProviderModule()
+	end
+	ReactModule.useEffect(function()
+		-- upvalues: UseRefResult (copy)
+		return function()
+			-- upvalues: UseRefResult (upval)
+			if UseRefResult.current ~= nil then
+				UseRefResult.current.dispose()
+				UseRefResult.current = nil
+			end
+		end
+	end, {})
+	
+	return ReactModule.createElement(MomentSearchProviderModule.Provider, { value = p3.provider or UseRefResult.current }, p3.children)
+end
+
 local function MomentsTabEntry(Current)
-	-- upvalues: ReactModule (copy), CreateMomentsStoreModule (copy), UseResetTeleportingOnGameLeaveModule (copy), getDeepLinkRequest (copy), GetDeepLinkStoreModule (copy), FFlagMomentsCommentDeepLinks (copy), RobloxAppEventsModule (copy), AppPage (copy), ConsumeEntrySourceModule (copy), LogMomentsLayerExposureFunction (copy), FStringMomentsExperienceJoinActionTextIxpLayerModule (copy), Moments (copy), FFlagMomentsEmojiSetsApiModule (copy), MomentsGetMomentsReactionsStoreModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), MomentsSessionHeartbeats (copy), SessionManager (copy), FunnelEventNames (copy), FireFunnelAnalyticsEventFunction (copy), MomentsSurfaceLoadManager (copy), GetExperienceDetailsSheetStoreModule (copy), GetImmersiveChromeStoreModule (copy), RoactNavigationModule (copy), FFlagMomentsFixDeepLinkRefocusStaleNavigationModule (copy), UseMomentsTabIsVisibleModule (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsAvatarLookTryOn (copy), UseMomentsGatingFunction (copy), CanRenderNativeMomentsFunction (copy), MomentsHostShellModule (copy), FFlagMomentsSearchInterfaceModule (copy), MomentSearchProviderModule (copy), InnerNavigatorModule (copy)
+	-- upvalues: ReactModule (copy), CreateMomentsStoreModule (copy), UseResetTeleportingOnGameLeaveModule (copy), getDeepLinkRequest (copy), GetDeepLinkStoreModule (copy), FFlagMomentsCommentDeepLinks (copy), RobloxAppEventsModule (copy), AppPage (copy), ConsumeEntrySourceModule (copy), LogMomentsLayerExposureFunction (copy), FStringMomentsExperienceJoinActionTextIxpLayerModule (copy), Moments (copy), FFlagMomentsEmojiSetsApiModule (copy), MomentsGetMomentsReactionsStoreModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), MomentsSessionHeartbeats (copy), SessionManager (copy), FunnelEventNames (copy), FireFunnelAnalyticsEventFunction (copy), MomentsSurfaceLoadManager (copy), GetExperienceDetailsSheetStoreModule (copy), GetImmersiveChromeStoreModule (copy), RoactNavigationModule (copy), FFlagMomentsFixDeepLinkRefocusStaleNavigationModule (copy), UseMomentsTabIsVisibleModule (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsAvatarLookTryOn (copy), UseMomentsGatingFunction (copy), CanRenderNativeMomentsFunction (copy), MomentsHostShellModule (copy), FFlagMomentsSearchInterfaceModule (copy), SearchProviderLifecycle (copy), InnerNavigatorModule (copy)
 	local UseRefResult = ReactModule.useRef(Current)
 	UseRefResult.current = Current
 	local UseRefResult1 = ReactModule.useRef(false)
@@ -463,7 +485,7 @@ local function MomentsTabEntry(Current)
 		openAvatarLookTryOn = if FFlagMomentsAvatarLookTryOn then UseMemoResult.openAvatarLookTryOn else nil,
 		openMomentCommentReport = UseMemoResult.openMomentCommentReport,
 		openBlockUser = UseMemoResult.openBlockUser
-	}, if FFlagMomentsSearchInterfaceModule and Current.searchProvider ~= nil then ReactModule.createElement(MomentSearchProviderModule.Provider, { value = Current.searchProvider }, {
+	}, if FFlagMomentsSearchInterfaceModule then ReactModule.createElement(SearchProviderLifecycle, { provider = Current.searchProvider }, {
 		Navigator = ReactModule.createElement(InnerNavigatorModule, { navigation = Current.navigation })
 	}) else ReactModule.createElement(InnerNavigatorModule, { navigation = Current.navigation })) else nil
 end

@@ -8,6 +8,7 @@
 	getLinkedPlatformAccountName = require(script.getLinkedPlatformAccountName),
 	getSingleSignOnUrls = require(script.getSingleSignOnUrls),
 	AppStorageUtilities = require(script.AppStorageUtilities),
+	PendingSsoLinkedToast = require(script.PendingSsoLinkedToast),
 	scheduleAccountSwitchRelaunchFallback = require(script.scheduleAccountSwitchRelaunchFallback),
 	Base64 = require(script.Base64),
 	getPasskeyAssertion = require(script.getPasskeyAssertion),

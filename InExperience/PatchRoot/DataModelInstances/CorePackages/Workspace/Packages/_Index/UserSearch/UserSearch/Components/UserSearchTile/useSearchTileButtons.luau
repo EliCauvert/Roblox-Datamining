@@ -18,10 +18,9 @@ local PresenceHelpersModule = require(UserSearch.Utils.PresenceHelpers)
 local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum
 local FFlagUserSearchAddFocusActionsSupport = require(Parent.SharedFlags).FFlagUserSearchAddFocusActionsSupport
 local FFlagSduiUserSearchTile = require(Parent.SharedFlags).FFlagSduiUserSearchTile
-local FFlagUserSearchHideFriendActionsForBlockedUsersModule = require(UserSearch.Flags.FFlagUserSearchHideFriendActionsForBlockedUsers)
 local FFlagMigrateFriendshipStatusesUserSearchModule = require(UserSearch.Flags.FFlagMigrateFriendshipStatusesUserSearch)
 local FFlagUserSearchJoinPassStorePresenceModule = require(UserSearch.Flags.FFlagUserSearchJoinPassStorePresence)
-local UseIsUserBlockedModule = if FFlagUserSearchHideFriendActionsForBlockedUsersModule then require(script.Parent.useIsUserBlocked) else nil
+local UseIsUserBlockedModule = require(script.Parent.useIsUserBlocked)
 local FriendsStoreChallengeNetworkModule = require(UserSearch.Networking.friendsStoreChallengeNetwork)
 local FFlagEnableFriendsStoreChallengeInterceptor = require(Parent.SharedFlags).FFlagEnableFriendsStoreChallengeInterceptor
 local GetResult = require(Parent.DataHydration).Friends.FriendsStore.get()
@@ -29,12 +28,12 @@ local Enums1 = require(Parent.DataHydration).Friends.Enums
 local FFlagMigrateFriendshipStatusesUserSearchModule1 = FFlagMigrateFriendshipStatusesUserSearchModule or FFlagSduiUserSearchTile
 
 return function(p1, Callback)
-	-- upvalues: UseLocalUserIdFunction (copy), UseDispatchFunction (copy), UseRelationshipSelectorModule (copy), UseStyleFunction (copy), FFlagUserSearchHideFriendActionsForBlockedUsersModule (copy), UseIsUserBlockedModule (copy), UseJoinUserInExperienceFunction (copy), Contexts (copy), FFlagUserSearchJoinPassStorePresenceModule (copy), Images (copy), PresenceHelpersModule (copy), FFlagUserSearchAddFocusActionsSupport (copy), FocusNavigationEventNameEnum (copy), FFlagMigrateFriendshipStatusesUserSearchModule1 (copy), GetResult (copy), FriendsNetworkingModule (copy), SetCurrentToastMessageFunction (copy), EventNamesModule (copy), DashModule (copy), Enums1 (copy), FFlagEnableFriendsStoreChallengeInterceptor (copy), FriendsStoreChallengeNetworkModule (copy), Enums (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), UseDispatchFunction (copy), UseRelationshipSelectorModule (copy), UseStyleFunction (copy), UseIsUserBlockedModule (copy), UseJoinUserInExperienceFunction (copy), Contexts (copy), FFlagUserSearchJoinPassStorePresenceModule (copy), Images (copy), PresenceHelpersModule (copy), FFlagUserSearchAddFocusActionsSupport (copy), FocusNavigationEventNameEnum (copy), FFlagMigrateFriendshipStatusesUserSearchModule1 (copy), GetResult (copy), FriendsNetworkingModule (copy), SetCurrentToastMessageFunction (copy), EventNamesModule (copy), DashModule (copy), Enums1 (copy), FFlagEnableFriendsStoreChallengeInterceptor (copy), FriendsStoreChallengeNetworkModule (copy), Enums (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRelationshipSelectorModuleResult = UseRelationshipSelectorModule(p1.userId)
 	local UseStyleResult = UseStyleFunction()
-	local UseIsUserBlockedModuleResult = if FFlagUserSearchHideFriendActionsForBlockedUsersModule then UseIsUserBlockedModule(p1.userId) else false
+	local UseIsUserBlockedModuleResult = UseIsUserBlockedModule(p1.userId)
 	local UseJoinUserInExperienceResult = UseJoinUserInExperienceFunction(p1.userId, {
 		analyticProps = { context = Contexts.PlayerSearch, subpage = p1.subpage },
 		presence = if FFlagUserSearchJoinPassStorePresenceModule then p1.userPresence else nil
@@ -43,7 +42,7 @@ return function(p1, Callback)
 	local IconsCommonPlusSmall1 = if p1.shouldUseCompactTiles then Images["icons/common/plus_small"] else Images["icons/actions/friends/friendpending"]
 	local IconsCommonPlay = Images["icons/common/play"]
 	
-	return if FFlagUserSearchHideFriendActionsForBlockedUsersModule and UseIsUserBlockedModuleResult then nil elseif UseRelationshipSelectorModuleResult.status == Enum.FriendStatus.Friend and p1.shouldUseCompactTiles and PresenceHelpersModule.isUserInGame(p1.userPresence) then {
+	return if UseIsUserBlockedModuleResult then nil elseif UseRelationshipSelectorModuleResult.status == Enum.FriendStatus.Friend and p1.shouldUseCompactTiles and PresenceHelpersModule.isUserInGame(p1.userPresence) then {
 		{
 			isSecondary = false,
 			icon = IconsCommonPlay,

@@ -12,7 +12,7 @@ local UiModeStyleProvider = require(Parent.Style).UiModeStyleProvider
 local ResponsiveModule = require(Parent.Responsive)
 local CachedPolicyServiceModule = require(Parent.CachedPolicyService)
 local LoadingScreenViewModule = require(script.Parent.LoadingScreenView)
-local FFlagEnableTiltLoadingScreen = require(Parent.SharedFlags).FFlagEnableTiltLoadingScreen
+local IsTiltLoadingScreenEnabledModule = require(script.Parent.TiltLoadingScreen.isTiltLoadingScreenEnabled)
 local GetDeferredAssetStoreModule = require(script.Parent.Stores.GetDeferredAssetStore)
 local PregameOverrideModule = require(script.Parent.Stores.PregameOverride)
 local GetJoiningPlaceModule = require(script.Parent.getJoiningPlace)
@@ -55,7 +55,7 @@ local function PregameOverrideScreen(p1)
 end
 
 return ReactModule.memo(function(_)
-	-- upvalues: SignalsReactModule (copy), getIsLoadingAssets (copy), GetJoiningPlaceModule (copy), ReactModule (copy), FFlagBuildExperienceLibrary (copy), PregameOverrideModule (copy), ResponsiveModule (copy), FFlagEnableTiltLoadingScreen (copy), MarketplaceService (copy), Url (copy), CreateNetworkingModule (copy), CachedPolicyServiceModule (copy), PregameOverrideScreen (copy), DeferredAssetManagerService (copy), onCancel (copy), RoactRoduxModule (copy), NewResult (copy), UiModeStyleProvider (copy), ColorMode (copy), Constants (copy), LoadingScreenViewModule (copy)
+	-- upvalues: SignalsReactModule (copy), getIsLoadingAssets (copy), GetJoiningPlaceModule (copy), ReactModule (copy), FFlagBuildExperienceLibrary (copy), PregameOverrideModule (copy), ResponsiveModule (copy), IsTiltLoadingScreenEnabledModule (copy), MarketplaceService (copy), Url (copy), CreateNetworkingModule (copy), CachedPolicyServiceModule (copy), PregameOverrideScreen (copy), DeferredAssetManagerService (copy), onCancel (copy), RoactRoduxModule (copy), NewResult (copy), UiModeStyleProvider (copy), ColorMode (copy), Constants (copy), LoadingScreenViewModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(getIsLoadingAssets)
 	local JoiningPlaceId = if UseSignalStateResult then GetJoiningPlaceModule.getJoiningPlaceId() else 0
 	local JoiningUniverseId = if UseSignalStateResult then GetJoiningPlaceModule.getJoiningUniverseId() else 0
@@ -85,8 +85,8 @@ return ReactModule.memo(function(_)
 	UseRefResult1.current = ResponsiveModule.usePreferredInput()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagEnableTiltLoadingScreen (upval), JoiningPlaceId (copy), UseStateResult2 (copy), MarketplaceService (upval)
-		if FFlagEnableTiltLoadingScreen then return end
+		-- upvalues: IsTiltLoadingScreenEnabledModule (upval), JoiningPlaceId (copy), UseStateResult2 (copy), MarketplaceService (upval)
+		if IsTiltLoadingScreenEnabledModule() then return end
 		if JoiningPlaceId <= 0 then
 			UseStateResult2(nil)
 			
@@ -112,8 +112,8 @@ return ReactModule.memo(function(_)
 	end, { JoiningPlaceId })
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagEnableTiltLoadingScreen (upval), JoiningPlaceId (copy), JoiningUniverseId (copy), UseStateResult2_1 (copy), Url (upval), CreateNetworkingModule (upval)
-		if FFlagEnableTiltLoadingScreen then return end
+		-- upvalues: IsTiltLoadingScreenEnabledModule (upval), JoiningPlaceId (copy), JoiningUniverseId (copy), UseStateResult2_1 (copy), Url (upval), CreateNetworkingModule (upval)
+		if IsTiltLoadingScreenEnabledModule() then return end
 		if JoiningPlaceId <= 0 or JoiningUniverseId > 0 then
 			UseStateResult2_1(0)
 			
@@ -134,8 +134,8 @@ return ReactModule.memo(function(_)
 	end, { JoiningPlaceId, JoiningUniverseId })
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagEnableTiltLoadingScreen (upval), CachedPolicyServiceModule (upval), UseStateResult2_2 (copy)
-		if FFlagEnableTiltLoadingScreen then return end
+		-- upvalues: IsTiltLoadingScreenEnabledModule (upval), CachedPolicyServiceModule (upval), UseStateResult2_2 (copy)
+		if IsTiltLoadingScreenEnabledModule() then return end
 		local Flag = false
 		task.spawn(function()
 			-- upvalues: CachedPolicyServiceModule (upval), Flag (ref), UseStateResult2_2 (upval)
@@ -152,7 +152,7 @@ return ReactModule.memo(function(_)
 		end
 	end, {})
 	
-	return if UseSignalStateResult and JoiningPlaceId > 0 then if FFlagBuildExperienceLibrary and UseSignalStateResult1 ~= nil and UseRefResult.current ~= nil and PregameOverrideModule.claims(UseSignalStateResult1, JoiningPlaceId, UseRefResult.current) then ReactModule.createElement(PregameOverrideScreen, { override = UseSignalStateResult1 }) elseif FFlagEnableTiltLoadingScreen then ReactModule.createElement(require(script.Parent.TiltLoadingScreen.TiltLoadingScreenContainer), {
+	return if UseSignalStateResult and JoiningPlaceId > 0 then if FFlagBuildExperienceLibrary and UseSignalStateResult1 ~= nil and UseRefResult.current ~= nil and PregameOverrideModule.claims(UseSignalStateResult1, JoiningPlaceId, UseRefResult.current) then ReactModule.createElement(PregameOverrideScreen, { override = UseSignalStateResult1 }) elseif IsTiltLoadingScreenEnabledModule() then ReactModule.createElement(require(script.Parent.TiltLoadingScreen.TiltLoadingScreenContainer), {
 		key = tostring(JoiningPlaceId),
 		placeId = JoiningPlaceId,
 		deferredJoin = {

@@ -1,12 +1,14 @@
 ﻿local ExpChat = script:FindFirstAncestor("ExpChat")
-local ReactModule = require(ExpChat.Parent.React)
+local Parent = ExpChat.Parent
+local ReactModule = require(Parent.React)
 local DictationModeModule = require(script.Parent.DictationMode)
 local DictationAnalyticsModule = require(script.Parent.DictationAnalytics)
 local _ = require(script.Parent.requestMicPermission)
 local FFlagExpChatDictationGrafanaMetricsModule = require(ExpChat.Flags.FFlagExpChatDictationGrafanaMetrics)
+local FFlagDictationTranscriptionFinished = require(Parent.SharedFlags).FFlagDictationTranscriptionFinished
 
 return function()
-	-- upvalues: ReactModule (copy), DictationAnalyticsModule (copy), FFlagExpChatDictationGrafanaMetricsModule (copy), DictationModeModule (copy)
+	-- upvalues: ReactModule (copy), DictationAnalyticsModule (copy), FFlagExpChatDictationGrafanaMetricsModule (copy), DictationModeModule (copy), FFlagDictationTranscriptionFinished (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	
 	return {
@@ -84,11 +86,12 @@ return function()
 				DictationAnalyticsModule.reportTranscriptionCounter(Continuous, p2)
 			end
 		end, {}),
-		logTranscriptionFailed = ReactModule.useCallback(function(p1)
-			-- upvalues: DictationAnalyticsModule (upval), FFlagExpChatDictationGrafanaMetricsModule (upval)
+		logTranscriptionFailed = ReactModule.useCallback(function(p1, p2)
+			-- upvalues: DictationAnalyticsModule (upval), FFlagDictationTranscriptionFinished (upval), FFlagExpChatDictationGrafanaMetricsModule (upval)
 			DictationAnalyticsModule.fire(DictationAnalyticsModule.Events.TranscriptionDone, {
 				[DictationAnalyticsModule.Properties.SttMode] = p1,
-				[DictationAnalyticsModule.Properties.Success] = false
+				[DictationAnalyticsModule.Properties.Success] = false,
+				[DictationAnalyticsModule.Properties.ErrorReason] = if FFlagDictationTranscriptionFinished then p2 else nil
 			})
 			
 			if FFlagExpChatDictationGrafanaMetricsModule then

@@ -4,26 +4,25 @@ local HoldDetector = require(Parent.HoldToPlay).HoldDetector
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local InputHandlersModule = require(Parent.InputHandlers)
 local _ = require(Parent.FocusNavigationUtils)
-local FFlagUserSearchCancelTileActivationOnHoldIntent = require(Parent.SharedFlags).FFlagUserSearchCancelTileActivationOnHoldIntent
 local config = {
 	primary = Enum.KeyCode.ButtonA,
 	secondary = Enum.KeyCode.ButtonX
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagUserSearchCancelTileActivationOnHoldIntent (copy), config (copy), InputHandlersModule (copy), ReactFocusNavigationModule (copy), HoldDetector (copy)
+	-- upvalues: ReactModule (copy), config (copy), InputHandlersModule (copy), ReactFocusNavigationModule (copy), HoldDetector (copy)
 	local TileRef = p1.tileRef
 	local Buttons = p1.buttons
 	local OnTileActivatedFunction = p1.onTileActivated
 	local UseRefResult = ReactModule.useRef(false)
 	local UseResult = ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult (copy), FFlagUserSearchCancelTileActivationOnHoldIntent (upval), p1 (copy)
+		-- upvalues: UseRefResult (copy), p1 (copy)
 		UseRefResult.current = Current
 		
-		if FFlagUserSearchCancelTileActivationOnHoldIntent and p1.setDisabledForHold then
+		if p1.setDisabledForHold then
 			p1.setDisabledForHold(Current)
 		end
-	end, if FFlagUserSearchCancelTileActivationOnHoldIntent then { p1.setDisabledForHold } else {})
+	end, { p1.setDisabledForHold })
 	local UseMemoResult, UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: Buttons (copy)
 		if Buttons then
@@ -74,50 +73,44 @@ return function(p1)
 			-- upvalues: UseEventHandlerMapResult (upval)
 			UseEventHandlerMapResult(nil)
 		end
-	end, {
-		UseEventHandlerMapResult,
-		if FFlagUserSearchCancelTileActivationOnHoldIntent then TileRef else nil
-	})
-	
-	if FFlagUserSearchCancelTileActivationOnHoldIntent then
-		ReactModule.useEffect(function()
-			-- upvalues: TileRef (copy), UseRefResult (copy), p1 (copy), config (upval)
-			if not TileRef then return end
-			local Current = TileRef.current
+	end, { UseEventHandlerMapResult, TileRef })
+	ReactModule.useEffect(function()
+		-- upvalues: TileRef (copy), UseRefResult (copy), p1 (copy), config (upval)
+		if not TileRef then return end
+		local Current = TileRef.current
+		
+		if not Current then return end
+		local SelectionLostConnection = Current.SelectionLost:Connect(function()
+			-- upvalues: UseRefResult (upval), p1 (upval)
+			if not UseRefResult.current then return end
+			UseRefResult.current = false
 			
-			if not Current then return end
-			local SelectionLostConnection = Current.SelectionLost:Connect(function()
-				-- upvalues: UseRefResult (upval), p1 (upval)
+			if p1.setDisabledForHold then
+				p1.setDisabledForHold(false)
+			end
+		end)
+		local InputBeganConnection = Current.InputBegan:Connect(function(Input)
+			-- upvalues: config (upval), UseRefResult (upval), p1 (upval)
+			local UserInputType = Input.UserInputType
+			local IsUserInputTypeMatch: boolean = UserInputType == Enum.UserInputType.MouseButton1 or UserInputType == Enum.UserInputType.Touch
+			local IsKeyCodeMatch = Input.KeyCode == config.primary
+			
+			if Input.UserInputState == Enum.UserInputState.Begin and (IsUserInputTypeMatch or IsKeyCodeMatch) then
 				if not UseRefResult.current then return end
 				UseRefResult.current = false
 				
 				if p1.setDisabledForHold then
 					p1.setDisabledForHold(false)
 				end
-			end)
-			local InputBeganConnection = Current.InputBegan:Connect(function(Input)
-				-- upvalues: config (upval), UseRefResult (upval), p1 (upval)
-				local UserInputType = Input.UserInputType
-				local IsUserInputTypeMatch: boolean = UserInputType == Enum.UserInputType.MouseButton1 or UserInputType == Enum.UserInputType.Touch
-				local IsKeyCodeMatch = Input.KeyCode == config.primary
-				
-				if Input.UserInputState == Enum.UserInputState.Begin and (IsUserInputTypeMatch or IsKeyCodeMatch) then
-					if not UseRefResult.current then return end
-					UseRefResult.current = false
-					
-					if p1.setDisabledForHold then
-						p1.setDisabledForHold(false)
-					end
-				end
-			end)
-			
-			return function()
-				-- upvalues: SelectionLostConnection (copy), InputBeganConnection (copy)
-				SelectionLostConnection:Disconnect()
-				InputBeganConnection:Disconnect()
 			end
-		end, { p1.setDisabledForHold, TileRef })
-	end
+		end)
+		
+		return function()
+			-- upvalues: SelectionLostConnection (copy), InputBeganConnection (copy)
+			SelectionLostConnection:Disconnect()
+			InputBeganConnection:Disconnect()
+		end
+	end, { p1.setDisabledForHold, TileRef })
 	local FocusEventName = UseMemoResult and UseMemoResult.focusEventName or nil
 	
 	return if TileRef.current and FocusEventName then ReactModule.createElement(HoldDetector, {

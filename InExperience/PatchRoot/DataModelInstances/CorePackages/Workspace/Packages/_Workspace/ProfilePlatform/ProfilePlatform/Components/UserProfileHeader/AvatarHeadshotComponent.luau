@@ -19,7 +19,6 @@ local Contexts = require(Parent.SocialLuaAnalytics).Analytics.Enums.Contexts
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
 local FFlagEnableFontStylisticAlternativesOnSocialScreens = require(Parent.SharedFlags).FFlagEnableFontStylisticAlternativesOnSocialScreens
-local FFlagAddPlatformNameToProfileHeader = require(Parent.SharedFlags).FFlagAddPlatformNameToProfileHeader
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagDisableCopyUsernameOnConsole = require(Parent.SharedFlags).FFlagDisableCopyUsernameOnConsole
 local FFlagEnableUserRecentActivityEntryPoint = require(Parent.SharedFlags).FFlagEnableUserRecentActivityEntryPoint
@@ -27,12 +26,14 @@ local ResponsiveModule = require(Parent.Responsive)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local FFlagProfilePlatformUniformIdentityBadgeSize = require(Parent.SharedFlags).FFlagProfilePlatformUniformIdentityBadgeSize
+local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
 local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
 local GetBuilderIconForCurrentPlatformFunction = FoundationModule.Utility.getBuilderIconForCurrentPlatform
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseDynamicSizeMarginModule (copy), UseLocalUserIdFunction (copy), ConvertToFoundationPresenceEnumFunction (copy), FFlagEnableFontStylisticAlternativesOnSocialScreens (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), FFlagAddPlatformNameToProfileHeader (copy), GetBuilderIconForCurrentPlatformFunction (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), FFlagDisableCopyUsernameOnConsole (copy), ResponsiveModule (copy), FFlagEnableUserRecentActivityEntryPoint (copy), UseCurrentProfileFriendStatusModule (copy), EnumsModule (copy), UseNavigationFunction (copy), AppPage (copy), Default (copy), Contexts (copy), SetCurrentToastMessageFunction (copy), IconsActionsEditCopy (copy), ConstantsModule (copy), UserTile (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), LayoutMode (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagTrustedFriendStarEnabled (copy), UseDynamicSizeMarginModule (copy), UseLocalUserIdFunction (copy), ConvertToFoundationPresenceEnumFunction (copy), FFlagEnableFontStylisticAlternativesOnSocialScreens (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), GetBuilderIconForCurrentPlatformFunction (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), FFlagDisableCopyUsernameOnConsole (copy), ResponsiveModule (copy), FFlagEnableUserRecentActivityEntryPoint (copy), UseCurrentProfileFriendStatusModule (copy), EnumsModule (copy), UseNavigationFunction (copy), AppPage (copy), Default (copy), Contexts (copy), SetCurrentToastMessageFunction (copy), IconsActionsEditCopy (copy), ConstantsModule (copy), UserTile (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), LayoutMode (copy)
 	local UseTokensResult = UseTokensFunction()
+	local IsShowInsignia: boolean = FFlagTrustedFriendStarEnabled and p1.showInsignia == true
 	local UseDynamicSizeMarginModuleResult, UseDynamicSizeMarginModuleResult2 = UseDynamicSizeMarginModule()
 	local UserId = p1.userId
 	local IsUserIdMatch = UserId == tostring((UseLocalUserIdFunction()))
@@ -42,10 +43,6 @@ return function(p1)
 		usernameCopied = TextKeysModule.UsernameCopied,
 		viewRecentActivity = TextKeysModule.ViewRecentActivity
 	})
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: FFlagAddPlatformNameToProfileHeader (upval), GetBuilderIconForCurrentPlatformFunction (upval)
-		return if FFlagAddPlatformNameToProfileHeader then GetBuilderIconForCurrentPlatformFunction() else nil
-	end, {})
 	local UseIsRobloxSubscriberResult = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberFunction(UserId) else nil
 	local IsUsePreferredInputResultMatch: boolean = if FFlagDisableCopyUsernameOnConsole then ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Directional else false
 	local UseCurrentProfileFriendStatusModuleResult = if FFlagEnableUserRecentActivityEntryPoint then UseCurrentProfileFriendStatusModule() else nil
@@ -84,10 +81,13 @@ return function(p1)
 			isVerified = p1.isVerified,
 			isPremium = p1.isPremium,
 			isRobloxAdmin = p1.isRobloxAdmin,
-			badgeSize = if FFlagProfilePlatformUniformIdentityBadgeSize then FoundationModule.Enums.IconSize.Medium else nil,
+			badgeSize = if FFlagProfilePlatformUniformIdentityBadgeSize or IsShowInsignia then FoundationModule.Enums.IconSize.Medium else nil,
 			subtitle = if p1.username and p1.username ~= "" then if FFlagEnableFontStylisticAlternativesOnSocialScreens then `<font features="zero, ss03">@{p1.username}</font>` else "@" .. p1.username else "",
-			contextualInfo = if FFlagAddPlatformNameToProfileHeader then p1.platformName else nil,
-			contextualInfoIcon = if FFlagAddPlatformNameToProfileHeader then UseMemoResult else nil,
+			contextualInfo = p1.platformName,
+			contextualInfoIcon = ReactModule.useMemo(function()
+				-- upvalues: GetBuilderIconForCurrentPlatformFunction (upval)
+				return GetBuilderIconForCurrentPlatformFunction()
+			end, {}),
 			layoutMode = LayoutMode.wide,
 			userPresenceType = ConvertToFoundationPresenceEnumResult,
 			titleStyle = UseTokensResult.Typography.HeadingSmall,
@@ -95,7 +95,9 @@ return function(p1)
 			onSubtitleClicked = if IsUsePreferredInputResultMatch then nil else UseResult1,
 			isRobloxSubscriber = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberResult else nil,
 			extraInfo = if IsUserIdMatch1 then UseLocalizationResult.viewRecentActivity else nil,
-			onExtraInfoClicked = if IsUserIdMatch1 then UseResult else nil
+			onExtraInfoClicked = if IsUserIdMatch1 then UseResult else nil,
+			showInsignia = if IsShowInsignia then true else nil,
+			showTrustedLabel = not IsShowInsignia and nil
 		})
 	})
 end

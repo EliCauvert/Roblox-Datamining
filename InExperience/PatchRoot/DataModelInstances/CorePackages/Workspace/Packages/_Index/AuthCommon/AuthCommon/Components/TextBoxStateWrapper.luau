@@ -6,6 +6,7 @@ local RoactModule = require(Parent.Roact)
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local GetImageDataFunction = require(Parent.RobloxAppAssets).GetImageData
 local WithStyleFunction = UIBloxModule.Style.withStyle
+local FFlagAuthTextInputHideEmptyErrorLabel = require(Parent.SharedFlags).FFlagAuthTextInputHideEmptyErrorLabel
 local TextBoxStateWrapper = RoactModule.Component:extend("TextBoxStateWrapper")
 TextBoxStateWrapper.defaultProps = {
 	TextBoxLabelPadding = 12,
@@ -46,13 +47,17 @@ function TextBoxStateWrapper.init(p1)
 end
 
 function TextBoxStateWrapper.render(p1)
-	-- upvalues: WithStyleFunction (copy), RoactModule (copy), NormalizeFontFaceFunction (copy), ImageSetLabel (copy), GetImageDataFunction (copy), CryoModule (copy)
+	-- upvalues: FFlagAuthTextInputHideEmptyErrorLabel (copy), WithStyleFunction (copy), RoactModule (copy), NormalizeFontFaceFunction (copy), ImageSetLabel (copy), GetImageDataFunction (copy), CryoModule (copy)
 	local HelpComponent = p1.props.HelpComponent
 	local ErrorText = p1.props.ErrorText
+	
+	if FFlagAuthTextInputHideEmptyErrorLabel and ErrorText == "" then
+		ErrorText = nil
+	end
 	local LabelText = p1.props.LabelText
 	
 	return WithStyleFunction(function(p2)
-		-- upvalues: p1 (copy), RoactModule (upval), LabelText (copy), NormalizeFontFaceFunction (upval), ImageSetLabel (upval), GetImageDataFunction (upval), CryoModule (upval), ErrorText (copy), HelpComponent (copy)
+		-- upvalues: p1 (copy), RoactModule (upval), LabelText (copy), NormalizeFontFaceFunction (upval), ImageSetLabel (upval), GetImageDataFunction (upval), CryoModule (upval), ErrorText (ref), HelpComponent (copy)
 		local Color = p2.Theme.UIDefault.Color
 		local Transparency = p2.Theme.UIDefault.Transparency
 		

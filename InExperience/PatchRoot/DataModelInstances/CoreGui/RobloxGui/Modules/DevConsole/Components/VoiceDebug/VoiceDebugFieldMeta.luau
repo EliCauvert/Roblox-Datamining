@@ -1,4 +1,5 @@
 ﻿local Thresholds = { warn = 30, error = 50 }
+local Thresholds1 = { warn = 3, error = 1e999 }
 local v1 = nil
 v1 = {
 	rttMs = {
@@ -73,7 +74,14 @@ v1 = {
 		unit = "%",
 		plottable = true,
 		group = "Incoming",
-		thresholds = { warn = 3, error = 1e999 }
+		thresholds = Thresholds1
+	},
+	outgoingLossPercent = {
+		label = "Outgoing loss",
+		unit = "%",
+		plottable = true,
+		group = "Outgoing",
+		thresholds = Thresholds1
 	},
 	getFieldSeverity = function(p1, p2)
 		-- upvalues: v1 (ref)

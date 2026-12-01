@@ -1,4 +1,5 @@
 ﻿return table.freeze({
 	GroupsPage = "GroupsPage",
-	GroupOverviewPane = "GroupOverviewPane"
+	GroupOverviewPane = "GroupOverviewPane",
+	CommunityVerificationModal = "GroupsCommunityVerificationModal"
 })

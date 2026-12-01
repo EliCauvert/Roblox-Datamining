@@ -1,19 +1,16 @@
-﻿local CountryCodeModule = {
+﻿local _ = require(script:FindFirstAncestor("AuthCommon").Common.Types)
+
+return {
 	new = function()
 		return {}
+	end,
+	fromJSON = function(p1)
+		return {
+			name = p1.name,
+			code = p1.code,
+			prefix = p1.prefix,
+			localizedName = p1.localizedName,
+			isDefault = p1.isDefault
+		}
 	end
 }
-
-function CountryCodeModule.fromJSON(p1)
-	-- upvalues: CountryCodeModule (copy)
-	local NewCountryCode = CountryCodeModule.new()
-	NewCountryCode.name = p1.name
-	NewCountryCode.code = p1.code
-	NewCountryCode.prefix = p1.prefix
-	NewCountryCode.localizedName = p1.localizedName
-	NewCountryCode.isDefault = p1.isDefault
-	
-	return NewCountryCode
-end
-
-return CountryCodeModule

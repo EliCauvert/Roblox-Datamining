@@ -1,7 +1,6 @@
 ﻿local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
 local DependenciesModule = require(PYMKCarousel.dependencies)
 local UseSelectorFunction = DependenciesModule.Hooks.useSelector
-local NetworkingPresence = DependenciesModule.NetworkingPresence
 local RecommendationContextType = DependenciesModule.RoduxFriends.Enums.RecommendationContextType
 local Parent = PYMKCarousel.Parent
 local ReactModule = require(Parent.React)
@@ -16,7 +15,6 @@ local DashModule = require(Parent.Dash)
 local ImpressionsModule = require(Parent.Impressions)
 local ScreenSizeImpressionsTracker = ImpressionsModule.ScreenSizeImpressionsTracker
 local FrameBoundsImpressionsTracker = ImpressionsModule.FrameBoundsImpressionsTracker
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local AnalyticsModule = require(PYMKCarousel.Analytics)
 local BtnValues = AnalyticsModule.BtnValues
 local EventNames = AnalyticsModule.EventNames
@@ -34,7 +32,6 @@ local UseContactsContextModule = require(PYMKCarousel.Components.PYMKCarouselCom
 local PYMKUserModule = require(PYMKCarousel.Components.PYMKUser)
 local _ = require(PYMKCarousel.Common.DirectRecommendationTypes)
 local FFlagLuaAppUseFrameBoundsImpressions = require(Parent.SharedFlags).FFlagLuaAppUseFrameBoundsImpressions
-local FFlagPymkCarouselPresenceStoreMigrationModule = require(PYMKCarousel.Flags.FFlagPymkCarouselPresenceStoreMigration)
 local FFlagPYMKCarouselStableSelectorsModule = require(PYMKCarousel.Flags.FFlagPYMKCarouselStableSelectors)
 local FFlagLuaAppPYMKSendUserSeenCollection = require(Parent.SharedFlags).FFlagLuaAppPYMKSendUserSeenCollection
 local FFlagLuaAppUserSeenCollectionUnifiedFields = require(Parent.SharedFlags).FFlagLuaAppUserSeenCollectionUnifiedFields
@@ -89,7 +86,7 @@ local function buildDirectRecommendationOverrides(Recommendations)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagPYMKCarouselSettingsMenuEnabledModule (copy), UseGetPersonalizationSettingItemFunction (copy), HomePeopleYouMayKnow (copy), openPersonalizationSettings (copy), ReactModule (copy), FFlagPymkCarouselExtendProps (copy), HttpService (copy), UseCollectionImpressionsSignalFunction (copy), FFlagLuaAppEnableSduiHomePage (copy), buildDirectRecommendationOverrides (copy), UseSelectorFunction (copy), GetPYMKSortedRecommendationIdsModule (copy), FFlagPYMKCarouselStableSelectorsModule (copy), TutilsModule (copy), UsePYMKCarouselItemListModule (copy), FFlagLuaAppPYMKSendUserSeenCollection (copy), DashModule (copy), SocialStopwatchModule (copy), FFlagPymkCarouselPresenceStoreMigrationModule (copy), UseDispatchFunction (copy), RecommendationContextType (copy), NetworkingPresence (copy), EventNames (copy), UseThrottledCallbackFunction (copy), HomePagePYMKPresenceFetchThrottleInterval (copy), UseCallbackWhenVisibleModule (copy), RefreshCount (ref), BtnValues (copy), UseUserSeenEventFunction (copy), FFlagLuaAppUserSeenCollectionUnifiedFields (copy), UseUserSeenCollectionEventFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), ReactFocusNavigationModule (copy), config (copy), UsePYMKCarouselUserEntitiesListModule (copy), UseContactsContextModule (copy), PYMKUserModule (copy), FFlagProfilePlatformSeededPymk (copy), ContactsContext (copy), HorizontalUserList (copy), FFlagLuaAppUseFrameBoundsImpressions (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy)
+	-- upvalues: FFlagPYMKCarouselSettingsMenuEnabledModule (copy), UseGetPersonalizationSettingItemFunction (copy), HomePeopleYouMayKnow (copy), openPersonalizationSettings (copy), ReactModule (copy), FFlagPymkCarouselExtendProps (copy), HttpService (copy), UseCollectionImpressionsSignalFunction (copy), FFlagLuaAppEnableSduiHomePage (copy), buildDirectRecommendationOverrides (copy), UseSelectorFunction (copy), GetPYMKSortedRecommendationIdsModule (copy), FFlagPYMKCarouselStableSelectorsModule (copy), TutilsModule (copy), UsePYMKCarouselItemListModule (copy), FFlagLuaAppPYMKSendUserSeenCollection (copy), DashModule (copy), SocialStopwatchModule (copy), UseThrottledCallbackFunction (copy), HomePagePYMKPresenceFetchThrottleInterval (copy), UseCallbackWhenVisibleModule (copy), EventNames (copy), RefreshCount (ref), BtnValues (copy), UseUserSeenEventFunction (copy), FFlagLuaAppUserSeenCollectionUnifiedFields (copy), UseUserSeenCollectionEventFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), ReactFocusNavigationModule (copy), config (copy), UsePYMKCarouselUserEntitiesListModule (copy), UseContactsContextModule (copy), PYMKUserModule (copy), FFlagProfilePlatformSeededPymk (copy), ContactsContext (copy), HorizontalUserList (copy), FFlagLuaAppUseFrameBoundsImpressions (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy)
 	local UseGetPersonalizationSettingItemResult = if FFlagPYMKCarouselSettingsMenuEnabledModule then UseGetPersonalizationSettingItemFunction({
 		surfaceKey = p1.personalizationSettingsSurfaceKey or HomePeopleYouMayKnow,
 		openPersonalizationSettings = openPersonalizationSettings
@@ -104,8 +101,8 @@ return ReactModule.memo(function(p1)
 		return `PYMKCollectionCarousel{HttpService:GenerateGUID(false)}`
 	end, {}) else "PYMKCollectionCarousel"
 	local UseCollectionImpressionsSignalResult, UseCollectionImpressionsSignalResult2 = UseCollectionImpressionsSignalFunction(p1.scrollViewPositionChangedSignal)
-	local RecommendationIds = nil
 	local RecommendationsById = nil
+	local RecommendationIds = nil
 	
 	if FFlagLuaAppEnableSduiHomePage then
 		local UseMemoResult2 = ReactModule.useMemo(function()
@@ -161,45 +158,15 @@ return ReactModule.memo(function(p1)
 		end
 	end, { RecommendationSessionId })
 	local UseStateResult, UseStateResult2 = ReactModule.useState(os.clock())
-	local v1 = nil
-	local UseStateResult2_1 = nil
-	
-	if FFlagPymkCarouselPresenceStoreMigrationModule then
-		v1, UseStateResult2_1 = ReactModule.useState(0)
-		UseCallbackWhenVisibleModule({
-			elementRef = UseRefResult,
-			scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
-			callback = UseThrottledCallbackFunction(function()
-				-- upvalues: UseStateResult2_1 (ref), v1 (ref)
-				UseStateResult2_1(v1 + 1)
-			end, HomePagePYMKPresenceFetchThrottleInterval)
-		})
-	else
-		local UseDispatchResult = UseDispatchFunction()
-		UseCallbackWhenVisibleModule({
-			elementRef = UseRefResult,
-			scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
-			callback = UseThrottledCallbackFunction(ReactModule.useCallback(function()
-				-- upvalues: DashModule (upval), RecommendationIds (ref), RecommendationContextType (upval), UseDispatchResult (copy), NetworkingPresence (upval), FireAnalyticsEventFunction (copy), EventNames (upval)
-				local ReduceResult = DashModule.reduce(RecommendationIds, function(List, p2)
-					-- upvalues: RecommendationContextType (upval)
-					if p2.recommendationContextType ~= RecommendationContextType.Contacts then
-						table.insert(List, p2.id)
-					end
-					return List
-				end, {})
-				
-				if #ReduceResult > 0 then
-					UseDispatchResult(NetworkingPresence.GetPresencesFromUserIds.API(ReduceResult))
-					FireAnalyticsEventFunction(EventNames.PYMKUserPresenceLoad)
-				end
-			end, {
-				UseDispatchResult,
-				RecommendationIds,
-				FireAnalyticsEventFunction
-			}), HomePagePYMKPresenceFetchThrottleInterval)
-		})
-	end
+	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
+	UseCallbackWhenVisibleModule({
+		elementRef = UseRefResult,
+		scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
+		callback = UseThrottledCallbackFunction(function()
+			-- upvalues: UseStateResult2_1 (copy), UseStateResult1 (copy)
+			UseStateResult2_1(UseStateResult1 + 1)
+		end, HomePagePYMKPresenceFetchThrottleInterval)
+	})
 	ReactModule.useEffect(function()
 		-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), CountRecommendationIds (copy), RefreshCount (upval), p1 (copy), UseStateResult2 (copy)
 		FireAnalyticsEventFunction(EventNames.CarouselLoadedWithUsers, {
@@ -278,7 +245,7 @@ return ReactModule.memo(function(p1)
 	local UsePYMKCarouselUserEntitiesListModuleResult = UsePYMKCarouselUserEntitiesListModule(UsePYMKCarouselItemListModuleResult)
 	local UseContactsContextModuleResult = UseContactsContextModule(UsePYMKCarouselItemListModuleResult, if FFlagPymkCarouselExtendProps or FFlagLuaAppEnableSduiHomePage then RecommendationsById else nil)
 	local UseResult2 = ReactModule.useCallback(function(CreateRow, Entity, AbsolutePosition)
-		-- upvalues: ReactModule (upval), PYMKUserModule (upval), p1 (copy), FireAnalyticsEventFunction (copy), UseMemoResult1 (ref), FFlagPymkCarouselPresenceStoreMigrationModule (upval), v1 (ref), FFlagPymkCarouselExtendProps (upval), FFlagLuaAppEnableSduiHomePage (upval), RecommendationsById (ref), FFlagProfilePlatformSeededPymk (upval)
+		-- upvalues: ReactModule (upval), PYMKUserModule (upval), p1 (copy), FireAnalyticsEventFunction (copy), UseMemoResult1 (ref), UseStateResult1 (copy), FFlagPymkCarouselExtendProps (upval), FFlagLuaAppEnableSduiHomePage (upval), RecommendationsById (ref), FFlagProfilePlatformSeededPymk (upval)
 		return ReactModule.createElement(PYMKUserModule, {
 			createRow = CreateRow,
 			entity = Entity,
@@ -288,15 +255,14 @@ return ReactModule.memo(function(p1)
 			recommendationSessionId = p1.recommendationSessionId,
 			openProfilePeekView = p1.openProfilePeekView,
 			impressionsTag = UseMemoResult1,
-			forceFetchUserPresence = if FFlagPymkCarouselPresenceStoreMigrationModule then v1 else nil,
+			forceFetchUserPresence = UseStateResult1,
 			recommendation = if (FFlagPymkCarouselExtendProps or FFlagLuaAppEnableSduiHomePage) and RecommendationsById then RecommendationsById[tostring(Entity.id)] else nil,
 			analyticsSurface = if FFlagPymkCarouselExtendProps then p1.analyticsSurface else nil,
 			seedUserDisplayName = if FFlagProfilePlatformSeededPymk then p1.seedUserDisplayName else nil
 		})
 	end, {
 		p1.showToast, FireAnalyticsEventFunction, p1.recommendationSessionId,
-		p1.openProfilePeekView,
-		if FFlagPymkCarouselPresenceStoreMigrationModule then v1 else nil,
+		p1.openProfilePeekView, UseStateResult1,
 		if FFlagPymkCarouselExtendProps or FFlagLuaAppEnableSduiHomePage then RecommendationsById else nil,
 		if FFlagPymkCarouselExtendProps then p1.analyticsSurface else nil,
 		if FFlagProfilePlatformSeededPymk then p1.seedUserDisplayName else nil,

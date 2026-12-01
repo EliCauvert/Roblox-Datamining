@@ -21,7 +21,6 @@ local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfi
 local UserProfileHeaderModule = require(ProfilePlatform.Components.UserProfileHeader.UserProfileHeader)
 local FFlagMoveInExperienceModeToEditProfile = require(Parent.SharedFlags).FFlagMoveInExperienceModeToEditProfile
 local EnumsModule1 = require(Parent.EditProfile.Enums)
-local FFlagAddPlatformNameToProfileHeader = require(Parent.SharedFlags).FFlagAddPlatformNameToProfileHeader
 local UserProfilesModule = require(Parent.UserProfiles)
 local UseUserProfilesFetchFunction = UserProfilesModule.Hooks.useUserProfilesFetch
 
@@ -32,7 +31,7 @@ local function _(p1, p2, p3)
 end
 
 return function(p1)
-	-- upvalues: UseProfileWrapperContextModule (copy), UseNavigationFunction (copy), UseDispatchFunction (copy), ReactModule (copy), UseProfileAnalyticsContextModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), ConstantsModule (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), FFlagAddPlatformNameToProfileHeader (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), EventNamesModule (copy), EnumsModule1 (copy), SocialStopwatchModule (copy), SetAliasModule (copy), UseEffectOnceFunction (copy), NetworkingUsersModule (copy), FFlagMoveInExperienceModeToEditProfile (copy), UserProfileHeaderModule (copy)
+	-- upvalues: UseProfileWrapperContextModule (copy), UseNavigationFunction (copy), UseDispatchFunction (copy), ReactModule (copy), UseProfileAnalyticsContextModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), ConstantsModule (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), EventNamesModule (copy), EnumsModule1 (copy), SocialStopwatchModule (copy), SetAliasModule (copy), UseEffectOnceFunction (copy), NetworkingUsersModule (copy), FFlagMoveInExperienceModeToEditProfile (copy), UserProfileHeaderModule (copy)
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
 	local UseNavigationResult = UseNavigationFunction()
 	local UseDispatchResult = UseDispatchFunction()
@@ -41,20 +40,17 @@ return function(p1)
 	local ProfileId = UseProfileWrapperContextModuleResult.profileId
 	local RbxthumbWithTypeSizeAndOptions = GetRbxthumbWithTypeSizeAndOptionsFunction(ProfileId, Constants.RbxthumbTypes.Avatar, ConstantsModule.AVATAR_THUMBNAIL_SIZE)
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(EnumsModule.Components.UserProfileHeader)
-	local v1 = nil
+	local PlatformName = nil
+	local UseUserProfilesFetchResult = UseUserProfilesFetchFunction({
+		userIds = { ProfileId },
+		query = UserProfilesModule.Queries.userProfilesDisplayUserPlatformNamesByUserIds
+	})
 	
-	if FFlagAddPlatformNameToProfileHeader then
-		local UseUserProfilesFetchResult = UseUserProfilesFetchFunction({
-			userIds = { ProfileId },
-			query = UserProfilesModule.Queries.userProfilesDisplayUserPlatformNamesByUserIds
-		})
+	if UseUserProfilesFetchResult.data then
+		local PlatformNameFromId = UserProfilesModule.Selectors.getPlatformNameFromId(UseUserProfilesFetchResult.data, ProfileId)
 		
-		if UseUserProfilesFetchResult.data then
-			local PlatformNameFromId = UserProfilesModule.Selectors.getPlatformNameFromId(UseUserProfilesFetchResult.data, ProfileId)
-			
-			if PlatformNameFromId and PlatformNameFromId ~= "" then
-				v1 = PlatformNameFromId
-			end
+		if PlatformNameFromId and PlatformNameFromId ~= "" then
+			PlatformName = PlatformNameFromId
 		end
 	end
 	local UseResult = ReactModule.useCallback(function()
@@ -133,7 +129,7 @@ return function(p1)
 	config.shouldDisplayUserProfileSettings = if FFlagMoveInExperienceModeToEditProfile then nil else HasUserProfileSettings
 	config.isInExperienceNameEnabled = if FFlagMoveInExperienceModeToEditProfile then nil else IsInExperienceNameEnabled
 	config.shouldDisplayCounts = HasCounts
-	config.platformName = if FFlagAddPlatformNameToProfileHeader then v1 else nil
+	config.platformName = PlatformName
 	
 	return CreateElementFunction(UserProfileHeaderModule, config)
 end

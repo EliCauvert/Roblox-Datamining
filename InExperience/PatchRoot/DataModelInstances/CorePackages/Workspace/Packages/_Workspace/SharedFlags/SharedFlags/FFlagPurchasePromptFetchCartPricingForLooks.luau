@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("PurchasePromptFetchCartPricingForLooks3", false)
+﻿return game:DefineFastFlag("PurchasePromptFetchCartPricingForLooks4", false)

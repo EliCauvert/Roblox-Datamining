@@ -9,6 +9,7 @@ local Default = require(Parent.CredentialsProtocol).CredentialsProtocol.default
 local Logger = require(Parent.Loggers).Logger
 local PasskeyConstantsModule = require(AuthCommon.Common.PasskeyConstants)
 local FFlagEmitPasskeyRegistrationSourceOnFinish = require(Parent.SharedFlags).FFlagEmitPasskeyRegistrationSourceOnFinish
+local FFlagPasskeyRegistrationTimeoutGuardModule = require(AuthCommon.Flags.FFlagPasskeyRegistrationTimeoutGuard)
 
 local function _(): string
 	-- upvalues: Url (copy)
@@ -57,9 +58,9 @@ local function startPasskeyRegistration(Callback, p1, IsSilentUpgrade)
 end
 
 return function(p1, p2, IsSilentPasskeyUpgrade, p3)
-	-- upvalues: startPasskeyRegistration (copy), HttpService (copy), UserInputService (copy), Base64Module (copy), Default (copy), PromiseModule (copy), PasskeyConstantsModule (copy), Logger (copy), FFlagEmitPasskeyRegistrationSourceOnFinish (copy), finishPasskeyRegistration (copy)
+	-- upvalues: startPasskeyRegistration (copy), HttpService (copy), UserInputService (copy), Base64Module (copy), Default (copy), FFlagPasskeyRegistrationTimeoutGuardModule (copy), PromiseModule (copy), PasskeyConstantsModule (copy), Logger (copy), FFlagEmitPasskeyRegistrationSourceOnFinish (copy), finishPasskeyRegistration (copy)
 	return startPasskeyRegistration(p1, p2, IsSilentPasskeyUpgrade):andThen(function(Result)
-		-- upvalues: HttpService (upval), IsSilentPasskeyUpgrade (copy), UserInputService (upval), Base64Module (upval), Default (upval), PromiseModule (upval), PasskeyConstantsModule (upval), Logger (upval), FFlagEmitPasskeyRegistrationSourceOnFinish (upval), p3 (copy), finishPasskeyRegistration (upval), p1 (copy)
+		-- upvalues: HttpService (upval), IsSilentPasskeyUpgrade (copy), UserInputService (upval), Base64Module (upval), Default (upval), FFlagPasskeyRegistrationTimeoutGuardModule (upval), PromiseModule (upval), PasskeyConstantsModule (upval), Logger (upval), FFlagEmitPasskeyRegistrationSourceOnFinish (upval), p3 (copy), finishPasskeyRegistration (upval), p1 (copy)
 		local Data = HttpService:JSONDecode(Result.creationOptions)
 		local SessionId = Result.sessionId
 		local Number: number? = tonumber(Data.publicKey.timeout)
@@ -72,7 +73,14 @@ return function(p1, p2, IsSilentPasskeyUpgrade, p3)
 			Data.publicKey.user.id = Base64Module.FromUrlSafeBase64(Data.publicKey.user.id)
 		end
 		return Default:registerCredentials(Default.CredentialsTypes.FIDO2, HttpService:JSONEncode(Data), Number / 1000):andThen(function(Result)
-			-- upvalues: HttpService (upval), PromiseModule (upval), PasskeyConstantsModule (upval), Logger (upval), Base64Module (upval), SessionId (copy), FFlagEmitPasskeyRegistrationSourceOnFinish (upval), p3 (upval), finishPasskeyRegistration (upval), p1 (upval)
+			-- upvalues: FFlagPasskeyRegistrationTimeoutGuardModule (upval), PromiseModule (upval), PasskeyConstantsModule (upval), HttpService (upval), Logger (upval), Base64Module (upval), SessionId (copy), FFlagEmitPasskeyRegistrationSourceOnFinish (upval), p3 (upval), finishPasskeyRegistration (upval), p1 (upval)
+			if FFlagPasskeyRegistrationTimeoutGuardModule and Result == nil then
+				return PromiseModule.reject({
+					body = "Null result",
+					name = PasskeyConstantsModule.USER_OS_DIALOG_ERROR_NAME,
+					source = PasskeyConstantsModule.CREDENTIALS_PROTOCOL_REGISTER_CREDENTIALS_EMPTY_RESPONSE
+				})
+			end
 			local Data = HttpService:JSONDecode(Result)
 			
 			if Data == nil or next(Data) == nil then

@@ -3769,6 +3769,7 @@ Feature.GameJoin.Description.DifferentServer,Kamu akan memulai di server yang be
 Feature.GameJoin.Label.PlayTogether,Kamu bisa bermain bersama
 Feature.GameJoin.Label.PlayTogetherSoon,Kamu bisa segera bermain bersama
 Feature.GameJoin.Label.Played,pernah dimainkan
+Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,Baru-baru ini kalian bermain bersama
 Feature.GamePage.Action.BackToTop,Kembali ke atas
 Feature.GamePage.Label.Ad,
@@ -3785,9 +3786,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,"Controller untuk pengguna ""%s""
 Feature.GamepadDisconnect.Label.Title,Tidak ada controller
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,Batalkan Permintaan Bergabung
+Feature.Groups.Action.ClaimOwnership,Klaim Kepemilikan
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,Konfigurasi Komunitas
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,Buat Komunitas
+Feature.Groups.Action.DeactivateGroup,Nonaktifkan Grup
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,Bergabung ke Komunitas
 Feature.Groups.Action.LeaveGroup,Keluar dari Komunitas
@@ -3798,43 +3802,72 @@ Feature.Groups.Action.RemovePrimary,Hapus Utama
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,Berhenti Mengikuti
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,Permintaan bergabungmu sedang pending review oleh komunitas.
+Feature.Groups.Description.LeaveGroupWarning,Kamu yakin ingin keluar dari komunitas ini?
+Feature.Groups.Description.MakePrimaryGroupWarning,Kamu yakin ingin membuat komunitas ini sebagai komunitas utamamu?
 Feature.Groups.Description.NotEligibleToJoin,Akunmu tidak dapat bergabung ke komunitas ini.
 Feature.Groups.Description.PremiumMaxGroups,Jumlah komunitas yang kamu ikuti sudah mencapai maksimum.
+Feature.Groups.Description.RemovePrimaryGroupWarning,Kamu yakin ingin menghapus komunitas utamamu?
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,Kamu harus memiliki akun selama 1 hari sebelum dapat bergabung ke komunitas ini.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,Kamu harus memiliki akun selama 30 hari sebelum dapat bergabung ke komunitas ini.
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,Kamu harus memiliki akun selama 7 hari sebelum dapat bergabung ke komunitas ini.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,Kamu harus memiliki akun selama 3 hari sebelum dapat bergabung ke komunitas ini.
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,Kamu harus memiliki akun selama 90 hari sebelum dapat bergabung ke komunitas ini.
+Feature.Groups.Description.VerificationHigh,Pengguna harus memverifikasi ID sebelum bergabung
+Feature.Groups.Description.VerificationLow,"Pengguna harus memverifikasi nomor ponsel, alamat email, atau ID sebelum bergabung"
+Feature.Groups.Description.VerificationMedium,"Pengguna harus memverifikasi ID, atau nomor ponsel dan alamat email sebelum bergabung"
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,Jadikan Komunitas Utama
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,Komunitas Saya
 Feature.Groups.Heading.Primary,Utama
+Feature.Groups.Heading.Rank,Peringkat
+Feature.Groups.Heading.RemovePrimaryGroup,Hapus Komunitas Utama
 Feature.Groups.Heading.SocialLinksNew,Link media sosial
 Feature.Groups.Heading.SocialMedia,Media Sosial
 Feature.Groups.Heading.VerificationRequired,Verifikasi Akun Diperlukan
 Feature.Groups.Label.ByOwnerWithFormat,Milik {ownerName}
+Feature.Groups.Label.ChangeOwner,Transfer Grup
 Feature.Groups.Label.Follower,pengikut
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,
 Feature.Groups.Label.GroupClosed,Komunitas Ditutup
+Feature.Groups.Label.GroupDeactivated,Komunitas ini telah dinonaktifkan
 Feature.Groups.Label.GroupLocked,Komunitas ini telah dikunci
 Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,anggota
 Feature.Groups.Label.MemberLowerCasePlural,
+Feature.Groups.Label.NoBioYet,Belum ada bio.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Nama sebelumnya
 Feature.Groups.Label.SearchMyGroups,Cari Komunitas Saya
 Feature.Groups.Message.BannedFromGroup,Kamu telah diblokir dari komunitas ini.
+Feature.Groups.Message.ClaimOwnershipError,Tidak bisa mengeklaim kepemilikan komunitas.
+Feature.Groups.Message.ClaimOwnershipSuccess,Berhasil mengeklaim kepemilikan komunitas.
+Feature.Groups.Message.DefaultError,Terjadi Eror.
+Feature.Groups.Message.FollowSuccess,Sekarang mengikuti {name}
+Feature.Groups.Message.GracefulDegradationCommunities,"Karena traffic yang tinggi, kami menampilkan ruang komunitas versi sederhana. Periksa kembali nanti untuk melihat tampilan lengkapnya."
+Feature.Groups.Message.GracefulDegradationTitle,Fitur Komunitas Dikurangi
 Feature.Groups.Message.GroupClosed,Kamu tidak bisa bergabung ke komunitas tertutup.
+Feature.Groups.Message.GroupMembershipsUnavailableError,Sistem keanggotaan komunitas tidak berfungsi untuk sementara. Coba lagi nanti.
+Feature.Groups.Message.GroupRestricted,Komunitas ini tidak tersedia di wilayahmu
+Feature.Groups.Message.JoinGroupError,Tidak bisa bergabung ke komunitas.
+Feature.Groups.Message.JoinGroupPendingSuccess,"Meminta bergabung ke komunitas, permintaanmu pending."
+Feature.Groups.Message.JoinGroupSuccess,Berhasil bergabung ke komunitas.
+Feature.Groups.Message.LeaveGroupError,Tidak bisa keluar dari komunitas.
 Feature.Groups.Message.LoadGroupListError,Tidak bisa me-load daftar komunitas.
+Feature.Groups.Message.MakePrimaryError,Tidak bisa membuat komunitas utama.
 Feature.Groups.Message.NoGroupsFound,Tidak ada komunitas.
 Feature.Groups.Message.NotInAnyGroups,Kamu bukan anggota komunitas mana pun.
 Feature.Groups.Message.PinLocked,Kamu tidak dapat melakukan tindakan ini dengan PIN terkunci. Buka kunci PIN di halaman Pengaturan Akun.
+Feature.Groups.Message.RemovePrimaryError,Tidak bisa menghapus komunitas utama.
+Feature.Groups.Message.UnfollowError,Tidak dapat berhenti mengikuti.
 Feature.Groups.Modal.ContentTextHigh,"Verifikasi akunmu untuk bergabung di komunitas ini.
 
 1. Buka Info Akun > Verifikasi Identitas
@@ -5559,7 +5592,7 @@ InGame.PlayerList.FriendsEmpty,Belum ada temanmu yang memainkan pengalaman virtu
 InGame.PlayerList.Leaderboard,
 InGame.PlayerList.LeaderboardUnavailable,Papan peringkat tidak tersedia. Coba lagi nanti.
 InGame.PlayerList.Players,
-InGame.PlayerList.RankHeader,Peringkat
+InGame.PlayerList.RankHeader,
 InGame.PlayerList.Retry,
 InGame.Presence.Label.InGame,
 InGame.Presence.Label.InStudio,Dalam Studio

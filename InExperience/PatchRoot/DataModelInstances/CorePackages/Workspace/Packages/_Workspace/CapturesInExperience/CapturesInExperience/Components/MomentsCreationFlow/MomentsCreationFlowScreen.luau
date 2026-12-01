@@ -134,7 +134,6 @@ else
 	local CreationFlowContextProvider = MomentsCreationFlowModule.CreationFlowContextProvider
 	local CreationFlowLocalization = MomentsCreationFlowModule.CreationFlowLocalization
 	local CreationFlowScreen = MomentsCreationFlowModule.CreationFlowScreen
-	local FFlagMomentsCreationBackCta = require(Parent1.MomentsCommon).Flags.FFlagMomentsCreationBackCta
 	local config1 = {
 		[CreationFlowLocalization.CommunityStandardsText] = "Feature.Moments.Description.CommunityStandards",
 		[CreationFlowLocalization.CreationTooltip] = "Feature.Moments.Tooltip.Creation",
@@ -158,8 +157,8 @@ else
 		[CreationFlowLocalization.PostRemovedTitle] = "Feature.Moments.Title.MomentRemoved",
 		[CreationFlowLocalization.PublishingCtaContinue] = "Feature.Moments.Action.Continue",
 		[CreationFlowLocalization.PublishingCtaPrimary] = "Feature.Moments.Action.Post",
-		[CreationFlowLocalization.PublishingCtaReturn] = if FFlagMomentsCreationBackCta then "Feature.Moments.Action.Back" else "Feature.Moments.Action.Return",
-		[CreationFlowLocalization.PublishingCtaSecondary] = if FFlagMomentsCreationBackCta then "Feature.Moments.Action.Back" else "Feature.Moments.Action.ReturnToEditing",
+		[CreationFlowLocalization.PublishingCtaReturn] = "Feature.Moments.Action.Back",
+		[CreationFlowLocalization.PublishingCtaSecondary] = "Feature.Moments.Action.Back",
 		[CreationFlowLocalization.PublishingDescription] = "Feature.Moments.Description.PublishMoment",
 		[CreationFlowLocalization.StayFriendlyModeration] = "Feature.Moments.Description.StayFriendly"
 	}

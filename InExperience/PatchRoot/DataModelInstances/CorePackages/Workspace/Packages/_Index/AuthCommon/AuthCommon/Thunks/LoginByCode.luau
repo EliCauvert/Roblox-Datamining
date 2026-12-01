@@ -101,7 +101,7 @@ return function(p1, Cvalue, p2, CaptchaCallback, p3, SecurityQuestionsCallback, 
 				Entry = GetLoginByUsernameErrorMessageModule(Code)
 				LoggingProtocolModule.default:logRobloxTelemetryEvent(LoginByUsernameSSOErrorsTelemetryModule, nil, {
 					ssoErrorCode = Code,
-					msgShown = if Entry[1] then Entry[1] else Entry
+					msgShown = if type(Entry) == "table" then Entry[1] else Entry
 				})
 			end
 			return PromiseModule.reject({

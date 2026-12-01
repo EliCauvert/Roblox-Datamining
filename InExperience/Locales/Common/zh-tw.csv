@@ -3770,6 +3770,7 @@ Feature.GameJoin.Description.DifferentServer,你將在不同的伺服器上開�
 Feature.GameJoin.Label.PlayTogether,你們可以一起玩
 Feature.GameJoin.Label.PlayTogetherSoon,你們很快就可以一起玩了
 Feature.GameJoin.Label.Played,已玩過
+Feature.GameJoin.Label.PlayedWith,一起玩過的對象
 Feature.GameJoin.Label.RecentCoplay,你們最近一起玩過
 Feature.GamePage.Action.BackToTop,回到頂端
 Feature.GamePage.Label.Ad,
@@ -3786,9 +3787,12 @@ Feature.GamepadDisconnect.Label.MessageGeneric,使用者「%s」的控制器已�
 Feature.GamepadDisconnect.Label.Title,缺少控制器
 Feature.Groups.Action.Cancel,
 Feature.Groups.Action.CancelRequest,取消申請
+Feature.Groups.Action.ClaimOwnership,成為主人
 Feature.Groups.Action.Close,
+Feature.Groups.Action.ConfigureGroup,設定社群
 Feature.Groups.Action.Continue,
 Feature.Groups.Action.CreateGroup,建立社群
+Feature.Groups.Action.DeactivateGroup,停用群組
 Feature.Groups.Action.Follow,
 Feature.Groups.Action.JoinGroup,加入社群
 Feature.Groups.Action.LeaveGroup,離開社群
@@ -3799,43 +3803,72 @@ Feature.Groups.Action.RemovePrimary,解除主要群組
 Feature.Groups.Action.SeeAll,
 Feature.Groups.Action.Unfollow,取消追蹤
 Feature.Groups.Action.ViewGroup,
+Feature.Groups.Action.Yes,
 Feature.Groups.Description.JoinGroupPending,正在等待社群審核你的加入請求。
+Feature.Groups.Description.LeaveGroupWarning,確定要離開這個社群？
+Feature.Groups.Description.MakePrimaryGroupWarning,確定要將此社群設為主要社群？
 Feature.Groups.Description.NotEligibleToJoin,你的帳號無法加入此社群。
 Feature.Groups.Description.PremiumMaxGroups,您加入的社群數量已達上限。
+Feature.Groups.Description.RemovePrimaryGroupWarning,確定要移除您的主要社群？
 Feature.Groups.Description.RequiresAccountTenureTooltipOneDay,必須擁有帳號達 1 天，才能加入此社群。
 Feature.Groups.Description.RequiresAccountTenureTooltipOneMonth,必須擁有帳號達 30 天，才能加入此社群。
 Feature.Groups.Description.RequiresAccountTenureTooltipOneWeek,必須擁有帳號達 7 天，才能加入此社群。
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeDays,必須擁有帳號達 3 天，才能加入此社群。
 Feature.Groups.Description.RequiresAccountTenureTooltipThreeMonths,必須擁有帳號達 90 天，才能加入此社群。
+Feature.Groups.Description.VerificationHigh,使用者必須先通過 ID 驗證，才能加入
+Feature.Groups.Description.VerificationLow,使用者必須先驗證手機號碼、電子郵件地址或通過 ID 驗證，才能加入
+Feature.Groups.Description.VerificationMedium,使用者必須先通過 ID 驗證，或是驗證手機號碼和電子郵件地址，才能加入
 Feature.Groups.Heading.Community,
 Feature.Groups.Heading.Followers,
 Feature.Groups.Heading.Groups,
+Feature.Groups.Heading.LeaveGroup,
+Feature.Groups.Heading.MakePrimaryGroup,設為主要社群
 Feature.Groups.Heading.Members,
 Feature.Groups.Heading.MyGroups,我的社群
 Feature.Groups.Heading.Primary,主要
+Feature.Groups.Heading.Rank,階級
+Feature.Groups.Heading.RemovePrimaryGroup,移除主要社群
 Feature.Groups.Heading.SocialLinksNew,社交連結
 Feature.Groups.Heading.SocialMedia,社交媒體
 Feature.Groups.Heading.VerificationRequired,必須驗證帳號
 Feature.Groups.Label.ByOwnerWithFormat,所有者：{ownerName}
+Feature.Groups.Label.ChangeOwner,轉移群組
 Feature.Groups.Label.Follower,
 Feature.Groups.Label.FollowerCapital,
 Feature.Groups.Label.FollowerCapitalPlural,
 Feature.Groups.Label.FollowerPlural,
 Feature.Groups.Label.GroupClosed,社群已關閉
+Feature.Groups.Label.GroupDeactivated,此社群已停用
 Feature.Groups.Label.GroupLocked,此社群已被鎖定
 Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
+Feature.Groups.Label.NoBioYet,尚無簡介。
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,先前名稱
 Feature.Groups.Label.SearchMyGroups,搜尋我的社群
 Feature.Groups.Message.BannedFromGroup,您已被此社群封鎖。
+Feature.Groups.Message.ClaimOwnershipError,無法取得社群所有權。
+Feature.Groups.Message.ClaimOwnershipSuccess,成功取得社群所有權。
+Feature.Groups.Message.DefaultError,發生錯誤。
+Feature.Groups.Message.FollowSuccess,正在追蹤 {name}
+Feature.Groups.Message.GracefulDegradationCommunities,由於使用量較大，我們目前顯示的是簡化版社群空間。請稍後返回檢視完整內容。
+Feature.Groups.Message.GracefulDegradationTitle,社群功能減少
 Feature.Groups.Message.GroupClosed,您無法加入封閉的社群。
+Feature.Groups.Message.GroupMembershipsUnavailableError,暫時無法使用社群會員資格系統。請稍後再試。
+Feature.Groups.Message.GroupRestricted,您所在的區域無法使用此社群
+Feature.Groups.Message.JoinGroupError,無法加入社群。
+Feature.Groups.Message.JoinGroupPendingSuccess,已請求加入社群，您的請求正在等待審核。
+Feature.Groups.Message.JoinGroupSuccess,成功加入社群。
+Feature.Groups.Message.LeaveGroupError,無法離開社群。
 Feature.Groups.Message.LoadGroupListError,無法載入社群清單。
+Feature.Groups.Message.MakePrimaryError,無法設為主要社群。
 Feature.Groups.Message.NoGroupsFound,找不到社群。
 Feature.Groups.Message.NotInAnyGroups,您不是任何社群的成員。
 Feature.Groups.Message.PinLocked,PIN 碼鎖定時無法執行此操作，請在帳號設定頁面解鎖 PIN 碼。
+Feature.Groups.Message.RemovePrimaryError,無法移除主要社群。
+Feature.Groups.Message.UnfollowError,無法取消追蹤。
 Feature.Groups.Modal.ContentTextHigh,"請驗證帳號以加入此社群。
 
 1. 前往「帳號資訊」>「身分驗證」
@@ -4118,7 +4151,7 @@ Feature.Moments.Label.LinkCopyFailed,無法複製連結。
 Feature.Moments.Label.ModeratedRodeoBody,由於違反《社群標準》，我們已將此「美好時光」移除。如要繼續對外顯示「美好時光」，請務必瞭解並遵守規範。
 Feature.Moments.Label.MomentDeletedBody,
 Feature.Moments.Label.MomentDeletedTitle,
-Feature.Moments.Label.MomentFailedToPostBody,發生錯誤。
+Feature.Moments.Label.MomentFailedToPostBody,
 Feature.Moments.Label.MomentFailedToPostTitle,無法張貼美好時光
 Feature.Moments.Label.MomentNoLongerAvailable,此美好時光已無法使用。
 Feature.Moments.Label.MomentPublishedBody,「美好時光」已成功發佈。

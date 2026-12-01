@@ -31,6 +31,8 @@ local CapturePreviewTileModule = require(CoreScriptsPlayerFeedback.Components.Ca
 local CapturePickerGridModule = require(CoreScriptsPlayerFeedback.Components.CapturePickerGrid)
 local CapturePickerPreviewModule = require(CoreScriptsPlayerFeedback.Components.CapturePickerPreview)
 local GetCaptureKeyModule = require(CoreScriptsPlayerFeedback.Utils.getCaptureKey)
+local PlayerSupportFieldsModule = require(CoreScriptsPlayerFeedback.Components.PlayerSupportFields)
+local FFlagPlayerSupportSharedFormFieldsModule = require(CoreScriptsPlayerFeedback.Flags.FFlagPlayerSupportSharedFormFields)
 local MemoResult = ReactModule.memo(function(p1)
 	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), CapturePreviewTileModule (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), IconVariant (copy), Text (copy), View (copy), Button (copy), ButtonVariant (copy), InputSize (copy)
 	local UseTokensResult = UseTokensFunction()
@@ -174,7 +176,7 @@ end)
 local PLAYERSUPPORTCATEGORIESREQUIRINGUSERID = ConstantsModule.PLAYER_SUPPORT_CATEGORIES_REQUIRING_USER_ID
 
 return (ReactModule.memo(function(p2)
-	-- upvalues: UseTokensFunction (copy), FFlagEnablePlayerSupportCaptureAttachmentsModule (copy), UseCaptureUploadsModule (copy), UseGalleryCapturesModule (copy), ReactModule (copy), ConstantsModule (copy), UseLocalizationFunction (copy), FFlagEnablePlayerSupportSuggestionCategoryModule (copy), PLAYERSUPPORTCATEGORIESREQUIRINGUSERID (copy), GetCaptureKeyModule (copy), FFlagPlayerSupportPromptEventIngestModule (copy), PlayerSupportPromptTelemetryModule (copy), UseEscapeDismissModule (copy), Dialog (copy), CapturePickerPreviewModule (copy), CapturePickerGridModule (copy), View (copy), Text (copy), Dropdown (copy), InputSize (copy), InputVariant (copy), TextArea (copy), MemoResult (copy), Checkbox (copy), ButtonVariant (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagEnablePlayerSupportCaptureAttachmentsModule (copy), UseCaptureUploadsModule (copy), UseGalleryCapturesModule (copy), ReactModule (copy), ConstantsModule (copy), UseLocalizationFunction (copy), FFlagEnablePlayerSupportSuggestionCategoryModule (copy), PLAYERSUPPORTCATEGORIESREQUIRINGUSERID (copy), GetCaptureKeyModule (copy), FFlagPlayerSupportPromptEventIngestModule (copy), PlayerSupportPromptTelemetryModule (copy), UseEscapeDismissModule (copy), FFlagPlayerSupportSharedFormFieldsModule (copy), MemoResult (copy), Dialog (copy), CapturePickerPreviewModule (copy), CapturePickerGridModule (copy), View (copy), Text (copy), PlayerSupportFieldsModule (copy), Dropdown (copy), InputSize (copy), InputVariant (copy), TextArea (copy), Checkbox (copy), ButtonVariant (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Description = p2.description
 	local SetDescription = p2.setDescription
@@ -185,17 +187,17 @@ return (ReactModule.memo(function(p2)
 	local v1 = nil
 	local v2 = nil
 	local v3 = nil
-	local Callback = nil
-	local SelectedKeys = nil
 	local Callback1 = nil
+	local SelectedKeys = nil
+	local Callback = nil
 	local Capture = nil
 	local Callback2 = nil
 	
 	if FFlagEnablePlayerSupportCaptureAttachmentsModule then
 		v1 = UseCaptureUploadsModule()
 		v2 = UseGalleryCapturesModule()
-		v3, Callback = ReactModule.useState(false)
-		SelectedKeys, Callback1 = ReactModule.useState({})
+		v3, Callback1 = ReactModule.useState(false)
+		SelectedKeys, Callback = ReactModule.useState({})
 		Capture, Callback2 = ReactModule.useState(nil)
 	end
 	local MINFEEDBACKLENGTH = ConstantsModule.MIN_FEEDBACK_LENGTH
@@ -271,23 +273,23 @@ return (ReactModule.memo(function(p2)
 	local UseMemoResult = {}
 	local Count = 0
 	local v4 = false
+	local OnPickerOpen = nil
 	local UseResult = nil
-	local UseResult1 = nil
 	local OnActivated: (() -> ())? = nil
 	
 	if FFlagEnablePlayerSupportCaptureAttachmentsModule then
-		UseResult = ReactModule.useCallback(function()
-			-- upvalues: Category (copy), Callback (ref)
+		OnPickerOpen = ReactModule.useCallback(function()
+			-- upvalues: Category (copy), Callback1 (ref)
 			if Category ~= "" then
-				Callback(true)
+				Callback1(true)
 				
 				return
 			end
 		end, { Category })
 		ReactModule.useEffect(function()
-			-- upvalues: v3 (ref), Callback1 (ref), Callback2 (ref), v1 (ref), v2 (ref)
+			-- upvalues: v3 (ref), Callback (ref), Callback2 (ref), v1 (ref), v2 (ref)
 			if not v3 then
-				Callback1({})
+				Callback({})
 				Callback2(nil)
 				
 				return
@@ -297,7 +299,7 @@ return (ReactModule.memo(function(p2)
 			for uploadStatus in v1.uploadStatuses do
 				t[uploadStatus] = true
 			end
-			Callback1(t)
+			Callback(t)
 			Callback2(nil)
 			v2.load()
 		end, { v3 })
@@ -314,10 +316,10 @@ return (ReactModule.memo(function(p2)
 		end, { v2.captures, SelectedKeys })
 		Count = #UseMemoResult
 		v4 = Count >= 5
-		UseResult1 = ReactModule.useCallback(function(p3)
-			-- upvalues: GetCaptureKeyModule (upval), Callback1 (ref), v4 (ref)
+		UseResult = ReactModule.useCallback(function(p3)
+			-- upvalues: GetCaptureKeyModule (upval), Callback (ref), v4 (ref)
 			local CaptureKeyModule = GetCaptureKeyModule(p3)
-			Callback1(function(Tbl)
+			Callback(function(Tbl)
 				-- upvalues: CaptureKeyModule (copy), v4 (upval)
 				local IsEntry = Tbl[CaptureKeyModule] == true
 				
@@ -340,10 +342,10 @@ return (ReactModule.memo(function(p2)
 		local HasNextEntry = next(v1.uploadStatuses) ~= nil
 		
 		OnActivated = function()
-			-- upvalues: Count (ref), HasNextEntry (copy), v1 (ref), UseMemoResult (ref), Callback (ref)
+			-- upvalues: Count (ref), HasNextEntry (copy), v1 (ref), UseMemoResult (ref), Callback1 (ref)
 			if Count ~= 0 or HasNextEntry then
 				v1.onCapturesAdded(UseMemoResult)
-				Callback(false)
+				Callback1(false)
 				
 				return
 			end
@@ -362,7 +364,7 @@ return (ReactModule.memo(function(p2)
 			}
 		})
 	end
-	local NoV47: boolean = MINFEEDBACKLENGTH <= #Description and (#Description <= MAXPLAYERSUPPORTLENGTH and (Category ~= "" and (if v1 then not v1.anyUploading and (not v1 or not v1.hasNonModerationFailure) else not v1 or not v1.hasNonModerationFailure)))
+	local NoV49: boolean = MINFEEDBACKLENGTH <= #Description and (#Description <= MAXPLAYERSUPPORTLENGTH and (Category ~= "" and (if v1 then not v1.anyUploading and (not v1 or not v1.hasNonModerationFailure) else not v1 or not v1.hasNonModerationFailure)))
 	
 	if FFlagPlayerSupportPromptEventIngestModule then
 		ReactModule.useEffect(function()
@@ -375,9 +377,9 @@ return (ReactModule.memo(function(p2)
 			})
 		end, {})
 	end
-	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: NoV47 (copy), FFlagPlayerSupportPromptEventIngestModule (upval), PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry (copy), Description (copy), FFlagEnablePlayerSupportCaptureAttachmentsModule (upval), v1 (ref), p2 (copy)
-		if not NoV47 then return end
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: NoV49 (copy), FFlagPlayerSupportPromptEventIngestModule (upval), PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry (copy), Description (copy), FFlagEnablePlayerSupportCaptureAttachmentsModule (upval), v1 (ref), p2 (copy)
+		if not NoV49 then return end
 		if FFlagPlayerSupportPromptEventIngestModule then
 			PlayerSupportPromptTelemetryModule.log({
 				action = PlayerSupportPromptTelemetryModule.Action.Submitted,
@@ -416,13 +418,13 @@ return (ReactModule.memo(function(p2)
 		p2.closePrompt()
 	end, if FFlagPlayerSupportPromptEventIngestModule then {
 		Description, Category, IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
-		IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry, NoV47, v1 or false,
+		IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry, NoV49, v1 or false,
 		p2.closePrompt
 	} else {
-		Description, Category, IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1, NoV47,
+		Description, Category, IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1, NoV49,
 		v1 or false, p2.closePrompt
 	})
-	local UseResult3 = ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: p2 (copy)
 		pcall(function()
 			local SocialService = game:GetService("SocialService")
@@ -434,8 +436,8 @@ return (ReactModule.memo(function(p2)
 		p2.onFormAbandoned()
 		p2.closePrompt()
 	end, { p2.closePrompt, p2.onFormAbandoned })
-	local UseResult4 = if FFlagPlayerSupportPromptEventIngestModule then ReactModule.useCallback(function()
-		-- upvalues: PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (copy), Description (copy), UseResult3 (copy)
+	local UseResult3 = if FFlagPlayerSupportPromptEventIngestModule then ReactModule.useCallback(function()
+		-- upvalues: PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (copy), Description (copy), UseResult2 (copy)
 		PlayerSupportPromptTelemetryModule.log({
 			action = PlayerSupportPromptTelemetryModule.Action.Dismissed,
 			dismissMethod = PlayerSupportPromptTelemetryModule.DismissMethod.DialogClose,
@@ -443,15 +445,15 @@ return (ReactModule.memo(function(p2)
 			shareUserId = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
 			descriptionLength = #Description
 		})
-		UseResult3()
+		UseResult2()
 	end, {
-		UseResult3,
+		UseResult2,
 		Category,
 		IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
 		Description
-	}) else UseResult3
-	local UseResult5 = if FFlagPlayerSupportPromptEventIngestModule then ReactModule.useCallback(function()
-		-- upvalues: PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (copy), Description (copy), UseResult3 (copy)
+	}) else UseResult2
+	local UseResult4 = if FFlagPlayerSupportPromptEventIngestModule then ReactModule.useCallback(function()
+		-- upvalues: PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (copy), Description (copy), UseResult2 (copy)
 		PlayerSupportPromptTelemetryModule.log({
 			action = PlayerSupportPromptTelemetryModule.Action.Dismissed,
 			dismissMethod = PlayerSupportPromptTelemetryModule.DismissMethod.Escape,
@@ -459,14 +461,14 @@ return (ReactModule.memo(function(p2)
 			shareUserId = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
 			descriptionLength = #Description
 		})
-		UseResult3()
+		UseResult2()
 	end, {
-		UseResult3,
+		UseResult2,
 		Category,
 		IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
 		Description
-	}) else UseResult3
-	local UseResult6 = ReactModule.useCallback(function()
+	}) else UseResult2
+	local UseResult5 = ReactModule.useCallback(function()
 		-- upvalues: FFlagPlayerSupportPromptEventIngestModule (upval), PlayerSupportPromptTelemetryModule (upval), Category (copy), IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1 (copy), Description (copy), p2 (copy)
 		if FFlagPlayerSupportPromptEventIngestModule then
 			PlayerSupportPromptTelemetryModule.log({
@@ -506,23 +508,30 @@ return (ReactModule.memo(function(p2)
 		p2.onFormAbandoned
 	} else { p2.closePrompt, p2.onFormAbandoned })
 	UseEscapeDismissModule("PlayerSupportPromptCancel", if FFlagEnablePlayerSupportCaptureAttachmentsModule then ReactModule.useCallback(function()
-		-- upvalues: Capture (ref), Callback2 (ref), v3 (ref), Callback (ref), UseResult5 (copy)
+		-- upvalues: Capture (ref), Callback2 (ref), v3 (ref), Callback1 (ref), UseResult4 (copy)
 		if Capture then
 			Callback2(nil)
 			
 			return
 		end
 		if v3 then
-			Callback(false)
+			Callback1(false)
 			
 			return
 		else
-			UseResult5()
+			UseResult4()
 		end
-	end, { Capture, v3, UseResult5 }) else UseResult5)
-	local CreateElementFunction = ReactModule.createElement
+	end, { Capture, v3, UseResult4 }) else UseResult4)
+	local Element = if FFlagPlayerSupportSharedFormFieldsModule and FFlagEnablePlayerSupportCaptureAttachmentsModule then ReactModule.createElement(MemoResult, {
+		maxSelections = 5,
+		uploadStatuses = v1.uploadStatuses,
+		category = Category,
+		onCaptureRemoved = v1.onCaptureRemoved,
+		onPickerOpen = OnPickerOpen
+	}) else nil
+	local CreateElementFunction1 = ReactModule.createElement
 	local Root = Dialog.Root
-	local config1 = { hasBackdrop = true, onClose = UseResult4 }
+	local config1 = { hasBackdrop = true, onClose = UseResult3 }
 	local config2 = {
 		Title = ReactModule.createElement(Dialog.Title, {
 			text = if FFlagEnablePlayerSupportCaptureAttachmentsModule and v3 and Capture ~= nil then if Capture.CaptureTime == nil then UseLocalizationResult.CapturesAdd else v5.dateTime elseif FFlagEnablePlayerSupportCaptureAttachmentsModule and v3 then UseLocalizationResult.CapturesAdd else UseLocalizationResult.Title
@@ -534,7 +543,7 @@ return (ReactModule.memo(function(p2)
 				isLoading = v2.isLoading,
 				hasMore = v2.hasMore,
 				selectedKeys = SelectedKeys,
-				onToggle = UseResult1,
+				onToggle = UseResult,
 				onPreview = function(p3)
 					-- upvalues: Callback2 (ref)
 					Callback2(p3)
@@ -559,11 +568,24 @@ return (ReactModule.memo(function(p2)
 						tag = "auto-xy",
 						LayoutOrder = 2,
 						Text = UseLocalizationResult.ReportAbuseLink,
-						onActivated = UseResult6,
+						onActivated = UseResult5,
 						selection = { Selectable = true }
 					})
 				}),
-				CategorySection = ReactModule.createElement(View, {
+				FormFields = if FFlagPlayerSupportSharedFormFieldsModule then ReactModule.createElement(PlayerSupportFieldsModule, {
+					categoryOptions = List,
+					category = Category,
+					setCategory = SetCategoryFunction,
+					description = Description,
+					setDescription = SetDescription,
+					descriptionPlaceholder = config[Category] or "",
+					shareUserId = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry1,
+					setShareUserId = SetShareUserIdFunction,
+					forceShareUserId = IsPLAYERSUPPORTCATEGORIESREQUIRINGUSERIDEntry,
+					labels = UseLocalizationResult,
+					captureSection = Element
+				}) else nil,
+				CategorySection = if FFlagPlayerSupportSharedFormFieldsModule then nil else ReactModule.createElement(View, {
 					tag = "col gap-small size-full-0 auto-y",
 					LayoutOrder = 1
 				}, {
@@ -601,7 +623,7 @@ return (ReactModule.memo(function(p2)
 						})
 					})
 				}),
-				Description = ReactModule.createElement(View, {
+				Description = if FFlagPlayerSupportSharedFormFieldsModule then nil else ReactModule.createElement(View, {
 					tag = "col gap-small size-full-0 auto-y",
 					LayoutOrder = 2,
 					GroupTransparency = if Category == "" then 0.75 else 0
@@ -646,14 +668,14 @@ return (ReactModule.memo(function(p2)
 						textStyle = UseTokensResult.Color.Content.Emphasis
 					})
 				}),
-				CapturesSection = if FFlagEnablePlayerSupportCaptureAttachmentsModule then ReactModule.createElement(MemoResult, {
+				CapturesSection = if FFlagPlayerSupportSharedFormFieldsModule or not FFlagEnablePlayerSupportCaptureAttachmentsModule then nil else ReactModule.createElement(MemoResult, {
 					maxSelections = 5,
 					uploadStatuses = v1.uploadStatuses,
 					category = Category,
 					onCaptureRemoved = v1.onCaptureRemoved,
-					onPickerOpen = UseResult
-				}) else nil,
-				ShareCheckboxRow = ReactModule.createElement(View, {
+					onPickerOpen = OnPickerOpen
+				}),
+				ShareCheckboxRow = if FFlagPlayerSupportSharedFormFieldsModule then nil else ReactModule.createElement(View, {
 					tag = "col gap-xsmall size-full-0 auto-y",
 					LayoutOrder = if FFlagEnablePlayerSupportCaptureAttachmentsModule then 4 else 3
 				}, {
@@ -684,10 +706,10 @@ return (ReactModule.memo(function(p2)
 			})
 		})
 	}
-	local Element = nil
+	local Element1 = nil
 	
 	if FFlagEnablePlayerSupportCaptureAttachmentsModule and v3 then
-		local CreateElementFunction1 = ReactModule.createElement
+		local CreateElementFunction = ReactModule.createElement
 		local Actions = Dialog.Actions
 		local config3 = { LayoutOrder = 2 }
 		local Actions1 = nil
@@ -704,8 +726,8 @@ return (ReactModule.memo(function(p2)
 					text = UseLocalizationResult.Cancel,
 					variant = ButtonVariant.Standard,
 					onActivated = function()
-						-- upvalues: Callback (ref)
-						Callback(false)
+						-- upvalues: Callback1 (ref)
+						Callback1(false)
 					end
 				}
 			}
@@ -718,8 +740,8 @@ return (ReactModule.memo(function(p2)
 					variant = if IsSelectedKey then ButtonVariant.SoftEmphasis elseif IsSelectedKey1 then ButtonVariant.Emphasis else ButtonVariant.Standard,
 					isDisabled = not IsSelectedKey1 and not IsSelectedKey,
 					onActivated = function()
-						-- upvalues: UseResult1 (ref), Capture (ref), Callback2 (ref)
-						UseResult1(Capture)
+						-- upvalues: UseResult (ref), Capture (ref), Callback2 (ref)
+						UseResult(Capture)
 						Callback2(nil)
 					end
 				},
@@ -734,21 +756,21 @@ return (ReactModule.memo(function(p2)
 			}
 		end
 		config3.actions = Actions1
-		Element = CreateElementFunction1(Actions, config3)
+		Element1 = CreateElementFunction(Actions, config3)
 	else
-		Element = ReactModule.createElement(Dialog.Actions, {
+		Element1 = ReactModule.createElement(Dialog.Actions, {
 			LayoutOrder = 2,
 			actions = {
 				{
 					text = UseLocalizationResult.Send,
-					variant = if NoV47 then ButtonVariant.Emphasis else ButtonVariant.Standard,
-					onActivated = UseResult2,
-					isDisabled = not NoV47
+					variant = if NoV49 then ButtonVariant.Emphasis else ButtonVariant.Standard,
+					onActivated = UseResult1,
+					isDisabled = not NoV49
 				}
 			}
 		})
 	end
-	config2.Actions = Element
+	config2.Actions = Element1
 	
-	return CreateElementFunction(Root, config1, config2)
+	return CreateElementFunction1(Root, config1, config2)
 end))

@@ -10,14 +10,17 @@ local FoundationModule = require(Parent.Foundation)
 local Button = FoundationModule.Button
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local ButtonSize = FoundationModule.Enums.ButtonSize
+local InputSize = FoundationModule.Enums.InputSize
 local FlyoutAnalyticsModule = require(script.Parent.Parent.Analytics.FlyoutAnalytics)
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local AppEventIngestService = require(Parent.RoactServiceTags).AppEventIngestService
 local FlyoutContentSettingsModule = require(script.Parent.Parent.Config.FlyoutContentSettings)
-local FFlagCTAChangeMorePageFlyoutButtonText = require(Parent.SharedFlags).FFlagCTAChangeMorePageFlyoutButtonText
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagCTAChangeMorePageFlyoutButtonText = SharedFlagsModule.FFlagCTAChangeMorePageFlyoutButtonText
+local FFlagFlyoutMediumBottomActionButtons = SharedFlagsModule.FFlagFlyoutMediumBottomActionButtons
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), FlyoutContentSettingsModule (copy), FlyoutAnalyticsModule (copy), UseLocalizationFunction (copy), FFlagCTAChangeMorePageFlyoutButtonText (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy)
+	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), FlyoutContentSettingsModule (copy), FlyoutAnalyticsModule (copy), UseLocalizationFunction (copy), FFlagCTAChangeMorePageFlyoutButtonText (copy), Button (copy), ButtonVariant (copy), FFlagFlyoutMediumBottomActionButtons (copy), InputSize (copy), ButtonSize (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(AppEventIngestService)
 	
@@ -41,7 +44,7 @@ return function(p1)
 			end
 			FlyoutAnalyticsModule.sendMoreLegacyAndFlyoutItemClickEvent(UseRoactServiceResult, FlyoutContentSettingsModule.ItemType.QuickSignin)
 		end, { UseRoactServiceResult, p1.closeDrawer }),
-		size = ButtonSize.Large,
+		size = if FFlagFlyoutMediumBottomActionButtons then InputSize.Medium else ButtonSize.Large,
 		width = UDim.new(1, 0)
 	})
 end

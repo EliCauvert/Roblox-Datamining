@@ -1,7 +1,4 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
-local FFlagMomentsCreationBackCta = require(MomentsCreation.Parent.MomentsCommon).Flags.FFlagMomentsCreationBackCta
-local FFlagMomentsTextOverlayDragToDeleteRefinementModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayDragToDeleteRefinement)
-local CreationFlowStringsModule = {
+﻿local CreationFlowStringsModule = {
 	CommunityStandardsText = "Feature.Moments.Description.CommunityStandards",
 	CreationTooltip = "Feature.Moments.Disclaimer.EveryoneMoments",
 	EditingCtaMusic = "Feature.Moments.Label.Music",
@@ -36,13 +33,13 @@ local CreationFlowStringsModule = {
 	PublishingAllowComments = "Feature.Moments.Label.AllowComments",
 	PublishingCtaContinue = "Feature.Moments.Action.Continue",
 	PublishingCtaPrimary = "Feature.Moments.Action.Post",
-	PublishingCtaReturn = if FFlagMomentsCreationBackCta then "Feature.Moments.Action.Back" else "Feature.Moments.Action.Return",
-	PublishingCtaSecondary = if FFlagMomentsCreationBackCta then "Feature.Moments.Action.Back" else "Feature.Moments.Action.ReturnToEditing",
+	PublishingCtaReturn = "Feature.Moments.Action.Back",
+	PublishingCtaSecondary = "Feature.Moments.Action.Back",
 	PublishingDescription = "Feature.Moments.Description.PublishMoment",
 	StayFriendlyModeration = "Feature.Moments.Label.StayFriendlyModeration"
 }
 
-if FFlagMomentsTextOverlayDragToDeleteRefinementModule then
+if require(script:FindFirstAncestor("MomentsCreation").Flags.FFlagMomentsTextOverlayDragToDeleteRefinement) then
 	CreationFlowStringsModule.TextOverlayDragHereToDelete = "Feature.Moments.Label.DragHereToDelete"
 end
 return CreationFlowStringsModule

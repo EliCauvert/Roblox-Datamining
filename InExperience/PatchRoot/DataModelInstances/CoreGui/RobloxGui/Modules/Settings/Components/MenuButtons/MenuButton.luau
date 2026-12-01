@@ -13,7 +13,6 @@ local PopoverSide = FoundationModule.Enums.PopoverSide
 local TraversalHistoryMenuModule = require(RobloxGui.Modules.Settings.Components.Traversal.TraversalHistoryMenu)
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagAddTraversalHistoryReactMenuButtonsModule = require(RobloxGui.Modules.Settings.Flags.FFlagAddTraversalHistoryReactMenuButtons)
-local FIntRelocateMobileMenuButtonsVariantModule = require(RobloxGui.Modules.Settings.Flags.FIntRelocateMobileMenuButtonsVariant)
 local MenuButtonsIncreaseIconSize = game:DefineFastFlag("MenuButtonsIncreaseIconSize", false)
 local FFlagIEMFocusNavSupportNewButtonsModule = require(RobloxGui.Modules.Settings.Flags.FFlagIEMFocusNavSupportNewButtons)
 local FFlagGamepadIconSupportCheck = SharedFlagsModule.FFlagGamepadIconSupportCheck
@@ -65,8 +64,8 @@ local function KeyLabelIcon(KeyboardHint, IsDisabled)
 end
 
 local function Hint(p1)
-	-- upvalues: FIntRelocateMobileMenuButtonsVariantModule (copy), UtilityModule (copy), ResponsiveModule (copy), MenuButtonsIncreaseIconSize (copy), ReactModule (copy), Image (copy), KeyLabelIcon (copy)
-	if FIntRelocateMobileMenuButtonsVariantModule == 2 and UtilityModule:IsSmallTouchScreen() then
+	-- upvalues: UtilityModule (copy), ResponsiveModule (copy), MenuButtonsIncreaseIconSize (copy), ReactModule (copy), Image (copy), KeyLabelIcon (copy)
+	if UtilityModule:IsSmallTouchScreen() then
 		return nil
 	elseif p1.lastInput == ResponsiveModule.Input.Pointer or p1.lastInput == ResponsiveModule.Input.Directional then
 		local IsNotLastInputMatch: boolean = MenuButtonsIncreaseIconSize and p1.lastInput ~= ResponsiveModule.Input.Directional
@@ -121,7 +120,7 @@ local function supportsButton(LastInput, GamepadButton)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagIEMFocusNavSupportNewButtonsModule (copy), FFlagAddTraversalHistoryReactMenuButtonsModule (copy), ReactModule (copy), supportsButton (copy), FFlagGamepadIconSupportCheck (copy), UserInputService (copy), MenuButtonsIncreaseIconSize (copy), ResponsiveModule (copy), View (copy), Hint (copy), ButtonText (copy), FIntRelocateMobileMenuButtonsVariantModule (copy), UtilityModule (copy), Image (copy), KeyLabelIcon (copy), Text (copy), TraversalHistoryMenuModule (copy), PopoverSide (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagIEMFocusNavSupportNewButtonsModule (copy), FFlagAddTraversalHistoryReactMenuButtonsModule (copy), ReactModule (copy), supportsButton (copy), FFlagGamepadIconSupportCheck (copy), UserInputService (copy), MenuButtonsIncreaseIconSize (copy), ResponsiveModule (copy), View (copy), Hint (copy), ButtonText (copy), UtilityModule (copy), Image (copy), KeyLabelIcon (copy), Text (copy), TraversalHistoryMenuModule (copy), PopoverSide (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ButtonRef = if FFlagIEMFocusNavSupportNewButtonsModule then p1.buttonRef elseif FFlagAddTraversalHistoryReactMenuButtonsModule then ReactModule.useRef(nil) else nil
 	local Background = if p1.isEmphasized then UseTokensResult.Color.ActionSoftEmphasis.Background else UseTokensResult.Color.ActionStandard.Background
@@ -189,7 +188,7 @@ return ReactModule.memo(function(p1)
 				isSmall = p1.isSmall
 			})
 		}) else nil,
-		Hint = if FFlagGamepadIconSupportCheck and not UseStateResult then nil elseif FFlagAddTraversalHistoryReactMenuButtonsModule then nil elseif FIntRelocateMobileMenuButtonsVariantModule == 2 and UtilityModule:IsSmallTouchScreen() then nil elseif p1.lastInput == ResponsiveModule.Input.Pointer or p1.lastInput == ResponsiveModule.Input.Directional then ReactModule.createElement(Image, {
+		Hint = if FFlagGamepadIconSupportCheck and not UseStateResult then nil elseif FFlagAddTraversalHistoryReactMenuButtonsModule then nil elseif UtilityModule:IsSmallTouchScreen() then nil elseif p1.lastInput == ResponsiveModule.Input.Pointer or p1.lastInput == ResponsiveModule.Input.Directional then ReactModule.createElement(Image, {
 			Image = if p1.lastInput == ResponsiveModule.Input.Directional then p1.gamepadButtonImageHint else p1.keyboardButtonImageHint,
 			imageStyle = {
 				Color3 = Foreground.Color3,

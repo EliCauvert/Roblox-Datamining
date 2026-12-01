@@ -5,11 +5,14 @@ local FoundationModule = require(Parent.Foundation)
 local Button = FoundationModule.Button
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local ButtonSize = FoundationModule.Enums.ButtonSize
+local InputSize = FoundationModule.Enums.InputSize
 local FlyoutAccountSwitcherIXP = require(Parent.SharedExperimentDefinition).FlyoutAccountSwitcherIXP
-local FFlagCTAChangeMorePageFlyoutButtonText = require(Parent.SharedFlags).FFlagCTAChangeMorePageFlyoutButtonText
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagCTAChangeMorePageFlyoutButtonText = SharedFlagsModule.FFlagCTAChangeMorePageFlyoutButtonText
+local FFlagFlyoutMediumBottomActionButtons = SharedFlagsModule.FFlagFlyoutMediumBottomActionButtons
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FlyoutAccountSwitcherIXP (copy), UseLocalizationFunction (copy), FFlagCTAChangeMorePageFlyoutButtonText (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy)
+	-- upvalues: ReactModule (copy), FlyoutAccountSwitcherIXP (copy), UseLocalizationFunction (copy), FFlagCTAChangeMorePageFlyoutButtonText (copy), Button (copy), ButtonVariant (copy), FFlagFlyoutMediumBottomActionButtons (copy), InputSize (copy), ButtonSize (copy)
 	return ReactModule.createElement(Button, {
 		testId = "--core-ui-flyout-button-switch-account",
 		isDisabled = false,
@@ -30,7 +33,7 @@ return function(p1)
 			p1.onSwitchAccountActivated,
 			if FlyoutAccountSwitcherIXP.isUsernameAccountSwitcherEnabled() then nil else p1.closeDrawer
 		}),
-		size = ButtonSize.Large,
+		size = if FFlagFlyoutMediumBottomActionButtons then InputSize.Medium else ButtonSize.Large,
 		width = UDim.new(1, 0)
 	})
 end

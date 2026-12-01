@@ -17,6 +17,7 @@ local FFlagEnableSearchGameItemOwnershipUpdate = SharedFlagsModule.FFlagEnableSe
 local FFlagAppIaHomeCampaignSubTab = SharedFlagsModule.FFlagAppIaHomeCampaignSubTab
 local FFlagEnableCampaignGameItemPurchaseLocation = SharedFlagsModule.FFlagEnableCampaignGameItemPurchaseLocation
 local FFlagEnableEdpPreviewPurchaseSurface = SharedFlagsModule.FFlagEnableEdpPreviewPurchaseSurface
+local FFlagEnableExperienceStorePurchaseSurface = SharedFlagsModule.FFlagEnableExperienceStorePurchaseSurface
 local FFlagEnableGameItemDetailsSdui = SharedFlagsModule.FFlagEnableGameItemDetailsSdui
 local ExperienceService = game:GetService("ExperienceService")
 local Players = game:GetService("Players")
@@ -60,34 +61,53 @@ local function _(p1, p2)
 	end
 end
 
+local _ = function(EDP): boolean
+	-- upvalues: ProductPurchaseSurface (copy)
+	return EDP == ProductPurchaseSurface.EDP or EDP == ProductPurchaseSurface.ExperienceStore
+end
+
 local function buildOnPurchaseSuccess(EDP, Kind, Id, RootPlaceId)
 	-- upvalues: ProductKind (copy), ProductPurchaseSurface (copy), FFlagEnableSearchGameItemOwnershipUpdate (copy), FFlagAppIaHomeCampaignSubTab (copy), FFlagEnableEdpPreviewPurchaseSurface (copy), FFlagEnableGameItemDetailsSdui (copy), DataHydrationModule (copy), Players (copy)
-	return if Id then if Kind == ProductKind.Gamepass and (EDP == ProductPurchaseSurface.EDP or EDP == ProductPurchaseSurface.HomePageGameItemShop or FFlagEnableSearchGameItemOwnershipUpdate and EDP == ProductPurchaseSurface.SearchPageGameItemShop or FFlagAppIaHomeCampaignSubTab and EDP == ProductPurchaseSurface.CampaignPageGameItemShop or FFlagEnableEdpPreviewPurchaseSurface and EDP == ProductPurchaseSurface.EDPPreview or FFlagEnableGameItemDetailsSdui and EDP == ProductPurchaseSurface.GameItemDetailsPage) then function()
-		-- upvalues: DataHydrationModule (upval), Id (copy)
-		DataHydrationModule.Game.getGamePassStore(false).updateGamePassInfo(Id, { isOwned = true })
-	end elseif Kind == ProductKind.DeveloperSubscription and (EDP == ProductPurchaseSurface.EDP or FFlagEnableGameItemDetailsSdui and EDP == ProductPurchaseSurface.GameItemDetailsPage) then function()
-		-- upvalues: DataHydrationModule (upval), Id (copy)
-		DataHydrationModule.Game.getGameSubscriptionStore(false).updateGameSubscriptionInfo(Id, { isSubscribed = true })
-	end elseif Kind == ProductKind.Product and RootPlaceId and (EDP == ProductPurchaseSurface.EDP or EDP == ProductPurchaseSurface.HomePageGameItemShop or FFlagEnableSearchGameItemOwnershipUpdate and EDP == ProductPurchaseSurface.SearchPageGameItemShop or FFlagAppIaHomeCampaignSubTab and EDP == ProductPurchaseSurface.CampaignPageGameItemShop or FFlagEnableEdpPreviewPurchaseSurface and EDP == ProductPurchaseSurface.EDPPreview or FFlagEnableGameItemDetailsSdui and EDP == ProductPurchaseSurface.GameItemDetailsPage) then function()
-		-- upvalues: Players (upval), DataHydrationModule (upval), RootPlaceId (copy)
-		local LocalPlayer = Players.LocalPlayer
-		local UserId = LocalPlayer and LocalPlayer.UserId
-		
-		if UserId ~= nil then
-			DataHydrationModule.Game.getGameDeveloperProductStore(false).fetchStatuses(tostring(UserId), (tostring(RootPlaceId)))
-			
-			return
+	if not Id then
+		return nil
+	elseif Kind == ProductKind.Gamepass and (EDP == ProductPurchaseSurface.EDP or EDP == ProductPurchaseSurface.ExperienceStore or EDP == ProductPurchaseSurface.HomePageGameItemShop or FFlagEnableSearchGameItemOwnershipUpdate and EDP == ProductPurchaseSurface.SearchPageGameItemShop or FFlagAppIaHomeCampaignSubTab and EDP == ProductPurchaseSurface.CampaignPageGameItemShop or FFlagEnableEdpPreviewPurchaseSurface and EDP == ProductPurchaseSurface.EDPPreview or FFlagEnableGameItemDetailsSdui and EDP == ProductPurchaseSurface.GameItemDetailsPage) then
+		return function()
+			-- upvalues: DataHydrationModule (upval), Id (copy)
+			DataHydrationModule.Game.getGamePassStore(false).updateGamePassInfo(Id, { isOwned = true })
 		end
-	end else nil else nil
+	elseif Kind == ProductKind.DeveloperSubscription and (EDP == ProductPurchaseSurface.EDP or EDP == ProductPurchaseSurface.ExperienceStore or FFlagEnableGameItemDetailsSdui and EDP == ProductPurchaseSurface.GameItemDetailsPage) then
+		return function()
+			-- upvalues: DataHydrationModule (upval), Id (copy)
+			DataHydrationModule.Game.getGameSubscriptionStore(false).updateGameSubscriptionInfo(Id, { isSubscribed = true })
+		end
+	elseif Kind == ProductKind.Product and RootPlaceId and (EDP == ProductPurchaseSurface.EDP or EDP == ProductPurchaseSurface.ExperienceStore or EDP == ProductPurchaseSurface.HomePageGameItemShop or FFlagEnableSearchGameItemOwnershipUpdate and EDP == ProductPurchaseSurface.SearchPageGameItemShop or FFlagAppIaHomeCampaignSubTab and EDP == ProductPurchaseSurface.CampaignPageGameItemShop or FFlagEnableEdpPreviewPurchaseSurface and EDP == ProductPurchaseSurface.EDPPreview or FFlagEnableGameItemDetailsSdui and EDP == ProductPurchaseSurface.GameItemDetailsPage) then
+		return function()
+			-- upvalues: Players (upval), DataHydrationModule (upval), RootPlaceId (copy)
+			local LocalPlayer = Players.LocalPlayer
+			local UserId = LocalPlayer and LocalPlayer.UserId
+			
+			if UserId ~= nil then
+				DataHydrationModule.Game.getGameDeveloperProductStore(false).fetchStatuses(tostring(UserId), (tostring(RootPlaceId)))
+				
+				return
+			end
+		end
+	else
+		return nil
+	end
 end
 
 local _ = function(EDP, PlaceId, p1)
 	-- upvalues: EnableJoinAfterBuyFromEDP (copy), ProductPurchaseSurface (copy), ExperienceService (copy), CloseCentralOverlayFunction (copy)
-	return if EnableJoinAfterBuyFromEDP and EDP == ProductPurchaseSurface.EDP and PlaceId then function()
-		-- upvalues: ExperienceService (upval), PlaceId (copy), p1 (copy), CloseCentralOverlayFunction (upval)
-		ExperienceService:LaunchExperience({ placeId = tonumber(PlaceId) })
-		p1(CloseCentralOverlayFunction())
-	end else nil
+	if EnableJoinAfterBuyFromEDP and ((EDP == ProductPurchaseSurface.EDP or EDP == ProductPurchaseSurface.ExperienceStore) and PlaceId) then
+		return function()
+			-- upvalues: ExperienceService (upval), PlaceId (copy), p1 (copy), CloseCentralOverlayFunction (upval)
+			ExperienceService:LaunchExperience({ placeId = tonumber(PlaceId) })
+			p1(CloseCentralOverlayFunction())
+		end
+	else
+		return nil
+	end
 end
 
 local _ = function(SduiContext, AnalyticsContext, PlaceId)
@@ -160,6 +180,7 @@ local config = {
 	[ProductPurchaseSurface.HomePageGameItemShop] = "homePageGameItemShop",
 	[ProductPurchaseSurface.SearchPageGameItemShop] = if FFlagEnableSearchGameItemOwnershipUpdate then "searchPageGameItemShop" else nil,
 	[ProductPurchaseSurface.EDPPreview] = if FFlagEnableEdpPreviewPurchaseSurface then "experienceDetailPagePreview" else nil,
+	[ProductPurchaseSurface.ExperienceStore] = if FFlagEnableExperienceStorePurchaseSurface then "experienceDetailPageStore" else nil,
 	[ProductPurchaseSurface.CampaignPageGameItemShop] = if FFlagEnableCampaignGameItemPurchaseLocation then "campaignPageGameItemShop" else nil,
 	[ProductPurchaseSurface.GameItemDetailsPage] = if FFlagEnableGameItemDetailsSdui then "gameItemDetailsPage" else nil
 }
@@ -247,7 +268,7 @@ return function(p1, AnalyticsContext, SduiContext)
 				-- upvalues: DispatchFunction (copy), CloseCentralOverlayFunction (upval)
 				DispatchFunction(CloseCentralOverlayFunction())
 			end,
-			onPurchaseComplete = if EnableJoinAfterBuyFromEDP and Surface == ProductPurchaseSurface.EDP and RootPlaceId then function()
+			onPurchaseComplete = if EnableJoinAfterBuyFromEDP and ((Surface == ProductPurchaseSurface.EDP or Surface == ProductPurchaseSurface.ExperienceStore) and RootPlaceId) then function()
 				-- upvalues: ExperienceService (upval), RootPlaceId (copy), DispatchFunction (copy), CloseCentralOverlayFunction (upval)
 				ExperienceService:LaunchExperience({ placeId = tonumber(RootPlaceId) })
 				DispatchFunction(CloseCentralOverlayFunction())

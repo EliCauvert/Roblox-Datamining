@@ -35,7 +35,6 @@ local FFlagUserProfilePlatformProfile = SharedFlagsModule.FFlagUserProfilePlatfo
 local GetFFlagLuaAppEnableOpenTypeSupportFunction = SharedFlagsModule.GetFFlagLuaAppEnableOpenTypeSupport
 local FFlagIEMTabFocusNav = SharedFlagsModule.FFlagIEMTabFocusNav
 local IsSideSheetEnabledModule = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
-local FIntRelocateMobileMenuButtonsVariantModule = require(RobloxGui.Modules.Settings.Flags.FIntRelocateMobileMenuButtonsVariant)
 local RbxAnalyticsServiceExposePlaySessionIdEngineFeature = game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
 local FFlagHidePeoplePageInviteFriends = SharedFlagsModule.FFlagHidePeoplePageInviteFriends
 local FFlagAddInviteFriendsIntegration = SharedFlagsModule.FFlagAddInviteFriendsIntegration
@@ -53,7 +52,6 @@ while not LocalPlayer do
 end
 local GetFFlagVoiceChatUILoggingModule = require(RobloxGui.Modules.Flags.GetFFlagVoiceChatUILogging)
 local GetFFlagDefaultFriendingLabelTextNonEmptyModule = require(RobloxGui.Modules.Settings.Flags.GetFFlagDefaultFriendingLabelTextNonEmpty)
-local GetFFlagEnableLeaveGameUpsellEntrypointModule = require(RobloxGui.Modules.Settings.Flags.GetFFlagEnableLeaveGameUpsellEntrypoint)
 local GetFFlagDestroyPlayerCardOnLeaveModule = require(RobloxGui.Modules.Settings.Flags.GetFFlagDestroyPlayerCardOnLeave)
 local GetFFlagEnableConsoleJoinVoiceModule = require(RobloxGui.Modules.Settings.Flags.GetFFlagEnableConsoleJoinVoice)
 local EnableConsoleJoinVoiceTranslation = game:DefineFastFlag("EnableConsoleJoinVoiceTranslation", false)
@@ -72,7 +70,7 @@ local MuteStatusIcons = Default.MuteStatusIcons
 local PlayerMuteStatusIcons = Default.PlayerMuteStatusIcons
 
 return ((function()
-	-- upvalues: RobloxGui (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), LocalizationService (copy), Localization (copy), Uiblox (copy), BuilderIconsModule (copy), LocalPlayer (ref), UtilityModule (copy), BlockingUtilityModule (copy), ThemeModule (copy), ConstantsModule1 (copy), GetFFlagDefaultFriendingLabelTextNonEmptyModule (copy), VoiceAnalyticsModule (copy), SettingsHubPlayersButtonsResponsiveThreshold (copy), GetFFlagEnableConsoleJoinVoiceModule (copy), GetFFlagCleanupMuteSelfButtonModule (copy), CheckButtonFrameBeforeDestroy (copy), GuiService (copy), BlockingAnalyticsModule (copy), OnBlockButtonActivatedModule (copy), RobloxTranslatorModule (copy), MuteStatusIcons (copy), LuaFlagVoiceChatDisableSubscribeRetryForMultistream (copy), VoiceChatMultistreamSubscriptionsEnabledEngineFeature (copy), Default (copy), ConstantsModule (copy), CreateFunction (copy), IsSideSheetEnabledModule (copy), FIntRelocateMobileMenuButtonsVariantModule (copy), GetFFlagEnableLeaveGameUpsellEntrypointModule (copy), FFlagIEMTabFocusNav (copy), PlayerMuteStatusIcons (copy), ReportAbuseMenuContainerPageModule (copy), EnabledResult (copy), _UDim2 (copy), EnableConsoleJoinVoiceTranslation (copy), Result (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), CheckForNilUserIdOnPlayerList (copy), UserProfileStore (copy), IsEngineTruncationEnabledForIngameSettingsModule (copy), PlayerListRefactorUsernameFormatting (copy), FormatUsernameFunction (copy), Players (copy), UserInputService (copy), FFlagHidePeoplePageInviteFriends (copy), FFlagAddInviteFriendsIntegration (copy), RunService (copy), GameInviteAnalyticsManager (copy), SocialUtilModule (copy), GetFFlagVoiceChatUILoggingModule (copy), NewResult (copy), CheckShareGameButtonInMuteAllLayout (copy), CryoModule (copy), FFlagUserProfilePlatformProfile (copy), OnlyCaptureFocusIfOnPlayerPage (copy), GetFFlagDestroyPlayerCardOnLeaveModule (copy), ReactRobloxModule (copy), ReactModule (copy), MenuButtonsContainerModule (copy)
+	-- upvalues: RobloxGui (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), LocalizationService (copy), Localization (copy), Uiblox (copy), BuilderIconsModule (copy), LocalPlayer (ref), UtilityModule (copy), BlockingUtilityModule (copy), ThemeModule (copy), ConstantsModule1 (copy), GetFFlagDefaultFriendingLabelTextNonEmptyModule (copy), VoiceAnalyticsModule (copy), SettingsHubPlayersButtonsResponsiveThreshold (copy), GetFFlagEnableConsoleJoinVoiceModule (copy), GetFFlagCleanupMuteSelfButtonModule (copy), CheckButtonFrameBeforeDestroy (copy), GuiService (copy), BlockingAnalyticsModule (copy), OnBlockButtonActivatedModule (copy), RobloxTranslatorModule (copy), MuteStatusIcons (copy), LuaFlagVoiceChatDisableSubscribeRetryForMultistream (copy), VoiceChatMultistreamSubscriptionsEnabledEngineFeature (copy), Default (copy), ConstantsModule (copy), CreateFunction (copy), IsSideSheetEnabledModule (copy), PlayerMuteStatusIcons (copy), ReportAbuseMenuContainerPageModule (copy), EnabledResult (copy), _UDim2 (copy), EnableConsoleJoinVoiceTranslation (copy), Result (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), CheckForNilUserIdOnPlayerList (copy), UserProfileStore (copy), IsEngineTruncationEnabledForIngameSettingsModule (copy), PlayerListRefactorUsernameFormatting (copy), FormatUsernameFunction (copy), Players (copy), UserInputService (copy), FFlagIEMTabFocusNav (copy), FFlagHidePeoplePageInviteFriends (copy), FFlagAddInviteFriendsIntegration (copy), RunService (copy), GameInviteAnalyticsManager (copy), SocialUtilModule (copy), GetFFlagVoiceChatUILoggingModule (copy), NewResult (copy), CheckShareGameButtonInMuteAllLayout (copy), CryoModule (copy), FFlagUserProfilePlatformProfile (copy), OnlyCaptureFocusIfOnPlayerPage (copy), GetFFlagDestroyPlayerCardOnLeaveModule (copy), ReactRobloxModule (copy), ReactModule (copy), MenuButtonsContainerModule (copy)
 	local NewPage = require(RobloxGui.Modules.Settings.SettingsPageFactory):CreateNewPage()
 	NewPage.PageListLayout.Padding = UDim.new(0, 16)
 	NewPage.playSessionId = ""
@@ -143,7 +141,7 @@ return ((function()
 				FriendStatus1.Text = "Request Sent"
 			end
 		elseif FriendStatus == Enum.FriendStatus.Unknown or FriendStatus == Enum.FriendStatus.NotFriend or FriendStatus == Enum.FriendStatus.FriendRequestReceived then
-			FriendStatus1, v143 = UtilityModule:MakeStyledButton("FriendStatus", NewResults[RobloxLocaleId]:Format(ConstantsModule1.AddFriendLocalizedKey), UDim2.new(0, 182, 0, ThemeModule.ButtonHeight), function()
+			FriendStatus1, v134 = UtilityModule:MakeStyledButton("FriendStatus", NewResults[RobloxLocaleId]:Format(ConstantsModule1.AddFriendLocalizedKey), UDim2.new(0, 182, 0, ThemeModule.ButtonHeight), function()
 				-- upvalues: FriendStatus1 (ref), v1 (ref), GetFFlagDefaultFriendingLabelTextNonEmptyModule (upval), NewResults (upval), RobloxLocaleId (upval), ConstantsModule1 (upval), LocalPlayer (upval), Player (copy), RbxAnalyticsService (upval)
 				if FriendStatus1 and v1 and v1.Text ~= "" then
 					FriendStatus1.ImageTransparency = 1
@@ -392,41 +390,41 @@ return ((function()
 			end
 		end
 	end)
+	local Callback = nil
 	local Callback1 = nil
-	local Callback2 = nil
 	local NewBlockingAnalytics = BlockingAnalyticsModule.new(LocalPlayer.UserId, { EventStream = RbxAnalyticsService })
 	
 	local function createBlockButton(Parent, Player: Player, p1, _)
-		-- upvalues: BlockingUtilityModule (upval), Callback1 (ref), resizeFriendButton (copy), Callback2 (ref), GuiService (upval), OnBlockButtonActivatedModule (upval), NewBlockingAnalytics (copy), ConstantsModule1 (upval), UtilityModule (upval), RobloxTranslatorModule (upval), ThemeModule (upval)
+		-- upvalues: BlockingUtilityModule (upval), Callback (ref), resizeFriendButton (copy), Callback1 (ref), GuiService (upval), OnBlockButtonActivatedModule (upval), NewBlockingAnalytics (copy), ConstantsModule1 (upval), UtilityModule (upval), RobloxTranslatorModule (upval), ThemeModule (upval)
 		local function _(p2)
-			-- upvalues: Callback1 (upval), Parent (copy), Player (copy), p1 (copy), resizeFriendButton (upval), Callback2 (upval)
-			local CallbackResult = Callback1(Parent, Player, p1, not p1)
+			-- upvalues: Callback (upval), Parent (copy), Player (copy), p1 (copy), resizeFriendButton (upval), Callback1 (upval)
+			local CallbackResult = Callback(Parent, Player, p1, not p1)
 			resizeFriendButton(Parent, Player, p1, not p1)
 			
 			if p2 then
-				Callback2(CallbackResult)
+				Callback1(CallbackResult)
 			end
 		end
 		
 		local function blockUser()
-			-- upvalues: GuiService (upval), OnBlockButtonActivatedModule (upval), Player (copy), NewBlockingAnalytics (upval), ConstantsModule1 (upval), Callback1 (upval), Parent (copy), p1 (copy), resizeFriendButton (upval), Callback2 (upval)
+			-- upvalues: GuiService (upval), OnBlockButtonActivatedModule (upval), Player (copy), NewBlockingAnalytics (upval), ConstantsModule1 (upval), Callback (upval), Parent (copy), p1 (copy), resizeFriendButton (upval), Callback1 (upval)
 			local HasSelectedCoreObject: boolean = GuiService.SelectedCoreObject ~= nil or GuiService.SelectedObject ~= nil
 			OnBlockButtonActivatedModule(Player, NewBlockingAnalytics, ConstantsModule1.AnalyticsInGameMenuName):andThen(function()
-				-- upvalues: HasSelectedCoreObject (copy), Callback1 (upval), Parent (upval), Player (upval), p1 (upval), resizeFriendButton (upval), Callback2 (upval)
-				local CallbackResult = Callback1(Parent, Player, p1, not p1)
+				-- upvalues: HasSelectedCoreObject (copy), Callback (upval), Parent (upval), Player (upval), p1 (upval), resizeFriendButton (upval), Callback1 (upval)
+				local CallbackResult = Callback(Parent, Player, p1, not p1)
 				resizeFriendButton(Parent, Player, p1, not p1)
 				
 				if HasSelectedCoreObject then
-					Callback2(CallbackResult)
+					Callback1(CallbackResult)
 				end
 			end)
 		end
 		
 		local function unBlockUser()
-			-- upvalues: BlockingUtilityModule (upval), Player (copy), NewBlockingAnalytics (upval), Callback1 (upval), Parent (copy), p1 (copy), resizeFriendButton (upval)
+			-- upvalues: BlockingUtilityModule (upval), Player (copy), NewBlockingAnalytics (upval), Callback (upval), Parent (copy), p1 (copy), resizeFriendButton (upval)
 			if BlockingUtilityModule:UnblockPlayerAsync(Player) then
 				NewBlockingAnalytics:action("SettingsHub", "unblockUser", { blockeeUserId = Player.UserId })
-				local _ = Callback1(Parent, Player, p1, not p1)
+				local _ = Callback(Parent, Player, p1, not p1)
 				resizeFriendButton(Parent, Player, p1, not p1)
 			end
 		end
@@ -434,7 +432,7 @@ return ((function()
 		return if BlockingUtilityModule:IsPlayerBlockedByUserId(Player.UserId) then UtilityModule:MakeStyledButton("BlockButton", RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Action.Unblock"), UDim2.new(0, 110, 0, ThemeModule.ButtonHeight), unBlockUser) else UtilityModule:MakeStyledImageButton("BlockButton", "icons/actions/block", UDim2.new(0, ThemeModule.ButtonHeight, 0, ThemeModule.ButtonHeight), UDim2.new(0, 28, 0, 28), blockUser)
 	end
 	
-	Callback2 = function(SelectedCoreObject)
+	Callback1 = function(SelectedCoreObject)
 		-- upvalues: GuiService (upval)
 		if SelectedCoreObject and not SelectedCoreObject.Selectable then
 			GuiService:Select(SelectedCoreObject)
@@ -445,7 +443,7 @@ return ((function()
 		end
 	end
 	
-	Callback1 = function(Parent, Player: Player, p1, p2)
+	Callback = function(Parent, Player: Player, p1, p2)
 		-- upvalues: LocalPlayer (upval), createBlockButton (copy), UtilityModule (upval)
 		local BlockButton = Parent:FindFirstChild("BlockButton")
 		
@@ -546,86 +544,26 @@ return ((function()
 		end
 	end
 	
-	local Parent1 = CreateFunction("Frame")({
+	local Object3 = CreateFunction("Frame")({
 		Name = "ButtonsContainer",
 		BackgroundTransparency = 1,
 		Visible = false,
 		Size = UDim2.new(1, 0, 0, ThemeModule.ButtonHeight),
 		Parent = NewPage.Page
 	})
-	NewPage.ButtonsContainer = Parent1
+	NewPage.ButtonsContainer = Object3
 	
-	if IsSideSheetEnabledModule or FIntRelocateMobileMenuButtonsVariantModule == 1 or FIntRelocateMobileMenuButtonsVariantModule == 3 then
-		Parent1.Parent = nil
+	if IsSideSheetEnabledModule then
+		Object3.Parent = nil
 	end
 	CreateFunction("UIPadding")({
 		PaddingBottom = UDim.new(0, 1),
 		PaddingTop = UDim.new(0, 1),
 		PaddingLeft = UDim.new(0, 1),
 		PaddingRight = UDim.new(0, 1),
-		Parent = Parent1
+		Parent = Object3
 	})
-	local LeaveButton, LeaveButton2 = UtilityModule:MakeStyledButton("LeaveButton", "Leave", UDim2.new(0.3333333333333333, -12, 1, 0), function()
-		-- upvalues: GetFFlagEnableLeaveGameUpsellEntrypointModule (upval), NewPage (copy), ConstantsModule (upval)
-		if GetFFlagEnableLeaveGameUpsellEntrypointModule() and NewPage.HubRef.leaveGameUpsellProp ~= ConstantsModule.PHONE_UPSELL_VALUE_PROP.None then
-			NewPage.HubRef:SwitchToPage(NewPage.HubRef.LeaveGameUpsellPage, nil, 1, true)
-			
-			return
-		else
-			NewPage.HubRef:SwitchToPage(NewPage.HubRef.LeaveGamePage, false, 1)
-		end
-	end)
-	LeaveButton.AnchorPoint = Vector2.new(0, 0)
-	LeaveButton.Position = UDim2.new(0, 0, 0, 0)
-	LeaveButton2.Size = UDim2.new(1, -4, 1, 0)
-	LeaveButton2.Position = UDim2.new(0, 2, 0, 0)
-	CreateFunction("UIListLayout")({
-		FillDirection = Enum.FillDirection.Horizontal,
-		SortOrder = Enum.SortOrder.LayoutOrder,
-		VerticalAlignment = Enum.VerticalAlignment.Center,
-		Parent = LeaveButton
-	})
-	CreateFunction("UIPadding")({ PaddingLeft = UDim.new(0.025, 0), Parent = LeaveButton })
-	LeaveButton2.Size = UDim2.new(0, 0, 1, 0)
-	CreateFunction("UIFlexItem")({ FlexMode = Enum.UIFlexMode.Grow, Parent = LeaveButton2 })
 	
-	if FIntRelocateMobileMenuButtonsVariantModule == 0 then
-		LeaveButton.Parent = Parent1
-	end
-	local ResetButton, ResetButton2 = UtilityModule:MakeStyledButton("ResetButton", NewResults[RobloxLocaleId]:Format(ConstantsModule1.RespawnLocalizedKey), UDim2.new(0.3333333333333333, -12, 1, 0), function()
-		-- upvalues: NewPage (copy)
-		NewPage.HubRef:SwitchToPage(NewPage.HubRef.ResetCharacterPage, false, 1)
-	end)
-	ResetButton.AnchorPoint = Vector2.new(0.5, 0)
-	ResetButton.Position = UDim2.new(0.5, 0, 0, 0)
-	ResetButton2.Size = UDim2.new(1, -4, 1, 0)
-	ResetButton2.Position = UDim2.new(0, 2, 0, 0)
-	
-	if FIntRelocateMobileMenuButtonsVariantModule == 0 then
-		ResetButton.Parent = Parent1
-	end
-	local ResumeButton, ResumeButton2 = UtilityModule:MakeStyledButton("ResumeButton", "Resume", UDim2.new(0.3333333333333333, -12, 1, 0), function()
-		-- upvalues: NewPage (copy), RbxAnalyticsService (upval), ConstantsModule1 (upval)
-		NewPage.HubRef:SetVisibility(false)
-		RbxAnalyticsService:SetRBXEventStream(ConstantsModule1.AnalyticsTargetName, ConstantsModule1.AnalyticsResumeGameName, ConstantsModule1.AnalyticsMenuActionName, {
-			source = ConstantsModule1.AnalyticsResumeButtonSource,
-			playsessionid = NewPage.playSessionId,
-			universeid = tostring(game.GameId)
-		})
-	end)
-	ResumeButton.AnchorPoint = Vector2.new(1, 0)
-	ResumeButton.Position = UDim2.new(1, 0, 0, 0)
-	ResumeButton2.Size = UDim2.new(1, -4, 1, 0)
-	ResumeButton2.Position = UDim2.new(0, 2, 0, 0)
-	
-	if FIntRelocateMobileMenuButtonsVariantModule == 0 then
-		ResumeButton.Parent = Parent1
-		
-		if FFlagIEMTabFocusNav then
-			NewPage.FirstSelectableObjects = { ResumeButton, ResetButton, LeaveButton }
-			NewPage.FirstSelectableObjectsUpdated:fire()
-		end
-	end
 	local function pollImage()
 		-- upvalues: Default (upval), PlayerMuteStatusIcons (upval)
 		local LocalMuted = Default.localMuted
@@ -633,63 +571,18 @@ return ((function()
 		return if LocalMuted == nil then PlayerMuteStatusIcons.Loading elseif LocalMuted then PlayerMuteStatusIcons.MicOff elseif Default.isTalking then Default:GetIcon("Unmuted" .. tostring(math.floor(0.5 + 5 * math.random()) * 20), "MicLight") else PlayerMuteStatusIcons.MicOn
 	end
 	
-	local _ = function(Text, Position, Size, AnchorPoint)
-		-- upvalues: Parent1 (copy)
-		local Child = Parent1:FindFirstChild(Text .. "Button", true)
-		
-		if Child then
-			Child.Position = Position
-			Child.Size = Size
-			Child.AnchorPoint = AnchorPoint
-			
-			return
-		end
-	end
-	
 	local _ = function()
-		-- upvalues: Parent1 (copy)
-		local PlayerMuteButtonButton = Parent1:FindFirstChild("PlayerMuteButtonButton", true)
+		-- upvalues: Object3 (copy)
+		local PlayerMuteButtonButton = Object3:FindFirstChild("PlayerMuteButtonButton", true)
 		
 		if PlayerMuteButtonButton then
 			PlayerMuteButtonButton:Destroy()
 		end
 	end
 	
-	local function resetButtonRow()
-		-- upvalues: FIntRelocateMobileMenuButtonsVariantModule (upval), Parent1 (copy)
-		if FIntRelocateMobileMenuButtonsVariantModule == 0 then
-			local _UDim2 = UDim2.new(1, 0, 0, 0)
-			local _UDim2_1 = UDim2.new(0.3333333333333333, -12, 1, 0)
-			local _Vector2 = Vector2.new(1, 0)
-			local ResumeButtonButton = Parent1:FindFirstChild("ResumeButtonButton", true)
-			
-			if ResumeButtonButton then
-				ResumeButtonButton.Position = _UDim2
-				ResumeButtonButton.Size = _UDim2_1
-				ResumeButtonButton.AnchorPoint = _Vector2
-			end
-			local _UDim21 = UDim2.new(0.5, 0, 0, 0)
-			local _UDim2_2 = UDim2.new(0.3333333333333333, -12, 1, 0)
-			local _Vector21 = Vector2.new(0.5, 0)
-			local ResetButtonButton = Parent1:FindFirstChild("ResetButtonButton", true)
-			
-			if ResetButtonButton then
-				ResetButtonButton.Position = _UDim21
-				ResetButtonButton.Size = _UDim2_2
-				ResetButtonButton.AnchorPoint = _Vector21
-			end
-			local _UDim22 = UDim2.new(0, 0, 0, 0)
-			local _UDim2_3 = UDim2.new(0.3333333333333333, -12, 1, 0)
-			local _Vector22 = Vector2.new(0, 0)
-			local LeaveButtonButton = Parent1:FindFirstChild("LeaveButtonButton", true)
-			
-			if LeaveButtonButton then
-				LeaveButtonButton.Position = _UDim22
-				LeaveButtonButton.Size = _UDim2_3
-				LeaveButtonButton.AnchorPoint = _Vector22
-			end
-		end
-		local PlayerMuteButtonButton = Parent1:FindFirstChild("PlayerMuteButtonButton", true)
+	local _ = function()
+		-- upvalues: Object3 (copy)
+		local PlayerMuteButtonButton = Object3:FindFirstChild("PlayerMuteButtonButton", true)
 		
 		if PlayerMuteButtonButton then
 			PlayerMuteButtonButton:Destroy()
@@ -714,23 +607,16 @@ return ((function()
 		end
 	end
 	
-	UtilityModule:OnResized(Parent1, function(_, p1)
-		-- upvalues: UtilityModule (upval), ThemeModule (upval), Parent1 (copy), FIntRelocateMobileMenuButtonsVariantModule (upval), ResetButton2 (copy), LeaveButton2 (copy), ResumeButton2 (copy)
+	UtilityModule:OnResized(Object3, function(_, p1)
+		-- upvalues: UtilityModule (upval), ThemeModule (upval), Object3 (copy)
 		if (p1 or UtilityModule:IsSmallTouchScreen()) and not ThemeModule.AlwaysShowBottomBar() then
-			local TextSizeResult = p1 and ThemeModule.textSize(18) or ThemeModule.textSize(24)
-			Parent1.Visible = true
-			Parent1.Size = UDim2.new(1, 0, 0, ThemeModule.ButtonHeight)
+			Object3.Visible = true
+			Object3.Size = UDim2.new(1, 0, 0, ThemeModule.ButtonHeight)
 			
-			if FIntRelocateMobileMenuButtonsVariantModule == 0 then
-				ResetButton2.TextSize = TextSizeResult
-				LeaveButton2.TextSize = TextSizeResult
-				ResumeButton2.TextSize = TextSizeResult
-				
-				return
-			end
+			return
 		else
-			Parent1.Visible = false
-			Parent1.Size = UDim2.new(1, 0, 0, 0)
+			Object3.Visible = false
+			Object3.Size = UDim2.new(1, 0, 0, 0)
 		end
 	end)
 	
@@ -762,7 +648,7 @@ return ((function()
 	local v7 = nil
 	local v8 = nil
 	local v9 = nil
-	local Callback: (() -> any)? = nil
+	local Callback2: (() -> any)? = nil
 	local v10 = nil
 	local Enabled = false
 	local EventConnection = nil
@@ -1110,7 +996,7 @@ return ((function()
 	end
 	
 	if GetFFlagEnableConsoleJoinVoiceModule() then
-		Callback = function()
+		Callback2 = function()
 			-- upvalues: createRow (copy), _UDim2 (upval), ThemeModule (upval), EnableConsoleJoinVoiceTranslation (upval), NewResults (copy), RobloxLocaleId (copy), Uiblox (upval), BuilderIconsModule (upval), UtilityModule (upval), Default (upval), ConstantsModule (upval)
 			local ImageButton = createRow("ImageButton", nil, true)
 			ImageButton.Size = UDim2.new(1, 0, 0, 52)
@@ -1192,9 +1078,9 @@ return ((function()
 		end
 	end
 	local _ = function()
-		-- upvalues: shouldShowJoinVoiceButton (copy), Object2 (ref), Callback (ref)
+		-- upvalues: shouldShowJoinVoiceButton (copy), Object2 (ref), Callback2 (ref)
 		if shouldShowJoinVoiceButton() and not Object2 then
-			Object2 = Callback()
+			Object2 = Callback2()
 			
 			return
 		end
@@ -1660,8 +1546,8 @@ return ((function()
 		end
 	end
 	
-	local function v137(_)
-		-- upvalues: NewPage (copy), FFlagIEMTabFocusNav (upval), Players2 (ref), Players (upval), EnabledResult (upval), LocalPlayer (upval), UtilityModule (upval), Enabled (ref), Object (ref), Default (upval), FFlagHidePeoplePageInviteFriends (upval), FFlagAddInviteFriendsIntegration (upval), IsSideSheetEnabledModule (upval), SelectedCoreObject (ref), RunService (upval), Parent (ref), CreateFunction (upval), v4 (ref), _UDim2 (upval), GameInviteAnalyticsManager (upval), v7 (ref), GetFFlagEnableConsoleJoinVoiceModule (upval), shouldShowJoinVoiceButton (copy), Object2 (ref), Callback (ref), v1 (ref), GuiService (upval), t (copy), t1 (copy), v10 (ref), muteButtonUpdate (copy), SocialUtilModule (upval), PlayerListRefactorUsernameFormatting (upval), FormatUsernameFunction (upval), IsEngineTruncationEnabledForIngameSettingsModule (upval), managePlayerNameCutoff (copy), friendStatusCreate (copy), resizeFriendButton (copy), Callback1 (ref), resizeInspectButton (copy), reportAbuseButtonCreate (copy), v8 (ref), v6 (ref), RobloxTranslatorModule (upval), GetFFlagVoiceChatUILoggingModule (upval), NewResult (upval), Players1 (copy), ConstantsModule (upval), updateAllMuteButtons (copy), CheckShareGameButtonInMuteAllLayout (upval), CheckForNilUserIdOnPlayerList (upval), CryoModule (upval), UserProfileStore (upval), resizePlatformName (copy), FFlagUserProfilePlatformProfile (upval), Flag (ref), GetFFlagCleanupMuteSelfButtonModule (upval), pollImage (copy), UserInputService (upval), OnlyCaptureFocusIfOnPlayerPage (upval)
+	local function v127(_)
+		-- upvalues: NewPage (copy), FFlagIEMTabFocusNav (upval), Players2 (ref), Players (upval), EnabledResult (upval), LocalPlayer (upval), UtilityModule (upval), Enabled (ref), Object (ref), Default (upval), FFlagHidePeoplePageInviteFriends (upval), FFlagAddInviteFriendsIntegration (upval), IsSideSheetEnabledModule (upval), SelectedCoreObject (ref), RunService (upval), Parent (ref), CreateFunction (upval), v4 (ref), _UDim2 (upval), GameInviteAnalyticsManager (upval), v7 (ref), GetFFlagEnableConsoleJoinVoiceModule (upval), shouldShowJoinVoiceButton (copy), Object2 (ref), Callback2 (ref), v1 (ref), GuiService (upval), t (copy), t1 (copy), v10 (ref), muteButtonUpdate (copy), SocialUtilModule (upval), PlayerListRefactorUsernameFormatting (upval), FormatUsernameFunction (upval), IsEngineTruncationEnabledForIngameSettingsModule (upval), managePlayerNameCutoff (copy), friendStatusCreate (copy), resizeFriendButton (copy), Callback (ref), resizeInspectButton (copy), reportAbuseButtonCreate (copy), v8 (ref), v6 (ref), RobloxTranslatorModule (upval), GetFFlagVoiceChatUILoggingModule (upval), NewResult (upval), Players1 (copy), ConstantsModule (upval), updateAllMuteButtons (copy), CheckShareGameButtonInMuteAllLayout (upval), CheckForNilUserIdOnPlayerList (upval), CryoModule (upval), UserProfileStore (upval), resizePlatformName (copy), FFlagUserProfilePlatformProfile (upval), Flag (ref), GetFFlagCleanupMuteSelfButtonModule (upval), pollImage (copy), UserInputService (upval), OnlyCaptureFocusIfOnPlayerPage (upval)
 		NewPage.LastSelectableObjects = {}
 		
 		if FFlagIEMTabFocusNav and not NewPage.ButtonsContainer.Visible then
@@ -1747,7 +1633,7 @@ return ((function()
 		end
 		if GetFFlagEnableConsoleJoinVoiceModule() and shouldShowJoinVoiceButton() then
 			if shouldShowJoinVoiceButton() and not Object2 then
-				Object2 = Callback()
+				Object2 = Callback2()
 			end
 			v1()
 		end
@@ -1795,7 +1681,7 @@ return ((function()
 				friendStatusCreate(Entry, Player)
 				local v13 = nil
 				UtilityModule:OnResized(Entry, function(_, p2)
-					-- upvalues: Entry (ref), UtilityModule (upval), resizeFriendButton (upval), Player (copy), v13 (ref), Callback1 (upval), InspectMenuEnabled (copy), resizeInspectButton (upval)
+					-- upvalues: Entry (ref), UtilityModule (upval), resizeFriendButton (upval), Player (copy), v13 (ref), Callback (upval), InspectMenuEnabled (copy), resizeInspectButton (upval)
 					local RightSideButtons = Entry:FindFirstChild("RightSideButtons")
 					local DisplayNameLabel = Entry:FindFirstChild("DisplayNameLabel")
 					local NameLabel = Entry:FindFirstChild("NameLabel")
@@ -1842,7 +1728,7 @@ return ((function()
 					end
 					if RightSideButtons then
 						resizeFriendButton(RightSideButtons, Player, p2, v13)
-						Callback1(RightSideButtons, Player, p2, v13)
+						Callback(RightSideButtons, Player, p2, v13)
 						
 						if InspectMenuEnabled then
 							resizeInspectButton(RightSideButtons, Player, p2, v13)
@@ -1996,7 +1882,7 @@ return ((function()
 		end)
 	end
 	
-	local function v138()
+	local function v128()
 		-- upvalues: Flag (ref), NewResult (upval), RunService (upval)
 		if Flag then
 			NewResult:debug("Unbinding Playerlist Mic Update Renderstep Hook")
@@ -2007,7 +1893,7 @@ return ((function()
 	
 	if game:GetEngineFeature("VoiceChatSupported") and not Enabled then
 		Default:asyncInit():andThen(function()
-			-- upvalues: Enabled (ref), Default (upval), EnabledResult (upval), GetFFlagCleanupMuteSelfButtonModule (upval), Object1 (ref), v9 (ref), updateAllMuteButtons (copy), Images (copy), Object (ref), v1 (ref), EventConnection (ref), GetFFlagEnableConsoleJoinVoiceModule (upval), Object2 (ref), v137 (copy), Parent1 (copy), destroyAllUserMuteButtons (copy), resetButtonRow (copy)
+			-- upvalues: Enabled (ref), Default (upval), EnabledResult (upval), GetFFlagCleanupMuteSelfButtonModule (upval), Object1 (ref), v9 (ref), updateAllMuteButtons (copy), Images (copy), Object (ref), v1 (ref), EventConnection (ref), GetFFlagEnableConsoleJoinVoiceModule (upval), Object2 (ref), v127 (copy), Object3 (copy), destroyAllUserMuteButtons (copy)
 			Enabled = true
 			Default:SetupParticipantListeners()
 			
@@ -2028,7 +1914,7 @@ return ((function()
 				Images[Key] = nil
 			end)
 			Default:getService().StateChanged:Connect(function(_, NewState)
-				-- upvalues: Object (upval), v1 (upval), Object1 (upval), EventConnection (upval), GetFFlagEnableConsoleJoinVoiceModule (upval), Object2 (upval), Enabled (upval), v137 (upval)
+				-- upvalues: Object (upval), v1 (upval), Object1 (upval), EventConnection (upval), GetFFlagEnableConsoleJoinVoiceModule (upval), Object2 (upval), Enabled (upval), v127 (upval)
 				if NewState == Enum.VoiceChatState.Ended then
 					if Object then
 						Object.Visible = false
@@ -2071,16 +1957,16 @@ return ((function()
 							end
 							v1()
 						end
-						v137()
+						v127()
 					end
 				end
 			end)
 			
 			if not GetFFlagCleanupMuteSelfButtonModule() then
-				v137()
+				v127()
 			end
 			Default.showVoiceUI.Event:Connect(function()
-				-- upvalues: GetFFlagCleanupMuteSelfButtonModule (upval), Object1 (upval), EnabledResult (upval), v9 (upval), Parent1 (upval), GetFFlagEnableConsoleJoinVoiceModule (upval), Object2 (upval), v1 (upval), v137 (upval)
+				-- upvalues: GetFFlagCleanupMuteSelfButtonModule (upval), Object1 (upval), EnabledResult (upval), v9 (upval), Object3 (upval), GetFFlagEnableConsoleJoinVoiceModule (upval), Object2 (upval), v1 (upval), v127 (upval)
 				if GetFFlagCleanupMuteSelfButtonModule() then
 					if not Object1 and not EnabledResult then
 						if GetFFlagCleanupMuteSelfButtonModule() then
@@ -2089,7 +1975,7 @@ return ((function()
 							v9()
 						end
 					end
-				elseif not Parent1:FindFirstChild("MuteSelfButton", true) and not EnabledResult then
+				elseif not Object3:FindFirstChild("MuteSelfButton", true) and not EnabledResult then
 					if GetFFlagCleanupMuteSelfButtonModule() then
 						Object1 = v9()
 					else
@@ -2104,10 +1990,10 @@ return ((function()
 					end
 					v1()
 				end
-				v137()
+				v127()
 			end)
 			Default.hideVoiceUI.Event:Connect(function()
-				-- upvalues: Object (upval), v1 (upval), Object1 (upval), EventConnection (upval), destroyAllUserMuteButtons (upval), v137 (upval), resetButtonRow (upval)
+				-- upvalues: Object (upval), v1 (upval), Object1 (upval), EventConnection (upval), destroyAllUserMuteButtons (upval), v127 (upval), Object3 (upval)
 				if Object then
 					if Object then
 						Object.Visible = false
@@ -2127,8 +2013,12 @@ return ((function()
 				end
 				v1()
 				destroyAllUserMuteButtons()
-				v137()
-				resetButtonRow()
+				v127()
+				local PlayerMuteButtonButton = Object3:FindFirstChild("PlayerMuteButtonButton", true)
+				
+				if PlayerMuteButtonButton then
+					PlayerMuteButtonButton:Destroy()
+				end
 			end)
 			Default.muteAllChanged.Event:Connect(function()
 				-- upvalues: updateAllMuteButtons (upval)
@@ -2141,8 +2031,8 @@ return ((function()
 			end
 		end)
 	end
-	NewPage.Displayed.Event:connect(v137)
-	NewPage.Hidden.Event:connect(v138)
+	NewPage.Displayed.Event:connect(v127)
+	NewPage.Hidden.Event:connect(v128)
 	Players.PlayerRemoving:Connect(function(Player)
 		-- upvalues: t1 (copy), t (copy), GuiService (upval), UserInputService (upval), SelectedCoreObject (ref), GetFFlagDestroyPlayerCardOnLeaveModule (upval)
 		t1[Player.Name] = nil
@@ -2240,10 +2130,9 @@ return ((function()
 	end)
 	
 	function NewPage:CreateMenuButtonsContainer()
-		-- upvalues: FIntRelocateMobileMenuButtonsVariantModule (upval), NewPage (copy), ReactRobloxModule (upval), Parent1 (copy), ReactModule (upval), MenuButtonsContainerModule (upval)
-		if FIntRelocateMobileMenuButtonsVariantModule == 2 then
-			if NewPage.buttonsContainerRoot then return end
-			NewPage.buttonsContainerRoot = ReactRobloxModule.createRoot(Parent1)
+		-- upvalues: NewPage (copy), ReactRobloxModule (upval), Object3 (copy), ReactModule (upval), MenuButtonsContainerModule (upval)
+		if not NewPage.buttonsContainerRoot then
+			NewPage.buttonsContainerRoot = ReactRobloxModule.createRoot(Object3)
 			local ExperienceControlStore = NewPage.HubRef:GetExperienceControlStore()
 			NewPage.buttonsContainerRoot:render(ReactModule.createElement(MenuButtonsContainerModule, {
 				onLeaveGame = ExperienceControlStore.onLeaveGame,
@@ -2256,12 +2145,14 @@ return ((function()
 				end,
 				getCanRespawn = ExperienceControlStore.getCanRespawn
 			}))
+			
+			return
 		end
 	end
 	
 	function NewPage:UnmountMenuButtonsContainer()
-		-- upvalues: FIntRelocateMobileMenuButtonsVariantModule (upval), NewPage (copy)
-		if FIntRelocateMobileMenuButtonsVariantModule == 2 and NewPage.buttonsContainerRoot then
+		-- upvalues: NewPage (copy)
+		if NewPage.buttonsContainerRoot then
 			NewPage.buttonsContainerRoot:unmount()
 			NewPage.buttonsContainerRoot = nil
 		end

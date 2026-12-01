@@ -6,8 +6,8 @@ local FFlagEdpGameLeavePromptsHandlerEnabled = SharedFlagsModule.FFlagEdpGameLea
 local FFlagSplitPaneEducationalTour = SharedFlagsModule.FFlagSplitPaneEducationalTour
 local FFlagPlusUpsellSheetHomePromptModule = require(ServerTriggeredModals.Flags.FFlagPlusUpsellSheetHomePrompt)
 local FFlagTTOnboardingSheet = require(Parent.RobloxSubscriptionPurchaseApp).Flags.FFlagTTOnboardingSheet
-local FFlagAppThemeHalloween2026Module = require(Parent.SharedFlags.FFlagAppThemeHalloween2026)
-local FFlagAppThemeHalloween2026ForAllModule = require(Parent.SharedFlags.FFlagAppThemeHalloween2026ForAll)
+local FFlagAppThemeChristmas2026Module = require(Parent.SharedFlags.FFlagAppThemeChristmas2026)
+local FFlagAppThemeChristmas2026ForAllModule = require(Parent.SharedFlags.FFlagAppThemeChristmas2026ForAll)
 local FFlagUIScaleDiscoveryEducation = SharedFlagsModule.FFlagUIScaleDiscoveryEducation
 local PromiseModule = require(Parent.Promise)
 local NotificationsUpsellModule = require(Parent.NotificationsUpsell)
@@ -53,7 +53,7 @@ local function getUIScaleSavedHundredths()
 end
 
 local function getExistingHomepageClientAttributes()
-	-- upvalues: FFlagSplitPaneEducationalTour (copy), Parent (copy), FFlagPlusUpsellSheetHomePromptModule (copy), FFlagTTOnboardingSheet (copy), GetAppFeaturePoliciesFunction (copy), FFlagUIScaleDiscoveryEducation (copy), getUIScaleSavedHundredths (copy), AppStorageService (copy), FFlagAppThemeHalloween2026Module (copy), FFlagAppThemeHalloween2026ForAllModule (copy)
+	-- upvalues: FFlagSplitPaneEducationalTour (copy), Parent (copy), FFlagPlusUpsellSheetHomePromptModule (copy), FFlagTTOnboardingSheet (copy), GetAppFeaturePoliciesFunction (copy), FFlagUIScaleDiscoveryEducation (copy), getUIScaleSavedHundredths (copy), AppStorageService (copy), FFlagAppThemeChristmas2026Module (copy), FFlagAppThemeChristmas2026ForAllModule (copy)
 	local t = {}
 	
 	if FFlagSplitPaneEducationalTour and require(Parent.SplitPane).isSplitPaneTourSupported() then
@@ -74,8 +74,8 @@ local function getExistingHomepageClientAttributes()
 	if Success and typeof(Result) == "string" and Result ~= "" then
 		t.KidsAccountHasResetToDefaultTheme = Result
 	end
-	t.applicablePlusThemes = if FFlagAppThemeHalloween2026Module then "Halloween2026" else ""
-	t.applicableDeviceThemes = if FFlagAppThemeHalloween2026Module and FFlagAppThemeHalloween2026ForAllModule then "Halloween2026" else ""
+	t.applicablePlusThemes = if FFlagAppThemeChristmas2026Module then "Christmas2026" else ""
+	t.applicableDeviceThemes = if FFlagAppThemeChristmas2026Module and FFlagAppThemeChristmas2026ForAllModule then "Christmas2026" else ""
 	
 	return t
 end

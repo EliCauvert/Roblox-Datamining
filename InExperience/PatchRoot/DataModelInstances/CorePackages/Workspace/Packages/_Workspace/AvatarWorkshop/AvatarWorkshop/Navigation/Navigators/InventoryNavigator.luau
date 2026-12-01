@@ -10,7 +10,10 @@ return require(script.Parent.createPagesNavigator)(require(AvatarWorkshop.Naviga
 	CreatePageGroupRouteModule(Inventory.Body.Root, SlotsNavigatorViewModule, {
 		CreateInventoryPageRouteModule(Inventory.Body.FullBody, InventoryGridContainerModule),
 		CreateInventoryPageRouteModule(Inventory.Body.Head, InventoryGridContainerModule),
-		CreateInventoryPageRouteModule(Inventory.Body.Hair, InventoryGridContainerModule)
+		CreateInventoryPageRouteModule(Inventory.Body.Hair, InventoryGridContainerModule),
+		{
+			[Inventory.Body.Skin] = { screen = require(script.Parent.SkinColorChipsNavigator) }
+		}
 	}),
 	CreatePageGroupRouteModule(Inventory.Clothing.Root, SlotsNavigatorViewModule, {
 		CreateInventoryPageRouteModule(Inventory.Clothing.Top, InventoryGridContainerModule),

@@ -2,6 +2,7 @@
 local Parent = MomentsCreation.Parent
 local CryoModule = require(Parent.Cryo)
 local SignalsModule = require(Parent.Signals)
+local ConstantsModule = require(MomentsCreation.Constants)
 local CreationFlowStateModule = require(MomentsCreation.Enums.CreationFlowState)
 local DialogTypeModule = require(MomentsCreation.Enums.DialogType)
 local MomentTypeModule = require(MomentsCreation.Enums.MomentType)
@@ -22,8 +23,11 @@ local GetFFlagMomentsTTSStartTimePositioningModule = require(MomentsCreation.Fla
 local FFlagMomentsTTSVoiceSelectorModule = require(MomentsCreation.Flags.FFlagMomentsTTSVoiceSelector)
 local FFlagMomentsTTSPublishMetadataEditsModule = require(MomentsCreation.Flags.FFlagMomentsTTSPublishMetadataEdits)
 local FFlagMomentsTTSDraftRestoreModule = require(MomentsCreation.Flags.FFlagMomentsTTSDraftRestore)
+local FFlagMomentsCreationSkipPublishWithoutCaptureModule = require(MomentsCreation.Flags.FFlagMomentsCreationSkipPublishWithoutCapture)
 local GetFFlagMomentsGenerateTextInTextOverlayModule = require(MomentsCreation.Flags.GetFFlagMomentsGenerateTextInTextOverlay)
 local FFlagMomentsTextOverlayOnPhotosModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayOnPhotos)
+local FFlagMomentsAvatarMomentAutoAddMusicModule = require(MomentsCreation.Flags.FFlagMomentsAvatarMomentAutoAddMusic)
+local FIntMomentsAvatarMomentAutoAddMusicTopNModule = require(MomentsCreation.Flags.FIntMomentsAvatarMomentAutoAddMusicTopN)
 local FFlagMomentsCreateAvatarPosts = require(Parent.SharedFlags).FFlagMomentsCreateAvatarPosts
 local FFlagMomentsRenderCreatePostStatus = require(Parent.SharedFlags).FFlagMomentsRenderCreatePostStatus
 local MomentsDraftStorageModule = require(MomentsCreation.Storage.MomentsDraftStorage)
@@ -41,7 +45,7 @@ local CreateComputedFunction = SignalsModule.createComputed
 local CreateSignalFunction = SignalsModule.createSignal
 
 return function(p1)
-	-- upvalues: DefaultCreationToolsModule (copy), CreationToolRegistryModule (copy), SessionManager (copy), FunnelEventNames (copy), FFlagMomentsCreateAvatarPosts (copy), CreationFlowStateModule (copy), CreateSignalFunction (copy), FFlagMomentsRenderCreatePostStatus (copy), CreateComputedFunction (copy), GetFFlagEnableMomentTextGenerationFunction (copy), IsAvatarMomentModule (copy), MomentTypeModule (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), CreateCapturePreviewControllerModule (copy), CreateTTSAudioManagerModule (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), GetFFlagMomentsCreationSaveDraftFunction (copy), MomentsDraftStorageModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), MomentsCommonModule (copy), CreateEditSessionModule (copy), GetFFlagMomentsTTSStartTimePositioningModule (copy), ClampTtsStartTimeModule (copy), FFlagMomentTextGenerationFilteredSignal (copy), Parent (copy), DialogTypeModule (copy), FFlagMomentsTTSDraftRestoreModule (copy), FFlagMomentsCommentsCreatorControlModule (copy), FFlagMomentsTTSPublishMetadataEditsModule (copy), FFlagMomentsTTSVoiceSelectorModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), FFlagMomentsTextOverlayOnPhotosModule (copy), MakeDefaultTextOverlayEditModule (copy), GetFFlagMomentsGenerateTextInTextOverlayModule (copy)
+	-- upvalues: DefaultCreationToolsModule (copy), CreationToolRegistryModule (copy), SessionManager (copy), FunnelEventNames (copy), MomentsCreation (copy), ConstantsModule (copy), FIntMomentsAvatarMomentAutoAddMusicTopNModule (copy), FFlagMomentsCreateAvatarPosts (copy), CreationFlowStateModule (copy), FFlagMomentsAvatarMomentAutoAddMusicModule (copy), CreateSignalFunction (copy), FFlagMomentsRenderCreatePostStatus (copy), CreateComputedFunction (copy), GetFFlagEnableMomentTextGenerationFunction (copy), IsAvatarMomentModule (copy), MomentTypeModule (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), CreateCapturePreviewControllerModule (copy), CreateTTSAudioManagerModule (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), GetFFlagMomentsCreationSaveDraftFunction (copy), MomentsDraftStorageModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), MomentsCommonModule (copy), CreateEditSessionModule (copy), GetFFlagMomentsTTSStartTimePositioningModule (copy), ClampTtsStartTimeModule (copy), FFlagMomentTextGenerationFilteredSignal (copy), Parent (copy), DialogTypeModule (copy), FFlagMomentsCreationSkipPublishWithoutCaptureModule (copy), FFlagMomentsTTSDraftRestoreModule (copy), FFlagMomentsCommentsCreatorControlModule (copy), FFlagMomentsTTSPublishMetadataEditsModule (copy), FFlagMomentsTTSVoiceSelectorModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), FFlagMomentsTextOverlayOnPhotosModule (copy), MakeDefaultTextOverlayEditModule (copy), GetFFlagMomentsGenerateTextInTextOverlayModule (copy)
 	local Store = p1.store
 	local Host = p1.host or {}
 	local List = DefaultCreationToolsModule
@@ -65,9 +69,42 @@ return function(p1)
 	if SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow) == nil then
 		SessionManager.startSession(FunnelEventNames.FunnelTypes.CreationFlow)
 	end
+	local _Random = p1.random or function(p2)
+		return Random.new():NextInteger(1, p2)
+	end
+	
+	local function autoAddTrendingMusic(InitialAvatarMoment)
+		-- upvalues: Store (copy), MomentsCreation (upval), ConstantsModule (upval), FIntMomentsAvatarMomentAutoAddMusicTopNModule (upval), _Random (copy)
+		Store.setMusicAutoAdd({ status = "pending" })
+		local GetMusicStoreModule = require(MomentsCreation.Stores.GetMusicStore)
+		task.spawn(function()
+			-- upvalues: GetMusicStoreModule (copy), ConstantsModule (upval), Store (upval), InitialAvatarMoment (copy), FIntMomentsAvatarMomentAutoAddMusicTopNModule (upval), _Random (upval)
+			local LandingMusic = GetMusicStoreModule(false).fetchLandingMusic(ConstantsModule.ScreenshotMusicDuration)
+			local MusicAutoAdd = Store.getMusicAutoAdd(false)
+			
+			if MusicAutoAdd == nil or MusicAutoAdd.status ~= "pending" or Store.getSelectedCapture(false) ~= InitialAvatarMoment or Store.getEditsMap(false).music ~= nil then return end
+			local Smallest = math.min(FIntMomentsAvatarMomentAutoAddMusicTopNModule, #LandingMusic)
+			
+			if Smallest < 1 then
+				Store.setMusicAutoAdd(nil)
+				
+				return
+			else
+				local Rank = _Random(Smallest)
+				local AssetId = LandingMusic[Rank].AssetId
+				Store.setCommittedEdit("music", { startTime = 0, assetId = AssetId })
+				Store.setMusicAutoAdd({ status = "added", assetId = AssetId, rank = Rank })
+			end
+		end)
+	end
+	
 	if FFlagMomentsCreateAvatarPosts and p1.initialAvatarMoment ~= nil and Store.getSelectedCapture(false) ~= p1.initialAvatarMoment then
 		Store.clearEdits(CreationFlowStateModule.Preview)
 		Store.onSelectedCaptureUpdated(p1.initialAvatarMoment)
+		
+		if FFlagMomentsAvatarMomentAutoAddMusicModule and FIntMomentsAvatarMomentAutoAddMusicTopNModule > 0 then
+			autoAddTrendingMusic(p1.initialAvatarMoment)
+		end
 	end
 	local v1 = nil
 	local GetActiveSessionFunction = nil
@@ -100,6 +137,32 @@ return function(p1)
 		end
 		return t
 	end)
+	
+	local function _()
+		-- upvalues: Store (copy)
+		local MusicAutoAdd = Store.getMusicAutoAdd(false)
+		
+		if MusicAutoAdd ~= nil and MusicAutoAdd.status == "pending" then
+			Store.setMusicAutoAdd(nil)
+		end
+	end
+	
+	local function makeMusicAutoAddPublishFields()
+		-- upvalues: Store (copy), Computed (copy)
+		local MusicAutoAdd = Store.getMusicAutoAdd(false)
+		
+		if MusicAutoAdd == nil or MusicAutoAdd.status ~= "added" then
+			return {}
+		else
+			local Music = Computed(false).music
+			
+			return {
+				musicAutoAddOutcome = if Music == nil then "removed" elseif Music.assetId == MusicAutoAdd.assetId then "kept" else "replaced",
+				musicAutoAddRank = tostring(MusicAutoAdd.rank)
+			}
+		end
+	end
+	
 	local GetIsGeneratingFunction = nil
 	local SetIsGeneratingFunction = nil
 	
@@ -118,7 +181,7 @@ return function(p1)
 	else
 		GetActiveGenerationFunction, SetActiveGenerationFunction = CreateSignalFunction(nil)
 	end
-	local function _()
+	local _ = function()
 		-- upvalues: GetActiveGenerationFunction (ref), SetActiveGenerationFunction (ref), SetIsGeneratingFunction (ref)
 		local ActiveGeneration = GetActiveGenerationFunction(false)
 		
@@ -414,7 +477,7 @@ return function(p1)
 		getComposedEdits = Computed,
 		getEffectiveTTS = Computed5,
 		beginTool = function(p5)
-			-- upvalues: Registry (copy), MomentsCommonModule (upval), FireAnalyticsEventModule (upval), withCreationSession (copy), MakeCreationEventFieldsModule (upval), v1 (ref), CreateEditSessionModule (upval), Store (copy), SetActiveSessionFunction (ref)
+			-- upvalues: Registry (copy), MomentsCommonModule (upval), FireAnalyticsEventModule (upval), withCreationSession (copy), MakeCreationEventFieldsModule (upval), v1 (ref), CreateEditSessionModule (upval), Store (copy), FFlagMomentsAvatarMomentAutoAddMusicModule (upval), SetActiveSessionFunction (ref)
 			local GetResult = Registry.get(p5)
 			
 			if GetResult == nil then return end
@@ -427,12 +490,17 @@ return function(p1)
 				local CreateSessionFunction = GetResult.createSession
 				local EditSessionModule = if CreateSessionFunction == nil then CreateEditSessionModule() else CreateSessionFunction()
 				
-				if GetResult.step == nil or Store.navigate(GetResult.step) then
-					EditSessionModule.begin(Store.getEditsMap(false)[p5])
-					SetActiveSessionFunction(EditSessionModule)
+				if GetResult.step ~= nil and not Store.navigate(GetResult.step) then return end
+				if FFlagMomentsAvatarMomentAutoAddMusicModule and p5 == "music" then
+					local MusicAutoAdd = Store.getMusicAutoAdd(false)
 					
-					return
+					if MusicAutoAdd ~= nil and MusicAutoAdd.status == "pending" then
+						Store.setMusicAutoAdd(nil)
+					end
 				end
+				EditSessionModule.begin(Store.getEditsMap(false)[p5])
+				SetActiveSessionFunction(EditSessionModule)
+				
 				return
 			elseif GetResult.apply ~= nil then
 				GetResult.apply(v1)
@@ -550,7 +618,7 @@ return function(p1)
 		setSelectedVoiceId = Signal2_2,
 		getIsPublishing = Callback1,
 		publish = function()
-			-- upvalues: FFlagMomentsRenderCreatePostStatus (upval), Callback1 (ref), Store (copy), Host (copy), Signal2 (copy), DialogTypeModule (upval), dismissModal (copy), p1 (copy), v2 (ref), FFlagMomentsTTSDraftRestoreModule (upval), FFlagMomentTextGenerationFilteredSignal (upval), emitGeneratedTextFeedback (copy), SessionManager (upval), FunnelEventNames (upval), Preview (copy), FFlagMomentsCommentsCreatorControlModule (upval), Computed (copy), CryoModule (upval), MakeCreationEventFieldsModule (upval), EventNames (upval), GetFFlagEnableMomentTextGenerationFunction (upval), GetFFlagMomentsTTSAudioOverlayModule (upval), FFlagMomentsTTSPublishMetadataEditsModule (upval), FFlagMomentsTTSVoiceSelectorModule (upval), GetFFlagMomentsTTSStartTimePositioningModule (upval), TtsAudio (ref), FFlagMomentsTextOverlayV2Redesign (upval), FireAnalyticsEventModule (upval), MomentsCommonModule (upval), settlePublishResult (copy), dismiss (copy)
+			-- upvalues: FFlagMomentsRenderCreatePostStatus (upval), Callback1 (ref), Store (copy), Host (copy), Signal2 (copy), DialogTypeModule (upval), dismissModal (copy), FFlagMomentsCreationSkipPublishWithoutCaptureModule (upval), p1 (copy), v2 (ref), FFlagMomentsAvatarMomentAutoAddMusicModule (upval), FFlagMomentsTTSDraftRestoreModule (upval), FFlagMomentTextGenerationFilteredSignal (upval), emitGeneratedTextFeedback (copy), SessionManager (upval), FunnelEventNames (upval), Preview (copy), FFlagMomentsCommentsCreatorControlModule (upval), Computed (copy), CryoModule (upval), MakeCreationEventFieldsModule (upval), EventNames (upval), GetFFlagEnableMomentTextGenerationFunction (upval), GetFFlagMomentsTTSAudioOverlayModule (upval), FFlagMomentsTTSPublishMetadataEditsModule (upval), FFlagMomentsTTSVoiceSelectorModule (upval), GetFFlagMomentsTTSStartTimePositioningModule (upval), TtsAudio (ref), FFlagMomentsTextOverlayV2Redesign (upval), makeMusicAutoAddPublishFields (copy), FireAnalyticsEventModule (upval), MomentsCommonModule (upval), settlePublishResult (copy), dismiss (copy)
 			if FFlagMomentsRenderCreatePostStatus and Callback1(false) then return end
 			local Description = Store.getDescription(false)
 			
@@ -562,6 +630,7 @@ return function(p1)
 				
 				return
 			end
+			if FFlagMomentsCreationSkipPublishWithoutCaptureModule and Store.getSelectedCapture(false) == nil then return end
 			local Flag = nil
 			if Host.publishDebounceSeconds == nil then
 				Flag = true
@@ -576,6 +645,13 @@ return function(p1)
 				end
 			end
 			if not Flag then return end
+			if FFlagMomentsAvatarMomentAutoAddMusicModule then
+				local MusicAutoAdd = Store.getMusicAutoAdd(false)
+				
+				if MusicAutoAdd ~= nil and MusicAutoAdd.status == "pending" then
+					Store.setMusicAutoAdd(nil)
+				end
+			end
 			if FFlagMomentsTTSDraftRestoreModule and Store.getPendingRestoredVoice(false) ~= nil then
 				Store.setPendingRestoredVoice(nil)
 				Store.setCommittedEdit("voice", nil)
@@ -634,6 +710,9 @@ return function(p1)
 			if FFlagMomentsTextOverlayV2Redesign then
 				local TextOverlays = Computed(false).textOverlays
 				JoinResult = CryoModule.Dictionary.join(JoinResult, MakeCreationEventFieldsModule.makeTextOverlayPublishSummaryFields(TextOverlays and TextOverlays[1]))
+			end
+			if FFlagMomentsAvatarMomentAutoAddMusicModule then
+				JoinResult = CryoModule.Dictionary.join(JoinResult, (makeMusicAutoAddPublishFields()))
 			end
 			FireAnalyticsEventModule(EventNames.MomentsEditingFlowPublished, JoinResult)
 			MomentsCommonModule.Analytics.reportMomentsCreationStep("published")

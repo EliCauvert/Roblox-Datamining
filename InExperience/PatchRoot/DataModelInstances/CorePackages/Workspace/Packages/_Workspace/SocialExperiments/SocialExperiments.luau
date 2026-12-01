@@ -5,6 +5,7 @@
 	ExpChatPresetChatEmojiEffectExperimentation = require(script.ExpChatPresetChatEmojiEffectExperimentation),
 	ExpChatOpenExpressionTrayExperimentation = require(script.ExpChatOpenExpressionTrayExperimentation),
 	ExpChatOpenChatWindowHasChatAccessExperimentation = require(script.ExpChatOpenChatWindowHasChatAccessExperimentation),
+	ExpChatFriendsTabFewFriendsUserExperimentation = require(script.ExpChatFriendsTabFewFriendsUserExperimentation),
 	ExpChatNewSystemMessagesExperimentation = require(script.ExpChatNewSystemMessagesExperimentation),
 	ExpChatGlobalTabDefaultExperimentation = require(script.ExpChatGlobalTabDefaultExperimentation),
 	ExpChatMessageHistoryExperimentation = require(script.ExpChatMessageHistoryExperimentation),

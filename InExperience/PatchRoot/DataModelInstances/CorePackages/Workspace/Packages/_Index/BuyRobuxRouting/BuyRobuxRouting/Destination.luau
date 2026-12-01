@@ -6,6 +6,7 @@ local IXPServiceWrapper = require(Parent.IxpServiceWrapper).IXPServiceWrapper
 local GetAppFeaturePoliciesFunction = require(Parent.UniversalAppPolicy).getAppFeaturePolicies
 local IsSduiBuyRobuxSupportedModule = require(BuyRobuxRouting.isSduiBuyRobuxSupported)
 local FFlagBuyRobuxRoutingAppendWebContextModule = require(BuyRobuxRouting.Flags.FFlagBuyRobuxRoutingAppendWebContext)
+local FFlagBuyRobuxRoutingAppendLayerNameModule = require(BuyRobuxRouting.Flags.FFlagBuyRobuxRoutingAppendLayerName)
 local FFlagEnableBuyRobuxNextJS = SharedFlagsModule.FFlagEnableBuyRobuxNextJS
 local FFlagBuyRobuxLatencyIxpEnabled = SharedFlagsModule.FFlagBuyRobuxLatencyIxpEnabled
 local FFlagEnableBuyRobuxSdui = SharedFlagsModule.FFlagEnableBuyRobuxSdui
@@ -35,11 +36,15 @@ local function buildUrl(Text, p1): string
 end
 
 local function appendRoutingContext(Text: string, Input): string
-	-- upvalues: HttpService (copy)
+	-- upvalues: HttpService (copy), FFlagBuyRobuxRoutingAppendLayerNameModule (copy), FStringPaymentsBuyRobuxLayer (copy)
 	local List = {}
 	
 	if Input ~= nil then
 		table.insert(List, "variant=" .. HttpService:UrlEncode(Input))
+		
+		if FFlagBuyRobuxRoutingAppendLayerNameModule and FStringPaymentsBuyRobuxLayer ~= "" then
+			table.insert(List, "layerName=" .. HttpService:UrlEncode(FStringPaymentsBuyRobuxLayer))
+		end
 	end
 	table.insert(List, "startMs=" .. tostring(DateTime.now().UnixTimestampMillis))
 	

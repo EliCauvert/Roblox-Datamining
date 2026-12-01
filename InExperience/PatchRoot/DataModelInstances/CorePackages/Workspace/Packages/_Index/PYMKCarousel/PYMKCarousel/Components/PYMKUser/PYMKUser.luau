@@ -12,7 +12,6 @@ local UseUserPresenceModule = require(Parent.Components.PYMKUser.useUserPresence
 local UseOnActivatedTileModule = require(Parent.Components.PYMKUser.useOnActivatedTile)
 local _ = require(Parent.Common.DirectRecommendationTypes)
 local _ = require(Parent.Analytics.AnalyticsTypes)
-local FFlagPymkCarouselPresenceStoreMigrationModule = require(Parent.Flags.FFlagPymkCarouselPresenceStoreMigration)
 local FFlagPYMKViewProfileAfterAcceptModule = require(Parent.Flags.FFlagPYMKViewProfileAfterAccept)
 local FFlagLuaAppEnableSduiHomePage = require(Parent1.SharedFlags).FFlagLuaAppEnableSduiHomePage
 local FFlagPymkCarouselExtendProps = require(Parent1.SharedFlags).FFlagPymkCarouselExtendProps
@@ -20,7 +19,7 @@ local FFlagProfilePlatformSeededPymk = require(Parent1.SharedFlags).FFlagProfile
 local _ = require(Parent1.UserList)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ImpressionsTagUtility (copy), FFlagLuaAppEnableSduiHomePage (copy), UseSelectorFunction (copy), FFlagPymkCarouselExtendProps (copy), GetDeepValueFunction (copy), RoduxFriends (copy), UseContextualInfoModule (copy), FFlagProfilePlatformSeededPymk (copy), UseUserPresenceModule (copy), FFlagPymkCarouselPresenceStoreMigrationModule (copy), UseOnActivatedTileModule (copy), UsePrimaryCtaModule (copy), FFlagPYMKViewProfileAfterAcceptModule (copy)
+	-- upvalues: ReactModule (copy), ImpressionsTagUtility (copy), FFlagLuaAppEnableSduiHomePage (copy), UseSelectorFunction (copy), FFlagPymkCarouselExtendProps (copy), GetDeepValueFunction (copy), RoduxFriends (copy), UseContextualInfoModule (copy), FFlagProfilePlatformSeededPymk (copy), UseUserPresenceModule (copy), UseOnActivatedTileModule (copy), UsePrimaryCtaModule (copy), FFlagPYMKViewProfileAfterAcceptModule (copy)
 	local Text = tostring(p1.entity.id)
 	local UseRefResult = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
@@ -80,8 +79,8 @@ return function(p1)
 	}
 	local UseUserPresenceModuleResult = UseUserPresenceModule({
 		userId = Text,
-		entityType = if FFlagPymkCarouselPresenceStoreMigrationModule then p1.entity.type else nil,
-		forceFetchUserPresence = if FFlagPymkCarouselPresenceStoreMigrationModule then p1.forceFetchUserPresence else nil
+		entityType = p1.entity.type,
+		forceFetchUserPresence = p1.forceFetchUserPresence
 	})
 	local UseOnActivatedTileModuleResult = UseOnActivatedTileModule({
 		userId = Text,
