@@ -1,165 +1,466 @@
-Version version-8d7a1009c17e4ff8 (2026-11-17 20:56:42 UTC)
+Version version-7f4fdf0456f844a4 (2026-12-01 17:28:33 UTC)
 ============================================================
 
-Added Class Blob : Object {🔒RobloxScript} [NotCreatable] [NotReplicated]
-	Added Function Blob:Destroy() -> () {🔒RobloxScript}
-	Added Function Blob:GetMimeType() -> string {🔒RobloxScript}
-	Added Function Blob:GetSizeBytes() -> number {🔒RobloxScript}
-	Added Function Blob:ReadBytesAsync(start: number?, length: number?) -> buffer [Yields] {🔒RobloxScript}
+Added Class DataModelChangeLogService : Instance [NotCreatable] [Service] [NotReplicated]
+Added Class NavigationGenerator : Instance
+Added Class NavigationLink : Instance
+Added Class NavigationModifier : Instance
+Added Class NavigationService : Instance [NotCreatable] [Service] [NotReplicated]
 
-Added Class PickedFile : Object {🔒RobloxScript} [NotCreatable] [NotReplicated]
-	Added Function PickedFile:Destroy() -> () {🔒RobloxScript}
-	Added Function PickedFile:GetExtension() -> string {🔒RobloxScript}
-	Added Function PickedFile:GetMimeType() -> string {🔒RobloxScript}
-	Added Function PickedFile:GetName() -> string {🔒RobloxScript}
-	Added Function PickedFile:LoadAsync(options: { [string]: any }? = nil) -> { [string]: any } [Yields] {🔒RobloxScript}
+Added Class QueueMessage : Instance [NotCreatable] [NotReplicated]
+	Added Property QueueMessage.Id: string [ReadOnly] {🚧DataStore}
+	Added Property QueueMessage.Key: string [ReadOnly] {🚧DataStore}
+	Added Property QueueMessage.PublishedAt: number [ReadOnly] {🚧DataStore}
+	Added Function QueueMessage:GetValue() -> any {🚧DataStore}
 
-Added Class SceneSnapshot : Object {🔒RobloxScript} [NotCreatable] [NotReplicated]
-	Added Function SceneSnapshot:GetRoots() -> { Instance } {🔒RobloxScript}
-	Added Function SceneSnapshot:GetSourceGuid(instance: Instance) -> string {🔒RobloxScript}
+Added Class ScriptDiagnosticsService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
+	Added Function ScriptDiagnosticsService:GetActiveDocumentUri() -> string {🔒RobloxScript}
+	Added Function ScriptDiagnosticsService:GetDiagnostics() -> { any } {🔒RobloxScript}
+	Added Function ScriptDiagnosticsService:OpenDiagnostic(uri: string, diagnosticIndex: number, tempTab: boolean? = false) -> () {🔒RobloxScript}
+	Added Function ScriptDiagnosticsService:OpenDiagnosticDocumentation(uri: string, diagnosticIndex: number) -> () {🔒RobloxScript}
+	Added Event ScriptDiagnosticsService.ActiveDocumentChanged(uri: string) {🔒RobloxScript}
+	Added Event ScriptDiagnosticsService.DiagnosticsChanged(updates: { any }) {🔒RobloxScript}
 
-Added Class SessionStorage : Instance [NotCreatable] [Service] [NotReplicated]
+Added Class CustomFaceControls : FaceControls {🔒RobloxScript}
+	Added Property CustomFaceControls.CustomControlNames: string {🚧Animation} {🔒RobloxScript}
+	Added Function CustomFaceControls:GetControl(name: string) -> number {🚧Animation} {🔒RobloxScript}
+	Added Function CustomFaceControls:GetControlNames() -> { any } {🚧Animation} {🔒RobloxScript}
+	Added Function CustomFaceControls:SetControl(name: string, value: number) -> () {🚧Animation} {🔒RobloxScript}
 
-Added Class FilePickerService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
-	Added Function FilePickerService:IsSupported(options: { [string]: any }) -> boolean {🔒RobloxScript}
-	Added Function FilePickerService:PickFilesAsync(options: { [string]: any }) -> { [string]: any } [Yields] {🔒RobloxScript}
+Added Property Atmosphere.StartDistance: number [NotBrowsable] {🚧Environment}
+Added Property AudioRecorder.Layout: Enum.AudioChannelLayout {🚧Audio}
+Added Property ParticleEmitter.AlphaErosion: NumberSequence {🚧Basic}
+Added Property ParticleEmitter.DetailContent: Content {🚧Basic}
+Added Property ParticleEmitter.DetailEnabled: boolean {🚧Basic}
+Added Property ParticleEmitter.DetailRotSpeed: NumberRange {🚧Basic}
+Added Property ParticleEmitter.DetailRotation: NumberRange {🚧Basic}
+Added Property ParticleEmitter.DetailScrollSpeedX: NumberSequence {🚧Basic}
+Added Property ParticleEmitter.DetailScrollSpeedY: NumberSequence {🚧Basic}
+Added Property ParticleEmitter.DetailSize: NumberSequence {🚧Basic}
+Added Property ParticleEmitter.DetailSquash: NumberSequence {🚧Basic}
+Added Property ParticleEmitter.BaseWarpStrength: NumberSequence {🚧Basic}
+Added Property ParticleEmitter.DetailWarpStrength: NumberSequence {🚧Basic}
+Added Property ParticleEmitter.WarpContent: Content {🚧Basic}
+Added Property ParticleEmitter.WarpEnabled: boolean {🚧Basic}
+Added Property ParticleEmitter.WarpRotSpeed: NumberRange {🚧Basic}
+Added Property ParticleEmitter.WarpRotation: NumberRange {🚧Basic}
+Added Property ParticleEmitter.WarpScrollSpeedX: NumberSequence {🚧Basic}
+Added Property ParticleEmitter.WarpScrollSpeedY: NumberSequence {🚧Basic}
+Added Property ParticleEmitter.WarpSize: NumberSequence {🚧Basic}
+Added Property ParticleEmitter.WarpSquash: NumberSequence {🚧Basic}
+Added Property ParticleEmitter2D.AlphaErosion: NumberSequence [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.DetailContent: Content [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.DetailEnabled: boolean [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.DetailRotSpeed: NumberRange [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.DetailRotation: NumberRange [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.DetailScrollSpeedX: NumberSequence [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.DetailScrollSpeedY: NumberSequence [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.DetailSize: NumberSequence [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.DetailSquash: NumberSequence [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.BaseWarpStrength: NumberSequence [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.DetailWarpStrength: NumberSequence [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.WarpContent: Content [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.WarpEnabled: boolean [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.WarpRotSpeed: NumberRange [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.WarpRotation: NumberRange [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.WarpScrollSpeedX: NumberSequence [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.WarpScrollSpeedY: NumberSequence [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.WarpSize: NumberSequence [NotBrowsable] {🚧Basic}
+Added Property ParticleEmitter2D.WarpSquash: NumberSequence [NotBrowsable] {🚧Basic}
+Added Property StarterGui.InteractionMode: Enum.UIInteractionMode {🚧UI}
+Added Property TextChatCommand.DeliverMessage: boolean {🚧Chat}
+Added Property TextChatCommand.MatchMode: Enum.TextChatCommandMatchMode {🚧Chat}
+Added Property AvatarAccessoryRules.BackAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAccessoryRules.FaceAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAccessoryRules.FrontAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAccessoryRules.HairAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAccessoryRules.HeadAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAccessoryRules.NeckAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAccessoryRules.ShoulderAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAccessoryRules.WaistAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.ClimbAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.FallAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.IdleAltAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.IdleAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.JumpAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.MoodAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.RunAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.SwimAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.SwimIdleAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.WalkAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarBodyRules.HeadOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarBodyRules.LeftArmOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarBodyRules.LeftLegOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarBodyRules.RightArmOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarBodyRules.RightLegOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarBodyRules.TorsoOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarClothingRules.ClassicPantsOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarClothingRules.ClassicShirtOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarClothingRules.ClassicTShirtOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarClothingRules.DressSkirtAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarClothingRules.JacketAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarClothingRules.LeftShoeAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarClothingRules.PantsAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarClothingRules.RightShoeAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarClothingRules.ShirtAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarClothingRules.ShortsAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarClothingRules.SweaterAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property AvatarClothingRules.TShirtAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+Added Property InputBinding.ReleasedThresholdStorage: number [Hidden] [NotReplicated] [NotScriptable] {🚧Input} {🔒RobloxEngine}
+Added Property Model.SlimNormalizationData: SharedString [Hidden] [NotReplicated] [NotScriptable] {🔒RobloxEngine}
+Added Property AvatarAbilityRules.HighFidelityMotionEnabled: boolean {🔒RobloxScript}
+Added Property LodDataEntity.NormalizationScale: Vector3 [Hidden] [NotScriptable] {🔒RobloxEngine}
 
-Added Property ColorCorrectionEffect.ColorLutContent: Content {🚧Environment}
-Added Property ColorCorrectionEffect.ColorLutIntensity: number {🚧Environment}
-Added Property Lighting.LightAttenuationMode: Enum.LightAttenuationMode {🚧🔎Environment} {🚧✏️PluginOrOpenCloud}
-Added Property TeleportOptions.ForcePublicServer: boolean {🚧Teleport}
-Added Property WrapLayer.NonUniformScaleContent: Content {🚧AvatarAppearance}
-Added Property WrapLayer.RotateUniformScaleContent: Content {🚧AvatarAppearance}
-Added Property WrapLayer.UniformScaleContent: Content {🚧AvatarAppearance}
-Added Property Humanoid.UsesAvatarCollider: boolean [Hidden] {🚧AvatarBehavior} {✏️NotAccessible} {🚀SimAccess}
-Added Property Player.InternalSpawnEffectPlayed: boolean [Hidden] [NotScriptable] {🚧Players} {🔒RobloxEngine}
-Added Property Studio.Camera Orbit Speed: number {🔒RobloxScript}
-Added Property Studio.CameraFocusFillPercent: number {🔒RobloxScript}
-Added Property Studio.CameraNavigationModelLocked: boolean {🔒RobloxScript}
-Added Property Studio.CameraRotateCursorLock: Enum.CameraRotateCursorLock {🔒RobloxScript}
-Added Property Studio.AutoPlayAnimatedImages: boolean [Hidden] [NotReplicated] {🔒RobloxScript}
-Added Property VRService.VRSessionActive: boolean [Hidden] [ReadOnly] {🚧Input} {🔒RobloxScript}
-Added Property StudioCameraService.GraspDistance: number {🔒RobloxScript}
+Added Function AdService:GetInterstitialAdStatus() -> string {🚧Monetization} {🔒RobloxScript}
+Added Function AnimationTrack:GetInternalDebugData() -> { [string]: any } {🚧Animation + InternalTest} {🚀SimAccess}
+Added Function AssetService:GetComposedDecalLayers(decal: Decal) -> { any } {🚧PluginOrOpenCloud}
+Added Function AvatarCreationService:ClearMockSelfieInput() -> () {🚧InternalTest}
+Added Function AvatarCreationService:SetMockSelfieInput(mockImage: EditableImage) -> () {🚧InternalTest}
+Added Function InputBinding:Recalibrate() -> () {🚧Input}
+Added Function StarterPlayer:GetLoadCharacterLayeredClothing() -> Enum.LoadCharacterLayeredClothing {🚧Players + PluginOrOpenCloud}
+Added Function StarterPlayer:SetLoadCharacterLayeredClothing(mode: Enum.LoadCharacterLayeredClothing) -> () {🚧Players + PluginOrOpenCloud}
+Added Function AssetQualityService:CloneAndFixUpForUpload(root: Instance) -> Instance? {🔒RobloxScript}
+Added Function AssetQualityService:GetBundleUploadParts(root: Instance, bundleTypeId: number) -> { any } {🔒RobloxScript}
+Added Function AssetQualityService:ValidateForUploadAsync(instances: { any }, assetTypeIds: { any }, bundleTypeId: number, consumerName: string) -> { [string]: any } [Yields] {🔒RobloxScript}
 
-Added Function AdService:CompleteRewardedVideoGrant(userId: number, productId: number) -> () {🚧Monetization} {🔒RobloxScript}
-Added Function AdService:PlayRewardedVideoAdOnClient(player: Player, rewardDetails: { [string]: any }, placementId: number) -> () {🚧Monetization} {🔒RobloxScript}
-Added Function AnimationClipProvider:AddAnimatedImageClipAsync(content: Content, clipName: string, frames: { any }) -> () [Yields] {🚧Animation} {🔒RobloxScript}
-Added Function AnimationClipProvider:GetAnimatedImageClipFramesAsync(content: Content, clipName: string) -> { any } [Yields] {🚧Animation} {🔒RobloxScript}
-Added Function AnimationClipProvider:GetAnimatedImageClipsAsync(content: Content) -> { any } [Yields] {🚧Animation} {🔒RobloxScript}
-Added Function AnimationClipProvider:GetAnimatedImageClipsChangedSignal(content: Content) -> RBXScriptSignal {🚧Animation} {🔒RobloxScript}
-Added Function AnimationClipProvider:GetAnimatedImageFrameIndexAtTimeAsync(content: Content, clipName: string, timePosition: number) -> number [Yields] {🚧Animation} {🔒RobloxScript}
-Added Function AnimationRigData:Inspect() -> { any } {🚧Animation + PluginOrOpenCloud}
-Added Function CaptureService:CloneForSnapshot(instances: { Instance }, includeNonArchivable: boolean? = false) -> SceneSnapshot {🚧Capture} {🔒RobloxScript}
-Added Function ControllerPartSensor:GetExtents() -> (Vector3, Vector3) [NotBrowsable] {🚧Basic} {🚀SimAccess}
-Added Function Humanoid:GetCanCollideOnDeath(part: BasePart, fallback: boolean) -> boolean {🚧AvatarBehavior} {🧬Safe} {🚀SimAccess}
-Added Function Humanoid:PlayAvatarEffectAsync(assetId: number) -> { Instance } [Yields] {🔒RobloxScript}
-Added Function Player:HasSpawnEffectPlayed() -> boolean {🚧Players} {🔒RobloxScript}
-Added Function CloudClientService:ReportOfferDecision(reservationToken: string, decision: string) -> () {🔒RobloxScript}
-Added Function ExperienceService:GetConnectedServerInfo() -> { [string]: any } {🔒RobloxScript}
-Added Function ExperienceService:GetConnectedServerProbeSnapshot() -> { any } {🔒RobloxScript}
-Added Function ExperienceService:SetConnectedServerProbingActive(active: boolean) -> boolean {🔒RobloxScript}
-Added Function ParticipantHandle:InvokePluginCommand(command: string, args: { [string]: any }? = nil) -> string {🚧InternalTest}
-Added Function UGCValidationService:GetCurveAnimationRenderedFrames(curveAnimation: Instance, templateRig: Model, classicTemplateRig: Model, maxDuration: number) -> { [string]: any } {🔒RobloxScript}
+Added Event Player.InitialSpawnPredicted(spawnCFrame: CFrame) [Hidden] {🚧Players} {🔒RobloxEngine}
+Added Event Player.JoinAdFinished() [Hidden] {🚧Players} {🔒RobloxEngine}
+Added Event ExperienceStateRecordingService.ScreenContextReplaying(fullscreenViewport: Rect, hardwareSafeAreaInsetTopLeft: Vector2, hardwareSafeAreaInsetBottomRight: Vector2, coreUISafeAreaInsetTopLeft: Vector2, coreUISafeAreaInsetBottomRight: Vector2, topbarInset: Rect, rawScreenScale: number) {🔒RobloxScript}
 
-Added Event AvatarChatService.PlayerClientFeaturesResolved(player: Player, features: number) {🔒RobloxScript}
-Added Event ProjectService.ContentMapOutcomesAcknowledged(authoritativeRevision: number) [Hidden] {🔒RobloxEngine}
+Added Enum TextChatCommandMatchMode
+	Added EnumItem TextChatCommandMatchMode.StartsWith : 0
+	Added EnumItem TextChatCommandMatchMode.Exact : 1
+	Added EnumItem TextChatCommandMatchMode.WholeWord : 2
 
-Added Callback AdService.OnRewardedVideoAdResult(player: Player, result: Enum.ShowAdResult, encryptedAdTrackingData: string, encryptionMetadata: string) -> () [NoYield] {🚧Monetization} {🔒RobloxScript}
-Added Callback AdService.OnShowRewardedVideoAd(player: Player, request: { [string]: any }) -> ...any {🚧Monetization} {🔒RobloxScript}
+Added Enum UIInteractionMode
+	Added EnumItem UIInteractionMode.AllowUserChoice : 0
+	Added EnumItem UIInteractionMode.FocusSelection : 1
+	Added EnumItem UIInteractionMode.VirtualCursor : 2
 
-Added Enum CameraRotateCursorLock
-	Added EnumItem CameraRotateCursorLock.Never : 0
-	Added EnumItem CameraRotateCursorLock.FpsOnly : 1
-	Added EnumItem CameraRotateCursorLock.BothModes : 2
+Added Enum WindowFullscreenMethod
+	Added EnumItem WindowFullscreenMethod.OsWindowControl : 0
+	Added EnumItem WindowFullscreenMethod.KeyboardShortcut : 1
+	Added EnumItem WindowFullscreenMethod.InGameMenu : 2
+	Added EnumItem WindowFullscreenMethod.TitleBar : 3
+	Added EnumItem WindowFullscreenMethod.Programmatic : 4
 
-Added Enum LightAttenuationMode
-	Added EnumItem LightAttenuationMode.Legacy : 0
-	Added EnumItem LightAttenuationMode.Realistic : 1
+Added EnumItem DomainType.Global : 4
+Added EnumItem InputActionType.CFrame : 5
+Added EnumItem InternalVideoUsage.InterstitialAd : 4
+Added EnumItem KeyCode.RotationRate : 1061
+Added EnumItem KeyCode.PitchRate : 1062
+Added EnumItem KeyCode.YawRate : 1063
+Added EnumItem KeyCode.RollRate : 1064
+Added EnumItem KeyCode.LinearAcceleration : 1070
+Added EnumItem KeyCode.Gravity : 1075
+Added EnumItem KeyCode.PitchTilt : 1080
+Added EnumItem KeyCode.RollTilt : 1081
+Added EnumItem KeyCode.SpatialOrientation : 1082
+Added EnumItem ModerationResultLabel.HighSeverity : 10
+Added EnumItem ModerationResultLabel.Bullying : 11
+Added EnumItem ModerationResultLabel.Discrimination : 12
+Added EnumItem ModerationResultLabel.Violence : 13
+Added EnumItem ModerationResultLabel.RomanticOrSexual : 14
 
-Added EnumItem DomainType.Experience : 1
-Added EnumItem DomainType.Group : 2
-Added EnumItem DomainType.OAuth : 3
-Added EnumItem EngineFolder.ClientSettings : 3
+Added Tag [Deprecated] to Function Player:LoadCharacterBlocking
+Added Tag [Deprecated] to Function SocialService:CanSendCallInviteAsync
+Added Tag [Deprecated] to Function SocialService:PromptPhoneBook
+Added Tag [Deprecated] to Event SocialService.CallInviteStateChanged
+Added Tag [Deprecated] to Event SocialService.PhoneBookPromptClosed
+Added Tag [Deprecated] to Callback SocialService.OnCallInviteInvoked
+Added Tag [NotReplicated] to Property AvatarAccessoryRules.BackAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarAccessoryRules.FaceAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarAccessoryRules.FrontAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarAccessoryRules.HairAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarAccessoryRules.HeadAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarAccessoryRules.NeckAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarAccessoryRules.ShoulderAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarAccessoryRules.WaistAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarAnimationRules.ClimbAnimationOverride
+Added Tag [NotReplicated] to Property AvatarAnimationRules.FallAnimationOverride
+Added Tag [NotReplicated] to Property AvatarAnimationRules.IdleAltAnimationOverride
+Added Tag [NotReplicated] to Property AvatarAnimationRules.IdleAnimationOverride
+Added Tag [NotReplicated] to Property AvatarAnimationRules.JumpAnimationOverride
+Added Tag [NotReplicated] to Property AvatarAnimationRules.MoodAnimationOverride
+Added Tag [NotReplicated] to Property AvatarAnimationRules.RunAnimationOverride
+Added Tag [NotReplicated] to Property AvatarAnimationRules.SwimAnimationOverride
+Added Tag [NotReplicated] to Property AvatarAnimationRules.SwimIdleAnimationOverride
+Added Tag [NotReplicated] to Property AvatarAnimationRules.WalkAnimationOverride
+Added Tag [NotReplicated] to Property AvatarBodyRules.HeadOverride
+Added Tag [NotReplicated] to Property AvatarBodyRules.LeftArmOverride
+Added Tag [NotReplicated] to Property AvatarBodyRules.LeftLegOverride
+Added Tag [NotReplicated] to Property AvatarBodyRules.RightArmOverride
+Added Tag [NotReplicated] to Property AvatarBodyRules.RightLegOverride
+Added Tag [NotReplicated] to Property AvatarBodyRules.TorsoOverride
+Added Tag [NotReplicated] to Property AvatarClothingRules.ClassicPantsOverride
+Added Tag [NotReplicated] to Property AvatarClothingRules.ClassicShirtOverride
+Added Tag [NotReplicated] to Property AvatarClothingRules.ClassicTShirtOverride
+Added Tag [NotReplicated] to Property AvatarClothingRules.DressSkirtAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarClothingRules.JacketAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarClothingRules.LeftShoeAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarClothingRules.PantsAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarClothingRules.RightShoeAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarClothingRules.ShirtAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarClothingRules.ShortsAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarClothingRules.SweaterAccessoryOverride
+Added Tag [NotReplicated] to Property AvatarClothingRules.TShirtAccessoryOverride
 
-Added Tag [Deprecated] to Property Humanoid.OverrideDefaultCollisions
+Changed the security of Property AnimationPlayer.AnimationContent 
+	from: {🔒RobloxScript}
+	  to: 
 
-Changed the memory category of Class AnimationPlayer 
-	from: "Gui"
-	  to: "Animation"
+Changed the security of Property AnimationPlayer.AutoPlay 
+	from: {🔒RobloxScript}
+	  to: 
 
-Changed the category of Property ControllerPartSensor.SensedMaterial 
-	from: "Data"
-	  to: "Output"
+Changed the security of Property AnimationPlayer.Enabled 
+	from: {🔒RobloxScript}
+	  to: 
 
-Changed the category of Property AnimationPlayer.AnimationContent 
-	from: "Image"
-	  to: "Animation"
+Changed the security of Property AnimationPlayer.IsPlaying 
+	from: {🔒RobloxScript}
+	  to: 
 
-Changed the security and category of Property BoxHandleAdornment.DoubleSided 
-	from: {🔒RobloxScript} "Data"
-	  to:  "Appearance"
+Changed the security of Property AnimationPlayer.Loop 
+	from: {🔒RobloxScript}
+	  to: 
 
-Changed the security and category of Property ConeHandleAdornment.DoubleSided 
-	from: {🔒RobloxScript} "Data"
-	  to:  "Appearance"
+Changed the security of Property AnimationPlayer.Speed 
+	from: {🔒RobloxScript}
+	  to: 
 
-Changed the security and category of Property CylinderHandleAdornment.DoubleSided 
-	from: {🔒RobloxScript} "Data"
-	  to:  "Appearance"
+Changed the security of Property AnimationPlayer.TimePosition 
+	from: {🔒RobloxScript}
+	  to: 
 
-Changed the security and category of Property ImageHandleAdornment.DoubleSided 
-	from: {🔒RobloxScript} "Data"
-	  to:  "Appearance"
+Changed the security of Property AnimationPlayer.ParametersSerialize 
+	from: {🔒RobloxScript}
+	  to: {🔒RobloxEngine}
 
-Changed the security and category of Property PyramidHandleAdornment.DoubleSided 
-	from: {🔒RobloxScript} "Data"
-	  to:  "Appearance"
+Changed the serialization of Property AvatarAccessoryRules.BackAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
 
-Changed the security and category of Property SphereHandleAdornment.DoubleSided 
-	from: {🔒RobloxScript} "Data"
-	  to:  "Appearance"
+Changed the serialization of Property AvatarAccessoryRules.FaceAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
 
-Changed the write permissions and category of Property WrapLayer.TargetShaping 
-	from: {✏️Plugin} "Appearance"
-	  to:  "FittingMaps"
+Changed the serialization of Property AvatarAccessoryRules.FrontAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
 
-Changed the parameters of Function EditableImage:DrawCircle 
-	from: (center: Vector2, radius: number, color: Color3, transparency: number, combineType: Enum.ImageCombineType, antiAliasing: Enum.AntiAliasing? = "Enabled", alphaBlendType: Enum.ImageAlphaType? = "Default")
-	  to: (center: Vector2, radius: number, color: Color3, transparency: number? = 0, combineType: Enum.ImageCombineType? = "Overwrite", antiAliasing: Enum.AntiAliasing? = "Enabled", alphaBlendType: Enum.ImageAlphaType? = "Default")
+Changed the serialization of Property AvatarAccessoryRules.HairAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
 
-Changed the parameters of Function EditableImage:DrawImage 
-	from: (position: Vector2, image: EditableImage, combineType: Enum.ImageCombineType, alphaBlendType: Enum.ImageAlphaType? = "Default")
-	  to: (position: Vector2, image: EditableImage, combineType: Enum.ImageCombineType? = "AlphaBlend", alphaBlendType: Enum.ImageAlphaType? = "Default")
+Changed the serialization of Property AvatarAccessoryRules.HeadAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
 
-Changed the parameters of Function EditableImage:DrawLine 
-	from: (p1: Vector2, p2: Vector2, color: Color3, transparency: number, combineType: Enum.ImageCombineType, antiAliasing: Enum.AntiAliasing? = "Enabled", alphaBlendType: Enum.ImageAlphaType? = "Default")
-	  to: (p1: Vector2, p2: Vector2, color: Color3, transparency: number? = 0, combineType: Enum.ImageCombineType? = "Overwrite", antiAliasing: Enum.AntiAliasing? = "Enabled", alphaBlendType: Enum.ImageAlphaType? = "Default")
+Changed the serialization of Property AvatarAccessoryRules.NeckAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
 
-Changed the parameters of Function EditableImage:DrawRectangle 
-	from: (position: Vector2, size: Vector2, color: Color3, transparency: number, combineType: Enum.ImageCombineType, alphaBlendType: Enum.ImageAlphaType? = "Default")
-	  to: (position: Vector2, size: Vector2, color: Color3, transparency: number? = 0, combineType: Enum.ImageCombineType? = "Overwrite", alphaBlendType: Enum.ImageAlphaType? = "Default")
+Changed the serialization of Property AvatarAccessoryRules.ShoulderAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
 
-Changed the parameters of Function AssetImportService:UploadVersionedAssetFromPathAsync 
-	from: (filepath: string, createAssetRequest: { [string]: any }, assetId: number? = 0)
-	  to: (filepath: string, createAssetRequest: { [string]: any }, assetId: number? = 0, progressCallback: ((...any) -> ...any)?)
+Changed the serialization of Property AvatarAccessoryRules.WaistAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
 
-Removed Property WrapLayer.RotateScaleDeformationMap
-Removed Property WrapLayer.ScaleOnlyDeformationMap
+Changed the serialization of Property AvatarAnimationRules.ClimbAnimationOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
 
-Removed Function AnimatedImageService:AddAnimatedImageClipAsync
-Removed Function AnimatedImageService:GetAnimatedImageClipFramesAsync
-Removed Function AnimatedImageService:GetAnimatedImageClipsAsync
-Removed Function AnimatedImageService:GetAnimatedImageClipsChangedSignal
-Removed Function AnimatedImageService:GetAnimatedImageFrameIndexAtTimeAsync
+Changed the serialization of Property AvatarAnimationRules.FallAnimationOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
 
-Removed Event ProjectService.ContentMapMutationResult
+Changed the serialization of Property AvatarAnimationRules.IdleAltAnimationOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
 
-Removed EnumItem DomainType.EXPERIENCE
-Removed EnumItem DomainType.OAUTH
+Changed the serialization of Property AvatarAnimationRules.IdleAnimationOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
 
-Removed Tag [Hidden] from Property BoxHandleAdornment.DoubleSided
-Removed Tag [Hidden] from Property ConeHandleAdornment.DoubleSided
-Removed Tag [Hidden] from Property CylinderHandleAdornment.DoubleSided
-Removed Tag [Hidden] from Property ImageHandleAdornment.DoubleSided
-Removed Tag [Hidden] from Property PyramidHandleAdornment.DoubleSided
-Removed Tag [Hidden] from Property SphereHandleAdornment.DoubleSided
+Changed the serialization of Property AvatarAnimationRules.JumpAnimationOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarAnimationRules.MoodAnimationOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarAnimationRules.RunAnimationOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarAnimationRules.SwimAnimationOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarAnimationRules.SwimIdleAnimationOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarAnimationRules.WalkAnimationOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarBodyRules.HeadOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarBodyRules.LeftArmOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarBodyRules.LeftLegOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarBodyRules.RightArmOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarBodyRules.RightLegOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarBodyRules.TorsoOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarClothingRules.ClassicPantsOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarClothingRules.ClassicShirtOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarClothingRules.ClassicTShirtOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarClothingRules.DressSkirtAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarClothingRules.JacketAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarClothingRules.LeftShoeAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarClothingRules.PantsAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarClothingRules.RightShoeAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarClothingRules.ShirtAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarClothingRules.ShortsAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarClothingRules.SweaterAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the serialization of Property AvatarClothingRules.TShirtAccessoryOverride 
+	from: [💾|📁Serialized]
+	  to: [🚫None]
+
+Changed the value-type of Property FriendsCallingInstance.ConversationId 
+	from: number
+	  to: string
+
+Changed the parameters of Function AvatarCreationService:ValidateUGCAccessoryAsync 
+	from: (player: Player, accessory: Instance, accessoryType: Enum.AccessoryType)
+	  to: (player: Player? = nil, accessory: Instance? = nil, accessoryType: Enum.AccessoryType? = "Unknown")
+
+Changed the parameters of Function AvatarCreationService:ValidateUGCBodyPartAsync 
+	from: (player: Player, instance: Instance, bodyPart: Enum.BodyPart)
+	  to: (player: Player? = nil, instance: Instance? = nil, bodyPart: Enum.BodyPart? = "Head")
+
+Changed the parameters of Function AvatarCreationService:ValidateUGCFullBodyAsync 
+	from: (player: Player, humanoidDescription: HumanoidDescription)
+	  to: (player: Player? = nil, humanoidDescription: HumanoidDescription? = nil)
+
+Changed the parameters of Function GlobalSettings:SetFFlagOverrides 
+	from: (overrides: string)
+	  to: (overrides: string, applyFlagsDangerous: boolean? = false)
+
+Changed the parameters of Function StandardQueue:PublishAsync 
+	from: (data: any, messageKey: string? = "")
+	  to: (messageValue: any, messageKey: string? = "")
+
+Changed the security of Function AnimationClipProvider:AddAnimatedImageClipAsync 
+	from: {🔒RobloxScript}
+	  to: 
+
+Changed the security of Function AnimationClipProvider:GetAnimatedImageClipFramesAsync 
+	from: {🔒RobloxScript}
+	  to: 
+
+Changed the security of Function AnimationClipProvider:GetAnimatedImageClipsAsync 
+	from: {🔒RobloxScript}
+	  to: 
+
+Changed the security of Function AnimationClipProvider:GetAnimatedImageClipsChangedSignal 
+	from: {🔒RobloxScript}
+	  to: 
+
+Changed the security of Function AnimationClipProvider:GetAnimatedImageFrameIndexAtTimeAsync 
+	from: {🔒RobloxScript}
+	  to: 
+
+Changed the security of Function AnimationPlayer:GetParameter 
+	from: {🔒RobloxScript}
+	  to: 
+
+Changed the security of Function AnimationPlayer:Pause 
+	from: {🔒RobloxScript}
+	  to: 
+
+Changed the security of Function AnimationPlayer:Play 
+	from: {🔒RobloxScript}
+	  to: 
+
+Changed the security of Function AnimationPlayer:SetParameter 
+	from: {🔒RobloxScript}
+	  to: 
+
+Changed the security of Function AnimationPlayer:Stop 
+	from: {🔒RobloxScript}
+	  to: 
+
+Changed the security of Event AnimationPlayer.Ended 
+	from: {🔒RobloxScript}
+	  to: 
+
+Changed the security of Event AnimationPlayer.Stopped 
+	from: {🔒RobloxScript}
+	  to: 
+
+Removed Property Workspace.ReplicateInstanceDestroySetting
+
+Removed EnumItem ModerationResultLabel.ChildExploitation
+Removed EnumItem ModerationResultLabel.SuicideSelfInjuryAndHarmfulBehavior
+Removed EnumItem ModerationResultLabel.ThreatsBullyingAndHarassment
+Removed EnumItem ModerationResultLabel.TerrorismAndViolentExtremism
+Removed EnumItem ModerationResultLabel.DiscriminationSlursAndHateSpeech
+Removed EnumItem ModerationResultLabel.RealWorldSensitiveEvents
+Removed EnumItem ModerationResultLabel.ViolentContentAndGore
+Removed EnumItem ModerationResultLabel.RomanticAndSexualContent
+Removed EnumItem ModerationResultLabel.IllegalAndRegulatedGoodsAndActivities
