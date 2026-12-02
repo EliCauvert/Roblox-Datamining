@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "8c047206-ea44-1f56-406d-b72843e9bde2")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "e3ef09c7-2002-bd99-5373-79b2eea7aa74")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 749490, (e, t, n) => {
@@ -13775,7 +13775,7 @@
     };
     var cM = e.i(37819),
         cN = e.i(673386);
-    let cU = "".concat("".concat("https://assets.create.roblox.com/4de58ee96b22f807f685cf713e1d9fd1ae6cfe4e/assets", "/opengraph"), "/global_og_image.png"),
+    let cU = "".concat("".concat("https://assets.create.roblox.com/e2d2a66b14a16157dc07ed32ac2caecfc55e3ac1/assets", "/opengraph"), "/global_og_image.png"),
         cB = (0, o0.K)(e => {
             let {
                 openGraphMetadata: {
@@ -16402,5 +16402,5 @@
     e.s(["CustomApp", 0, hb, "default", 0, hb, "reportWebVitals", 0, hu], 656350)
 }]);
 
-//# debugId=8c047206-ea44-1f56-406d-b72843e9bde2
-//# sourceMappingURL=16tvi3un4giw_.js.map
+//# debugId=e3ef09c7-2002-bd99-5373-79b2eea7aa74
+//# sourceMappingURL=0k-sxmajad_la.js.map
