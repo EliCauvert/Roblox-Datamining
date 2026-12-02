@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "8ab7c3f9-4c5d-1a58-292c-d3fa2448e76a")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "a671f340-14fa-829c-ba6b-d3e95e7031c2")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 935027, e => {
@@ -12,8 +12,8 @@
         a = e.i(371847),
         r = e.i(865581),
         s = e.i(713639),
-        i = e.i(801827),
-        u = e.i(599965);
+        u = e.i(801827),
+        i = e.i(116163);
     let l = (0, r.default)(() => e.A(482195), {
             loadableGenerated: {
                 modules: [325952]
@@ -23,19 +23,19 @@
         }),
         n = ["Feature:Messages", "Feature:ProfileBadges"];
     e.s(["default", 0, function() {
-        let e = (0, i.useTranslationsInternal)(),
+        let e = (0, u.useTranslationsInternal)(),
             r = (0, s.useFormatter)(),
             m = (0, a.useMemo)(() => (t, a, r) => {
                 let s = t.replaceAll(".", ":"),
-                    i = n.find(t => e.has(`${t}.${s}`));
-                return i ? e(`${i}.${s}`) : r ?? ""
+                    u = n.find(t => e.has(`${t}.${s}`));
+                return u ? e(`${u}.${s}`) : r ?? ""
             }, [e]),
             c = (0, a.useCallback)(e => {
                 let {
                     userId: a,
                     altName: r
                 } = e;
-                return (0, t.jsx)(u.Thumbnail2d, {
+                return (0, t.jsx)(i.Thumbnail2d, {
                     targetId: a,
                     type: "AvatarHeadShot",
                     altName: r
@@ -68,8 +68,8 @@
         })
     }])
 }, 482195, e => {
-    e.v(t => Promise.all(["static/chunks/059-tcboqap4q.js", "static/chunks/0ig0dpt4jbu1p.js", "static/chunks/0xgeb0-8_r.be.js", "static/chunks/0tme9k9a1s5.1.js", "static/chunks/0_p8i8azeziop.css"].map(t => e.l(t))).then(() => t(325952)))
+    e.v(t => Promise.all(["static/chunks/059-tcboqap4q.js", "static/chunks/0ig0dpt4jbu1p.js", "static/chunks/0xgeb0-8_r.be.js", "static/chunks/0tme9k9a1s5.1.js", "static/chunks/0v84~xjjxkdli.css"].map(t => e.l(t))).then(() => t(325952)))
 }]);
 
-//# debugId=8ab7c3f9-4c5d-1a58-292c-d3fa2448e76a
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/173o18.~t-nay.js.map
+//# debugId=a671f340-14fa-829c-ba6b-d3e95e7031c2
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0d87fazqtvrg5.js.map

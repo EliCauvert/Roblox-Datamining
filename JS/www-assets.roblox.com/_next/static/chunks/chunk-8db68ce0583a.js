@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "e0fbd6b7-cf92-9f51-dfdf-07fc6985f1ca")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "4608445e-9c98-8530-daf2-f577d3eb1601")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 603134, e => {
@@ -57,7 +57,8 @@
     }])
 }, 275318, e => {
     "use strict";
-    var t = e.i(371847);
+    var t = e.i(371847),
+        a = e.i(519003);
     e.s(["default", 0, function() {
         return (0, t.useEffect)(() => {
             console.log(`
@@ -81,7 +82,7 @@
 
      To learn more about keeping your account safe you can go to
 
-     https://www.roblox.com/info/account-safety
+     ${(0,a.getPageBaseUrls)().wwwRoblox.withPath("/info/account-safety").toString()}
     `)
         }, []), null
     }])
@@ -94,7 +95,7 @@
     var r = e.i(874296);
     let i = r.object({
             cookieName: r.string(),
-            description: r.catch(r.literal([null, "Description.RBXIDCHECK", "Description.ROBLOSECURITY", "Description.GuestData", "Description.RBXEventTrackerV2", "Description.RBXImageCache", "Description.RBXcp", "Description._cfduid", "Description.HelpCenterSession", "Description.IclVisitorLangJs", "Description.HasGmid", "Description.RbxIp2", "Description.WpmlBrowserRedirectTest", "Description.CookieT", "Description.RBXViralAcquisition", "Description.RBXSource"]), null)
+            description: r.catch(r.literal([null, "Description.RBXIDCHECK", "Description.ROBLOSECURITY", "Description.GuestData", "Description.RBXEventTrackerV2", "Description.RBXImageCache", "Description.RbxWasmDeviceProbe", "Description.RBXcp", "Description._cfduid", "Description.HelpCenterSession", "Description.IclVisitorLangJs", "Description.HasGmid", "Description.RbxIp2", "Description.RbxAssetCaching", "Description.RbxIxpSettings", "Description.RbxUserSettings", "Description.WpmlBrowserRedirectTest", "Description.CookieT", "Description.RBXViralAcquisition", "Description.RBXSource", "Description.RBXSessionTracking"]), null)
         }),
         l = r.object({
             ShouldDisplayCookieBannerV3: r.boolean(),
@@ -275,8 +276,8 @@
                 size: N,
                 variant: w = "Standard",
                 isRequired: S,
-                isDisabled: V,
-                className: x,
+                isDisabled: x,
+                className: V,
                 style: Z,
                 inputContainerClassName: R,
                 inputContainerClassStyle: T,
@@ -300,8 +301,8 @@
             }, "*"))) : null;
             return a.default.createElement("div", {
                 "data-testid": "text-input-wrapper",
-                className: (0, u.default)(`flex width-full flex-col gap-small ${x}`, {
-                    [l.disabledOpacity]: V
+                className: (0, u.default)(`flex width-full flex-col gap-small ${V}`, {
+                    [l.disabledOpacity]: x
                 }),
                 style: Z
             }, U && (r ? a.default.createElement("div", {
@@ -322,7 +323,7 @@
                 "aria-describedby": _ ? B : void 0,
                 required: S,
                 ...P,
-                disabled: V
+                disabled: x
             }), W), _ && a.default.createElement("span", {
                 id: B,
                 className: (0, u.default)("text-caption-small", {
@@ -444,7 +445,7 @@
     let N = "mrrouter-env",
         w = /^(\d+)-/,
         S = /@(\d+)-/,
-        V = {
+        x = {
             label: "MrRouter env",
             summaryLabel: "env",
             placeholder: "e.g. 19563-website-ne",
@@ -459,7 +460,7 @@
                 return null == t || null == a || "" === a || S.exec(a)?.[1] === t ? null : `This page came from ${a}, not ${e}. The env may be missing, expired, or still deploying.`
             }
         },
-        x = [V];
+        V = [x];
     e.s(["default", 0, function() {
         let [e, n] = (0, a.useState)(!1);
         return (0, a.useEffect)(() => {
@@ -468,11 +469,11 @@
             (null == (r = null == y.window ? null : (e = y.window.location.href, t = E.AnyUrl.parse(e).getOrNull(), a = t?.searchParams.get(N), null == t || null == a ? null : ((0, C.setMrRouterEnvName)(a.trim()), t.withSearchParams(t.searchParams.copyAndDelete(N)).toString()))) || (y.window?.location.replace(r), 0)) && (window.MrRouter = {
                 getEnvName: C.getMrRouterEnvName,
                 setEnvName: e => {
-                    V.write(e ?? "")
+                    x.write(e ?? "")
                 }
             }, n(!("Cypress" in window)))
         }, []), e ? (0, t.jsx)(v, {
-            fields: x
+            fields: V
         }) : null
     }], 963157)
 }, 310119, e => {
@@ -696,11 +697,11 @@
         w = e.i(285586),
         S = e.i(708923);
     e.i(350223);
-    var V = e.i(874296),
-        x = e.i(646424),
+    var x = e.i(874296),
+        V = e.i(646424),
         Z = e.i(552566),
         R = e.i(587541),
-        T = e.i(599965),
+        T = e.i(116163),
         L = e.i(519003),
         P = e.i(380952),
         F = e.i(217827),
@@ -944,7 +945,7 @@
             });
         return n
     }
-    async function eV(e) {
+    async function ex(e) {
         let t = {
                 url: `${ey()}/users/${e}/create-trusted-friend-link`,
                 ...eE()
@@ -954,7 +955,7 @@
             } = await ev.post(t, {});
         return a
     }
-    async function ex(e, t) {
+    async function eV(e, t) {
         let a = t?.friendRequestToken && Array.isArray(t.friendRequestToken) ? t.friendRequestToken.join(",") : void 0,
             n = {
                 url: `${eI.default.apiGatewayUrl}/profile-platform-api/v1/profiles/get`,
@@ -1242,7 +1243,7 @@
                         if (!a?.length) throw Error("useGetTrustedFriendsModalButtons: linkTokens required for link accept flow");
                         await ew(t, a), await eS(t, a)
                     }, g = async () => {
-                        await eZ(eV(t).then(e => {
+                        await eZ(ex(t).then(e => {
                             let {
                                 link: t
                             } = e;
@@ -1378,7 +1379,7 @@
                 refetch: d
             } = (0, S.useQuery)({
                 queryKey: j(n, r),
-                queryFn: () => ex(n, {
+                queryFn: () => eV(n, {
                     friendRequestToken: r
                 }),
                 enabled: t,
@@ -1615,12 +1616,12 @@
             },
             useUserNames: e => (0, eY.useUserProfiles)([e], tI).data[e]?.names ?? void 0
         },
-        ty = (e, t) => x.postUntyped(R.Url.parse(e).getOrThrow(), t, {
+        ty = (e, t) => V.postUntyped(R.Url.parse(e).getOrThrow(), t, {
             credentials: "include"
         }).getOrThrow().then(e => ({
             data: e
         })),
-        tE = (e, t) => x.get(R.Url.parse(`${eI.default.gamesApi}${e}`).getOrThrow(), t, {
+        tE = (e, t) => V.get(R.Url.parse(`${eI.default.gamesApi}${e}`).getOrThrow(), t, {
             credentials: "include"
         }),
         tC = e => {
@@ -1653,9 +1654,9 @@
             resolveShareLinksV2: e => ty(`${eI.default.shareLinksApiV2}/v2/resolve`, {
                 linkId: e
             }),
-            getPlaceIdFromUniverseId: e => tE(`/v1/games?universeIds[]=${e}`, V.object({
-                data: V.array(V.object({
-                    rootPlaceId: V.optional(V.number())
+            getPlaceIdFromUniverseId: e => tE(`/v1/games?universeIds[]=${e}`, x.object({
+                data: x.array(x.object({
+                    rootPlaceId: x.optional(x.number())
                 }))
             })).andThen(t => {
                 let {
@@ -1663,8 +1664,8 @@
                 } = t, n = a[0]?.rootPlaceId;
                 return n ? (0, X.ok)(n) : (0, X.err)(Error(`Root place ID not found for universe ID: ${e}`))
             }).getOrThrow(),
-            getUniverseIdFromPlaceId: e => tE(`/v1/games/multiget-place-details?placeIds=${String((0,B.parseInt)(e))}`, V.array(V.object({
-                universeId: V.optional(V.number())
+            getUniverseIdFromPlaceId: e => tE(`/v1/games/multiget-place-details?placeIds=${String((0,B.parseInt)(e))}`, x.array(x.object({
+                universeId: x.optional(x.number())
             }))).andThen(t => {
                 let a = t[0]?.universeId;
                 return a ? (0, X.ok)(a) : (0, X.err)(Error(`Universe ID not found for place ID: ${e}`))
@@ -1808,7 +1809,7 @@
                                 e.sendEvent(i.type, i.context, i.params), r === e5.USER_TRUSTED_CONNECTION && (window.location.href = t.url), window.location.href = `${e$.Users}/${n.data.targetId}${e$.Profile}?trustedFriendLinkCode=${a}`
                             } else if ("Moments" === n.data.linkType && n.data.targetId) {
                                 let r = eK(n.data.status, a, e5.MOMENTS);
-                                e.sendEvent(r.type, r.context, r.params), window.location.href = t.url, window.location.href = "roblox://navigation/moments"
+                                e.sendEvent(r.type, r.context, r.params), window.location.href = t.url
                             } else if ("SchoolInvite" === n.data.linkType) {
                                 let r = eK(n.data.status, a, e5.SCHOOL_INVITE);
                                 if (e.sendEvent(r.type, r.context, r.params), "Valid" !== n.data.status) return e.fireCounter("DeeplinkParserSchoolInviteResolutionFailed"), !1;
@@ -2087,7 +2088,7 @@
                 return n ? n(t) : Promise.resolve(!1)
             }
         }),
-        tw = e => x.getUntyped((0, L.getPageBaseUrls)().apiGateway.withPath(`/guac-v2/v1/bundles/${e}`), {
+        tw = e => V.getUntyped((0, L.getPageBaseUrls)().apiGateway.withPath(`/guac-v2/v1/bundles/${e}`), {
             credentials: "include"
         }).getOrThrow(),
         tS = {
@@ -2155,15 +2156,15 @@
             },
             LegacyNotificationTemplate: null
         };
-    var tV = e.i(981498),
-        tx = e.i(423517),
+    var tx = e.i(981498),
+        tV = e.i(423517),
         tZ = e.i(257771),
         tR = e.i(270784),
         tT = e.i(889375);
     let tL = "Website.Navigation",
-        tP = V.looseObject({
-            layers: V.record(V.string(), V.looseObject({
-                experimentName: V.optional(V.string())
+        tP = x.looseObject({
+            layers: x.record(x.string(), x.looseObject({
+                experimentName: x.optional(x.string())
             }))
         }),
         tF = !1,
@@ -2171,7 +2172,7 @@
             if (!tF) {
                 tF = !0;
                 try {
-                    let e = await x.post((0, L.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+                    let e = await V.post((0, L.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
                         layers: {
                             [tL]: {}
                         }
@@ -2180,19 +2181,19 @@
                     }).getOrThrow();
                     if (!e.layers[tL]?.experimentName) return;
                     let t = (0, tb.getCurrentUser)()?.id;
-                    (0, tT.sendEvent)(tx.EXPOSED_EVENT_NAME, tx.EXPERIMENTATION_TARGET_NAME, (0, tZ.buildLayerExposureEvent)(e, tL, null == t ? 0 : (0, tb.userIdToNumber)(t), (0, tR.getBrowserTrackerId)() || "0"))
+                    (0, tT.sendEvent)(tV.EXPOSED_EVENT_NAME, tV.EXPERIMENTATION_TARGET_NAME, (0, tZ.buildLayerExposureEvent)(e, tL, null == t ? 0 : (0, tb.userIdToNumber)(t), (0, tR.getBrowserTrackerId)() || "0"))
                 } catch {
                     tF = !1
                 }
             }
-        }, tB = "Website.DownloadFunnel", tk = V.looseObject({
-            layers: V.record(V.string(), V.looseObject({
-                experimentName: V.optional(V.string())
+        }, tB = "Website.DownloadFunnel", tk = x.looseObject({
+            layers: x.record(x.string(), x.looseObject({
+                experimentName: x.optional(x.string())
             }))
         }), tG = !1, t_ = async () => {
             if (tG) return;
             tG = !0;
-            let e = await x.post((0, L.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+            let e = await V.post((0, L.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
                 layers: {
                     [tB]: {}
                 }
@@ -2205,15 +2206,15 @@
             }
             if (!e.value.layers[tB]?.experimentName) return;
             let t = (0, tb.getCurrentUser)()?.id;
-            (0, tT.sendEvent)(tx.EXPOSED_EVENT_NAME, tx.EXPERIMENTATION_TARGET_NAME, (0, tZ.buildLayerExposureEvent)(e.value, tB, null == t ? 0 : (0, tb.userIdToNumber)(t), (0, tR.getBrowserTrackerId)() || "0"))
-        }, tD = "Website.TopSearchResultsPage.Exposure", tW = V.looseObject({
-            layers: V.record(V.string(), V.looseObject({
-                parameters: V.nullish(V.record(V.string(), V.unknown()))
+            (0, tT.sendEvent)(tV.EXPOSED_EVENT_NAME, tV.EXPERIMENTATION_TARGET_NAME, (0, tZ.buildLayerExposureEvent)(e.value, tB, null == t ? 0 : (0, tb.userIdToNumber)(t), (0, tR.getBrowserTrackerId)() || "0"))
+        }, tD = "Website.TopSearchResultsPage.Exposure", tW = x.looseObject({
+            layers: x.record(x.string(), x.looseObject({
+                parameters: x.nullish(x.record(x.string(), x.unknown()))
             }))
         }), tU = !1, tj = async () => {
             if (tU) return;
             tU = !0;
-            let e = await x.post((0, L.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+            let e = await V.post((0, L.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
                 layers: {
                     [tD]: {}
                 }
@@ -2227,12 +2228,12 @@
             let t = e.value.layers[tD]?.parameters;
             if (null == t || !("shouldShowTopResults" in t)) return;
             let a = (0, tb.getCurrentUser)()?.id;
-            (0, tT.sendEvent)(tx.EXPOSED_EVENT_NAME, tx.EXPERIMENTATION_TARGET_NAME, (0, tZ.buildLayerExposureEvent)(e.value, tD, null == a ? 0 : (0, tb.userIdToNumber)(a), (0, tR.getBrowserTrackerId)() || "0"))
-        }, tY = V.object({
-            plusIdentityBadgeEnabled: V.optional(V.boolean())
+            (0, tT.sendEvent)(tV.EXPOSED_EVENT_NAME, tV.EXPERIMENTATION_TARGET_NAME, (0, tZ.buildLayerExposureEvent)(e.value, tD, null == a ? 0 : (0, tb.userIdToNumber)(a), (0, tR.getBrowserTrackerId)() || "0"))
+        }, tY = x.object({
+            plusIdentityBadgeEnabled: x.optional(x.boolean())
         }), tJ = {
             queryKey: ["guac/web-plus-identity-badge"],
-            queryFn: () => x.get((0, L.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/web-plus-identity-badge"), tY, {
+            queryFn: () => V.get((0, L.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/web-plus-identity-badge"), tY, {
                 credentials: "include"
             }).getOrThrow(),
             select: e => {
@@ -2244,10 +2245,10 @@
             staleTime: 1 / 0
         };
     var tz = e.i(115718);
-    let tM = (0, C.default)(() => e.A(957562).then(e => ((0, tV.trackAppShellCounter)("NavLoad", {
+    let tM = (0, C.default)(() => e.A(957562).then(e => ((0, tx.trackAppShellCounter)("NavLoad", {
             outcome: "loaded"
         }), e), e => {
-            throw (0, tV.trackAppShellCounter)("NavLoad", {
+            throw (0, tx.trackAppShellCounter)("NavLoad", {
                 outcome: "failed"
             }), e
         }), {
@@ -2259,16 +2260,16 @@
                 "aria-hidden": "true"
             })
         }),
-        tO = V.object({
-            isVNGComplianceEnabled: V.optional(V.boolean())
+        tO = x.object({
+            isVNGComplianceEnabled: x.optional(x.boolean())
         }),
-        tH = () => x.get((0, L.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/intl-auth-compliance"), tO, {
+        tH = () => V.get((0, L.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/intl-auth-compliance"), tO, {
             credentials: "include"
         }).getOrThrow(),
-        tQ = V.object({
-            notificationsCanAccessStream: V.optional(V.boolean())
+        tQ = x.object({
+            notificationsCanAccessStream: x.optional(x.boolean())
         }),
-        t$ = () => x.get((0, L.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/navigation-header-ui"), tQ, {
+        t$ = () => V.get((0, L.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/navigation-header-ui"), tQ, {
             credentials: "include"
         }).map(e => {
             let {
@@ -2279,10 +2280,10 @@
                 notificationsCanAccessStream: t ?? !1
             }
         }).getOrThrow(),
-        tK = V.object({
-            count: V.number()
+        tK = x.object({
+            count: x.number()
         }),
-        tq = (e, t) => x.get(R.Url.parse(`https://${e}.${(0,L.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(t), tK, {
+        tq = (e, t) => V.get(R.Url.parse(`https://${e}.${(0,L.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(t), tK, {
             credentials: "include"
         }).map(e => {
             let {
@@ -2293,18 +2294,18 @@
         t0 = () => tq("friends", "/v1/user/friend-requests/count"),
         t2 = () => tq("privatemessages", "/v1/messages/unread/count"),
         t1 = () => tq("trades", "/v1/trades/inbound/count"),
-        t5 = e => x.get(R.Url.parse(`https://economy.${(0,L.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(`/v1/users/${String(e)}/currency`), V.object({
-            robux: V.number()
+        t5 = e => V.get(R.Url.parse(`https://economy.${(0,L.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(`/v1/users/${String(e)}/currency`), x.object({
+            robux: x.number()
         }), {
             credentials: "include"
         }).getOrThrow(),
         t3 = ["control", "hideCreditAndRobux", "showCreditAndRobux"],
-        t9 = V.object({
-            creditDisplayConfig: V.nullable(V.string()),
-            creditBalance: V.nullable(V.number()),
-            currencyCode: V.nullable(V.string())
+        t9 = x.object({
+            creditDisplayConfig: x.nullable(x.string()),
+            creditBalance: x.nullable(x.number()),
+            currencyCode: x.nullable(x.string())
         }),
-        t8 = () => x.get((0, L.getPageBaseUrls)().apiGateway.withPath("/credit-balance/v1/get-credit-balance-for-navigation"), t9, {
+        t8 = () => V.get((0, L.getPageBaseUrls)().apiGateway.withPath("/credit-balance/v1/get-credit-balance-for-navigation"), t9, {
             credentials: "include"
         }).map(e => {
             let {
@@ -2316,36 +2317,36 @@
                 creditDisplayConfig: t3.find(e => e === t) ?? null
             }
         }).getOrThrow(),
-        t4 = () => x.get((0, L.getPageBaseUrls)().apiGateway.withPath("/robuxbadge/v1/robuxbadge"), V.object({
-            is_virtual_item_available: V.boolean(),
-            active_virtual_item_start_time_seconds_utc: V.number()
+        t4 = () => V.get((0, L.getPageBaseUrls)().apiGateway.withPath("/robuxbadge/v1/robuxbadge"), x.object({
+            is_virtual_item_available: x.boolean(),
+            active_virtual_item_start_time_seconds_utc: x.number()
         }), {
             credentials: "include"
         }).getOrThrow(),
-        t7 = () => x.postUntyped((0, L.getPageBaseUrls)().authApi.withPath("/v2/logout"), {}, {
+        t7 = () => V.postUntyped((0, L.getPageBaseUrls)().authApi.withPath("/v2/logout"), {}, {
             credentials: "include"
         }).map(() => void 0).getOrThrow(),
         t6 = "Accounts.AccountSwitcher",
         ae = "Website.LogoutUpsell",
-        at = V.object({
-            layers: V.object({
-                [t6]: V.object({
-                    parameters: V.object({
-                        isAccountSwitcherEnabled: V.optional(V.unknown())
+        at = x.object({
+            layers: x.object({
+                [t6]: x.object({
+                    parameters: x.object({
+                        isAccountSwitcherEnabled: x.optional(x.unknown())
                     })
                 })
             })
         }),
-        aa = V.object({
-            layers: V.object({
-                [ae]: V.object({
-                    parameters: V.object({
-                        IsPromptsServiceEnabled: V.optional(V.unknown())
+        aa = x.object({
+            layers: x.object({
+                [ae]: x.object({
+                    parameters: x.object({
+                        IsPromptsServiceEnabled: x.optional(x.unknown())
                     })
                 })
             })
         }),
-        an = () => t ??= x.post((0, L.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+        an = () => t ??= V.post((0, L.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
             layers: {
                 [t6]: {}
             }
@@ -2357,7 +2358,7 @@
             } = e;
             return !0 === t[t6].parameters.isAccountSwitcherEnabled
         }).getOrDefault(!1),
-        ar = () => x.post((0, L.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+        ar = () => V.post((0, L.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
             layers: {
                 [ae]: {}
             }
@@ -2369,23 +2370,23 @@
             } = e;
             return !0 === t[ae].parameters.IsPromptsServiceEnabled
         }).getOrDefault(!1),
-        ai = V.object({
-            IsEmailUpsellAtLogoutEnabled: V.optional(V.boolean())
+        ai = x.object({
+            IsEmailUpsellAtLogoutEnabled: x.optional(x.boolean())
         }),
-        al = V.object({
-            emailAddress: V.optional(V.nullable(V.string()))
+        al = x.object({
+            emailAddress: x.optional(x.nullable(x.string()))
         }),
         as = async () => {
-            let e = await x.get((0, L.getPageBaseUrls)().authApi.withPath("/v2/metadata"), ai, {
+            let e = await V.get((0, L.getPageBaseUrls)().authApi.withPath("/v2/metadata"), ai, {
                 credentials: "include"
             }).getOrNull();
             if (e?.IsEmailUpsellAtLogoutEnabled !== !0) return !1;
-            let t = await x.get(R.Url.parse(`https://accountsettings.${(0,L.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath("/v1/email"), al, {
+            let t = await V.get(R.Url.parse(`https://accountsettings.${(0,L.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath("/v1/email"), al, {
                 credentials: "include"
             }).getOrNull();
             return null != t && !t.emailAddress
-        }, ao = e => R.Url.parse(`https://notifications.${(0,L.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(e), ac = () => x.get(ao("/v2/stream-notifications/unread-count"), V.object({
-            unreadNotifications: V.number()
+        }, ao = e => R.Url.parse(`https://notifications.${(0,L.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(e), ac = () => V.get(ao("/v2/stream-notifications/unread-count"), x.object({
+            unreadNotifications: x.number()
         }), {
             credentials: "include"
         }).map(e => {
@@ -2393,7 +2394,7 @@
                 unreadNotifications: t
             } = e;
             return t
-        }).getOrThrow(), ad = () => x.postUntyped(ao("/v2/stream-notifications/clear-unread"), {}, {
+        }).getOrThrow(), ad = () => V.postUntyped(ao("/v2/stream-notifications/clear-unread"), {}, {
             credentials: "include"
         }).map(() => void 0).getOrThrow(), au = (e, t) => {
             let a, n = !0,
@@ -2407,20 +2408,20 @@
             }), () => {
                 n = !1, a?.()
             }
-        }, am = V.object({
-            displayName: V.string(),
-            hasVerifiedBadge: V.boolean()
+        }, am = x.object({
+            displayName: x.string(),
+            hasVerifiedBadge: x.boolean()
         }), ap = e => (0, S.useQuery)({
             queryKey: ["navigation-user", e],
-            queryFn: () => x.get(R.Url.parse(`https://users.${(0,L.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(`/v1/users/${String(e)}`), am, {
+            queryFn: () => V.get(R.Url.parse(`https://users.${(0,L.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(`/v1/users/${String(e)}`), am, {
                 credentials: "include"
             }).getOrThrow(),
             enabled: null != e,
             staleTime: 1 / 0
-        }).data, ag = e => ap(e.id)?.displayName ?? e.displayName ?? "", ah = e => ap(e.id)?.hasVerifiedBadge ?? e.hasVerifiedBadge, ab = V.object({
-            access: V.string()
-        }), af = V.object({
-            eligibility: V.union([V.string(), V.number()])
+        }).data, ag = e => ap(e.id)?.displayName ?? e.displayName ?? "", ah = e => ap(e.id)?.hasVerifiedBadge ?? e.hasVerifiedBadge, ab = x.object({
+            access: x.string()
+        }), af = x.object({
+            eligibility: x.union([x.string(), x.number()])
         }), aA = new Map([
             ["Invalid", "Invalid"],
             ["Eligible", "Eligible"],
@@ -2428,39 +2429,39 @@
             [0, "Invalid"],
             [1, "Eligible"],
             [2, "Ineligible"]
-        ]), aI = V.object({
-            referrals: V.array(V.object({
-                senderUserId: V.union([V.number(), V.string()])
+        ]), aI = x.object({
+            referrals: x.array(x.object({
+                senderUserId: x.union([x.number(), x.string()])
             }))
-        }), av = V.object({
-            prefix: V.string(),
-            algorithmName: V.string(),
-            entries: V.array(V.object({
-                type: V.union([V.literal(0), V.literal(1), V.literal(2)]),
-                score: V.number(),
-                universeId: V.number(),
-                canonicalTitle: V.nullable(V.string()),
-                thumbnailUrl: V.nullable(V.string()),
-                searchQuery: V.string(),
-                trendingSearchStartDateTime: V.nullable(V.string())
+        }), av = x.object({
+            prefix: x.string(),
+            algorithmName: x.string(),
+            entries: x.array(x.object({
+                type: x.union([x.literal(0), x.literal(1), x.literal(2)]),
+                score: x.number(),
+                universeId: x.number(),
+                canonicalTitle: x.nullable(x.string()),
+                thumbnailUrl: x.nullable(x.string()),
+                searchQuery: x.string(),
+                trendingSearchStartDateTime: x.nullable(x.string())
             }))
-        }), ay = V.object({
-            Args: V.object({
-                Prefix: V.string(),
-                Limit: V.number(),
-                Algo: V.nullable(V.string())
+        }), ay = x.object({
+            Args: x.object({
+                Prefix: x.string(),
+                Limit: x.number(),
+                Algo: x.nullable(x.string())
             }),
-            Data: V.array(V.object({
-                Query: V.string(),
-                Score: V.number()
+            Data: x.array(x.object({
+                Query: x.string(),
+                Score: x.number()
             }))
-        }), aE = new AbortController, aC = () => (aE.abort(), (aE = new AbortController).signal), aN = e => x.get((0, L.getPageBaseUrls)().apiGateway.withPath(`/games-autocomplete/v1/get-suggestion/${encodeURIComponent(e.toLowerCase())}`), av, {
+        }), aE = new AbortController, aC = () => (aE.abort(), (aE = new AbortController).signal), aN = e => V.get((0, L.getPageBaseUrls)().apiGateway.withPath(`/games-autocomplete/v1/get-suggestion/${encodeURIComponent(e.toLowerCase())}`), av, {
             credentials: "include",
             signal: aC()
         }).getOrThrow(), aw = (e, t, a, n, r) => {
             var i;
             let l, s;
-            return x.get((r ? (0, L.getPageBaseUrls)().apiGateway : (0, L.getPageBaseUrls)().apiGatewayCdn).withPath("/autocomplete-avatar/v2/suggest").withSearchParams({
+            return V.get((r ? (0, L.getPageBaseUrls)().apiGateway : (0, L.getPageBaseUrls)().apiGatewayCdn).withPath("/autocomplete-avatar/v2/suggest").withSearchParams({
                 prefix: e.toLowerCase(),
                 limit: String(a),
                 lang: t,
@@ -2475,7 +2476,7 @@
                     once: !0
                 }), l.signal)
             }).getOrThrow()
-        }, aS = e => e instanceof Z.AbortError && "Abort" === e.cause.code, aV = e => {
+        }, aS = e => e instanceof Z.AbortError && "Abort" === e.cause.code, ax = e => {
             let {
                 universeId: t,
                 onLoad: a
@@ -2488,7 +2489,7 @@
                 containerClassName: "thumbnail-icon",
                 onLoad: a
             })
-        }, ax = e => {
+        }, aV = e => {
             let {
                 userId: t,
                 altName: a,
@@ -2546,7 +2547,7 @@
             getNotificationUnreadCount: ac,
             clearNotificationUnread: ad,
             subscribeRealTime: au,
-            AvatarHeadshot: ax,
+            AvatarHeadshot: aV,
             useLiveUserNameForDisplay: ag,
             useHasVerifiedBadge: ah,
             useStreamedValue: N.use,
@@ -2560,7 +2561,7 @@
                     } = (0, S.useQuery)({
                         queryKey: ["plus-referrals", "viewer-subscription"],
                         enabled: r,
-                        queryFn: () => x.get((0, L.getPageBaseUrls)().apiGateway.withPath("/access-management/v1/upsell-feature-access").withSearchParams({
+                        queryFn: () => V.get((0, L.getPageBaseUrls)().apiGateway.withPath("/access-management/v1/upsell-feature-access").withSearchParams({
                             featureName: "IsRobloxPlusSubscribed",
                             namespace: "subscriptions/PlusSubscription"
                         }), ab, {
@@ -2582,7 +2583,7 @@
                         enabled: a && s,
                         queryFn: async () => {
                             let e = await n;
-                            return null != e ? aA.get(e) : x.get((0, L.getPageBaseUrls)().apiGateway.withPath("/subscriptions/v2/referral-eligibility"), af, {
+                            return null != e ? aA.get(e) : V.get((0, L.getPageBaseUrls)().apiGateway.withPath("/subscriptions/v2/referral-eligibility"), af, {
                                 credentials: "include"
                             }).map(e => {
                                 let {
@@ -2598,7 +2599,7 @@
                     } = (0, S.useQuery)({
                         queryKey: ["plus-referrals", "pending-referrer"],
                         enabled: a && e && !o && !s,
-                        queryFn: () => x.get((0, L.getPageBaseUrls)().apiGateway.withPath("/subscriptions/v2/referrals").withSearchParams({
+                        queryFn: () => V.get((0, L.getPageBaseUrls)().apiGateway.withPath("/subscriptions/v2/referrals").withSearchParams({
                             Status: "1",
                             PageSize: "5"
                         }), aI, {
@@ -2623,7 +2624,7 @@
             isSearchRequestCancelled: aS,
             getInternalPageName: () => l,
             getLocale: P.getLocale,
-            GameIconThumbnail: aV,
+            GameIconThumbnail: ax,
             notificationStreamTransport: tf,
             notificationStreamHost: tS,
             captureNotificationStreamError: (e, t) => {
@@ -2800,7 +2801,7 @@
             isWindowsOrMac: g,
             osName: v,
             isInApp: y
-        } = e, [E, C] = (0, a.useState)(null), [N, w] = (0, a.useState)(!1), [S, V] = (0, a.useState)(!1), x = (0, a.useRef)(null), Z = (0, a.useRef)(null);
+        } = e, [E, C] = (0, a.useState)(null), [N, w] = (0, a.useState)(!1), [S, x] = (0, a.useState)(!1), V = (0, a.useRef)(null), Z = (0, a.useRef)(null);
         (0, a.useEffect)(() => {
             let e = {
                     placeLauncherUrl: I("/Game/PlaceLauncher.ashx"),
@@ -2840,18 +2841,18 @@
                         }), console.error(e), w(!0)
                     },
                     onGuestLaunch: () => {
-                        V(!0)
+                        x(!0)
                     },
                     ...y ? {
                         launchInApp: p
                     } : {}
                 });
-            return x.current = t, (0, c.setGameLauncher)(t), () => {
-                x.current = null, (0, c.setGameLauncher)(null)
+            return V.current = t, (0, c.setGameLauncher)(t), () => {
+                V.current = null, (0, c.setGameLauncher)(null)
             }
         }, [n, d, g, v, y]);
         let R = async e => {
-            null != e.placeId && i.window?.localStorage.removeItem("ref_info"), x.current?.beginInstall(e);
+            null != e.placeId && i.window?.localStorage.removeItem("ref_info"), V.current?.beginInstall(e);
             let t = Z.current;
             if (null == t || null == i.window) return;
             if ("launchMode" in e && (0, o.isStudioLaunchMode)(e.launchMode)) {
@@ -2879,7 +2880,7 @@
                 }
             }) : null, S ? (0, t.jsx)(A, {
                 unmount: () => {
-                    V(!1)
+                    x(!1)
                 }
             }) : null]
         })
@@ -3029,14 +3030,14 @@
         N = (0, o.fileDesc)("Cl1yb2Jsb3gvZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QvZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QvdjEvZXhwZXJpZW5jZV9zaWduYWxzX2luZ2VzdF9hcGkucHJvdG8SOXJvYmxveC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC52MSJkChBTZW5kQmF0Y2hSZXF1ZXN0ElAKBmV2ZW50cxgBIAMoCzJALnJvYmxveC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC52MS5FdmVudCITChFTZW5kQmF0Y2hSZXNwb25zZSKZAgoZU2VuZE9wdGltaXplZEJhdGNoUmVxdWVzdBJyCgtzdWJfYmF0Y2hlcxgBIAMoCzJdLnJvYmxveC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC52MS5TZW5kT3B0aW1pemVkQmF0Y2hSZXF1ZXN0LlN1YkJhdGNoGocBCghTdWJCYXRjaBIOCgZzb3VyY2UYASABKAkSEAoIcGF5bG9hZHMYAiADKAwSWQoLcm9ibG94X2N0eHMYAyADKAsyRC5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuUm9ibG94Q3R4IhwKGlNlbmRPcHRpbWl6ZWRCYXRjaFJlc3BvbnNlIpYBChdTZW5kVW5pZm9ybUJhdGNoUmVxdWVzdBIOCgZzb3VyY2UYASABKAkSEAoIcGF5bG9hZHMYAiADKAwSWQoLcm9ibG94X2N0eHMYAyADKAsyRC5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuUm9ibG94Q3R4IhoKGFNlbmRVbmlmb3JtQmF0Y2hSZXNwb25zZSJjChBTZW5kRXZlbnRSZXF1ZXN0Ek8KBWV2ZW50GAEgASgLMkAucm9ibG94LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LnYxLkV2ZW50IhMKEVNlbmRFdmVudFJlc3BvbnNlIhQKEkxpc3RTb3VyY2VzUmVxdWVzdCJpChNMaXN0U291cmNlc1Jlc3BvbnNlElIKB3NvdXJjZXMYASADKAsyQS5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuU291cmNlIiAKEEdldFNvdXJjZVJlcXVlc3QSDAoEbmFtZRgBIAEoCSJmChFHZXRTb3VyY2VSZXNwb25zZRJRCgZzb3VyY2UYASABKAsyQS5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuU291cmNlImgKE0NyZWF0ZVNvdXJjZVJlcXVlc3QSUQoGc291cmNlGAEgASgLMkEucm9ibG94LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LnYxLlNvdXJjZSJpChRDcmVhdGVTb3VyY2VSZXNwb25zZRJRCgZzb3VyY2UYASABKAsyQS5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuU291cmNlIo0BChNVcGRhdGVTb3VyY2VSZXF1ZXN0EgwKBG5hbWUYASABKAkSGAoLa2Fma2FfdG9waWMYAiABKAlIAIgBARIUCgdibG9ja2VkGAMgASgISAGIAQESEgoFbm90ZXMYBCABKAlIAogBAUIOCgxfa2Fma2FfdG9waWNCCgoIX2Jsb2NrZWRCCAoGX25vdGVzImkKFFVwZGF0ZVNvdXJjZVJlc3BvbnNlElEKBnNvdXJjZRgBIAEoCzJBLnJvYmxveC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC52MS5Tb3VyY2UiIwoTRGVsZXRlU291cmNlUmVxdWVzdBIMCgRuYW1lGAEgASgJIicKFERlbGV0ZVNvdXJjZVJlc3BvbnNlEg8KB2RlbGV0ZWQYASABKAgiIgoSVG91Y2hTb3VyY2VSZXF1ZXN0EgwKBG5hbWUYASABKAkiaAoTVG91Y2hTb3VyY2VSZXNwb25zZRJRCgZzb3VyY2UYASABKAsyQS5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuU291cmNlMqgQChpFeHBlcmllbmNlU2lnbmFsc0luZ2VzdEFQSRK9AQoJU2VuZEJhdGNoEksucm9ibG94LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LnYxLlNlbmRCYXRjaFJlcXVlc3QaTC5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuU2VuZEJhdGNoUmVzcG9uc2UiFYLT5JMCDyIKL3YxL2V2ZW50czoBKhLiAQoSU2VuZE9wdGltaXplZEJhdGNoElQucm9ibG94LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LnYxLlNlbmRPcHRpbWl6ZWRCYXRjaFJlcXVlc3QaVS5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuU2VuZE9wdGltaXplZEJhdGNoUmVzcG9uc2UiH4LT5JMCGSIUL3YxL2V2ZW50cy9vcHRpbWl6ZWQ6ASoS2gEKEFNlbmRVbmlmb3JtQmF0Y2gSUi5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuU2VuZFVuaWZvcm1CYXRjaFJlcXVlc3QaUy5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuU2VuZFVuaWZvcm1CYXRjaFJlc3BvbnNlIh2C0+STAhciEi92MS9ldmVudHMvdW5pZm9ybToBKhLEAQoJU2VuZEV2ZW50Eksucm9ibG94LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LnYxLlNlbmRFdmVudFJlcXVlc3QaTC5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuU2VuZEV2ZW50UmVzcG9uc2UiHILT5JMCFiIRL3YxL2V2ZW50cy9zaW5nbGU6ASoSwQEKC0xpc3RTb3VyY2VzEk0ucm9ibG94LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LnYxLkxpc3RTb3VyY2VzUmVxdWVzdBpOLnJvYmxveC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC52MS5MaXN0U291cmNlc1Jlc3BvbnNlIhOC0+STAg0SCy92MS9zb3VyY2VzEsIBCglHZXRTb3VyY2USSy5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuR2V0U291cmNlUmVxdWVzdBpMLnJvYmxveC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC52MS5HZXRTb3VyY2VSZXNwb25zZSIagtPkkwIUEhIvdjEvc291cmNlcy97bmFtZX0SxwEKDENyZWF0ZVNvdXJjZRJOLnJvYmxveC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC52MS5DcmVhdGVTb3VyY2VSZXF1ZXN0Gk8ucm9ibG94LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LnYxLkNyZWF0ZVNvdXJjZVJlc3BvbnNlIhaC0+STAhAiCy92MS9zb3VyY2VzOgEqEs4BCgxVcGRhdGVTb3VyY2USTi5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuVXBkYXRlU291cmNlUmVxdWVzdBpPLnJvYmxveC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC52MS5VcGRhdGVTb3VyY2VSZXNwb25zZSIdgtPkkwIXMhIvdjEvc291cmNlcy97bmFtZX06ASoSywEKDERlbGV0ZVNvdXJjZRJOLnJvYmxveC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC5leHBlcmllbmNlc2lnbmFsc2luZ2VzdC52MS5EZWxldGVTb3VyY2VSZXF1ZXN0Gk8ucm9ibG94LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LnYxLkRlbGV0ZVNvdXJjZVJlc3BvbnNlIhqC0+STAhQqEi92MS9zb3VyY2VzL3tuYW1lfRLOAQoLVG91Y2hTb3VyY2USTS5yb2Jsb3guZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QuZXhwZXJpZW5jZXNpZ25hbHNpbmdlc3QudjEuVG91Y2hTb3VyY2VSZXF1ZXN0Gk4ucm9ibG94LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LnYxLlRvdWNoU291cmNlUmVzcG9uc2UiIILT5JMCGiIYL3YxL3NvdXJjZXMve25hbWV9L3RvdWNoQtgBCj1jb20ucm9ibG94LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0LnYxQh9FeHBlcmllbmNlU2lnbmFsc0luZ2VzdEFwaVByb3RvUAFaMmV4cGVyaWVuY2VzaWduYWxzaW5nZXN0L2V4cGVyaWVuY2VzaWduYWxzaW5nZXN0L3YxqgI5Um9ibG94LkV4cGVyaWVuY2VTaWduYWxzSW5nZXN0LkV4cGVyaWVuY2VTaWduYWxzSW5nZXN0LlYxgrUYAggBYgZwcm90bzM", [y, E, C]),
         w = (0, c.messageDesc)(N, 2),
         S = (0, c.messageDesc)(N, 2, 0),
-        V = (0, c.messageDesc)(N, 6);
-    var x = class {
+        x = (0, c.messageDesc)(N, 6);
+    var V = class {
             async sendEvent(e, t) {
                 try {
                     let a = (0, b.toBinary)(e, (0, f.create)(e, t), {
                             writeUnknownFields: !1
                         }),
-                        n = (0, f.create)(V, {
+                        n = (0, f.create)(x, {
                             event: {
                                 source: e.typeName,
                                 payload: a
@@ -3048,7 +3049,7 @@
                                 "Content-Type": "application/x-protobuf",
                                 "Content-Encoding": "gzip"
                             },
-                            body: (0, A.gzipSync)((0, b.toBinary)(V, n, {
+                            body: (0, A.gzipSync)((0, b.toBinary)(x, n, {
                                 writeUnknownFields: !1
                             })),
                             credentials: "include",
@@ -3246,7 +3247,7 @@
                             m = n.cls?.value,
                             p = n.inp?.value;
                         if ([c, d, u, m, p].some(e => "number" == typeof e)) try {
-                            ((null == t || a !== e) && (t = new x({
+                            ((null == t || a !== e) && (t = new V({
                                 baseUrl: e
                             }), a = e), t).sendEvent(g, {
                                     localTimestamp: new Date().toISOString(),
@@ -3270,17 +3271,21 @@
                                     if (Math.random() >= (L[n] ?? .05)) return;
                                     let {
                                         appType: r,
-                                        browser: i
-                                    } = (0, R.getDeviceClient)(), l = {
+                                        browser: i,
+                                        deviceType: l,
+                                        operatingSystem: s
+                                    } = (0, R.getDeviceClient)(), o = {
                                         appType: r,
                                         browser: i,
-                                        host: a
-                                    }, s = !1;
+                                        host: a,
+                                        deviceType: l,
+                                        os: s
+                                    }, c = !1;
                                     for (let [t, a] of Object.entries(F)) {
                                         let r = e[t]?.value;
-                                        "number" == typeof r && (T(`PagePerf_${a}_${n}`, l, r), s = !0)
+                                        "number" == typeof r && (T(`PagePerf_${a}_${n}`, o, r), c = !0)
                                     }
-                                    s && (0, Z.flushTelemetryHistograms)()
+                                    c && (0, Z.flushTelemetryHistograms)()
                                 }(n, l, o)
                         } catch (e) {
                             console.error("[PERF] Failed to send web vitals:", e)
@@ -3473,5 +3478,5 @@
     }], 180158)
 }]);
 
-//# debugId=e0fbd6b7-cf92-9f51-dfdf-07fc6985f1ca
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/114snu.djsjth.js.map
+//# debugId=4608445e-9c98-8530-daf2-f577d3eb1601
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0al077tctfu56.js.map

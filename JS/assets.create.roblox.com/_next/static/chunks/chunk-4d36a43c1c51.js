@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "27910aaf-2bde-0a54-834b-792d86a8d0ba")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "d11f840b-c4bd-9a35-97aa-f5f16d912419")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 291659, (e, t, a) => {
@@ -295,8 +295,8 @@
         d = e.i(179183),
         u = e.i(365434),
         m = e.i(629156),
-        p = e.i(785517),
-        f = e.i(268953);
+        f = e.i(785517),
+        p = e.i(268953);
 
     function h(e) {
         return (0, c.g)("MuiSwitch", e)
@@ -481,7 +481,7 @@
             }
         }),
         E = a.forwardRef(function(e, t) {
-            let a = (0, f.u)({
+            let a = (0, p.u)({
                     props: e,
                     name: "MuiSwitch"
                 }),
@@ -515,15 +515,15 @@
                     }, s = (0, u.a)(i, h, t);
                     return (0, d._)({}, t, s)
                 })(m),
-                E = (0, p.jsx)(k, {
+                E = (0, f.jsx)(k, {
                     className: b.thumb,
                     ownerState: m
                 });
-            return (0, p.jsxs)(y, {
+            return (0, f.jsxs)(y, {
                 className: (0, u.c)(b.root, n),
                 sx: i,
                 ownerState: m,
-                children: [(0, p.jsx)(C, (0, d._)({
+                children: [(0, f.jsx)(C, (0, d._)({
                     type: "checkbox",
                     icon: E,
                     checkedIcon: E,
@@ -533,7 +533,7 @@
                     classes: (0, d._)({}, b, {
                         root: b.switchBase
                     })
-                })), (0, p.jsx)(v, {
+                })), (0, f.jsx)(v, {
                     className: b.track,
                     ownerState: m
                 })]
@@ -608,8 +608,8 @@
                 d = e.color,
                 u = e.loading,
                 m = e.size,
-                p = e.checkedIcon,
-                f = e.icon,
+                f = e.checkedIcon,
+                p = e.icon,
                 h = e["aria-label"],
                 g = e.inputProps,
                 y = e.className,
@@ -617,8 +617,8 @@
                 v = w((0, t._)((0, t._)({}, C), {
                     loading: u,
                     size: m,
-                    checkedIcon: p,
-                    icon: f,
+                    checkedIcon: f,
+                    icon: p,
                     "aria-label": h
                 }), {
                     props: {
@@ -638,10 +638,10 @@
                     }
                 }));
             return a.default.createElement(E, (0, t._)({}, C, {
-                checkedIcon: null != p ? p : D,
+                checkedIcon: null != f ? f : D,
                 classes: S,
                 color: void 0 === d ? "primary" : d,
-                icon: null != f ? f : D,
+                icon: null != p ? p : D,
                 ref: l,
                 size: m,
                 inputProps: (0, t._)((0, t._)({}, g), {
@@ -660,198 +660,198 @@
     e.s(["f", () => t.Ym])
 }, 118413, e => {
     "use strict";
-    var t = e.i(157700);
-    let a = (0, t.e)({
+    var t = e.i(366157);
+    let a = (0, t.f)({
             namespace: "creator-analytics",
             name: "analyticsChartLoadEventstreamEnabled",
             defaultValue: !1
         }),
-        n = (0, t.e)({
+        n = (0, t.f)({
             namespace: "creator-analytics",
             name: "isLimitedAnalyticsAdminMonitoringNavigationEnabled",
             defaultValue: !1
         }),
-        o = (0, t.e)({
+        o = (0, t.f)({
             namespace: "creator-analytics",
             name: "visibleAssetIdInPersonalizationEnabled",
             defaultValue: !1
         }),
-        l = (0, t.e)({
+        l = (0, t.f)({
             namespace: "creator-analytics",
             name: "isExperimentationTemplatesEnabled",
             defaultValue: !1
         }),
-        r = (0, t.e)({
+        r = (0, t.f)({
             namespace: "creator-analytics",
             name: "isCustomMetricsBackendEnabled",
             defaultValue: !1
         }),
-        i = (0, t.e)({
+        i = (0, t.f)({
             namespace: "creator-analytics",
             name: "isCustomMetricMdeEnabled",
             defaultValue: !1
         }),
-        c = (0, t.e)({
+        c = (0, t.f)({
             namespace: "creator-analytics",
             name: "isExperimentTargetingEnabled",
             defaultValue: !0
         }),
-        s = (0, t.e)({
+        s = (0, t.f)({
             namespace: "creator-analytics",
             name: "isTargetingConfigsEnabled",
             defaultValue: !0
         }),
-        d = (0, t.e)({
+        d = (0, t.f)({
             namespace: "creator-analytics",
             name: "isExperimentNullControlValueEnabled",
             defaultValue: !0
         }),
-        u = (0, t.e)({
+        u = (0, t.f)({
             namespace: "creator-analytics",
             name: "isExperimentRolloutEnabled",
             defaultValue: !0
         }),
-        m = (0, t.e)({
+        m = (0, t.f)({
             namespace: "creator-analytics",
             name: "IsGeneralBreakGlassBannerEnabled",
             defaultValue: !1
         }),
-        p = (0, t.e)({
+        f = (0, t.f)({
             namespace: "creator-analytics",
             name: "IsMonetizationBreakGlassBannerEnabled",
             defaultValue: !1
         }),
-        f = (0, t.e)({
+        p = (0, t.f)({
             namespace: "creator-analytics",
             name: "isPlayerFeedbackExampleCommentsEnabled",
             defaultValue: !1
         }),
-        h = (0, t.e)({
+        h = (0, t.f)({
             namespace: "creator-analytics",
             name: "isAnalyticsAssistantChatHistoryEnabled",
             defaultValue: !1
         }),
-        b = (0, t.e)({
+        b = (0, t.f)({
             namespace: "creator-analytics",
             name: "isAnalyticsAssistantChatEnabled",
             defaultValue: !1
         }),
-        g = (0, t.e)({
+        g = (0, t.f)({
             namespace: "creator-analytics",
             name: "isAnalyticsAssistantStreamSilenceRecoveryEnabled",
             defaultValue: !1
         }),
-        y = (0, t.e)({
+        y = (0, t.f)({
             namespace: "creator-analytics",
             name: "isAnalyticsAssistantIssueBannerEnabled",
             defaultValue: !1
         }),
-        C = (0, t.e)({
+        C = (0, t.f)({
             namespace: "creator-analytics",
             name: "showCreatorRewardsReportingDisclaimer",
             defaultValue: !1
         }),
-        v = (0, t.e)({
+        v = (0, t.f)({
             namespace: "creator-analytics",
             name: "isRotraceMetricEnabled",
             defaultValue: !1
         }),
-        k = (0, t.e)({
+        k = (0, t.f)({
             namespace: "creator-analytics",
             name: "isTelemetryMigrationEnabled",
             defaultValue: !1
         }),
-        E = (0, t.e)({
+        E = (0, t.f)({
             namespace: "creator-analytics",
             name: "showVideoServiceDashboard",
             defaultValue: !1
         }),
-        w = (0, t.e)({
+        w = (0, t.f)({
             namespace: "creator-analytics",
             name: "isTreemapColorBySiblingProportionEnabled",
             defaultValue: !1
         }),
-        A = (0, t.e)({
+        A = (0, t.f)({
             namespace: "creator-analytics",
             name: "isAssistantChartOverflowMenuEnabled",
             defaultValue: !1
         }),
-        S = (0, t.e)({
+        S = (0, t.f)({
             namespace: "creator-analytics",
             name: "isAnalyticsMetricAwareYAxisFormatterEnabled",
             defaultValue: !1
         }),
-        D = (0, t.e)({
+        D = (0, t.f)({
             namespace: "creator-analytics",
             name: "isCustomDashboardsLocalStorageEnabled",
             defaultValue: !1
         }),
-        x = (0, t.e)({
+        x = (0, t.f)({
             namespace: "creator-analytics",
             name: "isJourneyEventsEnabled",
             defaultValue: !0
         }),
-        R = (0, t.e)({
+        R = (0, t.f)({
             namespace: "creator-analytics",
             name: "isClientSessionsEnabled",
             defaultValue: !1
         }),
-        B = (0, t.e)({
+        B = (0, t.f)({
             namespace: "creator-analytics",
             name: "isEhdResultsEnabled",
             defaultValue: !1
         }),
-        V = (0, t.e)({
+        V = (0, t.f)({
             namespace: "creator-analytics",
             name: "isEhdResultsAlwaysFetched",
             defaultValue: !1
         }),
-        _ = (0, t.e)({
+        _ = (0, t.f)({
             namespace: "creator-analytics",
             name: "isMetricVariantChartStateEnabled",
             defaultValue: !1
         }),
-        M = (0, t.e)({
+        M = (0, t.f)({
             namespace: "creator-analytics",
             name: "isExperimentSegmentationEnabled",
             defaultValue: !1
         }),
-        P = (0, t.e)({
+        P = (0, t.f)({
             namespace: "creator-analytics",
             name: "isExperimentSampleSizeEnabled",
             defaultValue: !1
         }),
-        I = (0, t.e)({
+        I = (0, t.f)({
             namespace: "creator-analytics",
             name: "isExperimentMetricsV2Enabled",
             defaultValue: !1
         }),
-        L = (0, t.e)({
+        L = (0, t.f)({
             namespace: "creator-analytics",
             name: "isExperimentLiftChartEnabled",
             defaultValue: !1
         }),
-        N = (0, t.e)({
+        N = (0, t.f)({
             namespace: "creator-analytics",
             name: "isExperimentSignificanceCaasEnabled",
             defaultValue: !1
         }),
-        j = (0, t.e)({
+        j = (0, t.f)({
             namespace: "creator-analytics",
             name: "isClientSessionDetailsV2Enabled",
             defaultValue: !1
         }),
-        T = (0, t.e)({
+        T = (0, t.f)({
             namespace: "creator-analytics",
             name: "isObservabilityDataCapturesEnabled",
             defaultValue: !1
         }),
-        O = (0, t.e)({
+        O = (0, t.f)({
             namespace: "creator-analytics",
             name: "isRaqiv2RequestQueryEnabled",
             defaultValue: !1
         });
-    e.s(["G", 0, a, "a", 0, b, "o", 0, h, "D", 0, y, "J", 0, g, "b", 0, S, "w", 0, A, "z", 0, j, "r", 0, R, "y", 0, D, "q", 0, i, "m", 0, r, "k", 0, V, "i", 0, B, "C", 0, L, "R", 0, I, "U", 0, d, "S", 0, u, "d", 0, P, "E", 0, M, "u", 0, N, "j", 0, c, "H", 0, l, "p", 0, m, "x", 0, x, "s", 0, n, "l", 0, _, "e", 0, p, "P", 0, T, "X", 0, f, "Y", 0, O, "L", 0, v, "f", 0, s, "V", 0, k, "W", 0, w, "T", 0, C, "c", 0, E, "n", 0, o])
+    e.s(["G", 0, a, "a", 0, b, "o", 0, h, "D", 0, y, "J", 0, g, "b", 0, S, "w", 0, A, "z", 0, j, "r", 0, R, "y", 0, D, "q", 0, i, "m", 0, r, "k", 0, V, "i", 0, B, "C", 0, L, "R", 0, I, "U", 0, d, "S", 0, u, "d", 0, P, "E", 0, M, "u", 0, N, "j", 0, c, "H", 0, l, "p", 0, m, "x", 0, x, "s", 0, n, "l", 0, _, "e", 0, f, "P", 0, T, "X", 0, p, "Y", 0, O, "L", 0, v, "f", 0, s, "V", 0, k, "W", 0, w, "T", 0, C, "c", 0, E, "n", 0, o])
 }, 533968, e => {
     "use strict";
     var t = e.i(185915);
@@ -894,7 +894,7 @@
         d = e.i(646555),
         u = e.i(47277),
         m = e.i(67243);
-    let p = function() {
+    let f = function() {
         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
         return (0, m.f)()(t => ({
             imageStatusContainer: {
@@ -951,7 +951,7 @@
     e.s(["f", 0, e => {
         let {
             targetId: m,
-            targetType: f,
+            targetType: p,
             returnPolicy: h = o.X.AutoGenerated,
             size: b,
             isStatusTextShown: g = !1,
@@ -968,7 +968,7 @@
                 bottomRightAdornmentContainer: D,
                 skeleton: x
             }
-        } = p("light" !== C)(), {
+        } = f("light" !== C)(), {
             translate: R
         } = (0, n.A)(), [B, V] = (0, a.useState)(!1), [_, M] = (0, a.useState)(), P = (0, a.useCallback)(async function(e, t, a) {
             let n = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
@@ -1038,8 +1038,8 @@
             })
         }, [B, null == _ ? void 0 : _.state, k, g, E, x, R, C]);
         return (0, a.useEffect)(() => {
-            P(f, m, h)
-        }, [m, f, h, P]), {
+            P(p, m, h)
+        }, [m, p, h, P]), {
             thumbnailImage: (0, t.jsx)(i.f, {
                 item: !0,
                 container: !0,
@@ -1062,7 +1062,7 @@
                 })
             }),
             thumbnailData: _,
-            refreshThumbnail: (0, a.useCallback)(async () => P(f, m, h, !0), [P, f, m, h])
+            refreshThumbnail: (0, a.useCallback)(async () => P(p, m, h, !0), [P, p, m, h])
         }
     }], 450639)
 }, 692587, e => {
@@ -1129,13 +1129,13 @@
         let {
             requestedGameId: o,
             children: l
-        } = e, i = (0, n.useRouter)(), [c, s] = (0, a.useState)(!0), [u, m] = (0, a.useState)(null), [p, f] = (0, a.useState)(null), [h, b] = (0, a.useState)(!1), [g, y] = (0, a.useState)(), C = (0, a.useRef)(0), v = (0, a.useCallback)(async function(e) {
+        } = e, i = (0, n.useRouter)(), [c, s] = (0, a.useState)(!0), [u, m] = (0, a.useState)(null), [f, p] = (0, a.useState)(null), [h, b] = (0, a.useState)(!1), [g, y] = (0, a.useState)(), C = (0, a.useRef)(0), v = (0, a.useCallback)(async function(e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
                 a = C.current += 1,
                 n = d.getConfiguration(e),
                 o = d.getGameDetail(e, t),
                 [l, r] = await Promise.allSettled([n, o]);
-            a === C.current && ("fulfilled" === l.status ? m(l.value) : m(null), "fulfilled" === r.status ? (b(!1), f(r.value)) : ("rejected" === r.status ? b(!0) : b(!1), f(null)), y(e), s(!1))
+            a === C.current && ("fulfilled" === l.status ? m(l.value) : m(null), "fulfilled" === r.status ? (b(!1), p(r.value)) : ("rejected" === r.status ? b(!0) : b(!1), p(null)), y(e), s(!1))
         }, []), k = (0, a.useMemo)(() => {
             let {
                 id: e
@@ -1145,7 +1145,7 @@
         (0, a.useEffect)(() => {
             try {
                 if (void 0 !== k && !Number.isNaN(k) && k > 0) return void v(k);
-                C.current += 1, y(void 0), m(null), f(null), b(!1), s(!1)
+                C.current += 1, y(void 0), m(null), p(null), b(!1), s(!1)
             } catch (e) {
                 console.warn("Could not fetch game details for universeId ".concat(k))
             }
@@ -1154,10 +1154,10 @@
             A = (0, a.useMemo)(() => ({
                 isLoadingGame: w,
                 canConfigure: u,
-                gameDetails: p,
+                gameDetails: f,
                 isErrorLoadingGame: h,
                 refreshGameDetails: E
-            }), [w, u, p, h, E]);
+            }), [w, u, f, h, E]);
         return (0, t.jsx)(r.Provider, {
             value: A,
             children: l
@@ -1181,8 +1181,8 @@
         d = e.i(433285),
         u = e.i(355321),
         m = e.i(712920),
-        p = e.i(7151),
-        f = e.i(46378),
+        f = e.i(7151),
+        p = e.i(46378),
         h = e.i(4589),
         b = e.i(324726),
         g = e.i(455158),
@@ -1249,9 +1249,9 @@
                 onAcceptAll: n,
                 onDeclineAll: u,
                 onLearnMore: m,
-                isOpen: p
+                isOpen: f
             } = e, {
-                translate: f
+                translate: p
             } = (0, t.A)(), {
                 classes: h
             } = _(), b = (0, l.f)((0, o.i)().breakpoints.down("Medium")), g = (0, a.useMemo)(() => a.default.createElement(r.f, {
@@ -1259,14 +1259,14 @@
                 target: "_blank",
                 underline: "hover",
                 color: "inherit"
-            }, f(V.PrivacyPolicy)), [f]), y = (0, a.useMemo)(() => {
-                let e = f(V.CookieBannerContent);
+            }, p(V.PrivacyPolicy)), [p]), y = (0, a.useMemo)(() => {
+                let e = p(V.CookieBannerContent);
                 if (!e.includes(S)) return e;
                 let t = e.split(S);
                 return a.default.createElement(a.default.Fragment, null, t[0], g, t[1] || "")
-            }, [f, g]);
+            }, [p, g]);
             return a.default.createElement(i.f, {
-                open: p,
+                open: f,
                 onClose: u,
                 anchor: "bottom",
                 variant: "temporary",
@@ -1289,19 +1289,19 @@
                 variant: "text",
                 onClick: m,
                 color: "secondary"
-            }, f(V.SetCookieOptions)), a.default.createElement(c.f, {
+            }, p(V.SetCookieOptions)), a.default.createElement(c.f, {
                 className: h.buttons
             }, a.default.createElement(d.f, {
                 color: "secondary",
                 variant: "outlined",
                 onClick: u,
                 fullWidth: b
-            }, f(V.DeclineAll)), a.default.createElement(d.f, {
+            }, p(V.DeclineAll)), a.default.createElement(d.f, {
                 color: "secondary",
                 variant: "contained",
                 onClick: n,
                 fullWidth: b
-            }, f(V.AcceptAll))))))
+            }, p(V.AcceptAll))))))
         },
         P = "RBXcb",
         I = {
@@ -1375,11 +1375,11 @@
             } = O();
             return o && (null == (e = o.EssentialCookieList) ? void 0 : e.length) ? a.default.createElement(m.f, {
                 className: l.accordion
-            }, a.default.createElement(p.f, {
+            }, a.default.createElement(f.f, {
                 className: l.accordionSummary
             }, a.default.createElement(s.f, {
                 variant: "h6"
-            }, n(V.EssentialCookie))), a.default.createElement(f.f, null, o.EssentialCookieList.map(e => a.default.createElement(T, {
+            }, n(V.EssentialCookie))), a.default.createElement(p.f, null, o.EssentialCookieList.map(e => a.default.createElement(T, {
                 key: e.cookieName,
                 cookieName: e.cookieName,
                 description: n(e.description)
@@ -1464,7 +1464,7 @@
             } = (0, t.A)();
             return a.default.createElement(m.f, {
                 className: l.accordion
-            }, a.default.createElement(p.f, {
+            }, a.default.createElement(f.f, {
                 className: l.accordionSummary
             }, a.default.createElement(s.f, {
                 variant: "h6"
@@ -1475,7 +1475,7 @@
                 },
                 "aria-label": r(V.AnalyticsCookie),
                 size: "small"
-            })), a.default.createElement(f.f, null, a.default.createElement(T, {
+            })), a.default.createElement(p.f, null, a.default.createElement(T, {
                 key: z.RBXViralAcquisition,
                 cookieName: z.RBXViralAcquisition,
                 description: r(V.RBXViralAcquisitionDescription)
@@ -1576,9 +1576,9 @@
             } = (0, t.A)(), {
                 classes: m
             } = W(), {
-                cookiePolicy: p
+                cookiePolicy: f
             } = N();
-            return p ? a.default.createElement(C.f, {
+            return f ? a.default.createElement(C.f, {
                 open: o,
                 onClose: l
             }, a.default.createElement(v.f, null, u(V.ConsentToolModalTitle)), a.default.createElement(k.f, {
@@ -1612,7 +1612,7 @@
                 text: u(V.PrivacyPolicy)
             }), a.default.createElement("div", {
                 className: m.accordionSection
-            }, (null == (n = p.EssentialCookieList) ? void 0 : n.length) > 0 && a.default.createElement("div", {
+            }, (null == (n = f.EssentialCookieList) ? void 0 : n.length) > 0 && a.default.createElement("div", {
                 className: m.accordionContainer
             }, a.default.createElement(G, null)), a.default.createElement("div", {
                 className: m.accordionContainer
@@ -1699,7 +1699,7 @@
                 let [a, n] = t.split("=");
                 return e[a] = "true" === n, e
             }, {}) : I
-        })()), [u, m] = (0, a.useState)(!o), [p, f] = (0, a.useState)(null), h = (0, a.useMemo)(() => !!r || !!(null == i ? void 0 : i.ShouldDisplayCookieBannerV3) && !(!("u" < typeof document) && document.cookie.split("; ").some(e => e.startsWith("".concat(P, "=")))), [null == i ? void 0 : i.ShouldDisplayCookieBannerV3, r]);
+        })()), [u, m] = (0, a.useState)(!o), [f, p] = (0, a.useState)(null), h = (0, a.useMemo)(() => !!r || !!(null == i ? void 0 : i.ShouldDisplayCookieBannerV3) && !(!("u" < typeof document) && document.cookie.split("; ").some(e => e.startsWith("".concat(P, "=")))), [null == i ? void 0 : i.ShouldDisplayCookieBannerV3, r]);
         (0, a.useEffect)(() => {
             o || (async () => {
                 try {
@@ -1713,7 +1713,7 @@
                         EssentialCookieList: null != (a = l.EssentialCookieList) ? a : []
                     }), m(!1)
                 } catch (e) {
-                    f(e instanceof Error ? e : Error("Unknown error")), m(!1)
+                    p(e instanceof Error ? e : Error("Unknown error")), m(!1)
                 }
             })()
         }, [n, o]);
@@ -1750,15 +1750,15 @@
                 acceptAll: g,
                 declineAll: y,
                 isLoading: u,
-                error: p,
+                error: f,
                 hasAcceptedAnalyticsCookie: C,
                 shouldShowBanner: h
-            }), [i, s, u, p, g, y, b, C, h]);
+            }), [i, s, u, f, g, y, b, C, h]);
         return a.default.createElement(L.Provider, {
             value: v
         }, t)
     }, "a", 0, N], 260241)
 }]);
 
-//# debugId=27910aaf-2bde-0a54-834b-792d86a8d0ba
-//# sourceMappingURL=07vhjwq1n4hem.js.map
+//# debugId=d11f840b-c4bd-9a35-97aa-f5f16d912419
+//# sourceMappingURL=0k572_by1m_51.js.map

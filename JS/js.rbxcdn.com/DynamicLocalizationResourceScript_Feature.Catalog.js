@@ -124,6 +124,7 @@ Roblox.LangDynamic["Feature.Catalog"] = {
     "LabelAllTime": "All Time",
     "LabelPastWeek": "Past Week",
     "LabelPastDay": "Past Day",
+    "LabelOffSale": "Offsale",
     "LabelNoResellers": "No Resellers",
     "Label.Xbox": "Xbox",
     "Label.Amazon": "Amazon",
