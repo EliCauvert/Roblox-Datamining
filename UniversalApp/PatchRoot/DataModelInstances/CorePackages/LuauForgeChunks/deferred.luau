@@ -2,7 +2,7 @@
 local DebugInfo = debug.info(1, "s")
 
 if DebugInfo and type(DebugInfo) == "string" then
-	_G.LUAUFORGE_SENTRY_DEBUG_IDS[DebugInfo] = "4af5f263-fe86-5e33-989a-f51cdf66ac16"
+	_G.LUAUFORGE_SENTRY_DEBUG_IDS[DebugInfo] = "b89e53bb-c1e9-5a33-9fe0-cf898aaebd71"
 end
 local _ = _G.LUAUFORGE_SENTRY_DEBUG_IDS
 _G.ENVIRONMENT = "PRODUCTION"
@@ -27903,6 +27903,7 @@ return table.freeze({
 			local Wv = Tbl1.resolveChunk("bundled").loadModule("wv")
 			local FFlagEnableGroupOverviewPane = Wv.FFlagEnableGroupOverviewPane
 			local FFlagEnableGroupSidebarSdui = Wv.FFlagEnableGroupSidebarSdui
+			local FFlagGroupCommunitySessionTelemetry = Wv.FFlagGroupCommunitySessionTelemetry
 			local FFlagSignalsNavP3Dispatch = Wv.FFlagSignalsNavP3Dispatch
 			local NavigationCommands = if FFlagSignalsNavP3Dispatch then Tbl1.resolveChunk("bundled").loadModule("dOL").NavigationCommands else nil
 			local DOG = Tbl1.resolveChunk("bundled").loadModule("dOG")
@@ -27915,12 +27916,13 @@ return table.freeze({
 			local GroupsRoutes = DQb.Navigation.GroupsRoutes
 			local GroupsWrapperContext = DQb.Contexts.GroupsWrapperContext
 			
-			local function v5307(p31)
-				-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagEnableGroupOverviewPane (copy), FFlagEnableGroupSidebarSdui (copy), UseEarlyIsFocusedFunction (copy), DQb (copy), UseLocalUserIdFunction (copy), UseNavigationPropsFunction (copy), ReactModule (copy), DOG (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), Ezp (copy), GroupsRoutes (copy), UrlBuilder (copy), UrlBase (copy), GroupsWrapperContext (copy), GroupsNavigatorWithProviders (copy), FLs (copy), FLy (copy)
+			local function v5308(p31)
+				-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagEnableGroupOverviewPane (copy), FFlagEnableGroupSidebarSdui (copy), UseEarlyIsFocusedFunction (copy), DQb (copy), FFlagGroupCommunitySessionTelemetry (copy), UseLocalUserIdFunction (copy), UseNavigationPropsFunction (copy), ReactModule (copy), DOG (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), Ezp (copy), GroupsRoutes (copy), UrlBuilder (copy), UrlBase (copy), GroupsWrapperContext (copy), GroupsNavigatorWithProviders (copy), FLs (copy), FLy (copy)
 				local UseDispatchResult = UseDispatchFunction()
 				local UseNavigationResult = UseNavigationFunction()
 				local UseEarlyIsFocusedResult = if FFlagEnableGroupOverviewPane or FFlagEnableGroupSidebarSdui then UseEarlyIsFocusedFunction() else nil
 				local UseFocusReturnResult = if FFlagEnableGroupSidebarSdui then DQb.Hooks.useFocusReturn(UseEarlyIsFocusedResult) else nil
+				local UseFocusSignalResult = if FFlagGroupCommunitySessionTelemetry then DQb.Hooks.useFocusSignal(UseEarlyIsFocusedResult) else nil
 				local UseLocalUserIdResult = UseLocalUserIdFunction()
 				local UseNavigationPropsResult = UseNavigationPropsFunction(function(UserId, p32)
 					-- upvalues: FFlagEnableGroupOverviewPane (upval), FFlagEnableGroupSidebarSdui (upval)
@@ -27972,7 +27974,7 @@ return table.freeze({
 				
 				return ReactModule.createElement(GroupsWrapperContext.Provider, {
 					value = ReactModule.useMemo(function()
-						-- upvalues: FFlagEnableGroupOverviewPane (upval), FFlagEnableGroupSidebarSdui (upval), UseResult (copy), UseNavigationResult (copy), UseResult1 (copy), UseResult2 (copy), UseResult3 (copy), UseResult4 (copy), UserId (copy), UseNavigationPropsResult (copy), UseFocusReturnResult (copy)
+						-- upvalues: FFlagEnableGroupOverviewPane (upval), FFlagEnableGroupSidebarSdui (upval), UseResult (copy), UseNavigationResult (copy), UseResult1 (copy), UseResult2 (copy), UseResult3 (copy), UseResult4 (copy), UserId (copy), UseNavigationPropsResult (copy), UseFocusReturnResult (copy), UseFocusSignalResult (copy)
 						return {
 							navigateTo = {
 								previousView = if FFlagEnableGroupOverviewPane then if FFlagEnableGroupSidebarSdui then UseResult else UseNavigationResult.goBack else nil,
@@ -27985,7 +27987,8 @@ return table.freeze({
 							groupId = UseNavigationPropsResult.groupId,
 							groupOverviewPaneSource = UseNavigationPropsResult.groupOverviewPaneSource,
 							expandedBranch = if FFlagEnableGroupSidebarSdui then UseNavigationPropsResult.expandedBranch else nil,
-							getReturnCount = UseFocusReturnResult
+							getReturnCount = UseFocusReturnResult,
+							getIsFocused = UseFocusSignalResult
 						}
 					end, {
 						UseResult1,
@@ -27994,7 +27997,7 @@ return table.freeze({
 						if FFlagEnableGroupOverviewPane then UseNavigationPropsResult.groupId else nil,
 						if FFlagEnableGroupOverviewPane then UseNavigationPropsResult.groupOverviewPaneSource else nil,
 						if FFlagEnableGroupSidebarSdui then UseNavigationPropsResult.expandedBranch else nil,
-						UseFocusReturnResult
+						UseFocusReturnResult, UseFocusSignalResult
 					})
 				}, {
 					GroupsNavigator = ReactModule.createElement(GroupsNavigatorWithProviders, if FFlagEnableGroupOverviewPane then p31 else {}),
@@ -28009,8 +28012,8 @@ return table.freeze({
 			local ClassWrapper = ReactModule.PureComponent:extend("classWrapper")
 			
 			function ClassWrapper.render(p32)
-				-- upvalues: ReactModule (copy), v5307 (copy)
-				return ReactModule.createElement(v5307, p32.props)
+				-- upvalues: ReactModule (copy), v5308 (copy)
+				return ReactModule.createElement(v5308, p32.props)
 			end
 			
 			ClassWrapper.router = if FFlagEnableGroupOverviewPane then GroupsNavigatorWithProviders.router else nil
@@ -29403,11 +29406,11 @@ return table.freeze({
 			local WifiSignalGood = FSo.Enums.IconName.WifiSignalGood
 			local Dark = ColorMode.Dark
 			
-			return function(Object, Callback, Callback2, Callback1)
+			return function(Object, Callback2, Callback1, Callback)
 				-- upvalues: CloudPlayTelemetry (copy), WifiSignalGood (copy), Dark (copy), FSq (copy)
 				local function _()
-					-- upvalues: Callback1 (copy)
-					return if Callback1 then Callback1() else nil
+					-- upvalues: Callback (copy)
+					return if Callback then Callback() else nil
 				end
 				
 				local Total = 0
@@ -29425,7 +29428,7 @@ return table.freeze({
 				end
 				
 				local function joinWithoutCloudPlay()
-					-- upvalues: Flag1 (ref), Flag (ref), DelayedThread (ref), CloudPlayTelemetry (upval), Callback1 (copy), Callback2 (copy)
+					-- upvalues: Flag1 (ref), Flag (ref), DelayedThread (ref), CloudPlayTelemetry (upval), Callback (copy), Callback1 (copy)
 					if Flag1 then return end
 					Flag1 = true
 					Flag = false
@@ -29434,12 +29437,12 @@ return table.freeze({
 						task.cancel(DelayedThread)
 						DelayedThread = nil
 					end
-					CloudPlayTelemetry.logJoinWithoutCloudPlayAction(if Callback1 then Callback1() else nil, "confirm")
-					Callback2()
+					CloudPlayTelemetry.logJoinWithoutCloudPlayAction(if Callback then Callback() else nil, "confirm")
+					Callback1()
 				end
 				
 				local function scheduleCheck()
-					-- upvalues: DelayedThread (ref), Total (ref), ClockTime (ref), Flag (ref), Object (copy), Callback (copy), scheduleCheck (copy), WifiSignalGood (upval), joinWithoutCloudPlay (copy), Dark (upval), FSq (upval), CloudPlayTelemetry (upval), Callback1 (copy)
+					-- upvalues: DelayedThread (ref), Total (ref), ClockTime (ref), Flag (ref), Object (copy), Callback2 (copy), scheduleCheck (copy), WifiSignalGood (upval), joinWithoutCloudPlay (copy), Dark (upval), FSq (upval), CloudPlayTelemetry (upval), Callback (copy)
 					if DelayedThread then
 						task.cancel(DelayedThread)
 						DelayedThread = nil
@@ -29449,7 +29452,7 @@ return table.freeze({
 					end
 					local Delay1: number = if Total >= 30 then 20 else 10
 					DelayedThread = task.delay(Delay1, function()
-						-- upvalues: DelayedThread (upval), Flag (upval), Object (upval), Total (upval), Delay1 (copy), Callback (upval), scheduleCheck (upval), WifiSignalGood (upval), joinWithoutCloudPlay (upval), Dark (upval), FSq (upval), CloudPlayTelemetry (upval), Callback1 (upval), ClockTime (upval)
+						-- upvalues: DelayedThread (upval), Flag (upval), Object (upval), Total (upval), Delay1 (copy), Callback2 (upval), scheduleCheck (upval), WifiSignalGood (upval), joinWithoutCloudPlay (upval), Dark (upval), FSq (upval), CloudPlayTelemetry (upval), Callback (upval), ClockTime (upval)
 						DelayedThread = nil
 						
 						if not Flag or not Object.IsConnectionWeak then
@@ -29458,7 +29461,7 @@ return table.freeze({
 							return
 						end
 						Total += Delay1
-						local CallbackResult = Callback()
+						local CallbackResult = Callback2()
 						
 						if CallbackResult == nil then
 							scheduleCheck()
@@ -29479,7 +29482,7 @@ return table.freeze({
 								icon = WifiSignalGood,
 								colorMode = Dark
 							}, if IsTotalAbove then 10 else 4)
-							CloudPlayTelemetry.logWeakConnectionSnackbarShown(if Callback1 then Callback1() else nil, if IsTotalAbove then "still_weak" else "weak", (math.round(os.clock() - ClockTime)))
+							CloudPlayTelemetry.logWeakConnectionSnackbarShown(if Callback then Callback() else nil, if IsTotalAbove then "still_weak" else "weak", (math.round(os.clock() - ClockTime)))
 							scheduleCheck()
 						end
 					end)
@@ -30853,10 +30856,10 @@ return table.freeze({
 				local UseStateResult, UseStateResult2 = FSp.useState(false)
 				local v9 = false
 				
-				local function v5815(_) end
+				local function v5817(_) end
 				
 				if FFlagLuaAppStratusBugReportAfterConnect then
-					v9, v5815 = FSp.useState(false)
+					v9, v5817 = FSp.useState(false)
 				end
 				local UseBindingResult, UseBindingResult2 = FSp.useBinding(0)
 				local UseMemoResult = FSp.useMemo(function()
@@ -31181,7 +31184,7 @@ return table.freeze({
 					end
 				end, { UseResult7, UseResult, UseResult13, UseContextResult })
 				local UseResult15 = FSp.useCallback(function(): boolean
-					-- upvalues: UseRefResult2 (copy), UseRefResult3 (copy), UseResult2 (copy), PlaceIdParam (copy), UniverseIdParam (copy), ExtraParamsParam (copy), FTi (upval), UseResult12 (copy), UseRefResult16 (copy), UseStateResult2 (copy), UseRefResult15 (copy), FFlagUseUIOverlayForCloudPlay (upval), FTm (upval), UseResult13 (ref), LaunchSourceParam (copy), ExperienceService (upval), FTH (upval), StratusReconcileResolutionOnConnectEngineFeature (upval), EnableGameStreamingResolutionReadySignalEngineFeature (upval), GuiService (upval), HttpService (upval), NotificationType (upval), UseResult (copy), FFlagLuaAppStratusBugReportAfterConnect (upval), v5815 (ref), UseRefResult23 (copy), UseResult14 (copy)
+					-- upvalues: UseRefResult2 (copy), UseRefResult3 (copy), UseResult2 (copy), PlaceIdParam (copy), UniverseIdParam (copy), ExtraParamsParam (copy), FTi (upval), UseResult12 (copy), UseRefResult16 (copy), UseStateResult2 (copy), UseRefResult15 (copy), FFlagUseUIOverlayForCloudPlay (upval), FTm (upval), UseResult13 (ref), LaunchSourceParam (copy), ExperienceService (upval), FTH (upval), StratusReconcileResolutionOnConnectEngineFeature (upval), EnableGameStreamingResolutionReadySignalEngineFeature (upval), GuiService (upval), HttpService (upval), NotificationType (upval), UseResult (copy), FFlagLuaAppStratusBugReportAfterConnect (upval), v5817 (ref), UseRefResult23 (copy), UseResult14 (copy)
 					if not UseRefResult2.current or not UseRefResult3.current then
 						return false
 					end
@@ -31202,7 +31205,7 @@ return table.freeze({
 					local Current1 = UseRefResult16.current
 					UseStateResult2(true)
 					UseRefResult15.current = task.spawn(function()
-						-- upvalues: UseRefResult2 (upval), JoinResult (ref), UseRefResult16 (upval), Current1 (copy), UseRefResult15 (upval), UseStateResult2 (upval), FFlagUseUIOverlayForCloudPlay (upval), FTm (upval), UseResult13 (upval), PlaceIdParam (upval), LaunchSourceParam (upval), ExtraParamsParam (upval), FTi (upval), ExperienceService (upval), FTH (upval), StratusReconcileResolutionOnConnectEngineFeature (upval), EnableGameStreamingResolutionReadySignalEngineFeature (upval), GuiService (upval), HttpService (upval), NotificationType (upval), UseResult (upval), FFlagLuaAppStratusBugReportAfterConnect (upval), v5815 (upval), UseRefResult23 (upval), UseResult14 (upval)
+						-- upvalues: UseRefResult2 (upval), JoinResult (ref), UseRefResult16 (upval), Current1 (copy), UseRefResult15 (upval), UseStateResult2 (upval), FFlagUseUIOverlayForCloudPlay (upval), FTm (upval), UseResult13 (upval), PlaceIdParam (upval), LaunchSourceParam (upval), ExtraParamsParam (upval), FTi (upval), ExperienceService (upval), FTH (upval), StratusReconcileResolutionOnConnectEngineFeature (upval), EnableGameStreamingResolutionReadySignalEngineFeature (upval), GuiService (upval), HttpService (upval), NotificationType (upval), UseResult (upval), FFlagLuaAppStratusBugReportAfterConnect (upval), v5817 (upval), UseRefResult23 (upval), UseResult14 (upval)
 						local ConnectAsyncResult = UseRefResult2.current:ConnectAsync("", JoinResult)
 						
 						if UseRefResult16.current ~= Current1 then return end
@@ -31212,7 +31215,7 @@ return table.freeze({
 							UseStateResult2(false)
 							
 							if FFlagLuaAppStratusBugReportAfterConnect then
-								v5815(true)
+								v5817(true)
 							end
 							if FFlagUseUIOverlayForCloudPlay then
 								UseRefResult23.current = os.clock()
@@ -31856,7 +31859,7 @@ return table.freeze({
 				[ItemType.Settings_Tencent_Reputation] = FNs.static.tencent.reputationInfo()
 			}
 			
-			local function v5960(Help, SettingsSubPage, FallbackToExternalBrowser)
+			local function v5962(Help, SettingsSubPage, FallbackToExternalBrowser)
 				-- upvalues: DOG (copy), config (copy), config2 (copy)
 				return if Help then {
 					page = SettingsSubPage or DOG.GenericWebPage,
@@ -31908,7 +31911,7 @@ return table.freeze({
 					itemType = ItemType.Trades,
 					textKey = config[ItemType.Trades],
 					icon = config1[ItemType.Trades],
-					context = v5960(ItemType.Trades)
+					context = v5962(ItemType.Trades)
 				},
 				[ItemType.Profile] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -31949,7 +31952,7 @@ return table.freeze({
 						-- upvalues: FormFactor (copy)
 						return if WIDE == FormFactor.WIDE then { searchType = "Groups" } else nil
 					end,
-					context = if CommunityListRouting.getShouldUseLuaCommunityList() then { page = DOG.Groups } else v5960(ItemType.Groups)
+					context = if CommunityListRouting.getShouldUseLuaCommunityList() then { page = DOG.Groups } else v5962(ItemType.Groups)
 				},
 				[ItemType.Inventory] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -31961,7 +31964,7 @@ return table.freeze({
 						-- upvalues: FNs (copy)
 						return UserId and FNs.user.inventory({ userId = UserId }) or nil
 					end,
-					context = v5960(ItemType.Inventory)
+					context = v5962(ItemType.Inventory)
 				},
 				[ItemType.Messages] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -31970,7 +31973,7 @@ return table.freeze({
 					textKey = config[ItemType.Messages],
 					icon = config1[ItemType.Messages],
 					badgeComponent = FTY,
-					context = v5960(ItemType.Messages)
+					context = v5962(ItemType.Messages)
 				},
 				[ItemType.CreateGames] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -31979,7 +31982,7 @@ return table.freeze({
 					itemType = ItemType.CreateGames,
 					textKey = config[ItemType.CreateGames],
 					icon = config1[ItemType.CreateGames],
-					context = v5960(ItemType.CreateGames)
+					context = v5962(ItemType.CreateGames)
 				},
 				[ItemType.TencentHelp] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32003,7 +32006,7 @@ return table.freeze({
 					itemType = ItemType.TheHunt,
 					textKey = config[ItemType.TheHunt],
 					icon = config1[ItemType.TheHunt],
-					context = v5960(ItemType.TheHunt)
+					context = v5962(ItemType.TheHunt)
 				},
 				[ItemType.Blog] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32011,7 +32014,7 @@ return table.freeze({
 					itemType = ItemType.Blog,
 					textKey = config[ItemType.Blog],
 					icon = config1[ItemType.Blog],
-					context = v5960(ItemType.Blog, nil, true)
+					context = v5962(ItemType.Blog, nil, true)
 				},
 				[ItemType.GiftCards] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32020,7 +32023,7 @@ return table.freeze({
 					itemType = ItemType.GiftCards,
 					textKey = config[ItemType.GiftCards],
 					icon = config1[ItemType.GiftCards],
-					context = v5960(ItemType.GiftCards, nil, true)
+					context = v5962(ItemType.GiftCards, nil, true)
 				},
 				[ItemType.Redeem] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32028,7 +32031,7 @@ return table.freeze({
 					itemType = ItemType.Redeem,
 					textKey = config[ItemType.Redeem],
 					icon = config1[ItemType.Redeem],
-					context = v5960(ItemType.Redeem)
+					context = v5962(ItemType.Redeem)
 				},
 				[ItemType.OfficialStore] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32036,7 +32039,7 @@ return table.freeze({
 					itemType = ItemType.OfficialStore,
 					textKey = config[ItemType.OfficialStore],
 					icon = config1[ItemType.OfficialStore],
-					context = v5960(ItemType.OfficialStore, nil, true)
+					context = v5962(ItemType.OfficialStore, nil, true)
 				},
 				[ItemType.Settings] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32086,7 +32089,7 @@ return table.freeze({
 					itemType = ItemType.Help,
 					textKey = config[ItemType.Help],
 					icon = config1[ItemType.Help],
-					context = v5960(ItemType.Help, nil, true)
+					context = v5962(ItemType.Help, nil, true)
 				},
 				[ItemType.LoginCode] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32110,21 +32113,21 @@ return table.freeze({
 					badgeCount = 0,
 					itemType = ItemType.SafetySupport_AccountStatus,
 					textKey = config[ItemType.SafetySupport_AccountStatus],
-					context = v5960(ItemType.SafetySupport_AccountStatus, nil, true)
+					context = v5962(ItemType.SafetySupport_AccountStatus, nil, true)
 				} else nil,
 				[ItemType.SafetySupport_ReportAppeals] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.SafetySupport_ReportAppeals,
 					textKey = config[ItemType.SafetySupport_ReportAppeals],
-					context = v5960(ItemType.SafetySupport_ReportAppeals)
+					context = v5962(ItemType.SafetySupport_ReportAppeals)
 				},
 				[ItemType.SafetySupport_ReportInbox] = if FUh then {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.SafetySupport_ReportInbox,
 					textKey = config[ItemType.SafetySupport_ReportInbox],
-					context = v5960(ItemType.SafetySupport_ReportInbox, nil, true)
+					context = v5962(ItemType.SafetySupport_ReportInbox, nil, true)
 				} else nil,
 				[ItemType.SafetySupport_Help] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32132,14 +32135,14 @@ return table.freeze({
 					shouldOpenInExternalBrowser = true,
 					itemType = ItemType.SafetySupport_Help,
 					textKey = config[ItemType.Help],
-					context = v5960(ItemType.Help)
+					context = v5962(ItemType.Help)
 				},
 				[ItemType.SafetySupport_SupportCenter] = if GetFFlagEnableSupportCenterFunction() then {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.SafetySupport_SupportCenter,
 					textKey = config[ItemType.SafetySupport_SupportCenter],
-					context = v5960(ItemType.SafetySupport_SupportCenter)
+					context = v5962(ItemType.SafetySupport_SupportCenter)
 				} else nil,
 				[ItemType.About_AboutUs] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32147,14 +32150,14 @@ return table.freeze({
 					shouldOpenInExternalBrowser = true,
 					itemType = ItemType.About_AboutUs,
 					textKey = config[ItemType.About_AboutUs],
-					context = v5960(ItemType.About_AboutUs, nil, true)
+					context = v5962(ItemType.About_AboutUs, nil, true)
 				},
 				[ItemType.About_AboutUs_CJV] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.About_AboutUs_CJV,
 					textKey = config[ItemType.About_AboutUs],
-					context = v5960(ItemType.About_AboutUs_CJV)
+					context = v5962(ItemType.About_AboutUs_CJV)
 				},
 				[ItemType.About_Careers] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32162,7 +32165,7 @@ return table.freeze({
 					shouldOpenInExternalBrowser = true,
 					itemType = ItemType.About_Careers,
 					textKey = config[ItemType.About_Careers],
-					context = v5960(ItemType.About_Careers, nil, true)
+					context = v5962(ItemType.About_Careers, nil, true)
 				},
 				[ItemType.About_Parents] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32170,7 +32173,7 @@ return table.freeze({
 					shouldOpenInExternalBrowser = true,
 					itemType = ItemType.About_Parents,
 					textKey = config[ItemType.About_Parents],
-					context = v5960(ItemType.About_Parents, nil, true)
+					context = v5962(ItemType.About_Parents, nil, true)
 				},
 				[ItemType.About_Terms] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32178,7 +32181,7 @@ return table.freeze({
 					shouldOpenInExternalBrowser = true,
 					itemType = ItemType.About_Terms,
 					textKey = config[ItemType.About_Terms],
-					context = v5960(ItemType.About_Terms, nil, true),
+					context = v5962(ItemType.About_Terms, nil, true),
 					urlGenerator = if FUd() then function(_, p35)
 						-- upvalues: config2 (copy), ItemType (copy)
 						local TermsOfUseLink = if p35 then p35.getTermsOfUseLink() else nil
@@ -32195,7 +32198,7 @@ return table.freeze({
 					shouldOpenInExternalBrowser = true,
 					itemType = ItemType.About_Privacy,
 					textKey = config[ItemType.About_Privacy],
-					context = v5960(ItemType.About_Privacy, nil, true),
+					context = v5962(ItemType.About_Privacy, nil, true),
 					urlGenerator = if FUd() then function(_, p35)
 						-- upvalues: config2 (copy), ItemType (copy)
 						local PrivacyPolicyLink = if p35 then p35.getPrivacyPolicyLink() else nil
@@ -32211,21 +32214,21 @@ return table.freeze({
 					badgeCount = 0,
 					itemType = ItemType.About_PrivacyGuidelinesChildren,
 					textKey = config[ItemType.About_PrivacyGuidelinesChildren],
-					context = v5960(ItemType.About_PrivacyGuidelinesChildren)
+					context = v5962(ItemType.About_PrivacyGuidelinesChildren)
 				},
 				[ItemType.About_LuobuRiderTerms] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.About_LuobuRiderTerms,
 					textKey = config[ItemType.About_LuobuRiderTerms],
-					context = v5960(ItemType.About_LuobuRiderTerms)
+					context = v5962(ItemType.About_LuobuRiderTerms)
 				},
 				[ItemType.About_LuobuThirdPartyDataUse] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.About_LuobuThirdPartyDataUse,
 					textKey = config[ItemType.About_LuobuThirdPartyDataUse],
-					context = v5960(ItemType.About_LuobuThirdPartyDataUse)
+					context = v5962(ItemType.About_LuobuThirdPartyDataUse)
 				},
 				[ItemType.About_AppInformation] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32244,56 +32247,56 @@ return table.freeze({
 					itemType = ItemType.Settings_AccountInfo,
 					textKey = config[ItemType.Settings_AccountInfo],
 					badgeComponent = FTY,
-					context = v5960(ItemType.Settings_AccountInfo, DOG.AccountInfo)
+					context = v5962(ItemType.Settings_AccountInfo, DOG.AccountInfo)
 				},
 				[ItemType.Settings_Security] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.Settings_Security,
 					textKey = config[ItemType.Settings_Security],
-					context = v5960(ItemType.Settings_Security, DOG.SettingsSubPage)
+					context = v5962(ItemType.Settings_Security, DOG.SettingsSubPage)
 				},
 				[ItemType.Settings_Privacy] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.Settings_Privacy,
 					textKey = config[ItemType.Settings_Privacy],
-					context = v5960(ItemType.Settings_Privacy, DOG.SettingsSubPage)
+					context = v5962(ItemType.Settings_Privacy, DOG.SettingsSubPage)
 				},
 				[ItemType.Settings_ParentalControls] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.Settings_ParentalControls,
 					textKey = config[ItemType.Settings_ParentalControls],
-					context = v5960(ItemType.Settings_ParentalControls, DOG.SettingsSubPage)
+					context = v5962(ItemType.Settings_ParentalControls, DOG.SettingsSubPage)
 				},
 				[ItemType.Settings_Billing] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.Settings_Billing,
 					textKey = config[ItemType.Settings_Billing],
-					context = v5960(ItemType.Settings_Billing, DOG.SettingsSubPage)
+					context = v5962(ItemType.Settings_Billing, DOG.SettingsSubPage)
 				},
 				[ItemType.Settings_Subscriptions] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.Settings_Subscriptions,
 					textKey = config[ItemType.Settings_Subscriptions],
-					context = v5960(ItemType.Settings_Subscriptions, DOG.SettingsSubPage)
+					context = v5962(ItemType.Settings_Subscriptions, DOG.SettingsSubPage)
 				},
 				[ItemType.Settings_Robux] = if FUe then {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.Settings_Robux,
 					textKey = config[ItemType.Settings_Robux],
-					context = v5960(ItemType.Settings_Robux, DOG.SettingsSubPage)
+					context = v5962(ItemType.Settings_Robux, DOG.SettingsSubPage)
 				} else nil,
 				[ItemType.Settings_Notifications] = {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
 					badgeCount = 0,
 					itemType = ItemType.Settings_Notifications,
 					textKey = config[ItemType.Settings_Notifications],
-					context = v5960(ItemType.Settings_Notifications, DOG.SettingsSubPage)
+					context = v5962(ItemType.Settings_Notifications, DOG.SettingsSubPage)
 				},
 				[ItemType.Settings_ConsoleAccountSettings] = if FFlagUnifyConsoleSettingsPage then {
 					rightImage = "LuaApp/icons/navigation/pushRight_small",
@@ -32324,7 +32327,7 @@ return table.freeze({
 					badgeCount = 0,
 					itemType = ItemType.Settings_Tencent_Reputation,
 					textKey = config[ItemType.Settings_Tencent_Reputation],
-					context = CryoModule.Dictionary.join({ notificationType = FLx.SDK_OPEN_URL }, (v5960(ItemType.Settings_Tencent_Reputation, DOG.SettingsSubPage)))
+					context = CryoModule.Dictionary.join({ notificationType = FLx.SDK_OPEN_URL }, (v5962(ItemType.Settings_Tencent_Reputation, DOG.SettingsSubPage)))
 				},
 				[ItemType.Settings_SwitchProfileSection] = {
 					itemType = ItemType.Settings_SwitchProfileSection,
@@ -32399,7 +32402,7 @@ return table.freeze({
 				context = if FFlagEnableArgus then { page = DOG.Moments } else { appURI = RMPlaceURI }
 			}
 			
-			local function v5962(Enabled): boolean
+			local function v5964(Enabled): boolean
 				-- upvalues: DZw (copy)
 				return if DZw then Enabled and type(Enabled) == "table" else Enabled ~= false
 			end
@@ -32410,7 +32413,7 @@ return table.freeze({
 				SectionType = SectionType,
 				MomentsExperienceURI = RMPlaceURI,
 				GetItemsInPage = function(AboutPageType, _, _, p35, p36: boolean, DisableWebViewSupport, _, _, _, _)
-					-- upvalues: LuaAppsEnableParentalControlsTab (copy), GetFFlagEnableGateNotificationPreferencesTabFunction (copy), GetFFlagEnableSupportCenterFunction (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (copy), DOG (copy), SectionType (copy), ItemInfo (copy), ItemType (copy), CryoModule (copy), DZw (copy), v5962 (copy), FUg (copy), FUh (copy), v9 (copy), FFlagUnifyConsoleSettingsPage (copy), FUe (copy)
+					-- upvalues: LuaAppsEnableParentalControlsTab (copy), GetFFlagEnableGateNotificationPreferencesTabFunction (copy), GetFFlagEnableSupportCenterFunction (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (copy), DOG (copy), SectionType (copy), ItemInfo (copy), ItemType (copy), CryoModule (copy), DZw (copy), v5964 (copy), FUg (copy), FUh (copy), v9 (copy), FFlagUnifyConsoleSettingsPage (copy), FUe (copy)
 					if LuaAppsEnableParentalControlsTab then
 						p36 = true
 					end
@@ -32437,7 +32440,7 @@ return table.freeze({
 									if DZw then ItemInfo[ItemType.Blog] else false,
 									ItemInfo[ItemType.About_Careers], ItemInfo[ItemType.About_Parents], false,
 									false, ItemInfo[ItemType.About_AppInformation]
-								}, v5962)
+								}, v5964)
 							}
 						},
 						[DOG.SafetySupport] = {
@@ -32451,13 +32454,13 @@ return table.freeze({
 									if GetFFlagEnableSupportCenterFunction() and IsSupportCenterEnabled and Inverted1 then ItemInfo[ItemType.SafetySupport_SupportCenter] else false,
 									ItemInfo[ItemType.About], not v9 and ItemInfo[ItemType.About_Terms],
 									not v9 and ItemInfo[ItemType.About_Privacy]
-								}, v5962) elseif GetFFlagEnableSupportCenterFunction() then CryoModule.List.filter({
+								}, v5964) elseif GetFFlagEnableSupportCenterFunction() then CryoModule.List.filter({
 									if FUg then ItemInfo[ItemType.SafetySupport_AccountStatus] else false,
 									if FUh then ItemInfo[ItemType.SafetySupport_ReportInbox] else false,
 									ItemInfo[ItemType.SafetySupport_Help],
 									not FUg and ItemInfo[ItemType.SafetySupport_ReportAppeals],
 									if IsSupportCenterEnabled then ItemInfo[ItemType.SafetySupport_SupportCenter] else false
-								}, v5962) elseif FUg then {
+								}, v5964) elseif FUg then {
 									ItemInfo[ItemType.SafetySupport_AccountStatus],
 									ItemInfo[ItemType.SafetySupport_Help]
 								} else {
@@ -32476,7 +32479,7 @@ return table.freeze({
 									ItemInfo[ItemType.About_LuobuRiderTerms],
 									ItemInfo[ItemType.About_LuobuThirdPartyDataUse],
 									ItemInfo[ItemType.About_AppInformation]
-								}, v5962)
+								}, v5964)
 							}
 						},
 						[DOG.Settings] = {
@@ -32486,7 +32489,7 @@ return table.freeze({
 									ItemInfo[ItemType.Settings_ConsoleAccountSettings],
 									ItemInfo[ItemType.Settings_PlatformSettings],
 									ItemInfo[ItemType.Settings_Accessibility]
-								}, v5962) else CryoModule.List.filter({
+								}, v5964) else CryoModule.List.filter({
 									ItemInfo[ItemType.Settings_AccountInfo], ItemInfo[ItemType.Settings_Security],
 									ItemInfo[ItemType.Settings_Privacy],
 									p36 and ItemInfo[ItemType.Settings_ParentalControls] or false,
@@ -32495,7 +32498,7 @@ return table.freeze({
 									FUe and ItemInfo[ItemType.Settings_Robux] or false,
 									Inverted and ItemInfo[ItemType.Settings_Notifications] or false,
 									ItemInfo[ItemType.Settings_Accessibility]
-								}, v5962)
+								}, v5964)
 							}
 						},
 						[DOG.CJVSettings] = {
@@ -32506,7 +32509,7 @@ return table.freeze({
 									ItemInfo[ItemType.Settings_Security],
 									ItemInfo[ItemType.Settings_Privacy],
 									false
-								}, v5962)
+								}, v5964)
 							}
 						},
 						[DOG.TenFootSettings] = {
@@ -32567,7 +32570,7 @@ return table.freeze({
 				DJn.isType(RenderItemFunction, "function", "MoreList.props.renderItem")
 				
 				if not ItemList or #ItemList == 0 then return end
-				local function v5980(ColorStyle, ColorStyle1)
+				local function v5982(ColorStyle, ColorStyle1)
 					-- upvalues: ItemList (copy), RoactModule (upval), RowHeight (copy), RenderItemFunction (copy), DJb (upval), DZw (upval), FFlagUnifyConsoleSettingsPage (upval), p37 (copy), LayoutOrder (copy)
 					local Count = 0
 					local config = {
@@ -32612,8 +32615,8 @@ return table.freeze({
 				end
 				
 				return WithStyleFunction(function(p38)
-					-- upvalues: v5980 (copy)
-					return v5980(p38.Theme.BackgroundDefault, p38.Theme.Divider)
+					-- upvalues: v5982 (copy)
+					return v5982(p38.Theme.BackgroundDefault, p38.Theme.Divider)
 				end)
 			end
 			
@@ -32761,7 +32764,7 @@ return table.freeze({
 				local MOREPAGETEXTPADDINGWITHICON = if TextXAlignment == Enum.TextXAlignment.Center then 0 else Icon and DJb.MORE_PAGE_TEXT_PADDING_WITH_ICON or DJb.MORE_PAGE_ROW_PADDING_LEFT
 				local IsBadgeCountAbove: boolean = BadgeComponent and (BadgeCount and BadgeCount > 0)
 				
-				local function v6015(p39, ColorStyle, ColorStyle1, ColorStyle2, ColorStyle3)
+				local function v6017(p39, ColorStyle, ColorStyle1, ColorStyle2, ColorStyle3)
 					-- upvalues: RoactModule (upval), Size (copy), Position (copy), LayoutOrder (copy), p38 (copy), ReactModule (upval), FFlagLuaAppAddTestIdsForArrow (upval), GetTestIdFunction (upval), Icon (copy), Eyt (upval), DJb (upval), RightImage (copy), MOREPAGETEXTPADDINGWITHICON (copy), TextXAlignment (copy), IsBadgeCountAbove (copy), BadgeComponent (copy), BadgeCount (copy)
 					return RoactModule.createElement("ImageButton", {
 						Size = Size,
@@ -32822,9 +32825,9 @@ return table.freeze({
 				end
 				
 				return EyN({ moreButtonText = p38.props.textKey })(function(p39)
-					-- upvalues: WithStyleFunction (upval), ButtonPressed (copy), p38 (copy), CryoModule (upval), NormalizeFontFaceFunction (upval), v6015 (copy)
+					-- upvalues: WithStyleFunction (upval), ButtonPressed (copy), p38 (copy), CryoModule (upval), NormalizeFontFaceFunction (upval), v6017 (copy)
 					return WithStyleFunction(function(p40)
-						-- upvalues: ButtonPressed (upval), p38 (upval), CryoModule (upval), NormalizeFontFaceFunction (upval), v6015 (upval), p39 (copy)
+						-- upvalues: ButtonPressed (upval), p38 (upval), CryoModule (upval), NormalizeFontFaceFunction (upval), v6017 (upval), p39 (copy)
 						local BackgroundOnPress = ButtonPressed and p40.Theme.BackgroundOnPress or p40.Theme.BackgroundDefault
 						
 						if p38.props.transparentBackground and not ButtonPressed then
@@ -32832,7 +32835,7 @@ return table.freeze({
 						end
 						local TitleLarge = p40.Tokens.Typography.TitleLarge
 						
-						return v6015(p39, BackgroundOnPress, CryoModule.Dictionary.join(p40.Theme.TextDefault, {
+						return v6017(p39, BackgroundOnPress, CryoModule.Dictionary.join(p40.Theme.TextDefault, {
 							FontFace = NormalizeFontFaceFunction(TitleLarge.Font),
 							Size = TitleLarge.FontSize
 						}), p40.Theme.TextDefault, p40.Theme.IconDefault)
@@ -35644,7 +35647,7 @@ return table.freeze({
 				local IsFormFactorMatch = p39.props.formFactor == FormFactor.WIDE
 				local v13 = 0
 				
-				local function v6590(AppIcon)
+				local function v6592(AppIcon)
 					-- upvalues: LAYOUTORDER (upval), v13 (ref)
 					if AppIcon then
 						return LAYOUTORDER[AppIcon]
@@ -35737,7 +35740,7 @@ return table.freeze({
 						style = Style,
 						header = Labels.reducedMotionHeader,
 						description = Labels.reducedMotionDescription,
-						layoutOrder = v6590(FUB.ReducedMotion),
+						layoutOrder = v6592(FUB.ReducedMotion),
 						Control = RoactModule.createElement(Toggle, {
 							label = "",
 							isChecked = p39.state.reducedMotionEnabled,
@@ -35747,13 +35750,13 @@ return table.freeze({
 					}) else nil,
 					Divider1 = if NoIsSpatial then Divider({
 						style = Style,
-						layoutOrder = v6590(FUB.PreferredTransparencyDivider)
+						layoutOrder = v6592(FUB.PreferredTransparencyDivider)
 					}) else nil,
 					PreferredTransparency = if NoIsSpatial1 then RoactModule.createElement(FUI, {
 						style = Style,
 						header = Labels.preferredTransparencyHeader,
 						description = Labels.preferredTransparencyDescription,
-						layoutOrder = v6590(FUB.PreferredTransparency),
+						layoutOrder = v6592(FUB.PreferredTransparency),
 						topToBottom = not IsFormFactorMatch,
 						Control = RoactModule.createElement("Frame", {
 							BorderSizePixel = 0,
@@ -35814,13 +35817,13 @@ return table.freeze({
 					}) else nil,
 					Divider2 = if NoIsSpatial1 or FFlagUIScaleEngineOptions then Divider({
 						style = Style,
-						layoutOrder = v6590(FUB.PreferredTextSizeDivider)
+						layoutOrder = v6592(FUB.PreferredTextSizeDivider)
 					}) else nil,
 					PreferredTextSize = RoactModule.createElement(FUI, {
 						style = Style,
 						header = Labels.preferredTextSizeHeader,
 						description = Labels.preferredTextSizeDescription,
-						layoutOrder = v6590(FUB.PreferredTextSize),
+						layoutOrder = v6592(FUB.PreferredTextSize),
 						topToBottom = not IsFormFactorMatch,
 						Control = RoactModule.createElement("Frame", {
 							BorderSizePixel = 0,
@@ -35881,13 +35884,13 @@ return table.freeze({
 					}),
 					UIScaleModeDivider = if NoIsSpatial2 and p39.state.shownUIScaleOptions then Divider({
 						style = Style,
-						layoutOrder = v6590(FUB.UIScaleModeDivider)
+						layoutOrder = v6592(FUB.UIScaleModeDivider)
 					}) else nil,
 					UIScaleMode = if NoIsSpatial2 and p39.state.shownUIScaleOptions then RoactModule.createElement(FUI, {
 						style = Style,
 						header = Labels.uiScaleModeHeader,
 						description = Labels.uiScaleManualDescription,
-						layoutOrder = v6590(FUB.UIScaleMode),
+						layoutOrder = v6592(FUB.UIScaleMode),
 						topToBottom = not IsFormFactorMatch,
 						Control = RoactModule.createElement(FocusOnMountSegmentedControl1, {
 							testId = "--devicesettings-segmentedcontrol-uiscalemode",
@@ -35905,7 +35908,7 @@ return table.freeze({
 						style = Style,
 						header = Labels.uiScaleHeader,
 						description = Labels.uiScaleDescription,
-						layoutOrder = v6590(FUB.UIScale),
+						layoutOrder = v6592(FUB.UIScale),
 						topToBottom = not IsFormFactorMatch,
 						Control = RoactModule.createElement(FUx, {
 							items = Items,
@@ -35917,13 +35920,13 @@ return table.freeze({
 					}) else nil,
 					Divider3 = if KeyboardEnabled then Divider({
 						style = Style,
-						layoutOrder = v6590(FUB.UINavigationKeyBindDivider)
+						layoutOrder = v6592(FUB.UINavigationKeyBindDivider)
 					}) else nil,
 					UiNavigationKeyBind = if KeyboardEnabled then RoactModule.createElement(FUI, {
 						style = Style,
 						header = Labels.uiNavigationKeyBindHeader,
 						description = Labels.uiNavigationKeyBindDescription,
-						layoutOrder = v6590(FUB.UINavigationKeyBind),
+						layoutOrder = v6592(FUB.UINavigationKeyBind),
 						Control = RoactModule.createElement(Toggle, {
 							label = "",
 							isChecked = p39.state.uiNavigationKeyBindEnabled,
@@ -35933,25 +35936,25 @@ return table.freeze({
 					}) else nil,
 					Divider4 = if NoIsSpatial or not FFlagUIScaleEngineOptions then Divider({
 						style = Style,
-						layoutOrder = v6590(FUB.ReducedMotionDivider)
+						layoutOrder = v6592(FUB.ReducedMotionDivider)
 					}) else nil,
-					MasterVolume = RoactModule.createElement(FUK, { layoutOrder = v6590(FUB.MasterVolume) }),
+					MasterVolume = RoactModule.createElement(FUK, { layoutOrder = v6592(FUB.MasterVolume) }),
 					Divider5 = if HasPartyVoiceVolume and (not GetFFlagEnablePartyVoiceVolumeOnlyWhenInEligiblePartyFunction() or p39.state.isLocalPlayerPartyVoiceEligible) then Divider({
 						style = Style,
-						layoutOrder = v6590(FUB.PartyVoiceVolumeDivider)
+						layoutOrder = v6592(FUB.PartyVoiceVolumeDivider)
 					}) else nil,
-					PartyVoiceVolume = if HasPartyVoiceVolume and (not GetFFlagEnablePartyVoiceVolumeOnlyWhenInEligiblePartyFunction() or p39.state.isLocalPlayerPartyVoiceEligible) then RoactModule.createElement(FUM, { layoutOrder = v6590(FUB.PartyVoiceVolume) }) else nil,
-					Divider6 = Divider({ style = Style, layoutOrder = v6590(FUB.HapticsDivider) }),
-					HapticsToggle = RoactModule.createElement(FUO, { layoutOrder = v6590(FUB.Haptics) }),
+					PartyVoiceVolume = if HasPartyVoiceVolume and (not GetFFlagEnablePartyVoiceVolumeOnlyWhenInEligiblePartyFunction() or p39.state.isLocalPlayerPartyVoiceEligible) then RoactModule.createElement(FUM, { layoutOrder = v6592(FUB.PartyVoiceVolume) }) else nil,
+					Divider6 = Divider({ style = Style, layoutOrder = v6592(FUB.HapticsDivider) }),
+					HapticsToggle = RoactModule.createElement(FUO, { layoutOrder = v6592(FUB.Haptics) }),
 					Divider7 = if SystemThemeEnabled then Divider({
 						style = Style,
-						layoutOrder = v6590(FUB.DeviceLevelThemeDivider)
+						layoutOrder = v6592(FUB.DeviceLevelThemeDivider)
 					}) else nil,
 					DeviceLevelThemeDropdown = if SystemThemeEnabled then RoactModule.createElement(FUI, {
 						style = Style,
 						header = Labels.appThemeModeHeading,
 						description = Labels.appThemeModeDescription,
-						layoutOrder = v6590(FUB.DeviceLevelTheme),
+						layoutOrder = v6592(FUB.DeviceLevelTheme),
 						zIndex = p39.getDropdownRowZIndex(FUB.DeviceLevelTheme),
 						topToBottom = not IsFormFactorMatch,
 						Control = RoactModule.createElement("Frame", {
@@ -35993,10 +35996,10 @@ return table.freeze({
 					}) else nil,
 					LaunchDestinationDivider = if GetFFlagLuaAppCustomizableEntryPointFunction() then Divider({
 						style = Style,
-						layoutOrder = v6590(FUB.LaunchDestinationDivider)
+						layoutOrder = v6592(FUB.LaunchDestinationDivider)
 					}) else nil,
 					LaunchDestination = if GetFFlagLuaAppCustomizableEntryPointFunction() then ReactModule.createElement(FVT, {
-						layoutOrder = v6590(FUB.LaunchDestination),
+						layoutOrder = v6592(FUB.LaunchDestination),
 						isWideView = IsFormFactorMatch,
 						contextualSliderWidth = ScaledStandard,
 						screenSize = p39.props.screenSize,
@@ -36011,7 +36014,7 @@ return table.freeze({
 						style = Style,
 						header = Labels.deviceAppThemeHeading,
 						description = if IsCanSeeExclusiveThemes then Labels.appThemeExclusiveDescription else Labels.deviceAppThemeDescription,
-						layoutOrder = v6590(FUB.RobloxPlusTheme),
+						layoutOrder = v6592(FUB.RobloxPlusTheme),
 						zIndex = p39.getDropdownRowZIndex(FUB.RobloxPlusTheme),
 						Control = RoactModule.createElement(FVA, {
 							canChangeRobloxPlusTheme = IsCanChangeRobloxPlusTheme,
@@ -36038,15 +36041,15 @@ return table.freeze({
 					}) else nil,
 					AppIconSelector = if FFlagAppIconSelectionPage and p39.props.showAppIconSetting == true then RoactModule.createElement(FVK, {
 						style = Style,
-						layoutOrder = v6590(FUB.AppIcon),
+						layoutOrder = v6592(FUB.AppIcon),
 						columns = if IsFormFactorMatch then 3 else 2
 					}) else nil,
-					Divider8 = if GetFFlagEnableReadAloudInUAFunction() then Divider({ style = Style, layoutOrder = v6590(FUB.ReadAloudDivider) }) else nil,
+					Divider8 = if GetFFlagEnableReadAloudInUAFunction() then Divider({ style = Style, layoutOrder = v6592(FUB.ReadAloudDivider) }) else nil,
 					ReadAloud = if GetFFlagEnableReadAloudInUAFunction() then RoactModule.createElement(FUI, {
 						header = "Read Aloud",
 						description = "Experimental feature to allow text to be read aloud when right clicking.",
 						style = Style,
-						layoutOrder = v6590(FUB.ReadAloud),
+						layoutOrder = v6592(FUB.ReadAloud),
 						Control = RoactModule.createElement(Toggle, {
 							label = "",
 							isChecked = p39.state.readAloudEnabled,
@@ -36057,13 +36060,13 @@ return table.freeze({
 					LocalPlayerPartyVoiceEligibleBinder = if GetFFlagEnablePartyVoiceVolumeOnlyWhenInEligiblePartyFunction() then RoactModule.createElement(FUP, { onChange = OnChange }) else nil,
 					Divider9 = if GetFFlagSystemTrayEnabledFunction() and not GetFFlagHideLaunchAtStartupMacFunction() then Divider({
 						style = Style,
-						layoutOrder = v6590(FUB.LaunchAtStartupDivider)
+						layoutOrder = v6592(FUB.LaunchAtStartupDivider)
 					}) else nil,
 					LaunchAtStartup = if GetFFlagSystemTrayEnabledFunction() and not GetFFlagHideLaunchAtStartupMacFunction() then RoactModule.createElement(FUI, {
 						style = Style,
 						header = Labels.launchAtStartupHeader,
 						description = Labels.launchAtStartupDescription,
-						layoutOrder = v6590(FUB.LaunchAtStartup),
+						layoutOrder = v6592(FUB.LaunchAtStartup),
 						Control = RoactModule.createElement(Toggle, {
 							label = "",
 							isChecked = p39.state.isLaunchAtStartupEnabled,
@@ -36073,13 +36076,13 @@ return table.freeze({
 					}) else nil,
 					Divider10 = if GetFFlagSystemTrayEnabledFunction() then Divider({
 						style = Style,
-						layoutOrder = v6590(FUB.MinimizeToTrayDivider)
+						layoutOrder = v6592(FUB.MinimizeToTrayDivider)
 					}) else nil,
 					MinimizeToTray = if GetFFlagSystemTrayEnabledFunction() then RoactModule.createElement(FUI, {
 						style = Style,
 						header = Labels.minimizeToTrayHeader,
 						description = Labels.minimizeToTrayDescription,
-						layoutOrder = v6590(FUB.MinimizeToTray),
+						layoutOrder = v6592(FUB.MinimizeToTray),
 						Control = RoactModule.createElement(Toggle, {
 							label = "",
 							isChecked = p39.state.isMinimizeToTrayEnabled,
@@ -36089,10 +36092,10 @@ return table.freeze({
 					}) else nil,
 					Divider11 = if GetFFlagEnableVREnvironmentSettingFunction() and not GetFFlagEnableSkyStyleFunction() and IsSpatial then Divider({
 						style = Style,
-						layoutOrder = v6590(FUB.VREnvironmentSettingDivider)
+						layoutOrder = v6592(FUB.VREnvironmentSettingDivider)
 					}) else nil,
 					VREnvironmentSetting = if GetFFlagEnableVREnvironmentSettingFunction() and not GetFFlagEnableSkyStyleFunction() and IsSpatial then ReactModule.createElement(FUR, {
-						layoutOrder = v6590(FUB.VREnvironmentSetting),
+						layoutOrder = v6592(FUB.VREnvironmentSetting),
 						isWideView = IsFormFactorMatch,
 						contextualSliderWidth = ScaledStandard,
 						screenSize = p39.props.screenSize,
@@ -36102,9 +36105,9 @@ return table.freeze({
 							p39.onDropdownMenuOpenChange(FUB.VREnvironmentSetting, p40)
 						end
 					}) else nil,
-					Divider12 = if GetFFlagEnableSkyStyleFunction() and IsSpatial then Divider({ style = Style, layoutOrder = v6590(FUB.SkyStyleDivider) }) else nil,
+					Divider12 = if GetFFlagEnableSkyStyleFunction() and IsSpatial then Divider({ style = Style, layoutOrder = v6592(FUB.SkyStyleDivider) }) else nil,
 					SkyStyle = if GetFFlagEnableSkyStyleFunction() and IsSpatial then ReactModule.createElement(FVi, {
-						layoutOrder = v6590(FUB.SkyStyle),
+						layoutOrder = v6592(FUB.SkyStyle),
 						isWideView = IsFormFactorMatch,
 						contextualSliderWidth = ScaledStandard,
 						screenSize = p39.props.screenSize,
@@ -36301,8 +36304,8 @@ return table.freeze({
 					-- upvalues: UseDesignTokensFunction (upval), UseBreakpointXOrLargerFunction (upval), Ciq (upval), FUJ (upval), DJb (upval), ReactModule (upval), p40 (copy), CryoModule (upval)
 					local UseDesignTokensResult = UseDesignTokensFunction()
 					local UseBreakpointXOrLargerResult = UseBreakpointXOrLargerFunction(Ciq.Keys.Small)
-					local Size600 = nil
 					local Size500 = nil
+					local Size600 = nil
 					
 					if FUJ then
 						Size500 = UseDesignTokensResult.Size.Size_500
@@ -37292,8 +37295,8 @@ return table.freeze({
 						local LayoutOrder = Props.layoutOrder
 						local MaxSize = Props.maxSize
 						local OnActivatedFunction = Props.onActivated
-						local _UDim2 = nil
 						local _UDim2_1 = nil
+						local _UDim2 = nil
 						
 						if Props.hasFullDivider then
 							_UDim2 = UDim2.new(1, 49, 0, 1)
@@ -38680,7 +38683,7 @@ return table.freeze({
 				else
 					Offset = 5
 				end
-				local function v7040()
+				local function v7042()
 					-- upvalues: RoactModule (upval), Eyy (upval), p48 (copy), IsFormFactorMatch (copy), Offset (ref), GNM (upval), TitleTextKey (copy), ParagraphTextKeys (copy), ScaledX (ref), ShowDisclaimerLinks (copy), GJW (upval)
 					return RoactModule.createElement(Eyy.FitFrame, {
 						Size = UDim2.new(1, 0, 0, 0),
@@ -38763,7 +38766,7 @@ return table.freeze({
 													fitAxis = Eyy.FitAxis.Height,
 													Padding = UDim.new(0, 12),
 													renderItemList = {
-														RoactModule.createElement(v7040),
+														RoactModule.createElement(v7042),
 														RoactModule.createElement(Eyy.FitFrame, {
 															BorderSizePixel = 0,
 															BackgroundTransparency = 1,
@@ -38792,7 +38795,7 @@ return table.freeze({
 								})
 							} else {
 								MinHeight = RoactModule.createElement("UISizeConstraint", { MinSize = Vector2.new(0, 190 + Y1) }),
-								MainContents = RoactModule.createElement(v7040),
+								MainContents = RoactModule.createElement(v7042),
 								WidgetWrapper = RoactModule.createElement(Eyy.FitFrame, {
 									BorderSizePixel = 0,
 									BackgroundTransparency = 1,
@@ -39773,14 +39776,14 @@ return table.freeze({
 				local UseFocusGuiObjectResult = ReactFocusNavigationModule.useFocusGuiObject()
 				local UsePreferredInputResult = UsePreferredInputFunction()
 				
-				local function v7330()
+				local function v7332()
 					-- upvalues: Gtl (upval)
 					Gtl.setSignupActionRequired("")
 					Gtl.setPasskeySignupUsername("")
 					Gtl.flush()
 				end
 				
-				local function v7331()
+				local function v7333()
 					-- upvalues: Gtl (upval), UseStateResult2_13 (copy), MemStorageService (upval), Gtp (upval), FUV (upval)
 					local AuthenticatedTheme = Gtl.getAuthenticatedTheme()
 					
@@ -39903,7 +39906,7 @@ return table.freeze({
 										password = UseStateResult7
 									})
 									
-									local function v7355()
+									local function v7357()
 										-- upvalues: UseIsIosAuthServiceEnabledResult (upval), EzSResult2 (upval), FNA (upval), GKr (upval), PasskeySignupUsername1 (copy), Default (upval), Json (copy), Constants (upval), HttpService (upval), Logger (upval), PasswordManagerUsageStore (upval), IosAuthServiceHealthCounters (upval), GetFFlagEnableSavePasswordAfterRecoveryFunction (upval), Gtl (upval), UseStateResult2_13 (upval), MemStorageService (upval), Gtp (upval), FUV (upval), UseDispatchResult (upval), GsE (upval), EzSResult (upval), EzSResult4 (upval), EzSResult3 (upval), UseAppPolicyResult (upval), LaunchContext (upval), UseStateResult2_10 (upval)
 										if UseIsIosAuthServiceEnabledResult then
 											EzSResult2.reportAuthButtonClick(FNA.Context.IosAuthServicePasswordFallback, FNA.Button.IosAuthServiceSavePasswordAttempted)
@@ -39982,14 +39985,14 @@ return table.freeze({
 									end
 									
 									if GetFFlagEnableSavePasswordAfterRecoveryFunction() and UseIsIosAuthServiceEnabledResult then
-										return v7355()
+										return v7357()
 									end
 									local Promise = nil
 									if ShouldWaitForPasswordRegistration then
-										Promise = v7355()
+										Promise = v7357()
 										Promise:await()
 									else
-										Promise = if ShouldDelayPasswordRegistration then Eyg.delay(LuaAppCmPasswordRegistrationDelay):andThen(v7355) else v7355()
+										Promise = if ShouldDelayPasswordRegistration then Eyg.delay(LuaAppCmPasswordRegistrationDelay):andThen(v7357) else v7357()
 									end
 									return Promise:andThen(function()
 										-- upvalues: Gtl (upval), UseStateResult2_13 (upval), MemStorageService (upval), Gtp (upval), FUV (upval), UseDispatchResult (upval), GsE (upval), EzSResult (upval), EzSResult4 (upval), EzSResult3 (upval), UseAppPolicyResult (upval), LaunchContext (upval), UseStateResult2_10 (upval)
@@ -40074,7 +40077,7 @@ return table.freeze({
 					end)
 				end
 				
-				local function v7339()
+				local function v7341()
 					-- upvalues: EzSResult2 (copy), FNA (upval), FoundationAddAuthMethod (copy), PasskeySignupPasswordFallback (copy), Gtl (upval), UseDispatchResult (copy), GtN (upval), EzSResult (copy), EzSResult1 (copy), GtU (upval)
 					EzSResult2.reportAuthButtonClick(FNA.Context.PasskeySignupPasswordFallback, FNA.Button.Close, FoundationAddAuthMethod, nil, nil, PasskeySignupPasswordFallback)
 					Gtl.setSignupActionRequired("")
@@ -40218,7 +40221,7 @@ return table.freeze({
 					UseDispatchResult(GsE(EzSResult, EzSResult4, EzSResult3, UseAppPolicyResult, LaunchContext.SignUp))
 				end, {
 					UseAppPolicyResult, EzSResult2.reportAuthButtonClick, UseDispatchResult,
-					EzSResult, EzSResult4, v7330, v7331, EzSResult3
+					EzSResult, EzSResult4, v7332, v7333, EzSResult3
 				})
 				
 				if ShowPasskeyEducationalPage and not UseStateResult5 then
@@ -40286,7 +40289,7 @@ return table.freeze({
 						},
 						doneText = if NoShouldShowEmailSignupU13_1 then "Authentication.SignUp.Label.AddPassword" else "CommonUI.Controls.Action.Done"
 					})(function(p48)
-						-- upvalues: ShouldUseV2FallbackScreen (copy), PasskeySignupUsername1 (copy), ShouldShowCreateAPasswordButton (copy), UseStateResult6 (copy), ShouldShowFaceIDText (copy), ShowPasskeyNudgingHeader (copy), ShowPasskeyNudgingParagraph (copy), ShouldShowPasskeyOrOTPText (copy), Gvz (upval), ShouldSuppressPasskeyOnAddAuthMethodPage (copy), ShowPasskeyBeforePassword (copy), config (upval), NoShouldShowEmailSignupU13 (copy), UseTokensResult (copy), ShouldUsePrimaryPasskeyButton (copy), ReactModule (upval), Button1 (upval), ButtonVariant (upval), ShowPasskeyIconOnAddAuthMethodPage (copy), FoundationModule (upval), OnActivated2 (copy), UseStateResult13 (copy), InputSize (upval), UseRefResult1 (copy), ShouldUseStandardPasskeyButton (copy), Button (upval), ButtonType (upval), LinkButton (upval), ShouldUseSecondaryPasswordNextButton (copy), ShowPasswordLockIconOnAddAuthMethodPage (copy), GOn (upval), EzSResult2 (copy), FNA (upval), FoundationAddAuthMethod (copy), PasskeySignupPasswordFallback (copy), UseStateResult2_4 (copy), NoShouldShowEmailSignupU13_1 (copy), OnActivated1 (copy), UseStateResult12 (copy), Etv (upval), ShouldUseFoundationBackgroundColor1 (ref), DarkTheme (upval), GOf (upval), UseStateResult3 (copy), ImageSetButton (upval), Images (upval), v7339 (copy), View (upval), IconButton (upval), IconName (upval), ButtonSize (upval), Text (upval), NormalizeFontFaceFunction (upval), ScaledBaseSize (copy), EnableAuthlessSignup (upval), ShouldShowSetupLaterInCornerWhenEmailProvided (copy), UseResult (copy), UseSelectorResult (ref), v14 (upval), UseMultiPageSignupTextOnAddAuthMethodPage (upval), GNO (upval), UseStyleResult (copy), ShouldShowEmailSignupU13 (copy), GNT (upval), UseStateResult4 (copy), EnableAndroidPasswordSuggestionEngineFeature (upval), UIConstants (upval), OnActivated (copy), OnInputTextChanged (copy), GOd (upval), TextBoxFocusedCallback (copy), UseRefResult (copy), TextInputBoxWithBorder (upval), UseStateResult10 (copy), AuthStatefulRoundCornerBorder (upval), OnChangeTextCallback (copy), UseStateResult (copy), UseStateResult9 (copy), AddAuthMethodEmailPlaceholder (upval), FFlagEnableAddAuthMethodPageEmailSignup (upval), ShouldRemoveOrDivider (copy), LoginV2OrDivider (upval), DividerWithText (upval), ShouldShowSetupLaterInBottomRowWhenEmailProvided (copy)
+						-- upvalues: ShouldUseV2FallbackScreen (copy), PasskeySignupUsername1 (copy), ShouldShowCreateAPasswordButton (copy), UseStateResult6 (copy), ShouldShowFaceIDText (copy), ShowPasskeyNudgingHeader (copy), ShowPasskeyNudgingParagraph (copy), ShouldShowPasskeyOrOTPText (copy), Gvz (upval), ShouldSuppressPasskeyOnAddAuthMethodPage (copy), ShowPasskeyBeforePassword (copy), config (upval), NoShouldShowEmailSignupU13 (copy), UseTokensResult (copy), ShouldUsePrimaryPasskeyButton (copy), ReactModule (upval), Button1 (upval), ButtonVariant (upval), ShowPasskeyIconOnAddAuthMethodPage (copy), FoundationModule (upval), OnActivated2 (copy), UseStateResult13 (copy), InputSize (upval), UseRefResult1 (copy), ShouldUseStandardPasskeyButton (copy), Button (upval), ButtonType (upval), LinkButton (upval), ShouldUseSecondaryPasswordNextButton (copy), ShowPasswordLockIconOnAddAuthMethodPage (copy), GOn (upval), EzSResult2 (copy), FNA (upval), FoundationAddAuthMethod (copy), PasskeySignupPasswordFallback (copy), UseStateResult2_4 (copy), NoShouldShowEmailSignupU13_1 (copy), OnActivated1 (copy), UseStateResult12 (copy), Etv (upval), ShouldUseFoundationBackgroundColor1 (ref), DarkTheme (upval), GOf (upval), UseStateResult3 (copy), ImageSetButton (upval), Images (upval), v7341 (copy), View (upval), IconButton (upval), IconName (upval), ButtonSize (upval), Text (upval), NormalizeFontFaceFunction (upval), ScaledBaseSize (copy), EnableAuthlessSignup (upval), ShouldShowSetupLaterInCornerWhenEmailProvided (copy), UseResult (copy), UseSelectorResult (ref), v14 (upval), UseMultiPageSignupTextOnAddAuthMethodPage (upval), GNO (upval), UseStyleResult (copy), ShouldShowEmailSignupU13 (copy), GNT (upval), UseStateResult4 (copy), EnableAndroidPasswordSuggestionEngineFeature (upval), UIConstants (upval), OnActivated (copy), OnInputTextChanged (copy), GOd (upval), TextBoxFocusedCallback (copy), UseRefResult (copy), TextInputBoxWithBorder (upval), UseStateResult10 (copy), AuthStatefulRoundCornerBorder (upval), OnChangeTextCallback (copy), UseStateResult (copy), UseStateResult9 (copy), AddAuthMethodEmailPlaceholder (upval), FFlagEnableAddAuthMethodPageEmailSignup (upval), ShouldRemoveOrDivider (copy), LoginV2OrDivider (upval), DividerWithText (upval), ShouldShowSetupLaterInBottomRowWhenEmailProvided (copy)
 						local UserGreetingHeaderText = if ShouldUseV2FallbackScreen and PasskeySignupUsername1 then if ShouldShowCreateAPasswordButton and not UseStateResult6 then p48.userGreetingHeaderText elseif ShouldShowFaceIDText then p48.faceIDHeadingText elseif ShowPasskeyNudgingHeader then p48.createdAccountChooseSigninText else p48.userGreetingHeaderText else p48.oneMoreStepText
 						local CreateAPasswordText = if ShouldShowCreateAPasswordButton and not UseStateResult6 then p48.createAPasswordText elseif ShouldShowFaceIDText then p48.faceIDDescriptionText elseif ShowPasskeyNudgingParagraph and ShouldShowPasskeyOrOTPText then p48.createPasskeyOrOTPText elseif ShowPasskeyNudgingParagraph then p48.createAccountPasskeyEmphasisDescriptionText else p48.createAPasswordText
 						
@@ -40411,7 +40414,7 @@ return table.freeze({
 										Image = Images["icons/navigation/close"],
 										ImageColor3 = DarkTheme.UIEmphasis.Color,
 										ImageTransparency = 0,
-										[ReactModule.Event.Activated] = v7339
+										[ReactModule.Event.Activated] = v7341
 									}),
 									HeaderBackButton = if ShouldShowCreateAPasswordButton and not UseStateResult6 then ReactModule.createElement(View, {
 										tag = "col",
@@ -44617,7 +44620,7 @@ return table.freeze({
 			local LogoutReasonNames = Tbl1.loadModule("gQE").Enums.LogoutReasonNames
 			local ConsoleDisconnectFunction = Tbl1.loadModule("gQE").Thunks.ConsoleDisconnect
 			
-			return function(Callback, Callback1)
+			return function(Callback1, Callback)
 				-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AppGuiService (copy), UsePreferredInputFunction (copy), GPy (copy), UseCallbackFunction (copy), GPb (copy), EVENTTYPES (copy), ConsoleDisconnectFunction (copy), LogoutReasonNames (copy)
 				local UseDispatchResult = UseDispatchFunction()
 				local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
@@ -44625,20 +44628,20 @@ return table.freeze({
 				local IsUsePreferredInputResultMatch = UsePreferredInputFunction() == GPy.Input.Directional
 				
 				return (UseCallbackFunction(function()
-					-- upvalues: Callback (copy), GPb (upval), EVENTTYPES (upval), IsUsePreferredInputResultMatch (copy), UseDispatchResult (copy), ConsoleDisconnectFunction (upval), UseRoactServiceResult (copy), UseRoactServiceResult1 (copy), Callback1 (copy), LogoutReasonNames (upval)
-					Callback(true)
+					-- upvalues: Callback1 (copy), GPb (upval), EVENTTYPES (upval), IsUsePreferredInputResultMatch (copy), UseDispatchResult (copy), ConsoleDisconnectFunction (upval), UseRoactServiceResult (copy), UseRoactServiceResult1 (copy), Callback (copy), LogoutReasonNames (upval)
+					Callback1(true)
 					GPb({ eventType = EVENTTYPES.LogoutClicked })
 					
 					if IsUsePreferredInputResultMatch then
-						UseDispatchResult(ConsoleDisconnectFunction(UseRoactServiceResult, UseRoactServiceResult1, Callback1))
+						UseDispatchResult(ConsoleDisconnectFunction(UseRoactServiceResult, UseRoactServiceResult1, Callback))
 						
 						return
 					else
-						UseDispatchResult(Callback1(UseRoactServiceResult, UseRoactServiceResult1, LogoutReasonNames.Moderation))
+						UseDispatchResult(Callback(UseRoactServiceResult, UseRoactServiceResult1, LogoutReasonNames.Moderation))
 					end
 				end, {
-					UseDispatchResult, UseRoactServiceResult, UseRoactServiceResult1, Callback1,
-					IsUsePreferredInputResultMatch, Callback
+					UseDispatchResult, UseRoactServiceResult, UseRoactServiceResult1, Callback,
+					IsUsePreferredInputResultMatch, Callback1
 				}))
 			end
 		end
@@ -45847,7 +45850,7 @@ return table.freeze({
 			local FFlagLuaAppPlayButtonPrivatePT = Tbl1.resolveChunk("bundled").loadModule("wv").FFlagLuaAppPlayButtonPrivatePT
 			local FIntLuaAppPlayButtonSecondaryButtonGap = Tbl1.resolveChunk("bundled").loadModule("wv").FIntLuaAppPlayButtonSecondaryButtonGap
 			
-			local function v8470(Frame)
+			local function v8472(Frame)
 				-- upvalues: UseLocalizationFunction (copy), FFlagLuaAppPlayButtonPrivatePT (copy), UseTokensFunction (copy), RoactModule (copy), PlayButtonView (copy), MenuDirection (copy), InputSize (copy)
 				return RoactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
@@ -45940,7 +45943,7 @@ return table.freeze({
 			end
 			
 			function PlayButtonContainer.render(p53)
-				-- upvalues: FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP (copy), FIntLuaAppPlayButtonSecondaryButtonGap (copy), RoactModule (copy), v8470 (copy), GQV (copy), GetFFlagIsSquadEnabledFunction (copy)
+				-- upvalues: FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP (copy), FIntLuaAppPlayButtonSecondaryButtonGap (copy), RoactModule (copy), v8472 (copy), GQV (copy), GetFFlagIsSquadEnabledFunction (copy)
 				local Size = p53.props.Size
 				local LayoutOrder = p53.props.LayoutOrder
 				local PlayButtonState = p53.props.playButtonState
@@ -45949,7 +45952,7 @@ return table.freeze({
 				
 				if FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP and p53.props.shouldUseUnifiedPlayButtonView then
 					if p53.props.secondaryPlayButtonState == nil then
-						return RoactModule.createElement(v8470, {
+						return RoactModule.createElement(v8472, {
 							Size = Size,
 							LayoutOrder = LayoutOrder,
 							playButtonState = PlayButtonState,
@@ -45972,7 +45975,7 @@ return table.freeze({
 								SortOrder = Enum.SortOrder.LayoutOrder,
 								Padding = UDim.new(0, FIntLuaAppPlayButtonSecondaryButtonGap)
 							}),
-							PlayButton = RoactModule.createElement(v8470, {
+							PlayButton = RoactModule.createElement(v8472, {
 								LayoutOrder = 1,
 								Size = _UDim2,
 								playButtonState = PlayButtonState,
@@ -45981,7 +45984,7 @@ return table.freeze({
 								onPlaySquadButtonActivated = p53.onPlaySquadButtonActivated,
 								testId = p53.props.testId
 							}),
-							SecondaryPlayButton = RoactModule.createElement(v8470, {
+							SecondaryPlayButton = RoactModule.createElement(v8472, {
 								LayoutOrder = 2,
 								Size = _UDim2,
 								playButtonState = p53.props.secondaryPlayButtonState,
@@ -47741,7 +47744,7 @@ return table.freeze({
 				local v20 = nil
 				
 				if FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP then
-					v19, v8792 = UseUserExperiment({ AppUserLayers.ExperienceDetailsPageExposureLayer }, function(p55)
+					v19, v8794 = UseUserExperiment({ AppUserLayers.ExperienceDetailsPageExposureLayer }, function(p55)
 						-- upvalues: AppUserLayers (upval)
 						local v21 = p55[AppUserLayers.ExperienceDetailsPageExposureLayer] or {}
 						
@@ -47752,7 +47755,7 @@ return table.freeze({
 				local v22 = nil
 				
 				if FFlagLuaAppUnifyPlayButtonAllSurfacesIxp then
-					v21, v8794 = UseUserExperiment({ AppUserLayers.PlayButtonUXExposureLayer }, function(p55)
+					v21, v8796 = UseUserExperiment({ AppUserLayers.PlayButtonUXExposureLayer }, function(p55)
 						-- upvalues: AppUserLayers (upval)
 						local v23 = p55[AppUserLayers.PlayButtonUXExposureLayer] or {}
 						
@@ -50491,7 +50494,7 @@ return table.freeze({
 					preferredOrientation = p56.preferredOrientation
 				}, function(Callback)
 					-- upvalues: p56 (copy), ReactModule (upval)
-					local function v9300(p57)
+					local function v9302(p57)
 						-- upvalues: p56 (upval), Callback (copy)
 						if p56.onPositionChanged then
 							p56.onPositionChanged(p57)
@@ -50504,8 +50507,8 @@ return table.freeze({
 						Size = UDim2.new(1, 0, 1, 0),
 						BackgroundTransparency = 1,
 						BorderSizePixel = 0,
-						[ReactModule.Change.AbsolutePosition] = v9300,
-						[ReactModule.Change.AbsoluteSize] = v9300
+						[ReactModule.Change.AbsolutePosition] = v9302,
+						[ReactModule.Change.AbsoluteSize] = v9302
 					})
 				end)
 			end
@@ -50962,7 +50965,7 @@ return table.freeze({
 				
 				function p56.renderSubtitle(Creator, LayoutOrder, p57, p58)
 					-- upvalues: GSC (upval), IXPServiceWrapper (upval), GSD (upval), RoactModule (upval), GSB (upval), NormalizeFontFaceFunction (upval), FFlagLuaAppEdpBackendV2SduiInterleaveDefault (upval), FFlagLuaAppEdpBackendV2SduiInterleaveIxp (upval), GRm (upval), p56 (copy), FOg (upval), FFlagLuaAppEdpNonSduiBuildAttribution (upval), GSm (upval), GSw (upval), NewLocalization (copy)
-					local function v9414(Text)
+					local function v9416(Text)
 						-- upvalues: GSC (upval), IXPServiceWrapper (upval), GSD (upval), RoactModule (upval), GSB (upval), NormalizeFontFaceFunction (upval), FFlagLuaAppEdpBackendV2SduiInterleaveDefault (upval), FFlagLuaAppEdpBackendV2SduiInterleaveIxp (upval), GRm (upval), p56 (upval), p57 (copy), LayoutOrder (copy), Creator (copy)
 						if GSC then
 							IXPServiceWrapper:LogFlagLinkedUserLayerExposure(GSD)
@@ -50999,14 +51002,14 @@ return table.freeze({
 						emoji = if HasVerifiedBadge then FOg.emoji.verified else "",
 						layoutOrder = LayoutOrder,
 						maximumEmojiSize = p57.Tokens.FontSize.FontSize_350 + p58
-					}, { subtitleText = v9414(Creator.name) })
+					}, { subtitleText = v9416(Creator.name) })
 					local GameDetail = p56.props.gameDetail
 					local GSmResult = if FFlagLuaAppEdpNonSduiBuildAttribution then GSm(GameDetail) else nil
 					
 					if FFlagLuaAppEdpNonSduiBuildAttribution and Creator.name ~= nil and GSmResult then
 						local GSwResult = GSw(NewLocalization, true, if HasVerifiedBadge then `{Creator.name}{FOg.emoji.verified}` else Creator.name)
 						
-						return if GSwResult == nil then Element else v9414(GSwResult)
+						return if GSwResult == nil then Element else v9416(GSwResult)
 					else
 						return Element
 					end
@@ -52755,12 +52758,12 @@ return table.freeze({
 				local Hover = UseDesignTokensResult.Color.State.Hover
 				local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(1e999)
 				
-				local function v9739(Frame)
+				local function v9741(Frame)
 					-- upvalues: UseBindingResult2 (copy)
 					UseBindingResult2(Frame.AbsoluteSize.X)
 				end
 				
-				local function v9740(ClearAllButton)
+				local function v9742(ClearAllButton)
 					-- upvalues: ReactModule (upval), Size900 (copy), Hover (copy), Size400 (copy), NormalizeFontFaceFunction (upval), TitleLargeFont (copy), FontSize350 (copy), Emphasis (copy), UseBindingResult (copy)
 					return ReactModule.createElement("TextButton", {
 						Size = UDim2.fromOffset(0, Size900),
@@ -52801,14 +52804,14 @@ return table.freeze({
 				local t = {}
 				
 				for i, content in Frame.contents do
-					t["Pill" .. i] = v9740(content)
+					t["Pill" .. i] = v9742(content)
 				end
 				return ReactModule.createElement("Frame", {
 					Size = UDim2.new(1, 0, 0, 0),
 					AutomaticSize = Enum.AutomaticSize.Y,
 					LayoutOrder = Frame.LayoutOrder,
 					BackgroundTransparency = 1,
-					[ReactModule.Change.AbsoluteSize] = v9739
+					[ReactModule.Change.AbsoluteSize] = v9741
 				}, {
 					ListLayout = ReactModule.createElement("UIListLayout", {
 						Wraps = true,
@@ -53064,7 +53067,7 @@ return table.freeze({
 					p56.renderContentWrapper
 				})
 				
-				local function v9813(p58, p59, p60, _, _): UDim2
+				local function v9815(p58, p59, p60, _, _): UDim2
 					return UDim2.new(1, 0, 0, p58.Y + (p60.top or 0) + p59.Y + (p60.bottom or 0))
 				end
 				
@@ -53076,81 +53079,81 @@ return table.freeze({
 					UseMemoResult
 				}
 				local UseMemoResult4 = ReactModule.useMemo(function()
-					-- upvalues: DashModule (upval), list (copy), ReactModule (upval), v9813 (copy)
+					-- upvalues: DashModule (upval), list (copy), ReactModule (upval), v9815 (copy)
 					return ReactModule.joinBindings((DashModule.map(list, function(p58)
 						-- upvalues: ReactModule (upval)
 						return if type(p58) == "table" and p58.getValue then p58 else ReactModule.createBinding(p58)
 					end))):map(function(p58)
-						-- upvalues: v9813 (upval)
-						return v9813(unpack(p58))
+						-- upvalues: v9815 (upval)
+						return v9815(unpack(p58))
 					end)
 				end, list)
 				
-				local function v9816(p58: number, p59)
+				local function v9818(p58: number, p59)
 					return if p58 > 0 then 1000000 else p59
 				end
 				
 				local list1 = { UseFocusStateResult3, p56.zIndex }
 				local UseMemoResult5 = ReactModule.useMemo(function()
-					-- upvalues: DashModule (upval), list1 (copy), ReactModule (upval), v9816 (copy)
+					-- upvalues: DashModule (upval), list1 (copy), ReactModule (upval), v9818 (copy)
 					return ReactModule.joinBindings((DashModule.map(list1, function(p58)
 						-- upvalues: ReactModule (upval)
 						return if type(p58) == "table" and p58.getValue then p58 else ReactModule.createBinding(p58)
 					end))):map(function(p58)
-						-- upvalues: v9816 (upval)
-						return v9816(unpack(p58))
+						-- upvalues: v9818 (upval)
+						return v9818(unpack(p58))
 					end)
 				end, list1)
 				
-				local function v9819(p58: number, Vector): UDim2
+				local function v9821(p58: number, Vector): UDim2
 					return if p58 > 0 then UDim2.fromOffset(-Vector.X, -Vector.Y - 200) else UDim2.new()
 				end
 				
 				local list2 = { UseFocusStateResult3, UseBindingResult }
 				local UseMemoResult6 = ReactModule.useMemo(function()
-					-- upvalues: DashModule (upval), list2 (copy), ReactModule (upval), v9819 (copy)
+					-- upvalues: DashModule (upval), list2 (copy), ReactModule (upval), v9821 (copy)
 					return ReactModule.joinBindings((DashModule.map(list2, function(p58)
 						-- upvalues: ReactModule (upval)
 						return if type(p58) == "table" and p58.getValue then p58 else ReactModule.createBinding(p58)
 					end))):map(function(p58)
-						-- upvalues: v9819 (upval)
-						return v9819(unpack(p58))
+						-- upvalues: v9821 (upval)
+						return v9821(unpack(p58))
 					end)
 				end, list2)
 				
-				local function v9822(p58: number, Vector): UDim2
+				local function v9824(p58: number, Vector): UDim2
 					return if p58 > 0 then UDim2.fromOffset(Vector.X, Vector.Y + 400) else UDim2.new()
 				end
 				
 				local list3 = { UseFocusStateResult3, UseSelectorResult }
 				local UseMemoResult7 = ReactModule.useMemo(function()
-					-- upvalues: DashModule (upval), list3 (copy), ReactModule (upval), v9822 (copy)
+					-- upvalues: DashModule (upval), list3 (copy), ReactModule (upval), v9824 (copy)
 					return ReactModule.joinBindings((DashModule.map(list3, function(p58)
 						-- upvalues: ReactModule (upval)
 						return if type(p58) == "table" and p58.getValue then p58 else ReactModule.createBinding(p58)
 					end))):map(function(p58)
-						-- upvalues: v9822 (upval)
-						return v9822(unpack(p58))
+						-- upvalues: v9824 (upval)
+						return v9824(unpack(p58))
 					end)
 				end, list3)
 				
-				local function v9825(p58, p59: number): number
+				local function v9827(p58, p59: number): number
 					return 1 - p58 * (1 - p59)
 				end
 				
 				local list4 = { UseFocusStateResult3, p56.overlayTransparency or 1 }
 				local UseMemoResult8 = ReactModule.useMemo(function()
-					-- upvalues: DashModule (upval), list4 (copy), ReactModule (upval), v9825 (copy)
+					-- upvalues: DashModule (upval), list4 (copy), ReactModule (upval), v9827 (copy)
 					return ReactModule.joinBindings((DashModule.map(list4, function(p58)
 						-- upvalues: ReactModule (upval)
 						return if type(p58) == "table" and p58.getValue then p58 else ReactModule.createBinding(p58)
 					end))):map(function(p58)
-						-- upvalues: v9825 (upval)
-						return v9825(unpack(p58))
+						-- upvalues: v9827 (upval)
+						return v9827(unpack(p58))
 					end)
 				end, list4)
 				
-				local function v9828(p58: number, p59, p60): UDim2
+				local function v9830(p58: number, p59, p60): UDim2
 					-- upvalues: p56 (copy), UseStateResult2 (copy)
 					local Offset: number = p59.Y.Offset
 					local SmallestDelta = math.min(Offset, p60.Y) - Offset
@@ -53168,17 +53171,17 @@ return table.freeze({
 					UseStateResult2
 				}
 				local UseMemoResult9 = ReactModule.useMemo(function()
-					-- upvalues: DashModule (upval), list5 (copy), ReactModule (upval), v9828 (copy)
+					-- upvalues: DashModule (upval), list5 (copy), ReactModule (upval), v9830 (copy)
 					return ReactModule.joinBindings((DashModule.map(list5, function(p58)
 						-- upvalues: ReactModule (upval)
 						return if type(p58) == "table" and p58.getValue then p58 else ReactModule.createBinding(p58)
 					end))):map(function(p58)
-						-- upvalues: v9828 (upval)
-						return v9828(unpack(p58))
+						-- upvalues: v9830 (upval)
+						return v9830(unpack(p58))
 					end)
 				end, list5)
 				
-				local function v9831(p58, p59, p60, p61): UDim2
+				local function v9833(p58, p59, p60, p61): UDim2
 					return UDim2.fromOffset(0, p58 * ((p61.Y - p60.Y.Offset) / 2 - p59.Y))
 				end
 				
@@ -53189,49 +53192,49 @@ return table.freeze({
 					UseSelectorResult
 				}
 				local UseMemoResult91 = ReactModule.useMemo(function()
-					-- upvalues: DashModule (upval), list6 (copy), ReactModule (upval), v9831 (copy)
+					-- upvalues: DashModule (upval), list6 (copy), ReactModule (upval), v9833 (copy)
 					return ReactModule.joinBindings((DashModule.map(list6, function(p58)
 						-- upvalues: ReactModule (upval)
 						return if type(p58) == "table" and p58.getValue then p58 else ReactModule.createBinding(p58)
 					end))):map(function(p58)
-						-- upvalues: v9831 (upval)
-						return v9831(unpack(p58))
+						-- upvalues: v9833 (upval)
+						return v9833(unpack(p58))
 					end)
 				end, list6)
 				
-				local function v9834(p58, p59): UDim2
+				local function v9836(p58, p59): UDim2
 					return p58 + UDim2.fromOffset(0, p59.Y)
 				end
 				
 				local list7 = { UseMemoResult91, UseBindingResult1 }
 				local UseMemoResult10 = ReactModule.useMemo(function()
-					-- upvalues: DashModule (upval), list7 (copy), ReactModule (upval), v9834 (copy)
+					-- upvalues: DashModule (upval), list7 (copy), ReactModule (upval), v9836 (copy)
 					return ReactModule.joinBindings((DashModule.map(list7, function(p58)
 						-- upvalues: ReactModule (upval)
 						return if type(p58) == "table" and p58.getValue then p58 else ReactModule.createBinding(p58)
 					end))):map(function(p58)
-						-- upvalues: v9834 (upval)
-						return v9834(unpack(p58))
+						-- upvalues: v9836 (upval)
+						return v9836(unpack(p58))
 					end)
 				end, list7)
 				
-				local function v9837(p58, p59): UDim2
+				local function v9839(p58, p59): UDim2
 					return p58 - UDim2.fromOffset(0, p59.Y)
 				end
 				
 				local list8 = { UseMemoResult9, UseBindingResult1 }
 				local UseMemoResult11 = ReactModule.useMemo(function()
-					-- upvalues: DashModule (upval), list8 (copy), ReactModule (upval), v9837 (copy)
+					-- upvalues: DashModule (upval), list8 (copy), ReactModule (upval), v9839 (copy)
 					return ReactModule.joinBindings((DashModule.map(list8, function(p58)
 						-- upvalues: ReactModule (upval)
 						return if type(p58) == "table" and p58.getValue then p58 else ReactModule.createBinding(p58)
 					end))):map(function(p58)
-						-- upvalues: v9837 (upval)
-						return v9837(unpack(p58))
+						-- upvalues: v9839 (upval)
+						return v9839(unpack(p58))
 					end)
 				end, list8)
 				
-				local function v9840(p58: number): number
+				local function v9842(p58: number): number
 					return if p58 < 1 then 4 else 2
 				end
 				
@@ -53281,13 +53284,13 @@ return table.freeze({
 						BackgroundTransparency = 1,
 						AutoButtonColor = false,
 						ZIndex = ReactModule.useMemo(function()
-							-- upvalues: DashModule (upval), list9 (copy), ReactModule (upval), v9840 (copy)
+							-- upvalues: DashModule (upval), list9 (copy), ReactModule (upval), v9842 (copy)
 							return ReactModule.joinBindings((DashModule.map(list9, function(p58)
 								-- upvalues: ReactModule (upval)
 								return if type(p58) == "table" and p58.getValue then p58 else ReactModule.createBinding(p58)
 							end))):map(function(p58)
-								-- upvalues: v9840 (upval)
-								return v9840(unpack(p58))
+								-- upvalues: v9842 (upval)
+								return v9842(unpack(p58))
 							end)
 						end, list9),
 						Active = true,
@@ -54497,7 +54500,7 @@ return table.freeze({
 					end, {
 						if FFlagLuaAppEdpMediaGalleryHeightJitterFix then UseResult else nil
 					})
-					UseStateResult1, v10110 = ReactModule.useState(true)
+					UseStateResult1, v10112 = ReactModule.useState(true)
 					UseMemoResult = ReactModule.useMemo(function()
 						-- upvalues: Signal (upval)
 						return Signal.new()
@@ -54753,7 +54756,7 @@ return table.freeze({
 				for i, value in GTfResult1 do
 					local NewItemIndex = if FFlagLuaAppEdpMediaGalleryRedesign then if ItemIndex == 1 then i else ItemIndex - 2 + i else i
 					local Text = "Item" .. NewItemIndex
-					local CreateElementFunction1 = ReactModule.createElement
+					local CreateElementFunction4 = ReactModule.createElement
 					local v25 = "TextButton"
 					local Tag = ReactModule.Tag
 					Tag = ReactModule.Event.InputBegan
@@ -54852,11 +54855,11 @@ return table.freeze({
 						}),
 						UICorner = ReactModule.createElement("UICorner", { CornerRadius = JoinResult.borderRadius })
 					}) else nil
-					local CreateElementFunction = nil
+					local CreateElementFunction1 = nil
 					
 					if value.isYouTubeVideo then
-						CreateElementFunction = ReactModule.createElement
-						CreateElementFunction = CreateElementFunction("TextButton", {
+						CreateElementFunction1 = ReactModule.createElement
+						CreateElementFunction1 = CreateElementFunction1("TextButton", {
 							Size = UDim2.new(0, 60, 0, 45),
 							AnchorPoint = Vector2.new(1, 1),
 							Position = UDim2.new(1, -Size300, 1, -Size300),
@@ -54884,14 +54887,14 @@ return table.freeze({
 							})
 						})
 					else
-						CreateElementFunction = nil
+						CreateElementFunction1 = nil
 					end
-					Tag.PlayButton = CreateElementFunction
-					local CreateElementFunction4 = nil
+					Tag.PlayButton = CreateElementFunction1
+					local CreateElementFunction = nil
 					
 					if FFlagLuaAppEdpMediaGalleryFullScreen and NoFFlagLuaAppEdpMediaGalleryRedesignIxp and JoinResult.onFullscreenToggleButtonActivated then
-						CreateElementFunction4 = ReactModule.createElement
-						CreateElementFunction4 = CreateElementFunction4(RoundIconButton, {
+						CreateElementFunction = ReactModule.createElement
+						CreateElementFunction = CreateElementFunction(RoundIconButton, {
 							ZIndex = 3,
 							Selectable = false,
 							icon = if JoinResult.isFullscreen then "two-arrows-to-center" else "two-arrows-from-center",
@@ -54903,10 +54906,10 @@ return table.freeze({
 							Position = UDim2.new(1, -UseDesignTokensResult.Size.Size_500, 0, UseDesignTokensResult.Size.Size_500)
 						})
 					else
-						CreateElementFunction4 = nil
+						CreateElementFunction = nil
 					end
-					Tag.FullscreenButton = CreateElementFunction4
-					t[Text] = CreateElementFunction1(v25, config1, Tag)
+					Tag.FullscreenButton = CreateElementFunction
+					t[Text] = CreateElementFunction4(v25, config1, Tag)
 				end
 				local Size600 = nil
 				local Size200 = nil
@@ -55499,13 +55502,13 @@ return table.freeze({
 					local OpenLeaveRobloxAlertUIBloxFunction: (any) -> () = p67.props.openLeaveRobloxAlertUIBlox
 					local SelectedGameMediaEntry = p67.props.selectedGameMediaEntries[p68]
 					
-					local function v10285()
+					local function v10287()
 						-- upvalues: p67 (upval), SelectedGameMediaEntry (copy)
 						p67.performOpenYouTubeVideo(SelectedGameMediaEntry, "gameDetailsAccordianImage")
 					end
 					
 					if p67.props.showYouTubeAgeAlert then
-						OpenLeaveRobloxAlertUIBloxFunction(v10285)
+						OpenLeaveRobloxAlertUIBloxFunction(v10287)
 						
 						return
 					else
@@ -59980,7 +59983,7 @@ return table.freeze({
 				
 				function p68.renderSubtitleTextOverride(Text, CreatorId, CreatorType, _, p69, IsNotUiModeMatch, p70)
 					-- upvalues: WithStyleFunction (upval), GSC (upval), IXPServiceWrapper (upval), GSD (upval), AppPage (upval), UrlBuilder (upval), NewLocalization (copy), FPm (upval), RoactModule (upval), NormalizeFontFaceFunction (upval), ReactModule (upval), FFlagLuaAppAddTestIdsForArrow (upval), GetTestIdFunction (upval), GSB (upval), p68 (copy), FOg (upval), FFlagLuaAppEdpNonSduiBuildAttribution (upval), GSw (upval)
-					local function v11204(Text)
+					local function v11206(Text)
 						-- upvalues: WithStyleFunction (upval), GSC (upval), IXPServiceWrapper (upval), GSD (upval), IsNotUiModeMatch (copy), AppPage (upval), UrlBuilder (upval), CreatorType (copy), CreatorId (copy), NewLocalization (upval), FPm (upval), RoactModule (upval), NormalizeFontFaceFunction (upval), ReactModule (upval), FFlagLuaAppAddTestIdsForArrow (upval), GetTestIdFunction (upval), GSB (upval), p68 (upval)
 						return WithStyleFunction(function(p71)
 							-- upvalues: GSC (upval), IXPServiceWrapper (upval), GSD (upval), Text (copy), IsNotUiModeMatch (upval), AppPage (upval), UrlBuilder (upval), CreatorType (upval), CreatorId (upval), NewLocalization (upval), FPm (upval), RoactModule (upval), NormalizeFontFaceFunction (upval), ReactModule (upval), FFlagLuaAppAddTestIdsForArrow (upval), GetTestIdFunction (upval), GSB (upval), p68 (upval)
@@ -60096,7 +60099,7 @@ return table.freeze({
 					if FFlagLuaAppEdpNonSduiBuildAttribution and Text ~= nil and p70 then
 						local GSwResult = GSw(NewLocalization, true, if p69 then `{Text}{FOg.emoji.verified}` else Text)
 						
-						return if GSwResult == nil then Element else v11204(GSwResult)
+						return if GSwResult == nil then Element else v11206(GSwResult)
 					else
 						return Element
 					end
@@ -61493,7 +61496,7 @@ return table.freeze({
 				local v28 = nil
 				
 				if FFlagLuaAppEdpMediaGalleryRedesignIxp or FFlagLuaAppEdpMediaGalleryVideoPreviewIxp then
-					v27, v11397 = UseUserExperimentFunction({ AppUserLayers.ExperienceDetailsPageExposureLayer }, function(p69)
+					v27, v11399 = UseUserExperimentFunction({ AppUserLayers.ExperienceDetailsPageExposureLayer }, function(p69)
 						-- upvalues: AppUserLayers (upval), FFlagLuaAppEdpMediaGalleryRedesignIxp (upval), FFlagLuaAppEdpMediaGalleryVideoPreviewIxp (upval)
 						local v29 = p69[AppUserLayers.ExperienceDetailsPageExposureLayer] or {}
 						local MediaGalleryRedesignEnabled = if FFlagLuaAppEdpMediaGalleryRedesignIxp then v29.MediaGalleryRedesignEnabled else nil
@@ -61509,7 +61512,7 @@ return table.freeze({
 				local v30 = nil
 				
 				if FFlagLuaAppUnifyPlayButtonAllSurfacesIxp then
-					v29, v11399 = UseUserExperimentFunction({ AppUserLayers.PlayButtonUXExposureLayer }, function(p69)
+					v29, v11401 = UseUserExperimentFunction({ AppUserLayers.PlayButtonUXExposureLayer }, function(p69)
 						-- upvalues: AppUserLayers (upval)
 						local v31 = p69[AppUserLayers.PlayButtonUXExposureLayer] or {}
 						
@@ -61928,7 +61931,7 @@ return table.freeze({
 						WebViewStateTracker.updateMetadata(FPsResult, Title, IsVisible)
 					end, { FPsResult, Title, IsVisible })
 				end
-				local function v11497()
+				local function v11499()
 					-- upvalues: WebViewStateTracker (upval), ScreenGui (copy)
 					WebViewStateTracker.markClosed()
 					
@@ -61937,8 +61940,8 @@ return table.freeze({
 					end
 				end
 				
-				local function v11498(Title)
-					-- upvalues: HttpService (upval), FPsResult (copy), SearchParams (copy), IsNotTransitionAnimationMatch (copy), FPlResult (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), ScreenGui (copy), ReactModule (upval), FLA (upval), IsVisible (copy), DisplayOrder (copy), FLx (upval), FFlagEnableWebViewStateTracker (upval), EnableWebViewStateTrackerInGenericWebPageWrapper (upval), v11497 (copy)
+				local function v11500(Title)
+					-- upvalues: HttpService (upval), FPsResult (copy), SearchParams (copy), IsNotTransitionAnimationMatch (copy), FPlResult (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), ScreenGui (copy), ReactModule (upval), FLA (upval), IsVisible (copy), DisplayOrder (copy), FLx (upval), FFlagEnableWebViewStateTracker (upval), EnableWebViewStateTrackerInGenericWebPageWrapper (upval), v11499 (copy)
 					return ReactModule.createElement(FLA, {
 						isVisible = IsVisible,
 						DisplayOrder = DisplayOrder,
@@ -61951,13 +61954,13 @@ return table.freeze({
 							showDomainAsTitle = if FFlagLuaAppEnableNxMRoduxApportioning then ScreenGui.showDomainAsTitle else nil
 						}),
 						notificationType = FLx.OPEN_CUSTOM_WEBVIEW,
-						onClose = if FFlagEnableWebViewStateTracker and EnableWebViewStateTrackerInGenericWebPageWrapper then v11497 else ScreenGui.onClose
+						onClose = if FFlagEnableWebViewStateTracker and EnableWebViewStateTrackerInGenericWebPageWrapper then v11499 else ScreenGui.onClose
 					})
 				end
 				
-				return if TitleKey == nil or Title ~= nil then v11498(Title) else EyN({ title = TitleKey })(function(p68)
-					-- upvalues: v11498 (copy)
-					return v11498(p68.title)
+				return if TitleKey == nil or Title ~= nil then v11500(Title) else EyN({ title = TitleKey })(function(p68)
+					-- upvalues: v11500 (copy)
+					return v11500(p68.title)
 				end)
 			end
 			
@@ -65491,7 +65494,7 @@ return table.freeze({
 					})
 				}
 				
-				local function v12109(p70)
+				local function v12111(p70)
 					-- upvalues: p69 (copy), config (copy), Eyc (upval), GXn (upval), GXo (upval), AppTheme (copy), DJb (upval)
 					if p69.state.showingBrowser or p69.state.hasAuthenticated then
 						config.LoadingBar = Eyc.createElement(GXn)
@@ -65521,7 +65524,7 @@ return table.freeze({
 					}, config)
 				end
 				
-				return if EyO() then EyN({ loginText = "Authentication.Login.Action.WeChatLogin" })(v12109) else v12109({
+				return if EyO() then EyN({ loginText = "Authentication.Login.Action.WeChatLogin" })(v12111) else v12111({
 					loginText = Localization:Format("Authentication.Login.Action.WeChatLogin")
 				})
 			end
@@ -65562,7 +65565,7 @@ return table.freeze({
 				local Url = p69.props.url
 				local OnClose = p69.props.onClose
 				
-				local function v12121(p70)
+				local function v12123(p70)
 					-- upvalues: RoactModule (upval), FLA (upval), IsVisible (copy), DisplayOrder (copy), Url (copy), FLx (upval), OnClose (copy)
 					return if game:GetEngineFeature("SetWebViewTitle") then RoactModule.createElement(FLA, {
 						titleText = p70.titleText,
@@ -65582,8 +65585,8 @@ return table.freeze({
 				end
 				
 				return EyN({ titleText = "CommonUI.Features.Label.Profile" })(function(p70)
-					-- upvalues: v12121 (copy)
-					return v12121(p70)
+					-- upvalues: v12123 (copy)
+					return v12123(p70)
 				end)
 			end
 			
@@ -65647,7 +65650,7 @@ return table.freeze({
 				assert(TransitionAnimation == nil or (TransitionAnimation == FPm.None or FPlResult ~= nil), string.format("Unhandled transition animation: %q", (tostring(TransitionAnimation))))
 				local IsNotTransitionAnimationMatch = TransitionAnimation ~= FPm.None
 				
-				local function v12146(Title)
+				local function v12148(Title)
 					-- upvalues: HttpService (upval), FPsResult (copy), IsNotTransitionAnimationMatch (copy), FPlResult (copy), ReactModule (upval), FLA (upval), IsVisible (copy), DisplayOrder (copy), NotificationType (copy), OnClose (copy)
 					return ReactModule.createElement(FLA, {
 						isVisible = IsVisible,
@@ -65663,9 +65666,9 @@ return table.freeze({
 					})
 				end
 				
-				return if TitleKey == nil or Title ~= nil then v12146(Title) else EyN({ title = TitleKey })(function(p69)
-					-- upvalues: v12146 (copy)
-					return v12146(p69.title)
+				return if TitleKey == nil or Title ~= nil then v12148(Title) else EyN({ title = TitleKey })(function(p69)
+					-- upvalues: v12148 (copy)
+					return v12148(p69.title)
 				end)
 			end
 			
@@ -65703,7 +65706,7 @@ return table.freeze({
 				local Url = p69.props.url
 				local OnClose = p69.props.onClose
 				
-				local function v12158(p70)
+				local function v12160(p70)
 					-- upvalues: RoactModule (upval), FLA (upval), IsVisible (copy), DisplayOrder (copy), Url (copy), FLx (upval), OnClose (copy)
 					return if game:GetEngineFeature("SetWebViewTitle") then RoactModule.createElement(FLA, {
 						titleText = p70.titleText,
@@ -65723,8 +65726,8 @@ return table.freeze({
 				end
 				
 				return EyN({ titleText = "Feature.GameDetails.Label.ReportAbuse" })(function(p70)
-					-- upvalues: v12158 (copy)
-					return v12158(p70)
+					-- upvalues: v12160 (copy)
+					return v12160(p70)
 				end)
 			end
 			
@@ -67174,7 +67177,7 @@ return table.freeze({
 					skipAction = "MobilePlatform.TutorialUpsell.Action.Skip"
 				})
 				
-				local function v12367(EventName)
+				local function v12369(EventName)
 					-- upvalues: GYk (upval), TutorialUpsellEventThrottleHundredthsPercent (upval)
 					return {
 						description = "Tutorial upsell screen event",
@@ -67186,14 +67189,14 @@ return table.freeze({
 					}
 				end
 				
-				local function v12368(ButtonName)
-					-- upvalues: TelemetryService (upval), v12367 (copy), GYp (upval)
-					TelemetryService:LogEvent(v12367(GYp.EVENT_BUTTON_CLICK_EVENT), { customFields = { buttonName = ButtonName } })
+				local function v12370(ButtonName)
+					-- upvalues: TelemetryService (upval), v12369 (copy), GYp (upval)
+					TelemetryService:LogEvent(v12369(GYp.EVENT_BUTTON_CLICK_EVENT), { customFields = { buttonName = ButtonName } })
 				end
 				
 				GYl.useEffect(function()
-					-- upvalues: TelemetryService (upval), v12367 (copy), GYp (upval)
-					TelemetryService:LogEvent(v12367(GYp.EVENT_SCREEN_IMPRESSION_EVENT), {})
+					-- upvalues: TelemetryService (upval), v12369 (copy), GYp (upval)
+					TelemetryService:LogEvent(v12369(GYp.EVENT_SCREEN_IMPRESSION_EVENT), {})
 				end, {})
 				GYl.useEffect(function()
 					-- upvalues: UseStateResult (copy), SetDarkThemeOverrideFunction (upval)
@@ -67245,8 +67248,8 @@ return table.freeze({
 								text = UseLocalizationResult.beginTutorialAction,
 								variant = ButtonVariant.Emphasis,
 								onActivated = function()
-									-- upvalues: v12368 (copy), GYp (upval), ExperienceService (upval), TutorialUpsellPlaceId (upval), UseDispatchResult (copy), p70 (copy), AppPage (upval), UseStateResult2 (copy), ClearThemeOverrideFunction (upval)
-									v12368(GYp.EVENT_BUTTON_CLICK_EVENT_BTN.START)
+									-- upvalues: v12370 (copy), GYp (upval), ExperienceService (upval), TutorialUpsellPlaceId (upval), UseDispatchResult (copy), p70 (copy), AppPage (upval), UseStateResult2 (copy), ClearThemeOverrideFunction (upval)
+									v12370(GYp.EVENT_BUTTON_CLICK_EVENT_BTN.START)
 									ExperienceService:LaunchExperience({ placeId = tonumber(TutorialUpsellPlaceId) }, "TutorialUpsell", function()
 										-- upvalues: UseDispatchResult (upval), p70 (upval), AppPage (upval)
 										UseDispatchResult(p70.resetNavigationHistory({ { name = AppPage.Home } }))
@@ -67261,8 +67264,8 @@ return table.freeze({
 								text = UseLocalizationResult.skipAction,
 								variant = ButtonVariant.Standard,
 								onActivated = function()
-									-- upvalues: v12368 (copy), GYp (upval), UseDispatchResult (copy), p70 (copy), AppPage (upval), UseStateResult2 (copy), ClearThemeOverrideFunction (upval)
-									v12368(GYp.EVENT_BUTTON_CLICK_EVENT_BTN.SKIP)
+									-- upvalues: v12370 (copy), GYp (upval), UseDispatchResult (copy), p70 (copy), AppPage (upval), UseStateResult2 (copy), ClearThemeOverrideFunction (upval)
+									v12370(GYp.EVENT_BUTTON_CLICK_EVENT_BTN.SKIP)
 									UseDispatchResult(p70.resetNavigationHistory({ { name = AppPage.Home } }))
 									UseStateResult2(true)
 									ClearThemeOverrideFunction()
@@ -69345,12 +69348,12 @@ return table.freeze({
 			local PartialPageModal = UIBloxModule.App.Dialog.Modal.PartialPageModal
 			local GZv = Tbl1.loadModule("gZv")
 			
-			local function v12745(p71)
+			local function v12747(p71)
 				return p71.ScreenSize
 			end
 			
 			local v27 = Tbl1.loadModule("gYV")((Tbl1.loadModule("gYW")(function(p71)
-				-- upvalues: UseNavigationFunction (copy), EzS (copy), FQL (copy), GMJ (copy), UseStyleFunction (copy), UseDesignTokensFunction (copy), GetIconSizeFunction (copy), IconSize (copy), GZs (copy), Egy (copy), UseSelectorFunction (copy), v12745 (copy), ReactModule (copy), Eol (copy), PartialPageModal (copy), ButtonType (copy), NormalizeFontFaceFunction (copy), GZv (copy), ImageSetLabel (copy), Images (copy)
+				-- upvalues: UseNavigationFunction (copy), EzS (copy), FQL (copy), GMJ (copy), UseStyleFunction (copy), UseDesignTokensFunction (copy), GetIconSizeFunction (copy), IconSize (copy), GZs (copy), Egy (copy), UseSelectorFunction (copy), v12747 (copy), ReactModule (copy), Eol (copy), PartialPageModal (copy), ButtonType (copy), NormalizeFontFaceFunction (copy), GZv (copy), ImageSetLabel (copy), Images (copy)
 				local UseNavigationResult = UseNavigationFunction()
 				local EzSResult = EzS(FQL)
 				local GMJResult = GMJ({
@@ -69365,7 +69368,7 @@ return table.freeze({
 				local IconSize1 = GetIconSizeFunction(IconSize.Small)
 				local LookId = p71.lookId
 				local GZsResult = GZs(LookId, Egy.ItemType.Look, true, nil, nil)
-				local UseSelectorResult = UseSelectorFunction(v12745)
+				local UseSelectorResult = UseSelectorFunction(v12747)
 				local UseResult = ReactModule.useCallback(function()
 					-- upvalues: Eol (upval), UseNavigationResult (copy)
 					Eol.closeOverlay(UseNavigationResult)
@@ -70936,8 +70939,8 @@ return table.freeze({
 				local PolicySpecifiedSellerName = p71:getPolicySpecifiedSellerName(p71.props.sellerName)
 				local Name = ItemData and ItemData.name or ""
 				local FreeDescriptionText = nil
-				local FreeConfirmButtonText = nil
 				local FreeTitleText = nil
+				local FreeConfirmButtonText = nil
 				
 				if (PriceInRobux or "") == 0 then
 					FreeTitleText = p72.freeTitleText
@@ -72688,7 +72691,7 @@ return table.freeze({
 				end
 			end
 			
-			local function v13408(p76, AssetPurchaseStatus, Callback, SuccessCount: number, FailureCount: number, List)
+			local function v13410(p76, AssetPurchaseStatus, Callback, SuccessCount: number, FailureCount: number, List)
 				for i, value in AssetPurchaseStatus do
 					if value == "Success" or value == "AlreadyOwned" then
 						SuccessCount += 1
@@ -72786,9 +72789,9 @@ return table.freeze({
 			end
 			
 			return function(p79, Text, TotalRobux, p80)
-				-- upvalues: PerformFetch (copy), EgF (copy), getPurchaseInfoForLookId (copy), HttpService (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (copy), Egy (copy), CryoModule (copy), WidgetConstants (copy), FFlagAXCatalogMakeupSupport (copy), Emp (copy), IsEconomicRestrictionResponseFunction (copy), PromiseModule (copy), v13408 (copy), EgW (copy), Ehk (copy), DJn (copy), FQf (copy), Emo (copy), FFlagSignalsNavP3gAvatarExperience (copy), GetLegacyNavigationStoreFunction (copy), FFlagUseNavigationSelectors (copy), Selectors (copy), AvatarScreenProperties (copy), AXUnifiedSubsetOfLook (copy), UnifiedEventLogEnums (copy), CartIdService (copy), FFlagAXUnifiedEventStrictPayloads (copy), MapAnalyticsMetadataFieldsFunction (copy), SendUnifiedEventForDeferredActionFunction (copy), GetWidgetAttributionFieldsFunction (copy), UnifiedSelectionListStore (copy), FFlagAXFixPurchaseSurfaceLogging (copy), ItemTypeEnum (copy), Egh (copy), config (copy)
+				-- upvalues: PerformFetch (copy), EgF (copy), getPurchaseInfoForLookId (copy), HttpService (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (copy), Egy (copy), CryoModule (copy), WidgetConstants (copy), FFlagAXCatalogMakeupSupport (copy), Emp (copy), IsEconomicRestrictionResponseFunction (copy), PromiseModule (copy), v13410 (copy), EgW (copy), Ehk (copy), DJn (copy), FQf (copy), Emo (copy), FFlagSignalsNavP3gAvatarExperience (copy), GetLegacyNavigationStoreFunction (copy), FFlagUseNavigationSelectors (copy), Selectors (copy), AvatarScreenProperties (copy), AXUnifiedSubsetOfLook (copy), UnifiedEventLogEnums (copy), CartIdService (copy), FFlagAXUnifiedEventStrictPayloads (copy), MapAnalyticsMetadataFieldsFunction (copy), SendUnifiedEventForDeferredActionFunction (copy), GetWidgetAttributionFieldsFunction (copy), UnifiedSelectionListStore (copy), FFlagAXFixPurchaseSurfaceLogging (copy), ItemTypeEnum (copy), Egh (copy), config (copy)
 				return PerformFetch.Single(EgF.PurchaseProductKey .. Text, function(p81)
-					-- upvalues: getPurchaseInfoForLookId (upval), Text (copy), HttpService (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), Egy (upval), CryoModule (upval), TotalRobux (copy), p80 (copy), WidgetConstants (upval), FFlagAXCatalogMakeupSupport (upval), Emp (upval), p79 (copy), IsEconomicRestrictionResponseFunction (upval), PromiseModule (upval), v13408 (upval), EgW (upval), Ehk (upval), DJn (upval), FQf (upval), Emo (upval), FFlagSignalsNavP3gAvatarExperience (upval), GetLegacyNavigationStoreFunction (upval), FFlagUseNavigationSelectors (upval), Selectors (upval), AvatarScreenProperties (upval), AXUnifiedSubsetOfLook (upval), UnifiedEventLogEnums (upval), CartIdService (upval), FFlagAXUnifiedEventStrictPayloads (upval), MapAnalyticsMetadataFieldsFunction (upval), SendUnifiedEventForDeferredActionFunction (upval), GetWidgetAttributionFieldsFunction (upval), UnifiedSelectionListStore (upval), FFlagAXFixPurchaseSurfaceLogging (upval), ItemTypeEnum (upval), Egh (upval), config (upval)
+					-- upvalues: getPurchaseInfoForLookId (upval), Text (copy), HttpService (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), Egy (upval), CryoModule (upval), TotalRobux (copy), p80 (copy), WidgetConstants (upval), FFlagAXCatalogMakeupSupport (upval), Emp (upval), p79 (copy), IsEconomicRestrictionResponseFunction (upval), PromiseModule (upval), v13410 (upval), EgW (upval), Ehk (upval), DJn (upval), FQf (upval), Emo (upval), FFlagSignalsNavP3gAvatarExperience (upval), GetLegacyNavigationStoreFunction (upval), FFlagUseNavigationSelectors (upval), Selectors (upval), AvatarScreenProperties (upval), AXUnifiedSubsetOfLook (upval), UnifiedEventLogEnums (upval), CartIdService (upval), FFlagAXUnifiedEventStrictPayloads (upval), MapAnalyticsMetadataFieldsFunction (upval), SendUnifiedEventForDeferredActionFunction (upval), GetWidgetAttributionFieldsFunction (upval), UnifiedSelectionListStore (upval), FFlagAXFixPurchaseSurfaceLogging (upval), ItemTypeEnum (upval), Egh (upval), config (upval)
 					local _, PurchaseInfoForLookId2, PurchaseInfoForLookId3, PurchaseInfoForLookId4, PurchaseInfoForLookId5 = getPurchaseInfoForLookId(p81, Text)
 					local Guid = HttpService:GenerateGUID(false)
 					local JoinResult = nil
@@ -72819,7 +72822,7 @@ return table.freeze({
 						end
 					until true
 					return PurchaseLookV2Result:andThen(function(Result)
-						-- upvalues: IsEconomicRestrictionResponseFunction (upval), PromiseModule (upval), p81 (copy), Text (upval), Egy (upval), FFlagAXCatalogMakeupSupport (upval), v13408 (upval), EgW (upval), Ehk (upval), p79 (upval), DJn (upval), FQf (upval), JoinResult (ref), Emo (upval), FFlagSignalsNavP3gAvatarExperience (upval), GetLegacyNavigationStoreFunction (upval), FFlagUseNavigationSelectors (upval), Selectors (upval), AvatarScreenProperties (upval), AXUnifiedSubsetOfLook (upval), CryoModule (upval), UnifiedEventLogEnums (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), CartIdService (upval), TotalRobux (upval), FFlagAXUnifiedEventStrictPayloads (upval), MapAnalyticsMetadataFieldsFunction (upval), SendUnifiedEventForDeferredActionFunction (upval), GetWidgetAttributionFieldsFunction (upval), UnifiedSelectionListStore (upval), p80 (upval), WidgetConstants (upval), FFlagAXFixPurchaseSurfaceLogging (upval), ItemTypeEnum (upval), Emp (upval), Egh (upval), config (upval)
+						-- upvalues: IsEconomicRestrictionResponseFunction (upval), PromiseModule (upval), p81 (copy), Text (upval), Egy (upval), FFlagAXCatalogMakeupSupport (upval), v13410 (upval), EgW (upval), Ehk (upval), p79 (upval), DJn (upval), FQf (upval), JoinResult (ref), Emo (upval), FFlagSignalsNavP3gAvatarExperience (upval), GetLegacyNavigationStoreFunction (upval), FFlagUseNavigationSelectors (upval), Selectors (upval), AvatarScreenProperties (upval), AXUnifiedSubsetOfLook (upval), CryoModule (upval), UnifiedEventLogEnums (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), CartIdService (upval), TotalRobux (upval), FFlagAXUnifiedEventStrictPayloads (upval), MapAnalyticsMetadataFieldsFunction (upval), SendUnifiedEventForDeferredActionFunction (upval), GetWidgetAttributionFieldsFunction (upval), UnifiedSelectionListStore (upval), p80 (upval), WidgetConstants (upval), FFlagAXFixPurchaseSurfaceLogging (upval), ItemTypeEnum (upval), Emp (upval), Egh (upval), config (upval)
 						local ResponseBody = Result.responseBody
 						local IsSuccess: boolean = ResponseBody.purchaseLookStatus == "Success" or ResponseBody.purchaseLookStatus == "PartialSuccess"
 						
@@ -72858,8 +72861,8 @@ return table.freeze({
 								end
 							end
 							local v27, v28
-							v27, v28, List = v13408(p81, ResponseBody.assetPurchaseStatus, EgW, SuccessCount, FailureCount, List)
-							SuccessCount, FailureCount, List1 = v13408(p81, ResponseBody.bundlePurchaseStatus, Ehk, v27, v28, List1)
+							v27, v28, List = v13410(p81, ResponseBody.assetPurchaseStatus, EgW, SuccessCount, FailureCount, List)
+							SuccessCount, FailureCount, List1 = v13410(p81, ResponseBody.bundlePurchaseStatus, Ehk, v27, v28, List1)
 						until true
 						local v29 = p79
 						local LocalUserId = p81:getState().LocalUserId
@@ -72878,7 +72881,7 @@ return table.freeze({
 						if JoinResult then
 							Query = JoinResult.query
 						else
-							Query, v30, v31, v32, v13463 = Emo.getAvatarsTabAnalyticsInfo(State)
+							Query, v30, v31, v32, v13465 = Emo.getAvatarsTabAnalyticsInfo(State)
 						end
 						pcall(function()
 							-- upvalues: FFlagSignalsNavP3gAvatarExperience (upval), GetLegacyNavigationStoreFunction (upval), FFlagUseNavigationSelectors (upval), Selectors (upval), p81 (upval), AvatarScreenProperties (upval), AXUnifiedSubsetOfLook (upval), JoinResult (upval), List (ref), List1 (ref), CryoModule (upval), UnifiedEventLogEnums (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), CartIdService (upval), Text (upval), Query (ref), TotalRobux (upval), FFlagAXUnifiedEventStrictPayloads (upval), MapAnalyticsMetadataFieldsFunction (upval), SendUnifiedEventForDeferredActionFunction (upval), GetWidgetAttributionFieldsFunction (upval)
@@ -73462,7 +73465,7 @@ return table.freeze({
 					UseStateResult2_2(not UseStateResult3)
 				end
 				
-				local function v13606(p83)
+				local function v13608(p83)
 					-- upvalues: GMJResult (copy), DJc (upval), UseDispatchResult (copy), DOy (upval)
 					if p83 then
 						UseDispatchResult(DOy({
@@ -73476,7 +73479,7 @@ return table.freeze({
 					end
 				end
 				
-				local function v13607()
+				local function v13609()
 					-- upvalues: GMJResult (copy), DJc (upval), UseDispatchResult (copy), DOy (upval)
 					UseDispatchResult(DOy({
 						isLocalized = true,
@@ -73544,20 +73547,20 @@ return table.freeze({
 				end
 				
 				local function handleSaveAsCharacter()
-					-- upvalues: UseStateResult3 (copy), UseSelectorResult5 (copy), AXDefaultCharacterName (upval), FFlagAXCatalogMakeupSupport (upval), UseSelectorResult4 (copy), Egy (upval), UseDispatchResult (copy), SaveAsMakeupLookThunkFunction (upval), EzSResult (copy), UseSelectorResult2 (copy), AXDisableCharacterSaveToast (upval), v13607 (copy), Haf (upval), EzSResult2 (copy), v13606 (copy), UseSelectorResult3 (copy)
+					-- upvalues: UseStateResult3 (copy), UseSelectorResult5 (copy), AXDefaultCharacterName (upval), FFlagAXCatalogMakeupSupport (upval), UseSelectorResult4 (copy), Egy (upval), UseDispatchResult (copy), SaveAsMakeupLookThunkFunction (upval), EzSResult (copy), UseSelectorResult2 (copy), AXDisableCharacterSaveToast (upval), v13609 (copy), Haf (upval), EzSResult2 (copy), v13608 (copy), UseSelectorResult3 (copy)
 					if not UseStateResult3 then return end
 					local UseSelectorResult = if UseSelectorResult5 then UseSelectorResult5 else AXDefaultCharacterName
 					
-					local function v13623(): boolean
+					local function v13625(): boolean
 						return true
 					end
 					
 					if FFlagAXCatalogMakeupSupport and UseSelectorResult4 == Egy.LookType.Makeup then
-						UseDispatchResult(SaveAsMakeupLookThunkFunction(EzSResult, UseSelectorResult, UseSelectorResult2, if AXDisableCharacterSaveToast then nil else v13607))
+						UseDispatchResult(SaveAsMakeupLookThunkFunction(EzSResult, UseSelectorResult, UseSelectorResult2, if AXDisableCharacterSaveToast then nil else v13609))
 						
 						return
 					else
-						UseDispatchResult(Haf(UseSelectorResult, EzSResult2, v13623, if AXDisableCharacterSaveToast then nil else v13606, UseSelectorResult3))
+						UseDispatchResult(Haf(UseSelectorResult, EzSResult2, v13625, if AXDisableCharacterSaveToast then nil else v13608, UseSelectorResult3))
 					end
 				end
 				
@@ -73762,8 +73765,8 @@ return table.freeze({
 				local config = { numItems = NumItems }
 				local FeatureAvatarLabelOutfitPurchaseSuccess = Localization:Format("Feature.Avatar.Label.OutfitPurchaseSuccess", config)
 				local FeatureAvatarLabelOutfitPurchaseFailure = Localization:Format("Feature.Avatar.Label.OutfitPurchaseFailure", config)
-				local ToastMessage = nil
 				local InformationMessage = nil
+				local ToastMessage = nil
 				
 				if p86 then
 					ToastMessage = FeatureAvatarLabelOutfitPurchaseSuccess
@@ -77899,7 +77902,7 @@ return table.freeze({
 		end
 		
 		function Tbl1.hbq()
-			local function v14392(Character): boolean
+			local function v14394(Character): boolean
 				local Humanoid = Character.Humanoid
 				
 				if not Humanoid then
@@ -77916,10 +77919,10 @@ return table.freeze({
 			end
 			
 			return function(p91)
-				-- upvalues: v14392 (copy)
+				-- upvalues: v14394 (copy)
 				local CurrentCharacter = p91.AvatarExperience.AvatarScene.Character.CurrentCharacter
 				
-				return if CurrentCharacter then v14392(CurrentCharacter) else false
+				return if CurrentCharacter then v14394(CurrentCharacter) else false
 			end
 		end
 		
@@ -79044,7 +79047,7 @@ return table.freeze({
 			local GetFFlagDSALuaGeoGateBEDUIDevModeFunction = Wv.GetFFlagDSALuaGeoGateBEDUIDevMode
 			local ActionTypes = HbI.ActionTypes
 			
-			local function v14562(ReportEntryPoint)
+			local function v14564(ReportEntryPoint)
 				-- upvalues: Hby (copy)
 				return if ReportEntryPoint == Hby.REPORT_ENTRYPOINT.Profile or ReportEntryPoint == Hby.REPORT_ENTRYPOINT.Chat then Hby.BEDUI_FETCH_CONTEXT.Profile elseif ReportEntryPoint == Hby.REPORT_ENTRYPOINT.ExperienceDetails then Hby.BEDUI_FETCH_CONTEXT.Experience elseif ReportEntryPoint == Hby.REPORT_ENTRYPOINT.Item then Hby.BEDUI_FETCH_CONTEXT.Item elseif ReportEntryPoint == Hby.REPORT_ENTRYPOINT.Notification then Hby.BEDUI_FETCH_CONTEXT.Notification else ""
 			end
@@ -79063,7 +79066,7 @@ return table.freeze({
 				statusSecondaryText = ""
 			}
 			
-			local function v14565(p91, p92)
+			local function v14567(p91, p92)
 				-- upvalues: GetFFlagLuafiedReportErrorStatesFunction (copy), Tbl (copy), Hby (copy)
 				if not GetFFlagLuafiedReportErrorStatesFunction() then
 					return p91
@@ -79099,23 +79102,23 @@ return table.freeze({
 			end
 			
 			return function(p91)
-				-- upvalues: UseDispatchFunction (copy), ReactModule (copy), v14565 (copy), Tbl (copy), ActionTypes (copy), v14562 (copy), Hby (copy), GetFFlagDSALuaGeoGateBEDUIDevModeFunction (copy), IsShowEUDSAIllegalContentReportingLinkFunction (copy), IsInDSAFeaturesOverrideListFunction (copy), NewResult (copy), DOE (copy), TutilsModule (copy), DOy (copy), HbI (copy), HbG (copy), GetFFlagLuafiedReportErrorStatesFunction (copy), Hbv (copy)
+				-- upvalues: UseDispatchFunction (copy), ReactModule (copy), v14567 (copy), Tbl (copy), ActionTypes (copy), v14564 (copy), Hby (copy), GetFFlagDSALuaGeoGateBEDUIDevModeFunction (copy), IsShowEUDSAIllegalContentReportingLinkFunction (copy), IsInDSAFeaturesOverrideListFunction (copy), NewResult (copy), DOE (copy), TutilsModule (copy), DOy (copy), HbI (copy), HbG (copy), GetFFlagLuafiedReportErrorStatesFunction (copy), Hbv (copy)
 				local UseDispatchResult = UseDispatchFunction()
 				local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 				local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 				local UseStateResult3, UseStateResult2_2 = ReactModule.useState({})
 				local UseStateResult4, UseStateResult2_3 = ReactModule.useState({})
-				local UseReducerResult, UseReducerResult2 = ReactModule.useReducer(v14565, table.clone(Tbl))
+				local UseReducerResult, UseReducerResult2 = ReactModule.useReducer(v14567, table.clone(Tbl))
 				local ReportEntryPoint = p91.reportData.reportEntryPoint
 				ReactModule.useEffect(function()
-					-- upvalues: UseReducerResult2 (copy), p91 (copy), ActionTypes (upval), ReportEntryPoint (copy), v14562 (upval), Hby (upval), GetFFlagDSALuaGeoGateBEDUIDevModeFunction (upval), IsShowEUDSAIllegalContentReportingLinkFunction (upval), IsInDSAFeaturesOverrideListFunction (upval), UseDispatchResult (copy), NewResult (upval), UseStateResult2 (copy), UseStateResult2_1 (copy), DOE (upval), TutilsModule (upval)
+					-- upvalues: UseReducerResult2 (copy), p91 (copy), ActionTypes (upval), ReportEntryPoint (copy), v14564 (upval), Hby (upval), GetFFlagDSALuaGeoGateBEDUIDevModeFunction (upval), IsShowEUDSAIllegalContentReportingLinkFunction (upval), IsInDSAFeaturesOverrideListFunction (upval), UseDispatchResult (copy), NewResult (upval), UseStateResult2 (copy), UseStateResult2_1 (copy), DOE (upval), TutilsModule (upval)
 					UseReducerResult2({ type = "BEDUI_LOADING" })
 					p91.analyticsDispatch({
 						type = ActionTypes.SET_BASIC_INFO,
 						dialogEntryPoint = ReportEntryPoint,
 						platform = p91.reportSurface
 					})
-					local Context = v14562(ReportEntryPoint)
+					local Context = v14564(ReportEntryPoint)
 					
 					if Context ~= "" then
 						local V1 = Hby.BEDUI_VERSIONS.V1
@@ -79872,7 +79875,7 @@ return table.freeze({
 					Eol.closeOverlay(p92.navigation)
 				end
 				
-				local function v14742()
+				local function v14744()
 					-- upvalues: UseSelectorResult1 (copy), FQA (upval), UseDispatchResult (copy), Hcf (upval), EzSResult (copy), EnG (upval)
 					local LastSuccessfulPoseEmoteAssetId = UseSelectorResult1.ProfilePictureParams.lastSuccessfulPoseEmoteAssetId
 					local YRotDegFromSliderValue = FQA.getYRotDegFromSliderValue(UseSelectorResult1.CameraSliders.rotateSliderValue)
@@ -79882,8 +79885,8 @@ return table.freeze({
 				end
 				
 				local function OnActivated1()
-					-- upvalues: v14742 (copy), p92 (copy), AvatarScreen (upval)
-					v14742()
+					-- upvalues: v14744 (copy), p92 (copy), AvatarScreen (upval)
+					v14744()
 					
 					if p92.onBack then
 						p92.onBack()
@@ -80835,18 +80838,18 @@ return table.freeze({
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local UseSelectorFunction = Tbl1.resolveChunk("bundled").loadModule("dPU").Hooks.RoactRodux.useSelector
 			
-			local function v14910(p93)
+			local function v14912(p93)
 				return p93.AvatarExperience.AvatarEditor.OutfitInfos
 			end
 			
-			local function v14911(p93)
+			local function v14913(p93)
 				return p93.AvatarExperience.AvatarEditor.Character.OwnedItemIdsBySubtype
 			end
 			
 			return function(p93, p94)
-				-- upvalues: UseSelectorFunction (copy), v14910 (copy), v14911 (copy), ReactModule (copy), FQp (copy)
-				local UseSelectorResult = UseSelectorFunction(v14910)
-				local UseSelectorResult1 = UseSelectorFunction(v14911)
+				-- upvalues: UseSelectorFunction (copy), v14912 (copy), v14913 (copy), ReactModule (copy), FQp (copy)
+				local UseSelectorResult = UseSelectorFunction(v14912)
+				local UseSelectorResult1 = UseSelectorFunction(v14913)
 				
 				return ReactModule.useCallback(function(p95)
 					-- upvalues: FQp (upval), UseSelectorResult1 (copy), UseSelectorResult (copy), p93 (copy), p94 (copy)
@@ -84307,12 +84310,12 @@ return table.freeze({
 			local IconsActionsInfoSmall = Images["icons/actions/info_small"] or "LuaApp/icons/GameDetails/actions/info_small"
 			local _Vector2_1 = Vector2.new(18, 18)
 			
-			local function v15581(p102)
+			local function v15583(p102)
 				return p102.ScreenSize
 			end
 			
 			return (ReactModule.forwardRef(function(Label, Ref)
-				-- upvalues: UseNavigationFunction (copy), UseSelectorFunction (copy), v15581 (copy), UseStyleFunction (copy), UseSelectionCursorFunction (copy), CursorKind (copy), GMJ (copy), _Vector2 (copy), Focusable (copy), ReactModule (copy), AvatarScreen (copy), RoactNavigationModule (copy), NormalizeFontFaceFunction (copy), ImageSetLabel (copy), _Vector2_1 (copy), IconsActionsInfoSmall (copy), FOg (copy), IconsNavigationPushRightSmall (copy)
+				-- upvalues: UseNavigationFunction (copy), UseSelectorFunction (copy), v15583 (copy), UseStyleFunction (copy), UseSelectionCursorFunction (copy), CursorKind (copy), GMJ (copy), _Vector2 (copy), Focusable (copy), ReactModule (copy), AvatarScreen (copy), RoactNavigationModule (copy), NormalizeFontFaceFunction (copy), ImageSetLabel (copy), _Vector2_1 (copy), IconsActionsInfoSmall (copy), FOg (copy), IconsNavigationPushRightSmall (copy)
 				local LayoutOrder = Label.LayoutOrder
 				local InfoName = Label.infoName
 				local InfoNameDetails = Label.infoNameDetails
@@ -84323,7 +84326,7 @@ return table.freeze({
 				local InfoNameDetailsTitle = Label.infoNameDetailsTitle
 				local WrapInfoData = Label.wrapInfoData
 				local UseNavigationResult = UseNavigationFunction()
-				local UseSelectorResult = UseSelectorFunction(v15581)
+				local UseSelectorResult = UseSelectorFunction(v15583)
 				local UseStyleResult = UseStyleFunction()
 				local Theme = UseStyleResult.Theme
 				local UseStyleResultFont = UseStyleResult.Font
@@ -86140,22 +86143,22 @@ return table.freeze({
 					local Type1 = p103.type
 					local SubType = p103.subType
 					
-					local function v15973()
+					local function v15975()
 						-- upvalues: WasLastInputGamepadFunction (upval), LogOnOverlayClosedFunction (upval)
 						LogOnOverlayClosedFunction("RecommendedItemsGrid", (WasLastInputGamepadFunction()))
 					end
 					
-					local function v15974()
+					local function v15976()
 						-- upvalues: p102 (upval), Id (copy), Type1 (copy), SubType (copy), p104 (copy)
 						p102.navigateToRecommendedItem(Id, Type1, SubType, p104)
 					end
 					
 					local function _()
-						-- upvalues: p102 (upval), Id (copy), Type1 (copy), v15973 (copy), v15974 (copy)
-						return p102.props.maybePromptForR15Upgrade(p102.props.navigation, Id, Type1, v15973, v15974)
+						-- upvalues: p102 (upval), Id (copy), Type1 (copy), v15975 (copy), v15976 (copy)
+						return p102.props.maybePromptForR15Upgrade(p102.props.navigation, Id, Type1, v15975, v15976)
 					end
 					
-					if not p102.props.maybePromptForR15Upgrade(p102.props.navigation, Id, Type1, v15973, v15974) then
+					if not p102.props.maybePromptForR15Upgrade(p102.props.navigation, Id, Type1, v15975, v15976) then
 						p102.navigateToRecommendedItem(Id, Type1, SubType, p104)
 						
 						return
@@ -86279,7 +86282,7 @@ return table.freeze({
 				local LayoutOrder = p102.props.LayoutOrder
 				local RecommendedItemSummaries = p102.props.recommendedItemSummaries
 				
-				local function v15986(p103)
+				local function v15988(p103)
 					-- upvalues: WithStyleFunction (upval), p102 (copy), RoactGamepadModule (upval), RoactModule (upval), LayoutOrder (copy), HeA (upval), RecommendedItemSummaries (copy), FFlagAXItemDetailsIxpExposure (upval), Emo (upval), Egy (upval)
 					return WithStyleFunction(function(p104)
 						-- upvalues: p102 (upval), RoactGamepadModule (upval), RoactModule (upval), LayoutOrder (upval), HeA (upval), RecommendedItemSummaries (upval), FFlagAXItemDetailsIxpExposure (upval), Emo (upval), p103 (copy), Egy (upval)
@@ -86316,8 +86319,8 @@ return table.freeze({
 				end
 				
 				return WithTextSizeOffsetFunction(function(p103)
-					-- upvalues: v15986 (copy)
-					return v15986(p103)
+					-- upvalues: v15988 (copy)
+					return v15988(p103)
 				end)
 			end
 			
@@ -90340,7 +90343,7 @@ return table.freeze({
 			local HeaderBar = UIBloxModule.App.Bar.HeaderBar
 			local IconsNavigationPushBack = UIBloxModule.App.ImageSet.Images["icons/navigation/pushBack"]
 			
-			local function v16798(p104)
+			local function v16800(p104)
 				-- upvalues: ReactModule (copy), IconButton (copy), IconsNavigationPushBack (copy)
 				return ReactModule.createElement(IconButton, {
 					anchorPoint = Vector2.new(0, 0),
@@ -90353,13 +90356,13 @@ return table.freeze({
 			end
 			
 			return function(p104)
-				-- upvalues: ReactModule (copy), HeaderBar (copy), v16798 (copy)
+				-- upvalues: ReactModule (copy), HeaderBar (copy), v16800 (copy)
 				return ReactModule.createElement(HeaderBar, {
 					backgroundTransparency = 1,
 					barHeight = p104.topBarHeight,
 					renderLeft = function()
-						-- upvalues: ReactModule (upval), v16798 (upval), p104 (copy)
-						return ReactModule.createElement(v16798, {
+						-- upvalues: ReactModule (upval), v16800 (upval), p104 (copy)
+						return ReactModule.createElement(v16800, {
 							navigation = p104.navigation,
 							closeFocusedScreen = p104.closeFocusedScreen
 						})
@@ -90662,15 +90665,15 @@ return table.freeze({
 			local HeU = Tbl1.loadModule("AXItemDetailsScrollingEnabledCallback")
 			local FFlagAXItemDetailsSdui = Tbl1.resolveChunk("bundled").loadModule("efX").FFlagAXItemDetailsSdui
 			
-			local function v16855()
+			local function v16857()
 				return nil
 			end
 			
 			return function(p104)
-				-- upvalues: v16855 (copy), ReactModule (copy), UseAXAnimateScrollFrameFunction (copy), FFlagAXItemDetailsSdui (copy), RoactModule (copy), HfP (copy), HeU (copy)
+				-- upvalues: v16857 (copy), ReactModule (copy), UseAXAnimateScrollFrameFunction (copy), FFlagAXItemDetailsSdui (copy), RoactModule (copy), HfP (copy), HeU (copy)
 				local RenderContentFunction = p104.renderContent
-				local RenderTopBar = p104.renderTopBar or v16855
-				local RenderBottomBar = p104.renderBottomBar or v16855
+				local RenderTopBar = p104.renderTopBar or v16857
+				local RenderBottomBar = p104.renderBottomBar or v16857
 				local TopBarHeight = p104.topBarHeight or 0
 				local BottomBarHeight = p104.bottomBarHeight or 0
 				local UseRefResult = ReactModule.useRef(nil)
@@ -90711,15 +90714,15 @@ return table.freeze({
 			local FFlagAXItemDetailsSdui = Tbl1.resolveChunk("bundled").loadModule("efX").FFlagAXItemDetailsSdui
 			local _UDim = UDim.new(1, 0)
 			
-			local function v16872()
+			local function v16874()
 				return nil
 			end
 			
 			return function(p104)
-				-- upvalues: v16872 (copy), ReactModule (copy), UseDescendantHasFocusFunction (copy), FFlagAXItemDetailsSdui (copy), GamepadUtils (copy), _UDim (copy), RunService (copy), UserInputService (copy), UseSignalStateFunction (copy), EoC (copy), RoactModule (copy), AnimatedScrollingFrame (copy), HeU (copy)
+				-- upvalues: v16874 (copy), ReactModule (copy), UseDescendantHasFocusFunction (copy), FFlagAXItemDetailsSdui (copy), GamepadUtils (copy), _UDim (copy), RunService (copy), UserInputService (copy), UseSignalStateFunction (copy), EoC (copy), RoactModule (copy), AnimatedScrollingFrame (copy), HeU (copy)
 				local RenderContentFunction = p104.renderContent
-				local RenderTopBar = p104.renderTopBar or v16872
-				local RenderBottomBar = p104.renderBottomBar or v16872
+				local RenderTopBar = p104.renderTopBar or v16874
+				local RenderBottomBar = p104.renderBottomBar or v16874
 				local TopBarHeight = p104.topBarHeight or 0
 				local BottomBarHeight = p104.bottomBarHeight or 0
 				local UseRefResult = ReactModule.useRef(nil)
@@ -92417,11 +92420,11 @@ return table.freeze({
 				toastType = DJc.InformationMessage
 			}
 			
-			local function v17295(p104)
+			local function v17297(p104)
 				return p104.AvatarExperience.Common.ItemDetailsExpanded
 			end
 			
-			local function v17296(p104): boolean
+			local function v17298(p104): boolean
 				-- upvalues: FormFactor (copy)
 				return p104.FormFactor == FormFactor.WIDE
 			end
@@ -93184,11 +93187,11 @@ return table.freeze({
 			end)((HfR(ItemDetails)))))))
 			
 			return function(p106)
-				-- upvalues: UseSelectorFunction (copy), v17295 (copy), v17296 (copy), AvatarScreen (copy), FFlagEnableSplitPane (copy), FPV (copy), EzS (copy), Eyl (copy), FQL (copy), FFlagAXItemDetailsSdui (copy), RoactAnalytics (copy), FFlagAXItemDetailsSduiBodyActions (copy), HfZ (copy), UseDispatchFunction (copy), FFlagAXDurablesForMIS (copy), GMJ (copy), ReactModule (copy), HfV (copy), HfS (copy), ItemDataFunction (copy), UseShouldFetchCartPricingForPurchasePromptFunction (copy), Hgz (copy), FocusNavigationEventNameEnum (copy), SetItemTryOnPeekViewStateFunction (copy), SetItemDetailsPeekViewStateFunction (copy), Eol (copy), FQb (copy), PeekViewState (copy), HfW (copy), UseTableWrappedCallbackRefFunction (copy), UseSignalStateFunction (copy), EoC (copy), FFlagAppIaHomeShowCampaignTab (copy), CampaignEligibility (copy), RobloxSubscriptionSignals (copy), CryoModule (copy), UseNavigationFunction (copy), UseAvatarRouteFunction (copy), AXExternalItemDetailsOverlay (copy), RoactModule (copy), AXItemDetailsShouldNotHaveQuickMenuButton (copy), v34 (ref), Hgq (copy), Emo (copy)
-				local UseSelectorResult = UseSelectorFunction(v17295)
+				-- upvalues: UseSelectorFunction (copy), v17297 (copy), v17298 (copy), AvatarScreen (copy), FFlagEnableSplitPane (copy), FPV (copy), EzS (copy), Eyl (copy), FQL (copy), FFlagAXItemDetailsSdui (copy), RoactAnalytics (copy), FFlagAXItemDetailsSduiBodyActions (copy), HfZ (copy), UseDispatchFunction (copy), FFlagAXDurablesForMIS (copy), GMJ (copy), ReactModule (copy), HfV (copy), HfS (copy), ItemDataFunction (copy), UseShouldFetchCartPricingForPurchasePromptFunction (copy), Hgz (copy), FocusNavigationEventNameEnum (copy), SetItemTryOnPeekViewStateFunction (copy), SetItemDetailsPeekViewStateFunction (copy), Eol (copy), FQb (copy), PeekViewState (copy), HfW (copy), UseTableWrappedCallbackRefFunction (copy), UseSignalStateFunction (copy), EoC (copy), FFlagAppIaHomeShowCampaignTab (copy), CampaignEligibility (copy), RobloxSubscriptionSignals (copy), CryoModule (copy), UseNavigationFunction (copy), UseAvatarRouteFunction (copy), AXExternalItemDetailsOverlay (copy), RoactModule (copy), AXItemDetailsShouldNotHaveQuickMenuButton (copy), v34 (ref), Hgq (copy), Emo (copy)
+				local UseSelectorResult = UseSelectorFunction(v17297)
 				local FromProfile = p106.navigation.state.params.fromProfile
 				local IsRouteNameMatch = p106.navigation.state.routeName == AvatarScreen.TryOnItem
-				local NoIsRouteNameMatch = if UseSelectorFunction(v17296) then (not FFlagEnableSplitPane or not FromProfile or IsRouteNameMatch or not FPV.isSupportPaneLayoutActive()) and (FromProfile and not IsRouteNameMatch) else (not FFlagEnableSplitPane or not FromProfile or IsRouteNameMatch or not FPV.isSupportPaneLayoutActive()) and UseSelectorFunction(v17296)
+				local NoIsRouteNameMatch = if UseSelectorFunction(v17298) then (not FFlagEnableSplitPane or not FromProfile or IsRouteNameMatch or not FPV.isSupportPaneLayoutActive()) and (FromProfile and not IsRouteNameMatch) else (not FFlagEnableSplitPane or not FromProfile or IsRouteNameMatch or not FPV.isSupportPaneLayoutActive()) and UseSelectorFunction(v17298)
 				local ShowFullWithNoPeekView = p106.navigation.state.params.showFullWithNoPeekView
 				local ItemId = p106.navigation.state.params.itemId
 				local ItemType = p106.navigation.state.params.itemType
@@ -94840,43 +94843,43 @@ return table.freeze({
 				toastType = Tbl1.resolveChunk("bundled").loadModule("dJd").Enums.ToastType.InformationMessage
 			}
 			
-			local function v17663(p108)
+			local function v17665(p108)
 				return p108.AvatarExperience.AvatarEditor.OutfitInfos
 			end
 			
-			local function v17664(p108)
+			local function v17666(p108)
 				return p108.AvatarExperience.Common.AssetInfos
 			end
 			
-			local function v17665(p108)
+			local function v17667(p108)
 				return p108.ScreenSize
 			end
 			
-			local function v17666(p108)
+			local function v17668(p108)
 				return p108.getCustomOutfitNames()
 			end
 			
-			local function v17667(p108)
+			local function v17669(p108)
 				return p108.getWebViewSupport()
 			end
 			
 			return function(p108)
-				-- upvalues: UseTokensFunction (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), v17663 (copy), v17664 (copy), v17665 (copy), UseLocalizationFunction (copy), FFlagAXBackgroundsInRevampedOutfitDetails (copy), FNG (copy), v17666 (copy), v17667 (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), FPL (copy), EhR (copy), ReactModule (copy), Egy (copy), FFlagAXModeratedItemsFlow (copy), InventoryItemAvailability (copy), NormalizeBackgroundIdFunction (copy), GetPageMarginFunction (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), AppPage (copy), Text (copy), NavigateDownFunction (copy), DOy (copy), config (copy)
+				-- upvalues: UseTokensFunction (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), v17665 (copy), v17666 (copy), v17667 (copy), UseLocalizationFunction (copy), FFlagAXBackgroundsInRevampedOutfitDetails (copy), FNG (copy), v17668 (copy), v17669 (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), FPL (copy), EhR (copy), ReactModule (copy), Egy (copy), FFlagAXModeratedItemsFlow (copy), InventoryItemAvailability (copy), NormalizeBackgroundIdFunction (copy), GetPageMarginFunction (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), AppPage (copy), Text (copy), NavigateDownFunction (copy), DOy (copy), config (copy)
 				local OutfitId = p108.outfitId
 				local UseTokensResult = UseTokensFunction()
 				local UseDispatchResult = UseDispatchFunction()
-				local UseSelectorResult = UseSelectorFunction(v17663)
+				local UseSelectorResult = UseSelectorFunction(v17665)
 				local UseSelectorResultEntry = if UseSelectorResult then UseSelectorResult[OutfitId] else nil
-				local UseSelectorResult1 = UseSelectorFunction(v17664)
-				local UseSelectorResult11 = UseSelectorFunction(v17665)
+				local UseSelectorResult1 = UseSelectorFunction(v17666)
+				local UseSelectorResult11 = UseSelectorFunction(v17667)
 				local UseLocalizationResult = UseLocalizationFunction({
 					details = "Feature.Avatar.Label.DetailsButton",
 					moderated = "Feature.Catalog.Message.AvatarModerationModerated",
 					pending = "Feature.Catalog.Message.AvatarModerationPending",
 					background = if FFlagAXBackgroundsInRevampedOutfitDetails then "Feature.Avatar.Label.Backgrounds" else nil
 				})
-				local FNGResult = FNG(v17666)
-				local FNGResult1 = FNG(v17667)
+				local FNGResult = FNG(v17668)
+				local FNGResult1 = FNG(v17669)
 				local RbxthumbWithTypeSizeAndOptions = GetRbxthumbWithTypeSizeAndOptionsFunction(OutfitId, Constants.RbxthumbTypes.Outfit, 420)
 				local OutfitThumbnailTransparency: number? = nil
 				local ModerationStatus = UseSelectorResultEntry and UseSelectorResultEntry.moderationStatus or nil
@@ -95063,12 +95066,12 @@ return table.freeze({
 				[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 			}
 			
-			local function v17722(p109)
+			local function v17724(p109)
 				return p109.AvatarExperience.AvatarEditor.OutfitInfos
 			end
 			
 			return function(p109)
-				-- upvalues: UseDispatchFunction (copy), UseIsSpatialFunction (copy), UseSelectorFunction (copy), GZg (copy), v17722 (copy), ReactModule (copy), FRh (copy), EhB (copy), AvatarScreen (copy), Eol (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), ReactFocusNavigationModule (copy), config (copy), UseIsDirectionalFunction (copy), FFlagAXOutfitDetailsSplitPaneWidth (copy), FPV (copy), Egy (copy)
+				-- upvalues: UseDispatchFunction (copy), UseIsSpatialFunction (copy), UseSelectorFunction (copy), GZg (copy), v17724 (copy), ReactModule (copy), FRh (copy), EhB (copy), AvatarScreen (copy), Eol (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), ReactFocusNavigationModule (copy), config (copy), UseIsDirectionalFunction (copy), FFlagAXOutfitDetailsSplitPaneWidth (copy), FPV (copy), Egy (copy)
 				local OutfitId = p109.outfitId
 				local Navigation = p109.navigation
 				local AvatarRoute = p109.avatarRoute
@@ -95076,7 +95079,7 @@ return table.freeze({
 				local UseDispatchResult = UseDispatchFunction()
 				local UseIsSpatialResult = UseIsSpatialFunction()
 				local UseSelectorResult = UseSelectorFunction(GZg)
-				local UseSelectorResult1 = UseSelectorFunction(v17722)
+				local UseSelectorResult1 = UseSelectorFunction(v17724)
 				local UseSelectorResultEntry = UseSelectorResult1 and UseSelectorResult1[OutfitId] or nil
 				ReactModule.useEffect(function()
 					-- upvalues: UseDispatchResult (copy), FRh (upval), OutfitId (copy)
@@ -99583,7 +99586,7 @@ return table.freeze({
 			
 			local config = { HttpError = Enum.HttpError.OK }
 			
-			local function v18614(p118, AssetPurchaseStatus, Callback, p119: number, p120: number, List)
+			local function v18616(p118, AssetPurchaseStatus, Callback, p119: number, p120: number, List)
 				-- upvalues: PurchaseLookItemStatusEnum (copy)
 				for i, Success in AssetPurchaseStatus do
 					if Success == PurchaseLookItemStatusEnum.Success or Success == PurchaseLookItemStatusEnum.AlreadyOwned then
@@ -99704,15 +99707,15 @@ return table.freeze({
 			end
 			
 			return function(p127, p128, p129, p130, p131, p132, p133, p134, p135, p136, p137, p138, p139, EditProfileImageAvatarRoute, p140)
-				-- upvalues: PurchaseLookStatusEnum (copy), v18614 (copy), EgW (copy), Ehk (copy), DJn (copy), FQf (copy), Emo (copy), FFlagSignalsNavP3gAvatarExperience (copy), GetLegacyNavigationStoreFunction (copy), FFlagUseNavigationSelectors (copy), Selectors (copy), AvatarScreenProperties (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy), UnifiedLoggingSurface (copy), AXUnifiedSubsetOfLook (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (copy), Egy (copy), CryoModule (copy), UnifiedEventLogEnums (copy), CartIdService (copy), FFlagAppIaHomeCampaignSubTab (copy), FFlagAXUnifiedEventStrictPayloads (copy), MapAnalyticsMetadataFieldsFunction (copy), HttpService (copy), GetWidgetAttributionFieldsFunction (copy), FFlagAXFixHomeAvatarsUnifiedPurchase (copy), SendAXCounterV2Function (copy), DiscoveryTabCategory (copy), SendUnifiedEventForDeferredActionFunction (copy), NormalizeDiscoveryPurchaseEntityFunction (copy), MutedErrorFunction (copy), UnifiedSelectionListStore (copy), FFlagSkipCompletionModalForMarketplace (copy), HhF (copy), WidgetConstants (copy), ItemTypeEnum (copy), FFlagAXFixPurchaseSurfaceLogging (copy), Emp (copy), Egh (copy), FFlagAXMomentsLookTryOnCloseAfterPurchase (copy), Haj (copy), FFlagAXLookTryOnConvertR6ToR15 (copy), handleWearAfterPurchase (copy), FFlagAXMomentsLookTryOnDelayAutoSave (copy), handleSaveAsCharacter (copy), FFlagAXUnifiedPurchasePromptMakeupLooksSaveLookType (copy), SetTimeoutFunction (copy), AXLookOutfitCreationDelayMs1 (copy), PromiseModule (copy), config (copy)
+				-- upvalues: PurchaseLookStatusEnum (copy), v18616 (copy), EgW (copy), Ehk (copy), DJn (copy), FQf (copy), Emo (copy), FFlagSignalsNavP3gAvatarExperience (copy), GetLegacyNavigationStoreFunction (copy), FFlagUseNavigationSelectors (copy), Selectors (copy), AvatarScreenProperties (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy), UnifiedLoggingSurface (copy), AXUnifiedSubsetOfLook (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (copy), Egy (copy), CryoModule (copy), UnifiedEventLogEnums (copy), CartIdService (copy), FFlagAppIaHomeCampaignSubTab (copy), FFlagAXUnifiedEventStrictPayloads (copy), MapAnalyticsMetadataFieldsFunction (copy), HttpService (copy), GetWidgetAttributionFieldsFunction (copy), FFlagAXFixHomeAvatarsUnifiedPurchase (copy), SendAXCounterV2Function (copy), DiscoveryTabCategory (copy), SendUnifiedEventForDeferredActionFunction (copy), NormalizeDiscoveryPurchaseEntityFunction (copy), MutedErrorFunction (copy), UnifiedSelectionListStore (copy), FFlagSkipCompletionModalForMarketplace (copy), HhF (copy), WidgetConstants (copy), ItemTypeEnum (copy), FFlagAXFixPurchaseSurfaceLogging (copy), Emp (copy), Egh (copy), FFlagAXMomentsLookTryOnCloseAfterPurchase (copy), Haj (copy), FFlagAXLookTryOnConvertR6ToR15 (copy), handleWearAfterPurchase (copy), FFlagAXMomentsLookTryOnDelayAutoSave (copy), handleSaveAsCharacter (copy), FFlagAXUnifiedPurchasePromptMakeupLooksSaveLookType (copy), SetTimeoutFunction (copy), AXLookOutfitCreationDelayMs1 (copy), PromiseModule (copy), config (copy)
 				return function(p141)
-					-- upvalues: p127 (copy), PurchaseLookStatusEnum (upval), v18614 (upval), EgW (upval), Ehk (upval), p129 (copy), DJn (upval), FQf (upval), p136 (ref), Emo (upval), FFlagSignalsNavP3gAvatarExperience (upval), GetLegacyNavigationStoreFunction (upval), FFlagUseNavigationSelectors (upval), Selectors (upval), EditProfileImageAvatarRoute (copy), AvatarScreenProperties (upval), FFlagAXEnableUnifiedLoggingAvatarMoment (upval), UnifiedLoggingSurface (upval), AXUnifiedSubsetOfLook (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), p130 (copy), Egy (upval), p128 (copy), CryoModule (upval), UnifiedEventLogEnums (upval), CartIdService (upval), p131 (copy), FFlagAppIaHomeCampaignSubTab (upval), p137 (copy), FFlagAXUnifiedEventStrictPayloads (upval), MapAnalyticsMetadataFieldsFunction (upval), HttpService (upval), GetWidgetAttributionFieldsFunction (upval), FFlagAXFixHomeAvatarsUnifiedPurchase (upval), SendAXCounterV2Function (upval), DiscoveryTabCategory (upval), SendUnifiedEventForDeferredActionFunction (upval), NormalizeDiscoveryPurchaseEntityFunction (upval), MutedErrorFunction (upval), UnifiedSelectionListStore (upval), FFlagSkipCompletionModalForMarketplace (upval), HhF (upval), p138 (copy), WidgetConstants (upval), ItemTypeEnum (upval), FFlagAXFixPurchaseSurfaceLogging (upval), Emp (upval), Egh (upval), FFlagAXMomentsLookTryOnCloseAfterPurchase (upval), Haj (upval), FFlagAXLookTryOnConvertR6ToR15 (upval), handleWearAfterPurchase (upval), p132 (copy), p133 (copy), p135 (copy), p134 (copy), FFlagAXMomentsLookTryOnDelayAutoSave (upval), p140 (copy), handleSaveAsCharacter (upval), p139 (copy), FFlagAXUnifiedPurchasePromptMakeupLooksSaveLookType (upval), SetTimeoutFunction (upval), AXLookOutfitCreationDelayMs1 (upval), PromiseModule (upval), config (upval)
+					-- upvalues: p127 (copy), PurchaseLookStatusEnum (upval), v18616 (upval), EgW (upval), Ehk (upval), p129 (copy), DJn (upval), FQf (upval), p136 (ref), Emo (upval), FFlagSignalsNavP3gAvatarExperience (upval), GetLegacyNavigationStoreFunction (upval), FFlagUseNavigationSelectors (upval), Selectors (upval), EditProfileImageAvatarRoute (copy), AvatarScreenProperties (upval), FFlagAXEnableUnifiedLoggingAvatarMoment (upval), UnifiedLoggingSurface (upval), AXUnifiedSubsetOfLook (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), p130 (copy), Egy (upval), p128 (copy), CryoModule (upval), UnifiedEventLogEnums (upval), CartIdService (upval), p131 (copy), FFlagAppIaHomeCampaignSubTab (upval), p137 (copy), FFlagAXUnifiedEventStrictPayloads (upval), MapAnalyticsMetadataFieldsFunction (upval), HttpService (upval), GetWidgetAttributionFieldsFunction (upval), FFlagAXFixHomeAvatarsUnifiedPurchase (upval), SendAXCounterV2Function (upval), DiscoveryTabCategory (upval), SendUnifiedEventForDeferredActionFunction (upval), NormalizeDiscoveryPurchaseEntityFunction (upval), MutedErrorFunction (upval), UnifiedSelectionListStore (upval), FFlagSkipCompletionModalForMarketplace (upval), HhF (upval), p138 (copy), WidgetConstants (upval), ItemTypeEnum (upval), FFlagAXFixPurchaseSurfaceLogging (upval), Emp (upval), Egh (upval), FFlagAXMomentsLookTryOnCloseAfterPurchase (upval), Haj (upval), FFlagAXLookTryOnConvertR6ToR15 (upval), handleWearAfterPurchase (upval), p132 (copy), p133 (copy), p135 (copy), p134 (copy), FFlagAXMomentsLookTryOnDelayAutoSave (upval), p140 (copy), handleSaveAsCharacter (upval), p139 (copy), FFlagAXUnifiedPurchasePromptMakeupLooksSaveLookType (upval), SetTimeoutFunction (upval), AXLookOutfitCreationDelayMs1 (upval), PromiseModule (upval), config (upval)
 					if p127.purchaseLookStatus ~= PurchaseLookStatusEnum.Success and p127.purchaseLookStatus ~= PurchaseLookStatusEnum.PartialSuccess or type(p127) ~= "table" then
 						return PromiseModule.reject(config)
 					end
 					local t = {}
-					local v39, v40, AssetIds = v18614(p141, p127.assetPurchaseStatus, EgW, 0, 0, {})
-					local SuccessCount, FailureCount, List = v18614(p141, p127.bundlePurchaseStatus, Ehk, v39, v40, t)
+					local v39, v40, AssetIds = v18616(p141, p127.assetPurchaseStatus, EgW, 0, 0, {})
+					local SuccessCount, FailureCount, List = v18616(p141, p127.bundlePurchaseStatus, Ehk, v39, v40, t)
 					local v41 = p129
 					local LocalUserId = p141:getState().LocalUserId
 					DJn.isNonEmptyString(LocalUserId, "Thunk.PurchaseProduct.updateRobux.localUserId")
@@ -99730,7 +99733,7 @@ return table.freeze({
 					if p136 then
 						Query = p136.query
 					else
-						Query, v42, v43, v44, v18649 = Emo.getAvatarsTabAnalyticsInfo(State)
+						Query, v42, v43, v44, v18651 = Emo.getAvatarsTabAnalyticsInfo(State)
 					end
 					local Success, Result = pcall(function()
 						-- upvalues: FFlagSignalsNavP3gAvatarExperience (upval), GetLegacyNavigationStoreFunction (upval), FFlagUseNavigationSelectors (upval), Selectors (upval), p141 (copy), EditProfileImageAvatarRoute (upval), AvatarScreenProperties (upval), FFlagAXEnableUnifiedLoggingAvatarMoment (upval), p136 (upval), UnifiedLoggingSurface (upval), AXUnifiedSubsetOfLook (upval), AssetIds (ref), List (ref), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), State (copy), p130 (upval), Egy (upval), p128 (upval), CryoModule (upval), UnifiedEventLogEnums (upval), CartIdService (upval), Query (ref), p131 (upval), FFlagAppIaHomeCampaignSubTab (upval), p137 (upval), FFlagAXUnifiedEventStrictPayloads (upval), MapAnalyticsMetadataFieldsFunction (upval), HttpService (upval), GetWidgetAttributionFieldsFunction (upval), FFlagAXFixHomeAvatarsUnifiedPurchase (upval), SendAXCounterV2Function (upval), DiscoveryTabCategory (upval), SendUnifiedEventForDeferredActionFunction (upval), NormalizeDiscoveryPurchaseEntityFunction (upval)
@@ -99964,8 +99967,8 @@ return table.freeze({
 				local Flag3 = false
 				
 				if LookId then
-					local v39 = nil
 					local SelectedTimedOptionIndex = nil
+					local v39 = nil
 					for _, DetailsFetchItem in UseMemoResult do
 						Count += 1
 						local ItemInfo = config.getItemInfo(DetailsFetchItem.id, DetailsFetchItem.itemType, LookDetailsObj, LookId)
@@ -100676,7 +100679,7 @@ return table.freeze({
 				return p144.AvatarExperience.AvatarScene.OutfitTryOn.MakeupLookAnalyticsInfo
 			end else nil
 			
-			local function v18927(TryOnItems, p144, p145, p146, LookDetailsObj, LookId)
+			local function v18929(TryOnItems, p144, p145, p146, LookDetailsObj, LookId)
 				-- upvalues: HhG (copy), FFlagPurchasePromptFetchCartPricingForLooks (copy), HideLookDiscountPercentWithIneligibleItems (copy), FIntBlackbirdUpsellMaxPriceForDiscountInclusive (copy), FIntBlackbirdUpsellMinPriceForDiscountInclusive (copy), CryoModule (copy)
 				local Count = 0
 				local Total = 0
@@ -100765,7 +100768,7 @@ return table.freeze({
 			}
 			
 			return function(p147)
-				-- upvalues: UserInputService (copy), ReactModule (copy), IsGamepadInputFunction (copy), FFlagAXEnableUnifiedPurchaseFlowForLooks (copy), FFlagAXLaunchUnifiedPurchaseFlowMarketplaceLooks (copy), UseAvatarRouteFunction (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), selectLookDetails (copy), GetUseSelectorDeepEqualsFunction (copy), FFlagAXCatalogMakeupSupport (copy), SelectTryOnsLookId (copy), selectLookId (copy), UseNavigationFunction (copy), EzS (copy), Eyl (copy), EyM (copy), FQL (copy), v44 (ref), FFlagAXMISEnableMultiShoppingUnifiedEvents (copy), v45 (ref), Egy (copy), UseLocalizationFunction (copy), config (copy), UseStyleFunction (copy), UseDesignTokensFunction (copy), selectTryOnItems (copy), selectLocalUserId (copy), selectUserRobux (copy), selectCollectiblesItemInfo (copy), selectCollectiblesResellersInstances (copy), selectResellableInstances (copy), selectPeekViewState (copy), Eol (copy), FFlagAXLookDetailsBottomBarFavoriteLogging (copy), HeN (copy), DOy (copy), DJc (copy), HhI (copy), CryoModule (copy), GetIsUserEligibleForUnifiedPurchaseFlowFunction (copy), AvatarScreen (copy), GZs (copy), HhH (copy), FullView (copy), SetTryOnManagerPeekViewStateFunction (copy), PeekViewState (copy), EgF (copy), LogOnOverlayClosedFunction (copy), NavigateWithLockFunction (copy), FFlagAXFixLookDetailsContextualMenu (copy), IconsActionsInfo (copy), AXHideShareButtonForContextMenu (copy), IconsActionsEditDelete (copy), IconsActionsFeedback (copy), HhB (copy), HhG (copy), v18927 (copy), Egy1 (copy), FPL (copy), AvatarEditorSubcategories (copy), AvatarEditorCategories (copy), FFlagAddPerformanceMetricsToUnifiedPurchaseModal (copy), GetTTIEventNameFunction (copy), ProductPurchaseSurface (copy), TimeToInteractiveTracker (copy), HhC (copy), IconsCommonRobux (copy), IconsMenuAvatarOn (copy), IconsActionsBlock (copy), NumberLocalization (copy), FFlagPurchasePromptFetchCartPricingForLooks (copy), RoactModule (copy), NormalizeFontFaceFunction (copy), Hgc (copy)
+				-- upvalues: UserInputService (copy), ReactModule (copy), IsGamepadInputFunction (copy), FFlagAXEnableUnifiedPurchaseFlowForLooks (copy), FFlagAXLaunchUnifiedPurchaseFlowMarketplaceLooks (copy), UseAvatarRouteFunction (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), selectLookDetails (copy), GetUseSelectorDeepEqualsFunction (copy), FFlagAXCatalogMakeupSupport (copy), SelectTryOnsLookId (copy), selectLookId (copy), UseNavigationFunction (copy), EzS (copy), Eyl (copy), EyM (copy), FQL (copy), v44 (ref), FFlagAXMISEnableMultiShoppingUnifiedEvents (copy), v45 (ref), Egy (copy), UseLocalizationFunction (copy), config (copy), UseStyleFunction (copy), UseDesignTokensFunction (copy), selectTryOnItems (copy), selectLocalUserId (copy), selectUserRobux (copy), selectCollectiblesItemInfo (copy), selectCollectiblesResellersInstances (copy), selectResellableInstances (copy), selectPeekViewState (copy), Eol (copy), FFlagAXLookDetailsBottomBarFavoriteLogging (copy), HeN (copy), DOy (copy), DJc (copy), HhI (copy), CryoModule (copy), GetIsUserEligibleForUnifiedPurchaseFlowFunction (copy), AvatarScreen (copy), GZs (copy), HhH (copy), FullView (copy), SetTryOnManagerPeekViewStateFunction (copy), PeekViewState (copy), EgF (copy), LogOnOverlayClosedFunction (copy), NavigateWithLockFunction (copy), FFlagAXFixLookDetailsContextualMenu (copy), IconsActionsInfo (copy), AXHideShareButtonForContextMenu (copy), IconsActionsEditDelete (copy), IconsActionsFeedback (copy), HhB (copy), HhG (copy), v18929 (copy), Egy1 (copy), FPL (copy), AvatarEditorSubcategories (copy), AvatarEditorCategories (copy), FFlagAddPerformanceMetricsToUnifiedPurchaseModal (copy), GetTTIEventNameFunction (copy), ProductPurchaseSurface (copy), TimeToInteractiveTracker (copy), HhC (copy), IconsCommonRobux (copy), IconsMenuAvatarOn (copy), IconsActionsBlock (copy), NumberLocalization (copy), FFlagPurchasePromptFetchCartPricingForLooks (copy), RoactModule (copy), NormalizeFontFaceFunction (copy), Hgc (copy)
 				local UseStateResult, _ = ReactModule.useState(IsGamepadInputFunction((UserInputService:GetLastInputType())))
 				local UseStateResult1, UseStateResult2 = ReactModule.useState(false)
 				local v46 = nil
@@ -101012,16 +101015,16 @@ return table.freeze({
 				local v49 = nil
 				local BottomBarInfoMIS4 = nil
 				local v50 = nil
-				local BottomBarInfoMIS6 = nil
-				local BottomBarInfoMIS5 = nil
-				local BottomBarInfoMIS = nil
-				local BottomBarInfoMIS7 = nil
 				local BottomBarInfoMIS8 = nil
+				local BottomBarInfoMIS = nil
+				local BottomBarInfoMIS5 = nil
+				local BottomBarInfoMIS6 = nil
+				local BottomBarInfoMIS7 = nil
 				
 				if p147.alwaysBuyAll then
 					BottomBarInfoMIS, v48, v49, BottomBarInfoMIS4, BottomBarInfoMIS5, BottomBarInfoMIS6, BottomBarInfoMIS7, BottomBarInfoMIS8 = HhG.getBottomBarInfoMIS(UseMemoResult, UseSelectorResult5, UseSelectorResult6, UseSelectorResult7, UseSelectorResult, UseSelectorResult1, UseSelectorResult3)
 				else
-					BottomBarInfoMIS, v50, BottomBarInfoMIS5, BottomBarInfoMIS4, BottomBarInfoMIS6, BottomBarInfoMIS7, BottomBarInfoMIS8 = v18927(UseSelectorResult3, UseSelectorResult5, UseSelectorResult6, UseSelectorResult7, UseSelectorResult, UseSelectorResult1)
+					BottomBarInfoMIS, v50, BottomBarInfoMIS5, BottomBarInfoMIS4, BottomBarInfoMIS6, BottomBarInfoMIS7, BottomBarInfoMIS8 = v18929(UseSelectorResult3, UseSelectorResult5, UseSelectorResult6, UseSelectorResult7, UseSelectorResult, UseSelectorResult1)
 				end
 				local UseResult8 = if UseMemoResult and p147.alwaysBuyAll then ReactModule.useCallback(function()
 					-- upvalues: HhG (upval), UseMemoResult (copy), UseSelectorResult5 (copy), UseSelectorResult6 (copy), UseSelectorResult7 (copy), UseSelectorResult (copy), UseSelectorResult1 (copy), UseSelectorResult3 (copy), UseSelectorResultEntry (copy), AvatarScreen (upval), UseResult11 (copy), EzSResult2 (copy), Egy1 (upval), FPL (upval), Egy (upval), AvatarEditorSubcategories (upval), AvatarEditorCategories (upval), UseAvatarRouteResult (copy), p147 (copy), Eol (upval), UseNavigationResult (copy), UseDispatchResult (copy), NavigateWithLockFunction (upval)
@@ -101078,8 +101081,8 @@ return table.freeze({
 					UseNavigationResult, UseResult11, EzSResult2, UseAvatarRouteResult,
 					UseMemoResult, UseSelectorResult3
 				}) else ReactModule.useCallback(function()
-					-- upvalues: v18927 (upval), UseSelectorResult3 (copy), UseSelectorResult5 (copy), UseSelectorResult6 (copy), UseSelectorResult7 (copy), UseSelectorResult (copy), UseSelectorResult1 (copy), FFlagAddPerformanceMetricsToUnifiedPurchaseModal (upval), GetTTIEventNameFunction (upval), ProductPurchaseSurface (upval), TimeToInteractiveTracker (upval), UseSelectorResultEntry (copy), AvatarScreen (upval), UseResult11 (copy), EzSResult2 (copy), Egy1 (upval), CryoModule (upval), FPL (upval), Egy (upval), AvatarEditorSubcategories (upval), AvatarEditorCategories (upval), HhG (upval), UseAvatarRouteResult (copy), p147 (copy), Eol (upval), UseNavigationResult (copy), UseDispatchResult (copy), NavigateWithLockFunction (upval)
-					local PriceInRobux, _, ItemsToPurchase = v18927(UseSelectorResult3, UseSelectorResult5, UseSelectorResult6, UseSelectorResult7, UseSelectorResult, UseSelectorResult1)
+					-- upvalues: v18929 (upval), UseSelectorResult3 (copy), UseSelectorResult5 (copy), UseSelectorResult6 (copy), UseSelectorResult7 (copy), UseSelectorResult (copy), UseSelectorResult1 (copy), FFlagAddPerformanceMetricsToUnifiedPurchaseModal (upval), GetTTIEventNameFunction (upval), ProductPurchaseSurface (upval), TimeToInteractiveTracker (upval), UseSelectorResultEntry (copy), AvatarScreen (upval), UseResult11 (copy), EzSResult2 (copy), Egy1 (upval), CryoModule (upval), FPL (upval), Egy (upval), AvatarEditorSubcategories (upval), AvatarEditorCategories (upval), HhG (upval), UseAvatarRouteResult (copy), p147 (copy), Eol (upval), UseNavigationResult (copy), UseDispatchResult (copy), NavigateWithLockFunction (upval)
+					local PriceInRobux, _, ItemsToPurchase = v18929(UseSelectorResult3, UseSelectorResult5, UseSelectorResult6, UseSelectorResult7, UseSelectorResult, UseSelectorResult1)
 					local InsufficientRobuxPrompt = nil
 					local Config = nil
 					
@@ -102747,15 +102750,15 @@ return table.freeze({
 				return if p150.AvatarExperience.AvatarScene.OutfitTryOn.LastToggledLookType == Egy.LookType.Makeup then p150.AvatarExperience.AvatarScene.OutfitTryOn.MakeupLookId else p150.AvatarExperience.AvatarScene.OutfitTryOn.LookId
 			end else nil
 			
-			local function v19395(p150)
+			local function v19397(p150)
 				return p150.AvatarExperience.Common.ItemDetailsPeekView.tryOnManagerViewState
 			end
 			
-			local function v19396(p150)
+			local function v19398(p150)
 				return p150.AvatarExperience.AvatarScene.OutfitTryOn.LookId
 			end
 			
-			local function v19397(p150)
+			local function v19399(p150)
 				-- upvalues: FFlagAXCatalogMakeupSupport (copy), Callback (copy)
 				local CallbackResult = if FFlagAXCatalogMakeupSupport then Callback(p150) else p150.AvatarExperience.AvatarScene.OutfitTryOn.LookId
 				local Looks = p150.AvatarExperience.AvatarScene.Looks
@@ -103543,16 +103546,16 @@ return table.freeze({
 			end)((HfR((Haz((RoactServices.connect({ catalogAnalytics = FQL })(LookDetailsPeekView)))))))
 			
 			local function LookDetailsPeekViewContainer(p157)
-				-- upvalues: UseUiModeInfoFunction (copy), UiMode (copy), FFlagAXMigrateLookDetailsPeekViewToFocusNavigation (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), FFlagAXCatalogMakeupSupport (copy), SelectTryOnsLookId (copy), v19396 (copy), v19397 (copy), v19395 (copy), ReactModule (copy), RemoveLookItemsFromTryOnFunction (copy), RemoveUnselectedItemsFromTryOnFunction (copy), PeekViewState (copy), SetTryOnManagerPeekViewStateFunction (copy), useFocusNavigationBindings (copy), AvatarScreen (copy), UseTableWrappedCallbackRefFunction (copy), UseFocusGuiObjectFunction (copy), UseAXAnimateScrollFrameFunction (copy), RoactModule (copy), v51 (ref), CryoModule (copy)
+				-- upvalues: UseUiModeInfoFunction (copy), UiMode (copy), FFlagAXMigrateLookDetailsPeekViewToFocusNavigation (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), FFlagAXCatalogMakeupSupport (copy), SelectTryOnsLookId (copy), v19398 (copy), v19399 (copy), v19397 (copy), ReactModule (copy), RemoveLookItemsFromTryOnFunction (copy), RemoveUnselectedItemsFromTryOnFunction (copy), PeekViewState (copy), SetTryOnManagerPeekViewStateFunction (copy), useFocusNavigationBindings (copy), AvatarScreen (copy), UseTableWrappedCallbackRefFunction (copy), UseFocusGuiObjectFunction (copy), UseAXAnimateScrollFrameFunction (copy), RoactModule (copy), v51 (ref), CryoModule (copy)
 				local IsUiModeMatch = UseUiModeInfoFunction().uiMode == UiMode.TenFoot
 				local ResolvedFocusNavigationRef = nil
 				local ResolvedActionBarRef = nil
 				
 				if FFlagAXMigrateLookDetailsPeekViewToFocusNavigation then
 					local UseDispatchResult = UseDispatchFunction()
-					local UseSelectorResult = UseSelectorFunction(if FFlagAXCatalogMakeupSupport then SelectTryOnsLookId else v19396)
-					local UseSelectorResult1 = UseSelectorFunction(v19397)
-					local UseSelectorResult2 = UseSelectorFunction(v19395)
+					local UseSelectorResult = UseSelectorFunction(if FFlagAXCatalogMakeupSupport then SelectTryOnsLookId else v19398)
+					local UseSelectorResult1 = UseSelectorFunction(v19399)
+					local UseSelectorResult2 = UseSelectorFunction(v19397)
 					local UseResult = ReactModule.useCallback(function()
 						-- upvalues: p157 (copy), UseSelectorResult (copy), UseSelectorResult1 (copy), UseDispatchResult (copy), RemoveLookItemsFromTryOnFunction (upval), RemoveUnselectedItemsFromTryOnFunction (upval)
 						if p157.isTryOn then
@@ -104206,7 +104209,7 @@ return table.freeze({
 				return if AssetInfo and AssetInfo.receivedFromBundleItemData then true else false
 			end
 			
-			local function v19640(p158, p159, CollectibleItemId, HasResellers)
+			local function v19642(p158, p159, CollectibleItemId, HasResellers)
 				-- upvalues: FQa (copy), FPY (copy), EgF (copy), FPZ (copy), PromiseModule (copy)
 				local DispatchResults = {}
 				table.insert(DispatchResults, p158:dispatch(FQa(p159, CollectibleItemId, p158:getState().LocalUserId)))
@@ -104219,9 +104222,9 @@ return table.freeze({
 			end
 			
 			return function(p158, _, p159, p160, p161)
-				-- upvalues: FFlagAXPhotoboothMomentsFetchMissingDetails (copy), Emo (copy), PerformFetch (copy), Emp (copy), FFlagAXInventoryDurablesExpiredFilter (copy), Egy (copy), v19640 (copy), FetchAssetOrBundleInfoBatchedSuccessFunction (copy), Hit (copy)
+				-- upvalues: FFlagAXPhotoboothMomentsFetchMissingDetails (copy), Emo (copy), PerformFetch (copy), Emp (copy), FFlagAXInventoryDurablesExpiredFilter (copy), Egy (copy), v19642 (copy), FetchAssetOrBundleInfoBatchedSuccessFunction (copy), Hit (copy)
 				return function(p162, _)
-					-- upvalues: p159 (copy), FFlagAXPhotoboothMomentsFetchMissingDetails (upval), p161 (copy), Emo (upval), PerformFetch (upval), Emp (upval), p158 (copy), FFlagAXInventoryDurablesExpiredFilter (upval), p160 (copy), Egy (upval), v19640 (upval), FetchAssetOrBundleInfoBatchedSuccessFunction (upval), Hit (upval)
+					-- upvalues: p159 (copy), FFlagAXPhotoboothMomentsFetchMissingDetails (upval), p161 (copy), Emo (upval), PerformFetch (upval), Emp (upval), p158 (copy), FFlagAXInventoryDurablesExpiredFilter (upval), p160 (copy), Egy (upval), v19642 (upval), FetchAssetOrBundleInfoBatchedSuccessFunction (upval), Hit (upval)
 					local Ids = {}
 					local List = {}
 					local t = {}
@@ -104236,11 +104239,11 @@ return table.freeze({
 						end
 					end
 					return PerformFetch.Single(if FFlagAXPhotoboothMomentsFetchMissingDetails and p161 then p161 else Emo.GetBatchItemDetailsKey(Ids), function(p163)
-						-- upvalues: Emp (upval), p158 (upval), List (copy), FFlagAXInventoryDurablesExpiredFilter (upval), t (copy), p160 (upval), Egy (upval), v19640 (upval), FetchAssetOrBundleInfoBatchedSuccessFunction (upval), Hit (upval)
+						-- upvalues: Emp (upval), p158 (upval), List (copy), FFlagAXInventoryDurablesExpiredFilter (upval), t (copy), p160 (upval), Egy (upval), v19642 (upval), FetchAssetOrBundleInfoBatchedSuccessFunction (upval), Hit (upval)
 						local t9 = {}
 						
 						return Emp.FetchItemDetails(p158, List):andThen(function(Result)
-							-- upvalues: p163 (copy), t9 (ref), FFlagAXInventoryDurablesExpiredFilter (upval), t (upval), p160 (upval), Egy (upval), v19640 (upval), p158 (upval), FetchAssetOrBundleInfoBatchedSuccessFunction (upval), Hit (upval)
+							-- upvalues: p163 (copy), t9 (ref), FFlagAXInventoryDurablesExpiredFilter (upval), t (upval), p160 (upval), Egy (upval), v19642 (upval), p158 (upval), FetchAssetOrBundleInfoBatchedSuccessFunction (upval), Hit (upval)
 							local State = p163:getState()
 							t9 = if Result.responseBody and Result.responseBody.data then Result.responseBody.data else {}
 							local HydratedBundles = {}
@@ -104290,7 +104293,7 @@ return table.freeze({
 								local HasResellers = value.hasResellers
 								
 								if CollectibleItemId then
-									v19640(p163, p158, CollectibleItemId, HasResellers)
+									v19642(p163, p158, CollectibleItemId, HasResellers)
 								end
 							end
 							local CollectibleItemIds = {}
@@ -105945,7 +105948,7 @@ return table.freeze({
 					searchPlaceholder = "Search.GlobalSearch.Example.SearchCatalog"
 				})
 				
-				local function v20019(OnActivated)
+				local function v20021(OnActivated)
 					-- upvalues: ReactModule (upval), IconButton (upval), IconsNavigationPushBack (upval), IconSize (upval), UseStyleResult (copy)
 					return ReactModule.createElement(IconButton, {
 						layoutOrder = 1,
@@ -105999,7 +106002,7 @@ return table.freeze({
 						isSearching = UseStateResult
 					})
 				elseif p174.currentPage == AvatarScreen.LayeredClothingSort then
-					v53 = v20019(function()
+					v53 = v20021(function()
 						-- upvalues: p174 (copy), AvatarScreen (upval)
 						p174.navigation.navigate(AvatarScreen.Catalog)
 					end)
@@ -106291,13 +106294,13 @@ return table.freeze({
 				UseRefResult7.current = HiRResult
 				local UseBindingResult3, UseBindingResult2_2 = ReactModule.useBinding(UseResult(HiRResult))
 				local v53 = nil
-				local Callback1 = nil
+				local Callback = nil
 				local UseRefResult8 = nil
 				local UseRefResult9 = nil
 				local UseRefResult10 = nil
 				
 				if FFlagAXExpandPeekViewOnFirstScroll then
-					v53, Callback1 = ReactModule.useBinding(true)
+					v53, Callback = ReactModule.useBinding(true)
 					UseRefResult8 = ReactModule.useRef(0)
 					UseRefResult9 = ReactModule.useRef(0)
 					UseRefResult10 = ReactModule.useRef(0)
@@ -106560,12 +106563,12 @@ return table.freeze({
 					end
 				end, { HiRResult, FullHeight, MidHeight, AlwaysShowingHeight })
 				local UseResult7 = if FFlagAXExpandPeekViewOnFirstScroll then ReactModule.useCallback(function()
-					-- upvalues: UseRefResult10 (ref), UseRefResult8 (ref), Callback1 (ref), UseBindingResult2_2 (copy), UseResult (copy), HiRResult (copy)
+					-- upvalues: UseRefResult10 (ref), UseRefResult8 (ref), Callback (ref), UseBindingResult2_2 (copy), UseResult (copy), HiRResult (copy)
 					UseRefResult10.current = 0
 					UseRefResult8.current = 0
-					Callback1(true)
+					Callback(true)
 					UseBindingResult2_2(UseResult(HiRResult))
-				end, { HiRResult, Callback1, UseBindingResult2_2, UseResult }) else nil
+				end, { HiRResult, Callback, UseBindingResult2_2, UseResult }) else nil
 				local UseResult8 = ReactModule.useCallback(function(Input)
 					-- upvalues: UseBindingResult2 (copy), FFlagAXExpandPeekViewOnFirstScroll (upval), p174 (copy), UseResult7 (ref), UseRefResult9 (ref), UseResult1 (ref)
 					if Input.UserInputType ~= Enum.UserInputType.Touch then return end
@@ -106583,7 +106586,7 @@ return table.freeze({
 					if FFlagAXExpandPeekViewOnFirstScroll then UseResult7 else nil
 				})
 				local UseResult9 = if FFlagAXExpandPeekViewOnFirstScroll then ReactModule.useCallback(function(Input)
-					-- upvalues: p174 (copy), HiRResult (copy), None (upval), UseRefResult9 (ref), UseRefResult8 (ref), UseRefResult10 (ref), AXMaxScrollDirectionChangeAttempts (upval), UseResult6 (copy), UseResult3 (copy), Callback1 (ref), UseBindingResult2_2 (copy)
+					-- upvalues: p174 (copy), HiRResult (copy), None (upval), UseRefResult9 (ref), UseRefResult8 (ref), UseRefResult10 (ref), AXMaxScrollDirectionChangeAttempts (upval), UseResult6 (copy), UseResult3 (copy), Callback (ref), UseBindingResult2_2 (copy)
 					if not p174.enableExpandPeekViewOnUpwardScroll then return end
 					if Input.UserInputType ~= Enum.UserInputType.Touch then return end
 					if HiRResult ~= None then return end
@@ -106608,17 +106611,17 @@ return table.freeze({
 								UseRefResult8.current = Current
 								
 								if Current == -1 then
-									Callback1(false)
+									Callback(false)
 									
 									return
 								end
 								UseBindingResult2_2(false)
-								Callback1(true)
+								Callback(true)
 							end
 						end
 					end
 				end, {
-					HiRResult, UseResult3, UseResult6, Callback1, UseBindingResult2_2, UseResult,
+					HiRResult, UseResult3, UseResult6, Callback, UseBindingResult2_2, UseResult,
 					UseBindingResult2, UseResult7, p174.enableExpandPeekViewOnUpwardScroll
 				}) else nil
 				local UseResult10 = ReactModule.useCallback(function(Input)
@@ -106673,7 +106676,7 @@ return table.freeze({
 						return UDim2.new(1 - YOffsetDeltaRatio, Size900 * YOffsetDeltaRatio, 0, (math.clamp(Size100 * YOffsetDeltaRatio, 1, Size100)))
 					end
 				end, {})
-				local Callback = nil
+				local Callback1 = nil
 				local Callback2 = nil
 				
 				if FFlagAXHideMenuOnScroll then
@@ -106681,7 +106684,7 @@ return table.freeze({
 						-- upvalues: FullHeight (copy), AlwaysShowingHeight (copy), MidHeight (copy)
 						return math.clamp((FullHeight - (p175 + AlwaysShowingHeight)) / (FullHeight - MidHeight), 0, 1) * 12
 					end, { FullHeight, AlwaysShowingHeight, MidHeight })
-					Callback = ReactModule.useCallback(function(p175)
+					Callback1 = ReactModule.useCallback(function(p175)
 						-- upvalues: YOffset (copy), Egy (upval)
 						local YOffsetDelta = YOffset - p175
 						
@@ -106764,8 +106767,8 @@ return table.freeze({
 								ZIndex = 2,
 								BackgroundTransparency = 1,
 								Size = if FFlagAXHideMenuOnScroll and FullHeightOptions and FullHeightOptions.draggerToDivider then UseBindingResult1:map(function(p175): UDim2
-									-- upvalues: Callback (ref)
-									return UDim2.new(1, 0, 0, Callback(p175))
+									-- upvalues: Callback1 (ref)
+									return UDim2.new(1, 0, 0, Callback1(p175))
 								end) else UDim2.new(1, 0, 0, Egy.PeekHeaderHeight),
 								BorderSizePixel = 0,
 								[ReactModule.Event.Activated] = UseResult11
@@ -106776,8 +106779,8 @@ return table.freeze({
 									BorderSizePixel = 0,
 									Active = false,
 									Size = if FFlagAXHideMenuOnScroll and FullHeightOptions and FullHeightOptions.draggerToDivider then UseBindingResult1:map(function(p175): UDim2
-										-- upvalues: Callback2 (ref), Callback (ref)
-										return UDim2.new(1, 0, 0, Callback(p175) + Callback2(p175))
+										-- upvalues: Callback2 (ref), Callback1 (ref)
+										return UDim2.new(1, 0, 0, Callback1(p175) + Callback2(p175))
 									end) else UDim2.new(1, 0, 0, Egy.PeekHeaderHeight + 12),
 									BackgroundTransparency = if FFlagAXCatalogOffersBannerEnabled and HasPeekHeaderUsesElevatedBackground then Transparency else Theme.BackgroundDefault.Transparency,
 									BackgroundColor3 = if FFlagAXCatalogOffersBannerEnabled and HasPeekHeaderUsesElevatedBackground then Color elseif p174.banner then Theme.BackgroundContrast.Color else Theme.BackgroundDefault.Color
@@ -111260,14 +111263,14 @@ return table.freeze({
 				local Navigation = p181.props.navigation
 				local IsPortrait = p181.props.isPortrait
 				
-				local function v21205(Actions)
+				local function v21207(Actions)
 					-- upvalues: Navigation (copy), AvatarScreen (upval), RoactNavigationModule (upval)
 					Navigation.navigate(AvatarScreen.AvatarExperienceMainStackNavigator, {}, RoactNavigationModule.StackActions.reset({ index = 2, actions = Actions }))
 				end
 				
 				if RouteName == AvatarScreen.ItemDetails then
 					local OpaquePage = if p182.opaquePage then p182.opaquePage else AvatarScreen.Catalog
-					v21205({
+					v21207({
 						editorCatalogSwitchAction(OpaquePage, if FFlagAXCustomizeTabDeepLink and OpaquePage == AvatarScreen.AvatarEditor and p182[NavigationParams.customizeTab] ~= nil then {
 							category = p182.category,
 							subcategory = p182.subcategory,
@@ -111279,7 +111282,7 @@ return table.freeze({
 					return
 				end
 				if RouteName == AvatarScreen.OutfitDetails then
-					v21205({
+					v21207({
 						editorCatalogSwitchAction(AvatarScreen.AvatarEditor, {}),
 						outfitDetailsAction(p182, IsPortrait)
 					})
@@ -111288,7 +111291,7 @@ return table.freeze({
 				end
 				if FWS and RouteName == AvatarScreen.LookDetails then
 					p181.props.dispatchTryOnLookV2(p181.props.networking, p181.props.navigation, p181.props.catalogAnalytics, p182.itemId, PeekViewState.Full)
-					v21205({
+					v21207({
 						editorCatalogSwitchAction(AvatarScreen.Catalog, {}),
 						RoactNavigationModule.Actions.navigate({ routeName = AvatarScreen.LookDetails })
 					})
@@ -111296,7 +111299,7 @@ return table.freeze({
 					return
 				end
 				if RouteName == AvatarScreen.LayeredClothingSort then
-					v21205({
+					v21207({
 						editorCatalogSwitchAction(AvatarScreen.Catalog, {}),
 						RoactNavigationModule.Actions.navigate({ routeName = RouteName })
 					})
@@ -111304,7 +111307,7 @@ return table.freeze({
 					return
 				end
 				if FFlagAXBackgroundGenerationDeepLink and RouteName == AvatarScreen.BackgroundGeneration then
-					v21205({
+					v21207({
 						editorCatalogSwitchAction(AvatarScreen.AvatarEditor, {}),
 						RoactNavigationModule.Actions.navigate({ routeName = RouteName })
 					})
@@ -113504,13 +113507,13 @@ return table.freeze({
 									end
 								end
 							end
-							local function v21594(A, B): boolean
+							local function v21596(A, B): boolean
 								return A.robuxAmount < B.robuxAmount
 							end
 							
-							table.sort(List, v21594)
-							table.sort(List1, v21594)
-							table.sort(List2, v21594)
+							table.sort(List, v21596)
+							table.sort(List1, v21596)
+							table.sort(List2, v21596)
 							p183:dispatch(HlY(List1, List, List2))
 						end)
 					end)
@@ -113588,14 +113591,14 @@ return table.freeze({
 						-- upvalues: Default (upval), Hmb (upval), Hmc (upval), PlatformService (upval)
 						Default:isAvailable():andThen(function(Result)
 							-- upvalues: Default (upval), p182 (copy), Hmb (upval), Hmc (upval), PlatformService (upval)
-							local function v21609(A, B): boolean
+							local function v21611(A, B): boolean
 								return A.robuxAmount < B.robuxAmount
 							end
 							
 							if Result then
 								Default:listNativeProducts():andThen(function(Result)
-									-- upvalues: v21609 (copy), p182 (upval), Hmb (upval)
-									table.sort(Result.products, v21609)
+									-- upvalues: v21611 (copy), p182 (upval), Hmb (upval)
+									table.sort(Result.products, v21611)
 									p182:dispatch(Hmb(Result.products))
 								end)
 								
@@ -113625,7 +113628,7 @@ return table.freeze({
 										displayPrice = UnifiedPurchaseProductInfo.DisplayPrice
 									})
 								end
-								table.sort(List, v21609)
+								table.sort(List, v21611)
 								p182:dispatch(Hmb(List))
 							else
 								p182:dispatch(Hmb(nil))
@@ -118564,7 +118567,7 @@ return table.freeze({
 			local Hog = Tbl1.loadModule("hog")
 			local Root = nil
 			
-			local function v22380(p182)
+			local function v22382(p182)
 				-- upvalues: UseLocalizationFunction (copy), UseStyleFunction (copy), HmS (copy), Toast (copy), Images (copy)
 				return HmS.createElement(HmS.Fragment, {}, {
 					PhoneToast = HmS.createElement(Toast, {
@@ -118586,7 +118589,7 @@ return table.freeze({
 			
 			return {
 				openPhoneUpsell = function(p182)
-					-- upvalues: Root (ref), Hob (copy), OpenModalFunction (copy), InExperienceProviderContainer (copy), HmS (copy), Hog (copy), HmZ (copy), CloseModalFunction (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), StyleProviderWithDefaultTheme (copy), v22380 (copy), GetFFlagNotificationModalSetMenuIsOpenFunction (copy)
+					-- upvalues: Root (ref), Hob (copy), OpenModalFunction (copy), InExperienceProviderContainer (copy), HmS (copy), Hog (copy), HmZ (copy), CloseModalFunction (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), StyleProviderWithDefaultTheme (copy), v22382 (copy), GetFFlagNotificationModalSetMenuIsOpenFunction (copy)
 					if Root == nil then
 						local PhoneUpsellToasts = Instance.new("Folder")
 						PhoneUpsellToasts.Name = "PhoneUpsellToasts"
@@ -118606,7 +118609,7 @@ return table.freeze({
 									end
 								end,
 								onSuccess = function()
-									-- upvalues: CloseModalFunction (upval), p182 (copy), Root (upval), HmS (upval), LocalizationProvider (upval), Localization (upval), LocalizationService (upval), StyleProviderWithDefaultTheme (upval), v22380 (upval)
+									-- upvalues: CloseModalFunction (upval), p182 (copy), Root (upval), HmS (upval), LocalizationProvider (upval), Localization (upval), LocalizationService (upval), StyleProviderWithDefaultTheme (upval), v22382 (upval)
 									CloseModalFunction("PHONE_UPSELL_KEY")
 									
 									if p182.onSuccessBeforeToast then
@@ -118625,7 +118628,7 @@ return table.freeze({
 											}, {
 												StyleProvider = HmS.createElement(StyleProviderWithDefaultTheme, {}, {
 													Frame = HmS.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
-														Toast = HmS.createElement(v22380, {
+														Toast = HmS.createElement(v22382, {
 															onDismissed = function()
 																-- upvalues: p182 (upval), Root (upval)
 																if p182.onSuccess then
@@ -119115,16 +119118,16 @@ return table.freeze({
 			local FFlagAXMigrateAllTabToSduiDev = EfX.FFlagAXMigrateAllTabToSduiDev
 			local AvatarScreen = Egl.Enums.AvatarScreen
 			
-			local function v22466(p182)
+			local function v22468(p182)
 				return p182.AvatarExperience.AvatarScene.OutfitTryOn.TryOnItems
 			end
 			
-			local function v22467(p182)
+			local function v22469(p182)
 				return p182.AvatarExperience.AvatarScene.OutfitTryOn
 			end
 			
 			return function()
-				-- upvalues: FVr (copy), UseSignalStateFunction (copy), UseAvatarRouteFunction (copy), UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), FQL (copy), UseSelectorFunction (copy), v22466 (copy), v22467 (copy), ReactModule (copy), FPK (copy), Hir (copy), EjH (copy), AvatarScreen (copy), HoD (copy), FFlagAXMigrateAllTabToSduiDev (copy), HoI (copy), Hph (copy), Egy (copy), Hpi (copy), FFlagAXSubscriptionRefetchEvictStores (copy), Ehe (copy)
+				-- upvalues: FVr (copy), UseSignalStateFunction (copy), UseAvatarRouteFunction (copy), UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), FQL (copy), UseSelectorFunction (copy), v22468 (copy), v22469 (copy), ReactModule (copy), FPK (copy), Hir (copy), EjH (copy), AvatarScreen (copy), HoD (copy), FFlagAXMigrateAllTabToSduiDev (copy), HoI (copy), Hph (copy), Egy (copy), Hpi (copy), FFlagAXSubscriptionRefetchEvictStores (copy), Ehe (copy)
 				local GetResult = FVr.RobloxSubscriptionSignals.get()
 				local UseSignalStateResult = UseSignalStateFunction(GetResult.getHasRobloxSubscription)
 				local Opaque = UseAvatarRouteFunction().opaque
@@ -119133,8 +119136,8 @@ return table.freeze({
 				local UseDispatchResult = UseDispatchFunction()
 				local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 				local UseRoactServiceResult1 = UseRoactServiceFunction(FQL)
-				local UseSelectorResult = UseSelectorFunction(v22466)
-				local UseSelectorResult1 = UseSelectorFunction(v22467)
+				local UseSelectorResult = UseSelectorFunction(v22468)
+				local UseSelectorResult1 = UseSelectorFunction(v22469)
 				local UseResult = ReactModule.useCallback(function()
 					-- upvalues: UseSelectorResult (copy), UseDispatchResult (copy), FPK (upval), UseRoactServiceResult (copy), UseRoactServiceResult1 (copy), UseSelectorResult1 (copy), Hir (upval)
 					for _, ScreenItem in UseSelectorResult do
@@ -119168,20 +119171,20 @@ return table.freeze({
 					UseSignalStateResult1,
 					UseSignalStateResult2
 				})))
-				local FetchMarketplaceFunction1 = HoDResult.fetchMarketplace
+				local FetchMarketplaceFunction2 = HoDResult.fetchMarketplace
 				
 				if FFlagAXMigrateAllTabToSduiDev then
 					local HoIResult, HoIResult2 = HoI()
-					local FetchMarketplaceFunction2 = Hph({
+					local FetchMarketplaceFunction1 = Hph({
 						categoryId = HoIResult or Egy.DefaultCatalogCategoryId,
 						subcategoryId = HoIResult2
 					}).fetchMarketplace
 					local HpiResult = Hpi()
 					local FetchMarketplaceFunction = HoDResult.fetchMarketplace
-					FetchMarketplaceFunction1 = ReactModule.useCallback(function()
-						-- upvalues: HpiResult (copy), FetchMarketplaceFunction2 (copy), FetchMarketplaceFunction (copy)
-						if HpiResult and FetchMarketplaceFunction2 then
-							FetchMarketplaceFunction2({ forceRefresh = true })
+					FetchMarketplaceFunction2 = ReactModule.useCallback(function()
+						-- upvalues: HpiResult (copy), FetchMarketplaceFunction1 (copy), FetchMarketplaceFunction (copy)
+						if HpiResult and FetchMarketplaceFunction1 then
+							FetchMarketplaceFunction1({ forceRefresh = true })
 							
 							return
 						else
@@ -119190,26 +119193,26 @@ return table.freeze({
 					end, {
 						HpiResult,
 						FetchMarketplaceFunction,
-						FetchMarketplaceFunction2
+						FetchMarketplaceFunction1
 					})
 				end
 				local UseRefResult = ReactModule.useRef(nil)
 				ReactModule.useEffect(function()
-					-- upvalues: UseRefResult (copy), UseSignalStateResult (copy), FFlagAXSubscriptionRefetchEvictStores (upval), UseDispatchResult (copy), Ehe (upval), FetchMarketplaceFunction1 (ref), UseResult (copy)
+					-- upvalues: UseRefResult (copy), UseSignalStateResult (copy), FFlagAXSubscriptionRefetchEvictStores (upval), UseDispatchResult (copy), Ehe (upval), FetchMarketplaceFunction2 (ref), UseResult (copy)
 					local Current = UseRefResult.current
 					UseRefResult.current = UseSignalStateResult
 					
 					if if FFlagAXSubscriptionRefetchEvictStores then Current ~= nil and Current ~= UseSignalStateResult else Current == false and UseSignalStateResult == true then
 						UseDispatchResult(Ehe())
-						FetchMarketplaceFunction1()
+						FetchMarketplaceFunction2()
 						UseResult()
 					end
 				end, { UseSignalStateResult, UseResult })
 				ReactModule.useLayoutEffect(function()
-					-- upvalues: GetResult (copy), UseDispatchResult (copy), Ehe (upval), FetchMarketplaceFunction1 (ref)
+					-- upvalues: GetResult (copy), UseDispatchResult (copy), Ehe (upval), FetchMarketplaceFunction2 (ref)
 					if GetResult.getGainedRobloxSubscriptionThisSession() then
 						UseDispatchResult(Ehe())
-						FetchMarketplaceFunction1()
+						FetchMarketplaceFunction2()
 					end
 				end, {})
 			end
@@ -121788,7 +121791,7 @@ return table.freeze({
 				return Copy
 			end
 			
-			local function v22966(p195)
+			local function v22968(p195)
 				-- upvalues: FFlagAXReturnModeratedPlusExclusiveBackgrounds (copy), filterModeratedPlusExclusiveBackgrounds (copy), Eic (copy), FFlagAXRefetchInventoryOnUpdate (copy), FFlagAXEnableInventorySearch (copy), FFlagAXTTIEditorEnableMilestones (copy), EditorInventoryTTIMilestoneManager (copy), FFlagAXMigrateOutfitsToUserInventory (copy), config (copy), FPL (copy), Egy (copy), FFlagAXInventoryDurablesSupport (copy), FFlagAXBackgroundGeneration (copy), FFlagAXMarketplaceLicensing (copy), getOutfitInfoFromInventoryItem (copy), collectHeadShapeSupportingAssets (copy), HqE (copy), FRh (copy), EgI (copy), checkAndSendDuplicateItemCount (copy), EiU (copy), EgK (copy), HaS (copy), EiO (copy), EhR (copy), EhZ (copy), FFlagAXInventoryDurablesExpiredFilter (copy), Callback (copy), MemStorageService (copy), Ejb (copy)
 				if FFlagAXReturnModeratedPlusExclusiveBackgrounds then
 					p195.results = filterModeratedPlusExclusiveBackgrounds(p195.results)
@@ -121927,7 +121930,7 @@ return table.freeze({
 			end
 			
 			local function fetchItems(p196)
-				-- upvalues: FFlagAXEnableInventorySearch (copy), getRequestItemCategoriesFromInfo (copy), FFlagAXInventorySearchSendAllTabCategories (copy), AvatarEditorCategories (copy), InventorySearchConstants (copy), ToSearchableItemCategoriesFunction (copy), v22966 (copy), Eic (copy), FFlagAXRefetchInventoryOnUpdate (copy), FIntAXDefaultInventoryPageSize (copy), HqF (copy), InventorySorts (copy), FFlagAXInventoryDurablesExpiredFilter (copy), InventoryFilterToAvailabilityStatus (copy), FFlagAXTTIEditorEnableMilestones (copy), EditorInventoryTTIMilestoneManager (copy), FRm (copy)
+				-- upvalues: FFlagAXEnableInventorySearch (copy), getRequestItemCategoriesFromInfo (copy), FFlagAXInventorySearchSendAllTabCategories (copy), AvatarEditorCategories (copy), InventorySearchConstants (copy), ToSearchableItemCategoriesFunction (copy), v22968 (copy), Eic (copy), FFlagAXRefetchInventoryOnUpdate (copy), FIntAXDefaultInventoryPageSize (copy), HqF (copy), InventorySorts (copy), FFlagAXInventoryDurablesExpiredFilter (copy), InventoryFilterToAvailabilityStatus (copy), FFlagAXTTIEditorEnableMilestones (copy), EditorInventoryTTIMilestoneManager (copy), FRm (copy)
 				local AllTabItemCategories = {}
 				
 				if FFlagAXEnableInventorySearch and p196.query ~= nil then
@@ -121939,7 +121942,7 @@ return table.freeze({
 						AllTabItemCategories = ToSearchableItemCategoriesFunction(RequestItemCategoriesFromInfo)
 						
 						if #AllTabItemCategories == 0 then
-							v22966({
+							v22968({
 								networkImpl = p196.networkImpl,
 								results = { avatarInventoryItems = {} },
 								searchUuid = p196.searchUuid,
@@ -121980,8 +121983,8 @@ return table.freeze({
 					pageLimit = FIntAXDefaultInventoryPageSize,
 					pageToken = p196.nextPageCursor
 				}) else FRm.GetUserAvatarInventory(p196.networkImpl, getRequestItemCategoriesFromInfo(p196.categoryInfo), RecentEquipped, FIntAXDefaultInventoryPageSize, p196.nextPageCursor, if FFlagAXInventoryDurablesExpiredFilter then v57 else nil)):andThen(function(Result)
-					-- upvalues: v22966 (upval), p196 (copy), Eic (upval), FFlagAXInventoryDurablesExpiredFilter (upval), v56 (ref), FFlagAXTTIEditorEnableMilestones (upval), NoIsNotNextPageCursorMatch (copy), SessionGeneration (ref), FFlagAXRefetchInventoryOnUpdate (upval), FFlagAXEnableInventorySearch (upval)
-					v22966({
+					-- upvalues: v22968 (upval), p196 (copy), Eic (upval), FFlagAXInventoryDurablesExpiredFilter (upval), v56 (ref), FFlagAXTTIEditorEnableMilestones (upval), NoIsNotNextPageCursorMatch (copy), SessionGeneration (ref), FFlagAXRefetchInventoryOnUpdate (upval), FFlagAXEnableInventorySearch (upval)
+					v22968({
 						networkImpl = p196.networkImpl,
 						results = Result.responseBody,
 						searchUuid = p196.searchUuid,
@@ -122626,14 +122629,14 @@ return table.freeze({
 						else
 							local v62 = v60
 							
-							local function v23202(_)
+							local function v23204(_)
 								-- upvalues: v62 (copy), Key (copy)
 								v62.setThumbnailLoaded(Key)
 							end
 							
-							Current[Key] = v23202
+							Current[Key] = v23204
 							
-							return v23202
+							return v23204
 						end
 					end, { v60 })
 				end
@@ -123057,7 +123060,7 @@ return table.freeze({
 				return config
 			end
 			
-			local function v23313(p202)
+			local function v23315(p202)
 				return p202.AvatarExperience.Common.AssetInfos
 			end
 			
@@ -123069,7 +123072,7 @@ return table.freeze({
 			local Eol = Tbl1.resolveChunk("bundled").loadModule("eol")
 			
 			return function(p202, p203)
-				-- upvalues: UseAvatarRouteFunction (copy), UseNavigationFunction (copy), UseAdaptiveScrollingFunction (copy), UseDispatchFunction (copy), FFlagAXEnableExpiredUserLookCheckout (copy), EzS (copy), FQL (copy), GYO (copy), AvatarExperienceAnalyticsService (copy), FFlagAXModeratedItemsFlow (copy), Eyl (copy), ReactFocusNavigationModule (copy), Ciq (copy), UseSelectorFunction (copy), v23313 (copy), GetUseSelectorDeepEqualsFunction (copy), ReactModule (copy), HqP (copy), FFlagAXPendingLookModerationStatus (copy), getPendingItems (copy), InventoryItemAvailability (copy), Egy (copy), HhH (copy), FullView (copy), FFlagAXOutfitPageRevamp (copy), Eol (copy), AvatarScreen (copy), NavigateWithLockFunction (copy), FFlagAXBlockMakeupEquipR6 (copy), selectIsR6 (copy), GZa (copy), FFlagAXSlotAvatarThumbnailPromptFix (copy), FQp (copy), HqN (copy), ToggleTryOnFunction (copy), FPK (copy), CryoModule (copy), ImpressionEnums (copy), OrganicEventImpressionsSchema (copy), ImpressionsUtil (copy), FFlagAXUnifiedEventStrictPayloads (copy), AXAddLookTypeToAvatarTile (copy), AddUnifiedEventLoggingFunction (copy), UnifiedEventLogEnums (copy), UnifiedEventLogConstants (copy), HqQ (copy), list (copy), FFlagAXInventoryDurablesSupport (copy), Eid (copy), getItemStatus (copy), FFlagAXEditorEnableThumbnailLatencyStore (copy)
+				-- upvalues: UseAvatarRouteFunction (copy), UseNavigationFunction (copy), UseAdaptiveScrollingFunction (copy), UseDispatchFunction (copy), FFlagAXEnableExpiredUserLookCheckout (copy), EzS (copy), FQL (copy), GYO (copy), AvatarExperienceAnalyticsService (copy), FFlagAXModeratedItemsFlow (copy), Eyl (copy), ReactFocusNavigationModule (copy), Ciq (copy), UseSelectorFunction (copy), v23315 (copy), GetUseSelectorDeepEqualsFunction (copy), ReactModule (copy), HqP (copy), FFlagAXPendingLookModerationStatus (copy), getPendingItems (copy), InventoryItemAvailability (copy), Egy (copy), HhH (copy), FullView (copy), FFlagAXOutfitPageRevamp (copy), Eol (copy), AvatarScreen (copy), NavigateWithLockFunction (copy), FFlagAXBlockMakeupEquipR6 (copy), selectIsR6 (copy), GZa (copy), FFlagAXSlotAvatarThumbnailPromptFix (copy), FQp (copy), HqN (copy), ToggleTryOnFunction (copy), FPK (copy), CryoModule (copy), ImpressionEnums (copy), OrganicEventImpressionsSchema (copy), ImpressionsUtil (copy), FFlagAXUnifiedEventStrictPayloads (copy), AXAddLookTypeToAvatarTile (copy), AddUnifiedEventLoggingFunction (copy), UnifiedEventLogEnums (copy), UnifiedEventLogConstants (copy), HqQ (copy), list (copy), FFlagAXInventoryDurablesSupport (copy), Eid (copy), getItemStatus (copy), FFlagAXEditorEnableThumbnailLatencyStore (copy)
 				local UseAvatarRouteResult = UseAvatarRouteFunction()
 				local UseNavigationResult = UseNavigationFunction()
 				local UseAdaptiveScrollingResult = UseAdaptiveScrollingFunction()
@@ -123080,7 +123083,7 @@ return table.freeze({
 				local EzSResult3 = if FFlagAXModeratedItemsFlow or FFlagAXEnableExpiredUserLookCheckout then EzS(Eyl) else nil
 				local UseFocusGuiObjectResult = ReactFocusNavigationModule.useFocusGuiObject()
 				local UsePreferredInputResult = Ciq.usePreferredInput()
-				local UseSelectorResult = UseSelectorFunction(v23313, GetUseSelectorDeepEqualsFunction())
+				local UseSelectorResult = UseSelectorFunction(v23315, GetUseSelectorDeepEqualsFunction())
 				local UseSelectorResult1 = UseSelectorFunction(ReactModule.useCallback(function(p204)
 					-- upvalues: HqP (upval), p202 (copy)
 					return if HqP then p204.AvatarExperience.AvatarEditor.OutfitInfos[p202.itemId] else p204.AvatarExperience.AvatarEditor.OutfitInfos[p202.itemId] or {}
@@ -123597,14 +123600,14 @@ return table.freeze({
 			local FFlagAXOutfitPageRevamp = EfX.FFlagAXOutfitPageRevamp
 			local FFlagAXBackgroundsOutfitHighlight = EfX.FFlagAXBackgroundsOutfitHighlight
 			
-			local function v23413(OwnedItemIdsBySubtypeEntry, Character, OutfitInfos, p206)
+			local function v23415(OwnedItemIdsBySubtypeEntry, Character, OutfitInfos, p206)
 				-- upvalues: FQp (copy)
 				return FQp.getIdOfOutfitBeingWorn(OwnedItemIdsBySubtypeEntry, OutfitInfos, Character, p206)
 			end
 			
 			return function(p206, p207)
-				-- upvalues: FFlagAXOutfitPageRevamp (copy), FQp (copy), FFlagAXBackgroundsOutfitHighlight (copy), SelectActiveBackgroundFunction (copy), v23413 (copy)
-				return if FFlagAXOutfitPageRevamp then v23413(p206.AvatarExperience.AvatarEditor.Character.OwnedItemIdsBySubtype[FQp.getOutfitSubtypeKey(p207, true)] or {}, p206.AvatarExperience.AvatarEditor.Character, p206.AvatarExperience.AvatarEditor.OutfitInfos, if FFlagAXBackgroundsOutfitHighlight then SelectActiveBackgroundFunction(p206) else nil) else nil
+				-- upvalues: FFlagAXOutfitPageRevamp (copy), FQp (copy), FFlagAXBackgroundsOutfitHighlight (copy), SelectActiveBackgroundFunction (copy), v23415 (copy)
+				return if FFlagAXOutfitPageRevamp then v23415(p206.AvatarExperience.AvatarEditor.Character.OwnedItemIdsBySubtype[FQp.getOutfitSubtypeKey(p207, true)] or {}, p206.AvatarExperience.AvatarEditor.Character, p206.AvatarExperience.AvatarEditor.OutfitInfos, if FFlagAXBackgroundsOutfitHighlight then SelectActiveBackgroundFunction(p206) else nil) else nil
 			end
 		end
 		
@@ -127656,7 +127659,7 @@ return table.freeze({
 				}
 			end
 			
-			local function v24259(p219)
+			local function v24261(p219)
 				return p219.AvatarExperience.AvatarScene.OutfitTryOn.TryOnItems
 			end
 			
@@ -127689,7 +127692,7 @@ return table.freeze({
 			end
 			
 			return function(p219)
-				-- upvalues: ReactModule (copy), UseLastInputFunction (copy), UseIsSpatialFunction (copy), Ciq (copy), UseAdaptiveScrollingFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AvatarExperienceAnalyticsService (copy), FQL (copy), FFlagAXMISEnableMultiShopping (copy), UseMultiItemShoppingFtuxFunction (copy), FFlagAXCatalogMakeupSupport (copy), UseMakeupFtuxFunction (copy), UseNavigationFunction (copy), UseAvatarRouteFunction (copy), UseDispatchFunction (copy), selectCatalogItemCardState (copy), UseSelectorFunction (copy), TutilsModule (copy), FFlagAXUnifiedImpressionsOnThumbnail (copy), selectAnalyticsMetadata (copy), SelectSearchKeyword (copy), v24259 (copy), FFlagAXMemoizeEquippedLayeredMakeupAssets (copy), SelectEquippedAssets (copy), SelectEquippedLayeredMakeupAssets (copy), GetEquippedLayeredMakeupAssetsFunction (copy), FFlagAXDurablesFooter (copy), getTimedOptionDays (copy), UseLocalizationFunction (copy), Emo (copy), Egy (copy), GetThumbSizeVectorFromParamStringFunction (copy), GetZoomedSizeAndOffsetFunction (copy), LOOKSIMAGEZOOM (copy), LOOKSIMAGEOFFSETMULTIPLIERS (copy), Hrt (copy), SignalsModule (copy), HrA (copy), EjH (copy), UseSignalStateFunction (copy), Hru (copy), HrK (copy), HrV (copy), HrU (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (copy), UnifiedEventLogEnums (copy), FFlagAXFixClickItemDetailsSurfaceLogging (copy), GetUnifiedLoggingSurfaceFunction (copy), FFlagAXUnifiedEventStrictPayloads (copy), CryoModule (copy), MapAnalyticsMetadataFieldsFunction (copy), UnifiedLoggingSurface (copy), SendUnifiedEventForDeferredActionFunction (copy), ItemTypeEnum (copy), Hro (copy), AvatarScreen (copy), SetLastToggledLookTypeFunction (copy), NavigateWithLockFunction (copy), Hax (copy), LogOnOverlayClosedFunction (copy), HeC (copy), HhH (copy), FullView (copy), Hir (copy), PeekViewState (copy), RemoveLookFromTryOnFunction (copy), SetTryOnManagerPeekViewStateFunction (copy), AddAnalyticsMetadataFunction (copy), HeB (copy), WidgetConstants (copy), FRf (copy), SetCurrentToastMessageFunction (copy), config (copy), SetAnimationPreviewFunction (copy), TrackSponsoredItemClickFunction (copy), FQl (copy), HrS (copy), HrR (copy), HrQ (copy), GetTryOnItemReducerKeyFunction (copy), Callback (ref), MAXMAKEUPLAYERS (copy), ASSETTYPEIDSTRINGTOMAKEUPTYPE (copy), FFlagAXFixCatalogTileThumbnailFlash (copy), FFlagAXGridKeepPlaceholderTileOnLoad (copy), FFlagAXSponsoredItemsWidgetUnifiedLogging (copy), HrP (copy), FFlagAXEditorRecommendedItemsUnifiedImpressions (copy), FFlagAXRecommendedItemsUnifiedSelectParity (copy), AddUnifiedEventLoggingFunction (copy), UnifiedEventLoggingUtils (copy), GetTimedOptionForItemDataFunction (copy), UnifiedEventLogConstants (copy), HrO (copy), OrganicEventImpressionsSchema (copy), ImpressionsUtil (copy), AXDurablesFooterWithPermanent (copy), FoundationModule (copy), FFlagAXShowFaeUpsell (copy), GetFaeFeatureAccessStore (copy), FFlagAXInventoryDurablesExpiredFilter (copy), HrT (copy), FFlagAXMarketplaceLicensingItemCards (copy), ItemTileEnums (copy), getLookStatusFromModerationStatus (copy), showDurableBadge (copy)
+				-- upvalues: ReactModule (copy), UseLastInputFunction (copy), UseIsSpatialFunction (copy), Ciq (copy), UseAdaptiveScrollingFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AvatarExperienceAnalyticsService (copy), FQL (copy), FFlagAXMISEnableMultiShopping (copy), UseMultiItemShoppingFtuxFunction (copy), FFlagAXCatalogMakeupSupport (copy), UseMakeupFtuxFunction (copy), UseNavigationFunction (copy), UseAvatarRouteFunction (copy), UseDispatchFunction (copy), selectCatalogItemCardState (copy), UseSelectorFunction (copy), TutilsModule (copy), FFlagAXUnifiedImpressionsOnThumbnail (copy), selectAnalyticsMetadata (copy), SelectSearchKeyword (copy), v24261 (copy), FFlagAXMemoizeEquippedLayeredMakeupAssets (copy), SelectEquippedAssets (copy), SelectEquippedLayeredMakeupAssets (copy), GetEquippedLayeredMakeupAssetsFunction (copy), FFlagAXDurablesFooter (copy), getTimedOptionDays (copy), UseLocalizationFunction (copy), Emo (copy), Egy (copy), GetThumbSizeVectorFromParamStringFunction (copy), GetZoomedSizeAndOffsetFunction (copy), LOOKSIMAGEZOOM (copy), LOOKSIMAGEOFFSETMULTIPLIERS (copy), Hrt (copy), SignalsModule (copy), HrA (copy), EjH (copy), UseSignalStateFunction (copy), Hru (copy), HrK (copy), HrV (copy), HrU (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (copy), UnifiedEventLogEnums (copy), FFlagAXFixClickItemDetailsSurfaceLogging (copy), GetUnifiedLoggingSurfaceFunction (copy), FFlagAXUnifiedEventStrictPayloads (copy), CryoModule (copy), MapAnalyticsMetadataFieldsFunction (copy), UnifiedLoggingSurface (copy), SendUnifiedEventForDeferredActionFunction (copy), ItemTypeEnum (copy), Hro (copy), AvatarScreen (copy), SetLastToggledLookTypeFunction (copy), NavigateWithLockFunction (copy), Hax (copy), LogOnOverlayClosedFunction (copy), HeC (copy), HhH (copy), FullView (copy), Hir (copy), PeekViewState (copy), RemoveLookFromTryOnFunction (copy), SetTryOnManagerPeekViewStateFunction (copy), AddAnalyticsMetadataFunction (copy), HeB (copy), WidgetConstants (copy), FRf (copy), SetCurrentToastMessageFunction (copy), config (copy), SetAnimationPreviewFunction (copy), TrackSponsoredItemClickFunction (copy), FQl (copy), HrS (copy), HrR (copy), HrQ (copy), GetTryOnItemReducerKeyFunction (copy), Callback (ref), MAXMAKEUPLAYERS (copy), ASSETTYPEIDSTRINGTOMAKEUPTYPE (copy), FFlagAXFixCatalogTileThumbnailFlash (copy), FFlagAXGridKeepPlaceholderTileOnLoad (copy), FFlagAXSponsoredItemsWidgetUnifiedLogging (copy), HrP (copy), FFlagAXEditorRecommendedItemsUnifiedImpressions (copy), FFlagAXRecommendedItemsUnifiedSelectParity (copy), AddUnifiedEventLoggingFunction (copy), UnifiedEventLoggingUtils (copy), GetTimedOptionForItemDataFunction (copy), UnifiedEventLogConstants (copy), HrO (copy), OrganicEventImpressionsSchema (copy), ImpressionsUtil (copy), AXDurablesFooterWithPermanent (copy), FoundationModule (copy), FFlagAXShowFaeUpsell (copy), GetFaeFeatureAccessStore (copy), FFlagAXInventoryDurablesExpiredFilter (copy), HrT (copy), FFlagAXMarketplaceLicensingItemCards (copy), ItemTileEnums (copy), getLookStatusFromModerationStatus (copy), showDurableBadge (copy)
 				local UseRefResult = ReactModule.useRef(nil)
 				local UseRefResult1 = ReactModule.useRef(nil)
 				local UseLastInputResult = UseLastInputFunction()
@@ -127714,7 +127717,7 @@ return table.freeze({
 				end, { ItemId, ItemType }), TutilsModule.shallowEqual)
 				local UseSelectorResult1 = if FFlagAXUnifiedImpressionsOnThumbnail then UseSelectorFunction(selectAnalyticsMetadata) else nil
 				local UseSelectorResult2 = if FFlagAXUnifiedImpressionsOnThumbnail then UseSelectorFunction(SelectSearchKeyword) else nil
-				local UseSelectorResult3 = if FFlagAXMISEnableMultiShopping or FFlagAXCatalogMakeupSupport then UseSelectorFunction(v24259) else nil
+				local UseSelectorResult3 = if FFlagAXMISEnableMultiShopping or FFlagAXCatalogMakeupSupport then UseSelectorFunction(v24261) else nil
 				local UseSelectorResult4 = if FFlagAXCatalogMakeupSupport then if FFlagAXMemoizeEquippedLayeredMakeupAssets then UseSelectorFunction(SelectEquippedAssets) else UseSelectorFunction(SelectEquippedLayeredMakeupAssets) else nil
 				local UseMemoResult = if FFlagAXCatalogMakeupSupport and FFlagAXMemoizeEquippedLayeredMakeupAssets then ReactModule.useMemo(function()
 					-- upvalues: GetEquippedLayeredMakeupAssetsFunction (upval), UseSelectorResult4 (copy)
@@ -129268,7 +129271,7 @@ return table.freeze({
 				local Type1 = WidgetInfo.type
 				local TypeToImage = if Type1 then WidgetConstants.TypeToImageInfo[Type1] else nil
 				
-				local function v24623()
+				local function v24625()
 					-- upvalues: EzSResult (copy), UseSelectorResult (copy), WidgetConstants (upval), Frame (copy), WidgetInfo (copy), FFlagSignalsNavP3gAvatarExperience (upval), GetLegacyNavigationStore (upval), UseSelectorResult1 (ref), Hsf (upval), Type1 (copy), UseNavigationResult (copy)
 					EzSResult.widgetInteraction(UseSelectorResult, WidgetConstants.ActionType.WIDGET_CLICK, nil, Frame.widgetRow, nil, nil, WidgetInfo.id)
 					Hsf.getEntryButtonWidgetActivationFunc(Type1, UseNavigationResult, if FFlagSignalsNavP3gAvatarExperience then GetLegacyNavigationStore(false).getHistory(false) else UseSelectorResult1)()
@@ -129300,7 +129303,7 @@ return table.freeze({
 						BackgroundTransparency = 1,
 						Image = BackgroundImageDark,
 						ScaleType = Enum.ScaleType.Crop,
-						[ReactModule.Event.Activated] = v24623,
+						[ReactModule.Event.Activated] = v24625,
 						ClipsDescendants = true,
 						SelectionImageObject = UseSelectionCursorFunction(CursorKind.RoundedRect)
 					}, {
@@ -132744,7 +132747,7 @@ return table.freeze({
 				return if AssetInfo and AssetInfo.receivedFromInventoryFetch then true else false
 			end
 			
-			local function v25420(p226, p227, Pages, p228, Callback: (any) -> (), p229)
+			local function v25422(p226, p227, Pages, p228, Callback: (any) -> (), p229)
 				-- upvalues: FPL (copy), EgI (copy), Ejb (copy), EhZ (copy), EhR (copy)
 				local State = p227:getState()
 				local t = {}
@@ -132769,14 +132772,14 @@ return table.freeze({
 			end
 			
 			local function advancePage(p230, p231, Pages, PageObjectManager, p232, Callback: () -> (), p233)
-				-- upvalues: v25420 (copy), Logging (copy)
+				-- upvalues: v25422 (copy), Logging (copy)
 				local Success, Result = pcall(function()
 					-- upvalues: Pages (copy)
 					Pages:AdvanceToNextPageAsync()
 				end)
 				
 				if Success then
-					v25420(p230, p231, Pages, PageObjectManager, p232, p233)
+					v25422(p230, p231, Pages, PageObjectManager, p232, p233)
 					
 					return
 				else
@@ -132786,7 +132789,7 @@ return table.freeze({
 			end
 			
 			local function fetchInitialPage(p230, p231, p232, PageObjectManager, AvatarEditorService, p233, Callback: () -> (), p234)
-				-- upvalues: FFlagAXAvatarEditorServiceTelemetryV2 (copy), ReportAvatarEditorServiceCounterFunction (copy), AVATAREDITORSERVICEEVENTS (copy), AVATAREDITORSERVICECOUNTERSTATUS (copy), FPL (copy), v25420 (copy), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (copy), ReportAvatarEventCounterNoAnalyticsArgumentFunction (copy), Egy1 (copy), Logging (copy)
+				-- upvalues: FFlagAXAvatarEditorServiceTelemetryV2 (copy), ReportAvatarEditorServiceCounterFunction (copy), AVATAREDITORSERVICEEVENTS (copy), AVATAREDITORSERVICECOUNTERSTATUS (copy), FPL (copy), v25422 (copy), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (copy), ReportAvatarEventCounterNoAnalyticsArgumentFunction (copy), Egy1 (copy), Logging (copy)
 				if FFlagAXAvatarEditorServiceTelemetryV2 then
 					ReportAvatarEditorServiceCounterFunction(AVATAREDITORSERVICEEVENTS.GetInventory, AVATAREDITORSERVICECOUNTERSTATUS.Request)
 				end
@@ -132804,7 +132807,7 @@ return table.freeze({
 					if FFlagAXAvatarEditorServiceTelemetryV2 then
 						ReportAvatarEditorServiceCounterFunction(AVATAREDITORSERVICEEVENTS.GetInventory, AVATAREDITORSERVICECOUNTERSTATUS.Success)
 					end
-					v25420(p230, p232, Result, PageObjectManager, p233, p234)
+					v25422(p230, p232, Result, PageObjectManager, p233, p234)
 					
 					return
 				else
@@ -134093,14 +134096,14 @@ return table.freeze({
 						else
 							local v75 = v74
 							
-							local function v25751(_)
+							local function v25753(_)
 								-- upvalues: v75 (copy), Key (copy)
 								v75.setThumbnailLoaded(Key)
 							end
 							
-							Current[Key] = v25751
+							Current[Key] = v25753
 							
-							return v25751
+							return v25753
 						end
 					end, { v74 })
 				end
@@ -135379,17 +135382,17 @@ return table.freeze({
 					end
 				end, {})
 				
-				return (Htb.useCallback(function(Callback1, Callback, p247)
+				return (Htb.useCallback(function(Callback, Callback1, p247)
 					-- upvalues: HtL (upval), UseRefResult (copy), t (upval)
-					return HtL.new(function(Callback2, Callback3)
-						-- upvalues: p247 (copy), UseRefResult (upval), HtL (upval), t (upval), Callback1 (copy), Callback (copy)
+					return HtL.new(function(Callback3, Callback2)
+						-- upvalues: p247 (copy), UseRefResult (upval), HtL (upval), t (upval), Callback (copy), Callback1 (copy)
 						local NewTimestamp = os.time() + p247.timeoutSeconds
 						local v74 = nil
 						
 						local function failInternal(Err)
-							-- upvalues: UseRefResult (upval), Callback3 (copy)
+							-- upvalues: UseRefResult (upval), Callback2 (copy)
 							if not UseRefResult.current then
-								Callback3({ kind = "internal", error = Err })
+								Callback2({ kind = "internal", error = Err })
 							end
 						end
 						
@@ -135402,12 +135405,12 @@ return table.freeze({
 						end
 						
 						v74 = function(p248)
-							-- upvalues: UseRefResult (upval), NewTimestamp (copy), HtL (upval), t (upval), Callback1 (upval), Callback3 (copy), Callback (upval), Callback2 (copy), p247 (upval), v74 (ref), failInternal (copy)
+							-- upvalues: UseRefResult (upval), NewTimestamp (copy), HtL (upval), t (upval), Callback (upval), Callback2 (copy), Callback1 (upval), Callback3 (copy), p247 (upval), v74 (ref), failInternal (copy)
 							if UseRefResult.current then return end
 							local Success, Result = pcall(function()
-								-- upvalues: NewTimestamp (upval), HtL (upval), t (upval), Callback1 (upval)
+								-- upvalues: NewTimestamp (upval), HtL (upval), t (upval), Callback (upval)
 								return HtL.race({
-									Callback1(),
+									Callback(),
 									(HtL.delay((math.max(0, NewTimestamp - os.time()))):andThen(function()
 										-- upvalues: HtL (upval), t (upval)
 										return HtL.reject(t)
@@ -135417,15 +135420,15 @@ return table.freeze({
 							
 							if Success then
 								Result:andThen(function(Result)
-									-- upvalues: UseRefResult (upval), Callback (upval), Callback2 (upval), NewTimestamp (upval), Callback3 (upval), HtL (upval), p247 (upval), v74 (upval), failInternal (upval)
+									-- upvalues: UseRefResult (upval), Callback1 (upval), Callback3 (upval), NewTimestamp (upval), Callback2 (upval), HtL (upval), p247 (upval), v74 (upval), failInternal (upval)
 									if UseRefResult.current then return end
-									if Callback(Result) then
-										Callback2(Result)
+									if Callback1(Result) then
+										Callback3(Result)
 										
 										return
 									end
 									if NewTimestamp <= os.time() then
-										Callback3({ kind = "timeout" })
+										Callback2({ kind = "timeout" })
 										
 										return
 									else
@@ -135436,22 +135439,22 @@ return table.freeze({
 										end):catch(failInternal)
 									end
 								end):catch(function(Err)
-									-- upvalues: UseRefResult (upval), t (upval), Callback3 (upval), p248 (copy), p247 (upval), NewTimestamp (upval), HtL (upval), v74 (upval), failInternal (upval)
+									-- upvalues: UseRefResult (upval), t (upval), Callback2 (upval), p248 (copy), p247 (upval), NewTimestamp (upval), HtL (upval), v74 (upval), failInternal (upval)
 									if UseRefResult.current then return end
 									if Err == t then
-										Callback3({ kind = "timeout" })
+										Callback2({ kind = "timeout" })
 										
 										return
 									end
 									local v75 = p248 + 1
 									
 									if p247.maxConsecutiveFailures <= v75 then
-										Callback3({ kind = "error", error = Err })
+										Callback2({ kind = "error", error = Err })
 										
 										return
 									end
 									if NewTimestamp <= os.time() then
-										Callback3({ kind = "timeout" })
+										Callback2({ kind = "timeout" })
 										
 										return
 									else
@@ -135465,7 +135468,7 @@ return table.freeze({
 								return
 							end
 							if not UseRefResult.current then
-								Callback3({ kind = "internal", error = Result })
+								Callback2({ kind = "internal", error = Result })
 							end
 						end
 						
@@ -137589,12 +137592,12 @@ return table.freeze({
 			local FFlagAXPersonalizedRecommendationsMenu = EfX.FFlagAXPersonalizedRecommendationsMenu
 			local _ = Tbl1.loadModule("hpU")
 			
-			local function v26363(p250)
+			local function v26365(p250)
 				return p250.ScreenSize
 			end
 			
 			return function(p250)
-				-- upvalues: ReactModule (copy), FFlagAXBackgroundGeneration (copy), AvatarEditorCategories (copy), FFlagAXEnableInventorySearch (copy), IsPlusExclusiveBackgroundFunction (copy), FFlagAXBackgroundsHidePlusUpsellsWhenGuacDisabled (copy), FFlagAXSpawnEffects (copy), AvatarEditorSubcategories (copy), FFlagAXSpawnEffectAnalytics (copy), FoundationModule (copy), GridMetrics (copy), Ciq (copy), GetItemCountForRowFunction (copy), FFlagAXSlotsInventoryLoadableGridView (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), FFlagAXBodyPartsPillLabel (copy), UseSelectorFunction (copy), v26363 (copy), FFlagAXRecommendedItemsImpressionExposureLogging (copy), RecommendationsType (copy), FFlagAXEditorRecommendedItemsUnifiedImpressions (copy), FFlagAXAvatarTabWidgetRecommendation (copy), FFlagAXInventoryItemsListImpressionLogging (copy), FFlagAXItemDetailsIxpExposure (copy), FFlagAXBackgroundGenerationAnalytics (copy), UseUnifiedEventImpressionsReporterFunction (copy), UseUnifiedImpressionExposerFunction (copy), FStringAXRecommendedItemsExposureLayer (copy), HqQ (copy), UseRequestImpressionsOnTagAddedFunction (copy), FFlagAXTTIEditorEnableMilestones (copy), FQK (copy), EditorInventoryTTIMilestoneManager (copy), BACKGROUNDSCREATETILEID (copy), FFlagAXInventoryDurablesExpiredFilter (copy), Egy (copy), FPL (copy), EmptyState (copy), FFlagAXGeneralizeInventoryItemsList (copy), HsS (copy), Hhe (copy), AvatarScreen (copy), FFlagAXScrollTelemetryIntegration2 (copy), HgY (copy), Huv (copy), HsA (copy), HsV (copy), HsT (copy), HeA (copy), EhR (copy), Grid (copy), Hrh (copy), FFlagAXPersonalizedRecommendationsMenu (copy), Hrg (copy), Eys (copy), HqZ (copy), Hrf (copy), ImpressionEnums (copy), EgG (copy)
+				-- upvalues: ReactModule (copy), FFlagAXBackgroundGeneration (copy), AvatarEditorCategories (copy), FFlagAXEnableInventorySearch (copy), IsPlusExclusiveBackgroundFunction (copy), FFlagAXBackgroundsHidePlusUpsellsWhenGuacDisabled (copy), FFlagAXSpawnEffects (copy), AvatarEditorSubcategories (copy), FFlagAXSpawnEffectAnalytics (copy), FoundationModule (copy), GridMetrics (copy), Ciq (copy), GetItemCountForRowFunction (copy), FFlagAXSlotsInventoryLoadableGridView (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), FFlagAXBodyPartsPillLabel (copy), UseSelectorFunction (copy), v26365 (copy), FFlagAXRecommendedItemsImpressionExposureLogging (copy), RecommendationsType (copy), FFlagAXEditorRecommendedItemsUnifiedImpressions (copy), FFlagAXAvatarTabWidgetRecommendation (copy), FFlagAXInventoryItemsListImpressionLogging (copy), FFlagAXItemDetailsIxpExposure (copy), FFlagAXBackgroundGenerationAnalytics (copy), UseUnifiedEventImpressionsReporterFunction (copy), UseUnifiedImpressionExposerFunction (copy), FStringAXRecommendedItemsExposureLayer (copy), HqQ (copy), UseRequestImpressionsOnTagAddedFunction (copy), FFlagAXTTIEditorEnableMilestones (copy), FQK (copy), EditorInventoryTTIMilestoneManager (copy), BACKGROUNDSCREATETILEID (copy), FFlagAXInventoryDurablesExpiredFilter (copy), Egy (copy), FPL (copy), EmptyState (copy), FFlagAXGeneralizeInventoryItemsList (copy), HsS (copy), Hhe (copy), AvatarScreen (copy), FFlagAXScrollTelemetryIntegration2 (copy), HgY (copy), Huv (copy), HsA (copy), HsV (copy), HsT (copy), HeA (copy), EhR (copy), Grid (copy), Hrh (copy), FFlagAXPersonalizedRecommendationsMenu (copy), Hrg (copy), Eys (copy), HqZ (copy), Hrf (copy), ImpressionEnums (copy), EgG (copy)
 				local UseRefResult = ReactModule.useRef(nil)
 				local CategoryInfo = p250.categoryInfo
 				local IsNavigationKeyMatch: boolean = FFlagAXBackgroundGeneration and (p250.subcategoryFilter or CategoryInfo).NavigationKey == AvatarEditorCategories.Backgrounds
@@ -137644,7 +137647,7 @@ return table.freeze({
 					noItemsFound = "Feature.Catalog.Response.NoItemsFound",
 					bodyParts = if FFlagAXBodyPartsPillLabel then "Feature.Avatar.Heading.BodyParts" else nil
 				})
-				local UseSelectorResult = if FFlagAXSlotsInventoryLoadableGridView then UseSelectorFunction(v26363) else nil
+				local UseSelectorResult = if FFlagAXSlotsInventoryLoadableGridView then UseSelectorFunction(v26365) else nil
 				local IsNotRecommendationsTypeMatch = if FFlagAXRecommendedItemsImpressionExposureLogging then p250.categoryInfo.RecommendationsType ~= RecommendationsType.All and (p250.categoryInfo.RecommendationsType ~= RecommendationsType.None and p250.categoryInfo.RecommendationsType ~= RecommendationsType.AvatarLooks) else nil
 				local Inverted = if FFlagAXEditorRecommendedItemsUnifiedImpressions then p250.showRecommendedItems and not (FFlagAXAvatarTabWidgetRecommendation and p250.categoryInfo.RecommendationsType == RecommendationsType.Widget) else nil
 				local UseRefResult3 = nil
@@ -138524,7 +138527,7 @@ return table.freeze({
 				local v79 = nil
 				
 				if FFlagAXBackgroundsCustomizeHydration then
-					v77, v78, IsSelected, v26608 = useBackgroundTileState(p259.itemId, AssetType, p259.isSelected)
+					v77, v78, IsSelected, v26610 = useBackgroundTileState(p259.itemId, AssetType, p259.isSelected)
 				end
 				local ItemId = p259.itemId
 				local Number = v79
@@ -138540,7 +138543,7 @@ return table.freeze({
 				local v81 = nil
 				
 				if HqQ and UseSelectorResult2 then
-					v80, v26616 = HuF(UseSelectorResult2)
+					v80, v26618 = HuF(UseSelectorResult2)
 				end
 				local ModerationStatus = if UseSelectorResult and (UseSelectorResult.creatingUniverseId ~= nil and string.len(UseSelectorResult.creatingUniverseId) > 0) or p259.availabilityStatus == nil then if UseSelectorResult then UseSelectorResult.moderationStatus else nil else FPL.getModerationStatusFromAvailabilityStatus(p259.availabilityStatus)
 				local UpdateCounter = if UseSelectorResult then UseSelectorResult.updateCounter else nil
@@ -139852,14 +139855,14 @@ return table.freeze({
 					else
 						local v87 = v83
 						
-						local function v26936(_)
+						local function v26938(_)
 							-- upvalues: v87 (copy), Key (copy)
 							v87.setThumbnailLoaded(Key)
 						end
 						
-						Current[Key] = v26936
+						Current[Key] = v26938
 						
-						return v26936
+						return v26938
 					end
 				end, { v83 }) else nil
 				local UseSignalStateResult4_1 = if FFlagAXAddInventoryItemsListProps then p272 and (p272.showRecommendedItems and (UseSelectorResult.RecommendationsType and (UseSelectorResult.RecommendationsType ~= RecommendationsType.None and UseSignalStateResult4))) else UseSelectorResult.RecommendationsType and (UseSelectorResult.RecommendationsType ~= RecommendationsType.None and UseSignalStateResult4)
@@ -143212,7 +143215,7 @@ return table.freeze({
 				local v81 = nil
 				
 				if not FFlagAXMigrateCategoryTooltip then
-					v79, v80, v27557 = Hvm(p273.categoryId, p273.avatarScreenOfOrigin, p273.categoryTooltipKey)
+					v79, v80, v27559 = Hvm(p273.categoryId, p273.avatarScreenOfOrigin, p273.categoryTooltipKey)
 					FoundationTokens = UseTokensFunction()
 				end
 				if FFlagAXMigrateCategoryTooltip then
@@ -145131,7 +145134,7 @@ return table.freeze({
 			local SlotType = FPU.Enums.SlotType
 			local FFlagAXSlotBasedEditorCategoryTooltip = Tbl1.resolveChunk("bundled").loadModule("efX").FFlagAXSlotBasedEditorCategoryTooltip
 			
-			local function v27966(Frame, LayoutOrder, p281)
+			local function v27968(Frame, LayoutOrder, p281)
 				-- upvalues: ReactModule (copy), ItemCard (copy), FoundationModule (copy), SlotItemCardFooter (copy)
 				return ReactModule.createElement(ItemCard, {
 					Size = UDim2.fromOffset(1, if Frame.Size then Frame.Size.Y.Offset else p281.Size.Size_2500),
@@ -145148,7 +145151,7 @@ return table.freeze({
 			end
 			
 			return function(Frame)
-				-- upvalues: UseTokensFunction (copy), UseSelectorFunction (copy), ReactModule (copy), Signal (copy), SlotType (copy), v27966 (copy), SlotItemCard (copy), FFlagAXSlotBasedEditorCategoryTooltip (copy), FoundationModule (copy), HvB (copy)
+				-- upvalues: UseTokensFunction (copy), UseSelectorFunction (copy), ReactModule (copy), Signal (copy), SlotType (copy), v27968 (copy), SlotItemCard (copy), FFlagAXSlotBasedEditorCategoryTooltip (copy), FoundationModule (copy), HvB (copy)
 				local UseTokensResult = UseTokensFunction()
 				local UseMemoResult = nil
 				local UseSelectorResult = UseSelectorFunction(function(p281)
@@ -145176,7 +145179,7 @@ return table.freeze({
 					resetPositionSignal = UseMemoResult,
 					navHeight = Frame.slotSubNavigationFrameHeight,
 					renderScrollingListContent = ReactModule.useCallback(function(p281)
-						-- upvalues: Frame (copy), SlotType (upval), v27966 (upval), UseTokensResult (copy), ReactModule (upval), SlotItemCard (upval), FFlagAXSlotBasedEditorCategoryTooltip (upval), FoundationModule (upval)
+						-- upvalues: Frame (copy), SlotType (upval), v27968 (upval), UseTokensResult (copy), ReactModule (upval), SlotItemCard (upval), FFlagAXSlotBasedEditorCategoryTooltip (upval), FoundationModule (upval)
 						local List = {}
 						local GetScrollingFrameItemRefFunction = p281.getScrollingFrameItemRef
 						local Flag = false
@@ -145187,7 +145190,7 @@ return table.freeze({
 								LayoutOrder += 1
 								
 								if slot.slotType == SlotType.LayeredSlot and Flag and Frame.slots[i - 1].slotType ~= SlotType.LayeredSlot then
-									table.insert(List, v27966(slot, LayoutOrder, UseTokensResult))
+									table.insert(List, v27968(slot, LayoutOrder, UseTokensResult))
 									LayoutOrder += 1
 								end
 								Flag = true
@@ -145205,7 +145208,7 @@ return table.freeze({
 								
 								if slot.slotType == SlotType.LayeredSlot and i < #Frame.slots and Frame.slots[i + 1].slotType ~= SlotType.LayeredSlot then
 									LayoutOrder += 1
-									table.insert(List, v27966(slot, LayoutOrder, UseTokensResult))
+									table.insert(List, v27968(slot, LayoutOrder, UseTokensResult))
 								end
 							end
 						end
@@ -145565,16 +145568,16 @@ return table.freeze({
 				return true
 			end
 			
-			local function v28049(p281)
+			local function v28051(p281)
 				return p281.AvatarExperience.AvatarEditor.Categories.category
 			end
 			
-			local function v28050(p281)
+			local function v28052(p281)
 				return p281.AvatarExperience.AvatarEditor.Categories.subcategory
 			end
 			
 			return function(p281)
-				-- upvalues: UseSlotBasedEditorContextFunction (copy), UseDispatchFunction (copy), EzS (copy), GYO (copy), Hvv (copy), UseTokensFunction (copy), EyM (copy), UseNavigationFunction (copy), UseAvatarRouteFunction (copy), ReactModule (copy), UseSelectorFunction (copy), DeviceOrientationMode (copy), v28049 (copy), v28050 (copy), UseSlotItemCardBreakpointsFunction (copy), HvE (copy), CryoModule (copy), FFlagAXMigrateSlotsSignals (copy), SignalsReactModule (copy), BuildSlotsFunction (copy), Constants (copy), UseLocalizationFunction (copy), buildStringsToLocalize (copy), shallowEqual (copy), Eik (copy), AXSlotCategoriesNilCheck (copy), getCategoryIndices (copy), GZn (copy), FFlagAXEditorSubcategoryFilters (copy), EiD (copy), FFlagAXSlotsDesktopRedesign (copy), FFlagAXEnableInventorySearch (copy), FFlagAXAvatarEditorStoresContext (copy), UseInventorySearchQueryFunction (copy), Categories (copy), FFlagAXSlotEditorCategoryMenu (copy), FFlagAXSlotsDisableScrollAwayOnLandscape (copy), FFlagAXSlotBasedEditorCategoryTooltip (copy), Hcp (copy), GetAssetTypesByCategoryFunction (copy), EiC (copy), AvatarScreen (copy), ClearAllButton (copy), AvatarEditorSubcategories (copy), HhW (copy), BuildBodySlotViewportPropsFunction (copy), EhR (copy), SlotCircularGradientFrame (copy), SlotItemCardThumbnail (copy), SlotType (copy), NavigationParams (copy), ItemView (copy)
+				-- upvalues: UseSlotBasedEditorContextFunction (copy), UseDispatchFunction (copy), EzS (copy), GYO (copy), Hvv (copy), UseTokensFunction (copy), EyM (copy), UseNavigationFunction (copy), UseAvatarRouteFunction (copy), ReactModule (copy), UseSelectorFunction (copy), DeviceOrientationMode (copy), v28051 (copy), v28052 (copy), UseSlotItemCardBreakpointsFunction (copy), HvE (copy), CryoModule (copy), FFlagAXMigrateSlotsSignals (copy), SignalsReactModule (copy), BuildSlotsFunction (copy), Constants (copy), UseLocalizationFunction (copy), buildStringsToLocalize (copy), shallowEqual (copy), Eik (copy), AXSlotCategoriesNilCheck (copy), getCategoryIndices (copy), GZn (copy), FFlagAXEditorSubcategoryFilters (copy), EiD (copy), FFlagAXSlotsDesktopRedesign (copy), FFlagAXEnableInventorySearch (copy), FFlagAXAvatarEditorStoresContext (copy), UseInventorySearchQueryFunction (copy), Categories (copy), FFlagAXSlotEditorCategoryMenu (copy), FFlagAXSlotsDisableScrollAwayOnLandscape (copy), FFlagAXSlotBasedEditorCategoryTooltip (copy), Hcp (copy), GetAssetTypesByCategoryFunction (copy), EiC (copy), AvatarScreen (copy), ClearAllButton (copy), AvatarEditorSubcategories (copy), HhW (copy), BuildBodySlotViewportPropsFunction (copy), EhR (copy), SlotCircularGradientFrame (copy), SlotItemCardThumbnail (copy), SlotType (copy), NavigationParams (copy), ItemView (copy)
 				local UseSlotBasedEditorContextResult = UseSlotBasedEditorContextFunction()
 				local UseDispatchResult = UseDispatchFunction()
 				local EzSResult = EzS(GYO)
@@ -145588,8 +145591,8 @@ return table.freeze({
 					-- upvalues: DeviceOrientationMode (upval)
 					return p282.DeviceOrientation == DeviceOrientationMode.Portrait
 				end)
-				local UseSelectorResult1 = UseSelectorFunction(v28049)
-				local UseSelectorResult2 = UseSelectorFunction(v28050)
+				local UseSelectorResult1 = UseSelectorFunction(v28051)
+				local UseSelectorResult2 = UseSelectorFunction(v28052)
 				local UseSlotItemCardBreakpointsResult = UseSlotItemCardBreakpointsFunction(UseRefResult.current and UseRefResult.current.AbsoluteSize)
 				local UseSelectorResult3 = UseSelectorFunction(function(p282)
 					-- upvalues: HvE (upval)
@@ -145650,7 +145653,7 @@ return table.freeze({
 						end
 					end
 					if v79 == nil then
-						v79, v80, v28094 = getCategoryIndices(p282.editorSubcategory)
+						v79, v80, v28096 = getCategoryIndices(p282.editorSubcategory)
 					end
 					if v79 and v80 then
 						UseDispatchResult(GZn(v79, v80, EzSResult, if FFlagAXEditorSubcategoryFilters then v81 else nil))
@@ -148473,7 +148476,7 @@ return table.freeze({
 				})
 				local UseDispatchResult = UseDispatchFunction()
 				
-				local function v28696(TitleText, BodyText)
+				local function v28698(TitleText, BodyText)
 					-- upvalues: UseNavigationResult (copy), AvatarScreen (upval), GMJResult (copy)
 					UseNavigationResult.navigate(AvatarScreen.GenericPrompt, {
 						titleText = TitleText,
@@ -148483,9 +148486,9 @@ return table.freeze({
 				end
 				
 				local UseResult = ReactModule.useCallback(function()
-					-- upvalues: UseDispatchResult (copy), GMJResult (copy), IsVRAppBuildFunction (upval), v28696 (copy), UseNavigationResult (copy), AvatarScreen (upval), OpenInfoPeekViewFunction (upval)
+					-- upvalues: UseDispatchResult (copy), GMJResult (copy), IsVRAppBuildFunction (upval), v28698 (copy), UseNavigationResult (copy), AvatarScreen (upval), OpenInfoPeekViewFunction (upval)
 					if UseDispatchResult and GMJResult.sponsoredDisclosure then
-						if IsVRAppBuildFunction() and v28696 then
+						if IsVRAppBuildFunction() and v28698 then
 							UseNavigationResult.navigate(AvatarScreen.GenericPrompt, {
 								titleText = GMJResult.sponsored,
 								bodyText = GMJResult.sponsoredDisclosure,
@@ -150082,7 +150085,7 @@ return table.freeze({
 				return p293.item.render(p293)
 			end
 			
-			local function v29082(p293)
+			local function v29084(p293)
 				return p293.GlobalGuiInset and p293.GlobalGuiInset.bottom or 0
 			end
 			
@@ -150091,7 +150094,7 @@ return table.freeze({
 			end
 			
 			return function(Gui)
-				-- upvalues: UseFocusGuiObjectFunction (copy), ReactModule (copy), RoactGamepadModule (copy), Ciq (copy), AXSearchPayloadExperimentPortraitModeTabletThresholdRatio (copy), AXSearchPayloadExperimentPortraitModeMobileThresholdRatio (copy), UseSelectorFunction (copy), selectDeviceOrientation (copy), v29082 (copy), FFlagAXPassScreenSizeToWidgetApi (copy), GetAXMarketplaceWidgetStoreFunction (copy), UseTokensFunction (copy), GetUIScaleFromTokensFunction (copy), FFlagAXMarketplaceBreakpointMismatchCounter (copy), UseStyleFunction (copy), UseTextSizeOffsetFunction (copy), FFlagAXCatalogCategoriesSDUI (copy), FFlagAXMigrateAllTabToSduiDev (copy), HwL (copy), HwK (copy), UseAppPolicyFunction (copy), Egy (copy), HrX (copy), HwM (copy), EgC (copy), FFlagAXLegacyIXPExposureLogging (copy), GridMetrics (copy), WidgetListHorizontalMargin (copy), GetItemCountForRowFunction (copy), useCreatorNameTileFooterEnabledV2 (copy), Hwk (copy), AXWidgetListScrollThrottleIntervalMsRatio (copy), Hwl (copy), EyK (copy), Eys (copy), Hwm (copy), UseAXAnimateScrollFrameFunction (copy), FFlagAXFixWidgetListSeeAllListReuse (copy), FFlagAXScrollTelemetryIntegration2 (copy), FFlagAXUseVirtualizedFeedInWidgetList (copy), UseFlatListScrollPerformanceTrackerFunction (copy), GetBreakpointFromRowWidthFunction (copy), UseSignalStateFunction (copy), EoC (copy), VirtualizedFeed (copy), renderItem (copy), FFlagAXSduiCatalogLegacyCategoryMenu (copy), FLATLISTCONFIGS (copy), FlatList (copy), ContentContainerStyle (copy), Style (copy)
+				-- upvalues: UseFocusGuiObjectFunction (copy), ReactModule (copy), RoactGamepadModule (copy), Ciq (copy), AXSearchPayloadExperimentPortraitModeTabletThresholdRatio (copy), AXSearchPayloadExperimentPortraitModeMobileThresholdRatio (copy), UseSelectorFunction (copy), selectDeviceOrientation (copy), v29084 (copy), FFlagAXPassScreenSizeToWidgetApi (copy), GetAXMarketplaceWidgetStoreFunction (copy), UseTokensFunction (copy), GetUIScaleFromTokensFunction (copy), FFlagAXMarketplaceBreakpointMismatchCounter (copy), UseStyleFunction (copy), UseTextSizeOffsetFunction (copy), FFlagAXCatalogCategoriesSDUI (copy), FFlagAXMigrateAllTabToSduiDev (copy), HwL (copy), HwK (copy), UseAppPolicyFunction (copy), Egy (copy), HrX (copy), HwM (copy), EgC (copy), FFlagAXLegacyIXPExposureLogging (copy), GridMetrics (copy), WidgetListHorizontalMargin (copy), GetItemCountForRowFunction (copy), useCreatorNameTileFooterEnabledV2 (copy), Hwk (copy), AXWidgetListScrollThrottleIntervalMsRatio (copy), Hwl (copy), EyK (copy), Eys (copy), Hwm (copy), UseAXAnimateScrollFrameFunction (copy), FFlagAXFixWidgetListSeeAllListReuse (copy), FFlagAXScrollTelemetryIntegration2 (copy), FFlagAXUseVirtualizedFeedInWidgetList (copy), UseFlatListScrollPerformanceTrackerFunction (copy), GetBreakpointFromRowWidthFunction (copy), UseSignalStateFunction (copy), EoC (copy), VirtualizedFeed (copy), renderItem (copy), FFlagAXSduiCatalogLegacyCategoryMenu (copy), FLATLISTCONFIGS (copy), FlatList (copy), ContentContainerStyle (copy), Style (copy)
 				local UseFocusGuiObjectResult = UseFocusGuiObjectFunction()
 				local GridRef = Gui.gridRef or ReactModule.useRef(nil)
 				local FlatListRef = Gui.flatListRef or ReactModule.useRef(nil)
@@ -150101,7 +150104,7 @@ return table.freeze({
 				local AXSearchPayloadExperimentPortraitModeTabletThresholdRatio1 = if IsUseOrientationResultMatch then AXSearchPayloadExperimentPortraitModeTabletThresholdRatio else AXSearchPayloadExperimentPortraitModeMobileThresholdRatio
 				local BottomPadding: number? = nil
 				local UseSelectorResult = UseSelectorFunction(selectDeviceOrientation)
-				local UseSelectorResult1: number = UseSelectorFunction(v29082)
+				local UseSelectorResult1: number = UseSelectorFunction(v29084)
 				
 				if UseSelectorResult == Ciq.BreakpointConfig.Enum.Portrait then
 					BottomPadding = UseSelectorResult1 * 1.5
@@ -150859,7 +150862,7 @@ return table.freeze({
 					p293.navHeight
 				})
 				local XSmall: number = UseTokensResult.Padding.XSmall
-				local CreateElementFunction1 = ReactModule.createElement
+				local CreateElementFunction2 = ReactModule.createElement
 				local View = FoundationModule.View
 				local config = {
 					tag = "auto-xy",
@@ -150936,7 +150939,7 @@ return table.freeze({
 					end
 				end
 				config1.CategoriesFrame = CreateElementFunction(View1, config2, Elements)
-				local CreateElementFunction2 = ReactModule.createElement
+				local CreateElementFunction1 = ReactModule.createElement
 				local View2 = FoundationModule.View
 				local config3 = {
 					tag = "auto-xy",
@@ -150971,9 +150974,9 @@ return table.freeze({
 						PillIndex1 += 1
 					end
 				end
-				config1.SubcategoriesFrame = CreateElementFunction2(View2, config3, Elements1)
+				config1.SubcategoriesFrame = CreateElementFunction1(View2, config3, Elements1)
 				
-				return CreateElementFunction1(View, config, config1)
+				return CreateElementFunction2(View, config, config1)
 			end
 		end
 		
@@ -156700,32 +156703,32 @@ return table.freeze({
 				[Enum.KeyCode.ButtonL3] = FocusNavigationEventNameEnum.OpenCatalogContextMenu
 			}
 			
-			local function useFocusNavigationBindings(p299, Callback2, Callback, Callback1)
+			local function useFocusNavigationBindings(p299, Callback1, Callback2, Callback)
 				-- upvalues: ReactFocusNavigationModule (copy), config (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy)
 				return ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
-					-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), Callback2 (copy), Callback (copy), Callback1 (copy)
+					-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), Callback1 (copy), Callback2 (copy), Callback (copy)
 					return {
 						[FocusNavigationEventNameEnum.NavigateBack] = {
 							handler = InputHandlersModule.onRelease(function(p300)
-								-- upvalues: Callback2 (upval)
+								-- upvalues: Callback1 (upval)
 								p300.cancelled = true
-								Callback2()
+								Callback1()
 							end)
 						},
-						[FocusNavigationEventNameEnum.OpenBuyCatalogItemPrompt] = if Callback then {
+						[FocusNavigationEventNameEnum.OpenBuyCatalogItemPrompt] = if Callback2 then {
+							handler = InputHandlersModule.onRelease(function(_)
+								-- upvalues: Callback2 (upval)
+								Callback2()
+							end)
+						} else nil,
+						[FocusNavigationEventNameEnum.OpenCatalogContextMenu] = if Callback then {
 							handler = InputHandlersModule.onRelease(function(_)
 								-- upvalues: Callback (upval)
 								Callback()
 							end)
-						} else nil,
-						[FocusNavigationEventNameEnum.OpenCatalogContextMenu] = if Callback1 then {
-							handler = InputHandlersModule.onRelease(function(_)
-								-- upvalues: Callback1 (upval)
-								Callback1()
-							end)
 						} else nil
 					}
-				end, { Callback2, Callback, Callback1 }), (ReactFocusNavigationModule.useEventMap(config, p299)))
+				end, { Callback1, Callback2, Callback }), (ReactFocusNavigationModule.useEventMap(config, p299)))
 			end
 			
 			ProfilePictureEditorEmotesPage.validateProps = TModule.strictInterface({
@@ -158999,7 +159002,7 @@ return table.freeze({
 				return if p300.isPortrait then if ItemView1 == ItemView.Off then ScreenLayout.PortraitSlots else ScreenLayout.PortraitItems else ScreenLayout.LandscapeSplit
 			end
 			
-			local function v30995(p300): boolean
+			local function v30997(p300): boolean
 				-- upvalues: CryoModule (copy)
 				return not CryoModule.isEmpty(p300.AvatarExperience.AvatarScene.OutfitTryOn.TryOnItems)
 			end
@@ -159017,12 +159020,12 @@ return table.freeze({
 				return nil
 			end
 			
-			local function v30998(p300)
+			local function v31000(p300)
 				return p300.AvatarExperience.AvatarEditor.Categories.category
 			end
 			
 			return (Tbl1.loadModule("hgE")(function()
-				-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseAvatarRouteFunction (copy), UseNavigationFunction (copy), UseDispatchFunction (copy), FFlagAXTimeoutAcknowledgementGating (copy), Ega (copy), FPL (copy), FFlagAXMigrateSlotsSignals (copy), EzS (copy), AvatarExperienceAnalyticsService (copy), GYO (copy), Eic (copy), HxO (copy), HqF (copy), CreateSortAndFiltersStore (copy), UseSelectorFunction (copy), v30995 (copy), HhM (copy), DeviceOrientationMode (copy), FullView (copy), HxV (copy), HxS (copy), NavigationParams (copy), ItemView (copy), HxR (copy), HxP (copy), SignalsReactModule (copy), FFlagAXSlotsDesktopRedesign (copy), FPU (copy), UseLocalizationFunction (copy), Eik (copy), ScreenLayout (copy), v30998 (copy), FFlagAXEnableInventorySearch (copy), FFlagAXAvatarEditorStoresContext (copy), HxT (copy), FFlagAXEnableEditorCategoryDeepLink (copy), FFlagAXCustomizeTabDeepLink (copy), EiQ (copy), GZn (copy), FFlagAXFixEditorCategoryRenavigation (copy), RoactNavigationModule (copy), AvatarEditorCategories (copy), Hva (copy), AvatarScreen (copy), FRv (copy), HhH (copy), HvI (copy), FFlagAXResetAvatarButton (copy), EgF (copy), FoundationModule (copy), UndoRedoBar (copy), SaveButton (copy), Hvt (copy), SendAXCounterV2Function (copy), Egy (copy), AXRemoveEnhancedAvatarHeadsFtux (copy), UseEnhancedAvatarHeadsFtuxFunction (copy), HvV (copy), EgC (copy), HvW (copy), HvX (copy), AppUserLayers (copy), HxU (copy), AXModerationFeatureLayer (copy), AXEditorBackendLayerExposure (copy), AXEditorBackendLayerName (copy), EiD (copy), ReactFocusNavigationModule (copy), UseFocusOnMountFunction (copy), Focusable (copy), SlotBasedEditorContext (copy), Hiy (copy), Hpz (copy), AXCustomizeViewDefaultExposureLogging (copy), FFlagAXSlotsDesignUpdatesExposureLogging (copy), HjN (copy), FStringAXSlotsDesignUpdatesExposureLayer (copy)
+				-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseAvatarRouteFunction (copy), UseNavigationFunction (copy), UseDispatchFunction (copy), FFlagAXTimeoutAcknowledgementGating (copy), Ega (copy), FPL (copy), FFlagAXMigrateSlotsSignals (copy), EzS (copy), AvatarExperienceAnalyticsService (copy), GYO (copy), Eic (copy), HxO (copy), HqF (copy), CreateSortAndFiltersStore (copy), UseSelectorFunction (copy), v30997 (copy), HhM (copy), DeviceOrientationMode (copy), FullView (copy), HxV (copy), HxS (copy), NavigationParams (copy), ItemView (copy), HxR (copy), HxP (copy), SignalsReactModule (copy), FFlagAXSlotsDesktopRedesign (copy), FPU (copy), UseLocalizationFunction (copy), Eik (copy), ScreenLayout (copy), v31000 (copy), FFlagAXEnableInventorySearch (copy), FFlagAXAvatarEditorStoresContext (copy), HxT (copy), FFlagAXEnableEditorCategoryDeepLink (copy), FFlagAXCustomizeTabDeepLink (copy), EiQ (copy), GZn (copy), FFlagAXFixEditorCategoryRenavigation (copy), RoactNavigationModule (copy), AvatarEditorCategories (copy), Hva (copy), AvatarScreen (copy), FRv (copy), HhH (copy), HvI (copy), FFlagAXResetAvatarButton (copy), EgF (copy), FoundationModule (copy), UndoRedoBar (copy), SaveButton (copy), Hvt (copy), SendAXCounterV2Function (copy), Egy (copy), AXRemoveEnhancedAvatarHeadsFtux (copy), UseEnhancedAvatarHeadsFtuxFunction (copy), HvV (copy), EgC (copy), HvW (copy), HvX (copy), AppUserLayers (copy), HxU (copy), AXModerationFeatureLayer (copy), AXEditorBackendLayerExposure (copy), AXEditorBackendLayerName (copy), EiD (copy), ReactFocusNavigationModule (copy), UseFocusOnMountFunction (copy), Focusable (copy), SlotBasedEditorContext (copy), Hiy (copy), Hpz (copy), AXCustomizeViewDefaultExposureLogging (copy), FFlagAXSlotsDesignUpdatesExposureLogging (copy), HjN (copy), FStringAXSlotsDesignUpdatesExposureLayer (copy)
 				local UseTokensResult = UseTokensFunction()
 				local UseRefResult = ReactModule.useRef(nil)
 				local UseAvatarRouteResult = UseAvatarRouteFunction()
@@ -159037,7 +159040,7 @@ return table.freeze({
 				local UseMemoResult = if FFlagAXMigrateSlotsSignals or not Eic() then nil else ReactModule.useMemo(HxO, {})
 				local UseMemoResult1 = if FFlagAXMigrateSlotsSignals or not HqF() then nil else ReactModule.useMemo(CreateSortAndFiltersStore, {})
 				local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(false)
-				local UseSelectorResult = UseSelectorFunction(v30995)
+				local UseSelectorResult = UseSelectorFunction(v30997)
 				local UseSelectorResult1 = UseSelectorFunction(function(p300)
 					-- upvalues: HhM (upval), UseAvatarRouteResult (copy)
 					return HhM(p300, UseAvatarRouteResult.opaque.name)
@@ -159091,7 +159094,7 @@ return table.freeze({
 					local ItemView1 = config.itemView
 					ScreenLayout1 = if config.isPortrait then if ItemView1 == ItemView.Off then ScreenLayout.PortraitSlots else ScreenLayout.PortraitItems else ScreenLayout.LandscapeSplit
 				end
-				local UseSelectorResult3 = UseSelectorFunction(v30998)
+				local UseSelectorResult3 = UseSelectorFunction(v31000)
 				local HxTResult = if FFlagAXEnableInventorySearch and FFlagAXAvatarEditorStoresContext then HxT({
 					setSlotCategory = SetSlotCategoryFunction,
 					setSlotIndex = SetSlotIndexFunction
@@ -160972,7 +160975,7 @@ return table.freeze({
 			local _ = Tbl1.resolveChunk("bundled").loadModule("eab")
 			local _ = Tbl1.resolveChunk("bundled").loadModule("eaa")
 			
-			local function v31475(EquippedAssets, SelectedAccessory)
+			local function v31477(EquippedAssets, SelectedAccessory)
 				for i, equippedAsset in EquippedAssets do
 					for i1, _ in equippedAsset do
 						if SelectedAccessory == i1 then
@@ -160983,7 +160986,7 @@ return table.freeze({
 				return nil
 			end
 			
-			local function v31476(TryOnItems, BundleInfos, AssetInfos, SelectedAccessory)
+			local function v31478(TryOnItems, BundleInfos, AssetInfos, SelectedAccessory)
 				local AssetInfo = nil
 				for _, tryOnItem in TryOnItems do
 					if tryOnItem.itemType == "Asset" and tryOnItem.itemId == SelectedAccessory then
@@ -161012,15 +161015,15 @@ return table.freeze({
 			end
 			
 			return function(p302)
-				-- upvalues: v31476 (copy), v31475 (copy)
+				-- upvalues: v31478 (copy), v31477 (copy)
 				local EquippedAssets = p302.AvatarExperience.AvatarEditor.Character.EquippedAssets
 				local SelectedAccessory = p302.AvatarExperience.AccessoryAdjustment.SelectedAccessory
-				local v89 = v31476(p302.AvatarExperience.AvatarScene.OutfitTryOn.TryOnItems, p302.AvatarExperience.Common.BundleInfos, p302.AvatarExperience.Common.AssetInfos, SelectedAccessory)
+				local v89 = v31478(p302.AvatarExperience.AvatarScene.OutfitTryOn.TryOnItems, p302.AvatarExperience.Common.BundleInfos, p302.AvatarExperience.Common.AssetInfos, SelectedAccessory)
 				
 				if v89 then
 					return v89
 				else
-					local v90 = v31475(EquippedAssets, SelectedAccessory)
+					local v90 = v31477(EquippedAssets, SelectedAccessory)
 					
 					return if v90 then v90 else nil
 				end
@@ -161711,7 +161714,7 @@ return table.freeze({
 				return if p302 < 0 then p305 - math.abs(p302 / 100) * math.abs(p305 - p303) else p305 + math.abs(p302 / 100) * math.abs(p304 - p305)
 			end
 			
-			local function v31617(p302)
+			local function v31619(p302)
 				return p302.AvatarExperience.AccessoryAdjustment.AdjustmentTypeSelected
 			end
 			
@@ -161737,11 +161740,11 @@ return table.freeze({
 				end
 				
 				return function(Frame)
-					-- upvalues: UseStyleFunction (copy), AXAddVRContainerRefToAASlider (copy), UseIsSpatialFunction (copy), ReactModule (copy), FFlagAXUseSignalsForAvatarSettings (copy), HyO (copy), UseSelectorFunction (copy), HyE (copy), HyQ (copy), HyG (copy), FFlagAXUseSignalsForAdjustmentTypeSelected (copy), UseSignalStateFunction (copy), GetAdjustmentTypeSelectedStore (copy), v31617 (copy), FPO (copy), Ciq (copy), config (copy), UseDesignTokensFunction (copy), FPP (copy), DOE (copy), SliderImage (copy), FoundationModule (copy), FFlagAXMakeSlidersSmoothWithGamepad (copy)
+					-- upvalues: UseStyleFunction (copy), AXAddVRContainerRefToAASlider (copy), UseIsSpatialFunction (copy), ReactModule (copy), FFlagAXUseSignalsForAvatarSettings (copy), HyO (copy), UseSelectorFunction (copy), HyE (copy), HyQ (copy), HyG (copy), FFlagAXUseSignalsForAdjustmentTypeSelected (copy), UseSignalStateFunction (copy), GetAdjustmentTypeSelectedStore (copy), v31619 (copy), FPO (copy), Ciq (copy), config (copy), UseDesignTokensFunction (copy), FPP (copy), DOE (copy), SliderImage (copy), FoundationModule (copy), FFlagAXMakeSlidersSmoothWithGamepad (copy)
 					local Theme = UseStyleFunction().Theme
 					local UseIsSpatialResult = if AXAddVRContainerRefToAASlider then UseIsSpatialFunction() else nil
 					local Ref = if AXAddVRContainerRefToAASlider and UseIsSpatialResult then ReactModule.createRef() else nil
-					local IsNotAdjustmentSliderTypeToAdjustmentTypeEntryMatch = FPO.AdjustmentSliderTypeToAdjustmentType[Frame.adjustmentSliderType] ~= (if FFlagAXUseSignalsForAdjustmentTypeSelected then UseSignalStateFunction(GetAdjustmentTypeSelectedStore(false).getAdjustmentTypeSelected) else UseSelectorFunction(v31617))
+					local IsNotAdjustmentSliderTypeToAdjustmentTypeEntryMatch = FPO.AdjustmentSliderTypeToAdjustmentType[Frame.adjustmentSliderType] ~= (if FFlagAXUseSignalsForAdjustmentTypeSelected then UseSignalStateFunction(GetAdjustmentTypeSelectedStore(false).getAdjustmentTypeSelected) else UseSelectorFunction(v31619))
 					local UseRefResult = ReactModule.useRef(false)
 					local IsUseLastInputResultMatch = nil
 					IsUseLastInputResultMatch = Ciq.useLastInput() == Ciq.Input.Directional
@@ -161858,11 +161861,11 @@ return table.freeze({
 				end
 			else
 				return function(Frame)
-					-- upvalues: UseStyleFunction (copy), AXAddVRContainerRefToAASlider (copy), UseIsSpatialFunction (copy), ReactModule (copy), FFlagAXUseSignalsForAvatarSettings (copy), HyO (copy), UseSelectorFunction (copy), HyE (copy), HyQ (copy), HyG (copy), FFlagAXUseSignalsForAdjustmentTypeSelected (copy), UseSignalStateFunction (copy), GetAdjustmentTypeSelectedStore (copy), v31617 (copy), FPO (copy), Ciq (copy), config (copy), UseDesignTokensFunction (copy), FPP (copy), SliderImage (copy), SystemSlider (copy), AXAdjustmentSnapThreshold (copy)
+					-- upvalues: UseStyleFunction (copy), AXAddVRContainerRefToAASlider (copy), UseIsSpatialFunction (copy), ReactModule (copy), FFlagAXUseSignalsForAvatarSettings (copy), HyO (copy), UseSelectorFunction (copy), HyE (copy), HyQ (copy), HyG (copy), FFlagAXUseSignalsForAdjustmentTypeSelected (copy), UseSignalStateFunction (copy), GetAdjustmentTypeSelectedStore (copy), v31619 (copy), FPO (copy), Ciq (copy), config (copy), UseDesignTokensFunction (copy), FPP (copy), SliderImage (copy), SystemSlider (copy), AXAdjustmentSnapThreshold (copy)
 					local Theme = UseStyleFunction().Theme
 					local UseIsSpatialResult = if AXAddVRContainerRefToAASlider then UseIsSpatialFunction() else nil
 					local Ref = if AXAddVRContainerRefToAASlider and UseIsSpatialResult then ReactModule.createRef() else nil
-					local IsNotAdjustmentSliderTypeToAdjustmentTypeEntryMatch = FPO.AdjustmentSliderTypeToAdjustmentType[Frame.adjustmentSliderType] ~= (if FFlagAXUseSignalsForAdjustmentTypeSelected then UseSignalStateFunction(GetAdjustmentTypeSelectedStore(false).getAdjustmentTypeSelected) else UseSelectorFunction(v31617))
+					local IsNotAdjustmentSliderTypeToAdjustmentTypeEntryMatch = FPO.AdjustmentSliderTypeToAdjustmentType[Frame.adjustmentSliderType] ~= (if FFlagAXUseSignalsForAdjustmentTypeSelected then UseSignalStateFunction(GetAdjustmentTypeSelectedStore(false).getAdjustmentTypeSelected) else UseSelectorFunction(v31619))
 					local UseRefResult = ReactModule.useRef(false)
 					local IsUseLastInputResultMatch = Ciq.useLastInput() == Ciq.Input.Directional
 					local AdjustmentSliderType = Frame.adjustmentSliderType
@@ -166540,11 +166543,11 @@ return table.freeze({
 				[Enum.KeyCode.ButtonY] = FocusNavigationEventNameEnum.ToggleTryOn
 			}
 			
-			local function v32606(p307)
+			local function v32608(p307)
 				return p307.AvatarExperience.Common.ItemDetailsPeekView.tryOnManagerViewState
 			end
 			
-			local function v32607(p307)
+			local function v32609(p307)
 				return p307.AvatarExperience.AvatarScene.OutfitTryOn.TryOnItems
 			end
 			
@@ -167055,14 +167058,14 @@ return table.freeze({
 			end)(CatalogSearch))), HoG.Consumer, "pageObjectManager")))
 			
 			return function(p307)
-				-- upvalues: UseDispatchFunction (copy), UseAvatarRouteFunction (copy), UseNavigationFunction (copy), EzS (copy), FQL (copy), Eyl (copy), UseSelectorFunction (copy), v32606 (copy), v32607 (copy), HfV (copy), HfS (copy), UseLocalizationFunction (copy), UseDesignTokensFunction (copy), ReactModule (copy), ItemDataFunction (copy), UseShouldFetchCartPricingForPurchasePromptFunction (copy), FQb (copy), Eol (copy), AvatarScreen (copy), PeekViewState (copy), SetTryOnManagerPeekViewStateFunction (copy), CryoModule (copy), useCatalogSearchFocusNavigationBindings (copy), UseTableWrappedCallbackRefFunction (copy), UseNavBarSizeFunction (copy), UseMostRecentOrDefaultFocusBehaviorFunction (copy), UseFocusOnMountFunction (copy), EjH (copy), UseSignalStateFunction (copy), v90 (ref)
+				-- upvalues: UseDispatchFunction (copy), UseAvatarRouteFunction (copy), UseNavigationFunction (copy), EzS (copy), FQL (copy), Eyl (copy), UseSelectorFunction (copy), v32608 (copy), v32609 (copy), HfV (copy), HfS (copy), UseLocalizationFunction (copy), UseDesignTokensFunction (copy), ReactModule (copy), ItemDataFunction (copy), UseShouldFetchCartPricingForPurchasePromptFunction (copy), FQb (copy), Eol (copy), AvatarScreen (copy), PeekViewState (copy), SetTryOnManagerPeekViewStateFunction (copy), CryoModule (copy), useCatalogSearchFocusNavigationBindings (copy), UseTableWrappedCallbackRefFunction (copy), UseNavBarSizeFunction (copy), UseMostRecentOrDefaultFocusBehaviorFunction (copy), UseFocusOnMountFunction (copy), EjH (copy), UseSignalStateFunction (copy), v90 (ref)
 				local UseDispatchResult = UseDispatchFunction()
 				local UseAvatarRouteResult = UseAvatarRouteFunction()
 				local UseNavigationResult = UseNavigationFunction()
 				local EzSResult = EzS(FQL)
 				local EzSResult1 = EzS(Eyl)
-				local UseSelectorResult = UseSelectorFunction(v32606)
-				local UseSelectorResult1 = UseSelectorFunction(v32607)
+				local UseSelectorResult = UseSelectorFunction(v32608)
+				local UseSelectorResult1 = UseSelectorFunction(v32609)
 				local Name = UseAvatarRouteResult.current.name
 				local HfVResult = HfV()
 				local HfSResult = HfS({ overlayClosedCallback = HfVResult })
@@ -169395,25 +169398,25 @@ return table.freeze({
 			local _ = Tbl1.loadModule("hzU")
 			local FocusNavigationEventNameEnum = Tbl1.resolveChunk("bundled").loadModule("ezz").FocusNavigationEventNameEnum
 			
-			local function useFocusNavigationBindings(UseMemoResult, p311, Callback1, Callback)
+			local function useFocusNavigationBindings(UseMemoResult, p311, Callback, Callback1)
 				-- upvalues: ReactFocusNavigationModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy)
 				return ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
-					-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), Callback1 (copy), Callback (copy)
+					-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), Callback (copy), Callback1 (copy)
 					return {
 						[FocusNavigationEventNameEnum.SelectOutfit] = {
-							handler = InputHandlersModule.onRelease(function(_)
-								-- upvalues: Callback1 (upval)
-								Callback1()
-							end)
-						},
-						[FocusNavigationEventNameEnum.UnselectOutfit] = {
 							handler = InputHandlersModule.onRelease(function(_)
 								-- upvalues: Callback (upval)
 								Callback()
 							end)
+						},
+						[FocusNavigationEventNameEnum.UnselectOutfit] = {
+							handler = InputHandlersModule.onRelease(function(_)
+								-- upvalues: Callback1 (upval)
+								Callback1()
+							end)
 						}
 					}
-				end, { Callback1, Callback }), (ReactFocusNavigationModule.useEventMap(UseMemoResult, p311)))
+				end, { Callback, Callback1 }), (ReactFocusNavigationModule.useEventMap(UseMemoResult, p311)))
 			end
 			
 			return function(p311)
@@ -170359,25 +170362,25 @@ return table.freeze({
 			local FoundationModule = require(CorePackages.Packages.Foundation)
 			local CatalogItemCard = Tbl1.resolveChunk("bundled").loadModule("ega").Components.CatalogItemCard.CatalogItemCard
 			
-			local function useFocusNavigationBindings(UseMemoResult, p313, Callback, Callback1)
+			local function useFocusNavigationBindings(UseMemoResult, p313, Callback1, Callback)
 				-- upvalues: ReactFocusNavigationModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy)
 				return ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
-					-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), Callback (copy), Callback1 (copy)
+					-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), Callback1 (copy), Callback (copy)
 					return {
 						[FocusNavigationEventNameEnum.SelectOutfit] = {
-							handler = InputHandlersModule.onRelease(function(_)
-								-- upvalues: Callback (upval)
-								Callback()
-							end)
-						},
-						[FocusNavigationEventNameEnum.UnselectOutfit] = {
 							handler = InputHandlersModule.onRelease(function(_)
 								-- upvalues: Callback1 (upval)
 								Callback1()
 							end)
+						},
+						[FocusNavigationEventNameEnum.UnselectOutfit] = {
+							handler = InputHandlersModule.onRelease(function(_)
+								-- upvalues: Callback (upval)
+								Callback()
+							end)
 						}
 					}
-				end, { Callback, Callback1 }), (ReactFocusNavigationModule.useEventMap(UseMemoResult, p313)))
+				end, { Callback1, Callback }), (ReactFocusNavigationModule.useEventMap(UseMemoResult, p313)))
 			end
 			
 			return function(p313)
@@ -173418,7 +173421,7 @@ return table.freeze({
 				end
 				table.insert(List, "EditInfo")
 			end
-			local function v33832(p317)
+			local function v33834(p317)
 				-- upvalues: UseNavigationFunction (copy), DOG (copy), Eol (copy), ReactModule (copy), IconButton (copy), IconSize (copy), BuilderIconsModule (copy)
 				local UseNavigationResult = UseNavigationFunction()
 				
@@ -173440,7 +173443,7 @@ return table.freeze({
 				})
 			end
 			
-			local function v33833(p317): boolean
+			local function v33835(p317): boolean
 				-- upvalues: Egy (copy)
 				return p317.AvatarExperience.AvatarScene.Looks[Egy.DraftLookId] and (p317.AvatarExperience.AvatarScene.Looks[Egy.DraftLookId].displayProperties and p317.AvatarExperience.AvatarScene.Looks[Egy.DraftLookId].displayProperties.emoteAssetId ~= nil)
 			end
@@ -173450,7 +173453,7 @@ return table.freeze({
 			end
 			
 			return function()
-				-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), UseStyleFunction (copy), ReactModule (copy), AXLookComposerStepsRefactor (copy), List (copy), HhL (copy), GMJ (copy), UseSelectorFunction (copy), Egy (copy), v33833 (copy), PeekViewState (copy), EzS (copy), Eyl (copy), SetTryOnManagerPeekViewStateFunction (copy), HAi (copy), Eol (copy), HhW (copy), HAr (copy), HAj (copy), ButtonType (copy), DOG (copy), AXFixLookComposerExitPrompt (copy), AvatarScreen (copy), v33832 (copy), Focusable (copy), Hiy (copy), FLB (copy), CompositionTags (copy), config (copy), Loading (copy), IconSize (copy), HAk (copy), HAp (copy), HAq (copy), ActionBar (copy), ButtonStack (copy)
+				-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), UseStyleFunction (copy), ReactModule (copy), AXLookComposerStepsRefactor (copy), List (copy), HhL (copy), GMJ (copy), UseSelectorFunction (copy), Egy (copy), v33835 (copy), PeekViewState (copy), EzS (copy), Eyl (copy), SetTryOnManagerPeekViewStateFunction (copy), HAi (copy), Eol (copy), HhW (copy), HAr (copy), HAj (copy), ButtonType (copy), DOG (copy), AXFixLookComposerExitPrompt (copy), AvatarScreen (copy), v33834 (copy), Focusable (copy), Hiy (copy), FLB (copy), CompositionTags (copy), config (copy), Loading (copy), IconSize (copy), HAk (copy), HAp (copy), HAq (copy), ActionBar (copy), ButtonStack (copy)
 				local UseDispatchResult = UseDispatchFunction()
 				local UseNavigationResult = UseNavigationFunction()
 				local UseStyleResult = UseStyleFunction()
@@ -173469,7 +173472,7 @@ return table.freeze({
 					-- upvalues: Egy (upval)
 					return p317.AvatarExperience.AvatarScene.Looks[Egy.DraftLookId]
 				end)
-				local UseSelectorResult1 = UseSelectorFunction(v33833)
+				local UseSelectorResult1 = UseSelectorFunction(v33835)
 				local UseStateResult5, UseStateResult2_4 = ReactModule.useState(false)
 				local UseStateResult6, UseStateResult2_5 = ReactModule.useState(false)
 				local IsNotUseSelectorResultMatch = UseSelectorFunction(function(p317)
@@ -173610,8 +173613,8 @@ return table.freeze({
 							tag = CompositionTags.ContentRegion.Header,
 							titleText = if HhL() then GMJResult.postHeader else "Post",
 							leftItem = ReactModule.useCallback(function()
-								-- upvalues: v33832 (upval), UseResult3 (copy)
-								return v33832({ onActivated = UseResult3 })
+								-- upvalues: v33834 (upval), UseResult3 (copy)
+								return v33834({ onActivated = UseResult3 })
 							end, { UseResult3 })
 						}),
 						sceneUi = ReactModule.useMemo(function()
@@ -176368,25 +176371,25 @@ return table.freeze({
 				end, GetUseSelectorDeepEqualsFunction()))
 			end
 			
-			local function useSortAndFiltersScreenFocusNavigationBindings(SortAndFiltersContent, Callback, Callback1)
+			local function useSortAndFiltersScreenFocusNavigationBindings(SortAndFiltersContent, Callback1, Callback)
 				-- upvalues: ReactFocusNavigationModule (copy), config (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy)
 				return ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
-					-- upvalues: FocusNavigationEventNameEnum (upval), Callback (copy), InputHandlersModule (upval), Callback1 (copy)
+					-- upvalues: FocusNavigationEventNameEnum (upval), Callback1 (copy), InputHandlersModule (upval), Callback (copy)
 					return {
-						[FocusNavigationEventNameEnum.SortAndFiltersApply] = if Callback then {
-							handler = InputHandlersModule.onRelease(function(_)
-								-- upvalues: Callback (upval)
-								Callback()
-							end)
-						} else nil,
-						[FocusNavigationEventNameEnum.SortAndFiltersReset] = if Callback1 then {
+						[FocusNavigationEventNameEnum.SortAndFiltersApply] = if Callback1 then {
 							handler = InputHandlersModule.onRelease(function(_)
 								-- upvalues: Callback1 (upval)
 								Callback1()
 							end)
+						} else nil,
+						[FocusNavigationEventNameEnum.SortAndFiltersReset] = if Callback then {
+							handler = InputHandlersModule.onRelease(function(_)
+								-- upvalues: Callback (upval)
+								Callback()
+							end)
 						} else nil
 					}
-				end, { Callback, Callback1 }), (ReactFocusNavigationModule.useEventMap(config, SortAndFiltersContent)))
+				end, { Callback1, Callback }), (ReactFocusNavigationModule.useEventMap(config, SortAndFiltersContent)))
 			end
 			
 			return Tbl1.loadModule("hgE")(function(_)
@@ -176423,8 +176426,8 @@ return table.freeze({
 				
 				local IsHiRResultMatch = HiR() == FullView.SceneFullView
 				local UseSelectorResult = UseSelectorFunction(GZg, GetUseSelectorDeepEqualsFunction())
-				local _UDim2 = nil
 				local _UDim2_1 = nil
+				local _UDim2 = nil
 				
 				if UseSelectorResult then
 					_UDim2 = UDim2.fromScale(0, 0)
@@ -178985,7 +178988,7 @@ return table.freeze({
 					UseStateResult2_2(true)
 				end
 				
-				local function v35138()
+				local function v35140()
 					-- upvalues: FFlagAXBackgroundGenerationAnalytics (upval), BackgroundGenerationAnalytics (upval), PublishStage (upval), UsePublishControllerResult (copy)
 					if FFlagAXBackgroundGenerationAnalytics then
 						BackgroundGenerationAnalytics.sendPublishClick(PublishStage.ConfirmationDialog)
@@ -179182,7 +179185,7 @@ return table.freeze({
 						body = UseLocalizationResult.publishConfirmBody,
 						cancelLabel = UseLocalizationResult.publishCancel,
 						publishLabel = UseLocalizationResult.publishAction,
-						onConfirm = if FFlagAXBackgroundGenerationAnalytics then v35138 else UsePublishControllerResult.submit,
+						onConfirm = if FFlagAXBackgroundGenerationAnalytics then v35140 else UsePublishControllerResult.submit,
 						onCancel = OnCancel
 					})
 				})
@@ -179478,7 +179481,7 @@ return table.freeze({
 				return RoactModule.createElement(Hpw, { navigation = p321.props.navigation })
 			end
 			
-			local function v35218(p321)
+			local function v35220(p321)
 				-- upvalues: UseNavBarPlacementFunction (copy), DZk (copy), CryoModule (copy), RoactModule (copy), AvatarExperienceMainStackContainer (copy)
 				return RoactModule.createElement(AvatarExperienceMainStackContainer, (CryoModule.Dictionary.join(p321, {
 					defaultTabBarVisible = UseNavBarPlacementFunction() == DZk.Placement.Left
@@ -179500,7 +179503,7 @@ return table.freeze({
 						Callback(SetTabBarVisibleFunction(p321))
 					end
 				}
-			end)(if AXDisableTabBarOverrideForNonAXPages then Hil(v35218) else FNM(v35218))
+			end)(if AXDisableTabBarOverrideForNonAXPages then Hil(v35220) else FNM(v35220))
 			v98.router = Hpw.router
 			
 			return v98
@@ -179753,14 +179756,14 @@ return table.freeze({
 			local FFlagFixNavigateToCatalogMetric = Tbl1.resolveChunk("bundled").loadModule("wv").FFlagFixNavigateToCatalogMetric
 			local AXTopLevelErrorCounterV2 = game:DefineFastFlag("AXTopLevelErrorCounterV2", false)
 			
-			local function v35325()
+			local function v35327()
 				-- upvalues: UseUnifiedEventListenerFunction (copy)
 				UseUnifiedEventListenerFunction()
 				
 				return nil
 			end
 			
-			local function v35326()
+			local function v35328()
 				-- upvalues: UseTTINavigationTrackingFunction (copy), AppPage (copy)
 				UseTTINavigationTrackingFunction("NavigateTo_" .. AppPage.AvatarExperienceRoot)
 				
@@ -179844,7 +179847,7 @@ return table.freeze({
 			end
 			
 			function AvatarExperienceRootContainer.renderWithVisibility(p322, IsVisible)
-				-- upvalues: Hky (copy), RoactModule (copy), AvatarRouteContext (copy), ProviderContainer (copy), HaA (copy), Hpu (copy), HoA (copy), v35325 (copy), FFlagFixNavigateToCatalogMetric (copy), v35326 (copy)
+				-- upvalues: Hky (copy), RoactModule (copy), AvatarRouteContext (copy), ProviderContainer (copy), HaA (copy), Hpu (copy), HoA (copy), v35327 (copy), FFlagFixNavigateToCatalogMetric (copy), v35328 (copy)
 				local Navigation = p322.props.navigation
 				local HkyResult = Hky(Navigation, IsVisible)
 				
@@ -179853,8 +179856,8 @@ return table.freeze({
 						AvatarExperienceRootWithProviders = RoactModule.createElement(HaA.Provider, { value = p322.namedRefs }, {
 							RootNavigator = RoactModule.createElement(Hpu, { navigation = Navigation, avatarRoute = HkyResult }),
 							AlwaysMounted = RoactModule.createElement(HoA, { navigation = Navigation, avatarRoute = HkyResult }),
-							Analytics = RoactModule.createElement(v35325),
-							NavigationTTI = if FFlagFixNavigateToCatalogMetric then RoactModule.createElement(v35326) else nil
+							Analytics = RoactModule.createElement(v35327),
+							NavigationTTI = if FFlagFixNavigateToCatalogMetric then RoactModule.createElement(v35328) else nil
 						})
 					})
 				})
@@ -183899,9 +183902,9 @@ return table.freeze({
 					if Cnx() then UseResult11 else nil, UseResult12, UnionResult.userOwnsMessage
 				})
 				local Offset = #UseMemoResult * 56
+				local _Vector2 = nil
 				local BorderCornerRadius = nil
 				local ScreenSize = nil
-				local _Vector2 = nil
 				local _UDim = nil
 				local _UDim1 = nil
 				
@@ -185372,19 +185375,19 @@ return table.freeze({
 			local DZu = Tbl1.resolveChunk("bundled").loadModule("dZu")
 			local Cma = Tbl1.resolveChunk("bundled").loadModule("cma")
 			
-			return function(Callback1, Callback)
+			return function(Callback, Callback1)
 				-- upvalues: Cma (copy), DZu (copy)
 				return function()
-					-- upvalues: Callback1 (copy), Cma (upval), DZu (upval), Callback (copy)
-					local CallbackResult = if Callback1 then Callback1() else nil
+					-- upvalues: Callback (copy), Cma (upval), DZu (upval), Callback1 (copy)
+					local CallbackResult = if Callback then Callback() else nil
 					
 					return if CallbackResult then Cma.createElement(DZu.View, { tag = "row align-y-center gap-xsmall auto-xy" }, {
 						Actions = Cma.createElement(DZu.View, {
 							tag = "row align-y-center gap-xsmall auto-xy",
 							LayoutOrder = 1
 						}, { Content = CallbackResult }),
-						CloseButton = Cma.createElement(DZu.View, { tag = "auto-xy", LayoutOrder = 2 }, { Button = Callback() })
-					}) else Callback()
+						CloseButton = Cma.createElement(DZu.View, { tag = "auto-xy", LayoutOrder = 2 }, { Button = Callback1() })
+					}) else Callback1()
 				end
 			end
 		end
@@ -185467,13 +185470,13 @@ return table.freeze({
 							closeInputBar = p321.closeInputBar
 						})
 						
-						local function v36158()
+						local function v36160()
 							-- upvalues: HHmResult (copy)
 							HHmResult()
 						end
 						
 						if p321.backButtonEnabled then
-							NoOpt = MakeBackButtonFunction(v36158)
+							NoOpt = MakeBackButtonFunction(v36160)
 							
 							if HHl and p321.backButtonTestId then
 								local Callback = NoOpt
@@ -185484,10 +185487,10 @@ return table.freeze({
 								end
 							end
 						elseif p321.closeButtonEnabled and FFlagAlignSideSheetWindowCloseRight and not WideModeScreenProps then
-							RenderRight = HHp(RenderRight, MakeCloseButtonFunction(v36158))
+							RenderRight = HHp(RenderRight, MakeCloseButtonFunction(v36160))
 							NoOpt = noOpt
 						else
-							NoOpt = if p321.closeButtonEnabled then MakeCloseButtonFunction(v36158) else noOpt
+							NoOpt = if p321.closeButtonEnabled then MakeCloseButtonFunction(v36160) else noOpt
 						end
 					end
 					local NoHasRenderCenter: boolean = not p321.backButtonEnabled and not HasRenderCenter
@@ -185506,7 +185509,7 @@ return table.freeze({
 					if p321.shouldBoldHeader and NoOpt == noOpt then
 						NoOpt = nil
 					end
-					local function v36160()
+					local function v36162()
 						-- upvalues: HEz (upval), HHd (upval), NoOpt (ref), noOpt (upval), RenderRight (ref), HeaderText1 (ref), p321 (upval)
 						return HEz.createElement(HHd, {
 							renderLeft = if NoOpt == noOpt then nil else NoOpt,
@@ -185542,13 +185545,13 @@ return table.freeze({
 					}, {
 						BackgroundSlot = if UseThemeBackgroundResult then HEz.createElement(HHq.ThemeBackgroundHeaderSlot) else nil,
 						headerBar = WithStyleFunction(function(p323)
-							-- upvalues: HEz (upval), HeaderBar (upval), p321 (upval), NoHasRenderCenter1 (copy), HeaderText1 (ref), TopBarHeightScreenProps (upval), NoOpt (ref), v36160 (copy), RenderCenter (ref), RenderRight (ref), _UDim (ref), _UDim1 (ref), UseThemeBackgroundResult (upval), FFlagAppIaScrollAway (upval), IsInExperienceScreenProps (upval)
+							-- upvalues: HEz (upval), HeaderBar (upval), p321 (upval), NoHasRenderCenter1 (copy), HeaderText1 (ref), TopBarHeightScreenProps (upval), NoOpt (ref), v36162 (copy), RenderCenter (ref), RenderRight (ref), _UDim (ref), _UDim1 (ref), UseThemeBackgroundResult (upval), FFlagAppIaScrollAway (upval), IsInExperienceScreenProps (upval)
 							return HEz.createElement(HeaderBar, {
 								title = if p321.conversationId or NoHasRenderCenter1 then nil else HeaderText1,
 								barHeight = TopBarHeightScreenProps,
 								renderLeft = if p321.conversationId then nil else NoOpt,
 								isSecondary = p321.isSecondary,
-								renderCenter = if p321.conversationId then v36160 else RenderCenter,
+								renderCenter = if p321.conversationId then v36162 else RenderCenter,
 								renderRight = if p321.conversationId then nil else RenderRight,
 								paddingLeft = _UDim,
 								paddingRight = _UDim1,
@@ -185566,13 +185569,13 @@ return table.freeze({
 					}, {
 						BackgroundSlot = if UseThemeBackgroundResult then HEz.createElement(HHq.ThemeBackgroundHeaderSlot) else nil,
 						headerBar = WithStyleFunction(function(p323)
-							-- upvalues: HEz (upval), HeaderBar (upval), p321 (upval), NoHasRenderCenter1 (copy), HeaderText1 (ref), TopBarHeightScreenProps (upval), NoHasRenderCenter (copy), NoOpt (ref), v36160 (copy), RenderCenter (ref), RenderRight (ref), _UDim (ref), _UDim1 (ref), UseThemeBackgroundResult (upval), FFlagAppIaScrollAway (upval), IsInExperienceScreenProps (upval)
+							-- upvalues: HEz (upval), HeaderBar (upval), p321 (upval), NoHasRenderCenter1 (copy), HeaderText1 (ref), TopBarHeightScreenProps (upval), NoHasRenderCenter (copy), NoOpt (ref), v36162 (copy), RenderCenter (ref), RenderRight (ref), _UDim (ref), _UDim1 (ref), UseThemeBackgroundResult (upval), FFlagAppIaScrollAway (upval), IsInExperienceScreenProps (upval)
 							return HEz.createElement(HeaderBar, {
 								title = if p321.conversationId or NoHasRenderCenter1 then nil else HeaderText1,
 								barHeight = TopBarHeightScreenProps,
 								renderLeft = if p321.conversationId then nil elseif NoHasRenderCenter then nil else NoOpt or nil,
 								isSecondary = p321.isSecondary,
-								renderCenter = if p321.conversationId then v36160 else RenderCenter,
+								renderCenter = if p321.conversationId then v36162 else RenderCenter,
 								renderRight = if p321.conversationId then nil else RenderRight,
 								paddingLeft = _UDim,
 								paddingRight = _UDim1,
@@ -190613,7 +190616,7 @@ return table.freeze({
 					HNf(p325, "clickBtnFromLinkCardInChat", "touch")
 					
 					if PlaceId then
-						local function v37075(JoinAttemptId)
+						local function v37077(JoinAttemptId)
 							-- upvalues: p325 (ref), Ckl (upval), HNf (upval)
 							p325 = Ckl.Dictionary.join(p325, { joinAttemptId = JoinAttemptId })
 							HNf(p325, "gamePlayIntent", "PlayGameFromLinkCard")
@@ -190624,7 +190627,7 @@ return table.freeze({
 						if AppChatShutdownBeforeLaunch then
 							game:Shutdown()
 						end
-						ExperienceService:LaunchExperience(FromParamsResult, "PlayGameFromLinkCard", v37075)
+						ExperienceService:LaunchExperience(FromParamsResult, "PlayGameFromLinkCard", v37077)
 					end
 				end,
 				openDetails = function(JoinResult)
@@ -193312,7 +193315,7 @@ return table.freeze({
 			local HOL = Tbl1.loadModule("hOL")
 			local config = { isReversed = false, variant = HOL.None }
 			
-			local function v37629(p326)
+			local function v37631(p326)
 				-- upvalues: Ckl (copy), config (copy), DZu (copy), HOK (copy), Cma (copy), GetTextSizeFunction (copy), Enums (copy)
 				local UnionResult = Ckl.Dictionary.union(config, p326)
 				local UseTokensResult = DZu.Hooks.useTokens()
@@ -193361,10 +193364,10 @@ return table.freeze({
 			end
 			
 			return Cma.memo(function(p326)
-				-- upvalues: config (copy), HOL (copy), Cma (copy), v37629 (copy)
+				-- upvalues: config (copy), HOL (copy), Cma (copy), v37631 (copy)
 				local Variant = p326.variant or config.variant
 				
-				return if Variant == HOL.None then nil else Cma.createElement(v37629, p326)
+				return if Variant == HOL.None then nil else Cma.createElement(v37631, p326)
 			end)
 		end
 		
@@ -194010,7 +194013,7 @@ return table.freeze({
 				local v104 = nil
 				
 				if HHY then
-					v103, v37821 = UseDescendantSelectedFunction()
+					v103, v37823 = UseDescendantSelectedFunction()
 				end
 				local UseResult2 = nil
 				
@@ -202439,7 +202442,7 @@ return table.freeze({
 					local Flag = false
 					local MeasuredResult = HLa.Layout.measured({ estimatedItemLength = HUh })
 					
-					local function v39217()
+					local function v39219()
 						-- upvalues: Flag (ref), UseRefResult (upval)
 						if not Flag then
 							Flag = true
@@ -202459,12 +202462,12 @@ return table.freeze({
 					local Copy = table.clone(MeasuredResult)
 					
 					function Copy.updateItemMeasurement(p333)
-						-- upvalues: Frozen (upval), MeasuredResult (copy), v39217 (copy)
+						-- upvalues: Frozen (upval), MeasuredResult (copy), v39219 (copy)
 						if p333.length <= 0 then
 							return Frozen
 						else
 							local UpdateItemMeasurementResult = MeasuredResult.updateItemMeasurement(p333)
-							v39217()
+							v39219()
 							
 							return UpdateItemMeasurementResult
 						end
@@ -203389,10 +203392,10 @@ return table.freeze({
 					})
 				end
 				
-				p334.onSendChat = MemoizeFunction(function(Callback2, p335, Callback3, p336, p337, Callback1, Callback, p338)
+				p334.onSendChat = MemoizeFunction(function(Callback, p335, Callback3, p336, p337, Callback1, Callback2, p338)
 					-- upvalues: ChatConversation (upval), ClT (upval), ClU (upval), ClV (upval), HGe (upval), p334 (copy), StatusCodes (upval), HTN (upval), HHf (upval), _DateTime (upval)
 					return function(p339)
-						-- upvalues: p337 (copy), ChatConversation (upval), p335 (ref), Callback1 (copy), p336 (copy), Callback (copy), ClT (upval), ClU (upval), ClV (upval), HGe (upval), p334 (upval), Callback2 (copy), StatusCodes (upval), Callback3 (copy), HTN (upval), p338 (copy), HHf (upval), _DateTime (upval)
+						-- upvalues: p337 (copy), ChatConversation (upval), p335 (ref), Callback1 (copy), p336 (copy), Callback2 (copy), ClT (upval), ClU (upval), ClV (upval), HGe (upval), p334 (upval), Callback (copy), StatusCodes (upval), Callback3 (copy), HTN (upval), p338 (copy), HHf (upval), _DateTime (upval)
 						if p337 and p337.source == "friends" then
 							ChatConversation:info("Creating a conversation for friend conversation {} via onSendChat", p335)
 							local v103, v104 = Callback1(p335, p336):await()
@@ -203404,7 +203407,7 @@ return table.freeze({
 							end
 							ChatConversation:debug("Created conversation {} for friend conversation {} via onSendChat", v104.id, p335)
 							p335 = v104.id
-							Callback(v104.id)
+							Callback2(v104.id)
 						end
 						ChatConversation:info("Sending message '{}' to conversationId {} via onSendChat", p339, p335)
 						
@@ -203416,7 +203419,7 @@ return table.freeze({
 								ClV.start(ClV.Events.MessageSendToFinalRender, { conversationId = tostring(p335) })
 							end
 						end
-						local CallbackResult = Callback2(p335, p339, if HGe and p334.props.replyingToMessageId then { id = p334.props.replyingToMessageId } elseif HGe then nil else p334.props.replyingToMessage)
+						local CallbackResult = Callback(p335, p339, if HGe and p334.props.replyingToMessageId then { id = p334.props.replyingToMessageId } elseif HGe then nil else p334.props.replyingToMessage)
 						
 						if CallbackResult then
 							CallbackResult:andThen(function(Result)
@@ -204806,15 +204809,15 @@ return table.freeze({
 			
 			return function(Callback)
 				-- upvalues: HUz (copy), HUC (copy), HUB (copy), HUG (copy), HUF (copy), HUA (copy), HUE (copy)
-				local function v39623(p338, p339, p340, _)
+				local function v39625(p338, p339, p340, _)
 					-- upvalues: Callback (copy), HUz (upval)
 					return Callback(HUz(p338, p339, p340))
 				end
 				
 				return {
 					getOlderMessages = function(p338, _)
-						-- upvalues: Callback (copy), HUC (upval), v39623 (copy)
-						return Callback(HUC(v39623, p338))
+						-- upvalues: Callback (copy), HUC (upval), v39625 (copy)
+						return Callback(HUC(v39625, p338))
 					end,
 					sendMessage = function(p338, p339, p340)
 						-- upvalues: Callback (copy), HUB (upval)
@@ -205020,7 +205023,7 @@ return table.freeze({
 				local v103 = false
 				
 				if FFlagAppChatReactiveFeatureRestrictions then
-					CachedUserStatus, v39664 = FqSResult.getCachedUserStatus()
+					CachedUserStatus, v39666 = FqSResult.getCachedUserStatus()
 				else
 					CachedUserStatus = FqSResult.getUserStatus()
 				end
@@ -205030,7 +205033,7 @@ return table.freeze({
 				
 				if ConversationId then
 					if FFlagAppChatReactiveFeatureRestrictions then
-						ConversationStatus, v39668 = FqSResult.getCachedConversationStatus(ConversationId)
+						ConversationStatus, v39670 = FqSResult.getCachedConversationStatus(ConversationId)
 					else
 						ConversationStatus = FqSResult.getConversationStatus(ConversationId)
 					end
@@ -207368,7 +207371,7 @@ return table.freeze({
 				end
 				
 				if JoinResult.showViewProfileButton then
-					local function v40140()
+					local function v40142()
 						-- upvalues: HFt (upval), ParticipantId (copy), JoinResult (copy)
 						HFt:info("User activated viewProfile | userId: {}", ParticipantId)
 						JoinResult.openViewProfile(ParticipantId)
@@ -207378,19 +207381,19 @@ return table.freeze({
 						isDisabled = nil,
 						text = JoinResult.viewProfileText,
 						onActivated = function()
-							-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), v40140 (copy)
+							-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), v40142 (copy)
 							if UseRefResult1.current then return end
 							UseRefResult1.current = true
 							UseStateResult2(false)
 							
-							if v40140 then
-								v40140()
+							if v40142 then
+								v40142()
 							end
 						end
 					})
 				end
 				if JoinResult.showTrustedFriendButton then
-					local function v40141()
+					local function v40143()
 						-- upvalues: HFt (upval), ParticipantId (copy), JoinResult (copy)
 						HFt:info("User activated openTrustedFriend | userId: {}", ParticipantId)
 						JoinResult.openTrustedFriend(ParticipantId)
@@ -207401,29 +207404,6 @@ return table.freeze({
 						text = JoinResult.trustedFriendText,
 						isDisabled = IsTrustedFriendButtonDisabled,
 						onActivated = if IsTrustedFriendButtonDisabled then onDisabledActivated else function()
-							-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), v40141 (copy)
-							if UseRefResult1.current then return end
-							UseRefResult1.current = true
-							UseStateResult2(false)
-							
-							if v40141 then
-								v40141()
-							end
-						end
-					})
-				end
-				if JoinResult.showChatButton then
-					local function v40143()
-						-- upvalues: HFt (upval), ParticipantId (copy), HFcResult (copy), HFh (upval), JoinResult (copy)
-						HFt:info("User activated openChat | userId: {}", ParticipantId)
-						HFcResult.emit(HFh.ParticipantDialogChatClicked, {})
-						JoinResult.openChat(ParticipantId)
-					end
-					
-					table.insert(List, {
-						isDisabled = nil,
-						text = JoinResult.chatText,
-						onActivated = function()
 							-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), v40143 (copy)
 							if UseRefResult1.current then return end
 							UseRefResult1.current = true
@@ -207435,7 +207415,30 @@ return table.freeze({
 						end
 					})
 				end
-				local function v40144()
+				if JoinResult.showChatButton then
+					local function v40145()
+						-- upvalues: HFt (upval), ParticipantId (copy), HFcResult (copy), HFh (upval), JoinResult (copy)
+						HFt:info("User activated openChat | userId: {}", ParticipantId)
+						HFcResult.emit(HFh.ParticipantDialogChatClicked, {})
+						JoinResult.openChat(ParticipantId)
+					end
+					
+					table.insert(List, {
+						isDisabled = nil,
+						text = JoinResult.chatText,
+						onActivated = function()
+							-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), v40145 (copy)
+							if UseRefResult1.current then return end
+							UseRefResult1.current = true
+							UseStateResult2(false)
+							
+							if v40145 then
+								v40145()
+							end
+						end
+					})
+				end
+				local function v40146()
 					-- upvalues: HFt (upval), ParticipantId (copy), ConversationId (copy), HFcResult (copy), HFh (upval), JoinResult (copy)
 					HFt:info("User activated reportUser | userId: {}, conversationId: {}", ParticipantId, ConversationId)
 					HFcResult.emit(HFh.ParticipantDialogReportUserClicked, {})
@@ -207446,19 +207449,19 @@ return table.freeze({
 					isDisabled = nil,
 					text = JoinResult.reportUserText,
 					onActivated = function()
-						-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), v40144 (copy)
+						-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), v40146 (copy)
 						if UseRefResult1.current then return end
 						UseRefResult1.current = true
 						UseStateResult2(false)
 						
-						if v40144 then
-							v40144()
+						if v40146 then
+							v40146()
 						end
 					end
 				})
 				
 				if ShowRemoveUserButton then
-					local function v40145()
+					local function v40147()
 						-- upvalues: JoinResult (copy), ParticipantId (copy), ConversationId (copy)
 						JoinResult.openRemoveUserDialog(ParticipantId, ConversationId)
 					end
@@ -207467,13 +207470,13 @@ return table.freeze({
 						isDisabled = nil,
 						text = JoinResult.removeFromGroupText,
 						onActivated = function()
-							-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), v40145 (copy)
+							-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), v40147 (copy)
 							if UseRefResult1.current then return end
 							UseRefResult1.current = true
 							UseStateResult2(false)
 							
-							if v40145 then
-								v40145()
+							if v40147 then
+								v40147()
 							end
 						end
 					})
@@ -208336,28 +208339,13 @@ return table.freeze({
 				end)
 				local UseSignalBindingResult = UseSignalBindingFunction(Computed)
 				
-				local function v40284(p350)
+				local function v40286(p350)
 					local Username = p350.getUsername(false)
 					
 					return p350.getDisplayName(false) or Username
 				end
 				
 				local UseSignalBindingResult1 = UseSignalBindingFunction((ClL.createComputed(function(p350)
-					-- upvalues: Computed (copy), NamesByUserIds (copy), v40284 (copy)
-					if Computed(p350) then
-						return ""
-					else
-						local v111 = NamesByUserIds(p350)
-						
-						return v111.data and #v111.data ~= 0 and v40284(v111.data[1].names) or ""
-					end
-				end)))
-				
-				local function v40286(p350)
-					return p350.getUsername(false)
-				end
-				
-				local UseSignalBindingResult2 = UseSignalBindingFunction((ClL.createComputed(function(p350)
 					-- upvalues: Computed (copy), NamesByUserIds (copy), v40286 (copy)
 					if Computed(p350) then
 						return ""
@@ -208368,11 +208356,11 @@ return table.freeze({
 					end
 				end)))
 				
-				local function v40288(Names)
-					return Names.getCombinedName(false)
+				local function v40288(p350)
+					return p350.getUsername(false)
 				end
 				
-				local UseSignalBindingResult3 = UseSignalBindingFunction((ClL.createComputed(function(p350)
+				local UseSignalBindingResult2 = UseSignalBindingFunction((ClL.createComputed(function(p350)
 					-- upvalues: Computed (copy), NamesByUserIds (copy), v40288 (copy)
 					if Computed(p350) then
 						return ""
@@ -208380,6 +208368,21 @@ return table.freeze({
 						local v111 = NamesByUserIds(p350)
 						
 						return v111.data and #v111.data ~= 0 and v40288(v111.data[1].names) or ""
+					end
+				end)))
+				
+				local function v40290(Names)
+					return Names.getCombinedName(false)
+				end
+				
+				local UseSignalBindingResult3 = UseSignalBindingFunction((ClL.createComputed(function(p350)
+					-- upvalues: Computed (copy), NamesByUserIds (copy), v40290 (copy)
+					if Computed(p350) then
+						return ""
+					else
+						local v111 = NamesByUserIds(p350)
+						
+						return v111.data and #v111.data ~= 0 and v40290(v111.data[1].names) or ""
 					end
 				end)))
 				local GWIResult = GWI(p349)
@@ -209544,15 +209547,15 @@ return table.freeze({
 					end
 				end
 				
-				local function v40504(ToastTitle)
+				local function v40506(ToastTitle)
 					-- upvalues: JoinResult (copy)
 					JoinResult.navigateToToast({
 						toastProps = { toastContent = { toastTitle = ToastTitle } }
 					})
 				end
 				
-				local function v40505(ToastTitle)
-					-- upvalues: UseSelectorResult (copy), CkP (upval), JoinResult (copy), v40504 (copy), HFcResult (copy), HFh (upval)
+				local function v40507(ToastTitle)
+					-- upvalues: UseSelectorResult (copy), CkP (upval), JoinResult (copy), v40506 (copy), HFcResult (copy), HFh (upval)
 					CkP.new(function(Callback1: () -> (), Callback: () -> ())
 						-- upvalues: UseSelectorResult (copy)
 						if #UseSelectorResult.participants > 5 then
@@ -209566,8 +209569,8 @@ return table.freeze({
 						-- upvalues: JoinResult (upval), UseSelectorResult (upval)
 						JoinResult.navigateToEditChatMembers(UseSelectorResult)
 					end, function()
-						-- upvalues: v40504 (upval), ToastTitle (copy)
-						v40504(ToastTitle)
+						-- upvalues: v40506 (upval), ToastTitle (copy)
+						v40506(ToastTitle)
 					end)
 					HFcResult.emit(HFh.ChatDetailsAddFriendsBtnClicked, {})
 				end
@@ -209612,8 +209615,8 @@ return table.freeze({
 					onLeaveGroupCellActivated = OnLeaveGroupCellActivated,
 					onParticipantCellActivated = OnParticipantCellActivated,
 					onAddFriendsCellActivated = function()
-						-- upvalues: v40505 (copy), UseLocalizationResult (copy)
-						return v40505(UseLocalizationResult.tooManyPeopleText)
+						-- upvalues: v40507 (copy), UseLocalizationResult (copy)
+						return v40507(UseLocalizationResult.tooManyPeopleText)
 					end,
 					onConversationTypeIconActivated = UseCallbackResult,
 					onCreateUnfilteredChatCellActivated = UseCallbackResult1,
@@ -211065,7 +211068,7 @@ return table.freeze({
 					local Id = JoinResult.conversation.id
 					local ConversationType = JoinResult.conversation.conversationType
 					
-					local function v40765(p354)
+					local function v40767(p354)
 						-- upvalues: HFG (upval), p353 (copy), UseCallbackResult2 (upval), UseStateResult2 (upval)
 						UseCallbackResult2(if HFG(p354) == "participant_chat_disabled" then p353.invalidParticipantText else p353.networkErrorText)
 						UseStateResult2(false)
@@ -211077,7 +211080,7 @@ return table.freeze({
 						return UseCallbackResult(UseRefResult.current, Id):andThen(function()
 							-- upvalues: JoinResult (upval), Id (copy)
 							JoinResult.navigateToConversation(Id)
-						end, v40765)
+						end, v40767)
 					elseif ConversationType ~= CkM.Type.ONE_TO_ONE_CONVERSATION then
 						UseCallbackResult2(if HFG({
 							Body = "conversationType not supported",
@@ -211100,10 +211103,10 @@ return table.freeze({
 						return if JoinResult.conversation.source == "channels" or JoinResult.conversation.source == "chat" then UseDispatchResult(HWm(Id, FilterResult, HGfResult)):andThen(function(Result)
 							-- upvalues: JoinResult (upval)
 							JoinResult.navigateToConversation(Result.id)
-						end, v40765) else UseCallbackResult1(FilterResult):andThen(function(Result)
+						end, v40767) else UseCallbackResult1(FilterResult):andThen(function(Result)
 							-- upvalues: JoinResult (upval)
 							JoinResult.navigateToConversation(Result.id)
-						end, v40765)
+						end, v40767)
 					end
 				end, {
 					UseDispatchResult, UseStateResult, UseStateResult2, UseRefResult,
@@ -211565,7 +211568,7 @@ return table.freeze({
 					local IsPlacementInExperience = ClZ.isPlacementInExperience(p354.chatPlacement)
 					
 					if p353.state.isFocused then
-						local function v40841(NavigateToChat)
+						local function v40843(NavigateToChat)
 							-- upvalues: Cma (upval), HWt (upval), p353 (upval), FFlagEnablePartyVoiceChangersInLua (upval), IsPlacementInExperience (copy)
 							return Cma.createElement(HWt, {
 								navigateToHomePage = p353.navigateToHomePage,
@@ -211582,8 +211585,8 @@ return table.freeze({
 						
 						return if IsPlacementInExperience then Cma.createElement(HWe.Consumer, {
 							render = function(p355)
-								-- upvalues: v40841 (copy), p353 (upval)
-								return v40841(function(p356)
+								-- upvalues: v40843 (copy), p353 (upval)
+								return v40843(function(p356)
 									-- upvalues: p355 (copy), p353 (upval)
 									return p355.openFriendsChatConversation(p356):andThen(function(Result)
 										-- upvalues: p353 (upval)
@@ -211593,7 +211596,7 @@ return table.freeze({
 									end)
 								end)
 							end
-						}) else v40841(nil)
+						}) else v40843(nil)
 					else
 						return nil
 					end
@@ -211959,8 +211962,8 @@ return table.freeze({
 				local UseStyleResult = UseStyleFunction()
 				local UseTokensResult = UseTokensFunction()
 				local RenderCenter = if p352.renderCenter then p352.renderCenter else nil
-				local ResolveSideRenderersResult2 = nil
 				local ResolveSideRenderersResult = nil
+				local ResolveSideRenderersResult2 = nil
 				
 				if FFlagAlignSideSheetWindowCloseRight then
 					ResolveSideRenderersResult, ResolveSideRenderersResult2 = resolveSideRenderers(p352, {
@@ -212776,13 +212779,13 @@ return table.freeze({
 				})
 			end
 			
-			local function v41126()
+			local function v41128()
 				-- upvalues: Cma (copy), SearchTopBarWrapper (copy)
 				return Cma.createElement(SearchTopBarWrapper)
 			end
 			
 			return function(p352)
-				-- upvalues: Bqq (copy), HEB (copy), UseSignalStateFunction (copy), HWY (copy), HFc (copy), HGq (copy), FFlagKeepSideSheetOpenBesideMenu (copy), HVi (copy), HXd (copy), HWS (copy), HHq (copy), UseLocalizationFunction (copy), Cma (copy), HWL (copy), HXb (copy), v41126 (copy), HL (copy), HHF (copy), FlyoutLeftHeader (copy), FlyoutSidePanelIXP (copy), HXc (copy), FFlagEnableHeaderBarButtonsUpdate (copy), DZu (copy), GWs (copy), Fsg (copy), StreamNotificationsBellIcon (copy), FFlagStreamNotificationBellEntryPoint (copy), AppPage (copy), HXe (copy), HWW (copy), IconButton (copy), Images (copy), GetFFlagIsSquadEnabledFunction (copy), FFlagAppIaScrollAway (copy), HWV (copy), HWA (copy)
+				-- upvalues: Bqq (copy), HEB (copy), UseSignalStateFunction (copy), HWY (copy), HFc (copy), HGq (copy), FFlagKeepSideSheetOpenBesideMenu (copy), HVi (copy), HXd (copy), HWS (copy), HHq (copy), UseLocalizationFunction (copy), Cma (copy), HWL (copy), HXb (copy), v41128 (copy), HL (copy), HHF (copy), FlyoutLeftHeader (copy), FlyoutSidePanelIXP (copy), HXc (copy), FFlagEnableHeaderBarButtonsUpdate (copy), DZu (copy), GWs (copy), Fsg (copy), StreamNotificationsBellIcon (copy), FFlagStreamNotificationBellEntryPoint (copy), AppPage (copy), HXe (copy), HWW (copy), IconButton (copy), Images (copy), GetFFlagIsSquadEnabledFunction (copy), FFlagAppIaScrollAway (copy), HWV (copy), HWA (copy)
 				local ScreenName = p352.screenName
 				local Navigation = p352.navigation
 				local IsInExperienceScreenProps = Navigation.getScreenProps("isInExperience", false)
@@ -212809,7 +212812,7 @@ return table.freeze({
 						exitVariant = if WideModeScreenProps then "Cancel" else "Chevron"
 					})
 				end, { WideModeScreenProps })
-				local UseResult1 = if ShouldRenderCenter then if HXb then UseResult else v41126 else nil
+				local UseResult1 = if ShouldRenderCenter then if HXb then UseResult else v41128 else nil
 				local UseResult2 = Cma.useCallback(function()
 					-- upvalues: SetScreenTopBarFunction (copy), HL (upval), HFcResult (copy), HHF (upval)
 					SetScreenTopBarFunction(HL.ChatLanding, {
@@ -216018,7 +216021,7 @@ return table.freeze({
 				
 				local UseRefResult = UseRefFunction({})
 				
-				local function v41672()
+				local function v41674()
 					-- upvalues: p352 (copy), UseRefResult (copy)
 					local Screen = p352.screen
 					local NavigationByScreenEntry: (any) -> () = p352.navigationByScreen[Screen]
@@ -216035,9 +216038,9 @@ return table.freeze({
 				end
 				
 				UseEffectFunction(function()
-					-- upvalues: p352 (copy), v41672 (copy)
+					-- upvalues: p352 (copy), v41674 (copy)
 					if p352.requestId ~= p352.completedRequestId and p352.screen then
-						v41672()
+						v41674()
 					end
 				end, {
 					p352.requestId,
@@ -216361,17 +216364,17 @@ return table.freeze({
 				
 				function p353.navigateDownToGroups()
 					-- upvalues: p353 (copy), CommunityListRouting (upval)
-					local function v41756()
+					local function v41758()
 						-- upvalues: p353 (upval)
 						p353.setTabBarVisibleFromChat(true)
 					end
 					
 					if CommunityListRouting.getShouldUseLuaCommunityList() then
-						p353.props.openGroupsListPage(v41756)
+						p353.props.openGroupsListPage(v41758)
 						
 						return
 					else
-						p353.props.navigateDownToGroups(v41756)
+						p353.props.navigateDownToGroups(v41758)
 					end
 				end
 				
@@ -219646,7 +219649,7 @@ return table.freeze({
 				local v120 = nil
 				
 				if FFlagLuaAppLayoutParamsInContext then
-					v119, v42277 = ReactModule.useState(nil)
+					v119, v42279 = ReactModule.useState(nil)
 				end
 				local UseRefResult = ReactModule.useRef(nil)
 				local IsCursor = UseLastInputMode() == "Cursor"
@@ -220031,7 +220034,7 @@ return table.freeze({
 				local v115 = nil
 				
 				if FFlagLuaAppLayoutParamsInContext then
-					v114, v42344 = ReactModule.useState(nil)
+					v114, v42346 = ReactModule.useState(nil)
 				end
 				local UseLocalizationResult = UseLocalizationFunction({
 					loadMoreButtonText = "Search.GlobalSearch.Action.LoadMore"
@@ -220061,7 +220064,7 @@ return table.freeze({
 				end)
 				local UseDispatchResult = UseDispatchFunction()
 				
-				local function v42356()
+				local function v42358()
 					-- upvalues: UseDispatchResult (copy), FetchDataWithErrorToastsFunction (upval), ApiFetchGameSearchResultsFunction (upval), UseRoactServiceResult (copy), UseSelectorResult1 (copy), p355 (copy)
 					return UseDispatchResult(FetchDataWithErrorToastsFunction(ApiFetchGameSearchResultsFunction(UseRoactServiceResult, {
 						isAppend = true,
@@ -220095,7 +220098,7 @@ return table.freeze({
 					omniFeedItems = AllItems,
 					scrollingFrameRef = if FFlagLuaAppLayoutParamsInContext then v115 else UseRefResult,
 					analyticsContext = Context.SearchExperienceTile,
-					loadNext = UseSelectorResult.hasMoreRows and UseSelectorResult2 ~= SearchRetrievalStatus.Fetching and v42356 or nil,
+					loadNext = UseSelectorResult.hasMoreRows and UseSelectorResult2 ~= SearchRetrievalStatus.Fetching and v42358 or nil,
 					createEndOfScrollElement = p355.createEndOfScrollElement,
 					onScrollDirectionChanged = p355.onScrollDirectionChanged,
 					topPadding = if AllItems[1] and AllItems[1].treatmentType == OmniFeedTypes.SearchGameGrid then 26 else 0,
@@ -220129,7 +220132,7 @@ return table.freeze({
 						end
 					end,
 					hasNextPage = HasMoreRows,
-					loadMoreButtonText = if HasMoreRows and UseSelectorResult2 ~= SearchRetrievalStatus.Fetching and v42356 then UseLocalizationResult.loadMoreButtonText else nil,
+					loadMoreButtonText = if HasMoreRows and UseSelectorResult2 ~= SearchRetrievalStatus.Fetching and v42358 then UseLocalizationResult.loadMoreButtonText else nil,
 					canvasTopPadding = if FFlagAppIaScrollAway then p355.canvasTopPadding else nil,
 					sduiContext = DNn.useSduiContextFromRoduxAndProcessConfigs(SearchPage, if FFlagLuaAppLayoutParamsInContext then UseCollectionLayoutConfigResult else nil, `{SearchPage}_{SearchUuid}`)
 				})
@@ -220345,7 +220348,7 @@ return table.freeze({
 			local SduiErrors = Tbl1.resolveChunk("bundled").loadModule("dNn").SduiErrors
 			local SduiLogger = Tbl1.resolveChunk("bundled").loadModule("dNn").SduiLogger
 			
-			local function v42423(ResponseBody)
+			local function v42425(ResponseBody)
 				-- upvalues: OmniFeedTypes (copy), SduiLogger (copy), SduiErrors (copy), AppPage (copy)
 				local List = {}
 				
@@ -220377,11 +220380,11 @@ return table.freeze({
 			end
 			
 			return function(p355, p356)
-				-- upvalues: PerformFetch (copy), GetTopSearchResultsFetchNameFunction (copy), FFlagSearchEmphasisViewportNonSdui (copy), ResolveSearchViewportSizeFunction (copy), SearchGetOmniSearchFunction (copy), PromiseModule (copy), MutedErrorFunction (copy), DJn (copy), OmniFeedConstants (copy), Iih (copy), DOu (copy), GameSearchEntry (copy), ParseAndAddGameInfosFunction (copy), GameInfoModel (copy), SearchInGames (copy), SetSearchInGamesFunction (copy), AddTopicContentsFunction (copy), TopicContentsModel (copy), EjJ (copy), GetFormattedTextSearchEntryFunction (copy), AddTextSearchResultsFunction (copy), MapContentTypeToTreatmentTypeFunction (copy), TopicInfoModel (copy), CryoModule (copy), AddTopicInfosFunction (copy), DNq (copy), v42423 (copy), AddSduiRootConfigFunction (copy), AppPage (copy), SduiLogger (copy), SduiErrors (copy)
+				-- upvalues: PerformFetch (copy), GetTopSearchResultsFetchNameFunction (copy), FFlagSearchEmphasisViewportNonSdui (copy), ResolveSearchViewportSizeFunction (copy), SearchGetOmniSearchFunction (copy), PromiseModule (copy), MutedErrorFunction (copy), DJn (copy), OmniFeedConstants (copy), Iih (copy), DOu (copy), GameSearchEntry (copy), ParseAndAddGameInfosFunction (copy), GameInfoModel (copy), SearchInGames (copy), SetSearchInGamesFunction (copy), AddTopicContentsFunction (copy), TopicContentsModel (copy), EjJ (copy), GetFormattedTextSearchEntryFunction (copy), AddTextSearchResultsFunction (copy), MapContentTypeToTreatmentTypeFunction (copy), TopicInfoModel (copy), CryoModule (copy), AddTopicInfosFunction (copy), DNq (copy), v42425 (copy), AddSduiRootConfigFunction (copy), AppPage (copy), SduiLogger (copy), SduiErrors (copy)
 				local SearchUuid = p356.searchUuid
 				
 				return PerformFetch.Single(GetTopSearchResultsFetchNameFunction(p356.searchVertical, SearchUuid), function(p357)
-					-- upvalues: p356 (copy), SearchUuid (copy), FFlagSearchEmphasisViewportNonSdui (upval), ResolveSearchViewportSizeFunction (upval), SearchGetOmniSearchFunction (upval), p355 (copy), PromiseModule (upval), MutedErrorFunction (upval), DJn (upval), OmniFeedConstants (upval), Iih (upval), DOu (upval), GameSearchEntry (upval), ParseAndAddGameInfosFunction (upval), GameInfoModel (upval), SearchInGames (upval), SetSearchInGamesFunction (upval), AddTopicContentsFunction (upval), TopicContentsModel (upval), EjJ (upval), GetFormattedTextSearchEntryFunction (upval), AddTextSearchResultsFunction (upval), MapContentTypeToTreatmentTypeFunction (upval), TopicInfoModel (upval), CryoModule (upval), AddTopicInfosFunction (upval), DNq (upval), v42423 (upval), AddSduiRootConfigFunction (upval), AppPage (upval), SduiLogger (upval), SduiErrors (upval)
+					-- upvalues: p356 (copy), SearchUuid (copy), FFlagSearchEmphasisViewportNonSdui (upval), ResolveSearchViewportSizeFunction (upval), SearchGetOmniSearchFunction (upval), p355 (copy), PromiseModule (upval), MutedErrorFunction (upval), DJn (upval), OmniFeedConstants (upval), Iih (upval), DOu (upval), GameSearchEntry (upval), ParseAndAddGameInfosFunction (upval), GameInfoModel (upval), SearchInGames (upval), SetSearchInGamesFunction (upval), AddTopicContentsFunction (upval), TopicContentsModel (upval), EjJ (upval), GetFormattedTextSearchEntryFunction (upval), AddTextSearchResultsFunction (upval), MapContentTypeToTreatmentTypeFunction (upval), TopicInfoModel (upval), CryoModule (upval), AddTopicInfosFunction (upval), DNq (upval), v42425 (upval), AddSduiRootConfigFunction (upval), AppPage (upval), SduiLogger (upval), SduiErrors (upval)
 					local config = {
 						searchQuery = p356.keyword,
 						sessionId = SearchUuid,
@@ -220400,7 +220403,7 @@ return table.freeze({
 						end
 					end
 					return SearchGetOmniSearchFunction(p355, config):andThen(function(Result)
-						-- upvalues: PromiseModule (upval), MutedErrorFunction (upval), DJn (upval), OmniFeedConstants (upval), Iih (upval), p357 (copy), DOu (upval), SearchUuid (upval), p356 (upval), GameSearchEntry (upval), ParseAndAddGameInfosFunction (upval), p355 (upval), GameInfoModel (upval), SearchInGames (upval), FFlagSearchEmphasisViewportNonSdui (upval), ViewportSize (ref), SetSearchInGamesFunction (upval), AddTopicContentsFunction (upval), TopicContentsModel (upval), EjJ (upval), GetFormattedTextSearchEntryFunction (upval), AddTextSearchResultsFunction (upval), MapContentTypeToTreatmentTypeFunction (upval), TopicInfoModel (upval), CryoModule (upval), AddTopicInfosFunction (upval), DNq (upval), v42423 (upval), AddSduiRootConfigFunction (upval), AppPage (upval), SduiLogger (upval), SduiErrors (upval)
+						-- upvalues: PromiseModule (upval), MutedErrorFunction (upval), DJn (upval), OmniFeedConstants (upval), Iih (upval), p357 (copy), DOu (upval), SearchUuid (upval), p356 (upval), GameSearchEntry (upval), ParseAndAddGameInfosFunction (upval), p355 (upval), GameInfoModel (upval), SearchInGames (upval), FFlagSearchEmphasisViewportNonSdui (upval), ViewportSize (ref), SetSearchInGamesFunction (upval), AddTopicContentsFunction (upval), TopicContentsModel (upval), EjJ (upval), GetFormattedTextSearchEntryFunction (upval), AddTextSearchResultsFunction (upval), MapContentTypeToTreatmentTypeFunction (upval), TopicInfoModel (upval), CryoModule (upval), AddTopicInfosFunction (upval), DNq (upval), v42425 (upval), AddSduiRootConfigFunction (upval), AppPage (upval), SduiLogger (upval), SduiErrors (upval)
 						if not Result or not Result.responseBody then
 							return PromiseModule.reject("No response body")
 						end
@@ -220488,7 +220491,7 @@ return table.freeze({
 						
 						if ResponseBody.sdui then
 							local v114 = nil
-							v114 = v42423(ResponseBody)
+							v114 = v42425(ResponseBody)
 							local Success, Result1 = pcall(function()
 								-- upvalues: p357 (upval), AddSduiRootConfigFunction (upval), AppPage (upval), ResponseBody (copy), v114 (ref), SearchUuid (upval)
 								p357:dispatch(AddSduiRootConfigFunction(AppPage.SearchPage, ResponseBody.sdui, tick(), v114, `{AppPage.SearchPage}_{SearchUuid}`))
@@ -220679,7 +220682,7 @@ return table.freeze({
 					local UseRefResult = nil
 					
 					if FFlagLuaAppLayoutParamsInContext then
-						v116, v42497 = ReactModule.useState(nil)
+						v116, v42499 = ReactModule.useState(nil)
 					else
 						UseRefResult = ReactModule.useRef(nil)
 					end
@@ -225477,21 +225480,21 @@ return table.freeze({
 				local HideBillingTabOverride = if Ikw then p360.props.hideBillingTabOverride ~= nil and p360.props.hideBillingTabOverride else nil
 				local DisableWebViewSupport = if FFlagUnifyConsoleSettingsPage then p360.props.disableWebViewSupport else nil
 				local SettingsPageItemList = if Ikw then p360.getSettingsPageItemList(p360.props.notificationCount, Settings1, ShowParentalControls, HideBillingTabOverride, if FFlagUnifyConsoleSettingsPage then DisableWebViewSupport else nil) else p360.getSettingsPageItemList(p360.props.notificationCount, Settings1, ShowParentalControls, nil, if FFlagUnifyConsoleSettingsPage then DisableWebViewSupport else nil)
-				local Offset1 = 0
 				local Offset = 0
+				local Offset1 = 0
 				local MOREPAGESECTIONPADDING = DJb.MORE_PAGE_SECTION_PADDING
 				local MOREPAGESECTIONPADDING1 = DJb.MORE_PAGE_SECTION_PADDING
 				
 				if p360.props.formFactor == FormFactor.WIDE then
-					Offset1 = DJb.MORE_PAGE_WIDE_PADDING_HORIZONTAL
 					Offset = DJb.MORE_PAGE_WIDE_PADDING_HORIZONTAL
+					Offset1 = DJb.MORE_PAGE_WIDE_PADDING_HORIZONTAL
 					MOREPAGESECTIONPADDING = DJb.MORE_PAGE_WIDE_PADDING_VERTICAL
 					MOREPAGESECTIONPADDING1 = DJb.MORE_PAGE_WIDE_PADDING_VERTICAL
 				end
-				local NewMOREPAGECONTENTMAXWIDTH = DJb.MORE_PAGE_CONTENT_MAX_WIDTH + Offset1 + Offset
+				local NewMOREPAGECONTENTMAXWIDTH = DJb.MORE_PAGE_CONTENT_MAX_WIDTH + Offset + Offset1
 				
-				local function v43484(ColorStyle)
-					-- upvalues: RoactModule (upval), FUl (upval), SettingsPageItemList (copy), p360 (copy), FFlagUnifyConsoleSettingsPage (upval), DJb (upval), FUr (upval), NewMOREPAGECONTENTMAXWIDTH (copy), Offset1 (ref), Offset (ref), MOREPAGESECTIONPADDING (ref), MOREPAGESECTIONPADDING1 (ref), DisableWebViewSupport (copy), FLB (upval)
+				local function v43486(ColorStyle)
+					-- upvalues: RoactModule (upval), FUl (upval), SettingsPageItemList (copy), p360 (copy), FFlagUnifyConsoleSettingsPage (upval), DJb (upval), FUr (upval), NewMOREPAGECONTENTMAXWIDTH (copy), Offset (ref), Offset1 (ref), MOREPAGESECTIONPADDING (ref), MOREPAGESECTIONPADDING1 (ref), DisableWebViewSupport (copy), FLB (upval)
 					local Element = RoactModule.createElement(FUl, {
 						itemList = SettingsPageItemList,
 						renderItem = p360.renderItem,
@@ -225522,8 +225525,8 @@ return table.freeze({
 									HorizontalAlignment = Enum.HorizontalAlignment.Center
 								}),
 								UIPadding = RoactModule.createElement("UIPadding", {
-									PaddingLeft = UDim.new(0, Offset1),
-									PaddingRight = UDim.new(0, Offset),
+									PaddingLeft = UDim.new(0, Offset),
+									PaddingRight = UDim.new(0, Offset1),
 									PaddingTop = UDim.new(0, MOREPAGESECTIONPADDING),
 									PaddingBottom = UDim.new(0, MOREPAGESECTIONPADDING1)
 								}),
@@ -225542,8 +225545,8 @@ return table.freeze({
 				end
 				
 				return WithStyleFunction(function(p361)
-					-- upvalues: v43484 (copy)
-					return v43484(p361.Theme.BackgroundDefault)
+					-- upvalues: v43486 (copy)
+					return v43486(p361.Theme.BackgroundDefault)
 				end)
 			end
 			
@@ -225668,7 +225671,7 @@ return table.freeze({
 				
 				if FFlagSduiSettingsFocusRef and FFlagAppPageShellScrollToTopFocus then
 					local UseMostRecentOrDefaultFocusBehaviorResult
-					UseMostRecentOrDefaultFocusBehaviorResult, v43510 = ReactFocusNavigationModule.useMostRecentOrDefaultFocusBehavior()
+					UseMostRecentOrDefaultFocusBehaviorResult, v43512 = ReactFocusNavigationModule.useMostRecentOrDefaultFocusBehavior()
 					v115 = UseFocusOnMountFunction(UseMostRecentOrDefaultFocusBehaviorResult)
 				end
 				return ReactModule.createElement(View, {
@@ -226144,14 +226147,14 @@ return table.freeze({
 				local v115 = "{"
 				
 				for i, value in pairs(List) do
-					local V43579: string = v115 == "{" and v115 or v115 .. ", "
+					local V43581: string = v115 == "{" and v115 or v115 .. ", "
 					
 					if type(i) == "string" then
-						V43579 ..= i .. " = "
+						V43581 ..= i .. " = "
 					elseif type(i) ~= "number" then
-						V43579 ..= "[" .. i .. "] = "
+						V43581 ..= "[" .. i .. "] = "
 					end
-					v115 = V43579 .. config.PrettyPrint(value)
+					v115 = V43581 .. config.PrettyPrint(value)
 				end
 				return v115 .. "}"
 			end
@@ -227018,7 +227021,7 @@ return table.freeze({
 					return p369.contents
 				end)
 				
-				local function v43699(ColorStyle, _)
+				local function v43701(ColorStyle, _)
 					-- upvalues: RoactModule (upval), FLB (upval), FUr (upval), NewMOREPAGECONTENTMAXWIDTH (copy), DJb (upval), Offset (ref), Offset1 (ref), MOREPAGESECTIONPADDING (ref), MOREPAGESECTIONPADDING1 (ref), FUl (upval), MapResult (ref), p368 (copy)
 					return RoactModule.createElement("Frame", {
 						BorderSizePixel = 0,
@@ -227059,8 +227062,8 @@ return table.freeze({
 				end
 				
 				return WithStyleFunction(function(p369)
-					-- upvalues: CryoModule (upval), v43699 (copy)
-					return v43699(p369.Theme.BackgroundDefault, (CryoModule.Dictionary.join(p369.Theme.TextDefault, {
+					-- upvalues: CryoModule (upval), v43701 (copy)
+					return v43701(p369.Theme.BackgroundDefault, (CryoModule.Dictionary.join(p369.Theme.TextDefault, {
 						Font = p369.Font.Footer.Font,
 						Size = p369.Font.BaseSize * p369.Font.Footer.RelativeSize
 					})))
@@ -231475,7 +231478,7 @@ return table.freeze({
 				local Offset = HasCancelButton and (SmallestDelta - 10) / 2 or SmallestDelta
 				local TextHeight = FTZ.GetTextHeight(MessageText, MessageFont, 20, SmallestDelta)
 				
-				local function v44235(p371)
+				local function v44237(p371)
 					-- upvalues: Eyc (upval), Eyy (upval), Smallest (copy), Tokens (copy), FitTextLabel (upval), TitleText (copy), NormalizeFontFaceFunction (upval), TitleFont (copy), TitleTextSize (copy), TextHeight (copy), MessageText (copy), MessageFont (copy), MessageTextAlignment (copy), HasCancelButton (copy), Button (upval), FUo (upval), ButtonVariant (upval), ButtonSize (upval), Offset (copy), OnCancel (copy), IsConfirming (copy), ConfirmButtonText (copy), OnConfirm (copy)
 					return Eyc.createElement(Eyy.FitFrame, {
 						BorderSizePixel = 0,
@@ -231586,7 +231589,7 @@ return table.freeze({
 					})
 				end
 				
-				return if CancelButtonText then v44235({ cancelText = CancelButtonText }) else EyN({ cancelText = "Feature.GamePage.LabelCancelField" })(v44235)
+				return if CancelButtonText then v44237({ cancelText = CancelButtonText }) else EyN({ cancelText = "Feature.GamePage.LabelCancelField" })(v44237)
 			end
 			
 			return function(Tbl)
@@ -231647,7 +231650,7 @@ return table.freeze({
 				local Localization = p370.props.localization
 				local GameName = p370.props.gameName
 				
-				local function v44263(p371)
+				local function v44265(p371)
 					-- upvalues: Eyc (upval), GKH (upval), Theme (copy), Iot (upval), ContainerWidth (copy), p370 (copy), ClosePrompt (copy)
 					return Eyc.createElement(GKH.Provider, { value = Theme }, {
 						AlertWindow = Eyc.createElement(Iot, {
@@ -231673,7 +231676,7 @@ return table.freeze({
 						gameName = GameName,
 						shortfallPrice = RobuxShortfall
 					}
-				})(v44263) else v44263({
+				})(v44265) else v44265({
 					titleText = Localization:Format("Feature.GameDetails.Heading.PurchaseGame"),
 					messageText = Localization:Format("Feature.GameDetails.Message.BuyMoreRobuxToPurchaseGameV2", { gameName = GameName, shortfallPrice = RobuxShortfall }),
 					confirmButtonText = Localization:Format("Feature.GameDetails.Action.BuyRobux")
@@ -231968,7 +231971,7 @@ return table.freeze({
 				local Price = p371.props.price
 				local IsPurchaseStatusMatch = p371.props.purchaseStatus == RetrievalStatus.Fetching
 				
-				local function v44327(p372)
+				local function v44329(p372)
 					-- upvalues: RoactModule (upval), GKH (upval), AppTheme (copy), Iot (upval), ContainerWidth (copy), p371 (copy), IsPurchaseStatusMatch (copy), ClosePrompt (copy)
 					return RoactModule.createElement(GKH.Provider, { value = AppTheme }, {
 						AlertWindow = RoactModule.createElement(Iot, {
@@ -231995,7 +231998,7 @@ return table.freeze({
 						gameName = GameName,
 						X = Price
 					}
-				})(v44327) else v44327({
+				})(v44329) else v44329({
 					titleText = Localization:Format("Feature.GameDetails.Heading.PurchaseGame"),
 					messageText = Localization:Format("Feature.GameDetails.Message.PurchaseGameV2", { gameName = GameName, X = Price }),
 					confirmButtonText = Localization:Format("Feature.GameDetails.Action.Unlock")
@@ -232192,7 +232195,7 @@ return table.freeze({
 				Largest = if EntryWidth then math.max((EntryWidth - HorizontalInnerPadding) / 2 - HorizontalInnerPadding, 60) else 60
 				local NewHorizontalOuterPadding = HorizontalOuterPadding * 2 + AvatarSize + HorizontalInnerPadding * 2 + p370.state.joinButtonWidth
 				
-				local function v44387(p371, p372)
+				local function v44389(p371, p372)
 					-- upvalues: DJb (upval), SourceSans (upval), p370 (copy), IoE (upval), User (copy), PresenceType (upval), DJZ (upval), UniverseId (copy), IsPlayable (copy), Eyc (upval), EntryWidth (copy), EntryHeight (copy), LayoutOrder (copy), AvatarSize (upval), HorizontalOuterPadding (upval), FriendIcon (upval), NewHorizontalOuterPadding (copy), XOffset (upval), Skeleton (upval), GXo (upval), Largest (ref)
 					local GREENPRIMARY = DJb.Color.GREEN_PRIMARY
 					local Transparency = 0
@@ -232220,8 +232223,8 @@ return table.freeze({
 						WHITE1 = p371.Theme.BackgroundUIDefault.Color
 						Transparency3 = p371.Theme.BackgroundUIDefault.Transparency
 					end
-					local UniverseId1 = nil
 					local IsUserPresenceTypeMatch = nil
+					local UniverseId1 = nil
 					if IoE then
 						local Presence = User.presence
 						IsUserPresenceTypeMatch = Presence ~= nil and Presence.userPresenceType == PresenceType.InGame
@@ -232311,15 +232314,15 @@ return table.freeze({
 					})
 				end
 				
-				local function v44388(p371)
-					-- upvalues: WithStyleFunction (upval), v44387 (copy)
+				local function v44390(p371)
+					-- upvalues: WithStyleFunction (upval), v44389 (copy)
 					return WithStyleFunction(function(p372)
-						-- upvalues: v44387 (upval), p371 (copy)
-						return v44387(p372, p371)
+						-- upvalues: v44389 (upval), p371 (copy)
+						return v44389(p372, p371)
 					end)
 				end
 				
-				return if EyO() then EyN({ joinText = "Feature.Chat.Drawer.Join" })(v44388) else v44388({
+				return if EyO() then EyN({ joinText = "Feature.Chat.Drawer.Join" })(v44390) else v44390({
 					joinText = Localization:Format("Feature.Chat.Drawer.Join")
 				})
 			end
@@ -232524,7 +232527,7 @@ return table.freeze({
 			local VIEWGAMEDETAILSFROMBUTTON = DJb.AnalyticsKeyword.VIEW_GAME_DETAILS_FROM_BUTTON
 			local SmallRobuxIcon = DJb.SmallRobuxIcon
 			
-			local function v44467(Value: number, p371, p372): string
+			local function v44469(Value: number, p371, p372): string
 				assert(type(Value) == "number", "formatInteger expects a number; was given type: " .. type(Value))
 				local P12390 = p371 or ","
 				local Count = p372 or 3
@@ -232634,7 +232637,7 @@ return table.freeze({
 			end
 			
 			function GameButton.render(p371)
-				-- upvalues: RoactModule (copy), Eys (copy), FFlagPeopleListContextualMenuFixFocusNavigation (copy), config (copy), FFlagJoinGameCardPassThroughUniversePlaceInfoFromFriendsCarousel (copy), PlayabilityStatusEnum (copy), GREENPRIMARY (copy), WHITE (copy), DJb (copy), FFlagEnablePartyNudgeV1DEV (copy), SmallRobuxIcon (copy), v44467 (copy), GXo (copy), WithStyleFunction (copy), EyO (copy), EyN (copy)
+				-- upvalues: RoactModule (copy), Eys (copy), FFlagPeopleListContextualMenuFixFocusNavigation (copy), config (copy), FFlagJoinGameCardPassThroughUniversePlaceInfoFromFriendsCarousel (copy), PlayabilityStatusEnum (copy), GREENPRIMARY (copy), WHITE (copy), DJb (copy), FFlagEnablePartyNudgeV1DEV (copy), SmallRobuxIcon (copy), v44469 (copy), GXo (copy), WithStyleFunction (copy), EyO (copy), EyN (copy)
 				local UniversePlaceInfo = p371.props.universePlaceInfo
 				
 				if not UniversePlaceInfo and p371.props.showLoadingIndicatorWhenDataNotReady then
@@ -232659,8 +232662,8 @@ return table.freeze({
 				end
 				local ViewDetailsEnabled = Entry.ViewDetailsEnabled
 				
-				local function v44506(p372, p373)
-					-- upvalues: GREENPRIMARY (upval), WHITE (upval), DJb (upval), NoIsPlayable (ref), FFlagEnablePartyNudgeV1DEV (upval), p371 (copy), IsReasonProhibitedMatch (ref), SmallRobuxIcon (upval), ViewDetailsEnabled (copy), v44467 (upval), Price (ref), RoactModule (upval), GXo (upval), LayoutOrder (copy), MaxWidth (copy), FFlagPeopleListContextualMenuFixFocusNavigation (upval), SelectionOrder (copy)
+				local function v44508(p372, p373)
+					-- upvalues: GREENPRIMARY (upval), WHITE (upval), DJb (upval), NoIsPlayable (ref), FFlagEnablePartyNudgeV1DEV (upval), p371 (copy), IsReasonProhibitedMatch (ref), SmallRobuxIcon (upval), ViewDetailsEnabled (copy), v44469 (upval), Price (ref), RoactModule (upval), GXo (upval), LayoutOrder (copy), MaxWidth (copy), FFlagPeopleListContextualMenuFixFocusNavigation (upval), SelectionOrder (copy)
 					local Color = GREENPRIMARY
 					local Transparency = 0
 					local Color1 = WHITE
@@ -232719,7 +232722,7 @@ return table.freeze({
 						leftIcon = LeftIcon,
 						maxWidth = MaxWidth,
 						textFont = HeaderFont,
-						text = IsReasonProhibitedMatch and v44467(Price) or JoinWithPartyText,
+						text = IsReasonProhibitedMatch and v44469(Price) or JoinWithPartyText,
 						textColor = TextColor,
 						textTransparency = TextTransparency,
 						onActivated = OpenGameDetailsFromButton,
@@ -232727,11 +232730,11 @@ return table.freeze({
 					})
 				end
 				
-				local function v44507(p372)
-					-- upvalues: WithStyleFunction (upval), v44506 (copy)
+				local function v44509(p372)
+					-- upvalues: WithStyleFunction (upval), v44508 (copy)
 					return WithStyleFunction(function(p373)
-						-- upvalues: v44506 (upval), p372 (copy)
-						return v44506(p373, p372)
+						-- upvalues: v44508 (upval), p372 (copy)
+						return v44508(p373, p372)
 					end)
 				end
 				
@@ -232739,7 +232742,7 @@ return table.freeze({
 					joinText = "Feature.Chat.Drawer.Join",
 					joinWithPartyText = "Feature.Squads.Action.JoinWithParty",
 					viewDetailsText = "Feature.Chat.Drawer.ViewDetails"
-				})(v44507) else v44507({
+				})(v44509) else v44509({
 					joinText = Localization:Format("Feature.Chat.Drawer.Join"),
 					joinWithPartyText = Localization:Format("Feature.Squads.Action.JoinWithParty"),
 					viewDetailsText = Localization:Format("Feature.Chat.Drawer.ViewDetails")
@@ -233537,7 +233540,7 @@ return table.freeze({
 				local UniverseId = User.presence == DJZ.PresenceType.IN_GAME and User.universeId
 				local X = FormFactor1 == FormFactor.COMPACT and ScreenSize.X or DEFAULTWIDECONTEXTUALMENUWIDTH
 				
-				local function v44698(p372)
+				local function v44700(p372)
 					-- upvalues: p371 (copy), User (copy), Eyc (upval), IoL (upval), AnchorSpaceSize (copy), AnchorSpacePosition (copy), X (copy), Eyy (upval), UniverseId (copy), IoI (upval), PositionIndex (copy), AbsolutePosition (copy), FFlagJoinGameCardPassThroughUniversePlaceInfoFromFriendsCarousel (upval), CloseCentralOverlay (copy), IoK (upval), Iht (upval), FormFactor1 (copy)
 					local List = {}
 					
@@ -233598,7 +233601,7 @@ return table.freeze({
 						"Feature.Home.PeopleList.ChatWith",
 						username = CombinedName
 					}
-				})(v44698) else v44698({
+				})(v44700) else v44700({
 					chatWithFriendText = Localization:Format("Feature.Home.PeopleList.ChatWith", { username = CombinedName }),
 					viewProfileText = Localization:Format("Feature.Chat.Label.ViewProfile")
 				})
@@ -237178,7 +237181,7 @@ return table.freeze({
 				local ContinueFunc = p373.props.continueFunc
 				local Localization = p373.props.localization
 				
-				local function v45320(p374)
+				local function v45322(p374)
 					-- upvalues: RoactModule (upval), Iot (upval), Theme (copy), ContainerWidth (copy), ContinueFunc (copy), CloseAlert (copy)
 					return RoactModule.createElement(Iot, {
 						isConfirming = false,
@@ -237201,7 +237204,7 @@ return table.freeze({
 					messageText = "Application.Logout.Message.Confirmation",
 					confirmButtonText = "Application.Logout.Action.Logout",
 					cancelButtonText = "Feature.GamePage.LabelCancelField"
-				})(v45320) else v45320({
+				})(v45322) else v45322({
 					titleText = Localization:Format("Application.Logout.Title.Logout"),
 					messageText = Localization:Format("Application.Logout.Message.Confirmation"),
 					confirmButtonText = Localization:Format("Application.Logout.Action.Logout"),
@@ -238436,7 +238439,7 @@ return table.freeze({
 				webViewTitleForgotPassword = "CommonUI.Features.Label.Help"
 			}, IpY.localizationKeys, Iqf.localizationKeys)
 			
-			local function v45542(...)
+			local function v45544(...)
 				local list = { ... }
 				
 				return function(p373)
@@ -238596,7 +238599,7 @@ return table.freeze({
 			end
 			
 			function ChangePasswordForm.render(p374)
-				-- upvalues: WithStyleFunction (copy), EyN (copy), JoinResult (copy), RoactModule (copy), IpN (copy), IpO (copy), IpQ (copy), NormalizeFontFaceFunction (copy), IpT (copy), Iqa (copy), IconsGraphicLockXxlarge (copy), v45542 (copy), Iqd (copy), ValidatorFunction (copy), Iqe (copy), IpP (copy), ButtonType (copy)
+				-- upvalues: WithStyleFunction (copy), EyN (copy), JoinResult (copy), RoactModule (copy), IpN (copy), IpO (copy), IpQ (copy), NormalizeFontFaceFunction (copy), IpT (copy), Iqa (copy), IconsGraphicLockXxlarge (copy), v45544 (copy), Iqd (copy), ValidatorFunction (copy), Iqe (copy), IpP (copy), ButtonType (copy)
 				local CurrentPassword = p374.state.currentPassword
 				local CurrentPasswordError = p374.state.currentPasswordError
 				local NewPassword = p374.state.newPassword
@@ -238614,13 +238617,13 @@ return table.freeze({
 				local NoConfirmNewPasswordError: boolean = CurrentPassword ~= "" and (CurrentPasswordError == nil and (NewPassword ~= "" and (NewPasswordError == nil and (ConfirmNewPassword ~= "" and ConfirmNewPasswordError == nil))))
 				
 				return WithStyleFunction(function(p375)
-					-- upvalues: EyN (upval), JoinResult (upval), RoactModule (upval), IpN (upval), AccountPinUnlockedUntil (copy), IpO (upval), AccountPinUnlockedForMinutes (copy), AccountPinUnlockedForSeconds (copy), IpQ (upval), CurrentPasswordError (copy), RequestErrorForCurrentPassword (copy), RequestError (copy), p374 (copy), NormalizeFontFaceFunction (upval), IpT (upval), CurrentPassword (copy), NewPasswordError (copy), Iqa (upval), IconsGraphicLockXxlarge (upval), v45542 (upval), Iqd (upval), ValidatorFunction (upval), Networking (copy), Username (copy), ConfirmNewPassword (copy), Iqe (upval), NewPassword (copy), ConfirmNewPasswordError (copy), IpP (upval), RequestInFlight (copy), NoConfirmNewPasswordError (copy), ButtonType (upval)
+					-- upvalues: EyN (upval), JoinResult (upval), RoactModule (upval), IpN (upval), AccountPinUnlockedUntil (copy), IpO (upval), AccountPinUnlockedForMinutes (copy), AccountPinUnlockedForSeconds (copy), IpQ (upval), CurrentPasswordError (copy), RequestErrorForCurrentPassword (copy), RequestError (copy), p374 (copy), NormalizeFontFaceFunction (upval), IpT (upval), CurrentPassword (copy), NewPasswordError (copy), Iqa (upval), IconsGraphicLockXxlarge (upval), v45544 (upval), Iqd (upval), ValidatorFunction (upval), Networking (copy), Username (copy), ConfirmNewPassword (copy), Iqe (upval), NewPassword (copy), ConfirmNewPasswordError (copy), IpP (upval), RequestInFlight (copy), NoConfirmNewPasswordError (copy), ButtonType (upval)
 					return EyN(JoinResult)(function(p376)
-						-- upvalues: RoactModule (upval), IpN (upval), AccountPinUnlockedUntil (upval), IpO (upval), AccountPinUnlockedForMinutes (upval), AccountPinUnlockedForSeconds (upval), IpQ (upval), CurrentPasswordError (upval), RequestErrorForCurrentPassword (upval), RequestError (upval), p374 (upval), NormalizeFontFaceFunction (upval), p375 (copy), IpT (upval), CurrentPassword (upval), NewPasswordError (upval), Iqa (upval), IconsGraphicLockXxlarge (upval), v45542 (upval), Iqd (upval), ValidatorFunction (upval), Networking (upval), Username (upval), ConfirmNewPassword (upval), Iqe (upval), NewPassword (upval), ConfirmNewPasswordError (upval), IpP (upval), RequestInFlight (upval), NoConfirmNewPasswordError (upval), ButtonType (upval)
+						-- upvalues: RoactModule (upval), IpN (upval), AccountPinUnlockedUntil (upval), IpO (upval), AccountPinUnlockedForMinutes (upval), AccountPinUnlockedForSeconds (upval), IpQ (upval), CurrentPasswordError (upval), RequestErrorForCurrentPassword (upval), RequestError (upval), p374 (upval), NormalizeFontFaceFunction (upval), p375 (copy), IpT (upval), CurrentPassword (upval), NewPasswordError (upval), Iqa (upval), IconsGraphicLockXxlarge (upval), v45544 (upval), Iqd (upval), ValidatorFunction (upval), Networking (upval), Username (upval), ConfirmNewPassword (upval), Iqe (upval), NewPassword (upval), ConfirmNewPasswordError (upval), IpP (upval), RequestInFlight (upval), NoConfirmNewPasswordError (upval), ButtonType (upval)
 						return RoactModule.createElement(IpN, {
 							title = p376.header,
 							makeBodyFragment = function(ContentWidth)
-								-- upvalues: RoactModule (upval), AccountPinUnlockedUntil (upval), IpO (upval), p376 (copy), AccountPinUnlockedForMinutes (upval), AccountPinUnlockedForSeconds (upval), IpQ (upval), CurrentPasswordError (upval), RequestErrorForCurrentPassword (upval), RequestError (upval), p374 (upval), NormalizeFontFaceFunction (upval), p375 (upval), IpT (upval), CurrentPassword (upval), NewPasswordError (upval), Iqa (upval), IconsGraphicLockXxlarge (upval), v45542 (upval), Iqd (upval), ValidatorFunction (upval), Networking (upval), Username (upval), ConfirmNewPassword (upval), Iqe (upval), NewPassword (upval), ConfirmNewPasswordError (upval)
+								-- upvalues: RoactModule (upval), AccountPinUnlockedUntil (upval), IpO (upval), p376 (copy), AccountPinUnlockedForMinutes (upval), AccountPinUnlockedForSeconds (upval), IpQ (upval), CurrentPasswordError (upval), RequestErrorForCurrentPassword (upval), RequestError (upval), p374 (upval), NormalizeFontFaceFunction (upval), p375 (upval), IpT (upval), CurrentPassword (upval), NewPasswordError (upval), Iqa (upval), IconsGraphicLockXxlarge (upval), v45544 (upval), Iqd (upval), ValidatorFunction (upval), Networking (upval), Username (upval), ConfirmNewPassword (upval), Iqe (upval), NewPassword (upval), ConfirmNewPasswordError (upval)
 								return RoactModule.createFragment({
 									ModalBodyText = AccountPinUnlockedUntil ~= nil and RoactModule.createElement(IpO, {
 										layoutOrder = 1,
@@ -238661,7 +238664,7 @@ return table.freeze({
 										}),
 										labelText = p376.labelNewPassword,
 										onChanged = p374.clearRequestError,
-										setError = v45542(p374.clearConfirmNewPasswordError, p374.setNewPasswordError),
+										setError = v45544(p374.clearConfirmNewPasswordError, p374.setNewPasswordError),
 										setValue = p374.setNewPassword,
 										textInputType = Enum.TextInputType.Password,
 										validate = Iqd(ValidatorFunction(Networking, p376, Username), if ConfirmNewPassword == "" then IpT else Iqe(p376.errorPasswordsDoNotMatch, ConfirmNewPassword) or IpT),
@@ -238673,7 +238676,7 @@ return table.freeze({
 										errorText = ConfirmNewPasswordError or (if RequestErrorForCurrentPassword then nil else RequestError or nil),
 										labelText = p376.labelConfirmNewPassword,
 										onChanged = p374.clearRequestError,
-										setError = v45542(p374.clearNewPasswordError, p374.setConfirmNewPasswordError),
+										setError = v45544(p374.clearNewPasswordError, p374.setConfirmNewPasswordError),
 										setValue = p374.setConfirmNewPassword,
 										textInputType = Enum.TextInputType.Password,
 										validate = Iqd(Iqe(p376.errorPasswordsDoNotMatch, NewPassword), ValidatorFunction(Networking, p376, Username)),
@@ -240030,21 +240033,21 @@ return table.freeze({
 				end)
 			end
 			
-			function LUAUFORGE_MODULE_GLOBALS_iqq_windowClosedCallback(Callback1, GuiService, p373, Callback)
+			function LUAUFORGE_MODULE_GLOBALS_iqq_windowClosedCallback(Callback, GuiService, p373, Callback1)
 				-- upvalues: Iqs (copy), FLx (copy)
 				Iqs(p373):andThen(function(Result)
-					-- upvalues: Callback1 (copy), p373 (copy), GuiService (copy), FLx (upval), Callback (copy)
+					-- upvalues: Callback (copy), p373 (copy), GuiService (copy), FLx (upval), Callback1 (copy)
 					if Result.responseBody.completed == false then
-						Callback1(p373, GuiService)
+						Callback(p373, GuiService)
 						
 						return
 					else
 						GuiService:BroadcastNotification("", FLx.RESTART_LUA_APP)
-						Callback()
+						Callback1()
 					end
 				end, function()
-					-- upvalues: Callback1 (copy), p373 (copy), GuiService (copy)
-					Callback1(p373, GuiService)
+					-- upvalues: Callback (copy), p373 (copy), GuiService (copy)
+					Callback(p373, GuiService)
 				end)
 			end
 			
@@ -240892,7 +240895,7 @@ return table.freeze({
 				local v118 = nil
 				
 				if FFlagLuaAppSduiSearchAutocomplete then
-					v117, v46002 = ReactModule.useState("")
+					v117, v46004 = ReactModule.useState("")
 				end
 				local v119 = if FFlagLuaAppSduiSearchAutocomplete then v117 == "" else nil
 				local AutocompleteSuggestions = if UseStateResult and UseStateResult ~= "" then if FFlagLuaAppSduiSearchAutocomplete and Eyn.isSearchTypeInOmniSearch(p373.searchType) then SearchConstants.OverlayContentPageType.AutocompleteSuggestions elseif #UseStateResult1 > 0 then SearchConstants.OverlayContentPageType.AutocompleteSuggestions else SearchConstants.OverlayContentPageType.NoResults else SearchConstants.OverlayContentPageType.LandingPage
@@ -241280,7 +241283,7 @@ return table.freeze({
 			local Default = Tbl1.resolveChunk("bundled").loadModule("cih").default
 			local Iot = Tbl1.loadModule("iot")
 			
-			local function v46040(p373)
+			local function v46042(p373)
 				-- upvalues: UseMemoFunction (copy), FormatEconomicRestrictionTextFunction (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), FQt (copy), ReactModule (copy), Iot (copy)
 				local UseMemoResult = UseMemoFunction(function()
 					-- upvalues: FormatEconomicRestrictionTextFunction (upval), p373 (copy)
@@ -241308,7 +241311,7 @@ return table.freeze({
 			end
 			
 			return ReactModule.memo(function(p373)
-				-- upvalues: UseMemoFunction (copy), AddEconomicRestrictionKeysToLocalizationFunction (copy), UseEffectFunction (copy), Default (copy), EconomicRestrictionsCounter (copy), ReactModule (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), WithLocalizationFunction (copy), WithStyleFunction (copy), v46040 (copy)
+				-- upvalues: UseMemoFunction (copy), AddEconomicRestrictionKeysToLocalizationFunction (copy), UseEffectFunction (copy), Default (copy), EconomicRestrictionsCounter (copy), ReactModule (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), WithLocalizationFunction (copy), WithStyleFunction (copy), v46042 (copy)
 				local UseMemoResult = UseMemoFunction(function()
 					-- upvalues: AddEconomicRestrictionKeysToLocalizationFunction (upval)
 					local config = {
@@ -241327,10 +241330,10 @@ return table.freeze({
 					localization = Localization.new(LocalizationService.RobloxLocaleId)
 				}, {
 					Alert = WithLocalizationFunction(UseMemoResult)(function(LocMap)
-						-- upvalues: WithStyleFunction (upval), ReactModule (upval), v46040 (upval), p373 (copy)
+						-- upvalues: WithStyleFunction (upval), ReactModule (upval), v46042 (upval), p373 (copy)
 						return WithStyleFunction(function(Style)
-							-- upvalues: ReactModule (upval), v46040 (upval), LocMap (copy), p373 (upval)
-							return ReactModule.createElement(v46040, {
+							-- upvalues: ReactModule (upval), v46042 (upval), LocMap (copy), p373 (upval)
+							return ReactModule.createElement(v46042, {
 								style = Style,
 								locMap = LocMap,
 								failureReason = p373.failureReason,
