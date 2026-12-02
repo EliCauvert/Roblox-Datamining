@@ -1,6 +1,7 @@
 ﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local RoactModule = require(Parent.Roact)
+local _ = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local WithStyleFunction = require(Parent.UIBlox).Style.withStyle
 local ScrollingPickerDirectionModule = require(AuthCommon.Enums.ScrollingPickerDirection)
@@ -42,9 +43,10 @@ local self = setmetatable({
 
 function ScrollingPicker.init(p1)
 	-- upvalues: config (copy), config1 (copy), RoactModule (copy), OtterModule (copy), self (copy), ScrollingPickerMaximumPickerChangePerInput (copy), ScrollingPicker (copy), ScrollingPickerSmallInputDecayFactor (copy), FFlagScrollingPickerWheelFixesModule (copy), ScrollingPickerSlowScrollStepWaitMs (copy)
-	local ParentSpecifiedTarget = p1.props.parentSpecifiedTarget
-	local ScrollDirection = p1.props.scrollDirection
-	local ShouldExpandTapTarget = p1.props.shouldExpandTapTarget
+	local Props = p1.props
+	local ParentSpecifiedTarget = Props.parentSpecifiedTarget
+	local ScrollDirection = Props.scrollDirection
+	local ShouldExpandTapTarget = Props.shouldExpandTapTarget
 	p1.state = {
 		scrollDirection = ScrollDirection,
 		scrollingAxis = config[ScrollDirection],
@@ -63,7 +65,7 @@ function ScrollingPicker.init(p1)
 	p1.inputPreviousPositionScrollingAxis = 0
 	p1.scrollRef = RoactModule.createRef()
 	p1.shouldExpandTapTarget = ShouldExpandTapTarget
-	p1.tapTargetExpansionSize = p1.props.tapTargetExpansionSize
+	p1.tapTargetExpansionSize = Props.tapTargetExpansionSize
 	p1.scrollDeltaAccumulator = 0
 	
 	function p1.getCenterIndexByPosition(p2): number
@@ -78,8 +80,9 @@ function ScrollingPicker.init(p1)
 	
 	function p1.updateParent()
 		-- upvalues: p1 (copy)
-		local OnCurrentIndexChangedFunction: (any) -> () = p1.props.onCurrentIndexChanged
-		local OnSelectedIndexChangedFunction: (any, any) -> () = p1.props.onSelectedIndexChanged
+		local Props = p1.props
+		local OnCurrentIndexChangedFunction: (any) -> () = Props.onCurrentIndexChanged
+		local OnSelectedIndexChangedFunction: (any, any) -> () = Props.onSelectedIndexChanged
 		
 		if OnCurrentIndexChangedFunction then
 			OnCurrentIndexChangedFunction(p1.currentIndex)
@@ -103,6 +106,7 @@ function ScrollingPicker.init(p1)
 	
 	function p1.updateTargetIndex(p2)
 		-- upvalues: p1 (copy), OtterModule (upval)
+		local Props = p1.props
 		local NewTargetIndex: number = p2.newTargetIndex
 		local IsSetByUserInput = p2.isSetByUserInput
 		local OtterAnimationType = p2.otterAnimationType
@@ -110,9 +114,9 @@ function ScrollingPicker.init(p1)
 		if OtterAnimationType == nil then
 			OtterAnimationType = "spring"
 		end
-		local Entries = p1.props.entries
-		local EntrySizeOnScrollingAxis = p1.props.entrySizeOnScrollingAxis
-		p1.targetIndex = if #Entries < 1 then 0 else math.clamp(NewTargetIndex, math.max(1, p1.props.minTargetIndex or 1), #Entries)
+		local Entries = Props.entries
+		local EntrySizeOnScrollingAxis = Props.entrySizeOnScrollingAxis
+		p1.targetIndex = if #Entries < 1 then 0 else math.clamp(NewTargetIndex, math.max(1, Props.minTargetIndex or 1), #Entries)
 		p1.isTargetIndexSetByUserInput = IsSetByUserInput
 		p1.motor:setGoal(OtterModule[OtterAnimationType](-(EntrySizeOnScrollingAxis * (p1.targetIndex - 1)), { frequency = 2 }))
 		
@@ -123,11 +127,13 @@ function ScrollingPicker.init(p1)
 	
 	function p1.updateIndexByInputPosition(Vector)
 		-- upvalues: p1 (copy)
+		local Props = p1.props
+		
 		if p1.scrollRef.current then
 			local ScrollingAxis = p1.state.scrollingAxis
 			local AbsolutePosition = p1.scrollRef.current.AbsolutePosition
 			local AbsoluteSize = p1.scrollRef.current.AbsoluteSize
-			local EntrySizeOnScrollingAxis = p1.props.entrySizeOnScrollingAxis
+			local EntrySizeOnScrollingAxis = Props.entrySizeOnScrollingAxis
 			p1.updateTargetIndex({
 				isSetByUserInput = true,
 				newTargetIndex = p1.getCenterIndexByPosition(if AbsolutePosition.X < Vector.X and Vector.X < AbsolutePosition.X + AbsoluteSize.X and AbsolutePosition.Y < Vector.Y and Vector.Y < AbsolutePosition.Y + AbsoluteSize.Y then AbsolutePosition[ScrollingAxis] - Vector[ScrollingAxis] else -(p1.targetIndex - 1) * EntrySizeOnScrollingAxis)
@@ -177,8 +183,9 @@ function ScrollingPicker.init(p1)
 	
 	function p1:onInputChanged(Input)
 		-- upvalues: p1 (copy), ScrollingPicker (upval), FFlagScrollingPickerWheelFixesModule (upval), ScrollingPickerSlowScrollStepWaitMs (upval), OtterModule (upval)
-		local Entries = p1.props.entries
-		local EntrySizeOnScrollingAxis = p1.props.entrySizeOnScrollingAxis
+		local Props = p1.props
+		local Entries = Props.entries
+		local EntrySizeOnScrollingAxis = Props.entrySizeOnScrollingAxis
 		local ScrollingAxis = p1.state.scrollingAxis
 		
 		if Input.UserInputType == Enum.UserInputType.MouseWheel then
@@ -214,7 +221,7 @@ function ScrollingPicker.init(p1)
 				local PositionEntryDelta = Input.Position[ScrollingAxis] - p1.inputPreviousPositionScrollingAxis
 				
 				if p1.scrollRef.current then
-					p1.motor:setGoal(OtterModule.instant((math.max(math.min(-(EntrySizeOnScrollingAxis * (math.max(1, p1.props.minTargetIndex or 1) - 1)), p1.scrollRef.current.Position[ScrollingAxis].Offset + PositionEntryDelta), -(EntrySizeOnScrollingAxis * (#Entries - 1))))))
+					p1.motor:setGoal(OtterModule.instant((math.max(math.min(-(EntrySizeOnScrollingAxis * (math.max(1, Props.minTargetIndex or 1) - 1)), p1.scrollRef.current.Position[ScrollingAxis].Offset + PositionEntryDelta), -(EntrySizeOnScrollingAxis * (#Entries - 1))))))
 				end
 				p1.inputChanged = true
 				p1.inputPreviousPositionScrollingAxis = Input.Position[ScrollingAxis]
@@ -276,8 +283,10 @@ function ScrollingPicker.didMount(p2)
 	end)
 	p2.motor:onComplete(function()
 		-- upvalues: p2 (copy)
-		if p2.props.onAnimationComplete then
-			p2.props.onAnimationComplete()
+		local Props = p2.props
+		
+		if Props.onAnimationComplete then
+			Props.onAnimationComplete()
 		end
 	end)
 	p2.updateTargetIndex({
@@ -294,9 +303,10 @@ function ScrollingPicker.willUnmount(p2)
 end
 
 function ScrollingPicker.didUpdate(p2, DefaultProps)
-	local ParentSpecifiedTarget = p2.props.parentSpecifiedTarget
+	local Props = p2.props
+	local ParentSpecifiedTarget = Props.parentSpecifiedTarget
 	
-	if p2.props.entrySizeOnScrollingAxis ~= DefaultProps.entrySizeOnScrollingAxis or ParentSpecifiedTarget ~= p2.targetIndex and ParentSpecifiedTarget ~= DefaultProps.parentSpecifiedTarget then
+	if Props.entrySizeOnScrollingAxis ~= DefaultProps.entrySizeOnScrollingAxis or ParentSpecifiedTarget ~= p2.targetIndex and ParentSpecifiedTarget ~= DefaultProps.parentSpecifiedTarget then
 		p2.updateTargetIndex({
 			isSetByUserInput = false,
 			newTargetIndex = if ParentSpecifiedTarget then ParentSpecifiedTarget else p2.targetIndex
@@ -306,17 +316,19 @@ end
 
 function ScrollingPicker.render(p2)
 	-- upvalues: WithStyleFunction (copy), ScrollingPickerDirectionModule (copy), FitChildrenModule (copy), RoactModule (copy), CryoModule (copy)
+	local Props = p2.props
+	
 	return WithStyleFunction(function(_)
-		-- upvalues: p2 (copy), ScrollingPickerDirectionModule (upval), FitChildrenModule (upval), RoactModule (upval), CryoModule (upval)
-		local LayoutOrder = p2.props.layoutOrder
-		local Size = p2.props.size
-		local Entries = p2.props.entries
-		local EntrySizeOnScrollingAxis = p2.props.entrySizeOnScrollingAxis
-		local ClipsDescendants = p2.props.clipsDescendants
-		local GetEntryWrapperPropsFunction = p2.props.getEntryWrapperProps
+		-- upvalues: Props (copy), p2 (copy), ScrollingPickerDirectionModule (upval), FitChildrenModule (upval), RoactModule (upval), CryoModule (upval)
+		local LayoutOrder = Props.layoutOrder
+		local Size = Props.size
+		local Entries = Props.entries
+		local EntrySizeOnScrollingAxis = Props.entrySizeOnScrollingAxis
+		local ClipsDescendants = Props.clipsDescendants
+		local GetEntryWrapperPropsFunction = Props.getEntryWrapperProps
+		local Width = nil
 		local _UDim2_1 = nil
 		local Horizontal = nil
-		local Width = nil
 		local _UDim2 = nil
 		local _UDim2_2 = nil
 		
@@ -348,13 +360,13 @@ function ScrollingPicker.render(p2)
 					p2.onSelectionGained(LayoutOrder1)
 				end,
 				[RoactModule.Event.SelectionLost] = p2.onSelectionLost,
-				[RoactModule.Event.Activated] = p2.props.onEntryActivated
+				[RoactModule.Event.Activated] = Props.onEntryActivated
 			}
 			
 			if GetEntryWrapperPropsFunction then
 				JoinResult = CryoModule.Dictionary.join(JoinResult, GetEntryWrapperPropsFunction(entry))
 			end
-			table.insert(List, RoactModule.createElement("TextButton", CryoModule.Dictionary.join(JoinResult, { Size = _UDim2, LayoutOrder = LayoutOrder1 }), { p2.props.renderEntry(entry) }))
+			table.insert(List, RoactModule.createElement("TextButton", CryoModule.Dictionary.join(JoinResult, { Size = _UDim2, LayoutOrder = LayoutOrder1 }), { Props.renderEntry(entry) }))
 		end
 		table.insert(List, RoactModule.createElement("UIListLayout", {
 			FillDirection = Horizontal,

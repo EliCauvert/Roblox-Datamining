@@ -14,11 +14,10 @@ local ApiPostRecordUserSeenModal = VoiceChatModule.AgeVerificationOverlay.ApiPos
 local SetShowAgeVerificationOverlayFunction = VoiceChatModule.AgeVerificationOverlay.SetShowAgeVerificationOverlay
 local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
 local GetFStringVoiceUpsellLayerFunction = require(Parent.SharedFlags).GetFStringVoiceUpsellLayer
-local FFlagLuaAppDemoModePlayButtonTelemetry = require(Parent.SharedFlags).FFlagLuaAppDemoModePlayButtonTelemetry
 local FFlagLuaAppCloudClientPlayButtonOffer = require(Parent.SharedFlags).FFlagLuaAppCloudClientPlayButtonOffer
 
 return function(p1, Callback1, Callback)
-	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), UseDispatchFunction (copy), UseAppPolicyFunction (copy), UseSelectorFunction (copy), ReactModule (copy), GetFStringVoiceUpsellLayerFunction (copy), IXPService (copy), OpenCentralOverlayForVerifiedEnableVoiceFunction (copy), FFlagLuaAppCloudClientPlayButtonOffer (copy), FFlagLuaAppDemoModePlayButtonTelemetry (copy), ApiPostRecordUserSeenModal (copy), SetShowAgeVerificationOverlayFunction (copy)
+	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), UseDispatchFunction (copy), UseAppPolicyFunction (copy), UseSelectorFunction (copy), ReactModule (copy), GetFStringVoiceUpsellLayerFunction (copy), IXPService (copy), OpenCentralOverlayForVerifiedEnableVoiceFunction (copy), FFlagLuaAppCloudClientPlayButtonOffer (copy), ApiPostRecordUserSeenModal (copy), SetShowAgeVerificationOverlayFunction (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
@@ -37,7 +36,7 @@ return function(p1, Callback1, Callback)
 	local ElegibleToSeeVoiceUpsell = UseSelectorResult.elegibleToSeeVoiceUpsell
 	
 	return (ReactModule.useCallback(function(p2, p3)
-		-- upvalues: IsUniverseEnabledForVoice (copy), ElegibleToSeeVoiceUpsell (copy), GetFStringVoiceUpsellLayerFunction (upval), IXPService (upval), ShowVoiceOptInOverlay (copy), UseAppPolicyResult (copy), UseDispatchResult (copy), OpenCentralOverlayForVerifiedEnableVoiceFunction (upval), FFlagLuaAppCloudClientPlayButtonOffer (upval), Callback1 (copy), FFlagLuaAppDemoModePlayButtonTelemetry (upval), ApiPostRecordUserSeenModal (upval), UseRoactServiceResult (copy), SetShowAgeVerificationOverlayFunction (upval), p1 (copy), IsPlaceEnabledForVoice (copy), Callback (copy)
+		-- upvalues: IsUniverseEnabledForVoice (copy), ElegibleToSeeVoiceUpsell (copy), GetFStringVoiceUpsellLayerFunction (upval), IXPService (upval), ShowVoiceOptInOverlay (copy), UseAppPolicyResult (copy), UseDispatchResult (copy), OpenCentralOverlayForVerifiedEnableVoiceFunction (upval), FFlagLuaAppCloudClientPlayButtonOffer (upval), Callback1 (copy), ApiPostRecordUserSeenModal (upval), UseRoactServiceResult (copy), SetShowAgeVerificationOverlayFunction (upval), p1 (copy), IsPlaceEnabledForVoice (copy), Callback (copy)
 		if IsUniverseEnabledForVoice and ElegibleToSeeVoiceUpsell then
 			local FStringVoiceUpsellLayer = GetFStringVoiceUpsellLayerFunction()
 			
@@ -48,13 +47,13 @@ return function(p1, Callback1, Callback)
 		if ShowVoiceOptInOverlay and UseAppPolicyResult.showVoiceOptInOverlayEnabled then
 			UseDispatchResult(OpenCentralOverlayForVerifiedEnableVoiceFunction({
 				launchGame = function()
-					-- upvalues: FFlagLuaAppCloudClientPlayButtonOffer (upval), Callback1 (upval), p2 (copy), FFlagLuaAppDemoModePlayButtonTelemetry (upval), p3 (copy)
+					-- upvalues: FFlagLuaAppCloudClientPlayButtonOffer (upval), Callback1 (upval), p2 (copy), p3 (copy)
 					if FFlagLuaAppCloudClientPlayButtonOffer then
-						Callback1(p2, if FFlagLuaAppDemoModePlayButtonTelemetry then p3 else nil, { hasShownUpsell = true })
+						Callback1(p2, p3, { hasShownUpsell = true })
 						
 						return
 					else
-						Callback1(p2, if FFlagLuaAppDemoModePlayButtonTelemetry then p3 else nil)
+						Callback1(p2, p3)
 					end
 				end,
 				RequireExplicitVoiceConsent = UseAppPolicyResult.RequireExplicitVoiceConsent,
@@ -70,7 +69,7 @@ return function(p1, Callback1, Callback)
 			
 			return
 		else
-			Callback(p2, if FFlagLuaAppDemoModePlayButtonTelemetry then p3 else nil)
+			Callback(p2, p3)
 		end
 	end, {
 		UseRoactServiceResult, p1, IsPlaceEnabledForVoice, IsUniverseEnabledForVoice,

@@ -45,6 +45,15 @@
 			Fall = "Avatar.Inventory.Animations.Fall",
 			Climb = "Avatar.Inventory.Animations.Climb",
 			Swim = "Avatar.Inventory.Animations.Swim"
+		},
+		Makeup = {
+			Root = "Avatar.Inventory.Makeup.Root",
+			Looks = "Avatar.Inventory.Makeup.Looks",
+			Eyes = "Avatar.Inventory.Makeup.Eyes",
+			Lips = "Avatar.Inventory.Makeup.Lips",
+			Face = "Avatar.Inventory.Makeup.Face",
+			Eyelashes = "Avatar.Inventory.Makeup.Eyelashes",
+			Eyebrows = "Avatar.Inventory.Makeup.Eyebrows"
 		}
 	},
 	SkinColor = {

@@ -19,6 +19,8 @@ local Media = MomentsCommonModule.Media
 local GetMomentsCapabilitiesFunction = MomentsCommonModule.Stores.GetMomentsCapabilities
 local _ = require(Moments.Components.Feed.FeedTypes)
 local CreateFeedMediaSourceModule = require(script.Parent.createFeedMediaSource)
+local GetFeedMuteVariantModule = require(Moments.Components.FeedMuteToggle.getFeedMuteVariant)
+local GetMomentsPreferencesStoreModule = require(Moments.Stores.GetMomentsPreferencesStore)
 
 local function _(): boolean
 	-- upvalues: UserInputService (copy)
@@ -26,7 +28,7 @@ local function _(): boolean
 end
 
 local function defaultCreateCoordinator(p1)
-	-- upvalues: EnableAudioPlaybackInAppFunction (copy), CoreGui (copy), HttpService (copy), RunService (copy), ContentProvider (copy), Media (copy)
+	-- upvalues: EnableAudioPlaybackInAppFunction (copy), CoreGui (copy), HttpService (copy), RunService (copy), ContentProvider (copy), Media (copy), GetFeedMuteVariantModule (copy), GetMomentsPreferencesStoreModule (copy)
 	EnableAudioPlaybackInAppFunction()
 	local MomentMediaAudioOutput = Instance.new("AudioDeviceOutput")
 	MomentMediaAudioOutput.Name = "MomentMediaAudioOutput"
@@ -37,7 +39,10 @@ local function defaultCreateCoordinator(p1)
 	local MediaPreloadCoordinator = Media.createMediaPreloadCoordinator(p1, Media.selectPreloadPolicy(), Media.mediaTelemetry.noopSink, MomentMediaAudioOutput, {
 		runService = RunService,
 		contentProvider = ContentProvider
-	}, { parent = Folder })
+	}, {
+		parent = Folder,
+		getUserMuted = if GetFeedMuteVariantModule() == nil then nil else GetMomentsPreferencesStoreModule(false).getFeedGlobalMute
+	})
 	
 	return {
 		provider = MediaPreloadCoordinator,

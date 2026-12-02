@@ -1,3 +1,1 @@
-﻿local FFlagEnableMobileGameJoinCardModule = require(script.Parent.FFlagEnableMobileGameJoinCard)
-
-return game:DefineFastFlag("DeprecatePeopleListContextualMenu", false) and FFlagEnableMobileGameJoinCardModule
+﻿return game:DefineFastFlag("DeprecatePeopleListContextualMenu", false)

@@ -39,7 +39,7 @@ local _ = function(p1)
 end
 
 local function OpenReactionPickerContent(p1)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), UseMessageReactionPickerViewModelModule (copy), GetFocusedMessageOffsetModule (copy), toScale (copy), _Vector2 (copy), ReactRobloxModule (copy), StateLayerAffordance (copy), GetMessageReactionPickerStoreModule (copy), FocusedBubbleContextModule (copy), MessageReactionChipModule (copy), ignorePress (copy), ReactionsModule (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), UseMessageReactionPickerViewModelModule (copy), GetFocusedMessageOffsetModule (copy), toScale (copy), _Vector2 (copy), ReactRobloxModule (copy), StateLayerAffordance (copy), FocusedBubbleContextModule (copy), MessageReactionChipModule (copy), ignorePress (copy), ReactionsModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ReducedMotion = FoundationModule.Hooks.usePreferences().reducedMotion
 	local OpenPicker = p1.openPicker
@@ -57,6 +57,10 @@ local function OpenReactionPickerContent(p1)
 		UseAnimatedBindingResult2(if ReducedMotion then ReactOtterModule.instant(v1) else ReactOtterModule.spring(v1, config))
 	end, { IsOpen, ReducedMotion })
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
+	local UseMessageReactionPickerViewModelModuleResult = UseMessageReactionPickerViewModelModule(OpenPicker, IsOpen, (ReactModule.useMemo(function()
+		-- upvalues: UseStateResult (copy)
+		return { current = UseStateResult }
+	end, { UseStateResult })))
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: OpenPicker (copy), p1 (copy), UseTokensResult (copy), GetFocusedMessageOffsetModule (upval)
 		local Bubble = OpenPicker.bubble
@@ -107,7 +111,7 @@ local function OpenReactionPickerContent(p1)
 					end)
 				end, { UseTokensResult, UseAnimatedBindingResult }),
 				stateLayer = { affordance = StateLayerAffordance.None },
-				onActivated = GetMessageReactionPickerStoreModule(false).closePicker,
+				onActivated = UseMessageReactionPickerViewModelModuleResult.onDismiss,
 				isDisabled = not IsOpen
 			}),
 			ReactionPickerBarAnchor = ReactModule.createElement(FoundationModule.View, {
@@ -180,10 +184,7 @@ local function OpenReactionPickerContent(p1)
 				})
 			})
 		}, p1.overlay),
-		Picker = ReactModule.createElement(ReactionsModule.ReactionPickerPopover, (UseMessageReactionPickerViewModelModule(OpenPicker, IsOpen, (ReactModule.useMemo(function()
-			-- upvalues: UseStateResult (copy)
-			return { current = UseStateResult }
-		end, { UseStateResult })))))
+		Picker = ReactModule.createElement(ReactionsModule.ReactionPickerPopover, UseMessageReactionPickerViewModelModuleResult)
 	})
 end
 

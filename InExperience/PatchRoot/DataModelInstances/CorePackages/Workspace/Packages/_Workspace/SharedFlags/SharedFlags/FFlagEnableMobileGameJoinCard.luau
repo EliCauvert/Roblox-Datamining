@@ -1,3 +1,0 @@
-﻿local FFlagAddBackplateSupportToUserTileModule = require(script.Parent.FFlagAddBackplateSupportToUserTile)
-
-return game:DefineFastFlag("EnableMobileGameJoinCard_V14", false) and FFlagAddBackplateSupportToUserTileModule

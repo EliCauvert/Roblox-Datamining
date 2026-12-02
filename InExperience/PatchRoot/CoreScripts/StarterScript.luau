@@ -7,6 +7,13 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local Modules = RobloxGui:WaitForChild("Modules")
+local CreateRobloxGuiSoundsBeforeCoreScripts = game:DefineFastFlag("CreateRobloxGuiSoundsBeforeCoreScripts", false)
+
+if CreateRobloxGuiSoundsBeforeCoreScripts then
+	local Sounds = Instance.new("Folder")
+	Sounds.Name = "Sounds"
+	Sounds.Parent = RobloxGui
+end
 ScriptContext:AddCoreScriptLocal("CoreScripts/CoreScriptErrorReporter", RobloxGui)
 local RoactModule = require(CorePackages.Packages.Roact)
 local SchedulerModule = require(CorePackages.Packages.Scheduler)
@@ -127,10 +134,11 @@ local UIBlox = require(CorePackages.Packages.InGameMenuDependencies).UIBlox
 if UIBlox ~= UIBloxModule then
 	UIBlox.init(UIBloxInGameConfig)
 end
-local Sounds = Instance.new("Folder")
-Sounds.Name = "Sounds"
-Sounds.Parent = RobloxGui
-
+if not CreateRobloxGuiSoundsBeforeCoreScripts then
+	local Sounds = Instance.new("Folder")
+	Sounds.Name = "Sounds"
+	Sounds.Parent = RobloxGui
+end
 local function safeRequire(p1)
 	local Success, Result = pcall(require, p1)
 	
@@ -261,18 +269,18 @@ coroutine.wrap(safeRequire)(RobloxGui.Modules.PlayerList.PlayerListManager)
 if FFlagEdpGameLeavePromptsPassIsCoplaySession then
 	local CoplaySessionReporter = RobloxGui.Modules.PlayerList.CoplaySessionReporter
 	local Success2, Result3 = pcall(require, CoplaySessionReporter)
-	local Result5 = nil
+	local v5 = nil
 	
 	if Success2 then
-		Result5 = Result3
+		v5 = Result3
 	else
 		warn("Failure to Start CoreScript module " .. CoplaySessionReporter.Name .. ".\n" .. Result3)
-		Result5 = nil
+		v5 = nil
 	end
-	if Result5 then
+	if v5 then
 		task.spawn(function()
-			-- upvalues: Result5 (copy)
-			Result5.getDefault().start()
+			-- upvalues: v5 (copy)
+			v5.getDefault().start()
 		end)
 	end
 end
@@ -319,17 +327,17 @@ ScriptContext:AddCoreScriptLocal("CoreScripts/FriendPlayerPrompt", RobloxGui)
 
 if EnablePromptAgeCheckListener then
 	local PromptAgeCheckHandler = Modules.PromptAgeCheckHandler
-	local Success4, Result6 = pcall(require, PromptAgeCheckHandler)
-	local v5 = nil
+	local Success, Result = pcall(require, PromptAgeCheckHandler)
+	local Result5 = nil
 	
-	if Success4 then
-		v5 = Result6
+	if Success then
+		Result5 = Result
 	else
-		warn("Failure to Start CoreScript module " .. PromptAgeCheckHandler.Name .. ".\n" .. Result6)
-		v5 = nil
+		warn("Failure to Start CoreScript module " .. PromptAgeCheckHandler.Name .. ".\n" .. Result)
+		Result5 = nil
 	end
-	if v5 then
-		v5.init()
+	if Result5 then
+		Result5.init()
 	end
 end
 ScriptContext:AddCoreScriptLocal("CoreScripts/AvatarContextMenu", RobloxGui)
@@ -502,13 +510,13 @@ end)()
 
 if game:GetEngineFeature("EnableLuaAdPlayer") then
 	local AdPlayer = CorePackages.Workspace.Packages.AdPlayer
-	local Success, Result = pcall(require, AdPlayer)
+	local Success4, Result6 = pcall(require, AdPlayer)
 	local Result7 = nil
 	
-	if Success then
-		Result7 = Result
+	if Success4 then
+		Result7 = Result6
 	else
-		warn("Failure to Start CoreScript module " .. AdPlayer.Name .. ".\n" .. Result)
+		warn("Failure to Start CoreScript module " .. AdPlayer.Name .. ".\n" .. Result6)
 		Result7 = nil
 	end
 	Result7.init()
@@ -586,10 +594,10 @@ end
 local ReactPerfTrackerModule = require(Modules.Common.ReactPerfTracker)
 
 if ReactPerfTrackerModule then
-	local NewResult = ReactPerfTrackerModule.new()
+	local NewReactPerfTracker = ReactPerfTrackerModule.new()
 	task.delay(5, function()
-		-- upvalues: NewResult (copy)
-		NewResult:start()
+		-- upvalues: NewReactPerfTracker (copy)
+		NewReactPerfTracker:start()
 	end)
 end
 local ReactSchedulingTrackerModule = require(Modules.Common.ReactSchedulingTracker)

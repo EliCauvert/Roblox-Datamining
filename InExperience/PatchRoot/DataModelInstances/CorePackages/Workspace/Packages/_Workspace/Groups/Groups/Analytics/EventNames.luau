@@ -4,5 +4,8 @@
 	GroupHeaderJoinClicked = "GroupHeaderJoinClicked",
 	GroupHeaderDetailsExpanded = "GroupHeaderDetailsExpanded",
 	GroupHeaderOverflowMenuOpened = "GroupHeaderOverflowMenuOpened",
-	GroupHeaderOverflowMenuItemClicked = "GroupHeaderOverflowMenuItemClicked"
+	GroupHeaderOverflowMenuItemClicked = "GroupHeaderOverflowMenuItemClicked",
+	CommunitySessionStart = "CommunitySessionStart",
+	CommunitySessionEnd = "CommunitySessionEnd",
+	CommunityActivityTimeSlice = "CommunityActivityTimeSlice"
 }

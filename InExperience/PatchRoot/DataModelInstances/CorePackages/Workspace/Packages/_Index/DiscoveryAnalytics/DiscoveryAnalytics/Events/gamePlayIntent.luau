@@ -12,7 +12,6 @@ local FFlagTraversalHistoryDiscoveryTelemetry = require(Parent.SharedFlags).FFla
 local FFlagLuaAppMigrateGameEventsTelemetryService = require(Parent.SharedFlags).FFlagLuaAppMigrateGameEventsTelemetryService
 local FFlagLuaAppGameEventsTelemetryServiceShadowTraffic = require(Parent.SharedFlags).FFlagLuaAppGameEventsTelemetryServiceShadowTraffic
 local FFlagLuaAppContinueSortInstantPlay = require(Parent.SharedFlags).FFlagLuaAppContinueSortInstantPlay
-local FFlagLuaAppDemoModePlayButtonTelemetry = require(Parent.SharedFlags).FFlagLuaAppDemoModePlayButtonTelemetry
 local LuaAppGamePlayIntentEventThrottlingHundredthsPercent = game:DefineFastInt("LuaAppGamePlayIntentEventThrottlingHundredthsPercent", 10000)
 local LuaAppGamePlayIntentShadowThrottlingHundredthsPercent = game:DefineFastInt("LuaAppGamePlayIntentShadowThrottlingHundredthsPercent", 10000)
 local ConstantsModule = require(DiscoveryAnalytics.Constants)
@@ -31,17 +30,6 @@ local Config1 = if FFlagLuaAppGameEventsTelemetryServiceShadowTraffic then {
 	lastUpdated = { 26, 3, 4 }
 } else nil
 local StrictInterfaceResult = TModule.strictInterface({
-	placeId = TModule.union(TModule.string, TModule.number),
-	rootPlaceId = TModule.union(TModule.number, TModule.string),
-	referralSource = TModule.optional(TModule.string),
-	universeId = TModule.string,
-	launchData = TModule.optional(TModule.string),
-	tileType = TModule.optional(TModule.string),
-	nativeAdData = TModule.optional(TModule.string),
-	pageName = TModule.optional(TModule.string),
-	actionType = if FFlagLuaAppDemoModePlayButtonTelemetry then TModule.optional(TModule.string) else nil
-})
-local StrictInterfaceResult1 = TModule.strictInterface({
 	placeId = TModule.string,
 	rootPlaceId = TModule.number,
 	universeId = TModule.string,
@@ -63,51 +51,45 @@ local StrictInterfaceResult1 = TModule.strictInterface({
 	sortSubId = TModule.optional(TModule.string),
 	tileType = TModule.string,
 	analyticsData = TModule.optional(TModule.table),
-	actionType = if FFlagLuaAppDemoModePlayButtonTelemetry then TModule.optional(TModule.string) else nil
+	actionType = TModule.optional(TModule.string)
 })
-local config = {
-	placeId = TModule.string,
-	rootPlaceId = TModule.number,
-	universeId = TModule.string,
-	sortEntryIndex = TModule.string,
-	gameSetTypeId = TModule.string,
-	sortIndex = TModule.string,
-	rowOnPage = TModule.optional(TModule.number),
-	topicDataPosition = TModule.optional(TModule.number),
-	nativeAdData = TModule.optional(TModule.string),
-	pageName = TModule.optional(TModule.string),
-	launchData = TModule.optional(TModule.string),
-	tileType = TModule.string,
-	positionInRow = TModule.optional(TModule.number),
-	rowNumber = TModule.optional(TModule.number),
-	feedRowNumber = TModule.optional(TModule.number),
-	actionType = if FFlagLuaAppDemoModePlayButtonTelemetry then TModule.optional(TModule.string) else nil
-}
-local config1 = {
-	placeId = TModule.string,
-	rootPlaceId = TModule.number,
-	universeId = TModule.string,
-	referralSource = TModule.string,
-	sortIndex = TModule.string,
-	sortEntryIndex = TModule.string,
-	gameSetTypeId = TModule.string,
-	gameSetTargetId = TModule.optional(TModule.number),
-	topicDataPosition = TModule.optional(TModule.number),
-	nativeAdData = TModule.optional(TModule.string),
-	pageName = TModule.optional(TModule.string),
-	tileType = TModule.string,
-	actionType = if FFlagLuaAppDemoModePlayButtonTelemetry then TModule.optional(TModule.string) else nil
-}
-local StrictInterfaceResult2 = if FFlagTraversalHistoryDiscoveryTelemetry then TModule.strictInterface({
+local StrictInterfaceResult1 = if FFlagTraversalHistoryDiscoveryTelemetry then TModule.strictInterface({
 	placeId = TModule.string,
 	universeId = TModule.string,
 	sortEntryIndex = TModule.string,
 	pageName = TModule.optional(TModule.string)
 }) else nil
-local config2 = {
-	PlayButton = StrictInterfaceResult,
-	[ConstantsModule.Context.ExperienceTile] = StrictInterfaceResult1,
-	[ConstantsModule.Context.SearchExperienceTile] = TModule.strictInterface(config),
+local config = {
+	PlayButton = TModule.strictInterface({
+		placeId = TModule.union(TModule.string, TModule.number),
+		rootPlaceId = TModule.union(TModule.number, TModule.string),
+		referralSource = TModule.optional(TModule.string),
+		universeId = TModule.string,
+		launchData = TModule.optional(TModule.string),
+		tileType = TModule.optional(TModule.string),
+		nativeAdData = TModule.optional(TModule.string),
+		pageName = TModule.optional(TModule.string),
+		actionType = TModule.optional(TModule.string)
+	}),
+	[ConstantsModule.Context.ExperienceTile] = StrictInterfaceResult,
+	[ConstantsModule.Context.SearchExperienceTile] = TModule.strictInterface({
+		placeId = TModule.string,
+		rootPlaceId = TModule.number,
+		universeId = TModule.string,
+		sortEntryIndex = TModule.string,
+		gameSetTypeId = TModule.string,
+		sortIndex = TModule.string,
+		rowOnPage = TModule.optional(TModule.number),
+		topicDataPosition = TModule.optional(TModule.number),
+		nativeAdData = TModule.optional(TModule.string),
+		pageName = TModule.optional(TModule.string),
+		launchData = TModule.optional(TModule.string),
+		tileType = TModule.string,
+		positionInRow = TModule.optional(TModule.number),
+		rowNumber = TModule.optional(TModule.number),
+		feedRowNumber = TModule.optional(TModule.number),
+		actionType = TModule.optional(TModule.string)
+	}),
 	[ConstantsModule.Context.PeopleListInHomePage] = TModule.strictInterface({
 		placeId = TModule.string,
 		rootPlaceId = TModule.number,
@@ -162,9 +144,23 @@ local config2 = {
 		rootPlaceId = TModule.optional(TModule.string),
 		joinAttemptId = TModule.string
 	}),
-	[ConstantsModule.Context.HoldToPlayLauncher] = TModule.strictInterface(config1),
-	[ConstantsModule.Context.InExpHistoryTile] = if FFlagTraversalHistoryDiscoveryTelemetry then StrictInterfaceResult2 else nil,
-	[ConstantsModule.Context.InstantPlay] = if FFlagLuaAppContinueSortInstantPlay then StrictInterfaceResult1 else nil
+	[ConstantsModule.Context.HoldToPlayLauncher] = TModule.strictInterface({
+		placeId = TModule.string,
+		rootPlaceId = TModule.number,
+		universeId = TModule.string,
+		referralSource = TModule.string,
+		sortIndex = TModule.string,
+		sortEntryIndex = TModule.string,
+		gameSetTypeId = TModule.string,
+		gameSetTargetId = TModule.optional(TModule.number),
+		topicDataPosition = TModule.optional(TModule.number),
+		nativeAdData = TModule.optional(TModule.string),
+		pageName = TModule.optional(TModule.string),
+		tileType = TModule.string,
+		actionType = TModule.optional(TModule.string)
+	}),
+	[ConstantsModule.Context.InExpHistoryTile] = if FFlagTraversalHistoryDiscoveryTelemetry then StrictInterfaceResult1 else nil,
+	[ConstantsModule.Context.InstantPlay] = if FFlagLuaAppContinueSortInstantPlay then StrictInterfaceResult else nil
 }
 
 local function _(p1)
@@ -177,11 +173,11 @@ local function _(p1)
 end
 
 return function(p1, EventContext, JoinResult)
-	-- upvalues: config2 (copy), DiscoveryEventErrorLogger (copy), HttpService (copy), FFlagLuaAppGamePlayIntentEventMobileAdsId (copy), AppStorageService (copy), FFlagLuaAppMigrateGameEventsTelemetryService (copy), CryoModule (copy), TelemetryService (copy), Config (ref), GetPlatformTargetFunction (copy), FFlagLuaAppGameEventsTelemetryServiceShadowTraffic (copy), Config1 (ref)
-	if config2[EventContext] == nil then
+	-- upvalues: config (copy), DiscoveryEventErrorLogger (copy), HttpService (copy), FFlagLuaAppGamePlayIntentEventMobileAdsId (copy), AppStorageService (copy), FFlagLuaAppMigrateGameEventsTelemetryService (copy), CryoModule (copy), TelemetryService (copy), Config (ref), GetPlatformTargetFunction (copy), FFlagLuaAppGameEventsTelemetryServiceShadowTraffic (copy), Config1 (ref)
+	if config[EventContext] == nil then
 		DiscoveryEventErrorLogger.reportError("GamePlayIntentMissingInterface", `Missing interface for eventContext {EventContext} to type check gamePlayIntent event parameters`, { eventContext = EventContext })
 	else
-		local v1, v2 = config2[EventContext](JoinResult)
+		local v1, v2 = config[EventContext](JoinResult)
 		
 		if not v1 then
 			DiscoveryEventErrorLogger.reportError("GamePlayIntentInvalidInterface", v2)

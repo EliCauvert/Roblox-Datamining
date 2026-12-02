@@ -22,11 +22,10 @@ local FStringLuaAppPlayButtonAgeCheckAmpNameSpace = require(Parent.SharedFlags).
 local FFlagLuaAppParentApprovedExperiences = require(Parent.SharedFlags).FFlagLuaAppParentApprovedExperiences
 local FFlagLuaAppPlayButtonWizardCloseDelay = require(Parent.SharedFlags).FFlagLuaAppPlayButtonWizardCloseDelay
 local FIntLuaAppPlayButtonWizardCloseDelayMs = require(Parent.SharedFlags).FIntLuaAppPlayButtonWizardCloseDelayMs
-local FFlagLuaAppDemoModePlayButtonTelemetry = require(Parent.SharedFlags).FFlagLuaAppDemoModePlayButtonTelemetry
 local GameJoinAgeCheckRequired = if FFlagLuaAppPlayButtonAmpAgeCheckFlow then "gameJoinAgeCheckRequired" else nil
 
 return function(p1, UniverseId, Callback, PageName)
-	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), AppEventIngestService (copy), UseDispatchFunction (copy), ReactModule (copy), UnlockPlayIntentFunction (copy), FFlagLuaAppParentApprovedExperiences (copy), UseContextualParentalControlsUpsellModule (copy), FFlagLuaAppPlayButtonAmpAgeCheckFlow (copy), FetchGamePlayButtonDataModule (copy), PlayabilityStatusEnum (copy), GetFFlagLuaAppFetchPlayabilityKillSwitchModule (copy), FetchGamePlayabilityAndProductInfo (copy), OpenAmpWizardContainerFunction (copy), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (copy), GameJoinAgeCheckRequired (copy), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (copy), FFlagLuaAppPlayButtonWizardCloseDelay (copy), DelayedAmpWizardCompletionCallbackOverrideModule (copy), FIntLuaAppPlayButtonWizardCloseDelayMs (copy), OpenAgeVerificationModalFunction (copy), FFlagLuaAppDemoModePlayButtonTelemetry (copy)
+	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), AppEventIngestService (copy), UseDispatchFunction (copy), ReactModule (copy), UnlockPlayIntentFunction (copy), FFlagLuaAppParentApprovedExperiences (copy), UseContextualParentalControlsUpsellModule (copy), FFlagLuaAppPlayButtonAmpAgeCheckFlow (copy), FetchGamePlayButtonDataModule (copy), PlayabilityStatusEnum (copy), GetFFlagLuaAppFetchPlayabilityKillSwitchModule (copy), FetchGamePlayabilityAndProductInfo (copy), OpenAmpWizardContainerFunction (copy), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (copy), GameJoinAgeCheckRequired (copy), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (copy), FFlagLuaAppPlayButtonWizardCloseDelay (copy), DelayedAmpWizardCompletionCallbackOverrideModule (copy), FIntLuaAppPlayButtonWizardCloseDelayMs (copy), OpenAgeVerificationModalFunction (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppEventIngestService)
 	local UseDispatchResult = UseDispatchFunction()
@@ -53,15 +52,15 @@ return function(p1, UniverseId, Callback, PageName)
 	end, { UseDispatchResult, UseRoactServiceResult, UniverseId }) else nil
 	
 	return (ReactModule.useCallback(function(p2, p3)
-		-- upvalues: p1 (copy), PlayabilityStatusEnum (upval), FFlagLuaAppPlayButtonAmpAgeCheckFlow (upval), FFlagLuaAppParentApprovedExperiences (upval), GetFFlagLuaAppFetchPlayabilityKillSwitchModule (upval), UseDispatchResult (copy), FetchGamePlayabilityAndProductInfo (upval), UseRoactServiceResult (copy), UniverseId (copy), OpenAmpWizardContainerFunction (upval), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (upval), UseResult1 (ref), PageName (copy), GameJoinAgeCheckRequired (upval), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (upval), FFlagLuaAppPlayButtonWizardCloseDelay (upval), DelayedAmpWizardCompletionCallbackOverrideModule (upval), FIntLuaAppPlayButtonWizardCloseDelayMs (upval), OpenAgeVerificationModalFunction (upval), UseResult (copy), UseContextualParentalControlsUpsellModuleResult (ref), Callback1 (ref), FFlagLuaAppDemoModePlayButtonTelemetry (upval), Callback (copy)
+		-- upvalues: p1 (copy), PlayabilityStatusEnum (upval), FFlagLuaAppPlayButtonAmpAgeCheckFlow (upval), FFlagLuaAppParentApprovedExperiences (upval), GetFFlagLuaAppFetchPlayabilityKillSwitchModule (upval), UseDispatchResult (copy), FetchGamePlayabilityAndProductInfo (upval), UseRoactServiceResult (copy), UniverseId (copy), OpenAmpWizardContainerFunction (upval), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (upval), UseResult1 (ref), PageName (copy), GameJoinAgeCheckRequired (upval), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (upval), FFlagLuaAppPlayButtonWizardCloseDelay (upval), DelayedAmpWizardCompletionCallbackOverrideModule (upval), FIntLuaAppPlayButtonWizardCloseDelayMs (upval), OpenAgeVerificationModalFunction (upval), UseResult (copy), UseContextualParentalControlsUpsellModuleResult (ref), Callback1 (ref), Callback (copy)
 		if not p1 then
-			Callback(p2, if FFlagLuaAppDemoModePlayButtonTelemetry then p3 else nil)
+			Callback(p2, p3)
 			
 			return
 		end
 		if (p1.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityUnverifiedSeventeenPlusUser or (p1.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityAgeRecommendationParentalControls or (FFlagLuaAppPlayButtonAmpAgeCheckFlow and p1.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityAgeCheckRequired or FFlagLuaAppParentApprovedExperiences and p1.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityRequireParentApproval))) and not GetFFlagLuaAppFetchPlayabilityKillSwitchModule() then
 			UseDispatchResult(FetchGamePlayabilityAndProductInfo.Fetch(UseRoactServiceResult, UniverseId)):andThen(function(Result)
-				-- upvalues: PlayabilityStatusEnum (upval), FFlagLuaAppPlayButtonAmpAgeCheckFlow (upval), UseDispatchResult (upval), OpenAmpWizardContainerFunction (upval), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (upval), UseResult1 (upval), PageName (upval), GameJoinAgeCheckRequired (upval), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (upval), FFlagLuaAppPlayButtonWizardCloseDelay (upval), DelayedAmpWizardCompletionCallbackOverrideModule (upval), FIntLuaAppPlayButtonWizardCloseDelayMs (upval), OpenAgeVerificationModalFunction (upval), UniverseId (upval), UseResult (upval), UseContextualParentalControlsUpsellModuleResult (upval), FFlagLuaAppParentApprovedExperiences (upval), Callback1 (upval), p2 (copy), FFlagLuaAppDemoModePlayButtonTelemetry (upval), p3 (copy), Callback (upval)
+				-- upvalues: PlayabilityStatusEnum (upval), FFlagLuaAppPlayButtonAmpAgeCheckFlow (upval), UseDispatchResult (upval), OpenAmpWizardContainerFunction (upval), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (upval), UseResult1 (upval), PageName (upval), GameJoinAgeCheckRequired (upval), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (upval), FFlagLuaAppPlayButtonWizardCloseDelay (upval), DelayedAmpWizardCompletionCallbackOverrideModule (upval), FIntLuaAppPlayButtonWizardCloseDelayMs (upval), OpenAgeVerificationModalFunction (upval), UniverseId (upval), UseResult (upval), UseContextualParentalControlsUpsellModuleResult (upval), FFlagLuaAppParentApprovedExperiences (upval), Callback1 (upval), p2 (copy), p3 (copy), Callback (upval)
 				if Result == PlayabilityStatusEnum.ContextualPlayabilityUnverifiedSeventeenPlusUser or FFlagLuaAppPlayButtonAmpAgeCheckFlow and Result == PlayabilityStatusEnum.ContextualPlayabilityAgeCheckRequired then
 					if FFlagLuaAppPlayButtonAmpAgeCheckFlow then
 						UseDispatchResult(OpenAmpWizardContainerFunction(FStringLuaAppPlayButtonAgeCheckAmpFeatureName, UseResult1, nil, if PageName then `{GameJoinAgeCheckRequired}-{PageName}` else GameJoinAgeCheckRequired, nil, FStringLuaAppPlayButtonAgeCheckAmpNameSpace, nil, nil, if FFlagLuaAppPlayButtonWizardCloseDelay then DelayedAmpWizardCompletionCallbackOverrideModule(UseResult1, FIntLuaAppPlayButtonWizardCloseDelayMs) else nil))
@@ -77,23 +76,23 @@ return function(p1, UniverseId, Callback, PageName)
 					return
 				else
 					if FFlagLuaAppParentApprovedExperiences and Result == PlayabilityStatusEnum.ContextualPlayabilityRequireParentApproval then
-						Callback1(p2, if FFlagLuaAppDemoModePlayButtonTelemetry then p3 else nil)
+						Callback1(p2, p3)
 						
 						return
 					else
-						Callback(p2, if FFlagLuaAppDemoModePlayButtonTelemetry then p3 else nil)
+						Callback(p2, p3)
 						UseResult("GameLaunch")
 					end
 				end
 			end):catch(function()
-				-- upvalues: Callback (upval), p2 (copy), FFlagLuaAppDemoModePlayButtonTelemetry (upval), p3 (copy), UseResult (upval)
-				Callback(p2, if FFlagLuaAppDemoModePlayButtonTelemetry then p3 else nil)
+				-- upvalues: Callback (upval), p2 (copy), p3 (copy), UseResult (upval)
+				Callback(p2, p3)
 				UseResult("GameLaunch")
 			end)
 			
 			return
 		else
-			Callback(p2, if FFlagLuaAppDemoModePlayButtonTelemetry then p3 else nil)
+			Callback(p2, p3)
 		end
 	end, {
 		UseRoactServiceResult, UniverseId, p1, Callback, UseResult,

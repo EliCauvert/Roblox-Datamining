@@ -43,8 +43,6 @@ local function renderStashedContent(Left, Ref, VisiblePixels)
 	})
 end
 
-local function noop() end
-
 local function _(Muted)
 	-- upvalues: FriendsCallingService (copy)
 	FriendsCallingService:SetMuted(Muted)
@@ -56,7 +54,7 @@ local function toggleConversationAudio(p1)
 end
 
 return function(p1)
-	-- upvalues: UseCallPipViewModelModule (copy), UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseDeviceOrientationFunction (copy), DeviceOrientationMode (copy), ReactModule (copy), FriendsCallingService (copy), FriendsCallingExternalContextModule (copy), FriendsCallingParticipantStatus (copy), GetFriendsCallingStoreModule (copy), FloatingWindowModule (copy), ResolveCardLayoutModule (copy), ExpandedCallOverlayModule (copy), noop (copy), toggleConversationAudio (copy), CollapsedCallOverlayModule (copy), renderStashedContent (copy), _UDim2_1 (copy), _UDim2 (copy)
+	-- upvalues: UseCallPipViewModelModule (copy), UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseDeviceOrientationFunction (copy), DeviceOrientationMode (copy), ReactModule (copy), FriendsCallingService (copy), FriendsCallingExternalContextModule (copy), FriendsCallingParticipantStatus (copy), GetFriendsCallingStoreModule (copy), FloatingWindowModule (copy), ResolveCardLayoutModule (copy), ExpandedCallOverlayModule (copy), toggleConversationAudio (copy), CollapsedCallOverlayModule (copy), renderStashedContent (copy), _UDim2_1 (copy), _UDim2 (copy)
 	local Host = p1.host
 	local UseCallPipViewModelModuleResult = UseCallPipViewModelModule(p1.call)
 	local IsExpanded = UseCallPipViewModelModuleResult.isExpanded
@@ -75,7 +73,23 @@ return function(p1)
 		-- upvalues: FriendsCallingService (upval), CallId (copy)
 		FriendsCallingService:EndCall(CallId, "LuaEndAction")
 	end, { CallId })
-	local TryMuteExperienceVoiceFunction = FriendsCallingExternalContextModule.useFriendsCallingExternal().tryMuteExperienceVoice
+	local UseFriendsCallingExternalResult = FriendsCallingExternalContextModule.useFriendsCallingExternal()
+	local TryMuteExperienceVoiceFunction = UseFriendsCallingExternalResult.tryMuteExperienceVoice
+	local OnOpenChatFunction = UseFriendsCallingExternalResult.onOpenChat
+	local ConversationId = p1.call.conversationId
+	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: OnOpenChatFunction (copy), ConversationId (copy), UseCallPipViewModelModuleResult (copy)
+		if OnOpenChatFunction ~= nil and ConversationId ~= "" then
+			UseCallPipViewModelModuleResult.onCollapse()
+			OnOpenChatFunction(ConversationId)
+			
+			return
+		end
+	end, {
+		ConversationId,
+		OnOpenChatFunction,
+		UseCallPipViewModelModuleResult.onCollapse
+	})
 	local Status = if UseCallPipViewModelModuleResult.selfParticipant then UseCallPipViewModelModuleResult.selfParticipant.status else nil
 	ReactModule.useEffect(function()
 		-- upvalues: Status (copy), FriendsCallingParticipantStatus (upval), TryMuteExperienceVoiceFunction (copy)
@@ -83,7 +97,7 @@ return function(p1)
 			TryMuteExperienceVoiceFunction(false)
 		end
 	end, { Status, TryMuteExperienceVoiceFunction })
-	local UseResult2 = ReactModule.useCallback(function(Muted)
+	local UseResult3 = ReactModule.useCallback(function(Muted)
 		-- upvalues: TryMuteExperienceVoiceFunction (copy), GetFriendsCallingStoreModule (upval), CallId (copy), FriendsCallingService (upval)
 		if not Muted then
 			TryMuteExperienceVoiceFunction(true)
@@ -94,7 +108,7 @@ return function(p1)
 	end, { CallId, TryMuteExperienceVoiceFunction })
 	local Volume = p1.call.volume
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
-	local UseResult3 = ReactModule.useCallback(function(p2)
+	local UseResult4 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseStateResult2_1 (copy), FloatingWindowModule (upval)
 		UseStateResult2_1(if p2.kind == FloatingWindowModule.PlacementKind.Stashed then p2.edge else nil)
 	end, {})
@@ -112,9 +126,9 @@ return function(p1)
 		onCollapse = UseCallPipViewModelModuleResult.onCollapse,
 		onDragInputTarget = UseResult,
 		onEndCall = UseResult1,
-		onOpenChat = noop,
+		onOpenChat = if ConversationId == "" or OnOpenChatFunction == nil then nil else UseResult2,
 		onToggleConversationAudio = toggleConversationAudio,
-		onToggleMicrophone = UseResult2,
+		onToggleMicrophone = UseResult3,
 		participants = Participants,
 		selfParticipant = UseCallPipViewModelModuleResult.selfParticipant,
 		callVolume = Volume,
@@ -123,7 +137,7 @@ return function(p1)
 		isRinging = IsRinging,
 		onDragInputTarget = UseResult,
 		onToggleConversationAudio = toggleConversationAudio,
-		onToggleMicrophone = UseResult2,
+		onToggleMicrophone = UseResult3,
 		participant = Participants[1],
 		selfParticipant = UseCallPipViewModelModuleResult.selfParticipant,
 		callVolume = Volume
@@ -141,7 +155,7 @@ return function(p1)
 		enableStash = not IsExpanded,
 		initialCenter = UDim2.fromScale(0.85, 0.2),
 		onActivated = if IsExpanded then nil else UseCallPipViewModelModuleResult.onExpand,
-		onPlacementChanged = UseResult3,
+		onPlacementChanged = UseResult4,
 		screenInsets = Enum.ScreenInsets.None,
 		size = if UseStateResult1 == nil then if IsExpanded then ResolveCardLayoutModuleResult.expanded.size else _UDim2 else _UDim2_1,
 		stashOptions = StashOptions

@@ -489,6 +489,7 @@
 	FFlagAXSduiClaimEventItemAction = require(script.FFlagAXSduiClaimEventItemAction),
 	FFlagAXIaBPlusExclusiveUpsell = require(script.FFlagAXIaBPlusExclusiveUpsell),
 	FFlagAXInspectAndBuySpawnEffects = require(script.FFlagAXInspectAndBuySpawnEffects),
+	FFlagAXGridKeepPlaceholderTileOnLoad = require(script.FFlagAXGridKeepPlaceholderTileOnLoad),
 	FFlagAXRobuxBalanceAndPhotoboothButtonOverMedia = require(script.FFlagAXRobuxBalanceAndPhotoboothButtonOverMedia),
 	FFlagAXPlusBannerItemDetailsPolish = require(script.FFlagAXPlusBannerItemDetailsPolish)
 }

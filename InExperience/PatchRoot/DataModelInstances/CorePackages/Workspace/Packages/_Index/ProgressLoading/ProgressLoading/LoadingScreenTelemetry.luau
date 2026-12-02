@@ -47,6 +47,19 @@ return {
 			lastUpdated = { 2026, 3, 11 }
 		}, { standardizedFields = StandardizedFields }, 1)
 	end,
+	countRatingBadgeIconNotLoaded = function(Outcome)
+		-- upvalues: TelemetryService (copy), StandardizedFields (copy)
+		TelemetryService:LogCounter({
+			eventName = "RatingBadgeIconNotLoaded",
+			description = "Counter to track when the rating badge is shown without its icon: the fetch failed or timed out, or the rating has no icon.",
+			links = "https://grafana.rbx.com/goto/cfe9j31p1wge8a?orgId=1",
+			backends = { "RobloxTelemetryCounter" },
+			lastUpdated = { 2026, 12, 1 }
+		}, {
+			standardizedFields = StandardizedFields,
+			customFields = { outcome = Outcome }
+		}, 1)
+	end,
 	logQueuedStateButtonClick = function(p1)
 		-- upvalues: IsJoinNewServerButtonEnabled (copy), TelemetryService (copy), config (copy)
 		if IsJoinNewServerButtonEnabled then

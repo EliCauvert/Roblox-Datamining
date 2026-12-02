@@ -1,4 +1,7 @@
 ﻿local CorePackages = game:GetService("CorePackages")
+local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
+local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
+local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
 local UserInputService = game:GetService("UserInputService")
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
@@ -62,9 +65,11 @@ function ResultModal.render(p1)
 	})
 end
 
-return RoactRoduxModule.connect(function(p1)
+local function mapStateToProps(p1)
 	return { resultModalType = p1.promptRequest.resultModalType }
-end, function(Callback)
+end
+
+local function mapDispatchToProps(Callback)
 	-- upvalues: CloseResultModalModule (copy)
 	return {
 		closeResultModal = function()
@@ -72,4 +77,13 @@ end, function(Callback)
 			return Callback(CloseResultModalModule)
 		end
 	}
-end)(ResultModal)
+end
+
+local function mapSignalsToProps(p1, p2)
+	return {
+		resultModalType = p1.getResultModalType(p2),
+		closeResultModal = p1.closeResultModal
+	}
+end
+
+return if FFlagUseSignalsForPublishAssetPromptModule then ConnectIECPromptWrapperModule(mapSignalsToProps)(ResultModal) else RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(ResultModal)

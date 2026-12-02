@@ -1,4 +1,7 @@
 ﻿local CorePackages = game:GetService("CorePackages")
+local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
+local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
+local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
 local ExperienceAuthService = game:GetService("ExperienceAuthService")
 local ContextActionService = game:GetService("ContextActionService")
 local UserInputService = game:GetService("UserInputService")
@@ -396,14 +399,16 @@ function BasePublishPrompt.willUnmount(p1)
 	p1.props.SetPromptVisibility(false)
 end
 
-return RoactRoduxModule.connect(function(p1)
+local function mapStateToProps(p1)
 	return {
 		guid = p1.promptRequest.promptInfo.guid,
 		scopes = p1.promptRequest.promptInfo.scopes,
 		errorMessage = p1.promptRequest.promptInfo.errorMessage,
 		promptVisible = p1.promptRequest.promptInfo.promptVisible
 	}
-end, function(Callback)
+end
+
+local function mapDispatchToProps(Callback)
 	-- upvalues: CloseOpenPromptModule (copy), SetPromptVisibilityModule (copy)
 	return {
 		closePrompt = function()
@@ -415,4 +420,17 @@ end, function(Callback)
 			return Callback(SetPromptVisibilityModule(p1))
 		end
 	}
-end)(BasePublishPrompt)
+end
+
+local function mapSignalsToProps(p1, p2)
+	return {
+		guid = p1.getGuid(p2),
+		scopes = p1.getScopes(p2),
+		errorMessage = p1.getErrorMessage(p2),
+		promptVisible = p1.getPromptVisible(p2),
+		closePrompt = p1.closeOpenPrompt,
+		SetPromptVisibility = p1.setPromptVisibility
+	}
+end
+
+return if FFlagUseSignalsForPublishAssetPromptModule then ConnectIECPromptWrapperModule(mapSignalsToProps)(BasePublishPrompt) else RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(BasePublishPrompt)

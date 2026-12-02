@@ -33,10 +33,9 @@ local GetFFlagPeoplePageEnablePersonSignalStoreFunction = FlagsService.GetFFlagP
 local FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView = FlagsService.FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView
 local FFlagPeoplePageFlipVolumePopoverToFitViewport = FlagsService.FFlagPeoplePageFlipVolumePopoverToFitViewport
 local FFlagPeoplePageDismissCardMenuOnScrollOutOfView = FlagsService.FFlagPeoplePageDismissCardMenuOnScrollOutOfView
-local FFlagFixVirtualizedGridNumItems = FlagsService.FFlagFixVirtualizedGridNumItems
 
 return function(p1)
-	-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (copy), UseGetPeopleServiceModule (copy), ReactModule (copy), PeopleServiceModule (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), FFlagPeopleListButtonOverflowModule (copy), UsePeopleWindowWidthModule (copy), IsPeoplePageCompactModule (copy), GameSettings (copy), GetFFlagPeoplePageLazyRenderCardsFunction (copy), FFlagEnablePeopleListLazyRender (copy), GetFFlagPeoplePageEnablePersonSignalStoreFunction (copy), FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView (copy), FFlagPeoplePageFlipVolumePopoverToFitViewport (copy), FFlagPeoplePageDismissCardMenuOnScrollOutOfView (copy), UseScrollingFrameStoreModule (copy), FFlagFixVirtualizedGridNumItems (copy), PeopleCardsModule (copy), FFlagSideSheetOpenPeoplePage (copy), PeopleListModule (copy), FFlagShowSwitchServerButton (copy), IsSideSheetEnabledModule (copy), MenuButtonsWrapperModule (copy), CoreButtonRowModule (copy), ConstantsModule (copy), SwitchServerTelemetry (copy), TitleBarModule (copy), View (copy), SwitchServerConfirmation (copy), PeoplePageLayoutContextModule (copy)
+	-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (copy), UseGetPeopleServiceModule (copy), ReactModule (copy), PeopleServiceModule (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), FFlagPeopleListButtonOverflowModule (copy), UsePeopleWindowWidthModule (copy), IsPeoplePageCompactModule (copy), GameSettings (copy), GetFFlagPeoplePageLazyRenderCardsFunction (copy), FFlagEnablePeopleListLazyRender (copy), GetFFlagPeoplePageEnablePersonSignalStoreFunction (copy), FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView (copy), FFlagPeoplePageFlipVolumePopoverToFitViewport (copy), FFlagPeoplePageDismissCardMenuOnScrollOutOfView (copy), UseScrollingFrameStoreModule (copy), PeopleCardsModule (copy), FFlagSideSheetOpenPeoplePage (copy), PeopleListModule (copy), FFlagShowSwitchServerButton (copy), View (copy), IsSideSheetEnabledModule (copy), MenuButtonsWrapperModule (copy), CoreButtonRowModule (copy), ConstantsModule (copy), SwitchServerTelemetry (copy), TitleBarModule (copy), SwitchServerConfirmation (copy), PeoplePageLayoutContextModule (copy)
 	local PeopleAnalyticsManager = if GetFFlagAddPeoplePageCardLayoutFunction() then UseGetPeopleServiceModule("PeopleAnalyticsManager") else nil
 	local PeopleBlockingModalManager = nil
 	PeopleBlockingModalManager = if GetFFlagAddPeoplePageCardLayoutFunction() then UseGetPeopleServiceModule("PeopleBlockingModalManager") else ReactModule.useMemo(function()
@@ -65,23 +64,23 @@ return function(p1)
 		return { isCompact = IsCompact }
 	end, { IsCompact }) else nil
 	local Layout = nil
-	local Callback = nil
+	local Callback1 = nil
 	
 	if GetFFlagAddPeoplePageCardLayoutFunction() then
-		Layout, Callback = ReactModule.useState(GameSettings.PeoplePageLayout)
+		Layout, Callback1 = ReactModule.useState(GameSettings.PeoplePageLayout)
 	end
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseScrollingFrameStoreModuleResult = if GetFFlagPeoplePageLazyRenderCardsFunction() or FFlagEnablePeopleListLazyRender or not GetFFlagPeoplePageEnablePersonSignalStoreFunction() or FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView or FFlagPeoplePageFlipVolumePopoverToFitViewport or FFlagPeoplePageDismissCardMenuOnScrollOutOfView then UseScrollingFrameStoreModule(p1.scrollingFrame) else nil
-	local UseResult = if FFlagFixVirtualizedGridNumItems then ReactModule.useCallback(function(Frame)
+	local UseResult = ReactModule.useCallback(function(Frame)
 		-- upvalues: UseScrollingFrameStoreModuleResult (copy)
 		if UseScrollingFrameStoreModuleResult then
 			UseScrollingFrameStoreModuleResult.setCanvasPositionYOffset(-Frame.AbsoluteSize.Y)
 		end
-	end, { UseScrollingFrameStoreModuleResult }) else nil
+	end, { UseScrollingFrameStoreModuleResult })
 	local UseResult1 = if GetFFlagAddPeoplePageCardLayoutFunction() then ReactModule.useCallback(function(p2)
-		-- upvalues: PeopleAnalyticsManager (copy), Callback (ref)
+		-- upvalues: PeopleAnalyticsManager (copy), Callback1 (ref)
 		PeopleAnalyticsManager:trackPeoplePageLayoutChanged(p2)
-		Callback(p2)
+		Callback1(p2)
 	end, {}) else nil
 	local Element = if Layout == Enum.PeoplePageLayout.Card then ReactModule.createElement(PeopleCardsModule, {
 		LayoutOrder = 3,
@@ -98,50 +97,44 @@ return function(p1)
 		UseStateResult2(true)
 	end, {})
 	local v2 = nil
-	local Callback1 = nil
+	local Callback = nil
 	
 	if FFlagShowSwitchServerButton then
-		v2, Callback1 = ReactModule.useState(false)
+		v2, Callback = ReactModule.useState(false)
 	end
-	local Element1 = ReactModule.createElement(ReactModule.Fragment, {}, {
-		MenuButtonsWrapper = if IsSideSheetEnabledModule then nil else ReactModule.createElement(MenuButtonsWrapperModule),
-		CoreButtonRow = ReactModule.createElement(CoreButtonRowModule, {
-			chromeEnabled = p1.chromeEnabled,
-			LayoutOrder = if GetFFlagAddPeoplePageCardLayoutFunction() then 1 else nil,
-			buttonActivatedTable = if FFlagShowSwitchServerButton then {
-				[ConstantsModule.PEOPLEPAGE.BUTTON_ACTIVATED_TABLE_KEYS.SWITCH_SERVER] = function()
-					-- upvalues: SwitchServerTelemetry (upval), Callback1 (ref)
-					SwitchServerTelemetry.sendSwitchServerButtonActions({ event_type = "click" })
-					Callback1(true)
-				end
-			} else nil
-		}),
-		TitleBar = if GetFFlagAddPeoplePageCardLayoutFunction() then ReactModule.createElement(TitleBarModule, { LayoutOrder = 2, layout = Layout, setLayout = UseResult1 }) else nil
-	})
-	
-	if FFlagFixVirtualizedGridNumItems then
-		Element1 = ReactModule.createElement(View, {
-			tag = "size-full-0 auto-y col gap-large padding-bottom-large",
-			LayoutOrder = 1,
-			onAbsoluteSizeChanged = UseResult
-		}, Element1)
-	end
-	local Element2 = ReactModule.createElement(View, {
+	local Element1 = ReactModule.createElement(View, {
 		testId = "mainView",
 		tag = {
-			["size-full col padding-bottom-small"] = FFlagFixVirtualizedGridNumItems,
-			["size-full col gap-large padding-bottom-small"] = not FFlagFixVirtualizedGridNumItems,
+			["size-full col padding-bottom-small"] = true,
 			["padding-x-medium"] = not IsUseDeviceOrientationResultMatch
 		},
 		ref = if FFlagPeopleListButtonOverflowModule then v1 else nil
 	}, {
-		PeopleHeader = Element1,
+		PeopleHeader = ReactModule.createElement(View, {
+			tag = "size-full-0 auto-y col gap-large padding-bottom-large",
+			LayoutOrder = 1,
+			onAbsoluteSizeChanged = UseResult
+		}, {
+			MenuButtonsWrapper = if IsSideSheetEnabledModule then nil else ReactModule.createElement(MenuButtonsWrapperModule),
+			CoreButtonRow = ReactModule.createElement(CoreButtonRowModule, {
+				chromeEnabled = p1.chromeEnabled,
+				LayoutOrder = if GetFFlagAddPeoplePageCardLayoutFunction() then 1 else nil,
+				buttonActivatedTable = if FFlagShowSwitchServerButton then {
+					[ConstantsModule.PEOPLEPAGE.BUTTON_ACTIVATED_TABLE_KEYS.SWITCH_SERVER] = function()
+						-- upvalues: SwitchServerTelemetry (upval), Callback (ref)
+						SwitchServerTelemetry.sendSwitchServerButtonActions({ event_type = "click" })
+						Callback(true)
+					end
+				} else nil
+			}),
+			TitleBar = if GetFFlagAddPeoplePageCardLayoutFunction() then ReactModule.createElement(TitleBarModule, { LayoutOrder = 2, layout = Layout, setLayout = UseResult1 }) else nil
+		}),
 		People = if UseStateResult then if GetFFlagAddPeoplePageCardLayoutFunction() then Element else ReactModule.createElement(PeopleListModule, {
 			scrollingFrameStore = if FFlagEnablePeopleListLazyRender and p1.scrollingFrame then UseScrollingFrameStoreModuleResult else nil
 		}) else nil,
 		BlockingModalManager = ReactModule.createElement(UseMemoResult),
-		SwitchServerConfirmation = if FFlagShowSwitchServerButton and v2 then ReactModule.createElement(SwitchServerConfirmation, { setSwitchServerConfirmationOpen = Callback1 }) else nil
+		SwitchServerConfirmation = if FFlagShowSwitchServerButton and v2 then ReactModule.createElement(SwitchServerConfirmation, { setSwitchServerConfirmationOpen = Callback }) else nil
 	})
 	
-	return if FFlagPeopleListButtonOverflowModule then ReactModule.createElement(PeoplePageLayoutContextModule.Provider, { value = UseMemoResult1 }, { Page = Element2 }) else Element2
+	return if FFlagPeopleListButtonOverflowModule then ReactModule.createElement(PeoplePageLayoutContextModule.Provider, { value = UseMemoResult1 }, { Page = Element1 }) else Element1
 end

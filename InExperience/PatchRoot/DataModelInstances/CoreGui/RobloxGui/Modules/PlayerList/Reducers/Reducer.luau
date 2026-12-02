@@ -1,4 +1,5 @@
 ﻿local PlayerKeysModule = require(script.Parent.PlayerKeys)
+local FFlagPlayerListDropDownGuardMissingRelationshipModule = require(script.Parent.Parent.Flags.FFlagPlayerListDropDownGuardMissingRelationship)
 local CombineReducersResult = require(game:GetService("CorePackages").Packages.Rodux).combineReducers({
 	displayOptions = require(script.Parent.DisplayOptions),
 	screenSize = require(script.Parent.ScreenSize),
@@ -16,9 +17,16 @@ local CombineReducersResult = require(game:GetService("CorePackages").Packages.R
 })
 
 return function(p1, p2)
-	-- upvalues: CombineReducersResult (copy), PlayerKeysModule (copy)
+	-- upvalues: CombineReducersResult (copy), PlayerKeysModule (copy), FFlagPlayerListDropDownGuardMissingRelationshipModule (copy)
 	local CombineReducersResultResult = CombineReducersResult(p1, p2)
 	CombineReducersResultResult.playerKeys = PlayerKeysModule(p1 and p1.playerKeys or nil, p2, CombineReducersResultResult)
 	
+	if FFlagPlayerListDropDownGuardMissingRelationshipModule then
+		local SelectedPlayer = CombineReducersResultResult.playerDropDown.selectedPlayer
+		
+		if SelectedPlayer and CombineReducersResultResult.playerRelationship[SelectedPlayer.UserId] == nil then
+			CombineReducersResultResult.playerDropDown = { isVisible = false, selectedPlayer = nil }
+		end
+	end
 	return CombineReducersResultResult
 end

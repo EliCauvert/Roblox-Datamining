@@ -9,12 +9,15 @@ local RoactUtilsModule = require(CorePackages.Workspace.Packages.RoactUtils)
 local UseIsGamepadFunction = RoactUtilsModule.Hooks.useIsGamepad
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local ReactModule = require(CorePackages.Packages.React)
-local CloseOpenPromptModule = require(script.Parent.Parent.Actions.CloseOpenPrompt)
+local Parent = script.Parent.Parent
+local CloseOpenPromptModule = require(Parent.Actions.CloseOpenPrompt)
+local FFlagUseSignalsForPublishAssetPromptModule = require(Parent.Flags.FFlagUseSignalsForPublishAssetPrompt)
+local GetIECPublishPromptStoreModule = if FFlagUseSignalsForPublishAssetPromptModule then require(Parent.Stores.GetIECPublishPromptStore) else nil
 
 return function(p1)
-	-- upvalues: UseIsGamepadFunction (copy), UseDispatchFunction (copy), CloseOpenPromptModule (copy), ReactModule (copy), Overlay (copy), InteractiveAlert (copy), ButtonType (copy), RobloxTranslatorModule (copy), IconsControlsKeysXboxA (copy)
+	-- upvalues: UseIsGamepadFunction (copy), FFlagUseSignalsForPublishAssetPromptModule (copy), UseDispatchFunction (copy), GetIECPublishPromptStoreModule (copy), CloseOpenPromptModule (copy), ReactModule (copy), Overlay (copy), InteractiveAlert (copy), ButtonType (copy), RobloxTranslatorModule (copy), IconsControlsKeysXboxA (copy)
 	local UseIsGamepadResult = UseIsGamepadFunction()
-	local UseDispatchResult = UseDispatchFunction()
+	local UseDispatchResult = if FFlagUseSignalsForPublishAssetPromptModule then nil else UseDispatchFunction()
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -37,8 +40,14 @@ return function(p1)
 							buttonType = ButtonType.PrimarySystem,
 							props = {
 								onActivated = function()
-									-- upvalues: UseDispatchResult (copy), CloseOpenPromptModule (upval)
-									UseDispatchResult(CloseOpenPromptModule())
+									-- upvalues: FFlagUseSignalsForPublishAssetPromptModule (upval), GetIECPublishPromptStoreModule (upval), UseDispatchResult (ref), CloseOpenPromptModule (upval)
+									if FFlagUseSignalsForPublishAssetPromptModule then
+										GetIECPublishPromptStoreModule(false).closeOpenPrompt()
+										
+										return
+									else
+										UseDispatchResult(CloseOpenPromptModule())
+									end
 								end,
 								text = RobloxTranslatorModule:FormatByKey("InGame.CommonUI.Button.Ok"),
 								inputIcon = UseIsGamepadResult and IconsControlsKeysXboxA or nil

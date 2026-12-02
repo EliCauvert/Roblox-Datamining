@@ -1,7 +1,6 @@
 ﻿local CorePackages = game:GetService("CorePackages")
 local RoduxModule = require(CorePackages.Packages.Rodux)
 local CryoModule = require(CorePackages.Packages.Cryo)
-local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local Actions = script.Parent.Parent.Actions
 local SetPlayerListVisibilityModule = require(Actions.SetPlayerListVisibility)
 local SetPlayerListEnabledModule = require(Actions.SetPlayerListEnabled)
@@ -15,24 +14,8 @@ local SetHasPermissionToVoiceChatModule = require(Actions.SetHasPermissionToVoic
 local SetMinimizedModule = require(Actions.SetMinimized)
 local SetSubjectToChinaPoliciesModule = require(Actions.SetSubjectToChinaPolicies)
 local FFlagPlayerListPersistVisibilityModule = require(script.Parent.Parent.Flags.FFlagPlayerListPersistVisibility)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListMobileFocusNav
-local FFlagPlayerListUseMobileOnSmallDisplay = PlayerListModule.Flags.FFlagPlayerListUseMobileOnSmallDisplay
+local FFlagAddNewPlayerListMobileFocusNav = require(CorePackages.Workspace.Packages.PlayerList).Flags.FFlagAddNewPlayerListMobileFocusNav
 local GameSettings = if FFlagPlayerListPersistVisibilityModule then UserSettings().GameSettings else nil
-local config = {
-	isMinimized = false,
-	isVisible = true,
-	isSmallTouchDevice = false,
-	performanceStatsVisible = false,
-	playerlistCoreGuiEnabled = true,
-	isTenFootInterface = false,
-	isUsingGamepad = false,
-	hasPermissionToVoiceChat = false,
-	subjectToChinaPolicies = true,
-	setVisible = not FFlagPlayerListUseMobileOnSmallDisplay and (not FFlagPlayerListPersistVisibilityModule or GameSettings.PlayerListVisible),
-	vrEnabled = game:GetService("VRService").VREnabled,
-	inspectMenuEnabled = game:GetService("GuiService"):GetInspectMenuEnabled(),
-	tempHideKeys = {}
-}
 
 local function _(p1)
 	-- upvalues: CryoModule (copy)
@@ -46,7 +29,21 @@ local function _(p1)
 	return p1
 end
 
-return (RoduxModule.createReducer(config, {
+return (RoduxModule.createReducer({
+	isMinimized = false,
+	isVisible = true,
+	isSmallTouchDevice = false,
+	performanceStatsVisible = false,
+	playerlistCoreGuiEnabled = true,
+	isTenFootInterface = false,
+	isUsingGamepad = false,
+	hasPermissionToVoiceChat = false,
+	subjectToChinaPolicies = true,
+	setVisible = not FFlagAddNewPlayerListMobileFocusNav and (not FFlagPlayerListPersistVisibilityModule or GameSettings.PlayerListVisible),
+	vrEnabled = game:GetService("VRService").VREnabled,
+	inspectMenuEnabled = game:GetService("GuiService"):GetInspectMenuEnabled(),
+	tempHideKeys = {}
+}, {
 	[SetPlayerListVisibilityModule.name] = function(p1, p2)
 		-- upvalues: FFlagPlayerListPersistVisibilityModule (copy), GameSettings (copy), CryoModule (copy)
 		if FFlagPlayerListPersistVisibilityModule and not p1.isSmallTouchDevice and not p1.isTenFootInterface then

@@ -645,6 +645,9 @@ CoreScripts.Ads.Label.InExperienceDisclosureDynamic,Robloxは、みなさんの�
 CoreScripts.Ads.Label.InExperienceDisclosureDynamicWithPayer,Robloxは、みなさんの行動情報を使用した広告配信はしていません。適切で関連性の高い広告を表示させるため、デバイスの種類や場所、年齢などの情報に基づいてこの広告を配信しています。広告主は {AdvertiserName} です。これは、 {PayerName} 提供による有料広告です。
 CoreScripts.Ads.Label.InExperienceDisclosureStatic,Robloxは、みなさんの行動情報を使用した広告配信はしていません。適切で関連性の高い広告を表示させるため、デバイスの種類や場所、年齢などの情報に基づいてこの広告を配信しています。
 CoreScripts.Ads.Label.InappropriateAd,不適切な広告
+CoreScripts.Ads.Label.InterstitialAdDisclosure,この広告は、適切なコンテンツを提供するため、デバイス情報、位置情報、年齢などの個人を特定しない情報に基づいて表示されています。広告設定を変更するには、アカウントの設定にある「プライバシーとコンテンツ成熟度」ページに移動してください。
+CoreScripts.Ads.Label.InterstitialAdPaidForBy,このスポンサー費用は{PayerName}さんが負担しています。
+CoreScripts.Ads.Label.InterstitialLeaveWarning,これにより、入室中のバーチャル空間から切断され、後で友達と同じサーバーに再び一緒に参加できなくなる可能性があります。
 CoreScripts.Ads.Label.ReportAd,広告の規約違反を報告
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,これはテスト広告です。実際の広告はあなたのバーチャル空間内で表示されます。
 CoreScripts.Ads.Label.RewardedVideoExitConfirmation,あと少しで報酬がもらえます！終了しますか？
@@ -1661,7 +1664,7 @@ Feature.Avatar.Heading.DeleteCharacter,このキャラクターを削除しま�
 Feature.Avatar.Heading.DuplicateCharacter,キャラクターを複製
 Feature.Avatar.Heading.Emotes,
 Feature.Avatar.Heading.Expired,有効期限切れ
-Feature.Avatar.Heading.Filter,並べ替え
+Feature.Avatar.Heading.Filter,フィルター
 Feature.Avatar.Heading.Filters,
 Feature.Avatar.Heading.LooksAvatarSaved,アバターを保存しました！
 Feature.Avatar.Heading.LooksCharacterSaved,キャラクターを保存しました！
@@ -1679,7 +1682,7 @@ Feature.Avatar.Heading.SetNameDuplicate,名前を複製
 Feature.Avatar.Heading.SetNameNotAllowed,許可されない名前です
 Feature.Avatar.Heading.SetUpdateFailed,セットを更新できませんでした
 Feature.Avatar.Heading.SharePublicAvatar,アバターを共有
-Feature.Avatar.Heading.SortBy,並べ替え:
+Feature.Avatar.Heading.SortBy,並べ替え
 Feature.Avatar.Heading.UsedName,使用済みの名前
 Feature.Avatar.Heading.WearConfirmation,アイテムを装備
 Feature.Avatar.HeroWidget.BundleHeadlessTitle,ヘッドレス・ホースマンを入手するラストチャンス
@@ -2431,7 +2434,7 @@ Feature.Build.Label.DeveloperProducts,
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,わかりやすい結果
 Feature.Build.Label.Error,
-Feature.Build.Label.Filters,フィルター
+Feature.Build.Label.Filters,
 Feature.Build.Label.Free,無料
 Feature.Build.Label.FreeBuildUsage,無料のビルド使用量
 Feature.Build.Label.Friends,
@@ -2643,6 +2646,7 @@ Feature.Build.Message.InvitesLoadFailed,招待を読み込めませんでした
 Feature.Build.Message.LimitBelowSpend,今日すでに{ALREADY_SPENT} Robuxを使用しました。それ以上の限度額を設定してください。
 Feature.Build.Message.LinkCopied,リンクをクリップボードにコピーしました。
 Feature.Build.Message.LoadingVersions,バージョン履歴を読み込み中...
+Feature.Build.Message.MakeGamesByChatting,ゲームのアイデアをお持ちですか？もうすぐ、チャットするだけでそれを実現できるようになります。
 Feature.Build.Message.NoAssetsFound,ここにはまだアセットがありません。
 Feature.Build.Message.NoCapturesAvailable,まだ切り抜きはありません
 Feature.Build.Message.NoDescriptionProvided,詳細がありません。
@@ -2706,6 +2710,7 @@ Feature.Build.Title.AdsStatsEmptyFree,最初の広告を作成する
 Feature.Build.Title.ArchiveThisGame,このゲームをアーカイブしますか？
 Feature.Build.Title.AssetLibrary,ライブラリ
 Feature.Build.Title.Audience,オーディエンス
+Feature.Build.Title.BuildComingSoon,ビルドがまもなく登場します
 Feature.Build.Title.BuildQuestion,ビルドから質問があります
 Feature.Build.Title.BuildQuestions,ビルドからいくつか質問があります
 Feature.Build.Title.BuildUnavailable,ビルドは利用できません
@@ -2734,6 +2739,7 @@ Feature.Build.Title.NoMonetizationPasses,まだパスを作成していません
 Feature.Build.Title.NoMonetizationProducts,ゲーム内で収益を獲得
 Feature.Build.Title.NoMonetizationSubscriptions,まだ定期購入を作成していません
 Feature.Build.Title.NoRobuxForUsage,ビルド使用量に使えるRobuxが残っていません
+Feature.Build.Title.PastedText,貼り付けたテキスト
 Feature.Build.Title.PickCampaign,期間を選択
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,一部の友達を早期テスターとして追加できませんでした。
@@ -2755,7 +2761,7 @@ Feature.Build.Title.VersionInfo,バージョン情報
 Feature.Build.Title.VersionNumber,バージョン{VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,含まれるもの
-Feature.BuyRobux.Action.ContentPersonalization,コンテンツのパーソナライズ機能
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.Call.Error.Description.Generic,
 Feature.Captures.Action.Allow,許可
 Feature.Captures.Action.AllowPhotoAccessAccepted,許可する
@@ -3604,7 +3610,7 @@ Feature.Friends.Error.UserBannedError,あなたがこの操作をすることは
 Feature.Friends.Error.UserBlockedError,ブロックされているため、あなたがこの操作をすることはできません。
 Feature.Friends.Error.UserNotPassedCaptcha,Captcha 認証をクリアしていません。
 Feature.Friends.Feature.Friends.Heading.AddFriends,
-Feature.Friends.Heading.FilterBy,並べ替え：
+Feature.Friends.Heading.FilterBy,
 Feature.Friends.Label.AddFriendVPC,この信頼する友達を追加するには、保護者の許可が必要です。
 Feature.Friends.Label.All,
 Feature.Friends.Label.AllowContactsAccess,Robloxにいる友達とつながるには、連絡先へのアクセスを許可してください！
@@ -3770,8 +3776,10 @@ Feature.GameJoin.Description.DifferentServer,別のサーバーで開始しま�
 Feature.GameJoin.Label.PlayTogether,一緒にプレイできます
 Feature.GameJoin.Label.PlayTogetherSoon,もうすぐ一緒にプレイできるようになります
 Feature.GameJoin.Label.Played,プレイ済み
+Feature.GameJoin.Label.PlayedExperience,<b>{experienceName}</b>プレイ済み
 Feature.GameJoin.Label.PlayedWith,一緒にプレイした人：
 Feature.GameJoin.Label.RecentCoplay,最近一緒にプレイしました
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b>は<b>{experienceName}</b>をプレイ済み
 Feature.GamePage.Action.BackToTop,トップに戻る
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -3844,7 +3852,6 @@ Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,説明文がありません。
 Feature.Groups.Label.Owned,所有中
 Feature.Groups.Label.PreviousNames,古いコミュニティ名
 Feature.Groups.Label.SearchMyGroups,マイコミュニティをサーチ
@@ -3980,7 +3987,7 @@ Feature.InExperienceShop.Label.Active,
 Feature.InExperienceShop.Label.BonusItem,ボーナスアイテム
 Feature.InExperienceShop.Label.BuyGamePass,ゲームパスを買う
 Feature.InExperienceShop.Label.BuyNow,今すぐ買う
-Feature.InExperienceShop.Label.ContentPersonalization,
+Feature.InExperienceShop.Label.ContentPersonalization,コンテンツのパーソナライズ機能
 Feature.InExperienceShop.Label.DescriptionWithTime,{description} {timeRemaining}
 Feature.InExperienceShop.Label.EndTime,あと{timeRemaining}で終了
 Feature.InExperienceShop.Label.FreeTrial,無料トライアル
@@ -4774,6 +4781,8 @@ Feature.SettingsHub.Prompt.JoinedVoiceChatV2,
 Feature.SettingsHub.Prompt.JoinedVoiceChatV3,ボイスチャットに接続しています
 Feature.SettingsHub.Prompt.LeaveVoiceChatV2,ボイスチャットから切断されました
 Feature.SettingsHub.Prompt.MicAndCameraUseSuspended,マイクとカメラの使用が停止されました
+Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy,マイクが有効です
+Feature.SettingsHub.Prompt.MicPermissionDenied,
 Feature.SettingsHub.Prompt.MicUseSuspended,マイクの使用停止中
 Feature.SettingsHub.Prompt.MicrophonePermission,
 Feature.SettingsHub.Prompt.NeedCameraAccess,カメラへのアクセスが必要です
@@ -4795,7 +4804,9 @@ Feature.SettingsHub.Prompt.Subtitle.GoToAccountInfo,[設定] > [アカウント�
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell1,通話を楽しみましょう。通話するには、Robloxにマイクへのアクセス許可を与えてください。いつでも、相手も自分もミュート（消音）できます。
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell2,通話を楽しみましょう。いつでも相手も自分もミュート（消音）できます。
 Feature.SettingsHub.Prompt.Subtitle.JoinVoiceLater,Robloxメニューからいつでもボイスチャットに参加できます。
+Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo,音声は、当社のプライバシーポリシーに従って処理された後、削除されます。
 Feature.SettingsHub.Prompt.Subtitle.MicAndCamera,当社のシステムがコミュニティ基準に違反している可能性のある言動を検知しました。予防措置として、「音声でチャット」と「アバターでチャット」へのアクセスを一時的に無効にしました。
+Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied,
 Feature.SettingsHub.Prompt.Subtitle.Microphone,当社のシステムがコミュニティ基準に違反している可能性のある言動を検知しました。予防措置として、「音声でチャット」へのアクセスを一時的に無効にしました。
 Feature.SettingsHub.Prompt.Subtitle.MicrophonePermission,「音声でチャット」を使用するには、OS設定ページでRobloxがマイクを使えるように許可を出してください。
 Feature.SettingsHub.Prompt.Subtitle.MuteAnyoneAnytime,いつでも相手をミュートできます。
@@ -5065,6 +5076,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + そ�
 Feature.UniversalShareSheet.Response.SharedMessage,メッセージが送信されました
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + その他{N}件
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,このゲーム上では、これ以上は無料のプライベートサーバーを持つことができません。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,これ以上、無料プライベートサーバーを持つことはできません。まず、他のサーバーを無効化してください。
 Feature.VerificationUpsell.Action.AddPhone,電話番号を追加

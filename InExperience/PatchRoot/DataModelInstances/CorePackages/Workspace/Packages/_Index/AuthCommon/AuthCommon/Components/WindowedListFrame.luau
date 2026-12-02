@@ -1,5 +1,6 @@
 ﻿local Parent = script:FindFirstAncestor("AuthCommon").Parent
 local RoactModule = require(Parent.Roact)
+local _ = require(Parent.React)
 local ArgCheckModule = require(Parent.ArgCheck)
 local Graphite = require(Parent.Style).Colors.Graphite
 local WindowedListFrame = RoactModule.PureComponent:extend("WindowedListFrame")
@@ -37,9 +38,10 @@ WindowedListFrame.defaultProps = {
 
 function WindowedListFrame.render(p1)
 	-- upvalues: RoactModule (copy), ArgCheckModule (copy), Graphite (copy)
-	local ListButton = p1.props.ListButton
-	local ListButtonProps = p1.props.ListButtonProps
-	local List = p1.props.List
+	local Props = p1.props
+	local ListButton = Props.ListButton
+	local ListButtonProps = Props.ListButtonProps
+	local List = Props.List
 	local CountList = #List
 	local Elements = {
 		RoactModule.createElement("UIListLayout", {
@@ -55,7 +57,7 @@ function WindowedListFrame.render(p1)
 		for i = WindowStart, math.min(#List, WindowStart + p1.state.windowSize) do
 			local NewI = i + i
 			Elements[NewI] = RoactModule.createElement(ListButton, {
-				Size = UDim2.new(1, 0, 0, p1.props.ButtonSizeY),
+				Size = UDim2.new(1, 0, 0, Props.ButtonSizeY),
 				LayoutOrder = NewI,
 				Data = List[i],
 				ListButtonProps = ListButtonProps
@@ -70,14 +72,14 @@ function WindowedListFrame.render(p1)
 		end
 	end
 	return RoactModule.createElement("ScrollingFrame", {
-		Position = UDim2.new(0, 0, 0, p1.props.ScrollingFrameOffset),
-		Size = UDim2.new(1, 8, 1, -p1.props.ScrollingFrameOffset),
+		Position = UDim2.new(0, 0, 0, Props.ScrollingFrameOffset),
+		Size = UDim2.new(1, 8, 1, -Props.ScrollingFrameOffset),
 		ScrollBarThickness = 4,
 		ScrollBarImageColor3 = Graphite,
 		ScrollingDirection = Enum.ScrollingDirection.Y,
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		CanvasSize = UDim2.new(0, 0, 0, CountList * (p1.props.ButtonSizeY + 1)),
+		CanvasSize = UDim2.new(0, 0, 0, CountList * (Props.ButtonSizeY + 1)),
 		[RoactModule.Change.CanvasPosition] = p1.updateWindow,
 		[RoactModule.Change.AbsoluteSize] = p1.updateWindow
 	}, {

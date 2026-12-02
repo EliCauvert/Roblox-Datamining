@@ -47,14 +47,8 @@ local function matches(p1, p2): boolean
 	return true
 end
 
-return function(p3, List)
-	-- upvalues: ConfigModule (copy), ExpChatSharedModule (copy), ChatLayoutOffsetsResetModule (copy), matches (copy), t (copy), ChatWindowLayoutCountersModule (copy)
-	ConfigModule.resetToDefaults()
-	local Store = ExpChatSharedModule.context.store
-	
-	if Store then
-		Store:dispatch(ChatLayoutOffsetsResetModule())
-	end
+local function findActiveRule(p3, List)
+	-- upvalues: matches (copy), t (copy), ChatWindowLayoutCountersModule (copy)
 	for _, value in List do
 		local Success, Result = pcall(matches, value, p3)
 		
@@ -71,23 +65,7 @@ return function(p3, List)
 						ChatWindowLayoutCountersModule.reportFailed(Name, "isActive")
 					end
 				elseif Result1 then
-					if pcall(value.applyLayout, p3) then
-						return value
-					end
-					ConfigModule.resetToDefaults()
-					local Store1 = ExpChatSharedModule.context.store
-					
-					if Store1 then
-						Store1:dispatch(ChatLayoutOffsetsResetModule())
-					end
-					local Name = value.name
-					local ApplyLayoutName: string = `{Name}:applyLayout`
-					
-					if not t[ApplyLayoutName] then
-						t[ApplyLayoutName] = true
-						ChatWindowLayoutCountersModule.reportFailed(Name, "applyLayout")
-					end
-					return nil
+					return value
 				end
 			end
 		else
@@ -99,6 +77,41 @@ return function(p3, List)
 				ChatWindowLayoutCountersModule.reportFailed(Name, "match")
 			end
 		end
+	end
+	return nil
+end
+
+return function(p4, p5, p6)
+	-- upvalues: findActiveRule (copy), ConfigModule (copy), ExpChatSharedModule (copy), ChatLayoutOffsetsResetModule (copy), t (copy), ChatWindowLayoutCountersModule (copy)
+	local ActiveRule = findActiveRule(p4, p5)
+	
+	if ActiveRule == p6 then
+		return ActiveRule
+	end
+	ConfigModule.resetToDefaults()
+	local Store = ExpChatSharedModule.context.store
+	
+	if Store then
+		Store:dispatch(ChatLayoutOffsetsResetModule())
+	end
+	if ActiveRule == nil then
+		return nil
+	end
+	if pcall(ActiveRule.applyLayout, p4) then
+		return ActiveRule
+	end
+	ConfigModule.resetToDefaults()
+	local Store1 = ExpChatSharedModule.context.store
+	
+	if Store1 then
+		Store1:dispatch(ChatLayoutOffsetsResetModule())
+	end
+	local Name = ActiveRule.name
+	local ApplyLayoutName: string = `{Name}:applyLayout`
+	
+	if not t[ApplyLayoutName] then
+		t[ApplyLayoutName] = true
+		ChatWindowLayoutCountersModule.reportFailed(Name, "applyLayout")
 	end
 	return nil
 end

@@ -1,4 +1,7 @@
 ﻿local CorePackages = game:GetService("CorePackages")
+local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
+local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
+local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
 local Players = game:GetService("Players")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -254,7 +257,7 @@ function PublishMakeupLookPrompt.render(p1)
 	})
 end
 
-return RoactRoduxModule.connect(function(p1)
+local function mapStateToProps(p1)
 	return {
 		accessoryInstance = p1.promptRequest.promptInfo.accessoryInstance,
 		guid = p1.promptRequest.promptInfo.guid,
@@ -262,7 +265,9 @@ return RoactRoduxModule.connect(function(p1)
 		priceInRobux = p1.promptRequest.promptInfo.priceInRobux,
 		makeupEntries = p1.promptRequest.promptInfo.makeupEntries
 	}
-end, function(Callback)
+end
+
+local function mapDispatchToProps(Callback)
 	-- upvalues: SetPromptVisibilityModule (copy)
 	return {
 		SetPromptVisibility = function(p1)
@@ -270,4 +275,17 @@ end, function(Callback)
 			Callback(SetPromptVisibilityModule(p1))
 		end
 	}
-end)(PublishMakeupLookPrompt)
+end
+
+local function mapSignalsToProps(p1, p2)
+	return {
+		accessoryInstance = p1.getAccessoryInstance(p2),
+		guid = p1.getGuid(p2),
+		scopes = p1.getScopes(p2),
+		priceInRobux = p1.getPriceInRobux(p2),
+		makeupEntries = p1.getMakeupEntries(p2),
+		SetPromptVisibility = p1.setPromptVisibility
+	}
+end
+
+return if FFlagUseSignalsForPublishAssetPromptModule then ConnectIECPromptWrapperModule(mapSignalsToProps)(PublishMakeupLookPrompt) else RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(PublishMakeupLookPrompt)

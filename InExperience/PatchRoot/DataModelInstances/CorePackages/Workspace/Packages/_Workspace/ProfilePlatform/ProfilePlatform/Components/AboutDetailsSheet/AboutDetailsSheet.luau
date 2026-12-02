@@ -5,6 +5,9 @@ local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local PeekViewModule = require(Parent.PeekView)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local FoundationModule = require(Parent.Foundation)
+local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
+local InputHandlersModule = require(Parent.InputHandlers)
+local _ = require(Parent.ReactFocusNavigation)
 local UseNavigationPropsFunction = require(Parent.RobloxAppNavigation).useNavigationProps
 local SharedFlagsModule = require(Parent.SharedFlags)
 local UseProfileFormFactorModule = require(ProfilePlatform.Hooks.useProfileFormFactor)
@@ -27,6 +30,7 @@ local FFlagSwitchProfileWidthHookToSocialCommon = SharedFlagsModule.FFlagSwitchP
 local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
 local FFlagProfileAboutDetailsUseSheet = SharedFlagsModule.FFlagProfileAboutDetailsUseSheet
 local FFlagEnableSplitPane = SharedFlagsModule.FFlagEnableSplitPane
+local FFlagEnableGroupHeader = SharedFlagsModule.FFlagEnableGroupHeader
 local SplitPaneStore = if FFlagEnableSplitPane then require(Parent.SplitPane).SplitPaneStore else nil
 local UseSignalState = if FFlagEnableSplitPane then require(Parent.SignalsReact).useSignalState else nil
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
@@ -35,6 +39,13 @@ local View = FoundationModule.View
 local Text = FoundationModule.Text
 local Sheet = FoundationModule.Sheet
 local OverlayProvider = FoundationModule.OverlayProvider
+local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
+local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
+local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
+local EventMap = {
+	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
+	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
+}
 local SnapPoints = { 0.55, 1 }
 local config = {
 	position = UDim2.fromScale(0, 0),
@@ -132,7 +143,7 @@ local function AboutDetailsSheetLegacy(_)
 end
 
 local function AboutDetailsSheetFoundation(_)
-	-- upvalues: UseDispatchFunction (copy), FFlagEnableSplitPane (copy), UseSignalState (copy), SplitPaneStore (copy), ReactModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), UseNavigationPropsFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), View (copy), OverlayProvider (copy), Sheet (copy), SnapPoints (copy), Text (copy)
+	-- upvalues: UseDispatchFunction (copy), FFlagEnableSplitPane (copy), UseSignalState (copy), SplitPaneStore (copy), ReactModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), FFlagEnableGroupHeader (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseNavigationPropsFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), View (copy), OverlayProvider (copy), Sheet (copy), SnapPoints (copy), Text (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseSignalStateResult = if FFlagEnableSplitPane then UseSignalState(SplitPaneStore.getStore().getIsSplitEnabled) else false
 	local UseResult = ReactModule.useCallback(function()
@@ -145,8 +156,32 @@ local function AboutDetailsSheetFoundation(_)
 			UseDispatchResult(NavigateBackFunction(true))
 		end
 	end, { UseDispatchResult })
+	local UseMemoResult = if FFlagEnableGroupHeader then ReactModule.useMemo(function()
+		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseResult (copy)
+		return {
+			[FocusNavigationEventNameEnum.NavigateBack] = {
+				handler = InputHandlersModule.onRelease(function(p1)
+					-- upvalues: UseResult (upval)
+					UseResult()
+					p1:cancel()
+				end)
+			}
+		}
+	end, { UseResult }) else nil
+	local UseFocusRootResult = if FFlagEnableGroupHeader then UseFocusRootFunction({
+		isAutoFocusRoot = true,
+		shouldRestoreFocus = false,
+		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
+		eventMap = EventMap,
+		eventHandlers = UseMemoResult
+	}) else nil
 	local UseNavigationPropsResult = UseNavigationPropsFunction(function(_, p1)
-		return { sections = p1.sections, profileName = p1.profileName }
+		-- upvalues: FFlagEnableGroupHeader (upval)
+		return {
+			sections = p1.sections,
+			profileName = p1.profileName,
+			coversScreen = if FFlagEnableGroupHeader then p1.coversScreen else nil
+		}
 	end)
 	local Sections = UseNavigationPropsResult.sections or {}
 	local ProfileName = UseNavigationPropsResult.profileName
@@ -161,7 +196,7 @@ local function AboutDetailsSheetFoundation(_)
 	local Gui = UseStateResult
 	local HasUseStateResult = UseStateResult ~= nil
 	
-	if FFlagEnableSplitPane and UseSignalStateResult then
+	if FFlagEnableSplitPane and UseSignalStateResult or FFlagEnableGroupHeader and UseNavigationPropsResult.coversScreen == true then
 		Gui = nil
 		HasUseStateResult = true
 	end
@@ -171,6 +206,7 @@ local function AboutDetailsSheetFoundation(_)
 				isOpen = true,
 				preferCenterSheet = true,
 				defaultSnapPointIndex = 1,
+				ref = if FFlagEnableGroupHeader and UseNavigationPropsResult.coversScreen == true then UseFocusRootResult else nil,
 				onClose = UseResult,
 				snapPoints = SnapPoints
 			}, {

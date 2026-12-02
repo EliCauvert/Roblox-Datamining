@@ -2,9 +2,10 @@
 local ReactModule = require(Parent.React)
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local AXDebugGridShouldErrorOnInvalidRowCount = game:DefineFastFlag("AXDebugGridShouldErrorOnInvalidRowCount", false)
+local FFlagAXGridKeepPlaceholderTileOnLoad = require(Parent.AvatarExperienceFlags).FFlagAXGridKeepPlaceholderTileOnLoad
 
 local function GridRow(Frame)
-	-- upvalues: ReactModule (copy)
+	-- upvalues: ReactModule (copy), FFlagAXGridKeepPlaceholderTileOnLoad (copy)
 	local config = {
 		GridRowLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
@@ -14,9 +15,17 @@ local function GridRow(Frame)
 	}
 	
 	for LayoutOrder, item in Frame.items do
-		config[`item-{Frame.getItemId(item)}-{LayoutOrder}`] = ReactModule.createElement("Frame", {
+		local ItemName = `item-{Frame.getItemId(item)}-{LayoutOrder}`
+		local Name: string? = nil
+		
+		if FFlagAXGridKeepPlaceholderTileOnLoad and Frame.getItemKey then
+			Name = ItemName
+			ItemName = Frame.getItemKey(item, LayoutOrder)
+		end
+		config[ItemName] = ReactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			BackgroundTransparency = 1,
+			Name = Name,
 			Size = UDim2.new(UDim.new(1 / Frame.itemsPerRow, 0), UDim.new(0, 0)),
 			AutomaticSize = Enum.AutomaticSize.Y,
 			LayoutOrder = LayoutOrder
@@ -45,7 +54,7 @@ local function GridRow(Frame)
 end
 
 return (ReactModule.forwardRef(function(Frame: Frame, Ref)
-	-- upvalues: AXDebugGridShouldErrorOnInvalidRowCount (copy), MutedErrorFunction (copy), ReactModule (copy), GridRow (copy)
+	-- upvalues: AXDebugGridShouldErrorOnInvalidRowCount (copy), MutedErrorFunction (copy), ReactModule (copy), GridRow (copy), FFlagAXGridKeepPlaceholderTileOnLoad (copy)
 	local ItemsPerRow = if Frame.itemsPerRow <= 0 then 1 else Frame.itemsPerRow
 	
 	if AXDebugGridShouldErrorOnInvalidRowCount and Frame.itemsPerRow <= 0 then
@@ -70,15 +79,17 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 		local NewI = (i - 1) * ItemsPerRow + 1
 		local Items = {}
 		table.move(Frame.items, NewI, NewI + ItemsPerRow - 1, NewI, Items)
-		config["row-" .. tostring(i)] = ReactModule.createElement(GridRow, {
+		local config1 = {
 			items = Items,
 			itemsPerRow = ItemsPerRow,
 			renderItem = Frame.renderItem,
 			getItemId = Frame.getItemId,
-			LayoutOrder = i,
-			gapHorizontal = GapHorizontal,
-			rowIndex = i
-		})
+			getItemKey = if FFlagAXGridKeepPlaceholderTileOnLoad then Frame.getItemKey else nil
+		}
+		config1.LayoutOrder = i
+		config1.gapHorizontal = GapHorizontal
+		config1.rowIndex = i
+		config["row-" .. tostring(i)] = ReactModule.createElement(GridRow, config1)
 	end
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,

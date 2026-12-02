@@ -79,7 +79,7 @@ return {
 			InitiatorUserId = 1,
 			Volume = 1,
 			IsDeafened = false,
-			ConversationId = 0,
+			ConversationId = "",
 			Phase = FriendsCallingPhase.Active,
 			EndReason = FriendsCallingEndReason.None
 		}

@@ -31,7 +31,6 @@ local FFlagProfileInspectAvatarShopChip = require(Parent.SharedFlags).FFlagProfi
 local FFlagProfilePlatformNewProfileHeader = require(Parent.SharedFlags).FFlagProfilePlatformNewProfileHeader
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
 local FFlagSwitchProfileWidthHookToSocialCommon = require(Parent.SharedFlags).FFlagSwitchProfileWidthHookToSocialCommon
-local FFlagEnableMobileGameJoinCard = require(Parent.SharedFlags).FFlagEnableMobileGameJoinCard
 local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
 local GetResult = require(Parent.DataHydration).Presence.PresenceStore.get()
 local FFlagEnableSplitPane = require(Parent.SharedFlags).FFlagEnableSplitPane
@@ -40,14 +39,14 @@ local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local config = { skipFetch = true }
 
 return function(_)
-	-- upvalues: UseProfileWrapperContextModule (copy), UseProfileScrollContextModule (copy), UseScreenSizeFunction (copy), UseTopBarHeightFunction (copy), FFlagEnableMobileGameJoinCard (copy), ReactModule (copy), UseSelectorFunction (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagEnableSplitPane (copy), SplitPaneModule (copy), UseSignalStateFunction (copy), ProfilePlatformPageModule (copy), ProfileTopBarModule (copy), GetSafeAreaSizeFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserIdFunction (copy), config (copy), ConvertPresenceEnumModule (copy), PresenceModule (copy), UseShouldShowContextualInformationModule (copy), UseProfilePeekViewHeightModule (copy), GetPeekViewOpenHeightByProfileTypeModule (copy), ProfileFullViewModule (copy), ProfileModalViewModule (copy), ProfilePeekViewModule (copy), FFlagProfileInspectAvatarSlideIn (copy), FFlagProfileInspectAvatarShopChip (copy), FFlagProfilePlatformSeededPymk (copy), IsPeekViewStateFullyOpenModule (copy)
+	-- upvalues: UseProfileWrapperContextModule (copy), UseProfileScrollContextModule (copy), UseScreenSizeFunction (copy), UseTopBarHeightFunction (copy), ReactModule (copy), UseSelectorFunction (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagEnableSplitPane (copy), SplitPaneModule (copy), UseSignalStateFunction (copy), ProfilePlatformPageModule (copy), ProfileTopBarModule (copy), GetSafeAreaSizeFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserIdFunction (copy), config (copy), ConvertPresenceEnumModule (copy), PresenceModule (copy), UseShouldShowContextualInformationModule (copy), UseProfilePeekViewHeightModule (copy), GetPeekViewOpenHeightByProfileTypeModule (copy), ProfileFullViewModule (copy), ProfileModalViewModule (copy), ProfilePeekViewModule (copy), FFlagProfileInspectAvatarSlideIn (copy), FFlagProfileInspectAvatarShopChip (copy), FFlagProfilePlatformSeededPymk (copy), IsPeekViewStateFullyOpenModule (copy)
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
 	local UseProfileScrollContextModuleResult = UseProfileScrollContextModule()
 	local ProfileType = UseProfileWrapperContextModuleResult.profileType
 	local PreviousViewFunction = UseProfileWrapperContextModuleResult.navigateTo.previousView
 	local UseScreenSizeResult = UseScreenSizeFunction()
 	local UseTopBarHeightResult = UseTopBarHeightFunction()
-	local MountAsFullView = FFlagEnableMobileGameJoinCard and UseProfileWrapperContextModuleResult.mountAsFullView or false
+	local MountAsFullView = UseProfileWrapperContextModuleResult.mountAsFullView or false
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: PreviousViewFunction (copy)
 		PreviousViewFunction(false)

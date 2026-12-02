@@ -33,7 +33,7 @@ Amp.ErrorScreen.BodyText,Falha ao obter seu status de acesso
 Amp.ErrorScreen.Cancel,
 Amp.ErrorScreen.Retry,Tentar novamente
 Amp.ErrorScreen.Title,Algo deu errado
-Amp.ErrorScreen.UserMismatchBody,Este código QR é para uma conta diferente. Troque de conta e escaneie novamente para continuar.
+Amp.ErrorScreen.UserMismatchBody,Este QR code é para uma conta diferente. Troque de conta e escaneie novamente para continuar.
 Amp.ErrorScreen.UserMismatchTitle,Conta errada
 Amp.FAEUpsell.Modal.ExternalLink.ButtonCancel,
 Amp.FAEUpsell.Modal.ExternalLink.ButtonStart,Continuar
@@ -46,7 +46,7 @@ Amp.FAEUpsell.Modal.Failed.Title,Erro de verificação de idade
 Amp.FAEUpsell.Modal.Loading.ButtonCancel,
 Amp.FAEUpsell.Modal.Loading.Text,"Pode demorar um pouquinho. Se você cancelar, talvez sua idade não seja verificada."
 Amp.FAEUpsell.Modal.Loading.Title,Verificando sua idade
-Amp.FAEUpsell.Modal.QRCode.Description,"Fazendo a verificação de idade, você desbloqueia mais jogos e ativos. Escaneie este código QR com seu celular ou tablet."
+Amp.FAEUpsell.Modal.QRCode.Description,"Fazendo a verificação de idade, você desbloqueia mais jogos e ativos. Escaneie este QR code com seu celular ou tablet."
 Amp.FAEUpsell.Modal.QRCode.Footer,Não está dando certo? Baixe o aplicativo da Roblox no seu dispositivo móvel e acesse Configurações > Informações da conta
 Amp.FAEUpsell.Modal.QRCode.Title,Faça a verificação de idade com o aplicativo para dispositivos móveis
 Amp.IDVErrorScreen.Close,
@@ -62,7 +62,7 @@ Amp.IDVUpsell.Directions.PhoneBody,Você precisa de um smartphone para continuar
 Amp.IDVUpsell.Directions.PhoneHeader,Use um smartphone
 Amp.IDVUpsell.Modal.Disclaimer,Atenção: Você está prestes a iniciar o processo de verificação de identidade com nosso provedor de serviços de terceiros. As informações coletadas através deste processo serão usadas para fins de segurança de sua conta e/ou ativação dos recursos Roblox.
 Amp.IDVUpsell.Modal.PrivacyLinkText,Aviso de privacidade biométrica da Roblox
-Amp.IDVUpsell.Modal.QRHeaderText,Escaneie o código QR para começar
+Amp.IDVUpsell.Modal.QRHeaderText,Escaneie o QR code para começar
 Amp.IDVUpsell.Modal.Title,Verificação de idade obrigatória
 Amp.IDVUpsell.PrivacyPageHeader,Política de privacidade
 Amp.Upsell.Action.AskNow,Perguntar agora
@@ -176,10 +176,10 @@ AvatarGeneration.SelfieConsent.AgreeButton,Concordar
 AvatarGeneration.SelfieConsent.BodyTextLink,"Ao enviar uma imagem, você afirma que tem o direito de usá-la e concorda que a Roblox colete, use e compartilhe uma renderização de IA generativa dessa imagem com os criadores para criar avatares."
 AvatarGeneration.SelfieConsent.CancelButton,
 AvatarGeneration.SelfieConsent.PrivacyLinkText,Política de Privacidade
-AvatarGeneration.SelfieConsent.QRBody,{fontStart}Use seu telefone para escanear o código QR e tirar uma selfie.{fontEnd}
-AvatarGeneration.SelfieConsent.QRErrorBody,"{fontStart}Para obter um novo código QR, comece de novo do jogo ou da experiência.{fontEnd}"
+AvatarGeneration.SelfieConsent.QRBody,{fontStart}Use seu telefone para escanear o QR code e tirar uma selfie.{fontEnd}
+AvatarGeneration.SelfieConsent.QRErrorBody,"{fontStart}Para obter um novo QR code, comece novamente do jogo ou da experiência.{fontEnd}"
 AvatarGeneration.SelfieConsent.QRErrorTitle,{fontStart}A sessão expirou{fontEnd}
-AvatarGeneration.SelfieConsent.QRTitle,{fontStart}Escaneie o código QR para iniciar{fontEnd}
+AvatarGeneration.SelfieConsent.QRTitle,{fontStart}Escaneie o QR code para iniciar{fontEnd}
 AvatarGeneration.SelfieConsent.Title,Use a imagem para gerar meu avatar.
 Common.GameSorts.Label.Favorites,Favoritas
 Common.Presence.Label.InExperience,Em uma experiência
@@ -645,6 +645,9 @@ CoreScripts.Ads.Label.InExperienceDisclosureDynamic,"A Roblox não usa informaç
 CoreScripts.Ads.Label.InExperienceDisclosureDynamicWithPayer,"A Roblox não usa informações comportamentais para mandar anúncios. Você está vendo esse anúncio com base em informações como o tipo de dispositivo, localização e idade, que são usadas para que você receba anúncios apropriados e relevantes. O anunciante é {AdvertiserName}. O anúncio foi pago por {PayerName}."
 CoreScripts.Ads.Label.InExperienceDisclosureStatic,"A Roblox não usa informações comportamentais para mostrar este anúncio. Você está vendo este anúncio com base em informações como o tipo de dispositivo, localização e idade, que são usadas para que você receba anúncios apropriados e relevantes."
 CoreScripts.Ads.Label.InappropriateAd,Anúncio inapropriado
+CoreScripts.Ads.Label.InterstitialAdDisclosure,"Você está vendo este anúncio com base em fatores não personalizados que podem incluir informações do dispositivo, localização e idade para oferecer conteúdo apropriado a você. Para alterar suas preferências de anúncios, acesse a página ""Privacidade e maturidade do conteúdo"" nas configurações da conta."
+CoreScripts.Ads.Label.InterstitialAdPaidForBy,Este patrocínio foi pago por {PayerName}.
+CoreScripts.Ads.Label.InterstitialLeaveWarning,Isso pode desconectar você da experiência atual e impedir que você entre novamente no mesmo servidor com seus amigos mais tarde.
 CoreScripts.Ads.Label.ReportAd,Denunciar anúncio
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,Este é um anúncio de teste. Anúncios reais serão mostrados em sua experiência.
 CoreScripts.Ads.Label.RewardedVideoExitConfirmation,Você está tão perto de ganhar sua recompensa! Tem certeza que deseja sair?
@@ -783,7 +786,7 @@ CoreScripts.FTUX.Description.WhiteMenuPreviewing,O menu branco da Roblox signifi
 CoreScripts.FTUX.Heading.CheckOutRobloxConnect,Novo: Confira Roblox Connect!
 CoreScripts.FTUX.Heading.CheckOutRobloxParty,Novo: Confira a Turma Roblox!
 CoreScripts.FTUX.Heading.InExperienceShop,Obter Robux na Loja
-CoreScripts.FTUX.Heading.JoinVoice,Entrar no Bate-papo de voz
+CoreScripts.FTUX.Heading.JoinVoice,Entrar no chat de voz
 CoreScripts.FTUX.Heading.LeaveRespawn,Sair e reaparecer
 CoreScripts.FTUX.Heading.NewAvatarSwitcher,Novo: alternador de avatar
 CoreScripts.FTUX.Heading.NewTiltOnboarding,O menu fica aqui
@@ -800,7 +803,7 @@ CoreScripts.FTUX.Label.LeaveRespawn,Sair do jogo ou fazer seu avatar reaparecer 
 CoreScripts.FTUX.Label.NewTiltOnboarding,O menu do jogo reúne ações disponíveis durante a partida e as configurações do jogo.
 CoreScripts.FTUX.Label.PartyWithYourFriendsAnytime,Crie uma Turma com seus amigos a qualquer hora.
 CoreScripts.FTUX.Label.SideSheetOnboarding,"O menu contém todos os seus recursos essenciais. Convide amizades, experimente emotes, controle a música e muito mais."
-CoreScripts.FTUX.Label.SocialOnboarding,"Acesse facilmente seus recursos sociais na barra superior, incluindo o bate-papo."
+CoreScripts.FTUX.Label.SocialOnboarding,"Na barra superior, você acessa com facilidade os recursos de interação, incluindo o chat."
 CoreScripts.FTUX.Label.UnifiedMenuEntrypointUpdate,"Tudo o que você precisa está neste menu, incluindo a opção Sair."
 CoreScripts.Feedback.EntryPoint.ButtonText,Dar feedback
 CoreScripts.Feedback.EntryPoint.OptionText,Dar feedback de tradução
@@ -1254,7 +1257,7 @@ CoreScripts.TextChat.ChannelTabs.Team,Equipe
 CoreScripts.TextChat.ChatCommands.Mute.Description,/mute <speaker>: silenciar uma pessoa.
 CoreScripts.TextChat.ChatCommands.Unmute.Description, /remover usilêncio <speaker>: remover silêncio de um remetente.
 CoreScripts.TextChat.ChatTranslation.ChatWindow.SystemMessageNew,O Roblox traduz automaticamente os idiomas suportados no chat
-CoreScripts.TextChat.ChatTranslation.FTUX.TitleNew,A tradução do bate-papo está ativada para os idiomas suportados
+CoreScripts.TextChat.ChatTranslation.FTUX.TitleNew,A tradução do chat está ativada para os idiomas disponíveis
 CoreScripts.TextChat.ChatWindow.ChatDisabled.AskForPermission,Você só pode ver as mensagens do sistema aqui. Peça permissão aos seus responsáveis para conversar por meio das configurações de comunicação.
 CoreScripts.TextChat.ChatWindow.ChatDisabled.AskForPermissionToAgeCheck,Você só pode ver as mensagens do sistema aqui. Peça permissão aos seus responsáveis para verificar sua idade por meio das configurações de comunicação.
 CoreScripts.TextChat.ChatWindow.ChatDisabled.CheckAgeInAccountInfo,Você só pode ver as mensagens do sistema aqui. Acesse Configurações > Informações da conta para desbloquear o chat com uma verificação de idade.
@@ -1282,10 +1285,10 @@ CoreScripts.TextChat.ChatWindow.TranscriptionNoMicAccessToastBody,"Para usar seu
 CoreScripts.TextChat.ChatWindow.TranscriptionNoMicAccessToastBodyAlternate,"Para usar o microfone, acesse as configurações do seu dispositivo e dê permissão para a Roblox usar o microfone."
 CoreScripts.TextChat.ChatWindow.TranscriptionNoMicAccessToastHeader,Não é possível acessar o microfone
 CoreScripts.TextChat.ChatWindow.TranscriptionU13MicAccessToastBody,"Para enviar mensagens com sua voz, processaremos o áudio e o excluiremos imediatamente, de acordo com nossa política de privacidade."
-CoreScripts.TextChat.ChatWindow.TranscriptionU13MicAccessToastHeader,Você ativou a voz ao bate-papo de texto
+CoreScripts.TextChat.ChatWindow.TranscriptionU13MicAccessToastHeader,Você ativou a opção de voz no chat de texto
 CoreScripts.TextChat.ChatWindow.TrustedLabel,Confiável
 CoreScripts.TextChat.ChatWindows.RewrittenReasonLabel,A Roblox reescreve mensagens que violam as regras de segurança.
-CoreScripts.TextChat.Clear.Help.Description,/clear ou /cls: limpar mensagens na janela de bate-papo 
+CoreScripts.TextChat.Clear.Help.Description,/clear ou /cls: limpar mensagens na janela do chat 
 CoreScripts.TextChat.Description.AskYourParentForPermissionToChat,Peça permissão aos seus responsáveis para conversar em Privacidade > Configurações de comunicação.
 CoreScripts.TextChat.Description.RobloxSummarizesMessagesFromAllPlayers,A Roblox resume as mensagens de jogadores de todas as idades.
 CoreScripts.TextChat.Description.TurnOnChatInSettings,Ative o chat em Privacidade > Configurações de comunicação.
@@ -1306,7 +1309,7 @@ CoreScripts.TextChat.InputBar.Hint.Gamepad,"Use o botão ""{CHAT_BUTTON}"" no me
 CoreScripts.TextChat.InputBar.Hint.GamepadConnected,"Pressione ""{CONFIRM_KEY}"" para digitar"
 CoreScripts.TextChat.InputBar.Hint.GamepadConnectedConfirm,
 CoreScripts.TextChat.InputBar.Hint.MouseKeyboard,Para escrever clique aqui ou aperte a tecla {KEY}
-CoreScripts.TextChat.InputBar.Hint.PrivacySettingsDisabled,Suas configurações de bate-papo impedem que você envie e receba mensagens.
+CoreScripts.TextChat.InputBar.Hint.PrivacySettingsDisabled,Você não pode enviar e receber mensagens devido às configurações do seu chat.
 CoreScripts.TextChat.InputBar.Hint.Touch,Toque aqui para escrever
 CoreScripts.TextChat.MessageStatus.Warning.DictationRateLimited,Aguarde antes de enviar outra mensagem. A digitação por voz está pausada.
 CoreScripts.TextChat.MessageStatus.Warning.Floodchecked,Você precisa esperar antes de enviar outra mensagem.
@@ -1314,7 +1317,7 @@ CoreScripts.TextChat.MessageStatus.Warning.InvalidPrivacySettings,
 CoreScripts.TextChat.MessageStatus.Warning.MessageTooLong,Sua mensagem ultrapassa o tamanho máximo de mensagem.
 CoreScripts.TextChat.MessageStatus.Warning.ModerateChatOff,Visualização somente leitura desativada.
 CoreScripts.TextChat.MessageStatus.Warning.ModerateChatOn,Visualização somente leitura ativada. Algumas mensagens são somente leitura com base nas suas permissões de função.
-CoreScripts.TextChat.MessageStatus.Warning.ModerationTimeout,"No momento, você não pode enviar mensagens para o bate-papo. Ninguém verá suas mensagens."
+CoreScripts.TextChat.MessageStatus.Warning.ModerationTimeout,"No momento, você não pode mandar mensagens pelo chat. Ninguém verá suas mensagens."
 CoreScripts.TextChat.MessageStatus.Warning.TextFilterFailed,O filtro de chat está com problemas no momento e as mensagens podem demorar para aparecer.
 CoreScripts.TextChat.MessageStatus.Warning.Unknown,Sua mensagem não pôde ser enviada.
 CoreScripts.TextChat.Mute.Error.CannotMuteSelf,Você não pode silenciar a si mesmo.
@@ -1352,7 +1355,7 @@ CoreScripts.TopBar.DynamicAvatarMissingErrorBody,Avatar › Personalizar › Cab
 CoreScripts.TopBar.DynamicAvatarMissingErrorHeader,Equipe uma cabeça dinâmica para piscar!
 CoreScripts.TopBar.Emotes,Emotes
 CoreScripts.TopBar.GameNamePlaceHolder,
-CoreScripts.TopBar.HideChat,Ocultar bate-papo
+CoreScripts.TopBar.HideChat,Ocultar chat
 CoreScripts.TopBar.Inventory,
 CoreScripts.TopBar.JoinVoice,Obter Chat de voz
 CoreScripts.TopBar.Label.UILessHintDescription,Pressione ESC para abrir o menu Roblox
@@ -1373,7 +1376,7 @@ CoreScripts.TopBar.RobloxPermissionErrorBody,Configurações Roblox › Privacid
 CoreScripts.TopBar.RobloxPermissionErrorBodyTwo,Configurações Roblox › Privacidade e maturidade do conteúdo › Comunicação › Câmera
 CoreScripts.TopBar.RobloxPermissionErrorHeader,Permitir acesso à câmera
 CoreScripts.TopBar.SelfViewLabel,Auto visualização
-CoreScripts.TopBar.ShowChat,Mostrar bate-papo
+CoreScripts.TopBar.ShowChat,Mostrar chat
 CoreScripts.TopBar.Title.ExperienceControls,Controles da experiência
 CoreScripts.TopBar.ToggleMic,Silenciar/Ativar áudio de si mesmo
 CoreScripts.TopBar.Traversal.BackButtonDefault,Experiência anterior
@@ -2137,7 +2140,7 @@ Feature.BiometricChallenge.Content.LivenessHostedPrompt,Abra seu navegador exter
 Feature.BiometricChallenge.Content.Loading,Carregando...
 Feature.BiometricChallenge.Content.QRHelpFull,{prompt} Baixe o aplicativo da Roblox no seu dispositivo móvel e tente novamente.
 Feature.BiometricChallenge.Content.QRHelpPrompt,Não quer escanear?
-Feature.BiometricChallenge.Content.ScanQR,Escaneie este código QR com seu celular ou tablet para desbloquear sua conta.
+Feature.BiometricChallenge.Content.ScanQR,Escaneie este QR code com seu celular ou tablet para desbloquear sua conta.
 Feature.BiometricChallenge.Title.ConfirmHuman,Confirme que você é humano
 Feature.BiometricChallenge.Title.QRHandoff,Confirme que você é humano com o app para dispositivo móvel
 Feature.BlockingModal.Action.Block,
@@ -2643,6 +2646,7 @@ Feature.Build.Message.InvitesLoadFailed,Não foi possível carregar os convites
 Feature.Build.Message.LimitBelowSpend,Você já gastou {ALREADY_SPENT} Robux hoje. Defina um limite que seja pelo menos esse valor.
 Feature.Build.Message.LinkCopied,Link copiado para área de transferência.
 Feature.Build.Message.LoadingVersions,Carregando o histórico de versões...
+Feature.Build.Message.MakeGamesByChatting,"Tem uma ideia de jogo? Em breve, você poderá torná-la realidade apenas usando o chat."
 Feature.Build.Message.NoAssetsFound,Ainda não há ativos aqui.
 Feature.Build.Message.NoCapturesAvailable,Ainda não há capturas
 Feature.Build.Message.NoDescriptionProvided,Nenhuma descrição foi fornecida.
@@ -2706,6 +2710,7 @@ Feature.Build.Title.AdsStatsEmptyFree,Crie seu primeiro anúncio
 Feature.Build.Title.ArchiveThisGame,Arquivar este jogo?
 Feature.Build.Title.AssetLibrary,Biblioteca
 Feature.Build.Title.Audience,Público
+Feature.Build.Title.BuildComingSoon,A função Build está quase chegando
 Feature.Build.Title.BuildQuestion,A função Criar tem uma pergunta
 Feature.Build.Title.BuildQuestions,A função Criar tem algumas perguntas
 Feature.Build.Title.BuildUnavailable,A função Criar não está disponível
@@ -2734,6 +2739,7 @@ Feature.Build.Title.NoMonetizationPasses,Você não criou nenhum passe
 Feature.Build.Title.NoMonetizationProducts,Comece a ganhar com seu jogo
 Feature.Build.Title.NoMonetizationSubscriptions,Você não criou nenhuma assinatura
 Feature.Build.Title.NoRobuxForUsage,Não há mais Robux para usar a função Criar
+Feature.Build.Title.PastedText,Texto colado
 Feature.Build.Title.PickCampaign,Escolha uma duração
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,Não foi possível adicionar algumas amizades para os testes antecipados:
@@ -2755,7 +2761,7 @@ Feature.Build.Title.VersionInfo,Informações da versão
 Feature.Build.Title.VersionNumber,Versão {VERSION}
 Feature.Build.Title.Versions,Versões
 Feature.Build.Title.WhatsIncluded,O que está incluído?
-Feature.BuyRobux.Action.ContentPersonalization,Personalização de conteúdo
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.Call.Error.Description.Generic,"Algo deu errado, tente novamente mais tarde."
 Feature.Captures.Action.Allow,Permitir
 Feature.Captures.Action.AllowPhotoAccessAccepted,
@@ -3036,7 +3042,7 @@ Feature.Catalog.Label.MostPopular,Mais populares
 Feature.Catalog.Label.NA,
 Feature.Catalog.Label.NeckAccessories,Acessórios de pescoço
 Feature.Catalog.Label.New,Novo
-Feature.Catalog.Label.NewCollectibles,Novos colecionáveis!
+Feature.Catalog.Label.NewCollectibles,Novos itens colecionáveis!
 Feature.Catalog.Label.No,
 Feature.Catalog.Label.NoLongerAvailable,Este item não está mais disponível
 Feature.Catalog.Label.NoSellersWarning,"Infelizmente, ninguém está vendendo este item"
@@ -3131,7 +3137,7 @@ Feature.Catalog.LabelAllHeads,
 Feature.Catalog.LabelAllTime,Todos os tempos
 Feature.Catalog.LabelAnyPrice,Qualquer preço
 Feature.Catalog.LabelClassicHeads,
-Feature.Catalog.LabelCollectibles,Colecionáveis
+Feature.Catalog.LabelCollectibles,Itens colecionáveis
 Feature.Catalog.LabelContentDeleted,Conteúdo excluído
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Nenhum revendedor
@@ -3152,7 +3158,7 @@ Feature.Catalog.Message.CannotBeResold,Este item não pode ser revendido
 Feature.Catalog.Message.CaptionLimit,
 Feature.Catalog.Message.Checkout.PurchaseFailed,"Para continuar, reveja ou remova os itens"
 Feature.Catalog.Message.Checkout.UnavailableItems,"Um ou mais itens não podem ser comprados. Por favor, remova-os antes de continuar."
-Feature.Catalog.Message.CollectiblesInfo,"Itens coletáveis podem ser vendidos de usuário para usuário após um período de espera, mesmo que o estoque original não esteja esgotado. Assinantes do Roblox Plus podem listar itens colecionáveis para revenda."
+Feature.Catalog.Message.CollectiblesInfo,"Itens colecionáveis podem ser vendidos de usuário para usuário após um período de espera, mesmo que o estoque original não esteja esgotado. Assinantes do Roblox Plus podem listar itens colecionáveis para revenda."
 Feature.Catalog.Message.FTUXFavoritePillTooltip,Adicionar isto aos seus favoritos
 Feature.Catalog.Message.Favorites.CategoryEmpty,Você ainda não salvou nada nesta categoria.
 Feature.Catalog.Message.Favorites.Empty,Você ainda não salvou nada.
@@ -3226,32 +3232,32 @@ Feature.Chat.Action.Reply,Responder
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,Denunciar usuário
 Feature.Chat.Action.Save,
-Feature.Chat.Action.StartChatWithFriends,Bate-papo
+Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,Traduzir
 Feature.Chat.Action.UnmuteVoice,Reativar voz
 Feature.Chat.Action.ViewAssetDetails,
 Feature.Chat.Description.ConversationInviteGroupCreatedOn,Grupo criado em {creation_date}
 Feature.Chat.Description.CreateUnfilteredChatCell,"Todos os membros desta conversa serão convidados, mas alguns não são elegíveis para participar."
-Feature.Chat.Description.CreateUnfilteredChatDialog,"Com recursos de bate-papo expandidos, você pode conversar sem filtros.
+Feature.Chat.Description.CreateUnfilteredChatDialog,"Com funcionalidades de chat expandidas, você pode conversar sem filtros.
+
+Todos os membros deste grupo serão convidados, mas alguns não poderão participar."
+Feature.Chat.Description.CreateUnfilteredChatWithVoice,"Com recursos de chat expandidos, você pode conversar sem filtros e usar o chat de voz.
 
 Todos os membros deste grupo serão convidados, mas alguns não serão elegíveis para participar."
-Feature.Chat.Description.CreateUnfilteredChatWithVoice,"Com recursos de bate-papo expandidos, você pode conversar sem filtros e usar o bate-papo de voz.
+Feature.Chat.Description.ExpressiveChatLearnMore,"Funcionalidades expressivas de chat incluem chat sem filtros e chat de voz nas turmas.
 
-Todos os membros deste grupo serão convidados, mas alguns não serão elegíveis para participar."
-Feature.Chat.Description.ExpressiveChatLearnMore,"Recursos expressivos de bate-papo incluem bate-papo sem filtros e voz nas Turmas.
-
-Acesso ao bate-papo expressivo é limitado até que todos os membros sejam elegíveis e seu bate-papo seja melhorado."
+Acesso ao chat expressivo é limitado até que todos os membros sejam elegíveis e seu chat seja atualizado."
 Feature.Chat.Description.InlineContextCardDescription,Tenha cuidado ao conversar com estranhos. Não compartilhe informações pessoais nem mude para outro aplicativo de chat. Você pode bloquear ou denunciar qualquer pessoa no perfil dela.
 Feature.Chat.Description.NameGroup,Nomeie seu grupo
-Feature.Chat.Description.NameGroupChat,Dê um nome para seu grupo de bate-papo
+Feature.Chat.Description.NameGroupChat,Dê um nome para seu chat em grupo
 Feature.Chat.Description.OSAContextCardDescription,Sua segurança é importante. Não está se sentindo confortável? Você pode bloquear ou denunciar esta pessoa a qualquer momento a partir do perfil dela.
 Feature.Chat.Description.OSAGroupDescriptionWithLinker,Sua segurança é importante. Você pode bloquear ou denunciar uma pessoa a qualquer momento no perfil dela. <a href='{osaViewDetailsUrl}'>Ver mais informações.</a>
 Feature.Chat.Description.SnoozeDescription,Você pode desativar a Soneca no menu da experiência
 Feature.Chat.Drawer.Join,
 Feature.Chat.Heading.ChatWithConnections,Converse com sua amizades no chat
-Feature.Chat.Heading.CreateUnfilteredChatDialog,Criar novo grupo com recursos expandidos de bate-papo?
-Feature.Chat.Heading.ExpressiveChat,Bate-papo expressivo
+Feature.Chat.Heading.CreateUnfilteredChatDialog,Criar novo grupo com funcionalidades de chat expandidas?
+Feature.Chat.Heading.ExpressiveChat,Funcionalidades expressivas de chat
 Feature.Chat.Heading.FailedToLeaveGroup,Falha ao sair do grupo
 Feature.Chat.Heading.FailedToRemoveUser,Falha ao remover usuário
 Feature.Chat.Heading.FirstConversationWith,Primeira conversa com {displayName}
@@ -3269,14 +3275,14 @@ Feature.Chat.Heading.YouWereInvitedToGroup,Você foi convidado para se juntar ao
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,Disponível
 Feature.Chat.Label.Blocked,
-Feature.Chat.Label.ChatDetails,Detalhes do bate-papo
-Feature.Chat.Label.ChatDisabled,Bate-papo desabilitado
-Feature.Chat.Label.ChatGroupName,Nome do grupo de bate-papo
+Feature.Chat.Label.ChatDetails,Informações do chat
+Feature.Chat.Label.ChatDisabled,chat desabilitado
+Feature.Chat.Label.ChatGroupName,Nome do chat em grupo
 Feature.Chat.Label.ChatInputPlaceholder,Diga algo
 Feature.Chat.Label.ContentLoadingFailed,Não foi possível carregar este conteúdo
-Feature.Chat.Label.CreateUnfilteredChat,Criar grupo com recursos expandidos de bate-papo
+Feature.Chat.Label.CreateUnfilteredChat,Criar grupo com funcionalidades de chat expandidas
 Feature.Chat.Label.Details,
-Feature.Chat.Label.ExpandedChatFeatures,Funcionalidades expressivas de bate-papo
+Feature.Chat.Label.ExpandedChatFeatures,
 Feature.Chat.Label.General,Geral
 Feature.Chat.Label.Group.ThemRepliedToOther,{DISPLAY_NAME_1} respondeu a {DISPLAY_NAME_2}
 Feature.Chat.Label.Group.ThemRepliedToThem,{DISPLAY_NAME} respondeu a si mesmo
@@ -3327,15 +3333,15 @@ Feature.Chat.Label.UnknownUser,usuário desconhecido
 Feature.Chat.Label.User,Usuário
 Feature.Chat.Label.ViewProfile,Ver perfil
 Feature.Chat.Label.YouRepliedToYou,Você respondeu a si mesmo
-Feature.Chat.Message.AddFriendsLimit,Você pode ter até {connectionsNum} amigos no bate-papo em grupo.
+Feature.Chat.Message.AddFriendsLimit,Você pode ter até {connectionsNum} amizades no chat em grupo.
 Feature.Chat.Message.AddFriendsPartyLimit,Você pode ter até {connectionsNum} amigos numa Turma.
 Feature.Chat.Message.AddFriendsPartyLimitSingular,"Por causa das suas configurações de privacidade, você só pode formar uma Turma com 1 amigo."
 Feature.Chat.Message.CannotBeDisplayedThirdPerson,{displayName} enviou uma mensagem que não pode ser exibida
-Feature.Chat.Message.ChatIsDisabledByPrivacySetting,O bate-papo está desativado. Você pode ativá-lo nas suas configurações de privacidade.
-Feature.Chat.Message.ChatUnavailableRegion,No momento o bate-papo não está disponível na sua região.
-Feature.Chat.Message.ChatUnavailableWithUser,"No momento, o bate-papo não está disponível com este usuário."
-Feature.Chat.Message.Default,Nem todo mundo neste bate-papo pode ver sua mensagem.
-Feature.Chat.Message.EnableChat.FriendsRename,"Para conversar no bate-papo com suas amizades, ative o bate-papo nas Configurações de privacidade."
+Feature.Chat.Message.ChatIsDisabledByPrivacySetting,O chat está desativado. Você pode ativá-lo nas suas configurações de privacidade.
+Feature.Chat.Message.ChatUnavailableRegion,No momento o chat não está disponível na sua região.
+Feature.Chat.Message.ChatUnavailableWithUser,"No momento, o chat não está disponível com este usuário."
+Feature.Chat.Message.Default,Nem todo mundo neste chat pode ver sua mensagem.
+Feature.Chat.Message.EnableChat.FriendsRename,"Para conversar no chat com suas amizades, ative o chat nas configurações de privacidade."
 Feature.Chat.Message.EnableParty.FriendsRename,"Para entrar numa Turma com suas amizades, ative a Turma nas suas Configurações de privacidade."
 Feature.Chat.Message.FailedToLeaveGroup,Você não conseguiu sair da conversa {CONVERSATION_TITLE}.
 Feature.Chat.Message.FailedToLeaveGroup.V2,Você não pôde ser removido do grupo {CONVERSATION_TITLE}.
@@ -3344,7 +3350,7 @@ Feature.Chat.Message.FailedToRemoveUser.V2,O usuário {USERNAME} não pode ser r
 Feature.Chat.Message.FailedToRenameConversation,A conversa {EXISTING_NAME} não pôde ser renomeada para {NEW_NAME}.
 Feature.Chat.Message.FailedToRenameConversation.V2,O grupo {EXISTING_NAME} não pode ser renomeado para {NEW_NAME}.
 Feature.Chat.Message.GroupFriendLimitSingular,Você só pode adicionar 1 amigo para conversar.
-Feature.Chat.Message.LeaveGroup,Você não poderá continuar a falar no bate-papo com este grupo.
+Feature.Chat.Message.LeaveGroup,Você não poderá continuar nesse chat em grupo.
 Feature.Chat.Message.LeaveGroup.V2,Quer mesmo sair do grupo?
 Feature.Chat.Message.MakeConnectionsToChat,Faça amizades na Roblox para começar a conversar
 Feature.Chat.Message.MakeFriendsToParty,Faça amizades na Roblox para formar Turmas juntos
@@ -3353,13 +3359,13 @@ Feature.Chat.Message.MessageUnavailable,Mensagem indisponível
 Feature.Chat.Message.OneUserTyping,{DISPLAY_NAME} está digitando...
 Feature.Chat.Message.PartyUnavailableRegion,No momento as Turmas não estão disponíveis na sua região.
 Feature.Chat.Message.PartyUnavailableWithUser,"No momento, As Turmas não estão disponíveis com este usuário."
-Feature.Chat.Message.RemoveUser,Quer mesmo remover {USERNAME} do grupo de bate-papo?
+Feature.Chat.Message.RemoveUser,Quer mesmo remover {USERNAME} do chat em grupo?
 Feature.Chat.Message.RemoveUser.V2,Quer mesmo remover {USERNAME} deste grupo?
-Feature.Chat.Message.RemovedFromConversation,Você foi removido do grupo de bate-papo.
+Feature.Chat.Message.RemovedFromConversation,Você foi removido do chat em grupo.
 Feature.Chat.Message.SeveralUsersTyping,Múltiplos usuários estão digitando...
 Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} e {DISPLAY_NAME_2} estão digitando...
 Feature.Chat.PresetChat.Disclaimer,As mensagens rápidas permitem que jogadores de todas as idades coordenem a jogabilidade.
-Feature.Chat.Response.ChatNameFullyModerated,O nome do grupo de bate-papo foi moderado.
+Feature.Chat.Response.ChatNameFullyModerated,O nome do chat em grupo passou por moderação.
 Feature.Chat.Response.ChatNameFullyModerated.V2,O nome do grupo foi moderado.
 Feature.Chat.Response.NetworkError,Erro de rede
 Feature.Chat.RobloxConnectUnavailableWithUser,"No momento, o Roblox Connect não está disponível com este usuário."
@@ -3471,7 +3477,7 @@ Feature.ExperienceDetails.AskYourParentModal.Action.Cancel,
 Feature.ExperienceDetails.AskYourParentModal.Label.Body,"Para se juntar a esta experiência, você precisa de permissão do seu responsável."
 Feature.ExperienceDetails.AskYourParentModal.Label.Title,
 Feature.ExperienceDetails.AskYourParentToAllowGameModal.Label.Body,Você precisa da permissão do seu responsável para entrar neste jogo.
-Feature.ExperienceDetails.Label.NotPlayable,Não jogável
+Feature.ExperienceDetails.Label.NotPlayable,
 Feature.ExperienceDetails.PlayButtonMessage.AgreeToNotice,Concordo com o aviso ao jogar esta experiência
 Feature.ExperienceDetails.PlayButtonText.ActionNeeded,
 Feature.ExperienceDetails.PlayButtonText.Buy,
@@ -3579,7 +3585,7 @@ Feature.Friends.Description.DoMoreWithTrustedFriends,Aproveite mais a Roblox com
 Feature.Friends.Description.FoundFromContactImporter,Enviado do importador de contatos
 Feature.Friends.Description.FromContacts,Dos contatos
 Feature.Friends.Description.FromContactsV2,{contactName} de contatos
-Feature.Friends.Description.FromQrCode,A partir de código QR
+Feature.Friends.Description.FromQrCode,De um QR code
 Feature.Friends.Description.NoMutualFriends,Sem amizades em comum
 Feature.Friends.Description.NotAFriend,Não é uma amizade
 Feature.Friends.Description.TrustedConnectionExpiredLink,Peça à sua conexão para enviar o link novamente. Clique no link dentro de 30 dias.
@@ -3660,7 +3666,7 @@ Feature.Friends.Label.Pending,
 Feature.Friends.Label.PlayedByUser,<b>{name}</b> jogou
 Feature.Friends.Label.PlayedByUserAndOneOther.FriendsRename,<b>{name}</b> e mais <b>1 amizade jogaram</b>
 Feature.Friends.Label.PlayedByUserAndOthers.FriendsRename,<b>{name}</b> e mais <b>{numOfOthers} amizades jogaram</b>
-Feature.Friends.Label.RenameInfoText,"As amizades Roblox agora são conexões. Adicione pessoas que você conhece como conexões para facilmente ver quem está online, iniciar uma turma e jogar juntos. <br /><br />Agora, usuários com 13 anos ou mais podem desbloquear recursos expressivos de bate-papo com conexões elegíveis, com mais recursos em breve!"
+Feature.Friends.Label.RenameInfoText,"As amizades Roblox agora são conexões. Adicione pessoas que você conhece como conexões para ver quem está online, iniciar uma turma e jogar com os amigos. <br /><br />Agora, usuários com 13 anos ou mais podem desbloquear algumas funcionalidades do chat com conexões elegíveis, com mais recursos em breve!"
 Feature.Friends.Label.Request,Solicitação
 Feature.Friends.Label.SearchFriends,Pesquisar amizades
 Feature.Friends.Label.SentFromWithContext,Enviado por {gameName}
@@ -3687,12 +3693,12 @@ Feature.Friends.PluralMutualFriends,são amizades mútuas
 Feature.Friends.PluralOtherMutualFriends,outras amizades mútuas
 Feature.Friends.TCEducation.Title,Adicione pessoas que você conhece
 Feature.Friends.TCFeature.AndMore,e mais por vir
-Feature.Friends.TCFeature.ChatWithoutFilters,Bate-papo sem filtros
+Feature.Friends.TCFeature.ChatWithoutFilters,Chat sem filtros
 Feature.Friends.TCFeature.PartyVoice,Voz da Turma
-Feature.Friends.TFEducation.Modal.TextIntro,"A Roblox é mais divertida com pessoas que você conhece. Usuários com idade verificada que você adicionar através do código QR ou Contatos vão se tornar amigos confiáveis, desbloqueando vantagens extras, como:"
+Feature.Friends.TFEducation.Modal.TextIntro,"O Roblox é mais divertido com pessoas que você conhece. Os usuários com idade verificada que você adicionar através do QR code ou dos contatos vão se tornar amizades confiáveis, desbloqueando vantagens extras, como:"
 Feature.Friends.TFEducation.Modal.TextIntro.EighteenPlus,"Com idade verificada de 18 anos ou mais, você pode ter mais interações com amigos nessa mesma faixa etária verificada e com seus amigos confiáveis."
 Feature.Friends.TFEducation.Modal.TextOutro,"Em breve, você vai ter novas formas de adicionar outras pessoas como amigos confiáveis. Controle quem pode entrar em contato com você gerenciando seus amigos."
-Feature.Friends.TFEducation.Modal.TextOutro.EighteenPlus,"Se você adicionar outro usuário com idade verificada por meio de código QR ou dos contatos, ele vai virar uma amizade confiável. Mais opções em breve."
+Feature.Friends.TFEducation.Modal.TextOutro.EighteenPlus,"Se você adicionar outro usuário com idade verificada por meio do QR code ou dos contatos, ele vai virar uma amizade confiável. Mais opções em breve."
 Feature.Friends.Text.IsPlaying,está jogando
 Feature.Friends.Text.NoConnections,"Você ainda não adicionou nenhuma conexão. Para começar, encontre e adicione conexões."
 Feature.Friends.Text.NoFriends,"Você ainda não adicionou nenhuma amizade. Para começar, encontre e adicione suas amizades na Roblox."
@@ -3740,7 +3746,7 @@ Feature.GameDetails.Label.Store,
 Feature.GameDetails.Label.TellUsMorePlaceholder,Conte-nos mais
 Feature.GameDetails.Label.TooRepetitive,Muito repetitiva
 Feature.GameDetails.Label.Updated,Atualizado
-Feature.GameDetails.Label.VoiceChat,Bate-papo de voz
+Feature.GameDetails.Label.VoiceChat,Chat de voz
 Feature.GameDetails.Label.WhyThisAd,
 Feature.GameDetails.Label.Yes,
 Feature.GameDetails.Message.AdPreferences,Preferências de anúncios
@@ -3770,8 +3776,10 @@ Feature.GameJoin.Description.DifferentServer,Você começará em um servidor dif
 Feature.GameJoin.Label.PlayTogether,Vocês podem jogar juntos
 Feature.GameJoin.Label.PlayTogetherSoon,Vocês poderão jogar juntos em breve
 Feature.GameJoin.Label.Played,jogou
+Feature.GameJoin.Label.PlayedExperience,jogou <b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,Jogou com
 Feature.GameJoin.Label.RecentCoplay,Vocês jogaram juntos recentemente
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> jogou <b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,Voltar para o topo
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,Patrocinadas
@@ -3844,7 +3852,6 @@ Feature.Groups.Label.Member,Membro
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,membro
 Feature.Groups.Label.MemberLowerCasePlural,membros
-Feature.Groups.Label.NoBioYet,Nenhuma biografia ainda.
 Feature.Groups.Label.Owned,Adquirido
 Feature.Groups.Label.PreviousNames,Nomes anteriores
 Feature.Groups.Label.SearchMyGroups,Pesquisar minhas comunidades
@@ -3910,20 +3917,20 @@ Feature.Home.ClientCacheFallbackBanner.Label.ErrorRefreshingToastTitle,
 Feature.Home.ClientCacheFallbackBanner.Label.RefreshPageToLoadContents,Atualize a página para carregar o conteúdo
 Feature.Home.HeadingFriends,Amizades ({friendCount})
 Feature.Home.Label.HappeningNow,Acontecendo agora
-Feature.Home.PeopleList.ChatWith,Bate-papo com {username}
+Feature.Home.PeopleList.ChatWith,Conversar com {username}
 Feature.Home.Robux,
 Feature.InExperienceIntervention.Action.LetUsKnow,Nos informe
 Feature.InExperienceIntervention.Action.Understand,Eu entendo
 Feature.InExperienceIntervention.Description.BeRespectful,"No futuro, siga as regras e trate os outros com respeito."
-Feature.InExperienceIntervention.Description.CannotSend,Você não pode enviar mensagens no bate-papo por {number} minutos.
+Feature.InExperienceIntervention.Description.CannotSend,Você não pode enviar mensagens no chat por {number} minutos.
 Feature.InExperienceIntervention.Description.CannotSend1Day,Você não pode enviar mensagens no chat por 1 dia.
 Feature.InExperienceIntervention.Description.CannotSend1Hour,Você não pode enviar mensagens no chat por 1 hora.
-Feature.InExperienceIntervention.Description.CannotSend1Min,Você não pode enviar mensagens no bate-papo por 1 minuto.
+Feature.InExperienceIntervention.Description.CannotSend1Min,Você não pode enviar mensagens no chat por 1 minuto.
 Feature.InExperienceIntervention.Description.CannotSendDays,Você não pode enviar mensagens no chat por {number} dias.
 Feature.InExperienceIntervention.Description.CannotSendHours,Você não pode enviar mensagens no chat por {number} horas.
 Feature.InExperienceIntervention.Description.CantUsePartyChat,"Você não pode enviar mensagens agora. Se você quebrar as regras novamente, você pode perder o acesso à conta."
-Feature.InExperienceIntervention.Description.ChatDisabled,"Devido a repetidas violações das Regras da Comunidade Roblox, desativamos temporariamente sua capacidade de enviar mensagens no bate-papo."
-Feature.InExperienceIntervention.Description.ChatIncludes,Seu bate-papo por texto inclui:
+Feature.InExperienceIntervention.Description.ChatDisabled,"Por violar várias vezes as regras da Roblox, você não pode enviar mensagens no chat temporariamente."
+Feature.InExperienceIntervention.Description.ChatIncludes,Seu chat por texto inclui:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"Sua suspensão de {number} dias do chat terminou. Se você quebrar as regras novamente, poderá sofrer banimento."
 Feature.InExperienceIntervention.Description.ChatSuspension.Days,"Você não poderá usar o chat por mais {number} dias porque uma ou mais mensagens suas violaram as regras. Se você violar as regras de novo, poderá sofrer banimento."
 Feature.InExperienceIntervention.Description.ChatSuspension.Hour.Expired,"Sua suspensão de {number} horas do chat terminou. Se você quebrar as regras novamente, poderá sofrer banimento."
@@ -3936,23 +3943,23 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,Comuniqu
 Feature.InExperienceIntervention.Description.LoseAccess,"Se isso acontecer novamente, você pode perder o acesso à sua conta."
 Feature.InExperienceIntervention.Description.MayLoseAccess,"Se você quebrar as regras novamente, você poderá perder o acesso à sua conta."
 Feature.InExperienceIntervention.Description.Mistake,Cometemos um erro?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Compartilhar informações pessoais não é permitido na Roblox. O seu bate-papo pode ser suspenso se você quebrar as regras novamente.
+Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,"Na Roblox, não é permitido compartilhar informações pessoais. O seu chat pode ser suspenso se você quebrar as regras novamente."
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,Comece um jogo novo para ativar o chat de voz.
-Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,Seu bate-papo pode ser suspenso se você quebrar as regras novamente.
-Feature.InExperienceIntervention.Heading.CannotChat,Você não pode enviar bate-papos por {number} minutos
-Feature.InExperienceIntervention.Heading.ChatBreaksRules,Seu bate-papo de texto quebra as regras
-Feature.InExperienceIntervention.Heading.ChatSuspended,Uso do bate-papo suspenso por {number} minutos
+Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,Seu chat pode ser suspenso se você quebrar as regras novamente.
+Feature.InExperienceIntervention.Heading.CannotChat,Você não pode enviar mensagens por {number} minutos
+Feature.InExperienceIntervention.Heading.ChatBreaksRules,Seu chat de texto quebra as regras
+Feature.InExperienceIntervention.Heading.ChatSuspended,Chat suspenso por {number} minutos
 Feature.InExperienceIntervention.Heading.ChatSuspension.1Day,Chat suspenso por 1 dia
 Feature.InExperienceIntervention.Heading.ChatSuspension.1Hour,Chat suspenso por 1 hora
 Feature.InExperienceIntervention.Heading.ChatSuspension.1Minute,Chat suspenso por 1 minuto
 Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,Você pode voltar a usar o chat
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,Chat suspenso por {number} horas
-Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,Chat suspenso por {number} minutos
+Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,Chat suspenso por {number} dias
 Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,Não compartilhar informações pessoais
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,Bate-papo suspenso por {remainingTime}
+Feature.InExperienceIntervention.Heading.PartyChatSuspended,Chat suspenso por {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,Daremos uma olhada
-Feature.InExperienceIntervention.Heading.TextChatSuspension,Suspensão de bate-papo de texto
+Feature.InExperienceIntervention.Heading.TextChatSuspension,Suspensão de chat de texto
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,A digitação por voz pode ser desativada se você quebrar as regras
 Feature.InExperienceIntervention.Label.Complete,
 Feature.InExperienceIntervention.Label.EndsOn,Termina em:
@@ -3980,7 +3987,7 @@ Feature.InExperienceShop.Label.Active,
 Feature.InExperienceShop.Label.BonusItem,Item bônus
 Feature.InExperienceShop.Label.BuyGamePass,Comprar passe de jogo
 Feature.InExperienceShop.Label.BuyNow,Comprar agora
-Feature.InExperienceShop.Label.ContentPersonalization,
+Feature.InExperienceShop.Label.ContentPersonalization,Personalização de conteúdo
 Feature.InExperienceShop.Label.DescriptionWithTime,{description} {timeRemaining}
 Feature.InExperienceShop.Label.EndTime,Termina em {timeRemaining}
 Feature.InExperienceShop.Label.FreeTrial,Teste grátis
@@ -4308,8 +4315,8 @@ Feature.Notifications.Heading.RemoveSnoozeFeedback,As notificações de {title} 
 Feature.Notifications.Heading.SnoozeFeedback,Notificações de {title} silenciadas por {duration}
 Feature.Notifications.Heading.TurnOnNotifications,Ativar notificações
 Feature.Notifications.Label.GetUpdatesFromExperience,Receber notificações de {experienceName} enquanto você estiver ausente?
-Feature.Notifications.Label.PushUpsellChat,"Permitir notificações push para obter atualizações sobre bate-papo, convites de Turmas, sugestões de conteúdo e muito mais."
-Feature.Notifications.Label.PushUpsellGeneric,"Receba notificações sobre atividades como mensagens de bate-papo, convites, pedidos de amizade e muito mais."
+Feature.Notifications.Label.PushUpsellChat,"Permitir notificações push para obter atualizações sobre chat, convites de Turmas, sugestões de conteúdo e muito mais."
+Feature.Notifications.Label.PushUpsellGeneric,"Receba notificações sobre atividades como mensagens de chat, convites, pedidos de amizade e muito mais."
 Feature.Notifications.Label.ReceiveActivityUpdates,Receba atualizações sobre atividades enquanto você estiver ausente
 Feature.Notifications.Label.SecondsAbbreviated,s
 Feature.Notifications.Response.NotificationsEnabled,Notificações ativadas para esta experiência
@@ -4379,7 +4386,7 @@ Feature.Profile.Action.Save,
 Feature.Profile.Action.ShareProfile,Compartilhar perfil
 Feature.Profile.Action.ShareProfileLink,Compartilhe o link do perfil
 Feature.Profile.Action.SwitchAvatar,
-Feature.Profile.Action.ToQRCode,
+Feature.Profile.Action.ToQRCode,Compartilhar QR code
 Feature.Profile.Action.Trade,
 Feature.Profile.Action.UserBlocked,Usuário bloqueado
 Feature.Profile.Action.ViewFullProfile,Ver perfil completo
@@ -4387,12 +4394,12 @@ Feature.Profile.Action.ViewProfile,
 Feature.Profile.Description.AboutModalCaption,"Deixe os outros saberem mais sobre você. Mantenha a segurança, não compartilhe detalhes pessoais."
 Feature.Profile.Description.InspectAndBuy,Clique para ver e comprar o visual deles.
 Feature.Profile.Description.QrCodeDescription,Deixe que outras pessoas escaneiem seu QR code para se conectarem na Roblox. Usuários com idade verificada de mais de 13 anos que usarem o QR code em tempo real para se conectar serão Amizades Confiáveis.
-Feature.Profile.Description.QrCodeDescription.FriendsRename,"Deixe que outras pessoas escaneiem seu código QR para se conectarem na Roblox. Usuários com mais de 13 anos, com verificação de idade, que usarem o código QR em tempo real para se conectar serão amigos confiáveis."
-Feature.Profile.Description.QrCodeScanning,"Deixe outros escanearem o código QR da Roblox com o Scanner QR ou a câmera do dispositivo deles, para adicioná-lo rapidamente como um amizade!"
+Feature.Profile.Description.QrCodeDescription.FriendsRename,"Deixe que outras pessoas escaneiem seu QR code para vocês se conectarem no Roblox. Os usuários com mais de 13 anos, com verificação de idade, que usarem o QR code em tempo real para se conectar vão se tornar amizades confiáveis."
+Feature.Profile.Description.QrCodeScanning,Deixe que as pessoas escaneiem seu QR code do Roblox com o leitor de QR code ou a câmera do dispositivo delas para adicionarem você como uma amizade mais rápido.
 Feature.Profile.Description.RecognizeConnectionsByCustomName,"Reconheça suas amizades mais facilmente, definindo um nome personalizado. Nomes importados de contatos e nomes personalizados só são visíveis para você."
 Feature.Profile.Description.RecognizeFriendsByCustomName,
 Feature.Profile.Description.SaySomething,
-Feature.Profile.Description.ScanQR,Deixe as pessoas saberem que podem escanear seu código QR para adicionar você.
+Feature.Profile.Description.ScanQR,Diga às pessoas que elas podem escanear seu QR code para adicionar você.
 Feature.Profile.Description.SetCustomName,"Defina um nome personalizado para <font weight=""medium"">{displayName}</font>."
 Feature.Profile.Description.SetCustomNameNoDisplayName,Defina um nome personalizado.
 Feature.Profile.Description.SocialNetworksCaptionEveryone,Atualmente visível para todos.
@@ -4446,7 +4453,7 @@ Feature.Profile.Label.NoPreviousName,Sem nomes anteriores
 Feature.Profile.Label.NoSocialLink,Nenhum link social ainda
 Feature.Profile.Label.PlayedTogetherInGameDescription,Jogando juntos em {experience_name}
 Feature.Profile.Label.PlayingExperience,jogando <b>{experienceName}</b>
-Feature.Profile.Label.QRCodeFriendRequest,Enviado a partir do seu código QR
+Feature.Profile.Label.QRCodeFriendRequest,Enviada pelo seu QR code
 Feature.Profile.Label.RecentAgedUpDisplayName,Seu nome de exibição foi mudado muito recentemente. Seu nome de exibição só pode ser alterado uma vez a cada 7 dias.
 Feature.Profile.Label.RecentDisplayName,Seu nome de exibição foi alterado muito recentemente. Seu nome de exibição só pode ser alterado uma vez a cada 7 dias.
 Feature.Profile.Label.UnableToJoin,Não é possível entrar
@@ -4458,13 +4465,13 @@ Feature.Profile.Message.FriendAdded,
 Feature.Profile.Message.InvalidAliasError,
 Feature.Profile.Message.NoExperienceAccess,{name} está em uma experiência a qual você não tem acesso.
 Feature.Profile.Message.QRLoadFailed,Falha ao carregar.
-Feature.Profile.Message.QRNofificationRequest,enviou-lhe uma solicitação de amizade a partir de seu código QR
-Feature.Profile.Message.QRNotificationRequest.FriendsRename,enviou uma solicitação de amizade pelo seu código QR
+Feature.Profile.Message.QRNofificationRequest,enviou uma solicitação de amizade pelo seu QR code
+Feature.Profile.Message.QRNotificationRequest.FriendsRename,
 Feature.Profile.Title.QrScanner,Scanner QR
 Feature.Profile.Tooltip.CurrencyTransfer.Body,Agora você pode enviar Robux.
 Feature.Profile.Tooltip.CustomNameProfile,Reconheça amizades mais facilmente definindo um nome personalizado.
 Feature.Profile.Tooltip.DisplayName,Atualize seu nome para ajudar suas amizades a reconhecer você.
-Feature.Profile.Tooltip.QrScanner,Escaneie o código QR de suas amizades para adicioná-las rapidamente na Roblox.
+Feature.Profile.Tooltip.QrScanner,Escaneie o QR code das suas amizades para adicioná-las mais rápido no Roblox.
 Feature.ProfileBadges.VerifiedBadgeInfo,"Este distintivo verifica que o titular é um criador(a), marca ou figura pública notável e autêntico(a)."
 Feature.ProfileBadges.VerifiedBadgeInfoLink,
 Feature.ProfileBadges.VerifiedBadgeInfoTitle,Emblema verificado
@@ -4495,7 +4502,7 @@ Feature.ReportAbuse.Action.RetakeScene,Retomar cena
 Feature.ReportAbuse.Action.ReturnToExperience,
 Feature.ReportAbuse.Action.SelectInScene,Modo de destaque
 Feature.ReportAbuse.Action.Submit,
-Feature.ReportAbuse.Action.TextMute,Bloquear bate-papos de {name}
+Feature.ReportAbuse.Action.TextMute,Bloquear conversas de {name}
 Feature.ReportAbuse.DSAIllegal.ReportLink,Denuncie conteúdo ilegal de acordo com o Regulamento Serviços Digitais da UE.
 Feature.ReportAbuse.DSAIllegal.ReportPageTitle,Denunciar conteúdo ilegal
 Feature.ReportAbuse.Description.IpInfringementReportModal,<b>Salve este código.</b> Você precisará dele para concluir sua <b>Solicitação de Remoção</b> usando as ferramentas de <b>Propriedade Intelectual</b> no <b>Salão dos criadores</b> ou por email <i>(consulte os detalhes nos Termos de Uso)</i>. <b>Este código só será válido por 48 horas.</b>
@@ -4517,7 +4524,7 @@ Feature.ReportAbuse.Label.CategoryThreats,Ameaças na vida real e de suicídio
 Feature.ReportAbuse.Label.ChooseOne,Escolha um
 Feature.ReportAbuse.Label.Content,
 Feature.ReportAbuse.Label.Experience,
-Feature.ReportAbuse.Label.FinishChatReport,Terminar a denúncia de bate-papo
+Feature.ReportAbuse.Label.FinishChatReport,Finalizar a denúncia da conversa
 Feature.ReportAbuse.Label.GenericReportIllegalContentMessage,
 Feature.ReportAbuse.Label.HighlightProblem,Destaque o problema usando círculos
 Feature.ReportAbuse.Label.HighlightProblemPrecise,Destaque o problema
@@ -4527,7 +4534,7 @@ Feature.ReportAbuse.Label.PleaseSelectOne,Por favor selecione um.
 Feature.ReportAbuse.Label.Report,
 Feature.ReportAbuse.Label.ReportSubmitted,
 Feature.ReportAbuse.Label.ReportType,Experiência ou pessoa?
-Feature.ReportAbuse.Label.SelectChatLine,Selecione um bate-papo para denunciar
+Feature.ReportAbuse.Label.SelectChatLine,Selecione uma conversa para denunciar
 Feature.ReportAbuse.Label.SelectInSceneComplete,Vamos usar sua denúncia para fazer da Roblox um lugar divertido e seguro para todos.
 Feature.ReportAbuse.Label.SelectInSceneDescription1,Use até 5 círculos para destacar o problema
 Feature.ReportAbuse.Label.SelectInSceneDescription2,Conte-nos por que é um problema
@@ -4536,14 +4543,14 @@ Feature.ReportAbuse.Label.SelectInSceneDescriptionPrecise1,"Toque, arraste ou cl
 Feature.ReportAbuse.Label.SelectInSceneErrorDescription,Você pode colocar até 5 círculos para destacar o problema. Use o botão desfazer para remover círculos.
 Feature.ReportAbuse.Label.SelectPerson,Selecionar pessoa na cena
 Feature.ReportAbuse.Label.SelectProblem,Selecionar problema na cena
-Feature.ReportAbuse.Label.SentInAnotherChat,Enviado em outro bate-papo
+Feature.ReportAbuse.Label.SentInAnotherChat,Enviado em outro chat
 Feature.ReportAbuse.Label.SentPrivately,Enviado em privado
 Feature.ReportAbuse.Label.TakeItDownCopy,"Denuncie imagens íntimas feitas sem consentimento, conforme definido pelo Título 47, Seção 223a, do Código dos EUA."
 Feature.ReportAbuse.Label.TellUsWhatHappened,Conte-nos o que aconteceu. (Opcional)
 Feature.ReportAbuse.Label.TellUsWhatHappenedNoOptional,Conte-nos o que aconteceu:
-Feature.ReportAbuse.Label.TextChat,Bate-papo de texto
-Feature.ReportAbuse.Label.UserTextMuted,Bloqueamos bate-papos de {name}
-Feature.ReportAbuse.Label.UserTextMutedError,Não foi possível bloquear bate-papos de {name}
+Feature.ReportAbuse.Label.TextChat,
+Feature.ReportAbuse.Label.UserTextMuted,Bloqueamos as conversas de {name}
+Feature.ReportAbuse.Label.UserTextMutedError,Não foi possível bloquear as conversas de {name}
 Feature.ReportAbuse.Label.WhatWasWrong,
 Feature.ReportAbuse.Label.WhereDidItHappen,Onde isso aconteceu?
 Feature.ReportAbuse.Label.YourReportCode,Seu código de denúncia único:
@@ -4561,7 +4568,7 @@ Feature.ReportAbuse.Message.Success,Sua denúncia foi enviada.
 Feature.ReportAbuse.Message.ThankYouReport,Obrigado. Usaremos seu relatório para fazer da Roblox um lugar seguro e divertido para todos.
 Feature.ReportAbuse.Message.UserTextMuted,Você não receberá nenhuma conversa de texto dessa pessoa nesta experiência.
 Feature.ReportAbuse.Message.UserTextMutedErrorDoesNotExist,Não conseguimos encontrar {name}. Talvez essa pessoa já tenha deixado a experiência.
-Feature.ReportAbuse.Message.UserTextMutedErrorSelf,Você não pode bloquear bate-papos de você mesmo.
+Feature.ReportAbuse.Message.UserTextMutedErrorSelf,Você não pode bloquear as conversas consigo.
 Feature.ReportAbuse.Message.UserTextMutedSystem,O usuário ‘{name}’ foi silenciado. ‘/unmute {name}’ para desfazer.
 Feature.ReportAbuse.Problem.Bullying,Bullying
 Feature.ReportAbuse.Problem.Cheating,Trapaça
@@ -4671,11 +4678,11 @@ Feature.SettingsHub.Action.TurnOn,
 Feature.SettingsHub.Action.Unblock,
 Feature.SettingsHub.Action.UnmuteAll,Som (todos)
 Feature.SettingsHub.Chat.ChatLanguageSelectionLabel,Linguagem de tradução de conversas
-Feature.SettingsHub.Chat.TranslationSetting,Tradução automática de bate-papo
+Feature.SettingsHub.Chat.TranslationSetting,Tradução automática do chat
 Feature.SettingsHub.Chat.TranslationToggleSetting,Opção para visualizar mensagem não traduzida
 Feature.SettingsHub.Default.DynamicThumbstick,Padrão (direcional analógico dinâmico)
-Feature.SettingsHub.Description.CameraPermissionRequestQRCode,Precisamos de acesso à sua câmera para que você possa escanear um código QR.
-Feature.SettingsHub.Description.ChatWithVoiceDisabledUntil,Seu acesso à Conversa por voz foi desativado até {dateTime} devido a um comportamento que pode ter violado nossas Regras da Comunidade.
+Feature.SettingsHub.Description.CameraPermissionRequestQRCode,Precisamos de acesso à sua câmera para que você possa escanear o QR code.
+Feature.SettingsHub.Description.ChatWithVoiceDisabledUntil,Seu chat de voz foi desativado até {dateTime} devido a um comportamento que pode ter violado nossas Regras da Comunidade.
 Feature.SettingsHub.Description.ContactsPermissionAndroid,"1. Selecione Permissões
 2. Selecione Contatos
 3. Permita que o aplicativo Roblox acesse seus contatos"
@@ -4691,7 +4698,7 @@ Feature.SettingsHub.Description.QRCodeCameraPermissionAndroid,"1. Selecione Perm
 Feature.SettingsHub.Description.QRCodeCameraPermissionAndroidDeeplinkNotSupported,"1. Vá para Configurações > Permissões
 2. Selecione Câmera
 3. Permita que o aplicativo Roblox acesse sua câmera"
-Feature.SettingsHub.Description.QRCodeCameraPermissionIOS,"Para escanear o código QR, permita que o aplicativo Roblox acesse sua câmera."
+Feature.SettingsHub.Description.QRCodeCameraPermissionIOS,"Para escanear o QR code, permita que o aplicativo Roblox acesse sua câmera."
 Feature.SettingsHub.Description.SelectAvatarToCheckoutItems,Selecione um avatar para conferir os itens dele.
 Feature.SettingsHub.Description.SelectUsernameToViewProfile,Visualize perfis selecionando um nome.
 Feature.SettingsHub.GameSettings.DisplayBadges,Exibir meus emblemas
@@ -4745,7 +4752,7 @@ Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,Pesquisar am
 Feature.SettingsHub.Label.Sending,Enviando
 Feature.SettingsHub.Label.Show,Mostrar
 Feature.SettingsHub.Label.Unmute,Desilenciar
-Feature.SettingsHub.Label.VoiceChat,Chat de voz
+Feature.SettingsHub.Label.VoiceChat,
 Feature.SettingsHub.Label.WhichPlayer,Qual pessoa?
 Feature.SettingsHub.LanguageSelection.SettingLabel,Idioma do jogo
 Feature.SettingsHub.LanguageSelection.Unavailable,
@@ -4774,6 +4781,8 @@ Feature.SettingsHub.Prompt.JoinedVoiceChatV2,Você entrou no Chat de voz
 Feature.SettingsHub.Prompt.JoinedVoiceChatV3,Você se conectou ao chat de voz
 Feature.SettingsHub.Prompt.LeaveVoiceChatV2,Você se desconectou do chat de voz
 Feature.SettingsHub.Prompt.MicAndCameraUseSuspended,Uso do Microfone e da câmera suspensos
+Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy,O microfone está ativo
+Feature.SettingsHub.Prompt.MicPermissionDenied,
 Feature.SettingsHub.Prompt.MicUseSuspended,Uso de microfone suspenso
 Feature.SettingsHub.Prompt.MicrophonePermission,Não foi possível acessar o microfone
 Feature.SettingsHub.Prompt.NeedCameraAccess,É necessário acesso à câmera
@@ -4795,7 +4804,9 @@ Feature.SettingsHub.Prompt.Subtitle.GoToAccountInfo,Acesse Configurações > Inf
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell1,"Fale com outros e divirta-se mais. Dê acesso ao microfone para o aplicativo Roblox para conversar. Você está no controle — silencie a si mesmo ou a qualquer pessoa, a qualquer hora."
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell2,"Fale com os outros e divirta-se mais. Você está no controle — silencie você ou qualquer um, a qualquer hora."
 Feature.SettingsHub.Prompt.Subtitle.JoinVoiceLater,Você sempre pode ingressar no Chat de Voz mais tarde a partir do menu Roblox.
+Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo,"Processamos e, em seguida, excluímos seu áudio de acordo com nossa política de privacidade."
 Feature.SettingsHub.Prompt.Subtitle.MicAndCamera,"Nossos sistemas detectaram comportamentos que podem estar violando nossas Regras da Comunidade. Como precaução, desativamos temporariamente seu acesso à Conversa por voz e como avatar."
+Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied,"Para usar o microfone, toque aqui para atualizar as configurações do seu dispositivo."
 Feature.SettingsHub.Prompt.Subtitle.Microphone,"Nossos sistemas detectaram comportamentos que podem estar violando nossas Regras da Comunidade. Como precaução, desativamos temporariamente seu acesso à Conversa por voz."
 Feature.SettingsHub.Prompt.Subtitle.MicrophonePermission,"Para conversar com voz, acesse as Configurações do sistema operacional para permitir que o aplicativo Roblox use o microfone"
 Feature.SettingsHub.Prompt.Subtitle.MuteAnyoneAnytime,Você pode silenciar qualquer um a qualquer momento.
@@ -4814,7 +4825,7 @@ Feature.SettingsHub.Prompt.Subtitle.TemporaryVoiceBan1V2,Você continuou usando 
 Feature.SettingsHub.Prompt.Subtitle.TemporaryVoiceBan2,
 Feature.SettingsHub.Prompt.Subtitle.TemporaryVoiceBan2V2,"Se continuar infringindo as regras, poderemos banir você da Roblox."
 Feature.SettingsHub.Prompt.Subtitle.ThanksForLettingUsKnow,Seu feedback nos ajuda a melhorar nossos sistemas.
-Feature.SettingsHub.Prompt.Subtitle.ThanksForVoiceData,Obrigado por ajudar o Roblox a melhorar os serviços do bate-papo de voz com seus dados de voz. Você pode alterar esta preferência mais tarde nas configurações.
+Feature.SettingsHub.Prompt.Subtitle.ThanksForVoiceData,Agradecemos por nos ajudar a melhorar o chat de voz com seus dados de voz. Você pode alterar esta preferência mais tarde nas configurações.
 Feature.SettingsHub.Prompt.Subtitle.User,Esta conta não atende aos requerimentos para usar a voz espacial.
 Feature.SettingsHub.Prompt.Subtitle.VoiceToxicityModal,Detectamos linguagem que pode violar as Regras da Comunidade Roblox.<br /><br />Você pode perder o acesso à Conversa por voz após várias violações.
 Feature.SettingsHub.Prompt.Subtitle.VoiceToxicityModalV2,"Parece que você está usando uma linguagem que viola as regras ou há muito ruído de fundo.<br /><br />Se você continuar, suspenderemos seu acesso ao chat de voz."
@@ -4824,7 +4835,7 @@ Feature.SettingsHub.Prompt.TeleportBlock.Subtitle,O teleporte será reacionado q
 Feature.SettingsHub.Prompt.TeleportBlock.Title,Teletransportador pausado
 Feature.SettingsHub.Prompt.ThankYouForFeedback,Obrigado por nos informar
 Feature.SettingsHub.Prompt.Title.AgeCheckForVoiceToast,Desbloqueie o chat de voz com uma verificação de idade
-Feature.SettingsHub.Prompt.Title.ImproveVoiceChat,Melhorar o bate-papo de voz
+Feature.SettingsHub.Prompt.Title.ImproveVoiceChat,Melhorar o chat de voz
 Feature.SettingsHub.Prompt.Understand,Entendo
 Feature.SettingsHub.Prompt.UpdateToVoiceChat,Atualizar para o chat de voz
 Feature.SettingsHub.Prompt.User,Não qualificado(a) para voz
@@ -4925,8 +4936,8 @@ Feature.Squads.Description.DisconnectVoiceDueToLowMemory,Seu dispositivo tem pou
 Feature.Squads.Description.FailedToJoin,Algo deu errado ao entrar no grupo. Tente novamente.
 Feature.Squads.Description.Going,Participará
 Feature.Squads.Description.Interested,Tem interesse
-Feature.Squads.Description.InviteConnectionsToParty,Convidar essas conexões para a Turma também as convidará para o grupo. Elas poderão ver o histórico do bate-papo.
-Feature.Squads.Description.InviteFriendsToParty,Convidar essas amizades para a Turma também as convidará para o grupo. Elas poderão ver o histórico do bate-papo.
+Feature.Squads.Description.InviteConnectionsToParty,Convidar essas conexões para a Turma também as convidará para o grupo. Elas poderão ver o histórico do chat.
+Feature.Squads.Description.InviteFriendsToParty,Convidar essas amizades para a Turma também as convidará para o grupo. Elas poderão ver o histórico do chat.
 Feature.Squads.Description.Invited,
 Feature.Squads.Description.InvitedToExperience,"Alguém já está convidando você para uma experiência. Quando o convite for concluído, você pode tentar novamente."
 Feature.Squads.Description.JoinAnotherParty,Você está em um grupo ativo. Quer sair do grupo atual e alternar para este?
@@ -4943,13 +4954,13 @@ Feature.Squads.Description.PartyEnded,O grupo terminou. Você quer iniciar um no
 Feature.Squads.Description.PartyFull,Este grupo está cheio. Tentar reentrar?
 Feature.Squads.Description.PleaseTryAgain,
 Feature.Squads.Description.RemoveFromChat,Tem certeza que deseja remover esta pessoa do grupo?
-Feature.Squads.Description.RemoveFromParty,{displayName} será removido do bate-papo em grupo.
+Feature.Squads.Description.RemoveFromParty,{displayName} será removido do chat em grupo.
 Feature.Squads.Description.ScheduledPartyAlreadyExists,Uma turma já está agendada para o horário selecionado
 Feature.Squads.Description.Title,
 Feature.Squads.Description.User,
-Feature.Squads.Description.YouAddedMoreThanTwoToChat,Você adicionou {username} e mais {userCountMinusOne} no bate-papo
+Feature.Squads.Description.YouAddedMoreThanTwoToChat,Você adicionou {username} e mais {userCountMinusOne} no chat
 Feature.Squads.Description.YouAddedToChat,Você adicionou {username} ao grupo
-Feature.Squads.Description.YouAddedTwoToChat,Você adicionou {username1} e {username2} ao bate-papo
+Feature.Squads.Description.YouAddedTwoToChat,Você adicionou {username1} e {username2} ao chat
 Feature.Squads.Description.YouHaveNoScheduledParties,Você não tem festas futuras
 Feature.Squads.Description.upsellInviteText,Sem respostas. Você pode convidar novamente
 Feature.Squads.Label.AddFriends,Adicionar amizades?
@@ -4996,12 +5007,12 @@ Feature.Squads.Label.UnmuteMic,Reativar microfone
 Feature.Squads.Label.UpcomingParties,Próximas Turmas
 Feature.Squads.Label.UserDropdownMenuVoiceErrorUserIneligible,Atualmente eles não têm acesso à voz
 Feature.Squads.Label.UsersParty,Turma de {displayName}
-Feature.Squads.Label.ViewChat,Ver bate-papo
+Feature.Squads.Label.ViewChat,Ver chat
 Feature.Squads.Label.ViewParty,Ver Turma
-Feature.Squads.Label.VoiceChats,
+Feature.Squads.Label.VoiceChats,chat de voz
 Feature.Squads.Label.VoiceErrorGeneral,Você não está conectado à voz
-Feature.Squads.Label.VoiceErrorPartyNotVoiceEligible,A voz não está disponível nesta Turma. Você pode criar um novo grupo com bate-papo de voz e filtros menos restritos.
-Feature.Squads.Label.VoiceErrorUserIneligible,Você não tem acesso ao bate-papo de voz em grupo
+Feature.Squads.Label.VoiceErrorPartyNotVoiceEligible,A voz não está disponível nesta turma. Você pode criar um novo grupo com chat de voz e filtros menos restritos.
+Feature.Squads.Label.VoiceErrorUserIneligible,Você não tem acesso ao chat de voz em grupo
 Feature.Squads.Label.Volume,
 Feature.Squads.Label.WaitingForCombinedName,Aguardando que {combinedName} entre
 Feature.Squads.Label.WaitingForOthers,Esperando outros entrarem
@@ -5065,18 +5076,19 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 ou
 Feature.UniversalShareSheet.Response.SharedMessage,A mensagem foi enviada
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,As mensagens foram enviadas
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} outras pessoas
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Você não pode ter mais servidores privados gratuitos neste jogo.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,"Você não pode ter mais servidores gratuitos ativos. Primeiro, desative alguns dos outros servidores."
 Feature.VerificationUpsell.Action.AddPhone,Adicionar telefone
 Feature.VerificationUpsell.Action.AddPhoneNumber,Adicionar número de telefone
-Feature.VerificationUpsell.Action.AddPhoneVoice,Número de telefone para o Bate-papo de voz
+Feature.VerificationUpsell.Action.AddPhoneVoice,Número de telefone para o chat de voz
 Feature.VerificationUpsell.Action.ChangePhoneNumber,Mudar número de telefone
 Feature.VerificationUpsell.Action.CodeResent,Código enviado
 Feature.VerificationUpsell.Action.ConfirmLeave,Confirmar saída
 Feature.VerificationUpsell.Action.Continue,
 Feature.VerificationUpsell.Action.DontLeave,
 Feature.VerificationUpsell.Action.EditPhoneNumber,Editar número de telefone
-Feature.VerificationUpsell.Action.EnableVoice,Ativar o Bate-papo de voz
+Feature.VerificationUpsell.Action.EnableVoice,Ativar o chat de voz
 Feature.VerificationUpsell.Action.Logout,Sair mesmo assim
 Feature.VerificationUpsell.Action.Next,
 Feature.VerificationUpsell.Action.NotNow,
@@ -5085,7 +5097,7 @@ Feature.VerificationUpsell.Action.Ok,
 Feature.VerificationUpsell.Action.Privacy,
 Feature.VerificationUpsell.Action.PrivacyPolicy,
 Feature.VerificationUpsell.Action.ResendCode,Reenviar código
-Feature.VerificationUpsell.Action.ReturnWithVoice,Voltar com o Bate-papo de voz habilitado
+Feature.VerificationUpsell.Action.ReturnWithVoice,Voltar com o chat de voz habilitado
 Feature.VerificationUpsell.Action.SMSTerms,Termos de SMS
 Feature.VerificationUpsell.Action.TermsOfUse,
 Feature.VerificationUpsell.Action.TurnOn,
@@ -5095,25 +5107,25 @@ Feature.VerificationUpsell.Description.IDVerificationAddEmailText,"Antes de veri
 Feature.VerificationUpsell.Description.PhoneNumberNeverPublic,
 Feature.VerificationUpsell.Description.RecoverAccountEasily,Adicione um número de telefone para recuperar sua conta facilmente se você esquecer sua senha. Seu número de telefone nunca será exibido publicamente.
 Feature.VerificationUpsell.Description.ShortCodeLegalDisclaimerUA,"Clicando em ""Continuar"", você está enviando seu número de telefone e concorda com nossos Termos de Uso SMS e a Política de Privacidade. Enviaremos um código de verificação único. Tarifas de dados e mensagens podem ser aplicadas. Responda HELP para obter ajuda."
-Feature.VerificationUpsell.Description.UnlockVoiceChatBody,Adicione um número de telefone para ativar o Bate-papo de voz. Seu número de telefone nunca será exibido publicamente.
+Feature.VerificationUpsell.Description.UnlockVoiceChatBody,Adicione um número de telefone para ativar o chat de voz. Seu telefone nunca será exibido publicamente.
 Feature.VerificationUpsell.Description.VerificationCodeSmsFeesMayApply,
 Feature.VerificationUpsell.Description.VoiceLegalConsent,"Eu concordo com a coleta, uso e armazenamento de minha gravação de voz pela Roblox para ativar os serviços de voz e para moderação, segurança e melhoria dos serviços e ferramentas."
 Feature.VerificationUpsell.Description.VoiceLegalConsent2,
-Feature.VerificationUpsell.Description.VoiceLegalDisclaimer,"Ao selecionar ""Ativar o Bate-papo de voz"", eu concordo com a coleção, uso e armazenamento da gravação de minha voz pela Roblox para ativar os serviços de voz e para moderação, segurança e melhoria dos serviços e ferramentas."
+Feature.VerificationUpsell.Description.VoiceLegalDisclaimer,"Ao selecionar ""Ativar o chat de voz"", eu concordo que a Roblox colete, use e armazene a gravação da minha voz para ativar os serviços de voz e para moderação, segurança e melhoria dos serviços e ferramentas."
 Feature.VerificationUpsell.Description.VoiceLegalDisclaimer2,"Ao selecionar ""{buttonText}"", eu concordo com a coleção, uso e armazenamento de minha gravação de voz pela Roblox para ativar os serviços de voz e para moderação, segurança e melhoria dos serviços e ferramentas."
 Feature.VerificationUpsell.Description.VoiceLegalDisclaimer3,"Ao selecionar ""Verificar"", eu concordo com a coleta, uso e armazenamento de minha gravação de voz pela Roblox para ativar os serviços de voz e para moderação, segurança e melhoria dos serviços e ferramentas."
 Feature.VerificationUpsell.Heading.AddEmail,"Primeiro, verifique sua conta"
 Feature.VerificationUpsell.Heading.DontLoseAccess,Não perca o acesso à sua conta
 Feature.VerificationUpsell.Heading.PhoneNumberVerified,Número de telefone verificado!
-Feature.VerificationUpsell.Heading.TryVoiceChat,Experimente o Bate-papo de voz
-Feature.VerificationUpsell.Heading.UnlockVoiceChat,Desbloquear o Bate-papo de voz
+Feature.VerificationUpsell.Heading.TryVoiceChat,Teste o chat de voz
+Feature.VerificationUpsell.Heading.UnlockVoiceChat,Desbloquear o chat de voz
 Feature.VerificationUpsell.Heading.VerificationCode,Código de verificação
 Feature.VerificationUpsell.Heading.VerifiedSuccessfully.V2,Verificado com sucesso!
 Feature.VerificationUpsell.Heading.VerifyYourPhone,Verifique seu telefone
-Feature.VerificationUpsell.Heading.VoiceChatEnabledMobile,Bate-papo de voz ativado! Tente agora em uma experiência.
-Feature.VerificationUpsell.Heading.VoiceChatError,Telefone adicionado! Ative o Bate-papo de voz em Configurações > Privacidade > Entrada de microfone e câmera.
-Feature.VerificationUpsell.Heading.VoiceChatJoinFailed,Não é possível entrar no Bate-papo de voz agora. Tente novamente
-Feature.VerificationUpsell.Heading.VoiceChatTurnedOn,Bate-papo de voz ativado
+Feature.VerificationUpsell.Heading.VoiceChatEnabledMobile,Chat de voz ativado! Teste agora numa experiência.
+Feature.VerificationUpsell.Heading.VoiceChatError,Telefone adicionado! Ative o chat de voz em Configurações > Privacidade > Entrada de microfone e câmera.
+Feature.VerificationUpsell.Heading.VoiceChatJoinFailed,Não é possível entrar no chat de voz agora. Tente de novo
+Feature.VerificationUpsell.Heading.VoiceChatTurnedOn,Chat de voz ativado
 Feature.VerificationUpsell.Label.EnterCode,Insira o código do texto enviado para {phoneNumber}
 Feature.VerificationUpsell.Label.PhoneNumber,Número de telefone
 Feature.VerificationUpsell.Label.SixDigitCode,Código de 6 dígitos
@@ -5162,8 +5174,8 @@ Feature.VirtualEvents.Label.StartsInOneHour,Em 1 hora
 Feature.VirtualEvents.Label.StartsNow,Começa agora
 Feature.VirtualEvents.NotNowButton,
 Feature.VirtualEvents.NotifyMe,Avise-me
-Feature.VirtualEvents.ShareModalBody,Copie o link do evento abaixo para convidar pessoas para este evento ou para compartilhar o evento no bate-papo .
-Feature.VirtualEvents.ShareModalCallToAction,Compartilhar via bate-papo...
+Feature.VirtualEvents.ShareModalBody,Copie o link do evento abaixo para convidar pessoas para este evento ou para compartilhar o evento no chat .
+Feature.VirtualEvents.ShareModalCallToAction,Compartilhar via chat...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Compartilhar este evento
 Feature.VirtualEvents.UnfollowEvent,Parar de seguir evento
@@ -5658,7 +5670,7 @@ Translation.PlayerChoiceSettings.GameSettings.PlayerChoiceSettingDescription,Tra
 Translation.PlayerChoiceSettings.GameSettings.PlayerChoiceSettingLabel,Traduções automáticas
 Verification.Identity.Label.AgeVerifyPrompt,Verifique sua idade para aproveitar a Roblox ao máximo!
 Verification.Identity.Label.ConnectingToMobile,Conectando ao seu celular
-Verification.Identity.Label.HavingTroubleScanCode,Problemas? Escaneie o código QR acima para reiniciar o processo de verificação.
+Verification.Identity.Label.HavingTroubleScanCode,Problemas? Escaneie o QR code acima para reiniciar o processo de verificação.
 Verification.Identity.Label.PleaseDoNotClose,Não feche esta janela até que o processo de verificação seja completado.
 Verification.Identity.Label.UpdatingRoblox,Atualizando seu perfil Roblox
 Verification.Identity.Label.VerificationWaitingForResults,Aguardando resultados

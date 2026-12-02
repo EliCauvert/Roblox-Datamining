@@ -29,7 +29,9 @@ function PasswordBox.init(p1)
 	
 	function p1.getHidePassword()
 		-- upvalues: p1 (copy)
-		return if p1.props.hidePassword == nil then p1.state.hidePassword else p1.props.hidePassword
+		local Props = p1.props
+		
+		return if Props.hidePassword == nil then p1.state.hidePassword else Props.hidePassword
 	end
 	
 	p1.isMounted = false
@@ -56,13 +58,15 @@ function PasswordBox.init(p1)
 	
 	function p1.tapEventBegan(Position, _)
 		-- upvalues: p1 (copy), EnableKeyboardVisibilityCheckOnPasswordFocus (upval), UserInputService (upval)
-		if p1.props.CentralOverlayBlocksInput and p1.props.centralOverlay and p1.props.centralOverlay.OverlayType ~= nil then return end
+		local Props = p1.props
+		
+		if Props.CentralOverlayBlocksInput and Props.centralOverlay and Props.centralOverlay.OverlayType ~= nil then return end
 		if EnableKeyboardVisibilityCheckOnPasswordFocus and not UserInputService.OnScreenKeyboardVisible then return end
 		p1.tapBeganInTextbox = p1.isTouchPositionInPasswordBox(Position)
 		local Current = p1.getPasswordTextBoxRef().current
 		local FocusedTextBox = UserInputService:GetFocusedTextBox()
 		
-		if Current and FocusedTextBox ~= Current and p1.tapBeganInTextbox and p1.props.CaptureFocusOnTapStart then
+		if Current and FocusedTextBox ~= Current and p1.tapBeganInTextbox and Props.CaptureFocusOnTapStart then
 			if FocusedTextBox then
 				FocusedTextBox:ReleaseFocus()
 			end
@@ -116,12 +120,14 @@ function PasswordBox.init(p1)
 	
 	function p1.shouldTakeInput(Input): boolean
 		-- upvalues: p1 (copy)
-		if p1.props.Disabled then
+		local Props = p1.props
+		
+		if Props.Disabled then
 			return false
 		else
 			local IsUserInputTypeMatch: boolean = Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch
 			
-			return not p1.props.ManualFocusRelease and IsUserInputTypeMatch
+			return not Props.ManualFocusRelease and IsUserInputTypeMatch
 		end
 	end
 end
@@ -139,13 +145,13 @@ function PasswordBox.didMount(p1)
 	p1.isMounted = true
 	
 	if p1.props.IsKeyboardOverlayUsed then
-		p1.inputBeganConnection = UserInputService.InputBegan:connect(function(Input, GameProcessed)
+		p1.inputBeganConnection = UserInputService.InputBegan:Connect(function(Input, GameProcessed)
 			-- upvalues: p1 (copy)
 			if p1.shouldTakeInput(Input) then
 				p1.tapEventBegan(Input.Position, GameProcessed)
 			end
 		end)
-		p1.inputEndedConnection = UserInputService.InputEnded:connect(function(Input, GameProcessed)
+		p1.inputEndedConnection = UserInputService.InputEnded:Connect(function(Input, GameProcessed)
 			-- upvalues: p1 (copy)
 			if p1.shouldTakeInput(Input) then
 				p1.tapEventEnded(Input.Position, GameProcessed)
@@ -177,38 +183,39 @@ end
 
 function PasswordBox.renderWithSelectionCursor(p1, Callback)
 	-- upvalues: EnableAndroidPasswordSuggestionEngineFeature (copy), GetFFlagEnableTextFieldContentTypeFunction (copy), WithStyleFunction (copy), GetFFlagLuaAppFixSelectionCursorFunction (copy), CursorKind (copy), RoactModule (copy), ImageSetLabel (copy), GetImageDataFunction (copy), NormalizeFontFaceFunction (copy), GuiObjectInputSinkEngineFeature (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy)
-	local Size = p1.props.Size
-	local Position = p1.props.Position
-	local LayoutOrder = p1.props.LayoutOrder
-	local Text = p1.props.Text
-	local TextSize = p1.props.TextSize
-	local PlaceholderText = p1.props.PlaceholderText
-	local TextXAlignment = p1.props.TextXAlignment
-	local TextColor = p1.props.TextColor
-	local PlaceholderColor = p1.props.PlaceholderColor
-	local ClearTextOnFocus = p1.props.ClearTextOnFocus
-	local Color = p1.props.Color
-	local Transparency = p1.props.Transparency
-	local TextTransparency = p1.props.TextTransparency
-	local ReturnKeyType = p1.props.ReturnKeyType
-	local NextSelectionDown = p1.props.NextSelectionDown
-	local NextSelectionLeft = p1.props.NextSelectionLeft
-	local NextSelectionRight = p1.props.NextSelectionRight
-	local NextSelectionUp = p1.props.NextSelectionUp
-	local PaddingX = p1.props.PaddingX
-	local PaddingY = p1.props.PaddingY
+	local Props = p1.props
+	local Size = Props.Size
+	local Position = Props.Position
+	local LayoutOrder = Props.LayoutOrder
+	local Text = Props.Text
+	local TextSize = Props.TextSize
+	local PlaceholderText = Props.PlaceholderText
+	local TextXAlignment = Props.TextXAlignment
+	local TextColor = Props.TextColor
+	local PlaceholderColor = Props.PlaceholderColor
+	local ClearTextOnFocus = Props.ClearTextOnFocus
+	local Color = Props.Color
+	local Transparency = Props.Transparency
+	local TextTransparency = Props.TextTransparency
+	local ReturnKeyType = Props.ReturnKeyType
+	local NextSelectionDown = Props.NextSelectionDown
+	local NextSelectionLeft = Props.NextSelectionLeft
+	local NextSelectionRight = Props.NextSelectionRight
+	local NextSelectionUp = Props.NextSelectionUp
+	local PaddingX = Props.PaddingX
+	local PaddingY = Props.PaddingY
 	local HidePassword = p1.getHidePassword()
 	local Y = p1.state.containerSize.Y
-	local OnFocused = p1.props.onFocused
-	local OnFocusLost = p1.props.onFocusLost
-	local OnMouseEnter = p1.props.onMouseEnter
-	local OnMouseLeave = p1.props.onMouseLeave
-	local EnablePasswordSuggestion = p1.props.IsNewPassword and p1.props.enablePasswordSuggestion
+	local OnFocused = Props.onFocused
+	local OnFocusLost = Props.onFocusLost
+	local OnMouseEnter = Props.onMouseEnter
+	local OnMouseLeave = Props.onMouseLeave
+	local EnablePasswordSuggestion = Props.IsNewPassword and Props.enablePasswordSuggestion
 	local NewPassword = EnablePasswordSuggestion and EnableAndroidPasswordSuggestionEngineFeature and Enum.TextInputType.NewPassword or Enum.TextInputType.Password
 	local NewPasswordShown = EnablePasswordSuggestion and EnableAndroidPasswordSuggestionEngineFeature and Enum.TextInputType.NewPasswordShown or (GetFFlagEnableTextFieldContentTypeFunction() and Enum.TextInputType.PasswordShown or Enum.TextInputType.NoSuggestions)
 	
 	return WithStyleFunction(function(p2)
-		-- upvalues: GetFFlagLuaAppFixSelectionCursorFunction (upval), Callback (copy), CursorKind (upval), RoactModule (upval), ImageSetLabel (upval), Size (copy), Position (copy), LayoutOrder (copy), GetImageDataFunction (upval), Color (copy), Transparency (copy), p1 (copy), Y (copy), Text (copy), PlaceholderText (copy), PlaceholderColor (copy), NormalizeFontFaceFunction (upval), GuiObjectInputSinkEngineFeature (upval), GetFFlagLuaAppEnableOpenTypeSupportFunction (upval), OpenTypeSupport (upval), TextSize (copy), TextColor (copy), TextTransparency (copy), TextXAlignment (copy), ClearTextOnFocus (copy), HidePassword (copy), NewPassword (copy), NewPasswordShown (copy), ReturnKeyType (copy), NextSelectionDown (copy), NextSelectionLeft (copy), NextSelectionRight (copy), NextSelectionUp (copy), OnFocused (copy), OnFocusLost (copy), OnMouseEnter (copy), OnMouseLeave (copy), PaddingY (copy), PaddingX (copy)
+		-- upvalues: GetFFlagLuaAppFixSelectionCursorFunction (upval), Callback (copy), CursorKind (upval), RoactModule (upval), ImageSetLabel (upval), Size (copy), Position (copy), LayoutOrder (copy), GetImageDataFunction (upval), Color (copy), Transparency (copy), p1 (copy), Y (copy), Text (copy), PlaceholderText (copy), PlaceholderColor (copy), NormalizeFontFaceFunction (upval), GuiObjectInputSinkEngineFeature (upval), GetFFlagLuaAppEnableOpenTypeSupportFunction (upval), OpenTypeSupport (upval), TextSize (copy), TextColor (copy), TextTransparency (copy), TextXAlignment (copy), ClearTextOnFocus (copy), Props (copy), HidePassword (copy), NewPassword (copy), NewPasswordShown (copy), ReturnKeyType (copy), NextSelectionDown (copy), NextSelectionLeft (copy), NextSelectionRight (copy), NextSelectionUp (copy), OnFocused (copy), OnFocusLost (copy), OnMouseEnter (copy), OnMouseLeave (copy), PaddingY (copy), PaddingX (copy)
 		local CallbackResult = if GetFFlagLuaAppFixSelectionCursorFunction() then Callback(CursorKind.InputButton) else nil
 		
 		return RoactModule.createElement(ImageSetLabel, {
@@ -247,7 +254,7 @@ function PasswordBox.renderWithSelectionCursor(p1, Callback)
 					BackgroundTransparency = 1,
 					ClearTextOnFocus = ClearTextOnFocus,
 					OverlayNativeInput = true,
-					ManualFocusRelease = p1.props.IsKeyboardOverlayUsed,
+					ManualFocusRelease = Props.IsKeyboardOverlayUsed,
 					ClipsDescendants = true,
 					TextInputType = HidePassword and NewPassword or NewPasswordShown,
 					ReturnKeyType = ReturnKeyType,
@@ -257,8 +264,8 @@ function PasswordBox.renderWithSelectionCursor(p1, Callback)
 					NextSelectionUp = NextSelectionUp,
 					SelectionImageObject = CallbackResult,
 					[RoactModule.Ref] = p1.getPasswordTextBoxRef(),
-					[RoactModule.Change.Text] = p1.props.onChangeText,
-					[RoactModule.Event.ReturnPressedFromOnScreenKeyboard] = p1.props.onReturnPressedFromOnScreenKeyboard,
+					[RoactModule.Change.Text] = Props.onChangeText,
+					[RoactModule.Event.ReturnPressedFromOnScreenKeyboard] = Props.onReturnPressedFromOnScreenKeyboard,
 					[RoactModule.Event.Focused] = OnFocused,
 					[RoactModule.Event.FocusLost] = OnFocusLost,
 					[RoactModule.Event.MouseEnter] = OnMouseEnter,

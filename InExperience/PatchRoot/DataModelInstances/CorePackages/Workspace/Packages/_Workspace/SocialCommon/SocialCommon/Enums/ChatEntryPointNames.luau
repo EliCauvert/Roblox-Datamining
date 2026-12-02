@@ -11,6 +11,7 @@
 	ExperienceChatTabBar = "ExperienceChatTabBar",
 	ToastInExp = "ToastInExp",
 	ToastUniversalApp = "ToastUniversalApp",
+	CallingPip = "CallingPip",
 	PartyNotificationPush = "PartyNotificationPush",
 	ChatDetailsParticipantDialog = "ChatDetailsParticipantDialog",
 	SchoolMemberList = "SchoolMemberList",

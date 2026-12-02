@@ -1,4 +1,7 @@
 ﻿local CorePackages = game:GetService("CorePackages")
+local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
+local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
+local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
 local Players = game:GetService("Players")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -22,6 +25,7 @@ PublishAvatarPrompt.validateProps = TModule.strictInterface({
 	humanoidModel = TModule.optional(TModule.instanceOf("Model")),
 	guid = TModule.any,
 	scopes = TModule.any,
+	priceInRobux = if FFlagUseSignalsForPublishAssetPromptModule then TModule.optional(TModule.number) else nil,
 	SetPromptVisibility = TModule.callback
 })
 
@@ -212,14 +216,16 @@ function PublishAvatarPrompt.render(p1)
 	})
 end
 
-return RoactRoduxModule.connect(function(p1)
+local function mapStateToProps(p1)
 	return {
 		humanoidModel = p1.promptRequest.promptInfo.humanoidModel,
 		guid = p1.promptRequest.promptInfo.guid,
 		scopes = p1.promptRequest.promptInfo.scopes,
 		priceInRobux = p1.promptRequest.promptInfo.priceInRobux
 	}
-end, function(Callback)
+end
+
+local function mapDispatchToProps(Callback)
 	-- upvalues: SetPromptVisibilityModule (copy)
 	return {
 		SetPromptVisibility = function(p1)
@@ -227,4 +233,16 @@ end, function(Callback)
 			Callback(SetPromptVisibilityModule(p1))
 		end
 	}
-end)(PublishAvatarPrompt)
+end
+
+local function mapSignalsToProps(p1, p2)
+	return {
+		humanoidModel = p1.getHumanoidModel(p2),
+		guid = p1.getGuid(p2),
+		scopes = p1.getScopes(p2),
+		priceInRobux = p1.getPriceInRobux(p2),
+		SetPromptVisibility = p1.setPromptVisibility
+	}
+end
+
+return if FFlagUseSignalsForPublishAssetPromptModule then ConnectIECPromptWrapperModule(mapSignalsToProps)(PublishAvatarPrompt) else RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(PublishAvatarPrompt)

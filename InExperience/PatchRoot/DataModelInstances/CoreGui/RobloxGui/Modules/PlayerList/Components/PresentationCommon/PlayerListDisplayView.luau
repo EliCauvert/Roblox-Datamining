@@ -26,6 +26,7 @@ local TeamListContainerModule = require(Parent1.Components.Container.TeamListCon
 local TitleBarContainerModule = require(Parent1.Components.Container.TitleBarContainer)
 local PlayerDropDownModule = require(Parent.Presentation.PlayerDropDown)
 local FFlagPlayerListFixMobileScrollingModule = require(Parent1.Flags.FFlagPlayerListFixMobileScrolling)
+local FFlagPlayerListDropDownGuardMissingRelationshipModule = require(Parent1.Flags.FFlagPlayerListDropDownGuardMissingRelationship)
 local DisablePlayerListDisplayCloseBtn = game:DefineFastFlag("DisablePlayerListDisplayCloseBtn", false)
 local FFlagAddNewPlayerListFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListFocusNav
 local FFlagAddNewPlayerListMobileFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListMobileFocusNav
@@ -36,7 +37,7 @@ local NoDisablePlayerListDisplayCloseBtn: boolean = EnabledFunction() and not Di
 local config = { dampingRatio = 1, frequency = 4 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), UseFocusGuiObjectFunction (copy), FFlagPlayerListUseFocusNavHook (copy), UseFocusedGuiObjectFunction (copy), UsePlayerListFocusNavigationFunction (copy), ReactModule (copy), OtterModule (copy), config (copy), FFlagAddNewPlayerListFocusNav (copy), GuiService (copy), UserInputService (copy), FFlagAddNewPlayerListMobileFocusNav (copy), LocalPlayer (copy), PlayerEntryContainerModule (copy), TitleBarContainerModule (copy), TeamListContainerModule (copy), FFlagPlayerListFixMobileScrollingModule (copy), FFlagPlayerListTwoTabsOnLegacy (copy), EnabledFunction (copy), LegacyTwoTabsBody (copy), PlayerDropDownModule (copy), NoDisablePlayerListDisplayCloseBtn (copy), IconSize1 (copy), IconButton (copy), IconSize (copy), Images (copy)
+	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), UseFocusGuiObjectFunction (copy), FFlagPlayerListUseFocusNavHook (copy), UseFocusedGuiObjectFunction (copy), UsePlayerListFocusNavigationFunction (copy), ReactModule (copy), OtterModule (copy), config (copy), FFlagAddNewPlayerListFocusNav (copy), GuiService (copy), UserInputService (copy), FFlagAddNewPlayerListMobileFocusNav (copy), LocalPlayer (copy), PlayerEntryContainerModule (copy), TitleBarContainerModule (copy), TeamListContainerModule (copy), FFlagPlayerListFixMobileScrollingModule (copy), FFlagPlayerListTwoTabsOnLegacy (copy), EnabledFunction (copy), LegacyTwoTabsBody (copy), PlayerDropDownModule (copy), FFlagPlayerListDropDownGuardMissingRelationshipModule (copy), NoDisablePlayerListDisplayCloseBtn (copy), IconSize1 (copy), IconButton (copy), IconSize (copy), Images (copy)
 	local UseLayoutValuesResult = UseLayoutValuesFunction()
 	local UseStyleResult = UseStyleFunction()
 	local ScaledPreferredTransparency = (UseLayoutValuesResult.OverrideBackgroundTransparency or 0) * UseStyleResult.Settings.PreferredTransparency
@@ -470,7 +471,7 @@ return ReactModule.memo(function(p1)
 		}, {
 			PlayerDropDown = if UseStateResult4 then ReactModule.createElement(PlayerDropDownModule, {
 				contentsVisible = UseStateResult4,
-				selectedPlayer = p1.dropDownPlayer,
+				selectedPlayer = if FFlagPlayerListDropDownGuardMissingRelationshipModule then nil else p1.dropDownPlayer,
 				positionY = UseStateResult8,
 				minPositionBoundY = -UseStateResult3 + UseLayoutValuesResult.DropDownScreenSidePadding,
 				maxPositionBoundY = p1.screenSizeY - UseStateResult3 - UseLayoutValuesResult.DropDownScreenSidePadding

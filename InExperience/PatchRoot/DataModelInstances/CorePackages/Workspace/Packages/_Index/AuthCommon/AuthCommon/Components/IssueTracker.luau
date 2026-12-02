@@ -1,6 +1,7 @@
 ﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local RoactModule = require(Parent.Roact)
+local _ = require(Parent.React)
 local RoactRoduxModule = require(Parent.RoactRodux)
 local RoactServices = require(Parent.RoactServices).RoactServices
 local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
@@ -56,18 +57,20 @@ function IssueTracker.init(p1)
 	
 	function p1.validateText()
 		-- upvalues: p1 (copy), InterfaceResult (upval), Validator (copy), InputValidityModule (upval), FFlagSignUpTrackFailedRequest (upval), LoggerModule (upval)
-		local Networking = p1.props.networking
-		local TextToValidate = p1.props.textToValidate
-		local ValidateFunction = p1.props.validate
-		local ValidatorAdditionalProps = p1.props.validatorAdditionalProps
+		local Props = p1.props
+		local Networking = Props.networking
+		local TextToValidate = Props.textToValidate
+		local ValidateFunction = Props.validate
+		local ValidatorAdditionalProps = Props.validatorAdditionalProps
 		local IssueCondition = p1.state.issueCondition
 		assert(InterfaceResult(Validator))
 		ValidateFunction(Networking, Validator.validateFunction, TextToValidate, IssueCondition, ValidatorAdditionalProps):andThen(function(Result)
 			-- upvalues: p1 (upval), InputValidityModule (upval), FFlagSignUpTrackFailedRequest (upval)
 			spawn(function()
 				-- upvalues: p1 (upval), InputValidityModule (upval), Result (copy), FFlagSignUpTrackFailedRequest (upval)
-				local OnTextValidatedFunction: (any, any, any) -> () = p1.props.onTextValidated
-				local TextToValidate = p1.props.textToValidate
+				local Props = p1.props
+				local OnTextValidatedFunction: (any, any, any) -> () = Props.onTextValidated
+				local TextToValidate = Props.textToValidate
 				local Invalid = InputValidityModule.Invalid
 				
 				if p1.isMounted and Result.Input == TextToValidate then
@@ -87,9 +90,10 @@ function IssueTracker.init(p1)
 						issueCondition = Result.IssueCondition,
 						inputValidity = Invalid
 					})
+					local UpdateIssueConditionFunction: (any) -> () = p1.props.updateIssueCondition
 					
-					if p1.props.updateIssueCondition then
-						p1.props.updateIssueCondition(Result.IssueCondition)
+					if UpdateIssueConditionFunction then
+						UpdateIssueConditionFunction(Result.IssueCondition)
 					end
 				end
 			end)
@@ -168,9 +172,10 @@ end
 
 function IssueTracker.didUpdate(p2, p3, _)
 	-- upvalues: ArgCheckModule (copy), TutilsModule (copy), FFlagSignUpTrackFailedRequest (copy)
-	local Validator = p2.props.validator
-	local ValidatorAdditionalProps = p2.props.validatorAdditionalProps
-	local TextToValidate = p2.props.textToValidate
+	local Props = p2.props
+	local Validator = Props.validator
+	local ValidatorAdditionalProps = Props.validatorAdditionalProps
+	local TextToValidate = Props.textToValidate
 	
 	if Validator ~= p3.validator then
 		ArgCheckModule.assert(Validator == p3.validator, "IssueTracker expects the validator to never change")
@@ -179,7 +184,8 @@ function IssueTracker.didUpdate(p2, p3, _)
 		spawn(function()
 			-- upvalues: FFlagSignUpTrackFailedRequest (upval), p2 (copy), TextToValidate (copy)
 			if FFlagSignUpTrackFailedRequest then
-				task.wait(if p2.props.debounceTime then p2.props.debounceTime else 0.3)
+				local Props = p2.props
+				task.wait(if Props.debounceTime then Props.debounceTime else 0.3)
 			else
 				wait(0.3)
 			end
@@ -193,18 +199,19 @@ end
 
 function IssueTracker.render(p2)
 	-- upvalues: WithStyleFunction (copy), Binding (copy), FFlagAuthValidatorStyleOverrides (copy), RoactModule (copy), IssueConditionModule (copy), WithLocalizationFunction (copy), InputValidityModule (copy), FitChildrenModule (copy), GetFFlagIssueTrackerUseFoundationIconModule (copy), Icon (copy), IconName (copy), IconVariant (copy), IconSize (copy), ImageSetLabel (copy), GetImageDataFunction (copy), FitTextLabelModule (copy)
-	local Height = p2.props.height
+	local Props = p2.props
+	local Height = Props.height
 	local IssueMessageList = p2.state.issueMessageList
 	local IssueCondition = p2.state.issueCondition
 	local ListOfIssuesOnDisplay = p2.state.listOfIssuesOnDisplay
 	
 	return WithStyleFunction(function(p3)
-		-- upvalues: p2 (copy), Binding (upval), FFlagAuthValidatorStyleOverrides (upval), RoactModule (upval), IssueMessageList (copy), IssueCondition (copy), IssueConditionModule (upval), WithLocalizationFunction (upval), InputValidityModule (upval), FitChildrenModule (upval), ListOfIssuesOnDisplay (copy), GetFFlagIssueTrackerUseFoundationIconModule (upval), Icon (upval), IconName (upval), IconVariant (upval), IconSize (upval), ImageSetLabel (upval), GetImageDataFunction (upval), FitTextLabelModule (upval), Height (copy)
+		-- upvalues: Props (copy), Binding (upval), FFlagAuthValidatorStyleOverrides (upval), p2 (copy), RoactModule (upval), IssueMessageList (copy), IssueCondition (copy), IssueConditionModule (upval), WithLocalizationFunction (upval), InputValidityModule (upval), FitChildrenModule (upval), ListOfIssuesOnDisplay (copy), GetFFlagIssueTrackerUseFoundationIconModule (upval), Icon (upval), IconName (upval), IconVariant (upval), IconSize (upval), ImageSetLabel (upval), GetImageDataFunction (upval), FitTextLabelModule (upval), Height (copy)
 		local CaptionBodyFont = p3.Font.CaptionBody.Font
 		local ScaledBaseSize = p3.Font.BaseSize * p3.Font.CaptionBody.RelativeSize
-		local ContentTransparency = p2.props.contentTransparency
-		local CheckmarkTransparency = p2.props.checkmarkTransparency or Binding
-		local ColorContentOverride = if FFlagAuthValidatorStyleOverrides and p2.props.colorContentOverride then p2.props.colorContentOverride else p3.Theme.TextDefault.Color
+		local ContentTransparency = Props.contentTransparency
+		local CheckmarkTransparency = Props.checkmarkTransparency or Binding
+		local ColorContentOverride = if FFlagAuthValidatorStyleOverrides and Props.colorContentOverride then Props.colorContentOverride else p3.Theme.TextDefault.Color
 		
 		if not ContentTransparency then
 			local Transparency = p3.Theme.TextDefault.Transparency
@@ -224,7 +231,7 @@ function IssueTracker.render(p2)
 		for i in pairs(IssueMessageList) do
 			table.insert(List, i)
 		end
-		if p2.props.sortProblematicIssues then
+		if Props.sortProblematicIssues then
 			table.sort(List, function(A, B): boolean
 				-- upvalues: IssueCondition (upval), IssueConditionModule (upval)
 				return IssueCondition[A] == IssueConditionModule.Problematic and IssueCondition[B] ~= IssueConditionModule.Problematic

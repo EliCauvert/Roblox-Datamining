@@ -72,8 +72,23 @@ return function(p1, p2, p3, AudioDeviceOutput, Services, p4)
 		end
 	end
 	
+	local GetUserMutedFunction = P8.getUserMuted
+	
+	local _ = function(p5, Callback, p6)
+		-- upvalues: Tbl (copy)
+		local Entry = if p6 == nil then nil else Tbl[p6]
+		
+		if Entry == nil then return end
+		local CallbackResult = Callback(p5)
+		
+		if Entry.userMuted ~= CallbackResult then
+			Entry.controller.audio.setMasterMuted(CallbackResult)
+			Entry.userMuted = CallbackResult
+		end
+	end
+	
 	local function reconcile(p5)
-		-- upvalues: p1 (copy), v1 (ref), p2 (copy), FFlagMomentsRenderPostAssetsModule (copy), Tbl (copy), MomentId (ref), CreateController (copy), Flag (ref), scheduleDecodeRetry (copy), Signal2 (copy), Now (copy), p3 (copy)
+		-- upvalues: p1 (copy), v1 (ref), p2 (copy), FFlagMomentsRenderPostAssetsModule (copy), Tbl (copy), MomentId (ref), CreateController (copy), Flag (ref), scheduleDecodeRetry (copy), Signal2 (copy), Now (copy), GetUserMutedFunction (copy), p3 (copy)
 		local Items = p1.getItems(p5)
 		local ActiveIndex = p1.getActiveIndex(p5)
 		local PlaybackActive = p1.getPlaybackActive(p5)
@@ -118,6 +133,7 @@ return function(p1, p2, p3, AudioDeviceOutput, Services, p4)
 				local Controller = CreateController(ResolveResults[i2])
 				local config = {
 					active = nil,
+					userMuted = nil,
 					decoded = false,
 					recordedTtff = false,
 					decodeStartedAt = nil,
@@ -160,29 +176,46 @@ return function(p1, p2, p3, AudioDeviceOutput, Services, p4)
 		if Flag1 then
 			local Controllers = {}
 			
-			for i3, value1 in Tbl do
-				Controllers[i3] = value1.controller
+			for i4, value2 in Tbl do
+				Controllers[i4] = value2.controller
 			end
 			Signal2(Controllers)
 		end
-		for i4, value2 in Tbl do
-			local IsEntry = t1[i4] == true
+		for i5, value3 in Tbl do
+			local IsEntry = t1[i5] == true
 			
-			if IsEntry and not value2.decoded then
-				value2.decodeStartedAt = Now()
-				value2.controller.decode()
-				value2.decoded = true
-			elseif not IsEntry and value2.decoded then
-				value2.controller.releaseDecoder()
-				value2.decoded = false
+			if IsEntry and not value3.decoded then
+				value3.decodeStartedAt = Now()
+				value3.controller.decode()
+				value3.decoded = true
+			elseif not IsEntry and value3.decoded then
+				value3.controller.releaseDecoder()
+				value3.decoded = false
 			end
 		end
-		for i5, value3 in Tbl do
-			local IsMomentIdMatch = i5 == MomentId1
+		for i3, value1 in Tbl do
+			local IsIMatch = i3 == MomentId1
+			local IsActiveMatch = value1.active == IsIMatch
 			
-			if value3.active ~= IsMomentIdMatch then
-				value3.controller.setActive(IsMomentIdMatch)
-				value3.active = IsMomentIdMatch
+			if not IsActiveMatch then
+				value1.controller.setActive(IsIMatch)
+				value1.active = IsIMatch
+				IsActiveMatch = GetUserMutedFunction == nil
+			end
+			if not IsActiveMatch then
+				value1.userMuted = nil
+			end
+		end
+		if GetUserMutedFunction ~= nil then
+			local Entry1 = if MomentId1 == nil then nil else Tbl[MomentId1]
+			
+			if Entry1 ~= nil then
+				local UserMuted = GetUserMutedFunction(p5)
+				
+				if Entry1.userMuted ~= UserMuted then
+					Entry1.controller.audio.setMasterMuted(UserMuted)
+					Entry1.userMuted = UserMuted
+				end
 			end
 		end
 		local Entry = if MomentId1 == nil then nil else Tbl[MomentId1]

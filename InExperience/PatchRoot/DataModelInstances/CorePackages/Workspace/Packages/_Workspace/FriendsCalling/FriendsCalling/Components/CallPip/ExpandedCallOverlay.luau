@@ -151,14 +151,14 @@ return function(p1)
 				Pill = ReactModule.createElement(View, {
 					tag = "row align-y-center gap-medium auto-xy padding-medium radius-circle bg-over-media-0"
 				}, {
-					Message = ReactModule.createElement(IconButton, {
+					Message = if p1.onOpenChat then ReactModule.createElement(IconButton, {
 						LayoutOrder = 1,
 						isCircular = true,
 						testId = "friends-calling-pip-message",
 						icon = IconName.SpeechBubbleAlignCenter,
 						onActivated = p1.onOpenChat,
 						size = InputSize.Large
-					}),
+					}) else nil,
 					Speaker = ReactModule.createElement(IconButton, {
 						LayoutOrder = 2,
 						isCircular = true,

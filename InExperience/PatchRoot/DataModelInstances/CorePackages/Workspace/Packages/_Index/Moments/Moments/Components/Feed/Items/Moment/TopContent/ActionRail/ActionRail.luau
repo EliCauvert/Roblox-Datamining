@@ -27,13 +27,15 @@ local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsCommentsIxpEnabled = SharedFlagsModule.FFlagMomentsCommentsIxpEnabled
 local FFlagMomentsServeEDPVideos = SharedFlagsModule.FFlagMomentsServeEDPVideos
 local UseConfigurationModule = require(Moments.Hooks.useConfiguration)
+local FeedMuteToggleContainerModule = require(Moments.Components.FeedMuteToggle.FeedMuteToggleContainer)
+local GetFeedMuteVariantModule = require(Moments.Components.FeedMuteToggle.getFeedMuteVariant)
 local UseShareMomentModule = require(Moments.Share.useShareMoment)
 local UseCommentActionImpressionModule = require(script.Parent.useCommentActionImpression)
 local ArrowThickToRight = BuilderIconsModule.Icon.ArrowThickToRight
 local SpeechBubbleAlignLeft = BuilderIconsModule.Icon.SpeechBubbleAlignLeft
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: ReactUtilsModule (copy), MomentContextModule (copy), UseSignalStateFunction (copy), GetMomentsCapabilitiesFunction (copy), UseShareMomentModule (copy), UseSignalBindingFunction (copy), FFlagMomentsComments (copy), FFlagMomentsOptimisticProfilePending (copy), UseConfigurationModule (copy), UseMomentsSessionFunction (copy), GetMomentsPreferencesStoreModule (copy), UseCommentCapabilitiesModule (copy), FFlagMomentsServeEDPVideos (copy), FFlagMomentsCommentsIxpEnabled (copy), UseCommentActionImpressionModule (copy), ReactModule (copy), ReactionButtonModule (copy), RailItemModule (copy), SpeechBubbleAlignLeft (copy), ArrowThickToRight (copy), ContextualMenuModule (copy), FFlagMomentsRecommendationContentTypeModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), FFlagMomentsActionRailSpacingModule (copy), FFlagMomentsActionRailNarrowWidthModule (copy), View (copy)
+	-- upvalues: ReactUtilsModule (copy), MomentContextModule (copy), UseSignalStateFunction (copy), GetMomentsCapabilitiesFunction (copy), UseShareMomentModule (copy), UseSignalBindingFunction (copy), FFlagMomentsComments (copy), FFlagMomentsOptimisticProfilePending (copy), GetFeedMuteVariantModule (copy), UseConfigurationModule (copy), UseMomentsSessionFunction (copy), GetMomentsPreferencesStoreModule (copy), UseCommentCapabilitiesModule (copy), FFlagMomentsServeEDPVideos (copy), FFlagMomentsCommentsIxpEnabled (copy), UseCommentActionImpressionModule (copy), ReactModule (copy), ReactionButtonModule (copy), RailItemModule (copy), SpeechBubbleAlignLeft (copy), ArrowThickToRight (copy), ContextualMenuModule (copy), FFlagMomentsRecommendationContentTypeModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), View (copy), FeedMuteToggleContainerModule (copy), FFlagMomentsActionRailSpacingModule (copy), FFlagMomentsActionRailNarrowWidthModule (copy)
 	local NextOrder = ReactUtilsModule.createNextOrder()
 	local UseMomentResult = MomentContextModule.useMoment()
 	local Store = UseMomentResult.store
@@ -50,7 +52,8 @@ return ReactModule.memo(function(Frame)
 	local UseSignalStateResult2_1 = UseSignalStateResult2 or IsIsPending
 	local FeedItemId = if Frame.moment == nil or Frame.moment.recommendationMetadata == nil then nil else Frame.moment.recommendationMetadata.feedItemId
 	local UseSignalStateResult2_1_1 = UseSignalStateResult2_1 or (FeedItemId == nil or FeedItemId == "")
-	local FeedMuteEnabled = UseConfigurationModule("feed_mute_enabled", false)
+	local FeedMuteVariantModule = GetFeedMuteVariantModule()
+	local NoFeedMuteVariantModule: boolean = UseConfigurationModule("feed_mute_enabled", false) and FeedMuteVariantModule == nil
 	local FeedMuteButtonAnalyticsEnabled = UseConfigurationModule("feed_mute_button_analytics_enabled", false)
 	local UseMomentsSessionResult = UseMomentsSessionFunction()
 	local MomentsPreferencesStoreModule = GetMomentsPreferencesStoreModule(false)
@@ -117,7 +120,7 @@ return ReactModule.memo(function(Frame)
 	end
 	if Frame.moment ~= nil then
 		t.ContextualMenu = ReactModule.createElement(ContextualMenuModule, {
-			isFeedMuteEnabled = FeedMuteEnabled,
+			isFeedMuteEnabled = NoFeedMuteVariantModule,
 			isFeedMuteButtonAnalyticsEnabled = FeedMuteButtonAnalyticsEnabled,
 			isDisabled = UseSignalStateResult2,
 			layoutOrder = NextOrder(),
@@ -125,6 +128,15 @@ return ReactModule.memo(function(Frame)
 			contentType = if FFlagMomentsRecommendationContentTypeModule then Data.contentType else nil,
 			momentStore = if FFlagMomentsCreatorAnalyticsModule then Store else nil,
 			playbackVolume = UseMemoResult
+		})
+	end
+	if FeedMuteVariantModule == "UnderMore" then
+		t.ContextualMenu = ReactModule.createElement(View, {
+			tag = "col align-x-center gap-xsmall auto-xy",
+			LayoutOrder = NextOrder()
+		}, {
+			ContextualMenu = t.ContextualMenu,
+			FeedMuteToggle = ReactModule.createElement(FeedMuteToggleContainerModule, { placement = "UnderMore", LayoutOrder = NextOrder() })
 		})
 	end
 	return ReactModule.createElement(View, {

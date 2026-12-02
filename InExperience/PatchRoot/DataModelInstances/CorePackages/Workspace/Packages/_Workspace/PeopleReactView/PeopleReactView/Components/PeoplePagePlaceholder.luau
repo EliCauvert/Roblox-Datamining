@@ -7,7 +7,6 @@ local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
 local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local FFlagFixVirtualizedGridNumItems = require(Parent.PeopleService).getService("Flags").FFlagFixVirtualizedGridNumItems
 local ConstantsModule = require(PeopleReactView.Constants)
 local FFlagPeopleListButtonOverflowModule = require(PeopleReactView.Flags.FFlagPeopleListButtonOverflow)
 local UseCardWidthModule = require(PeopleReactView.Hooks.useCardWidth)
@@ -20,7 +19,7 @@ local ScaledMAXCARDCOLUMNS = ConstantsModule.PEOPLEPAGE.PEOPLE_CARDS.MAX_CARD_CO
 local PLACEHOLDERROWCOUNT = ConstantsModule.PEOPLEPAGE.PERSON_ROW.PLACEHOLDER_ROW_COUNT
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), UsePeopleWindowWidthModule (copy), FFlagPeopleListButtonOverflowModule (copy), IsPeoplePageCompactModule (copy), UseScaledValueFunction (copy), ConstantsModule (copy), ResolveMinimumCardWidthModule (copy), UseCardWidthModule (copy), ReactModule (copy), GetPersonCardHeightModule (copy), View (copy), ScaledMAXCARDCOLUMNS (copy), GetPersonRowPlaceholderTagModule (copy), PLACEHOLDERROWCOUNT (copy), FFlagFixVirtualizedGridNumItems (copy)
+	-- upvalues: UseTokensFunction (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), UsePeopleWindowWidthModule (copy), FFlagPeopleListButtonOverflowModule (copy), IsPeoplePageCompactModule (copy), UseScaledValueFunction (copy), ConstantsModule (copy), ResolveMinimumCardWidthModule (copy), UseCardWidthModule (copy), ReactModule (copy), GetPersonCardHeightModule (copy), View (copy), ScaledMAXCARDCOLUMNS (copy), GetPersonRowPlaceholderTagModule (copy), PLACEHOLDERROWCOUNT (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Medium = UseTokensResult.Gap.Medium
 	local IsUseDeviceOrientationResultMatch = UseDeviceOrientationFunction() == RobloxAppEnumsModule.DeviceOrientationMode.Portrait
@@ -123,17 +122,13 @@ return ReactModule.memo(function(p1)
 		testId = "peoplePagePlaceholder",
 		tag = {
 			["col size-full-0 auto-y padding-bottom-small"] = true,
-			["gap-large"] = not FFlagFixVirtualizedGridNumItems,
 			["padding-x-medium"] = not IsUseDeviceOrientationResultMatch
 		},
 		ref = if FFlagPeopleListButtonOverflowModule then UsePeopleWindowWidthModuleResult2 else nil
 	}, {
 		Header = ReactModule.createElement(View, {
-			LayoutOrder = 1,
-			tag = {
-				["col gap-large size-full-0 auto-y"] = true,
-				["padding-bottom-large"] = FFlagFixVirtualizedGridNumItems
-			}
+			tag = "col gap-large size-full-0 auto-y padding-bottom-large",
+			LayoutOrder = 1
 		}, {
 			CoreButtons = ReactModule.createElement(View, {
 				tag = "row gap-large size-full-0 auto-y",

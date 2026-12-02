@@ -10,6 +10,8 @@ local EditProfileScreenViewAdapterModule = require(Parent.EditProfile.EditProfil
 local EditProfileToastScreenModule = require(Parent.EditProfile.EditProfileToastScreen)
 local EditProfileBackgroundContainerModule = require(ProfilePlatform.Components.EditProfileBackgroundContainer)
 local CommunityVerificationModalModule = require(ProfilePlatform.Components.CommunityVerificationModal)
+local FFlagEnableGroupHeader = require(Parent.SharedFlags).FFlagEnableGroupHeader
+local CommunityVerificationModalRouteModule = if FFlagEnableGroupHeader then require(ProfilePlatform.Components.CommunityVerificationModal.CommunityVerificationModalRoute) else nil
 local InspectAvatarSheetContainerModule = require(ProfilePlatform.Components.InspectAvatar.InspectAvatarSheetContainer)
 local PurchaseConfirmationModalModule = require(ProfilePlatform.Components.InspectAvatar.PurchaseConfirmationModal)
 local InsufficientRobuxDialogModule = require(ProfilePlatform.Components.InspectAvatar.InsufficientRobuxDialog)
@@ -97,7 +99,7 @@ local List = {
 if require(ProfilePlatform.Flags.FFlagEnableCommunityVerificationModal) then
 	table.insert(List, {
 		[EnumsModule.Screens.CommunityVerificationModal] = {
-			screen = CommunityVerificationModalModule,
+			screen = if FFlagEnableGroupHeader then CommunityVerificationModalRouteModule else CommunityVerificationModalModule,
 			navigationOptions = NavigationOptions
 		}
 	})

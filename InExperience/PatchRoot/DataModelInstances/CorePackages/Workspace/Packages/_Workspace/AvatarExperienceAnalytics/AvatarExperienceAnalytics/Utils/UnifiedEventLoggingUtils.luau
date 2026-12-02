@@ -2,8 +2,6 @@
 local CoreGui = game:GetService("CoreGui")
 local DashModule = require(Parent.Dash)
 local UnifiedEventLogConstantsModule = require(script.Parent.Parent.UnifiedEventLogConstants)
-local FFlagAXMISEnableMultiShoppingUnifiedEvents = require(Parent.AvatarExperienceFlags).FFlagAXMISEnableMultiShoppingUnifiedEvents
-local FFlagCleanupTenFootUiPaddingAndAnalytics = require(Parent.SharedFlags).FFlagCleanupTenFootUiPaddingAndAnalytics
 
 local function getParentScrollingFrames(ScrollingFrame, List)
 	-- upvalues: getParentScrollingFrames (copy)
@@ -35,7 +33,7 @@ local UnifiedEventLoggingUtils = {
 	end
 }
 
-if FFlagAXMISEnableMultiShoppingUnifiedEvents then
+if require(Parent.AvatarExperienceFlags).FFlagAXMISEnableMultiShoppingUnifiedEvents then
 	function UnifiedEventLoggingUtils.getFieldsToSendFromInstanceAttributes(List)
 		-- upvalues: UnifiedEventLoggingUtils (copy)
 		local t = {}
@@ -81,7 +79,7 @@ function UnifiedEventLoggingUtils.getElementSizeAndPosition(Frame: Frame)
 end
 
 function UnifiedEventLoggingUtils.getScreenSize(p1)
-	-- upvalues: CoreGui (copy), FFlagCleanupTenFootUiPaddingAndAnalytics (copy)
+	-- upvalues: CoreGui (copy)
 	local Frame = nil
 	local ScreenGui = p1:FindFirstAncestorOfClass("ScreenGui")
 	
@@ -93,13 +91,6 @@ function UnifiedEventLoggingUtils.getScreenSize(p1)
 		
 		if MainAppScreenSurfaceGui and MainAppScreenSurfaceGui:IsA("SurfaceGui") then
 			Frame = MainAppScreenSurfaceGui
-		elseif not FFlagCleanupTenFootUiPaddingAndAnalytics then
-			local TenFootUiSurfaceGuiFolder = CoreGui:FindFirstChild("TenFootUiSurfaceGuiFolder")
-			local RootViewSurfaceSurfaceGui = if TenFootUiSurfaceGuiFolder then TenFootUiSurfaceGuiFolder:FindFirstChild("RootViewSurface_SurfaceGui") else nil
-			
-			if RootViewSurfaceSurfaceGui and RootViewSurfaceSurfaceGui:IsA("SurfaceGui") then
-				Frame = RootViewSurfaceSurfaceGui
-			end
 		end
 	end
 	return {

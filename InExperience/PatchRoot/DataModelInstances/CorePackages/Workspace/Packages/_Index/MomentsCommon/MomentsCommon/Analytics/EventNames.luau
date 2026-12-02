@@ -4,6 +4,7 @@
 	FeedShareButtonPressed = "FeedShareButtonPressed",
 	FeedMuteButtonPressed = "FeedMuteButtonPressed",
 	FeedUnmuteButtonPressed = "FeedUnmuteButtonPressed",
+	FeedMuteButtonImpression = "FeedMuteButtonImpression",
 	FeedExperienceJoinAttempted = "FeedExperienceJoinAttempted",
 	FeedExperienceJoinImpression = "FeedExperienceJoinImpression",
 	FeedExperienceTeleportFailed = "FeedExperienceTeleportFailed",

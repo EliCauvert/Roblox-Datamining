@@ -9,8 +9,10 @@ local EmitRecommendationActionModule = require(Moments.Analytics.emitRecommendat
 local EmitRecommendationPreferenceModule = require(Moments.Analytics.emitRecommendationPreference)
 local _ = require(Moments.SignalTracker)
 local _ = require(script.Parent.FeedTypes)
-local FFlagMomentsComments = require(Parent.SharedFlags).FFlagMomentsComments
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsCreatorFollowPreferenceModule = require(Moments.Flags.FFlagMomentsCreatorFollowPreference)
+local FFlagMomentsAvatarRecommendationActions = SharedFlagsModule.FFlagMomentsAvatarRecommendationActions
 local config = {
 	AddReaction = ConstantsModule.RecommendationActionType.AddReaction,
 	RemoveReaction = ConstantsModule.RecommendationActionType.RemoveReaction,
@@ -19,7 +21,10 @@ local config = {
 	Join = ConstantsModule.RecommendationActionType.Play,
 	Comment = if FFlagMomentsComments then ConstantsModule.RecommendationActionType.Comment else nil,
 	CommentDelete = if FFlagMomentsComments then ConstantsModule.RecommendationActionType.CommentDelete else nil,
-	CommentSectionOpen = if FFlagMomentsComments then ConstantsModule.RecommendationActionType.CommentSectionOpen else nil
+	CommentSectionOpen = if FFlagMomentsComments then ConstantsModule.RecommendationActionType.CommentSectionOpen else nil,
+	AvatarOutfitTryOn = if FFlagMomentsAvatarRecommendationActions then ConstantsModule.RecommendationActionType.AvatarOutfitTryOn else nil,
+	AvatarOutfitBuyScreenOpen = if FFlagMomentsAvatarRecommendationActions then ConstantsModule.RecommendationActionType.AvatarOutfitBuyScreenOpen else nil,
+	Purchase = if FFlagMomentsAvatarRecommendationActions then ConstantsModule.RecommendationActionType.Purchase else nil
 }
 local config1 = { AddFollow = true, RemoveFollow = true }
 local config2 = {
@@ -39,7 +44,7 @@ local function _(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: EmitRecommendationImpressionModule (copy), config (copy), config1 (copy), config3 (copy), Analytics (copy), EmitRecommendationActionModule (copy), FFlagMomentsComments (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), EmitRecommendationPreferenceModule (copy), ConstantsModule (copy), config2 (copy)
+	-- upvalues: EmitRecommendationImpressionModule (copy), config (copy), config1 (copy), config3 (copy), Analytics (copy), EmitRecommendationActionModule (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), EmitRecommendationPreferenceModule (copy), ConstantsModule (copy), config2 (copy)
 	local GetMomentsSessionIdFunction = p1.getMomentsSessionId
 	local SignalTracker = p1.signalTracker
 	local FeedType = p1.feedType
@@ -62,7 +67,7 @@ return function(p1)
 			end
 		end,
 		logAction = function(p2, p3, p4)
-			-- upvalues: config (upval), SignalTracker (copy), config1 (upval), config3 (upval), Analytics (upval), EmitRecommendationActionModule (upval), FFlagMomentsComments (upval), GetMomentsSessionIdFunction (copy), FeedType (copy)
+			-- upvalues: config (upval), SignalTracker (copy), config1 (upval), config3 (upval), Analytics (upval), EmitRecommendationActionModule (upval), FFlagMomentsComments (upval), GetMomentsSessionIdFunction (copy), FFlagMomentsAvatarRecommendationActions (upval), FeedType (copy)
 			local Entry = config[p2]
 			
 			if Entry == nil then
@@ -87,6 +92,9 @@ return function(p1)
 					actionWeight = p4.actionWeight,
 					contentType = p3.contentType,
 					commentSectionOpenDurationSeconds = if FFlagMomentsComments then p4.commentSectionOpenDurationSeconds else nil,
+					avatarOutfitTryOnDurationSeconds = if FFlagMomentsAvatarRecommendationActions then p4.avatarOutfitTryOnDurationSeconds else nil,
+					avatarOutfitBuyScreenOpenDurationSeconds = if FFlagMomentsAvatarRecommendationActions then p4.avatarOutfitBuyScreenOpenDurationSeconds else nil,
+					robuxSpent = if FFlagMomentsAvatarRecommendationActions then p4.robuxSpent else nil,
 					feedType = FeedType
 				})
 				

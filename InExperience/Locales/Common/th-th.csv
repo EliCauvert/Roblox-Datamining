@@ -343,7 +343,7 @@ Common.UGCValidation.ErrorLabel.HSRAssetInvalidRoot,ทรัพยากร Wra
 Common.UGCValidation.ErrorLabel.HSRDataNotReady,ไม่มีข้อมูล HSR สำหรับ '{InstancePath}' โปรดลองอีกครั้ง
 Common.UGCValidation.ErrorLabel.HSRMeshIdValidationError,เกิดข้อผิดพลาดในระหว่างการตรวจสอบ ID เมช HSR สำหรับ '{InstancePath}'
 Common.UGCValidation.ErrorLabel.HSRMeshIdsMismatch,ตรวจพบข้อมูล HSR ที่ไม่ถูกต้องสำหรับ '{InstancePath}' โปรดสร้างทรัพยากรอีกครั้งโดยใช้เครื่องมือทดลองความพอดีของไอเท็มเสริม แล้วลองอีกครั้ง
-Common.UGCValidation.ErrorLabel.HrdBone_OutOfBounds,กระดูก {bonePath} อยู่ห่างจาก Meshpart {partName} มากเกินไป โปรดปรับให้อยู่ใกล้ขอบเขตขนาดของ Meshpart มากขึ้น
+Common.UGCValidation.ErrorLabel.HrdBone_OutOfBounds,กระดูก {bonePath} อยู่ห่างจาก MeshPart {partName} มากเกินไป โปรดปรับให้อยู่ใกล้ขอบเขตขนาดของ MeshPart มากขึ้น
 Common.UGCValidation.ErrorLabel.HrdBone_TooCloseToParent,กระดูก {bonePath} อยู่ใกล้กับส่วนหลักมากเกินไป โปรดปรับตำแหน่งของกระดูกเล็กน้อย
 Common.UGCValidation.ErrorLabel.HrdBone_TransformNotIdentity,กระดูก {bonePath} มีคุณสมบัติการแปรสภาพ แต่ยังไม่เปิดให้อัปโหลดในมาร์เก็ตเพลส โปรดรีเซ็ตค่าเป็น CFrame ตั้งต้น
 Common.UGCValidation.ErrorLabel.HrdCheck_BoneNotMappedInHRD,อนุญาตให้ใช้กระดูก {boneName} แต่คุณต้องแมปกระดูกนี้อย่างชัดเจนใน HumanoidRigDescription หรือ DigitsRigDescription
@@ -440,7 +440,7 @@ Common.UGCValidation.ErrorLabel.TextureSize_FailedToLoad,โหลดข้อ�
 Common.UGCValidation.ErrorLabel.TextureSize_TooBig,ความละเอียดของพื้นผิว {Width}x{Height} px ที่พบใน '{FullName}' มีค่าสูงกว่าขนาดสูงสุดที่รองรับได้ที่ {MaxSize}x{MaxSize} px สำหรับช่อง '{FieldName}'
 Common.UGCValidation.ErrorLabel.ThumbnailInvalidTarget,ทรัพยากรเป้าหมายสำหรับการสร้างภาพขนาดย่อไม่ถูกต้อง คาดว่าจะเป็น '{ExpectedTarget}'
 Common.UGCValidation.ErrorLabel.ThumbnailOutsideView,ตำแหน่งของทรัพยากร '{InstancePath}' อยู่นอกมุมมองกล้องของภาพขนาดย่อ ย้ายตำแหน่งของทรัพยากรนั้นไปที่กึ่งกลางมุมมองกล้อง
-Common.UGCValidation.ErrorLabel.UnallowedFacsJoints,Meshpart ของศีรษะมีการเคลื่อนไหวใบหน้าสำหรับ {jointName} ซึ่งไม่สามารถใช้ใน FACs ได้ โปรดตั้งชื่อข้อต่อนี้ใหม่แล้วนำเข้าศีรษะของคุณอีกครั้ง
+Common.UGCValidation.ErrorLabel.UnallowedFacsJoints,MeshPart ของศีรษะมีการเคลื่อนไหวใบหน้าสำหรับ {jointName} ซึ่งไม่สามารถใช้ใน FACs ได้ โปรดตั้งชื่อข้อต่อนี้ใหม่แล้วนำเข้าศีรษะของคุณอีกครั้ง
 Common.UGCValidation.ErrorLabel.UnallowedJointSkinned,ส่วนของร่างกาย {partName} Skin อยู่กับข้อต่อเสมือน {jointName} ซึ่งไม่ได้เป็นส่วนหนึ่งของ Schema R15plus
 Common.UGCValidation.ErrorLabel.UnsupportedCreatorType,"ไม่รองรับประเภทครีเอเตอร์ CreatorType: {CreatorType}, CreatorId: {CreatorId}"
 Common.UGCValidation.ErrorLabel.VertexColors_NotOpaque,พบสีจุดยอดที่ไม่ถูกต้องในเมชโมเดล '{MeshName}' คุณต้องแก้ไขแผนที่สีให้เป็นสีขาว{TransparencyNote}ทั้งหมด แล้วลองอีกครั้ง
@@ -628,6 +628,9 @@ CoreScripts.Ads.Label.InExperienceDisclosureDynamic,Roblox ไม่ได้ใ
 CoreScripts.Ads.Label.InExperienceDisclosureDynamicWithPayer,Roblox ไม่ได้ใช้ข้อมูลทางพฤติกรรมเพื่อแสดงโฆษณานี้ โฆษณาที่แสดงให้คุณเห็นอ้างอิงมาจากข้อมูลต่างๆ ได้แก่ ประเภทอุปกรณ์ ตำแหน่งที่ตั้ง และอายุเพื่อให้สามารถแสดงโฆษณาที่เหมาะสมและเกี่ยวข้องกับคุณได้ ผู้โฆษณาคือ {AdvertiserName} โฆษณานี้ได้รับการชำระเงินโดย {PayerName}
 CoreScripts.Ads.Label.InExperienceDisclosureStatic,Roblox ไม่ได้ใช้ข้อมูลทางพฤติกรรมเพื่อแสดงโฆษณานี้ โฆษณาที่แสดงให้คุณเห็นอ้างอิงจากข้อมูลต่างๆ ได้แก่ ประเภทอุปกรณ์ ตำแหน่งที่ตั้ง และอายุเพื่อให้สามารถแสดงโฆษณาที่เหมาะสมและเกี่ยวข้องกับคุณได้
 CoreScripts.Ads.Label.InappropriateAd,การโฆษณาที่ไม่เหมาะสม
+CoreScripts.Ads.Label.InterstitialAdDisclosure,"โฆษณาที่คุณเห็นนี้อ้างอิงจากปัจจัยที่ไม่ใช่ข้อมูลส่วนบุคคล ซึ่งอาจรวมถึงข้อมูลอุปกรณ์ ตำแหน่งที่ตั้ง และอายุ เพื่อแสดงเนื้อหาที่เหมาะสมแก่คุณ หากต้องการเปลี่ยนการตั้งค่าโฆษณา โปรดไปที่หน้า ""ความเป็นส่วนตัวและระดับความเหมาะสมของเนื้อหา"" ในส่วนการตั้งค่าในบัญชีของคุณ"
+CoreScripts.Ads.Label.InterstitialAdPaidForBy,โดยมี {PayerName} เป็นผู้ชำระค่าสนับสนุน
+CoreScripts.Ads.Label.InterstitialLeaveWarning,การดำเนินการนี้อาจตัดการเชื่อมต่อกับประสบการณ์ปัจจุบันของคุณ และทำให้คุณไม่สามารถเข้าร่วมเซิร์ฟเวอร์เดิมกับเพื่อนได้อีกในภายหลัง
 CoreScripts.Ads.Label.ReportAd,รายงานเกี่ยวกับโฆษณา
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,นี่เป็นโฆษณาตัวอย่าง โฆษณาจริงจะปรากฏในประสบการณ์ของคุณ
 CoreScripts.Ads.Label.RewardedVideoExitConfirmation,อีกนิดเดียวก็จะได้รับรางวัลแล้ว! คุณแน่ใจหรือไม่ว่าคุณต้องการออก?
@@ -1160,9 +1163,9 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,คำอธิบาย
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
-CoreScripts.PublishAssetPrompt.DisclaimerAvatar,ฉันยอมรับว่าประสบการณ์นี้จะส่งไอเท็มสำหรับอวาตาร์ของฉันไปยังทีมกลั่นกรองและอัปโหลดไปยังการสร้างสรรค์ของฉัน
-CoreScripts.PublishAssetPrompt.DisclaimerEmote,ฉันยอมรับว่าประสบการณ์นี้จะส่งท่าทางของฉันไปยังทีมกลั่นกรองและอัปโหลดไปยังการสร้างสรรค์ของฉัน
-CoreScripts.PublishAssetPrompt.DisclaimerImage,"ฉันยอมรับว่าประสบการณ์นี้จะส่งภาพของฉันไปยังทีมกลั่นกรองและอัปโหลดไปยังการสร้างสรรค์ของฉัน โดยความเป็นส่วนตัวของภาพจะถูกตั้งค่าเป็น ""การใช้งานแบบเปิด"" ครีเอเตอร์หรือเกมใดๆ จึงสามารถนำไปใช้ได้"
+CoreScripts.PublishAssetPrompt.DisclaimerAvatar,ฉันยอมรับว่าประสบการณ์นี้จะส่งไอเท็มสำหรับอวาตาร์ของฉันไปยังทีมกลั่นกรองและอัปโหลดไปยังงานสร้างสรรค์ของฉัน
+CoreScripts.PublishAssetPrompt.DisclaimerEmote,ฉันยอมรับว่าประสบการณ์นี้จะส่งท่าทางของฉันไปยังทีมกลั่นกรองและอัปโหลดไปยังงานสร้างสรรค์ของฉัน
+CoreScripts.PublishAssetPrompt.DisclaimerImage,"ฉันยอมรับว่าประสบการณ์นี้จะส่งภาพของฉันไปยังทีมกลั่นกรองและอัปโหลดไปยังงานสร้างสรรค์ของฉัน โดยความเป็นส่วนตัวของภาพจะถูกตั้งค่าเป็น ""การใช้งานแบบเปิด"" ครีเอเตอร์หรือเกมใดๆ จึงสามารถนำไปใช้ได้"
 CoreScripts.PublishAssetPrompt.DisclaimerModel,เราจะตรวจสอบไอเท็มที่สร้าง คุณอาจไม่ได้รับเงินคืนสำหรับไอเท็มที่ถูกปฏิเสธเนื่องจากไม่เป็นไปตามมาตรฐานชุมชน
 CoreScripts.PublishAssetPrompt.InvalidDescription,คำอธิบายไม่ถูกต้อง
 CoreScripts.PublishAssetPrompt.InvalidName,ชื่อไม่ถูกต้อง
@@ -1184,7 +1187,7 @@ CoreScripts.PublishAssetPrompt.UndefinedError,มีปัญหาบางอ�
 CoreScripts.PublishAvatarPrompt.BodyName,ชื่อร่างกาย
 CoreScripts.PublishAvatarPrompt.BuyCreation,ซื้อผลงานสร้างสรรค์
 CoreScripts.PublishAvatarPrompt.Close,
-CoreScripts.PublishAvatarPrompt.LeaveCreationTitle,ออกจากการสร้างสรรค์?
+CoreScripts.PublishAvatarPrompt.LeaveCreationTitle,ออกจากงานสร้างสรรค์?
 CoreScripts.PublishAvatarPrompt.Pan,เลื่อน
 CoreScripts.PublishAvatarPrompt.PurchaseCompleteDescription,คุณสามารถดูไอเท็มของคุณได้ในคลังไอเท็มเมื่อการดำเนินการเสร็จสิ้นลงแล้ว
 CoreScripts.PublishAvatarPrompt.ResetView,
@@ -1579,7 +1582,7 @@ Feature.Avatar.BackgroundGeneration.Action.View,
 Feature.Avatar.BackgroundGeneration.Action.ViewExclusiveBackgrounds,
 Feature.Avatar.BackgroundGeneration.Description.CreateBackgroundsWithPlus,สร้างพื้นหลังเมื่อสมัคร Plus
 Feature.Avatar.BackgroundGeneration.Description.DiscardDialog,พื้นหลังของคุณยังไม่ได้เผยแพร่ หากออกตอนนี้ พื้นหลังนั้นจะหายไป
-Feature.Avatar.BackgroundGeneration.Description.ReadyToUse,การสร้างสรรค์ของคุณพร้อมให้ใช้แล้ว
+Feature.Avatar.BackgroundGeneration.Description.ReadyToUse,งานสร้างสรรค์ของคุณพร้อมให้ใช้แล้ว
 Feature.Avatar.BackgroundGeneration.Description.ReviewBeforePublish,พื้นหลังนี้สร้างขึ้นด้วย AI เมื่อมีการเผยแพร่ จะถือว่าคุณยืนยันว่าพื้นหลังนี้เป็นไปตามมาตรฐานชุมชนของ Roblox และไม่ได้ใช้เนื้อหาที่คุณไม่มีสิทธิ์ การดำเนินการดังกล่าวจะต้องผ่านการตรวจสอบก่อนที่พื้นหลังนี้จะปรากฏในคลังไอเท็มของคุณ ไอเท็มที่เผยแพร่แล้วจะไม่สามารถแก้ไขได้
 Feature.Avatar.BackgroundGeneration.Description.ReviewBeforeUpload,พื้นหลังนี้สร้างขึ้นด้วย AI เมื่อมีการอัปโหลด จะถือว่าคุณยืนยันว่าพื้นหลังนี้เป็นไปตามมาตรฐานชุมชนของ Roblox และไม่ได้ใช้เนื้อหาที่คุณไม่มีสิทธิ์ การดำเนินการดังกล่าวจะต้องผ่านการตรวจสอบก่อนที่พื้นหลังนี้จะปรากฏในคลังไอเท็มของคุณ ไอเท็มที่อัปโหลดแล้วจะไม่สามารถแก้ไขได้
 Feature.Avatar.BackgroundGeneration.Description.UnlockExclusiveBackgrounds,ปลดล็อคพื้นหลังสุดพิเศษฟรีเมื่อสมัคร Plus
@@ -2626,6 +2629,7 @@ Feature.Build.Message.InvitesLoadFailed,ไม่สามารถโหลด�
 Feature.Build.Message.LimitBelowSpend,วันนี้คุณใช้ไปแล้ว {ALREADY_SPENT} Robux ตั้งวงเงินให้มีมูลค่าไม่น้อยกว่าจำนวนดังกล่าว
 Feature.Build.Message.LinkCopied,คัดลอกลิงก์ไปยังคลิปบอร์ดแล้ว
 Feature.Build.Message.LoadingVersions,กำลังโหลดประวัติเวอร์ชัน...
+Feature.Build.Message.MakeGamesByChatting,มีไอเดียสร้างเกมใช่ไหม? เร็วๆ นี้คุณจะทำให้เกมเป็นจริงได้ แค่แชทบอก
 Feature.Build.Message.NoAssetsFound,ยังไม่มีทรัพยากรในนี้
 Feature.Build.Message.NoCapturesAvailable,ยังไม่มีภาพที่จับไว้
 Feature.Build.Message.NoDescriptionProvided,ไม่มีคำอธิบาย
@@ -2689,6 +2693,7 @@ Feature.Build.Title.AdsStatsEmptyFree,สร้างโฆษณาแรกข
 Feature.Build.Title.ArchiveThisGame,เก็บเกมนี้ถาวรใช่ไหม?
 Feature.Build.Title.AssetLibrary,คลัง
 Feature.Build.Title.Audience,กลุ่มเป้าหมาย
+Feature.Build.Title.BuildComingSoon,Build ใกล้เปิดให้ใช้แล้ว
 Feature.Build.Title.BuildQuestion,Build มีคำถาม
 Feature.Build.Title.BuildQuestions,Build มีอะไรจะถาม
 Feature.Build.Title.BuildUnavailable,Build ไม่พร้อมใช้งาน
@@ -2717,6 +2722,7 @@ Feature.Build.Title.NoMonetizationPasses,คุณยังไม่ได้ส
 Feature.Build.Title.NoMonetizationProducts,เริ่มสร้างรายได้ในเกมของคุณ
 Feature.Build.Title.NoMonetizationSubscriptions,คุณยังไม่ได้สร้างระบบสมัครสมาชิกเลย
 Feature.Build.Title.NoRobuxForUsage,ไม่มี Robux เหลือสำหรับโควต้าการใช้งาน Build
+Feature.Build.Title.PastedText,ข้อความที่วางไว้
 Feature.Build.Title.PickCampaign,เลือกระยะเวลา
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,เราเพิ่มเพื่อนต่อไปนี้เป็นผู้ทดลองเล่นระยะแรกไม่ได้:
@@ -2738,7 +2744,7 @@ Feature.Build.Title.VersionInfo,ข้อมูลเวอร์ชัน
 Feature.Build.Title.VersionNumber,เวอร์ชัน {VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,มีอะไรให้บ้าง?
-Feature.BuyRobux.Action.ContentPersonalization,การปรับแต่งเนื้อหา
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.Call.Error.Description.Generic,
 Feature.Captures.Action.Allow,อนุญาต
 Feature.Captures.Action.AllowPhotoAccessAccepted,
@@ -3753,8 +3759,10 @@ Feature.GameJoin.Description.DifferentServer,คุณจะเริ่มใ�
 Feature.GameJoin.Label.PlayTogether,คุณเล่นด้วยกันได้
 Feature.GameJoin.Label.PlayTogetherSoon,คุณจะเล่นด้วยกันได้เร็วๆ นี้
 Feature.GameJoin.Label.Played,เล่นแล้ว
+Feature.GameJoin.Label.PlayedExperience,เล่น <b>{experienceName}</b> แล้ว
 Feature.GameJoin.Label.PlayedWith,เล่นกับ
 Feature.GameJoin.Label.RecentCoplay,คุณเพิ่งเล่นด้วยกันเมื่อไม่นานมานี้
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> เล่น <b>{experienceName}</b> แล้ว
 Feature.GamePage.Action.BackToTop,กลับไปด้านบน
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -3827,7 +3835,6 @@ Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,ยังไม่ได้ลงประวัติ
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,ชื่อเดิม
 Feature.Groups.Label.SearchMyGroups,ค้นหาชุมชนของฉัน
@@ -3963,7 +3970,7 @@ Feature.InExperienceShop.Label.Active,
 Feature.InExperienceShop.Label.BonusItem,ไอเท็มโบนัส
 Feature.InExperienceShop.Label.BuyGamePass,ซื้อบัตรผ่านเกม
 Feature.InExperienceShop.Label.BuyNow,ซื้อตอนนี้เลย
-Feature.InExperienceShop.Label.ContentPersonalization,
+Feature.InExperienceShop.Label.ContentPersonalization,การปรับแต่งเนื้อหา
 Feature.InExperienceShop.Label.DescriptionWithTime,{description} {timeRemaining}
 Feature.InExperienceShop.Label.EndTime,สิ้นสุดใน {timeRemaining}
 Feature.InExperienceShop.Label.FreeTrial,ทดลองใช้ฟรี
@@ -4214,7 +4221,7 @@ Feature.Moments.Title.EngagementNewComments,
 Feature.Moments.Title.EngagementReactionMilestone,โมเมนต์ของคุณเริ่มเป็นที่สนใจแล้ว
 Feature.Moments.Title.GenerateTextFeedbackReason,มีอะไรผิดพลาด?
 Feature.Moments.Title.GenerateTextOptions,
-Feature.Moments.Title.LeaveMomentCreation,ต้องการออกจากการสร้างสรรค์โมเมนต์ใช่ไหม?
+Feature.Moments.Title.LeaveMomentCreation,ต้องการออกจากงานสร้างสรรค์โมเมนต์ใช่ไหม?
 Feature.Moments.Title.MomentRemoved,
 Feature.Moments.Title.ReportPost,รายงานโพสต์
 Feature.Moments.Title.UnfollowConfirmationDialog,เลิกติดตาม @{username} ใช่ไหม?
@@ -4424,7 +4431,7 @@ Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
 Feature.Profile.Label.IsMakingGameIn,กำลังสร้างเกมใน
 Feature.Profile.Label.IsMakingGameInBuild,กำลังสร้างเกมใน Build
-Feature.Profile.Label.NoBioYet,
+Feature.Profile.Label.NoBioYet,ยังไม่ได้ลงประวัติ
 Feature.Profile.Label.NoPreviousName,ไม่มีชื่อเดิม
 Feature.Profile.Label.NoSocialLink,ยังไม่มีลิงก์โซเชียล
 Feature.Profile.Label.PlayedTogetherInGameDescription,เคยเล่นด้วยกันใน {experience_name}
@@ -4758,6 +4765,8 @@ Feature.SettingsHub.Prompt.JoinedVoiceChatV2,
 Feature.SettingsHub.Prompt.JoinedVoiceChatV3,คุณเชื่อมต่อกับการแชทด้วยเสียงแล้ว
 Feature.SettingsHub.Prompt.LeaveVoiceChatV2,คุณได้ยกเลิกการเชื่อมต่อกับการแชทด้วยเสียงแล้ว
 Feature.SettingsHub.Prompt.MicAndCameraUseSuspended,การใช้งานไมโครโฟนและกล้องถูกระงับ
+Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy,ไมโครโฟนเปิดอยู่
+Feature.SettingsHub.Prompt.MicPermissionDenied,
 Feature.SettingsHub.Prompt.MicUseSuspended,การใช้ไมโครโฟนถูกระงับ
 Feature.SettingsHub.Prompt.MicrophonePermission,
 Feature.SettingsHub.Prompt.NeedCameraAccess,ต้องการเข้าถึงกล้อง
@@ -4779,7 +4788,9 @@ Feature.SettingsHub.Prompt.Subtitle.GoToAccountInfo,ไปที่การต�
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell1,พูดคุยกับคนอื่นๆ เพื่อความสนุกที่มากยิ่งขึ้น ให้สิทธิ์ Roblox ในการเข้าถึงไมโครโฟนของคุณเพื่อทำการพูดคุย คุณคือผู้ควบคุม — ปิดเสียงของตนเองหรือคนอื่นๆ ได้ตลอดเวลา
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell2,พูดคุยกับคนอื่นๆ เพื่อความสนุกที่มากยิ่งขึ้น คุณคือผู้ควบคุม — ปิดเสียงของตนเองหรือคนอื่นๆ ได้ตลอดเวลา
 Feature.SettingsHub.Prompt.Subtitle.JoinVoiceLater,คุณสามารถเข้าร่วมการแชทด้วยเสียงในภายหลังได้ตลอดเวลาจากเมนู Roblox
+Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo,เราจะประมวลผลและลบเสียงของคุณตามนโยบายความเป็นส่วนตัวของเรา
 Feature.SettingsHub.Prompt.Subtitle.MicAndCamera,ระบบของเราตรวจพบพฤติกรรมที่อาจเป็นการละเมิดมาตรฐานชุมชนของเรา เพื่อเป็นการป้องกันเราได้ปิดการเข้าถึงการแชทด้วยเสียงและอวาตาร์ของคุณชั่วคราว
+Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied,
 Feature.SettingsHub.Prompt.Subtitle.Microphone,ระบบของเราตรวจพบพฤติกรรมที่อาจเป็นการละเมิดมาตรฐานชุมชนของเรา เพื่อเป็นการป้องกันเราได้ปิดการเข้าถึงการแชทด้วยเสียงของคุณชั่วคราว
 Feature.SettingsHub.Prompt.Subtitle.MicrophonePermission,หากต้องการแชทด้วยเสียง โปรดไปที่การตั้งค่าระบบปฏิบัติการ (OS) ของคุณเพื่ออนุญาตให้ Roblox ใช้ไมโครโฟน
 Feature.SettingsHub.Prompt.Subtitle.MuteAnyoneAnytime,คุณสามารถปิดเสียงใครก็ได้ทุกเมื่อ
@@ -5049,6 +5060,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + อ�
 Feature.UniversalShareSheet.Response.SharedMessage,ส่งข้อความแล้ว
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + อีก {N} คน
+Feature.UserLibrary.Label.Library,ไลบรารี
 Feature.VIPServer.Message.TooManyFreeServersOnGame,คุณไม่สามารถเพิ่มเซิร์ฟเวอร์ส่วนตัวฟรีในเกมนี้ได้อีก
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,คุณไม่สามารถเพิ่มเซิร์ฟเวอร์ส่วนตัวฟรีที่เปิดใช้งานอยู่ได้อีก โปรดปิดใช้งานบางเซิร์ฟเวอร์ก่อน
 Feature.VerificationUpsell.Action.AddPhone,เพิ่มหมายเลขโทรศัพท์

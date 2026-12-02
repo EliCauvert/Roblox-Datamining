@@ -1,4 +1,7 @@
 ﻿local CorePackages = game:GetService("CorePackages")
+local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
+local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
+local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TModule = require(CorePackages.Packages.t)
@@ -213,6 +216,12 @@ function AssetDescriptionTextBox.didMount(p1)
 	p1.tryFocusTextBox()
 end
 
-return RoactRoduxModule.connect(function(p1)
+local function mapStateToProps(p1)
 	return { assetType = p1.promptRequest.promptInfo.assetType }
-end)(AssetDescriptionTextBox)
+end
+
+local function mapSignalsToProps(p1, p2)
+	return { assetType = p1.getAssetType(p2) }
+end
+
+return if FFlagUseSignalsForPublishAssetPromptModule then ConnectIECPromptWrapperModule(mapSignalsToProps)(AssetDescriptionTextBox) else RoactRoduxModule.connect(mapStateToProps)(AssetDescriptionTextBox)

@@ -23,6 +23,7 @@ local MakeViewGroupPageModule = require(ProfilePlatform.Utils.makeViewGroupPage)
 local OpenViewGroupPageModule = require(ProfilePlatform.Utils.openViewGroupPage)
 local NotifyCommunityMembershipChangedModule = require(ProfilePlatform.Utils.notifyCommunityMembershipChanged)
 local FFlagEnableGroupSidebarSdui = require(Parent.SharedFlags).FFlagEnableGroupSidebarSdui
+local FFlagEnableGroupHeader = require(Parent.SharedFlags).FFlagEnableGroupHeader
 local ProfileTypes = EnumsModule.ProfileTypes
 local ShareName: string = `{Url.BASE_URL}share/g/%s`
 
@@ -75,25 +76,29 @@ return {
 		}
 	end,
 	[EnumsModule.ProfileActions.CancelJoinCommunityRequest] = function(p1)
-		-- upvalues: ButtonVariant (copy), EnumsModule (copy), ProfileTypes (copy), EventNamesModule (copy), GroupsNetworkingModule (copy), RefreshProfilePlatformModule (copy)
+		-- upvalues: ButtonVariant (copy), EnumsModule (copy), ProfileTypes (copy), EventNamesModule (copy), GroupsNetworkingModule (copy), RefreshProfilePlatformModule (copy), FFlagEnableGroupHeader (copy), NotifyCommunityMembershipChangedModule (copy)
 		return {
 			variant = ButtonVariant.Standard,
 			text = p1.localized[EnumsModule.ProfileActions.CancelJoinCommunityRequest],
 			onActivated = {
 				[ProfileTypes.Community] = function()
-					-- upvalues: p1 (copy), EventNamesModule (upval), GroupsNetworkingModule (upval), RefreshProfilePlatformModule (upval), EnumsModule (upval)
+					-- upvalues: p1 (copy), EventNamesModule (upval), GroupsNetworkingModule (upval), RefreshProfilePlatformModule (upval), EnumsModule (upval), FFlagEnableGroupHeader (upval), NotifyCommunityMembershipChangedModule (upval)
 					p1.analytics.fireAnalyticsEvent(EventNamesModule.CTAButtonCancelJoinCommunityRequest, {
 						buttonSurface = p1.buttonSurface,
 						btnContext = p1.profileWrapperContext.sourceInfo.source
 					})
 					
 					return p1.dispatch(GroupsNetworkingModule.CancelJoinGroupRequest.API({ groupId = p1.profileId, userId = p1.localUserId })):andThen(function()
-						-- upvalues: p1 (upval), RefreshProfilePlatformModule (upval), EnumsModule (upval)
+						-- upvalues: p1 (upval), RefreshProfilePlatformModule (upval), EnumsModule (upval), FFlagEnableGroupHeader (upval), NotifyCommunityMembershipChangedModule (upval)
 						p1.dispatch(RefreshProfilePlatformModule({
 							profileType = p1.profileType,
 							profileId = p1.profileId,
 							components = { EnumsModule.Components.Actions }
 						}))
+						
+						if FFlagEnableGroupHeader then
+							NotifyCommunityMembershipChangedModule()
+						end
 					end)
 				end
 			}

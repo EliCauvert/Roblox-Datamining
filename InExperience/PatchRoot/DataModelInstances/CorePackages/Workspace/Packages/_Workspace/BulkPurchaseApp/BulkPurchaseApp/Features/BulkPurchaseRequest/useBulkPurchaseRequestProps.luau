@@ -42,7 +42,6 @@ local GetRobuxStoreUrlModule = require(BulkPurchaseApp.Utils.getRobuxStoreUrl)
 local GetGuiObjectIsObscuredModule = require(BulkPurchaseApp.Utils.getGuiObjectIsObscured)
 local ReportBulkPurchaseRequestCountersModule = require(BulkPurchaseApp.Utils.reportBulkPurchaseRequestCounters)
 local FFlagFixVP8143Module = require(BulkPurchaseApp.Flags.FFlagFixVP8143)
-local FFlagBulkPurchaseReportCountersModule = require(BulkPurchaseApp.Flags.FFlagBulkPurchaseReportCounters)
 local GetItemResultsFromResponseModule = require(script.Parent.Utils.getItemResultsFromResponse)
 local GetCommonItemStatusModule = require(script.Parent.Utils.getCommonItemStatus)
 local HandleEconomicRestrictionErrorModule = require(script.Parent.Utils.handleEconomicRestrictionError)
@@ -57,7 +56,7 @@ local FIntBlackbirdUpsellMaxPriceForDiscountInclusive = SharedFlagsModule.FIntBl
 local _ = require(script.Parent.BulkPurchaseRequest)
 
 return function()
-	-- upvalues: UseDispatchFunction (copy), UseSelectorFunction (copy), SelectBulkPurchaseRequestStateModule (copy), SelectPurchaseResultsModule (copy), SelectOrderRequestModule (copy), SelectOptionsModule (copy), SelectItemDataModule (copy), FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), ReactModule (copy), RobloxSubscriptionSignals (copy), SignalsReactModule (copy), MarketplaceService (copy), BulkPurchaseEndedModule (copy), BulkPurchaseDisablePurchaseModule (copy), IsErrorReasonContainsEconomicRestrictionsFunction (copy), HandleEconomicRestrictionErrorModule (copy), GetItemResultsFromResponseModule (copy), GetCommonItemStatusModule (copy), FFlagAXMoreBulkPurchaseCountersModule (copy), ReportBulkPurchaseRequestCountersModule (copy), BulkPurchaseCountersEnumModule (copy), BulkPurchaseSucceededModule (copy), BulkPurchasePromptStateEnumModule (copy), FFlagBulkPurchaseReportCountersModule (copy), ItemStatusToErrorCodeMapModule (copy), BulkPurchaseFailedModule (copy), ErrorCodeEnumModule (copy), GetPaymentPlatformModule (copy), PaymentPlatformEnumModule (copy), SharedFlagsModule (copy), Parent (copy), WebViewUtilsModule (copy), GetRobuxStoreUrlModule (copy), UseAppPolicyFunction (copy), GetRobloxSubscriptionProductsFunction (copy), MutedErrorFunction (copy), FIntBlackbirdUpsellMinPriceForDiscountInclusive (copy), FIntBlackbirdUpsellMaxPriceForDiscountInclusive (copy), RobloxSubscriptionPurchaseAppModule (copy), RobloxSubscriptionFlowCompleteReason (copy), SurfaceName (copy), SurfaceContext (copy), PurchasePromptModule (copy), FFlagAXAddOffersToBulkPurchaseModule (copy), FFlagFixVP8143Module (copy), RunService (copy), GetGuiObjectIsObscuredModule (copy), StarterGui (copy), FFlagBulkPurchaseTestPurchaseHintModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseSelectorFunction (copy), SelectBulkPurchaseRequestStateModule (copy), SelectPurchaseResultsModule (copy), SelectOrderRequestModule (copy), SelectOptionsModule (copy), SelectItemDataModule (copy), FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), ReactModule (copy), RobloxSubscriptionSignals (copy), SignalsReactModule (copy), MarketplaceService (copy), BulkPurchaseEndedModule (copy), BulkPurchaseDisablePurchaseModule (copy), IsErrorReasonContainsEconomicRestrictionsFunction (copy), HandleEconomicRestrictionErrorModule (copy), GetItemResultsFromResponseModule (copy), GetCommonItemStatusModule (copy), FFlagAXMoreBulkPurchaseCountersModule (copy), ReportBulkPurchaseRequestCountersModule (copy), BulkPurchaseCountersEnumModule (copy), BulkPurchaseSucceededModule (copy), BulkPurchasePromptStateEnumModule (copy), ItemStatusToErrorCodeMapModule (copy), BulkPurchaseFailedModule (copy), ErrorCodeEnumModule (copy), GetPaymentPlatformModule (copy), PaymentPlatformEnumModule (copy), SharedFlagsModule (copy), Parent (copy), WebViewUtilsModule (copy), GetRobuxStoreUrlModule (copy), UseAppPolicyFunction (copy), GetRobloxSubscriptionProductsFunction (copy), MutedErrorFunction (copy), FIntBlackbirdUpsellMinPriceForDiscountInclusive (copy), FIntBlackbirdUpsellMaxPriceForDiscountInclusive (copy), RobloxSubscriptionPurchaseAppModule (copy), RobloxSubscriptionFlowCompleteReason (copy), SurfaceName (copy), SurfaceContext (copy), PurchasePromptModule (copy), FFlagAXAddOffersToBulkPurchaseModule (copy), FFlagFixVP8143Module (copy), RunService (copy), GetGuiObjectIsObscuredModule (copy), StarterGui (copy), FFlagBulkPurchaseTestPurchaseHintModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseSelectorResult = UseSelectorFunction(SelectBulkPurchaseRequestStateModule)
 	local UseSelectorResult1 = UseSelectorFunction(SelectPurchaseResultsModule)
@@ -81,8 +80,8 @@ return function()
 		UseDispatchResult(BulkPurchaseEndedModule())
 	end
 	
-	local function v58()
-		-- upvalues: FFlagAXAddPlusUpsellToBulkPurchaseModule (upval), UseDispatchResult (copy), BulkPurchaseDisablePurchaseModule (upval), MarketplaceService (upval), UseSelectorResult2 (copy), UseSelectorResult3 (copy), IsErrorReasonContainsEconomicRestrictionsFunction (upval), HandleEconomicRestrictionErrorModule (upval), GetItemResultsFromResponseModule (upval), UseSelectorResult4 (copy), GetCommonItemStatusModule (upval), FFlagAXMoreBulkPurchaseCountersModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), BulkPurchaseSucceededModule (upval), BulkPurchasePromptStateEnumModule (upval), FFlagBulkPurchaseReportCountersModule (upval), ItemStatusToErrorCodeMapModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
+	local function v57()
+		-- upvalues: FFlagAXAddPlusUpsellToBulkPurchaseModule (upval), UseDispatchResult (copy), BulkPurchaseDisablePurchaseModule (upval), MarketplaceService (upval), UseSelectorResult2 (copy), UseSelectorResult3 (copy), IsErrorReasonContainsEconomicRestrictionsFunction (upval), HandleEconomicRestrictionErrorModule (upval), GetItemResultsFromResponseModule (upval), UseSelectorResult4 (copy), GetCommonItemStatusModule (upval), FFlagAXMoreBulkPurchaseCountersModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), BulkPurchaseSucceededModule (upval), BulkPurchasePromptStateEnumModule (upval), ItemStatusToErrorCodeMapModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
 		if FFlagAXAddPlusUpsellToBulkPurchaseModule then
 			UseDispatchResult(BulkPurchaseDisablePurchaseModule())
 		end
@@ -102,26 +101,21 @@ return function()
 			
 			if CommonItemStatusModule then
 				if CommonItemStatusModule == Enum.MarketplaceItemPurchaseStatus.Success then
-					if FFlagBulkPurchaseReportCountersModule then
-						ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchaseSucceededCounter)
-					end
+					ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchaseSucceededCounter)
 					UseDispatchResult(BulkPurchaseSucceededModule(BulkPurchasePromptStateEnumModule.Success, ItemResultsFromResponseModule))
 					
 					return
-				else
-					if FFlagBulkPurchaseReportCountersModule then
-						if FFlagAXMoreBulkPurchaseCountersModule then
-							ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchaseFailedCounter, {
-								errorCode = tostring(ItemStatusToErrorCodeMapModule[CommonItemStatusModule])
-							})
-						else
-							ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchaseFailedCounter)
-						end
-					end
-					UseDispatchResult(BulkPurchaseFailedModule(ItemStatusToErrorCodeMapModule[CommonItemStatusModule]))
-					
-					return
 				end
+				if FFlagAXMoreBulkPurchaseCountersModule then
+					ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchaseFailedCounter, {
+						errorCode = tostring(ItemStatusToErrorCodeMapModule[CommonItemStatusModule])
+					})
+				else
+					ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchaseFailedCounter)
+				end
+				UseDispatchResult(BulkPurchaseFailedModule(ItemStatusToErrorCodeMapModule[CommonItemStatusModule]))
+				
+				return
 			else
 				if FFlagAXMoreBulkPurchaseCountersModule then
 					ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchasePartialSuccessCounter)
@@ -139,7 +133,7 @@ return function()
 		end
 	end
 	
-	local function v59()
+	local function v58()
 		-- upvalues: GetPaymentPlatformModule (upval), PaymentPlatformEnumModule (upval), SharedFlagsModule (upval), Parent (upval), WebViewUtilsModule (upval), GetRobuxStoreUrlModule (upval), UseDispatchResult (copy), BulkPurchaseEndedModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
 		local PaymentPlatformModule = GetPaymentPlatformModule()
 		
@@ -197,19 +191,15 @@ return function()
 			UseSelectorResult.items
 		})
 		UseResult = ReactModule.useCallback(function()
-			-- upvalues: FFlagBulkPurchaseReportCountersModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), RobloxSubscriptionPurchaseAppModule (upval), RobloxSubscriptionFlowCompleteReason (upval), BatchPurchaseAuthToken (ref), UseDispatchResult (copy), BulkPurchaseDisablePurchaseModule (upval), MarketplaceService (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval), SurfaceName (upval), SurfaceContext (upval)
-			if FFlagBulkPurchaseReportCountersModule then
-				ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchasePlusUpsellInitatedCounter)
-			end
+			-- upvalues: ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), RobloxSubscriptionPurchaseAppModule (upval), RobloxSubscriptionFlowCompleteReason (upval), BatchPurchaseAuthToken (ref), UseDispatchResult (copy), BulkPurchaseDisablePurchaseModule (upval), MarketplaceService (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval), SurfaceName (upval), SurfaceContext (upval)
+			ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchasePlusUpsellInitatedCounter)
 			RobloxSubscriptionPurchaseAppModule.initiateRobloxSubscriptionPurchase({ showBackButton = false }, {
 				onFlowComplete = function(UpsellPurchaseFailed)
-					-- upvalues: RobloxSubscriptionFlowCompleteReason (upval), BatchPurchaseAuthToken (upval), UseDispatchResult (upval), BulkPurchaseDisablePurchaseModule (upval), FFlagBulkPurchaseReportCountersModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), MarketplaceService (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
+					-- upvalues: RobloxSubscriptionFlowCompleteReason (upval), BatchPurchaseAuthToken (upval), UseDispatchResult (upval), BulkPurchaseDisablePurchaseModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), MarketplaceService (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
 					if UpsellPurchaseFailed == RobloxSubscriptionFlowCompleteReason.UpsellPurchaseSucceeded and BatchPurchaseAuthToken then
 						UseDispatchResult(BulkPurchaseDisablePurchaseModule())
+						ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchasePlusUpsellSucceededCounter)
 						
-						if FFlagBulkPurchaseReportCountersModule then
-							ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchasePlusUpsellSucceededCounter)
-						end
 						if not pcall(function()
 							-- upvalues: MarketplaceService (upval), BatchPurchaseAuthToken (upval)
 							MarketplaceService:RefreshBulkPurchase(BatchPurchaseAuthToken)
@@ -217,7 +207,7 @@ return function()
 							UseDispatchResult(BulkPurchaseFailedModule(ErrorCodeEnumModule.Generic))
 						end
 					end
-					if FFlagBulkPurchaseReportCountersModule and UpsellPurchaseFailed == RobloxSubscriptionFlowCompleteReason.UpsellPurchaseFailed then
+					if UpsellPurchaseFailed == RobloxSubscriptionFlowCompleteReason.UpsellPurchaseFailed then
 						ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchasePlusUpsellFailedCounter)
 					end
 				end
@@ -275,7 +265,7 @@ return function()
 		ownedItems = UseSelectorResult.ownedItems,
 		unpurchasableItems = UseSelectorResult.unpurchasableItems,
 		onClose = OnClose,
-		onAccept = if Balance < TotalCost then v59 else v58,
+		onAccept = if Balance < TotalCost then v58 else v57,
 		totalCost = UseSelectorResult.totalCost,
 		isDisabled = FFlagFixVP8143Module and v2 or (#UseSelectorResult.items == 0 or FFlagAXAddPlusUpsellToBulkPurchaseModule and UseSelectorResult.disablePurchase == true),
 		purchaseButtonRef = if FFlagFixVP8143Module then UseRefResult else nil,

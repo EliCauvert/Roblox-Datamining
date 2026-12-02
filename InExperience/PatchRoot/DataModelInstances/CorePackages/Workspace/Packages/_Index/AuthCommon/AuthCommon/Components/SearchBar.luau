@@ -34,17 +34,18 @@ end
 
 function LoginSearchBar.render(p1)
 	-- upvalues: RoactModule (copy), ImageSetLabel (copy), GetImageDataFunction (copy), AppFonts (copy)
-	local Offset: number = p1.props.Size.Y.Offset
-	local IconSize = p1.props.IconSize
-	local TextColor3 = p1.props.TextColor3
+	local Props = p1.props
+	local Offset: number = Props.Size.Y.Offset
+	local IconSize = Props.IconSize
+	local TextColor3 = Props.TextColor3
 	
 	return RoactModule.createElement(ImageSetLabel, {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		Size = p1.props.Size,
-		Position = p1.props.Position,
+		Size = Props.Size,
+		Position = Props.Position,
 		Image = GetImageDataFunction("LuaApp/buttons/buttonFill") or "LuaApp/buttons/buttonFill",
-		ImageColor3 = p1.props.ImageColor3,
+		ImageColor3 = Props.ImageColor3,
 		ScaleType = Enum.ScaleType.Slice,
 		SliceCenter = Rect.new(8, 8, 9, 9)
 	}, {
@@ -59,14 +60,14 @@ function LoginSearchBar.render(p1)
 		SearchInput = RoactModule.createElement("TextBox", {
 			Size = UDim2.new(1, -Offset - 10, 1, 0),
 			Position = UDim2.new(0, Offset, 0, 0),
-			TextSize = p1.props.TextSize,
+			TextSize = Props.TextSize,
 			TextColor3 = TextColor3,
-			PlaceholderText = p1.props.PlaceholderText,
-			PlaceholderColor3 = p1.props.PlaceholderColor3,
+			PlaceholderText = Props.PlaceholderText,
+			PlaceholderColor3 = Props.PlaceholderColor3,
 			Font = AppFonts.default:getDefault(),
 			TextXAlignment = p1.state.longText and Enum.TextXAlignment.Right or Enum.TextXAlignment.Left,
 			BackgroundTransparency = 1,
-			Text = p1.props.Text,
+			Text = Props.Text,
 			ClearTextOnFocus = false,
 			ClipsDescendants = true,
 			[RoactModule.Change.Text] = p1.searchTextChanged

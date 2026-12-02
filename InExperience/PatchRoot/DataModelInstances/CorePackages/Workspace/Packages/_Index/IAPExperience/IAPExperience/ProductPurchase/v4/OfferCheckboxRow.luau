@@ -13,10 +13,9 @@ local BuilderIconsModule = require(Parent.BuilderIcons)
 local UseRemainingTimeTextFunction = require(Parent.InExperienceOffers).Hooks.useRemainingTimeText
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FFlagEnableInExperienceOfferExpiryBadge = require(Parent.SharedFlags).FFlagEnableInExperienceOfferExpiryBadge
-local UpdateOfferExpiryBadgeBoxShape = game:DefineFastFlag("UpdateOfferExpiryBadgeBoxShape", false)
 
 return function(Frame: Frame)
-	-- upvalues: UseTokensFunction (copy), UseRemainingTimeTextFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), Checkbox (copy), FoundationModule (copy), FFlagEnableInExperienceOfferExpiryBadge (copy), Badge (copy), BuilderIconsModule (copy), IconVariant (copy), IconPosition (copy), BadgeVariant (copy), UpdateOfferExpiryBadgeBoxShape (copy), BadgeShape (copy)
+	-- upvalues: UseTokensFunction (copy), UseRemainingTimeTextFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), Checkbox (copy), FoundationModule (copy), FFlagEnableInExperienceOfferExpiryBadge (copy), Badge (copy), BuilderIconsModule (copy), IconVariant (copy), IconPosition (copy), BadgeVariant (copy), BadgeShape (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseRemainingTimeTextResult = UseRemainingTimeTextFunction(Frame.expirationTimeUtc)
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -51,7 +50,7 @@ return function(Frame: Frame)
 			},
 			text = UseLocalizationResult.endTime,
 			variant = BadgeVariant.Standard,
-			shape = if UpdateOfferExpiryBadgeBoxShape then BadgeShape.Box else nil
+			shape = BadgeShape.Box
 		}) else nil
 	})
 end

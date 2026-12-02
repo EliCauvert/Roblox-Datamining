@@ -1,4 +1,5 @@
-﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local VRService = game:GetService("VRService")
+local ExpChat = script:FindFirstAncestor("ExpChat")
 local ExpChatSharedModule = require(ExpChat.Parent.ExpChatShared)
 local ConfigModule = require(ExpChat.Config)
 local ChatLayoutOffsetsChangedModule = require(ExpChat.Actions.ChatLayoutOffsetsChanged)
@@ -13,24 +14,29 @@ local FFlagExpChatRightShiftRobloxIconIxpEnabledModule = require(Flags.FFlagExpC
 local FFlagExpChatRightShiftUnibarIxpEnabledModule = require(Flags.FFlagExpChatRightShiftUnibarIxpEnabled)
 local FFlagExpChatRightShiftLogExposureModule = require(Flags.FFlagExpChatRightShiftLogExposure)
 local LogChatWindowLayoutExposureModule = require(script.Parent.logChatWindowLayoutExposure)
+
+local function isMobilePlatform(Platform): boolean
+	-- upvalues: VRService (copy)
+	return (Platform == Enum.Platform.IOS or Platform == Enum.Platform.Android) and not VRService.VREnabled
+end
+
+local Developer = {
+	WidthScale = 1,
+	HeightScale = 1,
+	HorizontalAlignment = Enum.HorizontalAlignment.Left,
+	VerticalAlignment = Enum.VerticalAlignment.Top
+}
 local Match = {
 	orientation = "Portrait",
 	displaySize = Enum.DisplaySize.Small,
-	deviceType = Enum.DeviceType.Phone,
-	developer = {
-		WidthScale = function(p1: number): boolean
-			return p1 <= 1
-		end
-	}
+	platform = isMobilePlatform,
+	developer = Developer
 }
 local Match1 = {
 	orientation = "Landscape",
 	displaySize = Enum.DisplaySize.Small,
-	deviceType = Enum.DeviceType.Phone,
-	developer = {
-		HorizontalAlignment = Enum.HorizontalAlignment.Left,
-		VerticalAlignment = Enum.VerticalAlignment.Top
-	}
+	platform = isMobilePlatform,
+	developer = Developer
 }
 local ExpChatPortraitWidthIxpLayer = game:DefineFastString("ExpChatPortraitWidthIxpLayer", "User.Communication.ChatOpenedInPortrait.HasChatAccess.UserId")
 local ExpChatRightShiftIxpLayer = game:DefineFastString("ExpChatRightShiftIxpLayer", "User.Communication.ChatOpenedInLandscape.HasChatAccess.UserId")
@@ -58,9 +64,15 @@ return {
 			-- upvalues: FFlagExpChatWindowLayoutRulesModule (copy), FFlagExpChatPortraitWidth92IxpEnabledModule (copy)
 			return FFlagExpChatWindowLayoutRulesModule and FFlagExpChatPortraitWidth92IxpEnabledModule
 		end,
-		applyLayout = function()
-			-- upvalues: ConfigModule (copy)
+		applyLayout = function(p1)
+			-- upvalues: ConfigModule (copy), ExpChatSharedModule (copy), ChatLayoutOffsetsChangedModule (copy)
 			ConfigModule.ChatWindowSize = UDim2.fromScale(0.92, ConfigModule.ChatWindowSize.Y.Scale)
+			local Floored = math.floor(p1.viewportSizeInPoints.X * 0.07999999999999996 / 2)
+			local Store = ExpChatSharedModule.context.store
+			
+			if Store then
+				Store:dispatch(ChatLayoutOffsetsChangedModule({ HorizontalOffset = Floored }))
+			end
 		end
 	},
 	{

@@ -15,6 +15,8 @@ if game:DefineFastFlag("AvatarMoodUseExtractedModules", false) then
 	return
 else
 	local _ = require(CorePackages.Workspace.Packages.CoreScriptsInitializer).CoreLogger:new(script.Name)
+	local AvatarMoodUtilsModule = require(RobloxGui.Modules.AvatarMood.AvatarMoodUtils)
+	local AvatarMoodGuardAnimationInstance = game:DefineFastFlag("AvatarMoodGuardAnimationInstance", false)
 	local Animation = nil
 	local AnimationTrack = nil
 	local Core = Enum.AnimationPriority.Core
@@ -288,34 +290,9 @@ else
 		Animation = nil
 	end
 	
-	local _ = function(_, _, p1, Animator: Animator)
-		-- upvalues: AnimationTrack (ref), Animation (ref), Core (ref), AnimationTrack1 (ref), StoppedConnections (copy), onEmoteTriggered (copy)
-		AnimationTrack = Animator:LoadAnimation(Animation)
-		AnimationTrack.Priority = Core
-		task.delay(0.1, function()
-			-- upvalues: AnimationTrack1 (upval), Animation (upval), AnimationTrack (upval), Animator (copy), Core (upval), StoppedConnections (upval), p1 (copy), onEmoteTriggered (upval)
-			if AnimationTrack1 == nil and Animation then
-				if not AnimationTrack then
-					AnimationTrack = Animator:LoadAnimation(Animation)
-				end
-				if AnimationTrack then
-					AnimationTrack.Priority = Core
-					AnimationTrack:Play()
-				end
-			end
-			if StoppedConnections.localEmote ~= nil then
-				StoppedConnections.localEmote:Disconnect()
-				StoppedConnections.localEmote = nil
-			end
-			StoppedConnections.localEmote = p1.EmoteTriggered:Connect(onEmoteTriggered)
-		end)
-	end
-	
-	local function updateCharacterMoodOnHumanoidAdded(p1, p2, Humanoid)
-		-- upvalues: AnimationTrack (ref), Animation (ref), Core (ref), AnimationTrack1 (ref), StoppedConnections (copy), onEmoteTriggered (copy)
-		local Animator = Humanoid:FindFirstChild("Animator")
-		
-		if Animator then
+	local function updateCharacterMoodOnAnimatorAdded(_, _, Humanoid, Animator: Animator)
+		-- upvalues: AvatarMoodGuardAnimationInstance (copy), Flag (ref), AvatarMoodUtilsModule (copy), Animation (ref), AnimationTrack (ref), Core (ref), AnimationTrack1 (ref), StoppedConnections (copy), onEmoteTriggered (copy)
+		if not AvatarMoodGuardAnimationInstance or Flag and AvatarMoodUtilsModule.isAnimation(Animation) then
 			AnimationTrack = Animator:LoadAnimation(Animation)
 			AnimationTrack.Priority = Core
 			task.delay(0.1, function()
@@ -335,40 +312,34 @@ else
 				end
 				StoppedConnections.localEmote = Humanoid.EmoteTriggered:Connect(onEmoteTriggered)
 			end)
+			
+			return
+		end
+	end
+	
+	local function updateCharacterMoodOnHumanoidAdded(p1, p2, Humanoid)
+		-- upvalues: updateCharacterMoodOnAnimatorAdded (copy), StoppedConnections (copy)
+		local Animator = Humanoid:FindFirstChild("Animator")
+		
+		if Animator then
+			updateCharacterMoodOnAnimatorAdded(p1, p2, Humanoid, Animator)
 		end
 		if StoppedConnections.humanoidAnimatorAdded and StoppedConnections.humanoidAnimatorAdded ~= nil then
 			StoppedConnections.humanoidAnimatorAdded:Disconnect()
 			StoppedConnections.humanoidAnimatorAdded = nil
 		end
-		StoppedConnections.humanoidAnimatorAdded = Humanoid.ChildAdded:Connect(function(Child: Animator)
-			-- upvalues: p1 (copy), p2 (copy), Humanoid (copy), AnimationTrack (upval), Animation (upval), Core (upval), AnimationTrack1 (upval), StoppedConnections (upval), onEmoteTriggered (upval)
+		StoppedConnections.humanoidAnimatorAdded = Humanoid.ChildAdded:Connect(function(Child)
+			-- upvalues: updateCharacterMoodOnAnimatorAdded (upval), p1 (copy), p2 (copy), Humanoid (copy)
 			if Child.Name == "Animator" then
-				AnimationTrack = Child:LoadAnimation(Animation)
-				AnimationTrack.Priority = Core
-				task.delay(0.1, function()
-					-- upvalues: AnimationTrack1 (upval), Animation (upval), AnimationTrack (upval), Child (copy), Core (upval), StoppedConnections (upval), Humanoid (copy), onEmoteTriggered (upval)
-					if AnimationTrack1 == nil and Animation then
-						if not AnimationTrack then
-							AnimationTrack = Child:LoadAnimation(Animation)
-						end
-						if AnimationTrack then
-							AnimationTrack.Priority = Core
-							AnimationTrack:Play()
-						end
-					end
-					if StoppedConnections.localEmote ~= nil then
-						StoppedConnections.localEmote:Disconnect()
-						StoppedConnections.localEmote = nil
-					end
-					StoppedConnections.localEmote = Humanoid.EmoteTriggered:Connect(onEmoteTriggered)
-				end)
+				updateCharacterMoodOnAnimatorAdded(p1, p2, Humanoid, Child)
 			end
 		end)
 	end
 	
 	local function updateCharacterMood(Character, Animation1)
-		-- upvalues: Flag (ref), StoppedConnections (copy), AnimationTrack (ref), Animation (ref), updateCharacterMood (copy), updateCharacterMoodOnHumanoidAdded (copy)
+		-- upvalues: Flag (ref), AvatarMoodGuardAnimationInstance (copy), AvatarMoodUtilsModule (copy), StoppedConnections (copy), AnimationTrack (ref), Animation (ref), updateCharacterMood (copy), updateCharacterMoodOnHumanoidAdded (copy)
 		if Character == nil or Animation1 == nil or not Flag then return end
+		if AvatarMoodGuardAnimationInstance and not AvatarMoodUtilsModule.isAnimation(Animation1) then return end
 		if StoppedConnections.animationInstanceChanged and StoppedConnections.animationInstanceChanged ~= nil then
 			StoppedConnections.animationInstanceChanged:Disconnect()
 			StoppedConnections.animationInstanceChanged = nil
@@ -392,16 +363,25 @@ else
 		if Humanoid then
 			updateCharacterMoodOnHumanoidAdded(Character, Animation1, Humanoid)
 		end
-		StoppedConnections.characterHumanoidAdded = Character.ChildAdded:Connect(function(Child: Humanoid)
-			-- upvalues: updateCharacterMoodOnHumanoidAdded (upval), Character (copy), Animation1 (copy), Humanoid (copy)
-			if Child:IsA("Humanoid") then
-				updateCharacterMoodOnHumanoidAdded(Character, Animation1, Humanoid)
-			end
-		end)
+		if AvatarMoodGuardAnimationInstance then
+			StoppedConnections.characterHumanoidAdded = AvatarMoodUtilsModule.connectHumanoidAdded(Character, function(p1)
+				-- upvalues: updateCharacterMoodOnHumanoidAdded (upval), Character (copy), Animation1 (copy)
+				updateCharacterMoodOnHumanoidAdded(Character, Animation1, p1)
+			end)
+			
+			return
+		else
+			StoppedConnections.characterHumanoidAdded = Character.ChildAdded:Connect(function(Child: Humanoid)
+				-- upvalues: updateCharacterMoodOnHumanoidAdded (upval), Character (copy), Animation1 (copy), Humanoid (copy)
+				if Child:IsA("Humanoid") then
+					updateCharacterMoodOnHumanoidAdded(Character, Animation1, Humanoid)
+				end
+			end)
+		end
 	end
 	
 	function initAvatarMood(Object)
-		-- upvalues: StoppedConnections (copy), Flag (ref), updateCharacterMood (copy), LocalPlayer (copy), AnimationTrack (ref), config (copy), Animation (ref)
+		-- upvalues: StoppedConnections (copy), Flag (ref), updateCharacterMood (copy), LocalPlayer (copy), AnimationTrack (ref), config (copy), Animation (ref), AvatarMoodGuardAnimationInstance (copy)
 		local MoodsEnabled = Object:FindFirstChild("MoodsEnabled")
 		
 		if StoppedConnections.animateScriptMoodAdded ~= nil then
@@ -466,10 +446,10 @@ else
 			Animation = nil
 		end
 		StoppedConnections.animateScriptMoodAdded = Object.ChildAdded:Connect(function(Child)
-			-- upvalues: updateCharacterMood (upval), LocalPlayer (upval), StoppedConnections (upval), Flag (upval)
+			-- upvalues: AvatarMoodGuardAnimationInstance (upval), updateCharacterMood (upval), LocalPlayer (upval), StoppedConnections (upval), Flag (upval)
 			if Child.Name == "mood" then
 				if #Child:GetChildren() > 0 then
-					updateCharacterMood(LocalPlayer.Character, Child:GetChildren()[1])
+					updateCharacterMood(LocalPlayer.Character, if AvatarMoodGuardAnimationInstance then Child:FindFirstChildWhichIsA("Animation") else Child:GetChildren()[1])
 				end
 				if StoppedConnections.moodChildAdded ~= nil then
 					StoppedConnections.moodChildAdded:Disconnect()

@@ -644,6 +644,9 @@ CoreScripts.Ads.Label.InExperienceDisclosureDynamic,"Roblox hat keine Verhaltens
 CoreScripts.Ads.Label.InExperienceDisclosureDynamicWithPayer,"Roblox hat keine Verhaltensdaten verwendet, um diese Werbung zu schalten. Diese Anzeige basiert auf Informationen wie Gerätetyp, Standort und Alter, um dir angemessene und relevante Werbung bereitzustellen. Der Werbetreibende ist {AdvertiserName}. Diese Anzeige wurde von {PayerName} bezahlt."
 CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox hat keine Verhaltensdaten verwendet, um diese Werbung zu schalten. Diese Anzeige basiert auf Informationen wie Gerätetyp, Standort und Alter, um dir angemessene und relevante Werbung bereitzustellen."
 CoreScripts.Ads.Label.InappropriateAd,Unangemessene Anzeige
+CoreScripts.Ads.Label.InterstitialAdDisclosure,"Du siehst diese Werbung auf der Grundlage nicht personalisierter Faktoren, zu denen Geräteinformationen, Standort und Alter gehören können, um dir angemessene Inhalte bereitzustellen. Um deine Werbeeinstellungen zu ändern, gehe unter “Kontoeinstellungen” zur Seite “Datenschutz & Inhaltseinstufung” auf."
+CoreScripts.Ads.Label.InterstitialAdPaidForBy,Dieses Sponsoring wurde von {PayerName} bezahlt.
+CoreScripts.Ads.Label.InterstitialLeaveWarning,"Dies kann dazu führen, dass du von der aktuellen Experience getrennt wirst und später nicht mehr mit deinen Freunden auf denselben Server zurückkehren kannst."
 CoreScripts.Ads.Label.ReportAd,Anzeige melden
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,Dies ist eine Testanzeige. In deiner Experience werden echte Anzeigen geschaltet.
 CoreScripts.Ads.Label.RewardedVideoExitConfirmation,"Du bist kurz davor, dir deine Belohnung zu verdienen! Möchtest du das Spiel wirklich beenden?"
@@ -2568,6 +2571,7 @@ Feature.Build.Message.InvitesLoadFailed,Einladungen konnten nicht geladen werden
 Feature.Build.Message.LimitBelowSpend,"Du hast heute bereits {ALREADY_SPENT} Robux ausgegeben. Lege ein Limit fest, das mindestens genauso hoch ist."
 Feature.Build.Message.LinkCopied,Link in Zwischenablage kopiert
 Feature.Build.Message.LoadingVersions,Versionsverlauf wird geladen …
+Feature.Build.Message.MakeGamesByChatting,Hast du eine Spielidee? Bald kannst du sie einfach durch Chatten verwirklichen.
 Feature.Build.Message.NoAssetsFound,Hier sind noch keine Objekte vorhanden.
 Feature.Build.Message.NoCapturesAvailable,Noch keine Aufnahmen
 Feature.Build.Message.NoDescriptionProvided,Keine Beschreibung vorhanden.
@@ -2631,6 +2635,7 @@ Feature.Build.Title.AdsStatsEmptyFree,Erstelle deine erste Werbung
 Feature.Build.Title.ArchiveThisGame,Dieses Spiel archivieren?
 Feature.Build.Title.AssetLibrary,Bibliothek
 Feature.Build.Title.Audience,Zielgruppe
+Feature.Build.Title.BuildComingSoon,Build ist bald verfügbar
 Feature.Build.Title.BuildQuestion,Build hat eine Frage
 Feature.Build.Title.BuildQuestions,Build hat ein paar Fragen
 Feature.Build.Title.BuildUnavailable,Build ist nicht verfügbar
@@ -2659,6 +2664,7 @@ Feature.Build.Title.NoMonetizationPasses,Du hast keine Pässe erstellt
 Feature.Build.Title.NoMonetizationProducts,"Beginne, in deinem Spiel Einnahmen zu erzielen"
 Feature.Build.Title.NoMonetizationSubscriptions,Du hast keine Abonnements erstellt
 Feature.Build.Title.NoRobuxForUsage,Keine Robux mehr für das Build-Kontingent übrig
+Feature.Build.Title.PastedText,Eingefügter Text
 Feature.Build.Title.PickCampaign,Dauer auswählen
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,Wir konnten einige Freunde nicht als Vorabtester hinzufügen:
@@ -2680,7 +2686,7 @@ Feature.Build.Title.VersionInfo,Versionsinformationen
 Feature.Build.Title.VersionNumber,Version {VERSION}
 Feature.Build.Title.Versions,Versionen
 Feature.Build.Title.WhatsIncluded,Was ist enthalten?
-Feature.BuyRobux.Action.ContentPersonalization,Inhaltsanpassung
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.Call.Error.Description.Generic,
 Feature.Captures.Action.Allow,Erlauben
 Feature.Captures.Action.AllowPhotoAccessAccepted,
@@ -3695,8 +3701,10 @@ Feature.GameJoin.Description.DifferentServer,Ihr werdet auf einem anderen Server
 Feature.GameJoin.Label.PlayTogether,Ihr könnt zusammen spielen
 Feature.GameJoin.Label.PlayTogetherSoon,Ihr könnt bald zusammen spielen
 Feature.GameJoin.Label.Played,Gespielt
+Feature.GameJoin.Label.PlayedExperience,hat <b>{experienceName}</b> gespielt
 Feature.GameJoin.Label.PlayedWith,Gespielt mit
 Feature.GameJoin.Label.RecentCoplay,Ihr habt kürzlich zusammen gespielt
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> hat <b>{experienceName}</b> gespielt 
 Feature.GamePage.Action.BackToTop,Zurück zum Seitenanfang
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -3769,7 +3777,6 @@ Feature.Groups.Label.Member,Mitglied
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,Noch keine Bio.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Vorherige Namen
 Feature.Groups.Label.SearchMyGroups,Meine Communitys durchsuchen
@@ -3905,7 +3912,7 @@ Feature.InExperienceShop.Label.Active,
 Feature.InExperienceShop.Label.BonusItem,Bonusartikel
 Feature.InExperienceShop.Label.BuyGamePass,Spielpass kaufen
 Feature.InExperienceShop.Label.BuyNow,Jetzt kaufen
-Feature.InExperienceShop.Label.ContentPersonalization,
+Feature.InExperienceShop.Label.ContentPersonalization,Inhaltsanpassung
 Feature.InExperienceShop.Label.DescriptionWithTime,{description} {timeRemaining}
 Feature.InExperienceShop.Label.EndTime,Endet in {timeRemaining}
 Feature.InExperienceShop.Label.FreeTrial,Kostenlose Testversion
@@ -4697,6 +4704,8 @@ Feature.SettingsHub.Prompt.JoinedVoiceChatV2,
 Feature.SettingsHub.Prompt.JoinedVoiceChatV3,Du bist mit dem Sprachchat verbunden
 Feature.SettingsHub.Prompt.LeaveVoiceChatV2,Du hast die Verbindung zum Sprachchat getrennt
 Feature.SettingsHub.Prompt.MicAndCameraUseSuspended,Mikrofon- und Kameranutzung gesperrt
+Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy,Das Mikrofon ist aktiv
+Feature.SettingsHub.Prompt.MicPermissionDenied,
 Feature.SettingsHub.Prompt.MicUseSuspended,Mikrofonnutzung gesperrt
 Feature.SettingsHub.Prompt.MicrophonePermission,
 Feature.SettingsHub.Prompt.NeedCameraAccess,Kamerazugriff erforderlich
@@ -4718,7 +4727,9 @@ Feature.SettingsHub.Prompt.Subtitle.GoToAccountInfo,Gehe zu Einstellungen > Kon
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell1,"Sprich mit anderen für noch mehr Spaß. Gib Roblox Zugriff auf dein Mikrofon, um zu sprechen. Du hast die Kontrolle – du kannst jederzeit dich selbst oder andere stummschalten."
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell2,Sprich mit anderen für noch mehr Spaß. Du hast die Kontrolle – du kannst jederzeit dich selbst oder andere stummschalten.
 Feature.SettingsHub.Prompt.Subtitle.JoinVoiceLater,Du kannst den Sprachchat später auch jederzeit über das Roblox-Menü aktivieren.
+Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo,Wir verarbeiten dein Audio und löschen es anschließend gemäß unserer Datenschutzrichtlinie.
 Feature.SettingsHub.Prompt.Subtitle.MicAndCamera,"Unsere Systeme haben Verhalten entdeckt, das möglicherweise gegen unsere Community-Regeln verstößt. Als Vorsichtsmaßnahme haben wir deinen Zugang zum Chat per Voice und Avatar vorübergehend deaktiviert."
+Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied,
 Feature.SettingsHub.Prompt.Subtitle.Microphone,"Unsere Systeme haben Verhalten entdeckt, das möglicherweise gegen unsere Community-Regeln verstößt. Als Vorsichtsmaßnahme haben wir deinen Zugang zum Chat per Voice vorübergehend deaktiviert."
 Feature.SettingsHub.Prompt.Subtitle.MicrophonePermission,"Um mit Stimme zu chatten, gehe zu deinen OS-Einstellungen, um Roblox die Verwendung des Mikrofons zu erlauben"
 Feature.SettingsHub.Prompt.Subtitle.MuteAnyoneAnytime,Du kannst andere jederzeit stummschalten.
@@ -4988,6 +4999,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 we
 Feature.UniversalShareSheet.Response.SharedMessage,Nachricht wurde gesendet
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Nachrichten wurden gesendet
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} weitere
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Du kannst keine zusätzlichen kostenlosen privaten Server für dieses Spiel haben.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Du kannst keine zusätzlichen aktiven kostenlosen privaten Server haben. Bitte deaktiviere erst einige deiner anderen Server.
 Feature.VerificationUpsell.Action.AddPhone,Handy hinzufügen

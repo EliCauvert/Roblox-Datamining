@@ -1,6 +1,7 @@
 ﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local RoactModule = require(Parent.Roact)
+local _ = require(Parent.React)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
 local WithStyleFunction = require(Parent.UIBlox).Style.withStyle
 local PasswordBoxModule = require(AuthCommon.Components.PasswordBox)
@@ -20,27 +21,28 @@ ExtendResult.defaultProps = {
 
 function ExtendResult.render(p1)
 	-- upvalues: GetFFlagEnableAuthStatefulTextInputUpdatesFunction (copy), FFlagAuthTextInputHideEmptyErrorLabel (copy), WithStyleFunction (copy), RoactModule (copy), NormalizeFontFaceFunction (copy), AuthStatefulRoundCornerBorderModule (copy), PasswordBoxModule (copy), FFlagPasswordFieldPlaceholderColorModule (copy), GenericTextBoxModule (copy)
-	local Text = p1.props.text
-	local TextInputType = p1.props.textInputType
-	local TextInputHeight = p1.props.textInputHeight
-	local TextInputListPadding = if GetFFlagEnableAuthStatefulTextInputUpdatesFunction() then p1.props.textInputListPadding else 12
-	local LayoutOrder = p1.props.layoutOrder
-	local BorderState = p1.props.borderState
-	local PlaceholderText = p1.props.placeholderText
-	local OnChangeTextCallback = p1.props.onChangeTextCallback
-	local OnFocused = p1.props.onFocused
-	local OnFocusLost = p1.props.onFocusLost
-	local LabelText = p1.props.labelText
-	local ErrorText = p1.props.errorText
+	local Props = p1.props
+	local Text = Props.text
+	local TextInputType = Props.textInputType
+	local TextInputHeight = Props.textInputHeight
+	local TextInputListPadding = if GetFFlagEnableAuthStatefulTextInputUpdatesFunction() then Props.textInputListPadding else 12
+	local LayoutOrder = Props.layoutOrder
+	local BorderState = Props.borderState
+	local PlaceholderText = Props.placeholderText
+	local OnChangeTextCallback = Props.onChangeTextCallback
+	local OnFocused = Props.onFocused
+	local OnFocusLost = Props.onFocusLost
+	local LabelText = Props.labelText
+	local ErrorText = Props.errorText
 	
 	if FFlagAuthTextInputHideEmptyErrorLabel and ErrorText == "" then
 		ErrorText = nil
 	end
-	local MaxLength = p1.props.maxLength
-	local IsTextInputTypeMatch = p1.props.textInputType == Enum.TextInputType.Password
+	local MaxLength = Props.maxLength
+	local IsTextInputTypeMatch = Props.textInputType == Enum.TextInputType.Password
 	
 	return WithStyleFunction(function(p2)
-		-- upvalues: p1 (copy), RoactModule (upval), LayoutOrder (copy), TextInputListPadding (copy), LabelText (copy), NormalizeFontFaceFunction (upval), AuthStatefulRoundCornerBorderModule (upval), TextInputHeight (copy), GetFFlagEnableAuthStatefulTextInputUpdatesFunction (upval), BorderState (copy), IsTextInputTypeMatch (copy), PasswordBoxModule (upval), Text (copy), PlaceholderText (copy), FFlagPasswordFieldPlaceholderColorModule (upval), OnChangeTextCallback (copy), GenericTextBoxModule (upval), TextInputType (copy), OnFocused (copy), OnFocusLost (copy), MaxLength (copy), ErrorText (ref)
+		-- upvalues: Props (copy), RoactModule (upval), LayoutOrder (copy), TextInputListPadding (copy), LabelText (copy), NormalizeFontFaceFunction (upval), AuthStatefulRoundCornerBorderModule (upval), TextInputHeight (copy), GetFFlagEnableAuthStatefulTextInputUpdatesFunction (upval), BorderState (copy), IsTextInputTypeMatch (copy), PasswordBoxModule (upval), Text (copy), PlaceholderText (copy), FFlagPasswordFieldPlaceholderColorModule (upval), OnChangeTextCallback (copy), GenericTextBoxModule (upval), TextInputType (copy), OnFocused (copy), OnFocusLost (copy), MaxLength (copy), ErrorText (ref)
 		local BodyFont = p2.Font.Body.Font
 		local ScaledBaseSize = p2.Font.BaseSize * p2.Font.Body.RelativeSize
 		local Color = p2.Theme.TextDefault.Color
@@ -50,14 +52,14 @@ function ExtendResult.render(p1)
 		local Color2 = p2.Theme.UIDefault.Color
 		local Color3 = p2.Theme.TextEmphasis.Color
 		
-		if p1.props.placeholderTextColor then
-			Color2 = p1.props.placeholderTextColor
+		if Props.placeholderTextColor then
+			Color2 = Props.placeholderTextColor
 		end
-		if p1.props.labelTextColor then
-			Color3 = p1.props.labelTextColor
+		if Props.labelTextColor then
+			Color3 = Props.labelTextColor
 		end
-		if p1.props.textBarColor then
-			Color1 = p1.props.textBarColor
+		if Props.textBarColor then
+			Color1 = Props.textBarColor
 		end
 		return RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
@@ -124,7 +126,7 @@ function ExtendResult.render(p1)
 					PlaceholderColor = Color2,
 					onFocused = OnFocused,
 					onFocusLost = OnFocusLost,
-					TextBoxRef = if GetFFlagEnableAuthStatefulTextInputUpdatesFunction then p1.props.textBoxRef else nil,
+					TextBoxRef = if GetFFlagEnableAuthStatefulTextInputUpdatesFunction then Props.textBoxRef else nil,
 					maxLength = MaxLength
 				})
 			}),

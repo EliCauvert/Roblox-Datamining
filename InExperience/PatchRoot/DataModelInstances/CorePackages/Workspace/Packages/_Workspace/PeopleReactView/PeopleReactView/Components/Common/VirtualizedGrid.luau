@@ -4,14 +4,12 @@ local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local View = require(Parent.Foundation).View
-local PeopleServiceModule = require(Parent.PeopleService)
 local VirtualizedItemModule = require(script.Parent.VirtualizedItem)
 local _ = require(PeopleReactView.Stores.GetScrollingFrameStore)
 local GetVirtualizedGridStoreModule = require(PeopleReactView.Stores.GetVirtualizedGridStore)
-local FFlagFixVirtualizedGridNumItems = PeopleServiceModule.getService("Flags").FFlagFixVirtualizedGridNumItems
 
 return ReactModule.memo(function(p1)
-	-- upvalues: SignalsReactModule (copy), GetVirtualizedGridStoreModule (copy), ReactModule (copy), SignalsModule (copy), FFlagFixVirtualizedGridNumItems (copy), VirtualizedItemModule (copy), View (copy)
+	-- upvalues: SignalsReactModule (copy), GetVirtualizedGridStoreModule (copy), ReactModule (copy), SignalsModule (copy), VirtualizedItemModule (copy), View (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetVirtualizedGridStoreModule)
 	local UseSignalStateResult1: number = SignalsReactModule.useSignalState(UseSignalStateResult.getNumVirtualizedItems)
 	local UseRefResult = ReactModule.useRef(nil)
@@ -71,8 +69,8 @@ return ReactModule.memo(function(p1)
 		p1.gapSize
 	})
 	local Elements = {}
-	local Smallest = if FFlagFixVirtualizedGridNumItems then math.min(UseSignalStateResult1, p1.numItems) else UseSignalStateResult1
-	for i = 1, Smallest do
+	
+	for i = 1, math.min(UseSignalStateResult1, p1.numItems) do
 		Elements["VirtualizedItem_" .. i] = ReactModule.createElement(VirtualizedItemModule, {
 			relativeIndex = i,
 			getMinVirtualizedIndex = UseSignalStateResult.getMinVirtualizedIndex,

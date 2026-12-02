@@ -50,7 +50,9 @@ return {
 		Play = 6,
 		Purchase = 7,
 		CommentDelete = 8,
-		CommentSectionOpen = 9
+		CommentSectionOpen = 9,
+		AvatarOutfitTryOn = 10,
+		AvatarOutfitBuyScreenOpen = 11
 	},
 	RecommendationPreferenceTargetType = { User = 1, Universe = 2, CustomTag = 3 },
 	RecommendationPreferenceType = {

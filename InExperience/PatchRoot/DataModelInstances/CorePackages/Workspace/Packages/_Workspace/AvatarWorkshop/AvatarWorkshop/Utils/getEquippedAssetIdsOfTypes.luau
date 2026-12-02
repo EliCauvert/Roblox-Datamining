@@ -1,6 +1,8 @@
 ﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+local AvatarAssetTypeMappingsModule = require(AvatarWorkshop.Constants.AvatarAssetTypeMappings)
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
-local AssetTypeToAccessoryType = require(AvatarWorkshop.Constants.AvatarAssetTypeMappings).assetTypeToAccessoryType
+local AssetTypeToAccessoryType = AvatarAssetTypeMappingsModule.assetTypeToAccessoryType
+local AssetTypeToMakeupType = AvatarAssetTypeMappingsModule.assetTypeToMakeupType
 local GetPropertyAssetFunction = require(script.Parent.HumanoidDescriptionAssets).getPropertyAsset
 
 local function getEquippedEmoteIds(HumanoidDescription)
@@ -23,17 +25,41 @@ local function getEquippedEmoteIds(HumanoidDescription)
 	return List
 end
 
-return function(p1, List)
-	-- upvalues: AssetTypeToAccessoryType (copy), getEquippedEmoteIds (copy), GetPropertyAssetFunction (copy)
-	local HumanoidDescription = p1.humanoidDescription
+local function getEquippedMakeupIds(HumanoidDescription, p1, List)
+	local List1 = {}
+	
+	for _, MakeupDescription in HumanoidDescription:GetChildren() do
+		if MakeupDescription:IsA("MakeupDescription") and p1[MakeupDescription.MakeupType] then
+			table.insert(List1, MakeupDescription)
+		end
+	end
+	table.sort(List1, function(A, B): boolean
+		return if A.Order == B.Order then A.AssetId < B.AssetId else A.Order < B.Order
+	end)
+	
+	for _, value in List1 do
+		table.insert(List, (tostring(value.AssetId)))
+	end
+	return List
+end
+
+return function(p2, List)
+	-- upvalues: AssetTypeToAccessoryType (copy), AssetTypeToMakeupType (copy), getEquippedMakeupIds (copy), getEquippedEmoteIds (copy), GetPropertyAssetFunction (copy)
+	local HumanoidDescription = p2.humanoidDescription
 	local List1 = {}
 	local t = {}
+	local t1 = {}
 	
 	for _, value in List do
 		local AssetTypeToAccessoryTypeEntry = AssetTypeToAccessoryType[value]
 		
 		if AssetTypeToAccessoryTypeEntry then
 			t[AssetTypeToAccessoryTypeEntry] = true
+		end
+		local AssetTypeToMakeupTypeEntry = AssetTypeToMakeupType[value]
+		
+		if AssetTypeToMakeupTypeEntry then
+			t1[AssetTypeToMakeupTypeEntry] = true
 		end
 	end
 	if next(t) ~= nil then
@@ -42,6 +68,9 @@ return function(p1, List)
 				table.insert(List1, (tostring(accessory.AssetId)))
 			end
 		end
+	end
+	if next(t1) ~= nil then
+		List1 = getEquippedMakeupIds(HumanoidDescription, t1, List1)
 	end
 	for _, AvatarAssetType in List do
 		if AvatarAssetType ~= Enum.AvatarAssetType.Gear then
@@ -57,8 +86,8 @@ return function(p1, List)
 			for _, value1 in getEquippedEmoteIds(HumanoidDescription) do
 				table.insert(List1, (tostring(value1)))
 			end
-		elseif p1.gearId then
-			table.insert(List1, (tostring(p1.gearId)))
+		elseif p2.gearId then
+			table.insert(List1, (tostring(p2.gearId)))
 		end
 	end
 	return List1

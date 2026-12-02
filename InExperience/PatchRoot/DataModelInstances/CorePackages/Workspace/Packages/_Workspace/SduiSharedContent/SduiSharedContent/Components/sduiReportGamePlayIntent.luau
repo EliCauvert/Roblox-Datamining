@@ -5,10 +5,9 @@ local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
 local GamePlayIntentFunction = DiscoveryAnalyticsModule.Events.gamePlayIntent
 local SponsoredGamesRecordClickFunction = DiscoveryAnalyticsModule.Requests.sponsoredGamesRecordClick
 local FindAnalyticsFieldInAncestorsFunction = require(Parent.SduiCoreSystem).findAnalyticsFieldInAncestors
-local FFlagLuaAppDemoModePlayButtonTelemetry = require(Parent.SharedFlags).FFlagLuaAppDemoModePlayButtonTelemetry
 
 return function(p1)
-	-- upvalues: FindAnalyticsFieldInAncestorsFunction (copy), SetGamePlaySessionFunction (copy), SponsoredGamesRecordClickFunction (copy), CalculateRowPositionFieldsFunction (copy), GamePlayIntentFunction (copy), FFlagLuaAppDemoModePlayButtonTelemetry (copy)
+	-- upvalues: FindAnalyticsFieldInAncestorsFunction (copy), SetGamePlaySessionFunction (copy), SponsoredGamesRecordClickFunction (copy), CalculateRowPositionFieldsFunction (copy), GamePlayIntentFunction (copy)
 	local SduiContext = p1.sduiContext
 	local AnalyticsContext = p1.analyticsContext
 	local UniverseId = p1.universeId
@@ -71,6 +70,6 @@ return function(p1)
 		heroUnitId = HeroUnitId,
 		tileType = FindAnalyticsFieldInAncestorsFunction("tileType", AnalyticsContext, "GameTile"),
 		launchData = LaunchData,
-		actionType = if FFlagLuaAppDemoModePlayButtonTelemetry then p1.actionType else nil
+		actionType = p1.actionType
 	})
 end

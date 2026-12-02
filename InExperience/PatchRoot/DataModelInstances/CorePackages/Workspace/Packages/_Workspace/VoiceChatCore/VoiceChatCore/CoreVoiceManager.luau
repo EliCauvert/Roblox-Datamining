@@ -35,6 +35,7 @@ local StringKeyFixForParticipantsTable = game:DefineFastFlag("StringKeyFixForPar
 local ConsoleVoiceIXPEnabled = game:DefineFastFlag("ConsoleVoiceIXPEnabled", false)
 local FFlagExpChatDictation = require(Parent1.SharedFlags).FFlagExpChatDictation
 local FFlagMicIndicatorRequiresVoiceDevice = require(Parent1.SharedFlags).FFlagMicIndicatorRequiresVoiceDevice
+local FFlagFindVoiceChatDeviceByTagModule = require(Flags.FFlagFindVoiceChatDeviceByTag)
 local FFlagFaeEnablesVoiceDevice = require(Parent1.SharedFlags).FFlagFaeEnablesVoiceDevice
 local FFlagAgeCheckJoinIntentUnmutes = require(Parent1.SharedFlags).FFlagAgeCheckJoinIntentUnmutes
 local FFlagHideMicWhileJoinVoiceShown = require(Parent1.SharedFlags).FFlagHideMicWhileJoinVoiceShown
@@ -42,6 +43,17 @@ local ConsoleVoiceIXPLayerName = game:DefineFastString("ConsoleVoiceIXPLayerName
 local ConsoleVoiceEnabledIXPLayerValue = game:DefineFastString("ConsoleVoiceEnabledIXPLayerValue", "ConsoleVoiceEnabled")
 local SendVoiceCapturedDuringVideoCaptureEvent = game:DefineFastFlag("SendVoiceCapturedDuringVideoCaptureEvent", false)
 game:DefineFastInt("VoiceRewarmReArmCount", 0)
+
+local function _(Object)
+	-- upvalues: UtilsModule (copy), VoiceChatService (copy)
+	return if UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) then UtilsModule.findVoiceChatAudioDeviceInput(Object) else Object:FindFirstChildOfClass("AudioDeviceInput")
+end
+
+local _ = function(p1)
+	-- upvalues: Players (copy), UtilsModule (copy), VoiceChatService (copy)
+	return p1.Player == Players.LocalPlayer and (not UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) or UtilsModule.isVoiceChatAudioDeviceInput(p1))
+end
+
 local GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction = require(Parent1.SharedFlags).GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoice
 local GetFFlagLuaConsumePlayerModeratedModule = require(Flags.GetFFlagLuaConsumePlayerModerated)
 local GetFFlagLocalMutedNilFixFunction = require(Parent1.SharedFlags).GetFFlagLocalMutedNilFix
@@ -561,19 +573,19 @@ function config1:ToggleMuteSome(List, p2, GroupType, Context)
 	self:ensureInitialized("mute some players")
 	self._mutedAnyone = true
 	local t = {}
-	local P72 = p2 or self:CheckCaptureMute()
+	local P74 = p2 or self:CheckCaptureMute()
 	
 	for i, value in List do
 		if VoiceChatService.UseNewAudioApi then
 			t[value] = true
-			self.mutedPlayers[value] = P72
+			self.mutedPlayers[value] = P74
 		else
-			self.service:SubscribePause(value, P72)
+			self.service:SubscribePause(value, P74)
 		end
 		local Participant = self.participants[tostring(value)]
 		
 		if Participant then
-			Participant.isMutedLocally = P72
+			Participant.isMutedLocally = P74
 			self.participantsUpdate:Fire(self.participants)
 		end
 	end
@@ -581,15 +593,15 @@ function config1:ToggleMuteSome(List, p2, GroupType, Context)
 		for i in self.audioDevices do
 			if i.Player and t[i.Player.UserId] then
 				if EnableMutedByLocalUserEngineFeature and i.Player ~= Players.LocalPlayer then
-					i.MutedByLocalUser = P72
+					i.MutedByLocalUser = P74
 				else
-					i.Active = not P72
+					i.Active = not P74
 				end
 			end
 		end
 	end
 	if GroupType and Context then
-		self.Analytics:reportVoiceMuteGroup((self:JoinWithVoiceMuteData({ groupType = GroupType, context = Context, muted = P72 })))
+		self.Analytics:reportVoiceMuteGroup((self:JoinWithVoiceMuteData({ groupType = GroupType, context = Context, muted = P74 })))
 	end
 end
 
@@ -677,48 +689,48 @@ function config1:MuteAll(p3, Context)
 	-- upvalues: VoiceChatService (copy), NewResult (copy), VoiceChatMuteAllSyncMutedPlayers (copy), Players (copy), EnableMutedByLocalUserEngineFeature (copy), ConstantsModule (copy)
 	self:ensureInitialized("mute all")
 	self._mutedAnyone = true
-	local P83 = p3 or self:CheckCaptureMute()
+	local P85 = p3 or self:CheckCaptureMute()
 	
 	if VoiceChatService.UseNewAudioApi then
-		self.muteAll = P83
-		NewResult:trace("Setting self mute all to {} context: {}", P83, Context)
+		self.muteAll = P85
+		NewResult:trace("Setting self mute all to {} context: {}", P85, Context)
 		
-		if VoiceChatMuteAllSyncMutedPlayers and not P83 then
+		if VoiceChatMuteAllSyncMutedPlayers and not P85 then
 			table.clear(self.mutedPlayers)
 		end
 		for audioDevice in self.audioDevices do
 			if audioDevice.Player and audioDevice.Player ~= Players.LocalPlayer then
-				NewResult:debug("Local muting {} to '{} = {}'", audioDevice.Player.Name, audioDevice.Active, P83)
+				NewResult:debug("Local muting {} to '{} = {}'", audioDevice.Player.Name, audioDevice.Active, P85)
 				
 				if EnableMutedByLocalUserEngineFeature then
-					audioDevice.MutedByLocalUser = P83
+					audioDevice.MutedByLocalUser = P85
 					
 					if VoiceChatMuteAllSyncMutedPlayers then
-						self.mutedPlayers[audioDevice.Player.UserId] = P83
+						self.mutedPlayers[audioDevice.Player.UserId] = P85
 					end
 				else
 					local UserId = audioDevice.Player.UserId
-					self.mutedPlayers[UserId] = P83
+					self.mutedPlayers[UserId] = P85
 					local Participant = self.participants[tostring(UserId)]
 					local NoIsMuted: boolean = Participant and not Participant.isMuted
-					audioDevice.Active = not P83 and NoIsMuted
+					audioDevice.Active = not P85 and NoIsMuted
 				end
 			end
 		end
 	else
-		self.service:SubscribePauseAll(P83)
+		self.service:SubscribePauseAll(P85)
 	end
 	for _, participant in pairs(self.participants) do
-		participant.isMutedLocally = P83
+		participant.isMutedLocally = P85
 		self.participantsUpdate:Fire(self.participants)
 	end
-	self.muteAllChanged:Fire(P83)
+	self.muteAllChanged:Fire(P85)
 	
 	if Context then
 		self.Analytics:reportVoiceMuteGroup((self:JoinWithVoiceMuteData({
 			groupType = ConstantsModule.VOICE_GROUP_TYPE.ALL,
 			context = Context,
-			muted = P83
+			muted = P85
 		})))
 	end
 end
@@ -1430,7 +1442,7 @@ function config1:_updateRecentUsersInteractionData()
 end
 
 function config1:SetupParticipantListeners()
-	-- upvalues: NewResult (copy), GetFFlagClearUserFromRecentVoiceDataOnLeaveModule (copy), StringKeyFixForParticipantsTable (copy), GetFFlagFixGetPlayerByUserIdStringCastModule (copy), Players (copy), VoiceChatService (copy), FFlagEnablePartyVoiceChangersInLua (copy), GetFFlagBatchVoiceParticipantsUpdatesModule (copy), FFlagEnableVoiceChatMuteForVideoCaptures (copy), GetFFlagMicConsumerRegistryModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagMicSyncVoiceDeviceAcrossRejoinModule (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), StopModerationConnectionOnLeave (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), VoiceVolumeControlsEnableVoiceVolumeEligibilityTelemetry (copy), v2 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy), GetFFlagEnableVoiceSignalFunction (copy), VOICEJOINPROGRESS (copy), VoiceVolumeControlsEligibilityModule (copy), v1 (copy), MINVOICECHATAPIVERSIONLOCALMICACTIVITY (copy), GetFFlagLocalMutedNilFixFunction (copy), GetFFlagLuaConsumePlayerModeratedModule (copy), GetFFlagEnableVoiceReverseNudgeModule (copy), UtilsModule (copy), config (copy)
+	-- upvalues: NewResult (copy), GetFFlagClearUserFromRecentVoiceDataOnLeaveModule (copy), StringKeyFixForParticipantsTable (copy), GetFFlagFixGetPlayerByUserIdStringCastModule (copy), Players (copy), VoiceChatService (copy), FFlagEnablePartyVoiceChangersInLua (copy), GetFFlagBatchVoiceParticipantsUpdatesModule (copy), FFlagEnableVoiceChatMuteForVideoCaptures (copy), GetFFlagMicConsumerRegistryModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagMicSyncVoiceDeviceAcrossRejoinModule (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), StopModerationConnectionOnLeave (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), VoiceVolumeControlsEnableVoiceVolumeEligibilityTelemetry (copy), v2 (copy), VoiceVolumeControlsApplyGameSettingsVoiceVolumeEngineFeature (copy), GetFFlagEnableVoiceSignalFunction (copy), VOICEJOINPROGRESS (copy), VoiceVolumeControlsEligibilityModule (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), v1 (copy), MINVOICECHATAPIVERSIONLOCALMICACTIVITY (copy), GetFFlagLocalMutedNilFixFunction (copy), GetFFlagLuaConsumePlayerModeratedModule (copy), GetFFlagEnableVoiceReverseNudgeModule (copy), config (copy)
 	self:ensureInitialized("setup participant listeners")
 	
 	if not self.participants then
@@ -1633,7 +1645,7 @@ function config1:SetupParticipantListeners()
 				self.micManager:RegisterConsumer({
 					id = "voice_chat",
 					consumerType = "VoiceChat",
-					device = if LocalPlayer then LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") else nil
+					device = if LocalPlayer then if FFlagFindVoiceChatDeviceByTagModule and UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) then UtilsModule.findVoiceChatAudioDeviceInput(LocalPlayer) else LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") else nil
 				})
 			end
 		elseif v1 and VoiceChatService.UseNewAudioApi then
@@ -1784,31 +1796,31 @@ function config1:checkAndUpdateSequence(Namespace, SequenceNumber): number
 	return SequenceNumberDelta - 1
 end
 
-local function _(Object)
+local _ = function(Object)
 	-- upvalues: CoreGui (copy)
 	return Object:IsDescendantOf(CoreGui)
 end
 
 function config1:_onAudioDeviceInputAdded(AudioDeviceInput)
-	-- upvalues: FFlagExpChatDictation (copy), CoreGui (copy), NewResult (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), Players (copy)
+	-- upvalues: FFlagExpChatDictation (copy), CoreGui (copy), NewResult (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), FFlagFindVoiceChatDeviceByTagModule (copy), Players (copy), UtilsModule (copy), VoiceChatService (copy)
 	if FFlagExpChatDictation and AudioDeviceInput:IsDescendantOf(CoreGui) then return end
 	NewResult:debug("Found new audio device instance for {}", AudioDeviceInput.Player and AudioDeviceInput.Player.Name)
 	self.audioDevices[AudioDeviceInput] = self:CreateAudioDeviceData(AudioDeviceInput)
 	
 	if FFlagMicIndicatorRequiresVoiceDevice then
-		self:_setLocalAudioDevice(AudioDeviceInput, AudioDeviceInput.Player == Players.LocalPlayer)
+		self:_setLocalAudioDevice(AudioDeviceInput, if FFlagFindVoiceChatDeviceByTagModule then AudioDeviceInput.Player == Players.LocalPlayer and (not UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) or UtilsModule.isVoiceChatAudioDeviceInput(AudioDeviceInput)) else AudioDeviceInput.Player == Players.LocalPlayer)
 	end
 	self:emit("OnAudioDeviceInputAdded")
 	self:StartAnalysis(AudioDeviceInput)
 end
 
 function config1:_registerVoiceConsumerWhenDeviceReady()
-	-- upvalues: Players (copy), VoiceChatService (copy), NewResult (copy)
+	-- upvalues: Players (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), VoiceChatService (copy), NewResult (copy)
 	local LocalPlayer = Players.LocalPlayer
-	local AudioDeviceInput = if LocalPlayer then LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") else nil
+	local VoiceChatAudioDeviceInput = if LocalPlayer then if FFlagFindVoiceChatDeviceByTagModule and UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) then UtilsModule.findVoiceChatAudioDeviceInput(LocalPlayer) else LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") else nil
 	
-	if AudioDeviceInput or not VoiceChatService.UseNewAudioApi then
-		self:_registerVoiceConsumer(AudioDeviceInput)
+	if VoiceChatAudioDeviceInput or not VoiceChatService.UseNewAudioApi then
+		self:_registerVoiceConsumer(VoiceChatAudioDeviceInput)
 		
 		return
 	else
@@ -1842,10 +1854,10 @@ function config1:_clearVoiceConsumerDevice()
 	self._voiceConsumerDevice = nil
 end
 
-function config1:_setLocalAudioDevice(AudioDeviceInput, IsPlayerMatch)
+function config1:_setLocalAudioDevice(AudioDeviceInput, HasLocalAudioDevice)
 	-- upvalues: NewResult (copy)
-	if IsPlayerMatch == (self._localAudioDevices[AudioDeviceInput] ~= nil) then return end
-	if IsPlayerMatch then
+	if HasLocalAudioDevice == (self._localAudioDevices[AudioDeviceInput] ~= nil) then return end
+	if HasLocalAudioDevice then
 		self._localAudioDevices[AudioDeviceInput] = true
 		
 		if self._voiceConsumerAwaitingDevice then
@@ -2085,7 +2097,7 @@ function config1:SetAndSyncActive(p4, ShouldLocalAudioDeviceBeActive)
 end
 
 function config1:CreateAudioDeviceData(Object)
-	-- upvalues: Players (copy), EnableMutedByLocalUserEngineFeature (copy), FFlagHideMicWhileJoinVoiceShown (copy), GetFFlagCoreMicManagerRefactorModule (copy), NewResult (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), FFlagDebugShowAudioDeviceInputDebugger (copy), VoiceChatService (copy)
+	-- upvalues: Players (copy), EnableMutedByLocalUserEngineFeature (copy), FFlagHideMicWhileJoinVoiceShown (copy), GetFFlagCoreMicManagerRefactorModule (copy), NewResult (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), VoiceChatService (copy), FFlagDebugShowAudioDeviceInputDebugger (copy)
 	local t = {}
 	local IsPlayerMatch = Object.Player == Players.LocalPlayer
 	
@@ -2138,7 +2150,7 @@ function config1:CreateAudioDeviceData(Object)
 		end
 	end
 	t.onPlayerChanged = Object:GetPropertyChangedSignal("Player"):Connect(function()
-		-- upvalues: IsPlayerMatch (ref), Object (copy), Players (upval), self (copy), NewResult (upval), FFlagCoreMicManagerRefactorModule (copy), EnableMutedByLocalUserEngineFeature (upval), FFlagMicIndicatorRequiresVoiceDevice (upval)
+		-- upvalues: IsPlayerMatch (ref), Object (copy), Players (upval), self (copy), NewResult (upval), FFlagCoreMicManagerRefactorModule (copy), EnableMutedByLocalUserEngineFeature (upval), FFlagMicIndicatorRequiresVoiceDevice (upval), FFlagFindVoiceChatDeviceByTagModule (upval), UtilsModule (upval), VoiceChatService (upval)
 		IsPlayerMatch = Object.Player == Players.LocalPlayer
 		
 		if IsPlayerMatch then
@@ -2164,7 +2176,7 @@ function config1:CreateAudioDeviceData(Object)
 			end
 		end
 		if FFlagMicIndicatorRequiresVoiceDevice then
-			self:_setLocalAudioDevice(Object, IsPlayerMatch)
+			self:_setLocalAudioDevice(Object, if FFlagFindVoiceChatDeviceByTagModule then Object.Player == Players.LocalPlayer and (not UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) or UtilsModule.isVoiceChatAudioDeviceInput(Object)) else IsPlayerMatch)
 		end
 		self:emit("OnDevicePlayerChanged")
 		self:StartAnalysis(Object)
@@ -2593,7 +2605,7 @@ function config1:_reportJoinFailed(p4, ERROR)
 end
 
 function config1:_registerVoiceChatConsumerOnJoined(VoiceChatState)
-	-- upvalues: GetFFlagMicConsumerRegistryModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), Players (copy)
+	-- upvalues: GetFFlagMicConsumerRegistryModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagMicIndicatorRequiresVoiceDevice (copy), Players (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), VoiceChatService (copy)
 	if not GetFFlagMicConsumerRegistryModule() or not GetFFlagCoreMicManagerRefactorModule() or VoiceChatState ~= Enum.VoiceChatState.Joined then return end
 	if FFlagMicIndicatorRequiresVoiceDevice then
 		self:_registerVoiceConsumerWhenDeviceReady()
@@ -2604,7 +2616,7 @@ function config1:_registerVoiceChatConsumerOnJoined(VoiceChatState)
 		self.micManager:RegisterConsumer({
 			id = "voice_chat",
 			consumerType = "VoiceChat",
-			device = if LocalPlayer then LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") else nil
+			device = if LocalPlayer then if FFlagFindVoiceChatDeviceByTagModule and UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) then UtilsModule.findVoiceChatAudioDeviceInput(LocalPlayer) else LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") else nil
 		})
 	end
 end

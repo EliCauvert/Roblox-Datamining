@@ -6,7 +6,9 @@ local _ = require(AvatarWorkshop.Constants.InventoryPagesData)
 
 local function getQuery(p1)
 	if not p1.assetTypes then
-		return if p1.outfitInventoryType then { outfitInventoryTypes = { p1.outfitInventoryType } } else nil
+		return if p1.outfitInventoryTypes then {
+			outfitInventoryTypes = table.clone(p1.outfitInventoryTypes)
+		} else nil
 	end
 	local Buffer = table.create(#p1.assetTypes)
 	
@@ -88,7 +90,7 @@ return function(p2, p3)
 			
 			return
 		else
-			warn("createInventoryPageStore: pageData must specify assetTypes or outfitInventoryType")
+			warn("createInventoryPageStore: pageData must specify assetTypes or outfitInventoryTypes")
 		end
 	end
 	

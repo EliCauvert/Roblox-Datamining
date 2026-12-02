@@ -1,6 +1,7 @@
 ﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local RoactModule = require(Parent.Roact)
+local _ = require(Parent.React)
 local RoactRoduxModule = require(Parent.RoactRodux)
 local UIBloxModule = require(Parent.UIBlox)
 local FoundationModule = require(Parent.Foundation)
@@ -76,12 +77,14 @@ function DisclaimerLinks.init(p1)
 	-- upvalues: OpenExternalBrowserModule (copy), AppPage (copy), TransitionAnimationModule (copy), UrlBuilder (copy), AuthFormInteractionFunction (copy), EventStreamConstants (copy)
 	function p1.openDisclaimerLink(Detail)
 		-- upvalues: p1 (copy), OpenExternalBrowserModule (upval), AppPage (upval), TransitionAnimationModule (upval)
-		if p1.props.useExternalBrowserForDisclaimerLinks then
-			OpenExternalBrowserModule(p1.props.linking, Detail)
+		local Props = p1.props
+		
+		if Props.useExternalBrowserForDisclaimerLinks then
+			OpenExternalBrowserModule(Props.linking, Detail)
 			
 			return
 		else
-			p1.props.navigateDown({
+			Props.navigateDown({
 				name = AppPage.GenericWebPage,
 				detail = Detail,
 				extraProps = {
@@ -95,9 +98,10 @@ function DisclaimerLinks.init(p1)
 	function p1.openTermsLink()
 		-- upvalues: UrlBuilder (upval), p1 (copy), AuthFormInteractionFunction (upval), EventStreamConstants (upval)
 		local TermsResult = UrlBuilder.static.about.terms()
+		local Props = p1.props
 		
-		if p1.props.ctx then
-			AuthFormInteractionFunction(p1.props.ctx, EventStreamConstants.Field.TermsOfService, p1.props.state)
+		if Props.ctx then
+			AuthFormInteractionFunction(Props.ctx, EventStreamConstants.Field.TermsOfService, Props.state)
 		end
 		p1.openDisclaimerLink(TermsResult)
 	end
@@ -105,9 +109,10 @@ function DisclaimerLinks.init(p1)
 	function p1.openPrivacyLink()
 		-- upvalues: UrlBuilder (upval), p1 (copy), AuthFormInteractionFunction (upval), EventStreamConstants (upval)
 		local PrivacyResult = UrlBuilder.static.about.privacy()
+		local Props = p1.props
 		
-		if p1.props.ctx then
-			AuthFormInteractionFunction(p1.props.ctx, EventStreamConstants.Field.PrivacyPolicy, p1.props.state)
+		if Props.ctx then
+			AuthFormInteractionFunction(Props.ctx, EventStreamConstants.Field.PrivacyPolicy, Props.state)
 		end
 		p1.openDisclaimerLink(PrivacyResult)
 	end
@@ -115,8 +120,9 @@ end
 
 function DisclaimerLinks.render(p1)
 	-- upvalues: WithLocalizationFunction (copy), WithStyleFunction (copy), UiMode (copy), FFlagFoundationStylingOnSignUp (copy), config (copy), GetTextSizeFunction (copy), FitChildrenModule (copy), RoactModule (copy), ImageSetLabel (copy), GetFFlagEnableAuditForSinglePageSignUpFunction (copy), RegisterAuditContentModule (copy), RegisterAdditionalAuditContentModule (copy), UrlBuilder (copy), ContextualMenu (copy), MenuDirection (copy), LinkButton (copy), NormalizeFontFaceFunction (copy), DisclaimerLinksVariantModule (copy), CryoModule (copy), createFoundationLink (copy), FFlagLuaAppAddTestIdsForArrow (copy), DisclaimerLinkButtonsModule (copy)
-	local IsDualLayout = p1.props.isDualLayout
-	local LoginView = p1.props.tokens.LuaApps.LoginView
+	local Props = p1.props
+	local IsDualLayout = Props.isDualLayout
+	local LoginView = Props.tokens.LuaApps.LoginView
 	local BoxPadding = if LoginView then LoginView.boxPadding else 4
 	
 	return WithLocalizationFunction({
@@ -125,12 +131,12 @@ function DisclaimerLinks.render(p1)
 		privacyPolicyText = "CommonUI.Features.Label.Privacy",
 		privacyPolicyTextLong = "CommonUI.Features.Label.PrivacyPolicy"
 	})(function(p2)
-		-- upvalues: WithStyleFunction (upval), p1 (copy), UiMode (upval), FFlagFoundationStylingOnSignUp (upval), config (upval), IsDualLayout (copy), GetTextSizeFunction (upval), BoxPadding (copy), FitChildrenModule (upval), RoactModule (upval), ImageSetLabel (upval), LoginView (copy), GetFFlagEnableAuditForSinglePageSignUpFunction (upval), RegisterAuditContentModule (upval), RegisterAdditionalAuditContentModule (upval), UrlBuilder (upval), ContextualMenu (upval), MenuDirection (upval), LinkButton (upval), NormalizeFontFaceFunction (upval), DisclaimerLinksVariantModule (upval), CryoModule (upval), createFoundationLink (upval), FFlagLuaAppAddTestIdsForArrow (upval), DisclaimerLinkButtonsModule (upval)
+		-- upvalues: WithStyleFunction (upval), Props (copy), UiMode (upval), FFlagFoundationStylingOnSignUp (upval), config (upval), IsDualLayout (copy), GetTextSizeFunction (upval), BoxPadding (copy), FitChildrenModule (upval), RoactModule (upval), ImageSetLabel (upval), LoginView (copy), GetFFlagEnableAuditForSinglePageSignUpFunction (upval), RegisterAuditContentModule (upval), RegisterAdditionalAuditContentModule (upval), UrlBuilder (upval), ContextualMenu (upval), p1 (copy), MenuDirection (upval), LinkButton (upval), NormalizeFontFaceFunction (upval), DisclaimerLinksVariantModule (upval), CryoModule (upval), createFoundationLink (upval), FFlagLuaAppAddTestIdsForArrow (upval), DisclaimerLinkButtonsModule (upval)
 		return WithStyleFunction(function(p3)
-			-- upvalues: p1 (upval), UiMode (upval), FFlagFoundationStylingOnSignUp (upval), config (upval), IsDualLayout (upval), p2 (copy), GetTextSizeFunction (upval), BoxPadding (upval), FitChildrenModule (upval), RoactModule (upval), ImageSetLabel (upval), LoginView (upval), GetFFlagEnableAuditForSinglePageSignUpFunction (upval), RegisterAuditContentModule (upval), RegisterAdditionalAuditContentModule (upval), UrlBuilder (upval), ContextualMenu (upval), MenuDirection (upval), LinkButton (upval), NormalizeFontFaceFunction (upval), DisclaimerLinksVariantModule (upval), CryoModule (upval), createFoundationLink (upval), FFlagLuaAppAddTestIdsForArrow (upval), DisclaimerLinkButtonsModule (upval)
-			local IsUiModeMatch = p1.props.uiModeInfo.uiMode == UiMode.TenFoot
-			local LayoutOrder = p1.props.LayoutOrder
-			local Entry = if FFlagFoundationStylingOnSignUp then config[p1.props.variant] else nil
+			-- upvalues: Props (upval), UiMode (upval), FFlagFoundationStylingOnSignUp (upval), config (upval), IsDualLayout (upval), p2 (copy), GetTextSizeFunction (upval), BoxPadding (upval), FitChildrenModule (upval), RoactModule (upval), ImageSetLabel (upval), LoginView (upval), GetFFlagEnableAuditForSinglePageSignUpFunction (upval), RegisterAuditContentModule (upval), RegisterAdditionalAuditContentModule (upval), UrlBuilder (upval), ContextualMenu (upval), p1 (upval), MenuDirection (upval), LinkButton (upval), NormalizeFontFaceFunction (upval), DisclaimerLinksVariantModule (upval), CryoModule (upval), createFoundationLink (upval), FFlagLuaAppAddTestIdsForArrow (upval), DisclaimerLinkButtonsModule (upval)
+			local IsUiModeMatch = Props.uiModeInfo.uiMode == UiMode.TenFoot
+			local LayoutOrder = Props.LayoutOrder
+			local Entry = if FFlagFoundationStylingOnSignUp then config[Props.variant] else nil
 			local BaseSize = p3.Font.BaseSize
 			local CommonUIFeaturesLabelTermsOfUse: string = if IsDualLayout then "CommonUI.Features.Label.TermsOfUse" else "CommonUI.Features.Label.Terms"
 			local CommonUIFeaturesLabelPrivacyPolicy: string = if IsDualLayout then "CommonUI.Features.Label.PrivacyPolicy" else "CommonUI.Features.Label.Privacy"
@@ -158,9 +164,9 @@ function DisclaimerLinks.render(p1)
 				}
 			end
 			
-			local function v57()
-				-- upvalues: p1 (upval), GetFFlagEnableAuditForSinglePageSignUpFunction (upval), RegisterAuditContentModule (upval), TermsOfUseTextLong (copy), RoactModule (upval), CommonUIFeaturesLabelTermsOfUse (copy), PrivacyPolicyTextLong (copy), CommonUIFeaturesLabelPrivacyPolicy (copy), IsDualLayout (upval), p2 (upval), RegisterAdditionalAuditContentModule (upval), UrlBuilder (upval)
-				return if p1.props.enableAuditContentCapture and GetFFlagEnableAuditForSinglePageSignUpFunction() then {
+			local function v62()
+				-- upvalues: Props (upval), GetFFlagEnableAuditForSinglePageSignUpFunction (upval), RegisterAuditContentModule (upval), TermsOfUseTextLong (copy), RoactModule (upval), CommonUIFeaturesLabelTermsOfUse (copy), PrivacyPolicyTextLong (copy), CommonUIFeaturesLabelPrivacyPolicy (copy), IsDualLayout (upval), p2 (upval), RegisterAdditionalAuditContentModule (upval), UrlBuilder (upval)
+				return if Props.enableAuditContentCapture and GetFFlagEnableAuditForSinglePageSignUpFunction() then {
 					TermsAuditContent = RegisterAuditContentModule and (TermsOfUseTextLong and RoactModule.createElement(RegisterAuditContentModule, {
 						translationKey = CommonUIFeaturesLabelTermsOfUse,
 						translatedSourceString = TermsOfUseTextLong
@@ -180,7 +186,7 @@ function DisclaimerLinks.render(p1)
 				} else {}
 			end
 			
-			local function v58()
+			local function v63()
 				-- upvalues: RoactModule (upval), XRatio (copy), IsDualLayout (upval), ContextualMenu (upval), TermsOfUseTextLong (copy), p3 (copy), p1 (upval), LoginView (upval), RenderRightSideGadget (copy), PrivacyPolicyTextLong (copy), MenuDirection (upval), LinkButton (upval), Entry (copy), X (copy), NormalizeFontFaceFunction (upval), BaseSize (copy)
 				return {
 					UIListLayout = RoactModule.createElement("UIListLayout", {
@@ -255,7 +261,7 @@ function DisclaimerLinks.render(p1)
 				}
 			end
 			
-			if p1.props.variant == DisclaimerLinksVariantModule.Foundation and not IsDualLayout and not IsUiModeMatch then
+			if Props.variant == DisclaimerLinksVariantModule.Foundation and not IsDualLayout and not IsUiModeMatch then
 				return RoactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(0, 0, 0, 0),
@@ -267,9 +273,9 @@ function DisclaimerLinks.render(p1)
 						HorizontalAlignment = Enum.HorizontalAlignment.Center,
 						SortOrder = Enum.SortOrder.LayoutOrder
 					}),
-					TermsOfUse = createFoundationLink(p2.termsOfUseText, p1.openTermsLink, 1, p1.props.underlineLinks, p1.props.underlinedLinkTextTag, if FFlagLuaAppAddTestIdsForArrow then "--auth-disclaimer-link-terms" else nil),
-					PrivacyPolicy = createFoundationLink(p2.privacyPolicyText, p1.openPrivacyLink, 2, p1.props.underlineLinks, p1.props.underlinedLinkTextTag, if FFlagLuaAppAddTestIdsForArrow then "--auth-disclaimer-link-privacy" else nil)
-				}, (v57())))
+					TermsOfUse = createFoundationLink(p2.termsOfUseText, p1.openTermsLink, 1, Props.underlineLinks, Props.underlinedLinkTextTag, if FFlagLuaAppAddTestIdsForArrow then "--auth-disclaimer-link-terms" else nil),
+					PrivacyPolicy = createFoundationLink(p2.privacyPolicyText, p1.openPrivacyLink, 2, Props.underlineLinks, Props.underlinedLinkTextTag, if FFlagLuaAppAddTestIdsForArrow then "--auth-disclaimer-link-privacy" else nil)
+				}, (v62())))
 			elseif IsUiModeMatch then
 				return if GetFFlagEnableAuditForSinglePageSignUpFunction() then RoactModule.createFragment(CryoModule.Dictionary.join({
 					DisclaimerLinkButtons = RoactModule.createElement(DisclaimerLinkButtonsModule, {
@@ -277,16 +283,16 @@ function DisclaimerLinks.render(p1)
 						activatedTos = p1.openTermsLink,
 						textPrivacy = PrivacyPolicyTextLong,
 						activatedPrivacy = p1.openPrivacyLink,
-						fillDirection = p1.props.fillDirection,
+						fillDirection = Props.fillDirection,
 						layoutOrder = LayoutOrder,
 						tokens = LoginView
 					})
-				}, (v57()))) else RoactModule.createElement(DisclaimerLinkButtonsModule, {
+				}, (v62()))) else RoactModule.createElement(DisclaimerLinkButtonsModule, {
 					textTos = TermsOfUseTextLong,
 					activatedTos = p1.openTermsLink,
 					textPrivacy = PrivacyPolicyTextLong,
 					activatedPrivacy = p1.openPrivacyLink,
-					fillDirection = p1.props.fillDirection,
+					fillDirection = Props.fillDirection,
 					layoutOrder = LayoutOrder,
 					tokens = LoginView
 				})
@@ -298,7 +304,7 @@ function DisclaimerLinks.render(p1)
 					LayoutOrder = LayoutOrder
 				}
 				
-				return if GetFFlagEnableAuditForSinglePageSignUpFunction() then RoactModule.createElement(Frame, config1, CryoModule.Dictionary.join(v58(), (v57()))) else RoactModule.createElement(Frame, config1, (v58()))
+				return if GetFFlagEnableAuditForSinglePageSignUpFunction() then RoactModule.createElement(Frame, config1, CryoModule.Dictionary.join(v63(), (v62()))) else RoactModule.createElement(Frame, config1, (v63()))
 			end
 		end)
 	end)

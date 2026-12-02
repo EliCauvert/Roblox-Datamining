@@ -2,6 +2,7 @@
 local HttpModule = require(Parent.Http)
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local FFlagEnableGroupSidebarSdui = require(Parent.SharedFlags).FFlagEnableGroupSidebarSdui
+local FFlagEnableGroupHeader = require(Parent.SharedFlags).FFlagEnableGroupHeader
 
 local function _(Path)
 	-- upvalues: UrlBuilder (copy), HttpModule (copy)
@@ -20,7 +21,9 @@ local Frozen = table.freeze({
 			path = "v1/groups/{groupId}/pages/overview",
 			base = HttpModule.Url.GROUPS_URL
 		}),
-		requestContentType = if FFlagEnableGroupSidebarSdui then nil else "Proto"
+		requestContentType = if FFlagEnableGroupSidebarSdui then nil else "Proto",
+		keepsSavedPage = if FFlagEnableGroupHeader then true else nil,
+		replacesSavedEntries = if FFlagEnableGroupHeader then true else nil
 	}),
 	sidebar = table.freeze({
 		surfaceKey = "GroupSidebar",
@@ -46,6 +49,18 @@ local Frozen = table.freeze({
 		keepsSavedPage = true,
 		buildUrl = UrlBuilder.new({
 			path = "v1/groups/{groupId}/pages/sidebar-section",
+			base = HttpModule.Url.GROUPS_URL
+		})
+	}),
+	header = table.freeze({
+		surfaceKey = "GroupHeader",
+		configKey = "Groups-GroupHeader-{viewer}-{groupId}",
+		requiresGroupId = true,
+		protoModule = "group_header_page",
+		protoMessage = "GroupHeaderPage",
+		keepsSavedPage = true,
+		buildUrl = UrlBuilder.new({
+			path = "v1/groups/{groupId}/pages/header",
 			base = HttpModule.Url.GROUPS_URL
 		})
 	})

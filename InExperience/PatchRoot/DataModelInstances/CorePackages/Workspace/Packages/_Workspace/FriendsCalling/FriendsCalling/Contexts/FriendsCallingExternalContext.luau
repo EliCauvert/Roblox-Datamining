@@ -1,5 +1,8 @@
 ﻿local ReactModule = require(script:FindFirstAncestor("FriendsCalling").Parent.React)
-local Context = ReactModule.createContext({ tryMuteExperienceVoice = function() end })
+local Context = ReactModule.createContext({
+	onOpenChat = nil,
+	tryMuteExperienceVoice = function() end
+})
 
 return {
 	Context = Context,

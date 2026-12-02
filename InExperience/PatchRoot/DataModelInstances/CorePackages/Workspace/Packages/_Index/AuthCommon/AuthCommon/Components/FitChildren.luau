@@ -23,7 +23,8 @@ function FitChildrenModule.wrap(p1)
 	
 	function ExtendResult.resize(p3)
 		-- upvalues: FitChildrenModule (upval)
-		local FitFields = p3.props.fitFields or (if p3.props.fitAxis then { Size = p3.props.fitAxis } else { Size = FitChildrenModule.FitAxis.Both })
+		local Props = p3.props
+		local FitFields = Props.fitFields or (if Props.fitAxis then { Size = Props.fitAxis } else { Size = FitChildrenModule.FitAxis.Both })
 		p3:disconnectSignals()
 		p3.signals = {}
 		local Current = p3.ref.current
@@ -79,11 +80,12 @@ function FitChildrenModule.wrap(p1)
 	
 	function ExtendResult.applyFit(p5, FitFields, X, Y)
 		-- upvalues: FitChildrenModule (upval)
+		local Props = p5.props
 		local Current = p5.ref.current
 		
 		if Current == nil then return end
 		local UIPadding = Current:FindFirstChildOfClass("UIPadding")
-		local Size = p5.props.Size or UDim2.new(0, 0, 0, 0)
+		local Size = Props.Size or UDim2.new(0, 0, 0, 0)
 		local Width = FitChildrenModule.FitAxis.Width
 		local Height = FitChildrenModule.FitAxis.Height
 		

@@ -7,10 +7,12 @@ return {
 	[ScreensModule.Inventory.Avatars] = {
 		tileShape = "Tall",
 		showTitles = true,
-		outfitInventoryType = InventoryOutfitType.Avatar
+		outfitInventoryTypes = { InventoryOutfitType.Avatar }
 	},
-	[ScreensModule.Inventory.Body.FullBody] = { outfitInventoryType = InventoryOutfitType.Body },
-	[ScreensModule.Inventory.Body.Head] = { outfitInventoryType = InventoryOutfitType.DynamicHead },
+	[ScreensModule.Inventory.Body.FullBody] = { outfitInventoryTypes = { InventoryOutfitType.Body } },
+	[ScreensModule.Inventory.Body.Head] = {
+		outfitInventoryTypes = { InventoryOutfitType.DynamicHead }
+	},
 	[ScreensModule.Inventory.Body.Hair] = { assetTypes = { Enum.AvatarAssetType.HairAccessory } },
 	[ScreensModule.Inventory.Clothing.Top] = {
 		assetTypes = {
@@ -27,7 +29,7 @@ return {
 			Enum.AvatarAssetType.DressSkirtAccessory
 		}
 	},
-	[ScreensModule.Inventory.Clothing.Shoes] = { outfitInventoryType = InventoryOutfitType.Shoes },
+	[ScreensModule.Inventory.Clothing.Shoes] = { outfitInventoryTypes = { InventoryOutfitType.Shoes } },
 	[ScreensModule.Inventory.Clothing.ClassicShirt] = { assetTypes = { Enum.AvatarAssetType.Shirt } },
 	[ScreensModule.Inventory.Clothing.ClassicPants] = { assetTypes = { Enum.AvatarAssetType.Pants } },
 	[ScreensModule.Inventory.Clothing.ClassicTShirt] = { assetTypes = { Enum.AvatarAssetType.TShirt } },
@@ -39,7 +41,9 @@ return {
 	[ScreensModule.Inventory.Accessories.Shoulder] = { assetTypes = { Enum.AvatarAssetType.ShoulderAccessory } },
 	[ScreensModule.Inventory.Accessories.Front] = { assetTypes = { Enum.AvatarAssetType.FrontAccessory } },
 	[ScreensModule.Inventory.Accessories.Gear] = { assetTypes = { Enum.AvatarAssetType.Gear } },
-	[ScreensModule.Inventory.Animations.FullSet] = { outfitInventoryType = InventoryOutfitType.Animations },
+	[ScreensModule.Inventory.Animations.FullSet] = {
+		outfitInventoryTypes = { InventoryOutfitType.Animations }
+	},
 	[ScreensModule.Inventory.Animations.Idle] = { assetTypes = { Enum.AvatarAssetType.IdleAnimation } },
 	[ScreensModule.Inventory.Animations.Walk] = { assetTypes = { Enum.AvatarAssetType.WalkAnimation } },
 	[ScreensModule.Inventory.Animations.Run] = { assetTypes = { Enum.AvatarAssetType.RunAnimation } },
@@ -47,5 +51,16 @@ return {
 	[ScreensModule.Inventory.Animations.Fall] = { assetTypes = { Enum.AvatarAssetType.FallAnimation } },
 	[ScreensModule.Inventory.Animations.Climb] = { assetTypes = { Enum.AvatarAssetType.ClimbAnimation } },
 	[ScreensModule.Inventory.Animations.Swim] = { assetTypes = { Enum.AvatarAssetType.SwimAnimation } },
-	[ScreensModule.Inventory.Emotes] = { assetTypes = { Enum.AvatarAssetType.EmoteAnimation } }
+	[ScreensModule.Inventory.Emotes] = { assetTypes = { Enum.AvatarAssetType.EmoteAnimation } },
+	[ScreensModule.Inventory.Makeup.Looks] = {
+		outfitInventoryTypes = {
+			InventoryOutfitType.CreatedMakeup,
+			InventoryOutfitType.PurchasedMakeup
+		}
+	},
+	[ScreensModule.Inventory.Makeup.Eyes] = { assetTypes = { Enum.AvatarAssetType.EyeMakeup } },
+	[ScreensModule.Inventory.Makeup.Lips] = { assetTypes = { Enum.AvatarAssetType.LipMakeup } },
+	[ScreensModule.Inventory.Makeup.Face] = { assetTypes = { Enum.AvatarAssetType.FaceMakeup } },
+	[ScreensModule.Inventory.Makeup.Eyelashes] = { assetTypes = { Enum.AvatarAssetType.EyelashAccessory } },
+	[ScreensModule.Inventory.Makeup.Eyebrows] = { assetTypes = { Enum.AvatarAssetType.EyebrowAccessory } }
 }

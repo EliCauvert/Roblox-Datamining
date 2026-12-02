@@ -15,7 +15,6 @@ local CalculateRowPositionFieldsFunction = require(Parent.UnifiedLogging).calcul
 local CryoModule = require(Parent.Cryo)
 local FFlagLuaAppLogGameAttributionError = require(Parent.SharedFlags).FFlagLuaAppLogGameAttributionError
 local FFlagLuaAppGameDetailsAttributionFix = require(Parent.SharedFlags).FFlagLuaAppGameDetailsAttributionFix
-local FFlagLuaAppDemoModePlayButtonTelemetry = require(Parent.SharedFlags).FFlagLuaAppDemoModePlayButtonTelemetry
 local t = {}
 
 local function _(p1, p2)
@@ -44,7 +43,7 @@ local _ = function(p1, p2)
 end
 
 return function(p1, p2, SortIndex, PageName, p3, p4, p5, p6)
-	-- upvalues: UseStoreFunction (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), AppEventIngestService (copy), AppPage (copy), GameSortLoadSource (copy), ReactModule (copy), FFlagLuaAppGameDetailsAttributionFix (copy), ReportGameAttributionErrorFunction (copy), Config (copy), MutedErrorFunction (copy), CalculateRowPositionFieldsFunction (copy), CryoModule (copy), t (copy), GameCollectionItemTypes (copy), FFlagLuaAppLogGameAttributionError (copy), GamePlayIntentFunction (copy), FFlagLuaAppDemoModePlayButtonTelemetry (copy), FeedScrollFunction (copy)
+	-- upvalues: UseStoreFunction (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), AppEventIngestService (copy), AppPage (copy), GameSortLoadSource (copy), ReactModule (copy), FFlagLuaAppGameDetailsAttributionFix (copy), ReportGameAttributionErrorFunction (copy), Config (copy), MutedErrorFunction (copy), CalculateRowPositionFieldsFunction (copy), CryoModule (copy), t (copy), GameCollectionItemTypes (copy), FFlagLuaAppLogGameAttributionError (copy), GamePlayIntentFunction (copy), FeedScrollFunction (copy)
 	local UseStoreResult = UseStoreFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactAnalyticsCommonGameEvents)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppEventIngestService)
@@ -101,8 +100,8 @@ return function(p1, p2, SortIndex, PageName, p3, p4, p5, p6)
 	end, {
 		UseRoactServiceResult, SortIndex, PageName, TopicId, GameSetTargetId, p4, p5,
 		p6, SortLoadSource, SortSubId, AnalyticsData
-	}), ReactModule.useCallback(function(p7, ReferralSource, _, p8, p9, p10)
-		-- upvalues: FFlagLuaAppLogGameAttributionError (upval), p4 (copy), ReportGameAttributionErrorFunction (upval), Config (upval), TopicId (copy), GameSetTargetId (copy), SortIndex (copy), CalculateRowPositionFieldsFunction (upval), p5 (copy), p6 (copy), AnalyticsData (copy), CryoModule (upval), t (upval), GamePlayIntentFunction (upval), UseRoactServiceResult1 (copy), AppliedFilters (copy), PageName (copy), SortLoadSource (copy), SortSubId (copy), GameCollectionItemTypes (upval), FFlagLuaAppDemoModePlayButtonTelemetry (upval)
+	}), ReactModule.useCallback(function(p7, ReferralSource, _, p8, p9, ActionType)
+		-- upvalues: FFlagLuaAppLogGameAttributionError (upval), p4 (copy), ReportGameAttributionErrorFunction (upval), Config (upval), TopicId (copy), GameSetTargetId (copy), SortIndex (copy), CalculateRowPositionFieldsFunction (upval), p5 (copy), p6 (copy), AnalyticsData (copy), CryoModule (upval), t (upval), GamePlayIntentFunction (upval), UseRoactServiceResult1 (copy), AppliedFilters (copy), PageName (copy), SortLoadSource (copy), SortSubId (copy), GameCollectionItemTypes (upval)
 		if FFlagLuaAppLogGameAttributionError then
 			local v1 = nil
 			local v2 = nil
@@ -156,7 +155,7 @@ return function(p1, p2, SortIndex, PageName, p3, p4, p5, p6)
 			sortSubId = SortSubId,
 			tileType = p7.tileType or GameCollectionItemTypes.GameCollectionItemType.GameTile,
 			analyticsData = JoinResult1,
-			actionType = if FFlagLuaAppDemoModePlayButtonTelemetry then p10 else nil
+			actionType = ActionType
 		})
 	end, {
 		SortIndex, UseRoactServiceResult1, TopicId, GameSetTargetId,

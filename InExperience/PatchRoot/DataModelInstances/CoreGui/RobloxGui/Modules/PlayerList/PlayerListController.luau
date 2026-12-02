@@ -60,7 +60,6 @@ local FFlagAddNewPlayerListMobileFocusNav = PlayerListModule.Flags.FFlagAddNewPl
 local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagEnableMobilePlayerListOnGamepad = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnGamepad
 local IsReskinConsoleMobileRouteFunction = PlayerListModule.Common.isReskinConsoleMobileRoute
-local FFlagPlayerListUseMobileOnSmallDisplay = PlayerListModule.Flags.FFlagPlayerListUseMobileOnSmallDisplay
 local FFlagPlayerListIgnoreDevGamepadBindings = PlayerListModule.Flags.FFlagPlayerListIgnoreDevGamepadBindings
 local FFlagPlatformLeaderboardPersistStoreOnRemount = require(CorePackages.Workspace.Packages.SharedFlags).FFlagPlatformLeaderboardPersistStoreOnRemount
 local FFlagPlayerListReskin = PlayerListModule.Flags.FFlagPlayerListReskin
@@ -113,8 +112,8 @@ local _ = function(PreferredInput)
 end
 
 local _ = function(PreferredInput)
-	-- upvalues: FFlagPlayerListUseMobileOnSmallDisplay (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FFlagEnableMobilePlayerListOnConsole (copy), FStringPlayerListOverrideTypeModule (copy)
-	local IsViewportDisplaySizeMatch: boolean = FFlagPlayerListUseMobileOnSmallDisplay and GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
+	-- upvalues: FFlagAddNewPlayerListMobileFocusNav (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FFlagEnableMobilePlayerListOnConsole (copy), FStringPlayerListOverrideTypeModule (copy)
+	local IsViewportDisplaySizeMatch: boolean = FFlagAddNewPlayerListMobileFocusNav and GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
 	
 	return UtilityModule:IsSmallTouchScreen() or ((if IsReskinConsoleMobileRouteFunction({
 		displaySize = GuiService.ViewportDisplaySize,
@@ -156,7 +155,7 @@ local PlayerListController = {}
 PlayerListController.__index = PlayerListController
 
 function PlayerListController.new()
-	-- upvalues: PlayerListController (copy), FFlagPlayerListReskin (copy), GlobalConfigModule (copy), RoactModule (copy), RoduxModule (copy), ReducerModule (copy), setupSettings (copy), StarterGui (copy), SetPlayerListEnabledModule (copy), SetSmallTouchDeviceModule (copy), UserInputService (copy), FFlagPlayerListUseMobileOnSmallDisplay (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FFlagEnableMobilePlayerListOnConsole (copy), FStringPlayerListOverrideTypeModule (copy), SetTenFootInterfaceModule (copy), TenFootInterfaceModule (copy), SetSubjectToChinaPoliciesModule (copy), CachedPolicyServiceModule (copy), ColorMode (copy), Constants (copy), RoactRoduxModule (copy), PlayerListSwitcherModule (copy), ApolloProvider (copy), ApolloClientModule (copy), SetIsUsingGamepadModule (copy), LeaderboardStoreInstanceManager (copy), FFlagReplacePlayerIconRoduxWithSignal (copy), PlayerIconInfoStore (copy), PlayerListContainer (copy), RobloxGui (copy), CoreGui (copy), FFlagAddNewPlayerListFocusNav (copy), FFlagTopBarSignalizeSetCores (copy), SignalsModule (copy), InExperienceTopBarModule (copy)
+	-- upvalues: PlayerListController (copy), FFlagPlayerListReskin (copy), GlobalConfigModule (copy), RoactModule (copy), RoduxModule (copy), ReducerModule (copy), setupSettings (copy), StarterGui (copy), SetPlayerListEnabledModule (copy), SetSmallTouchDeviceModule (copy), UserInputService (copy), FFlagAddNewPlayerListMobileFocusNav (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FFlagEnableMobilePlayerListOnConsole (copy), FStringPlayerListOverrideTypeModule (copy), SetTenFootInterfaceModule (copy), TenFootInterfaceModule (copy), SetSubjectToChinaPoliciesModule (copy), CachedPolicyServiceModule (copy), ColorMode (copy), Constants (copy), RoactRoduxModule (copy), PlayerListSwitcherModule (copy), ApolloProvider (copy), ApolloClientModule (copy), SetIsUsingGamepadModule (copy), LeaderboardStoreInstanceManager (copy), FFlagReplacePlayerIconRoduxWithSignal (copy), PlayerIconInfoStore (copy), PlayerListContainer (copy), RobloxGui (copy), CoreGui (copy), FFlagAddNewPlayerListFocusNav (copy), FFlagTopBarSignalizeSetCores (copy), SignalsModule (copy), InExperienceTopBarModule (copy)
 	local self = setmetatable({}, PlayerListController)
 	
 	if FFlagPlayerListReskin then
@@ -176,9 +175,9 @@ function PlayerListController.new()
 		self.store:dispatch(SetPlayerListEnabledModule(false))
 	end
 	coroutine.wrap(function()
-		-- upvalues: self (copy), SetSmallTouchDeviceModule (upval), UserInputService (upval), FFlagPlayerListUseMobileOnSmallDisplay (upval), GuiService (upval), UtilityModule (upval), IsReskinConsoleMobileRouteFunction (upval), FFlagLuaSupportMicroGamepadPreferredInput (upval), FFlagEnableMobilePlayerListOnConsole (upval), FStringPlayerListOverrideTypeModule (upval)
+		-- upvalues: self (copy), SetSmallTouchDeviceModule (upval), UserInputService (upval), FFlagAddNewPlayerListMobileFocusNav (upval), GuiService (upval), UtilityModule (upval), IsReskinConsoleMobileRouteFunction (upval), FFlagLuaSupportMicroGamepadPreferredInput (upval), FFlagEnableMobilePlayerListOnConsole (upval), FStringPlayerListOverrideTypeModule (upval)
 		local PreferredInput = UserInputService.PreferredInput
-		local IsViewportDisplaySizeMatch: boolean = FFlagPlayerListUseMobileOnSmallDisplay and GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
+		local IsViewportDisplaySizeMatch: boolean = FFlagAddNewPlayerListMobileFocusNav and GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
 		self.store:dispatch(SetSmallTouchDeviceModule(UtilityModule:IsSmallTouchScreen() or ((if IsReskinConsoleMobileRouteFunction({
 			displaySize = GuiService.ViewportDisplaySize,
 			preferredInput = PreferredInput
@@ -332,10 +331,10 @@ end
 
 if FFlagAddNewPlayerListMobileFocusNav then
 	function PlayerListController:GetIsModal()
-		-- upvalues: FFlagPlayerListReskin (copy), UserInputService (copy), FFlagPlayerListUseMobileOnSmallDisplay (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FFlagEnableMobilePlayerListOnConsole (copy), FStringPlayerListOverrideTypeModule (copy)
+		-- upvalues: FFlagPlayerListReskin (copy), UserInputService (copy), FFlagAddNewPlayerListMobileFocusNav (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FFlagEnableMobilePlayerListOnConsole (copy), FStringPlayerListOverrideTypeModule (copy)
 		if FFlagPlayerListReskin then
 			local PreferredInput = UserInputService.PreferredInput
-			local IsViewportDisplaySizeMatch: boolean = FFlagPlayerListUseMobileOnSmallDisplay and GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
+			local IsViewportDisplaySizeMatch: boolean = FFlagAddNewPlayerListMobileFocusNav and GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
 			
 			return UtilityModule:IsSmallTouchScreen() or ((if IsReskinConsoleMobileRouteFunction({
 				displaySize = GuiService.ViewportDisplaySize,
@@ -385,7 +384,7 @@ local _ = function(p1)
 end
 
 function PlayerListController:_setupReskin()
-	-- upvalues: CorePackages (copy), RobloxGui (copy), Parent (copy), UserInputService (copy), IsReskinConsoleMobileRouteFunction (copy), GuiService (copy), FFlagEnableMobilePlayerListOnConsole (copy), TenFootInterfaceModule (copy), FFlagPlayerListUseMobileOnSmallDisplay (copy), UtilityModule (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FStringPlayerListOverrideTypeModule (copy), PlayerContextualMenuStore (copy), PlayerListVisibilityStore (copy), FFlagPlatformLeaderboardPersistStoreOnRemount (copy), PlatformLeaderboardsClientModule (copy), FFlagPlayerListPersistVisibilityModule (copy), SignalsModule (copy), Constants1 (copy), UserGameSettings (copy), LeaderboardScrim (copy), PlayerListContainer (copy), LeaderboardStoreInstanceManager (copy), PlayerListPanel (copy), PlayerContextualMenuView (copy), Players (copy), PlayerRelationshipStore (copy), MakePlayerInfoRequestsModule (copy), PlayerIconInfoStore (copy), BlockingUtilityModule (copy), FFlagBadgeVisibilitySettingEnabled (copy), RobloxReplicatedStorage (copy), CoreGui (copy), FFlagPlayerListContrastingTeamText (copy), ReactModule (copy), ReskinElement (copy), StarterGui (copy), FFlagEnableMobilePlayerListOnGamepad (copy), ContextActionService (copy), FFlagTopBarSignalizeSetCores (copy), InExperienceTopBarModule (copy)
+	-- upvalues: CorePackages (copy), RobloxGui (copy), Parent (copy), UserInputService (copy), IsReskinConsoleMobileRouteFunction (copy), GuiService (copy), FFlagEnableMobilePlayerListOnConsole (copy), TenFootInterfaceModule (copy), FFlagAddNewPlayerListMobileFocusNav (copy), UtilityModule (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FStringPlayerListOverrideTypeModule (copy), PlayerContextualMenuStore (copy), PlayerListVisibilityStore (copy), FFlagPlatformLeaderboardPersistStoreOnRemount (copy), PlatformLeaderboardsClientModule (copy), FFlagPlayerListPersistVisibilityModule (copy), SignalsModule (copy), Constants1 (copy), UserGameSettings (copy), LeaderboardScrim (copy), PlayerListContainer (copy), LeaderboardStoreInstanceManager (copy), PlayerListPanel (copy), PlayerContextualMenuView (copy), Players (copy), PlayerRelationshipStore (copy), MakePlayerInfoRequestsModule (copy), PlayerIconInfoStore (copy), BlockingUtilityModule (copy), FFlagBadgeVisibilitySettingEnabled (copy), RobloxReplicatedStorage (copy), CoreGui (copy), FFlagPlayerListContrastingTeamText (copy), ReactModule (copy), ReskinElement (copy), StarterGui (copy), FFlagEnableMobilePlayerListOnGamepad (copy), ContextActionService (copy), FFlagTopBarSignalizeSetCores (copy), InExperienceTopBarModule (copy)
 	local ReactModule1 = require(CorePackages.Packages.React)
 	local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
 	local ConstantsModule = require(RobloxGui.Modules.TopBar.Constants)
@@ -417,7 +416,7 @@ function PlayerListController:_setupReskin()
 		displaySize = GuiService.ViewportDisplaySize,
 		preferredInput = PreferredInput
 	}) and not FFlagEnableMobilePlayerListOnConsole and TenFootInterfaceModule:IsEnabled()
-	local IsViewportDisplaySizeMatch: boolean = FFlagPlayerListUseMobileOnSmallDisplay and GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
+	local IsViewportDisplaySizeMatch: boolean = FFlagAddNewPlayerListMobileFocusNav and GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
 	local IsSmallTouchScreen = UtilityModule:IsSmallTouchScreen()
 	local Console = nil
 	
@@ -791,8 +790,8 @@ function PlayerListController:_setupReskin()
 	end
 	if FFlagEnableMobilePlayerListOnGamepad then
 		local function onPreferredInputChanged(PreferredInput)
-			-- upvalues: FFlagPlayerListUseMobileOnSmallDisplay (upval), GuiService (upval), UtilityModule (upval), IsReskinConsoleMobileRouteFunction (upval), FFlagLuaSupportMicroGamepadPreferredInput (upval), FFlagEnableMobilePlayerListOnConsole (upval), FStringPlayerListOverrideTypeModule (upval), IsSmallTouchScreen (ref), PlayerContextualMenuStore (upval), Console (ref), Device (copy), restoreVisibilityOnDismiss (copy), self (copy), unmountReskin (copy), setupVisibilityEffect (copy), mountReskin (copy), PlayerListVisibilityStore (upval), FFlagPlayerListPersistVisibilityModule (upval), IsEnabled (copy), PlayerListInitialVisibleStateModule (copy)
-			local IsViewportDisplaySizeMatch: boolean = FFlagPlayerListUseMobileOnSmallDisplay and GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
+			-- upvalues: FFlagAddNewPlayerListMobileFocusNav (upval), GuiService (upval), UtilityModule (upval), IsReskinConsoleMobileRouteFunction (upval), FFlagLuaSupportMicroGamepadPreferredInput (upval), FFlagEnableMobilePlayerListOnConsole (upval), FStringPlayerListOverrideTypeModule (upval), IsSmallTouchScreen (ref), PlayerContextualMenuStore (upval), Console (ref), Device (copy), restoreVisibilityOnDismiss (copy), self (copy), unmountReskin (copy), setupVisibilityEffect (copy), mountReskin (copy), PlayerListVisibilityStore (upval), FFlagPlayerListPersistVisibilityModule (upval), IsEnabled (copy), PlayerListInitialVisibleStateModule (copy)
+			local IsViewportDisplaySizeMatch: boolean = FFlagAddNewPlayerListMobileFocusNav and GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
 			local IsSmallTouchScreen1 = UtilityModule:IsSmallTouchScreen()
 			
 			if not IsSmallTouchScreen1 then

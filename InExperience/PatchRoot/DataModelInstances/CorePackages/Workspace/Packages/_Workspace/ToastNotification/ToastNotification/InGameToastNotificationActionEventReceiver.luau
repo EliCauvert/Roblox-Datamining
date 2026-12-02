@@ -8,23 +8,40 @@ local LifecycleEventsModule = require(script.Parent.utils.LifecycleEvents)
 local NotificationTypeEnum = require(Parent.type).NotificationTypeEnum
 local LoggerModule = require(Parent.Logger)
 local FFlagEnablePresenceOnlineInviteReceiverModule = require(Parent.Flags.FFlagEnablePresenceOnlineInviteReceiver)
+local FFlagToastFriendRequestActionWithoutPlayerModule = require(Parent.Flags.FFlagToastFriendRequestActionWithoutPlayer)
+local RespondToFriendRequestModule = require(Parent.Requests.respondToFriendRequest)
+local LogFriendRequestToastActionModule = require(Parent.analytics.logFriendRequestToastAction)
 local UsePropertyFunction = require(Parent1.GuiObjectUtils).useProperty
 local ToastNotificationsMessageId = MessageBusService:GetMessageId("ToastNotifications", "PresenceOnlineToast")
 
 return function()
-	-- upvalues: UsePropertyFunction (copy), Players (copy), FFlagEnablePresenceOnlineInviteReceiverModule (copy), ReactModule (copy), LifecycleEventsModule (copy), NotificationTypeEnum (copy), HttpService (copy), Parent1 (copy), MessageBusService (copy), ToastNotificationsMessageId (copy), LoggerModule (copy)
+	-- upvalues: UsePropertyFunction (copy), Players (copy), FFlagEnablePresenceOnlineInviteReceiverModule (copy), ReactModule (copy), LifecycleEventsModule (copy), NotificationTypeEnum (copy), HttpService (copy), FFlagToastFriendRequestActionWithoutPlayerModule (copy), RespondToFriendRequestModule (copy), LogFriendRequestToastActionModule (copy), LoggerModule (copy), Parent1 (copy), MessageBusService (copy), ToastNotificationsMessageId (copy)
 	local LocalPlayer = UsePropertyFunction(Players, "LocalPlayer")
 	local PlaceId = if FFlagEnablePresenceOnlineInviteReceiverModule then UsePropertyFunction(game, "PlaceId") else nil
 	ReactModule.useEffect(function()
-		-- upvalues: LifecycleEventsModule (upval), NotificationTypeEnum (upval), HttpService (upval), LocalPlayer (copy), Players (upval)
+		-- upvalues: LifecycleEventsModule (upval), NotificationTypeEnum (upval), HttpService (upval), LocalPlayer (copy), Players (upval), FFlagToastFriendRequestActionWithoutPlayerModule (upval), RespondToFriendRequestModule (upval), LogFriendRequestToastActionModule (upval), LoggerModule (upval)
 		local RegisterResult = LifecycleEventsModule:RegisterCallback(LifecycleEventsModule.ToastEvents.UserAction, NotificationTypeEnum.FriendRequestReceived, function(p1)
-			-- upvalues: HttpService (upval), LocalPlayer (upval), Players (upval)
+			-- upvalues: HttpService (upval), LocalPlayer (upval), Players (upval), FFlagToastFriendRequestActionWithoutPlayerModule (upval), RespondToFriendRequestModule (upval), LogFriendRequestToastActionModule (upval), LoggerModule (upval)
 			if p1 and p1.userActionType == "click" and p1.notificationData and p1.visualItem then
 				local SenderUserId = HttpService:JSONDecode(p1.visualItem.actionEventParams).senderUserId
 				
 				if SenderUserId and LocalPlayer then
 					local Player = Players:GetPlayerByUserId((tonumber(SenderUserId)))
+					local EventName = p1.visualItem.eventName
 					
+					if FFlagToastFriendRequestActionWithoutPlayerModule and not Player and (EventName == "AcceptFriend" or EventName == "IgnoreFriend") then
+						local Accept: string = if EventName == "AcceptFriend" then "accept" else "decline"
+						RespondToFriendRequestModule(SenderUserId, Accept == "accept"):andThen(function()
+							-- upvalues: LogFriendRequestToastActionModule (upval), Accept (copy)
+							LogFriendRequestToastActionModule(Accept, "success")
+						end):catch(function(Err)
+							-- upvalues: LoggerModule (upval), Accept (copy), LogFriendRequestToastActionModule (upval)
+							LoggerModule:warning(`Friend request toast {Accept} failed: {tostring(Err)}`)
+							LogFriendRequestToastActionModule(Accept, "failure")
+						end)
+						
+						return
+					end
 					if p1.visualItem.eventName == "AcceptFriend" then
 						LocalPlayer:RequestFriendship(Player)
 						

@@ -166,6 +166,7 @@
 	BlockingModal = "BlockingModal",
 	AccountRecovery = "AccountRecovery",
 	AboutDetailsSheet = "AboutDetailsSheet",
+	GroupHeaderAboutDetailsSheet = "GroupHeaderAboutDetailsSheet",
 	ProfileMomentsFeed = "ProfileMomentsFeed",
 	BadgesSeeAll = "BadgesSeeAll",
 	BadgeDetails = "BadgeDetails",

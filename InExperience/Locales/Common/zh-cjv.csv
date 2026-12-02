@@ -371,7 +371,7 @@ Common.UGCValidation.ErrorLabel.HrdProperties_PropertyOutOfRange,“{jointName}�
 Common.UGCValidation.ErrorLabel.HrdProperties_UncontainedJoint,HRD 属性“{jointName}”被“{foundMeshName}”中的实例引用，但该属性不在所包含的列表中。如果你正在通过 Studio 发布内容，并且仅拥有虚拟形象级别的 HRD/DRD，请提交错误报告。
 Common.UGCValidation.ErrorLabel.HrdTposePosition,接头“{jointName}”的 TposeAdjustment 位置超出可接受的范围。请将偏移量减小到 +/-({offsetLimit}) 以内。
 Common.UGCValidation.ErrorLabel.HrdTposeRotation,接头“{jointName}”的 TposeAdjustment 偏离建议的方向{expectedOrientation}超过 {degLimit} 度。
-Common.UGCValidation.ErrorLabel.InstanceTagsFound,以下实例带有标签，但市集素材不能有任何标签：{ProblematicDescendantPaths}
+Common.UGCValidation.ErrorLabel.InstanceTagsFound,以下实例带有标签，但商城素材不能有任何标签：{ProblematicDescendantPaths}
 Common.UGCValidation.ErrorLabel.InstanceTreeBannedClass,“{InstancePath}”的类型为“{ClassName}”，商城素材不允许使用此类型。
 Common.UGCValidation.ErrorLabel.InstanceTreeBannedName,“{InstancePath}”的名称为保留名称，商城素材无法使用。
 Common.UGCValidation.ErrorLabel.InternalError,由于内部错误，无法正确验证你的素材。如果此问题仍然存在，请创建错误报告。ValidationJobId：{ValidationJobId}
@@ -565,7 +565,7 @@ CommonUI.Features.Label.GiftCards,购买礼品卡
 CommonUI.Features.Label.Groups,社区
 CommonUI.Features.Label.HelpAndSafety,帮助和安全
 CommonUI.Features.Label.Home,首页
-CommonUI.Features.Label.Inventory,道具
+CommonUI.Features.Label.Inventory,道具库
 CommonUI.Features.Label.InviteConnections,邀请好友
 CommonUI.Features.Label.Learn,学习
 CommonUI.Features.Label.Messages,信息
@@ -613,8 +613,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,Roblox 不久后将不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,从 2026 年 6 月 5 日起，Roblox 将不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox 不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,请安装并玩新发布的 PlayStation®5 版 Roblox。自 {date}起，PlayStation®5 版玩家将无法再玩 PlayStation®4 版 Roblox。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox 现已在 PlayStation®5 上推出
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,PlayStation®5 不再支持 PlayStation®4 版 Roblox。若要继续游玩，请下载新的 PlayStation®5 版 Roblox App。
@@ -637,6 +640,9 @@ CoreScripts.Ads.Label.InExperienceDisclosureDynamic,Roblox 不会使用行为信
 CoreScripts.Ads.Label.InExperienceDisclosureDynamicWithPayer,Roblox 不会使用行为信息来投放广告。你看到的这个广告基于设备类型、位置和年龄等信息，旨在向你展示适当且相关的广告内容。广告主是“{AdvertiserName}”。此广告由“{PayerName}”付费。
 CoreScripts.Ads.Label.InExperienceDisclosureStatic,Roblox 不会使用行为信息来投放广告。你看到的这个广告基于设备类型、位置和年龄等信息，旨在向你展示适当且相关的广告内容。
 CoreScripts.Ads.Label.InappropriateAd,不当广告
+CoreScripts.Ads.Label.InterstitialAdDisclosure,你看到的这个广告基于非个性化因素（可能包括设备信息、地理位置和年龄）推送，旨在向你展示适当的内容。如需修改广告偏好设置，请访问帐户设置下的“隐私和内容成熟度”页面。
+CoreScripts.Ads.Label.InterstitialAdPaidForBy,此赞助内容由{PayerName}付费。
+CoreScripts.Ads.Label.InterstitialLeaveWarning,你可能会断开与当前体验的连接，也无法重新加入好友所在的服务器。
 CoreScripts.Ads.Label.ReportAd,举报广告
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,这是测试广告。真实广告将在你的体验中显示。
 CoreScripts.Ads.Label.RewardedVideoExitConfirmation,你马上就要获得奖励了！确定要退出吗？
@@ -744,7 +750,7 @@ CoreScripts.BulkPurchasePrompt.RequestPrompt.PriceBox.CurrentBalance,
 CoreScripts.BulkPurchasePrompt.RequestPrompt.PriceBox.MissingRobux,缺少 Robux
 CoreScripts.BulkPurchasePrompt.RequestPrompt.PriceBox.NewBalance,购买后的余额
 CoreScripts.BulkPurchasePrompt.RequestPrompt.PriceBox.TotalCost,订单合计
-CoreScripts.BulkPurchasePrompt.SuccessPrompt.Body,你已成功购买 {itemCount} 个道具。你可以在自己的道具栏中找到这些道具。
+CoreScripts.BulkPurchasePrompt.SuccessPrompt.Body,你已成功购买 {itemCount} 个道具。你可以在自己的道具库中找到这些道具。
 CoreScripts.BulkPurchasePrompt.SuccessPrompt.Heading,
 CoreScripts.CancelUserSubscriptionPrompt.Error.ButtonText,
 CoreScripts.CancelUserSubscriptionPrompt.ErrorCancellingPrompt.Body,发生错误，订阅续订未取消。请重试。
@@ -1180,7 +1186,7 @@ CoreScripts.PublishAssetPrompt.NoUserInput,出错了。请重试。
 CoreScripts.PublishAssetPrompt.PackagesDefaultName,由“{RBX_NAME}”创建的包
 CoreScripts.PublishAssetPrompt.PublishFailed,
 CoreScripts.PublishAssetPrompt.PublishFailedTitle,
-CoreScripts.PublishAssetPrompt.PublishSuccessMessage,你可以在你的道具中找到此道具。
+CoreScripts.PublishAssetPrompt.PublishSuccessMessage,你可以在你的道具库中找到此道具。
 CoreScripts.PublishAssetPrompt.PublishSuccessTitle,成功！
 CoreScripts.PublishAssetPrompt.ResultModalOk,
 CoreScripts.PublishAssetPrompt.Submit,
@@ -1195,7 +1201,7 @@ CoreScripts.PublishAvatarPrompt.BuyCreation,购买创作
 CoreScripts.PublishAvatarPrompt.Close,
 CoreScripts.PublishAvatarPrompt.LeaveCreationTitle,离开作品？
 CoreScripts.PublishAvatarPrompt.Pan,平移
-CoreScripts.PublishAvatarPrompt.PurchaseCompleteDescription,完成后，你可以在你的道具栏中找到你的道具。
+CoreScripts.PublishAvatarPrompt.PurchaseCompleteDescription,完成后，你可以在你的道具库中找到你的道具。
 CoreScripts.PublishAvatarPrompt.ResetView,
 CoreScripts.PublishAvatarPrompt.Rotate,
 CoreScripts.PublishAvatarPrompt.Zoom,缩放
@@ -1343,7 +1349,7 @@ CoreScripts.TopBar.DynamicAvatarMissingErrorHeader,装备动态头部来眨眼�
 CoreScripts.TopBar.Emotes,动作
 CoreScripts.TopBar.GameNamePlaceHolder,
 CoreScripts.TopBar.HideChat,隐藏聊天窗口
-CoreScripts.TopBar.Inventory,道具库
+CoreScripts.TopBar.Inventory,
 CoreScripts.TopBar.JoinVoice,获取语音聊天
 CoreScripts.TopBar.Label.UILessHintDescription,按 ESC 键打开 Roblox 菜单
 CoreScripts.TopBar.Label.UILessHintTitle,触发 Roblox 菜单的新方式
@@ -1842,7 +1848,7 @@ Feature.Avatar.Label.PantsClassic,
 Feature.Avatar.Label.Photobooth,拍照亭
 Feature.Avatar.Label.ProfileFrames,边框
 Feature.Avatar.Label.ProfileFramesUnlockBanner,订阅 Plus，解锁边框
-Feature.Avatar.Label.Props,
+Feature.Avatar.Label.Props,道具
 Feature.Avatar.Label.Purchased,
 Feature.Avatar.Label.QuickMenuCustomizeTitle,自定义选项
 Feature.Avatar.Label.QuickMenuLandingPageTitle,虚拟形象选项
@@ -1914,7 +1920,7 @@ Feature.Avatar.Label.Title.Inventory,
 Feature.Avatar.Label.Title.MakeupLayering,妆容层叠
 Feature.Avatar.Label.Title.ManageAvatars,管理虚拟形象
 Feature.Avatar.Label.Title.MyAvatars,
-Feature.Avatar.Label.Title.MyInventory,我的道具栏
+Feature.Avatar.Label.Title.MyInventory,我的道具库
 Feature.Avatar.Label.Title.ProfilePhoto,个人资料照片
 Feature.Avatar.Label.Title.ReplaceAvatar,替换虚拟形象
 Feature.Avatar.Label.Title.Save,
@@ -2635,7 +2641,7 @@ Feature.Build.Message.InvitesLoadFailed,无法加载邀请
 Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} Robux。设置的限额至少应达到该金额。
 Feature.Build.Message.LinkCopied,链接已复制到剪贴板。
 Feature.Build.Message.LoadingVersions,正在加载版本历史记录…
-Feature.Build.Message.MakeGamesByChatting,
+Feature.Build.Message.MakeGamesByChatting,有游戏创意吗？很快，你只需聊天就能将它变为现实。
 Feature.Build.Message.NoAssetsFound,这里尚无素材。
 Feature.Build.Message.NoCapturesAvailable,尚无截图
 Feature.Build.Message.NoDescriptionProvided,没有提供描述。
@@ -2699,7 +2705,7 @@ Feature.Build.Title.AdsStatsEmptyFree,创建你的第一个广告
 Feature.Build.Title.ArchiveThisGame,要将此游戏存档吗？
 Feature.Build.Title.AssetLibrary,库
 Feature.Build.Title.Audience,受众
-Feature.Build.Title.BuildComingSoon,
+Feature.Build.Title.BuildComingSoon,“构建”即将上线
 Feature.Build.Title.BuildQuestion,Build 提出了一个问题
 Feature.Build.Title.BuildQuestions,Build 提出了一些问题
 Feature.Build.Title.BuildUnavailable,Build 不可用
@@ -2728,7 +2734,7 @@ Feature.Build.Title.NoMonetizationPasses,你尚未创建任何游戏通行证
 Feature.Build.Title.NoMonetizationProducts,开始在你的游戏中赚取收入
 Feature.Build.Title.NoMonetizationSubscriptions,你尚未创建任何订阅
 Feature.Build.Title.NoRobuxForUsage,没有剩余的 Robux 可用于购买 Build 使用额度
-Feature.Build.Title.PastedText,
+Feature.Build.Title.PastedText,粘贴的文本
 Feature.Build.Title.PickCampaign,选择时长
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,我们无法将部分好友添加为初期测试玩家：
@@ -2750,7 +2756,7 @@ Feature.Build.Title.VersionInfo,版本信息
 Feature.Build.Title.VersionNumber,版本 {VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,包含哪些内容？
-Feature.BuyRobux.Action.ContentPersonalization,内容个性化
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.Call.Error.Description.Generic,
 Feature.Captures.Action.Allow,允许
 Feature.Captures.Action.AllowPhotoAccessAccepted,
@@ -3533,7 +3539,7 @@ Feature.FaceChat.Heading.VideoUnsupported,不支持设备摄像头
 Feature.FaceChat.Message.PlaceUnavailable,此场景暂时无法使用，请稍后重试。
 Feature.FaceChat.Subtitle.FeatureDisabled,暂时无法使用面部动画功能，请稍后重试。
 Feature.FaceChat.Subtitle.NotAvailable,请尝试离开并重新加入。
-Feature.FaceChat.Subtitle.PromptNoDynamicHeadEquipped,你的虚拟形象头部不支持面部动画。你可以在道具和虚拟形象商店获取兼容的头部。
+Feature.FaceChat.Subtitle.PromptNoDynamicHeadEquipped,你的虚拟形象头部不支持面部动画。你可以在道具库和虚拟形象商店获取兼容的头部。
 Feature.FaceChat.Subtitle.UnableToAccessCamera,若要使用摄像头制作动态虚拟形象，请前往你的操作系统，允许 Roblox 使用摄像头
 Feature.FaceChat.Subtitle.UnsupportedDevice,你的硬件未达到要求，无法使用摄像头制作包含动作的虚拟形象动画。
 Feature.FaceChat.Subtitle.VideoPerformancePromptDisable,关闭摄像头可能会提高体验性能。
@@ -3763,10 +3769,10 @@ Feature.GameJoin.Description.DifferentServer,你们将在不同的服务器上�
 Feature.GameJoin.Label.PlayTogether,你们可以一起游玩
 Feature.GameJoin.Label.PlayTogetherSoon,你们很快就可以一起游玩了
 Feature.GameJoin.Label.Played,玩过
-Feature.GameJoin.Label.PlayedExperience,
+Feature.GameJoin.Label.PlayedExperience,游玩过<b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,你们最近一起玩过
-Feature.GameJoin.Label.UserPlayedExperience,
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b>游玩过<b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,返回顶部
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -3839,7 +3845,6 @@ Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,暂时没有描述。
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,先前名称
 Feature.Groups.Label.SearchMyGroups,搜索我的社区
@@ -3974,7 +3979,7 @@ Feature.InExperienceShop.Label.Active,生效中
 Feature.InExperienceShop.Label.BonusItem,奖励道具
 Feature.InExperienceShop.Label.BuyGamePass,购买游戏通行证
 Feature.InExperienceShop.Label.BuyNow,立即购买
-Feature.InExperienceShop.Label.ContentPersonalization,
+Feature.InExperienceShop.Label.ContentPersonalization,内容个性化
 Feature.InExperienceShop.Label.DescriptionWithTime,{description} {timeRemaining}
 Feature.InExperienceShop.Label.EndTime,{timeRemaining}后结束
 Feature.InExperienceShop.Label.FreeTrial,免费试用
@@ -3995,7 +4000,7 @@ Feature.InExperienceShop.Label.Trial,试用
 Feature.InExperienceShop.Label.TryNow,获取免费试用
 Feature.InExperienceShop.Message.RobuxPurchaseSuccess,你已成功购买 {ROBUX_AMOUNT} Robux
 Feature.InExperienceShop.Tooltip.RecentlyRedeemed,喜欢你的试用体验吗？
-Feature.Item.Label.DeleteFromInventoryConfirmUndercaseDelete,确定要从你的道具栏中永久删除此道具吗？如果你改变主意，需要通过体验再次获得该道具。
+Feature.Item.Label.DeleteFromInventoryConfirmUndercaseDelete,确定要从你的道具库中永久删除此道具吗？如果你改变主意，需要通过体验再次获得该道具。
 Feature.Item.Label.DeleteFromInventoryPermanently,我们会将其永久从你的道具栏中移除。
 Feature.Item.Label.DeleteItemUndercase,删除道具
 Feature.Item.Label.DeleteThisItem,要删除此道具吗？
@@ -4171,6 +4176,7 @@ Feature.Moments.Label.PostRemovedBody,你发布的精彩瞬间违反了社区准
 Feature.Moments.Label.PostedOnDate,发布于 {date}
 Feature.Moments.Label.PublishingRodeoBody,此过程不会花太长时间。
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,
 Feature.Moments.Label.ReportReason.BreaksRules,此帖子违反了规定
 Feature.Moments.Label.ReportReason.IntellectualProperty,此帖侵犯了我的知识产权
 Feature.Moments.Label.ReportSubmittedBody,感谢你的反馈。
@@ -4399,7 +4405,7 @@ Feature.Profile.Header.BuyWholeLook,购买整体造型
 Feature.Profile.Header.InspectAndBuy,“{username}”的虚拟形象
 Feature.Profile.Header.InspectAndBuy.BuySection,总计（{numberOfSelectedItems}/{totalNumberOfItems} 件道具）
 Feature.Profile.Header.InspectAndBuy.Tooltip,
-Feature.Profile.Header.Inventory,道具栏
+Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,名称已更新。
@@ -4773,6 +4779,8 @@ Feature.SettingsHub.Prompt.JoinedVoiceChatV2,
 Feature.SettingsHub.Prompt.JoinedVoiceChatV3,你已连接语音聊天
 Feature.SettingsHub.Prompt.LeaveVoiceChatV2,你已断开语音聊天连接
 Feature.SettingsHub.Prompt.MicAndCameraUseSuspended,麦克风和摄像头暂停使用
+Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy,麦克风已启用
+Feature.SettingsHub.Prompt.MicPermissionDenied,
 Feature.SettingsHub.Prompt.MicUseSuspended,麦克风使用已禁用
 Feature.SettingsHub.Prompt.MicrophonePermission,
 Feature.SettingsHub.Prompt.NeedCameraAccess,需要摄像头访问权限
@@ -4794,7 +4802,9 @@ Feature.SettingsHub.Prompt.Subtitle.GoToAccountInfo,前往“设置”>“帐户
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell1,与他人交谈，体验更多乐趣。允许 Roblox 使用你的麦克风以进行交谈。由你掌控——随时静音自己或任何人。
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell2,与他人交谈，体验更多乐趣。由你掌控——随时静音自己或任何人。
 Feature.SettingsHub.Prompt.Subtitle.JoinVoiceLater,你可以随时从 Roblox 菜单加入语音聊天。
+Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo,我们会根据隐私政策处理你的音频，并在处理完成后将其删除。
 Feature.SettingsHub.Prompt.Subtitle.MicAndCamera,我们的系统检测到了可能违反我们社区准则的行为。作为预防措施，我们已暂时停用了你语音聊天和使用虚拟形象聊天的权限。
+Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied,
 Feature.SettingsHub.Prompt.Subtitle.Microphone,我们的系统检测到了可能违反我们社区准则的行为。作为预防措施，我们已暂时停用了你语音聊天的权限。
 Feature.SettingsHub.Prompt.Subtitle.MicrophonePermission,若要使用语音聊天，请前往你的 OS 系统设置，允许 Roblox 使用麦克风
 Feature.SettingsHub.Prompt.Subtitle.MuteAnyoneAnytime,你可以随时将任何人静音。
@@ -5065,7 +5075,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE}和另�
 Feature.UniversalShareSheet.Response.SharedMessage,信息已发送
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE}和另外 {N} 人
-Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.Library,资源库
 Feature.VIPServer.Message.TooManyFreeServersOnGame,你无法为此游戏添加更多免费私人服务器。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,您无法激活更多免费私人服务器。请先关闭一些其他的服务器。
 Feature.VerificationUpsell.Action.AddPhone,添加手机

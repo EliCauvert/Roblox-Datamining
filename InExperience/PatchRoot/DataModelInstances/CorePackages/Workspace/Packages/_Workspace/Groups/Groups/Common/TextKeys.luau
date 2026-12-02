@@ -31,7 +31,6 @@
 	ActionDeactivateGroup = "Feature.Groups.Action.DeactivateGroup",
 	LabelGroupLocked = "Feature.Groups.Label.GroupLocked",
 	LabelGroupDeactivated = "Feature.Groups.Label.GroupDeactivated",
-	LabelNoBioYet = "Feature.Groups.Label.NoBioYet",
 	MessageGroupRestricted = "Feature.Groups.Message.GroupRestricted",
 	HeadingRank = "Feature.Groups.Heading.Rank",
 	MessageJoinGroupSuccess = "Feature.Groups.Message.JoinGroupSuccess",

@@ -14,7 +14,7 @@ return function(p1)
 	local UseTokensResult = UseTokensFunction()
 	
 	return if p1.assetId then ReactModule.createElement(FoundationModule.Image, {
-		tag = "size-full-full",
+		tag = "size-full-full radius-medium",
 		Image = GetRbxThumbFunction(ThumbnailType.Asset, p1.assetId, ThumbnailSize.Large)
 	}) else ReactModule.createElement(ReactModule.Fragment, nil, {
 		PlaceholderIcon = ReactModule.createElement(FoundationModule.Icon, {

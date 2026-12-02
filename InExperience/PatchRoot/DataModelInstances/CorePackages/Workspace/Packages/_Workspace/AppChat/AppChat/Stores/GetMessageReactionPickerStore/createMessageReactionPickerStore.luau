@@ -1,6 +1,8 @@
-﻿local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿local AppChat = script:FindFirstAncestor("AppChat")
+local Parent = AppChat.Parent
 local _ = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
+local _ = require(AppChat.Components.ChatConversation.MessageReactions.ReactionTelemetryConstants)
 
 return function()
 	-- upvalues: SignalsModule (copy)

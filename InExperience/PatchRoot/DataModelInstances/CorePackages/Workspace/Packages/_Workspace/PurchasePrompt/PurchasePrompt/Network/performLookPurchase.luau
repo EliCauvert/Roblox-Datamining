@@ -9,10 +9,11 @@ local IsEconomicRestrictionResponseFunction = require(Parent.IAPExperience).Util
 local _ = require(PurchasePrompt.types)
 local _ = require(Parent.AvatarExperienceCommon.PurchaseItemsTypes)
 local ConstantsModule = require(PurchasePrompt.Misc.Constants)
+local FFlagMomentsAvatarRecommendationActions = require(PurchasePrompt.Parent.SharedFlags).FFlagMomentsAvatarRecommendationActions
 
 if require(PurchasePrompt.Parent.SharedFlags).FFlagPurchasePromptFetchCartPricingForLooks then
 	local function toLegacyLookPurchaseResult(p1, p2)
-		-- upvalues: ConstantsModule (copy)
+		-- upvalues: ConstantsModule (copy), FFlagMomentsAvatarRecommendationActions (copy)
 		local AssetPurchaseStatus = {}
 		local BundlePurchaseStatus = {}
 		local Count = 0
@@ -43,7 +44,8 @@ if require(PurchasePrompt.Parent.SharedFlags).FFlagPurchasePromptFetchCartPricin
 		return {
 			purchaseLookStatus = if Count1 > 0 and Count == Count1 then "Success" elseif Count > 0 then "PartialSuccess" else "Failure",
 			assetPurchaseStatus = AssetPurchaseStatus,
-			bundlePurchaseStatus = BundlePurchaseStatus
+			bundlePurchaseStatus = BundlePurchaseStatus,
+			robuxSpent = if FFlagMomentsAvatarRecommendationActions and p1.receipt ~= nil then p1.receipt.totalSpentRobux else nil
 		}
 	end
 	

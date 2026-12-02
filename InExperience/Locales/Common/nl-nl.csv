@@ -629,6 +629,9 @@ CoreScripts.Ads.Label.InExperienceDisclosureDynamic,"Roblox heeft geen gedragsin
 CoreScripts.Ads.Label.InExperienceDisclosureDynamicWithPayer,"Roblox heeft geen gedragsinformatie voor deze advertentie gebruikt. Je ziet deze advertentie vanwege informatie zoals apparaattype, locatie en leeftijd op basis waarvan we je passende en relevante advertenties tonen. De adverteerder is {AdvertiserName}. Deze advertentie is betaald door {PayerName}."
 CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox heeft geen gedragsinformatie voor deze advertentie gebruikt. Je ziet deze advertentie vanwege informatie zoals apparaattype, locatie en leeftijd op basis waarvan we je passende en relevante advertenties tonen."
 CoreScripts.Ads.Label.InappropriateAd,Ongepaste advertentie
+CoreScripts.Ads.Label.InterstitialAdDisclosure,"Je ziet deze advertentie op basis van niet-persoonlijke factoren, zoals apparaatgegevens, locatie en leeftijd, om je geschikte content te tonen. Ga naar de pagina 'Privacy en contentclassificatie' in je accountinstellingen om je advertentievoorkeuren aan te passen."
+CoreScripts.Ads.Label.InterstitialAdPaidForBy,Deze sponsoring is betaald door {PayerName}.
+CoreScripts.Ads.Label.InterstitialLeaveWarning,Hierdoor kun je de verbinding met de huidige ervaring verliezen en kun je later niet opnieuw deelnemen aan dezelfde server als je vrienden.
 CoreScripts.Ads.Label.ReportAd,Advertentie melden
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,Dit is een testadvertentie. Echte advertenties worden weergegeven in je ervaring.
 CoreScripts.Ads.Label.RewardedVideoExitConfirmation,Je krijgt bijna een beloning! Weet je zeker dat je wilt afsluiten?
@@ -2625,6 +2628,7 @@ Feature.Build.Message.InvitesLoadFailed,Kan uitnodigingen niet laden
 Feature.Build.Message.LimitBelowSpend,Je hebt vandaag al {ALREADY_SPENT} Robux uitgegeven. Stel een limiet in die ten minste even hoog is.
 Feature.Build.Message.LinkCopied,Link gekopieerd naar klembord.
 Feature.Build.Message.LoadingVersions,Bezig met laden van versiegeschiedenis...
+Feature.Build.Message.MakeGamesByChatting,Heb je een idee voor een game? Binnenkort kun je het realiseren door gewoon te chatten.
 Feature.Build.Message.NoAssetsFound,Nog geen assets.
 Feature.Build.Message.NoCapturesAvailable,Nog geen opnames
 Feature.Build.Message.NoDescriptionProvided,Geen beschrijving verstrekt.
@@ -2688,6 +2692,7 @@ Feature.Build.Title.AdsStatsEmptyFree,Je eerste advertentie maken
 Feature.Build.Title.ArchiveThisGame,Dit spel archiveren?
 Feature.Build.Title.AssetLibrary,Bibliotheek
 Feature.Build.Title.Audience,Doelgroep
+Feature.Build.Title.BuildComingSoon,Build is er bijna
 Feature.Build.Title.BuildQuestion,Build heeft een vraag
 Feature.Build.Title.BuildQuestions,Build heeft een aantal vragen
 Feature.Build.Title.BuildUnavailable,Build is niet beschikbaar
@@ -2716,6 +2721,7 @@ Feature.Build.Title.NoMonetizationPasses,Je hebt nog geen passen gemaakt
 Feature.Build.Title.NoMonetizationProducts,Begin met verdienen in je spel
 Feature.Build.Title.NoMonetizationSubscriptions,Je hebt nog geen abonnementen gemaakt
 Feature.Build.Title.NoRobuxForUsage,Geen Robux meer over voor Build-tegoed
+Feature.Build.Title.PastedText,Geplakte tekst
 Feature.Build.Title.PickCampaign,Kies een lengte
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,We konden een aantal vrienden niet toevoegen als vroege testers:
@@ -2737,7 +2743,7 @@ Feature.Build.Title.VersionInfo,Versie-informatie
 Feature.Build.Title.VersionNumber,Versie {VERSION}
 Feature.Build.Title.Versions,Versies
 Feature.Build.Title.WhatsIncluded,Wat is er inbegrepen?
-Feature.BuyRobux.Action.ContentPersonalization,Contentpersonalisatie
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.Call.Error.Description.Generic,
 Feature.Captures.Action.Allow,Toestaan
 Feature.Captures.Action.AllowPhotoAccessAccepted,
@@ -3752,8 +3758,10 @@ Feature.GameJoin.Description.DifferentServer,Je begint op een andere server
 Feature.GameJoin.Label.PlayTogether,Jullie kunnen samen spelen
 Feature.GameJoin.Label.PlayTogetherSoon,Jullie kunnen binnenkort samen spelen
 Feature.GameJoin.Label.Played,gespeeld
+Feature.GameJoin.Label.PlayedExperience,speelde <b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,Gespeeld met
 Feature.GameJoin.Label.RecentCoplay,Jullie hebben onlangs samen gespeeld
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> speelde <b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,Terug naar boven
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -3826,7 +3834,6 @@ Feature.Groups.Label.Member,Lid
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,lid
 Feature.Groups.Label.MemberLowerCasePlural,leden
-Feature.Groups.Label.NoBioYet,Nog geen biografie.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Vorige namen
 Feature.Groups.Label.SearchMyGroups,Mijn community's doorzoeken
@@ -3962,7 +3969,7 @@ Feature.InExperienceShop.Label.Active,
 Feature.InExperienceShop.Label.BonusItem,Bonusitem
 Feature.InExperienceShop.Label.BuyGamePass,Game Pass kopen
 Feature.InExperienceShop.Label.BuyNow,Nu kopen
-Feature.InExperienceShop.Label.ContentPersonalization,
+Feature.InExperienceShop.Label.ContentPersonalization,Contentpersonalisatie
 Feature.InExperienceShop.Label.DescriptionWithTime,{description} {timeRemaining}
 Feature.InExperienceShop.Label.EndTime,Eindigt over {timeRemaining}
 Feature.InExperienceShop.Label.FreeTrial,Gratis proefperiode
@@ -4757,6 +4764,8 @@ Feature.SettingsHub.Prompt.JoinedVoiceChatV2,
 Feature.SettingsHub.Prompt.JoinedVoiceChatV3,Je bent verbonden met spraakchat
 Feature.SettingsHub.Prompt.LeaveVoiceChatV2,Je verbinding met spraakchat is verbroken
 Feature.SettingsHub.Prompt.MicAndCameraUseSuspended,Microfoon- en cameragebruik opgeschort
+Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy,Microfoon is actief
+Feature.SettingsHub.Prompt.MicPermissionDenied,
 Feature.SettingsHub.Prompt.MicUseSuspended,Microfoongebruik opgeschort
 Feature.SettingsHub.Prompt.MicrophonePermission,
 Feature.SettingsHub.Prompt.NeedCameraAccess,Toegang tot camera nodig
@@ -4778,7 +4787,9 @@ Feature.SettingsHub.Prompt.Subtitle.GoToAccountInfo,Ga naar Instellingen > Accou
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell1,Praat met anderen en beleef meer plezier. Geef Roblox toegang tot je microfoon om te praten. Jij hebt de controle — demp jezelf of iemand anders op elk gewenst moment.
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell2,Praat met anderen en beleef meer plezier. Jij hebt de controle — demp jezelf of iemand anders op elk gewenst moment.
 Feature.SettingsHub.Prompt.Subtitle.JoinVoiceLater,Je kunt later altijd meedoen aan spraakchat via het Roblox-menu.
+Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo,We verwerken je audio en verwijderen deze vervolgens in overeenstemming met ons privacybeleid.
 Feature.SettingsHub.Prompt.Subtitle.MicAndCamera,Onze systemen hebben gedrag gedetecteerd dat mogelijk in strijd is met onze Communityrichtlijnen. Uit voorzorg hebben we je toegang tot spraakchat en chatten als avatar tijdelijk uitgeschakeld.
+Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied,"Om je microfoon te gebruiken, tik je hier om je apparaatinstellingen bij te werken."
 Feature.SettingsHub.Prompt.Subtitle.Microphone,Onze systemen hebben gedrag gedetecteerd dat mogelijk in strijd is met onze Communityrichtlijnen. Uit voorzorg hebben we je toegang tot spraakchat tijdelijk uitgeschakeld.
 Feature.SettingsHub.Prompt.Subtitle.MicrophonePermission,"Om met spraak te chatten, ga je naar je besturingssysteeminstellingen om Roblox toe te staan de microfoon te gebruiken"
 Feature.SettingsHub.Prompt.Subtitle.MuteAnyoneAnytime,Je kunt op elk gewenst moment iemand dempen.
@@ -5048,6 +5059,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 an
 Feature.UniversalShareSheet.Response.SharedMessage,Bericht is verzonden
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Berichten zijn verzonden
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} anderen
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Je kunt niet nog meer gratis privéservers hebben voor deze game.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Je kunt niet meer actieve gratis privéservers hebben. Deactiveer eerst een aantal andere servers.
 Feature.VerificationUpsell.Action.AddPhone,Telefoonnummer toevoegen

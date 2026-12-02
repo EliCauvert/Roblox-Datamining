@@ -7,6 +7,9 @@ local CorePackages = game:GetService("CorePackages")
 local AvatarChatService = game:GetService("AvatarChatService")
 local GetFFlagAvatarChatServiceEnabledFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagAvatarChatServiceEnabled
 local DebugLogVoiceDefault = game:DefineFastFlag("DebugLogVoiceDefault", false)
+local VoiceDefaultTagsVoiceChatDevice = game:DefineFastFlag("VoiceDefaultTagsVoiceChatDevice", false)
+local VoiceDefaultTagsVoiceChatDevice1 = game:DefineFastFlag("VoiceDefaultIgnoresDeveloperAudioDeviceInput", false) and VoiceDefaultTagsVoiceChatDevice
+local VoiceChatAudioDeviceInputModule = if VoiceDefaultTagsVoiceChatDevice then require(CoreGui:WaitForChild("RobloxGui").Modules.Server.VoiceChatAudioDeviceInput) else nil
 local FFlagUseAudioDeviceInputAddedSignal = require(CorePackages.Workspace.Packages.SharedFlags).FFlagUseAudioDeviceInputAddedSignal
 local AudioInstanceAddedApiEnabledEngineFeature = game:GetEngineFeature("AudioInstanceAddedApiEnabled")
 local FFlagExpChatDictation = require(CorePackages.Workspace.Packages.SharedFlags).FFlagExpChatDictation
@@ -172,7 +175,7 @@ local function trackDevice(AudioDeviceInput)
 end
 
 local function createAudioDevice(Player: Player)
-	-- upvalues: VoiceChatService (copy), log (copy), trackDevice (copy), addEmitterToHead (copy), CharacterAddedConnections (copy)
+	-- upvalues: VoiceChatService (copy), log (copy), VoiceDefaultTagsVoiceChatDevice (copy), VoiceChatAudioDeviceInputModule (copy), trackDevice (copy), addEmitterToHead (copy), CharacterAddedConnections (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: VoiceChatService (upval), Player (copy)
 		return VoiceChatService:IsVoiceEnabledForUserIdAsync(Player.UserId)
@@ -184,6 +187,10 @@ local function createAudioDevice(Player: Player)
 	if not Success or not Result then return end
 	local AudioDeviceInput = Instance.new("AudioDeviceInput")
 	AudioDeviceInput.Player = Player
+	
+	if VoiceDefaultTagsVoiceChatDevice and VoiceChatAudioDeviceInputModule then
+		VoiceChatAudioDeviceInputModule.tag(AudioDeviceInput)
+	end
 	AudioDeviceInput.Parent = Player
 	AudioDeviceInput.Active = false
 	trackDevice(AudioDeviceInput)
@@ -210,7 +217,7 @@ local function createAudioDevice(Player: Player)
 end
 
 local function createDefaultVoiceDevice(Player: Player)
-	-- upvalues: CharacterAddedConnections (copy), trackDevice (copy), addEmitterToHead (copy), log (copy)
+	-- upvalues: CharacterAddedConnections (copy), VoiceDefaultTagsVoiceChatDevice (copy), VoiceChatAudioDeviceInputModule (copy), trackDevice (copy), addEmitterToHead (copy), log (copy)
 	local CharacterAddedConnection = CharacterAddedConnections[Player]
 	
 	if CharacterAddedConnection then
@@ -218,6 +225,10 @@ local function createDefaultVoiceDevice(Player: Player)
 	end
 	local AudioDeviceInput = Instance.new("AudioDeviceInput")
 	AudioDeviceInput.Player = Player
+	
+	if VoiceDefaultTagsVoiceChatDevice and VoiceChatAudioDeviceInputModule then
+		VoiceChatAudioDeviceInputModule.tag(AudioDeviceInput)
+	end
 	AudioDeviceInput.Parent = Player
 	AudioDeviceInput.Active = false
 	trackDevice(AudioDeviceInput)
@@ -243,11 +254,11 @@ local function createDefaultVoiceDevice(Player: Player)
 	log("Creating device for ", Player.Name)
 end
 
-local function playerHasDevice(p1): boolean
-	-- upvalues: t (copy)
+local function playerHasDevice(p1)
+	-- upvalues: t (copy), VoiceDefaultTagsVoiceChatDevice1 (copy), VoiceChatAudioDeviceInputModule (copy)
 	local Entry = t[p1]
 	
-	return Entry ~= nil and next(Entry) ~= nil
+	return if VoiceDefaultTagsVoiceChatDevice1 and VoiceChatAudioDeviceInputModule then VoiceChatAudioDeviceInputModule.hasVoiceChatAudioDeviceInput(Entry) else Entry ~= nil and next(Entry) ~= nil
 end
 
 if VoiceChatService.UseNewAudioApi then

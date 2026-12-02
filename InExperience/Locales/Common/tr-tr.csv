@@ -645,6 +645,9 @@ CoreScripts.Ads.Label.InExperienceDisclosureDynamic,"Roblox, bu reklamı yayınl
 CoreScripts.Ads.Label.InExperienceDisclosureDynamicWithPayer,"Roblox, bu reklamı yayınlamak için davranışsal bilgiler kullanmadı. Bu reklamı; sana uygun ve alakalı reklamlar sunmak için kullandığımız cihaz türü, konum ve yaş gibi bilgilere dayalı olarak görüyorsun. Reklamcı: {AdvertiserName}. Bu reklamın ücreti {PayerName} tarafından karşılandı."
 CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox, reklam yayınlamak için davranışsal bilgiler kullanmadı. Bu reklamı; sana uygun ve alakalı reklamlar sunmak için kullandığımız cihaz türü, konum ve yaş gibi bilgilere dayalı olarak görüyorsun."
 CoreScripts.Ads.Label.InappropriateAd,Uygunsuz Reklam
+CoreScripts.Ads.Label.InterstitialAdDisclosure,"Bu reklamı, kişiselleştirilmiş olmayan faktörlere dayalı olarak görüyorsun; bunlar arasında sana uygun içeriği sunmak için kullandığımız cihaz bilgileri, konum ve yaş bulunur. Reklam Tercihlerini değiştirmek için hesap ayarlarında bulunan ""Gizlilik ve İçerik Olgunluk Düzeyi"" sayfasını ziyaret et."
+CoreScripts.Ads.Label.InterstitialAdPaidForBy,Bu sponsorluğu {PayerName} ödemiştir.
+CoreScripts.Ads.Label.InterstitialLeaveWarning,"Bu işlem, mevcut deneyimle bağlantını kesebilir ve daha sonra arkadaşlarınla aynı sunucuya bağlanmana engel olabilir."
 CoreScripts.Ads.Label.ReportAd,Reklamı Bildir
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,Bu bir deneme reklamıdır. Deneyiminde gerçek reklamlar gösterilir.
 CoreScripts.Ads.Label.RewardedVideoExitConfirmation,Ödülünü kazanmaya çok yaklaştın! Çıkmak istediğine emin misin?
@@ -825,7 +828,7 @@ CoreScripts.Feedback.FeedbackReportDialog.ProblemOption.Untranslated,Çevrilmemi
 CoreScripts.Feedback.FeedbackReportDialog.SubmitFeedback,
 CoreScripts.Feedback.FeedbackReportDialog.TextSelectionHeader,Seçilen Metin
 CoreScripts.Feedback.Help.Instructions,Yanlış veya eksik çevirilerle ilgili geri bildirimde bulunmak için bir metin seç.
-CoreScripts.Feedback.Help.InstructionsWithImage,Yanlış veya eksik çevirilerle ilgili geri dönüşte bulunmak için bir metin ya da görsel seç.
+CoreScripts.Feedback.Help.InstructionsWithImage,Yanlış veya eksik çevirilerle ilgili geri bildirimde bulunmak için bir metin ya da görsel seç.
 CoreScripts.Feedback.Help.MainHeader,
 CoreScripts.Feedback.Onboarding.Cancel,
 CoreScripts.Feedback.Onboarding.Instructions,
@@ -834,20 +837,20 @@ CoreScripts.Feedback.Onboarding.MainHeader,Bize Sorunun Ne Olduğunu Söyle
 CoreScripts.Feedback.Onboarding.Start,Başla
 CoreScripts.Feedback.SubmissionToastBody,"Roblox bu bilgiyi, bu deneyimin çeviri kalitesini artırmaya yardımcı olmak için kullanacak"
 CoreScripts.Feedback.SubmissionToastHeader,Geri bildirimin için teşekkürler!
-CoreScripts.FeedbackPrompt.FeedbackPrompt.Footer,Yanıtlar anonim bir şekilde paylaşılır ve Roblox Kullanım Koşulları uyarınca geri dönüş anlamına gelir.
+CoreScripts.FeedbackPrompt.FeedbackPrompt.Footer,Yanıtlar anonim bir şekilde paylaşılır ve Roblox Kullanım Koşulları uyarınca geri bildirim anlamına gelir.
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Intro,Bize deneyiminden bahset.
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Placeholder,Bize ne düşündüğünü söyle...
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Submit,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Submitting,Gönderiliyor...
-CoreScripts.FeedbackPrompt.FeedbackPrompt.Title,Geri Dönüşünü Paylaş
-CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Header.Default,Geri dönüş şu anda gönderilemiyor.
-CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Header.RateLimited,Şu an için geri dönüş sınırına ulaştın.
-CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Header.Under13,Bu hesaptan geri dönüş gönderilemez.
+CoreScripts.FeedbackPrompt.FeedbackPrompt.Title,Geri Bildirimini Paylaş
+CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Header.Default,Geri bildirim şu anda gönderilemiyor.
+CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Header.RateLimited,Şu an için geri bildirim sınırına ulaştın.
+CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Header.Under13,Bu hesaptan geri bildirim gönderilemez.
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Default,Lütfen daha sonra tekrar dene.
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.RateLimited,Düşüncelerini paylaştığın için teşekkürler. Lütfen daha sonra tekrar dene.
-CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,Genç oyuncuları korumak için 13 yaşından küçüklerin hesapları geri dönüş gönderemez.
+CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,Genç oyuncuları korumak için 13 yaşından küçüklerin hesapları geri bildirim gönderemez.
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
-CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,Geri Dönüş Gönderilemiyor
+CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,Geri Bildirim Gönderilemiyor
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
@@ -2599,6 +2602,7 @@ Feature.Build.Message.InvitesLoadFailed,Davetler yüklenemedi
 Feature.Build.Message.LimitBelowSpend,Bugün zaten {ALREADY_SPENT} Robux harcadın. En az bu kadar olan bir sınır belirle.
 Feature.Build.Message.LinkCopied,"Bağlantı, panoya kopyalandı."
 Feature.Build.Message.LoadingVersions,Sürüm geçmişi yükleniyor...
+Feature.Build.Message.MakeGamesByChatting,Bir oyun fikrin mi var? Yakında sadece sohbet ederek bunu gerçeğe dönüştürebileceksin.
 Feature.Build.Message.NoAssetsFound,Burada henüz varlık yok.
 Feature.Build.Message.NoCapturesAvailable,Henüz hiçbir şey yakalanmadı
 Feature.Build.Message.NoDescriptionProvided,Açıklama sağlanmadı.
@@ -2662,6 +2666,7 @@ Feature.Build.Title.AdsStatsEmptyFree,İlk reklamını oluştur
 Feature.Build.Title.ArchiveThisGame,Bu oyun arşivlensin mi?
 Feature.Build.Title.AssetLibrary,Kütüphane
 Feature.Build.Title.Audience,Kitle
+Feature.Build.Title.BuildComingSoon,İnşa Et yakında geliyor
 Feature.Build.Title.BuildQuestion,İnşa Et'in bir sorusu var
 Feature.Build.Title.BuildQuestions,İnşa Et'in bazı soruları var
 Feature.Build.Title.BuildUnavailable,İnşa Et kullanılamıyor
@@ -2690,6 +2695,7 @@ Feature.Build.Title.NoMonetizationPasses,Hiç bilet oluşturmadın
 Feature.Build.Title.NoMonetizationProducts,Oyununda kazanmaya başla
 Feature.Build.Title.NoMonetizationSubscriptions,Hiç Abonelik oluşturmadın
 Feature.Build.Title.NoRobuxForUsage,İnşa Et kullanım hakkı için Robux kalmadı
+Feature.Build.Title.PastedText,Yapıştırılan metin
 Feature.Build.Title.PickCampaign,Süre seç
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,Bazı arkadaşları erken test kullanıcısı olarak ekleyemedik:
@@ -2711,7 +2717,7 @@ Feature.Build.Title.VersionInfo,Versiyon bilgileri
 Feature.Build.Title.VersionNumber,Sürüm {VERSION}
 Feature.Build.Title.Versions,Versiyonlar
 Feature.Build.Title.WhatsIncluded,Neler dâhil?
-Feature.BuyRobux.Action.ContentPersonalization,İçerik kişiselleştirme
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.Call.Error.Description.Generic,
 Feature.Captures.Action.Allow,İzin ver
 Feature.Captures.Action.AllowPhotoAccessAccepted,İzin Ver
@@ -3671,7 +3677,7 @@ Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,{selectedCount} arkadaş s
 Feature.GameBadges.Label.Experience,
 Feature.GameDetails.Action.Continue,
 Feature.GameDetails.Action.GameDetails,
-Feature.GameDetails.Action.GiveFeedback,Geri dönüş gönder
+Feature.GameDetails.Action.GiveFeedback,Geri bildirim gönder
 Feature.GameDetails.Action.NotInterested,İlgilenmiyorum
 Feature.GameDetails.Action.PauseVideo,Videoyu Duraklat
 Feature.GameDetails.Action.PlayVideo,Videoyu Oynat
@@ -3700,7 +3706,7 @@ Feature.GameDetails.Label.VoiceChat,
 Feature.GameDetails.Label.WhyThisAd,
 Feature.GameDetails.Label.Yes,
 Feature.GameDetails.Message.AdPreferences,Reklam Tercihleri
-Feature.GameDetails.Message.AnonymousFeedbackTermsOfUse,Yanıtlar anonim bir şekilde paylaşılır ve {underlineStart}Roblox Kullanım Şartları{underlineEnd} uyarınca geri dönüş anlamına gelir.
+Feature.GameDetails.Message.AnonymousFeedbackTermsOfUse,Yanıtlar anonim bir şekilde paylaşılır ve {underlineStart}Roblox Kullanım Şartları{underlineEnd} uyarınca geri bildirim niteliğindedir.
 Feature.GameDetails.Message.ExternalLinkWarning,"""Devam et"" butonuna tıkladığında, Roblox'a ait olmayan veya Roblox tarafından işletilmeyen bir web sitesine yönlendirileceksin. Bu web sitesi, farklı koşullara ve gizlilik politikasına sahip olabilir."
 Feature.GameDetails.Message.HelpImproveExperience,Deneyimini iyileştirmemize yardımcı ol
 Feature.GameDetails.Message.HidingExperienceQuestion,Bu deneyimi neden gizliyorsun?
@@ -3726,8 +3732,10 @@ Feature.GameJoin.Description.DifferentServer,Farklı bir sunucuda başlayacaksı
 Feature.GameJoin.Label.PlayTogether,Birlikte oynayabilirsiniz
 Feature.GameJoin.Label.PlayTogetherSoon,Yakında birlikte oynayabileceksiniz
 Feature.GameJoin.Label.Played,oynandı
+Feature.GameJoin.Label.PlayedExperience,<b>{experienceName}</b> oynadı
 Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,Yakın zamanda beraber oynadınız
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> <b>{experienceName}</b> oynadı
 Feature.GamePage.Action.BackToTop,Başa dön
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -3800,7 +3808,6 @@ Feature.Groups.Label.Member,Üye
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,üye
 Feature.Groups.Label.MemberLowerCasePlural,üyeler
-Feature.Groups.Label.NoBioYet,Henüz biyografi yok.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Önceki adlar
 Feature.Groups.Label.SearchMyGroups,Topluluklarımı ara
@@ -3936,7 +3943,7 @@ Feature.InExperienceShop.Label.Active,
 Feature.InExperienceShop.Label.BonusItem,Bonus öğe
 Feature.InExperienceShop.Label.BuyGamePass,Oyun bileti satın al
 Feature.InExperienceShop.Label.BuyNow,Şimdi Satın Al
-Feature.InExperienceShop.Label.ContentPersonalization,
+Feature.InExperienceShop.Label.ContentPersonalization,İçerik kişiselleştirme
 Feature.InExperienceShop.Label.DescriptionWithTime,{description} {timeRemaining}
 Feature.InExperienceShop.Label.EndTime,{timeRemaining} sonra sona erecek
 Feature.InExperienceShop.Label.FreeTrial,Ücretsiz deneme
@@ -4135,7 +4142,7 @@ Feature.Moments.Label.PublishingRodeoBody,Bu işlem pek uzun sürmez.
 Feature.Moments.Label.Reactions,
 Feature.Moments.Label.ReportReason.BreaksRules,Bu paylaşım kurallara aykırı
 Feature.Moments.Label.ReportReason.IntellectualProperty,Bu paylaşım fikrî mülkiyetimi ihlal ediyor
-Feature.Moments.Label.ReportSubmittedBody,Geri dönüşün için teşekkürler.
+Feature.Moments.Label.ReportSubmittedBody,Geri bildirimin için teşekkürler.
 Feature.Moments.Label.ReportSubmittedTitle,Rapor gönderildi
 Feature.Moments.Label.RobloxPartnerContent,Roblox iş ortağı içeriği
 Feature.Moments.Label.RodeoPublishingTitle,Anın yayınlanıyor
@@ -4434,7 +4441,7 @@ Feature.QualtricsSurveyPrompt.Action.Retry,
 Feature.QualtricsSurveyPrompt.Action.Send,
 Feature.QualtricsSurveyPrompt.Description.Error,
 Feature.QualtricsSurveyPrompt.Description.TakeAQuickSurvey,Roblox'un gelişmesine yardımcı olmak için kısa bir ankete katıl.
-Feature.QualtricsSurveyPrompt.Heading.GiveUsFeedback,Bize geri dönüş bildir
+Feature.QualtricsSurveyPrompt.Heading.GiveUsFeedback,Bize geri bildirimde bulun
 Feature.QualtricsSurveyPrompt.Response.SurveySubmitted,
 Feature.ReportAbuse.Action.AttachScreenshot,Ekran Görüntüsü Ekle
 Feature.ReportAbuse.Action.BackToExperience,Deneyime Dön
@@ -4731,6 +4738,8 @@ Feature.SettingsHub.Prompt.JoinedVoiceChatV2,
 Feature.SettingsHub.Prompt.JoinedVoiceChatV3,Sesli Sohbete bağlandın
 Feature.SettingsHub.Prompt.LeaveVoiceChatV2,Sesli Sohbet bağlantın kesildi
 Feature.SettingsHub.Prompt.MicAndCameraUseSuspended,Mikrofon ve Kamera Kullanımı Askıya Alındı
+Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy,Mikrofon aktif
+Feature.SettingsHub.Prompt.MicPermissionDenied,
 Feature.SettingsHub.Prompt.MicUseSuspended,Mikrofon kullanımı askıya alındı
 Feature.SettingsHub.Prompt.MicrophonePermission,
 Feature.SettingsHub.Prompt.NeedCameraAccess,Kamera Erişimi Gerekli
@@ -4752,7 +4761,9 @@ Feature.SettingsHub.Prompt.Subtitle.GoToAccountInfo,Ayarlar > Hesap bilgileri b�
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell1,"Başkalarıyla konuşarak daha fazla eğlen. Konuşmak için Roblox'a mikrofonuna erişim izni ver. Kontrol sende, kendini veya bir başkasını istediğin zaman susturabilirsin."
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell2,"Başkalarıyla konuşarak daha fazla eğlen. Kontrol sende, kendini veya bir başkasını istediğin zaman susturabilirsin."
 Feature.SettingsHub.Prompt.Subtitle.JoinVoiceLater,Daha sonra istediğin her zaman Roblox Menüsünden Sesli Sohbete katılabilirsin.
+Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo,Ses kaydını işliyor ve ardından gizlilik politikamız uyarınca siliyoruz.
 Feature.SettingsHub.Prompt.Subtitle.MicAndCamera,"Sistemlerimiz, Topluluk Standartlarımızı ihlal edebilecek davranışlar tespit etti. Önlem olarak sesli sohbet etme ve avatarın olarak sohbet etme erişimini geçici olarak devre dışı bıraktık."
+Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied,
 Feature.SettingsHub.Prompt.Subtitle.Microphone,"Sistemlerimiz, Topluluk Standartlarımızı ihlal edebilecek davranışlar tespit etti. Önlem olarak sesli sohbet etme erişimini geçici olarak devre dışı bıraktık."
 Feature.SettingsHub.Prompt.Subtitle.MicrophonePermission,Sesli sohbet etmek için Roblox'un mikrofonu kullanmasına izin vermek üzere İşletim Sistemi Ayarlarına git
 Feature.SettingsHub.Prompt.Subtitle.MuteAnyoneAnytime,Herhangi birini istediğin zaman susturabilirsin.
@@ -5022,6 +5033,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE}: 1 ki�
 Feature.UniversalShareSheet.Response.SharedMessage,Mesaj gönderildi
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Mesajlar gönderildi
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE}: {N} kişiyle daha
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Bu oyunda daha fazla ücretsiz özel sunucuya sahip olamazsın.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Daha fazla etkin ücretsiz özel sunucuya sahip olamazsın. Lütfen önce diğer birkaç sunucuyu devre dışı bırak.
 Feature.VerificationUpsell.Action.AddPhone,Telefon Ekle
@@ -5596,7 +5608,7 @@ PlayerFeedbacks.VoteForm.Message.MaxLengthCharacters,{count} karakterden az olma
 PlayerFeedbacks.VoteForm.Message.MinLengthCharacters,{count} karakterden fazla olmalı.
 PlayerFeedbacks.VoteForm.Message.ReportAbuseInsteadLong,Güvenlik ile ilgili bir sorun mu var? <u>Kötüye kullanımı buradan bildir</u>.
 PlayerFeedbacks.VoteForm.Message.SubmitSuccess,
-PlayerFeedbacks.VoteForm.PromptBanner.GiveFeedbackButton,Geri bildirim gönder
+PlayerFeedbacks.VoteForm.PromptBanner.GiveFeedbackButton,
 PlayerFeedbacks.VoteForm.PromptBanner.Message,Yanıtın yaratıcı ile isimsiz bir şekilde paylaşılacak
 PlayerFeedbacks.VoteForm.PromptBanner.Title,Bu deneyimi geliştirmeye destek ol
 PlayerFeedbacks.VoteForm.PromptBanner.TitleOnly,Yaratıcının bu deneyimi geliştirmesine destek ol

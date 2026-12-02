@@ -14,8 +14,9 @@ return function(Frame)
 		Card = ReactModule.createElement(FoundationModule.View, {
 			LayoutOrder = 1,
 			tag = {
-				["size-1500-1500 stroke-default radius-medium"] = true,
-				["stroke-contrast"] = Frame.selected
+				["size-1500-1500 radius-medium"] = true,
+				["stroke-contrast"] = Frame.selected,
+				["stroke-default"] = not Frame.selected
 			},
 			backgroundStyle = {
 				Color3 = Surface200.Color3,

@@ -6,10 +6,9 @@ local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationE
 local ButtonHoldStateEnum = FocusNavigationUtilsModule.ButtonHoldStateEnum
 local AppShortcutBarContext = require(Parent.AppShortcutBar).AppShortcutBarContext
 local HoldToPlayLoaderModule = require(HoldToPlay.HoldToPlayLoader)
-local FFlagLuaAppDemoModePlayButtonTelemetry = require(Parent.SharedFlags).FFlagLuaAppDemoModePlayButtonTelemetry
 
 return function(p1)
-	-- upvalues: AppShortcutBarContext (copy), ReactModule (copy), ButtonHoldStateEnum (copy), FocusNavigationEventNameEnum (copy), FFlagLuaAppDemoModePlayButtonTelemetry (copy), HoldToPlayLoaderModule (copy)
+	-- upvalues: AppShortcutBarContext (copy), ReactModule (copy), ButtonHoldStateEnum (copy), FocusNavigationEventNameEnum (copy), HoldToPlayLoaderModule (copy)
 	local UseDispatchButtonHoldStartedResult = AppShortcutBarContext.useDispatchButtonHoldStarted()
 	local UseDispatchButtonHoldEndedResult = AppShortcutBarContext.useDispatchButtonHoldEnded()
 	ReactModule.useEffect(function()
@@ -29,8 +28,8 @@ return function(p1)
 		UseDispatchButtonHoldEndedResult
 	})
 	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: p1 (copy), FFlagLuaAppDemoModePlayButtonTelemetry (upval)
-		p1.reportExperienceLaunched(p1.selectedEntry, p1.referralSource, nil, p1.launchContext, p1.selectedIndex, if FFlagLuaAppDemoModePlayButtonTelemetry then p2 else nil)
+		-- upvalues: p1 (copy)
+		p1.reportExperienceLaunched(p1.selectedEntry, p1.referralSource, nil, p1.launchContext, p1.selectedIndex, p2)
 	end, {
 		p1.reportExperienceLaunched,
 		p1.selectedEntry,

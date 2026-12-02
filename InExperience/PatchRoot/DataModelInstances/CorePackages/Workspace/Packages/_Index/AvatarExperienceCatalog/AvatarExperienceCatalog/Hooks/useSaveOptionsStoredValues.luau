@@ -1,7 +1,6 @@
 ﻿local HttpService = game:GetService("HttpService")
 local SafeAppStorageService = require(script:FindFirstAncestor("AvatarExperienceCatalog").Parent.AvatarExperienceCommon).Lib.SafeAppStorageService
 local AXCatalogSaveOptionsUseMemStorage = game:DefineFastFlag("AXCatalogSaveOptionsUseMemStorage", false)
-local AXSetSaveAsAvatarDefault = game:DefineFastFlag("AXSetSaveAsAvatarDefault", false)
 
 local function getStorage()
 	-- upvalues: SafeAppStorageService (copy), AXCatalogSaveOptionsUseMemStorage (copy), HttpService (copy)
@@ -29,7 +28,7 @@ local function _(p1)
 end
 
 return function()
-	-- upvalues: getStorage (copy), AXSetSaveAsAvatarDefault (copy), HttpService (copy), SafeAppStorageService (copy), AXCatalogSaveOptionsUseMemStorage (copy)
+	-- upvalues: getStorage (copy), HttpService (copy), SafeAppStorageService (copy), AXCatalogSaveOptionsUseMemStorage (copy)
 	return {
 		setWearAfterPurchase = function(WearAfterPurchase)
 			-- upvalues: getStorage (upval), HttpService (upval), SafeAppStorageService (upval), AXCatalogSaveOptionsUseMemStorage (upval)
@@ -58,10 +57,10 @@ return function()
 			end)
 		end,
 		getAddToAvatars = function()
-			-- upvalues: getStorage (upval), AXSetSaveAsAvatarDefault (upval)
+			-- upvalues: getStorage (upval)
 			local Storage = getStorage()
 			
-			return if Storage.addToAvatars == nil then if AXSetSaveAsAvatarDefault then true else false else Storage.addToAvatars
+			return Storage.addToAvatars == nil or Storage.addToAvatars
 		end
 	}
 end

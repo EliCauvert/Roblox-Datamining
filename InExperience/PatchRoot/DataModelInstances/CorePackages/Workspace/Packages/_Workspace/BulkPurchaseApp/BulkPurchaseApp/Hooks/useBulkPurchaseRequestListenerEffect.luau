@@ -19,7 +19,6 @@ local BulkPurchaseCountersEnumModule = require(BulkPurchaseApp.Enums.BulkPurchas
 local ReportBulkPurchaseRequestCountersModule = require(BulkPurchaseApp.Utils.reportBulkPurchaseRequestCounters)
 local FFlagBulkPurchaseEnablePurchaseOptionsModule = require(BulkPurchaseApp.Flags.FFlagBulkPurchaseEnablePurchaseOptions)
 local FFlagAXAddPlusUpsellToBulkPurchaseModule = require(BulkPurchaseApp.Flags.FFlagAXAddPlusUpsellToBulkPurchase)
-local FFlagBulkPurchaseReportCountersModule = require(BulkPurchaseApp.Flags.FFlagBulkPurchaseReportCounters)
 local FFlagAXAddOffersToBulkPurchaseModule = require(BulkPurchaseApp.Flags.FFlagAXAddOffersToBulkPurchase)
 local ConvertToDiscountInformationOrNilModule = require(BulkPurchaseApp.Utils.convertToDiscountInformationOrNil)
 local AXAddPlusUpsellToBulkPurchaseExposure = game:DefineFastFlag("AXAddPlusUpsellToBulkPurchaseExposure", false)
@@ -76,7 +75,7 @@ local function transformItemDataToBulkPurchaseItemData(DisplayData)
 end
 
 return function()
-	-- upvalues: UseDispatchFunction (copy), UseNetworkFunction (copy), FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), UseSelectorFunction (copy), SelectPromptStateModule (copy), BulkPurchasePromptStateEnumModule (copy), FFlagAXAddOffersToBulkPurchaseModule (copy), ReactModule (copy), MarketplaceService (copy), Players (copy), FFlagBulkPurchaseEnablePurchaseOptionsModule (copy), BulkPurchaseApp (copy), AXAddPlusUpsellToBulkPurchaseExposure (copy), IXPServiceWrapper (copy), AXAddPlusUpsellToBulkPurchaseLayerName (copy), getOffersAvailableMap (copy), InitiateBulkPurchaseFlowModule (copy), transformItemDataToBulkPurchaseItemData (copy), ConvertToDiscountInformationOrNilModule (copy), BulkPurchaseRefreshedModule (copy), FFlagBulkPurchaseReportCountersModule (copy), ReportBulkPurchaseRequestCountersModule (copy), BulkPurchaseCountersEnumModule (copy), BulkPurchaseFailedModule (copy), ErrorCodeEnumModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseNetworkFunction (copy), FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), UseSelectorFunction (copy), SelectPromptStateModule (copy), BulkPurchasePromptStateEnumModule (copy), FFlagAXAddOffersToBulkPurchaseModule (copy), ReactModule (copy), MarketplaceService (copy), Players (copy), FFlagBulkPurchaseEnablePurchaseOptionsModule (copy), BulkPurchaseApp (copy), AXAddPlusUpsellToBulkPurchaseExposure (copy), IXPServiceWrapper (copy), AXAddPlusUpsellToBulkPurchaseLayerName (copy), getOffersAvailableMap (copy), InitiateBulkPurchaseFlowModule (copy), transformItemDataToBulkPurchaseItemData (copy), ConvertToDiscountInformationOrNilModule (copy), BulkPurchaseRefreshedModule (copy), ReportBulkPurchaseRequestCountersModule (copy), BulkPurchaseCountersEnumModule (copy), BulkPurchaseFailedModule (copy), ErrorCodeEnumModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNetworkResult = UseNetworkFunction()
 	local IsUseSelectorResultMatch = if FFlagAXAddPlusUpsellToBulkPurchaseModule then UseSelectorFunction(SelectPromptStateModule) == BulkPurchasePromptStateEnumModule.Request else nil
@@ -155,14 +154,14 @@ return function()
 	end
 	if FFlagAXAddPlusUpsellToBulkPurchaseModule then
 		ReactModule.useEffect(function()
-			-- upvalues: IsUseSelectorResultMatch (ref), MarketplaceService (upval), FFlagAXAddOffersToBulkPurchaseModule (upval), getOffersAvailableMap (upval), Players (upval), UseDispatchResult (copy), BulkPurchaseRefreshedModule (upval), transformItemDataToBulkPurchaseItemData (upval), ConvertToDiscountInformationOrNilModule (upval), FFlagBulkPurchaseReportCountersModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
+			-- upvalues: IsUseSelectorResultMatch (ref), MarketplaceService (upval), FFlagAXAddOffersToBulkPurchaseModule (upval), getOffersAvailableMap (upval), Players (upval), UseDispatchResult (copy), BulkPurchaseRefreshedModule (upval), transformItemDataToBulkPurchaseItemData (upval), ConvertToDiscountInformationOrNilModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
 			local Connection = nil
 			
 			if IsUseSelectorResultMatch then
 				local Success, Result = pcall(function()
-					-- upvalues: MarketplaceService (upval), FFlagAXAddOffersToBulkPurchaseModule (upval), getOffersAvailableMap (upval), Players (upval), UseDispatchResult (upval), BulkPurchaseRefreshedModule (upval), transformItemDataToBulkPurchaseItemData (upval), ConvertToDiscountInformationOrNilModule (upval), FFlagBulkPurchaseReportCountersModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
+					-- upvalues: MarketplaceService (upval), FFlagAXAddOffersToBulkPurchaseModule (upval), getOffersAvailableMap (upval), Players (upval), UseDispatchResult (upval), BulkPurchaseRefreshedModule (upval), transformItemDataToBulkPurchaseItemData (upval), ConvertToDiscountInformationOrNilModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
 					return MarketplaceService.PromptBulkPurchaseRefreshed:Connect(function(Player, Status, Response)
-						-- upvalues: FFlagAXAddOffersToBulkPurchaseModule (upval), getOffersAvailableMap (upval), Players (upval), UseDispatchResult (upval), BulkPurchaseRefreshedModule (upval), transformItemDataToBulkPurchaseItemData (upval), ConvertToDiscountInformationOrNilModule (upval), FFlagBulkPurchaseReportCountersModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
+						-- upvalues: FFlagAXAddOffersToBulkPurchaseModule (upval), getOffersAvailableMap (upval), Players (upval), UseDispatchResult (upval), BulkPurchaseRefreshedModule (upval), transformItemDataToBulkPurchaseItemData (upval), ConvertToDiscountInformationOrNilModule (upval), ReportBulkPurchaseRequestCountersModule (upval), BulkPurchaseCountersEnumModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
 						local Config = if FFlagAXAddOffersToBulkPurchaseModule then {
 							offersAvailable = getOffersAvailableMap(Response.availableOffers),
 							savingsSummary = if Response.savingsSummary then Response.savingsSummary:gsub("\\u{(%x+)}", function(p1): string
@@ -173,13 +172,12 @@ return function()
 						} else nil
 						
 						if Player ~= Players.LocalPlayer or Status ~= Enum.MarketplaceBulkPurchasePromptStatus.Completed then
-							if FFlagBulkPurchaseReportCountersModule then
-								ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchaseRefreshFailedCounter)
-							end
+							ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchaseRefreshFailedCounter)
 							UseDispatchResult(BulkPurchaseFailedModule(ErrorCodeEnumModule.Generic))
 							
 							return
-						elseif FFlagAXAddOffersToBulkPurchaseModule then
+						end
+						if FFlagAXAddOffersToBulkPurchaseModule then
 							UseDispatchResult(BulkPurchaseRefreshedModule(transformItemDataToBulkPurchaseItemData(Response.displayData), Response.orderRequest, Response.purchaserRobuxBalance, Response.orderTotalRobux, Response.options, ConvertToDiscountInformationOrNilModule(Response.discountInformation), Config))
 							
 							return

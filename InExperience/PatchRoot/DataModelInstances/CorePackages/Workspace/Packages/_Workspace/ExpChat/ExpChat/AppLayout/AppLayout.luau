@@ -480,13 +480,14 @@ function AppLayout.getChatWindowLayoutContext(p1)
 	if ViewportSize.X <= 1 or ViewportSize.Y <= 1 then
 		return nil
 	else
-		local Success, Result = pcall(UserInputService.GetDeviceType, UserInputService)
+		local Success, Result = pcall(UserInputService.GetPlatform, UserInputService)
 		
 		return {
 			orientation = if ViewportSize.X < ViewportSize.Y then "Portrait" else "Landscape",
 			displaySize = DisplayStore.getDisplaySize(false),
 			viewingDistance = if IsTenFootInterfaceFunction() then "Far" else "Near",
-			deviceType = if Success then Result else nil,
+			platform = if Success then Result else nil,
+			viewportSizeInPoints = ViewportSize,
 			developer = table.freeze({
 				WidthScale = ChatWindowSettings.WidthScale or 1,
 				HeightScale = ChatWindowSettings.HeightScale or 1,
@@ -503,7 +504,7 @@ function AppLayout.updateChatWindowLayout(p1)
 	
 	if ChatWindowLayoutContext == nil or TutilsModule.deepEqual(ChatWindowLayoutContext, p1.chatWindowLayoutContext) then return end
 	p1.chatWindowLayoutContext = ChatWindowLayoutContext
-	local ResolveChatWindowLayoutModuleResult = ResolveChatWindowLayoutModule(ChatWindowLayoutContext, ChatWindowLayoutRulesModule)
+	local ResolveChatWindowLayoutModuleResult = ResolveChatWindowLayoutModule(ChatWindowLayoutContext, ChatWindowLayoutRulesModule, p1.state.chatWindowLayoutRule)
 	local Name = (if ResolveChatWindowLayoutModuleResult then ResolveChatWindowLayoutModuleResult.name else nil) or "none"
 	
 	if Name ~= p1.reportedChatWindowLayout then
@@ -590,7 +591,7 @@ function AppLayout.render(p1)
 	end
 	local function v132(SelectionImageObject)
 		-- upvalues: RoactModule (upval), p1 (copy), IsInExperienceUIVREnabled (upval), WITHCHANNELCHATINPUTBAR (ref), ConfigModule (upval), ChatWindowSettings (copy), FFlagExpChatPresetChatEnabled (upval), FFlagDebugFriendsChatModule (upval), FFlagExpChatTabShortcutNav (upval), FFlagExpChatGenericChatFocusModule (upval), BackgroundColor (copy), BackgroundTransparency (copy), RenderingFriends (copy), ExpChatFixTopPaddingColor (upval), IsExperienceChatRendered (copy), GetFFlagExpChatConditionallyMountAppLayoutModule (upval), FFlagExpChatEnableV2ChatWindowModule (upval), FFlagExpChatKeepV2PoolMountedModule (upval), ChatWindowModule (upval), FFlagExpChatPresetChatSendEnabled (upval), PresetChatGateModule (upval), ConstantsModule (upval), PresetChatTrayModule (upval), FFlagExpChatNewInputBarModule (upval), IsPresetFlyOutAvailable (ref), PresetChatInputRow (upval), ShowChatEnabledUIModuleResult (ref), FFlagDebugForceEnableChatButtonOnModule1 (copy), ManuallyInvokeAmpUpsellFunction (upval), FFlagExpChatPresetButtonGlobalTabFixModule (upval), HasTargetTextChannel (copy), ChatInputModule (upval), FriendsChatDependencyBridgeModule (upval), FriendsChatMainModule (upval), EnableChatButtonModule (upval), NoShowChatEnabledUIModuleResult (ref), ExpChatPresetChatFixesEnabled (upval), PresetChatButtonModule (upval), FFlagExpChatCenterMobilePresetButtonModule (upval), FFlagExpChatPresetFullWidthButtonFixesModule (upval), PresetChatFlyOutModule (upval), ExpChatPresetFixChatHotkey (upval), ChannelBarModule (upval), SpatialUIModule (upval), ChatPlatformProviderModule (upval)
-		local CreateElementFunction2 = RoactModule.createElement
+		local CreateElementFunction1 = RoactModule.createElement
 		local v1 = "Frame"
 		local config = {
 			AnchorPoint = p1.props.chatLayoutAlignment.AnchorPoint,
@@ -768,7 +769,7 @@ function AppLayout.render(p1)
 		local ChatInputRow = nil
 		
 		if IsExperienceChatRendered and FFlagExpChatNewInputBarModule then
-			local CreateElementFunction = RoactModule.createElement
+			local CreateElementFunction2 = RoactModule.createElement
 			local v2 = "Frame"
 			local config2 = {
 				AutomaticSize = Enum.AutomaticSize.Y,
@@ -821,7 +822,7 @@ function AppLayout.render(p1)
 			local Element = nil
 			
 			if ExpChatPresetFixChatHotkey or not NoShowChatEnabledUIModuleResult then
-				local CreateElementFunction1 = RoactModule.createElement
+				local CreateElementFunction = RoactModule.createElement
 				local v3 = "Frame"
 				local config4 = {
 					BackgroundTransparency = 1,
@@ -838,7 +839,7 @@ function AppLayout.render(p1)
 				end
 				config4.Size = _UDim2
 				config4.Visible = if ExpChatPresetFixChatHotkey then not NoShowChatEnabledUIModuleResult else nil
-				Element = CreateElementFunction1(v3, config4, {
+				Element = CreateElementFunction(v3, config4, {
 					enableChatButton = if FFlagDebugForceEnableChatButtonOnModule1 then RoactModule.createElement(EnableChatButtonModule, {
 						chatWindowSettings = ChatWindowSettings,
 						transparencyValue = p1.transparencyValue,
@@ -873,7 +874,7 @@ function AppLayout.render(p1)
 				Element = nil
 			end
 			config3.fillArea = Element
-			ChatInputRow = CreateElementFunction(v2, config2, config3)
+			ChatInputRow = CreateElementFunction2(v2, config2, config3)
 		else
 			ChatInputRow = nil
 		end
@@ -914,7 +915,7 @@ function AppLayout.render(p1)
 			value = { isSpatialUIEnabled = p1.props.isSpatialUIEnabled }
 		}, {
 			appLayout = RoactModule.createElement(ChatPlatformProviderModule, {}, {
-				appLayout = CreateElementFunction2(v1, config, config1)
+				appLayout = CreateElementFunction1(v1, config, config1)
 			})
 		})
 	end

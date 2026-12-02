@@ -25,6 +25,7 @@ local ErrorReasonModule = require(RobloxSubscriptionPurchaseApp.Enums.ErrorReaso
 local LogRobloxSubscriptionUpsellCounterModule = require(RobloxSubscriptionPurchaseApp.Utils.logRobloxSubscriptionUpsellCounter)
 local RobloxSubscriptionUpsellTelemetryModule = require(RobloxSubscriptionPurchaseApp.Events.RobloxSubscriptionUpsellTelemetry)
 local FFlagClaimSheetWaitForCampaignStringsModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagClaimSheetWaitForCampaignStrings)
+local FFlagClaimSheetNoPaymentRequiredPillModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagClaimSheetNoPaymentRequiredPill)
 local FIntClaimSheetCopyWaitSecondsModule = require(RobloxSubscriptionPurchaseApp.Flags.FIntClaimSheetCopyWaitSeconds)
 local FFlagTTOnboardingSheetModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagTTOnboardingSheet)
 local FFlagOnboardingSheetLayout = require(Parent.SharedFlags).FFlagOnboardingSheetLayout
@@ -86,7 +87,7 @@ local list = {
 }
 
 return function(p1)
-	-- upvalues: FFlagOnboardingSheetLayout (copy), UseTokensFunction (copy), FFlagOnboardingSheetCompactHero (copy), SignalsReactModule (copy), CampaignLocalizationsModule (copy), FFlagClaimSheetWaitForCampaignStringsModule (copy), UseCampaignStringsLoadingModule (copy), getRequiredCampaignStrings (copy), FIntClaimSheetCopyWaitSecondsModule (copy), ReactModule (copy), getCampaignCopy (copy), UsePlaceholderLocalizationModule (copy), config (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), TransitionToErrorModule (copy), ErrorReasonModule (copy), list (copy), FeatureRowModule (copy), FoundationCloudAssetsModule (copy), View (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), LegalDisclosureModule (copy), Sheet (copy), PlusHeroContentModule (copy), Loading (copy), IconSize (copy)
+	-- upvalues: FFlagOnboardingSheetLayout (copy), UseTokensFunction (copy), FFlagOnboardingSheetCompactHero (copy), SignalsReactModule (copy), CampaignLocalizationsModule (copy), FFlagClaimSheetWaitForCampaignStringsModule (copy), UseCampaignStringsLoadingModule (copy), getRequiredCampaignStrings (copy), FIntClaimSheetCopyWaitSecondsModule (copy), ReactModule (copy), getCampaignCopy (copy), UsePlaceholderLocalizationModule (copy), config (copy), FFlagClaimSheetNoPaymentRequiredPillModule (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), TransitionToErrorModule (copy), ErrorReasonModule (copy), list (copy), FeatureRowModule (copy), FoundationCloudAssetsModule (copy), View (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), LegalDisclosureModule (copy), Sheet (copy), PlusHeroContentModule (copy), Loading (copy), IconSize (copy)
 	local Padding = nil
 	local Offset = 0
 	
@@ -128,6 +129,7 @@ return function(p1)
 	end
 	local CampaignCopy = if FFlagClaimSheetWaitForCampaignStringsModule then getCampaignCopy(UseSignalStateResult, IsLoading) else UsePlaceholderLocalizationModule(config)
 	local FeatureRobloxSubscriptionDisclosureTTClaimTerms = UseSignalStateResult["Feature.RobloxSubscription.Disclosure.TTClaimTerms"]
+	local FeatureRobloxSubscriptionLabelNoPaymentRequired = if FFlagClaimSheetNoPaymentRequiredPillModule then UseSignalStateResult["Feature.RobloxSubscription.Label.NoPaymentRequired"] else nil
 	local Title = PurchaseUIOptions.title or CampaignCopy.title
 	local Description = PurchaseUIOptions.description or CampaignCopy.description
 	local CtaText = PurchaseUIOptions.ctaText or CampaignCopy.ctaText
@@ -222,7 +224,8 @@ return function(p1)
 					title = if FFlagClaimSheetWaitForCampaignStringsModule and Title == "" then nil else Title,
 					subtitle = if FFlagClaimSheetWaitForCampaignStringsModule and Description == "" then nil else Description,
 					omitsMissingTitle = if FFlagClaimSheetWaitForCampaignStringsModule then true else nil,
-					widensTitleGap = if FFlagOnboardingSheetLayout and FFlagOnboardingSheetCompactHero then true else nil
+					widensTitleGap = if FFlagOnboardingSheetLayout and FFlagOnboardingSheetCompactHero then true else nil,
+					badgeText = if IsLoading or FeatureRobloxSubscriptionLabelNoPaymentRequired == "" then nil else FeatureRobloxSubscriptionLabelNoPaymentRequired
 				}),
 				CopyLoading = if FFlagClaimSheetWaitForCampaignStringsModule and IsLoading then ReactModule.createElement(View, {
 					LayoutOrder = 2,

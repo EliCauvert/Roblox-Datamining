@@ -49,7 +49,6 @@ local FFlagLuaAppTextOnlyPlayButton = require(Parent.SharedFlags).FFlagLuaAppTex
 local FFlagLuaAppIconTextPlayButton = require(Parent.SharedFlags).FFlagLuaAppIconTextPlayButton
 local FFlagLuaAppUpdatePlayButtonText = require(Parent.SharedFlags).FFlagLuaAppUpdatePlayButtonText
 local FFlagLuaAppLogExposurePlayButtonUX = require(Parent.SharedFlags).FFlagLuaAppLogExposurePlayButtonUX
-local FFlagLuaAppDemoModePlayButtonTelemetry = require(Parent.SharedFlags).FFlagLuaAppDemoModePlayButtonTelemetry
 local FFlagLuaAppPlayButtonPrivatePT = require(Parent.SharedFlags).FFlagLuaAppPlayButtonPrivatePT
 local LuaAppFixAppExperienceActionRowLoadingState = game:DefineFastFlag("LuaAppFixAppExperienceActionRowLoadingState", false)
 local GameTileExperimentationModule = require(GameTile.GameTileExperimentation)
@@ -91,7 +90,7 @@ local function _(Loading)
 end
 
 function AppExperienceActionRow.init(p1)
-	-- upvalues: SetGamePlaySessionFunction (copy), SessionType (copy), FFlagLuaAppUnifyPlayButtonTile (copy), FFlagLuaAppDemoModePlayButtonTelemetry (copy)
+	-- upvalues: SetGamePlaySessionFunction (copy), SessionType (copy), FFlagLuaAppUnifyPlayButtonTile (copy)
 	function p1.onPlayPressed()
 		-- upvalues: p1 (copy), SetGamePlaySessionFunction (upval), SessionType (upval)
 		if p1:requiresPurchase() or p1:requiresFiatPurchase() then
@@ -106,11 +105,11 @@ function AppExperienceActionRow.init(p1)
 	end
 	
 	function p1.reportExperienceLaunched(p2)
-		-- upvalues: FFlagLuaAppUnifyPlayButtonTile (upval), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), FFlagLuaAppDemoModePlayButtonTelemetry (upval)
+		-- upvalues: FFlagLuaAppUnifyPlayButtonTile (upval), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval)
 		if FFlagLuaAppUnifyPlayButtonTile then
 			SetGamePlaySessionFunction(p1.props.sessionService, SessionType.StructuralIdentifier.GamePlayFromHoverTile, true)
 		end
-		p1.props.reportExperienceLaunched(p1.props.entry, p1.props.referralSource, p1.props.launchSource, p1.props.launchExperienceEventContext, p1.props.index, if FFlagLuaAppDemoModePlayButtonTelemetry then p2 else nil)
+		p1.props.reportExperienceLaunched(p1.props.entry, p1.props.referralSource, p1.props.launchSource, p1.props.launchExperienceEventContext, p1.props.index, p2)
 	end
 end
 
@@ -276,7 +275,7 @@ end)(function(p1)
 	local v4 = nil
 	
 	if FFlagLuaAppUnifyPlayButtonAllSurfacesIxp then
-		v3, v61 = UseUserExperiment({ AppUserLayers.PlayButtonUXExposureLayer }, function(p2)
+		v3, v60 = UseUserExperiment({ AppUserLayers.PlayButtonUXExposureLayer }, function(p2)
 			-- upvalues: AppUserLayers (upval)
 			local v5 = p2[AppUserLayers.PlayButtonUXExposureLayer] or {}
 			

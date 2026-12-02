@@ -11,13 +11,12 @@ local Image = FoundationModule.Image
 local View = FoundationModule.View
 local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(Parent.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
 local FFlagUserTileShowShimmerWhenLoadingModule = require(UserTile.Flags.FFlagUserTileShowShimmerWhenLoading)
-local FFlagAddBackplateSupportToUserTile = require(Parent.SharedFlags).FFlagAddBackplateSupportToUserTile
 local FFlagUserTileAvatarOverlayIcon = require(Parent.SharedFlags).FFlagUserTileAvatarOverlayIcon
 local FFlagUserTileUseProfileFrameThumbnailModule = require(UserTile.Flags.FFlagUserTileUseProfileFrameThumbnail)
 local FFlagUserTileIncludeProfileFramePropModule = require(UserTile.Flags.FFlagUserTileIncludeProfileFrameProp)
 
 return function(p1)
-	-- upvalues: FFlagUserTileUseProfileFrameThumbnailModule (copy), FFlagUserTileIncludeProfileFramePropModule (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), FFlagAddBackplateSupportToUserTile (copy), Image (copy), FFlagUserTileAvatarOverlayIcon (copy), Icon (copy), IconVariant (copy), IconSize (copy), UserPresence (copy)
+	-- upvalues: FFlagUserTileUseProfileFrameThumbnailModule (copy), FFlagUserTileIncludeProfileFramePropModule (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), Image (copy), FFlagUserTileAvatarOverlayIcon (copy), Icon (copy), IconVariant (copy), IconSize (copy), UserPresence (copy)
 	local IncludeProfileFrame = FFlagUserTileUseProfileFrameThumbnailModule
 	
 	if FFlagUserTileIncludeProfileFramePropModule and p1.includeProfileFrame ~= nil then
@@ -31,7 +30,7 @@ return function(p1)
 		ZIndex = p1.ZIndex,
 		LayoutOrder = p1.layoutOrder
 	}, {
-		Backplate = if FFlagAddBackplateSupportToUserTile and p1.backplateStyle then ReactModule.createElement(View, {
+		Backplate = if p1.backplateStyle then ReactModule.createElement(View, {
 			tag = "position-center-center anchor-center-center radius-circle",
 			ZIndex = 0,
 			backgroundStyle = p1.backplateStyle,

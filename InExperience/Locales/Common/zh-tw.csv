@@ -644,6 +644,9 @@ CoreScripts.Ads.Label.InExperienceDisclosureDynamic,Roblox 不會使用行為資
 CoreScripts.Ads.Label.InExperienceDisclosureDynamicWithPayer,Roblox 不會使用行為資訊來投放此廣告。您會看到此廣告，是根據裝置類型、位置及年齡，所提供的適當相關廣告。廣告主為 {AdvertiserName}。此廣告出資者為 {PayerName}。
 CoreScripts.Ads.Label.InExperienceDisclosureStatic,Roblox 不會使用行為資訊來投放此廣告。您會看到此廣告，是根據裝置類型、位置及年齡，所提供的適當相關廣告。
 CoreScripts.Ads.Label.InappropriateAd,不當廣告
+CoreScripts.Ads.Label.InterstitialAdDisclosure,這是系統根據裝置資訊、地點與年齡等非個人化因素，為您提供的適當相關廣告。若要變更廣告偏好設定，請前往帳號設定下的「隱私權和成年適宜內容」頁面。
+CoreScripts.Ads.Label.InterstitialAdPaidForBy,此贊助費用由 {PayerName} 支付。
+CoreScripts.Ads.Label.InterstitialLeaveWarning,這可能會使你從目前的體驗斷線，且無法稍後重新加入好友所在的伺服器。
 CoreScripts.Ads.Label.ReportAd,檢舉廣告
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,這是測試廣告。您的體驗中會顯示真實廣告。
 CoreScripts.Ads.Label.RewardedVideoExitConfirmation,您就快要獲得獎勵了！確定要退出嗎？
@@ -2642,6 +2645,7 @@ Feature.Build.Message.InvitesLoadFailed,無法載入邀請
 Feature.Build.Message.LimitBelowSpend,你今日已花費 {ALREADY_SPENT} Robux。請設定一個至少達到該金額的上限。
 Feature.Build.Message.LinkCopied,連結已複製到剪貼簿。
 Feature.Build.Message.LoadingVersions,正在載入版本紀錄...
+Feature.Build.Message.MakeGamesByChatting,有遊戲靈感嗎？不久只要聊天你就能將之實現。
 Feature.Build.Message.NoAssetsFound,這裡尚無素材。
 Feature.Build.Message.NoCapturesAvailable,尚無截圖
 Feature.Build.Message.NoDescriptionProvided,未提供說明。
@@ -2705,6 +2709,7 @@ Feature.Build.Title.AdsStatsEmptyFree,建立你的第一個廣告
 Feature.Build.Title.ArchiveThisGame,要封存此遊戲嗎？
 Feature.Build.Title.AssetLibrary,素材庫
 Feature.Build.Title.Audience,受眾
+Feature.Build.Title.BuildComingSoon,組建功能即將登場
 Feature.Build.Title.BuildQuestion,組建有一個問題
 Feature.Build.Title.BuildQuestions,組建有一些問題
 Feature.Build.Title.BuildUnavailable,無法使用組建
@@ -2733,6 +2738,7 @@ Feature.Build.Title.NoMonetizationPasses,尚未建立任何通行證
 Feature.Build.Title.NoMonetizationProducts,開始在遊戲中賺取收入
 Feature.Build.Title.NoMonetizationSubscriptions,尚未建立任何訂閱
 Feature.Build.Title.NoRobuxForUsage,沒有剩餘的 Robux 可用於購買組建使用量
+Feature.Build.Title.PastedText,已貼上的文字
 Feature.Build.Title.PickCampaign,選擇長度
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,我們無法將部分好友新增為搶先測試員：
@@ -2754,7 +2760,7 @@ Feature.Build.Title.VersionInfo,版本資訊
 Feature.Build.Title.VersionNumber,版本 {VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,包含哪些內容？
-Feature.BuyRobux.Action.ContentPersonalization,內容個人化
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.Call.Error.Description.Generic,
 Feature.Captures.Action.Allow,允許
 Feature.Captures.Action.AllowPhotoAccessAccepted,
@@ -3769,8 +3775,10 @@ Feature.GameJoin.Description.DifferentServer,你將在不同的伺服器上開�
 Feature.GameJoin.Label.PlayTogether,你們可以一起玩
 Feature.GameJoin.Label.PlayTogetherSoon,你們很快就可以一起玩了
 Feature.GameJoin.Label.Played,已玩過
+Feature.GameJoin.Label.PlayedExperience,已玩過 <b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,一起玩過的對象
 Feature.GameJoin.Label.RecentCoplay,你們最近一起玩過
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> 已玩過 <b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,回到頂端
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -3843,7 +3851,6 @@ Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,尚無簡介。
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,先前名稱
 Feature.Groups.Label.SearchMyGroups,搜尋我的社群
@@ -3979,7 +3986,7 @@ Feature.InExperienceShop.Label.Active,啟用中
 Feature.InExperienceShop.Label.BonusItem,額外獎勵物品
 Feature.InExperienceShop.Label.BuyGamePass,購買遊戲通行證
 Feature.InExperienceShop.Label.BuyNow,立即購買
-Feature.InExperienceShop.Label.ContentPersonalization,
+Feature.InExperienceShop.Label.ContentPersonalization,內容個人化
 Feature.InExperienceShop.Label.DescriptionWithTime,{description} {timeRemaining}
 Feature.InExperienceShop.Label.EndTime,{timeRemaining}後結束
 Feature.InExperienceShop.Label.FreeTrial,免費試用
@@ -4774,6 +4781,8 @@ Feature.SettingsHub.Prompt.JoinedVoiceChatV2,
 Feature.SettingsHub.Prompt.JoinedVoiceChatV3,你已連接至語音聊天
 Feature.SettingsHub.Prompt.LeaveVoiceChatV2,你已中斷語音聊天
 Feature.SettingsHub.Prompt.MicAndCameraUseSuspended,麥克風和相機暫時停用
+Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy,麥克風已啟用
+Feature.SettingsHub.Prompt.MicPermissionDenied,
 Feature.SettingsHub.Prompt.MicUseSuspended,已禁止麥克風功能
 Feature.SettingsHub.Prompt.MicrophonePermission,
 Feature.SettingsHub.Prompt.NeedCameraAccess,需要相機存取權
@@ -4795,7 +4804,9 @@ Feature.SettingsHub.Prompt.Subtitle.GoToAccountInfo,前往「設定」>「帳號
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell1,與其他人聊天，樂趣更加倍。授予 Roblox 麥克風存取權以開始聊天。一切由您掌控，隨時將自己或他人靜音。
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell2,和其他人聊天樂趣更加倍。一切由您掌控，隨時將自己或他人靜音。
 Feature.SettingsHub.Prompt.Subtitle.JoinVoiceLater,您稍後可在 Roblox 選單中隨時加入語音聊天。
+Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo,我們會依據《隱私權政策》處理你的音訊，然後將其刪除。
 Feature.SettingsHub.Prompt.Subtitle.MicAndCamera,我們的系統偵測到您的行為可能違反了我們的社群標準。為了預防起見，我們已暫時停用您使用語音和虛擬人偶聊天的權限。
+Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied,
 Feature.SettingsHub.Prompt.Subtitle.Microphone,我們的系統偵測到您的行為可能違反了我們的社群標準。為了預防起見，我們已暫時停用您使用聊天和語音的權限。
 Feature.SettingsHub.Prompt.Subtitle.MicrophonePermission,如要使用語音聊天，請前往作業系統設定來允許 Roblox 使用麥克風
 Feature.SettingsHub.Prompt.Subtitle.MuteAnyoneAnytime,您可以隨時將任何人靜音。
@@ -5065,6 +5076,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} 和另
 Feature.UniversalShareSheet.Response.SharedMessage,訊息已傳送
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} 和另外 {N} 人
+Feature.UserLibrary.Label.Library,收藏庫
 Feature.VIPServer.Message.TooManyFreeServersOnGame,無法在此遊戲擁有更多免費私人伺服器。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,無法啟用更多免費私人伺服器，請先停用其他伺服器。
 Feature.VerificationUpsell.Action.AddPhone,新增手機號碼

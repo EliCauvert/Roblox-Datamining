@@ -44,5 +44,13 @@ return require(script.Parent.createPagesNavigator)(require(AvatarWorkshop.Naviga
 		CreateInventoryPageRouteModule(Inventory.Animations.Climb, InventoryGridContainerModule),
 		CreateInventoryPageRouteModule(Inventory.Animations.Swim, InventoryGridContainerModule)
 	}),
-	CreateInventoryPageRouteModule(Inventory.Emotes, InventoryGridContainerModule)
+	CreateInventoryPageRouteModule(Inventory.Emotes, InventoryGridContainerModule),
+	CreatePageGroupRouteModule(Inventory.Makeup.Root, SlotsNavigatorViewModule, {
+		CreateInventoryPageRouteModule(Inventory.Makeup.Looks, InventoryGridContainerModule),
+		CreateInventoryPageRouteModule(Inventory.Makeup.Eyes, InventoryGridContainerModule),
+		CreateInventoryPageRouteModule(Inventory.Makeup.Lips, InventoryGridContainerModule),
+		CreateInventoryPageRouteModule(Inventory.Makeup.Face, InventoryGridContainerModule),
+		CreateInventoryPageRouteModule(Inventory.Makeup.Eyelashes, InventoryGridContainerModule),
+		CreateInventoryPageRouteModule(Inventory.Makeup.Eyebrows, InventoryGridContainerModule)
+	})
 }, { initialRouteName = Inventory.Body.Root })

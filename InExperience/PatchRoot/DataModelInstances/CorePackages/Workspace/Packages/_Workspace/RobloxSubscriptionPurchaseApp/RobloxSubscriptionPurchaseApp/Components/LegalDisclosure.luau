@@ -11,6 +11,7 @@ local IsSupportedTrialPeriodTypeModule = require(RobloxSubscriptionPurchaseApp.U
 local FFlagSupportFreeTrialModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagSupportFreeTrial)
 local FFlagRobloxPlusDynamicFreeTrialLengthModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagRobloxPlusDynamicFreeTrialLength)
 local FFlagEnablePlusReferralLegalDisclosureModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagEnablePlusReferralLegalDisclosure)
+local FFlagLegalDisclosureKeepPunctuationWithLinkModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagLegalDisclosureKeepPunctuationWithLink)
 local FFlagSubscriptionSheetCampaignLocalizations = require(Parent.SharedFlags).FFlagSubscriptionSheetCampaignLocalizations
 local RobloxSubscriptionTermsOfUseLink = game:DefineFastString("RobloxSubscriptionTermsOfUseLink", "https://en.help.roblox.com/hc/articles/46804865425300")
 local PlusReferralProgramTermsURL2 = game:DefineFastString("PlusReferralProgramTermsURL2", "https://en.help.roblox.com/hc/en-us/articles/52737229124628")
@@ -23,8 +24,8 @@ local function _(Text: string): string
 	end))
 end
 
-local function decodeInlineRichTextEntities(UX: string)
-	return UX:gsub("&amp;lt;", "<"):gsub("&amp;gt;", ">"):gsub("&amp;quot;", "\""):gsub("&amp;apos;", "'"):gsub("&amp;amp;", "&"):gsub("&lt;", "<"):gsub("&gt;", ">"):gsub("&quot;", "\""):gsub("&apos;", "'"):gsub("&amp;", "&")
+local function decodeInlineRichTextEntities(Text: string)
+	return Text:gsub("&amp;lt;", "<"):gsub("&amp;gt;", ">"):gsub("&amp;quot;", "\""):gsub("&amp;apos;", "'"):gsub("&amp;amp;", "&"):gsub("&lt;", "<"):gsub("&gt;", ">"):gsub("&quot;", "\""):gsub("&apos;", "'"):gsub("&amp;", "&")
 end
 
 local function replaceQuotesOutsideTags(Text: string): string
@@ -51,17 +52,22 @@ local function replaceQuotesOutsideTags(Text: string): string
 	return table.concat(List)
 end
 
+local _ = function(Text: string): string
+	return (Text:gsub("</a>([%.,;:!%?%)]+)", "%1</a>"))
+end
+
 local _ = function(Text: string)
-	-- upvalues: FFlagSupportFreeTrialModule (copy), replaceQuotesOutsideTags (copy), decodeInlineRichTextEntities (copy)
-	return if FFlagSupportFreeTrialModule then replaceQuotesOutsideTags(decodeInlineRichTextEntities((Text:gsub("\\u{(%x+)}", function(p1): string
-		local Number: number? = tonumber(p1, 16)
-		
-		return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)
-	end)))) else decodeInlineRichTextEntities((Text:gsub("\\u{(%x+)}", function(p1): string
+	-- upvalues: decodeInlineRichTextEntities (copy), FFlagLegalDisclosureKeepPunctuationWithLinkModule (copy), FFlagSupportFreeTrialModule (copy), replaceQuotesOutsideTags (copy)
+	local DecodeInlineRichTextEntitiesResult = decodeInlineRichTextEntities((Text:gsub("\\u{(%x+)}", function(p1): string
 		local Number: number? = tonumber(p1, 16)
 		
 		return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)
 	end)))
+	
+	if FFlagLegalDisclosureKeepPunctuationWithLinkModule then
+		DecodeInlineRichTextEntitiesResult = DecodeInlineRichTextEntitiesResult:gsub("</a>([%.,;:!%?%)]+)", "%1</a>")
+	end
+	return if FFlagSupportFreeTrialModule then replaceQuotesOutsideTags(DecodeInlineRichTextEntitiesResult) else DecodeInlineRichTextEntitiesResult
 end
 
 local function fillDisclosureTemplate(Text: string, CtaText): string
@@ -79,7 +85,7 @@ local function fillDisclosureTemplate(Text: string, CtaText): string
 end
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), FFlagSupportFreeTrialModule (copy), FFlagRobloxPlusDynamicFreeTrialLengthModule (copy), IsSupportedTrialPeriodTypeModule (copy), GetPeriodTypeDisplayLabelModule (copy), UseLocalizationFunction (copy), RobloxSubscriptionTermsOfUseLink (copy), FFlagEnablePlusReferralLegalDisclosureModule (copy), PlusReferralProgramTermsURL2 (copy), ReactModule (copy), LinkBehavior (copy), FFlagSubscriptionSheetCampaignLocalizations (copy), fillDisclosureTemplate (copy), Renderer (copy), replaceQuotesOutsideTags (copy), decodeInlineRichTextEntities (copy)
+	-- upvalues: FoundationModule (copy), FFlagSupportFreeTrialModule (copy), FFlagRobloxPlusDynamicFreeTrialLengthModule (copy), IsSupportedTrialPeriodTypeModule (copy), GetPeriodTypeDisplayLabelModule (copy), UseLocalizationFunction (copy), RobloxSubscriptionTermsOfUseLink (copy), FFlagEnablePlusReferralLegalDisclosureModule (copy), PlusReferralProgramTermsURL2 (copy), ReactModule (copy), LinkBehavior (copy), FFlagSubscriptionSheetCampaignLocalizations (copy), fillDisclosureTemplate (copy), Renderer (copy), decodeInlineRichTextEntities (copy), FFlagLegalDisclosureKeepPunctuationWithLinkModule (copy), replaceQuotesOutsideTags (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local TrialDuration = p1.trialDuration or 1
 	local IsSupportedTrialPeriodTypeModule1 = FFlagSupportFreeTrialModule and (FFlagRobloxPlusDynamicFreeTrialLengthModule and (p1.isFreeTrial == true and (p1.trialDuration ~= nil and IsSupportedTrialPeriodTypeModule(p1.trialPeriodType))))
@@ -123,30 +129,32 @@ return function(p1)
 			ctaText = if p1.ctaText and p1.ctaText ~= "" then p1.ctaText else UseLocalizationResult.subscribe
 		} else nil
 	})
-	local FillDisclosureTemplateResult = if FFlagSubscriptionSheetCampaignLocalizations and p1.textTemplate then fillDisclosureTemplate(p1.textTemplate, if p1.ctaText and p1.ctaText ~= "" then p1.ctaText else UseLocalizationResult.subscribe) elseif FFlagEnablePlusReferralLegalDisclosureModule and p1.isReferral then UseLocalizationResult1.referralTermsAgreement elseif p1.shortenFreeTrialTerms then UseLocalizationResult1.shortFreeTrialTermsAgreement elseif IsSupportedTrialPeriodTypeModule1 then UseLocalizationResult1.freeTrialTermsAgreementV3 elseif FFlagSupportFreeTrialModule and p1.isFreeTrial then UseLocalizationResult1.freeTrialTermsAgreement else UseLocalizationResult1.termsAgreement
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: LinkBehavior (upval)
+		return {
+			evaluateLinkBehavior = function(_, _)
+				-- upvalues: LinkBehavior (upval)
+				return LinkBehavior.Webview
+			end
+		}
+	end, {})
+	local CreateElementFunction = ReactModule.createElement
+	local t = {}
+	local DecodeInlineRichTextEntitiesResult = decodeInlineRichTextEntities(((if FFlagSubscriptionSheetCampaignLocalizations and p1.textTemplate then fillDisclosureTemplate(p1.textTemplate, if p1.ctaText and p1.ctaText ~= "" then p1.ctaText else UseLocalizationResult.subscribe) elseif FFlagEnablePlusReferralLegalDisclosureModule and p1.isReferral then UseLocalizationResult1.referralTermsAgreement elseif p1.shortenFreeTrialTerms then UseLocalizationResult1.shortFreeTrialTermsAgreement elseif IsSupportedTrialPeriodTypeModule1 then UseLocalizationResult1.freeTrialTermsAgreementV3 elseif FFlagSupportFreeTrialModule and p1.isFreeTrial then UseLocalizationResult1.freeTrialTermsAgreement else UseLocalizationResult1.termsAgreement):gsub("\\u{(%x+)}", function(p2): string
+		local Number: number? = tonumber(p2, 16)
+		
+		return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)
+	end)))
 	
-	return ReactModule.createElement(Renderer, {
-		text = if FFlagSupportFreeTrialModule then replaceQuotesOutsideTags(decodeInlineRichTextEntities((FillDisclosureTemplateResult:gsub("\\u{(%x+)}", function(p2): string
-			local Number: number? = tonumber(p2, 16)
-			
-			return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)
-		end)))) else decodeInlineRichTextEntities((FillDisclosureTemplateResult:gsub("\\u{(%x+)}", function(p2): string
-			local Number: number? = tonumber(p2, 16)
-			
-			return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)
-		end))),
-		textStyle = UseTokensResult.Color.Content.Default,
-		fontStyle = UseTokensResult.Typography.BodySmall,
-		linkerOptions = ReactModule.useMemo(function()
-			-- upvalues: LinkBehavior (upval)
-			return {
-				evaluateLinkBehavior = function(_, _)
-					-- upvalues: LinkBehavior (upval)
-					return LinkBehavior.Webview
-				end
-			}
-		end, {}),
-		wrapperProps = { tag = "size-full-0 auto-y", LayoutOrder = p1.layoutOrder },
-		nodeProps = { LINK = { showUnderline = true } }
-	})
+	if FFlagLegalDisclosureKeepPunctuationWithLinkModule then
+		DecodeInlineRichTextEntitiesResult = DecodeInlineRichTextEntitiesResult:gsub("</a>([%.,;:!%?%)]+)", "%1</a>")
+	end
+	t.text = if FFlagSupportFreeTrialModule then replaceQuotesOutsideTags(DecodeInlineRichTextEntitiesResult) else DecodeInlineRichTextEntitiesResult
+	t.textStyle = UseTokensResult.Color.Content.Default
+	t.fontStyle = UseTokensResult.Typography.BodySmall
+	t.linkerOptions = UseMemoResult
+	t.wrapperProps = { tag = "size-full-0 auto-y", LayoutOrder = p1.layoutOrder }
+	t.nodeProps = { LINK = { showUnderline = true } }
+	
+	return CreateElementFunction(Renderer, t)
 end

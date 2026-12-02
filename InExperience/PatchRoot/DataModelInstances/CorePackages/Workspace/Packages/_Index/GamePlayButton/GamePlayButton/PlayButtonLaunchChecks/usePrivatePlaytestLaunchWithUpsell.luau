@@ -22,12 +22,11 @@ local FStringLuaAppPlayButtonAgeCheckAmpFeatureName = require(Parent.SharedFlags
 local FStringLuaAppPlayButtonAgeCheckAmpNameSpace = require(Parent.SharedFlags).FStringLuaAppPlayButtonAgeCheckAmpNameSpace
 local FFlagLuaAppPlayButtonWizardCloseDelay = require(Parent.SharedFlags).FFlagLuaAppPlayButtonWizardCloseDelay
 local FIntLuaAppPlayButtonWizardCloseDelayMs = require(Parent.SharedFlags).FIntLuaAppPlayButtonWizardCloseDelayMs
-local FFlagLuaAppDemoModePlayButtonTelemetry = require(Parent.SharedFlags).FFlagLuaAppDemoModePlayButtonTelemetry
 local FFlagLuaAppPlaytestTrustedFriendsRefetchPlayability = require(Parent.SharedFlags).FFlagLuaAppPlaytestTrustedFriendsRefetchPlayability
 local Type = PlaytestUnlockUpsellModule.Type
 
 return function(p1, UniverseId, Callback, p2, PageName, p3)
-	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), AppEventIngestService (copy), UseDispatchFunction (copy), UseStoreFunction (copy), UseUpdatePlaytestSettingsUpsellModule (copy), ReactModule (copy), FetchGamePlayButtonDataModule (copy), UseTrustedFriendsPlaytestUpsellModule (copy), FFlagLuaAppPlaytestTrustedFriendsRefetchPlayability (copy), UnlockPlayIntentFunction (copy), InvalidPlayIntentFunction (copy), PlayButtonStatesModule (copy), OpenAmpWizardContainerFunction (copy), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (copy), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (copy), FFlagLuaAppPlayButtonWizardCloseDelay (copy), DelayedAmpWizardCompletionCallbackOverrideModule (copy), FIntLuaAppPlayButtonWizardCloseDelayMs (copy), FFlagLuaAppDemoModePlayButtonTelemetry (copy), PlaytestUnlockUpsellModule (copy), Type (copy), ApiFetchPlayabilityStatus (copy)
+	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), AppEventIngestService (copy), UseDispatchFunction (copy), UseStoreFunction (copy), UseUpdatePlaytestSettingsUpsellModule (copy), ReactModule (copy), FetchGamePlayButtonDataModule (copy), UseTrustedFriendsPlaytestUpsellModule (copy), FFlagLuaAppPlaytestTrustedFriendsRefetchPlayability (copy), UnlockPlayIntentFunction (copy), InvalidPlayIntentFunction (copy), PlayButtonStatesModule (copy), OpenAmpWizardContainerFunction (copy), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (copy), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (copy), FFlagLuaAppPlayButtonWizardCloseDelay (copy), DelayedAmpWizardCompletionCallbackOverrideModule (copy), FIntLuaAppPlayButtonWizardCloseDelayMs (copy), PlaytestUnlockUpsellModule (copy), Type (copy), ApiFetchPlayabilityStatus (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppEventIngestService)
 	local UseDispatchResult = UseDispatchFunction()
@@ -62,21 +61,21 @@ return function(p1, UniverseId, Callback, p2, PageName, p3)
 	end, { UseDispatchResult, UseResult, PageName, UseResult1 })
 	
 	return (ReactModule.useCallback(function(p4, p5)
-		-- upvalues: Callback (copy), FFlagLuaAppDemoModePlayButtonTelemetry (upval), UseResult2 (copy), PlaytestUnlockUpsellModule (upval), Type (upval), UseResult3 (copy), UseUpdatePlaytestSettingsUpsellModuleResult (copy), UseResult1 (copy), UseTrustedFriendsPlaytestUpsellModuleResult (copy), UseDispatchResult (copy), ApiFetchPlayabilityStatus (upval), UseRoactServiceResult (copy), UniverseId (copy), UseStoreResult (copy), p1 (copy)
+		-- upvalues: Callback (copy), UseResult2 (copy), PlaytestUnlockUpsellModule (upval), Type (upval), UseResult3 (copy), UseUpdatePlaytestSettingsUpsellModuleResult (copy), UseResult1 (copy), UseTrustedFriendsPlaytestUpsellModuleResult (copy), UseDispatchResult (copy), ApiFetchPlayabilityStatus (upval), UseRoactServiceResult (copy), UniverseId (copy), UseStoreResult (copy), p1 (copy)
 		local function _()
-			-- upvalues: Callback (upval), p4 (copy), FFlagLuaAppDemoModePlayButtonTelemetry (upval), p5 (copy)
-			Callback(p4, if FFlagLuaAppDemoModePlayButtonTelemetry then p5 else nil)
+			-- upvalues: Callback (upval), p4 (copy), p5 (copy)
+			Callback(p4, p5)
 		end
 		
 		local function handlePrivatePlaytestInfo(PrivatePlaytestInfo)
-			-- upvalues: UseResult2 (upval), Callback (upval), p4 (copy), FFlagLuaAppDemoModePlayButtonTelemetry (upval), p5 (copy), PlaytestUnlockUpsellModule (upval), Type (upval), UseResult3 (upval), UseUpdatePlaytestSettingsUpsellModuleResult (upval), UseResult1 (upval), UseTrustedFriendsPlaytestUpsellModuleResult (upval)
+			-- upvalues: UseResult2 (upval), Callback (upval), p4 (copy), p5 (copy), PlaytestUnlockUpsellModule (upval), Type (upval), UseResult3 (upval), UseUpdatePlaytestSettingsUpsellModuleResult (upval), UseResult1 (upval), UseTrustedFriendsPlaytestUpsellModuleResult (upval)
 			if PrivatePlaytestInfo == nil then
 				UseResult2(nil)
 				
 				return
 			end
 			if PrivatePlaytestInfo.isPlayable then
-				Callback(p4, if FFlagLuaAppDemoModePlayButtonTelemetry then p5 else nil)
+				Callback(p4, p5)
 				
 				return
 			end

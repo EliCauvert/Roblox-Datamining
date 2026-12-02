@@ -1,4 +1,7 @@
 ﻿local CorePackages = game:GetService("CorePackages")
+local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
+local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
+local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
 local UserInputService = game:GetService("UserInputService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -24,7 +27,9 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local PublishAssetPromptApp = RoactModule.PureComponent:extend("PublishAssetPromptApp")
 PublishAssetPromptApp.validateProps = TModule.strictInterface({
 	assetType = TModule.optional(TModule.enum(Enum.AssetType)),
-	assetInstance = TModule.optional(TModule.Instance)
+	assetInstance = TModule.optional(TModule.Instance),
+	promptType = if FFlagUseSignalsForPublishAssetPromptModule then TModule.optional(TModule.string) else nil,
+	resultModalType = if FFlagUseSignalsForPublishAssetPromptModule then TModule.optional(TModule.EnumItem) else nil
 })
 
 local function _(p1): boolean
@@ -82,11 +87,22 @@ function PublishAssetPromptApp.render(p1)
 	})
 end
 
-return RoactRoduxModule.connect(function(p1)
+local function mapStateToProps(p1)
 	return {
 		resultModalType = p1.promptRequest.resultModalType,
 		promptType = p1.promptRequest.promptInfo.promptType,
 		assetInstance = p1.promptRequest.promptInfo.assetInstance,
 		assetType = p1.promptRequest.promptInfo.assetType
 	}
-end)(PublishAssetPromptApp)
+end
+
+local function mapSignalsToProps(p1, p2)
+	return {
+		resultModalType = p1.getResultModalType(p2),
+		promptType = p1.getPromptType(p2),
+		assetInstance = p1.getAssetInstance(p2),
+		assetType = p1.getAssetType(p2)
+	}
+end
+
+return if FFlagUseSignalsForPublishAssetPromptModule then ConnectIECPromptWrapperModule(mapSignalsToProps)(PublishAssetPromptApp) else RoactRoduxModule.connect(mapStateToProps)(PublishAssetPromptApp)

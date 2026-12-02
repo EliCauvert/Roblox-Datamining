@@ -20,6 +20,8 @@ local FFlagMicRegistryIgnoreDefaultVoiceDeviceModule = require(Flags.FFlagMicReg
 local FFlagMicPrivacyToastWithVoiceChatModule = require(Flags.FFlagMicPrivacyToastWithVoiceChat)
 local FFlagAgeCheckJoinIntentUnmutes = require(Parent.SharedFlags).FFlagAgeCheckJoinIntentUnmutes
 local FFlagHideMicWhileJoinVoiceShown = require(Parent.SharedFlags).FFlagHideMicWhileJoinVoiceShown
+local FFlagFindVoiceChatDeviceByTagModule = require(Flags.FFlagFindVoiceChatDeviceByTag)
+local UtilsModule = require(script.Parent.Utils)
 local PERMISSIONSTATE = ConstantsModule.PERMISSION_STATE
 local MINVOICECHATAPIVERSIONLOCALMICACTIVITY = ConstantsModule.MIN_VOICE_CHAT_API_VERSION_LOCAL_MIC_ACTIVITY
 local MicInputManager = {}
@@ -576,12 +578,12 @@ function MicInputManager:_updateCustomLevelDetection()
 end
 
 function MicInputManager:_isVoiceChatDevice(Device): boolean
-	-- upvalues: Players (copy)
+	-- upvalues: FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), VoiceChatService (copy), Players (copy)
 	for _, consumer in self._consumers do
 		if consumer.consumerType == "VoiceChat" then
 			if consumer.device == Device then
 				return true
-			elseif consumer.device == nil and Device.Player == Players.LocalPlayer then
+			elseif (not FFlagFindVoiceChatDeviceByTagModule or not UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) or UtilsModule.isVoiceChatAudioDeviceInput(Device)) and (consumer.device == nil and Device.Player == Players.LocalPlayer) then
 				consumer.device = Device
 				Device.Active = self.localMuted == false and self._micIndicatorReady
 				
@@ -594,7 +596,7 @@ function MicInputManager:_isVoiceChatDevice(Device): boolean
 end
 
 function MicInputManager:_isDeveloperDevice(Device): boolean
-	-- upvalues: CoreGui (copy), FFlagMicRegistryIgnoreDefaultVoiceDeviceModule (copy), Players (copy), VoiceChatService (copy)
+	-- upvalues: CoreGui (copy), FFlagMicRegistryIgnoreDefaultVoiceDeviceModule (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), VoiceChatService (copy), Players (copy)
 	if Device:IsDescendantOf(CoreGui) then
 		return false
 	end
@@ -602,9 +604,13 @@ function MicInputManager:_isDeveloperDevice(Device): boolean
 		return false
 	end
 	if FFlagMicRegistryIgnoreDefaultVoiceDeviceModule then
-		local LocalPlayer = Players.LocalPlayer
-		
-		if LocalPlayer ~= nil and (VoiceChatService.EnableDefaultVoice == true and LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") == Device) then
+		if not FFlagFindVoiceChatDeviceByTagModule then
+			local LocalPlayer = Players.LocalPlayer
+			
+			if LocalPlayer ~= nil and (VoiceChatService.EnableDefaultVoice == true and LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") == Device) then
+				return false
+			end
+		elseif UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) and UtilsModule.isVoiceChatAudioDeviceInput(Device) then
 			return false
 		end
 	end

@@ -1,5 +1,6 @@
 ﻿local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
+local ConstantsModule = require(script.Parent.Constants)
 local Module = {}
 Module.__index = Module
 
@@ -95,6 +96,22 @@ return {
 				Object:Destroy()
 			end)
 		end
+	end,
+	canFindVoiceChatAudioDeviceInputByTag = function(p2): boolean
+		return p2.EnableDefaultVoice == true
+	end,
+	isVoiceChatAudioDeviceInput = function(Object)
+		-- upvalues: ConstantsModule (copy)
+		return Object:HasTag(ConstantsModule.VOICE_CHAT_AUDIO_DEVICE_INPUT_TAG)
+	end,
+	findVoiceChatAudioDeviceInput = function(Object)
+		-- upvalues: ConstantsModule (copy)
+		for _, AudioDeviceInput in Object:GetChildren() do
+			if AudioDeviceInput:IsA("AudioDeviceInput") and AudioDeviceInput:HasTag(ConstantsModule.VOICE_CHAT_AUDIO_DEVICE_INPUT_TAG) then
+				return AudioDeviceInput
+			end
+		end
+		return nil
 	end,
 	bind = function(p2, p3)
 		return function(...)

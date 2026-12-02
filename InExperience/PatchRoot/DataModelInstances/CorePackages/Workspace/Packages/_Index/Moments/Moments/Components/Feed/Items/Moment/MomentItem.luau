@@ -37,6 +37,10 @@ local FFlagMomentsRenderAvatarPostsInFeed = SharedFlagsModule.FFlagMomentsRender
 local GetFFlagMomentsDisplayWakeLockModule = require(Moments.Flags.GetFFlagMomentsDisplayWakeLock)
 local FFlagMomentsFixOverlayRemountImpressionsModule = require(Moments.Flags.FFlagMomentsFixOverlayRemountImpressions)
 local FFlagMomentsRecommendationContentTypeModule = require(Moments.Flags.FFlagMomentsRecommendationContentType)
+local FFlagMomentsFeedMuteIxpEnabledModule = require(Moments.Flags.FFlagMomentsFeedMuteIxpEnabled)
+local UseFeedMuteExposureModule = require(Moments.Components.FeedMuteToggle.useFeedMuteExposure)
+local GetFeedMuteVariantModule = require(Moments.Components.FeedMuteToggle.getFeedMuteVariant)
+local StaticMomentMuteToggleModule = require(script.Parent.StaticMomentMuteToggle)
 local UseDisplayWakeLockModule = require(Moments.Hooks.useDisplayWakeLock)
 local UseIsPlayingModule = require(Moments.Hooks.useIsPlaying)
 local UseMomentsSessionFunction = require(Moments.Stores.GetMomentsStore.MomentsSessionContext).useMomentsSession
@@ -84,7 +88,7 @@ local function OverlayInfoFrame(p1)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseCompositionLayoutFunction (copy), UseDeviceInsetsFunction (copy), ReactUtilsModule (copy), MomentPushedFeedSafeAreaContextModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), GetFFlagMomentsRenderPostAssetsModule (copy), ReactModule (copy), SignalsModule (copy), MomentsGetPostAssetStoreModule (copy), SignalsReactModule (copy), DeriveMomentFromPostModule (copy), FFlagMomentsAvatarLookTryOn (copy), UseMomentsHostFunction (copy), FFlagMomentsComments (copy), VideoLiftContainerModule (copy), UseCommentsChromeTransparencyModule (copy), UseCommentsEventsModule (copy), UseMomentsSessionFunction (copy), FFlagMomentsRecommendationContentTypeModule (copy), TopContentModule (copy), ScrubberModule (copy), AvatarActionBarModule (copy), CallToActionModule (copy), MomentLayoutModule (copy), OverlayInfoFrame (copy), MomentContextModule (copy), View (copy), Text (copy), VideoScrimModule (copy), MomentGestureLayerModule (copy), GradientBackdrop (copy), PlaybackToggleIndicatorModule (copy), ReactionExplosionLayerModule (copy), GetFFlagMomentsDisplayWakeLockModule (copy), DisplayWakeLockEffect (copy), FFlagMomentsFixOverlayRemountImpressionsModule (copy), MomentImpressionMemoryModule (copy), ReactionEffectsContextModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseCompositionLayoutFunction (copy), UseDeviceInsetsFunction (copy), ReactUtilsModule (copy), MomentPushedFeedSafeAreaContextModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), GetFFlagMomentsRenderPostAssetsModule (copy), ReactModule (copy), SignalsModule (copy), MomentsGetPostAssetStoreModule (copy), SignalsReactModule (copy), DeriveMomentFromPostModule (copy), FFlagMomentsAvatarLookTryOn (copy), UseMomentsHostFunction (copy), FFlagMomentsComments (copy), VideoLiftContainerModule (copy), UseCommentsChromeTransparencyModule (copy), FFlagMomentsFeedMuteIxpEnabledModule (copy), SharedFlagsModule (copy), UseFeedMuteExposureModule (copy), UseCommentsEventsModule (copy), UseMomentsSessionFunction (copy), FFlagMomentsRecommendationContentTypeModule (copy), TopContentModule (copy), ScrubberModule (copy), AvatarActionBarModule (copy), CallToActionModule (copy), MomentLayoutModule (copy), OverlayInfoFrame (copy), MomentContextModule (copy), View (copy), Text (copy), VideoScrimModule (copy), MomentGestureLayerModule (copy), GradientBackdrop (copy), GetFeedMuteVariantModule (copy), StaticMomentMuteToggleModule (copy), PlaybackToggleIndicatorModule (copy), ReactionExplosionLayerModule (copy), GetFFlagMomentsDisplayWakeLockModule (copy), DisplayWakeLockEffect (copy), FFlagMomentsFixOverlayRemountImpressionsModule (copy), MomentImpressionMemoryModule (copy), ReactionEffectsContextModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseCompositionLayoutResult = UseCompositionLayoutFunction()
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
@@ -154,6 +158,10 @@ return function(p1)
 		MediaSurface = ReactModule.createElement(VideoLiftContainerModule, { feedItemId = Data.feedItemId }, MediaSurface)
 	end
 	local UseCommentsChromeTransparencyModuleResult = if FFlagMomentsComments and UseCommentsChromeTransparencyModule ~= nil then UseCommentsChromeTransparencyModule(Data.feedItemId) else nil
+	
+	if FFlagMomentsFeedMuteIxpEnabledModule and SharedFlagsModule.FFlagEnableArgus then
+		UseFeedMuteExposureModule()
+	end
 	local UseCommentsEventsModuleResult = if FFlagMomentsComments and UseCommentsEventsModule ~= nil then UseCommentsEventsModule(if Moment == nil then nil else Moment.recommendationMetadata, UseMomentsSessionFunction().getMomentsSessionId, if FFlagMomentsRecommendationContentTypeModule then Data.contentType else nil) else nil
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UDim2.fromScale(1, 0))
 	local ScaledXLarge = 2 * UseTokensResult.Padding.XLarge
@@ -211,7 +219,7 @@ return function(p1)
 					CallToAction = if FFlagMomentsRenderAvatarPostsInFeed and Data.kind == "avatar" and not v1 then nil else ReactModule.createElement(if v1 then AvatarActionBarModule else CallToActionModule, { LayoutOrder = NextOrder() })
 				})
 			}),
-			PlaybackIndicator = if IsIsStaticMedia then nil else ReactModule.createElement(PlaybackToggleIndicatorModule),
+			PlaybackIndicator = if IsIsStaticMedia then if GetFeedMuteVariantModule() == "PlayButton" then ReactModule.createElement(StaticMomentMuteToggleModule) else nil else ReactModule.createElement(PlaybackToggleIndicatorModule),
 			ReactionExplosionLayer = ReactModule.createElement(ReactionExplosionLayerModule)
 		}),
 		DisplayWakeLock = if GetFFlagMomentsDisplayWakeLockModule() and not IsIsStaticMedia then ReactModule.createElement(DisplayWakeLockEffect) else nil

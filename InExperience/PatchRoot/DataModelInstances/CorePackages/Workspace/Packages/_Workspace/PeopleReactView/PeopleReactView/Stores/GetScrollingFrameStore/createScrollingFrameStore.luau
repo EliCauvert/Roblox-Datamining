@@ -1,22 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("PeopleReactView").Parent
-local SignalsModule = require(Parent.Signals)
-local FFlagFixVirtualizedGridNumItems = require(Parent.PeopleService).getService("Flags").FFlagFixVirtualizedGridNumItems
+﻿local SignalsModule = require(script:FindFirstAncestor("PeopleReactView").Parent.Signals)
 
 return function()
-	-- upvalues: SignalsModule (copy), FFlagFixVirtualizedGridNumItems (copy)
+	-- upvalues: SignalsModule (copy)
 	local Signal, Signal2 = SignalsModule.createSignal(0)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(0)
 	local Signal3, Signal2_2 = SignalsModule.createSignal(0)
-	local Callback = nil
-	local v1 = nil
-	
-	if FFlagFixVirtualizedGridNumItems then
-		Callback, v9 = SignalsModule.createSignal(0)
-	end
-	local Computed = if FFlagFixVirtualizedGridNumItems then SignalsModule.createComputed(function(p1)
-		-- upvalues: Signal3 (copy), Callback (ref)
-		return Signal3(p1) + Callback(p1)
-	end) else nil
+	local Signal4, Signal2_3 = SignalsModule.createSignal(0)
 	local Connection = nil
 	local Connection1 = nil
 	local Connection2 = nil
@@ -24,7 +13,10 @@ return function()
 	return {
 		getAbsolutePositionY = Signal,
 		getAbsoluteSizeY = Signal1,
-		getCanvasPositionY = if FFlagFixVirtualizedGridNumItems then Computed else Signal3,
+		getCanvasPositionY = SignalsModule.createComputed(function(p1)
+			-- upvalues: Signal3 (copy), Signal4 (copy)
+			return Signal3(p1) + Signal4(p1)
+		end),
 		setScrollingFrame = function(Frame: Frame)
 			-- upvalues: Connection (ref), Connection1 (ref), Connection2 (ref), Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy)
 			if Connection then
@@ -52,7 +44,7 @@ return function()
 				Signal2_2(Frame.CanvasPosition.Y)
 			end)
 		end,
-		setCanvasPositionYOffset = if FFlagFixVirtualizedGridNumItems then v1 else nil,
+		setCanvasPositionYOffset = Signal2_3,
 		cleanUp = function()
 			-- upvalues: Connection (ref), Connection1 (ref), Connection2 (ref)
 			if Connection then

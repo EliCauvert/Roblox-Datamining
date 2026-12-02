@@ -45,5 +45,11 @@ return {
 	[Inventory.Animations.Jump] = { placeholderIcon = IconName.PersonJumping },
 	[Inventory.Animations.Fall] = { placeholderIcon = IconName.PersonFalling },
 	[Inventory.Animations.Climb] = { placeholderIcon = IconName.PersonClimbing },
-	[Inventory.Animations.Swim] = { placeholderIcon = IconName.PersonSwimming }
+	[Inventory.Animations.Swim] = { placeholderIcon = IconName.PersonSwimming },
+	[Inventory.Makeup.Looks] = { placeholderIcon = IconName.TwoMakeupBrushes },
+	[Inventory.Makeup.Eyes] = { placeholderIcon = IconName.EyeWithEyeliner },
+	[Inventory.Makeup.Lips] = { placeholderIcon = IconName.Lips },
+	[Inventory.Makeup.Face] = { placeholderIcon = IconName.HeadBlush },
+	[Inventory.Makeup.Eyelashes] = { placeholderIcon = IconName.Eyelashes },
+	[Inventory.Makeup.Eyebrows] = { placeholderIcon = IconName.Eyebrows }
 }

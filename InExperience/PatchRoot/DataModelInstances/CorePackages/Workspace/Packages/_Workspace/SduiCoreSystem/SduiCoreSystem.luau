@@ -11,6 +11,7 @@ return {
 	findAnalyticsFieldInAncestors = require(script.findAnalyticsFieldInAncestors),
 	getActionTelemetryFieldValue = require(script.getActionTelemetryFieldValue),
 	getSduiComponentWrapper = require(script.getSduiComponentWrapper),
+	cloneWithLocalProps = require(script.cloneWithLocalProps),
 	reportUnifiedLoggingAction = require(script.Analytics.reportUnifiedLoggingAction),
 	reportUnifiedLoggingImpressions = require(script.Analytics.reportUnifiedLoggingImpressions),
 	parseProps = require(script.parseProps),

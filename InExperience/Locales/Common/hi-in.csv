@@ -627,6 +627,9 @@ CoreScripts.Ads.Label.InExperienceDisclosureDynamic,"Roblox ने इस ऐड
 CoreScripts.Ads.Label.InExperienceDisclosureDynamicWithPayer,"Roblox ने इस ऐड को डिलीवर करने के लिए बिहैवियर से जुड़ी जानकारी का इस्तेमाल नहीं किया है. आपको यह ऐड डिवाइस टाइप, लोकेशन और उम्र जैसी जानकारी के आधार पर दिखाया जा रहा है, ताकि आपको सही और प्रासंगिक ऐड दिखाए जा सकें. ऐडवरटाइज़र का नाम {AdvertiserName} है. इस ऐड का पेमेंट {PayerName} ने किया है."
 CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox ने इस ऐड के लिए बिहैवियर डेटा का इस्तेमाल नहीं किया है. यह प्रासंगिक विज्ञापनों के लिए आपके डिवाइस, स्थान और उम्र के आधार पर दिखाया जाता है."
 CoreScripts.Ads.Label.InappropriateAd,अनुचित ऐड
+CoreScripts.Ads.Label.InterstitialAdDisclosure,"यह ऐड आपको उन फ़ैक्टर्स के आधार पर दिखाया जा रहा है, जो पर्सनलाइज़ वाली कैटगरी में नहीं आते हैं. इनमें डिवाइस की जानकारी, लोकेशन और उम्र शामिल हैं. इनसे आपको सही कॉन्टेंट दिखाने में मदद मिलती है. ऐड से जुड़ी अपनी पसंद बदलने के लिए, अकाउंट सेटिंग्स में, ""प्राइवेसी और कॉन्टेंट मैच्योरिटी"" पेज पर जाएँ."
+CoreScripts.Ads.Label.InterstitialAdPaidForBy,इस स्पॉन्सरशिप का पेमेंट {PayerName} ने किया है.
+CoreScripts.Ads.Label.InterstitialLeaveWarning,"यह आपको एक्सपीरिएंस से डिस्कनेक्ट कर सकता है. साथ ही, आपको बाद में अपने फ़्रेंड्स के साथ उसी सर्वर से फिर से जुड़ने से रोक सकता है."
 CoreScripts.Ads.Label.ReportAd,ऐड की रिपोर्ट करें
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,यह एक टेस्ट ऐड है. असली ऐड आपके एक्सपीरिएंस में दिखाए जाएँगे.
 CoreScripts.Ads.Label.RewardedVideoExitConfirmation,आप अपना रिवॉर्ड पाने के बहुत करीब हैं! क्या आपको वाकई बाहर निकलना है?
@@ -2624,6 +2627,7 @@ Feature.Build.Message.InvitesLoadFailed,इनवाइट्स लोड न�
 Feature.Build.Message.LimitBelowSpend,आपने आज पहले ही {ALREADY_SPENT} Robux खर्च कर लिए हैं. कम-से-कम उतने के बराबर लिमिट सेट करें.
 Feature.Build.Message.LinkCopied,लिंक को क्लिपबोर्ड पर कॉपी किया गया.
 Feature.Build.Message.LoadingVersions,वर्ज़न हिस्ट्री लोड हो रही है...
+Feature.Build.Message.MakeGamesByChatting,कोई गेम बनाने का आइडिया है? जल्द ही सिर्फ़ चैट करके उसे हकीकत में बदला जा सकेगा.
 Feature.Build.Message.NoAssetsFound,अभी तक यहाँ कोई ऐसेट नहीं है.
 Feature.Build.Message.NoCapturesAvailable,अभी तक कोई कैप्चर नहीं है
 Feature.Build.Message.NoDescriptionProvided,कोई जानकारी नहीं दी गई.
@@ -2687,6 +2691,7 @@ Feature.Build.Title.AdsStatsEmptyFree,अपना पहला ऐड क्र
 Feature.Build.Title.ArchiveThisGame,इस गेम को आर्काइव में भेजना है?
 Feature.Build.Title.AssetLibrary,लाइब्रेरी
 Feature.Build.Title.Audience,ऑडियंस
+Feature.Build.Title.BuildComingSoon,Build जल्द ही आ रहा है
 Feature.Build.Title.BuildQuestion,बिल्ड का एक सवाल है
 Feature.Build.Title.BuildQuestions,बिल्ड के कुछ सवाल हैं
 Feature.Build.Title.BuildUnavailable,बिल्ड उपलब्ध नहीं है
@@ -2715,6 +2720,7 @@ Feature.Build.Title.NoMonetizationPasses,आपने कोई पास क्
 Feature.Build.Title.NoMonetizationProducts,अपने गेम में कमाना शुरू करें
 Feature.Build.Title.NoMonetizationSubscriptions,आपने कोई सब्सक्रिप्शन क्रिएट नहीं किया है
 Feature.Build.Title.NoRobuxForUsage,बिल्ड के इस्तेमाल के लिए कोई Robux नहीं बचा
+Feature.Build.Title.PastedText,पेस्ट किया गया टेक्स्ट
 Feature.Build.Title.PickCampaign,अवधि चुनें
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,हम कुछ फ़्रेंड्स को अर्ली टेस्टर्स के तौर पर नहीं जोड़ सके :
@@ -2736,7 +2742,7 @@ Feature.Build.Title.VersionInfo,वर्ज़न की जानकारी
 Feature.Build.Title.VersionNumber,वर्ज़न {VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,क्या-क्या शामिल है?
-Feature.BuyRobux.Action.ContentPersonalization,कॉन्टेंट को पर्सनलाइज़ करना
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.Call.Error.Description.Generic,
 Feature.Captures.Action.Allow,अनुमति दें
 Feature.Captures.Action.AllowPhotoAccessAccepted,परमिशन दें
@@ -3751,8 +3757,10 @@ Feature.GameJoin.Description.DifferentServer,आपके पास किसी
 Feature.GameJoin.Label.PlayTogether,आपके पास एक साथ खेलने की सुविधा है
 Feature.GameJoin.Label.PlayTogetherSoon,आपके पास जल्द ही एक साथ खेलने की सुविधा होगी
 Feature.GameJoin.Label.Played,खेला गया
+Feature.GameJoin.Label.PlayedExperience,<b>{experienceName}</b> को खेला
 Feature.GameJoin.Label.PlayedWith,इनके साथ गेम खेला
 Feature.GameJoin.Label.RecentCoplay,आपने हाल ही में साथ खेला है
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> ने <b>{experienceName}</b> खेला
 Feature.GamePage.Action.BackToTop,वापस ऊपर जाएँ
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,स्पॉन्सर किया गया
@@ -3825,7 +3833,6 @@ Feature.Groups.Label.Member,मेंबर
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,अभी तक कोई बायो नहीं दिया गया है.
 Feature.Groups.Label.Owned,मालिकाना हक
 Feature.Groups.Label.PreviousNames,पिछले नाम
 Feature.Groups.Label.SearchMyGroups,'मेरी कम्यूनिटी' सर्च करें
@@ -3961,7 +3968,7 @@ Feature.InExperienceShop.Label.Active,
 Feature.InExperienceShop.Label.BonusItem,बोनस आइटम
 Feature.InExperienceShop.Label.BuyGamePass,गेम पास खरीदें
 Feature.InExperienceShop.Label.BuyNow,अभी खरीदें
-Feature.InExperienceShop.Label.ContentPersonalization,
+Feature.InExperienceShop.Label.ContentPersonalization,कॉन्टेंट को पर्सनलाइज़ करना
 Feature.InExperienceShop.Label.DescriptionWithTime,{description} {timeRemaining}
 Feature.InExperienceShop.Label.EndTime,{timeRemaining} में खत्म हो जाएगा
 Feature.InExperienceShop.Label.FreeTrial,फ़्री ट्रायल
@@ -4755,6 +4762,8 @@ Feature.SettingsHub.Prompt.JoinedVoiceChatV2,
 Feature.SettingsHub.Prompt.JoinedVoiceChatV3,आपने वॉइस चैट से कनेक्ट कर लिया है
 Feature.SettingsHub.Prompt.LeaveVoiceChatV2,आपने वॉइस चैट से डिस्कनेक्ट कर लिया है
 Feature.SettingsHub.Prompt.MicAndCameraUseSuspended,माइक्रोफ़ोन और कैमरे के इस्तेमाल को सस्पेंड कर दिया गया है
+Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy,माइक्रोफ़ोन ऐक्टिव है
+Feature.SettingsHub.Prompt.MicPermissionDenied,माइक्रोफ़ोन ऐक्सेस नहीं किया जा सकता
 Feature.SettingsHub.Prompt.MicUseSuspended,माइक्रोफ़ोन का इस्तेमाल सस्पेंड कर दिया गया है
 Feature.SettingsHub.Prompt.MicrophonePermission,
 Feature.SettingsHub.Prompt.NeedCameraAccess,कैमरे का ऐक्सेस चाहिए
@@ -4777,7 +4786,9 @@ Feature.SettingsHub.Prompt.Subtitle.GoToAccountInfo,सेटिंग > अक�
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell1,"दूसरों से बात करके, मज़े करें. बात करने के लिए Roblox को अपने माइक्रोफ़ोन का ऐक्सेस दें. किसी भी समय खुद को या दूसरे को भी म्यूट करें."
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell2,दूसरों से बात करें और ज़्यादा लुत्फ़ उठाएँ. किसी भी समय खुद को या किसी को भी म्यूट करें.
 Feature.SettingsHub.Prompt.Subtitle.JoinVoiceLater,Roblox मेन्यू से बाद में कभी भी वॉइस चैट में शामिल हुआ जा सकता है.
+Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo,हम अपनी प्राइवेसी पॉलिसी के मुताबिक आपके ऑडियो को प्रोसेस करते हैं और फिर उसे डिलीट कर देते हैं.
 Feature.SettingsHub.Prompt.Subtitle.MicAndCamera,"हमारे सिस्टम को कुछ ऐसे ऐक्शन के बारे में पता लगा है, जिनसे हमारे कम्यूनिटी स्टैंडर्ड का उल्लंघन होता है. सावधानी के तौर पर, हमने वॉइस चैट और अवतार के तौर पर चैट करने की सुविधा कुछ समय के लिए बंद कर दी है."
+Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied,
 Feature.SettingsHub.Prompt.Subtitle.Microphone,
 Feature.SettingsHub.Prompt.Subtitle.MicrophonePermission,"वॉइस चैट करने के लिए, अपनी OS सेटिंग्स पर जाएँ और Roblox को माइक्रोफ़ोन इस्तेमाल करने की परमिशन दें"
 Feature.SettingsHub.Prompt.Subtitle.MuteAnyoneAnytime,"कभी भी, किसी भी व्यक्ति को म्यूट किया जा सकता है."
@@ -5047,6 +5058,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 �
 Feature.UniversalShareSheet.Response.SharedMessage,मैसेज भेजा गया
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,मैसेज भेजे गए
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} अन्य
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,आपको इस गेम पर और फ़्री प्राइवेट सर्वर नहीं मिल सकते.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,आपके पास ज़्यादा ऐक्टिव फ़्री प्राइवेट सर्वर नहीं हो सकते. पहले कुछ और सर्वर डीऐक्टिवेट करें.
 Feature.VerificationUpsell.Action.AddPhone,फ़ोन नंबर जोड़ें

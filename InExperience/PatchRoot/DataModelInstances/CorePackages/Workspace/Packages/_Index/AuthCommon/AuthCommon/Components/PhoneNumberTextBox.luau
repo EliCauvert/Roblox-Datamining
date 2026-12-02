@@ -2,6 +2,7 @@
 local Parent = AuthCommon.Parent
 local CoreGui = game:GetService("CoreGui")
 local RoactModule = require(Parent.Roact)
+local _ = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local GetTextSizeFunction = require(Parent.Style).GetTextSize
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
@@ -9,7 +10,9 @@ local WithStyleFunction = UIBloxModule.Style.withStyle
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local GetImageDataFunction = require(Parent.RobloxAppAssets).GetImageData
 local CountryCodeSelectorModule = require(AuthCommon.Components.CountryCodeSelector)
+local _ = require(AuthCommon.Common.Types)
 local PhoneNumberTextBox = RoactModule.Component:extend("PhoneNumberTextBox")
+local Portal = RoactModule.Portal
 PhoneNumberTextBox.defaultProps = { CountryCodeSize = 70, InnerPadding = 12 }
 
 function PhoneNumberTextBox.init(p1)
@@ -31,56 +34,62 @@ function PhoneNumberTextBox.init(p1)
 	function p1.OpenCountryCode()
 		-- upvalues: p1 (copy)
 		p1:setState({ CountryCodeSearchVisible = true })
+		local Props = p1.props
 		
-		if p1.props.phoneCountryCodeSelectorCallback then
-			p1.props.phoneCountryCodeSelectorCallback(true)
+		if Props.phoneCountryCodeSelectorCallback then
+			Props.phoneCountryCodeSelectorCallback(true)
 		end
 	end
 	
 	function p1.CloseCountryCode()
 		-- upvalues: p1 (copy)
 		p1:setState({ CountryCodeSearchVisible = false })
+		local Props = p1.props
 		
-		if p1.props.phoneCountryCodeSelectorCallback then
-			p1.props.phoneCountryCodeSelectorCallback(false)
+		if Props.phoneCountryCodeSelectorCallback then
+			Props.phoneCountryCodeSelectorCallback(false)
 		end
 	end
 	
 	function p1.SelectCountryCode(p2)
 		-- upvalues: p1 (copy)
-		if p1.props.SetCountryCode then
-			p1.props.SetCountryCode(p2)
+		local Props = p1.props
+		
+		if Props.SetCountryCode then
+			Props.SetCountryCode(p2)
 		end
 		p1.CloseCountryCode()
 	end
 end
 
 function PhoneNumberTextBox.render(p1)
-	-- upvalues: WithStyleFunction (copy), GetTextSizeFunction (copy), RoactModule (copy), ImageSetLabel (copy), GetImageDataFunction (copy), NormalizeFontFaceFunction (copy), CoreGui (copy), CountryCodeSelectorModule (copy)
+	-- upvalues: WithStyleFunction (copy), GetTextSizeFunction (copy), RoactModule (copy), ImageSetLabel (copy), GetImageDataFunction (copy), NormalizeFontFaceFunction (copy), Portal (copy), CoreGui (copy), CountryCodeSelectorModule (copy)
+	local Props = p1.props
+	
 	return WithStyleFunction(function(p2)
-		-- upvalues: p1 (copy), GetTextSizeFunction (upval), RoactModule (upval), ImageSetLabel (upval), GetImageDataFunction (upval), NormalizeFontFaceFunction (upval), CoreGui (upval), CountryCodeSelectorModule (upval)
-		local Color = p1.props.Color
+		-- upvalues: Props (copy), GetTextSizeFunction (upval), RoactModule (upval), ImageSetLabel (upval), GetImageDataFunction (upval), NormalizeFontFaceFunction (upval), p1 (copy), Portal (upval), CoreGui (upval), CountryCodeSelectorModule (upval)
+		local Color = Props.Color
 		local Color1 = p2.Theme.BackgroundMuted.Color
-		local Transparency = p1.props.Transparency
+		local Transparency = Props.Transparency
 		local ScaledBaseSize = p2.Font.BaseSize * p2.Font.Body.RelativeSize
 		local Color2 = p2.Theme.TextDefault.Color
 		local Transparency1 = p2.Theme.TextDefault.Transparency
 		local Color3 = p2.Theme.UIDefault.Color
-		local _ = p1.props.PlaceholderText or ""
-		local Text = p1.props.Text or ""
-		local TextInputTypeOverride = p1.props.TextInputTypeOverride or Enum.TextInputType.Phone
-		local Text1 = " +" .. p1.props.CountryCode.prefix
-		local Largest = math.max(GetTextSizeFunction(Text1, ScaledBaseSize, p2.Tokens.Typography.BodyLarge.Font, Vector2.new(10000, 10000)).X + p1.props.InnerPadding * 2, p1.props.CountryCodeSize)
+		local _ = Props.PlaceholderText or ""
+		local Text = Props.Text or ""
+		local TextInputTypeOverride = Props.TextInputTypeOverride or Enum.TextInputType.Phone
+		local Text1 = " +" .. Props.CountryCode.prefix
+		local Largest = math.max(GetTextSizeFunction(Text1, ScaledBaseSize, p2.Tokens.Typography.BodyLarge.Font, Vector2.new(10000, 10000)).X + Props.InnerPadding * 2, Props.CountryCodeSize)
 		
 		return RoactModule.createElement("TextButton", {
-			Size = p1.props.Size,
-			Position = p1.props.Position,
-			AnchorPoint = p1.props.AnchorPoint,
-			LayoutOrder = p1.props.LayoutOrder,
+			Size = Props.Size,
+			Position = Props.Position,
+			AnchorPoint = Props.AnchorPoint,
+			LayoutOrder = Props.LayoutOrder,
 			BackgroundTransparency = 1,
 			Text = "",
-			[RoactModule.Event.MouseEnter] = p1.props.onMouseEnter,
-			[RoactModule.Event.MouseLeave] = p1.props.onMouseLeave
+			[RoactModule.Event.MouseEnter] = Props.onMouseEnter,
+			[RoactModule.Event.MouseLeave] = Props.onMouseLeave
 		}, {
 			InputWrapper = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
@@ -102,10 +111,10 @@ function PhoneNumberTextBox.render(p1)
 				InputField = RoactModule.createElement("TextBox", {
 					BackgroundTransparency = 1,
 					ZIndex = 2,
-					Size = UDim2.new(1, -p1.props.InnerPadding * 2, 1, 0),
-					Position = UDim2.new(0, p1.props.InnerPadding, 0, 0),
+					Size = UDim2.new(1, -Props.InnerPadding * 2, 1, 0),
+					Position = UDim2.new(0, Props.InnerPadding, 0, 0),
 					PlaceholderColor3 = Color3,
-					PlaceholderText = p1.props.PlaceholderText,
+					PlaceholderText = Props.PlaceholderText,
 					Text = Text,
 					TextXAlignment = Enum.TextXAlignment.Left,
 					TextColor3 = Color2,
@@ -113,9 +122,9 @@ function PhoneNumberTextBox.render(p1)
 					TextInputType = TextInputTypeOverride,
 					FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography.BodyLarge.Font),
 					ClearTextOnFocus = false,
-					[RoactModule.Event.Focused] = p1.props.onFocused,
-					[RoactModule.Event.FocusLost] = p1.props.onFocusLost,
-					[RoactModule.Change.Text] = p1.props.onChangeText
+					[RoactModule.Event.Focused] = Props.onFocused,
+					[RoactModule.Event.FocusLost] = Props.onFocusLost,
+					[RoactModule.Change.Text] = Props.onChangeText
 				})
 			}),
 			CountryCodeButton = RoactModule.createElement("TextButton", {
@@ -142,7 +151,7 @@ function PhoneNumberTextBox.render(p1)
 					ZIndex = 2,
 					BackgroundTransparency = 1,
 					RichText = true,
-					Size = UDim2.new(1, -p1.props.InnerPadding, 1, 0),
+					Size = UDim2.new(1, -Props.InnerPadding, 1, 0),
 					TextXAlignment = Enum.TextXAlignment.Right,
 					FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography.BodyLarge.Font),
 					Text = "<u>" .. Text1 .. "</u>",
@@ -159,7 +168,7 @@ function PhoneNumberTextBox.render(p1)
 				Position = UDim2.new(0, Largest, 0, 0),
 				BackgroundTransparency = Transparency
 			}),
-			CountryCodePortal = RoactModule.createElement(RoactModule.Portal, { target = CoreGui }, {
+			CountryCodePortal = RoactModule.createElement(Portal, { target = CoreGui }, {
 				CountryCodeSelectionGui = RoactModule.createElement("ScreenGui", {
 					Enabled = true,
 					DisplayOrder = 13,

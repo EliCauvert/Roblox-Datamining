@@ -6,11 +6,15 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local LocalizationService = game:GetService("LocalizationService")
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseSignalStateFunction = SignalsReactModule.useSignalState
+local CreateAppActiveDurationTimerModule = require(Moments.Analytics.createAppActiveDurationTimer)
 local UseAvatarLookModule = require(Moments.Hooks.useAvatarLook)
+local FeedContextModule = require(Moments.Components.Feed.FeedContext)
 local MomentContextModule = require(script.Parent.Parent.MomentContext)
+local SignalActionTypeModule = require(Moments.Enums.SignalActionType)
 local UseMomentsHostFunction = require(Moments.MomentsHostContext).useMomentsHost
 local _ = require(script.Parent.AvatarActionBar)
 local FFlagAXEnableUnifiedLoggingAvatarMoment = SharedFlagsModule.FFlagAXEnableUnifiedLoggingAvatarMoment
+local FFlagMomentsAvatarRecommendationActions = SharedFlagsModule.FFlagMomentsAvatarRecommendationActions
 local FFlagMomentsRenderAvatarPostsInFeed = SharedFlagsModule.FFlagMomentsRenderAvatarPostsInFeed
 local FFlagMomentsHideUnavailableAvatarActionBarModule = require(Moments.Flags.FFlagMomentsHideUnavailableAvatarActionBar)
 local FFlagMomentsAvatarActionBarOutfitThumbnailModule = require(Moments.Flags.FFlagMomentsAvatarActionBarOutfitThumbnail)
@@ -24,12 +28,13 @@ local _ = function(p1): string
 end
 
 return function(Frame)
-	-- upvalues: MomentContextModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), UseMomentsHostFunction (copy), UseAvatarLookModule (copy), UseSignalStateFunction (copy), UseLocalizationFunction (copy), FFlagMomentsHideUnavailableAvatarActionBarModule (copy), FFlagMomentsAvatarActionBarOutfitThumbnailModule (copy), LocalizationModule (copy), LocalizationService (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy)
+	-- upvalues: MomentContextModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), UseMomentsHostFunction (copy), FFlagMomentsAvatarRecommendationActions (copy), FeedContextModule (copy), UseAvatarLookModule (copy), UseSignalStateFunction (copy), UseLocalizationFunction (copy), FFlagMomentsHideUnavailableAvatarActionBarModule (copy), FFlagMomentsAvatarActionBarOutfitThumbnailModule (copy), LocalizationModule (copy), LocalizationService (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy), CreateAppActiveDurationTimerModule (copy), SignalActionTypeModule (copy)
 	local Store = MomentContextModule.useMoment().store
 	local Data = Store.getData(false)
 	local Outfit = if FFlagMomentsRenderAvatarPostsInFeed and Data.kind == "avatar" then Data.outfit else nil
 	local OutfitId = if Data.kind == "experience" then Data.outfitId elseif Outfit == nil or Outfit.source.type ~= "outfit" then nil else Outfit.source.id
 	local OpenAvatarLookTryOnFunction = UseMomentsHostFunction().openAvatarLookTryOn
+	local UseFeedOptionalResult = if FFlagMomentsAvatarRecommendationActions then FeedContextModule.useFeedOptional() else nil
 	local UseAvatarLookModuleResult = UseAvatarLookModule(OutfitId)
 	local UseSignalStateResult = UseSignalStateFunction(Store.getIsModerated)
 	local Config = if Outfit == nil or Outfit.source.type ~= "look" then nil else {
@@ -58,8 +63,53 @@ return function(Frame)
 		showShopButton = OpenAvatarLookTryOnFunction ~= nil,
 		isShopDisabled = UseSignalStateResult,
 		onShop = function()
-			-- upvalues: OpenAvatarLookTryOnFunction (copy), LookId (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (upval), Data (copy), OutfitId (copy)
+			-- upvalues: OpenAvatarLookTryOnFunction (copy), LookId (copy), FFlagMomentsAvatarRecommendationActions (upval), Data (copy), UseFeedOptionalResult (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (upval), OutfitId (copy), CreateAppActiveDurationTimerModule (upval), SignalActionTypeModule (upval)
 			if OpenAvatarLookTryOnFunction ~= nil and LookId ~= nil then
+				if FFlagMomentsAvatarRecommendationActions then
+					local function logAvatarAction(AvatarOutfitBuyScreenOpen, p1)
+						-- upvalues: Data (upval), UseFeedOptionalResult (upval)
+						local FeedItemId = Data.feedItemId
+						
+						if UseFeedOptionalResult == nil or FeedItemId == nil or FeedItemId == "" then return end
+						local Success, Result = pcall(function()
+							-- upvalues: UseFeedOptionalResult (upval), AvatarOutfitBuyScreenOpen (copy), FeedItemId (copy), Data (upval), p1 (copy)
+							UseFeedOptionalResult.logAction(AvatarOutfitBuyScreenOpen, {
+								itemId = FeedItemId,
+								tracingId = Data.feedSessionId,
+								contentType = Data.contentType
+							}, p1)
+						end)
+						
+						if not Success then
+							warn("Failed to log avatar recommendation action event", Result)
+						end
+					end
+					
+					OpenAvatarLookTryOnFunction(LookId, {
+						feedItemId = if FFlagAXEnableUnifiedLoggingAvatarMoment then Data.feedItemId else nil,
+						feedSessionId = if FFlagAXEnableUnifiedLoggingAvatarMoment then Data.feedSessionId else nil,
+						outfitId = if FFlagAXEnableUnifiedLoggingAvatarMoment then OutfitId else nil,
+						startDurationTimer = CreateAppActiveDurationTimerModule,
+						onAvatarOutfitTryOn = function(AvatarOutfitTryOnDurationSeconds)
+							-- upvalues: logAvatarAction (copy), SignalActionTypeModule (upval)
+							logAvatarAction(SignalActionTypeModule.AvatarOutfitTryOn, {
+								avatarOutfitTryOnDurationSeconds = AvatarOutfitTryOnDurationSeconds
+							})
+						end,
+						onAvatarOutfitBuyScreenOpen = function(AvatarOutfitBuyScreenOpenDurationSeconds)
+							-- upvalues: logAvatarAction (copy), SignalActionTypeModule (upval)
+							logAvatarAction(SignalActionTypeModule.AvatarOutfitBuyScreenOpen, {
+								avatarOutfitBuyScreenOpenDurationSeconds = AvatarOutfitBuyScreenOpenDurationSeconds
+							})
+						end,
+						onPurchase = function(RobuxSpent)
+							-- upvalues: logAvatarAction (copy), SignalActionTypeModule (upval)
+							logAvatarAction(SignalActionTypeModule.Purchase, if RobuxSpent == nil then {} else { robuxSpent = RobuxSpent })
+						end
+					})
+					
+					return
+				end
 				if FFlagAXEnableUnifiedLoggingAvatarMoment then
 					OpenAvatarLookTryOnFunction(LookId, {
 						feedItemId = Data.feedItemId,

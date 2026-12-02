@@ -10,7 +10,6 @@ local SetPlayerListVisibilityModule = require(Parent.Actions.SetPlayerListVisibi
 local ClosePlayerDropDownModule = require(Parent.Actions.ClosePlayerDropDown)
 local FFlagPlayerListReduceRerendersModule = require(Parent.Flags.FFlagPlayerListReduceRerenders)
 local FFlagAddNewPlayerListMobileFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListMobileFocusNav
-local FFlagPlayerListUseMobileOnSmallDisplay = PlayerListModule.Flags.FFlagPlayerListUseMobileOnSmallDisplay
 local ContextActionsBinder = RoactModule.PureComponent:extend("ContextActionsBinder")
 local list = {
 	Enum.UserInputType.Gamepad1, Enum.UserInputType.Gamepad2,
@@ -24,10 +23,10 @@ function ContextActionsBinder.init(p1)
 end
 
 function ContextActionsBinder.bindActions(p1)
-	-- upvalues: ContextActionService (copy), FFlagPlayerListUseMobileOnSmallDisplay (copy), GuiService (copy), list (copy), FFlagAddNewPlayerListMobileFocusNav (copy)
+	-- upvalues: ContextActionService (copy), FFlagAddNewPlayerListMobileFocusNav (copy), GuiService (copy), list (copy)
 	ContextActionService:BindCoreAction("RbxPlayerListToggle", function(_, UserInputState, _)
-		-- upvalues: FFlagPlayerListUseMobileOnSmallDisplay (upval), p1 (copy), GuiService (upval)
-		if FFlagPlayerListUseMobileOnSmallDisplay and p1.props.displayOptions.isSmallTouchDevice then
+		-- upvalues: FFlagAddNewPlayerListMobileFocusNav (upval), p1 (copy), GuiService (upval)
+		if FFlagAddNewPlayerListMobileFocusNav and p1.props.displayOptions.isSmallTouchDevice then
 			return Enum.ContextActionResult.Pass
 		elseif GuiService.MenuIsOpen then
 			return Enum.ContextActionResult.Pass

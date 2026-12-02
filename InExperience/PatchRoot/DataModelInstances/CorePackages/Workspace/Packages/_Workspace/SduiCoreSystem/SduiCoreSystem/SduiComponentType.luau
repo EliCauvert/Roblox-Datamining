@@ -25,6 +25,7 @@
 	CollectionCarousel = "CollectionCarousel",
 	CollectionCarouselPlaceholder = "CollectionCarouselPlaceholder",
 	CollectionGrid = "CollectionGrid",
+	CollectionGridPlaceholder = "CollectionGridPlaceholder",
 	CollectionSlotsLayout = "CollectionSlotsLayout",
 	ContentRatingLabel = "ContentRatingLabel",
 	ContentRow = "ContentRow",

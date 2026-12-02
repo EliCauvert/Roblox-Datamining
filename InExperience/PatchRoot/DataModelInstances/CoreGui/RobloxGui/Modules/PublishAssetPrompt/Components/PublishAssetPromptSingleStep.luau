@@ -1,4 +1,7 @@
 ﻿local CorePackages = game:GetService("CorePackages")
+local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
+local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
+local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
 local ExperienceAuthService = game:GetService("ExperienceAuthService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -286,14 +289,16 @@ function PublishAssetPromptSingleStep.render(p1)
 	return p1:renderAlertLocalized((GetLocalizedStringsForAssetType(p1.props.assetType)))
 end
 
-return RoactRoduxModule.connect(function(p1)
+local function mapStateToProps(p1)
 	return {
 		assetInstance = p1.promptRequest.promptInfo.assetInstance,
 		assetType = p1.promptRequest.promptInfo.assetType,
 		guid = p1.promptRequest.promptInfo.guid,
 		scopes = p1.promptRequest.promptInfo.scopes
 	}
-end, function(Callback)
+end
+
+local function mapDispatchToProps(Callback)
 	-- upvalues: CloseOpenPromptModule (copy)
 	return {
 		closePrompt = function()
@@ -301,4 +306,16 @@ end, function(Callback)
 			return Callback(CloseOpenPromptModule())
 		end
 	}
-end)(PublishAssetPromptSingleStep)
+end
+
+local function mapSignalsToProps(p1, p2)
+	return {
+		assetInstance = p1.getAssetInstance(p2),
+		assetType = p1.getAssetType(p2),
+		guid = p1.getGuid(p2),
+		scopes = p1.getScopes(p2),
+		closePrompt = p1.closeOpenPrompt
+	}
+end
+
+return if FFlagUseSignalsForPublishAssetPromptModule then ConnectIECPromptWrapperModule(mapSignalsToProps)(PublishAssetPromptSingleStep) else RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(PublishAssetPromptSingleStep)

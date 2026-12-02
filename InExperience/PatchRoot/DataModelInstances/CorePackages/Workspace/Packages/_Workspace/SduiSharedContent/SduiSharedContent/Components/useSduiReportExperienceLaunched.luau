@@ -4,12 +4,11 @@ local _ = require(Parent.SduiCoreSystem)
 local SduiReportGamePlayIntentModule = require(script.Parent.sduiReportGamePlayIntent)
 local HoverTileCoordinator = require(Parent.GameTile).HoverTileCoordinator
 local FFlagSduiResetHoverOnExperienceLaunch = require(Parent.SharedFlags).FFlagSduiResetHoverOnExperienceLaunch
-local FFlagLuaAppDemoModePlayButtonTelemetry = require(Parent.SharedFlags).FFlagLuaAppDemoModePlayButtonTelemetry
 
 return function(SduiContext, AnalyticsContext, UniverseId, PlaceId, RootPlaceId, AppliedFilters, LaunchData)
-	-- upvalues: ReactModule (copy), FFlagSduiResetHoverOnExperienceLaunch (copy), HoverTileCoordinator (copy), SduiReportGamePlayIntentModule (copy), FFlagLuaAppDemoModePlayButtonTelemetry (copy)
-	return ReactModule.useCallback(function(p1)
-		-- upvalues: FFlagSduiResetHoverOnExperienceLaunch (upval), HoverTileCoordinator (upval), SduiReportGamePlayIntentModule (upval), SduiContext (copy), AnalyticsContext (copy), UniverseId (copy), PlaceId (copy), RootPlaceId (copy), AppliedFilters (copy), LaunchData (copy), FFlagLuaAppDemoModePlayButtonTelemetry (upval)
+	-- upvalues: ReactModule (copy), FFlagSduiResetHoverOnExperienceLaunch (copy), HoverTileCoordinator (copy), SduiReportGamePlayIntentModule (copy)
+	return ReactModule.useCallback(function(ActionType)
+		-- upvalues: FFlagSduiResetHoverOnExperienceLaunch (upval), HoverTileCoordinator (upval), SduiReportGamePlayIntentModule (upval), SduiContext (copy), AnalyticsContext (copy), UniverseId (copy), PlaceId (copy), RootPlaceId (copy), AppliedFilters (copy), LaunchData (copy)
 		if FFlagSduiResetHoverOnExperienceLaunch then
 			HoverTileCoordinator.default:reset()
 		end
@@ -21,7 +20,7 @@ return function(SduiContext, AnalyticsContext, UniverseId, PlaceId, RootPlaceId,
 			rootPlaceId = RootPlaceId,
 			appliedFilters = AppliedFilters,
 			launchData = LaunchData,
-			actionType = if FFlagLuaAppDemoModePlayButtonTelemetry then p1 else nil
+			actionType = ActionType
 		})
 	end, {
 		SduiContext.dependencies.eventIngest, AnalyticsContext, UniverseId, PlaceId,

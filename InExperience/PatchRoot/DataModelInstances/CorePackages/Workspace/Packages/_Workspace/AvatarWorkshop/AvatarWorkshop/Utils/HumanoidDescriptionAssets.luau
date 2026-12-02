@@ -106,6 +106,32 @@ local function getChildAssetIdOfType(Object, SpawnEffectAssetType1)
 	end
 end
 
+local function keepOneMakeupPerOtherType(Humanoid, SpawnEffectAssetType)
+	-- upvalues: LayeredMakeupOrder (copy), AssetTypeToMakeupType (copy)
+	for i, Order in LayeredMakeupOrder do
+		if i ~= SpawnEffectAssetType then
+			local AssetTypeToMakeupTypeEntry = AssetTypeToMakeupType[i]
+			local AccessoryInfo = nil
+			
+			for _, MakeupDescription in Humanoid:GetChildren() do
+				if MakeupDescription:IsA("MakeupDescription") and MakeupDescription.MakeupType == AssetTypeToMakeupTypeEntry then
+					if AccessoryInfo == nil then
+						AccessoryInfo = MakeupDescription
+					elseif AccessoryInfo.Order < MakeupDescription.Order or MakeupDescription.Order == AccessoryInfo.Order and MakeupDescription.AssetId < AccessoryInfo.AssetId then
+						AccessoryInfo:Destroy()
+						AccessoryInfo = MakeupDescription
+					else
+						MakeupDescription:Destroy()
+					end
+				end
+			end
+			if AccessoryInfo then
+				AccessoryInfo.Order = Order
+			end
+		end
+	end
+end
+
 return {
 	addChildAsset = addChildAsset,
 	clearAssetTypes = function(Humanoid: Humanoid, List)
@@ -154,7 +180,7 @@ return {
 		end
 	end,
 	equipAsset = function(Humanoid: Humanoid, AssetId, AvatarAssetType)
-		-- upvalues: AssetTypeToMakeupType (copy), SpawnEffectAssetType (copy), getChildAssetIdOfType (copy), addChildAsset (copy), AssetTypeToAccessoryType (copy), LayeredClothingOrder (copy), getPropertyAsset (copy), setPropertyAsset (copy)
+		-- upvalues: AssetTypeToMakeupType (copy), SpawnEffectAssetType (copy), getChildAssetIdOfType (copy), keepOneMakeupPerOtherType (copy), addChildAsset (copy), AssetTypeToAccessoryType (copy), LayeredClothingOrder (copy), getPropertyAsset (copy), setPropertyAsset (copy)
 		if AssetTypeToMakeupType[AvatarAssetType] ~= nil or SpawnEffectAssetType ~= nil and AvatarAssetType == SpawnEffectAssetType then
 			local List = {}
 			
@@ -169,6 +195,9 @@ return {
 			end
 			for _, value in List do
 				value:Destroy()
+			end
+			if AssetTypeToMakeupType[AvatarAssetType] then
+				keepOneMakeupPerOtherType(Humanoid, AvatarAssetType)
 			end
 			return (addChildAsset(Humanoid, AvatarAssetType, AssetId))
 		else

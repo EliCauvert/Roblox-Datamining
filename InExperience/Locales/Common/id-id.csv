@@ -645,6 +645,9 @@ CoreScripts.Ads.Label.InExperienceDisclosureDynamic,"Roblox tidak menggunakan in
 CoreScripts.Ads.Label.InExperienceDisclosureDynamicWithPayer,"Roblox tidak menggunakan informasi perilaku untuk menayangkan iklan ini. Kamu melihat iklan ini berdasarkan informasi seperti tipe perangkat, lokasi, dan usia untuk menayangkan iklan yang sesuai dan relevan untukmu. Pengiklannya adalah {AdvertiserName}. Iklan ini dibayar oleh {PayerName}."
 CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox tidak menggunakan informasi perilaku untuk menayangkan iklan ini. Kamu melihat iklan ini berdasarkan informasi seperti tipe perangkat, lokasi, dan usia untuk menayangkan iklan yang sesuai dan relevan untukmu."
 CoreScripts.Ads.Label.InappropriateAd,Iklan Tidak Pantas
+CoreScripts.Ads.Label.InterstitialAdDisclosure,"Kamu melihat iklan ini berdasarkan faktor yang tidak dipersonalisasi yang mungkin mencakup info perangkat, lokasi, dan usia untuk menayangkan konten yang sesuai untukmu. Untuk mengubah Preferensi Iklanmu, buka halaman ""Privasi & Kedewasaan Konten"" di pengaturan akun."
+CoreScripts.Ads.Label.InterstitialAdPaidForBy,Sponsor ini dibayar oleh {PayerName}.
+CoreScripts.Ads.Label.InterstitialLeaveWarning,Tindakan ini mungkin akan memutus koneksimu dari pengalaman virtual saat ini dan mencegahmu bergabung kembali ke server yang sama dengan temanmu nanti.
 CoreScripts.Ads.Label.ReportAd,Laporkan Iklan
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,Ini adalah tes iklan. Iklan sebenarnya akan ditampilkan di pengalaman virtualmu.
 CoreScripts.Ads.Label.RewardedVideoExitConfirmation,Kamu hampir memperoleh hadiah! Yakin ingin keluar?
@@ -2643,6 +2646,7 @@ Feature.Build.Message.InvitesLoadFailed,Tidak dapat me-load undangan
 Feature.Build.Message.LimitBelowSpend,Kamu sudah menghabiskan {ALREADY_SPENT} Robux hari ini. Tetapkan batas setidaknya sebesar jumlah tersebut.
 Feature.Build.Message.LinkCopied,Link disalin ke clipboard.
 Feature.Build.Message.LoadingVersions,Me-load riwayat versi...
+Feature.Build.Message.MakeGamesByChatting,Punya ide game? Sebentar lagi kamu bisa mewujudkannya hanya dengan chat.
 Feature.Build.Message.NoAssetsFound,Belum ada aset di sini.
 Feature.Build.Message.NoCapturesAvailable,Belum ada media
 Feature.Build.Message.NoDescriptionProvided,Tidak ada deskripsi yang diberikan.
@@ -2706,6 +2710,7 @@ Feature.Build.Title.AdsStatsEmptyFree,Buat iklan pertamamu
 Feature.Build.Title.ArchiveThisGame,Arsipkan game ini?
 Feature.Build.Title.AssetLibrary,Perpustakaan
 Feature.Build.Title.Audience,Audiens
+Feature.Build.Title.BuildComingSoon,Build akan segera hadir
 Feature.Build.Title.BuildQuestion,Build memiliki pertanyaan
 Feature.Build.Title.BuildQuestions,Build memiliki beberapa pertanyaan
 Feature.Build.Title.BuildUnavailable,Build tidak tersedia
@@ -2734,6 +2739,7 @@ Feature.Build.Title.NoMonetizationPasses,Kamu belum membuat Pas
 Feature.Build.Title.NoMonetizationProducts,Mulai hasilkan pendapatan di game-mu
 Feature.Build.Title.NoMonetizationSubscriptions,Kamu belum membuat Subscription
 Feature.Build.Title.NoRobuxForUsage,Tidak ada Robux yang tersisa untuk penggunaan Build
+Feature.Build.Title.PastedText,Teks yang ditempel
 Feature.Build.Title.PickCampaign,Pilih durasi
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,Kami tidak dapat menambahkan beberapa teman sebagai penguji tahap awal:
@@ -2755,7 +2761,7 @@ Feature.Build.Title.VersionInfo,Informasi versi
 Feature.Build.Title.VersionNumber,Versi {VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,Dapat apa saja?
-Feature.BuyRobux.Action.ContentPersonalization,Personalisasi konten
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.Call.Error.Description.Generic,
 Feature.Captures.Action.Allow,Izinkan
 Feature.Captures.Action.AllowPhotoAccessAccepted,
@@ -3768,8 +3774,10 @@ Feature.GameJoin.Description.DifferentServer,Kamu akan memulai di server yang be
 Feature.GameJoin.Label.PlayTogether,Kamu bisa bermain bersama
 Feature.GameJoin.Label.PlayTogetherSoon,Kamu bisa segera bermain bersama
 Feature.GameJoin.Label.Played,pernah dimainkan
+Feature.GameJoin.Label.PlayedExperience,pernah memainkan <b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,Baru-baru ini kalian bermain bersama
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> pernah memainkan <b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,Kembali ke atas
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -3842,7 +3850,6 @@ Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,anggota
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,Belum ada bio.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Nama sebelumnya
 Feature.Groups.Label.SearchMyGroups,Cari Komunitas Saya
@@ -3978,7 +3985,7 @@ Feature.InExperienceShop.Label.Active,
 Feature.InExperienceShop.Label.BonusItem,Item bonus
 Feature.InExperienceShop.Label.BuyGamePass,Beli pas game
 Feature.InExperienceShop.Label.BuyNow,Beli Sekarang
-Feature.InExperienceShop.Label.ContentPersonalization,
+Feature.InExperienceShop.Label.ContentPersonalization,Personalisasi konten
 Feature.InExperienceShop.Label.DescriptionWithTime,{description} {timeRemaining}
 Feature.InExperienceShop.Label.EndTime,Berakhir dalam {timeRemaining}
 Feature.InExperienceShop.Label.FreeTrial,Uji coba gratis
@@ -4773,6 +4780,8 @@ Feature.SettingsHub.Prompt.JoinedVoiceChatV2,Kamu Telah Bergabung ke Chat Suara
 Feature.SettingsHub.Prompt.JoinedVoiceChatV3,Kamu terhubung ke Chat Suara
 Feature.SettingsHub.Prompt.LeaveVoiceChatV2,Koneksimu ke Chat Suara terputus
 Feature.SettingsHub.Prompt.MicAndCameraUseSuspended,Penggunaan Mikrofon dan Kamera Ditangguhkan
+Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy,Mikrofon aktif
+Feature.SettingsHub.Prompt.MicPermissionDenied,
 Feature.SettingsHub.Prompt.MicUseSuspended,Penggunaan mikrofon ditangguhkan
 Feature.SettingsHub.Prompt.MicrophonePermission,Tidak dapat mengakses Mikrofon
 Feature.SettingsHub.Prompt.NeedCameraAccess,Perlu Akses Kamera
@@ -4794,7 +4803,9 @@ Feature.SettingsHub.Prompt.Subtitle.GoToAccountInfo,Buka Pengaturan > Info akun.
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell1,"Berbicaralah dengan pengguna lain. Kamu harus memberi Roblox akses ke mikrofon perangkatmu untuk berbicara. Kamu tetap memegang kendali — bisukan suaramu sendiri atau siapa pun, kapan saja."
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell2,"Berbicaralah dengan pengguna lain. Kamu tetap memegang kendali — bisukan suaramu sendiri atau siapa pun, kapan saja."
 Feature.SettingsHub.Prompt.Subtitle.JoinVoiceLater,Kamu selalu dapat menyalakan Chat Suara nanti dari Menu Roblox.
+Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo,Kami memproses dan kemudian menghapus audiomu sesuai kebijakan privasi kami.
 Feature.SettingsHub.Prompt.Subtitle.MicAndCamera,"Sistem kami telah mendeteksi perilaku yang mungkin melanggar Standar Komunitas kami. Sebagai tindakan pencegahan, untuk sementara kami menonaktifkan akses ke chat dengan suara dan chat sebagai avatar."
+Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied,
 Feature.SettingsHub.Prompt.Subtitle.Microphone,"Sistem kami telah mendeteksi perilaku yang mungkin melanggar Standar Komunitas kami. Sebagai tindakan pencegahan, untuk sementara kami menonaktifkan akses ke chat dengan suara."
 Feature.SettingsHub.Prompt.Subtitle.MicrophonePermission,"Untuk chat dengan suara, buka Pengaturan perangkat untuk memungkinkan Roblox menggunakan mikrofon"
 Feature.SettingsHub.Prompt.Subtitle.MuteAnyoneAnytime,Kamu dapat membisukan siapa pun kapan saja.
@@ -5064,6 +5075,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 la
 Feature.UniversalShareSheet.Response.SharedMessage,Pesan terkirim
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Beberapa pesan terkirim
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} lainnya
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Jumlah server privat gratis di game ini sudah mencapai maksimum.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Jumlah server privat gratis sudah mencapai maksimum. Nonaktifkan beberapa server lainnya terlebih dahulu.
 Feature.VerificationUpsell.Action.AddPhone,Tambahkan Nomor Ponsel

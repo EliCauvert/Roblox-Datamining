@@ -13,12 +13,11 @@ local ControlState = UIBloxModule.Core.Control.Enum.ControlState
 local NavigationTab = UIBloxModule.App.Navigation.NavigationTab
 local NavigationTabLayout = UIBloxModule.App.Navigation.Enum.NavigationTabLayout
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local FFlagAppNavLabelScaling = SharedFlagsModule.FFlagAppNavLabelScaling
 local FFlagShrinkAppNavBar = SharedFlagsModule.FFlagShrinkAppNavBar
 local FFlagEnableNavRailTooltipAndTruncation = SharedFlagsModule.FFlagEnableNavRailTooltipAndTruncation
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseStyleFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), ControlState (copy), FFlagEnableNavRailTooltipAndTruncation (copy), UsePreferredInputFunction (copy), FFlagShrinkAppNavBar (copy), FFlagAppNavLabelScaling (copy), Input (copy), NavigationTab (copy), NavigationTabLayout (copy)
+	-- upvalues: UseStyleFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), ControlState (copy), FFlagEnableNavRailTooltipAndTruncation (copy), UsePreferredInputFunction (copy), FFlagShrinkAppNavBar (copy), Input (copy), NavigationTab (copy), NavigationTabLayout (copy)
 	local Tokens = UseStyleFunction().Tokens
 	local UseLocalizationResult = UseLocalizationFunction({ labelText = p1.item.labelText })
 	local UseStateResult, UseStateResult2 = ReactModule.useState(ControlState.Initialize)
@@ -28,14 +27,8 @@ return ReactModule.memo(function(p1)
 	
 	if not FFlagShrinkAppNavBar then
 		ReactModule.useEffect(function()
-			-- upvalues: FFlagAppNavLabelScaling (upval), p1 (copy), UseLocalizationResult (copy), CaptionSmall (copy), Tokens (copy)
-			if FFlagAppNavLabelScaling then
-				p1.systemBarLabelTextSizeBinding.default:setTextToMaxSize(UseLocalizationResult.labelText or "", CaptionSmall.Font, Vector2.new(Tokens.Size.Size_1200, Tokens.Size.Size_1200), Tokens.FontSize.FontSize_300)
-				
-				return
-			else
-				p1.systemBarLabelTextSizeBinding.default:getMinTextSize(UseLocalizationResult.labelText or "", CaptionSmall.Font, Vector2.new(Tokens.Size.Size_1200, Tokens.Size.Size_1200))
-			end
+			-- upvalues: p1 (copy), UseLocalizationResult (copy), CaptionSmall (copy), Tokens (copy)
+			p1.systemBarLabelTextSizeBinding.default:setTextToMaxSize(UseLocalizationResult.labelText or "", CaptionSmall.Font, Vector2.new(Tokens.Size.Size_1200, Tokens.Size.Size_1200), Tokens.FontSize.FontSize_300)
 		end, { Binding, UseLocalizationResult.labelText, Tokens })
 	end
 	local IsUsePreferredInputResultMatch: boolean = FFlagEnableNavRailTooltipAndTruncation and UsePreferredInputResult == Input.Touch

@@ -622,8 +622,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,"In the near future, Roblox will no longer support iOS 13 Please upgrade your device to iOS 14 or higher to continue playing."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,"In the near future, Roblox will no longer support iOS {currentOsVersion}. Please upgrade your device to iOS {minimumOsVersion} or higher to continue playing."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,"Starting on June 5th, 2026, Roblox will no longer support iOS 13. Please upgrade your device to iOS 14 or higher to continue playing."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"Starting {date}, Roblox will no longer support iOS {currentOsVersion}. Please upgrade your device to iOS {minimumOsVersion} or higher to continue playing."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox no longer supports iOS 13. Please upgrade your device to iOS 14 or higher to continue playing.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox no longer supports iOS {currentOsVersion}. Please upgrade your device to iOS {minimumOsVersion} or higher to continue playing.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,Please install and play the newly released Roblox for PlayStation®5. Roblox for PlayStation®4 will be unavailable for players on PlayStation®5 beginning {date}.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox is now available for PlayStation®5
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,"The PlayStation®4 version of Roblox is no longer supported on PlayStation®5. To keep playing, please download the new Roblox app for PlayStation®5."
@@ -646,6 +649,9 @@ CoreScripts.Ads.Label.InExperienceDisclosureDynamic,"Roblox did not use behavior
 CoreScripts.Ads.Label.InExperienceDisclosureDynamicWithPayer,"Roblox did not use behavioral information to deliver this ad. You are seeing this ad based on information including device type, location, and age to serve you appropriate and relevant ads. The advertiser is {AdvertiserName}. This Ad was paid for by {PayerName}."
 CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox did not use behavioral information to deliver this ad. You are seeing this ad based on information including device type, location, and age to serve you appropriate and relevant ads."
 CoreScripts.Ads.Label.InappropriateAd,Inappropriate Ad
+CoreScripts.Ads.Label.InterstitialAdDisclosure,"You are seeing this ad based on non-personalized factors that may include device info, location, and age to serve you appropriate content. To change your Ad Preferences, visit the ""Privacy & Content Maturity"" page under account settings."
+CoreScripts.Ads.Label.InterstitialAdPaidForBy,This sponsorship was paid for by {PayerName}.
+CoreScripts.Ads.Label.InterstitialLeaveWarning,This may disconnect you from current experience and prevent you from rejoining the same server with your friends later.
 CoreScripts.Ads.Label.ReportAd,Report Ad
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,This is a test ad. Real ads will be shown in your experience.
 CoreScripts.Ads.Label.RewardedVideoExitConfirmation,You're so close to earning your reward! Are you sure you want to exit?
@@ -2933,7 +2939,7 @@ Feature.Catalog.Label.BuyItems,Buy items
 Feature.Catalog.Label.BuyPrice,Buy Price:
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,Category
-Feature.Catalog.Label.CategoryType,Type
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,Characters
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,See and remove items you're trying on here
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,This will remove all the unowned items you are wearing on your avatar.
@@ -3164,7 +3170,7 @@ Feature.Catalog.Message.HoldingPolicyL1,Purchases from resale will have a hold o
 Feature.Catalog.Message.HoldingPolicyL2,"After purchasing, original sales enter a hold for up to {purchaseDays} days. The item can only be resold after this holding period ends and resales will have a hold of up to {resaleDays} days. Only premium users can resell items."
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,Item type determines an item's pricing rules
+Feature.Catalog.Message.PriceCouldBeDifferent,Item category determines an item's pricing rules
 Feature.Catalog.Message.ReportCatalogItemPhrase,You can send a report to our moderation team. We will review the item and take appropriate action.
 Feature.Catalog.Message.ResaleFeePolicy,"The revenue from all Marketplace transactions, including resales, is shared between Roblox and the users involved in the transaction. For resales, this means that when a user accepts your price, {yourSharePercent}% of the Robux they pay will go to you as the reseller. The other {robloxFeePercent}% will go to Roblox and other users including the item creator."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -3849,7 +3855,6 @@ Feature.Groups.Label.Member,Member
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,member
 Feature.Groups.Label.MemberLowerCasePlural,members
-Feature.Groups.Label.NoBioYet,No bio yet.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Previous names
 Feature.Groups.Label.SearchMyGroups,Search My Communities
@@ -4182,6 +4187,7 @@ Feature.Moments.Label.PostRemovedBody,The Moment you posted goes against our Com
 Feature.Moments.Label.PostedOnDate,Posted on {date}
 Feature.Moments.Label.PublishingRodeoBody,This shouldn't take too long.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,Recommended Moments
 Feature.Moments.Label.ReportReason.BreaksRules,This post breaks the rules
 Feature.Moments.Label.ReportReason.IntellectualProperty,This post infringes on my intellectual property
 Feature.Moments.Label.ReportSubmittedBody,Thanks for your feedback.
@@ -4784,6 +4790,8 @@ Feature.SettingsHub.Prompt.JoinedVoiceChatV2,You Have Joined Voice Chat
 Feature.SettingsHub.Prompt.JoinedVoiceChatV3,You're connected to Voice Chat
 Feature.SettingsHub.Prompt.LeaveVoiceChatV2,You've disconnected from Voice Chat
 Feature.SettingsHub.Prompt.MicAndCameraUseSuspended,Microphone and Camera Use Suspended
+Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy,Microphone is active
+Feature.SettingsHub.Prompt.MicPermissionDenied,Can't access microphone
 Feature.SettingsHub.Prompt.MicUseSuspended,Microphone use Suspended
 Feature.SettingsHub.Prompt.MicrophonePermission,Unable to access Microphone
 Feature.SettingsHub.Prompt.NeedCameraAccess,Need Camera Access
@@ -4805,7 +4813,9 @@ Feature.SettingsHub.Prompt.Subtitle.GoToAccountInfo,Go to Settings > Account inf
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell1,"Talk with others and have more fun. Give Roblox access to your microphone to talk. You're in control — mute yourself or anyone, anytime."
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell2,"Talk with others and have more fun. You're in control — mute yourself or anyone, anytime."
 Feature.SettingsHub.Prompt.Subtitle.JoinVoiceLater,You can always join Voice Chat later from the Roblox Menu.
+Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo,We process and then delete your audio per our privacy policy.
 Feature.SettingsHub.Prompt.Subtitle.MicAndCamera,"Our systems have detected behavior that may violate our Community Standards. As a precaution, we have temporarily disabled your access to chat with voice and avatar."
+Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied,
 Feature.SettingsHub.Prompt.Subtitle.Microphone,"Our systems have detected behavior that may violate our Community Standards. As a precaution, we have temporarily disabled your access to chat with voice."
 Feature.SettingsHub.Prompt.Subtitle.MicrophonePermission,"In order to chat with voice, go to your OS Settings to allow Roblox to use the microphone"
 Feature.SettingsHub.Prompt.Subtitle.MuteAnyoneAnytime,You can mute anyone anytime.

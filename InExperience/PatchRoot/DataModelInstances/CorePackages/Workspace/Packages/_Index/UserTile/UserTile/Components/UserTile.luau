@@ -9,11 +9,9 @@ local View = FoundationModule.View
 local ControlState = FoundationModule.Enums.ControlState
 local Enums = FoundationModule.Enums
 local LayoutModeModule = require(script.Parent.Parent.Enums.LayoutMode)
-local FFlagProfilePlatformNewProfileHeader = require(Parent.SharedFlags).FFlagProfilePlatformNewProfileHeader
 local FFlagUserTileShowShimmerWhenLoadingModule = require(UserTile.Flags.FFlagUserTileShowShimmerWhenLoading)
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagUserTileShowBadges = require(Parent.SharedFlags).FFlagUserTileShowBadges
-local FFlagEnableMobileGameJoinCard = require(Parent.SharedFlags).FFlagEnableMobileGameJoinCard
 local FFlagSocialCarouselInGamePlayIcon = require(Parent.SharedFlags).FFlagSocialCarouselInGamePlayIcon
 local FFlagUserTileAddContextualInfoIcon = require(Parent.SharedFlags).FFlagUserTileAddContextualInfoIcon
 local FFlagUserTileTitleStackAddExtraInfo = require(Parent.SharedFlags).FFlagUserTileTitleStackAddExtraInfo
@@ -22,7 +20,7 @@ local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFr
 local FFlagProfilePlatformUniformIdentityBadgeSize = require(Parent.SharedFlags).FFlagProfilePlatformUniformIdentityBadgeSize
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), ControlState (copy), View (copy), LayoutModeModule (copy), Enums (copy), FFlagSocialCarouselInGamePlayIcon (copy), AvatarPileModule (copy), AvatarModule (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), TitleStackModule (copy), FFlagUserTileShowBadges (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FFlagUserTileAddContextualInfoIcon (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagEnableMobileGameJoinCard (copy), FFlagUserTileUnfilteredChatIndicator (copy), FFlagEnableBlackbirdCheck (copy), FFlagUserTileTitleStackAddExtraInfo (copy)
+	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), ControlState (copy), View (copy), LayoutModeModule (copy), Enums (copy), FFlagSocialCarouselInGamePlayIcon (copy), AvatarPileModule (copy), AvatarModule (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), TitleStackModule (copy), FFlagUserTileShowBadges (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FFlagUserTileAddContextualInfoIcon (copy), FFlagUserTileUnfilteredChatIndicator (copy), FFlagEnableBlackbirdCheck (copy), FFlagUserTileTitleStackAddExtraInfo (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local HasOnActivated = p1.onActivated ~= nil
 	local IsShowInsignia: boolean = FFlagTrustedFriendStarEnabled and p1.showInsignia == true
@@ -86,7 +84,7 @@ return function(p1)
 			subtitleStyle = p1.subtitleStyle,
 			contextualInfoStyle = p1.contextualInfoStyle,
 			titleIcon = p1.titleIcon,
-			onSubtitleClicked = if FFlagProfilePlatformNewProfileHeader or FFlagEnableMobileGameJoinCard then p1.onSubtitleClicked else nil,
+			onSubtitleClicked = p1.onSubtitleClicked,
 			isTitleLoading = if FFlagUserTileShowShimmerWhenLoadingModule then p1.isTitleLoading else nil,
 			isSubtitleLoading = if FFlagUserTileShowShimmerWhenLoadingModule then p1.isSubtitleLoading else nil,
 			isContextualInfoLoading = if FFlagUserTileShowShimmerWhenLoadingModule then p1.isContextualInfoLoading else nil,

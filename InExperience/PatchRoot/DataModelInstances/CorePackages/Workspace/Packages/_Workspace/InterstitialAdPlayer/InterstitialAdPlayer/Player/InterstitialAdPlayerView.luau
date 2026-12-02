@@ -30,6 +30,7 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseMostRecentOrDefaultFocusBehaviorFunction = ReactFocusNavigationModule.useMostRecentOrDefaultFocusBehavior
+local FFlagLuaAppInterstitialAdBadgeAfterFontsModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdBadgeAfterFonts)
 local FFlagLuaAppInterstitialAdVideoUsage = VideoPlayerModule.FFlagLuaAppInterstitialAdVideoUsage
 local _Vector2 = Vector2.new(320, 320)
 local BackgroundStyle = { Transparency = 0, Color3 = Color3.new(0, 0, 0) }
@@ -44,7 +45,7 @@ local SelectionGroup = {
 }
 
 local function InfoPanel(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReactModule (copy), View (copy), Badge (copy), BadgeVariant (copy), BadgeShape (copy), IconButton (copy), InputSize (copy), Menu (copy), SelectionGroup (copy), PopoverSide (copy), PopoverAlign (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), OverMediaControlsModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReactModule (copy), View (copy), FFlagLuaAppInterstitialAdBadgeAfterFontsModule (copy), Badge (copy), BadgeVariant (copy), BadgeShape (copy), IconButton (copy), InputSize (copy), Menu (copy), SelectionGroup (copy), PopoverSide (copy), PopoverAlign (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), OverMediaControlsModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local View1 = p1.view
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -83,7 +84,7 @@ local function InfoPanel(p1)
 				LayoutOrder = 1,
 				tag = "row align-y-center grow gap-small auto-y"
 			}, {
-				Ad = ReactModule.createElement(Badge, {
+				Ad = if FFlagLuaAppInterstitialAdBadgeAfterFontsModule and not p1.controlsVisible then nil else ReactModule.createElement(Badge, {
 					text = UseLocalizationResult.Ad,
 					variant = BadgeVariant.Standard,
 					shape = BadgeShape.Box

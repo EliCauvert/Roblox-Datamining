@@ -12,7 +12,13 @@ local EnumsModule = require(AppChat.MessageData.Enums)
 local GetConversationMessageStoreModule = require(AppChat.Stores.GetConversationMessageStore)
 local GetMessageReactionsSheetStoreModule = require(AppChat.Stores.GetMessageReactionsSheetStore)
 local SendMessageReactionModule = require(AppChat.Stores.GetMessageReactionsStore.sendMessageReaction)
+local ReactionTelemetryConstantsModule = require(script.Parent.ReactionTelemetryConstants)
+local GetViewerEmoteIdModule = require(script.Parent.getViewerEmoteId)
+local UseReactionTelemetryModule = require(script.Parent.useReactionTelemetry)
 local UseSheetUserReactionsModule = require(script.Parent.useSheetUserReactions)
+local Component = ReactionTelemetryConstantsModule.Component
+local EventType = ReactionTelemetryConstantsModule.EventType
+local ReactionSource = ReactionTelemetryConstantsModule.ReactionSource
 
 local function closeSheet()
 	-- upvalues: GetMessageReactionsSheetStoreModule (copy)
@@ -20,7 +26,7 @@ local function closeSheet()
 end
 
 local function OpenSheet(p1)
-	-- upvalues: UseSheetUserReactionsModule (copy), SignalsReactModule (copy), LocalUserIdStore (copy), UseLocalizationFunction (copy), UserInputService (copy), ReactModule (copy), SignalsModule (copy), GetConversationMessageStoreModule (copy), EnumsModule (copy), BackHandlerContextModule (copy), closeSheet (copy), SendMessageReactionModule (copy), ReactionsUserListModule (copy)
+	-- upvalues: UseSheetUserReactionsModule (copy), SignalsReactModule (copy), LocalUserIdStore (copy), UseLocalizationFunction (copy), UserInputService (copy), ReactModule (copy), SignalsModule (copy), GetConversationMessageStoreModule (copy), EnumsModule (copy), BackHandlerContextModule (copy), closeSheet (copy), UseReactionTelemetryModule (copy), EventType (copy), Component (copy), GetViewerEmoteIdModule (copy), SendMessageReactionModule (copy), ReactionSource (copy), ReactionsUserListModule (copy)
 	local UseSheetUserReactionsModuleResult = UseSheetUserReactionsModule(p1.messageId)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(LocalUserIdStore.getCurrentUserId)
 	local FeatureChatLabelReactions = UseLocalizationFunction({
@@ -41,6 +47,11 @@ local function OpenSheet(p1)
 		-- upvalues: UseContextResult (copy), closeSheet (upval)
 		return UseContextResult(closeSheet)
 	end, { UseContextResult })
+	local UseReactionTelemetryModuleResult = UseReactionTelemetryModule(p1.conversationId, p1.messageId)
+	ReactModule.useEffect(function()
+		-- upvalues: UseReactionTelemetryModuleResult (copy), EventType (upval), Component (upval)
+		UseReactionTelemetryModuleResult(EventType.Show, Component.WhoReactedList)
+	end, {})
 	
 	return ReactModule.createElement(ReactionsUserListModule.ReactionsUserListSheet, {
 		title = FeatureChatLabelReactions.title,
@@ -48,9 +59,15 @@ local function OpenSheet(p1)
 		localUserId = if UseSignalStateResult1 then nil else UseSignalStateResult,
 		tapToRemoveText = FeatureChatLabelReactions.removeHint,
 		onRemoveReaction = ReactModule.useCallback(function()
-			-- upvalues: SendMessageReactionModule (upval), p1 (copy)
+			-- upvalues: GetViewerEmoteIdModule (upval), p1 (copy), SendMessageReactionModule (upval), UseReactionTelemetryModuleResult (copy), EventType (upval), Component (upval), ReactionSource (upval)
+			local ViewerEmoteIdModule = GetViewerEmoteIdModule(p1.messageId)
 			SendMessageReactionModule(p1.conversationId, p1.messageId, nil)
-		end, { p1.conversationId, p1.messageId }),
+			UseReactionTelemetryModuleResult(EventType.Remove, Component.ReactionEmoji, ViewerEmoteIdModule, { reaction_source = ReactionSource.WhoReactedList })
+		end, {
+			p1.conversationId,
+			p1.messageId,
+			UseReactionTelemetryModuleResult
+		}),
 		onClose = closeSheet
 	})
 end

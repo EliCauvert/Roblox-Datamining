@@ -645,6 +645,9 @@ CoreScripts.Ads.Label.InExperienceDisclosureDynamic,"Roblox đã không sử d�
 CoreScripts.Ads.Label.InExperienceDisclosureDynamicWithPayer,"Roblox đã không sử dụng thông tin hành vi để phân phối quảng cáo này. Quảng cáo mà bạn đang xem được dựa trên các thông tin bao gồm loại thiết bị, vị trí và độ tuổi, từ đó hiện cho bạn những quảng cáo phù hợp và liên quan. Đơn vị quảng cáo là {AdvertiserName}. Đơn vị trả tiền cho quảng cáo là {PayerName}."
 CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox đã không sử dụng thông tin hành vi để phân phối quảng cáo này. Quảng cáo mà bạn đang xem được dựa trên các thông tin bao gồm loại thiết bị, vị trí và độ tuổi, từ đó hiện cho bạn những quảng cáo phù hợp và liên quan."
 CoreScripts.Ads.Label.InappropriateAd,Quảng Cáo Không Phù Hợp
+CoreScripts.Ads.Label.InterstitialAdDisclosure,"Quảng cáo này được hiển thị cho bạn dựa trên những yếu tố xác định nội dung phù hợp không mang tính cá nhân, chẳng hạn như thông tin thiết bị, vị trí và độ tuổi. Để thay đổi Tùy chọn quảng cáo của bạn, hãy truy cập trang ""Quyền riêng tư và mức độ nội dung người lớn"" trong phần cài đặt tài khoản."
+CoreScripts.Ads.Label.InterstitialAdPaidForBy,Nội dung tài trợ này do {PayerName} chi trả.
+CoreScripts.Ads.Label.InterstitialLeaveWarning,Thao tác này có thể khiến bạn bị ngắt kết nối khỏi trải nghiệm hiện tại và sau đó không thể tham gia lại cùng máy chủ với bạn bè.
 CoreScripts.Ads.Label.ReportAd,Báo Cáo Quảng Cáo
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,Đây là quảng cáo thử nghiệm. Quảng cáo thực tế sẽ được hiển thị trong trải nghiệm của bạn.
 CoreScripts.Ads.Label.RewardedVideoExitConfirmation,Bạn sắp nhận được phần thưởng rồi! Bạn chắc chắn muốn thoát không?
@@ -2643,6 +2646,7 @@ Feature.Build.Message.InvitesLoadFailed,Không tải được lời mời
 Feature.Build.Message.LimitBelowSpend,Hôm nay bạn đã chi tiêu {ALREADY_SPENT} Robux. Hãy cài đặt giới hạn ít nhất bằng mức đó.
 Feature.Build.Message.LinkCopied,Đã sao chép đường liên kết vào bộ nhớ tạm.
 Feature.Build.Message.LoadingVersions,Đang tải lịch sử phiên bản...
+Feature.Build.Message.MakeGamesByChatting,"Bạn có ý tưởng về trò chơi? Sắp tới, bạn sẽ có thể biến ý tưởng thành hiện thực chỉ bằng cách trò chuyện."
 Feature.Build.Message.NoAssetsFound,Chưa có tài sản nào ở đây.
 Feature.Build.Message.NoCapturesAvailable,Chưa có ảnh chụp nào
 Feature.Build.Message.NoDescriptionProvided,Không có mô tả nào được cung cấp.
@@ -2706,6 +2710,7 @@ Feature.Build.Title.AdsStatsEmptyFree,Tạo quảng cáo đầu tiên của bạ
 Feature.Build.Title.ArchiveThisGame,Lưu trữ trò chơi này?
 Feature.Build.Title.AssetLibrary,Thư viện
 Feature.Build.Title.Audience,
+Feature.Build.Title.BuildComingSoon,"""Tạo dựng"" sắp ra mắt"
 Feature.Build.Title.BuildQuestion,Build có một câu hỏi
 Feature.Build.Title.BuildQuestions,Build có một số câu hỏi
 Feature.Build.Title.BuildUnavailable,Build không sử dụng được
@@ -2734,6 +2739,7 @@ Feature.Build.Title.NoMonetizationPasses,Bạn chưa tạo Vé
 Feature.Build.Title.NoMonetizationProducts,Bắt đầu kiếm tiền trong trò chơi của bạn
 Feature.Build.Title.NoMonetizationSubscriptions,Bạn chưa tạo Gói đăng ký
 Feature.Build.Title.NoRobuxForUsage,Không còn Robux để sử dụng Build
+Feature.Build.Title.PastedText,Văn bản đã dán
 Feature.Build.Title.PickCampaign,Chọn thời lượng
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,Chúng tôi không thể thêm một số bạn bè vào danh sách người chơi thử sớm:
@@ -2755,7 +2761,7 @@ Feature.Build.Title.VersionInfo,Thông tin phiên bản
 Feature.Build.Title.VersionNumber,Phiên bản {VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,Bao gồm những gì?
-Feature.BuyRobux.Action.ContentPersonalization,Cá nhân hóa nội dung
+Feature.BuyRobux.Action.ContentPersonalization,Đề xuất được cá nhân hóa
 Feature.Call.Error.Description.Generic,
 Feature.Captures.Action.Allow,Cho phép
 Feature.Captures.Action.AllowPhotoAccessAccepted,
@@ -3770,8 +3776,10 @@ Feature.GameJoin.Description.DifferentServer,Bạn sẽ bắt đầu ở máy ch
 Feature.GameJoin.Label.PlayTogether,Các bạn có thể chơi cùng nhau
 Feature.GameJoin.Label.PlayTogetherSoon,Các bạn sẽ sớm có thể chơi cùng nhau
 Feature.GameJoin.Label.Played,đã chơi
+Feature.GameJoin.Label.PlayedExperience,đã chơi <b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,Gần đây hai bạn đã chơi cùng nhau
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> đã chơi <b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,Về đầu trang
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,Được Tài Trợ
@@ -3844,7 +3852,6 @@ Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,Thành viên
 Feature.Groups.Label.MemberLowerCase,thành viên
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,Chưa có tiểu sử.
 Feature.Groups.Label.Owned,Hiện có
 Feature.Groups.Label.PreviousNames,Tên cũ
 Feature.Groups.Label.SearchMyGroups,Tìm Kiếm Cộng Đồng của Tôi
@@ -3980,7 +3987,7 @@ Feature.InExperienceShop.Label.Active,
 Feature.InExperienceShop.Label.BonusItem,Vật phẩm thưởng
 Feature.InExperienceShop.Label.BuyGamePass,Mua vé trò chơi
 Feature.InExperienceShop.Label.BuyNow,Mua ngay
-Feature.InExperienceShop.Label.ContentPersonalization,
+Feature.InExperienceShop.Label.ContentPersonalization,Cá nhân hóa nội dung
 Feature.InExperienceShop.Label.DescriptionWithTime,{description} {timeRemaining}
 Feature.InExperienceShop.Label.EndTime,Kết thúc sau {timeRemaining}
 Feature.InExperienceShop.Label.FreeTrial,Dùng thử miễn phí
@@ -4775,6 +4782,8 @@ Feature.SettingsHub.Prompt.JoinedVoiceChatV2,Bạn Đã Tham Gia Cuộc Nói Chu
 Feature.SettingsHub.Prompt.JoinedVoiceChatV3,Bạn đã kết nối với tính năng Nói chuyện
 Feature.SettingsHub.Prompt.LeaveVoiceChatV2,Bạn đã ngắt kết nối với tính năng Nói chuyện
 Feature.SettingsHub.Prompt.MicAndCameraUseSuspended,Việc Sử Dụng Micrô và Camera Bị Tạm Ngưng
+Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy,Micro đang hoạt động
+Feature.SettingsHub.Prompt.MicPermissionDenied,Không thể truy cập micro
 Feature.SettingsHub.Prompt.MicUseSuspended,Việc sử dụng micrô đã bị tạm ngưng
 Feature.SettingsHub.Prompt.MicrophonePermission,Không thể truy cập Micrô
 Feature.SettingsHub.Prompt.NeedCameraAccess,Cần Quyền Truy Cập Camera
@@ -4796,7 +4805,9 @@ Feature.SettingsHub.Prompt.Subtitle.GoToAccountInfo,Vào mục Cài đặt > Th�
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell1,Nói chuyện với những người khác để vui hơn. Cấp cho Roblox quyền truy cập vào micrô để trò chuyện. Bạn nắm quyền kiểm soát — tắt tiếng của chính bạn hoặc bất kỳ ai mọi lúc.
 Feature.SettingsHub.Prompt.Subtitle.InExpVoiceUpsell2,Nói chuyện với những người khác để vui hơn. Bạn nắm quyền kiểm soát — tắt tiếng của chính bạn hoặc bất kỳ ai mọi lúc.
 Feature.SettingsHub.Prompt.Subtitle.JoinVoiceLater,Bạn luôn có thể tham gia Cuộc nói chuyện từ Menu Roblox sau này.
+Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo,Chúng tôi sẽ xử lý rồi xóa dữ liệu âm thanh của bạn theo chính sách quyền riêng tư.
 Feature.SettingsHub.Prompt.Subtitle.MicAndCamera,"Hệ thống của chúng tôi phát hiện hành vi có thể vi phạm Tiêu Chuẩn Cộng Đồng. Để phòng ngừa, chúng tôi đã tạm thời vô hiệu hóa quyền truy cập của bạn tới cuộc trò chuyện bằng giọng nói và avatar."
+Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied,"Để sử dụng micro, hãy nhấn vào đây để cập nhật cài đặt thiết bị của bạn."
 Feature.SettingsHub.Prompt.Subtitle.Microphone,"Hệ thống của chúng tôi phát hiện hành vi có thể vi phạm Tiêu Chuẩn Cộng Đồng. Để phòng ngừa, chúng tôi đã tạm thời vô hiệu hóa quyền truy cập của bạn tới cuộc trò chuyện bằng giọng nói."
 Feature.SettingsHub.Prompt.Subtitle.MicrophonePermission,"Để trò chuyện bằng giọng nói, đi đến Cài Đặt Hệ Điều Hành để cho phép Roblox sử dụng micrô"
 Feature.SettingsHub.Prompt.Subtitle.MuteAnyoneAnytime,Bạn có thể tắt tiếng của bất cứ ai bất kỳ lúc nào.
@@ -5066,6 +5077,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 ng
 Feature.UniversalShareSheet.Response.SharedMessage,Tin nhắn đã được gửi
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} người khác
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Bạn không thể tạo thêm máy chủ riêng miễn phí trong trò chơi này.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Số lượng máy chủ riêng tư miễn phí có thể hoạt động cùng lúc đã đạt mức tối đa. Vui lòng tắt máy chủ khác trước.
 Feature.VerificationUpsell.Action.AddPhone,Thêm Điện Thoại

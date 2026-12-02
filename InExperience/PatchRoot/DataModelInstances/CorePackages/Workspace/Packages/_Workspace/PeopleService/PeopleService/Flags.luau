@@ -29,7 +29,6 @@
 	FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView = require(script.UI.FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView),
 	FFlagPeoplePageFlipVolumePopoverToFitViewport = require(script.UI.FFlagPeoplePageFlipVolumePopoverToFitViewport),
 	FFlagPeoplePageDismissCardMenuOnScrollOutOfView = require(script.UI.FFlagPeoplePageDismissCardMenuOnScrollOutOfView),
-	FFlagFixVirtualizedGridNumItems = require(script.UI.FFlagFixVirtualizedGridNumItems),
 	FFlagVoiceVolumeControlsPerUserPlayerListButton = require(script.UI.FFlagVoiceVolumeControlsPerUserPlayerListButton),
 	FFlagVoiceVolumeControlsPerUserPlayerGridMenu = require(script.UI.FFlagVoiceVolumeControlsPerUserPlayerGridMenu),
 	FFlagEnablePeoplePageButtonOnMount = require(script.UI.FFlagEnablePeoplePageButtonOnMount),
