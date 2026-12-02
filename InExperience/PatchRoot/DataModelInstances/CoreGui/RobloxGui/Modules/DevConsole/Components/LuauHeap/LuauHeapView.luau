@@ -1,5 +1,8 @@
 ﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
+local _ = require(CorePackages.Packages.React)
+local FoundationModule = require(CorePackages.Packages.Foundation)
+local LuauHeapHelpContainerModule = require(script.Parent.LuauHeapHelp.LuauHeapHelpContainer)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local Components = script.Parent.Parent.Parent.Components
 local HeaderButtonModule = require(Components.HeaderButton)
@@ -10,6 +13,8 @@ local LuauHeapViewEntryModule = require(script.Parent.LuauHeapViewEntry)
 local LuauHeapViewStatEntryModule = require(script.Parent.LuauHeapViewStatEntry)
 local LuauHeapViewRefEntryModule = require(script.Parent.LuauHeapViewRefEntry)
 local _ = require(script.Parent.LuauHeapTypes)
+local FoundationHeapCellModule = require(script.Parent.FoundationHeapCell)
+local FFlagLuauHeapProfilerFoundationUIModule = require(script.Parent.FFlagLuauHeapProfilerFoundationUI)
 local Actions = script.Parent.Parent.Parent.Actions
 local SetLuauHeapActiveSnapshotModule = require(Actions.SetLuauHeapActiveSnapshot)
 local SetLuauHeapCompareSnapshotModule = require(Actions.SetLuauHeapCompareSnapshot)
@@ -78,6 +83,28 @@ if game:GetEngineFeature("UnparentedInstances") then
 end
 local LuauHeapView = RoactModule.PureComponent:extend("LuauHeapView")
 
+local function getEmptyStateText(p1, p2, ActiveTab, Text: string)
+	if not p1 then
+		return "No snapshots yet. Create a snapshot to view heap details."
+	end
+	local v1 = false
+	
+	if ActiveTab == "graph" then
+		local v2: boolean = #p1.Graph.Children > 0 or p2 ~= nil and #p2.Graph.Children > 0
+		v1 = not Text or Text == "" or string.find(string.lower(p1.Graph.Name), string.lower(Text), 1, true) or v2
+	elseif ActiveTab == "tag" then
+		v1 = #p1.TagBreakdown > 0
+	elseif ActiveTab == "memcat" then
+		v1 = #p1.MemcatBreakdown > 0
+	elseif ActiveTab == "userdata" then
+		v1 = #p1.UserdataBreakdown > 0
+	elseif p1.Refs then
+		local UnparentedReferences = if ActiveTab == "UnparentedRefs" then p1.Refs.UnparentedReferences else p1.Refs.Roots
+		v1 = UnparentedReferences ~= nil and #UnparentedReferences > 0
+	end
+	return if v1 then nil elseif Text and Text ~= "" then "No search results in this tab. Try another search or clear the search." else "No entries in this snapshot for this tab."
+end
+
 function LuauHeapView.renderSnapshotList(p1)
 	-- upvalues: RoactModule (copy), BannerButtonModule (copy), EntryFrameHeight (copy), CellLabelModule (copy), CellPadding (copy), SnapshotHighlightSize (copy), LineColor (copy), BoxButtonModule (copy)
 	local Elements = {}
@@ -139,6 +166,7 @@ function LuauHeapView.renderChildren(p2)
 	return RoactModule.createElement(LuauHeapViewEntryModule, {
 		layoutOrder = 0,
 		depth = 0,
+		tokens = p2.props.tokens,
 		data = if Entry then Entry.Graph else nil,
 		compare = if Entry1 then Entry1.Graph else nil
 	})
@@ -164,6 +192,7 @@ function LuauHeapView.renderChildrenStats(p2, p3)
 		end
 		Elements[i] = RoactModule.createElement(LuauHeapViewStatEntryModule, {
 			depth = 0,
+			tokens = p2.props.tokens,
 			layoutOrder = -Data.Size,
 			data = Data,
 			compare = Compare
@@ -189,6 +218,7 @@ function LuauHeapView.renderUnparentedRefs(p4)
 	for i, unparentedReference in UnparentedReferences do
 		Elements[i] = RoactModule.createElement(LuauHeapViewRefEntryModule, {
 			depth = 0,
+			tokens = p4.props.tokens,
 			layoutOrder = -unparentedReference.Instances,
 			data = unparentedReference
 		})
@@ -208,7 +238,12 @@ function LuauHeapView.renderChildrenRefs(p5)
 	local Elements = {}
 	
 	for i, root in Roots do
-		Elements[i] = RoactModule.createElement(LuauHeapViewRefEntryModule, { depth = 0, layoutOrder = -root.Instances, data = root })
+		Elements[i] = RoactModule.createElement(LuauHeapViewRefEntryModule, {
+			depth = 0,
+			tokens = p5.props.tokens,
+			layoutOrder = -root.Instances,
+			data = root
+		})
 	end
 	return Elements
 end
@@ -333,89 +368,329 @@ function LuauHeapView.createStatsTableHeader(p6, YScale, YOffset, Entry)
 end
 
 function LuauHeapView.init(p6)
+	-- upvalues: FFlagLuauHeapProfilerFoundationUIModule (copy)
 	p6.state = { activeTab = "graph" }
+	
+	if FFlagLuauHeapProfilerFoundationUIModule then
+		p6.state.viewportSize = Vector2.zero
+		
+		function p6.onViewportSizeChanged(Frame)
+			-- upvalues: p6 (copy)
+			p6:setState({ viewportSize = Frame.AbsoluteSize })
+		end
+		
+		p6.state.detailsSize = Vector2.zero
+		p6.state.tabRowHeight = 0
+		
+		function p6.onTabRowSizeChanged(Frame)
+			-- upvalues: p6 (copy)
+			p6:setState({ tabRowHeight = Frame.AbsoluteSize.Y })
+		end
+		
+		function p6.onDetailsSizeChanged(Frame)
+			-- upvalues: p6 (copy)
+			p6:setState({ detailsSize = Frame.AbsoluteSize })
+		end
+		
+		function p6.onTabActivated(ActiveTab)
+			-- upvalues: p6 (copy)
+			p6:setState({ activeTab = ActiveTab })
+		end
+		
+		function p6.onExitComparison()
+			-- upvalues: p6 (copy)
+			p6.props.dispatchSetLuauHeapCompareSnapshot(0)
+		end
+	end
 end
 
-function LuauHeapView.render(p6)
-	-- upvalues: config (copy), RoactModule (copy), ConstantsModule (copy), HeaderButtonModule (copy), SnapshotWidth (copy), CellPadding (copy), HeaderFrameHeight (copy), TabsHeight (copy), TableHintHeight (copy)
-	local LayoutOrder = p6.props.layoutOrder
-	local Size = p6.props.size
-	local TextLabel = nil
-	local Entry = config[p6.state.activeTab]
+function LuauHeapView.renderFoundationSnapshotList(p6)
+	-- upvalues: RoactModule (copy), FoundationModule (copy)
+	local Elements = {}
 	
-	if not p6.props.data or #p6.props.data == 0 then
-		TextLabel = RoactModule.createElement("TextLabel", {
-			Text = "Capture a Snapshot to view details",
-			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, 1, 0),
-			Position = UDim2.new(0, 0, 0, 0),
-			TextColor3 = ConstantsModule.Color.Text,
-			LayoutOrder = LayoutOrder
+	for entry in p6.props.data do
+		local IsActiveSnapshotMatch = p6.props.activeSnapshot == entry
+		local IsCompareSnapshotMatch = p6.props.compareSnapshot == entry
+		Elements[tostring(entry)] = RoactModule.createElement(FoundationModule.View, {
+			tag = "col gap-xsmall size-full-0 auto-y padding-small radius-small",
+			backgroundStyle = if IsActiveSnapshotMatch then p6.props.tokens.Color.Surface.Surface_300 else nil,
+			LayoutOrder = entry,
+			testId = `--luau-heap-snapshot-{entry}`
+		}, {
+			Select = RoactModule.createElement(FoundationModule.Button, {
+				LayoutOrder = 1,
+				text = `Snapshot #{entry}`,
+				variant = if IsActiveSnapshotMatch then FoundationModule.Enums.ButtonVariant.SoftEmphasis else FoundationModule.Enums.ButtonVariant.Utility,
+				size = FoundationModule.Enums.InputSize.XSmall,
+				width = UDim.new(1, 0),
+				onActivated = function()
+					-- upvalues: p6 (copy), entry (copy)
+					p6.props.dispatchSetLuauHeapActiveSnapshot(entry)
+				end,
+				testId = `--luau-heap-select-{entry}`
+			}),
+			Role = if IsActiveSnapshotMatch then RoactModule.createElement(FoundationModule.Text, {
+				Text = "Active",
+				tag = "size-full-0 auto-y text-caption-small text-align-x-center content-emphasis",
+				LayoutOrder = 2
+			}) else nil,
+			Compare = if IsCompareSnapshotMatch or not IsActiveSnapshotMatch then RoactModule.createElement(FoundationModule.Button, {
+				LayoutOrder = 3,
+				text = if IsCompareSnapshotMatch then "Baseline - Exit" else "Compare",
+				variant = if IsCompareSnapshotMatch then FoundationModule.Enums.ButtonVariant.Standard else FoundationModule.Enums.ButtonVariant.Utility,
+				size = FoundationModule.Enums.InputSize.XSmall,
+				width = UDim.new(1, 0),
+				onActivated = if IsCompareSnapshotMatch then p6.onExitComparison else function()
+					-- upvalues: p6 (copy), entry (copy)
+					p6.props.dispatchSetLuauHeapCompareSnapshot(entry)
+				end,
+				testId = if IsCompareSnapshotMatch then "--luau-heap-exit-comparison" else `--luau-heap-compare-{entry}`
+			}) else nil
 		})
 	end
-	return RoactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		Size = Size,
-		LayoutOrder = LayoutOrder
-	}, {
-		SnapshotHeader = RoactModule.createElement(HeaderButtonModule, {
-			text = "Snapshots",
-			size = UDim2.new(SnapshotWidth, -CellPadding, 0, HeaderFrameHeight),
-			pos = UDim2.new(0, CellPadding, 0, 0)
-		}),
-		Snapshots = RoactModule.createElement("ScrollingFrame", {
-			BackgroundTransparency = 1,
-			ScrollBarThickness = 5,
-			Size = UDim2.new(SnapshotWidth, -4, 1, -HeaderFrameHeight),
-			Position = UDim2.new(0, 2, 0, HeaderFrameHeight),
-			VerticalScrollBarInset = Enum.ScrollBarInset.None,
-			CanvasSize = UDim2.fromScale(0, 0),
-			AutomaticCanvasSize = Enum.AutomaticSize.Y
+	return Elements
+end
+
+function LuauHeapView.render(p7)
+	-- upvalues: FFlagLuauHeapProfilerFoundationUIModule (copy), config (copy), getEmptyStateText (copy), RoactModule (copy), FoundationHeapCellModule (copy), FoundationModule (copy), SnapshotWidth (copy), LuauHeapHelpContainerModule (copy), ConstantsModule (copy), HeaderButtonModule (copy), CellPadding (copy), HeaderFrameHeight (copy), TabsHeight (copy), TableHintHeight (copy)
+	if FFlagLuauHeapProfilerFoundationUIModule then
+		local Tokens = p7.props.tokens
+		local Entry = config[p7.state.activeTab]
+		local EmptyStateText = getEmptyStateText(p7.props.data[p7.props.activeSnapshot], p7.props.data[p7.props.compareSnapshot], p7.state.activeTab, p7.props.searchTerm)
+		local Tabs = {
+			{ id = "graph", text = "Graph" },
+			{ id = "tag", text = "Object Tags" },
+			{ id = "memcat", text = "Memory Categories" },
+			{ id = "userdata", text = "Object Classes" },
+			{
+				text = "Unique References",
+				id = if game:GetEngineFeature("UnparentedInstances") then "UniqueRefs" else "refs"
+			}
+		}
+		
+		if game:GetEngineFeature("UnparentedInstances") then
+			table.insert(Tabs, { id = "UnparentedRefs", text = "Unparented Instances" })
+		end
+		local Title = "Heap view"
+		
+		for _, tab in Tabs do
+			if tab.id == p7.state.activeTab then
+				Title = tab.text
+				break
+			end
+		end
+		local Scroll = {
+			AutomaticCanvasSize = Enum.AutomaticSize.Y,
+			CanvasSize = UDim2.fromOffset(0, 0),
+			ScrollingDirection = Enum.ScrollingDirection.Y,
+			VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar
+		}
+		local Layout = {
+			FillDirection = Enum.FillDirection.Vertical,
+			SortOrder = Enum.SortOrder.LayoutOrder
+		}
+		local Elements = {}
+		
+		for Column, header in Entry.headers do
+			Elements[tostring(Column)] = RoactModule.createElement(FoundationHeapCellModule, {
+				isHeader = true,
+				text = header,
+				column = Column,
+				columnCount = #Entry.headers
+			})
+		end
+		return RoactModule.createElement(FoundationModule.View, {
+			tag = "row fill gap-small clip",
+			testId = "--luau-heap-content",
+			Size = p7.props.size,
+			LayoutOrder = p7.props.layoutOrder,
+			onAbsoluteSizeChanged = p7.onViewportSizeChanged
 		}, {
-			Layout = RoactModule.createElement("UIListLayout", {
-				FillDirection = Enum.FillDirection.Vertical,
-				SortOrder = Enum.SortOrder.LayoutOrder
+			Sidebar = RoactModule.createElement(FoundationModule.View, {
+				tag = "col gap-small padding-small radius-small bg-surface-200",
+				LayoutOrder = 1,
+				testId = "--luau-heap-sidebar",
+				Size = UDim2.fromScale(SnapshotWidth, 1),
+				sizeConstraint = {
+					MinSize = Vector2.new(Tokens.Size.Size_2400 + Tokens.Size.Size_1600, 0),
+					MaxSize = Vector2.new(Tokens.Size.Size_2400 * 3, 1e999)
+				}
+			}, {
+				Title = RoactModule.createElement(FoundationModule.Text, {
+					Text = "Snapshots",
+					tag = "size-full-0 auto-y text-label-small content-default",
+					LayoutOrder = 1
+				}),
+				Create = RoactModule.createElement(FoundationModule.Button, {
+					text = "Create Snapshot",
+					LayoutOrder = 2,
+					testId = "--luau-heap-capture",
+					isLoading = p7.props.captureTarget ~= nil,
+					onActivated = p7.props.onCreateSnapshot,
+					variant = FoundationModule.Enums.ButtonVariant.Emphasis,
+					size = FoundationModule.Enums.InputSize.XSmall,
+					width = UDim.new(1, 0)
+				}),
+				Error = if p7.props.captureError then RoactModule.createElement(FoundationModule.ScrollView, {
+					LayoutOrder = 3,
+					testId = "--luau-heap-capture-error",
+					Size = UDim2.new(1, 0, 0, (math.min(Tokens.Size.Size_1600, p7.state.viewportSize.Y * 0.2))),
+					scroll = Scroll
+				}, {
+					Text = RoactModule.createElement(FoundationModule.Text, {
+						tag = "size-full-0 auto-y text-caption-small text-wrap text-align-y-top content-alert",
+						Text = p7.props.captureError
+					})
+				}) else nil,
+				Snapshots = RoactModule.createElement(FoundationModule.ScrollView, {
+					tag = "fill size-full-0",
+					LayoutOrder = 4,
+					testId = "--luau-heap-snapshots",
+					scroll = Scroll,
+					layout = Layout
+				}, p7:renderFoundationSnapshotList()),
+				Clear = RoactModule.createElement(FoundationModule.Button, {
+					text = "Clear Snapshots",
+					LayoutOrder = 5,
+					testId = "--luau-heap-clear",
+					onActivated = p7.props.onClearSnapshots,
+					isDisabled = #p7.props.data == 0,
+					variant = FoundationModule.Enums.ButtonVariant.Standard,
+					size = FoundationModule.Enums.InputSize.XSmall,
+					width = UDim.new(1, 0)
+				})
 			}),
-			Stroke = RoactModule.createElement("UIStroke", { Thickness = 2, Color = Color3.new(0.6, 0.6, 0.6) }),
-			Children = RoactModule.createFragment(p6:renderSnapshotList())
-		}),
-		Tabs = p6:createTabSelector(UDim2.new(1 - SnapshotWidth, 0, 0, TabsHeight), UDim2.new(SnapshotWidth, 0, 0, 0)),
-		Hint = RoactModule.createElement("TextLabel", {
-			BackgroundTransparency = 1,
-			Size = UDim2.new(1 - SnapshotWidth, 0, 0, TableHintHeight),
-			Position = UDim2.new(SnapshotWidth, 0, 0, TabsHeight),
-			Text = Entry.hint,
-			TextColor3 = ConstantsModule.Color.Text
-		}),
-		Headers = p6:createStatsTableHeader(0, TabsHeight + TableHintHeight, Entry.headers),
-		Entries = RoactModule.createElement("ScrollingFrame", {
-			BackgroundTransparency = 1,
-			ScrollBarThickness = 5,
-			Size = UDim2.new(1 - SnapshotWidth, 0, 1, -(TabsHeight + TableHintHeight + HeaderFrameHeight)),
-			Position = UDim2.new(SnapshotWidth, 0, 0, TabsHeight + TableHintHeight + HeaderFrameHeight),
-			VerticalScrollBarInset = Enum.ScrollBarInset.None,
-			CanvasSize = UDim2.fromScale(0, 0),
-			AutomaticCanvasSize = Enum.AutomaticSize.Y
-		}, {
-			Layout = RoactModule.createElement("UIListLayout", {
-				FillDirection = Enum.FillDirection.Vertical,
-				SortOrder = Enum.SortOrder.LayoutOrder
-			}),
-			Children = if TextLabel then TextLabel else RoactModule.createFragment(Entry.initFragmentSource(p6))
+			Details = RoactModule.createElement(FoundationModule.View, {
+				tag = "col fill gap-small size-0-full clip",
+				LayoutOrder = 2,
+				testId = "--luau-heap-details",
+				onAbsoluteSizeChanged = p7.onDetailsSizeChanged
+			}, {
+				TabRow = RoactModule.createElement(FoundationModule.View, {
+					tag = "row align-y-center gap-small size-full-0 auto-y",
+					LayoutOrder = 1,
+					testId = "--luau-heap-tab-row",
+					onAbsoluteSizeChanged = p7.onTabRowSizeChanged
+				}, {
+					TabsContainer = RoactModule.createElement(FoundationModule.View, { tag = "fill size-0-0 auto-y", LayoutOrder = 1 }, {
+						Tabs = RoactModule.createElement(FoundationModule.Tabs, {
+							LayoutOrder = 1,
+							testId = "--luau-heap-tabs",
+							tabs = Tabs,
+							activeTabId = p7.state.activeTab,
+							onActivated = p7.onTabActivated,
+							size = FoundationModule.Enums.InputSize.XSmall,
+							fillBehavior = FoundationModule.Enums.FillBehavior.Fit
+						})
+					}),
+					HelpContainer = RoactModule.createElement(FoundationModule.View, { tag = "auto-xy", LayoutOrder = 2 }, {
+						Help = RoactModule.createElement(LuauHeapHelpContainerModule, {
+							key = p7.state.activeTab,
+							title = Title,
+							text = Entry.hint,
+							viewportSize = Vector2.new(p7.state.detailsSize.X, (math.max(0, p7.state.detailsSize.Y - p7.state.tabRowHeight - Tokens.Gap.Small)))
+						})
+					})
+				}),
+				Headers = RoactModule.createElement(FoundationModule.View, {
+					tag = "row size-full-600 bg-surface-200",
+					LayoutOrder = 3,
+					testId = "--luau-heap-headers"
+				}, Elements),
+				Entries = RoactModule.createElement(FoundationModule.ScrollView, {
+					tag = "fill size-full-0",
+					LayoutOrder = 4,
+					testId = "--luau-heap-entries",
+					scroll = Scroll,
+					layout = Layout
+				}, if EmptyStateText then {
+					Empty = RoactModule.createElement(FoundationModule.Text, {
+						tag = "size-full-0 auto-y padding-small text-body-small text-wrap text-align-x-center content-muted",
+						Text = EmptyStateText
+					})
+				} else Entry.initFragmentSource(p7))
+			})
 		})
-	})
+	else
+		local LayoutOrder = p7.props.layoutOrder
+		local Size = p7.props.size
+		local TextLabel = nil
+		local Entry1 = config[p7.state.activeTab]
+		
+		if not p7.props.data or #p7.props.data == 0 then
+			TextLabel = RoactModule.createElement("TextLabel", {
+				Text = "Capture a Snapshot to view details",
+				BackgroundTransparency = 1,
+				Size = UDim2.new(1, 0, 1, 0),
+				Position = UDim2.new(0, 0, 0, 0),
+				TextColor3 = ConstantsModule.Color.Text,
+				LayoutOrder = LayoutOrder
+			})
+		end
+		return RoactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			Size = Size,
+			LayoutOrder = LayoutOrder
+		}, {
+			SnapshotHeader = RoactModule.createElement(HeaderButtonModule, {
+				text = "Snapshots",
+				size = UDim2.new(SnapshotWidth, -CellPadding, 0, HeaderFrameHeight),
+				pos = UDim2.new(0, CellPadding, 0, 0)
+			}),
+			Snapshots = RoactModule.createElement("ScrollingFrame", {
+				BackgroundTransparency = 1,
+				ScrollBarThickness = 5,
+				Size = UDim2.new(SnapshotWidth, -4, 1, -HeaderFrameHeight),
+				Position = UDim2.new(0, 2, 0, HeaderFrameHeight),
+				VerticalScrollBarInset = Enum.ScrollBarInset.None,
+				CanvasSize = UDim2.fromScale(0, 0),
+				AutomaticCanvasSize = Enum.AutomaticSize.Y
+			}, {
+				Layout = RoactModule.createElement("UIListLayout", {
+					FillDirection = Enum.FillDirection.Vertical,
+					SortOrder = Enum.SortOrder.LayoutOrder
+				}),
+				Stroke = RoactModule.createElement("UIStroke", { Thickness = 2, Color = Color3.new(0.6, 0.6, 0.6) }),
+				Children = RoactModule.createFragment(p7:renderSnapshotList())
+			}),
+			Tabs = p7:createTabSelector(UDim2.new(1 - SnapshotWidth, 0, 0, TabsHeight), UDim2.new(SnapshotWidth, 0, 0, 0)),
+			Hint = RoactModule.createElement("TextLabel", {
+				BackgroundTransparency = 1,
+				Size = UDim2.new(1 - SnapshotWidth, 0, 0, TableHintHeight),
+				Position = UDim2.new(SnapshotWidth, 0, 0, TabsHeight),
+				Text = Entry1.hint,
+				TextColor3 = ConstantsModule.Color.Text
+			}),
+			Headers = p7:createStatsTableHeader(0, TabsHeight + TableHintHeight, Entry1.headers),
+			Entries = RoactModule.createElement("ScrollingFrame", {
+				BackgroundTransparency = 1,
+				ScrollBarThickness = 5,
+				Size = UDim2.new(1 - SnapshotWidth, 0, 1, -(TabsHeight + TableHintHeight + HeaderFrameHeight)),
+				Position = UDim2.new(SnapshotWidth, 0, 0, TabsHeight + TableHintHeight + HeaderFrameHeight),
+				VerticalScrollBarInset = Enum.ScrollBarInset.None,
+				CanvasSize = UDim2.fromScale(0, 0),
+				AutomaticCanvasSize = Enum.AutomaticSize.Y
+			}, {
+				Layout = RoactModule.createElement("UIListLayout", {
+					FillDirection = Enum.FillDirection.Vertical,
+					SortOrder = Enum.SortOrder.LayoutOrder
+				}),
+				Children = if TextLabel then TextLabel else RoactModule.createFragment(Entry1.initFragmentSource(p7))
+			})
+		})
+	end
 end
 
 return RoactRoduxModule.UNSTABLE_connect2(nil, function(Callback)
 	-- upvalues: SetLuauHeapActiveSnapshotModule (copy), SetLuauHeapCompareSnapshotModule (copy)
 	return {
-		dispatchSetLuauHeapActiveSnapshot = function(p6)
+		dispatchSetLuauHeapActiveSnapshot = function(p8)
 			-- upvalues: Callback (copy), SetLuauHeapActiveSnapshotModule (upval)
-			Callback(SetLuauHeapActiveSnapshotModule(p6))
+			Callback(SetLuauHeapActiveSnapshotModule(p8))
 		end,
-		dispatchSetLuauHeapCompareSnapshot = function(p6)
+		dispatchSetLuauHeapCompareSnapshot = function(p8)
 			-- upvalues: Callback (copy), SetLuauHeapCompareSnapshotModule (upval)
-			Callback(SetLuauHeapCompareSnapshotModule(p6))
+			Callback(SetLuauHeapCompareSnapshotModule(p8))
 		end
 	}
 end)(LuauHeapView)

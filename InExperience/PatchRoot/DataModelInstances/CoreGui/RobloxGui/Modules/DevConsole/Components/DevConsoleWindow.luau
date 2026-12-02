@@ -10,7 +10,9 @@ local ConstantsModule = require(Parent.Constants)
 local FrameHeight = ConstantsModule.TopBarFormatting.FrameHeight
 local WindowPadding = ConstantsModule.Padding.WindowPadding
 local MinSize = ConstantsModule.MainWindowInit.MinSize
-local DevConsoleTopBarModule = require(Parent.Components.DevConsoleTopBar)
+local Components = Parent.Components
+local DevConsoleTopBarModule = require(Components.DevConsoleTopBar)
+local FFlagLuauHeapProfilerFoundationUIModule = require(Components.LuauHeap.FFlagLuauHeapProfilerFoundationUI)
 local Actions = script.Parent.Parent.Actions
 local ChangeDevConsoleSizeModule = require(Actions.ChangeDevConsoleSize)
 local SetDevConsoleVisibilityModule = require(Actions.SetDevConsoleVisibility)
@@ -31,7 +33,7 @@ function DevConsoleWindow.onCloseClicked(p1)
 end
 
 function DevConsoleWindow.init(p1)
-	-- upvalues: MinSize (copy), UserInputService (copy), RoactModule (copy)
+	-- upvalues: MinSize (copy), UserInputService (copy), FFlagLuauHeapProfilerFoundationUIModule (copy), RoactModule (copy)
 	function p1.setDevConsoleSize(p2, AbsolutePosition, AbsolutePosition1)
 		-- upvalues: MinSize (upval)
 		local XDelta = AbsolutePosition1.X - AbsolutePosition.X
@@ -61,10 +63,13 @@ function DevConsoleWindow.init(p1)
 		end
 	end
 	
-	function p1.doGamepadMenuButton(Input)
-		-- upvalues: p1 (copy)
-		if p1.props.isVisible and (Input.KeyCode == Enum.KeyCode.ButtonStart or Input.KeyCode == Enum.KeyCode.Escape) then
-			p1.props.dispatchSetDevConsolVisibility(false)
+	function p1.doGamepadMenuButton(Input, p2)
+		-- upvalues: p1 (copy), FFlagLuauHeapProfilerFoundationUIModule (upval)
+		if p1.props.isVisible then
+			if FFlagLuauHeapProfilerFoundationUIModule and p2 and Input.KeyCode == Enum.KeyCode.Escape then return end
+			if Input.KeyCode == Enum.KeyCode.ButtonStart or Input.KeyCode == Enum.KeyCode.Escape then
+				p1.props.dispatchSetDevConsolVisibility(false)
+			end
 		end
 	end
 	

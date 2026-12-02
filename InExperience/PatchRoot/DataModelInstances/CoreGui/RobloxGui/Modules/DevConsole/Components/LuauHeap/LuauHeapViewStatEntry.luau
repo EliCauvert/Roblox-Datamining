@@ -3,6 +3,9 @@ local Components = script.Parent.Parent.Parent.Components
 local CellLabelModule = require(Components.CellLabel)
 local BannerButtonModule = require(Components.BannerButton)
 local _ = require(script.Parent.LuauHeapTypes)
+local FoundationHeapRowModule = require(script.Parent.FoundationHeapRow)
+local FormatHeapComparisonValueModule = require(script.Parent.formatHeapComparisonValue)
+local FFlagLuauHeapProfilerFoundationUIModule = require(script.Parent.FFlagLuauHeapProfilerFoundationUI)
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local LineWidth = ConstantsModule.GeneralFormatting.LineWidth
 local LineColor = ConstantsModule.GeneralFormatting.LineColor
@@ -49,7 +52,22 @@ function LuauHeapViewStatEntry:renderValues(List)
 end
 
 function LuauHeapViewStatEntry.render(p1)
-	-- upvalues: StatEntryFrameHeight (copy), ValueCellWidth (copy), RoactModule (copy), BannerButtonModule (copy), CellLabelModule (copy), CellPadding (copy)
+	-- upvalues: FFlagLuauHeapProfilerFoundationUIModule (copy), RoactModule (copy), FoundationHeapRowModule (copy), FormatHeapComparisonValueModule (copy), StatEntryFrameHeight (copy), ValueCellWidth (copy), BannerButtonModule (copy), CellLabelModule (copy), CellPadding (copy)
+	if FFlagLuauHeapProfilerFoundationUIModule then
+		local Data = p1.props.data
+		local Compare = p1.props.compare
+		
+		return RoactModule.createElement(FoundationHeapRowModule, {
+			tokens = p1.props.tokens,
+			name = Data.Name,
+			values = {
+				FormatHeapComparisonValueModule(Data.Size, if Compare then Compare.Size else nil, p1.props.tokens),
+				FormatHeapComparisonValueModule(Data.Count, if Compare then Compare.Count else nil, p1.props.tokens)
+			},
+			size = p1.props.size,
+			layoutOrder = p1.props.layoutOrder
+		})
+	end
 	local Props = p1.props
 	local Size = Props.size or UDim2.new(1, 0, 0, StatEntryFrameHeight)
 	local LayoutOrder = Props.layoutOrder or 0

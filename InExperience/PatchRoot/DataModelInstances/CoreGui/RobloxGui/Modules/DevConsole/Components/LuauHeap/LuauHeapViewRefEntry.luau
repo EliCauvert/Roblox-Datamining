@@ -1,8 +1,12 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local CorePackages = game:GetService("CorePackages")
+local RoactModule = require(CorePackages.Packages.Roact)
+local FoundationModule = require(CorePackages.Packages.Foundation)
 local Components = script.Parent.Parent.Parent.Components
 local CellLabelModule = require(Components.CellLabel)
 local BannerButtonModule = require(Components.BannerButton)
 local _ = require(script.Parent.LuauHeapTypes)
+local FoundationHeapRowModule = require(script.Parent.FoundationHeapRow)
+local FFlagLuauHeapProfilerFoundationUIModule = require(script.Parent.FFlagLuauHeapProfilerFoundationUI)
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local LineWidth = ConstantsModule.GeneralFormatting.LineWidth
 local LineColor = ConstantsModule.GeneralFormatting.LineColor
@@ -68,6 +72,7 @@ function LuauHeapViewRefEntry.renderChildren(p1, Paths)
 		for LayoutOrder, path in ipairs(Paths) do
 			Elements[LayoutOrder] = RoactModule.createElement(LuauHeapViewPathEntryModule, {
 				depth = 1,
+				tokens = p1.props.tokens,
 				layoutOrder = LayoutOrder,
 				name = `Path #{LayoutOrder}`,
 				data = path
@@ -78,41 +83,64 @@ function LuauHeapViewRefEntry.renderChildren(p1, Paths)
 end
 
 function LuauHeapViewRefEntry.render(p2)
-	-- upvalues: RefEntryFrameHeight (copy), ValueCellWidth (copy), RoactModule (copy), BannerButtonModule (copy), CellLabelModule (copy), CellPadding (copy)
-	local Props = p2.props
-	local Size = Props.size or UDim2.new(1, 0, 0, RefEntryFrameHeight)
-	local LayoutOrder = Props.layoutOrder or 0
-	local Data = Props.data
-	local list = { `{Data.Count}`, `{Data.Instances}` }
-	
-	return RoactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		Size = Size,
-		LayoutOrder = LayoutOrder,
-		AutomaticSize = Enum.AutomaticSize.Y
-	}, {
-		layout = RoactModule.createElement("UIListLayout", {
-			FillDirection = Enum.FillDirection.Vertical,
-			HorizontalAlignment = Enum.HorizontalAlignment.Right,
-			SortOrder = Enum.SortOrder.LayoutOrder
-		}),
-		button = RoactModule.createElement(BannerButtonModule, {
-			inset = 0,
-			layoutOrder = -1,
-			size = UDim2.new(1, 0, 0, RefEntryFrameHeight),
-			isExpanded = p2.state.expanded,
-			isExpandable = Data.Paths and #Data.Paths ~= 0,
-			onButtonPress = p2.onButtonPress
+	-- upvalues: FFlagLuauHeapProfilerFoundationUIModule (copy), RoactModule (copy), FoundationModule (copy), FoundationHeapRowModule (copy), RefEntryFrameHeight (copy), ValueCellWidth (copy), BannerButtonModule (copy), CellLabelModule (copy), CellPadding (copy)
+	if FFlagLuauHeapProfilerFoundationUIModule then
+		local Data = p2.props.data
+		local IsExpandable: boolean = Data.Paths ~= nil and #Data.Paths > 0
+		
+		return RoactModule.createElement(FoundationModule.View, {
+			tag = "col size-full-0 auto-y",
+			Size = p2.props.size,
+			LayoutOrder = p2.props.layoutOrder
 		}, {
-			name = RoactModule.createElement(CellLabelModule, {
-				text = Data.Name,
-				size = UDim2.new(UDim.new(1 - ValueCellWidth * #list, 0), UDim.new(1, 0)),
-				pos = UDim2.new(0, CellPadding, 0, 0)
+			Row = RoactModule.createElement(FoundationHeapRowModule, {
+				reserveChevron = true,
+				layoutOrder = -1,
+				tokens = p2.props.tokens,
+				name = Data.Name,
+				values = { `{Data.Count}`, `{Data.Instances}` },
+				isExpandable = IsExpandable,
+				isExpanded = p2.state.expanded,
+				onActivated = if IsExpandable then p2.onButtonPress else nil
 			}),
-			values = RoactModule.createFragment(p2:renderValues(list))
-		}),
-		children = RoactModule.createFragment(p2:renderChildren(Data.Paths))
-	})
+			Children = RoactModule.createFragment(p2:renderChildren(Data.Paths))
+		})
+	else
+		local Props = p2.props
+		local Size = Props.size or UDim2.new(1, 0, 0, RefEntryFrameHeight)
+		local LayoutOrder = Props.layoutOrder or 0
+		local Data = Props.data
+		local list = { `{Data.Count}`, `{Data.Instances}` }
+		
+		return RoactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			Size = Size,
+			LayoutOrder = LayoutOrder,
+			AutomaticSize = Enum.AutomaticSize.Y
+		}, {
+			layout = RoactModule.createElement("UIListLayout", {
+				FillDirection = Enum.FillDirection.Vertical,
+				HorizontalAlignment = Enum.HorizontalAlignment.Right,
+				SortOrder = Enum.SortOrder.LayoutOrder
+			}),
+			button = RoactModule.createElement(BannerButtonModule, {
+				inset = 0,
+				layoutOrder = -1,
+				size = UDim2.new(1, 0, 0, RefEntryFrameHeight),
+				isExpanded = p2.state.expanded,
+				isExpandable = Data.Paths and #Data.Paths ~= 0,
+				onButtonPress = p2.onButtonPress
+			}, {
+				name = RoactModule.createElement(CellLabelModule, {
+					text = Data.Name,
+					size = UDim2.new(UDim.new(1 - ValueCellWidth * #list, 0), UDim.new(1, 0)),
+					pos = UDim2.new(0, CellPadding, 0, 0)
+				}),
+				values = RoactModule.createFragment(p2:renderValues(list))
+			}),
+			children = RoactModule.createFragment(p2:renderChildren(Data.Paths))
+		})
+	end
 end
 
 return LuauHeapViewRefEntry

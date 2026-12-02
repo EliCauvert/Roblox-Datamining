@@ -1,9 +1,14 @@
-﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local CorePackages = game:GetService("CorePackages")
+local RoactModule = require(CorePackages.Packages.Roact)
+local FoundationModule = require(CorePackages.Packages.Foundation)
 local Components = script.Parent.Parent.Parent.Components
 local CellLabelModule = require(Components.CellLabel)
 local BannerButtonModule = require(Components.BannerButton)
 local TooltipModule = require(Components.Tooltip)
 local _ = require(script.Parent.LuauHeapTypes)
+local FoundationHeapRowModule = require(script.Parent.FoundationHeapRow)
+local FormatHeapComparisonValueModule = require(script.Parent.formatHeapComparisonValue)
+local FFlagLuauHeapProfilerFoundationUIModule = require(script.Parent.FFlagLuauHeapProfilerFoundationUI)
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local LineWidth = ConstantsModule.GeneralFormatting.LineWidth
 local LineColor = ConstantsModule.GeneralFormatting.LineColor
@@ -34,6 +39,7 @@ local function BorderedCellLabel(p1)
 end
 
 function LuauHeapViewEntry.init(p1)
+	-- upvalues: FFlagLuauHeapProfilerFoundationUIModule (copy)
 	p1.state = {
 		expandedEllipsis = false,
 		showTooltip = false,
@@ -41,6 +47,48 @@ function LuauHeapViewEntry.init(p1)
 		tooltipPos = UDim2.fromOffset(0, 0)
 	}
 	
+	if FFlagLuauHeapProfilerFoundationUIModule then
+		p1.state.nameSize = Vector2.zero
+		p1.state.nameTruncated = false
+		
+		function p1.updateNameFits()
+			-- upvalues: p1 (copy)
+			local NameLabel = p1.nameLabel
+			
+			if not NameLabel or p1.state.nameSize.X <= 0 or math.abs(NameLabel.AbsoluteSize.X - p1.state.nameSize.X) > 1 then return end
+			local NoTextFits = not NameLabel.TextFits
+			
+			if NoTextFits ~= p1.state.nameTruncated then
+				p1:setState({ nameTruncated = NoTextFits })
+			end
+		end
+		
+		function p1.onNameSizeChanged(Frame: Frame)
+			-- upvalues: p1 (copy)
+			if Frame.AbsoluteSize ~= p1.state.nameSize then
+				p1:setState({ nameSize = Frame.AbsoluteSize })
+			end
+		end
+		
+		function p1.onNameRefChanged(NameLabel)
+			-- upvalues: p1 (copy)
+			if p1.nameFitsConnection then
+				p1.nameFitsConnection:Disconnect()
+				p1.nameFitsConnection = nil
+			end
+			p1.nameLabel = NameLabel
+			
+			if NameLabel then
+				p1.nameFitsConnection = NameLabel.Changed:Connect(function(p2)
+					-- upvalues: p1 (upval)
+					if p2 == "TextFits" or p2 == "AbsoluteSize" or p2 == "TextBounds" then
+						p1.updateNameFits()
+					end
+				end)
+				p1.updateNameFits()
+			end
+		end
+	end
 	function p1.onButtonPress()
 		-- upvalues: p1 (copy)
 		p1:setState(function(p2)
@@ -75,12 +123,25 @@ function LuauHeapViewEntry.init(p1)
 	end
 end
 
-function LuauHeapViewEntry.renderChildren(p1, List, List1)
+function LuauHeapViewEntry.willUnmount(p1)
+	if p1.nameFitsConnection then
+		p1.nameFitsConnection:Disconnect()
+	end
+end
+
+function LuauHeapViewEntry.didUpdate(p1)
+	-- upvalues: FFlagLuauHeapProfilerFoundationUIModule (copy)
+	if FFlagLuauHeapProfilerFoundationUIModule then
+		p1.updateNameFits()
+	end
+end
+
+function LuauHeapViewEntry.renderChildren(p1, Children, Children1)
 	-- upvalues: RoactModule (copy), LuauHeapViewEntry (copy)
 	if not p1.state.expanded then
 		return {}
 	end
-	if #List == 0 and (List1 == nil or #List1 == 0) then
+	if #Children == 0 and (Children1 == nil or #Children1 == 0) then
 		return {}
 	end
 	local Elements = {}
@@ -91,9 +152,9 @@ function LuauHeapViewEntry.renderChildren(p1, List, List1)
 	local Count = 0
 	
 	local function _(p2)
-		-- upvalues: List1 (copy)
-		if List1 then
-			for _, value in ipairs(List1) do
+		-- upvalues: Children1 (copy)
+		if Children1 then
+			for _, value in ipairs(Children1) do
 				if p2.Name == value.Name then
 					return value
 				end
@@ -102,19 +163,19 @@ function LuauHeapViewEntry.renderChildren(p1, List, List1)
 		return nil
 	end
 	
-	for _, Data in ipairs(List) do
+	for _, child in ipairs(Children) do
 		repeat
-			if not List1 then break end
-			for _, value in ipairs(List1) do
-				if Data.Name == value.Name then
+			if not Children1 then break end
+			for _, value in ipairs(Children1) do
+				if child.Name == value.Name then
 					local Compare = value
 					break
 				end
 			end
 			local Compare = nil
 		until true
-		if Data.TotalSize <= 128 and #List > 4 and not p1.state.expandedEllipsis then
-			NewTotalSize += Data.TotalSize
+		if child.TotalSize <= 128 and #Children > 4 and not p1.state.expandedEllipsis then
+			NewTotalSize += child.TotalSize
 			
 			if Compare then
 				NewTotalSize1 += Compare.TotalSize
@@ -122,9 +183,10 @@ function LuauHeapViewEntry.renderChildren(p1, List, List1)
 		else
 			Count += 1
 			Elements[Count] = RoactModule.createElement(LuauHeapViewEntry, {
-				layoutOrder = TotalSize - Data.TotalSize,
+				tokens = p1.props.tokens,
+				layoutOrder = TotalSize - child.TotalSize,
 				depth = NewDepth,
-				data = Data,
+				data = child,
 				compare = Compare
 			})
 		end
@@ -132,6 +194,7 @@ function LuauHeapViewEntry.renderChildren(p1, List, List1)
 	if NewTotalSize > 0 then
 		Count += 1
 		Elements[Count] = RoactModule.createElement(LuauHeapViewEntry, {
+			tokens = p1.props.tokens,
 			layoutOrder = TotalSize,
 			depth = NewDepth,
 			data = {
@@ -140,7 +203,7 @@ function LuauHeapViewEntry.renderChildren(p1, List, List1)
 				TotalSize = NewTotalSize,
 				Children = {}
 			},
-			compare = if List1 then {
+			compare = if Children1 then {
 				Name = "...",
 				Size = NewTotalSize1,
 				TotalSize = NewTotalSize1,
@@ -149,13 +212,13 @@ function LuauHeapViewEntry.renderChildren(p1, List, List1)
 			customButtonPress = p1.onExpandEllipsis
 		})
 	end
-	if List1 then
+	if Children1 then
 		local Flag = nil
-		for _, Compare in ipairs(List1) do
+		for _, Compare in ipairs(Children1) do
 			Flag = false
 			
-			for _, value1 in ipairs(List) do
-				if value1.Name == Compare.Name then
+			for _, child1 in ipairs(Children) do
+				if child1.Name == Compare.Name then
 					Flag = true
 					break
 				end
@@ -163,6 +226,7 @@ function LuauHeapViewEntry.renderChildren(p1, List, List1)
 			if not Flag then
 				Count += 1
 				Elements[Count] = RoactModule.createElement(LuauHeapViewEntry, {
+					tokens = p1.props.tokens,
 					layoutOrder = TotalSize,
 					depth = NewDepth,
 					data = {
@@ -197,54 +261,90 @@ function LuauHeapViewEntry:renderValues(List)
 end
 
 function LuauHeapViewEntry.render(p3)
-	-- upvalues: GraphEntryFrameHeight (copy), DepthIndent (copy), ValueCellWidth (copy), CellPadding (copy), RoactModule (copy), TooltipModule (copy), BannerButtonModule (copy), CellLabelModule (copy)
-	local Props = p3.props
-	local Depth = Props.depth
-	local ScaledDepth = Depth * DepthIndent
-	local Data = Props.data
-	local Compare = Props.compare
-	local list = {
-		if Compare and Compare.TotalSize ~= Data.TotalSize then string.format("%d <font color=\"#%s\">(%s%d)</font>", Data.TotalSize, if Data.TotalSize < Compare.TotalSize then "0f0" else "f00", if Data.TotalSize < Compare.TotalSize then "" else "+", Data.TotalSize - Compare.TotalSize) else string.format("%.0f", Data.TotalSize),
-		if Compare and Compare.Size ~= Data.Size then string.format("%d <font color=\"#%s\">(%s%d)</font>", Data.Size, if Data.Size < Compare.Size then "0f0" else "f00", if Data.Size < Compare.Size then "" else "+", Data.Size - Compare.Size) else string.format("%.0f", Data.Size)
-	}
-	local Root: string = if Depth == 0 then "<root>" else "<anonymous>"
-	local Name = if Data.Name and #Data.Name ~= 0 then Data.Name else Root
-	local Source = if Data.Source and #Data.Source ~= 0 then Data.Source else Name
-	
-	return RoactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		Size = Props.size or UDim2.new(1, 0, 0, GraphEntryFrameHeight),
-		LayoutOrder = Props.layoutOrder or 0,
-		AutomaticSize = Enum.AutomaticSize.Y
-	}, {
-		tooltip = if p3.state.showTooltip then RoactModule.createElement(TooltipModule, { text = Source, pos = p3.state.tooltipPos }) else nil,
-		layout = RoactModule.createElement("UIListLayout", {
-			FillDirection = Enum.FillDirection.Vertical,
-			HorizontalAlignment = Enum.HorizontalAlignment.Right,
-			SortOrder = Enum.SortOrder.LayoutOrder
-		}),
-		button = RoactModule.createElement(BannerButtonModule, {
-			layoutOrder = -1,
-			size = UDim2.new(1, 0, 0, GraphEntryFrameHeight),
-			inset = ScaledDepth,
-			isExpanded = p3.state.expanded,
-			isExpandable = #Data.Children ~= 0 or (if Compare == nil then Props.customButtonPress ~= nil else #Compare.Children ~= 0 or Props.customButtonPress ~= nil),
-			onButtonPress = if Props.customButtonPress then Props.customButtonPress else p3.onButtonPress,
-			onMouseEnter = p3.onMouseEnter,
-			onMouseLeave = p3.onMouseLeave,
-			onMouseMove = p3.onMouseMove
+	-- upvalues: FFlagLuauHeapProfilerFoundationUIModule (copy), RoactModule (copy), FoundationModule (copy), FoundationHeapRowModule (copy), FormatHeapComparisonValueModule (copy), GraphEntryFrameHeight (copy), DepthIndent (copy), ValueCellWidth (copy), CellPadding (copy), TooltipModule (copy), BannerButtonModule (copy), CellLabelModule (copy)
+	if FFlagLuauHeapProfilerFoundationUIModule then
+		local Props = p3.props
+		local Data = Props.data
+		local Compare = Props.compare
+		local Tokens = Props.tokens
+		local Name = if Data.Name and Data.Name ~= "" then Data.Name elseif Props.depth == 0 then "<root>" else "<anonymous>"
+		local Source = if Data.Source and Data.Source ~= "" then Data.Source else Name
+		local IsExpandable: boolean = #Data.Children > 0 or (if Compare == nil then Props.customButtonPress ~= nil else #Compare.Children > 0 or Props.customButtonPress ~= nil)
+		
+		return RoactModule.createElement(FoundationModule.View, {
+			tag = "col size-full-0 auto-y",
+			Size = Props.size,
+			LayoutOrder = Props.layoutOrder
 		}, {
-			name = RoactModule.createElement(CellLabelModule, {
-				textWrapped = false,
-				text = Name,
-				size = UDim2.new(UDim.new(1 - ValueCellWidth * #list, -(CellPadding + ScaledDepth)), UDim.new(1, 0)),
-				pos = UDim2.new(0, CellPadding + ScaledDepth, 0, 0),
-				textTruncate = Enum.TextTruncate.SplitWord
+			Row = RoactModule.createElement(FoundationHeapRowModule, {
+				reserveChevron = true,
+				layoutOrder = -1,
+				tokens = Tokens,
+				name = Name,
+				values = {
+					FormatHeapComparisonValueModule(Data.TotalSize, if Compare then Compare.TotalSize else nil, Tokens),
+					FormatHeapComparisonValueModule(Data.Size, if Compare then Compare.Size else nil, Tokens)
+				},
+				depth = Props.depth,
+				isExpandable = IsExpandable,
+				isExpanded = p3.state.expanded,
+				onActivated = if IsExpandable then Props.customButtonPress or p3.onButtonPress else nil,
+				tooltipText = if Source == Name and not p3.state.nameTruncated then nil else Source,
+				nameSize = p3.state.nameSize,
+				onNameSizeChanged = p3.onNameSizeChanged,
+				nameRef = p3.onNameRefChanged
 			}),
-			values = RoactModule.createFragment(p3:renderValues(list))
-		}),
-		children = RoactModule.createFragment(p3:renderChildren(Data.Children, if Compare then Compare.Children else nil))
-	})
+			Children = RoactModule.createFragment(p3:renderChildren(Data.Children, if Compare then Compare.Children else nil))
+		})
+	else
+		local Props = p3.props
+		local Depth = Props.depth
+		local ScaledDepth = Depth * DepthIndent
+		local Data = Props.data
+		local Compare = Props.compare
+		local list = {
+			if Compare and Compare.TotalSize ~= Data.TotalSize then string.format("%d <font color=\"#%s\">(%s%d)</font>", Data.TotalSize, if Data.TotalSize < Compare.TotalSize then "0f0" else "f00", if Data.TotalSize < Compare.TotalSize then "" else "+", Data.TotalSize - Compare.TotalSize) else string.format("%.0f", Data.TotalSize),
+			if Compare and Compare.Size ~= Data.Size then string.format("%d <font color=\"#%s\">(%s%d)</font>", Data.Size, if Data.Size < Compare.Size then "0f0" else "f00", if Data.Size < Compare.Size then "" else "+", Data.Size - Compare.Size) else string.format("%.0f", Data.Size)
+		}
+		local Root: string = if Depth == 0 then "<root>" else "<anonymous>"
+		local Name = if Data.Name and #Data.Name ~= 0 then Data.Name else Root
+		local Source = if Data.Source and #Data.Source ~= 0 then Data.Source else Name
+		
+		return RoactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			Size = Props.size or UDim2.new(1, 0, 0, GraphEntryFrameHeight),
+			LayoutOrder = Props.layoutOrder or 0,
+			AutomaticSize = Enum.AutomaticSize.Y
+		}, {
+			tooltip = if p3.state.showTooltip then RoactModule.createElement(TooltipModule, { text = Source, pos = p3.state.tooltipPos }) else nil,
+			layout = RoactModule.createElement("UIListLayout", {
+				FillDirection = Enum.FillDirection.Vertical,
+				HorizontalAlignment = Enum.HorizontalAlignment.Right,
+				SortOrder = Enum.SortOrder.LayoutOrder
+			}),
+			button = RoactModule.createElement(BannerButtonModule, {
+				layoutOrder = -1,
+				size = UDim2.new(1, 0, 0, GraphEntryFrameHeight),
+				inset = ScaledDepth,
+				isExpanded = p3.state.expanded,
+				isExpandable = #Data.Children ~= 0 or (if Compare == nil then Props.customButtonPress ~= nil else #Compare.Children ~= 0 or Props.customButtonPress ~= nil),
+				onButtonPress = if Props.customButtonPress then Props.customButtonPress else p3.onButtonPress,
+				onMouseEnter = p3.onMouseEnter,
+				onMouseLeave = p3.onMouseLeave,
+				onMouseMove = p3.onMouseMove
+			}, {
+				name = RoactModule.createElement(CellLabelModule, {
+					textWrapped = false,
+					text = Name,
+					size = UDim2.new(UDim.new(1 - ValueCellWidth * #list, -(CellPadding + ScaledDepth)), UDim.new(1, 0)),
+					pos = UDim2.new(0, CellPadding + ScaledDepth, 0, 0),
+					textTruncate = Enum.TextTruncate.SplitWord
+				}),
+				values = RoactModule.createFragment(p3:renderValues(list))
+			}),
+			children = RoactModule.createFragment(p3:renderChildren(Data.Children, if Compare then Compare.Children else nil))
+		})
+	end
 end
 
 return LuauHeapViewEntry
