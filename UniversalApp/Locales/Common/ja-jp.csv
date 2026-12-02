@@ -339,8 +339,10 @@ Authentication.Login.Button.UseDifferentRobloxAccount,別のRobloxアカウン�
 Authentication.Login.Button.XboxAccountSwitcher,Xboxアカウントを切りかえる
 Authentication.Login.Description.AccountSelectorHelp,すべての関連アカウントがここに表示されています。
 Authentication.Login.Description.ChooseHowToPlay,プレイ方法を選択
+Authentication.Login.Description.ChooseSignInMethod,{username}さんのアカウントへのログイン方法を選択してください。
 Authentication.Login.Description.DownloadNewVersion,このRobloxのバージョンは、お持ちのアカウントではご利用いただけません。続けるには正しいバージョンをダウンロードしてください。
 Authentication.Login.Description.EnterOneTimeCodeHelpV2,{email} に送信されたコードを入力
+Authentication.Login.Description.EnterPassword,{username}さんのパスワードを入力してください。
 Authentication.Login.Description.GetOneTimeCodeHelp,あなたのアカウントで認証済みのメールアドレスを入力し、ワンタイムコード（一回のみ使用可）を受け取ります。
 Authentication.Login.Description.LeaveAccountSetup,この画面を閉じると、Robloxアカウントの設定は完了しません。
 Authentication.Login.Description.PasskeyDescription,お持ちのアカウントには、パスワードよりもセキュリティが強力なログイン方法であるパスキーがついています。このデバイスでは指紋、顔認証、または画面ロックを使用できます。
@@ -354,6 +356,7 @@ Authentication.Login.Description.VerificationCodeSentTo,Robloxアカウントが
 Authentication.Login.Error.PasskeyOnlyAccount,アカウントにはログイン用のパスキーが設定されています。パスキーでログインするか、アカウントを回復してください。
 Authentication.Login.Error.PlatformAccountConnectionFailure,プラットフォーム用アカウントを確認できません。後でもう一度お試しください。
 Authentication.Login.Header.LeaveAccountSetup,アカウントの設定をやめますか？
+Authentication.Login.Header.SignInToAddProvider,ログインして{provider}を追加
 Authentication.Login.Header.YouAlreadyHaveAnAccount,すでにアカウントを持っている
 Authentication.Login.Heading.EnterYourCode,
 Authentication.Login.Heading.GetStarted,始める
@@ -466,6 +469,9 @@ Authentication.Passkey.Label.UpsellErrorTitle,
 Authentication.Passkey.Label.UpsellTitle,パスキーで素早くログイン
 Authentication.Passkey.Label.UpsellToastPageTitle,完了！パスキーが作成されました
 Authentication.Passkey.Label.UpsellToastTitle,パスキーを作成できました！
+Authentication.Pioneer.Action.BrowseOnRoblox,Robloxを閲覧
+Authentication.Pioneer.Description.GameNotAvailableOtherGames,このゲームを利用できません。Robloxでプレイできる他のゲームを見つけてください。
+Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,お使いのアカウントは、このゲームの最低年齢を満たしていません。Robloxで、引き続き他のゲームをプレイしてください。
 Authentication.Pioneer.Heading.GameUnavailable,ゲームはプレイできません
 Authentication.Pioneer.Heading.NotAvailableForAge,あなたの年齢では利用できません
 Authentication.ResetPassword.Response.ResetPasswordStarted,続ける前に、パスワードをリセットする必要があります。
@@ -1971,7 +1977,7 @@ Feature.Avatar.Heading.DeleteCharacter,このキャラクターを削除しま�
 Feature.Avatar.Heading.DuplicateCharacter,キャラクターを複製
 Feature.Avatar.Heading.Emotes,リアクション
 Feature.Avatar.Heading.Expired,有効期限切れ
-Feature.Avatar.Heading.Filter,並べ替え
+Feature.Avatar.Heading.Filter,フィルター
 Feature.Avatar.Heading.Filters,
 Feature.Avatar.Heading.LooksAvatarSaved,アバターを保存しました！
 Feature.Avatar.Heading.LooksCharacterSaved,キャラクターを保存しました！
@@ -1989,7 +1995,7 @@ Feature.Avatar.Heading.SetNameDuplicate,名前を複製
 Feature.Avatar.Heading.SetNameNotAllowed,許可されない名前です
 Feature.Avatar.Heading.SetUpdateFailed,セットを更新できませんでした
 Feature.Avatar.Heading.SharePublicAvatar,アバターを共有
-Feature.Avatar.Heading.SortBy,並べ替え:
+Feature.Avatar.Heading.SortBy,並べ替え
 Feature.Avatar.Heading.UsedName,使用済みの名前
 Feature.Avatar.Heading.WearConfirmation,アイテムを装備
 Feature.Avatar.HeroWidget.BundleHeadlessTitle,ヘッドレス・ホースマンを入手するラストチャンス
@@ -2722,7 +2728,7 @@ Feature.Build.Label.DeveloperProducts,
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,わかりやすい結果
 Feature.Build.Label.Error,
-Feature.Build.Label.Filters,フィルター
+Feature.Build.Label.Filters,
 Feature.Build.Label.Free,無料
 Feature.Build.Label.FreeBuildUsage,無料のビルド使用量
 Feature.Build.Label.Friends,
@@ -2934,6 +2940,7 @@ Feature.Build.Message.InvitesLoadFailed,招待を読み込めませんでした
 Feature.Build.Message.LimitBelowSpend,今日すでに{ALREADY_SPENT} Robuxを使用しました。それ以上の限度額を設定してください。
 Feature.Build.Message.LinkCopied,リンクをクリップボードにコピーしました。
 Feature.Build.Message.LoadingVersions,バージョン履歴を読み込み中...
+Feature.Build.Message.MakeGamesByChatting,ゲームのアイデアをお持ちですか？もうすぐ、チャットするだけでそれを実現できるようになります。
 Feature.Build.Message.NoAssetsFound,ここにはまだアセットがありません。
 Feature.Build.Message.NoCapturesAvailable,まだ切り抜きはありません
 Feature.Build.Message.NoDescriptionProvided,詳細がありません。
@@ -2997,6 +3004,7 @@ Feature.Build.Title.AdsStatsEmptyFree,最初の広告を作成する
 Feature.Build.Title.ArchiveThisGame,このゲームをアーカイブしますか？
 Feature.Build.Title.AssetLibrary,ライブラリ
 Feature.Build.Title.Audience,オーディエンス
+Feature.Build.Title.BuildComingSoon,ビルドがまもなく登場します
 Feature.Build.Title.BuildQuestion,ビルドから質問があります
 Feature.Build.Title.BuildQuestions,ビルドからいくつか質問があります
 Feature.Build.Title.BuildUnavailable,ビルドは利用できません
@@ -3025,6 +3033,7 @@ Feature.Build.Title.NoMonetizationPasses,まだパスを作成していません
 Feature.Build.Title.NoMonetizationProducts,ゲーム内で収益を獲得
 Feature.Build.Title.NoMonetizationSubscriptions,まだ定期購入を作成していません
 Feature.Build.Title.NoRobuxForUsage,ビルド使用量に使えるRobuxが残っていません
+Feature.Build.Title.PastedText,貼り付けたテキスト
 Feature.Build.Title.PickCampaign,期間を選択
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,一部の友達を早期テスターとして追加できませんでした。
@@ -3046,7 +3055,7 @@ Feature.Build.Title.VersionInfo,バージョン情報
 Feature.Build.Title.VersionNumber,バージョン{VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,含まれるもの
-Feature.BuyRobux.Action.ContentPersonalization,コンテンツのパーソナライズ機能
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.BuyRobux.Heading.Banner,
 Feature.BuyRobux.Heading.PendingTransfers,保留中のRobux
 Feature.BuyRobux.Label.MyFriendsWithCount,自分の友達（{count}人）
@@ -3900,7 +3909,7 @@ Feature.Friends.Error.UserBlockedError,ブロックされているため、あ�
 Feature.Friends.Error.UserNotPassedCaptcha,Captcha 認証をクリアしていません。
 Feature.Friends.Feature.Friends.Heading.AddFriends,
 Feature.Friends.Heading.Activities,
-Feature.Friends.Heading.FilterBy,並べ替え：
+Feature.Friends.Heading.FilterBy,
 Feature.Friends.Heading.Friends,
 Feature.Friends.Label.AddFriendVPC,この信頼する友達を追加するには、保護者の許可が必要です。
 Feature.Friends.Label.All,
@@ -4142,8 +4151,10 @@ Feature.GameJoin.Description.DifferentServer,別のサーバーで開始しま�
 Feature.GameJoin.Label.PlayTogether,一緒にプレイできます
 Feature.GameJoin.Label.PlayTogetherSoon,もうすぐ一緒にプレイできるようになります
 Feature.GameJoin.Label.Played,プレイ済み
+Feature.GameJoin.Label.PlayedExperience,<b>{experienceName}</b>プレイ済み
 Feature.GameJoin.Label.PlayedWith,一緒にプレイした人：
 Feature.GameJoin.Label.RecentCoplay,最近一緒にプレイしました
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b>は<b>{experienceName}</b>をプレイ済み
 Feature.GamePage.Action.BackToTop,トップに戻る
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -4220,7 +4231,6 @@ Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,説明文がありません。
 Feature.Groups.Label.Owned,所有中
 Feature.Groups.Label.PreviousNames,古いコミュニティ名
 Feature.Groups.Label.Replies,
@@ -4871,6 +4881,7 @@ Feature.NotApproved.Label.AbuseType.GangImages,ギャングの画像
 Feature.NotApproved.Label.AbuseType.Grooming,わいせつ目的の児童の手なづけ行為
 Feature.NotApproved.Label.AbuseType.Harassment,ハラスメント（嫌がらせ）
 Feature.NotApproved.Label.AbuseType.HiddenMessageClothing,隠されたメッセージのついた服
+Feature.NotApproved.Label.AbuseType.IPViolation.NoteV2,著作権侵害の申し立てがあったため、あなたのコンテンツが削除されました。異議申し立ての送信方法を含む詳細については、Robloxまたは認証済みメールアドレスの受信トレイをご確認ください。
 Feature.NotApproved.Label.AbuseType.IllegalandRegulatedContent,違法・規制されたコンテンツ
 Feature.NotApproved.Label.AbuseType.IllicitSubstance,非合法な薬物
 Feature.NotApproved.Label.AbuseType.Impersonation,なりすまし
@@ -5859,6 +5870,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + そ�
 Feature.UniversalShareSheet.Response.SharedMessage,メッセージが送信されました
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + その他{N}件
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,このゲーム上では、これ以上は無料のプライベートサーバーを持つことができません。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,これ以上、無料プライベートサーバーを持つことはできません。まず、他のサーバーを無効化してください。
 Feature.VerificationUpsell.Action.AddPhone,

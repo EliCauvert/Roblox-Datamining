@@ -339,8 +339,10 @@ Authentication.Login.Button.UseDifferentRobloxAccount,Gunakan akun Roblox lain
 Authentication.Login.Button.XboxAccountSwitcher,Ganti akun Xbox
 Authentication.Login.Description.AccountSelectorHelp,Semua akun terkait kamu ada di sini.
 Authentication.Login.Description.ChooseHowToPlay,Pilih cara bermain yang kamu inginkan
+Authentication.Login.Description.ChooseSignInMethod,Pilih cara log in ke {username}.
 Authentication.Login.Description.DownloadNewVersion,Versi Roblox ini tidak tersedia untuk akunmu. Download versi yang sesuai untuk melanjutkan.
 Authentication.Login.Description.EnterOneTimeCodeHelpV2,Masukkan kode yang baru saja kami kirim ke: {email}
+Authentication.Login.Description.EnterPassword,Masukkan password untuk {username}.
 Authentication.Login.Description.GetOneTimeCodeHelp,Masukkan email terverifikasi di akun kamu untuk menerima kode sekali pakai.
 Authentication.Login.Description.LeaveAccountSetup,"Jika kamu keluar sekarang, akun Roblox-mu tidak akan selesai."
 Authentication.Login.Description.PasskeyDescription,"Akunmu memiliki passkey, yaitu metode log in yang lebih aman daripada password. Kamu bisa menggunakan sidik jari, wajah, atau kunci layar untuk log in di perangkat ini."
@@ -354,6 +356,7 @@ Authentication.Login.Description.VerificationCodeSentTo,"Jika ada akun Roblox, k
 Authentication.Login.Error.PasskeyOnlyAccount,Akunmu hanya memiliki passkey yang diatur untuk log in. Coba log in dengan passkey atau pulihkan akunmu.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Tidak dapat memverifikasi akun platform. Coba lagi nanti.
 Authentication.Login.Header.LeaveAccountSetup,Keluar dari proses pengaturan akun?
+Authentication.Login.Header.SignInToAddProvider,Log in untuk menambahkan {provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Kamu sudah punya akun
 Authentication.Login.Heading.EnterYourCode,Masukkan kodemu
 Authentication.Login.Heading.GetStarted,Memulai
@@ -466,6 +469,9 @@ Authentication.Passkey.Label.UpsellErrorTitle,Coba lagi
 Authentication.Passkey.Label.UpsellTitle,Log in lebih cepat dengan passkey
 Authentication.Passkey.Label.UpsellToastPageTitle,Passkey berhasil dibuat
 Authentication.Passkey.Label.UpsellToastTitle,
+Authentication.Pioneer.Action.BrowseOnRoblox,Jelajahi di Roblox
+Authentication.Pioneer.Description.GameNotAvailableOtherGames,Game ini tidak tersedia untukmu. Kamu masih bisa menemukan game lain untuk dimainkan di Roblox.
+Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,Akunmu tidak memenuhi usia minimum untuk game ini. Kamu masih bisa memainkan game lain di Roblox.
 Authentication.Pioneer.Heading.GameUnavailable,Game tidak tersedia
 Authentication.Pioneer.Heading.NotAvailableForAge,Tidak tersedia untuk usiamu
 Authentication.ResetPassword.Response.ResetPasswordStarted,Kamu harus mereset password sebelum melanjutkan.
@@ -2934,6 +2940,7 @@ Feature.Build.Message.InvitesLoadFailed,Tidak dapat me-load undangan
 Feature.Build.Message.LimitBelowSpend,Kamu sudah menghabiskan {ALREADY_SPENT} Robux hari ini. Tetapkan batas setidaknya sebesar jumlah tersebut.
 Feature.Build.Message.LinkCopied,Link disalin ke clipboard.
 Feature.Build.Message.LoadingVersions,Me-load riwayat versi...
+Feature.Build.Message.MakeGamesByChatting,Punya ide game? Sebentar lagi kamu bisa mewujudkannya hanya dengan chat.
 Feature.Build.Message.NoAssetsFound,Belum ada aset di sini.
 Feature.Build.Message.NoCapturesAvailable,Belum ada media
 Feature.Build.Message.NoDescriptionProvided,Tidak ada deskripsi yang diberikan.
@@ -2997,6 +3004,7 @@ Feature.Build.Title.AdsStatsEmptyFree,Buat iklan pertamamu
 Feature.Build.Title.ArchiveThisGame,Arsipkan game ini?
 Feature.Build.Title.AssetLibrary,Perpustakaan
 Feature.Build.Title.Audience,Audiens
+Feature.Build.Title.BuildComingSoon,Build akan segera hadir
 Feature.Build.Title.BuildQuestion,Build memiliki pertanyaan
 Feature.Build.Title.BuildQuestions,Build memiliki beberapa pertanyaan
 Feature.Build.Title.BuildUnavailable,Build tidak tersedia
@@ -3025,6 +3033,7 @@ Feature.Build.Title.NoMonetizationPasses,Kamu belum membuat Pas
 Feature.Build.Title.NoMonetizationProducts,Mulai hasilkan pendapatan di game-mu
 Feature.Build.Title.NoMonetizationSubscriptions,Kamu belum membuat Subscription
 Feature.Build.Title.NoRobuxForUsage,Tidak ada Robux yang tersisa untuk penggunaan Build
+Feature.Build.Title.PastedText,Teks yang ditempel
 Feature.Build.Title.PickCampaign,Pilih durasi
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,Kami tidak dapat menambahkan beberapa teman sebagai penguji tahap awal:
@@ -3046,7 +3055,7 @@ Feature.Build.Title.VersionInfo,Informasi versi
 Feature.Build.Title.VersionNumber,Versi {VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,Dapat apa saja?
-Feature.BuyRobux.Action.ContentPersonalization,Personalisasi konten
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.BuyRobux.Heading.Banner,
 Feature.BuyRobux.Heading.PendingTransfers,Robux Pending
 Feature.BuyRobux.Label.MyFriendsWithCount,Teman saya ({count})
@@ -4140,8 +4149,10 @@ Feature.GameJoin.Description.DifferentServer,Kamu akan memulai di server yang be
 Feature.GameJoin.Label.PlayTogether,Kamu bisa bermain bersama
 Feature.GameJoin.Label.PlayTogetherSoon,Kamu bisa segera bermain bersama
 Feature.GameJoin.Label.Played,pernah dimainkan
+Feature.GameJoin.Label.PlayedExperience,pernah memainkan <b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,Baru-baru ini kalian bermain bersama
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> pernah memainkan <b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,Kembali ke atas
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -4218,7 +4229,6 @@ Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,anggota
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,Belum ada bio.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Nama sebelumnya
 Feature.Groups.Label.Replies,balasan
@@ -4870,6 +4880,7 @@ Feature.NotApproved.Label.AbuseType.GangImages,Gambar Gangster
 Feature.NotApproved.Label.AbuseType.Grooming,Grooming
 Feature.NotApproved.Label.AbuseType.Harassment,Pelecehan
 Feature.NotApproved.Label.AbuseType.HiddenMessageClothing,Pakaian dengan Pesan Tersembunyi
+Feature.NotApproved.Label.AbuseType.IPViolation.NoteV2,"Kontenmu telah dihapus karena adanya pemberitahuan penghapusan hak cipta. Lihat informasi selengkapnya di inbox Roblox atau email terverifikasimu, termasuk cara mengajukan banding."
 Feature.NotApproved.Label.AbuseType.IllegalandRegulatedContent,Konten Ilegal dan Teregulasi
 Feature.NotApproved.Label.AbuseType.IllicitSubstance,Obat Terlarang
 Feature.NotApproved.Label.AbuseType.Impersonation,Peniruan (Impersonation)
@@ -5859,6 +5870,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 la
 Feature.UniversalShareSheet.Response.SharedMessage,Pesan terkirim
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Beberapa pesan terkirim
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} lainnya
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Jumlah server privat gratis di game ini sudah mencapai maksimum.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Jumlah server privat gratis sudah mencapai maksimum. Nonaktifkan beberapa server lainnya terlebih dahulu.
 Feature.VerificationUpsell.Action.AddPhone,

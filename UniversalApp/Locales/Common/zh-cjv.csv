@@ -331,10 +331,10 @@ Authentication.Login.Button.UseDifferentRobloxAccount,使用其他 Roblox 帐户
 Authentication.Login.Button.XboxAccountSwitcher,切换 Xbox 帐户
 Authentication.Login.Description.AccountSelectorHelp,你所有的关联帐户都在此列出。
 Authentication.Login.Description.ChooseHowToPlay,选择你的游玩方式
-Authentication.Login.Description.ChooseSignInMethod,
+Authentication.Login.Description.ChooseSignInMethod,选择登录至{username}的方式。
 Authentication.Login.Description.DownloadNewVersion,你的帐户无法使用此版本的 Roblox。请下载正确版本以继续。
 Authentication.Login.Description.EnterOneTimeCodeHelpV2,请输入我们发送至 {email} 的验证码
-Authentication.Login.Description.EnterPassword,
+Authentication.Login.Description.EnterPassword,输入{username}的密码。
 Authentication.Login.Description.GetOneTimeCodeHelp,请输入你帐户中已验证的电子邮件来接收一次性验证码。
 Authentication.Login.Description.LeaveAccountSetup,如果现在离开，你的 Roblox 帐户将无法完成设置。
 Authentication.Login.Description.PasskeyDescription,你的帐户有通行密钥，这是比密码更安全地登录方式。你可以使用指纹、面部或屏幕锁定在此设备上登录。
@@ -348,6 +348,7 @@ Authentication.Login.Description.VerificationCodeSentTo,如果 Roblox 帐户存�
 Authentication.Login.Error.PasskeyOnlyAccount,你的帐户只设置了登录密码。请尝试使用你的通行密钥登录，或恢复你的帐户。
 Authentication.Login.Error.PlatformAccountConnectionFailure,无法验证平台帐户。请稍后重试。
 Authentication.Login.Header.LeaveAccountSetup,离开帐户设置页面？
+Authentication.Login.Header.SignInToAddProvider,登录并添加{provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,你已有帐户
 Authentication.Login.Heading.EnterYourCode,
 Authentication.Login.Heading.GetStarted,开始
@@ -460,8 +461,9 @@ Authentication.Passkey.Label.UpsellErrorTitle,
 Authentication.Passkey.Label.UpsellTitle,使用通行密钥更快登录
 Authentication.Passkey.Label.UpsellToastPageTitle,成功！通行密钥已创建
 Authentication.Passkey.Label.UpsellToastTitle,已成功创建通行密钥！
-Authentication.Pioneer.Description.GameNotAvailableOtherGames,
-Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,
+Authentication.Pioneer.Action.BrowseOnRoblox,在 Roblox 上浏览
+Authentication.Pioneer.Description.GameNotAvailableOtherGames,此游戏不适用于你。你仍然可以在 Roblox 上找到其他游戏来游玩。
+Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,你的帐户未达到此游戏的最低年龄要求。你仍然可以在 Roblox 上玩其他游戏。
 Authentication.Pioneer.Heading.GameUnavailable,游戏不可用
 Authentication.Pioneer.Heading.NotAvailableForAge,不适用于你的年龄段
 Authentication.ResetPassword.Response.ResetPasswordStarted,继续之前，你必须重置你的密码。
@@ -877,7 +879,7 @@ Common.UGCValidation.ErrorLabel.HrdProperties_PropertyOutOfRange,“{jointName}�
 Common.UGCValidation.ErrorLabel.HrdProperties_UncontainedJoint,HRD 属性“{jointName}”被“{foundMeshName}”中的实例引用，但该属性不在所包含的列表中。如果你正在通过 Studio 发布内容，并且仅拥有虚拟形象级别的 HRD/DRD，请提交错误报告。
 Common.UGCValidation.ErrorLabel.HrdTposePosition,接头“{jointName}”的 TposeAdjustment 位置超出可接受的范围。请将偏移量减小到 +/-({offsetLimit}) 以内。
 Common.UGCValidation.ErrorLabel.HrdTposeRotation,接头“{jointName}”的 TposeAdjustment 偏离建议的方向{expectedOrientation}超过 {degLimit} 度。
-Common.UGCValidation.ErrorLabel.InstanceTagsFound,以下实例带有标签，但市集素材不能有任何标签：{ProblematicDescendantPaths}
+Common.UGCValidation.ErrorLabel.InstanceTagsFound,以下实例带有标签，但商城素材不能有任何标签：{ProblematicDescendantPaths}
 Common.UGCValidation.ErrorLabel.InstanceTreeBannedClass,“{InstancePath}”的类型为“{ClassName}”，商城素材不允许使用此类型。
 Common.UGCValidation.ErrorLabel.InstanceTreeBannedName,“{InstancePath}”的名称为保留名称，商城素材无法使用。
 Common.UGCValidation.ErrorLabel.InternalError,由于内部错误，无法正确验证你的素材。如果此问题仍然存在，请创建错误报告。ValidationJobId：{ValidationJobId}
@@ -1087,7 +1089,7 @@ CommonUI.Features.Label.Groups,社区
 CommonUI.Features.Label.Help,帮助
 CommonUI.Features.Label.HelpAndSafety,帮助和安全
 CommonUI.Features.Label.Home,首页
-CommonUI.Features.Label.Inventory,道具
+CommonUI.Features.Label.Inventory,道具库
 CommonUI.Features.Label.Learn,学习
 CommonUI.Features.Label.Licensing,正在授权
 CommonUI.Features.Label.LuobuRiderTerms,关于罗布乐思游戏的特殊规定
@@ -1171,8 +1173,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,Roblox 不久后将不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,从 2026 年 6 月 5 日起，Roblox 将不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox 不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,请安装并玩新发布的 PlayStation®5 版 Roblox。自 {date}起，PlayStation®5 版玩家将无法再玩 PlayStation®4 版 Roblox。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox 现已在 PlayStation®5 上推出
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,PlayStation®5 不再支持 PlayStation®4 版 Roblox。若要继续游玩，请下载新的 PlayStation®5 版 Roblox App。
@@ -1228,7 +1233,7 @@ CoreScripts.InGameMenu.Traversal.LeaveBody,你即将离开此游戏并返回“{
 CoreScripts.InGameMenu.Traversal.LeaveHeader,你要离开吗？
 CoreScripts.PremiumModal.Title.Error,错误
 CoreScripts.PublishAssetPrompt.ResultModalOk,确定
-CoreScripts.PublishAvatarPrompt.PurchaseCompleteDescription,完成后，你可以在你的道具栏中找到你的道具。
+CoreScripts.PublishAvatarPrompt.PurchaseCompleteDescription,完成后，你可以在你的道具库中找到你的道具。
 CoreScripts.PurchasePrompt.Button.OK,
 CoreScripts.PurchasePrompt.Button.Settings,
 CoreScripts.PurchasePrompt.CancelPurchase.Cancel,
@@ -2163,7 +2168,7 @@ Feature.Avatar.Label.PantsClassic,
 Feature.Avatar.Label.Photobooth,拍照亭
 Feature.Avatar.Label.ProfileFrames,边框
 Feature.Avatar.Label.ProfileFramesUnlockBanner,订阅 Plus，解锁边框
-Feature.Avatar.Label.Props,
+Feature.Avatar.Label.Props,道具
 Feature.Avatar.Label.Purchased,已购买
 Feature.Avatar.Label.QuickMenuCustomizeTitle,自定义选项
 Feature.Avatar.Label.QuickMenuLandingPageTitle,虚拟形象选项
@@ -2231,11 +2236,11 @@ Feature.Avatar.Label.Title.DeleteSingleAvatar,删除此虚拟形象吗？
 Feature.Avatar.Label.Title.DuplicateAvatar,复制虚拟形象
 Feature.Avatar.Label.Title.Emotes,表情动作
 Feature.Avatar.Label.Title.HeadAdjustment,
-Feature.Avatar.Label.Title.Inventory,道具库
+Feature.Avatar.Label.Title.Inventory,
 Feature.Avatar.Label.Title.MakeupLayering,妆容层叠
 Feature.Avatar.Label.Title.ManageAvatars,管理虚拟形象
 Feature.Avatar.Label.Title.MyAvatars,
-Feature.Avatar.Label.Title.MyInventory,我的道具栏
+Feature.Avatar.Label.Title.MyInventory,我的道具库
 Feature.Avatar.Label.Title.ProfilePhoto,个人资料照片
 Feature.Avatar.Label.Title.ReplaceAvatar,替换虚拟形象
 Feature.Avatar.Label.Title.Save,
@@ -2418,7 +2423,7 @@ Feature.AvatarBundleReceivedInteractiveAlert.Action.Ok,
 Feature.AvatarBundleReceivedInteractiveAlert.Action.TakeALook,
 Feature.AvatarBundleReceivedInteractiveAlert.BodyText.AddedToInventory,"{avatarName}已添加到你的物品栏中！
 你可以在{fontColorSpanStart}虚拟形象 > 自定义 > 角色 > 已购买{fontColorSpanEnd}下查看"
-Feature.AvatarBundleReceivedInteractiveAlert.BodyText.AddedToInventoryWithPath,"{avatarName}已添加到你的道具栏中！
+Feature.AvatarBundleReceivedInteractiveAlert.BodyText.AddedToInventoryWithPath,"{avatarName}已添加到你的道具库中！
 你可以在{fontColorSpanStart}{inventoryPath}{fontColorSpanEnd}下面找到"
 Feature.AvatarBundleReceivedInteractiveAlert.BodyText.BackAccessoriesInventoryPath,虚拟形象 > 自定义 > 配饰 > 背部
 Feature.AvatarBundleReceivedInteractiveAlert.BodyText.HeadAccessoriesInventoryPath,虚拟形象 > 自定义 > 配饰 > 头部
@@ -2937,7 +2942,7 @@ Feature.Build.Message.InvitesLoadFailed,无法加载邀请
 Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} Robux。设置的限额至少应达到该金额。
 Feature.Build.Message.LinkCopied,链接已复制到剪贴板。
 Feature.Build.Message.LoadingVersions,正在加载版本历史记录…
-Feature.Build.Message.MakeGamesByChatting,
+Feature.Build.Message.MakeGamesByChatting,有游戏创意吗？很快，你只需聊天就能将它变为现实。
 Feature.Build.Message.NoAssetsFound,这里尚无素材。
 Feature.Build.Message.NoCapturesAvailable,尚无截图
 Feature.Build.Message.NoDescriptionProvided,没有提供描述。
@@ -3001,7 +3006,7 @@ Feature.Build.Title.AdsStatsEmptyFree,创建你的第一个广告
 Feature.Build.Title.ArchiveThisGame,要将此游戏存档吗？
 Feature.Build.Title.AssetLibrary,库
 Feature.Build.Title.Audience,受众
-Feature.Build.Title.BuildComingSoon,
+Feature.Build.Title.BuildComingSoon,“构建”即将上线
 Feature.Build.Title.BuildQuestion,Build 提出了一个问题
 Feature.Build.Title.BuildQuestions,Build 提出了一些问题
 Feature.Build.Title.BuildUnavailable,Build 不可用
@@ -3030,7 +3035,7 @@ Feature.Build.Title.NoMonetizationPasses,你尚未创建任何游戏通行证
 Feature.Build.Title.NoMonetizationProducts,开始在你的游戏中赚取收入
 Feature.Build.Title.NoMonetizationSubscriptions,你尚未创建任何订阅
 Feature.Build.Title.NoRobuxForUsage,没有剩余的 Robux 可用于购买 Build 使用额度
-Feature.Build.Title.PastedText,
+Feature.Build.Title.PastedText,粘贴的文本
 Feature.Build.Title.PickCampaign,选择时长
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,我们无法将部分好友添加为初期测试玩家：
@@ -3052,7 +3057,7 @@ Feature.Build.Title.VersionInfo,版本信息
 Feature.Build.Title.VersionNumber,版本 {VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,包含哪些内容？
-Feature.BuyRobux.Action.ContentPersonalization,内容个性化
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.BuyRobux.Heading.Banner,购买罗宝
 Feature.BuyRobux.Heading.PendingTransfers,Robux（待处理）
 Feature.BuyRobux.Label.MyFriendsWithCount,我的好友（{count} 位）
@@ -4146,10 +4151,10 @@ Feature.GameJoin.Description.DifferentServer,你们将在不同的服务器上�
 Feature.GameJoin.Label.PlayTogether,你们可以一起游玩
 Feature.GameJoin.Label.PlayTogetherSoon,你们很快就可以一起游玩了
 Feature.GameJoin.Label.Played,玩过
-Feature.GameJoin.Label.PlayedExperience,
+Feature.GameJoin.Label.PlayedExperience,游玩过<b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,你们最近一起玩过
-Feature.GameJoin.Label.UserPlayedExperience,
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b>游玩过<b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,返回顶部
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -4226,7 +4231,6 @@ Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,暂时没有描述。
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,先前名称
 Feature.Groups.Label.Replies,
@@ -4416,7 +4420,7 @@ Feature.InExperienceShop.Label.Timer.Minute.Plural,
 Feature.InExperienceShop.Label.Timer.Minute.Singular,
 Feature.InExperienceShop.Label.Timer.Second.Plural,{number} 秒
 Feature.InExperienceShop.Label.Timer.Second.Singular,1 秒
-Feature.Item.Label.DeleteFromInventoryConfirmUndercaseDelete,确定要从你的道具栏中永久删除此道具吗？如果你改变主意，需要通过体验再次获得该道具。
+Feature.Item.Label.DeleteFromInventoryConfirmUndercaseDelete,确定要从你的道具库中永久删除此道具吗？如果你改变主意，需要通过体验再次获得该道具。
 Feature.Item.Label.DeleteFromInventoryPermanently,我们会将其永久从你的道具栏中移除。
 Feature.Item.Label.DeleteItemUndercase,删除道具
 Feature.Item.Label.DeleteThisItem,要删除此道具吗？
@@ -4443,7 +4447,7 @@ Feature.LocaleRestriction.Title.RobloxUnavailable,Roblox 不可用
 Feature.MarketplaceFAEUpsell.ActionBar.InfoText.PostFAE,年龄验证已完成，请领取你的免费道具。
 Feature.MarketplaceFAEUpsell.ActionBar.InfoText.PreFAE,完成年龄验证即可获得免费道具
 Feature.MarketplaceFAEUpsell.ActionBar.PrimaryButton.Text,
-Feature.MarketplaceFAEUpsell.Message.AgeCheckCompleteItem,年龄验证已完成。“{itemName}”将会在你的道具列表中。
+Feature.MarketplaceFAEUpsell.Message.AgeCheckCompleteItem,年龄验证已完成。“{itemName}”将会在你的道具库中。
 Feature.Moderation.Link.SupportForm,支持表格
 Feature.Moments.Action.AddMusic,添加音乐
 Feature.Moments.Action.AddSticker,添加贴纸
@@ -4610,6 +4614,7 @@ Feature.Moments.Label.PostRemovedBody,你发布的精彩瞬间违反了社区准
 Feature.Moments.Label.PostedOnDate,发布于 {date}
 Feature.Moments.Label.PublishingRodeoBody,此过程不会花太长时间。
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,
 Feature.Moments.Label.ReportReason.BreaksRules,此帖子违反了规定
 Feature.Moments.Label.ReportReason.IntellectualProperty,此帖侵犯了我的知识产权
 Feature.Moments.Label.ReportSubmittedBody,感谢你的反馈。
@@ -4881,6 +4886,7 @@ Feature.NotApproved.Label.AbuseType.GangImages,帮派图像
 Feature.NotApproved.Label.AbuseType.Grooming,诱拐
 Feature.NotApproved.Label.AbuseType.Harassment,骚扰行为
 Feature.NotApproved.Label.AbuseType.HiddenMessageClothing,衣服包含隐藏信息
+Feature.NotApproved.Label.AbuseType.IPViolation.NoteV2,由于收到版权下架通知，你的内容已被移除。请在你的 Roblox 或已验证的电子邮件收件箱中查看更多信息，包括如何提交申诉。
 Feature.NotApproved.Label.AbuseType.IllegalandRegulatedContent,非法或被管制内容
 Feature.NotApproved.Label.AbuseType.IllicitSubstance,违法物质
 Feature.NotApproved.Label.AbuseType.Impersonation,冒充
@@ -5102,6 +5108,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,纹身
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,重复内容
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,错误分类
 Feature.NotApproved.Label.Sublabel.UGCSpam,
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,
 Feature.NotApproved.Label.Suspension,封禁
 Feature.NotApproved.Label.Violation,违规行为
 Feature.NotApproved.Label.WhatHappened,这是怎么回事
@@ -5248,7 +5255,7 @@ Feature.Profile.Header.BuyWholeLook,购买整体造型
 Feature.Profile.Header.InspectAndBuy,“{username}”的虚拟形象
 Feature.Profile.Header.InspectAndBuy.BuySection,总计（{numberOfSelectedItems}/{totalNumberOfItems} 件道具）
 Feature.Profile.Header.InspectAndBuy.Tooltip,
-Feature.Profile.Header.Inventory,道具栏
+Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,名称已更新。
@@ -5873,7 +5880,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE}和另�
 Feature.UniversalShareSheet.Response.SharedMessage,信息已发送
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE}和另外 {N} 人
-Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.Library,资源库
 Feature.VIPServer.Message.TooManyFreeServersOnGame,你无法为此游戏添加更多免费私人服务器。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,您无法激活更多免费私人服务器。请先关闭一些其他的服务器。
 Feature.VerificationUpsell.Action.AddPhone,添加手机

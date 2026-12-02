@@ -339,8 +339,10 @@ Authentication.Login.Button.UseDifferentRobloxAccount,Ein anderes Roblox-Konto v
 Authentication.Login.Button.XboxAccountSwitcher,Xbox-Konto wechseln
 Authentication.Login.Description.AccountSelectorHelp,Alle deine zugehörigen Konten sind hier aufgeführt.
 Authentication.Login.Description.ChooseHowToPlay,"Wähle aus, wie du spielen möchtest"
+Authentication.Login.Description.ChooseSignInMethod,"Wähle eine Möglichkeit, dich bei {username} anzumelden."
 Authentication.Login.Description.DownloadNewVersion,"Diese Version von Roblox ist für dein Konto nicht verfügbar. Bitte lade die richtige Version herunter, um fortzufahren."
 Authentication.Login.Description.EnterOneTimeCodeHelpV2,"Gib den Code ein, den wir gerade an {email} gesendet haben"
+Authentication.Login.Description.EnterPassword,Gib das Passwort für {username} ein.
 Authentication.Login.Description.GetOneTimeCodeHelp,"Gib die auf deinem Konto verifizierte E-Mail ein, um einen einmaligen Code zu erhalten."
 Authentication.Login.Description.LeaveAccountSetup,"Wenn du jetzt gehst, wird dein Roblox-Konto nicht eingerichtet."
 Authentication.Login.Description.PasskeyDescription,"Dein Konto hat Passkey. Diese Anmeldemethode ist sicherer, als ein Passwort zu verwenden. Du kannst dich auf diesem Gerät mit deinem Fingerabdruck, deinem Gesicht oder der Bildschirmsperre anmelden."
@@ -354,6 +356,7 @@ Authentication.Login.Description.VerificationCodeSentTo,"Wenn das Roblox-Konto e
 Authentication.Login.Error.PasskeyOnlyAccount,"Für dein Konto ist nur ein Passkey für die Anmeldung eingerichtet. Versuche, dich mit deinem Passkey anzumelden, oder stelle dein Konto wieder her."
 Authentication.Login.Error.PlatformAccountConnectionFailure,Das Plattform-Konto kann nicht verifiziert werden. Bitte versuche es später erneut.
 Authentication.Login.Header.LeaveAccountSetup,Kontoeinrichtung verlassen?
+Authentication.Login.Header.SignInToAddProvider,"Melde dich an, um {provider} hinzuzufügen"
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Du hast schon ein Konto
 Authentication.Login.Heading.EnterYourCode,Gib deinen Code ein
 Authentication.Login.Heading.GetStarted,Loslegen
@@ -466,6 +469,9 @@ Authentication.Passkey.Label.UpsellErrorTitle,
 Authentication.Passkey.Label.UpsellTitle,Mit einem Passkey schneller anmelden
 Authentication.Passkey.Label.UpsellToastPageTitle,Erfolg! Passkey erstellt
 Authentication.Passkey.Label.UpsellToastTitle,Passkey erfolgreich erstellt!
+Authentication.Pioneer.Action.BrowseOnRoblox,Roblox durchstöbern
+Authentication.Pioneer.Description.GameNotAvailableOtherGames,Dieses Spiel ist für dich nicht verfügbar. Du kannst aber nach anderen Spielen auf Roblox suchen.
+Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,Dein Konto erfüllt nicht das Mindestalter für dieses Spiel. Du kannst aber andere Spiele auf Roblox spielen.
 Authentication.Pioneer.Heading.GameUnavailable,Spiel nicht verfügbar
 Authentication.Pioneer.Heading.NotAvailableForAge,Nicht für dein Alter verfügbar
 Authentication.ResetPassword.Response.ResetPasswordStarted,"Du musst dein Passwort zurücksetzen, bevor du fortfahren kannst."
@@ -2924,6 +2930,7 @@ Feature.Build.Message.InvitesLoadFailed,Einladungen konnten nicht geladen werden
 Feature.Build.Message.LimitBelowSpend,"Du hast heute bereits {ALREADY_SPENT} Robux ausgegeben. Lege ein Limit fest, das mindestens genauso hoch ist."
 Feature.Build.Message.LinkCopied,Link in Zwischenablage kopiert
 Feature.Build.Message.LoadingVersions,Versionsverlauf wird geladen …
+Feature.Build.Message.MakeGamesByChatting,Hast du eine Spielidee? Bald kannst du sie einfach durch Chatten verwirklichen.
 Feature.Build.Message.NoAssetsFound,Hier sind noch keine Objekte vorhanden.
 Feature.Build.Message.NoCapturesAvailable,Noch keine Aufnahmen
 Feature.Build.Message.NoDescriptionProvided,Keine Beschreibung vorhanden.
@@ -2987,6 +2994,7 @@ Feature.Build.Title.AdsStatsEmptyFree,Erstelle deine erste Werbung
 Feature.Build.Title.ArchiveThisGame,Dieses Spiel archivieren?
 Feature.Build.Title.AssetLibrary,Bibliothek
 Feature.Build.Title.Audience,Zielgruppe
+Feature.Build.Title.BuildComingSoon,Build ist bald verfügbar
 Feature.Build.Title.BuildQuestion,Build hat eine Frage
 Feature.Build.Title.BuildQuestions,Build hat ein paar Fragen
 Feature.Build.Title.BuildUnavailable,Build ist nicht verfügbar
@@ -3015,6 +3023,7 @@ Feature.Build.Title.NoMonetizationPasses,Du hast keine Pässe erstellt
 Feature.Build.Title.NoMonetizationProducts,"Beginne, in deinem Spiel Einnahmen zu erzielen"
 Feature.Build.Title.NoMonetizationSubscriptions,Du hast keine Abonnements erstellt
 Feature.Build.Title.NoRobuxForUsage,Keine Robux mehr für das Build-Kontingent übrig
+Feature.Build.Title.PastedText,Eingefügter Text
 Feature.Build.Title.PickCampaign,Dauer auswählen
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,Wir konnten einige Freunde nicht als Vorabtester hinzufügen:
@@ -3036,7 +3045,7 @@ Feature.Build.Title.VersionInfo,Versionsinformationen
 Feature.Build.Title.VersionNumber,Version {VERSION}
 Feature.Build.Title.Versions,Versionen
 Feature.Build.Title.WhatsIncluded,Was ist enthalten?
-Feature.BuyRobux.Action.ContentPersonalization,Inhaltsanpassung
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.BuyRobux.Heading.Banner,
 Feature.BuyRobux.Heading.PendingTransfers,Ausstehende Robux
 Feature.BuyRobux.Label.MyFriendsWithCount,Meine Freunde ({count})
@@ -4132,8 +4141,10 @@ Feature.GameJoin.Description.DifferentServer,Ihr werdet auf einem anderen Server
 Feature.GameJoin.Label.PlayTogether,Ihr könnt zusammen spielen
 Feature.GameJoin.Label.PlayTogetherSoon,Ihr könnt bald zusammen spielen
 Feature.GameJoin.Label.Played,Gespielt
+Feature.GameJoin.Label.PlayedExperience,hat <b>{experienceName}</b> gespielt
 Feature.GameJoin.Label.PlayedWith,Gespielt mit
 Feature.GameJoin.Label.RecentCoplay,Ihr habt kürzlich zusammen gespielt
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> hat <b>{experienceName}</b> gespielt 
 Feature.GamePage.Action.BackToTop,Zurück zum Seitenanfang
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -4210,7 +4221,6 @@ Feature.Groups.Label.Member,Mitglied
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,Noch keine Bio.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Vorherige Namen
 Feature.Groups.Label.Replies,
@@ -4862,6 +4872,7 @@ Feature.NotApproved.Label.AbuseType.GangImages,Bilder von Banden
 Feature.NotApproved.Label.AbuseType.Grooming,Grooming
 Feature.NotApproved.Label.AbuseType.Harassment,Belästigung
 Feature.NotApproved.Label.AbuseType.HiddenMessageClothing,Kleidung mit versteckten Nachrichten
+Feature.NotApproved.Label.AbuseType.IPViolation.NoteV2,"Dein Inhalt wurde aufgrund einer Mitteilung über urheberrechtlich geschützte Inhalte entfernt. Weitere Informationen, einschließlich einer Anleitung dazu, wie du Widerspruch einlegen kannst, findest du in deinem Roblox-Posteingang oder im Posteingang deiner verifizierten E-Mail-Adresse."
 Feature.NotApproved.Label.AbuseType.IllegalandRegulatedContent,Illegaler und regulierter Inhalt
 Feature.NotApproved.Label.AbuseType.IllicitSubstance,Illegale Substanzen
 Feature.NotApproved.Label.AbuseType.Impersonation,Sich als jemand anders ausgeben
@@ -5846,6 +5857,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 we
 Feature.UniversalShareSheet.Response.SharedMessage,Nachricht wurde gesendet
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Nachrichten wurden gesendet
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} weitere
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Du kannst keine zusätzlichen kostenlosen privaten Server für dieses Spiel haben.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Du kannst keine zusätzlichen aktiven kostenlosen privaten Server haben. Bitte deaktiviere erst einige deiner anderen Server.
 Feature.VerificationUpsell.Action.AddPhone,

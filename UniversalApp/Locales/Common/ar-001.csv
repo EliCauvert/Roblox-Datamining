@@ -322,8 +322,10 @@ Authentication.Login.Button.UseDifferentRobloxAccount,استخدِم حساب Ro
 Authentication.Login.Button.XboxAccountSwitcher,تبديل حساب Xbox
 Authentication.Login.Description.AccountSelectorHelp,كل حساباتك المرتبطة مدرجة هنا.
 Authentication.Login.Description.ChooseHowToPlay,اختر الطريقة التي تريد اللعب بها
+Authentication.Login.Description.ChooseSignInMethod,اختر طريقة لتسجيل الدخول إلى حساب {username}.
 Authentication.Login.Description.DownloadNewVersion,هذا الإصدار من منصّة Roblox غير متاح لحسابك. يُرجى تنزيل الإصدار الصحيح للمتابعة.
 Authentication.Login.Description.EnterOneTimeCodeHelpV2,أدخل الرمز الذي أرسلناه للتو إلى: {email}
+Authentication.Login.Description.EnterPassword,أدخل كلمة المرور الخاصة بحساب {username}.
 Authentication.Login.Description.GetOneTimeCodeHelp,أدخل بريدك الإلكتروني الذي تم التحقق منه في حسابك لتلقي رمز مرة واحدة.
 Authentication.Login.Description.LeaveAccountSetup,إذا غادرت الآن، فلن يتم إعداد حسابك على Roblox.
 Authentication.Login.Description.PasskeyDescription,يحتوي حسابك على مفتاح مرور، وهو طريقة تسجيل دخول أكثر أمانًا من كلمة المرور. يمكنك استخدام بصمة إصبعك أو وجهك أو قفل الشاشة لتسجيل الدخول على هذا الجهاز.
@@ -337,6 +339,7 @@ Authentication.Login.Description.VerificationCodeSentTo,إذا كان هناك �
 Authentication.Login.Error.PasskeyOnlyAccount,تم إعداد حسابك لتسجيل الدخول باستخدام مفتاح مرور فقط. جرِّب تسجيل الدخول باستخدام مفتاح المرور أو استعادة حسابك.
 Authentication.Login.Error.PlatformAccountConnectionFailure,يتعذّر التحقق من حساب المنصة. يُرجى إعادة المحاولة لاحقًا.
 Authentication.Login.Header.LeaveAccountSetup,هل تريد مغادرة إعداد الحساب؟
+Authentication.Login.Header.SignInToAddProvider,سجّل الدخول لإضافة {provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,لديك حساب بالفعل
 Authentication.Login.Heading.EnterYourCode,
 Authentication.Login.Heading.GetStarted,البدء
@@ -448,6 +451,9 @@ Authentication.Passkey.Label.UpsellErrorTitle,
 Authentication.Passkey.Label.UpsellTitle,تسجيل الدخول بشكلٍ أسرع باستخدام مفتاح مرور
 Authentication.Passkey.Label.UpsellToastPageTitle,اكتمل بنجاح! تم إنشاء مفتاح المرور
 Authentication.Passkey.Label.UpsellToastTitle,تم إنشاء مفتاح مرور بنجاح!
+Authentication.Pioneer.Action.BrowseOnRoblox,تصفّح Roblox
+Authentication.Pioneer.Description.GameNotAvailableOtherGames,هذه اللعبة غير متاحة لك. لا يزال بإمكانك العثور على ألعاب أخرى لتلعبها على Roblox.
+Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,لا يستوفي حسابك الحد الأدنى للعمر المطلوب لهذه اللعبة. لا يزال بإمكانك لعب ألعاب أخرى على Roblox.
 Authentication.Pioneer.Heading.GameUnavailable,اللعبة غير متاحة
 Authentication.Pioneer.Heading.NotAvailableForAge,غير متاحة لفئتك العمرية
 Authentication.ResetPassword.Response.ResetPasswordStarted,يجب عليك إعادة تعيين كلمة المرور الخاصة بك قبل المتابعة.
@@ -2870,6 +2876,7 @@ Feature.Build.Message.InvitesLoadFailed,تعذَّر تحميل الدعوات
 Feature.Build.Message.LimitBelowSpend,لقد أنفقت بالفعل {ALREADY_SPENT} من عملات Robux اليوم. عيّن حدًا لا يقل عن هذا المبلغ.
 Feature.Build.Message.LinkCopied,تم نسخ الرابط إلى الحافظة.
 Feature.Build.Message.LoadingVersions,جارٍ تحميل سجل الإصدارات...
+Feature.Build.Message.MakeGamesByChatting,لديك فكرة لعبة؟ قريبًا ستتمكن من تحويلها إلى واقع بمجرد الدردشة.
 Feature.Build.Message.NoAssetsFound,لا توجد أصول هنا حتى الآن.
 Feature.Build.Message.NoCapturesAvailable,لا توجد لقطات حتى الآن
 Feature.Build.Message.NoDescriptionProvided,لم يتم تقديم وصف.
@@ -2933,6 +2940,7 @@ Feature.Build.Title.AdsStatsEmptyFree,أنشئ إعلانك الأول
 Feature.Build.Title.ArchiveThisGame,هل تريد أرشفة هذه اللعبة؟
 Feature.Build.Title.AssetLibrary,المكتبة
 Feature.Build.Title.Audience,الجمهور
+Feature.Build.Title.BuildComingSoon,اقترب وصول Build
 Feature.Build.Title.BuildQuestion,لدى ميزة Build سؤال
 Feature.Build.Title.BuildQuestions,لدى ميزة Build بعض الأسئلة
 Feature.Build.Title.BuildUnavailable,ميزة Build غير متاحة
@@ -2961,6 +2969,7 @@ Feature.Build.Title.NoMonetizationPasses,لم تنشئ أي تذاكر
 Feature.Build.Title.NoMonetizationProducts,ابدأ الكسب في لعبتك
 Feature.Build.Title.NoMonetizationSubscriptions,لم تنشئ أي اشتراكات
 Feature.Build.Title.NoRobuxForUsage,لم يتبقَ أي عملات Robux لاستخدام ميزة Build
+Feature.Build.Title.PastedText,النص الملصق
 Feature.Build.Title.PickCampaign,اختَر مدة
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,تعذّر علينا إضافة بعض الأصدقاء كمختبري لعب مبكرين:
@@ -2982,7 +2991,7 @@ Feature.Build.Title.VersionInfo,معلومات الإصدار
 Feature.Build.Title.VersionNumber,الإصدار {VERSION}
 Feature.Build.Title.Versions,الإصدارات
 Feature.Build.Title.WhatsIncluded,ما الذي تشمله الحملة؟
-Feature.BuyRobux.Action.ContentPersonalization,تخصيص المحتوى
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.BuyRobux.Heading.Banner,شراء Robux
 Feature.BuyRobux.Heading.PendingTransfers,عملات Robux المعلقة
 Feature.BuyRobux.Label.MyFriendsWithCount,أصدقائي ({count})
@@ -3098,7 +3107,7 @@ Feature.Catalog.Label.BuyItems,شراء العناصر
 Feature.Catalog.Label.BuyPrice,سعر الشراء:
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,الفئة
-Feature.Catalog.Label.CategoryType,النوع
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,الشخصيات
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,اطلِّع على العناصر التي تجربها وأزلها هنا
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,سيؤدي هذا إلى إزالة كل العناصر غير المملوكة التي ترتديها من أفاتارك.
@@ -3329,7 +3338,7 @@ Feature.Catalog.Message.HoldingPolicyL1,ستخضع عمليات الشراء م�
 Feature.Catalog.Message.HoldingPolicyL2,بعد الشراء، تصير المبيعات الأصلية معلقة لمدة تصل إلى {purchaseDays} (يوم). لا يمكن إعادة بيع العنصر إلا بعد انتهاء مدة التعليق هذه وسوف يكون لإعادة البيع مهلة تعليق أيضًا تصل إلى {resaleDays} (يوم). يمكن لمستخدمي Premium فقط إعادة بيع العناصر.
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,قواعد تسعير العنصر تعتمد على نوعه
+Feature.Catalog.Message.PriceCouldBeDifferent,قواعد تسعير العنصر تعتمد على فئته
 Feature.Catalog.Message.ReportCatalogItemPhrase,يمكنك إرسال بلاغ إلى فريق الإشراف لدينا. سنراجع العنصر ونتخذ الإجراء المناسب.
 Feature.Catalog.Message.ResaleFeePolicy,"يتم تقاسم الإيرادات المتأتية من جميع معاملات ""المتجر""، بما في ذلك عمليات إعادة البيع، بين Roblox والمستخدمين المشاركين في عملية البيع. عندما تجري معاملة إعادة بيع ويوافق المشتري على سعرك المعروض، فإن {yourSharePercent}% من Robux التي يدفعها المشتري تذهب إليك بصفتك الموزع. و {robloxFeePercent}% الباقية تذهب إلى Roblox ومستخدمين آخرين بما في ذلك مصمم العنصر."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -3998,7 +4007,7 @@ Feature.GameDetails.Label.DontLikeGame,لا تعجبني هذه اللعبة
 Feature.GameDetails.Label.DontLikeImage,لا تعجبني هذه الصورة
 Feature.GameDetails.Label.Follow,اتبع
 Feature.GameDetails.Label.FriendsSeparator,، 
-Feature.GameDetails.Label.Genre,
+Feature.GameDetails.Label.Genre,النوع
 Feature.GameDetails.Label.GenreAdventure,مغامرة
 Feature.GameDetails.Label.GenreAll,
 Feature.GameDetails.Label.GenreBuilding,
@@ -4078,8 +4087,10 @@ Feature.GameJoin.Description.DifferentServer,ستبدأ في خادم مختلف
 Feature.GameJoin.Label.PlayTogether,يمكنكما اللعب معًا
 Feature.GameJoin.Label.PlayTogetherSoon,يمكنكما اللعب معًا قريبًا
 Feature.GameJoin.Label.Played,تم اللعب
+Feature.GameJoin.Label.PlayedExperience,لعب <b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,لعبتما معًا مؤخرًا
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> لعب <b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,العودة إلى الأعلى
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,برعاية
@@ -4156,7 +4167,6 @@ Feature.Groups.Label.Member,عضو
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,لم تتم إضافة سيرة ذاتية حتى الآن.
 Feature.Groups.Label.Owned,ملكك
 Feature.Groups.Label.PreviousNames,الأسماء السابقة
 Feature.Groups.Label.Replies,الردود
@@ -4808,6 +4818,7 @@ Feature.NotApproved.Label.AbuseType.GangImages,صور عصابات
 Feature.NotApproved.Label.AbuseType.Grooming,استمالة أطفال
 Feature.NotApproved.Label.AbuseType.Harassment,تحرش
 Feature.NotApproved.Label.AbuseType.HiddenMessageClothing,ملابس رسائل مخفية
+Feature.NotApproved.Label.AbuseType.IPViolation.NoteV2,تمت إزالة المحتوى الخاص بك بسبب إشعار بالإزالة لانتهاك حقوق الطبع والنشر. يُرجى الاطلاع على مزيد من المعلومات في صندوق الوارد على Roblox أو في بريدك الإلكتروني الموثّق، بما في ذلك كيفية تقديم استئناف.
 Feature.NotApproved.Label.AbuseType.IllegalandRegulatedContent,المحتوى غير القانوني والمنظم
 Feature.NotApproved.Label.AbuseType.IllicitSubstance,مادة غير مشروعة
 Feature.NotApproved.Label.AbuseType.Impersonation,انتحال شخصية
@@ -5796,6 +5807,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + شخ
 Feature.UniversalShareSheet.Response.SharedMessage,تم إرسال الرسالة
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,تم إرسال الرسائل
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} من الأشخاص الآخرين
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,لا يمكنك امتلاك المزيد من الخوادم الخاصة المجانية في هذه اللعبة.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,لا يمكنك الحصول على خوادم خاصة نشطة مجانية أكثر مما لديك. يرجى إلغاء تنشيط بعض الخوادم الأخرى أولاً.
 Feature.VerificationUpsell.Action.AddPhone,

@@ -357,6 +357,7 @@ Authentication.Login.Description.VerificationCodeSentTo,"If a Roblox account exi
 Authentication.Login.Error.PasskeyOnlyAccount,Your account only has a passkey set up for sign-in. Try signing in with your passkey or recover your account.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Cannot verify platform account. Please try again later.
 Authentication.Login.Header.LeaveAccountSetup,Leave account setup?
+Authentication.Login.Header.SignInToAddProvider,Sign in to add {provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,You already have an account
 Authentication.Login.Heading.EnterYourCode,Enter your code
 Authentication.Login.Heading.GetStarted,Get started
@@ -469,6 +470,7 @@ Authentication.Passkey.Label.UpsellErrorTitle,Try again
 Authentication.Passkey.Label.UpsellTitle,Sign in faster with a passkey
 Authentication.Passkey.Label.UpsellToastPageTitle,Success! Passkey created
 Authentication.Passkey.Label.UpsellToastTitle,Passkey created successfully!
+Authentication.Pioneer.Action.BrowseOnRoblox,Browse on Roblox
 Authentication.Pioneer.Description.GameNotAvailableOtherGames,This game isn't available for you. You can still find other games to play on Roblox.
 Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,Your account doesn't meet the minimum age for this game. You can still play other games on Roblox.
 Authentication.Pioneer.Heading.GameUnavailable,Game unavailable
@@ -1180,8 +1182,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,"In the near future, Roblox will no longer support iOS 13 Please upgrade your device to iOS 14 or higher to continue playing."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,"In the near future, Roblox will no longer support iOS {currentOsVersion}. Please upgrade your device to iOS {minimumOsVersion} or higher to continue playing."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,"Starting on June 5th, 2026, Roblox will no longer support iOS 13. Please upgrade your device to iOS 14 or higher to continue playing."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"Starting {date}, Roblox will no longer support iOS {currentOsVersion}. Please upgrade your device to iOS {minimumOsVersion} or higher to continue playing."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox no longer supports iOS 13. Please upgrade your device to iOS 14 or higher to continue playing.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox no longer supports iOS {currentOsVersion}. Please upgrade your device to iOS {minimumOsVersion} or higher to continue playing.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,Please install and play the newly released Roblox for PlayStation®5. Roblox for PlayStation®4 will be unavailable for players on PlayStation®5 beginning {date}.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox is now available for PlayStation®5
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,"The PlayStation®4 version of Roblox is no longer supported on PlayStation®5. To keep playing, please download the new Roblox app for PlayStation®5."
@@ -3176,7 +3181,7 @@ Feature.Catalog.Label.BuyItems,Buy items
 Feature.Catalog.Label.BuyPrice,Buy Price:
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,Category
-Feature.Catalog.Label.CategoryType,Type
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,Characters
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,See and remove items you're trying on here
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,This will remove all the unowned items you are wearing on your avatar.
@@ -3407,7 +3412,7 @@ Feature.Catalog.Message.HoldingPolicyL1,Purchases from resale will have a hold o
 Feature.Catalog.Message.HoldingPolicyL2,"After purchasing, original sales enter a hold for up to {purchaseDays} days. The item can only be resold after this holding period ends and resales will have a hold of up to {resaleDays} days. Only premium users can resell items."
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,Item type determines an item's pricing rules
+Feature.Catalog.Message.PriceCouldBeDifferent,Item category determines an item's pricing rules
 Feature.Catalog.Message.ReportCatalogItemPhrase,You can send a report to our moderation team. We will review the item and take appropriate action.
 Feature.Catalog.Message.ResaleFeePolicy,"The revenue from all Marketplace transactions, including resales, is shared between Roblox and the users involved in the transaction. For resales, this means that when a user accepts your price, {yourSharePercent}% of the Robux they pay will go to you as the reseller. The other {robloxFeePercent}% will go to Roblox and other users including the item creator."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -4236,7 +4241,6 @@ Feature.Groups.Label.Member,Member
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,member
 Feature.Groups.Label.MemberLowerCasePlural,members
-Feature.Groups.Label.NoBioYet,No bio yet.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Previous names
 Feature.Groups.Label.Replies,replies
@@ -4621,6 +4625,7 @@ Feature.Moments.Label.PostRemovedBody,The Moment you posted goes against our Com
 Feature.Moments.Label.PostedOnDate,Posted on {date}
 Feature.Moments.Label.PublishingRodeoBody,This shouldn't take too long.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,Recommended Moments
 Feature.Moments.Label.ReportReason.BreaksRules,This post breaks the rules
 Feature.Moments.Label.ReportReason.IntellectualProperty,This post infringes on my intellectual property
 Feature.Moments.Label.ReportSubmittedBody,Thanks for your feedback.
@@ -4892,6 +4897,7 @@ Feature.NotApproved.Label.AbuseType.GangImages,Gang Images
 Feature.NotApproved.Label.AbuseType.Grooming,Grooming
 Feature.NotApproved.Label.AbuseType.Harassment,Harassment
 Feature.NotApproved.Label.AbuseType.HiddenMessageClothing,Hidden Message Clothing
+Feature.NotApproved.Label.AbuseType.IPViolation.NoteV2,"Your content has been removed due to a copyright takedown notice. Please see more information in your Roblox or verified email inbox, including how to submit an appeal."
 Feature.NotApproved.Label.AbuseType.IllegalandRegulatedContent,Illegal and Regulated Content
 Feature.NotApproved.Label.AbuseType.IllicitSubstance,Illicit Substance
 Feature.NotApproved.Label.AbuseType.Impersonation,Impersonation
@@ -5113,6 +5119,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,Tattoos
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,Duplicate Content
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,Miscategorization
 Feature.NotApproved.Label.Sublabel.UGCSpam,
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,Unsafe Chat Behavior
 Feature.NotApproved.Label.Suspension,Suspension
 Feature.NotApproved.Label.Violation,Violation
 Feature.NotApproved.Label.WhatHappened,What happened

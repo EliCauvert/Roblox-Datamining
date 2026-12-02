@@ -339,8 +339,10 @@ Authentication.Login.Button.UseDifferentRobloxAccount,Sử dụng tài khoản R
 Authentication.Login.Button.XboxAccountSwitcher,Đổi tài khoản Xbox
 Authentication.Login.Description.AccountSelectorHelp,Tất cả các tài khoản từng liên kết của bạn được liệt kê ở đây.
 Authentication.Login.Description.ChooseHowToPlay,Chọn cách chơi mong muốn
+Authentication.Login.Description.ChooseSignInMethod,Chọn phương thắc đăng nhập vào tài khoản {username}.
 Authentication.Login.Description.DownloadNewVersion,Tài khoản của bạn không thể sử dụng phiên bản Roblox này. Vui lòng tải xuống phiên bản phù hợp để tiếp tục.
 Authentication.Login.Description.EnterOneTimeCodeHelpV2,Nhập mã chúng tôi vừa gửi đến: {email}
+Authentication.Login.Description.EnterPassword,Nhập mật khẩu cho {username}.
 Authentication.Login.Description.GetOneTimeCodeHelp,Nhập email đã xác minh cho tài khoản của bạn để nhận mã một lần.
 Authentication.Login.Description.LeaveAccountSetup,"Nếu rời khỏi ngay lúc này, tài khoản Roblox của bạn sẽ chưa được thiết lập."
 Authentication.Login.Description.PasskeyDescription,"Tài khoản của bạn có mã xác nhận, phương thức đăng nhập an toàn hơn mật khẩu. Bạn có thể sử dụng vân tay, khuôn mặt hoặc khóa màn hình để đăng nhập trên thiết bị này."
@@ -354,6 +356,7 @@ Authentication.Login.Description.VerificationCodeSentTo,"Nếu tài khoản Robl
 Authentication.Login.Error.PasskeyOnlyAccount,Tài khoản của bạn được thiết lập ở chế độ chỉ cho phép đăng nhập bằng khóa bảo mật. Hãy đăng nhập bằng khóa bảo mật hoặc tiến hành khôi phục tài khoản.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Không xác minh được tài khoản trên nền tảng. Vui lòng thử lại sau.
 Authentication.Login.Header.LeaveAccountSetup,Rời khỏi quá trình thiết lập tài khoản?
+Authentication.Login.Header.SignInToAddProvider,Đăng nhập để thêm {provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Bạn đã có tài khoản rồi
 Authentication.Login.Heading.EnterYourCode,Nhập mã của bạn
 Authentication.Login.Heading.GetStarted,Bắt đầu
@@ -466,6 +469,9 @@ Authentication.Passkey.Label.UpsellErrorTitle,
 Authentication.Passkey.Label.UpsellTitle,Đăng nhập nhanh hơn bằng mã xác nhận
 Authentication.Passkey.Label.UpsellToastPageTitle,Thành công! Đã tạo mã xác nhận
 Authentication.Passkey.Label.UpsellToastTitle,Đã tạo thành công mã xác nhận!
+Authentication.Pioneer.Action.BrowseOnRoblox,Duyệt trên Roblox
+Authentication.Pioneer.Description.GameNotAvailableOtherGames,Bạn không thể chơi trò chơi này. Bạn vẫn có thể tìm các trò chơi khác để chơi trên Roblox.
+Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,Tài khoản của bạn chưa đáp ứng yêu cầu về độ tuổi tối thiểu để chơi trò này. Bạn vẫn có thể chơi các trò chơi khác trên Roblox.
 Authentication.Pioneer.Heading.GameUnavailable,Trò chơi không hoạt động
 Authentication.Pioneer.Heading.NotAvailableForAge,Không dành cho độ tuổi của bạn
 Authentication.ResetPassword.Response.ResetPasswordStarted,Bạn phải đặt lại mật khẩu trước khi tiếp tục.
@@ -2934,6 +2940,7 @@ Feature.Build.Message.InvitesLoadFailed,Không tải được lời mời
 Feature.Build.Message.LimitBelowSpend,Hôm nay bạn đã chi tiêu {ALREADY_SPENT} Robux. Hãy cài đặt giới hạn ít nhất bằng mức đó.
 Feature.Build.Message.LinkCopied,Đã sao chép đường liên kết vào bộ nhớ tạm.
 Feature.Build.Message.LoadingVersions,Đang tải lịch sử phiên bản...
+Feature.Build.Message.MakeGamesByChatting,"Bạn có ý tưởng về trò chơi? Sắp tới, bạn sẽ có thể biến ý tưởng thành hiện thực chỉ bằng cách trò chuyện."
 Feature.Build.Message.NoAssetsFound,Chưa có tài sản nào ở đây.
 Feature.Build.Message.NoCapturesAvailable,Chưa có ảnh chụp nào
 Feature.Build.Message.NoDescriptionProvided,Không có mô tả nào được cung cấp.
@@ -2997,6 +3004,7 @@ Feature.Build.Title.AdsStatsEmptyFree,Tạo quảng cáo đầu tiên của bạ
 Feature.Build.Title.ArchiveThisGame,Lưu trữ trò chơi này?
 Feature.Build.Title.AssetLibrary,Thư viện
 Feature.Build.Title.Audience,
+Feature.Build.Title.BuildComingSoon,"""Tạo dựng"" sắp ra mắt"
 Feature.Build.Title.BuildQuestion,Build có một câu hỏi
 Feature.Build.Title.BuildQuestions,Build có một số câu hỏi
 Feature.Build.Title.BuildUnavailable,Build không sử dụng được
@@ -3025,6 +3033,7 @@ Feature.Build.Title.NoMonetizationPasses,Bạn chưa tạo Vé
 Feature.Build.Title.NoMonetizationProducts,Bắt đầu kiếm tiền trong trò chơi của bạn
 Feature.Build.Title.NoMonetizationSubscriptions,Bạn chưa tạo Gói đăng ký
 Feature.Build.Title.NoRobuxForUsage,Không còn Robux để sử dụng Build
+Feature.Build.Title.PastedText,Văn bản đã dán
 Feature.Build.Title.PickCampaign,Chọn thời lượng
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,Chúng tôi không thể thêm một số bạn bè vào danh sách người chơi thử sớm:
@@ -3046,7 +3055,7 @@ Feature.Build.Title.VersionInfo,Thông tin phiên bản
 Feature.Build.Title.VersionNumber,Phiên bản {VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,Bao gồm những gì?
-Feature.BuyRobux.Action.ContentPersonalization,Cá nhân hóa nội dung
+Feature.BuyRobux.Action.ContentPersonalization,Đề xuất được cá nhân hóa
 Feature.BuyRobux.Heading.Banner,
 Feature.BuyRobux.Heading.PendingTransfers,Robux đang chờ xử lý
 Feature.BuyRobux.Label.MyFriendsWithCount,Bạn bè của tôi ({count})
@@ -4142,8 +4151,10 @@ Feature.GameJoin.Description.DifferentServer,Bạn sẽ bắt đầu ở máy ch
 Feature.GameJoin.Label.PlayTogether,Các bạn có thể chơi cùng nhau
 Feature.GameJoin.Label.PlayTogetherSoon,Các bạn sẽ sớm có thể chơi cùng nhau
 Feature.GameJoin.Label.Played,đã chơi
+Feature.GameJoin.Label.PlayedExperience,đã chơi <b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,Gần đây hai bạn đã chơi cùng nhau
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> đã chơi <b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,Về đầu trang
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,Được Tài Trợ
@@ -4220,7 +4231,6 @@ Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,Thành viên
 Feature.Groups.Label.MemberLowerCase,thành viên
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,Chưa có tiểu sử.
 Feature.Groups.Label.Owned,Hiện có
 Feature.Groups.Label.PreviousNames,Tên cũ
 Feature.Groups.Label.Replies,lượt trả lời
@@ -4872,6 +4882,7 @@ Feature.NotApproved.Label.AbuseType.GangImages,Hình Ảnh Băng Đảng
 Feature.NotApproved.Label.AbuseType.Grooming,Chăn Dắt Tình Dục
 Feature.NotApproved.Label.AbuseType.Harassment,Quấy Rối
 Feature.NotApproved.Label.AbuseType.HiddenMessageClothing,Trang Phục Chứa Thông Điệp Ẩn
+Feature.NotApproved.Label.AbuseType.IPViolation.NoteV2,"Nội dung của bạn đã bị gõ bỏ do có thông báo gỡ bỏ vì vi phạm bản quyền. Thông tin chi tiết, bao gồm cách gửi khiếu nại, được gửi tới hộp thư Roblox hoặc email đã xác minh của bạn."
 Feature.NotApproved.Label.AbuseType.IllegalandRegulatedContent,Nội Dung Bất Hợp Pháp Và Thuộc Diện Quản Lý
 Feature.NotApproved.Label.AbuseType.IllicitSubstance,Chất Cấm
 Feature.NotApproved.Label.AbuseType.Impersonation,Mạo Danh
@@ -5861,6 +5872,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 ng
 Feature.UniversalShareSheet.Response.SharedMessage,Tin nhắn đã được gửi
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} người khác
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Bạn không thể tạo thêm máy chủ riêng miễn phí trong trò chơi này.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Số lượng máy chủ riêng tư miễn phí có thể hoạt động cùng lúc đã đạt mức tối đa. Vui lòng tắt máy chủ khác trước.
 Feature.VerificationUpsell.Action.AddPhone,
@@ -6283,7 +6295,7 @@ Roblox.ReferralRewards.RewardBannerModalCreatorSupport,Đây là phần thưởn
 Roblox.ReferralRewards.RewardBannerModalRewardDetails,Chi tiết phần thưởng
 Roblox.ReferralRewards.RewardBannerModalTitle,Phần thưởng giới thiệu bạn bè
 Search.GlobalSearch.Action.LoadMore,
-Search.GlobalSearch.Example.SearchCatalog,Tìm trong mục lục
+Search.GlobalSearch.Example.SearchCatalog,Tìm trong Danh mục
 Search.GlobalSearch.Example.SearchGames,
 Search.GlobalSearch.Example.SearchMarketplace,Tìm trong chợ
 Search.GlobalSearch.TopResultsLabel,Trên đầu

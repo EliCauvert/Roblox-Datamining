@@ -339,8 +339,10 @@ Authentication.Login.Button.UseDifferentRobloxAccount,Farklı bir Roblox hesabı
 Authentication.Login.Button.XboxAccountSwitcher,Xbox hesabını değiştir
 Authentication.Login.Description.AccountSelectorHelp,İlişkilendirilmiş tüm hesapların burada listelenmiştir.
 Authentication.Login.Description.ChooseHowToPlay,Nasıl oynamak istediğini seç
+Authentication.Login.Description.ChooseSignInMethod,{username} hesabına giriş yapmak için bir yöntem seç.
 Authentication.Login.Description.DownloadNewVersion,Roblox'un bu sürümü hesabında kullanılamıyor. Devam etmek için lütfen doğru sürümü indir.
 Authentication.Login.Description.EnterOneTimeCodeHelpV2,Az önce {email} adresine gönderdiğimiz kodu gir.
+Authentication.Login.Description.EnterPassword,{username} hesabının şifresini gir.
 Authentication.Login.Description.GetOneTimeCodeHelp,Tek kullanımlık kod almak için hesabında doğruladığın e-posta adresini gir.
 Authentication.Login.Description.LeaveAccountSetup,Şimdi ayrılırsan Roblox hesabın oluşturulmayacak.
 Authentication.Login.Description.PasskeyDescription,"Hesabında şifreden daha güvenli bir giriş yöntemi olan geçiş anahtarı bulunuyor. Bu cihazda giriş yapmak için parmak izini, yüzünü veya ekran kilidini kullanabilirsin."
@@ -354,6 +356,7 @@ Authentication.Login.Description.VerificationCodeSentTo,Bir Roblox hesabı varsa
 Authentication.Login.Error.PasskeyOnlyAccount,Hesabına yalnızca giriş yapmak için bir geçiş anahtarı ayarlanmış. Geçiş anahtarınla giriş yapmayı dene veya hesabını kurtar.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Platform hesabı doğrulanamıyor. Lütfen daha sonra tekrar dene.
 Authentication.Login.Header.LeaveAccountSetup,Hesap kurulumundan ayrılmak mı istiyorsun?
+Authentication.Login.Header.SignInToAddProvider,{provider} eklemek için giriş yap
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Zaten bir hesabın var
 Authentication.Login.Heading.EnterYourCode,Kodunu gir
 Authentication.Login.Heading.GetStarted,Başla
@@ -466,6 +469,9 @@ Authentication.Passkey.Label.UpsellErrorTitle,
 Authentication.Passkey.Label.UpsellTitle,Geçiş anahtarı ile daha hızlı giriş yap
 Authentication.Passkey.Label.UpsellToastPageTitle,Başarılı! Geçiş anahtarı oluşturuldu
 Authentication.Passkey.Label.UpsellToastTitle,Geçiş anahtarı başarıyla oluşturuldu!
+Authentication.Pioneer.Action.BrowseOnRoblox,Roblox'ta Göz At
+Authentication.Pioneer.Description.GameNotAvailableOtherGames,Bu oyun senin için kullanıma sunulmadı. Yine de Roblox'ta oynayabileceğin başka oyunlar bulabilirsin.
+Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,Hesabın bu oyun için minimum yaşı karşılamıyor. Yine de Roblox'ta başka oyunlar oynayabilirsin.
 Authentication.Pioneer.Heading.GameUnavailable,Oyun kullanılamıyor
 Authentication.Pioneer.Heading.NotAvailableForAge,Yaşın nedeniyle kullanılamıyor
 Authentication.ResetPassword.Response.ResetPasswordStarted,Devam edebilmek için şifreni sıfırlaman gerekiyor.
@@ -2890,6 +2896,7 @@ Feature.Build.Message.InvitesLoadFailed,Davetler yüklenemedi
 Feature.Build.Message.LimitBelowSpend,Bugün zaten {ALREADY_SPENT} Robux harcadın. En az bu kadar olan bir sınır belirle.
 Feature.Build.Message.LinkCopied,"Bağlantı, panoya kopyalandı."
 Feature.Build.Message.LoadingVersions,Sürüm geçmişi yükleniyor...
+Feature.Build.Message.MakeGamesByChatting,Bir oyun fikrin mi var? Yakında sadece sohbet ederek bunu gerçeğe dönüştürebileceksin.
 Feature.Build.Message.NoAssetsFound,Burada henüz varlık yok.
 Feature.Build.Message.NoCapturesAvailable,Henüz hiçbir şey yakalanmadı
 Feature.Build.Message.NoDescriptionProvided,Açıklama sağlanmadı.
@@ -2953,6 +2960,7 @@ Feature.Build.Title.AdsStatsEmptyFree,İlk reklamını oluştur
 Feature.Build.Title.ArchiveThisGame,Bu oyun arşivlensin mi?
 Feature.Build.Title.AssetLibrary,Kütüphane
 Feature.Build.Title.Audience,Kitle
+Feature.Build.Title.BuildComingSoon,İnşa Et yakında geliyor
 Feature.Build.Title.BuildQuestion,İnşa Et'in bir sorusu var
 Feature.Build.Title.BuildQuestions,İnşa Et'in bazı soruları var
 Feature.Build.Title.BuildUnavailable,İnşa Et kullanılamıyor
@@ -2981,6 +2989,7 @@ Feature.Build.Title.NoMonetizationPasses,Hiç bilet oluşturmadın
 Feature.Build.Title.NoMonetizationProducts,Oyununda kazanmaya başla
 Feature.Build.Title.NoMonetizationSubscriptions,Hiç Abonelik oluşturmadın
 Feature.Build.Title.NoRobuxForUsage,İnşa Et kullanım hakkı için Robux kalmadı
+Feature.Build.Title.PastedText,Yapıştırılan metin
 Feature.Build.Title.PickCampaign,Süre seç
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,Bazı arkadaşları erken test kullanıcısı olarak ekleyemedik:
@@ -3002,7 +3011,7 @@ Feature.Build.Title.VersionInfo,Versiyon bilgileri
 Feature.Build.Title.VersionNumber,Sürüm {VERSION}
 Feature.Build.Title.Versions,Versiyonlar
 Feature.Build.Title.WhatsIncluded,Neler dâhil?
-Feature.BuyRobux.Action.ContentPersonalization,İçerik kişiselleştirme
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.BuyRobux.Heading.Banner,
 Feature.BuyRobux.Heading.PendingTransfers,Bekleyen Robux
 Feature.BuyRobux.Label.MyFriendsWithCount,Arkadaşlarım ({count})
@@ -3989,7 +3998,7 @@ Feature.GameDetails.Action.Continue,
 Feature.GameDetails.Action.CopyLink,
 Feature.GameDetails.Action.CreatePrivateGame,Özel Sunucu Oluştur
 Feature.GameDetails.Action.GameDetails,
-Feature.GameDetails.Action.GiveFeedback,Geri dönüş gönder
+Feature.GameDetails.Action.GiveFeedback,Geri bildirim gönder
 Feature.GameDetails.Action.InviteFriends,
 Feature.GameDetails.Action.JoinFriendsInGame,Arkadaşlara Katıl
 Feature.GameDetails.Action.NotInterested,İlgilenmiyorum
@@ -4069,7 +4078,7 @@ Feature.GameDetails.Label.Votes,{votes} Oy
 Feature.GameDetails.Label.WhyThisAd,
 Feature.GameDetails.Label.Yes,
 Feature.GameDetails.Message.AdPreferences,Reklam Tercihleri
-Feature.GameDetails.Message.AnonymousFeedbackTermsOfUse,Yanıtlar anonim bir şekilde paylaşılır ve {underlineStart}Roblox Kullanım Şartları{underlineEnd} uyarınca geri dönüş anlamına gelir.
+Feature.GameDetails.Message.AnonymousFeedbackTermsOfUse,Yanıtlar anonim bir şekilde paylaşılır ve {underlineStart}Roblox Kullanım Şartları{underlineEnd} uyarınca geri bildirim niteliğindedir.
 Feature.GameDetails.Message.BuyMoreRobuxToPurchaseGameV2,{gameName} oyununa erişimin kilidini açmak için {shortfallPrice} Robux'a daha ihtiyacın var. Daha fazla Robux satın almak ister misin?
 Feature.GameDetails.Message.ExternalLinkWarning,"""Devam et"" butonuna tıkladığında, Roblox'a ait olmayan veya Roblox tarafından işletilmeyen bir web sitesine yönlendirileceksin. Bu web sitesi, farklı koşullara ve gizlilik politikasına sahip olabilir."
 Feature.GameDetails.Message.HelpImproveExperience,Deneyimini iyileştirmemize yardımcı ol
@@ -4098,8 +4107,10 @@ Feature.GameJoin.Description.DifferentServer,Farklı bir sunucuda başlayacaksı
 Feature.GameJoin.Label.PlayTogether,Birlikte oynayabilirsiniz
 Feature.GameJoin.Label.PlayTogetherSoon,Yakında birlikte oynayabileceksiniz
 Feature.GameJoin.Label.Played,oynandı
+Feature.GameJoin.Label.PlayedExperience,<b>{experienceName}</b> oynadı
 Feature.GameJoin.Label.PlayedWith,
 Feature.GameJoin.Label.RecentCoplay,Yakın zamanda beraber oynadınız
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> <b>{experienceName}</b> oynadı
 Feature.GamePage.Action.BackToTop,Başa dön
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -4176,7 +4187,6 @@ Feature.Groups.Label.Member,Üye
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,üye
 Feature.Groups.Label.MemberLowerCasePlural,üyeler
-Feature.Groups.Label.NoBioYet,Henüz biyografi yok.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Önceki adlar
 Feature.Groups.Label.Replies,yanıt
@@ -4309,7 +4319,7 @@ Feature.InAppBugReporting.Message.MinCharacterCount,{currentCount}/{minCount} mi
 Feature.InAppBugReporting.Message.Screen,Ekran: {value}
 Feature.InAppBugReporting.Message.ScreenshotAnnotation,
 Feature.InAppBugReporting.Message.SystemVersion,İşletim Sistemi: {value}
-Feature.InAppBugReporting.Message.Title,Geri bildirim gönder
+Feature.InAppBugReporting.Message.Title,
 Feature.InAppBugReporting.Message.ToastFailure,Geri bildirim gönderimi başarısız
 Feature.InAppBugReporting.Message.ToastSuccess,Geri bildirim başarılı bir şekilde gönderildi
 Feature.InExperienceIntervention.Action.LetUsKnow,Bizi bilgilendir
@@ -4563,7 +4573,7 @@ Feature.Moments.Label.PublishingRodeoBody,Bu işlem pek uzun sürmez.
 Feature.Moments.Label.Reactions,
 Feature.Moments.Label.ReportReason.BreaksRules,Bu paylaşım kurallara aykırı
 Feature.Moments.Label.ReportReason.IntellectualProperty,Bu paylaşım fikrî mülkiyetimi ihlal ediyor
-Feature.Moments.Label.ReportSubmittedBody,Geri dönüşün için teşekkürler.
+Feature.Moments.Label.ReportSubmittedBody,Geri bildirimin için teşekkürler.
 Feature.Moments.Label.ReportSubmittedTitle,Rapor gönderildi
 Feature.Moments.Label.RobloxPartnerContent,Roblox iş ortağı içeriği
 Feature.Moments.Label.RodeoPublishingTitle,Anın yayınlanıyor
@@ -4828,6 +4838,7 @@ Feature.NotApproved.Label.AbuseType.GangImages,Çete Görüntüleri
 Feature.NotApproved.Label.AbuseType.Grooming,İstismar amacıyla çocukları kandırmaya yönelik planlı eylemler
 Feature.NotApproved.Label.AbuseType.Harassment,Taciz
 Feature.NotApproved.Label.AbuseType.HiddenMessageClothing,Gizli Mesaj İçeren Kıyafetler
+Feature.NotApproved.Label.AbuseType.IPViolation.NoteV2,"İçeriğin, telif hakkı nedeniyle kaldırılması gerektiği yönünde bir bildirim alındığı için kaldırıldı. Nasıl itirazda bulunacağın dâhil olmak üzere daha fazla bilgiyi Roblox'taki veya doğrulanmış e-posta adresindeki gelen kutunda bulabilirsin."
 Feature.NotApproved.Label.AbuseType.IllegalandRegulatedContent,Yasa Dışı ve Düzenlemeye Tabi İçerik
 Feature.NotApproved.Label.AbuseType.IllicitSubstance,Yasa Dışı Madde
 Feature.NotApproved.Label.AbuseType.Impersonation,Başkasının Kimliğine Bürünme
@@ -5268,7 +5279,7 @@ Feature.QualtricsSurveyPrompt.Action.Send,
 Feature.QualtricsSurveyPrompt.Description.Error,
 Feature.QualtricsSurveyPrompt.Description.PromptText,"Merhaba {DisplayName}, Roblox'un Gelişmesine yardımcı olmak ister misin? Ankete katıl ve görüşlerini bizimle paylaş!"
 Feature.QualtricsSurveyPrompt.Description.TakeAQuickSurvey,Roblox'un gelişmesine yardımcı olmak için kısa bir ankete katıl.
-Feature.QualtricsSurveyPrompt.Heading.GiveUsFeedback,Bize geri dönüş bildir
+Feature.QualtricsSurveyPrompt.Heading.GiveUsFeedback,Bize geri bildirimde bulun
 Feature.QualtricsSurveyPrompt.Heading.Title,Roblox'un Gelişmesine Yardımcı Ol
 Feature.QualtricsSurveyPrompt.Heading.WebviewName,Anket
 Feature.QualtricsSurveyPrompt.Response.SurveySubmitted,Geri bildirimin için teşekkürler!
@@ -5817,6 +5828,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE}: 1 ki�
 Feature.UniversalShareSheet.Response.SharedMessage,Mesaj gönderildi
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Mesajlar gönderildi
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE}: {N} kişiyle daha
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Bu oyunda daha fazla ücretsiz özel sunucuya sahip olamazsın.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Daha fazla etkin ücretsiz özel sunucuya sahip olamazsın. Lütfen önce diğer birkaç sunucuyu devre dışı bırak.
 Feature.VerificationUpsell.Action.AddPhone,

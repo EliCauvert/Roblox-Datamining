@@ -338,8 +338,10 @@ Authentication.Login.Button.UseDifferentRobloxAccount,使用其他 Roblox 帳號
 Authentication.Login.Button.XboxAccountSwitcher,切換 Xbox 帳號
 Authentication.Login.Description.AccountSelectorHelp,您持有的所有帳號都已在此列出。
 Authentication.Login.Description.ChooseHowToPlay,選擇你想要玩的方式
+Authentication.Login.Description.ChooseSignInMethod,選擇登入 {username} 的方式。
 Authentication.Login.Description.DownloadNewVersion,你的帳號無法使用此版本的 Roblox。若要繼續，請先下載正確版本。
 Authentication.Login.Description.EnterOneTimeCodeHelpV2,輸入我們剛才發送的驗證碼：{email}
+Authentication.Login.Description.EnterPassword,輸入 {username} 的密碼。
 Authentication.Login.Description.GetOneTimeCodeHelp,輸入帳號上經過驗證的電子郵件地址即可獲得一次性驗證碼。
 Authentication.Login.Description.LeaveAccountSetup,如果現在離開，你的 Roblox 帳號將無法設定。
 Authentication.Login.Description.PasskeyDescription,您的帳號有密碼金鑰，這是比密碼更安全的登入方式。您可以使用指紋、臉部或螢幕所來登入此裝置。
@@ -353,6 +355,7 @@ Authentication.Login.Description.VerificationCodeSentTo,若已擁有 Roblox 帳�
 Authentication.Login.Error.PasskeyOnlyAccount,您的帳號只有一組密碼金鑰可用於登入。請嘗試使用密碼金鑰登入或恢復帳號。
 Authentication.Login.Error.PlatformAccountConnectionFailure,無法驗證平台帳號，請稍後再試。
 Authentication.Login.Header.LeaveAccountSetup,要離開帳號設定流程嗎？
+Authentication.Login.Header.SignInToAddProvider,登入即可新增 {provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,你已經有帳號了
 Authentication.Login.Heading.EnterYourCode,
 Authentication.Login.Heading.GetStarted,立即開始
@@ -465,6 +468,9 @@ Authentication.Passkey.Label.UpsellErrorTitle,
 Authentication.Passkey.Label.UpsellTitle,使用密碼金鑰加快登入
 Authentication.Passkey.Label.UpsellToastPageTitle,成功！已建立密碼金鑰
 Authentication.Passkey.Label.UpsellToastTitle,已成功建立密碼金鑰！
+Authentication.Pioneer.Action.BrowseOnRoblox,在 Roblox 上瀏覽
+Authentication.Pioneer.Description.GameNotAvailableOtherGames,你無法使用此遊戲。你仍可在 Roblox 上找到其他遊戲來遊玩。
+Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,你的帳號未達此遊戲的最低年齡要求。你仍可在 Roblox 上玩其他遊戲。
 Authentication.Pioneer.Heading.GameUnavailable,遊戲無法使用
 Authentication.Pioneer.Heading.NotAvailableForAge,不適用於你的年齡
 Authentication.ResetPassword.Response.ResetPasswordStarted,若要繼續，請先重置密碼。
@@ -2933,6 +2939,7 @@ Feature.Build.Message.InvitesLoadFailed,無法載入邀請
 Feature.Build.Message.LimitBelowSpend,你今日已花費 {ALREADY_SPENT} Robux。請設定一個至少達到該金額的上限。
 Feature.Build.Message.LinkCopied,連結已複製到剪貼簿。
 Feature.Build.Message.LoadingVersions,正在載入版本紀錄...
+Feature.Build.Message.MakeGamesByChatting,有遊戲靈感嗎？不久只要聊天你就能將之實現。
 Feature.Build.Message.NoAssetsFound,這裡尚無素材。
 Feature.Build.Message.NoCapturesAvailable,尚無截圖
 Feature.Build.Message.NoDescriptionProvided,未提供說明。
@@ -2996,6 +3003,7 @@ Feature.Build.Title.AdsStatsEmptyFree,建立你的第一個廣告
 Feature.Build.Title.ArchiveThisGame,要封存此遊戲嗎？
 Feature.Build.Title.AssetLibrary,素材庫
 Feature.Build.Title.Audience,受眾
+Feature.Build.Title.BuildComingSoon,組建功能即將登場
 Feature.Build.Title.BuildQuestion,組建有一個問題
 Feature.Build.Title.BuildQuestions,組建有一些問題
 Feature.Build.Title.BuildUnavailable,無法使用組建
@@ -3024,6 +3032,7 @@ Feature.Build.Title.NoMonetizationPasses,尚未建立任何通行證
 Feature.Build.Title.NoMonetizationProducts,開始在遊戲中賺取收入
 Feature.Build.Title.NoMonetizationSubscriptions,尚未建立任何訂閱
 Feature.Build.Title.NoRobuxForUsage,沒有剩餘的 Robux 可用於購買組建使用量
+Feature.Build.Title.PastedText,已貼上的文字
 Feature.Build.Title.PickCampaign,選擇長度
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,我們無法將部分好友新增為搶先測試員：
@@ -3045,7 +3054,7 @@ Feature.Build.Title.VersionInfo,版本資訊
 Feature.Build.Title.VersionNumber,版本 {VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,包含哪些內容？
-Feature.BuyRobux.Action.ContentPersonalization,內容個人化
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.BuyRobux.Heading.Banner,
 Feature.BuyRobux.Heading.PendingTransfers,待處理 Robux
 Feature.BuyRobux.Label.MyFriendsWithCount,我的好友（{count} 位）
@@ -4141,8 +4150,10 @@ Feature.GameJoin.Description.DifferentServer,你將在不同的伺服器上開�
 Feature.GameJoin.Label.PlayTogether,你們可以一起玩
 Feature.GameJoin.Label.PlayTogetherSoon,你們很快就可以一起玩了
 Feature.GameJoin.Label.Played,已玩過
+Feature.GameJoin.Label.PlayedExperience,已玩過 <b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,一起玩過的對象
 Feature.GameJoin.Label.RecentCoplay,你們最近一起玩過
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> 已玩過 <b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,回到頂端
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -4219,7 +4230,6 @@ Feature.Groups.Label.Member,
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,尚無簡介。
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,先前名稱
 Feature.Groups.Label.Replies,
@@ -4871,6 +4881,7 @@ Feature.NotApproved.Label.AbuseType.GangImages,幫派圖像
 Feature.NotApproved.Label.AbuseType.Grooming,誘拐
 Feature.NotApproved.Label.AbuseType.Harassment,騷擾
 Feature.NotApproved.Label.AbuseType.HiddenMessageClothing,衣物含有隱藏訊息
+Feature.NotApproved.Label.AbuseType.IPViolation.NoteV2,由於收到版權移除通知，你的內容已遭移除。請在你的 Roblox 或已驗證電子郵件收件箱中查看更多資訊，當中也包含提交上訴的方式。
 Feature.NotApproved.Label.AbuseType.IllegalandRegulatedContent,違法或被管制內容
 Feature.NotApproved.Label.AbuseType.IllicitSubstance,違法物質
 Feature.NotApproved.Label.AbuseType.Impersonation,冒充
@@ -5860,6 +5871,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} 和另
 Feature.UniversalShareSheet.Response.SharedMessage,訊息已傳送
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} 和另外 {N} 人
+Feature.UserLibrary.Label.Library,收藏庫
 Feature.VIPServer.Message.TooManyFreeServersOnGame,無法在此遊戲擁有更多免費私人伺服器。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,無法啟用更多免費私人伺服器，請先停用其他伺服器。
 Feature.VerificationUpsell.Action.AddPhone,

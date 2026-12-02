@@ -322,8 +322,10 @@ Authentication.Login.Button.UseDifferentRobloxAccount,किसी दूसर�
 Authentication.Login.Button.XboxAccountSwitcher,Xbox अकाउंट बदलें
 Authentication.Login.Description.AccountSelectorHelp,आपके सभी संबंधित अकाउंट की लिस्ट यहाँ दी गई है.
 Authentication.Login.Description.ChooseHowToPlay,अपने खेलने का तरीका चुनें
+Authentication.Login.Description.ChooseSignInMethod,{username} में साइन-इन करने का कोई तरीका चुनें.
 Authentication.Login.Description.DownloadNewVersion,"Roblox का यह वर्ज़न आपके अकाउंट के लिए उपलब्ध नहीं है. जारी रखने के लिए, कृपया सही वर्ज़न डाउनलोड करें."
 Authentication.Login.Description.EnterOneTimeCodeHelpV2,अभी-अभी आपके इस ईमेल पर भेजा गया कोड डालें : {email}
+Authentication.Login.Description.EnterPassword,{username} के लिए पासवर्ड डालें.
 Authentication.Login.Description.GetOneTimeCodeHelp,"वन-टाइम कोड पाने के लिए, अपना वेरिफ़ाइड ईमेल डालें."
 Authentication.Login.Description.LeaveAccountSetup,"अगर आपने अभी छोड़ा, तो आपका Roblox अकाउंट सेट अप नहीं होगा."
 Authentication.Login.Description.PasskeyDescription,"आपका अकाउंट पास-की का इस्तेमाल करता है. यह पासवर्ड से ज़्यादा सुरक्षित है. आप इस डिवाइस पर अपने फ़िंगरप्रिंट, फ़ेस या स्क्रीन लॉक से साइन इन कर सकते हैं."
@@ -337,6 +339,7 @@ Authentication.Login.Description.VerificationCodeSentTo,"अगर कोई Rob
 Authentication.Login.Error.PasskeyOnlyAccount,"आपके अकाउंट में साइन-इन करने के लिए सिर्फ़ पास-की सेटअप है. अपने अकाउंट को वापस पाने के लिए, अपनी पास-की से साइन-इन करके देखें."
 Authentication.Login.Error.PlatformAccountConnectionFailure,प्लैटफ़ॉर्म अकाउंट वेरिफ़ाई नहीं किया जा सका. बाद में फिर से कोशिश करें.
 Authentication.Login.Header.LeaveAccountSetup,अकाउंट सेटअप छोड़ना है?
+Authentication.Login.Header.SignInToAddProvider,{provider} को जोड़ने के लिए साइन-इन करें
 Authentication.Login.Header.YouAlreadyHaveAnAccount,आपके पास पहले से ही एक अकाउंट है
 Authentication.Login.Heading.EnterYourCode,अपना कोड डालें :
 Authentication.Login.Heading.GetStarted,शुरू करें
@@ -449,6 +452,9 @@ Authentication.Passkey.Label.UpsellErrorTitle,
 Authentication.Passkey.Label.UpsellTitle,पास-की की मदद से तेज़ी से साइन इन करें
 Authentication.Passkey.Label.UpsellToastPageTitle,काम हो गया! पास-की बन गई है
 Authentication.Passkey.Label.UpsellToastTitle,पास-की बन गई है!
+Authentication.Pioneer.Action.BrowseOnRoblox,Roblox पर ब्राउज़ करें
+Authentication.Pioneer.Description.GameNotAvailableOtherGames,यह गेम आपके लिए उपलब्ध नहीं है. आपके पास अभी भी Roblox पर दूसरे गेम्स खोजकर खेलने का विकल्प है.
+Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,आपका अकाउंट इस गेम के लिए तय न्यूनतम उम्र वाली शर्त को पूरा नहीं करता. आपके पास अभी भी Roblox पर दूसरे गेम्स खेलने का विकल्प है.
 Authentication.Pioneer.Heading.GameUnavailable,गेम उपलब्ध नहीं है
 Authentication.Pioneer.Heading.NotAvailableForAge,आपकी उम्र के लोगों के लिए उपलब्ध नहीं है
 Authentication.ResetPassword.Response.ResetPasswordStarted,आपको पहले अपना पासवर्ड रीसेट करना होगा.
@@ -2914,6 +2920,7 @@ Feature.Build.Message.InvitesLoadFailed,इनवाइट्स लोड न�
 Feature.Build.Message.LimitBelowSpend,आपने आज पहले ही {ALREADY_SPENT} Robux खर्च कर लिए हैं. कम-से-कम उतने के बराबर लिमिट सेट करें.
 Feature.Build.Message.LinkCopied,लिंक को क्लिपबोर्ड पर कॉपी किया गया.
 Feature.Build.Message.LoadingVersions,वर्ज़न हिस्ट्री लोड हो रही है...
+Feature.Build.Message.MakeGamesByChatting,कोई गेम बनाने का आइडिया है? जल्द ही सिर्फ़ चैट करके उसे हकीकत में बदला जा सकेगा.
 Feature.Build.Message.NoAssetsFound,अभी तक यहाँ कोई ऐसेट नहीं है.
 Feature.Build.Message.NoCapturesAvailable,अभी तक कोई कैप्चर नहीं है
 Feature.Build.Message.NoDescriptionProvided,कोई जानकारी नहीं दी गई.
@@ -2977,6 +2984,7 @@ Feature.Build.Title.AdsStatsEmptyFree,अपना पहला ऐड क्र
 Feature.Build.Title.ArchiveThisGame,इस गेम को आर्काइव में भेजना है?
 Feature.Build.Title.AssetLibrary,लाइब्रेरी
 Feature.Build.Title.Audience,ऑडियंस
+Feature.Build.Title.BuildComingSoon,Build जल्द ही आ रहा है
 Feature.Build.Title.BuildQuestion,बिल्ड का एक सवाल है
 Feature.Build.Title.BuildQuestions,बिल्ड के कुछ सवाल हैं
 Feature.Build.Title.BuildUnavailable,बिल्ड उपलब्ध नहीं है
@@ -3005,6 +3013,7 @@ Feature.Build.Title.NoMonetizationPasses,आपने कोई पास क्
 Feature.Build.Title.NoMonetizationProducts,अपने गेम में कमाना शुरू करें
 Feature.Build.Title.NoMonetizationSubscriptions,आपने कोई सब्सक्रिप्शन क्रिएट नहीं किया है
 Feature.Build.Title.NoRobuxForUsage,बिल्ड के इस्तेमाल के लिए कोई Robux नहीं बचा
+Feature.Build.Title.PastedText,पेस्ट किया गया टेक्स्ट
 Feature.Build.Title.PickCampaign,अवधि चुनें
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,हम कुछ फ़्रेंड्स को अर्ली टेस्टर्स के तौर पर नहीं जोड़ सके :
@@ -3026,7 +3035,7 @@ Feature.Build.Title.VersionInfo,वर्ज़न की जानकारी
 Feature.Build.Title.VersionNumber,वर्ज़न {VERSION}
 Feature.Build.Title.Versions,
 Feature.Build.Title.WhatsIncluded,क्या-क्या शामिल है?
-Feature.BuyRobux.Action.ContentPersonalization,कॉन्टेंट को पर्सनलाइज़ करना
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.BuyRobux.Heading.Banner,
 Feature.BuyRobux.Heading.PendingTransfers,पेंडिंग Robux
 Feature.BuyRobux.Label.MyFriendsWithCount,मेरे फ़्रेंड्स ({count})
@@ -4122,8 +4131,10 @@ Feature.GameJoin.Description.DifferentServer,आपके पास किसी
 Feature.GameJoin.Label.PlayTogether,आपके पास एक साथ खेलने की सुविधा है
 Feature.GameJoin.Label.PlayTogetherSoon,आपके पास जल्द ही एक साथ खेलने की सुविधा होगी
 Feature.GameJoin.Label.Played,खेला गया
+Feature.GameJoin.Label.PlayedExperience,<b>{experienceName}</b> को खेला
 Feature.GameJoin.Label.PlayedWith,इनके साथ गेम खेला
 Feature.GameJoin.Label.RecentCoplay,आपने हाल ही में साथ खेला है
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> ने <b>{experienceName}</b> खेला
 Feature.GamePage.Action.BackToTop,वापस ऊपर जाएँ
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,स्पॉन्सर किया गया
@@ -4200,7 +4211,6 @@ Feature.Groups.Label.Member,मेंबर
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
-Feature.Groups.Label.NoBioYet,अभी तक कोई बायो नहीं दिया गया है.
 Feature.Groups.Label.Owned,मालिकाना हक
 Feature.Groups.Label.PreviousNames,पिछले नाम
 Feature.Groups.Label.Replies,
@@ -4852,6 +4862,7 @@ Feature.NotApproved.Label.AbuseType.GangImages,गैंग की तस्व�
 Feature.NotApproved.Label.AbuseType.Grooming,ग्रूमिंग
 Feature.NotApproved.Label.AbuseType.Harassment,उत्पीड़न
 Feature.NotApproved.Label.AbuseType.HiddenMessageClothing,ड्रेस में छिपा मैसेज
+Feature.NotApproved.Label.AbuseType.IPViolation.NoteV2,"कॉपीराइट उल्लंघन की शिकायत मिलने की वजह से आपका कॉन्टेंट हटा दिया गया है. अपील करने के तरीके सहित अन्य जानकारी पाने के लिए, अपने Roblox इनबॉक्स या वेरिफ़ाई किए गए ईमेल इनबॉक्स में जाएँ."
 Feature.NotApproved.Label.AbuseType.IllegalandRegulatedContent,गैर-कानूनी और रेगुलेटेड कॉन्टेंट
 Feature.NotApproved.Label.AbuseType.IllicitSubstance,अवैध पदार्थ
 Feature.NotApproved.Label.AbuseType.Impersonation,कोई और होने का दिखावा करना
@@ -5840,6 +5851,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 �
 Feature.UniversalShareSheet.Response.SharedMessage,मैसेज भेजा गया
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,मैसेज भेजे गए
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} अन्य
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,आपको इस गेम पर और फ़्री प्राइवेट सर्वर नहीं मिल सकते.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,आपके पास ज़्यादा ऐक्टिव फ़्री प्राइवेट सर्वर नहीं हो सकते. पहले कुछ और सर्वर डीऐक्टिवेट करें.
 Feature.VerificationUpsell.Action.AddPhone,

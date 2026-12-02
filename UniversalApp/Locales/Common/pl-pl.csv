@@ -339,8 +339,10 @@ Authentication.Login.Button.UseDifferentRobloxAccount,Użyj innego konta Roblox
 Authentication.Login.Button.XboxAccountSwitcher,Zmień konto Xbox
 Authentication.Login.Description.AccountSelectorHelp,Tutaj widoczne są wszystkie twoje powiązane konta.
 Authentication.Login.Description.ChooseHowToPlay,"Wybierz, jak chcesz grać"
+Authentication.Login.Description.ChooseSignInMethod,Wybierz sposób logowania się dla użytkownika {username}.
 Authentication.Login.Description.DownloadNewVersion,"Ta wersja Robloxa nie jest dostępna na Twoim koncie. Pobierz odpowiednią wersję, aby kontynuować."
 Authentication.Login.Description.EnterOneTimeCodeHelpV2,"Wprowadź kod, który właśnie wysłaliśmy na adres {email}"
+Authentication.Login.Description.EnterPassword,Wprowadź hasło do konta użytkownika {username}.
 Authentication.Login.Description.GetOneTimeCodeHelp,"Aby otrzymać kod jednorazowy, wprowadź adres e-mail zweryfikowany na twoim koncie."
 Authentication.Login.Description.LeaveAccountSetup,"Jeśli wyjdziesz teraz, Twoje konto Roblox nie zostanie skonfigurowane."
 Authentication.Login.Description.PasskeyDescription,"Na twoim koncie używany jest klucz dostępu – bezpieczniejsza metoda logowania niż hasło. Na tym urządzeniu możesz logować się, używając odcisku palca, twarzy lub blokady ekranu."
@@ -354,6 +356,7 @@ Authentication.Login.Description.VerificationCodeSentTo,"Jeżeli istnieje konto 
 Authentication.Login.Error.PasskeyOnlyAccount,Na Twoim koncie skonfigurowano wyłącznie logowanie za pomocą klucza dostępu. Spróbuj zalogować się za pomocą klucza dostępu lub odzyskaj konto.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Nie można zweryfikować konta na platformie. Spróbuj ponownie później.
 Authentication.Login.Header.LeaveAccountSetup,Wyjść z konfiguracji konta?
+Authentication.Login.Header.SignInToAddProvider,"Zaloguj się, aby dodać {provider}"
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Masz już konto
 Authentication.Login.Heading.EnterYourCode,
 Authentication.Login.Heading.GetStarted,Rozpocznij
@@ -466,6 +469,9 @@ Authentication.Passkey.Label.UpsellErrorTitle,
 Authentication.Passkey.Label.UpsellTitle,Loguj się szybciej za pomocą klucza dostępu
 Authentication.Passkey.Label.UpsellToastPageTitle,Udało się! Utworzono klucz dostępu
 Authentication.Passkey.Label.UpsellToastTitle,Utworzono klucz dostępu
+Authentication.Pioneer.Action.BrowseOnRoblox,Przeglądaj na Robloxie
+Authentication.Pioneer.Description.GameNotAvailableOtherGames,"Ta gra nie jest dla Ciebie dostępna. Nadal możesz znaleźć inne gry, w które możesz grać na Robloxie."
+Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,Twoje konto nie spełnia wymogu minimalnego wieku określonego dla tej gry. Nadal możesz grać w inne gry na Robloxie.
 Authentication.Pioneer.Heading.GameUnavailable,Gra niedostępna
 Authentication.Pioneer.Heading.NotAvailableForAge,Niedostępne dla Twojej grupy wiekowej
 Authentication.ResetPassword.Response.ResetPasswordStarted,Przed kontynuowaniem należy zresetować hasło.
@@ -702,7 +708,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Obramowanie głowy
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,"{irrelevant_percent}% zmodyfikowanych wierzchołków zewnętrznego obramowania nie obejmuje akcesorium. Dostosuj obramowanie, aby lepiej dopasować je do kształtu akcesorium."
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"Obramowanie {cage_name} zawiera nieprawidłowe wartości UV. Nieprawidłowe wartości UV: {incorrect_uv_count} (bez odwołania: {unreferenced_vertex_count}, niezgodne z szablonem: {non_template_uv_count}, zduplikowane mapowania: {duplicate_mapping_count}), niedopasowane wierzchołki z szablonu: {unmatched_template_count}."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,Część {partName} ma {degenerate_triangle_percent}% zdegenerowanych trójkątów.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Dynamiczna głowa ma problemy z jakością mimiki. Zamknięte lewe oko na ekranie (czerwone kropki po lewej stronie głowy we wtyczce wizualizacji): {left_eye_close}, zamknięte prawe oko na ekranie (niebieskie kropki po prawej stronie głowy we wtyczce wizualizacji): {right_eye_close}, otwarte usta (zielone kropki we wtyczce wizualizacji): {mouth_open}, radość: {is_happy}, smutek: {is_sad}."
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Głowa dynamiczna ma problemy z jakością mimiki. Zamknięte lewe oko na ekranie (czerwone kropki po lewej stronie głowy we wtyczce wizualizacji): {left_eye_close}, zamknięte prawe oko na ekranie (niebieskie kropki po prawej stronie głowy we wtyczce wizualizacji): {right_eye_close}, otwarte usta (zielone kropki we wtyczce wizualizacji): {mouth_open}, radość: {is_happy}, smutek: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Nieoczekiwana konfiguracja stawów. Łączna liczba stawów: {joint_number}, stawy lewej ręki: {left_hand_joint_number}, stawy prawej ręki: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,Część {partName} zawiera małe odłączone wyspy siatki ({num_small_volume_islands}) w ogólnej liczbie {num_disconnected_components} komponentów. Usuń unoszące się elementy geometryczne.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"Część {partName} ma geometrię typu non-manifold. Sprawdź, czy nie ma powierzchni niepłaskich, powierzchni, które przecinają się same ze sobą lub krawędzi współdzielonych przez więcej niż dwie powierzchnie."
@@ -813,21 +819,21 @@ Common.UGCValidation.ErrorLabel.DescendantIdVersionNotLatest,"{InstanceFullName}
 Common.UGCValidation.ErrorLabel.DescendantIdsTooMany,"Przesyłany model zawiera zbyt wiele zasobów podrzędnych (siatki, tekstury itp.) i nie można go przetworzyć w obecnej postaci. Musisz zmienić układ modelu."
 Common.UGCValidation.ErrorLabel.DynHead_ControlsInactive,Siatka {headName} ({meshId}) ma nieaktywne elementy sterujące FACS: {controlList}
 Common.UGCValidation.ErrorLabel.DynHead_ControlsMissing,W siatce {headName} ({meshId}) brakuje elementów sterujących FACS: {controlList}
-Common.UGCValidation.ErrorLabel.DynHead_FacsMissing,Nieudana walidacja dynamicznej głowy „{headName}” z powodu braku informacji FACS. Musisz podać kontrolki FACS dla co najmniej 17 póz (patrz dokumentacja).
+Common.UGCValidation.ErrorLabel.DynHead_FacsMissing,Nieudana walidacja głowy dynamicznej „{headName}” z powodu braku informacji FACS. Musisz podać kontrolki FACS dla co najmniej 17 póz (patrz dokumentacja).
 Common.UGCValidation.ErrorLabel.DynHead_JointAccumulatedExceeded,"Animacje twarzy głowy można łączyć, aby wysunąć staw {jointName} daleko poza głowę. Edytuj animacje mimiki twarzy i spróbuj ponownie."
 Common.UGCValidation.ErrorLabel.DynHead_JointBoundsCheckFailed,Nie udało się zweryfikować granic stawów animacji twarzy. Spróbuj ponownie później.
 Common.UGCValidation.ErrorLabel.DynHead_JointDirectExceeded,"Animacja twarzy {actionName} głowy powoduje, że stawy są przesuwane znacznie poza głowę. Edytuj animacje twarzy i spróbuj ponownie."
-Common.UGCValidation.ErrorLabel.DynamicHeadCageMisaligned,"Dynamiczne głowy na rynku muszą być prawidłowo umieszczone w klatce, tak aby wierzchołki oczu i ust na klatce pokrywały się z wierzchołkami siatki. Popraw klatkę i jej wyrównanie z siatką."
+Common.UGCValidation.ErrorLabel.DynamicHeadCageMisaligned,"Głowy dynamiczne na rynku muszą być prawidłowo umieszczone w klatce, tak aby wierzchołki oczu i ust na klatce pokrywały się z wierzchołkami siatki. Popraw klatkę i jej wyrównanie z siatką."
 Common.UGCValidation.ErrorLabel.DynamicHeadCageMisalignedLeftEye,"Punkty orientacyjne obramowania lewego oka na ekranie (czerwone kropki po lewej stronie głowy we wtyczce do wizualizacji) nie są wyrównane z siatką: niektóre punkty obramowania znajdują się wewnątrz siatki głowy (siatka wystaje przez obramowanie) lub zbyt daleko poza nią. Dostosuj odpowiednie obramowanie tak, aby znajdowało się na siatce wokół tego oka lub tuż poza nią."
 Common.UGCValidation.ErrorLabel.DynamicHeadCageMisalignedMouth,"Punkty orientacyjne obramowania ust (zielone kropki we wtyczce do wizualizacji) nie są wyrównane z siatką: niektóre punkty obramowania znajdują się wewnątrz siatki głowy (siatka wystaje przez obramowanie) lub zbyt daleko poza nią. Dostosuj obramowanie ust tak, aby znajdowało się na siatce wokół ust lub tuż poza nią."
 Common.UGCValidation.ErrorLabel.DynamicHeadCageMisalignedRightEye,"Punkty orientacyjne obramowania prawego oka na ekranie (niebieskie kropki po prawej stronie głowy we wtyczce do wizualizacji) nie są wyrównane z siatką: niektóre punkty obramowania znajdują się wewnątrz siatki głowy (siatka wystaje przez obramowanie) lub zbyt daleko poza nią. Dostosuj odpowiednie obramowanie tak, aby znajdowało się na siatce wokół tego oka lub tuż poza nią."
-Common.UGCValidation.ErrorLabel.DynamicHeadHappyNotShown,"Nie można wykryć mimiki obejmującej uśmiech przeznaczonej dla dynamicznej głowy. Dostosuj punkty orientacyjne obramowania dla ust, aby pasowały do miejsca, w którym usta znajdują się na głowie, i upewnij się, że mogą one wyrażać mimikę uśmiechu."
-Common.UGCValidation.ErrorLabel.DynamicHeadLeftEyeNotClose,"Nie można wykryć mimiki obejmującej zamknięcie lewego oka przeznaczonej dla dynamicznej głowy. Dostosuj punkty orientacyjne obramowania dla lewego oka, aby pasowały do miejsca, w którym lewe oko znajduje się na głowie, i upewnij się, że można je zamknąć."
-Common.UGCValidation.ErrorLabel.DynamicHeadMISSINGCAGE,Dynamiczne głowy na rynku nie mają obramowania. Utwórz obramowanie dla dynamicznej głowy.
-Common.UGCValidation.ErrorLabel.DynamicHeadMouthNotOpen,"Nie można wykryć mimiki obejmującej otwarcie ust przeznaczonej dla dynamicznej głowy. Dostosuj punkty orientacyjne obramowania dla ust, aby pasowały do miejsca, w którym usta znajdują się na głowie, i upewnij się, że można je otworzyć."
-Common.UGCValidation.ErrorLabel.DynamicHeadNOFACS,"Dynamiczne głowy na rynku muszą być animowane, ale ta głowa nie ma danych FACS."
-Common.UGCValidation.ErrorLabel.DynamicHeadRightEyeNotClose,"Nie można wykryć mimiki obejmującej zamknięcie prawego oka przeznaczonej dla dynamicznej głowy. Dostosuj punkty orientacyjne obramowania dla prawego oka, aby pasowały do miejsca, w którym prawe oko znajduje się na głowie, i upewnij się, że można je zamknąć."
-Common.UGCValidation.ErrorLabel.DynamicHeadSadNotShown,"Nie można wykryć mimiki obejmującej grymas przeznaczonej dla dynamicznej głowy. Dostosuj punkty orientacyjne obramowania dla ust, aby pasowały do miejsca, w którym usta znajdują się na głowie, i upewnij się, że mogą one wyrażać mimikę grymasu."
+Common.UGCValidation.ErrorLabel.DynamicHeadHappyNotShown,"Nie można wykryć mimiki obejmującej uśmiech przeznaczonej dla głowy dynamicznej. Dostosuj punkty orientacyjne obramowania dla ust, aby pasowały do miejsca, w którym usta znajdują się na głowie, i upewnij się, że mogą one wyrażać mimikę uśmiechu."
+Common.UGCValidation.ErrorLabel.DynamicHeadLeftEyeNotClose,"Nie można wykryć mimiki obejmującej zamknięcie lewego oka przeznaczonej dla głowy dynamicznej. Dostosuj punkty orientacyjne obramowania dla lewego oka, aby pasowały do miejsca, w którym lewe oko znajduje się na głowie, i upewnij się, że można je zamknąć."
+Common.UGCValidation.ErrorLabel.DynamicHeadMISSINGCAGE,Głowy dynamiczne na rynku nie mają obramowania. Utwórz obramowanie dla głowy dynamicznej.
+Common.UGCValidation.ErrorLabel.DynamicHeadMouthNotOpen,"Nie można wykryć mimiki obejmującej otwarcie ust przeznaczonej dla głowy dynamicznej. Dostosuj punkty orientacyjne obramowania dla ust, aby pasowały do miejsca, w którym usta znajdują się na głowie, i upewnij się, że można je otworzyć."
+Common.UGCValidation.ErrorLabel.DynamicHeadNOFACS,"Głowy dynamiczne na rynku muszą być animowane, ale ta głowa nie ma danych FACS."
+Common.UGCValidation.ErrorLabel.DynamicHeadRightEyeNotClose,"Nie można wykryć mimiki obejmującej zamknięcie prawego oka przeznaczonej dla głowy dynamicznej. Dostosuj punkty orientacyjne obramowania dla prawego oka, aby pasowały do miejsca, w którym prawe oko znajduje się na głowie, i upewnij się, że można je zamknąć."
+Common.UGCValidation.ErrorLabel.DynamicHeadSadNotShown,"Nie można wykryć mimiki obejmującej grymas przeznaczonej dla głowy dynamicznej. Dostosuj punkty orientacyjne obramowania dla ust, aby pasowały do miejsca, w którym usta znajdują się na głowie, i upewnij się, że mogą one wyrażać mimikę grymasu."
 Common.UGCValidation.ErrorLabel.EmissiveArea_AboveThreshold,Siatka części ciała „{meshName}” jest w {emissivePercentage}% emisyjna. Pokrycie warstwą emisyjną nie może przekraczać {maxEmissivePercentage}%. Zmniejsz intensywność maski emisyjnej lub stopień pokrycia tą maską.
 Common.UGCValidation.ErrorLabel.EmissiveArea_AboveThresholdNew,"{meshName} ma zbyt dużą emisyjność. Iloczyn obszaru emisyjnego i intensywności emisji przekracza dopuszczalny limit (obecnie wynosi {emissivePercentage}%, a nie może być wyższy niż {maxEmissivePercentage}%). Zmniejsz świecący obszar lub obniż jego wartość EmissiveStrength."
 Common.UGCValidation.ErrorLabel.EmissiveArea_SurfaceAreaExceeded,"Siatka „{meshName}” obejmuje ważony obszar powierzchni emisyjnej równy {emissiveArea} studom kwadratowym, co przekracza maksymalną wartość {maxEmissiveArea} studów kwadratowych. Zmniejsz intensywność maski emisyjnej lub stopień pokrycia tą maską."
@@ -851,7 +857,7 @@ Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"Nie można wykryć
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,Prawe oko na ekranie (niebieskie kropki po prawej stronie głowy we wtyczce wizualizacji) nie zamyka się wystarczająco. Sprawdź elementy sterujące FACS lewego oka i odpowiadające im obramowanie.
 Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"Nie można wykryć mimiki smutku. Dostosuj obramowanie ust lub FACS mimiki smutku, aby rzutowana siatka ust odkształcała się zgodnie z oczekiwaniami."
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,"Wykryto, że FACS spowodował powiększenie Twojej głowy do {modPercent}%, ale zmienianie głowy jest niezgodne z polityką rynku w zakresie animacji twarzy."
-Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"Liczba stawów FACS w dynamicznych głowach nie może przekroczyć {maxFacsJointCount}, ale ta głowa ma ich {actualJointCount}. Zmniejsz liczbę stawów FACS i spróbuj ponownie."
+Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"Liczba stawów FACS w głowach dynamicznych nie może przekroczyć {maxFacsJointCount}, ale ta głowa ma ich {actualJointCount}. Zmniejsz liczbę stawów FACS i spróbuj ponownie."
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,"Wykryto, że FACS spowodował zmniejszenie Twojej głowy do {modPercent}%, ale zmienianie głowy jest niezgodne z polityką rynku w zakresie animacji twarzy."
 Common.UGCValidation.ErrorLabel.FolderStructureMismatch,Format przesyłanego pliku nie odpowiada oczekiwanej strukturze folderów. Spróbuj ponownie lub zgłoś błąd.
 Common.UGCValidation.ErrorLabel.HSRAssetHasChildren,Zasób WrapLayer HSR ma elementy podrzędne w instancji głównej HiddenSurfaceRemovalAsset.
@@ -2070,7 +2076,7 @@ Feature.Avatar.Label.DetailsButton,Szczegóły
 Feature.Avatar.Label.DressesAndSkirts,Sukienki i spódnice
 Feature.Avatar.Label.DuplicateMakeupLookDialog,Ten wygląd został już dodany jako „{lookName}”. Chcesz dodać go ponownie?
 Feature.Avatar.Label.DynamicHead,Głowa dynamiczna
-Feature.Avatar.Label.DynamicHeads,Dynamiczne głowy
+Feature.Avatar.Label.DynamicHeads,Głowy dynamiczne
 Feature.Avatar.Label.Emote,Emotka
 Feature.Avatar.Label.EnterCostumeName,Wprowadź nazwę tej nowej postaci
 Feature.Avatar.Label.EnterNewCostumeName,Wprowadź nową nazwę tej postaci
@@ -2934,6 +2940,7 @@ Feature.Build.Message.InvitesLoadFailed,Nie udało się wczytać zaproszeń
 Feature.Build.Message.LimitBelowSpend,Dzisiaj wydano już tyle Robuxów: {ALREADY_SPENT}. Ustaw limit wynoszący co najmniej tyle.
 Feature.Build.Message.LinkCopied,Skopiowano link do schowka.
 Feature.Build.Message.LoadingVersions,Wczytuję historię wersji…
+Feature.Build.Message.MakeGamesByChatting,"Masz pomysł na grę? Już niedługo będziesz mieć możliwość, aby go zrealizować, po prostu rozmawiając na czacie."
 Feature.Build.Message.NoAssetsFound,Nie ma tu jeszcze zasobów.
 Feature.Build.Message.NoCapturesAvailable,Brak przechwyconych elementów
 Feature.Build.Message.NoDescriptionProvided,Brak opisu.
@@ -2997,6 +3004,7 @@ Feature.Build.Title.AdsStatsEmptyFree,Utwórz swoją pierwszą reklamę
 Feature.Build.Title.ArchiveThisGame,Zarchiwizować tę grę?
 Feature.Build.Title.AssetLibrary,Biblioteka
 Feature.Build.Title.Audience,Odbiorcy
+Feature.Build.Title.BuildComingSoon,Build będzie dostępny już za chwilę
 Feature.Build.Title.BuildQuestion,Funkcja Buduj ma pytanie
 Feature.Build.Title.BuildQuestions,Funkcja Buduj ma kilka pytań
 Feature.Build.Title.BuildUnavailable,Funkcja Buduj nie jest dostępna
@@ -3025,6 +3033,7 @@ Feature.Build.Title.NoMonetizationPasses,Nie masz jeszcze utworzonych żadnych p
 Feature.Build.Title.NoMonetizationProducts,Zacznij zarabiać w swojej grze
 Feature.Build.Title.NoMonetizationSubscriptions,Nie masz jeszcze utworzonych żadnych subskrypcji
 Feature.Build.Title.NoRobuxForUsage,Nie masz już Robuxów na użycia funkcji Buduj
+Feature.Build.Title.PastedText,Wklejony tekst
 Feature.Build.Title.PickCampaign,Wybierz czas trwania
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,Nie udało się dodać niektórych znajomych jako testerów wczesnej wersji:
@@ -3046,7 +3055,7 @@ Feature.Build.Title.VersionInfo,Informacje o wersji
 Feature.Build.Title.VersionNumber,Wersja {VERSION}
 Feature.Build.Title.Versions,Wersje
 Feature.Build.Title.WhatsIncluded,Co jest uwzględnione?
-Feature.BuyRobux.Action.ContentPersonalization,Personalizacja treści
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.BuyRobux.Heading.Banner,
 Feature.BuyRobux.Heading.PendingTransfers,Oczekujące Robuxy
 Feature.BuyRobux.Label.MyFriendsWithCount,Moi znajomi ({count})
@@ -4142,8 +4151,10 @@ Feature.GameJoin.Description.DifferentServer,Rozpoczniesz na innym serwerze
 Feature.GameJoin.Label.PlayTogether,Możecie grać razem
 Feature.GameJoin.Label.PlayTogetherSoon,Wkrótce będziecie mogli grać razem
 Feature.GameJoin.Label.Played,grano
+Feature.GameJoin.Label.PlayedExperience,grał(a) w: <b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,Grano z:
 Feature.GameJoin.Label.RecentCoplay,Niedawno graliście razem
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> grał(a) w: <b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,Powrót na górę strony
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -4220,7 +4231,6 @@ Feature.Groups.Label.Member,Członek
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,członek
 Feature.Groups.Label.MemberLowerCasePlural,członkowie
-Feature.Groups.Label.NoBioYet,Nie ma jeszcze bio.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Poprzednie nazwy
 Feature.Groups.Label.Replies,odpowiedzi
@@ -4872,6 +4882,7 @@ Feature.NotApproved.Label.AbuseType.GangImages,Obrazy związane z gangami
 Feature.NotApproved.Label.AbuseType.Grooming,
 Feature.NotApproved.Label.AbuseType.Harassment,Nękanie
 Feature.NotApproved.Label.AbuseType.HiddenMessageClothing,Ubrania z ukrytym przekazem
+Feature.NotApproved.Label.AbuseType.IPViolation.NoteV2,"Twoja zawartość została usunięta z powodu zgłoszenia naruszenia praw autorskich. Więcej informacji, w tym na temat sposobu przesłania odwołania, znajdziesz w skrzynce odbiorczej Robloxa lub w skrzynce zweryfikowanego adresu e-mail."
 Feature.NotApproved.Label.AbuseType.IllegalandRegulatedContent,Treści niezgodne z prawem i regulowane przepisami
 Feature.NotApproved.Label.AbuseType.IllicitSubstance,Substancje niedozwolone
 Feature.NotApproved.Label.AbuseType.Impersonation,Podszywanie się
@@ -5861,6 +5872,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} i jesz
 Feature.UniversalShareSheet.Response.SharedMessage,Wiadomość została wysłana
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Wiadomości zostały wysłane
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} i jeszcze {N} osobom
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Osiągnięto limit darmowych serwerów prywatnych dla tej gry.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Osiągnięto limit aktywnych darmowych serwerów prywatnych. Najpierw dezaktywuj niektóre z innych serwerów.
 Feature.VerificationUpsell.Action.AddPhone,

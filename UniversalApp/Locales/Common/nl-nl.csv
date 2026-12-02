@@ -322,8 +322,10 @@ Authentication.Login.Button.UseDifferentRobloxAccount,Een ander Roblox-account g
 Authentication.Login.Button.XboxAccountSwitcher,Van Xbox-account wisselen
 Authentication.Login.Description.AccountSelectorHelp,Al je gekoppelde accounts staan hier vermeld.
 Authentication.Login.Description.ChooseHowToPlay,Kies hoe je wilt spelen
+Authentication.Login.Description.ChooseSignInMethod,Kies een manier om je aan te melden bij {username}.
 Authentication.Login.Description.DownloadNewVersion,Deze versie van Roblox is niet beschikbaar voor je account. Download de juiste versie om door te gaan.
 Authentication.Login.Description.EnterOneTimeCodeHelpV2,Voer de code in die we zojuist hebben gestuurd naar: {email}
+Authentication.Login.Description.EnterPassword,Voer het wachtwoord in voor {username}.
 Authentication.Login.Description.GetOneTimeCodeHelp,Voer het e-mailadres in dat is geverifieerd op je account om een unieke code te ontvangen.
 Authentication.Login.Description.LeaveAccountSetup,"Als je nu stopt, wordt je Roblox-account niet ingesteld."
 Authentication.Login.Description.PasskeyDescription,"Je account heeft een toegangssleutel, een veiligere aanmeldingsmethode dan een wachtwoord. Je kunt je vingerafdruk, gezicht of schermvergrendeling gebruiken om je op dit apparaat aan te melden."
@@ -337,6 +339,7 @@ Authentication.Login.Description.VerificationCodeSentTo,"Als er een Roblox-accou
 Authentication.Login.Error.PasskeyOnlyAccount,Voor je account is alleen een toegangssleutel ingesteld om je aan te melden. Probeer je aan te melden met je toegangssleutel of herstel je account.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Kan platformaccount niet verifiëren. Probeer het later opnieuw.
 Authentication.Login.Header.LeaveAccountSetup,Stoppen met het instellen van je account?
+Authentication.Login.Header.SignInToAddProvider,Meld je aan om {provider} toe te voegen
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Je hebt al een account
 Authentication.Login.Heading.EnterYourCode,Voer je code in
 Authentication.Login.Heading.GetStarted,Aan de slag
@@ -449,6 +452,9 @@ Authentication.Passkey.Label.UpsellErrorTitle,
 Authentication.Passkey.Label.UpsellTitle,Sneller aanmelden met een toegangssleutel
 Authentication.Passkey.Label.UpsellToastPageTitle,Succes! De toegangssleutel is aangemaakt
 Authentication.Passkey.Label.UpsellToastTitle,Toegangssleutel is aangemaakt.
+Authentication.Pioneer.Action.BrowseOnRoblox,Bekijken op Roblox
+Authentication.Pioneer.Description.GameNotAvailableOtherGames,Deze game is niet beschikbaar voor jou. Je kunt nog steeds andere games vinden om te spelen op Roblox.
+Authentication.Pioneer.Description.MinimumAgeNotMetOtherGames,Je account voldoet niet aan de minimumleeftijd voor deze game. Je kunt nog steeds andere games spelen op Roblox.
 Authentication.Pioneer.Heading.GameUnavailable,Game niet beschikbaar
 Authentication.Pioneer.Heading.NotAvailableForAge,Niet beschikbaar voor jouw leeftijd
 Authentication.ResetPassword.Response.ResetPasswordStarted,Je moet je wachtwoord resetten voordat je verder kunt gaan.
@@ -1747,7 +1753,7 @@ Feature.AppealsPortal.Label.Type.Chat,
 Feature.AppealsPortal.Label.Type.CommerceProduct,Commercieel product
 Feature.AppealsPortal.Label.Type.ContentMaturity,Ervaring
 Feature.AppealsPortal.Label.Type.Experience,
-Feature.AppealsPortal.Label.Type.Game,Spel
+Feature.AppealsPortal.Label.Type.Game,Game
 Feature.AppealsPortal.Label.Type.Image,Afbeelding
 Feature.AppealsPortal.Label.Type.InGameBehavior,
 Feature.AppealsPortal.Label.Type.Look,Gedeelde avatar
@@ -2916,6 +2922,7 @@ Feature.Build.Message.InvitesLoadFailed,Kan uitnodigingen niet laden
 Feature.Build.Message.LimitBelowSpend,Je hebt vandaag al {ALREADY_SPENT} Robux uitgegeven. Stel een limiet in die ten minste even hoog is.
 Feature.Build.Message.LinkCopied,Link gekopieerd naar klembord.
 Feature.Build.Message.LoadingVersions,Bezig met laden van versiegeschiedenis...
+Feature.Build.Message.MakeGamesByChatting,Heb je een idee voor een game? Binnenkort kun je het realiseren door gewoon te chatten.
 Feature.Build.Message.NoAssetsFound,Nog geen assets.
 Feature.Build.Message.NoCapturesAvailable,Nog geen opnames
 Feature.Build.Message.NoDescriptionProvided,Geen beschrijving verstrekt.
@@ -2979,6 +2986,7 @@ Feature.Build.Title.AdsStatsEmptyFree,Je eerste advertentie maken
 Feature.Build.Title.ArchiveThisGame,Dit spel archiveren?
 Feature.Build.Title.AssetLibrary,Bibliotheek
 Feature.Build.Title.Audience,Doelgroep
+Feature.Build.Title.BuildComingSoon,Build is er bijna
 Feature.Build.Title.BuildQuestion,Build heeft een vraag
 Feature.Build.Title.BuildQuestions,Build heeft een aantal vragen
 Feature.Build.Title.BuildUnavailable,Build is niet beschikbaar
@@ -3007,6 +3015,7 @@ Feature.Build.Title.NoMonetizationPasses,Je hebt nog geen passen gemaakt
 Feature.Build.Title.NoMonetizationProducts,Begin met verdienen in je spel
 Feature.Build.Title.NoMonetizationSubscriptions,Je hebt nog geen abonnementen gemaakt
 Feature.Build.Title.NoRobuxForUsage,Geen Robux meer over voor Build-tegoed
+Feature.Build.Title.PastedText,Geplakte tekst
 Feature.Build.Title.PickCampaign,Kies een lengte
 Feature.Build.Title.Playtesters,
 Feature.Build.Title.PlaytestersAddRejected,We konden een aantal vrienden niet toevoegen als vroege testers:
@@ -3028,7 +3037,7 @@ Feature.Build.Title.VersionInfo,Versie-informatie
 Feature.Build.Title.VersionNumber,Versie {VERSION}
 Feature.Build.Title.Versions,Versies
 Feature.Build.Title.WhatsIncluded,Wat is er inbegrepen?
-Feature.BuyRobux.Action.ContentPersonalization,Contentpersonalisatie
+Feature.BuyRobux.Action.ContentPersonalization,
 Feature.BuyRobux.Heading.Banner,
 Feature.BuyRobux.Heading.PendingTransfers,Robux in behandeling
 Feature.BuyRobux.Label.MyFriendsWithCount,Mijn vrienden ({count})
@@ -4124,8 +4133,10 @@ Feature.GameJoin.Description.DifferentServer,Je begint op een andere server
 Feature.GameJoin.Label.PlayTogether,Jullie kunnen samen spelen
 Feature.GameJoin.Label.PlayTogetherSoon,Jullie kunnen binnenkort samen spelen
 Feature.GameJoin.Label.Played,gespeeld
+Feature.GameJoin.Label.PlayedExperience,speelde <b>{experienceName}</b>
 Feature.GameJoin.Label.PlayedWith,Gespeeld met
 Feature.GameJoin.Label.RecentCoplay,Jullie hebben onlangs samen gespeeld
+Feature.GameJoin.Label.UserPlayedExperience,<b>{userName}</b> speelde <b>{experienceName}</b>
 Feature.GamePage.Action.BackToTop,Terug naar boven
 Feature.GamePage.Label.Ad,
 Feature.GamePage.Label.Sponsored,
@@ -4202,7 +4213,6 @@ Feature.Groups.Label.Member,Lid
 Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,lid
 Feature.Groups.Label.MemberLowerCasePlural,leden
-Feature.Groups.Label.NoBioYet,Nog geen biografie.
 Feature.Groups.Label.Owned,
 Feature.Groups.Label.PreviousNames,Vorige namen
 Feature.Groups.Label.Replies,antwoorden
@@ -4854,6 +4864,7 @@ Feature.NotApproved.Label.AbuseType.GangImages,Bende-gerelateerde afbeeldingen
 Feature.NotApproved.Label.AbuseType.Grooming,Grooming
 Feature.NotApproved.Label.AbuseType.Harassment,Intimidatie
 Feature.NotApproved.Label.AbuseType.HiddenMessageClothing,Kleding met verborgen bericht
+Feature.NotApproved.Label.AbuseType.IPViolation.NoteV2,"Je content is verwijderd na een melding van auteursrechtenschending. Bekijk je Roblox-inbox of je geverifieerde e-mailadres voor meer informatie, waaronder hoe je bezwaar kunt indienen."
 Feature.NotApproved.Label.AbuseType.IllegalandRegulatedContent,Illegale en gereguleerde content
 Feature.NotApproved.Label.AbuseType.IllicitSubstance,Illegale stof
 Feature.NotApproved.Label.AbuseType.Impersonation,Imitatie
@@ -5843,6 +5854,7 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 an
 Feature.UniversalShareSheet.Response.SharedMessage,Bericht is verzonden
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Berichten zijn verzonden
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} anderen
+Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Je kunt niet nog meer gratis privéservers hebben voor deze game.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Je kunt niet meer actieve gratis privéservers hebben. Deactiveer eerst een aantal andere servers.
 Feature.VerificationUpsell.Action.AddPhone,
