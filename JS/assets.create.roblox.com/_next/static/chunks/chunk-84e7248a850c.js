@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "9c59be0f-8c7d-4235-b4a8-aa05114160de")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "9eca1ec6-9a41-8d78-44c9-b058cf97a6eb")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 773057, 587694, 37603, 324562, 368851, 269780, 858832, 570006, e => {
@@ -5081,26 +5081,37 @@
     var t = e.i(185915);
     async function n(e) {
         try {
-            let n = (0, t.f)(e);
-            if (n) {
-                let e = await n.json();
-                if (e.errors.length > 0) {
-                    let t = e.errors[0];
-                    if (t) return {
-                        status: n.status,
-                        code: t.code,
-                        message: t.message,
-                        userFacingMessage: t.userFacingMessage,
-                        fieldData: t.fieldData,
-                        allErrors: e.errors.map(e => ({
-                            code: e.code,
-                            message: e.message,
-                            userFacingMessage: e.userFacingMessage,
-                            fieldData: e.fieldData
-                        }))
-                    }
+            var n, r, s;
+            let i = (0, t.f)(e);
+            if (!i) return null;
+            let a = await i.json();
+            if (Array.isArray(a.errors) && a.errors.length > 0) {
+                let e = a.errors[0];
+                if (e) return {
+                    status: i.status,
+                    code: e.code,
+                    message: e.message,
+                    userFacingMessage: e.userFacingMessage,
+                    fieldData: e.fieldData,
+                    allErrors: a.errors.map(e => ({
+                        code: e.code,
+                        message: e.message,
+                        userFacingMessage: e.userFacingMessage,
+                        fieldData: e.fieldData
+                    }))
                 }
             }
+            if (void 0 !== a.message || void 0 !== a.code) return {
+                status: i.status,
+                code: "number" == typeof a.code ? a.code : 0,
+                message: null != (n = a.message) ? n : "",
+                userFacingMessage: a.userFacingMessage
+            };
+            if (void 0 !== a.detail || void 0 !== a.title) return {
+                status: i.status,
+                code: 0,
+                message: null != (r = null != (s = a.detail) ? s : a.title) ? r : ""
+            };
             return null
         } catch (e) {
             return null
@@ -5109,5 +5120,5 @@
     e.s(["f", 0, n])
 }]);
 
-//# debugId=9c59be0f-8c7d-4235-b4a8-aa05114160de
-//# sourceMappingURL=1zd-nch9-8tvu.js.map
+//# debugId=9eca1ec6-9a41-8d78-44c9-b058cf97a6eb
+//# sourceMappingURL=05pe41fjk8npr.js.map

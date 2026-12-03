@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "6390980c0f58abd1eed918620b80c6acf6534fb8"
+            id: "bd47c42ec7694794adb3056f69672520994ce8b3"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "a1179dd6-b092-4357-bc01-b8f1f9e4e1a3", e._sentryDebugIdIdentifier = "sentry-dbid-a1179dd6-b092-4357-bc01-b8f1f9e4e1a3")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "51a978ed-d030-4d3c-99e6-d53284587454", e._sentryDebugIdIdentifier = "sentry-dbid-51a978ed-d030-4d3c-99e6-d53284587454")
     } catch (e) {}
 }(),
 function() {
@@ -1534,36 +1534,36 @@ function() {
         }, n.ruid = "bundler=rspack@1.7.12",
         function() {
             "use strict";
-            var e, t, r, a, i, o, s, u, l, c, d, f, h, p, v, m, y, b, g, E, S, C, w = window.ReactJSX,
-                x = window.Roblox,
-                P = n.n(x),
-                _ = window.Roblox["core-scripts"].react;
+            var e, t, r, a, i, o, s, u, l, c, d, f, h, p, v, m, y, b, g, E, S, C, w, x, P, _ = window.ReactJSX,
+                T = window.Roblox,
+                A = n.n(T),
+                U = window.Roblox["core-scripts"].react;
 
-            function T(e) {
+            function N(e) {
                 if (Array.isArray(e)) return e
             }
 
-            function A() {
+            function R() {
                 throw TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")
             }
 
-            function U(e, t) {
+            function k(e, t) {
                 (null == t || t > e.length) && (t = e.length);
                 for (var n = 0, r = Array(t); n < t; n++) r[n] = e[n];
                 return r
             }
 
-            function N(e, t) {
+            function O(e, t) {
                 if (e) {
-                    if ("string" == typeof e) return U(e, t);
+                    if ("string" == typeof e) return k(e, t);
                     var n = Object.prototype.toString.call(e).slice(8, -1);
                     if ("Object" === n && e.constructor && (n = e.constructor.name), "Map" === n || "Set" === n) return Array.from(n);
-                    if ("Arguments" === n || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return U(e, t)
+                    if ("Arguments" === n || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return k(e, t)
                 }
             }
 
-            function R(e, t) {
-                return T(e) || function(e, t) {
+            function I(e, t) {
+                return N(e) || function(e, t) {
                     var n, r, a = null == e ? null : "u" > typeof Symbol && e[Symbol.iterator] || e["@@iterator"];
                     if (null != a) {
                         var i = [],
@@ -1582,14 +1582,14 @@ function() {
                         }
                         return i
                     }
-                }(e, t) || N(e, t) || A()
+                }(e, t) || O(e, t) || R()
             }
-            var k = n(609),
-                O = n.n(k),
-                I = window.ReactStyleGuide,
-                M = window.ReactUtilities;
+            var M = n(609),
+                B = n.n(M),
+                D = window.ReactStyleGuide,
+                L = window.ReactUtilities;
 
-            function B(e, t, n, r, a, i, o) {
+            function j(e, t, n, r, a, i, o) {
                 try {
                     var s = e[i](o),
                         u = s.value
@@ -1600,7 +1600,7 @@ function() {
                 s.done ? t(u) : Promise.resolve(u).then(r, a)
             }
 
-            function D(e) {
+            function F(e) {
                 return function() {
                     var t = this,
                         n = arguments;
@@ -1608,18 +1608,18 @@ function() {
                         var i = e.apply(t, n);
 
                         function o(e) {
-                            B(i, r, a, o, s, "next", e)
+                            j(i, r, a, o, s, "next", e)
                         }
 
                         function s(e) {
-                            B(i, r, a, o, s, "throw", e)
+                            j(i, r, a, o, s, "throw", e)
                         }
                         o(void 0)
                     })
                 }
             }
 
-            function L(e, t) {
+            function G(e, t) {
                 var n, r, a, i = {
                         label: 0,
                         sent: function() {
@@ -1699,125 +1699,125 @@ function() {
                     }
                 }
             }
-            var j = n(784);
+            var W = n(784);
 
-            function F(e) {
-                return (F = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(e) {
+            function H(e) {
+                return (H = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(e) {
                     return typeof e
                 } : function(e) {
                     return e && "function" == typeof Symbol && e.constructor === Symbol && e !== Symbol.prototype ? "symbol" : typeof e
                 })(e)
             }
 
-            function G(e, t) {
+            function V(e, t) {
                 if (t.length < e) throw TypeError(e + " argument" + (e > 1 ? "s" : "") + " required, but only " + t.length + " present")
             }
 
-            function W(e) {
-                G(1, arguments);
+            function Y(e) {
+                V(1, arguments);
                 var t = Object.prototype.toString.call(e);
-                return (0, j._)(e, Date) || "object" === F(e) && "[object Date]" === t ? new Date(e.getTime()) : "number" == typeof e || "[object Number]" === t ? new Date(e) : (("string" == typeof e || "[object String]" === t) && "u" > typeof console && (console.warn("Starting with v2.0.0-beta.1 date-fns doesn't accept strings as date arguments. Please use `parseISO` to parse strings. See: https://github.com/date-fns/date-fns/blob/master/docs/upgradeGuide.md#string-arguments"), console.warn(Error().stack)), new Date(NaN))
+                return (0, W._)(e, Date) || "object" === H(e) && "[object Date]" === t ? new Date(e.getTime()) : "number" == typeof e || "[object Number]" === t ? new Date(e) : (("string" == typeof e || "[object String]" === t) && "u" > typeof console && (console.warn("Starting with v2.0.0-beta.1 date-fns doesn't accept strings as date arguments. Please use `parseISO` to parse strings. See: https://github.com/date-fns/date-fns/blob/master/docs/upgradeGuide.md#string-arguments"), console.warn(Error().stack)), new Date(NaN))
             }
 
-            function H(e, t) {
-                G(2, arguments);
-                var n = W(e),
-                    r = W(t),
+            function X(e, t) {
+                V(2, arguments);
+                var n = Y(e),
+                    r = Y(t),
                     a = n.getTime() - r.getTime();
                 return a < 0 ? -1 : a > 0 ? 1 : a
             }
-            var V = window.EventTracker,
-                Y = "basil",
-                X = "https://js.stripe.com",
-                q = "".concat(X, "/").concat(Y, "/stripe.js"),
-                z = /^https:\/\/js\.stripe\.com\/v3\/?(\?.*)?$/,
-                K = /^https:\/\/js\.stripe\.com\/(v3|[a-z]+)\/stripe\.js(\?.*)?$/,
-                Q = function() {
-                    for (var e = document.querySelectorAll('script[src^="'.concat(X, '"]')), t = 0; t < e.length; t++) {
+            var q = window.EventTracker,
+                z = "basil",
+                K = "https://js.stripe.com",
+                Q = "".concat(K, "/").concat(z, "/stripe.js"),
+                J = /^https:\/\/js\.stripe\.com\/v3\/?(\?.*)?$/,
+                Z = /^https:\/\/js\.stripe\.com\/(v3|[a-z]+)\/stripe\.js(\?.*)?$/,
+                $ = function() {
+                    for (var e = document.querySelectorAll('script[src^="'.concat(K, '"]')), t = 0; t < e.length; t++) {
                         var n, r = e[t];
-                        if (n = r.src, z.test(n) || K.test(n)) return r
+                        if (n = r.src, J.test(n) || Z.test(n)) return r
                     }
                     return null
                 },
-                J = function(e) {
+                ee = function(e) {
                     var t = e && !e.advancedFraudSignals ? "?advancedFraudSignals=false" : "",
                         n = document.createElement("script");
-                    n.src = "".concat(q).concat(t);
+                    n.src = "".concat(Q).concat(t);
                     var r = document.head || document.body;
                     if (!r) throw Error("Expected document.body not to be null. Stripe.js requires a <body> element.");
                     return r.appendChild(n), n
                 },
-                Z = function(e, t) {
+                et = function(e, t) {
                     e && e._registerWrapper && e._registerWrapper({
                         name: "stripe-js",
                         version: "7.9.0",
                         startTime: t
                     })
                 },
-                $ = null,
-                ee = null,
-                et = null,
-                en = function(e, t, n) {
+                en = null,
+                er = null,
+                ea = null,
+                ei = function(e, t, n) {
                     if (null === e) return null;
                     var r, a = t[0].match(/^pk_test/),
                         i = 3 === (r = e.version) ? "v3" : r;
-                    a && i !== Y && console.warn("Stripe.js@".concat(i, " was loaded on the page, but @stripe/stripe-js@").concat("7.9.0", " expected Stripe.js@").concat(Y, ". This may result in unexpected behavior. For more information, see https://docs.stripe.com/sdks/stripejs-versioning"));
+                    a && i !== z && console.warn("Stripe.js@".concat(i, " was loaded on the page, but @stripe/stripe-js@").concat("7.9.0", " expected Stripe.js@").concat(z, ". This may result in unexpected behavior. For more information, see https://docs.stripe.com/sdks/stripejs-versioning"));
                     var o = e.apply(void 0, t);
-                    return Z(o, n), o
+                    return et(o, n), o
                 },
-                er = !1,
-                ea = function() {
-                    return b || (b = (null !== $ ? $ : ($ = new Promise(function(e, t) {
+                eo = !1,
+                es = function() {
+                    return b || (b = (null !== en ? en : (en = new Promise(function(e, t) {
                         if ("u" < typeof window || "u" < typeof document) return void e(null);
                         if (window.Stripe, window.Stripe) return void e(window.Stripe);
                         try {
-                            var n, r = Q();
-                            r ? r && null !== et && null !== ee && (r.removeEventListener("load", et), r.removeEventListener("error", ee), null == (n = r.parentNode) || n.removeChild(r), r = J(null)) : r = J(null), et = function() {
+                            var n, r = $();
+                            r ? r && null !== ea && null !== er && (r.removeEventListener("load", ea), r.removeEventListener("error", er), null == (n = r.parentNode) || n.removeChild(r), r = ee(null)) : r = ee(null), ea = function() {
                                 window.Stripe ? e(window.Stripe) : t(Error("Stripe.js not available"))
-                            }, ee = function(e) {
+                            }, er = function(e) {
                                 t(Error("Failed to load Stripe.js", {
                                     cause: e
                                 }))
-                            }, r.addEventListener("load", et), r.addEventListener("error", ee)
+                            }, r.addEventListener("load", ea), r.addEventListener("error", er)
                         } catch (e) {
                             t(e);
                             return
                         }
                     })).catch(function(e) {
-                        return $ = null, Promise.reject(e)
+                        return en = null, Promise.reject(e)
                     })).catch(function(e) {
                         return b = null, Promise.reject(e)
                     }))
                 };
             Promise.resolve().then(function() {
-                return ea()
+                return es()
             }).catch(function(e) {
-                er || console.warn(e)
+                eo || console.warn(e)
             });
-            var ei = function() {
+            var eu = function() {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    er = !0;
+                    eo = !0;
                     var r = Date.now();
-                    return ea().then(function(e) {
-                        return en(e, t, r)
+                    return es().then(function(e) {
+                        return ei(e, t, r)
                     })
                 },
-                eo = n(179);
+                el = n(179);
 
-            function es(e, t) {
+            function ec(e, t) {
                 (null == t || t > e.length) && (t = e.length);
                 for (var n = 0, r = Array(t); n < t; n++) r[n] = e[n];
                 return r
             }
 
-            function eu(e, t) {
+            function ed(e, t) {
                 var n = "u" > typeof Symbol && e[Symbol.iterator] || e["@@iterator"];
                 if (!n) {
                     if (Array.isArray(e) || (n = function(e) {
                             if (e) {
-                                if ("string" == typeof e) return es(e, void 0);
+                                if ("string" == typeof e) return ec(e, void 0);
                                 var t = ({}).toString.call(e).slice(8, -1);
-                                return "Object" === t && e.constructor && (t = e.constructor.name), "Map" === t || "Set" === t ? Array.from(e) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? es(e, void 0) : void 0
+                                return "Object" === t && e.constructor && (t = e.constructor.name), "Map" === t || "Set" === t ? Array.from(e) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? ec(e, void 0) : void 0
                             }
                         }(e)) || t && e && "number" == typeof e.length) {
                         n && (e = n);
@@ -1863,7 +1863,7 @@ function() {
                     }
                 }
             }
-            var el = {
+            var ef = {
                 lessThanXSeconds: {
                     one: "less than a second",
                     other: "less than {{count}} seconds"
@@ -1927,15 +1927,15 @@ function() {
                 }
             };
 
-            function ec(e) {
+            function eh(e) {
                 return function() {
                     var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         n = t.width ? String(t.width) : e.defaultWidth;
                     return e.formats[n] || e.formats[e.defaultWidth]
                 }
             }
-            var ed = {
-                    date: ec({
+            var ep = {
+                    date: eh({
                         formats: {
                             full: "EEEE, MMMM do, y",
                             long: "MMMM do, y",
@@ -1944,7 +1944,7 @@ function() {
                         },
                         defaultWidth: "full"
                     }),
-                    time: ec({
+                    time: eh({
                         formats: {
                             full: "h:mm:ss a zzzz",
                             long: "h:mm:ss a z",
@@ -1953,7 +1953,7 @@ function() {
                         },
                         defaultWidth: "full"
                     }),
-                    dateTime: ec({
+                    dateTime: eh({
                         formats: {
                             full: "{{date}} 'at' {{time}}",
                             long: "{{date}} 'at' {{time}}",
@@ -1963,7 +1963,7 @@ function() {
                         defaultWidth: "full"
                     })
                 },
-                ef = {
+                ev = {
                     lastWeek: "'last' eeee 'at' p",
                     yesterday: "'yesterday at' p",
                     today: "'today at' p",
@@ -1972,7 +1972,7 @@ function() {
                     other: "P"
                 };
 
-            function eh(e) {
+            function em(e) {
                 return function(t, n) {
                     var r;
                     if ("formatting" === (null != n && n.context ? String(n.context) : "standalone") && e.formattingValues) {
@@ -1988,7 +1988,7 @@ function() {
                 }
             }
 
-            function ep(e) {
+            function ey(e) {
                 return function(t) {
                     var n, r = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                         a = r.width,
@@ -2014,18 +2014,18 @@ function() {
                     }
                 }
             }
-            var ev = {
+            var eb = {
                 code: "en-US",
                 formatDistance: function(e, t, n) {
-                    var r, a = el[e];
+                    var r, a = ef[e];
                     if (r = "string" == typeof a ? a : 1 === t ? a.one : a.other.replace("{{count}}", t.toString()), null != n && n.addSuffix)
                         if (n.comparison && n.comparison > 0) return "in " + r;
                         else return r + " ago";
                     return r
                 },
-                formatLong: ed,
+                formatLong: ep,
                 formatRelative: function(e, t, n, r) {
-                    return ef[e]
+                    return ev[e]
                 },
                 localize: {
                     ordinalNumber: function(e, t) {
@@ -2041,7 +2041,7 @@ function() {
                         }
                         return n + "th"
                     },
-                    era: eh({
+                    era: em({
                         values: {
                             narrow: ["B", "A"],
                             abbreviated: ["BC", "AD"],
@@ -2049,7 +2049,7 @@ function() {
                         },
                         defaultWidth: "wide"
                     }),
-                    quarter: eh({
+                    quarter: em({
                         values: {
                             narrow: ["1", "2", "3", "4"],
                             abbreviated: ["Q1", "Q2", "Q3", "Q4"],
@@ -2060,7 +2060,7 @@ function() {
                             return e - 1
                         }
                     }),
-                    month: eh({
+                    month: em({
                         values: {
                             narrow: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
                             abbreviated: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -2068,7 +2068,7 @@ function() {
                         },
                         defaultWidth: "wide"
                     }),
-                    day: eh({
+                    day: em({
                         values: {
                             narrow: ["S", "M", "T", "W", "T", "F", "S"],
                             short: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
@@ -2077,7 +2077,7 @@ function() {
                         },
                         defaultWidth: "wide"
                     }),
-                    dayPeriod: eh({
+                    dayPeriod: em({
                         values: {
                             narrow: {
                                 am: "a",
@@ -2166,7 +2166,7 @@ function() {
                             rest: t.slice(a.length)
                         }
                     }),
-                    era: ep({
+                    era: ey({
                         matchPatterns: {
                             narrow: /^(b|a)/i,
                             abbreviated: /^(b\.?\s?c\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?)/i,
@@ -2178,7 +2178,7 @@ function() {
                         },
                         defaultParseWidth: "any"
                     }),
-                    quarter: ep({
+                    quarter: ey({
                         matchPatterns: {
                             narrow: /^[1234]/i,
                             abbreviated: /^q[1234]/i,
@@ -2193,7 +2193,7 @@ function() {
                             return e + 1
                         }
                     }),
-                    month: ep({
+                    month: ey({
                         matchPatterns: {
                             narrow: /^[jfmasond]/i,
                             abbreviated: /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i,
@@ -2206,7 +2206,7 @@ function() {
                         },
                         defaultParseWidth: "any"
                     }),
-                    day: ep({
+                    day: ey({
                         matchPatterns: {
                             narrow: /^[smtwf]/i,
                             short: /^(su|mo|tu|we|th|fr|sa)/i,
@@ -2220,7 +2220,7 @@ function() {
                         },
                         defaultParseWidth: "any"
                     }),
-                    dayPeriod: ep({
+                    dayPeriod: ey({
                         matchPatterns: {
                             narrow: /^(a|p|mi|n|(in the|at) (morning|afternoon|evening|night))/i,
                             any: /^([ap]\.?\s?m\.?|midnight|noon|(in the|at) (morning|afternoon|evening|night))/i
@@ -2247,12 +2247,12 @@ function() {
                 }
             };
 
-            function em(e) {
+            function eg(e) {
                 if (null === e || !0 === e || !1 === e) return NaN;
                 var t = Number(e);
                 return isNaN(t) ? t : t < 0 ? Math.ceil(t) : Math.floor(t)
             }
-            var ey = function(e, t) {
+            var eE = function(e, t) {
                     switch (e) {
                         case "P":
                             return t.date({
@@ -2272,7 +2272,7 @@ function() {
                             })
                     }
                 },
-                eb = function(e, t) {
+                eS = function(e, t) {
                     switch (e) {
                         case "p":
                             return t.time({
@@ -2292,13 +2292,13 @@ function() {
                             })
                     }
                 },
-                eg = {
-                    p: eb,
+                eC = {
+                    p: eS,
                     P: function(e, t) {
                         var n, r = e.match(/(P+)(p+)?/) || [],
                             a = r[1],
                             i = r[2];
-                        if (!i) return ey(e, t);
+                        if (!i) return eE(e, t);
                         switch (a) {
                             case "P":
                                 n = t.dateTime({
@@ -2320,31 +2320,31 @@ function() {
                                     width: "full"
                                 })
                         }
-                        return n.replace("{{date}}", ey(a, t)).replace("{{time}}", eb(i, t))
+                        return n.replace("{{date}}", eE(a, t)).replace("{{time}}", eS(i, t))
                     }
                 },
-                eE = ["D", "DD"],
-                eS = ["YY", "YYYY"];
+                ew = ["D", "DD"],
+                ex = ["YY", "YYYY"];
 
-            function eC(e, t, n) {
+            function eP(e, t, n) {
                 if ("YYYY" === e) throw RangeError("Use `yyyy` instead of `YYYY` (in `".concat(t, "`) for formatting years to the input `").concat(n, "`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md"));
                 if ("YY" === e) throw RangeError("Use `yy` instead of `YY` (in `".concat(t, "`) for formatting years to the input `").concat(n, "`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md"));
                 if ("D" === e) throw RangeError("Use `d` instead of `D` (in `".concat(t, "`) for formatting days of the month to the input `").concat(n, "`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md"));
                 if ("DD" === e) throw RangeError("Use `dd` instead of `DD` (in `".concat(t, "`) for formatting days of the month to the input `").concat(n, "`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md"))
             }
 
-            function ew(e) {
+            function e_(e) {
                 if (void 0 === e) throw ReferenceError("this hasn't been initialised - super() hasn't been called");
                 return e
             }
 
-            function ex(e, t) {
-                return (ex = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function(e, t) {
+            function eT(e, t) {
+                return (eT = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function(e, t) {
                     return e.__proto__ = t, e
                 })(e, t)
             }
 
-            function eP(e, t) {
+            function eA(e, t) {
                 if ("function" != typeof t && null !== t) throw TypeError("Super expression must either be null or a function");
                 e.prototype = Object.create(t && t.prototype, {
                     constructor: {
@@ -2354,94 +2354,94 @@ function() {
                     }
                 }), Object.defineProperty(e, "prototype", {
                     writable: !1
-                }), t && ex(e, t)
+                }), t && eT(e, t)
             }
 
-            function e_(e) {
-                return (e_ = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function(e) {
+            function eU(e) {
+                return (eU = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function(e) {
                     return e.__proto__ || Object.getPrototypeOf(e)
                 })(e)
             }
 
-            function eT() {
+            function eN() {
                 try {
                     var e = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}))
                 } catch (e) {}
-                return (eT = function() {
+                return (eN = function() {
                     return !!e
                 })()
             }
 
-            function eA(e) {
-                var t = eT();
+            function eR(e) {
+                var t = eN();
                 return function() {
-                    var n, r = e_(e);
-                    n = t ? Reflect.construct(r, arguments, e_(this).constructor) : r.apply(this, arguments);
-                    if (n && ("object" == F(n) || "function" == typeof n)) return n;
+                    var n, r = eU(e);
+                    n = t ? Reflect.construct(r, arguments, eU(this).constructor) : r.apply(this, arguments);
+                    if (n && ("object" == H(n) || "function" == typeof n)) return n;
                     if (void 0 !== n) throw TypeError("Derived constructors may only return object or undefined");
-                    return ew(this)
+                    return e_(this)
                 }
             }
 
-            function eU(e, t) {
-                if (!(0, j._)(e, t)) throw TypeError("Cannot call a class as a function")
+            function ek(e, t) {
+                if (!(0, W._)(e, t)) throw TypeError("Cannot call a class as a function")
             }
 
-            function eN(e) {
+            function eO(e) {
                 var t = function(e, t) {
-                    if ("object" != F(e) || !e) return e;
+                    if ("object" != H(e) || !e) return e;
                     var n = e[Symbol.toPrimitive];
                     if (void 0 !== n) {
                         var r = n.call(e, t || "default");
-                        if ("object" != F(r)) return r;
+                        if ("object" != H(r)) return r;
                         throw TypeError("@@toPrimitive must return a primitive value.")
                     }
                     return ("string" === t ? String : Number)(e)
                 }(e, "string");
-                return "symbol" == F(t) ? t : t + ""
+                return "symbol" == H(t) ? t : t + ""
             }
 
-            function eR(e, t) {
+            function eI(e, t) {
                 for (var n = 0; n < t.length; n++) {
                     var r = t[n];
-                    r.enumerable = r.enumerable || !1, r.configurable = !0, "value" in r && (r.writable = !0), Object.defineProperty(e, eN(r.key), r)
+                    r.enumerable = r.enumerable || !1, r.configurable = !0, "value" in r && (r.writable = !0), Object.defineProperty(e, eO(r.key), r)
                 }
             }
 
-            function ek(e, t, n) {
-                return t && eR(e.prototype, t), n && eR(e, n), Object.defineProperty(e, "prototype", {
+            function eM(e, t, n) {
+                return t && eI(e.prototype, t), n && eI(e, n), Object.defineProperty(e, "prototype", {
                     writable: !1
                 }), e
             }
 
-            function eO(e, t, n) {
-                return (t = eN(t)) in e ? Object.defineProperty(e, t, {
+            function eB(e, t, n) {
+                return (t = eO(t)) in e ? Object.defineProperty(e, t, {
                     value: n,
                     enumerable: !0,
                     configurable: !0,
                     writable: !0
                 }) : e[t] = n, e
             }
-            var eI = function() {
+            var eD = function() {
                     function e() {
-                        eU(this, e), eO(this, "priority", void 0), eO(this, "subPriority", 0)
+                        ek(this, e), eB(this, "priority", void 0), eB(this, "subPriority", 0)
                     }
-                    return ek(e, [{
+                    return eM(e, [{
                         key: "validate",
                         value: function(e, t) {
                             return !0
                         }
                     }]), e
                 }(),
-                eM = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                eL = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n(e, r, a, i, o) {
                         var s;
-                        return eU(this, n), (s = t.call(this)).value = e, s.validateValue = r, s.setValue = a, s.priority = i, o && (s.subPriority = o), s
+                        return ek(this, n), (s = t.call(this)).value = e, s.validateValue = r, s.setValue = a, s.priority = i, o && (s.subPriority = o), s
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "validate",
                         value: function(e, t) {
                             return this.validateValue(e, this.value, t)
@@ -2452,18 +2452,18 @@ function() {
                             return this.setValue(e, t, this.value, n)
                         }
                     }]), n
-                }(eI),
-                eB = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eD),
+                ej = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 10), eO(ew(e), "subPriority", -1), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 10), eB(e_(e), "subPriority", -1), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "set",
                         value: function(e, t) {
                             if (t.timestampIsSet) return e;
@@ -2471,17 +2471,17 @@ function() {
                             return n.setFullYear(e.getUTCFullYear(), e.getUTCMonth(), e.getUTCDate()), n.setHours(e.getUTCHours(), e.getUTCMinutes(), e.getUTCSeconds(), e.getUTCMilliseconds()), n
                         }
                     }]), n
-                }(eI),
-                eD = function() {
+                }(eD),
+                eF = function() {
                     function e() {
-                        eU(this, e), eO(this, "incompatibleTokens", void 0), eO(this, "priority", void 0), eO(this, "subPriority", void 0)
+                        ek(this, e), eB(this, "incompatibleTokens", void 0), eB(this, "priority", void 0), eB(this, "subPriority", void 0)
                     }
-                    return ek(e, [{
+                    return eM(e, [{
                         key: "run",
                         value: function(e, t, n, r) {
                             var a = this.parse(e, t, n, r);
                             return a ? {
-                                setter: new eM(a.value, this.validate, this.set, this.priority, this.subPriority),
+                                setter: new eL(a.value, this.validate, this.set, this.priority, this.subPriority),
                                 rest: a.rest
                             } : null
                         }
@@ -2492,17 +2492,17 @@ function() {
                         }
                     }]), e
                 }(),
-                eL = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                eG = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 140), eO(ew(e), "incompatibleTokens", ["R", "u", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 140), eB(e_(e), "incompatibleTokens", ["R", "u", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
@@ -2534,40 +2534,40 @@ function() {
                             return t.era = n, e.setUTCFullYear(n, 0, 1), e.setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                ej = /^(1[0-2]|0?\d)/,
-                eF = /^(3[0-1]|[0-2]?\d)/,
-                eG = /^(36[0-6]|3[0-5]\d|[0-2]?\d?\d)/,
-                eW = /^(5[0-3]|[0-4]?\d)/,
-                eH = /^(2[0-3]|[0-1]?\d)/,
-                eV = /^(2[0-4]|[0-1]?\d)/,
-                eY = /^(1[0-1]|0?\d)/,
-                eX = /^(1[0-2]|0?\d)/,
-                eq = /^[0-5]?\d/,
-                ez = /^[0-5]?\d/,
-                eK = /^\d/,
-                eQ = /^\d{1,2}/,
-                eJ = /^\d{1,3}/,
-                eZ = /^\d{1,4}/,
-                e$ = /^-?\d+/,
-                e0 = /^-?\d/,
-                e1 = /^-?\d{1,2}/,
-                e2 = /^-?\d{1,3}/,
-                e3 = /^-?\d{1,4}/,
-                e4 = /^([+-])(\d{2})(\d{2})?|Z/,
-                e5 = /^([+-])(\d{2})(\d{2})|Z/,
-                e6 = /^([+-])(\d{2})(\d{2})((\d{2}))?|Z/,
-                e8 = /^([+-])(\d{2}):(\d{2})|Z/,
-                e7 = /^([+-])(\d{2}):(\d{2})(:(\d{2}))?|Z/;
+                }(eF),
+                eW = /^(1[0-2]|0?\d)/,
+                eH = /^(3[0-1]|[0-2]?\d)/,
+                eV = /^(36[0-6]|3[0-5]\d|[0-2]?\d?\d)/,
+                eY = /^(5[0-3]|[0-4]?\d)/,
+                eX = /^(2[0-3]|[0-1]?\d)/,
+                eq = /^(2[0-4]|[0-1]?\d)/,
+                ez = /^(1[0-1]|0?\d)/,
+                eK = /^(1[0-2]|0?\d)/,
+                eQ = /^[0-5]?\d/,
+                eJ = /^[0-5]?\d/,
+                eZ = /^\d/,
+                e$ = /^\d{1,2}/,
+                e0 = /^\d{1,3}/,
+                e1 = /^\d{1,4}/,
+                e2 = /^-?\d+/,
+                e3 = /^-?\d/,
+                e4 = /^-?\d{1,2}/,
+                e5 = /^-?\d{1,3}/,
+                e6 = /^-?\d{1,4}/,
+                e8 = /^([+-])(\d{2})(\d{2})?|Z/,
+                e7 = /^([+-])(\d{2})(\d{2})|Z/,
+                e9 = /^([+-])(\d{2})(\d{2})((\d{2}))?|Z/,
+                te = /^([+-])(\d{2}):(\d{2})|Z/,
+                tt = /^([+-])(\d{2}):(\d{2})(:(\d{2}))?|Z/;
 
-            function e9(e, t) {
+            function tn(e, t) {
                 return e ? {
                     value: t(e.value),
                     rest: e.rest
                 } : e
             }
 
-            function te(e, t) {
+            function tr(e, t) {
                 var n = t.match(e);
                 return n ? {
                     value: parseInt(n[0], 10),
@@ -2575,7 +2575,7 @@ function() {
                 } : null
             }
 
-            function tt(e, t) {
+            function ta(e, t) {
                 var n = t.match(e);
                 return n ? "Z" === n[0] ? {
                     value: 0,
@@ -2586,37 +2586,37 @@ function() {
                 } : null
             }
 
-            function tn(e, t) {
+            function ti(e, t) {
                 switch (e) {
                     case 1:
-                        return te(eK, t);
+                        return tr(eZ, t);
                     case 2:
-                        return te(eQ, t);
+                        return tr(e$, t);
                     case 3:
-                        return te(eJ, t);
+                        return tr(e0, t);
                     case 4:
-                        return te(eZ, t);
+                        return tr(e1, t);
                     default:
-                        return te(RegExp("^\\d{1," + e + "}"), t)
+                        return tr(RegExp("^\\d{1," + e + "}"), t)
                 }
             }
 
-            function tr(e, t) {
+            function to(e, t) {
                 switch (e) {
                     case 1:
-                        return te(e0, t);
+                        return tr(e3, t);
                     case 2:
-                        return te(e1, t);
+                        return tr(e4, t);
                     case 3:
-                        return te(e2, t);
+                        return tr(e5, t);
                     case 4:
-                        return te(e3, t);
+                        return tr(e6, t);
                     default:
-                        return te(RegExp("^-?\\d{1," + e + "}"), t)
+                        return tr(RegExp("^-?\\d{1," + e + "}"), t)
                 }
             }
 
-            function ta(e) {
+            function ts(e) {
                 switch (e) {
                     case "morning":
                         return 4;
@@ -2631,7 +2631,7 @@ function() {
                 }
             }
 
-            function ti(e, t) {
+            function tu(e, t) {
                 var n, r = t > 0,
                     a = r ? t : 1 - t;
                 if (a <= 50) n = e || 100;
@@ -2642,20 +2642,20 @@ function() {
                 return r ? n : 1 - n
             }
 
-            function to(e) {
+            function tl(e) {
                 return e % 400 == 0 || e % 4 == 0 && e % 100 != 0
             }
-            var ts = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+            var tc = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 130), eO(ew(e), "incompatibleTokens", ["Y", "R", "u", "w", "I", "i", "e", "c", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 130), eB(e_(e), "incompatibleTokens", ["Y", "R", "u", "w", "I", "i", "e", "c", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             var r = function(e) {
@@ -2666,13 +2666,13 @@ function() {
                             };
                             switch (t) {
                                 case "y":
-                                    return e9(tn(4, e), r);
+                                    return tn(ti(4, e), r);
                                 case "yo":
-                                    return e9(n.ordinalNumber(e, {
+                                    return tn(n.ordinalNumber(e, {
                                         unit: "year"
                                     }), r);
                                 default:
-                                    return e9(tn(t.length, e), r)
+                                    return tn(ti(t.length, e), r)
                             }
                         }
                     }, {
@@ -2685,50 +2685,50 @@ function() {
                         value: function(e, t, n) {
                             var r = e.getUTCFullYear();
                             if (n.isTwoDigitYear) {
-                                var a = ti(n.year, r);
+                                var a = tu(n.year, r);
                                 return e.setUTCFullYear(a, 0, 1), e.setUTCHours(0, 0, 0, 0), e
                             }
                             var i = "era" in t && 1 !== t.era ? 1 - n.year : n.year;
                             return e.setUTCFullYear(i, 0, 1), e.setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tu = {};
+                }(eF),
+                td = {};
 
-            function tl(e, t) {
-                G(1, arguments);
-                var n, r, a, i, o, s, u, l, c = em(null != (n = null != (r = null != (a = null != (i = null == t ? void 0 : t.weekStartsOn) ? i : null == t || null == (o = t.locale) || null == (s = o.options) ? void 0 : s.weekStartsOn) ? a : tu.weekStartsOn) ? r : null == (u = tu.locale) || null == (l = u.options) ? void 0 : l.weekStartsOn) ? n : 0);
+            function tf(e, t) {
+                V(1, arguments);
+                var n, r, a, i, o, s, u, l, c = eg(null != (n = null != (r = null != (a = null != (i = null == t ? void 0 : t.weekStartsOn) ? i : null == t || null == (o = t.locale) || null == (s = o.options) ? void 0 : s.weekStartsOn) ? a : td.weekStartsOn) ? r : null == (u = td.locale) || null == (l = u.options) ? void 0 : l.weekStartsOn) ? n : 0);
                 if (!(c >= 0 && c <= 6)) throw RangeError("weekStartsOn must be between 0 and 6 inclusively");
-                var d = W(e),
+                var d = Y(e),
                     f = d.getUTCDay();
                 return d.setUTCDate(d.getUTCDate() - (7 * (f < c) + f - c)), d.setUTCHours(0, 0, 0, 0), d
             }
 
-            function tc(e, t) {
-                G(1, arguments);
-                var n, r, a, i, o, s, u, l, c = W(e),
+            function th(e, t) {
+                V(1, arguments);
+                var n, r, a, i, o, s, u, l, c = Y(e),
                     d = c.getUTCFullYear(),
-                    f = em(null != (n = null != (r = null != (a = null != (i = null == t ? void 0 : t.firstWeekContainsDate) ? i : null == t || null == (o = t.locale) || null == (s = o.options) ? void 0 : s.firstWeekContainsDate) ? a : tu.firstWeekContainsDate) ? r : null == (u = tu.locale) || null == (l = u.options) ? void 0 : l.firstWeekContainsDate) ? n : 1);
+                    f = eg(null != (n = null != (r = null != (a = null != (i = null == t ? void 0 : t.firstWeekContainsDate) ? i : null == t || null == (o = t.locale) || null == (s = o.options) ? void 0 : s.firstWeekContainsDate) ? a : td.firstWeekContainsDate) ? r : null == (u = td.locale) || null == (l = u.options) ? void 0 : l.firstWeekContainsDate) ? n : 1);
                 if (!(f >= 1 && f <= 7)) throw RangeError("firstWeekContainsDate must be between 1 and 7 inclusively");
                 var h = new Date(0);
                 h.setUTCFullYear(d + 1, 0, f), h.setUTCHours(0, 0, 0, 0);
-                var p = tl(h, t),
+                var p = tf(h, t),
                     v = new Date(0);
                 v.setUTCFullYear(d, 0, f), v.setUTCHours(0, 0, 0, 0);
-                var m = tl(v, t);
+                var m = tf(v, t);
                 return c.getTime() >= p.getTime() ? d + 1 : c.getTime() >= m.getTime() ? d : d - 1
             }
-            var td = function(e) {
-                eP(n, e);
-                var t = eA(n);
+            var tp = function(e) {
+                eA(n, e);
+                var t = eR(n);
 
                 function n() {
                     var e;
-                    eU(this, n);
+                    ek(this, n);
                     for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                    return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 130), eO(ew(e), "incompatibleTokens", ["y", "R", "u", "Q", "q", "M", "L", "I", "d", "D", "i", "t", "T"]), e
+                    return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 130), eB(e_(e), "incompatibleTokens", ["y", "R", "u", "Q", "q", "M", "L", "I", "d", "D", "i", "t", "T"]), e
                 }
-                return ek(n, [{
+                return eM(n, [{
                     key: "parse",
                     value: function(e, t, n) {
                         var r = function(e) {
@@ -2739,13 +2739,13 @@ function() {
                         };
                         switch (t) {
                             case "Y":
-                                return e9(tn(4, e), r);
+                                return tn(ti(4, e), r);
                             case "Yo":
-                                return e9(n.ordinalNumber(e, {
+                                return tn(n.ordinalNumber(e, {
                                     unit: "year"
                                 }), r);
                             default:
-                                return e9(tn(t.length, e), r)
+                                return tn(ti(t.length, e), r)
                         }
                     }
                 }, {
@@ -2756,60 +2756,60 @@ function() {
                 }, {
                     key: "set",
                     value: function(e, t, n, r) {
-                        var a = tc(e, r);
+                        var a = th(e, r);
                         if (n.isTwoDigitYear) {
-                            var i = ti(n.year, a);
-                            return e.setUTCFullYear(i, 0, r.firstWeekContainsDate), e.setUTCHours(0, 0, 0, 0), tl(e, r)
+                            var i = tu(n.year, a);
+                            return e.setUTCFullYear(i, 0, r.firstWeekContainsDate), e.setUTCHours(0, 0, 0, 0), tf(e, r)
                         }
                         var o = "era" in t && 1 !== t.era ? 1 - n.year : n.year;
-                        return e.setUTCFullYear(o, 0, r.firstWeekContainsDate), e.setUTCHours(0, 0, 0, 0), tl(e, r)
+                        return e.setUTCFullYear(o, 0, r.firstWeekContainsDate), e.setUTCHours(0, 0, 0, 0), tf(e, r)
                     }
                 }]), n
-            }(eD);
+            }(eF);
 
-            function tf(e) {
-                G(1, arguments);
-                var t = W(e),
+            function tv(e) {
+                V(1, arguments);
+                var t = Y(e),
                     n = t.getUTCDay();
                 return t.setUTCDate(t.getUTCDate() - (7 * (n < 1) + n - 1)), t.setUTCHours(0, 0, 0, 0), t
             }
-            var th = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+            var tm = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 130), eO(ew(e), "incompatibleTokens", ["G", "y", "Y", "u", "Q", "q", "M", "L", "w", "d", "D", "e", "c", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 130), eB(e_(e), "incompatibleTokens", ["G", "y", "Y", "u", "Q", "q", "M", "L", "w", "d", "D", "e", "c", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t) {
-                            return "R" === t ? tr(4, e) : tr(t.length, e)
+                            return "R" === t ? to(4, e) : to(t.length, e)
                         }
                     }, {
                         key: "set",
                         value: function(e, t, n) {
                             var r = new Date(0);
-                            return r.setUTCFullYear(n, 0, 4), r.setUTCHours(0, 0, 0, 0), tf(r)
+                            return r.setUTCFullYear(n, 0, 4), r.setUTCHours(0, 0, 0, 0), tv(r)
                         }
                     }]), n
-                }(eD),
-                tp = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                ty = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 130), eO(ew(e), "incompatibleTokens", ["G", "y", "Y", "R", "w", "I", "i", "e", "c", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 130), eB(e_(e), "incompatibleTokens", ["G", "y", "Y", "R", "w", "I", "i", "e", "c", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t) {
-                            return "u" === t ? tr(4, e) : tr(t.length, e)
+                            return "u" === t ? to(4, e) : to(t.length, e)
                         }
                     }, {
                         key: "set",
@@ -2817,24 +2817,24 @@ function() {
                             return e.setUTCFullYear(n, 0, 1), e.setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tv = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tb = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 120), eO(ew(e), "incompatibleTokens", ["Y", "R", "q", "M", "L", "w", "I", "d", "D", "i", "e", "c", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 120), eB(e_(e), "incompatibleTokens", ["Y", "R", "q", "M", "L", "w", "I", "d", "D", "i", "e", "c", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
                                 case "Q":
                                 case "QQ":
-                                    return tn(t.length, e);
+                                    return ti(t.length, e);
                                 case "Qo":
                                     return n.ordinalNumber(e, {
                                         unit: "quarter"
@@ -2876,24 +2876,24 @@ function() {
                             return e.setUTCMonth((n - 1) * 3, 1), e.setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tm = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tg = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 120), eO(ew(e), "incompatibleTokens", ["Y", "R", "Q", "M", "L", "w", "I", "d", "D", "i", "e", "c", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 120), eB(e_(e), "incompatibleTokens", ["Y", "R", "Q", "M", "L", "w", "I", "d", "D", "i", "e", "c", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
                                 case "q":
                                 case "qq":
-                                    return tn(t.length, e);
+                                    return ti(t.length, e);
                                 case "qo":
                                     return n.ordinalNumber(e, {
                                         unit: "quarter"
@@ -2935,18 +2935,18 @@ function() {
                             return e.setUTCMonth((n - 1) * 3, 1), e.setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                ty = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tE = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "incompatibleTokens", ["Y", "R", "q", "Q", "L", "w", "I", "D", "i", "e", "c", "t", "T"]), eO(ew(e), "priority", 110), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "incompatibleTokens", ["Y", "R", "q", "Q", "L", "w", "I", "D", "i", "e", "c", "t", "T"]), eB(e_(e), "priority", 110), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             var r = function(e) {
@@ -2954,11 +2954,11 @@ function() {
                             };
                             switch (t) {
                                 case "M":
-                                    return e9(te(ej, e), r);
+                                    return tn(tr(eW, e), r);
                                 case "MM":
-                                    return e9(tn(2, e), r);
+                                    return tn(ti(2, e), r);
                                 case "Mo":
-                                    return e9(n.ordinalNumber(e, {
+                                    return tn(n.ordinalNumber(e, {
                                         unit: "month"
                                     }), r);
                                 case "MMM":
@@ -2998,18 +2998,18 @@ function() {
                             return e.setUTCMonth(n, 1), e.setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tb = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tS = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 110), eO(ew(e), "incompatibleTokens", ["Y", "R", "q", "Q", "M", "w", "I", "D", "i", "e", "c", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 110), eB(e_(e), "incompatibleTokens", ["Y", "R", "q", "Q", "M", "w", "I", "D", "i", "e", "c", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             var r = function(e) {
@@ -3017,11 +3017,11 @@ function() {
                             };
                             switch (t) {
                                 case "L":
-                                    return e9(te(ej, e), r);
+                                    return tn(tr(eW, e), r);
                                 case "LL":
-                                    return e9(tn(2, e), r);
+                                    return tn(ti(2, e), r);
                                 case "Lo":
-                                    return e9(n.ordinalNumber(e, {
+                                    return tn(n.ordinalNumber(e, {
                                         unit: "month"
                                     }), r);
                                 case "LLL":
@@ -3061,29 +3061,29 @@ function() {
                             return e.setUTCMonth(n, 1), e.setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tg = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tC = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 100), eO(ew(e), "incompatibleTokens", ["y", "R", "u", "q", "Q", "M", "L", "I", "d", "D", "i", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 100), eB(e_(e), "incompatibleTokens", ["y", "R", "u", "q", "Q", "M", "L", "I", "d", "D", "i", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
                                 case "w":
-                                    return te(eW, e);
+                                    return tr(eY, e);
                                 case "wo":
                                     return n.ordinalNumber(e, {
                                         unit: "week"
                                     });
                                 default:
-                                    return tn(t.length, e)
+                                    return ti(t.length, e)
                             }
                         }
                     }, {
@@ -3094,48 +3094,48 @@ function() {
                     }, {
                         key: "set",
                         value: function(e, t, n, r) {
-                            return tl(function(e, t, n) {
-                                G(2, arguments);
-                                var r = W(e),
-                                    a = em(t),
+                            return tf(function(e, t, n) {
+                                V(2, arguments);
+                                var r = Y(e),
+                                    a = eg(t),
                                     i = function(e, t) {
-                                        G(1, arguments);
-                                        var n = W(e);
-                                        return Math.round((tl(n, t).getTime() - (function(e, t) {
-                                            G(1, arguments);
-                                            var n, r, a, i, o, s, u, l, c = em(null != (n = null != (r = null != (a = null != (i = null == t ? void 0 : t.firstWeekContainsDate) ? i : null == t || null == (o = t.locale) || null == (s = o.options) ? void 0 : s.firstWeekContainsDate) ? a : tu.firstWeekContainsDate) ? r : null == (u = tu.locale) || null == (l = u.options) ? void 0 : l.firstWeekContainsDate) ? n : 1),
-                                                d = tc(e, t),
+                                        V(1, arguments);
+                                        var n = Y(e);
+                                        return Math.round((tf(n, t).getTime() - (function(e, t) {
+                                            V(1, arguments);
+                                            var n, r, a, i, o, s, u, l, c = eg(null != (n = null != (r = null != (a = null != (i = null == t ? void 0 : t.firstWeekContainsDate) ? i : null == t || null == (o = t.locale) || null == (s = o.options) ? void 0 : s.firstWeekContainsDate) ? a : td.firstWeekContainsDate) ? r : null == (u = td.locale) || null == (l = u.options) ? void 0 : l.firstWeekContainsDate) ? n : 1),
+                                                d = th(e, t),
                                                 f = new Date(0);
-                                            return f.setUTCFullYear(d, 0, c), f.setUTCHours(0, 0, 0, 0), tl(f, t)
+                                            return f.setUTCFullYear(d, 0, c), f.setUTCHours(0, 0, 0, 0), tf(f, t)
                                         })(n, t).getTime()) / 6048e5) + 1
                                     }(r, n) - a;
                                 return r.setUTCDate(r.getUTCDate() - 7 * i), r
                             }(e, n, r), r)
                         }
                     }]), n
-                }(eD),
-                tE = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tw = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 100), eO(ew(e), "incompatibleTokens", ["y", "Y", "u", "q", "Q", "M", "L", "w", "d", "D", "e", "c", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 100), eB(e_(e), "incompatibleTokens", ["y", "Y", "u", "q", "Q", "M", "L", "w", "d", "D", "e", "c", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
                                 case "I":
-                                    return te(eW, e);
+                                    return tr(eY, e);
                                 case "Io":
                                     return n.ordinalNumber(e, {
                                         unit: "week"
                                     });
                                 default:
-                                    return tn(t.length, e)
+                                    return ti(t.length, e)
                             }
                         }
                     }, {
@@ -3146,68 +3146,68 @@ function() {
                     }, {
                         key: "set",
                         value: function(e, t, n) {
-                            return tf(function(e, t) {
-                                G(2, arguments);
-                                var n = W(e),
-                                    r = em(t),
+                            return tv(function(e, t) {
+                                V(2, arguments);
+                                var n = Y(e),
+                                    r = eg(t),
                                     a = function(e) {
-                                        G(1, arguments);
-                                        var t = W(e);
-                                        return Math.round((tf(t).getTime() - (function(e) {
-                                            G(1, arguments);
+                                        V(1, arguments);
+                                        var t = Y(e);
+                                        return Math.round((tv(t).getTime() - (function(e) {
+                                            V(1, arguments);
                                             var t = function(e) {
-                                                    G(1, arguments);
-                                                    var t = W(e),
+                                                    V(1, arguments);
+                                                    var t = Y(e),
                                                         n = t.getUTCFullYear(),
                                                         r = new Date(0);
                                                     r.setUTCFullYear(n + 1, 0, 4), r.setUTCHours(0, 0, 0, 0);
-                                                    var a = tf(r),
+                                                    var a = tv(r),
                                                         i = new Date(0);
                                                     i.setUTCFullYear(n, 0, 4), i.setUTCHours(0, 0, 0, 0);
-                                                    var o = tf(i);
+                                                    var o = tv(i);
                                                     return t.getTime() >= a.getTime() ? n + 1 : t.getTime() >= o.getTime() ? n : n - 1
                                                 }(e),
                                                 n = new Date(0);
-                                            return n.setUTCFullYear(t, 0, 4), n.setUTCHours(0, 0, 0, 0), tf(n)
+                                            return n.setUTCFullYear(t, 0, 4), n.setUTCHours(0, 0, 0, 0), tv(n)
                                         })(t).getTime()) / 6048e5) + 1
                                     }(n) - r;
                                 return n.setUTCDate(n.getUTCDate() - 7 * a), n
                             }(e, n))
                         }
                     }]), n
-                }(eD),
-                tS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
-                tC = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
-                tw = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tx = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
+                tP = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
+                t_ = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 90), eO(ew(e), "subPriority", 1), eO(ew(e), "incompatibleTokens", ["Y", "R", "q", "Q", "w", "I", "D", "i", "e", "c", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 90), eB(e_(e), "subPriority", 1), eB(e_(e), "incompatibleTokens", ["Y", "R", "q", "Q", "w", "I", "D", "i", "e", "c", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
                                 case "d":
-                                    return te(eF, e);
+                                    return tr(eH, e);
                                 case "do":
                                     return n.ordinalNumber(e, {
                                         unit: "date"
                                     });
                                 default:
-                                    return tn(t.length, e)
+                                    return ti(t.length, e)
                             }
                         }
                     }, {
                         key: "validate",
                         value: function(e, t) {
-                            var n = to(e.getUTCFullYear()),
+                            var n = tl(e.getUTCFullYear()),
                                 r = e.getUTCMonth();
-                            return n ? t >= 1 && t <= tC[r] : t >= 1 && t <= tS[r]
+                            return n ? t >= 1 && t <= tP[r] : t >= 1 && t <= tx[r]
                         }
                     }, {
                         key: "set",
@@ -3215,36 +3215,36 @@ function() {
                             return e.setUTCDate(n), e.setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tx = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tT = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 90), eO(ew(e), "subpriority", 1), eO(ew(e), "incompatibleTokens", ["Y", "R", "q", "Q", "M", "L", "w", "I", "d", "E", "i", "e", "c", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 90), eB(e_(e), "subpriority", 1), eB(e_(e), "incompatibleTokens", ["Y", "R", "q", "Q", "M", "L", "w", "I", "d", "E", "i", "e", "c", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
                                 case "D":
                                 case "DD":
-                                    return te(eG, e);
+                                    return tr(eV, e);
                                 case "Do":
                                     return n.ordinalNumber(e, {
                                         unit: "date"
                                     });
                                 default:
-                                    return tn(t.length, e)
+                                    return ti(t.length, e)
                             }
                         }
                     }, {
                         key: "validate",
                         value: function(e, t) {
-                            return to(e.getUTCFullYear()) ? t >= 1 && t <= 366 : t >= 1 && t <= 365
+                            return tl(e.getUTCFullYear()) ? t >= 1 && t <= 366 : t >= 1 && t <= 365
                         }
                     }, {
                         key: "set",
@@ -3252,28 +3252,28 @@ function() {
                             return e.setUTCMonth(0, n), e.setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD);
+                }(eF);
 
-            function tP(e, t, n) {
-                G(2, arguments);
-                var r, a, i, o, s, u, l, c, d = em(null != (r = null != (a = null != (i = null != (o = null == n ? void 0 : n.weekStartsOn) ? o : null == n || null == (s = n.locale) || null == (u = s.options) ? void 0 : u.weekStartsOn) ? i : tu.weekStartsOn) ? a : null == (l = tu.locale) || null == (c = l.options) ? void 0 : c.weekStartsOn) ? r : 0);
+            function tA(e, t, n) {
+                V(2, arguments);
+                var r, a, i, o, s, u, l, c, d = eg(null != (r = null != (a = null != (i = null != (o = null == n ? void 0 : n.weekStartsOn) ? o : null == n || null == (s = n.locale) || null == (u = s.options) ? void 0 : u.weekStartsOn) ? i : td.weekStartsOn) ? a : null == (l = td.locale) || null == (c = l.options) ? void 0 : c.weekStartsOn) ? r : 0);
                 if (!(d >= 0 && d <= 6)) throw RangeError("weekStartsOn must be between 0 and 6 inclusively");
-                var f = W(e),
-                    h = em(t),
+                var f = Y(e),
+                    h = eg(t),
                     p = 7 * ((h % 7 + 7) % 7 < d) + h - f.getUTCDay();
                 return f.setUTCDate(f.getUTCDate() + p), f
             }
-            var t_ = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+            var tU = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 90), eO(ew(e), "incompatibleTokens", ["D", "i", "e", "c", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 90), eB(e_(e), "incompatibleTokens", ["D", "i", "e", "c", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
@@ -3327,21 +3327,21 @@ function() {
                     }, {
                         key: "set",
                         value: function(e, t, n, r) {
-                            return (e = tP(e, n, r)).setUTCHours(0, 0, 0, 0), e
+                            return (e = tA(e, n, r)).setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tT = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tN = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 90), eO(ew(e), "incompatibleTokens", ["y", "R", "u", "q", "Q", "M", "L", "I", "d", "D", "E", "i", "c", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 90), eB(e_(e), "incompatibleTokens", ["y", "R", "u", "q", "Q", "M", "L", "I", "d", "D", "E", "i", "c", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n, r) {
                             var a = function(e) {
@@ -3351,9 +3351,9 @@ function() {
                             switch (t) {
                                 case "e":
                                 case "ee":
-                                    return e9(tn(t.length, e), a);
+                                    return tn(ti(t.length, e), a);
                                 case "eo":
-                                    return e9(n.ordinalNumber(e, {
+                                    return tn(n.ordinalNumber(e, {
                                         unit: "day"
                                     }), a);
                                 case "eee":
@@ -3404,21 +3404,21 @@ function() {
                     }, {
                         key: "set",
                         value: function(e, t, n, r) {
-                            return (e = tP(e, n, r)).setUTCHours(0, 0, 0, 0), e
+                            return (e = tA(e, n, r)).setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tA = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tR = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 90), eO(ew(e), "incompatibleTokens", ["y", "R", "u", "q", "Q", "M", "L", "I", "d", "D", "E", "i", "e", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 90), eB(e_(e), "incompatibleTokens", ["y", "R", "u", "q", "Q", "M", "L", "I", "d", "D", "E", "i", "e", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n, r) {
                             var a = function(e) {
@@ -3428,9 +3428,9 @@ function() {
                             switch (t) {
                                 case "c":
                                 case "cc":
-                                    return e9(tn(t.length, e), a);
+                                    return tn(ti(t.length, e), a);
                                 case "co":
-                                    return e9(n.ordinalNumber(e, {
+                                    return tn(n.ordinalNumber(e, {
                                         unit: "day"
                                     }), a);
                                 case "ccc":
@@ -3481,21 +3481,21 @@ function() {
                     }, {
                         key: "set",
                         value: function(e, t, n, r) {
-                            return (e = tP(e, n, r)).setUTCHours(0, 0, 0, 0), e
+                            return (e = tA(e, n, r)).setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tU = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tk = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 90), eO(ew(e), "incompatibleTokens", ["y", "Y", "u", "q", "Q", "M", "L", "w", "d", "D", "E", "e", "c", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 90), eB(e_(e), "incompatibleTokens", ["y", "Y", "u", "q", "Q", "M", "L", "w", "d", "D", "E", "e", "c", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             var r = function(e) {
@@ -3504,13 +3504,13 @@ function() {
                             switch (t) {
                                 case "i":
                                 case "ii":
-                                    return tn(t.length, e);
+                                    return ti(t.length, e);
                                 case "io":
                                     return n.ordinalNumber(e, {
                                         unit: "day"
                                     });
                                 case "iii":
-                                    return e9(n.day(e, {
+                                    return tn(n.day(e, {
                                         width: "abbreviated",
                                         context: "formatting"
                                     }) || n.day(e, {
@@ -3521,12 +3521,12 @@ function() {
                                         context: "formatting"
                                     }), r);
                                 case "iiiii":
-                                    return e9(n.day(e, {
+                                    return tn(n.day(e, {
                                         width: "narrow",
                                         context: "formatting"
                                     }), r);
                                 case "iiiiii":
-                                    return e9(n.day(e, {
+                                    return tn(n.day(e, {
                                         width: "short",
                                         context: "formatting"
                                     }) || n.day(e, {
@@ -3534,7 +3534,7 @@ function() {
                                         context: "formatting"
                                     }), r);
                                 default:
-                                    return e9(n.day(e, {
+                                    return tn(n.day(e, {
                                         width: "wide",
                                         context: "formatting"
                                     }) || n.day(e, {
@@ -3558,27 +3558,27 @@ function() {
                         key: "set",
                         value: function(e, t, n) {
                             return (e = function(e, t) {
-                                G(2, arguments);
-                                var n = em(t);
+                                V(2, arguments);
+                                var n = eg(t);
                                 n % 7 == 0 && (n -= 7);
-                                var r = W(e),
+                                var r = Y(e),
                                     a = 7 * ((n % 7 + 7) % 7 < 1) + n - r.getUTCDay();
                                 return r.setUTCDate(r.getUTCDate() + a), r
                             }(e, n)).setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tN = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tO = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 80), eO(ew(e), "incompatibleTokens", ["b", "B", "H", "k", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 80), eB(e_(e), "incompatibleTokens", ["b", "B", "H", "k", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
@@ -3613,21 +3613,21 @@ function() {
                     }, {
                         key: "set",
                         value: function(e, t, n) {
-                            return e.setUTCHours(ta(n), 0, 0, 0), e
+                            return e.setUTCHours(ts(n), 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tR = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tI = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 80), eO(ew(e), "incompatibleTokens", ["a", "B", "H", "k", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 80), eB(e_(e), "incompatibleTokens", ["a", "B", "H", "k", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
@@ -3662,21 +3662,21 @@ function() {
                     }, {
                         key: "set",
                         value: function(e, t, n) {
-                            return e.setUTCHours(ta(n), 0, 0, 0), e
+                            return e.setUTCHours(ts(n), 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tk = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tM = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 80), eO(ew(e), "incompatibleTokens", ["a", "b", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 80), eB(e_(e), "incompatibleTokens", ["a", "b", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
@@ -3711,32 +3711,32 @@ function() {
                     }, {
                         key: "set",
                         value: function(e, t, n) {
-                            return e.setUTCHours(ta(n), 0, 0, 0), e
+                            return e.setUTCHours(ts(n), 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tO = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tB = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 70), eO(ew(e), "incompatibleTokens", ["H", "K", "k", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 70), eB(e_(e), "incompatibleTokens", ["H", "K", "k", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
                                 case "h":
-                                    return te(eX, e);
+                                    return tr(eK, e);
                                 case "ho":
                                     return n.ordinalNumber(e, {
                                         unit: "hour"
                                     });
                                 default:
-                                    return tn(t.length, e)
+                                    return ti(t.length, e)
                             }
                         }
                     }, {
@@ -3751,29 +3751,29 @@ function() {
                             return r && n < 12 ? e.setUTCHours(n + 12, 0, 0, 0) : r || 12 !== n ? e.setUTCHours(n, 0, 0, 0) : e.setUTCHours(0, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tI = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tD = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 70), eO(ew(e), "incompatibleTokens", ["a", "b", "h", "K", "k", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 70), eB(e_(e), "incompatibleTokens", ["a", "b", "h", "K", "k", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
                                 case "H":
-                                    return te(eH, e);
+                                    return tr(eX, e);
                                 case "Ho":
                                     return n.ordinalNumber(e, {
                                         unit: "hour"
                                     });
                                 default:
-                                    return tn(t.length, e)
+                                    return ti(t.length, e)
                             }
                         }
                     }, {
@@ -3787,29 +3787,29 @@ function() {
                             return e.setUTCHours(n, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tM = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tL = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 70), eO(ew(e), "incompatibleTokens", ["h", "H", "k", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 70), eB(e_(e), "incompatibleTokens", ["h", "H", "k", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
                                 case "K":
-                                    return te(eY, e);
+                                    return tr(ez, e);
                                 case "Ko":
                                     return n.ordinalNumber(e, {
                                         unit: "hour"
                                     });
                                 default:
-                                    return tn(t.length, e)
+                                    return ti(t.length, e)
                             }
                         }
                     }, {
@@ -3823,29 +3823,29 @@ function() {
                             return e.getUTCHours() >= 12 && n < 12 ? e.setUTCHours(n + 12, 0, 0, 0) : e.setUTCHours(n, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tB = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tj = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 70), eO(ew(e), "incompatibleTokens", ["a", "b", "h", "H", "K", "t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 70), eB(e_(e), "incompatibleTokens", ["a", "b", "h", "H", "K", "t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
                                 case "k":
-                                    return te(eV, e);
+                                    return tr(eq, e);
                                 case "ko":
                                     return n.ordinalNumber(e, {
                                         unit: "hour"
                                     });
                                 default:
-                                    return tn(t.length, e)
+                                    return ti(t.length, e)
                             }
                         }
                     }, {
@@ -3859,29 +3859,29 @@ function() {
                             return e.setUTCHours(n <= 24 ? n % 24 : n, 0, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tD = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tF = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 60), eO(ew(e), "incompatibleTokens", ["t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 60), eB(e_(e), "incompatibleTokens", ["t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
                                 case "m":
-                                    return te(eq, e);
+                                    return tr(eQ, e);
                                 case "mo":
                                     return n.ordinalNumber(e, {
                                         unit: "minute"
                                     });
                                 default:
-                                    return tn(t.length, e)
+                                    return ti(t.length, e)
                             }
                         }
                     }, {
@@ -3895,29 +3895,29 @@ function() {
                             return e.setUTCMinutes(n, 0, 0), e
                         }
                     }]), n
-                }(eD),
-                tL = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tG = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 50), eO(ew(e), "incompatibleTokens", ["t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 50), eB(e_(e), "incompatibleTokens", ["t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t, n) {
                             switch (t) {
                                 case "s":
-                                    return te(ez, e);
+                                    return tr(eJ, e);
                                 case "so":
                                     return n.ordinalNumber(e, {
                                         unit: "second"
                                     });
                                 default:
-                                    return tn(t.length, e)
+                                    return ti(t.length, e)
                             }
                         }
                     }, {
@@ -3931,21 +3931,21 @@ function() {
                             return e.setUTCSeconds(n, 0), e
                         }
                     }]), n
-                }(eD),
-                tj = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tW = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 30), eO(ew(e), "incompatibleTokens", ["t", "T"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 30), eB(e_(e), "incompatibleTokens", ["t", "T"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t) {
-                            return e9(tn(t.length, e), function(e) {
+                            return tn(ti(t.length, e), function(e) {
                                 return Math.floor(e * Math.pow(10, -t.length + 3))
                             })
                         }
@@ -3955,31 +3955,31 @@ function() {
                             return e.setUTCMilliseconds(n), e
                         }
                     }]), n
-                }(eD),
-                tF = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tH = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 10), eO(ew(e), "incompatibleTokens", ["t", "T", "x"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 10), eB(e_(e), "incompatibleTokens", ["t", "T", "x"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t) {
                             switch (t) {
                                 case "X":
-                                    return tt(e4, e);
+                                    return ta(e8, e);
                                 case "XX":
-                                    return tt(e5, e);
+                                    return ta(e7, e);
                                 case "XXXX":
-                                    return tt(e6, e);
+                                    return ta(e9, e);
                                 case "XXXXX":
-                                    return tt(e7, e);
+                                    return ta(tt, e);
                                 default:
-                                    return tt(e8, e)
+                                    return ta(te, e)
                             }
                         }
                     }, {
@@ -3988,31 +3988,31 @@ function() {
                             return t.timestampIsSet ? e : new Date(e.getTime() - n)
                         }
                     }]), n
-                }(eD),
-                tG = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tV = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 10), eO(ew(e), "incompatibleTokens", ["t", "T", "X"]), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 10), eB(e_(e), "incompatibleTokens", ["t", "T", "X"]), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e, t) {
                             switch (t) {
                                 case "x":
-                                    return tt(e4, e);
+                                    return ta(e8, e);
                                 case "xx":
-                                    return tt(e5, e);
+                                    return ta(e7, e);
                                 case "xxxx":
-                                    return tt(e6, e);
+                                    return ta(e9, e);
                                 case "xxxxx":
-                                    return tt(e7, e);
+                                    return ta(tt, e);
                                 default:
-                                    return tt(e8, e)
+                                    return ta(te, e)
                             }
                         }
                     }, {
@@ -4021,21 +4021,21 @@ function() {
                             return t.timestampIsSet ? e : new Date(e.getTime() - n)
                         }
                     }]), n
-                }(eD),
-                tW = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tY = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 40), eO(ew(e), "incompatibleTokens", "*"), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 40), eB(e_(e), "incompatibleTokens", "*"), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e) {
-                            return te(e$, e)
+                            return tr(e2, e)
                         }
                     }, {
                         key: "set",
@@ -4045,21 +4045,21 @@ function() {
                             }]
                         }
                     }]), n
-                }(eD),
-                tH = function(e) {
-                    eP(n, e);
-                    var t = eA(n);
+                }(eF),
+                tX = function(e) {
+                    eA(n, e);
+                    var t = eR(n);
 
                     function n() {
                         var e;
-                        eU(this, n);
+                        ek(this, n);
                         for (var r = arguments.length, a = Array(r), i = 0; i < r; i++) a[i] = arguments[i];
-                        return eO(ew(e = t.call.apply(t, [this].concat(a))), "priority", 20), eO(ew(e), "incompatibleTokens", "*"), e
+                        return eB(e_(e = t.call.apply(t, [this].concat(a))), "priority", 20), eB(e_(e), "incompatibleTokens", "*"), e
                     }
-                    return ek(n, [{
+                    return eM(n, [{
                         key: "parse",
                         value: function(e) {
-                            return te(e$, e)
+                            return tr(e2, e)
                         }
                     }, {
                         key: "set",
@@ -4069,79 +4069,79 @@ function() {
                             }]
                         }
                     }]), n
-                }(eD),
-                tV = {
-                    G: new eL,
-                    y: new ts,
-                    Y: new td,
-                    R: new th,
-                    u: new tp,
-                    Q: new tv,
-                    q: new tm,
-                    M: new ty,
-                    L: new tb,
-                    w: new tg,
-                    I: new tE,
-                    d: new tw,
-                    D: new tx,
-                    E: new t_,
-                    e: new tT,
-                    c: new tA,
-                    i: new tU,
-                    a: new tN,
-                    b: new tR,
-                    B: new tk,
-                    h: new tO,
-                    H: new tI,
-                    K: new tM,
-                    k: new tB,
-                    m: new tD,
-                    s: new tL,
-                    S: new tj,
-                    X: new tF,
-                    x: new tG,
-                    t: new tW,
-                    T: new tH
+                }(eF),
+                tq = {
+                    G: new eG,
+                    y: new tc,
+                    Y: new tp,
+                    R: new tm,
+                    u: new ty,
+                    Q: new tb,
+                    q: new tg,
+                    M: new tE,
+                    L: new tS,
+                    w: new tC,
+                    I: new tw,
+                    d: new t_,
+                    D: new tT,
+                    E: new tU,
+                    e: new tN,
+                    c: new tR,
+                    i: new tk,
+                    a: new tO,
+                    b: new tI,
+                    B: new tM,
+                    h: new tB,
+                    H: new tD,
+                    K: new tL,
+                    k: new tj,
+                    m: new tF,
+                    s: new tG,
+                    S: new tW,
+                    X: new tH,
+                    x: new tV,
+                    t: new tY,
+                    T: new tX
                 },
-                tY = /[yYQqMLwIdDecihHKkms]o|(\w)\1*|''|'(''|[^'])+('|$)|./g,
-                tX = /P+p+|P+|p+|''|'(''|[^'])+('|$)|./g,
-                tq = /^'([^]*?)'?$/,
-                tz = /''/g,
-                tK = /\S/,
-                tQ = /[a-zA-Z]/;
+                tz = /[yYQqMLwIdDecihHKkms]o|(\w)\1*|''|'(''|[^'])+('|$)|./g,
+                tK = /P+p+|P+|p+|''|'(''|[^'])+('|$)|./g,
+                tQ = /^'([^]*?)'?$/,
+                tJ = /''/g,
+                tZ = /\S/,
+                t$ = /[a-zA-Z]/;
 
-            function tJ(e, t, n, r) {
-                G(3, arguments);
+            function t0(e, t, n, r) {
+                V(3, arguments);
                 var a = String(e),
                     i = String(t),
-                    o = null != (l = null != (c = null == r ? void 0 : r.locale) ? c : tu.locale) ? l : ev;
+                    o = null != (l = null != (c = null == r ? void 0 : r.locale) ? c : td.locale) ? l : eb;
                 if (!o.match) throw RangeError("locale must contain match property");
-                var s = em(null != (d = null != (f = null != (h = null != (p = null == r ? void 0 : r.firstWeekContainsDate) ? p : null == r || null == (v = r.locale) || null == (m = v.options) ? void 0 : m.firstWeekContainsDate) ? h : tu.firstWeekContainsDate) ? f : null == (y = tu.locale) || null == (b = y.options) ? void 0 : b.firstWeekContainsDate) ? d : 1);
+                var s = eg(null != (d = null != (f = null != (h = null != (p = null == r ? void 0 : r.firstWeekContainsDate) ? p : null == r || null == (v = r.locale) || null == (m = v.options) ? void 0 : m.firstWeekContainsDate) ? h : td.firstWeekContainsDate) ? f : null == (y = td.locale) || null == (b = y.options) ? void 0 : b.firstWeekContainsDate) ? d : 1);
                 if (!(s >= 1 && s <= 7)) throw RangeError("firstWeekContainsDate must be between 1 and 7 inclusively");
-                var u = em(null != (g = null != (E = null != (S = null != (C = null == r ? void 0 : r.weekStartsOn) ? C : null == r || null == (w = r.locale) || null == (x = w.options) ? void 0 : x.weekStartsOn) ? S : tu.weekStartsOn) ? E : null == (P = tu.locale) || null == (_ = P.options) ? void 0 : _.weekStartsOn) ? g : 0);
+                var u = eg(null != (g = null != (E = null != (S = null != (C = null == r ? void 0 : r.weekStartsOn) ? C : null == r || null == (w = r.locale) || null == (x = w.options) ? void 0 : x.weekStartsOn) ? S : td.weekStartsOn) ? E : null == (P = td.locale) || null == (_ = P.options) ? void 0 : _.weekStartsOn) ? g : 0);
                 if (!(u >= 0 && u <= 6)) throw RangeError("weekStartsOn must be between 0 and 6 inclusively");
                 if ("" === i)
-                    if ("" === a) return W(n);
+                    if ("" === a) return Y(n);
                     else return new Date(NaN);
                 var l, c, d, f, h, p, v, m, y, b, g, E, S, C, w, x, P, _, T, A = {
                         firstWeekContainsDate: s,
                         weekStartsOn: u,
                         locale: o
                     },
-                    U = [new eB],
-                    N = i.match(tX).map(function(e) {
+                    U = [new ej],
+                    N = i.match(tK).map(function(e) {
                         var t = e[0];
-                        return t in eg ? (0, eg[t])(e, o.formatLong) : e
-                    }).join("").match(tY),
+                        return t in eC ? (0, eC[t])(e, o.formatLong) : e
+                    }).join("").match(tz),
                     R = [],
-                    k = eu(N);
+                    k = ed(N);
                 try {
                     for (k.s(); !(T = k.n()).done;) {
                         var O = function() {
                             var t, n, s = T.value;
-                            null != r && r.useAdditionalWeekYearTokens || (t = s, -1 === eS.indexOf(t)) || eC(s, i, e), null != r && r.useAdditionalDayOfYearTokens || (n = s, -1 === eE.indexOf(n)) || eC(s, i, e);
+                            null != r && r.useAdditionalWeekYearTokens || (t = s, -1 === ex.indexOf(t)) || eP(s, i, e), null != r && r.useAdditionalDayOfYearTokens || (n = s, -1 === ew.indexOf(n)) || eP(s, i, e);
                             var u = s[0],
-                                l = tV[u];
+                                l = tq[u];
                             if (l) {
                                 var c = l.incompatibleTokens;
                                 if (Array.isArray(c)) {
@@ -4160,21 +4160,21 @@ function() {
                                 };
                                 U.push(f.setter), a = f.rest
                             } else {
-                                if (u.match(tQ)) throw RangeError("Format string contains an unescaped latin alphabet character `" + u + "`");
-                                if ("''" === s ? s = "'" : "'" === u && (s = s.match(tq)[1].replace(tz, "'")), 0 !== a.indexOf(s)) return {
+                                if (u.match(t$)) throw RangeError("Format string contains an unescaped latin alphabet character `" + u + "`");
+                                if ("''" === s ? s = "'" : "'" === u && (s = s.match(tQ)[1].replace(tJ, "'")), 0 !== a.indexOf(s)) return {
                                     v: new Date(NaN)
                                 };
                                 a = a.slice(s.length)
                             }
                         }();
-                        if ("object" === F(O)) return O.v
+                        if ("object" === H(O)) return O.v
                     }
                 } catch (e) {
                     k.e(e)
                 } finally {
                     k.f()
                 }
-                if (a.length > 0 && tK.test(a)) return new Date(NaN);
+                if (a.length > 0 && tZ.test(a)) return new Date(NaN);
                 var I = U.map(function(e) {
                         return e.priority
                     }).sort(function(e, t) {
@@ -4190,54 +4190,54 @@ function() {
                     }).map(function(e) {
                         return e[0]
                     }),
-                    M = W(n);
+                    M = Y(n);
                 if (isNaN(M.getTime())) return new Date(NaN);
                 var B, D, L = function(e, t) {
-                        return G(2, arguments),
+                        return V(2, arguments),
                             function(e, t) {
-                                return G(2, arguments), new Date(W(e).getTime() + em(t))
-                            }(e, -em(t))
+                                return V(2, arguments), new Date(Y(e).getTime() + eg(t))
+                            }(e, -eg(t))
                     }(M, ((B = new Date(Date.UTC(M.getFullYear(), M.getMonth(), M.getDate(), M.getHours(), M.getMinutes(), M.getSeconds(), M.getMilliseconds()))).setUTCFullYear(M.getFullYear()), M.getTime() - B.getTime())),
                     j = {},
-                    H = eu(I);
+                    F = ed(I);
                 try {
-                    for (H.s(); !(D = H.n()).done;) {
-                        var V = D.value;
-                        if (!V.validate(L, A)) return new Date(NaN);
-                        var Y = V.set(L, j, A);
-                        Array.isArray(Y) ? (L = Y[0], function(e, t) {
+                    for (F.s(); !(D = F.n()).done;) {
+                        var G = D.value;
+                        if (!G.validate(L, A)) return new Date(NaN);
+                        var W = G.set(L, j, A);
+                        Array.isArray(W) ? (L = W[0], function(e, t) {
                             if (null == e) throw TypeError("assign requires that input parameter not be null or undefined");
                             for (var n in t) Object.prototype.hasOwnProperty.call(t, n) && (e[n] = t[n])
-                        }(j, Y[1])) : L = Y
+                        }(j, W[1])) : L = W
                     }
                 } catch (e) {
-                    H.e(e)
+                    F.e(e)
                 } finally {
-                    H.f()
+                    F.f()
                 }
                 return L
             }
-            var tZ = window.Roblox["core-scripts"].intl.intl,
-                t$ = n.n(tZ),
-                t0 = function(e, t) {
-                    return new(t$())().getDateTimeFormatter().getCustomDateTime(new Date(e, t - 1), {
+            var t1 = window.Roblox["core-scripts"].intl.intl,
+                t2 = n.n(t1),
+                t3 = function(e, t) {
+                    return new(t2())().getDateTimeFormatter().getCustomDateTime(new Date(e, t - 1), {
                         year: "2-digit",
                         month: "2-digit"
                     })
                 },
-                t1 = function(e) {
-                    var t = tJ(e, "MM/yy", new Date);
+                t4 = function(e) {
+                    var t = t0(e, "MM/yy", new Date);
                     return "Invalid Date" === t.toString() ? [0, 0] : [t.getMonth() + 1, t.getFullYear()]
                 },
-                t2 = function(e) {
-                    var t = tJ(e, "MM/yy", new Date);
+                t5 = function(e) {
+                    var t = t0(e, "MM/yy", new Date);
                     return "Invalid Date" === t.toString() ? new Date : t
                 },
-                t3 = window.CoreUtilities,
-                t4 = function() {
-                    return t3.urlService.getAbsoluteUrl("/my/account#!/billing")
+                t6 = window.CoreUtilities,
+                t8 = function() {
+                    return t6.urlService.getAbsoluteUrl("/my/account#!/billing")
                 },
-                t5 = {
+                t7 = {
                     visa: "visa",
                     mastercard: "masterCard",
                     amex: "americanExpress",
@@ -4262,63 +4262,63 @@ function() {
                     jcb: "debitCard",
                     unionpay: "debitCard"
                 },
-                t6 = function(e) {
-                    var t = t5[e.trim().toLowerCase()];
+                t9 = function(e) {
+                    var t = t7[e.trim().toLowerCase()];
                     return t || e.toLowerCase()
                 },
-                t8 = ((t = {}).RemovePaymentProfileNotAllowedFailure = "RemovePaymentProfileNotAllowedFailure", t),
-                t7 = "AddCardClicked",
-                t9 = "CancelAddCardInModalClicked",
-                ne = "AddCardSubmitInModalClicked",
-                nt = "DeleteSavedPaymentMethodButtonClicked",
-                nn = "CancelCardDeletionInModalButtonClicked",
-                nr = "UpdateCardClicked",
-                na = "DeleteCardInModalButtonClicked",
-                ni = "StripeCustomerEmailAlreadyExists",
-                no = "StripeCustomerEmailDoesNotExist",
-                ns = "ConvertCreditToRobuxButtonClicked",
-                nu = "UserHasNoSubscription",
-                nl = "SubscribeButtonClicked",
-                nc = "CancelSubscriptionButtonClicked",
-                nd = "CannotDeleteCardWithSubscriptionError",
-                nf = "GetPaymentProfileSetupCalled",
-                nh = "GetPaymentProfileSetupSucceeded",
-                np = "GetPaymentProfileSetupFailed",
-                nv = "GetUserBirthdateCalled",
-                nm = "GetUserBirthdateSucceeded",
-                ny = "GetUserBirthdateFailed",
-                nb = "GetSavedPaymentProfilesCalled",
-                ng = "GetSavedPaymentProfilesSucceeded",
-                nE = "GetSavedPaymentProfilesFailed",
-                nS = "GetSavedPaymentProfilesReturnsNone",
-                nC = "DeleteSavedPaymentProfileCalled",
-                nw = "DeleteSavedPaymentProfileSucceeded",
-                nx = "DeleteSavedPaymentProfileFailed",
-                nP = "GetUserPremiumSubscriptionCalled",
-                n_ = "GetUserPremiumSubscriptionSucceeded",
-                nT = "GetUserPremiumSubscriptionFailed",
-                nA = "GetCreditConversionMetadataCalled",
-                nU = "GetCreditConversionMetadataSucceeded",
-                nN = "GetCreditConversionMetadataFailed",
-                nR = "GetCreditConversionMetadataCurrencyCodeNull",
-                nk = "VerifyPaymentProfileCreationCalled",
-                nO = "VerifyPaymentProfileCreationSucceeded",
-                nI = "VerifyPaymentProfileCreationFailed",
-                nM = "UpdateSavedPaymentProfileCalled",
-                nB = "UpdateSavedPaymentProfileSucceeded",
-                nD = "UpdateSavedPaymentProfileFailed",
-                nL = "LoadStripeCalled",
-                nj = "LoadStripeSucceeded",
-                nF = "LoadStripeFailed",
-                nG = "StripeConfirmSetupIntentCalled",
-                nW = "StripeConfirmSetupIntentSucceeded",
-                nH = "StripeConfirmSetupIntentFailed",
-                nV = "incorrect_cvc",
-                nY = "expired_card",
-                nX = "CanChangeSetting",
-                nq = "account_management/SettingsChange";
+                ne = ((t = {}).RemovePaymentProfileNotAllowedFailure = "RemovePaymentProfileNotAllowedFailure", t),
+                nt = "AddCardClicked",
+                nn = "CancelAddCardInModalClicked",
+                nr = "AddCardSubmitInModalClicked",
+                na = "DeleteSavedPaymentMethodButtonClicked",
+                ni = "CancelCardDeletionInModalButtonClicked",
+                no = "UpdateCardClicked",
+                ns = "DeleteCardInModalButtonClicked",
+                nu = "StripeCustomerEmailAlreadyExists",
+                nl = "StripeCustomerEmailDoesNotExist",
+                nc = "ConvertCreditToRobuxButtonClicked",
+                nd = "UserHasNoSubscription",
+                nf = "SubscribeButtonClicked",
+                nh = "CancelSubscriptionButtonClicked",
+                np = "CannotDeleteCardWithSubscriptionError",
+                nv = "GetPaymentProfileSetupCalled",
+                nm = "GetPaymentProfileSetupSucceeded",
+                ny = "GetPaymentProfileSetupFailed",
+                nb = "GetUserBirthdateCalled",
+                ng = "GetUserBirthdateSucceeded",
+                nE = "GetUserBirthdateFailed",
+                nS = "GetSavedPaymentProfilesCalled",
+                nC = "GetSavedPaymentProfilesSucceeded",
+                nw = "GetSavedPaymentProfilesFailed",
+                nx = "GetSavedPaymentProfilesReturnsNone",
+                nP = "DeleteSavedPaymentProfileCalled",
+                n_ = "DeleteSavedPaymentProfileSucceeded",
+                nT = "DeleteSavedPaymentProfileFailed",
+                nA = "GetUserPremiumSubscriptionCalled",
+                nU = "GetUserPremiumSubscriptionSucceeded",
+                nN = "GetUserPremiumSubscriptionFailed",
+                nR = "GetCreditConversionMetadataCalled",
+                nk = "GetCreditConversionMetadataSucceeded",
+                nO = "GetCreditConversionMetadataFailed",
+                nI = "GetCreditConversionMetadataCurrencyCodeNull",
+                nM = "VerifyPaymentProfileCreationCalled",
+                nB = "VerifyPaymentProfileCreationSucceeded",
+                nD = "VerifyPaymentProfileCreationFailed",
+                nL = "UpdateSavedPaymentProfileCalled",
+                nj = "UpdateSavedPaymentProfileSucceeded",
+                nF = "UpdateSavedPaymentProfileFailed",
+                nG = "LoadStripeCalled",
+                nW = "LoadStripeSucceeded",
+                nH = "LoadStripeFailed",
+                nV = "StripeConfirmSetupIntentCalled",
+                nY = "StripeConfirmSetupIntentSucceeded",
+                nX = "StripeConfirmSetupIntentFailed",
+                nq = "incorrect_cvc",
+                nz = "expired_card",
+                nK = "CanChangeSetting",
+                nQ = "account_management/SettingsChange";
 
-            function nz(e, t, n) {
+            function nJ(e, t, n) {
                 return t in e ? Object.defineProperty(e, t, {
                     value: n,
                     enumerable: !0,
@@ -4327,111 +4327,111 @@ function() {
                 }) : e[t] = n, e
             }
 
-            function nK(e) {
+            function nZ(e) {
                 for (var t = 1; t < arguments.length; t++) {
                     var n = null != arguments[t] ? arguments[t] : {},
                         r = Object.keys(n);
                     "function" == typeof Object.getOwnPropertySymbols && (r = r.concat(Object.getOwnPropertySymbols(n).filter(function(e) {
                         return Object.getOwnPropertyDescriptor(n, e).enumerable
                     }))), r.forEach(function(t) {
-                        nz(e, t, n[t])
+                        nJ(e, t, n[t])
                     })
                 }
                 return e
             }
 
-            function nQ(e) {
+            function n$(e) {
                 if ("u" > typeof Symbol && null != e[Symbol.iterator] || null != e["@@iterator"]) return Array.from(e)
             }
 
-            function nJ(e) {
+            function n0(e) {
                 return function(e) {
-                    if (Array.isArray(e)) return U(e)
-                }(e) || nQ(e) || N(e) || function() {
+                    if (Array.isArray(e)) return k(e)
+                }(e) || n$(e) || O(e) || function() {
                     throw TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")
                 }()
             }
-            var nZ = ((r = {}).Stripe = "Stripe", r),
-                n$ = function(e) {
+            var n1 = ((r = {}).Stripe = "Stripe", r),
+                n2 = function(e) {
                     return {
                         withCredentials: !0,
-                        url: "".concat(x.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-profile/").concat(e)
+                        url: "".concat(T.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-profile/").concat(e)
                     }
                 },
-                n0 = function(e) {
+                n3 = function(e) {
                     var t = {
                         retryable: !1,
                         withCredentials: !0,
-                        url: "".concat(x.EnvironmentUrls.premiumFeaturesApi, "/v1/users/").concat(e, "/subscriptions")
+                        url: "".concat(T.EnvironmentUrls.premiumFeaturesApi, "/v1/users/").concat(e, "/subscriptions")
                     };
-                    return t3.httpService.get(t)
+                    return t6.httpService.get(t)
                 },
-                n1 = function() {
-                    return D(function() {
+                n4 = function() {
+                    return F(function() {
                         var e, t, n, r, a, i, o;
-                        return L(this, function(s) {
+                        return G(this, function(s) {
                             switch (s.label) {
                                 case 0:
                                     e = !1, t = !1, n = 0, r = 0, a = "USD", i = !1, s.label = 1;
                                 case 1:
-                                    return s.trys.push([1, 3, , 4]), (0, V.fireEvent)(nA), [4, D(function() {
+                                    return s.trys.push([1, 3, , 4]), (0, q.fireEvent)(nR), [4, F(function() {
                                         var e;
-                                        return L(this, function(t) {
+                                        return G(this, function(t) {
                                             return e = {
                                                 withCredentials: !0,
-                                                url: "".concat(x.EnvironmentUrls.apiGatewayUrl, "/credit-balance/v1/get-conversion-metadata")
-                                            }, [2, t3.httpService.get(e)]
+                                                url: "".concat(T.EnvironmentUrls.apiGatewayUrl, "/credit-balance/v1/get-conversion-metadata")
+                                            }, [2, t6.httpService.get(e)]
                                         })
                                     })()];
                                 case 2:
-                                    return (o = s.sent().data).creditBalance >= 0 && null !== o.currencyCode ? (r = o.creditBalance, a = o.currencyCode, i = o.isConvertAllFlowEnabled) : (e = !0, (0, V.fireEvent)(nR)), o.robuxConversionAmount > 0 && (n = o.robuxConversionAmount), t = o.isConvertAllFlowEnabled && o.creditBalance > 0 || o.robuxConversionAmount > 0, (0, V.fireEvent)(nU), [2, [e, t, n, r, a, i]];
+                                    return (o = s.sent().data).creditBalance >= 0 && null !== o.currencyCode ? (r = o.creditBalance, a = o.currencyCode, i = o.isConvertAllFlowEnabled) : (e = !0, (0, q.fireEvent)(nI)), o.robuxConversionAmount > 0 && (n = o.robuxConversionAmount), t = o.isConvertAllFlowEnabled && o.creditBalance > 0 || o.robuxConversionAmount > 0, (0, q.fireEvent)(nk), [2, [e, t, n, r, a, i]];
                                 case 3:
-                                    throw s.sent(), (0, V.fireEvent)(nN), Error("Failed to get Robux conversion metadata.");
+                                    throw s.sent(), (0, q.fireEvent)(nO), Error("Failed to get Robux conversion metadata.");
                                 case 4:
                                     return [2]
                             }
                         })
                     })()
                 },
-                n2 = ((a = {}).GlobalTeen = "globalTeen", a.U13 = "u13", a.O18 = "o18", a),
-                n3 = function() {
-                    return D(function() {
+                n5 = ((a = {}).GlobalTeen = "globalTeen", a.U13 = "u13", a.O18 = "o18", a),
+                n6 = function() {
+                    return F(function() {
                         var e;
-                        return L(this, function(t) {
+                        return G(this, function(t) {
                             switch (t.label) {
                                 case 0:
                                     return e = {
                                         withCredentials: !0,
-                                        url: "".concat(x.EnvironmentUrls.billingApi, "/v1/parental-controls/get-settings")
-                                    }, [4, t3.httpService.get(e)];
+                                        url: "".concat(T.EnvironmentUrls.billingApi, "/v1/parental-controls/get-settings")
+                                    }, [4, t6.httpService.get(e)];
                                 case 1:
                                     return [2, t.sent().data]
                             }
                         })
                     })()
                 },
-                n4 = function(e) {
+                n8 = function(e) {
                     var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : void 0,
                         n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [];
-                    return D(function() {
+                    return F(function() {
                         var r, a, i, o, s;
-                        return L(this, function(u) {
+                        return G(this, function(u) {
                             switch (u.label) {
                                 case 0:
                                     r = {
                                         withCredentials: !0,
-                                        url: "".concat(x.EnvironmentUrls.apiGatewayUrl, "/parental-controls-api/v1/parental-controls/consents")
+                                        url: "".concat(T.EnvironmentUrls.apiGatewayUrl, "/parental-controls-api/v1/parental-controls/consents")
                                     }, u.label = 1;
                                 case 1:
-                                    return u.trys.push([1, 5, , 6]), [4, t3.httpService.get(r, {
+                                    return u.trys.push([1, 5, , 6]), [4, t6.httpService.get(r, {
                                         childUserId: e,
                                         consentStatus: "Pending",
                                         consentType: "UpdateUserSetting",
                                         cursor: t
                                     })];
                                 case 2:
-                                    if (o = (i = u.sent().data).consents, s = i.nextCursor, (a = n).push.apply(a, nJ(o || [])), !s) return [3, 4];
-                                    return [4, n4(e, s, n)];
+                                    if (o = (i = u.sent().data).consents, s = i.nextCursor, (a = n).push.apply(a, n0(o || [])), !s) return [3, 4];
+                                    return [4, n8(e, s, n)];
                                 case 3:
                                     u.sent(), u.label = 4;
                                 case 4:
@@ -4444,19 +4444,19 @@ function() {
                         })
                     })()
                 },
-                n5 = "Heading.SavedCreditCard.Payments",
-                n6 = "Heading.SavedCreditCard.CreditOrDebitCard",
-                n8 = "Heading.SavedCreditCard.BillingAddress",
-                n7 = "Heading.AskMoreRobux",
-                n9 = "Header.CancelRequest",
-                re = "Heading.MonthlySpendingLimit",
-                rt = "Action.Cancel",
-                rn = "Action.Save",
-                rr = "Description.SavedCreditCard.SavePaymentMethodSomethingWentWrong",
-                ra = "Response.SavedCreditCard.GenericSomethingWentWrong",
-                ri = "Description.SuccessDialogMessage",
-                ro = function() {
-                    var e = R((0, I.createModal)(), 2),
+                n7 = "Heading.SavedCreditCard.Payments",
+                n9 = "Heading.SavedCreditCard.CreditOrDebitCard",
+                re = "Heading.SavedCreditCard.BillingAddress",
+                rt = "Heading.AskMoreRobux",
+                rn = "Header.CancelRequest",
+                rr = "Heading.MonthlySpendingLimit",
+                ra = "Action.Cancel",
+                ri = "Action.Save",
+                ro = "Description.SavedCreditCard.SavePaymentMethodSomethingWentWrong",
+                rs = "Response.SavedCreditCard.GenericSomethingWentWrong",
+                ru = "Description.SuccessDialogMessage",
+                rl = function() {
+                    var e = I((0, D.createModal)(), 2),
                         t = e[0],
                         n = e[1];
                     return [function(e) {
@@ -4465,15 +4465,15 @@ function() {
                             i = e.translate,
                             o = e.onDelete,
                             s = e.onNeutral,
-                            u = R((0, k.useState)(!1), 2),
+                            u = I((0, M.useState)(!1), 2),
                             l = u[0],
                             c = u[1];
-                        return (0, w.jsx)(t, {
+                        return (0, _.jsx)(t, {
                             id: "add-card-modal",
                             title: r,
                             body: a,
                             loading: l,
-                            neutralButtonText: i(rt),
+                            neutralButtonText: i(ra),
                             actionButtonText: i("Action.Delete"),
                             onNeutral: function() {
                                 null == s || s(), n.close()
@@ -4487,8 +4487,8 @@ function() {
                         })
                     }, n]
                 },
-                rs = function() {
-                    var e = R(ro(), 2),
+                rc = function() {
+                    var e = I(rl(), 2),
                         t = e[0];
                     return [function(e) {
                         var n = e.translate,
@@ -4498,28 +4498,28 @@ function() {
                             o = e.paymentProfileId,
                             s = n("Heading.SavedCreditCard.DeletePaymentMethod"),
                             u = n("Description.SavedCreditCard.AreYouSureDeletePaymentMethod");
-                        return (0, w.jsx)(t, {
+                        return (0, _.jsx)(t, {
                             translate: n,
                             header: s,
                             cancelText: u,
                             onDelete: function() {
-                                return D(function() {
+                                return F(function() {
                                     var e;
-                                    return L(this, function(t) {
+                                    return G(this, function(t) {
                                         switch (t.label) {
                                             case 0:
-                                                (0, V.fireEvent)(na), t.label = 1;
+                                                (0, q.fireEvent)(ns), t.label = 1;
                                             case 1:
-                                                return t.trys.push([1, 3, , 4]), (0, V.fireEvent)(nC), [4, D(function() {
+                                                return t.trys.push([1, 3, , 4]), (0, q.fireEvent)(nP), [4, F(function() {
                                                     var e;
-                                                    return L(this, function(t) {
-                                                        return e = n$(o), [2, t3.httpService.delete(e)]
+                                                    return G(this, function(t) {
+                                                        return e = n2(o), [2, t6.httpService.delete(e)]
                                                     })
                                                 })()];
                                             case 2:
-                                                return 200 === t.sent().status && ((0, V.fireEvent)(nw), r.success(n("Description.SavedCreditCard.DeletePaymentMethodSuccess")), i()), [3, 4];
+                                                return 200 === t.sent().status && ((0, q.fireEvent)(n_), r.success(n("Description.SavedCreditCard.DeletePaymentMethodSuccess")), i()), [3, 4];
                                             case 3:
-                                                return (null == (e = t.sent()) ? void 0 : e.status) === 412 && (null == e ? void 0 : e.data) === t8.RemovePaymentProfileNotAllowedFailure ? ((0, V.fireEvent)(nd), a.open()) : ((0, V.fireEvent)(nx), r.warning(n(ra))), [3, 4];
+                                                return (null == (e = t.sent()) ? void 0 : e.status) === 412 && (null == e ? void 0 : e.data) === ne.RemovePaymentProfileNotAllowedFailure ? ((0, q.fireEvent)(np), a.open()) : ((0, q.fireEvent)(nT), r.warning(n(rs))), [3, 4];
                                             case 4:
                                                 return [2]
                                         }
@@ -4527,23 +4527,23 @@ function() {
                                 })()
                             },
                             onNeutral: function() {
-                                (0, V.fireEvent)(nn)
+                                (0, q.fireEvent)(ni)
                             }
                         })
                     }, e[1]]
                 },
-                ru = function() {
-                    var e = R((0, I.createModal)(), 2),
+                rd = function() {
+                    var e = I((0, D.createModal)(), 2),
                         t = e[0],
                         n = e[1];
                     return [function(e) {
                         var r = e.translate,
                             a = r("Heading.SavedCreditCard.CannotDeletePaymentMethod"),
-                            i = (0, w.jsx)("div", {
+                            i = (0, _.jsx)("div", {
                                 className: "cannot-delete-payment-method-text",
                                 children: r("Description.SavedCreditCard.CannotDeletePaymentMethod")
                             });
-                        return (0, w.jsx)(t, {
+                        return (0, _.jsx)(t, {
                             id: "cannot-delete-card-modal",
                             title: a,
                             body: i,
@@ -4556,11 +4556,11 @@ function() {
                         })
                     }, n]
                 },
-                rl = function() {
-                    var e = R((0, k.useState)(!1), 2),
+                rf = function() {
+                    var e = I((0, M.useState)(!1), 2),
                         t = e[0],
                         n = e[1],
-                        r = (0, k.useMemo)(function() {
+                        r = (0, M.useMemo)(function() {
                             return {
                                 open: function() {
                                     n(!0)
@@ -4579,20 +4579,20 @@ function() {
                             u = e.lastFour,
                             l = e.expMonth,
                             c = e.expYear,
-                            d = R((0, k.useState)(!1), 2),
+                            d = I((0, M.useState)(!1), 2),
                             f = d[0],
                             h = d[1],
-                            p = R((0, k.useState)(!1), 2),
+                            p = I((0, M.useState)(!1), 2),
                             v = p[0],
                             m = p[1],
-                            y = R((0, k.useState)(t0(c, l)), 2),
+                            y = I((0, M.useState)(t3(c, l)), 2),
                             b = y[0],
                             g = y[1],
-                            E = R((0, k.useState)(!1), 2),
+                            E = I((0, M.useState)(!1), 2),
                             S = E[0],
                             C = E[1],
-                            x = n("Heading.SavedCreditCard.UpdatePaymentMethod"),
-                            P = {
+                            w = n("Heading.SavedCreditCard.UpdatePaymentMethod"),
+                            x = {
                                 __html: n("Description.SavedCreditCard.StripeUpdatePaymentMethodDisclosure", {
                                     RobloxTermsLinkStart: '<a href="https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use" class="text-link" target="_blank">',
                                     RobloxTermsLinkEnd: "</a>",
@@ -4604,66 +4604,66 @@ function() {
                                     StripePrivacyPolicyLinkEnd: "</a>"
                                 })
                             };
-                        (0, k.useEffect)(function() {
-                            t || g(t0(c, l)), C(!1), m(!1)
-                        }, [l, c]), (0, k.useEffect)(function() {
+                        (0, M.useEffect)(function() {
+                            t || g(t3(c, l)), C(!1), m(!1)
+                        }, [l, c]), (0, M.useEffect)(function() {
                             var e = new Date(c, l - 1),
-                                t = t2(b),
+                                t = t5(b),
                                 n = new Date(new Date().getFullYear(), new Date().getMonth());
                             m(t !== e && t >= n), C(t < n || t < e)
                         }, [l, c, b]);
-                        var _ = (0, k.useCallback)(function() {
-                            return D(function() {
+                        var P = (0, M.useCallback)(function() {
+                            return F(function() {
                                 var e, t, s;
-                                return L(this, function(u) {
+                                return G(this, function(u) {
                                     switch (u.label) {
                                         case 0:
                                             h(!0), u.label = 1;
                                         case 1:
                                             var l, c;
-                                            return u.trys.push([1, 3, , 4]), t = (e = R(t1(b), 2))[0], s = e[1], (0, V.fireEvent)(nM), [4, (l = t, c = s, D(function() {
+                                            return u.trys.push([1, 3, , 4]), t = (e = I(t4(b), 2))[0], s = e[1], (0, q.fireEvent)(nL), [4, (l = t, c = s, F(function() {
                                                 var e;
-                                                return L(this, function(t) {
-                                                    return e = n$(o), [2, t3.httpService.post(e, {
+                                                return G(this, function(t) {
+                                                    return e = n2(o), [2, t6.httpService.post(e, {
                                                         expirationMonth: l,
                                                         expirationYear: c
                                                     })]
                                                 })
                                             })())];
                                         case 2:
-                                            return 200 === u.sent().status && ((0, V.fireEvent)(nB), i.success(n("Description.PaymentExpirationUpdateSuccess")), a(t, s)), [3, 4];
+                                            return 200 === u.sent().status && ((0, q.fireEvent)(nj), i.success(n("Description.PaymentExpirationUpdateSuccess")), a(t, s)), [3, 4];
                                         case 3:
-                                            return u.sent(), (0, V.fireEvent)(nD), i.warning(n(ra)), [3, 4];
+                                            return u.sent(), (0, q.fireEvent)(nF), i.warning(n(rs)), [3, 4];
                                         case 4:
                                             return h(!1), r.close(), [2]
                                     }
                                 })
                             })()
                         }, [b, a, o, i, n]);
-                        return (0, w.jsxs)(I.Modal, {
+                        return (0, _.jsxs)(D.Modal, {
                             show: t,
                             onHide: r.close,
                             size: "md",
                             id: "update-payment-method-modal",
-                            children: [(0, w.jsx)(I.Modal.Header, {
-                                title: x,
+                            children: [(0, _.jsx)(D.Modal.Header, {
+                                title: w,
                                 onClose: r.close
-                            }), (0, w.jsxs)(I.Modal.Body, {
-                                children: [(0, w.jsx)("div", {
+                            }), (0, _.jsxs)(D.Modal.Body, {
+                                children: [(0, _.jsx)("div", {
                                     className: "modal-description font-header-2 text-emphasis",
-                                    children: n(n6)
-                                }), (0, w.jsxs)("div", {
+                                    children: n(n9)
+                                }), (0, _.jsxs)("div", {
                                     className: "fr payment-method-display",
-                                    children: [(0, w.jsx)("span", {
-                                        className: "payment-method-image cardIcon ".concat(t6(s))
-                                    }), (0, w.jsx)("div", {
+                                    children: [(0, _.jsx)("span", {
+                                        className: "payment-method-image cardIcon ".concat(t9(s))
+                                    }), (0, _.jsx)("div", {
                                         className: "cardNumber text-emphasis font-header-2",
                                         children: "****".concat(u)
                                     })]
-                                }), (0, w.jsx)("div", {
+                                }), (0, _.jsx)("div", {
                                     className: "font-caption-header text-emphasis",
                                     children: n("Label.Expiration")
-                                }), (0, w.jsx)("input", {
+                                }), (0, _.jsx)("input", {
                                     type: "string",
                                     name: "expiration",
                                     placeholder: "MM/YY",
@@ -4674,34 +4674,34 @@ function() {
                                         var t = e.target.value;
                                         b.startsWith(t) || (b.length >= 2 && t.startsWith("1/") && (t = "0".concat(t)), (t = t.replace(/\D/g, "")).length > 4 && (t = t.slice(0, 4)), 1 === t.length && "0" !== t && "1" !== t ? t = "0".concat(t, "/") : 2 === t.length && Number(t) > 12 ? t = "0".concat(t.slice(0, 1), "/").concat(t.slice(1)) : t.length >= 2 && t.length <= 4 && (t = "".concat(t.slice(0, 2), "/").concat(t.slice(2)))), g(t)
                                     }
-                                }), S && (0, w.jsx)("div", {
+                                }), S && (0, _.jsx)("div", {
                                     className: "font-caption-body input-error-text",
                                     children: n("Error.InvalidExpirationDate")
                                 })]
-                            }), (0, w.jsx)("div", {
+                            }), (0, _.jsx)("div", {
                                 className: "footer-divider"
-                            }), (0, w.jsxs)(I.Modal.Footer, {
-                                children: [(0, w.jsx)("div", {
+                            }), (0, _.jsxs)(D.Modal.Footer, {
+                                children: [(0, _.jsx)("div", {
                                     className: "font-caption-body disclosure-text",
-                                    dangerouslySetInnerHTML: P
-                                }), (0, w.jsxs)("div", {
+                                    dangerouslySetInnerHTML: x
+                                }), (0, _.jsxs)("div", {
                                     className: "modal-buttons",
-                                    children: [(0, w.jsx)(I.Button, {
-                                        variant: I.Button.variants.secondary,
-                                        width: I.Button.widths.full,
-                                        size: I.Button.sizes.large,
+                                    children: [(0, _.jsx)(D.Button, {
+                                        variant: D.Button.variants.secondary,
+                                        width: D.Button.widths.full,
+                                        size: D.Button.sizes.large,
                                         className: "action-button",
                                         onClick: function() {
                                             r.close()
                                         },
                                         children: n("Action.Cancel")
-                                    }), (0, w.jsx)(I.Button, {
-                                        width: I.Button.widths.full,
-                                        size: I.Button.sizes.large,
+                                    }), (0, _.jsx)(D.Button, {
+                                        width: D.Button.widths.full,
+                                        size: D.Button.sizes.large,
                                         className: "action-button",
                                         isLoading: f,
                                         isDisabled: !v,
-                                        onClick: _,
+                                        onClick: P,
                                         children: n("Action.Save")
                                     })]
                                 })]
@@ -4709,7 +4709,7 @@ function() {
                         })
                     }, r]
                 },
-                rc = function(e) {
+                rh = function(e) {
                     var t = e.translate,
                         n = e.systemFeedbackService,
                         r = e.updatePaymentProfiles,
@@ -4718,35 +4718,35 @@ function() {
                         o = e.lastFour,
                         s = e.expMonth,
                         u = e.expYear,
-                        l = R((0, k.useState)(!1), 2),
+                        l = I((0, M.useState)(!1), 2),
                         c = l[0],
                         d = l[1],
-                        f = R(rs(), 2),
+                        f = I(rc(), 2),
                         h = f[0],
                         p = f[1],
-                        v = R(ru(), 2),
+                        v = I(rd(), 2),
                         m = v[0],
                         y = v[1],
-                        b = R((0, k.useState)(!1), 2),
+                        b = I((0, M.useState)(!1), 2),
                         g = b[0],
                         E = b[1],
-                        S = R((0, k.useState)(s), 2),
+                        S = I((0, M.useState)(s), 2),
                         C = S[0],
-                        x = S[1],
-                        P = R((0, k.useState)(u), 2),
-                        _ = P[0],
-                        T = P[1],
+                        w = S[1],
+                        x = I((0, M.useState)(u), 2),
+                        P = x[0],
+                        T = x[1],
                         A = "****".concat(o),
-                        U = "".concat(t("Label.SavedCreditCard.Exp"), " ").concat(t0(_, C));
-                    (0, k.useEffect)(function() {
-                        E(new Date(_, C - 1) < new Date)
-                    }, [C, _]);
-                    var N = R(rl(), 2),
-                        O = N[0],
-                        I = N[1];
-                    return c ? null : (0, w.jsxs)("div", {
+                        U = "".concat(t("Label.SavedCreditCard.Exp"), " ").concat(t3(P, C));
+                    (0, M.useEffect)(function() {
+                        E(new Date(P, C - 1) < new Date)
+                    }, [C, P]);
+                    var N = I(rf(), 2),
+                        R = N[0],
+                        k = N[1];
+                    return c ? null : (0, _.jsxs)("div", {
                         className: "cardContainer",
-                        children: [(0, w.jsx)(h, {
+                        children: [(0, _.jsx)(h, {
                             translate: t,
                             systemFeedbackService: n,
                             cannotDeletePaymentMethodModalService: y,
@@ -4754,76 +4754,76 @@ function() {
                             onDeleteSuccess: function() {
                                 r(), d(!0)
                             }
-                        }), (0, w.jsx)(m, {
+                        }), (0, _.jsx)(m, {
                             translate: t
-                        }), (0, w.jsx)(O, {
+                        }), (0, _.jsx)(R, {
                             translate: t,
                             onUpdateSuccess: function(e, t) {
-                                x(e), T(t)
+                                w(e), T(t)
                             },
                             systemFeedbackService: n,
                             paymentProfileId: a,
                             cardType: i,
                             lastFour: o,
                             expMonth: C,
-                            expYear: _
-                        }), (0, w.jsx)("span", {
-                            className: "payment-method-image cardIcon ".concat(t6(i))
-                        }), (0, w.jsx)("div", {
+                            expYear: P
+                        }), (0, _.jsx)("span", {
+                            className: "payment-method-image cardIcon ".concat(t9(i))
+                        }), (0, _.jsx)("div", {
                             className: "cardNumber font-bold",
                             children: A
-                        }), (0, w.jsx)("div", {
+                        }), (0, _.jsx)("div", {
                             className: "cardExpiry",
                             children: U
-                        }), (0, w.jsx)("button", {
+                        }), (0, _.jsx)("button", {
                             type: "button",
                             className: "btn-generic-edit-sm",
                             onClick: function() {
-                                I.open(), (0, V.fireEvent)(nr)
+                                k.open(), (0, q.fireEvent)(no)
                             },
-                            children: (0, w.jsx)("span", {
+                            children: (0, _.jsx)("span", {
                                 className: "icon-edit"
                             })
-                        }), (0, w.jsx)("button", {
+                        }), (0, _.jsx)("button", {
                             type: "button",
                             className: "btn-generic-trash-bin-sm",
                             onClick: function() {
-                                p.open(), (0, V.fireEvent)(nt)
+                                p.open(), (0, q.fireEvent)(na)
                             },
-                            children: (0, w.jsx)("span", {
+                            children: (0, _.jsx)("span", {
                                 className: "icon-trash-bin"
                             })
-                        }), g && (0, w.jsxs)(k.Fragment, {
-                            children: [(0, w.jsx)("span", {
+                        }), g && (0, _.jsxs)(M.Fragment, {
+                            children: [(0, _.jsx)("span", {
                                 className: "icon-remove"
-                            }), (0, w.jsx)("div", {
+                            }), (0, _.jsx)("div", {
                                 className: "card-expired",
                                 children: t("Label.Expired")
                             })]
                         })]
                     })
                 },
-                rd = function(e) {
+                rp = function(e) {
                     var t = e.translate,
                         n = e.systemFeedbackService,
                         r = e.updatePaymentProfiles,
                         a = e.paymentProfileId,
                         i = e.email,
-                        o = R((0, k.useState)(!1), 2),
+                        o = I((0, M.useState)(!1), 2),
                         s = o[0],
                         u = o[1],
-                        l = R(rs(), 2),
+                        l = I(rc(), 2),
                         c = l[0],
                         d = l[1],
-                        f = R(ru(), 2),
+                        f = I(rd(), 2),
                         h = f[0],
                         p = f[1];
                     if (s) return null;
                     var v = t("Label.SavedCreditCard.Email") || "Email",
                         m = i ? "".concat(v, ": ").concat(i) : "";
-                    return (0, w.jsxs)("div", {
+                    return (0, _.jsxs)("div", {
                         className: "cardContainer",
-                        children: [(0, w.jsx)(c, {
+                        children: [(0, _.jsx)(c, {
                             translate: t,
                             systemFeedbackService: n,
                             cannotDeletePaymentMethodModalService: p,
@@ -4831,57 +4831,57 @@ function() {
                             onDeleteSuccess: function() {
                                 r(), u(!0)
                             }
-                        }), (0, w.jsx)(h, {
+                        }), (0, _.jsx)(h, {
                             translate: t
-                        }), (0, w.jsx)("span", {
+                        }), (0, _.jsx)("span", {
                             className: "payment-method-image cardIcon paypal"
-                        }), (0, w.jsx)("div", {
+                        }), (0, _.jsx)("div", {
                             className: "cardNumber font-bold",
                             children: t("Label.Paypal")
-                        }), i && (0, w.jsx)("div", {
+                        }), i && (0, _.jsx)("div", {
                             className: "paypalEmail",
                             children: m
-                        }), (0, w.jsx)("button", {
+                        }), (0, _.jsx)("button", {
                             type: "button",
                             className: "btn-generic-edit-sm",
                             style: {
                                 visibility: "hidden"
                             },
-                            children: (0, w.jsx)("span", {
+                            children: (0, _.jsx)("span", {
                                 className: "icon-edit"
                             })
-                        }), (0, w.jsx)("button", {
+                        }), (0, _.jsx)("button", {
                             type: "button",
                             className: "btn-generic-trash-bin-sm",
                             onClick: function() {
-                                d.open(), (0, V.fireEvent)(nt)
+                                d.open(), (0, q.fireEvent)(na)
                             },
-                            children: (0, w.jsx)("span", {
+                            children: (0, _.jsx)("span", {
                                 className: "icon-trash-bin"
                             })
                         })]
                     })
                 },
-                rf = function(e) {
+                rv = function(e) {
                     var t = e.translate,
                         n = e.errorCode,
                         r = "";
                     switch (n) {
-                        case nV:
+                        case nq:
                             r = t("Description.SavedCreditCard.IncorrectCVCErrorMessage") || "Incorrect CVC. Please check your information and try again.";
                             break;
-                        case nY:
+                        case nz:
                             r = t("Description.SavedCreditCard.CardExpiredErrorMessage") || "Card expired. Please review the card details or try a different card.";
                             break;
                         default:
                             return null
                     }
-                    return (0, w.jsx)("div", {
+                    return (0, _.jsx)("div", {
                         className: "alert-warning small-oneline form-error-banner",
                         children: r
                     })
                 },
-                rh = function(e) {
+                rm = function(e) {
                     var t, n, r = e.translate,
                         a = e.elements,
                         i = e.onFormChange,
@@ -4889,24 +4889,24 @@ function() {
                         s = e.stripeEmail,
                         u = e.robloxEmail,
                         l = e.stripeErrorCode,
-                        c = R((0, k.useState)(!1), 2),
+                        c = I((0, M.useState)(!1), 2),
                         d = c[0],
                         f = c[1],
-                        h = R((0, k.useState)(!1), 2),
+                        h = I((0, M.useState)(!1), 2),
                         p = h[0],
                         v = h[1],
-                        m = R((0, k.useState)("" !== s || "" !== u), 2),
+                        m = I((0, M.useState)("" !== s || "" !== u), 2),
                         y = m[0],
                         b = m[1],
-                        g = R((0, k.useState)("" !== s ? s : u), 2),
+                        g = I((0, M.useState)("" !== s ? s : u), 2),
                         E = g[0],
                         S = g[1],
-                        C = R((0, k.useState)(!1), 2),
-                        x = C[0],
-                        P = C[1],
-                        _ = R((0, k.useState)(!1), 2),
-                        T = _[0],
-                        A = _[1],
+                        C = I((0, M.useState)(!1), 2),
+                        w = C[0],
+                        x = C[1],
+                        P = I((0, M.useState)(!1), 2),
+                        T = P[0],
+                        A = P[1],
                         U = {
                             __html: r("Description.SavedCreditCard.StripeAddPaymentMethodDisclosure", {
                                 stripeTermsOfUseLinkStart: '<a href="https://stripe.com/legal/end-users" class="text-link" target="_blank">',
@@ -4916,9 +4916,9 @@ function() {
                             })
                         },
                         N = r("Description.SavedCreditCard.ProvideEmail"),
-                        O = r("Label.InvalidEmailFormat"),
-                        I = r("Description.SavedCreditCard.EmailCannotBeChanged");
-                    (0, k.useEffect)(function() {
+                        R = r("Label.InvalidEmailFormat"),
+                        k = r("Description.SavedCreditCard.EmailCannotBeChanged");
+                    (0, M.useEffect)(function() {
                         t || (null == (t = null == a ? void 0 : a.getElement("payment")) || t.on("ready", function() {
                             null == t || t.clear()
                         }), null == t || t.on("change", function(e) {
@@ -4928,132 +4928,132 @@ function() {
                         }), null == n || n.on("change", function(e) {
                             v(e.complete)
                         }))
-                    }, []), (0, k.useEffect)(function() {
-                        i(!d || !p || x || "" === E)
-                    }, [d, p, E, x]);
-                    var M = function(e) {
+                    }, []), (0, M.useEffect)(function() {
+                        i(!d || !p || w || "" === E)
+                    }, [d, p, E, w]);
+                    var O = function(e) {
                             var t = e.target.value.trim().replace(/\s/g, "");
-                            P(T && "" !== t && null === /^\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/.exec(t)), S(t), o(t)
+                            x(T && "" !== t && null === /^\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/.exec(t)), S(t), o(t)
                         },
-                        B = (0, w.jsxs)("div", {
-                            children: [(0, w.jsxs)("div", {
-                                className: "form-group form-has-feedback ".concat(x ? "form-has-error" : ""),
-                                children: [(0, w.jsx)("input", {
+                        B = (0, _.jsxs)("div", {
+                            children: [(0, _.jsxs)("div", {
+                                className: "form-group form-has-feedback ".concat(w ? "form-has-error" : ""),
+                                children: [(0, _.jsx)("input", {
                                     className: "form-control input-field billing-email-input",
                                     type: "email",
                                     name: "email",
                                     value: E,
-                                    onChange: M,
+                                    onChange: O,
                                     disabled: !0
-                                }), (0, w.jsx)("span", {
+                                }), (0, _.jsx)("span", {
                                     className: "icon-status-unavailable"
                                 })]
-                            }), (0, w.jsx)("div", {
+                            }), (0, _.jsx)("div", {
                                 className: "form-group form-has-feedback",
-                                children: (0, w.jsx)("div", {
+                                children: (0, _.jsx)("div", {
                                     className: "form-control-label small text email-label",
-                                    children: I
+                                    children: k
                                 })
                             })]
                         }),
-                        D = (0, w.jsxs)("div", {
-                            children: [(0, w.jsxs)("div", {
-                                className: "form-group form-has-feedback ".concat(x ? "form-has-error" : ""),
-                                children: [(0, w.jsx)("input", {
+                        D = (0, _.jsxs)("div", {
+                            children: [(0, _.jsxs)("div", {
+                                className: "form-group form-has-feedback ".concat(w ? "form-has-error" : ""),
+                                children: [(0, _.jsx)("input", {
                                     className: "form-control input-field billing-email-input unset-cursor",
                                     type: "email",
                                     name: "email",
                                     value: E,
-                                    onChange: M,
+                                    onChange: O,
                                     disabled: y
-                                }), T ? (0, w.jsx)("button", {
+                                }), T ? (0, _.jsx)("button", {
                                     type: "button",
                                     className: "icon-button-override",
                                     onClick: function() {
                                         o(u), S(u), A(!1), b(!0)
                                     },
-                                    children: (0, w.jsx)("span", {
+                                    children: (0, _.jsx)("span", {
                                         className: "icon-regenerate"
                                     })
-                                }) : (0, w.jsx)("button", {
+                                }) : (0, _.jsx)("button", {
                                     type: "button",
                                     className: "icon-button-override",
                                     onClick: function() {
                                         o(""), S(""), A(!0), b(!1)
                                     },
-                                    children: (0, w.jsx)("span", {
+                                    children: (0, _.jsx)("span", {
                                         className: "icon-edit"
                                     })
-                                }), x ? (0, w.jsx)("p", {
+                                }), w ? (0, _.jsx)("p", {
                                     className: "form-control-label",
-                                    children: O
+                                    children: R
                                 }) : null]
-                            }), (0, w.jsx)("div", {
+                            }), (0, _.jsx)("div", {
                                 className: "form-group form-has-feedback",
-                                children: (0, w.jsx)("div", {
+                                children: (0, _.jsx)("div", {
                                     className: "form-control-label small text email-label",
                                     children: N
                                 })
                             })]
                         }),
-                        L = (0, w.jsxs)("div", {
-                            children: [(0, w.jsx)("div", {
-                                className: "form-group form-has-feedback ".concat(x ? "form-has-error" : ""),
-                                children: (0, w.jsx)("input", {
+                        L = (0, _.jsxs)("div", {
+                            children: [(0, _.jsx)("div", {
+                                className: "form-group form-has-feedback ".concat(w ? "form-has-error" : ""),
+                                children: (0, _.jsx)("input", {
                                     className: "form-control input-field billing-email-input",
                                     type: "email",
                                     name: "email",
                                     value: E,
-                                    onChange: M,
+                                    onChange: O,
                                     disabled: y
                                 })
-                            }), (0, w.jsx)("div", {
+                            }), (0, _.jsx)("div", {
                                 className: "form-group form-has-feedback",
-                                children: (0, w.jsx)("div", {
+                                children: (0, _.jsx)("div", {
                                     className: "form-control-label small text email-label",
                                     children: N
                                 })
                             })]
                         });
-                    return a ? (0, w.jsxs)("div", {
+                    return a ? (0, _.jsxs)("div", {
                         className: "add-card-modal",
-                        children: [(0, w.jsx)("h2", {
+                        children: [(0, _.jsx)("h2", {
                             className: "stripe-form-header",
-                            children: r(n6)
-                        }), (0, w.jsx)(eo.PaymentElement, {}), (0, w.jsx)("h2", {
+                            children: r(n9)
+                        }), (0, _.jsx)(el.PaymentElement, {}), (0, _.jsx)("h2", {
                             className: "stripe-form-header billing-email-header",
                             children: r("Heading.SavedCreditCard.BillingEmail")
-                        }), "" !== s ? B : "" !== u ? D : L, (0, w.jsx)("h2", {
+                        }), "" !== s ? B : "" !== u ? D : L, (0, _.jsx)("h2", {
                             className: "stripe-form-header",
-                            children: r(n8)
-                        }), (0, w.jsx)(eo.AddressElement, {
+                            children: r(re)
+                        }), (0, _.jsx)(el.AddressElement, {
                             options: {
                                 mode: "billing"
                             }
-                        }), (0, w.jsx)("div", {
+                        }), (0, _.jsx)("div", {
                             className: "form-control-label small text stripe-form-disclosure",
                             dangerouslySetInnerHTML: U
-                        }), l ? (0, w.jsx)(rf, {
+                        }), l ? (0, _.jsx)(rv, {
                             translate: r,
                             errorCode: l
                         }) : null]
-                    }) : (0, w.jsxs)("div", {
+                    }) : (0, _.jsxs)("div", {
                         className: "add-card-modal",
-                        children: [(0, w.jsx)("h2", {
+                        children: [(0, _.jsx)("h2", {
                             className: "stripe-form-header",
-                            children: r(n6)
-                        }), (0, w.jsx)("span", {
+                            children: r(n9)
+                        }), (0, _.jsx)("span", {
                             className: "spinner spinner-default"
-                        }), (0, w.jsx)("h2", {
+                        }), (0, _.jsx)("h2", {
                             className: "stripe-form-header",
-                            children: r(n8)
-                        }), (0, w.jsx)("span", {
+                            children: r(re)
+                        }), (0, _.jsx)("span", {
                             className: "spinner spinner-default"
                         })]
                     })
                 };
 
-            function rp(e, t) {
+            function ry(e, t) {
                 return t = null != t ? t : {}, Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : (function(e) {
                     var t = Object.keys(e);
                     if (Object.getOwnPropertySymbols) {
@@ -5066,7 +5066,7 @@ function() {
                 }), e
             }
 
-            function rv(e, t) {
+            function rb(e, t) {
                 if (null == e) return {};
                 var n, r, a, i = {};
                 if ("u" > typeof Reflect && Reflect.ownKeys) {
@@ -5083,7 +5083,7 @@ function() {
                     for (a = 0, n = Object.getOwnPropertySymbols(e); a < n.length; a++) r = n[a], !(t.indexOf(r) >= 0) && Object.prototype.propertyIsEnumerable.call(e, r) && (i[r] = e[r]);
                 return i
             }
-            var rm = function(e) {
+            var rg = function(e) {
                     if (!e.trim()) return null;
                     try {
                         return BigInt(e)
@@ -5091,64 +5091,64 @@ function() {
                         return null
                     }
                 },
-                ry = function(e) {
+                rE = function(e) {
                     return e > 0 && e <= Number.MAX_SAFE_INTEGER ? e.toString() : null
                 },
-                rb = function(e) {
-                    var t = rm(e);
-                    return null == t ? null : ry(t)
+                rS = function(e) {
+                    var t = rg(e);
+                    return null == t ? null : rE(t)
                 },
-                rg = "blackbird",
-                rE = function(e) {
+                rC = "blackbird",
+                rw = function(e) {
                     var t, n, r, a, i = null != (t = e.userid) ? t : e.user,
-                        o = null == i ? void 0 : null != (n = rb(i)) ? n : void 0;
+                        o = null == i ? void 0 : null != (n = rS(i)) ? n : void 0;
                     if ("string" == typeof o) return {
                         isAuthenticated: !0,
                         id: o,
                         userName: null != (r = e.name) ? r : e.userName,
                         displayName: null != (a = e.displayname) ? a : e.userDisplayName,
                         isPremiumUser: "true" === e.ispremiumuser || "true" === e.userIsPremium,
-                        membership: e.membership === rg || e.userMembership === rg ? rg : void 0,
+                        membership: e.membership === rC || e.userMembership === rC ? rC : void 0,
                         isVerified: "true" === e.hasverifiedbadge || "true" === e.userHasVerifiedBadge,
                         isUnder13: "true" === e.isunder13 || "AgeUnder13" === e.userAgeBracket
                     }
                 };
 
-            function rS(e) {
-                return (rS = Object.setPrototypeOf ? Object.getPrototypeOf : function(e) {
+            function rx(e) {
+                return (rx = Object.setPrototypeOf ? Object.getPrototypeOf : function(e) {
                     return e.__proto__ || Object.getPrototypeOf(e)
                 })(e)
             }
 
-            function rC() {
+            function rP() {
                 try {
                     var e = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {}))
                 } catch (e) {}
-                return (rC = function() {
+                return (rP = function() {
                     return !!e
                 })()
             }
-            var rw = n(844);
+            var r_ = n(844);
 
-            function rx(e, t, n) {
-                t = rS(t);
-                var r = rC() ? Reflect.construct(t, n || [], rS(e).constructor) : t.apply(e, n);
-                if (r && ("object" === (0, rw._)(r) || "function" == typeof r)) return r;
+            function rT(e, t, n) {
+                t = rx(t);
+                var r = rP() ? Reflect.construct(t, n || [], rx(e).constructor) : t.apply(e, n);
+                if (r && ("object" === (0, r_._)(r) || "function" == typeof r)) return r;
                 if (void 0 === e) throw ReferenceError("this hasn't been initialised - super() hasn't been called");
                 return e
             }
 
-            function rP(e, t) {
-                if (!(0, j._)(e, t)) throw TypeError("Cannot call a class as a function")
+            function rA(e, t) {
+                if (!(0, W._)(e, t)) throw TypeError("Cannot call a class as a function")
             }
 
-            function r_(e, t) {
-                return (r_ = Object.setPrototypeOf || function(e, t) {
+            function rU(e, t) {
+                return (rU = Object.setPrototypeOf || function(e, t) {
                     return e.__proto__ = t, e
                 })(e, t)
             }
 
-            function rT(e, t) {
+            function rN(e, t) {
                 if ("function" != typeof t && null !== t) throw TypeError("Super expression must either be null or a function");
                 e.prototype = Object.create(t && t.prototype, {
                     constructor: {
@@ -5156,21 +5156,21 @@ function() {
                         writable: !0,
                         configurable: !0
                     }
-                }), t && r_(e, t)
+                }), t && rU(e, t)
             }
 
-            function rA(e, t, n) {
-                return (rA = rC() ? Reflect.construct : function(e, t, n) {
+            function rR(e, t, n) {
+                return (rR = rP() ? Reflect.construct : function(e, t, n) {
                     var r = [null];
                     r.push.apply(r, t);
                     var a = new(Function.bind.apply(e, r));
-                    return n && r_(a, n.prototype), a
+                    return n && rU(a, n.prototype), a
                 }).apply(null, arguments)
             }
 
-            function rU(e) {
+            function rk(e) {
                 var t = "function" == typeof Map ? new Map : void 0;
-                return (rU = function(e) {
+                return (rk = function(e) {
                     if (null === e || -1 === Function.toString.call(e).indexOf("[native code]")) return e;
                     if ("function" != typeof e) throw TypeError("Super expression must either be null or a function");
                     if (void 0 !== t) {
@@ -5179,7 +5179,7 @@ function() {
                     }
 
                     function n() {
-                        return rA(e, arguments, rS(this).constructor)
+                        return rR(e, arguments, rx(this).constructor)
                     }
                     return n.prototype = Object.create(e.prototype, {
                         constructor: {
@@ -5188,25 +5188,25 @@ function() {
                             writable: !0,
                             configurable: !0
                         }
-                    }), r_(n, e)
+                    }), rU(n, e)
                 })(e)
             }
 
-            function rN(e, t) {
+            function rO(e, t) {
                 for (var n = 0; n < t.length; n++) {
                     var r = t[n];
                     r.enumerable = r.enumerable || !1, r.configurable = !0, "value" in r && (r.writable = !0), Object.defineProperty(e, r.key, r)
                 }
             }
 
-            function rR(e, t, n) {
-                return t && rN(e.prototype, t), n && rN(e, n), e
+            function rI(e, t, n) {
+                return t && rO(e.prototype, t), n && rO(e, n), e
             }
-            var rk = function() {
+            var rM = function() {
                     function e(t) {
-                        rP(this, e), nz(this, "value", void 0), this.value = t
+                        rA(this, e), nJ(this, "value", void 0), this.value = t
                     }
-                    return rR(e, [{
+                    return rI(e, [{
                         key: "cast",
                         value: function() {
                             return this
@@ -5249,7 +5249,7 @@ function() {
                     }, {
                         key: "orElseAsync",
                         value: function(e) {
-                            return rI.fromResult(this.cast())
+                            return rD.fromResult(this.cast())
                         }
                     }, {
                         key: "inspect",
@@ -5293,11 +5293,11 @@ function() {
                         }
                     }]), e
                 }(),
-                rO = function() {
+                rB = function() {
                     function e(t) {
-                        rP(this, e), nz(this, "error", void 0), this.error = t
+                        rA(this, e), nJ(this, "error", void 0), this.error = t
                     }
-                    return rR(e, [{
+                    return rI(e, [{
                         key: "cast",
                         value: function() {
                             return this
@@ -5330,7 +5330,7 @@ function() {
                     }, {
                         key: "andThenAsync",
                         value: function(e) {
-                            return rI.fromResult(this.cast())
+                            return rD.fromResult(this.cast())
                         }
                     }, {
                         key: "orElse",
@@ -5388,27 +5388,27 @@ function() {
                 var t = e.findIndex(function(e) {
                     return e.isErr()
                 });
-                return -1 === t ? new rk(e.map(function(e) {
+                return -1 === t ? new rM(e.map(function(e) {
                     return e.getOrNull()
                 })) : e[t]
             };
-            var rI = function() {
+            var rD = function() {
                     function e(t) {
-                        rP(this, e), nz(this, "promise", void 0), this.promise = t
+                        rA(this, e), nJ(this, "promise", void 0), this.promise = t
                     }
-                    return rR(e, [{
+                    return rI(e, [{
                         key: "map",
                         value: function(t) {
                             return new e(this.promise.then(function(e) {
-                                return D(function() {
+                                return F(function() {
                                     var n, r;
-                                    return L(this, function(a) {
+                                    return G(this, function(a) {
                                         switch (a.label) {
                                             case 0:
                                                 if (!e.isOk()) return [3, 2];
-                                                return r = rk.bind, [4, t(e.value)];
+                                                return r = rM.bind, [4, t(e.value)];
                                             case 1:
-                                                return n = new(r.apply(rk, [void 0, a.sent()])), [3, 3];
+                                                return n = new(r.apply(rM, [void 0, a.sent()])), [3, 3];
                                             case 2:
                                                 n = e.cast(), a.label = 3;
                                             case 3:
@@ -5422,15 +5422,15 @@ function() {
                         key: "mapErr",
                         value: function(t) {
                             return new e(this.promise.then(function(e) {
-                                return D(function() {
+                                return F(function() {
                                     var n, r;
-                                    return L(this, function(a) {
+                                    return G(this, function(a) {
                                         switch (a.label) {
                                             case 0:
                                                 if (!e.isErr()) return [3, 2];
-                                                return r = rO.bind, [4, t(e.error)];
+                                                return r = rB.bind, [4, t(e.error)];
                                             case 1:
-                                                return n = new(r.apply(rO, [void 0, a.sent()])), [3, 3];
+                                                return n = new(r.apply(rB, [void 0, a.sent()])), [3, 3];
                                             case 2:
                                                 n = e.cast(), a.label = 3;
                                             case 3:
@@ -5446,7 +5446,7 @@ function() {
                             return new e(this.promise.then(function(n) {
                                 if (n.isErr()) return n.cast();
                                 var r = t(n.value);
-                                return (0, j._)(r, e) ? r.promise : r
+                                return (0, W._)(r, e) ? r.promise : r
                             }))
                         }
                     }, {
@@ -5455,7 +5455,7 @@ function() {
                             return new e(this.promise.then(function(n) {
                                 if (n.isOk()) return n.cast();
                                 var r = t(n.error);
-                                return (0, j._)(r, e) ? r.promise : r
+                                return (0, W._)(r, e) ? r.promise : r
                             }))
                         }
                     }, {
@@ -5528,9 +5528,9 @@ function() {
                         key: "fromPromise",
                         value: function(t, n) {
                             return new e(t.then(function(e) {
-                                return new rk(e)
+                                return new rM(e)
                             }).catch(function(e) {
-                                return new rO(n(e))
+                                return new rB(n(e))
                             }))
                         }
                     }, {
@@ -5548,14 +5548,14 @@ function() {
                     }, {
                         key: "from",
                         value: function(t) {
-                            return (0, j._)(t, e) ? t : (0, j._)(t, Promise) ? e.fromPromiseResult(t) : e.fromResult(t)
+                            return (0, W._)(t, e) ? t : (0, W._)(t, Promise) ? e.fromPromiseResult(t) : e.fromResult(t)
                         }
                     }, {
                         key: "fn",
                         value: function(t) {
                             return function() {
                                 for (var n = arguments.length, r = Array(n), a = 0; a < n; a++) r[a] = arguments[a];
-                                return e.fromPromiseResult(t.apply(void 0, nJ(r)))
+                                return e.fromPromiseResult(t.apply(void 0, n0(r)))
                             }
                         }
                     }, {
@@ -5565,99 +5565,99 @@ function() {
                         }
                     }]), e
                 }(),
-                rM = function(e) {
-                    return new rk(e)
-                },
-                rB = function(e) {
-                    return new rO(e)
-                },
-                rD = n(848),
                 rL = function(e) {
-                    function t(e) {
-                        var n;
-                        return rP(this, t), nz(n = rx(this, t, [e.error.message, {
-                            cause: e
-                        }]), "cause", void 0), n.cause = e, n
-                    }
-                    return rT(t, e), t
-                }(rU(Error)),
+                    return new rM(e)
+                },
                 rj = function(e) {
+                    return new rB(e)
+                },
+                rF = n(848),
+                rG = function(e) {
                     function t(e) {
                         var n;
-                        return rP(this, t), nz(n = rx(this, t, [e.message, {
+                        return rA(this, t), nJ(n = rT(this, t, [e.error.message, {
                             cause: e
                         }]), "cause", void 0), n.cause = e, n
                     }
-                    return rT(t, e), t
-                }(rU(Error)),
-                rF = function(e) {
+                    return rN(t, e), t
+                }(rk(Error)),
+                rW = function(e) {
+                    function t(e) {
+                        var n;
+                        return rA(this, t), nJ(n = rT(this, t, [e.message, {
+                            cause: e
+                        }]), "cause", void 0), n.cause = e, n
+                    }
+                    return rN(t, e), t
+                }(rk(Error)),
+                rH = function(e) {
                     var t;
                     try {
                         t = JSON.parse(e)
                     } catch (e) {
-                        return rB(new rL({
+                        return rj(new rG({
                             code: "Syntax",
                             error: e
                         }))
                     }
-                    if (null != t && (void 0 === t ? "undefined" : (0, rw._)(t)) === "object") try {
-                        (0, rD.scan)(t)
+                    if (null != t && (void 0 === t ? "undefined" : (0, r_._)(t)) === "object") try {
+                        (0, rF.scan)(t)
                     } catch (e) {
-                        return rB(new rL({
+                        return rj(new rG({
                             code: "PrototypeProperty",
                             error: e
                         }))
                     }
-                    return rM(t)
+                    return rL(t)
                 },
-                rG = function(e, t) {
+                rV = function(e, t) {
                     try {
-                        return rM(JSON.stringify(e, void 0, t))
+                        return rL(JSON.stringify(e, void 0, t))
                     } catch (e) {
-                        return rB(new rj(e))
+                        return rj(new rW(e))
                     }
                 },
-                rW = function(e) {
+                rY = function(e) {
                     try {
                         localStorage.removeItem(e)
                     } catch (e) {}
                 },
-                rH = function(e) {
+                rX = function(e) {
                     var t = null;
                     try {
                         t = localStorage.getItem(e)
                     } catch (e) {}
-                    return null == t ? null : rF(t).getOrNull()
+                    return null == t ? null : rH(t).getOrNull()
                 },
-                rV = function(e) {
+                rq = function(e) {
                     function t(e) {
                         var n;
-                        return rP(this, t), nz(n = rx(this, t, [e.code, {
+                        return rA(this, t), nJ(n = rT(this, t, [e.code, {
                             cause: e
                         }]), "cause", void 0), n.cause = e, n
                     }
-                    return rT(t, e), t
-                }(rU(Error)),
-                rY = function(e, t) {
-                    var n = rG(t);
-                    if (n.isErr()) return rB(new rV({
+                    return rN(t, e), t
+                }(rk(Error)),
+                rz = function(e, t) {
+                    var n = rV(t);
+                    if (n.isErr()) return rj(new rq({
                         code: "JsonSerialization",
                         error: n.error
                     }));
                     try {
-                        return localStorage.setItem(e, n.value), rM(null)
+                        return localStorage.setItem(e, n.value), rL(null)
                     } catch (e) {
-                        return rB(new rV({
+                        return rj(new rq({
                             code: "Unknown",
                             error: e
                         }))
                     }
                 },
-                rX = 0,
-                rq = function(e) {
-                    rX = Number.MAX_SAFE_INTEGER;
-                    var t = rH("expiryList");
-                    if (null != t && 0 !== t.version) return rB(new rV({
+                rK = 0,
+                rQ = function(e) {
+                    rK = Number.MAX_SAFE_INTEGER;
+                    var t = rX("expiryList");
+                    if (null != t && 0 !== t.version) return rj(new rq({
                         code: "PageRefreshNeeded"
                     }));
                     var n = Date.now(),
@@ -5667,16 +5667,16 @@ function() {
                         o = void 0;
                     try {
                         for (var s, u, l = Object.entries(null != (s = null == t ? void 0 : t.data) ? s : {})[Symbol.iterator](); !(a = (u = l.next()).done); a = !0) {
-                            var c = R(u.value, 2),
+                            var c = I(u.value, 2),
                                 d = c[0],
                                 f = c[1];
                             if (d === (null == e ? void 0 : e.key)) {
                                 var h = e.options.maxAge;
                                 if (null != h) {
                                     var p = n + h;
-                                    rX = Math.min(rX, p), r[d] = p
+                                    rK = Math.min(rK, p), r[d] = p
                                 }
-                            } else n >= f ? rW(d) : (rX = Math.min(rX, f), r[d] = f)
+                            } else n >= f ? rY(d) : (rK = Math.min(rK, f), r[d] = f)
                         }
                     } catch (e) {
                         i = !0, o = e
@@ -5687,28 +5687,28 @@ function() {
                             if (i) throw o
                         }
                     }
-                    return rY("expiryList", {
+                    return rz("expiryList", {
                         version: 0,
                         data: r
                     })
                 },
-                rz = function(e, t) {
+                rJ = function(e, t) {
                     var n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-                    return rq({
+                    return rQ({
                         key: e,
                         options: n
                     }).andThen(function() {
-                        return rY(e, t)
+                        return rz(e, t)
                     })
                 },
-                rK = window.Roblox["core-scripts"].environmentUrls,
-                rQ = n.n(rK),
-                rJ = globalThis.window,
-                rZ = globalThis.document,
-                r$ = void 0 === rJ ? void 0 : rJ,
-                r0 = void 0 === rZ ? void 0 : rZ,
-                r1 = "function" == typeof crypto.randomUUID,
-                r2 = function() {
+                rZ = window.Roblox["core-scripts"].environmentUrls,
+                r$ = n.n(rZ),
+                r0 = globalThis.window,
+                r1 = globalThis.document,
+                r2 = void 0 === r0 ? void 0 : r0,
+                r3 = void 0 === r1 ? void 0 : r1,
+                r4 = "function" == typeof crypto.randomUUID,
+                r5 = function() {
                     var e = new Uint8Array(16);
                     crypto.getRandomValues(e);
                     var t = Array.from(e, function(e, t) {
@@ -5716,19 +5716,19 @@ function() {
                     });
                     return "".concat(t.slice(0, 4).join(""), "-").concat(t.slice(4, 6).join(""), "-").concat(t.slice(6, 8).join(""), "-") + "".concat(t.slice(8, 10).join(""), "-").concat(t.slice(10, 16).join(""))
                 },
-                r3 = window.Roblox["core-scripts"].meta.device,
-                r4 = function e() {
+                r6 = window.Roblox["core-scripts"].meta.device,
+                r8 = function e() {
                     var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {
                         baseUrl: ""
                     };
-                    rP(this, e), nz(this, "configuration", void 0), nz(this, "baseUrl", void 0), this.configuration = t, this.baseUrl = t.baseUrl
+                    rA(this, e), nJ(this, "configuration", void 0), nJ(this, "baseUrl", void 0), this.configuration = t, this.baseUrl = t.baseUrl
                 },
-                r5 = function() {
+                r7 = function() {
                     function e() {
-                        var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : new r4;
-                        rP(this, e), nz(this, "configuration", void 0), nz(this, "baseUrl", void 0), this.configuration = t, this.baseUrl = t.baseUrl
+                        var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : new r8;
+                        rA(this, e), nJ(this, "configuration", void 0), nJ(this, "baseUrl", void 0), this.configuration = t, this.baseUrl = t.baseUrl
                     }
-                    return rR(e, [{
+                    return rI(e, [{
                         key: "sendEvent",
                         value: function(e) {
                             var t = e.localTime,
@@ -5762,9 +5762,9 @@ function() {
                     }, {
                         key: "sendEventViaFetch",
                         value: function(e, t) {
-                            return D(function() {
+                            return F(function() {
                                 var n;
-                                return L(this, function(r) {
+                                return G(this, function(r) {
                                     switch (r.label) {
                                         case 0:
                                             return [4, fetch(this.buildEventUrl(e).href, {
@@ -5802,7 +5802,7 @@ function() {
                         }
                     }]), e
                 }(),
-                r6 = function(e) {
+                r9 = function(e) {
                     var t, n = "".concat(e, "="),
                         r = null == (t = document.cookie.split("; ").find(function(e) {
                             return e.startsWith(n)
@@ -5812,7 +5812,7 @@ function() {
                         value: decodeURIComponent(r)
                     }
                 },
-                r8 = function(e, t, n) {
+                ae = function(e, t, n) {
                     var r, a = null == n.sameSite ? "" : ";samesite=".concat(n.sameSite),
                         i = null == n.domain ? "" : ";domain=".concat(n.domain),
                         o = ";path=".concat(null != (r = n.path) ? r : "/"),
@@ -5820,19 +5820,19 @@ function() {
                         u = null == n.maxAge ? "" : ";max-age=".concat(n.maxAge);
                     document.cookie = "".concat(e, "=").concat(encodeURIComponent(t), ";secure").concat(a).concat(i).concat(o).concat(s).concat(u)
                 },
-                r7 = function(e, t, n) {
-                    r8(e, t, n)
+                at = function(e, t, n) {
+                    ae(e, t, n)
                 },
-                r9 = function(e, t) {
-                    r8(e, "", {
+                an = function(e, t) {
+                    ae(e, "", {
                         domain: t.domain,
                         path: t.path,
                         expires: new Date(0)
                     })
                 },
-                ae = window.Roblox["core-lib"].index,
-                at = "RBXPaymentsFlowContext",
-                an = {
+                ar = window.Roblox["core-lib"].index,
+                aa = "RBXPaymentsFlowContext",
+                ai = {
                     WEB_ROBUX_PURCHASE: "WebRobuxPurchase",
                     MOBILE_WEB_ROBUX_PURCHASE: "MobileWebRobuxPurchase",
                     MOBILE_WEB_PREMIUM_PURCHASE: "MobileWebPremiumPurchase",
@@ -5866,7 +5866,7 @@ function() {
                     WEB_APP_THEME_PLUS_UPSELL: "WebAppThemePlusUpsell",
                     WEB_PROFILE_FRAME_PLUS_UPSELL: "WebProfileFramePlusUpsell"
                 },
-                ar = {
+                ao = {
                     ROBUX_UPSELL: "RobuxUpsell",
                     ROBUX_UPSELL_EXCEED_LARGEST_PACKAGE: "RobuxUpsellExceedLargestPackage",
                     PURCHASE_WARNING: "PurchaseWarning",
@@ -5953,11 +5953,11 @@ function() {
                     EARLY_CLICK: "EarlyClick",
                     BUY_ROBUX_HYDRATION: "BuyRobuxHydration"
                 },
-                aa = {
+                as = {
                     VIEW_SHOWN: "ViewShown",
                     USER_INPUT: "UserInput"
                 },
-                ai = rp(nK({}, {
+                au = ry(nZ({}, {
                     U13PaymentModal: "U13PaymentModal",
                     U13MonthlyThreshold1Modal: "U13MonthlyThreshold1Modal",
                     U13MonthlyThreshold2Modal: "U13MonthlyThreshold2Modal",
@@ -6063,7 +6063,7 @@ function() {
                     TIER_SELECTED: "TierSelected",
                     SUBSCRIBE_CLICKED: "SubscribeClicked"
                 }),
-                ao = {
+                al = {
                     ABANDONED: "Abandoned",
                     FAILED_PREPARE_PAYMENT_REQUEST: "FailedPreparePaymentRequest",
                     PASSED_PREPARE_PAYMENT_REQUEST: "PassedPreparePaymentRequest",
@@ -6087,35 +6087,35 @@ function() {
                     CANCEL: "Cancel",
                     PAYMENT_FLOW_ENDED: "PaymentFlowEnded"
                 },
-                as = "Game Pass",
-                au = "Private Server",
-                al = "Bundle",
-                ac = "Package",
-                ad = "Product",
-                af = {
+                ac = "Game Pass",
+                ad = "Private Server",
+                af = "Bundle",
+                ah = "Package",
+                ap = "Product",
+                av = {
                     FLOW_CONTINUE: "payment-user-journey:continue",
                     FLOW_REFERRER_VALID: "payment-user-journey:referrer-valid"
                 },
-                ah = function() {
-                    return null != r$ && null != r0
+                am = function() {
+                    return null != r2 && null != r3
                 },
-                ap = function() {
+                ay = function() {
                     return {
-                        domain: ".".concat(rQ().domain),
+                        domain: ".".concat(r$().domain),
                         maxAge: 600
                     }
                 },
-                av = function() {
+                ab = function() {
                     function e(t, n) {
-                        rP(this, e), nz(this, "purchaseFlowUuid", void 0), nz(this, "triggeringContext", void 0), this.purchaseFlowUuid = t, this.triggeringContext = n
+                        rA(this, e), nJ(this, "purchaseFlowUuid", void 0), nJ(this, "triggeringContext", void 0), this.purchaseFlowUuid = t, this.triggeringContext = n
                     }
-                    return rR(e, [{
+                    return rI(e, [{
                         key: "save",
                         value: function() {
-                            if (ah()) {
+                            if (am()) {
                                 var e, t, n = "".concat(null != (e = this.purchaseFlowUuid) ? e : "", ",").concat(null != (t = this.triggeringContext) ? t : ""),
-                                    r = ap();
-                                r7(at, n, {
+                                    r = ay();
+                                at(aa, n, {
                                     domain: r.domain,
                                     maxAge: r.maxAge
                                 })
@@ -6124,36 +6124,36 @@ function() {
                     }], [{
                         key: "stop",
                         value: function() {
-                            ah() && r9(at, {
-                                domain: ap().domain
+                            am() && an(aa, {
+                                domain: ay().domain
                             })
                         }
                     }, {
                         key: "loadFromCookie",
                         value: function() {
-                            if (!ah()) return null;
-                            var t = r6(at);
+                            if (!am()) return null;
+                            var t = r9(aa);
                             if (null == t || "" === t.value) return null;
-                            var n = R(t.value.split(","), 2),
+                            var n = I(t.value.split(","), 2),
                                 r = n[0],
                                 a = n[1];
-                            return new e("" === r ? void 0 : r, null != a && (0, ae.isStringEnum)(an, a) ? a : void 0)
+                            return new e("" === r ? void 0 : r, null != a && (0, ar.isStringEnum)(ai, a) ? a : void 0)
                         }
                     }]), e
                 }();
 
-            function am(e, t) {
+            function ag(e, t) {
                 var n = t.publish,
                     r = t.captureException,
                     a = t.featureName;
 
                 function i(e, t, n) {
                     if (null != n) {
-                        var i = (0, j._)(n, Error) ? n.name || "Error" : "UnknownError",
+                        var i = (0, W._)(n, Error) ? n.name || "Error" : "UnknownError",
                             o = a ? "".concat(a, "_").concat(e) : e;
                         return null == r || r(n, {
                             error_counter: o
-                        }), rp(nK({}, t), {
+                        }), ry(nZ({}, t), {
                             errorType: i
                         })
                     }
@@ -6162,27 +6162,27 @@ function() {
                 return {
                     trackCounter: function() {
                         for (var e = arguments.length, t = Array(e), r = 0; r < e; r++) t[r] = arguments[r];
-                        var a = R(t, 2);
+                        var a = I(t, 2);
                         n(a[0], a[1])
                     },
                     trackError: function() {
                         for (var e = arguments.length, t = Array(e), r = 0; r < e; r++) t[r] = arguments[r];
-                        var a = R(t, 3),
+                        var a = I(t, 3),
                             o = a[0],
                             s = a[1],
                             u = a[2],
-                            l = i(o, rp(nK({}, null != s ? s : {}), {
+                            l = i(o, ry(nZ({}, null != s ? s : {}), {
                                 severity: "error"
                             }), u);
                         n(o, l)
                     },
                     trackCriticalError: function() {
                         for (var e = arguments.length, t = Array(e), r = 0; r < e; r++) t[r] = arguments[r];
-                        var a = R(t, 3),
+                        var a = I(t, 3),
                             o = a[0],
                             s = a[1],
                             u = a[2],
-                            l = i(o, rp(nK({}, null != s ? s : {}), {
+                            l = i(o, ry(nZ({}, null != s ? s : {}), {
                                 severity: "critical"
                             }), u);
                         n(o, l)
@@ -6190,13 +6190,13 @@ function() {
                 }
             }
 
-            function ay() {
-                return null != E || (E = "".concat(rQ().apiGatewayUrl.replace(/\/$/, ""), "/experience-signals-ingest/public")), E
+            function aE() {
+                return null != E || (E = "".concat(r$().apiGatewayUrl.replace(/\/$/, ""), "/experience-signals-ingest/public")), E
             }
-            var ab = function() {};
+            var aS = function() {};
 
-            function ag(e, t) {
-                fetch("".concat(ay()).concat(e), {
+            function aC(e, t) {
+                fetch("".concat(aE()).concat(e), {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/x-protobuf"
@@ -6204,20 +6204,20 @@ function() {
                     body: t,
                     credentials: "include",
                     keepalive: !0
-                }).catch(ab)
+                }).catch(aS)
             }
 
-            function aE(e, t) {
-                D(function() {
+            function aw(e, t) {
+                F(function() {
                     var e, n, r, a, i, o, s, u, l, c, d, f, h;
-                    return L(this, function(p) {
+                    return G(this, function(p) {
                         switch (p.label) {
                             case 0:
                                 if ("u" < typeof CompressionStream) return [2, {
                                     body: t.buffer,
                                     compressed: !1
                                 }];
-                                return (n = (e = new CompressionStream("gzip")).writable.getWriter()).write(t).catch(ab), n.close().catch(ab), r = [], [4, (a = e.readable.getReader()).read()];
+                                return (n = (e = new CompressionStream("gzip")).writable.getWriter()).write(t).catch(aS), n.close().catch(aS), r = [], [4, (a = e.readable.getReader()).read()];
                             case 1:
                                 i = p.sent(), p.label = 2;
                             case 2:
@@ -6252,62 +6252,62 @@ function() {
                         a = {
                             "Content-Type": "application/x-protobuf"
                         };
-                    return r && (a["Content-Encoding"] = "gzip"), fetch("".concat(ay()).concat(e), {
+                    return r && (a["Content-Encoding"] = "gzip"), fetch("".concat(aE()).concat(e), {
                         method: "POST",
                         headers: a,
                         body: n,
                         credentials: "include",
                         keepalive: !0
                     })
-                }).catch(ab)
+                }).catch(aS)
             }
-            var aS = function(e, t) {
+            var ax = function(e, t) {
                     return e << 3 | t
                 },
-                aC = aS(1, 2),
-                aw = aS(2, 2),
-                ax = aS(5, 2),
-                aP = aS(6, 2),
-                a_ = aS(8, 2),
-                aT = aS(1, 2),
-                aA = aS(2, 1),
-                aU = aS(3, 0),
-                aN = aS(5, 2),
-                aR = aS(1, 2),
-                ak = aS(2, 1),
-                aO = aS(3, 0),
-                aI = aS(4, 2),
-                aM = aS(5, 2),
-                aB = aS(6, 0),
-                aD = aS(8, 2),
-                aL = aS(4, 0),
-                aj = aS(6, 2),
-                aF = aS(7, 2),
-                aG = aS(1, 0),
-                aW = aS(2, 2),
-                aH = aS(1, 2),
-                aV = aS(2, 2),
-                aY = aS(1, 2),
-                aX = aS(1, 2),
-                aq = aS(2, 2),
-                az = aS(1, 2),
-                aK = "eventstream.enginetelemetry.EngineTelemetryBatchEvent",
-                aQ = new TextEncoder,
-                aJ = function() {
+                aP = ax(1, 2),
+                a_ = ax(2, 2),
+                aT = ax(5, 2),
+                aA = ax(6, 2),
+                aU = ax(8, 2),
+                aN = ax(1, 2),
+                aR = ax(2, 1),
+                ak = ax(3, 0),
+                aO = ax(5, 2),
+                aI = ax(1, 2),
+                aM = ax(2, 1),
+                aB = ax(3, 0),
+                aD = ax(4, 2),
+                aL = ax(5, 2),
+                aj = ax(6, 0),
+                aF = ax(8, 2),
+                aG = ax(4, 0),
+                aW = ax(6, 2),
+                aH = ax(7, 2),
+                aV = ax(1, 0),
+                aY = ax(2, 2),
+                aX = ax(1, 2),
+                aq = ax(2, 2),
+                az = ax(1, 2),
+                aK = ax(1, 2),
+                aQ = ax(2, 2),
+                aJ = ax(1, 2),
+                aZ = "eventstream.enginetelemetry.EngineTelemetryBatchEvent",
+                a$ = new TextEncoder,
+                a0 = function() {
                     function e() {
-                        rP(this, e), nz(this, "buf", [])
+                        rA(this, e), nJ(this, "buf", [])
                     }
-                    return rR(e, [{
+                    return rI(e, [{
                         key: "writeVarint",
                         value: function(e) {
-                            var t = (void 0 === e ? "undefined" : (0, rw._)(e)) === "bigint" ? e : BigInt(Math.trunc(e));
+                            var t = (void 0 === e ? "undefined" : (0, r_._)(e)) === "bigint" ? e : BigInt(Math.trunc(e));
                             for (t < BigInt(0) && (t += BigInt(1) << BigInt(64)); t > BigInt(127);) this.buf.push(128 | Number(t & BigInt(127))), t >>= BigInt(7);
                             this.buf.push(Number(t))
                         }
                     }, {
                         key: "writeString",
                         value: function(e) {
-                            var t = aQ.encode(e);
+                            var t = a$.encode(e);
                             this.writeVarint(t.length);
                             var n = !0,
                                 r = !1,
@@ -6364,58 +6364,58 @@ function() {
                     }]), e
                 }();
 
-            function aZ(e, t, n) {
-                var r = new aJ;
-                return r.writeVarint(aS(1, 2)), r.writeString(e), r.writeVarint(t), n(r), r.toBytes()
+            function a1(e, t, n) {
+                var r = new a0;
+                return r.writeVarint(ax(1, 2)), r.writeString(e), r.writeVarint(t), n(r), r.toBytes()
             }
 
-            function a$(e) {
-                var t = new aJ,
+            function a2(e) {
+                var t = new a0,
                     n = !0,
                     r = !1,
                     a = void 0;
                 try {
                     for (var i, o = Object.entries(e)[Symbol.iterator](); !(n = (i = o.next()).done); n = !0) ! function() {
-                        var e = R(i.value, 2),
+                        var e = I(i.value, 2),
                             n = e[0],
                             r = e[1];
                         if ("string" == typeof r) {
-                            var a = aZ(n, aS(2, 2), function(e) {
+                            var a = a1(n, ax(2, 2), function(e) {
                                 e.writeString(r)
                             });
-                            t.writeVarint(ax), t.writeBytes(a)
+                            t.writeVarint(aT), t.writeBytes(a)
                         } else if ("boolean" == typeof r) {
-                            var o = aZ(n, aS(2, 0), function(e) {
+                            var o = a1(n, ax(2, 0), function(e) {
                                 e.writeVarint(+!!r)
                             });
-                            t.writeVarint(aP), t.writeBytes(o)
-                        } else if ((void 0 === r ? "undefined" : (0, rw._)(r)) === "bigint") {
-                            var s = aZ(n, aS(2, 0), function(e) {
+                            t.writeVarint(aA), t.writeBytes(o)
+                        } else if ((void 0 === r ? "undefined" : (0, r_._)(r)) === "bigint") {
+                            var s = a1(n, ax(2, 0), function(e) {
                                 e.writeVarint(r)
                             });
-                            t.writeVarint(aw), t.writeBytes(s)
+                            t.writeVarint(a_), t.writeBytes(s)
                         } else if ("number" == typeof r)
                             if (Number.isFinite(r))
                                 if (Number.isInteger(r) && r >= -0x80000000 && r <= 0x7fffffff) {
-                                    var u = aZ(n, aS(2, 0), function(e) {
+                                    var u = a1(n, ax(2, 0), function(e) {
                                         e.writeVarint(r)
                                     });
-                                    t.writeVarint(aC), t.writeBytes(u)
+                                    t.writeVarint(aP), t.writeBytes(u)
                                 } else if (Number.isInteger(r)) {
-                            var l = aZ(n, aS(2, 0), function(e) {
+                            var l = a1(n, ax(2, 0), function(e) {
                                 e.writeVarint(BigInt(r))
                             });
-                            t.writeVarint(aw), t.writeBytes(l)
+                            t.writeVarint(a_), t.writeBytes(l)
                         } else {
-                            var c = aZ(n, aS(2, 1), function(e) {
+                            var c = a1(n, ax(2, 1), function(e) {
                                 e.writeDouble(r)
                             });
-                            t.writeVarint(a_), t.writeBytes(c)
+                            t.writeVarint(aU), t.writeBytes(c)
                         } else {
-                            var d = aZ(n, aS(2, 2), function(e) {
+                            var d = a1(n, ax(2, 2), function(e) {
                                 e.writeString(String(r))
                             });
-                            t.writeVarint(ax), t.writeBytes(d)
+                            t.writeVarint(aT), t.writeBytes(d)
                         }
                     }()
                 } catch (e) {
@@ -6430,19 +6430,19 @@ function() {
                 return t.toBytes()
             }
 
-            function a0(e) {
-                var t = new aJ;
-                if (t.writeVarint(aT), t.writeString(e.name), t.writeVarint(aA), t.writeDouble(e.value), t.writeVarint(aU), t.writeVarint(e.timestampMs), e.attributes && Object.keys(e.attributes).length > 0) {
-                    var n = a$(e.attributes);
-                    t.writeVarint(aN), t.writeBytes(n)
+            function a3(e) {
+                var t = new a0;
+                if (t.writeVarint(aN), t.writeString(e.name), t.writeVarint(aR), t.writeDouble(e.value), t.writeVarint(ak), t.writeVarint(e.timestampMs), e.attributes && Object.keys(e.attributes).length > 0) {
+                    var n = a2(e.attributes);
+                    t.writeVarint(aO), t.writeBytes(n)
                 }
                 return t.toBytes()
             }
 
-            function a1(e) {
-                var t = new aJ;
-                if (t.writeVarint(aR), t.writeString(e.name), t.writeVarint(ak), t.writeDouble(e.sum), t.writeVarint(aO), t.writeVarint(e.count), e.countsInBuckets.length > 0) {
-                    var n = new aJ,
+            function a4(e) {
+                var t = new a0;
+                if (t.writeVarint(aI), t.writeString(e.name), t.writeVarint(aM), t.writeDouble(e.sum), t.writeVarint(aB), t.writeVarint(e.count), e.countsInBuckets.length > 0) {
+                    var n = new a0,
                         r = !0,
                         a = !1,
                         i = void 0;
@@ -6461,10 +6461,10 @@ function() {
                         }
                     }
                     var l = n.toBytes();
-                    t.writeVarint(aI), t.writeBytes(l)
+                    t.writeVarint(aD), t.writeBytes(l)
                 }
                 if (e.bucketIndices.length > 0) {
-                    var c = new aJ,
+                    var c = new a0,
                         d = !0,
                         f = !1,
                         h = void 0;
@@ -6483,25 +6483,25 @@ function() {
                         }
                     }
                     var y = c.toBytes();
-                    t.writeVarint(aM), t.writeBytes(y)
+                    t.writeVarint(aL), t.writeBytes(y)
                 }
-                if (t.writeVarint(aB), t.writeVarint(e.timestampMs), e.attributes && Object.keys(e.attributes).length > 0) {
-                    var b = a$(e.attributes);
-                    t.writeVarint(aD), t.writeBytes(b)
+                if (t.writeVarint(aj), t.writeVarint(e.timestampMs), e.attributes && Object.keys(e.attributes).length > 0) {
+                    var b = a2(e.attributes);
+                    t.writeVarint(aF), t.writeBytes(b)
                 }
                 return t.toBytes()
             }
 
-            function a2(e, t, n) {
-                var r = new aJ;
-                r.writeVarint(aL), r.writeVarint(n);
+            function a5(e, t, n) {
+                var r = new a0;
+                r.writeVarint(aG), r.writeVarint(n);
                 var a = !0,
                     i = !1,
                     o = void 0;
                 try {
                     for (var s, u = e[Symbol.iterator](); !(a = (s = u.next()).done); a = !0) {
                         var l = s.value;
-                        r.writeVarint(aj), r.writeBytes(l)
+                        r.writeVarint(aW), r.writeBytes(l)
                     }
                 } catch (e) {
                     i = !0, o = e
@@ -6518,7 +6518,7 @@ function() {
                 try {
                     for (var h, p = t[Symbol.iterator](); !(c = (h = p.next()).done); c = !0) {
                         var v = h.value;
-                        r.writeVarint(aF), r.writeBytes(v)
+                        r.writeVarint(aH), r.writeBytes(v)
                     }
                 } catch (e) {
                     d = !0, f = e
@@ -6532,16 +6532,16 @@ function() {
                 return r.toBytes()
             }
 
-            function a3(e, t, n, r, a) {
-                var i = new aJ;
-                i.writeVarint(aG), i.writeVarint(r), i.writeVarint(aW), i.writeString(a), i.writeVarint(aL), i.writeVarint(n);
+            function a6(e, t, n, r, a) {
+                var i = new a0;
+                i.writeVarint(aV), i.writeVarint(r), i.writeVarint(aY), i.writeString(a), i.writeVarint(aG), i.writeVarint(n);
                 var o = !0,
                     s = !1,
                     u = void 0;
                 try {
                     for (var l, c = e[Symbol.iterator](); !(o = (l = c.next()).done); o = !0) {
                         var d = l.value;
-                        i.writeVarint(aj), i.writeBytes(d)
+                        i.writeVarint(aW), i.writeBytes(d)
                     }
                 } catch (e) {
                     s = !0, u = e
@@ -6558,7 +6558,7 @@ function() {
                 try {
                     for (var v, m = t[Symbol.iterator](); !(f = (v = m.next()).done); f = !0) {
                         var y = v.value;
-                        i.writeVarint(aF), i.writeBytes(y)
+                        i.writeVarint(aH), i.writeBytes(y)
                     }
                 } catch (e) {
                     h = !0, p = e
@@ -6572,24 +6572,24 @@ function() {
                 return i.toBytes()
             }
 
-            function a4(e) {
-                var t = new aJ;
-                t.writeVarint(aH), t.writeString(aK), t.writeVarint(aV), t.writeBytes(e);
+            function a8(e) {
+                var t = new a0;
+                t.writeVarint(aX), t.writeString(aZ), t.writeVarint(aq), t.writeBytes(e);
                 var n = t.toBytes(),
-                    r = new aJ;
-                return r.writeVarint(aY), r.writeBytes(n), r.toBytes()
+                    r = new a0;
+                return r.writeVarint(az), r.writeBytes(n), r.toBytes()
             }
 
-            function a5(e) {
-                var t = new aJ;
-                t.writeVarint(aX), t.writeString(aK);
+            function a7(e) {
+                var t = new a0;
+                t.writeVarint(aK), t.writeString(aZ);
                 var n = !0,
                     r = !1,
                     a = void 0;
                 try {
                     for (var i, o = e[Symbol.iterator](); !(n = (i = o.next()).done); n = !0) {
                         var s = i.value;
-                        t.writeVarint(aq), t.writeBytes(s)
+                        t.writeVarint(aQ), t.writeBytes(s)
                     }
                 } catch (e) {
                     r = !0, a = e
@@ -6601,19 +6601,19 @@ function() {
                     }
                 }
                 var u = t.toBytes(),
-                    l = new aJ;
-                return l.writeVarint(az), l.writeBytes(u), l.toBytes()
+                    l = new a0;
+                return l.writeVarint(aJ), l.writeBytes(u), l.toBytes()
             }
-            var a6 = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
+            var a9 = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
 
-            function a8(e) {
-                return a6.test(e)
+            function ie(e) {
+                return a9.test(e)
             }
-            var a7 = [],
-                a9 = !1,
-                ie = !1;
+            var it = [],
+                ir = !1,
+                ia = !1;
 
-            function it(e, t) {
+            function ii(e, t) {
                 var n = e.map(function(e) {
                         return {
                             name: e.name,
@@ -6623,17 +6623,17 @@ function() {
                         }
                     }),
                     r = BigInt(Date.now());
-                !0 === t || ie || "u" > typeof document && "hidden" === document.visibilityState ? ag("/v1/events/single", a4(a2(n.map(a0), [], r)).buffer) : aE("/v1/events/single", a4(a2(n.map(a0), [], r)))
+                !0 === t || ia || "u" > typeof document && "hidden" === document.visibilityState ? aC("/v1/events/single", a8(a5(n.map(a3), [], r)).buffer) : aw("/v1/events/single", a8(a5(n.map(a3), [], r)))
             }
 
-            function ir() {
+            function io() {
                 var e = !0,
                     t = !1,
                     n = void 0;
                 try {
-                    for (var r, a = a7[Symbol.iterator](); !(e = (r = a.next()).done); e = !0) {
+                    for (var r, a = it[Symbol.iterator](); !(e = (r = a.next()).done); e = !0) {
                         var i = r.value.splice(0);
-                        0 !== i.length && it(i, !0)
+                        0 !== i.length && ii(i, !0)
                     }
                 } catch (e) {
                     t = !0, n = e
@@ -6646,27 +6646,27 @@ function() {
                 }
             }
 
-            function ia(e, t) {
+            function is(e, t) {
                 var n, r, a, i = Math.max(1, null != (n = null == t ? void 0 : t.batchSize) ? n : 10),
                     o = null != (r = null == t ? void 0 : t.batchIntervalMs) ? r : 250;
 
                 function s(e, n) {
                     (null == t ? void 0 : t.onError) ? t.onError(e, n): console.error(e, n)
                 }
-                if (!a8(e)) return s('@rbx/web-telemetry: invalid featureName "'.concat(e, '"'), {
+                if (!ie(e)) return s('@rbx/web-telemetry: invalid featureName "'.concat(e, '"'), {
                         name: e
                     }),
                     function() {};
                 var u = [];
-                return a7.push(u), a9 || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
-                        "hidden" === document.visibilityState && ir()
+                return it.push(u), ir || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
+                        "hidden" === document.visibilityState && io()
                     }), "u" > typeof window && window.addEventListener("beforeunload", function() {
-                        ie = !0, ir()
-                    }), a9 = !0),
+                        ia = !0, io()
+                    }), ir = !0),
                     function(t, n, r) {
                         var l = "".concat(e, "_").concat(t);
                         if (! function(e, t) {
-                                if (!a8(e)) return !1;
+                                if (!ie(e)) return !1;
                                 if (t) {
                                     var n = !0,
                                         r = !1,
@@ -6674,7 +6674,7 @@ function() {
                                     try {
                                         for (var i, o = Object.keys(t)[Symbol.iterator](); !(n = (i = o.next()).done); n = !0) {
                                             var s = i.value;
-                                            if (!a8(s)) return !1
+                                            if (!ie(s)) return !1
                                         }
                                     } catch (e) {
                                         r = !0, a = e
@@ -6702,18 +6702,18 @@ function() {
                             attributes: d,
                             value: c,
                             timestampMs: BigInt(Date.now())
-                        }), u.length >= i ? (void 0 !== a && (clearTimeout(a), a = void 0), it(u.splice(0, i))) : void 0 === a && (a = setTimeout(function() {
-                            for (a = void 0; u.length > 0;) it(u.splice(0, i))
+                        }), u.length >= i ? (void 0 !== a && (clearTimeout(a), a = void 0), ii(u.splice(0, i))) : void 0 === a && (a = setTimeout(function() {
+                            for (a = void 0; u.length > 0;) ii(u.splice(0, i))
                         }, o))
                     }
             }
-            var ii = function(e, t) {
+            var iu = function(e, t) {
                     var n;
-                    null == r$ || null == (n = r$.Sentry) || n.captureException(e, t ? {
+                    null == r2 || null == (n = r2.Sentry) || n.captureException(e, t ? {
                         tags: t
                     } : void 0)
                 },
-                io = {
+                il = {
                     featureName: "PaymentsFlowAnalytics",
                     team: "Economy > Payments & Fraud",
                     features: {
@@ -6732,52 +6732,52 @@ function() {
                         }
                     }
                 },
-                is = ia(io.featureName),
-                iu = am(io, {
-                    publish: is,
-                    captureException: ii,
-                    featureName: io.featureName
+                ic = is(il.featureName),
+                id = ag(il, {
+                    publish: ic,
+                    captureException: iu,
+                    featureName: il.featureName
                 }),
-                il = iu.trackCounter,
-                ic = iu.trackError,
-                id = "__rbxPaymentsFlowListenersAttached",
-                ih = function(e) {
+                ih = id.trackCounter,
+                ip = id.trackError,
+                iv = "__rbxPaymentsFlowListenersAttached",
+                im = function(e) {
                     var t = e.currentTarget;
                     return null != t && "innerText" in t && "string" == typeof t.innerText ? t.innerText : ""
                 },
-                ip = function(e) {
+                iy = function(e) {
                     var t;
-                    null == r0 || null == (t = r0.querySelector("#header li a.robux-menu-btn")) || t.addEventListener("click", function(t) {
+                    null == r3 || null == (t = r3.querySelector("#header li a.robux-menu-btn")) || t.addEventListener("click", function(t) {
                         e.sendUserPurchaseFlowEvent({
-                            triggerContext: an.WEB_ROBUX_PURCHASE,
+                            triggerContext: ai.WEB_ROBUX_PURCHASE,
                             isMidPurchaseStep: !1,
-                            viewName: ar.NAVIGATION_MENU,
-                            purchaseEventType: aa.USER_INPUT,
-                            viewMessage: ih(t)
+                            viewName: ao.NAVIGATION_MENU,
+                            purchaseEventType: as.USER_INPUT,
+                            viewMessage: im(t)
                         })
                     })
                 },
-                iv = function(e) {
+                ib = function(e) {
                     var t, n;
-                    null == r0 || null == (t = r0.querySelector("#item-details #upgrade-button")) || t.addEventListener("click", function() {
+                    null == r3 || null == (t = r3.querySelector("#item-details #upgrade-button")) || t.addEventListener("click", function() {
                         e.sendUserPurchaseFlowEvent({
-                            triggerContext: an.WEB_PREMIUM_PURCHASE,
+                            triggerContext: ai.WEB_PREMIUM_PURCHASE,
                             isMidPurchaseStep: !1,
-                            viewName: ar.PREMIUM_UPSELL,
-                            purchaseEventType: aa.USER_INPUT,
-                            viewMessage: ai.GET_PREMIUM
+                            viewName: ao.PREMIUM_UPSELL,
+                            purchaseEventType: as.USER_INPUT,
+                            viewMessage: au.GET_PREMIUM
                         })
-                    }), null == r0 || null == (n = r0.querySelector("#item-details .premium-prompt a")) || n.addEventListener("click", function(t) {
+                    }), null == r3 || null == (n = r3.querySelector("#item-details .premium-prompt a")) || n.addEventListener("click", function(t) {
                         e.sendUserPurchaseFlowEvent({
-                            triggerContext: an.WEB_PREMIUM_PURCHASE,
+                            triggerContext: ai.WEB_PREMIUM_PURCHASE,
                             isMidPurchaseStep: !1,
-                            viewName: ar.PREMIUM_UPSELL,
-                            purchaseEventType: aa.USER_INPUT,
-                            viewMessage: ih(t)
+                            viewName: ao.PREMIUM_UPSELL,
+                            purchaseEventType: as.USER_INPUT,
+                            viewMessage: im(t)
                         })
                     })
                 },
-                im = function() {
+                ig = function() {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
                     var r = !0,
                         a = !1,
@@ -6798,82 +6798,82 @@ function() {
                     }
                     return ""
                 },
-                iy = "__rbxPaymentsFlowUuid",
-                ib = function(e) {
+                iE = "__rbxPaymentsFlowUuid",
+                iS = function(e) {
                     if (null != e && "type" in e && "string" == typeof e.type) return e.type
                 },
-                ig = [{
-                    web: an.WEB_ROBUX_PURCHASE,
-                    webview: an.WEBVIEW_ROBUX_PURCHASE,
-                    mobileWeb: an.MOBILE_WEB_ROBUX_PURCHASE
+                iC = [{
+                    web: ai.WEB_ROBUX_PURCHASE,
+                    webview: ai.WEBVIEW_ROBUX_PURCHASE,
+                    mobileWeb: ai.MOBILE_WEB_ROBUX_PURCHASE
                 }, {
-                    web: an.WEB_PREMIUM_PURCHASE,
-                    webview: an.WEBVIEW_PREMIUM_PURCHASE,
-                    mobileWeb: an.MOBILE_WEB_PREMIUM_PURCHASE
+                    web: ai.WEB_PREMIUM_PURCHASE,
+                    webview: ai.WEBVIEW_PREMIUM_PURCHASE,
+                    mobileWeb: ai.MOBILE_WEB_PREMIUM_PURCHASE
                 }, {
-                    web: an.WEB_ROBLOX_PLUS_PURCHASE,
-                    webview: an.WEBVIEW_ROBLOX_PLUS_PURCHASE,
-                    mobileWeb: an.MOBILE_WEB_ROBLOX_PLUS_PURCHASE
+                    web: ai.WEB_ROBLOX_PLUS_PURCHASE,
+                    webview: ai.WEBVIEW_ROBLOX_PLUS_PURCHASE,
+                    mobileWeb: ai.MOBILE_WEB_ROBLOX_PLUS_PURCHASE
                 }],
-                iE = new r5(new r4({
-                    baseUrl: "https://ecsv2.".concat(rQ().domain, "/www")
+                iw = new r7(new r8({
+                    baseUrl: "https://ecsv2.".concat(r$().domain, "/www")
                 })),
-                iS = function() {
-                    return "function" == typeof(null == r$ ? void 0 : r$.fetch)
+                ix = function() {
+                    return "function" == typeof(null == r2 ? void 0 : r2.fetch)
                 },
-                iC = function() {
-                    var e = (0, r3.getDeviceMeta)();
+                iP = function() {
+                    var e = (0, r6.getDeviceMeta)();
                     return (null == e ? void 0 : e.isIosApp) ? "iosApp" : (null == e ? void 0 : e.isAndroidApp) ? "androidApp" : [null == e ? void 0 : e.isInApp, null == e ? void 0 : e.isAmazonApp, null == e ? void 0 : e.isUWPApp, null == e ? void 0 : e.isXboxApp, null == e ? void 0 : e.isWin32App, null == e ? void 0 : e.isUniversalApp, null == e ? void 0 : e.isSamsungGalaxyStoreApp, null == e ? void 0 : e.isPcGdkApp, null == e ? void 0 : e.isStudio].some(function(e) {
                         return !0 === e
                     }) ? "otherApp" : "browser"
                 },
-                iw = function() {
+                i_ = function() {
                     var e;
-                    return null != (e = null == r0 ? void 0 : r0.visibilityState) ? e : "unknown"
+                    return null != (e = null == r3 ? void 0 : r3.visibilityState) ? e : "unknown"
                 },
-                ix = function(e, t, n, r, a) {
+                iT = function(e, t, n, r, a) {
                     var i;
-                    il(e, {
+                    ih(e, {
                         eventName: t,
                         viewName: n,
                         platform: r,
-                        visibility: iw(),
+                        visibility: i_(),
                         elapsed: (i = Date.now() - a) < 100 ? "lt100ms" : i < 1e3 ? "lt1s" : i < 1e4 ? "lt10s" : "gte10s"
                     })
                 },
-                iP = function(e, t, n, r) {
-                    var a = iC(),
+                iA = function(e, t, n, r) {
+                    var a = iP(),
                         i = null != n ? n : "",
-                        o = "fetch" === r && iS() ? "fetch" : "img";
-                    il("UserPaymentFlowEventSent", {
+                        o = "fetch" === r && ix() ? "fetch" : "img";
+                    ih("UserPaymentFlowEventSent", {
                         transport: o,
                         requestedTransport: r,
                         eventName: t
                     });
                     var s = Date.now();
-                    "img" === o ? iE.sendEventViaImg(e, function(e) {
-                        e || ix("UserPaymentFlowEventImgFailed", t, i, a, s)
-                    }) : iE.sendEventViaFetch(e, function(e) {
-                        e || ix("UserPaymentFlowEventFetchFailed", t, i, a, s)
+                    "img" === o ? iw.sendEventViaImg(e, function(e) {
+                        e || iT("UserPaymentFlowEventImgFailed", t, i, a, s)
+                    }) : iw.sendEventViaFetch(e, function(e) {
+                        e || iT("UserPaymentFlowEventFetchFailed", t, i, a, s)
                     }).catch(function(e) {
-                        ic("UserPaymentFlowSendEventKeepaliveError", null, e)
+                        ip("UserPaymentFlowSendEventKeepaliveError", null, e)
                     })
                 },
-                i_ = new(function() {
+                iU = new(function() {
                     function e() {
-                        rP(this, e), nz(this, "purchaseFlowUuid", ""), nz(this, "triggerContext", void 0), nz(this, "ENUM_TRIGGERING_CONTEXT", an), nz(this, "ENUM_VIEW_NAME", ar), nz(this, "ENUM_PURCHASE_EVENT_TYPE", aa), nz(this, "ENUM_VIEW_MESSAGE", ai), nz(this, "ENUM_PURCHASE_STATUS", ao), nz(this, "ENUM_CUSTOM_EVENT", af), nz(this, "eventMetadata", {}), nz(this, "webStack", void 0), ah() && this.loadOrStartPaymentFlow()
+                        rA(this, e), nJ(this, "purchaseFlowUuid", ""), nJ(this, "triggerContext", void 0), nJ(this, "ENUM_TRIGGERING_CONTEXT", ai), nJ(this, "ENUM_VIEW_NAME", ao), nJ(this, "ENUM_PURCHASE_EVENT_TYPE", as), nJ(this, "ENUM_VIEW_MESSAGE", au), nJ(this, "ENUM_PURCHASE_STATUS", al), nJ(this, "ENUM_CUSTOM_EVENT", av), nJ(this, "eventMetadata", {}), nJ(this, "webStack", void 0), am() && this.loadOrStartPaymentFlow()
                     }
-                    return rR(e, [{
+                    return rI(e, [{
                         key: "loadOrStartPaymentFlow",
                         value: function() {
-                            if (null != r$) try {
+                            if (null != r2) try {
                                 if (this.purchaseFlowUuid || this.tryLoadPreExistingCtx(), this.purchaseFlowUuid || this.adoptSharedFlowUuid(), !this.purchaseFlowUuid) {
                                     var t = e.getUrlAnalyticId();
-                                    this.purchaseFlowUuid = null != t ? t : r1 ? crypto.randomUUID() : r2(), this.writePaymentFlowContextIntoCookie()
+                                    this.purchaseFlowUuid = null != t ? t : r4 ? crypto.randomUUID() : r5(), this.writePaymentFlowContextIntoCookie()
                                 }
                                 this.publishSharedFlowUuid()
                             } catch (e) {
-                                ic("UserPaymentFlowStartFlowError", null, e)
+                                ip("UserPaymentFlowStartFlowError", null, e)
                             }
                         }
                     }, {
@@ -6889,7 +6889,12 @@ function() {
                     }, {
                         key: "setWebStack",
                         value: function(e) {
-                            ah() && (this.webStack = e)
+                            am() && (this.webStack = e)
+                        }
+                    }, {
+                        key: "mergeEventMetadata",
+                        value: function(e) {
+                            am() && (this.eventMetadata = nZ({}, this.eventMetadata, e))
                         }
                     }, {
                         key: "startRobuxUpsellFlow",
@@ -6897,7 +6902,7 @@ function() {
                             var t = e.assetType,
                                 n = e.isReseller,
                                 r = e.itemId;
-                            this.eventMetadata.item_type = t, this.eventMetadata.item_id = void 0 === r ? "" : r, t === as ? this.triggerContext = an.WEB_GAME_PASS_ROBUX_UPSELL : t === ad ? this.triggerContext = an.WEB_DEVELOPER_PRODUCT_ROBUX_UPSELL : "Place" === t ? this.triggerContext = an.WEB_PAID_GAME_ROBUX_UPSELL : t === au ? this.triggerContext = an.WEB_PRIVATE_SERVER_ROBUX_UPSELL : t === al || t === ac ? this.triggerContext = an.WEB_CATALOG_BUNDLE_ITEM_ROBUX_UPSELL : void 0 !== n && n ? this.triggerContext = an.WEB_CATALOG_COLLECTIVE_ITEM_ROBUX_UPSELL : this.triggerContext = an.WEB_CATALOG_ROBUX_UPSELL, this.writePaymentFlowContextIntoCookie()
+                            this.eventMetadata.item_type = t, this.eventMetadata.item_id = void 0 === r ? "" : r, t === ac ? this.triggerContext = ai.WEB_GAME_PASS_ROBUX_UPSELL : t === ap ? this.triggerContext = ai.WEB_DEVELOPER_PRODUCT_ROBUX_UPSELL : "Place" === t ? this.triggerContext = ai.WEB_PAID_GAME_ROBUX_UPSELL : t === ad ? this.triggerContext = ai.WEB_PRIVATE_SERVER_ROBUX_UPSELL : t === af || t === ah ? this.triggerContext = ai.WEB_CATALOG_BUNDLE_ITEM_ROBUX_UPSELL : void 0 !== n && n ? this.triggerContext = ai.WEB_CATALOG_COLLECTIVE_ITEM_ROBUX_UPSELL : this.triggerContext = ai.WEB_CATALOG_ROBUX_UPSELL, this.writePaymentFlowContextIntoCookie()
                         }
                     }, {
                         key: "startRobloxPlusUpsellFlow",
@@ -6905,26 +6910,26 @@ function() {
                             var t = e.assetType,
                                 n = e.isReseller,
                                 r = e.itemId;
-                            if (this.eventMetadata.item_type = t, this.eventMetadata.item_id = void 0 === r ? "" : r, void 0 !== n && n) this.triggerContext = an.WEB_CATALOG_RESALE_ITEM_PLUS_UPSELL;
+                            if (this.eventMetadata.item_type = t, this.eventMetadata.item_id = void 0 === r ? "" : r, void 0 !== n && n) this.triggerContext = ai.WEB_CATALOG_RESALE_ITEM_PLUS_UPSELL;
                             else switch (t) {
-                                case as:
-                                    this.triggerContext = an.WEB_GAME_PASS_PLUS_UPSELL;
+                                case ac:
+                                    this.triggerContext = ai.WEB_GAME_PASS_PLUS_UPSELL;
+                                    break;
+                                case ap:
+                                    this.triggerContext = ai.WEB_DEVELOPER_PRODUCT_PLUS_UPSELL;
                                     break;
                                 case ad:
-                                    this.triggerContext = an.WEB_DEVELOPER_PRODUCT_PLUS_UPSELL;
+                                    this.triggerContext = ai.WEB_PRIVATE_SERVER_PLUS_UPSELL;
                                     break;
-                                case au:
-                                    this.triggerContext = an.WEB_PRIVATE_SERVER_PLUS_UPSELL;
-                                    break;
-                                case al:
-                                case ac:
-                                    this.triggerContext = an.WEB_CATALOG_BUNDLE_ITEM_PLUS_UPSELL;
+                                case af:
+                                case ah:
+                                    this.triggerContext = ai.WEB_CATALOG_BUNDLE_ITEM_PLUS_UPSELL;
                                     break;
                                 case "Subscription":
-                                    this.triggerContext = an.WEB_DEVELOPER_SUBSCRIPTION_PLUS_UPSELL;
+                                    this.triggerContext = ai.WEB_DEVELOPER_SUBSCRIPTION_PLUS_UPSELL;
                                     break;
                                 default:
-                                    this.triggerContext = an.WEB_CATALOG_SINGLE_ITEM_PLUS_UPSELL
+                                    this.triggerContext = ai.WEB_CATALOG_SINGLE_ITEM_PLUS_UPSELL
                             }
                             this.writePaymentFlowContextIntoCookie()
                         }
@@ -6948,19 +6953,19 @@ function() {
                                 s = t.viewMessage,
                                 u = t.eventMetadata,
                                 l = t.isTerminalView;
-                            if (ah()) try {
+                            if (am()) try {
                                 var c = e.reclassifyPlatformTriggeringContext({
                                     triggerContext: r
                                 });
-                                if (this.eventMetadata = nK({}, this.eventMetadata, void 0 === u ? {} : u), !i && !o && !s) return void ic("UserPaymentFlowWrongUsageOfMethod");
-                                this.adoptSharedTriggerContext(), !this.triggerContext && (this.triggerContext = c, this.writePaymentFlowContextIntoCookie(), a && il("UserPaymentFlowMidPurchaseStepTriggeredWithoutCtx")), this.sendEvent({
+                                if (this.eventMetadata = nZ({}, this.eventMetadata, void 0 === u ? {} : u), !i && !o && !s) return void ip("UserPaymentFlowWrongUsageOfMethod");
+                                this.adoptSharedTriggerContext(), !this.triggerContext && (this.triggerContext = c, this.writePaymentFlowContextIntoCookie(), a && ih("UserPaymentFlowMidPurchaseStepTriggeredWithoutCtx")), this.sendEvent({
                                     eventName: "UserPurchaseFlow",
                                     viewName: i,
                                     purchaseEventType: o,
                                     viewMessage: s
                                 }, n), void 0 !== l && l && this.handleTerminalPage(n)
                             } catch (e) {
-                                ic("UserPaymentFlowSendUserEventError", null, e)
+                                ip("UserPaymentFlowSendUserEventError", null, e)
                             }
                         }
                     }, {
@@ -6980,11 +6985,11 @@ function() {
                                 a = t.status,
                                 i = t.viewMessage,
                                 o = t.viewName;
-                            if (ah()) try {
+                            if (am()) try {
                                 var s = e.reclassifyPlatformTriggeringContext({
                                     triggerContext: r
                                 });
-                                if (!a && !i && !o) return void ic("UserPaymentFlowWrongUsageOfMethod");
+                                if (!a && !i && !o) return void ip("UserPaymentFlowWrongUsageOfMethod");
                                 this.adoptSharedTriggerContext(), this.triggerContext || (this.triggerContext = s, this.writePaymentFlowContextIntoCookie()), this.sendEvent({
                                     eventName: "UserPurchaseStatus",
                                     viewName: o,
@@ -6992,7 +6997,7 @@ function() {
                                     status: a
                                 }, n), e.isTerminalView(o) && this.handleTerminalPage(n)
                             } catch (e) {
-                                ic("UserPaymentFlowSendStatusEventError", null, e)
+                                ip("UserPaymentFlowSendStatusEventError", null, e)
                             }
                         }
                     }, {
@@ -7000,27 +7005,27 @@ function() {
                         value: function() {
                             if (!this.triggerContext) {
                                 this.adoptSharedFlowUuid();
-                                var e = av.loadFromCookie();
+                                var e = ab.loadFromCookie();
                                 (null == e ? void 0 : e.triggeringContext) != null && e.purchaseFlowUuid === this.purchaseFlowUuid && (this.triggerContext = e.triggeringContext)
                             }
                         }
                     }, {
                         key: "adoptSharedFlowUuid",
                         value: function() {
-                            if (null != r$ && iy in r$) {
-                                var e = r$[iy];
+                            if (null != r2 && iE in r2) {
+                                var e = r2[iE];
                                 "string" == typeof e && "" !== e && (this.purchaseFlowUuid = e)
                             }
                         }
                     }, {
                         key: "publishSharedFlowUuid",
                         value: function() {
-                            null != r$ && this.purchaseFlowUuid && Object.assign(r$, nz({}, iy, this.purchaseFlowUuid))
+                            null != r2 && this.purchaseFlowUuid && Object.assign(r2, nJ({}, iE, this.purchaseFlowUuid))
                         }
                     }, {
                         key: "writePaymentFlowContextIntoCookie",
                         value: function() {
-                            this.adoptSharedFlowUuid(), new av(this.purchaseFlowUuid, this.triggerContext).save()
+                            this.adoptSharedFlowUuid(), new ab(this.purchaseFlowUuid, this.triggerContext).save()
                         }
                     }, {
                         key: "sendEvent",
@@ -7030,18 +7035,18 @@ function() {
                                 i = t.purchaseEventType,
                                 o = t.viewMessage,
                                 s = t.status;
-                            if (this.adoptSharedFlowUuid(), !this.purchaseFlowUuid || !this.triggerContext) return void ic("UserPaymentFlowSendEventWithoutUuidOrCtx");
-                            if (null != r$) {
+                            if (this.adoptSharedFlowUuid(), !this.purchaseFlowUuid || !this.triggerContext) return void ip("UserPaymentFlowSendEventWithoutUuidOrCtx");
+                            if (null != r2) {
                                 var u = e.getReferralUrl(),
                                     l = e.extractView(u),
-                                    c = e.extractView(r$.location.href),
-                                    d = "fetch" === n && iS() ? "fetch" : "img",
-                                    f = JSON.stringify(rp(nK({}, this.eventMetadata, void 0 === this.webStack ? {} : {
+                                    c = e.extractView(r2.location.href),
+                                    d = "fetch" === n && ix() ? "fetch" : "img",
+                                    f = JSON.stringify(ry(nZ({}, this.eventMetadata, void 0 === this.webStack ? {} : {
                                         webStack: this.webStack
                                     }), {
                                         eventTransport: d
                                     }));
-                                iP({
+                                iA({
                                     target: "www",
                                     localTime: new Date,
                                     eventType: r,
@@ -7063,27 +7068,27 @@ function() {
                     }, {
                         key: "tryLoadPreExistingCtx",
                         value: function() {
-                            if (null != r0 && null != r$) try {
-                                var e = r0.referrer,
-                                    t = e && new URL(e).hostname.endsWith(rQ().domain),
-                                    n = r$.performance.getEntriesByType("navigation")[0],
-                                    r = ib(n);
+                            if (null != r3 && null != r2) try {
+                                var e = r3.referrer,
+                                    t = e && new URL(e).hostname.endsWith(r$().domain),
+                                    n = r2.performance.getEntriesByType("navigation")[0],
+                                    r = iS(n);
                                 if (!t && "back_forward" !== r && "reload" !== r) return;
-                                var a = av.loadFromCookie();
+                                var a = ab.loadFromCookie();
                                 a && (a.purchaseFlowUuid && (this.purchaseFlowUuid = a.purchaseFlowUuid), a.triggeringContext && (this.triggerContext = a.triggeringContext))
                             } catch (e) {
-                                ic("UserPaymentFlowLoadPreExistingCtxError", null, e)
+                                ip("UserPaymentFlowLoadPreExistingCtxError", null, e)
                             }
                         }
                     }, {
                         key: "handleTerminalPage",
                         value: function(e) {
                             if (this.purchaseFlowUuid) {
-                                if (!this.triggerContext) return void ic("UserPaymentFlowFlowEndedWithoutTriggerContext");
-                                av.stop(), this.sendStatusEvent({
+                                if (!this.triggerContext) return void ip("UserPaymentFlowFlowEndedWithoutTriggerContext");
+                                ab.stop(), this.sendStatusEvent({
                                     triggerContext: this.triggerContext,
-                                    status: ao.PAYMENT_FLOW_ENDED
-                                }, e), il("UserPaymentFlowFlowEnded")
+                                    status: al.PAYMENT_FLOW_ENDED
+                                }, e), ih("UserPaymentFlowFlowEnded")
                             }
                         }
                     }], [{
@@ -7091,34 +7096,34 @@ function() {
                         value: function(e) {
                             if (!e) return "";
                             var t = new URL(e);
-                            return t.hostname.endsWith(".".concat(rQ().domain)) ? t.pathname : "External"
+                            return t.hostname.endsWith(".".concat(r$().domain)) ? t.pathname : "External"
                         }
                     }, {
                         key: "isTerminalView",
                         value: function(e) {
-                            return e === ar.CHECKOUT_SUCCESS
+                            return e === ao.CHECKOUT_SUCCESS
                         }
                     }, {
                         key: "getReferralUrl",
                         value: function() {
                             var e;
-                            if (null == r0) return "";
+                            if (null == r3) return "";
                             try {
-                                return im(r0.referrer, null == r$ || null == (e = r$.frames.top) ? void 0 : e.document.referrer)
+                                return ig(r3.referrer, null == r2 || null == (e = r2.frames.top) ? void 0 : e.document.referrer)
                             } catch (e) {
-                                return r0.referrer
+                                return r3.referrer
                             }
                         }
                     }, {
                         key: "getUrlAnalyticId",
                         value: function() {
-                            return null == r$ ? null : new URLSearchParams(r$.location.search).get("analyticId")
+                            return null == r2 ? null : new URLSearchParams(r2.location.search).get("analyticId")
                         }
                     }, {
                         key: "reclassifyPlatformTriggeringContext",
                         value: function(e) {
                             var t = e.triggerContext,
-                                n = (0, r3.getDeviceMeta)(),
+                                n = (0, r6.getDeviceMeta)(),
                                 r = [null == n ? void 0 : n.isAmazonApp, null == n ? void 0 : n.isUWPApp, null == n ? void 0 : n.isIosApp, null == n ? void 0 : n.isAndroidApp].some(function(e) {
                                     return !0 === e
                                 }),
@@ -7126,7 +7131,7 @@ function() {
                                 i = !1,
                                 o = void 0;
                             try {
-                                for (var s, u = ig[Symbol.iterator](); !(a = (s = u.next()).done); a = !0) {
+                                for (var s, u = iC[Symbol.iterator](); !(a = (s = u.next()).done); a = !0) {
                                     var l = s.value,
                                         c = l.web,
                                         d = l.webview,
@@ -7147,14 +7152,14 @@ function() {
                         }
                     }]), e
                 }());
-            if (null != r0 && (null == r$ || !0 !== Reflect.get(r$, id) && (Object.assign(r$, nz({}, id, !0)), 1))) {
-                var iT = function() {
-                    ip(i_), (null == r0 ? void 0 : r0.getElementById("display-price-container")) == null && iv(i_)
+            if (null != r3 && (null == r2 || !0 !== Reflect.get(r2, iv) && (Object.assign(r2, nJ({}, iv, !0)), 1))) {
+                var iN = function() {
+                    iy(iU), (null == r3 ? void 0 : r3.getElementById("display-price-container")) == null && ib(iU)
                 };
-                "loading" === r0.readyState ? r0.addEventListener("DOMContentLoaded", iT) : iT()
+                "loading" === r3.readyState ? r3.addEventListener("DOMContentLoaded", iN) : iN()
             }
 
-            function iA(e, t) {
+            function iR(e, t) {
                 var n = null != t ? t : e,
                     r = n.publish,
                     a = n.captureException,
@@ -7162,11 +7167,11 @@ function() {
 
                 function o() {
                     var e;
-                    return rP(this, o), e = rx(this, o, arguments), nz(e, "state", {
+                    return rA(this, o), e = rT(this, o, arguments), nJ(e, "state", {
                         error: null
                     }), e
                 }
-                return rT(o, k.Component), rR(o, [{
+                return rN(o, M.Component), rI(o, [{
                     key: "componentDidCatch",
                     value: function(e, t) {
                         var n, o = null != (n = this.props.name) ? n : "ReactCrash";
@@ -7175,7 +7180,7 @@ function() {
                             errorType: e.name || "Error"
                         });
                         var s = i ? "".concat(i, "_").concat(o) : o;
-                        null == a || a(e, nK({
+                        null == a || a(e, nZ({
                             error_counter: s
                         }, t.componentStack ? {
                             componentStack: t.componentStack
@@ -7200,27 +7205,27 @@ function() {
                     }
                 }]), o
             }
-            var iU = window.Roblox["core-scripts"].http.http;
+            var ik = window.Roblox["core-scripts"].http.http;
 
-            function iN(e) {
-                return (void 0 === e ? "undefined" : (0, rw._)(e)) === "object" && "config" in e
+            function iO(e) {
+                return (void 0 === e ? "undefined" : (0, r_._)(e)) === "object" && "config" in e
             }
 
-            function iR(e) {
+            function iI(e) {
                 return function(t) {
-                    return D(function() {
+                    return F(function() {
                         var n, r, a, i, o, s, u, l, c;
-                        return L(this, function(d) {
+                        return G(this, function(d) {
                             switch (d.label) {
                                 case 0:
                                     n = t.eventCounterProps.call, e(r = "".concat(n, "_API"), {
                                         statusCode: "Throughput"
                                     }), d.label = 1;
                                 case 1:
-                                    return d.trys.push([1, 3, , 4]), [4, "GET" === t.method ? (0, iU.get)(nK({
+                                    return d.trys.push([1, 3, , 4]), [4, "GET" === t.method ? (0, ik.get)(nZ({
                                         url: t.url,
                                         fullError: !0
-                                    }, t.config), null == (a = t.config) ? void 0 : a.params) : (0, iU.post)(nK({
+                                    }, t.config), null == (a = t.config) ? void 0 : a.params) : (0, ik.post)(nZ({
                                         url: t.url,
                                         fullError: !0
                                     }, t.config), t.data)];
@@ -7229,7 +7234,7 @@ function() {
                                         statusCode: "200"
                                     }), [2, i];
                                 case 3:
-                                    return iN(o = d.sent()) ? s = null != (u = null != (l = o.code) ? l : null == o || null == (c = o.response) ? void 0 : c.status.toString()) ? u : "UnknownAxiosError" : (s = "UnknownError", console.error(o)), e(r, {
+                                    return iO(o = d.sent()) ? s = null != (u = null != (l = o.code) ? l : null == o || null == (c = o.response) ? void 0 : c.status.toString()) ? u : "UnknownAxiosError" : (s = "UnknownError", console.error(o)), e(r, {
                                         statusCode: s
                                     }), [2, void 0];
                                 case 4:
@@ -7240,30 +7245,30 @@ function() {
                 }
             }
 
-            function ik(e, t) {
+            function iM(e, t) {
                 return function(n) {
-                    return D(function() {
+                    return F(function() {
                         var r, a, i, o, s, u, l, c, d;
-                        return L(this, function(f) {
+                        return G(this, function(f) {
                             switch (f.label) {
                                 case 0:
                                     r = n.eventCounterProps.call, e(a = "".concat(r, "_API"), {
                                         statusCode: "Throughput"
                                     }), f.label = 1;
                                 case 1:
-                                    if (f.trys.push([1, 8, , 9]), i = nK({
+                                    if (f.trys.push([1, 8, , 9]), i = nZ({
                                             url: n.url,
                                             fullError: !0
                                         }, n.config), "GET" !== n.method) return [3, 3];
-                                    return [4, (0, iU.get)(i, null == (s = n.config) ? void 0 : s.params)];
+                                    return [4, (0, ik.get)(i, null == (s = n.config) ? void 0 : s.params)];
                                 case 2:
                                 case 4:
                                     return o = f.sent(), [3, 7];
                                 case 3:
                                     if ("POST" !== n.method) return [3, 5];
-                                    return [4, (0, iU.post)(i, n.data)];
+                                    return [4, (0, ik.post)(i, n.data)];
                                 case 5:
-                                    return [4, (0, iU.delete)(i, n.data)];
+                                    return [4, (0, ik.delete)(i, n.data)];
                                 case 6:
                                     o = f.sent(), f.label = 7;
                                 case 7:
@@ -7275,7 +7280,7 @@ function() {
                                     }];
                                 case 8:
                                     throw d = function(e) {
-                                            if (iN(e)) {
+                                            if (iO(e)) {
                                                 var t, n, r;
                                                 return null != (t = null != (n = e.code) ? n : null == e || null == (r = e.response) ? void 0 : r.status.toString()) ? t : "UnknownAxiosError"
                                             }
@@ -7284,7 +7289,13 @@ function() {
                                             statusCode: d
                                         }),
                                         function(e) {
-                                            if (!iN(e)) return !0;
+                                            if (function(e) {
+                                                    if ((void 0 === e ? "undefined" : (0, r_._)(e)) !== "object" || null === e) return !1;
+                                                    var t = e._className,
+                                                        n = e.parameters;
+                                                    return "generic-challenge-error" === t && (null == n ? void 0 : n.kind) === "abandoned"
+                                                }(e)) return !1;
+                                            if (!iO(e)) return !0;
                                             var t, n = null == (t = e.response) ? void 0 : t.status;
                                             return void 0 === n || n >= 500
                                         }(c) && t(c, {
@@ -7298,7 +7309,7 @@ function() {
                     })()
                 }
             }
-            var iO = {
+            var iB = {
                     featureName: "PaymentsPackage",
                     team: "Economy > Payments & Fraud",
                     features: {
@@ -7343,99 +7354,154 @@ function() {
                         }
                     }
                 },
-                iI = ia(iO.featureName),
-                iM = am(iO, {
-                    publish: iI,
-                    captureException: ii
+                iD = is(iB.featureName),
+                iL = ag(iB, {
+                    publish: iD,
+                    captureException: iu
                 }),
-                iB = iM.trackCounter,
-                iD = iM.trackError,
-                iL = iM.trackCriticalError,
-                ij = ik(iI, ii);
-            iA(iO, {
-                publish: iI,
-                captureException: ii,
-                featureName: iO.featureName
+                ij = iL.trackCounter,
+                iF = iL.trackError,
+                iG = iL.trackCriticalError,
+                iW = iM(iD, iu);
+            iR(iB, {
+                publish: iD,
+                captureException: iu,
+                featureName: iB.featureName
             });
-            var iF = "paymentSession-".concat(null != (S = null == (C = function() {
-                if ("u" > typeof document) {
-                    var e, t;
-                    return rE(null != (e = null == (t = document.querySelector('meta[name="user-data"]')) ? void 0 : t.dataset) ? e : document.documentElement.dataset)
-                }
-            }()) ? void 0 : C.id) ? S : "loggedout");
+            var iH = "paymentSession-".concat(null != (S = null == (C = function() {
+                    if ("u" > typeof document) {
+                        var e, t;
+                        return rw(null != (e = null == (t = document.querySelector('meta[name="user-data"]')) ? void 0 : t.dataset) ? e : document.documentElement.dataset)
+                    }
+                }()) ? void 0 : C.id) ? S : "loggedout"),
+                iV = function(e) {
+                    return new Date(e.expiresAt) < new Date
+                },
+                iY = function() {
+                    var e;
+                    return (null == (e = t6.urlService.getQueryParam("paymentSessionId")) ? void 0 : e.toString()) || void 0
+                },
+                iX = function() {
+                    var e;
+                    if (!w || (e = w).settled && (!e.session || iV(e.session))) {
+                        var t = {
+                            request: F(function() {
+                                return G(this, function(e) {
+                                    return [2, iW({
+                                        method: "POST",
+                                        url: "".concat(rZ.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-sessions"),
+                                        data: {
+                                            paymentFlowId: iU.getPaymentFlowUuid()
+                                        },
+                                        config: {
+                                            withCredentials: !0
+                                        },
+                                        eventCounterProps: {
+                                            call: "CreatePaymentSession"
+                                        }
+                                    }).then(function(e) {
+                                        return e.data
+                                    }).catch(function() {})]
+                                })
+                            })().then(function(e) {
+                                return t.settled = !0, t.session = null == e ? void 0 : e.paymentSession, t.session
+                            }),
+                            settled: !1
+                        };
+                        w = t
+                    }
+                    return w.request
+                },
+                iq = function(e) {
+                    if ((null == x ? void 0 : x.id) !== e) {
+                        var t = F(function() {
+                            return G(this, function(t) {
+                                return [2, iW({
+                                    method: "GET",
+                                    url: "".concat(rZ.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-sessions/").concat(e),
+                                    config: {
+                                        withCredentials: !0
+                                    },
+                                    eventCounterProps: {
+                                        call: "GetPaymentSession"
+                                    }
+                                }).then(function(e) {
+                                    return e.data
+                                }).catch(function() {})]
+                            })
+                        })().then(function(e) {
+                            return (null == x ? void 0 : x.request) === t && (x = void 0), null == e ? void 0 : e.paymentSession
+                        });
+                        x = {
+                            id: e,
+                            request: t
+                        }
+                    }
+                    return x.request
+                },
+                iz = function(e) {
+                    if (P) return P;
+                    var t, n = null !== (Date.now() >= rK && rQ(), t = rX(iH)) && void 0 !== t ? t : void 0,
+                        r = iY();
+                    return r ? (null == n ? void 0 : n.id) === r ? P = {
+                        session: n,
+                        wasCreated: !1
+                    } : {
+                        session: void 0,
+                        wasCreated: !1
+                    } : {
+                        session: e ? void 0 : n,
+                        wasCreated: !1
+                    }
+                };
 
-            function iG() {
+            function iK() {
                 var e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
                 return function() {
-                    var e, t = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
-                        n = R((0, k.useState)(t ? void 0 : null !== (Date.now() >= rX && rq(), e = rH(iF)) && void 0 !== e ? e : void 0), 2),
+                    var e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
+                        t = I((0, M.useState)(function() {
+                            return iz(e)
+                        }), 1)[0],
+                        n = I((0, M.useState)(t.session), 2),
                         r = n[0],
                         a = n[1],
-                        i = R((0, k.useState)(!1), 2),
+                        i = I((0, M.useState)(t.wasCreated), 2),
                         o = i[0],
                         s = i[1],
-                        u = (0, k.useCallback)(function(e) {
-                            return D(function() {
-                                var t, n;
-                                return L(this, function(r) {
-                                    switch (r.label) {
+                        u = (0, M.useCallback)(function(e) {
+                            return F(function() {
+                                var t, n, r;
+                                return G(this, function(i) {
+                                    switch (i.label) {
                                         case 0:
                                             if (!e) return [3, 2];
-                                            return [4, D(function() {
-                                                return L(this, function(t) {
-                                                    return [2, ij({
-                                                        method: "GET",
-                                                        url: "".concat(rK.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-sessions/").concat(e),
-                                                        config: {
-                                                            withCredentials: !0
-                                                        },
-                                                        eventCounterProps: {
-                                                            call: "GetPaymentSession"
-                                                        }
-                                                    }).then(function(e) {
-                                                        return e.data
-                                                    }).catch(function() {})]
-                                                })
-                                            })()];
+                                            return [4, iq(e)];
                                         case 1:
-                                            return n = r.sent(), [3, 4];
+                                            return n = i.sent(), [3, 3];
                                         case 2:
-                                            return [4, D(function() {
-                                                return L(this, function(e) {
-                                                    return [2, ij({
-                                                        method: "POST",
-                                                        url: "".concat(rK.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-sessions"),
-                                                        data: {
-                                                            paymentFlowId: i_.getPaymentFlowUuid()
-                                                        },
-                                                        config: {
-                                                            withCredentials: !0
-                                                        },
-                                                        eventCounterProps: {
-                                                            call: "CreatePaymentSession"
-                                                        }
-                                                    }).then(function(e) {
-                                                        return e.data
-                                                    }).catch(function() {})]
-                                                })
-                                            })()];
+                                            n = void 0, i.label = 3;
                                         case 3:
-                                            n = r.sent(), r.label = 4;
+                                            if (!(r = !(t = n))) return [3, 5];
+                                            return s(!0), [4, iX()];
                                         case 4:
-                                            if (!(t = n)) return [2];
-                                            return rz(iF, t.paymentSession), a(t.paymentSession), [2]
+                                            t = i.sent(), i.label = 5;
+                                        case 5:
+                                            if (!t) return [2];
+                                            return P = {
+                                                session: t,
+                                                wasCreated: r
+                                            }, rJ(iH, t), a(t), [2]
                                     }
                                 })
                             })()
                         }, []);
-                    return (0, k.useEffect)(function() {
+                    return (0, M.useEffect)(function() {
                         if (r) {
-                            new Date(r.expiresAt) < new Date && (s(!0), u());
+                            iV(r) && u();
                             return
                         }
-                        var e, t = null == (e = t3.urlService.getQueryParam("paymentSessionId")) ? void 0 : e.toString();
-                        t || s(!0), u(t)
-                    }, [u, r]), (0, k.useMemo)(function() {
+                        u(iY())
+                    }, [u, r]), (0, M.useMemo)(function() {
                         return {
                             paymentSession: r,
                             wasCreatedByCurrentClient: o
@@ -7443,16 +7509,16 @@ function() {
                     }, [r, o])
                 }(e).paymentSession
             }
-            var iW = function(e, t) {
-                return D(function() {
+            var iQ = function(e, t) {
+                return F(function() {
                     var n, r, a, i, o, s, u, l, c;
-                    return L(this, function(d) {
+                    return G(this, function(d) {
                         switch (d.label) {
                             case 0:
                                 return d.trys.push([0, 3, , 4]), [4, e()];
                             case 1:
-                                if (200 !== (o = d.sent()).status) return t.onStatusError(o.status), (0, V.fireEvent)("".concat(t.failedStatusPrefix).concat(o.status)), [2];
-                                return (u = null != (n = null != (r = null == (s = null == (a = o.data) ? void 0 : a.providerPayload) ? void 0 : s.IsSuccessful) ? r : null == (i = o.data) ? void 0 : i.isSuccess) && n) || !t.unsuccessfulPrefix || (0, V.fireEvent)("".concat(t.unsuccessfulPrefix).concat((null == s ? void 0 : s.ResponseMessage) || "")), [4, t.onSuccess(o, u)];
+                                if (200 !== (o = d.sent()).status) return t.onStatusError(o.status), (0, q.fireEvent)("".concat(t.failedStatusPrefix).concat(o.status)), [2];
+                                return (u = null != (n = null != (r = null == (s = null == (a = o.data) ? void 0 : a.providerPayload) ? void 0 : s.IsSuccessful) ? r : null == (i = o.data) ? void 0 : i.isSuccess) && n) || !t.unsuccessfulPrefix || (0, q.fireEvent)("".concat(t.unsuccessfulPrefix).concat((null == s ? void 0 : s.ResponseMessage) || "")), [4, t.onSuccess(o, u)];
                             case 2:
                                 return d.sent(), [3, 4];
                             case 3:
@@ -7464,28 +7530,28 @@ function() {
                 })()
             };
 
-            function iH(e, t) {
+            function iJ(e, t) {
                 var n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2];
                 if (void 0 !== e && n) return {
                     amount: e,
                     currencyCode: t
                 }
             }
-            var iV = "Label.RemainingBalance",
-                iY = "Label.ConvertibleCredit",
-                iX = "Action.Buy",
-                iq = "Action.ConvertToRobux",
-                iz = "Message.25PercentMoreRobuxConvert",
-                iK = "Alert.RobuxPackagePurchased",
-                iQ = "Alert.RobuxPackagePurchaseFailed",
-                iJ = "Alert.SuccessfullyConvertedCreditToRobux",
-                iZ = "Heading.CreditConversionFail",
-                i$ = "Alert.GenericFailure",
-                i0 = "Header.OrderSummary",
-                i1 = "Message.RobuxPurchased",
-                i2 = "Message.IncludesUpToTwentyFivePercentMoreRobux",
-                i3 = "ProcessPaymentRequestFailedStatusCode",
-                i4 = {
+            var iZ = "Label.RemainingBalance",
+                i$ = "Label.ConvertibleCredit",
+                i0 = "Action.Buy",
+                i1 = "Action.ConvertToRobux",
+                i2 = "Message.25PercentMoreRobuxConvert",
+                i3 = "Alert.RobuxPackagePurchased",
+                i4 = "Alert.RobuxPackagePurchaseFailed",
+                i5 = "Alert.SuccessfullyConvertedCreditToRobux",
+                i6 = "Heading.CreditConversionFail",
+                i8 = "Alert.GenericFailure",
+                i7 = "Header.OrderSummary",
+                i9 = "Message.RobuxPurchased",
+                oe = "Message.IncludesUpToTwentyFivePercentMoreRobux",
+                ot = "ProcessPaymentRequestFailedStatusCode",
+                on = {
                     500: 400,
                     1e3: 800,
                     2e3: 1700,
@@ -7499,13 +7565,13 @@ function() {
                     12100: 11e3,
                     26400: 25e3
                 },
-                i5 = function() {
+                or = function() {
                     for (var e, t = arguments.length, n = Array(t), r = 0; r < t; r++) n[r] = arguments[r];
-                    null == (e = "u" < typeof window ? void 0 : window.Sentry) || e.captureException.apply(e, nJ(n))
+                    null == (e = "u" < typeof window ? void 0 : window.Sentry) || e.captureException.apply(e, n0(n))
                 },
-                i6 = new Set(["componentStack"]),
-                i8 = function(e, t) {
-                    if (console.error(e, t), !t) return void i5(e);
+                oa = new Set(["componentStack"]),
+                oi = function(e, t) {
+                    if (console.error(e, t), !t) return void or(e);
                     var n = {},
                         r = {},
                         a = !0,
@@ -7513,10 +7579,10 @@ function() {
                         o = void 0;
                     try {
                         for (var s, u = Object.entries(t)[Symbol.iterator](); !(a = (s = u.next()).done); a = !0) {
-                            var l = R(s.value, 2),
+                            var l = I(s.value, 2),
                                 c = l[0],
                                 d = l[1];
-                            i6.has(c) ? r[c] = d : n[c] = d
+                            oa.has(c) ? r[c] = d : n[c] = d
                         }
                     } catch (e) {
                         i = !0, o = e
@@ -7527,23 +7593,23 @@ function() {
                             if (i) throw o
                         }
                     }
-                    i5(e, nK({}, Object.keys(n).length > 0 ? {
+                    or(e, nZ({}, Object.keys(n).length > 0 ? {
                         tags: n
                     } : {}, Object.keys(r).length > 0 ? {
                         extra: r
                     } : {}))
                 },
-                i7 = [],
-                i9 = !1,
-                oe = !1;
+                oo = [],
+                os = !1,
+                ou = !1;
 
-            function ot() {
+            function ol() {
                 var e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
                     t = !0,
                     n = !1,
                     r = void 0;
                 try {
-                    for (var a, i = i7[Symbol.iterator](); !(t = (a = i.next()).done); t = !0)(0, a.value)(e)
+                    for (var a, i = oo[Symbol.iterator](); !(t = (a = i.next()).done); t = !0)(0, a.value)(e)
                 } catch (e) {
                     n = !0, r = e
                 } finally {
@@ -7554,7 +7620,7 @@ function() {
                     }
                 }
             }
-            var on = {
+            var oc = {
                     featureName: "RedeemGiftCard",
                     team: "Economy > Payments & Fraud",
                     internalPageName: "RedeemGiftCard",
@@ -7700,16 +7766,16 @@ function() {
                         }
                     }
                 },
-                or = ia(on.featureName);
+                od = is(oc.featureName);
             ! function(e, t) {
                 n = t.flushIntervalMs;
-                if (!a8(e)) {
+                if (!ie(e)) {
                     return r = '@rbx/web-telemetry: invalid featureName "'.concat(e, '"'), a = {
                         name: e
                     }, t.onError ? t.onError(r, a) : console.error(r, a)
                 }
                 var n, r, a, i = new Map;
-                i7.push(function() {
+                oo.push(function() {
                     var e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
                     if (0 !== i.size) {
                         var t = i;
@@ -7724,7 +7790,7 @@ function() {
                                             i = void 0;
                                         try {
                                             for (var o, s = e[Symbol.iterator](); !(r = (o = s.next()).done); r = !0) {
-                                                var u = R(o.value, 2),
+                                                var u = I(o.value, 2),
                                                     l = u[0],
                                                     c = u[1];
                                                 c > 0 && (t.push(l), n.push(BigInt(c)))
@@ -7757,23 +7823,23 @@ function() {
                             }),
                             a = BigInt(1),
                             o = "u" > typeof crypto && "function" == typeof crypto.randomUUID ? crypto.randomUUID() : "web-telemetry-".concat(Date.now(), "-").concat(Math.random().toString(16).slice(2));
-                        e || oe || "u" > typeof document && "hidden" === document.visibilityState ? ag("/v1/events/optimized", a5([a3([], r.map(a1), n, a, o)]).buffer) : aE("/v1/events/optimized", a5([a3([], r.map(a1), n, a, o)]))
+                        e || ou || "u" > typeof document && "hidden" === document.visibilityState ? aC("/v1/events/optimized", a7([a6([], r.map(a4), n, a, o)]).buffer) : aw("/v1/events/optimized", a7([a6([], r.map(a4), n, a, o)]))
                     }
-                }), i9 || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
-                    "hidden" === document.visibilityState && ot()
+                }), os || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
+                    "hidden" === document.visibilityState && ol()
                 }), "u" > typeof window && window.addEventListener("beforeunload", function() {
-                    oe = !0, ot()
-                }), i9 = !0)
-            }(on.featureName, {});
-            var oa = (s = "function" == typeof(i = !1, o = {
-                publishCounter: or
+                    ou = !0, ol()
+                }), os = !0)
+            }(oc.featureName, {});
+            var of = (s = "function" == typeof(i = !1, o = {
+                publishCounter: od
             }) ? o : o.publishCounter, l = (u = function(e, t) {
                 var n = !1;
                 return function(r) {
                     if (!n) {
                         n = !0;
                         try {
-                            var a = t ? rp(nK({}, r), {
+                            var a = t ? ry(nZ({}, r), {
                                 severity: t
                             }) : r;
                             a ? s(e, a) : s(e)
@@ -7788,22 +7854,22 @@ function() {
                 reportPageView: c,
                 reportNoRoot: u("NoRoot", "critical")
             });
-            oa.reportPageLoad, oa.reportPageView, oa.reportNoRoot, iA(on, {
-                publish: or,
-                captureException: i8,
-                featureName: on.featureName
+            of.reportPageLoad, of.reportPageView, of.reportNoRoot, iR(oc, {
+                publish: od,
+                captureException: oi,
+                featureName: oc.featureName
             });
-            var oi = am(on, {
-                    publish: or,
-                    captureException: i8,
-                    featureName: on.featureName
+            var oh = ag(oc, {
+                    publish: od,
+                    captureException: oi,
+                    featureName: oc.featureName
                 }),
-                oo = oi.trackCounter;
-            oi.trackError, oi.trackCriticalError, iR(or), ik(or, i8), iR(or);
-            var os = function(e) {
-                    return D(function() {
+                op = oh.trackCounter;
+            oh.trackError, oh.trackCriticalError, iI(od), iM(od, oi), iI(od);
+            var ov = function(e) {
+                    return F(function() {
                         var t, n;
-                        return L(this, function(r) {
+                        return G(this, function(r) {
                             return t = {
                                 paymentProviderType: "Credit",
                                 providerPayload: {
@@ -7811,78 +7877,78 @@ function() {
                                 }
                             }, n = {
                                 withCredentials: !0,
-                                url: "".concat(rK.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/process-payment")
-                            }, [2, t3.httpService.post(n, t)]
+                                url: "".concat(rZ.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/process-payment")
+                            }, [2, t6.httpService.post(n, t)]
                         })
                     })()
                 },
-                ou = function(e, t) {
-                    return D(function() {
+                om = function(e, t) {
+                    return F(function() {
                         var n, r;
-                        return L(this, function(a) {
+                        return G(this, function(a) {
                             return n = {
                                 withCredentials: !0,
-                                url: "".concat(rK.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/prepare-payment-for-credit-conversion")
+                                url: "".concat(rZ.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/prepare-payment-for-credit-conversion")
                             }, r = {
-                                paymentFlowId: i_.purchaseFlowUuid,
+                                paymentFlowId: iU.purchaseFlowUuid,
                                 paymentSessionId: null == e ? void 0 : e.id,
                                 address: t
-                            }, [2, t3.httpService.post(n, r)]
+                            }, [2, t6.httpService.post(n, r)]
                         })
                     })()
                 },
-                ol = function(e, t, n, r) {
-                    var a = e ? i_.ENUM_PURCHASE_STATUS.PASSED_PREPARE_PAYMENT_REQUEST : i_.ENUM_PURCHASE_STATUS.FAILED_PREPARE_PAYMENT_REQUEST;
-                    r && (a = i_.ENUM_PURCHASE_STATUS.PASSED_PREPARE_PAYMENT_REQUEST_WITH_TAX);
-                    var i = n ? t ? i_.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITH_TAX : i_.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITHOUT_TAX : t ? i_.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITH_TAX : i_.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITHOUT_TAX;
-                    i_.sendUserPurchaseStatusEvent({
-                        triggerContext: i_.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE,
+                oy = function(e, t, n, r) {
+                    var a = e ? iU.ENUM_PURCHASE_STATUS.PASSED_PREPARE_PAYMENT_REQUEST : iU.ENUM_PURCHASE_STATUS.FAILED_PREPARE_PAYMENT_REQUEST;
+                    r && (a = iU.ENUM_PURCHASE_STATUS.PASSED_PREPARE_PAYMENT_REQUEST_WITH_TAX);
+                    var i = n ? t ? iU.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITH_TAX : iU.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITHOUT_TAX : t ? iU.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITH_TAX : iU.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITHOUT_TAX;
+                    iU.sendUserPurchaseStatusEvent({
+                        triggerContext: iU.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE,
                         status: a,
                         viewName: i
                     })
                 },
-                oc = function(e) {
-                    i_.sendUserPurchaseStatusEvent({
-                        triggerContext: i_.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE,
-                        status: e ? i_.ENUM_PURCHASE_STATUS.PASSED_GET_NEXT_PURCHASABLE_METADATA : i_.ENUM_PURCHASE_STATUS.FAILED_GET_NEXT_PURCHASABLE_METADATA
+                ob = function(e) {
+                    iU.sendUserPurchaseStatusEvent({
+                        triggerContext: iU.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE,
+                        status: e ? iU.ENUM_PURCHASE_STATUS.PASSED_GET_NEXT_PURCHASABLE_METADATA : iU.ENUM_PURCHASE_STATUS.FAILED_GET_NEXT_PURCHASABLE_METADATA
                     })
                 },
-                od = function(e, t, n) {
-                    var r = n ? t ? i_.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITH_TAX : i_.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITHOUT_TAX : t ? i_.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITH_TAX : i_.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITHOUT_TAX;
-                    i_.sendUserPurchaseStatusEvent({
-                        triggerContext: i_.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE,
-                        status: e ? i_.ENUM_PURCHASE_STATUS.PASSED_UPDATE_ADDRESS_FOR_CHECKOUT_SESSION : i_.ENUM_PURCHASE_STATUS.FAILED_UPDATE_ADDRESS_FOR_CHECKOUT_SESSION,
+                og = function(e, t, n) {
+                    var r = n ? t ? iU.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITH_TAX : iU.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITHOUT_TAX : t ? iU.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITH_TAX : iU.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITHOUT_TAX;
+                    iU.sendUserPurchaseStatusEvent({
+                        triggerContext: iU.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE,
+                        status: e ? iU.ENUM_PURCHASE_STATUS.PASSED_UPDATE_ADDRESS_FOR_CHECKOUT_SESSION : iU.ENUM_PURCHASE_STATUS.FAILED_UPDATE_ADDRESS_FOR_CHECKOUT_SESSION,
                         viewName: r
                     })
                 },
-                of = function(e, t, n) {
-                    var r = n ? t ? i_.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITH_TAX : i_.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITHOUT_TAX : t ? i_.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITH_TAX : i_.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITHOUT_TAX;
-                    i_.sendUserPurchaseStatusEvent({
-                        triggerContext: i_.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE,
-                        status: e ? i_.ENUM_PURCHASE_STATUS.PASSED_PROCESS_PAYMENT : i_.ENUM_PURCHASE_STATUS.FAILED_PROCESS_PAYMENT,
+                oE = function(e, t, n) {
+                    var r = n ? t ? iU.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITH_TAX : iU.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITHOUT_TAX : t ? iU.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITH_TAX : iU.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITHOUT_TAX;
+                    iU.sendUserPurchaseStatusEvent({
+                        triggerContext: iU.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE,
+                        status: e ? iU.ENUM_PURCHASE_STATUS.PASSED_PROCESS_PAYMENT : iU.ENUM_PURCHASE_STATUS.FAILED_PROCESS_PAYMENT,
                         viewName: r
                     })
                 },
-                oh = window.CoreRobloxUtilities,
-                op = function(e, t) {
-                    return D(function() {
+                oS = window.CoreRobloxUtilities,
+                oC = function(e, t) {
+                    return F(function() {
                         var n, r;
-                        return L(this, function(a) {
+                        return G(this, function(a) {
                             return n = {
                                 withCredentials: !0,
-                                url: "".concat(rK.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/update-address-for-checkout-session")
+                                url: "".concat(rZ.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/update-address-for-checkout-session")
                             }, r = {
                                 checkoutSessionId: t,
                                 address: e
-                            }, [2, t3.httpService.post(n, r)]
+                            }, [2, t6.httpService.post(n, r)]
                         })
                     })()
                 },
-                ov = function(e, t, n, r, a, i) {
-                    var o = oh.upsellUtil.parseUpsellCookie(),
-                        s = nK({
+                ow = function(e, t, n, r, a, i) {
+                    var o = oS.upsellUtil.parseUpsellCookie(),
+                        s = nZ({
                             paymentProviderType: "Credit",
-                            providerPayload: rp(nK({}, {
+                            providerPayload: ry(nZ({}, {
                                 product_id: e,
                                 upsellUuid: o.upsellUuid,
                                 upsellItemPath: o.targetItemUrl,
@@ -7898,17 +7964,17 @@ function() {
                         }),
                         u = {
                             withCredentials: !0,
-                            url: "".concat(rK.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/process-payment")
+                            url: "".concat(rZ.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/process-payment")
                         };
-                    return t3.httpService.post(u, s)
+                    return t6.httpService.post(u, s)
                 },
-                om = ((d = om || {}).RobloxCredit = "robloxCredit", d.RedeemCard = "redeemCard", d.Credit = "credit", d);
+                ox = ((d = ox || {}).RobloxCredit = "robloxCredit", d.RedeemCard = "redeemCard", d.Credit = "credit", d);
 
-            function oy(e) {
+            function oP(e) {
                 return void 0 !== e.data && void 0 !== e.data.expirationTimeInMinutes && void 0 !== e.data.failureReason
             }
 
-            function ob(e, t) {
+            function o_(e, t) {
                 switch (t) {
                     case "FraudPaymentAuthorizationAttempt":
                     default:
@@ -7936,49 +8002,49 @@ function() {
                 }
             }
 
-            function og(e) {
+            function oT(e) {
                 var t = e.translate,
                     n = e.violation,
                     r = Math.ceil(e.timeoutDurationInMinutes / 60);
                 if (r > 24) {
                     var a = Math.ceil(r / 24);
                     return t("Text.EconomicRestrictionsDays", {
-                        violation: ob(t, n),
+                        violation: o_(t, n),
                         day: a
                     })
                 }
                 return t("Text.EconomicRestrictionsHours", {
-                    violation: ob(t, n),
+                    violation: o_(t, n),
                     hour: r
                 })
             }
-            var oE = function(e) {
-                    return !!e && (void 0 === e ? "undefined" : (0, rw._)(e)) === "object" && ("number" == typeof e.status || "object" === (0, rw._)(e.response) && null !== e.response && "number" == typeof e.response.status)
+            var oA = function(e) {
+                    return !!e && (void 0 === e ? "undefined" : (0, r_._)(e)) === "object" && ("number" == typeof e.status || "object" === (0, r_._)(e.response) && null !== e.response && "number" == typeof e.response.status)
                 },
-                oS = function(e) {
+                oU = function(e) {
                     var t;
-                    if (oE(e)) return e.status || (null == (t = e.response) ? void 0 : t.status)
+                    if (oA(e)) return e.status || (null == (t = e.response) ? void 0 : t.status)
                 },
-                oC = function(e) {
+                oN = function(e) {
                     var t;
-                    if (oE(e)) return (null == (t = e.response) ? void 0 : t.data) || e.data
+                    if (oA(e)) return (null == (t = e.response) ? void 0 : t.data) || e.data
                 },
-                ow = function(e) {
-                    var t = oS(e),
-                        n = oC(e);
+                oR = function(e) {
+                    var t = oU(e),
+                        n = oN(e);
                     return 422 === t && 2 === n
                 };
 
-            function ox(e) {
-                if (!((void 0 === e ? "undefined" : (0, rw._)(e)) === "object" && null !== e && "config" in e)) return "NonAxiosError";
+            function ok(e) {
+                if (!((void 0 === e ? "undefined" : (0, r_._)(e)) === "object" && null !== e && "config" in e)) return "NonAxiosError";
                 var t, n = null == (t = e.response) ? void 0 : t.status;
                 return n ? String(n) : "UnknownAxiosError"
             }
 
-            function oP(e, t, n, r) {
-                return D(function(e, t, n, r) {
+            function oO(e, t, n, r) {
+                return F(function(e, t, n, r) {
                     var a, i, o, s, u, l, c, d, f, h, p, v, m, y, b = arguments;
-                    return L(this, function(g) {
+                    return G(this, function(g) {
                         switch (g.label) {
                             case 0:
                                 o = void 0 !== (i = (a = b.length > 4 && void 0 !== b[4] ? b[4] : {}).enableRetry) && i, s = a.counterPrefix, l = void 0 === (u = a.showErrorBanner) || u, c = a.onError, f = o ? 2 : 1, h = 1, g.label = 1;
@@ -7991,11 +8057,11 @@ function() {
                                 return [2, g.sent()];
                             case 4:
                                 var E;
-                                if (d = p = g.sent(), v = h < f, m = oS(p), iD("Error_CreditConversion_ApiFailed", {
+                                if (d = p = g.sent(), v = h < f, m = oU(p), iF("Error_CreditConversion_ApiFailed", {
                                         call: t,
-                                        statusCode: ox(p)
-                                    }, p), m && s && (y = v ? "_RETRY" : "", (0, V.fireEvent)("".concat(s).concat(m).concat(y))), v && !(429 === (E = oS(p)) || "UpdateAddress" === t && ow(p)) && (E && E >= 400 && E < 500 ? 408 === E : !E || E >= 500)) return [3, 5];
-                                return l && !("UpdateAddress" === t && ow(p)) && 1 && n.warning(r(i$) || "Something went wrong! Please try again later.", 200, 5e3), c && c(p), [3, 6];
+                                        statusCode: ok(p)
+                                    }, p), m && s && (y = v ? "_RETRY" : "", (0, q.fireEvent)("".concat(s).concat(m).concat(y))), v && !(429 === (E = oU(p)) || "UpdateAddress" === t && oR(p)) && (E && E >= 400 && E < 500 ? 408 === E : !E || E >= 500)) return [3, 5];
+                                return l && !("UpdateAddress" === t && oR(p)) && 1 && n.warning(r(i8) || "Something went wrong! Please try again later.", 200, 5e3), c && c(p), [3, 6];
                             case 5:
                                 return h++, [3, 1];
                             case 6:
@@ -8004,188 +8070,188 @@ function() {
                     })
                 }).apply(this, arguments)
             }
-            var o_ = (0, k.createContext)(void 0),
-                oT = function(e) {
+            var oI = (0, M.createContext)(void 0),
+                oM = function(e) {
                     var t = e.children,
                         n = e.systemFeedbackService,
                         r = e.translate,
                         a = e.onSuccess,
-                        i = iG(),
-                        o = R((0, k.useState)(!1), 2),
+                        i = iK(!0),
+                        o = I((0, M.useState)(!1), 2),
                         s = o[0],
                         u = o[1],
-                        l = R((0, k.useState)(!1), 2),
+                        l = I((0, M.useState)(!1), 2),
                         c = l[0],
                         d = l[1],
-                        f = R((0, k.useState)(!1), 2),
+                        f = I((0, M.useState)(!1), 2),
                         h = f[0],
                         p = f[1],
-                        v = R((0, k.useState)(!1), 2),
+                        v = I((0, M.useState)(!1), 2),
                         m = v[0],
                         y = v[1],
-                        b = R((0, k.useState)(""), 2),
+                        b = I((0, M.useState)(""), 2),
                         g = b[0],
                         E = b[1],
-                        S = R((0, k.useState)(0), 2),
+                        S = I((0, M.useState)(0), 2),
                         C = S[0],
-                        x = S[1],
-                        P = R((0, k.useState)(0), 2),
-                        _ = P[0],
-                        T = P[1],
-                        A = R((0, k.useState)(0), 2),
+                        w = S[1],
+                        x = I((0, M.useState)(0), 2),
+                        P = x[0],
+                        T = x[1],
+                        A = I((0, M.useState)(0), 2),
                         U = A[0],
                         N = A[1],
-                        O = R((0, k.useState)(0), 2),
-                        I = O[0],
-                        M = O[1],
-                        B = R((0, k.useState)(null), 2),
-                        j = B[0],
-                        F = B[1],
-                        G = R((0, k.useState)(!1), 2),
-                        W = G[0],
-                        H = G[1],
-                        V = R((0, k.useState)(!1), 2),
+                        R = I((0, M.useState)(0), 2),
+                        k = R[0],
+                        O = R[1],
+                        B = I((0, M.useState)(null), 2),
+                        D = B[0],
+                        L = B[1],
+                        j = I((0, M.useState)(!1), 2),
+                        W = j[0],
+                        H = j[1],
+                        V = I((0, M.useState)(!1), 2),
                         Y = V[0],
                         X = V[1],
-                        q = R((0, k.useState)(void 0), 2),
+                        q = I((0, M.useState)(void 0), 2),
                         z = q[0],
                         K = q[1],
-                        Q = R((0, k.useState)(void 0), 2),
+                        Q = I((0, M.useState)(void 0), 2),
                         J = Q[0],
                         Z = Q[1],
-                        $ = R((0, k.useState)(!1), 2),
+                        $ = I((0, M.useState)(!1), 2),
                         ee = $[0],
                         et = $[1],
-                        en = R((0, k.useState)(!1), 2),
+                        en = I((0, M.useState)(!1), 2),
                         er = en[0],
                         ea = en[1],
-                        ei = R((0, k.useState)(!1), 2),
+                        ei = I((0, M.useState)(!1), 2),
                         eo = ei[0],
                         es = ei[1],
-                        eu = R((0, k.useState)(!1), 2),
+                        eu = I((0, M.useState)(!1), 2),
                         el = eu[0],
                         ec = eu[1],
-                        ed = R((0, k.useState)(void 0), 2),
+                        ed = I((0, M.useState)(void 0), 2),
                         ef = ed[0],
                         eh = ed[1],
-                        ep = R((0, k.useState)(void 0), 2),
+                        ep = I((0, M.useState)(void 0), 2),
                         ev = ep[0],
                         em = ep[1],
-                        ey = R((0, k.useState)(void 0), 2),
+                        ey = I((0, M.useState)(void 0), 2),
                         eb = ey[0],
                         eg = ey[1],
-                        eE = R((0, k.useState)(!0), 2),
+                        eE = I((0, M.useState)(!0), 2),
                         eS = eE[0],
                         eC = eE[1],
-                        ew = (0, k.useMemo)(function() {
+                        ew = (0, M.useMemo)(function() {
                             return {
                                 call: function(e, t, a) {
-                                    return oP(e, t, n, r, a)
+                                    return oO(e, t, n, r, a)
                                 },
                                 callWithRetry: function(e, t, a) {
-                                    return oP(e, t, n, r, {
+                                    return oO(e, t, n, r, {
                                         enableRetry: !0,
                                         counterPrefix: a
                                     })
                                 },
                                 callAddressUpdate: function(e, t) {
-                                    return oP(e, "UpdateAddress", n, r, {
+                                    return oO(e, "UpdateAddress", n, r, {
                                         enableRetry: !0,
                                         counterPrefix: t
                                     })
                                 }
                             }
                         }, [n, r]),
-                        ex = (0, k.useCallback)(function(e, t) {
-                            n.warning(e, 200, 5e3), u(!1), d(!1), t && r$ && (r$.location.href = t3.urlService.getAbsoluteUrl("/upgrades/robux"))
+                        ex = (0, M.useCallback)(function(e, t) {
+                            n.warning(e, 200, 5e3), u(!1), d(!1), t && r2 && (r2.location.href = t6.urlService.getAbsoluteUrl("/upgrades/robux"))
                         }, [n]),
-                        eP = (0, k.useCallback)(function() {
-                            ex(r(i$) || "Something went wrong! Please try again later.", !0)
+                        eP = (0, M.useCallback)(function() {
+                            ex(r(i8) || "Something went wrong! Please try again later.", !0)
                         }, [ex, r]),
-                        e_ = (0, k.useCallback)(function(e, t) {
+                        e_ = (0, M.useCallback)(function(e, t) {
                             var i = !t;
-                            e ? (n.success(r(i ? iJ : iK)), a && a(i)) : n.warning(r(i ? iZ : iQ) || r(i$) || "Something went wrong! Please try again later.", 200, 5e3)
+                            e ? (n.success(r(i ? i5 : i3)), a && a(i)) : n.warning(r(i ? i6 : i4) || r(i8) || "Something went wrong! Please try again later.", 200, 5e3)
                         }, [n, r, a]),
-                        eT = (0, k.useCallback)(function(e) {
+                        eT = (0, M.useCallback)(function(e) {
                             var t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
                                 n = e.TaxAmount,
-                                r = rv(e, ["TaxAmount"]);
-                            void 0 !== n && K(n), F(function(e) {
-                                return nK({}, e, r)
+                                r = rb(e, ["TaxAmount"]);
+                            void 0 !== n && K(n), L(function(e) {
+                                return nZ({}, e, r)
                             }), H(t), void 0 !== e.CheckoutSessionToken && em(e.CheckoutSessionToken)
-                        }, [F, H, em, K]),
-                        eA = (0, k.useCallback)(function(e) {
+                        }, [L, H, em, K]),
+                        eA = (0, M.useCallback)(function(e) {
                             ec(e.robloxManagedTax), eh(e.checkoutSessionId), void 0 !== e.taxRate && Z(e.taxRate), e.providerPayload.CurrencyCode && eT(e.providerPayload, e.hasBillingAddress)
                         }, [ec, eh, eT]),
-                        eU = (0, k.useCallback)(function(e, t) {
-                            return D(function() {
+                        eU = (0, M.useCallback)(function(e, t) {
+                            return F(function() {
                                 var n, r;
-                                return L(this, function(a) {
+                                return G(this, function(a) {
                                     switch (a.label) {
                                         case 0:
                                             if (0 === e.productId) return [2, null];
                                             return [4, ew.call(function() {
                                                 var n, r;
-                                                return n = e.productId, r = om.Credit, D(function() {
+                                                return n = e.productId, r = ox.Credit, F(function() {
                                                     var e, a;
-                                                    return L(this, function(o) {
+                                                    return G(this, function(o) {
                                                         return e = {
                                                             withCredentials: !0,
-                                                            url: "".concat(rK.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/prepare-payment")
+                                                            url: "".concat(rZ.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/prepare-payment")
                                                         }, a = {
                                                             paymentMethod: r,
                                                             productId: n,
                                                             paymentSessionId: null == i ? void 0 : i.id,
-                                                            paymentFlowId: i_.getPaymentFlowUuid(),
+                                                            paymentFlowId: iU.getPaymentFlowUuid(),
                                                             address: t
-                                                        }, [2, t3.httpService.post(e, a)]
+                                                        }, [2, t6.httpService.post(e, a)]
                                                     })
                                                 })()
                                             }, "PreparePayment")];
                                         case 1:
-                                            if ((n = a.sent().data).isSuccess) return eA(n), (null == (r = n.selectedProduct) ? void 0 : r.price) !== void 0 && N(n.selectedProduct.price), ol(!0, n.robloxManagedTax, !0, null !== n.taxRate), [2, n.checkoutSessionId];
+                                            if ((n = a.sent().data).isSuccess) return eA(n), (null == (r = n.selectedProduct) ? void 0 : r.price) !== void 0 && N(n.selectedProduct.price), oy(!0, n.robloxManagedTax, !0, null !== n.taxRate), [2, n.checkoutSessionId];
                                             return [2, null]
                                     }
                                 })
                             })()
                         }, [i, eA, N, ew]),
-                        eN = (0, k.useCallback)(function(e) {
-                            return D(function() {
+                        eN = (0, M.useCallback)(function(e) {
+                            return F(function() {
                                 var t;
-                                return L(this, function(n) {
+                                return G(this, function(n) {
                                     switch (n.label) {
                                         case 0:
                                             return [4, ew.call(function() {
-                                                return ou(i, e)
+                                                return om(i, e)
                                             }, "PreparePaymentForCreditConversion")];
                                         case 1:
-                                            if ((t = n.sent().data).isSuccess) return eA(t), ol(!0, t.robloxManagedTax, !1, null !== t.taxRate), [2, t.checkoutSessionId];
+                                            if ((t = n.sent().data).isSuccess) return eA(t), oy(!0, t.robloxManagedTax, !1, null !== t.taxRate), [2, t.checkoutSessionId];
                                             return [2, null]
                                     }
                                 })
                             })()
                         }, [i, eA, ew]),
-                        eR = (0, k.useCallback)(function(e) {
-                            0 !== e.productId ? (u(!0), d(!1), oo("GetNextPurchasable_Success", {
+                        eR = (0, M.useCallback)(function(e) {
+                            0 !== e.productId ? (u(!0), d(!1), op("GetNextPurchasable_Success", {
                                 type: "productPurchase"
-                            })) : (d(!0), u(!1), oo("GetNextPurchasable_Success", {
+                            })) : (d(!0), u(!1), op("GetNextPurchasable_Success", {
                                 type: "conversion"
                             }))
                         }, [u, d]),
-                        ek = (0, k.useCallback)(function(e) {
-                            d(!1), u(!1), F(function(t) {
-                                return t ? rp(nK({}, t), {
+                        ek = (0, M.useCallback)(function(e) {
+                            d(!1), u(!1), L(function(t) {
+                                return t ? ry(nZ({}, t), {
                                     AvailableCreditBalance: e
                                 }) : null
-                            }), oo("GetNextPurchasable_CreditBalanceZero")
-                        }, [d, u, F]),
-                        eO = (0, k.useCallback)(function(e) {
-                            x(e.productId), 0 !== e.productId && (e.robuxAmountProductGrant && M(e.robuxAmountProductGrant), e.balanceDue && N(e.balanceDue))
-                        }, [x, M, N]),
-                        eI = (0, k.useCallback)(function(e, t) {
-                            return D(function() {
+                            }), op("GetNextPurchasable_CreditBalanceZero")
+                        }, [d, u, L]),
+                        eO = (0, M.useCallback)(function(e) {
+                            w(e.productId), 0 !== e.productId && (e.robuxAmountProductGrant && O(e.robuxAmountProductGrant), e.balanceDue && N(e.balanceDue))
+                        }, [w, O, N]),
+                        eI = (0, M.useCallback)(function(e, t) {
+                            return F(function() {
                                 var n;
-                                return L(this, function(r) {
+                                return G(this, function(r) {
                                     switch (r.label) {
                                         case 0:
                                             if (eg(t && !Y ? t : void 0), 0 === e.creditBalance || 0 === e.productId && 0 === e.robuxConversionAmount) return ek(e.creditBalance), [2];
@@ -8202,44 +8268,44 @@ function() {
                                         case 5:
                                             return eR(e), [3, 7];
                                         case 6:
-                                            return r.sent(), ol(!1, el, n), oo("GetNextPurchasable_Unexpected"), [3, 7];
+                                            return r.sent(), oy(!1, el, n), op("GetNextPurchasable_Unexpected"), [3, 7];
                                         case 7:
                                             return [2]
                                     }
                                 })
                             })()
                         }, [Y, eO, ek, eR, eU, eN, el]),
-                        eM = (0, k.useCallback)(function(e) {
-                            return D(function() {
+                        eM = (0, M.useCallback)(function(e) {
+                            return F(function() {
                                 var t;
-                                return L(this, function(n) {
+                                return G(this, function(n) {
                                     switch (n.label) {
                                         case 0:
                                             return [4, ew.callWithRetry(function() {
-                                                return D(function() {
+                                                return F(function() {
                                                     var t, n;
-                                                    return L(this, function(r) {
+                                                    return G(this, function(r) {
                                                         return t = {
                                                             withCredentials: !0,
-                                                            url: "".concat(rK.EnvironmentUrls.apiGatewayUrl, "/credit-balance/v1/next-purchasable-metadata")
+                                                            url: "".concat(rZ.EnvironmentUrls.apiGatewayUrl, "/credit-balance/v1/next-purchasable-metadata")
                                                         }, n = {
                                                             address: e
-                                                        }, [2, t3.httpService.post(t, n)]
+                                                        }, [2, t6.httpService.post(t, n)]
                                                     })
                                                 })()
                                             }, "GetNextPurchasable", "NewCreditConversionGetNextPurchasableFailedStatusCode")];
                                         case 1:
-                                            if (200 !== (t = n.sent()).status) throw oc(!1), Error("Get next purchasable metadata failed with status ".concat(t.status));
-                                            return oc(!0), [4, eI(t.data, e)];
+                                            if (200 !== (t = n.sent()).status) throw ob(!1), Error("Get next purchasable metadata failed with status ".concat(t.status));
+                                            return ob(!0), [4, eI(t.data, e)];
                                         case 2:
                                             return n.sent(), [2]
                                     }
                                 })
                             })()
                         }, [ew, eI]),
-                        eB = (0, k.useCallback)(function(e) {
-                            return D(function() {
-                                return L(this, function(t) {
+                        eB = (0, M.useCallback)(function(e) {
+                            return F(function() {
+                                return G(this, function(t) {
                                     switch (t.label) {
                                         case 0:
                                             p(!0), t.label = 1;
@@ -8248,7 +8314,7 @@ function() {
                                         case 2:
                                             return t.sent(), [3, 5];
                                         case 3:
-                                            return t.sent(), oo("GetNextPurchasable_Unexpected"), [3, 5];
+                                            return t.sent(), op("GetNextPurchasable_Unexpected"), [3, 5];
                                         case 4:
                                             return p(!1), [7];
                                         case 5:
@@ -8257,25 +8323,25 @@ function() {
                                 })
                             })()
                         }, [eM]);
-                    (0, k.useEffect)(function() {
-                        var e, t, n, r, a = null != (e = null == j ? void 0 : j.AvailableCreditBalance) ? e : 0,
-                            i = null != (t = null == j ? void 0 : j.RobuxConversionAmount) ? t : 0;
+                    (0, M.useEffect)(function() {
+                        var e, t, n, r, a = null != (e = null == D ? void 0 : D.AvailableCreditBalance) ? e : 0,
+                            i = null != (t = null == D ? void 0 : D.RobuxConversionAmount) ? t : 0;
                         n = !m && (!el || ee && !er), r = 0 === C ? a > 0 && i > 0 : a >= U, es(n && r)
-                    }, [er, ee, null == j ? void 0 : j.AvailableCreditBalance, null == j ? void 0 : j.RobuxConversionAmount, U, eS, m, C, el]);
-                    var eD = (0, k.useCallback)(function(e) {
+                    }, [er, ee, null == D ? void 0 : D.AvailableCreditBalance, null == D ? void 0 : D.RobuxConversionAmount, U, eS, m, C, el]);
+                    var eD = (0, M.useCallback)(function(e) {
                             et(e)
                         }, []),
-                        eL = (0, k.useCallback)(function(e) {
-                            return D(function() {
+                        eL = (0, M.useCallback)(function(e) {
+                            return F(function() {
                                 var t, n, a, i, o, s, u, l, c;
-                                return L(this, function(d) {
+                                return G(this, function(d) {
                                     switch (d.label) {
                                         case 0:
                                             if (eC(!0), !ef) return [2];
                                             d.label = 1;
                                         case 1:
                                             return d.trys.push([1, 8, , 10]), ea(!0), [4, ew.callAddressUpdate(function() {
-                                                return op(e, ef)
+                                                return oC(e, ef)
                                             }, "UpdateAddressFailedStatusCode")];
                                         case 2:
                                             if (a = (n = (t = d.sent().data).providerPayload).AvailableCreditBalance, i = n.CurrencyCode, o = n.TaxAmount, s = n.CheckoutSessionToken, u = n.RobuxConversionAmount, l = n.TotalDue, c = t.taxRate, !(a < l)) return [3, 7];
@@ -8297,18 +8363,18 @@ function() {
                                             }, !0), void 0 !== c && Z(c), ea(!1), [3, 10];
                                         case 8:
                                             var f;
-                                            return [4, (f = d.sent(), D(function() {
-                                                return L(this, function(t) {
+                                            return [4, (f = d.sent(), F(function() {
+                                                return G(this, function(t) {
                                                     switch (t.label) {
                                                         case 0:
-                                                            if (!ow(f)) return [2, !1];
+                                                            if (!oR(f)) return [2, !1];
                                                             t.label = 1;
                                                         case 1:
-                                                            return t.trys.push([1, 3, , 4]), oo("CreditConversion_SwitchedToProductPurchase"), [4, eM(e)];
+                                                            return t.trys.push([1, 3, , 4]), op("CreditConversion_SwitchedToProductPurchase"), [4, eM(e)];
                                                         case 2:
                                                             return t.sent(), [2, !0];
                                                         case 3:
-                                                            return t.sent(), oo("CreditConversion_ProductSwitchFailed"), [2, !1];
+                                                            return t.sent(), op("CreditConversion_ProductSwitchFailed"), [2, !1];
                                                         case 4:
                                                             return [2]
                                                     }
@@ -8316,17 +8382,17 @@ function() {
                                             })())];
                                         case 9:
                                             if (d.sent()) return [2];
-                                            return ea(!1), y(!0), E(r(i$) || "Something went wrong! Please try again later."), [3, 10];
+                                            return ea(!1), y(!0), E(r(i8) || "Something went wrong! Please try again later."), [3, 10];
                                         case 10:
                                             return [2]
                                     }
                                 })
                             })()
                         }, [ef, eT, eM, eC, r, ew]),
-                        ej = (0, k.useCallback)(function(e, t) {
-                            return D(function() {
+                        ej = (0, M.useCallback)(function(e, t) {
+                            return F(function() {
                                 var t;
-                                return L(this, function(n) {
+                                return G(this, function(n) {
                                     switch (n.label) {
                                         case 0:
                                             if (t = 0 !== C ? "productPurchase" : "conversion", !e) return [3, 4];
@@ -8337,9 +8403,9 @@ function() {
                                         case 2:
                                             d(!1), n.label = 3;
                                         case 3:
-                                            return T(_ + 1), oo("ProcessPayment_Redirected"), [3, 5];
+                                            return T(P + 1), op("ProcessPayment_Redirected"), [3, 5];
                                         case 4:
-                                            u(!1), d(!1), oo("ProcessPayment_Unsuccessful", {
+                                            u(!1), d(!1), op("ProcessPayment_Unsuccessful", {
                                                 type: t
                                             }), n.label = 5;
                                         case 5:
@@ -8347,27 +8413,27 @@ function() {
                                     }
                                 })
                             })()
-                        }, [eB, _, T, u, d, C]),
-                        eF = (0, k.useCallback)(function() {
-                            return D(function() {
+                        }, [eB, P, T, u, d, C]),
+                        eF = (0, M.useCallback)(function() {
+                            return F(function() {
                                 var e;
-                                return L(this, function(t) {
+                                return G(this, function(t) {
                                     switch (t.label) {
                                         case 0:
                                             p(!0), t.label = 1;
                                         case 1:
                                             if (t.trys.push([1, 6, 7, 8]), !ev) return [3, 3];
-                                            return [4, iW(function() {
-                                                return ov(C, "", "", ev, null == i ? void 0 : i.id, ef)
+                                            return [4, iQ(function() {
+                                                return ow(C, "", "", ev, null == i ? void 0 : i.id, ef)
                                             }, {
-                                                failedStatusPrefix: i3,
+                                                failedStatusPrefix: ot,
                                                 onStatusError: function() {
                                                     e_(!1, C), p(!1)
                                                 },
                                                 onSuccess: function(e, t) {
-                                                    return D(function() {
+                                                    return F(function() {
                                                         var n, r;
-                                                        return L(this, function(a) {
+                                                        return G(this, function(a) {
                                                             switch (a.label) {
                                                                 case 0:
                                                                     return r = null == (n = e.data) ? void 0 : n.providerPayload, e_(t, C), [4, ej(t, (null == r ? void 0 : r.ResponseMessage) || "")];
@@ -8381,17 +8447,17 @@ function() {
                                         case 2:
                                             return t.sent(), [3, 5];
                                         case 3:
-                                            return [4, iW(function() {
-                                                return os(C)
+                                            return [4, iQ(function() {
+                                                return ov(C)
                                             }, {
-                                                failedStatusPrefix: i3,
+                                                failedStatusPrefix: ot,
                                                 onStatusError: function() {
                                                     e_(!1, C), p(!1)
                                                 },
                                                 onSuccess: function(e) {
-                                                    return D(function() {
+                                                    return F(function() {
                                                         var t, n, r, a, i, o;
-                                                        return L(this, function(s) {
+                                                        return G(this, function(s) {
                                                             switch (s.label) {
                                                                 case 0:
                                                                     return o = null != (t = (null == (i = e.data) ? void 0 : i.isSuccess) && (null == i || null == (r = i.providerPayload) ? void 0 : r.IsSuccessful)) && t, e_(null != (n = null == i ? void 0 : i.isSuccess) && n, C), [4, ej(o, (null == i || null == (a = i.providerPayload) ? void 0 : a.ResponseMessage) || "")];
@@ -8407,12 +8473,12 @@ function() {
                                         case 5:
                                             return [3, 8];
                                         case 6:
-                                            if (oy(e = t.sent())) return ex(og({
+                                            if (oP(e = t.sent())) return ex(oT({
                                                 translate: r,
                                                 violation: e.data.failureReason,
                                                 timeoutDurationInMinutes: e.data.expirationTimeInMinutes
-                                            }), !1), oo("ProcessPayment_EconomicRestriction"), [2];
-                                            return eP(), oo("ProcessPayment_Unexpected"), [3, 8];
+                                            }), !1), op("ProcessPayment_EconomicRestriction"), [2];
+                                            return eP(), op("ProcessPayment_Unexpected"), [3, 8];
                                         case 7:
                                             return p(!1), [7];
                                         case 8:
@@ -8421,22 +8487,22 @@ function() {
                                 })
                             })()
                         }, [ev, C, i, ef, e_, ex, eP, r, ej]),
-                        eG = (0, k.useCallback)(function(e) {
+                        eG = (0, M.useCallback)(function(e) {
                             T(0), y(!1), E(""), eB(e), T(1)
                         }, [eB]),
-                        eW = (0, k.useCallback)(function() {
-                            u(!1), oo("ProductPurchase_CancelClicked")
+                        eW = (0, M.useCallback)(function() {
+                            u(!1), op("ProductPurchase_CancelClicked")
                         }, []),
-                        eH = (0, k.useCallback)(function() {
-                            d(!1), oo("Conversion_CancelClicked")
+                        eH = (0, M.useCallback)(function() {
+                            d(!1), op("Conversion_CancelClicked")
                         }, []),
-                        eV = (0, k.useCallback)(function(e) {
+                        eV = (0, M.useCallback)(function(e) {
                             y(!0), E(e)
                         }, []),
-                        eY = (0, k.useCallback)(function(e) {
+                        eY = (0, M.useCallback)(function(e) {
                             X(void 0 !== e)
                         }, []),
-                        eX = (0, k.useMemo)(function() {
+                        eX = (0, M.useMemo)(function() {
                             var e, t, n;
                             return {
                                 isPurchaseModalOpen: s,
@@ -8445,13 +8511,13 @@ function() {
                                 isError: m,
                                 errorMessage: g,
                                 productId: C,
-                                numberOfPurchase: _,
-                                creditBalance: null != (e = null == j ? void 0 : j.AvailableCreditBalance) ? e : 0,
-                                currencyCode: null != (t = null == j ? void 0 : j.CurrencyCode) ? t : "",
-                                convertedRobuxAmount: null != (n = null == j ? void 0 : j.RobuxConversionAmount) ? n : 0,
+                                numberOfPurchase: P,
+                                creditBalance: null != (e = null == D ? void 0 : D.AvailableCreditBalance) ? e : 0,
+                                currencyCode: null != (t = null == D ? void 0 : D.CurrencyCode) ? t : "",
+                                convertedRobuxAmount: null != (n = null == D ? void 0 : D.RobuxConversionAmount) ? n : 0,
                                 totalBalanceDue: U,
-                                robuxAmountInPackage: I,
-                                tax: (null == j ? void 0 : j.CurrencyCode) ? iH(z, j.CurrencyCode, W) : void 0,
+                                robuxAmountInPackage: k,
+                                tax: (null == D ? void 0 : D.CurrencyCode) ? iJ(z, D.CurrencyCode, W) : void 0,
                                 taxRate: J,
                                 taxLoading: er,
                                 taxDisplay: ee,
@@ -8468,26 +8534,26 @@ function() {
                                 updateError: eV,
                                 setSavedUserAddress: eY
                             }
-                        }, [s, c, h, m, g, C, _, j, W, z, J, er, ee, U, I, el, ef, eb, eo, eG, eW, eH, eL, eD, eF, eV, eY]);
-                    return (0, w.jsx)(o_.Provider, {
+                        }, [s, c, h, m, g, C, P, D, W, z, J, er, ee, U, k, el, ef, eb, eo, eG, eW, eH, eL, eD, eF, eV, eY]);
+                    return (0, _.jsx)(oI.Provider, {
                         value: eX,
                         children: t
                     })
                 },
-                oA = function() {
-                    var e = (0, k.useContext)(o_);
+                oB = function() {
+                    var e = (0, M.useContext)(oI);
                     if (void 0 === e) throw Error("useHeuristicCreditConversionData must be used within a HeuristicCreditConversionContext");
                     return e
                 },
-                oU = {
+                oD = {
                     common: ["Feature.Payment"],
                     feature: "Feature.BillingAddress"
                 },
-                oN = function() {
+                oL = function() {
                     for (var e, t, n = 0, r = "", a = arguments.length; n < a; n++)(e = arguments[n]) && (t = function e(t) {
                         var n, r, a = "";
                         if ("string" == typeof t || "number" == typeof t) a += t;
-                        else if ("object" == (void 0 === t ? "undefined" : (0, rw._)(t)))
+                        else if ("object" == (void 0 === t ? "undefined" : (0, r_._)(t)))
                             if (Array.isArray(t)) {
                                 var i = t.length;
                                 for (n = 0; n < i; n++) t[n] && (r = e(t[n])) && (a && (a += " "), a += r)
@@ -8497,7 +8563,7 @@ function() {
                     }(e)) && (r && (r += " "), r += t);
                     return r
                 },
-                oR = {
+                oj = {
                     XSmall: "size-[var(--icon-size-xsmall)]",
                     Small: "size-[var(--icon-size-small)]",
                     Medium: "size-[var(--icon-size-medium)]",
@@ -8505,24 +8571,24 @@ function() {
                     XLarge: "size-[var(--icon-size-xlarge)]",
                     XXLarge: "size-[var(--icon-size-xxlarge)]"
                 },
-                ok = O().forwardRef(function(e, t) {
-                    var n, r = T(n = [e, t]) || nQ(n) || N(n) || A(),
+                oF = B().forwardRef(function(e, t) {
+                    var n, r = N(n = [e, t]) || n$(n) || O(n) || R(),
                         a = r[0],
                         i = r.slice(1),
                         o = a.name,
                         s = a.size,
                         u = a.className,
-                        l = (a.children, rv(a, ["name", "size", "className", "children"])),
-                        c = R(i, 1)[0];
-                    return O().createElement("span", nK({
+                        l = (a.children, rb(a, ["name", "size", "className", "children"])),
+                        c = I(i, 1)[0];
+                    return B().createElement("span", nZ({
                         ref: c,
                         "aria-hidden": !0,
                         "data-testid": "foundation-web-icon",
-                        className: oN("grow-0 shrink-0 basis-auto icon", o, oR[void 0 === s ? "Medium" : s], u)
+                        className: oL("grow-0 shrink-0 basis-auto icon", o, oj[void 0 === s ? "Medium" : s], u)
                     }, l))
                 });
-            ok.displayName = "Icon";
-            var oO = {
+            oF.displayName = "Icon";
+            var oG = {
                     countryLabel: {
                         key: "Label.BillingAddress.Country",
                         default: "Country"
@@ -8564,7 +8630,7 @@ function() {
                         default: "Cancel"
                     }
                 },
-                oI = {
+                oW = {
                     US: [{
                         label: "Alabama",
                         value: "Alabama"
@@ -8766,7 +8832,7 @@ function() {
                         value: "Yukon"
                     }]
                 },
-                oM = [{
+                oH = [{
                     code: "US",
                     name: "United States",
                     displayName: "United States"
@@ -8775,20 +8841,20 @@ function() {
                     name: "Canada",
                     displayName: "Canada"
                 }],
-                oB = oO.saveBillingInformationLabel,
-                oD = oB.key,
-                oL = oB.default,
-                oj = (0, M.withTranslations)(function(e) {
+                oV = oG.saveBillingInformationLabel,
+                oY = oV.key,
+                oX = oV.default,
+                oq = (0, L.withTranslations)(function(e) {
                     var t = e.disabled,
                         n = e.saveBillingInfo,
                         r = e.setSaveBillingInfo,
                         a = e.translate,
-                        i = (0, k.useCallback)(function(e) {
+                        i = (0, M.useCallback)(function(e) {
                             r(e.target.checked)
                         }, [r]);
-                    return (0, w.jsxs)("div", {
+                    return (0, _.jsxs)("div", {
                         className: "save-billing-info-checkbox",
-                        children: [(0, w.jsx)("input", {
+                        children: [(0, _.jsx)("input", {
                             id: "save-billing-info",
                             type: "checkbox",
                             className: "larger-checkbox",
@@ -8796,44 +8862,44 @@ function() {
                             checked: n,
                             disabled: void 0 !== t && t,
                             tabIndex: 0
-                        }), (0, w.jsx)("label", {
+                        }), (0, _.jsx)("label", {
                             htmlFor: "save-billing-info",
                             className: "form-label",
-                            children: a(oD) || oL
+                            children: a(oY) || oX
                         })]
                     })
-                }, oU),
-                oF = oO.countryLabel,
-                oG = oF.key,
-                oW = oF.default,
-                oH = oO.PostalCode,
-                oV = oH.key,
-                oY = oH.default,
-                oX = oO.cityLabel,
-                oq = oX.key,
-                oz = oX.default,
-                oK = oO.stateLabel,
-                oQ = oK.key,
-                oJ = oK.default,
-                oZ = oO.provinceLabel,
-                o$ = oZ.key,
-                o0 = oZ.default,
-                o1 = oO.saveButton,
-                o2 = o1.key,
-                o3 = o1.default,
-                o4 = oO.cancelButton,
-                o5 = o4.key,
-                o6 = o4.default,
-                o8 = oO.approximateUserLocationDescription,
-                o7 = o8.key,
-                o9 = o8.default,
-                se = function() {
-                    return (0, w.jsx)("span", {
+                }, oD),
+                oz = oG.countryLabel,
+                oK = oz.key,
+                oQ = oz.default,
+                oJ = oG.PostalCode,
+                oZ = oJ.key,
+                o$ = oJ.default,
+                o0 = oG.cityLabel,
+                o1 = o0.key,
+                o2 = o0.default,
+                o3 = oG.stateLabel,
+                o4 = o3.key,
+                o5 = o3.default,
+                o6 = oG.provinceLabel,
+                o8 = o6.key,
+                o7 = o6.default,
+                o9 = oG.saveButton,
+                se = o9.key,
+                st = o9.default,
+                sn = oG.cancelButton,
+                sr = sn.key,
+                sa = sn.default,
+                si = oG.approximateUserLocationDescription,
+                so = si.key,
+                ss = si.default,
+                su = function() {
+                    return (0, _.jsx)("span", {
                         className: "required-indicator",
                         children: "*"
                     })
                 },
-                st = (0, M.withTranslations)(function(e) {
+                sl = (0, L.withTranslations)(function(e) {
                     var t, n, r, a, i, o, s = e.initialAddress,
                         u = e.hasSavedAddress,
                         l = e.processAddressSave,
@@ -8843,88 +8909,88 @@ function() {
                         h = e.hideSaveSection,
                         p = e.triggeringContext,
                         v = e.translate,
-                        m = R((0, k.useState)(!u), 2),
+                        m = I((0, M.useState)(!u), 2),
                         y = m[0],
                         b = m[1],
-                        g = R((0, k.useState)(null != (t = null == s ? void 0 : s.country) ? t : "US"), 2),
+                        g = I((0, M.useState)(null != (t = null == s ? void 0 : s.country) ? t : "US"), 2),
                         E = g[0],
                         S = g[1],
-                        C = R((0, k.useState)(null != (n = null == s ? void 0 : s.state) ? n : ""), 2),
-                        x = C[0],
-                        P = C[1],
-                        _ = R((0, k.useState)(null != (r = null == s ? void 0 : s.postalCode) ? r : ""), 2),
-                        T = _[0],
-                        A = _[1],
-                        U = R((0, k.useState)(null != (a = null == s ? void 0 : s.postalCode) ? a : ""), 2),
+                        C = I((0, M.useState)(null != (n = null == s ? void 0 : s.state) ? n : ""), 2),
+                        w = C[0],
+                        x = C[1],
+                        P = I((0, M.useState)(null != (r = null == s ? void 0 : s.postalCode) ? r : ""), 2),
+                        T = P[0],
+                        A = P[1],
+                        U = I((0, M.useState)(null != (a = null == s ? void 0 : s.postalCode) ? a : ""), 2),
                         N = U[0],
-                        O = U[1],
-                        M = R((0, k.useState)(null != (i = null == s ? void 0 : s.city) ? i : ""), 2),
-                        B = M[0],
-                        j = M[1],
-                        F = R((0, k.useState)(null != (o = null == s ? void 0 : s.city) ? o : ""), 2),
-                        G = F[0],
-                        W = F[1],
-                        H = (0, k.useRef)(!0),
-                        V = v(oV) || oY,
-                        Y = v(oq) || oz,
-                        X = oM.map(function(e) {
+                        R = U[1],
+                        k = I((0, M.useState)(null != (i = null == s ? void 0 : s.city) ? i : ""), 2),
+                        O = k[0],
+                        B = k[1],
+                        L = I((0, M.useState)(null != (o = null == s ? void 0 : s.city) ? o : ""), 2),
+                        j = L[0],
+                        W = L[1],
+                        H = (0, M.useRef)(!0),
+                        V = v(oZ) || o$,
+                        Y = v(o1) || o2,
+                        X = oH.map(function(e) {
                             return {
                                 value: e.code,
                                 label: e.displayName
                             }
                         }),
                         q = "US" === E,
-                        z = R((0, k.useState)(!0), 2),
+                        z = I((0, M.useState)(!0), 2),
                         K = z[0],
                         Q = z[1],
-                        J = R((0, k.useState)(!1), 2),
+                        J = I((0, M.useState)(!1), 2),
                         Z = J[0],
                         $ = J[1],
-                        ee = R((0, k.useState)(u ? s : void 0), 2),
+                        ee = I((0, M.useState)(u ? s : void 0), 2),
                         et = ee[0],
                         en = ee[1];
-                    (0, k.useEffect)(function() {
-                        i_.sendUserPurchaseFlowEvent({
+                    (0, M.useEffect)(function() {
+                        iU.sendUserPurchaseFlowEvent({
                             triggerContext: p,
                             isMidPurchaseStep: !0,
-                            viewName: i_.ENUM_VIEW_NAME.CREDIT_BALANCE_BIILLING_ADDRESS_FORM,
-                            purchaseEventType: i_.ENUM_PURCHASE_EVENT_TYPE.VIEW_SHOWN,
+                            viewName: iU.ENUM_VIEW_NAME.CREDIT_BALANCE_BIILLING_ADDRESS_FORM,
+                            purchaseEventType: iU.ENUM_PURCHASE_EVENT_TYPE.VIEW_SHOWN,
                             eventMetadata: {
                                 initial_address_available: s ? "true" : "false",
                                 has_saved_address: u ? "true" : "false"
                             }
                         })
                     }, [u, s, p]);
-                    var er = (0, k.useCallback)(function() {
+                    var er = (0, M.useCallback)(function() {
                             b(!0)
                         }, []),
-                        ea = (0, k.useCallback)(function() {
-                            return D(function() {
-                                return L(this, function(e) {
+                        ea = (0, M.useCallback)(function() {
+                            return F(function() {
+                                return G(this, function(e) {
                                     switch (e.label) {
                                         case 0:
                                             var t;
                                             return e.trys.push([0, 2, , 3]), [4, (t = {
                                                 country: E,
-                                                state: x,
-                                                city: B,
+                                                state: w,
+                                                city: O,
                                                 postalCode: N
-                                            }, D(function() {
+                                            }, F(function() {
                                                 var e, n;
-                                                return L(this, function(r) {
+                                                return G(this, function(r) {
                                                     return e = {
                                                         withCredentials: !0,
-                                                        url: "".concat(rK.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/user-settings-address")
+                                                        url: "".concat(rZ.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/user-settings-address")
                                                     }, n = {
                                                         address: t
-                                                    }, [2, t3.httpService.patch(e, n)]
+                                                    }, [2, t6.httpService.patch(e, n)]
                                                 })
                                             })())];
                                         case 1:
                                             return 200 === e.sent().status && (null == d || d(), en({
                                                 country: E,
-                                                state: x,
-                                                city: B,
+                                                state: w,
+                                                city: O,
                                                 postalCode: N
                                             })), [3, 3];
                                         case 2:
@@ -8934,82 +9000,82 @@ function() {
                                     }
                                 })
                             })()
-                        }, [E, x, B, N, d]);
-                    (0, k.useEffect)(function() {
+                        }, [E, w, O, N, d]);
+                    (0, M.useEffect)(function() {
                         l && (h || u || K) && (h || !u) && ea()
-                    }, [l, E, x, B, N, d, K, ea, h, u]);
-                    var ei = (0, k.useCallback)(function(e) {
+                    }, [l, E, w, O, N, d, K, ea, h, u]);
+                    var ei = (0, M.useCallback)(function(e) {
                             return !!(e && e.length >= 2)
                         }, []),
-                        eo = (0, k.useCallback)(function(e) {
+                        eo = (0, M.useCallback)(function(e) {
                             return !!e
                         }, []),
-                        es = (0, k.useCallback)(function(e) {
+                        es = (0, M.useCallback)(function(e) {
                             return !!(e && 5 === e.length)
                         }, []),
-                        eu = (0, k.useCallback)(function() {
+                        eu = (0, M.useCallback)(function() {
                             switch (E) {
                                 case "US":
-                                    return ei(B) && eo(x) && es(N);
+                                    return ei(O) && eo(w) && es(N);
                                 case "CA":
-                                    return ei(B) && eo(x);
+                                    return ei(O) && eo(w);
                                 default:
                                     return !1
                             }
-                        }, [E, x, B, N, ei, eo, es]);
-                    (0, k.useEffect)(function() {
+                        }, [E, w, O, N, ei, eo, es]);
+                    (0, M.useEffect)(function() {
                         !h && u ? null == f || f(eu() && !y) : null == f || f(eu())
-                    }, [h, u, y, eu, f]), (0, k.useEffect)(function() {
+                    }, [h, u, y, eu, f]), (0, M.useEffect)(function() {
                         H.current && (H.current = !1, u) || eu() && (null == c || c({
                             country: E,
-                            state: x,
-                            city: B,
+                            state: w,
+                            city: O,
                             postalCode: N
                         }))
-                    }, [eu, E, x, B, N, c]);
-                    var el = (0, k.useCallback)(function() {
+                    }, [eu, E, w, O, N, c]);
+                    var el = (0, M.useCallback)(function() {
                             switch (E) {
                                 case "US":
-                                    return ei(G) && eo(x) && es(T);
+                                    return ei(j) && eo(w) && es(T);
                                 case "CA":
-                                    return ei(G) && eo(x);
+                                    return ei(j) && eo(w);
                                 default:
                                     return !1
                             }
-                        }, [E, x, G, T, ei, eo, es]),
-                        ec = (0, k.useCallback)(function() {
-                            return E === (null == et ? void 0 : et.country) && x === (null == et ? void 0 : et.state) && B === (null == et ? void 0 : et.city) && N === (null == et ? void 0 : et.postalCode)
-                        }, [E, x, B, N, et]);
-                    (0, k.useEffect)(function() {
+                        }, [E, w, j, T, ei, eo, es]),
+                        ec = (0, M.useCallback)(function() {
+                            return E === (null == et ? void 0 : et.country) && w === (null == et ? void 0 : et.state) && O === (null == et ? void 0 : et.city) && N === (null == et ? void 0 : et.postalCode)
+                        }, [E, w, O, N, et]);
+                    (0, M.useEffect)(function() {
                         ec() || $(el())
                     }, [el, ec]);
-                    var ed = (0, k.useCallback)(function() {
-                            O(T)
+                    var ed = (0, M.useCallback)(function() {
+                            R(T)
                         }, [T]),
-                        ef = (0, k.useCallback)(function() {
-                            j(G)
-                        }, [G]),
-                        eh = (0, k.useCallback)(function(e) {
-                            S(e.target.value), P(""), j(""), W(""), O(""), A("")
+                        ef = (0, M.useCallback)(function() {
+                            B(j)
+                        }, [j]),
+                        eh = (0, M.useCallback)(function(e) {
+                            S(e.target.value), x(""), B(""), W(""), R(""), A("")
                         }, []),
-                        ep = (0, k.useCallback)(function(e) {
+                        ep = (0, M.useCallback)(function(e) {
                             var t;
-                            if (!(null != (t = oI[E]) ? t : []).some(function(t) {
+                            if (!(null != (t = oW[E]) ? t : []).some(function(t) {
                                     return t.value === e.target.value
                                 })) {
-                                P(""), O(""), A("");
+                                x(""), R(""), A("");
                                 return
                             }
-                            P(e.target.value), O(""), A("")
+                            x(e.target.value), R(""), A("")
                         }, [E]),
-                        ev = (0, k.useMemo)(function() {
-                            return (0, w.jsxs)("div", {
+                        ev = (0, M.useMemo)(function() {
+                            return (0, _.jsxs)("div", {
                                 className: "country-field",
-                                children: [(0, w.jsxs)("label", {
+                                children: [(0, _.jsxs)("label", {
                                     htmlFor: "country-select",
                                     className: "form-label",
-                                    children: [v(oG) || oW, " ", (0, w.jsx)(se, {})]
-                                }), (0, w.jsx)(I.NativeDropdown, {
+                                    children: [v(oK) || oQ, " ", (0, _.jsx)(su, {})]
+                                }), (0, _.jsx)(D.NativeDropdown, {
                                     id: "country-select",
                                     selectionItems: X,
                                     selectedItemvalue: E,
@@ -9018,19 +9084,19 @@ function() {
                                 })]
                             })
                         }, [X, eh, E, v]),
-                        em = (0, k.useMemo)(function() {
-                            return (0, w.jsxs)("div", {
+                        em = (0, M.useMemo)(function() {
+                            return (0, _.jsxs)("div", {
                                 className: "city-field",
-                                children: [(0, w.jsxs)("label", {
+                                children: [(0, _.jsxs)("label", {
                                     htmlFor: "city-input",
                                     className: "form-label",
-                                    children: [Y, " ", (0, w.jsx)(se, {})]
-                                }), (0, w.jsx)("div", {
+                                    children: [Y, " ", (0, _.jsx)(su, {})]
+                                }), (0, _.jsx)("div", {
                                     className: "city-input-container",
-                                    children: (0, w.jsx)("input", {
+                                    children: (0, _.jsx)("input", {
                                         id: "city-input",
                                         type: "text",
-                                        value: G,
+                                        value: j,
                                         onChange: function(e) {
                                             W(e.target.value)
                                         },
@@ -9039,35 +9105,35 @@ function() {
                                     })
                                 })]
                             })
-                        }, [Y, G, ef]),
-                        ey = (0, k.useMemo)(function() {
+                        }, [Y, j, ef]),
+                        ey = (0, M.useMemo)(function() {
                             var e, t = "US" === E ? "Select State" : "Select Province";
-                            return (0, w.jsxs)("div", {
+                            return (0, _.jsxs)("div", {
                                 className: "state-field",
-                                children: [(0, w.jsxs)("label", {
+                                children: [(0, _.jsxs)("label", {
                                     htmlFor: "state-select",
                                     className: "form-label",
-                                    children: ["US" === E ? v(oQ) || oJ : v(o$) || o0, " ", (0, w.jsx)(se, {})]
-                                }), (0, w.jsx)(I.NativeDropdown, {
+                                    children: ["US" === E ? v(o4) || o5 : v(o8) || o7, " ", (0, _.jsx)(su, {})]
+                                }), (0, _.jsx)(D.NativeDropdown, {
                                     id: "state-select",
                                     placeholder: t,
-                                    selectionItems: null != (e = oI[E]) ? e : [],
-                                    selectedItemvalue: x || t,
+                                    selectionItems: null != (e = oW[E]) ? e : [],
+                                    selectedItemvalue: w || t,
                                     onChange: ep,
                                     className: "state-select-container"
                                 })]
                             })
-                        }, [ep, x, E, v]),
-                        eb = (0, k.useMemo)(function() {
-                            return (0, w.jsxs)("div", {
+                        }, [ep, w, E, v]),
+                        eb = (0, M.useMemo)(function() {
+                            return (0, _.jsxs)("div", {
                                 className: "zip-code-field",
-                                children: [(0, w.jsxs)("label", {
+                                children: [(0, _.jsxs)("label", {
                                     htmlFor: "zip-code-input",
                                     className: "form-label",
-                                    children: [V, " ", (0, w.jsx)(se, {})]
-                                }), (0, w.jsx)("div", {
+                                    children: [V, " ", (0, _.jsx)(su, {})]
+                                }), (0, _.jsx)("div", {
                                     className: "postal-code-input-container",
-                                    children: (0, w.jsx)("input", {
+                                    children: (0, _.jsx)("input", {
                                         id: "postal-code-input",
                                         type: "text",
                                         inputMode: "US" === E ? "numeric" : "text",
@@ -9076,7 +9142,7 @@ function() {
                                         onBlur: ed,
                                         onChange: function(e) {
                                             var t = e.target.value;
-                                            /^\d*$/.test(t) && (A(t), "US" === E && 5 === t.length && O(t))
+                                            /^\d*$/.test(t) && (A(t), "US" === E && 5 === t.length && R(t))
                                         },
                                         placeholder: V,
                                         maxLength: "US" === E ? 5 : void 0
@@ -9084,89 +9150,89 @@ function() {
                                 })]
                             })
                         }, [V, E, T, ed]),
-                        eg = (0, k.useCallback)(function() {
-                            return q ? (0, w.jsxs)("div", {
+                        eg = (0, M.useCallback)(function() {
+                            return q ? (0, _.jsxs)("div", {
                                 className: "form-group billing-address-form-group",
-                                children: [(0, w.jsxs)("div", {
+                                children: [(0, _.jsxs)("div", {
                                     className: "billing-fields-row",
                                     children: [ev, em]
-                                }), (0, w.jsxs)("div", {
+                                }), (0, _.jsxs)("div", {
                                     className: "billing-fields-row",
                                     children: [ey, eb]
                                 })]
-                            }) : (0, w.jsxs)("div", {
+                            }) : (0, _.jsxs)("div", {
                                 className: "form-group billing-address-form-group",
-                                children: [(0, w.jsx)("div", {
+                                children: [(0, _.jsx)("div", {
                                     className: "billing-fields-row",
                                     children: ev
-                                }), (0, w.jsxs)("div", {
+                                }), (0, _.jsxs)("div", {
                                     className: "billing-fields-row",
                                     children: [em, ey]
                                 })]
                             })
                         }, [em, ev, q, ey, eb]),
-                        eE = (0, k.useCallback)(function() {
+                        eE = (0, M.useCallback)(function() {
                             ea(), b(!1), $(!1)
                         }, [ea, b, $]),
-                        eS = (0, k.useCallback)(function() {
+                        eS = (0, M.useCallback)(function() {
                             var e, t, n, r, a, i;
-                            O(null != (e = null == et ? void 0 : et.postalCode) ? e : ""), A(null != (t = null == et ? void 0 : et.postalCode) ? t : ""), j(null != (n = null == et ? void 0 : et.city) ? n : ""), W(null != (r = null == et ? void 0 : et.city) ? r : ""), P(null != (a = null == et ? void 0 : et.state) ? a : ""), S(null != (i = null == et ? void 0 : et.country) ? i : "US"), b(!1)
-                        }, [et, O, j, P, S]),
-                        eC = (0, k.useMemo)(function() {
-                            return u ? (0, w.jsxs)("div", {
+                            R(null != (e = null == et ? void 0 : et.postalCode) ? e : ""), A(null != (t = null == et ? void 0 : et.postalCode) ? t : ""), B(null != (n = null == et ? void 0 : et.city) ? n : ""), W(null != (r = null == et ? void 0 : et.city) ? r : ""), x(null != (a = null == et ? void 0 : et.state) ? a : ""), S(null != (i = null == et ? void 0 : et.country) ? i : "US"), b(!1)
+                        }, [et, R, B, x, S]),
+                        eC = (0, M.useMemo)(function() {
+                            return u ? (0, _.jsxs)("div", {
                                 className: "billing-address-buttons",
-                                children: [(0, w.jsx)(I.Button, {
-                                    variant: I.Button.variants.growth,
-                                    size: I.Button.sizes.medium,
-                                    width: I.Button.widths.default,
+                                children: [(0, _.jsx)(D.Button, {
+                                    variant: D.Button.variants.growth,
+                                    size: D.Button.sizes.medium,
+                                    width: D.Button.widths.default,
                                     onClick: eE,
                                     className: "mr-2 save-address-button",
                                     isDisabled: !Z,
-                                    children: v(o2) || o3
-                                }), (0, w.jsx)(I.Button, {
-                                    variant: I.Button.variants.control,
-                                    size: I.Button.sizes.medium,
-                                    width: I.Button.widths.default,
+                                    children: v(se) || st
+                                }), (0, _.jsx)(D.Button, {
+                                    variant: D.Button.variants.control,
+                                    size: D.Button.sizes.medium,
+                                    width: D.Button.widths.default,
                                     onClick: eS,
                                     className: "ml-2 cancel-address-button",
-                                    children: v(o5) || o6
+                                    children: v(sr) || sa
                                 })]
-                            }) : (0, w.jsx)(oj, {
+                            }) : (0, _.jsx)(oq, {
                                 saveBillingInfo: K,
                                 setSaveBillingInfo: Q
                             })
                         }, [eS, eE, Z, K, u, v]);
                     if (!y) {
                         var ew = q ? "".concat(null == et ? void 0 : et.city, ", ").concat(null == et ? void 0 : et.state, ", ").concat(null == et ? void 0 : et.postalCode, ", ").concat(null == et ? void 0 : et.country) : "".concat(null == et ? void 0 : et.city, ", ").concat(null == et ? void 0 : et.state, ", ").concat(null == et ? void 0 : et.country);
-                        return (0, w.jsxs)("div", {
+                        return (0, _.jsxs)("div", {
                             className: "formatted-address-container",
-                            children: [(0, w.jsx)("p", {
+                            children: [(0, _.jsx)("p", {
                                 className: "formatted-address-label",
                                 children: ew
-                            }), (0, w.jsx)("button", {
+                            }), (0, _.jsx)("button", {
                                 type: "button",
                                 onClick: er,
                                 "aria-label": "Edit billing address",
                                 className: "edit-address-button",
-                                children: (0, w.jsx)(ok, {
+                                children: (0, _.jsx)(oF, {
                                     name: "icon-regular-pencil",
                                     size: "Large"
                                 })
                             })]
                         })
                     }
-                    return (0, w.jsxs)("div", {
+                    return (0, _.jsxs)("div", {
                         className: "billing-address-form-container",
-                        children: [!h && (0, w.jsx)("p", {
+                        children: [!h && (0, _.jsx)("p", {
                             className: "approximate-user-location-label",
-                            children: v(o7) || o9
+                            children: v(so) || ss
                         }), eg(), !h && eC]
                     })
-                }, oU),
-                sn = oO.billingInformationHeader,
-                sr = sn.key,
-                sa = sn.default,
-                si = (0, M.withTranslations)(function(e) {
+                }, oD),
+                sc = oG.billingInformationHeader,
+                sd = sc.key,
+                sf = sc.default,
+                sh = (0, L.withTranslations)(function(e) {
                     var t, n = e.processAddressSave,
                         r = e.onUpdateAddress,
                         a = e.prefilledAddress,
@@ -9176,36 +9242,36 @@ function() {
                         u = e.onSavedAddressLoaded,
                         l = e.triggeringContext,
                         c = e.translate,
-                        d = R((0, k.useState)(!0), 2),
+                        d = I((0, M.useState)(!0), 2),
                         f = d[0],
                         h = d[1],
-                        p = R((0, k.useState)(), 2),
+                        p = I((0, M.useState)(), 2),
                         v = p[0],
                         m = p[1],
-                        y = R((0, k.useState)(), 2),
+                        y = I((0, M.useState)(), 2),
                         b = y[0],
                         g = y[1];
-                    return ((0, k.useEffect)(function() {
+                    return ((0, M.useEffect)(function() {
                         if (a) {
                             null == u || u(void 0), h(!1);
                             return
                         }
-                        D(function() {
-                            return L(this, function(e) {
+                        F(function() {
+                            return G(this, function(e) {
                                 switch (e.label) {
                                     case 0:
-                                        return [4, Promise.all([D(function() {
+                                        return [4, Promise.all([F(function() {
                                             var e, t, n, r;
-                                            return L(this, function(a) {
+                                            return G(this, function(a) {
                                                 switch (a.label) {
                                                     case 0:
-                                                        return a.trys.push([0, 2, , 3]), [4, D(function() {
+                                                        return a.trys.push([0, 2, , 3]), [4, F(function() {
                                                             var e, t;
-                                                            return L(this, function(n) {
+                                                            return G(this, function(n) {
                                                                 return e = {
                                                                     withCredentials: !0,
-                                                                    url: "".concat(rK.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/user-settings-address")
-                                                                }, t = {}, [2, t3.httpService.get(e, t)]
+                                                                    url: "".concat(rZ.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/user-settings-address")
+                                                                }, t = {}, [2, t6.httpService.get(e, t)]
                                                             })
                                                         })()];
                                                     case 1:
@@ -9221,28 +9287,28 @@ function() {
                                                         return [2]
                                                 }
                                             })
-                                        })(), D(function() {
+                                        })(), F(function() {
                                             var e, t, n, r, a, i;
-                                            return L(this, function(o) {
+                                            return G(this, function(o) {
                                                 switch (o.label) {
                                                     case 0:
-                                                        return o.trys.push([0, 2, , 3]), [4, D(function() {
+                                                        return o.trys.push([0, 2, , 3]), [4, F(function() {
                                                             var e, t;
-                                                            return L(this, function(n) {
+                                                            return G(this, function(n) {
                                                                 return e = {
                                                                     withCredentials: !0,
-                                                                    url: "".concat(rK.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/user-location/approximate-location")
-                                                                }, t = {}, [2, t3.httpService.get(e, t)]
+                                                                    url: "".concat(rZ.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/user-location/approximate-location")
+                                                                }, t = {}, [2, t6.httpService.get(e, t)]
                                                             })
                                                         })()];
                                                     case 1:
-                                                        return n = (t = o.sent().data).countryCode, r = t.subdivision, a = t.city, i = t.postalCode, i_.sendUserPurchaseStatusEvent({
+                                                        return n = (t = o.sent().data).countryCode, r = t.subdivision, a = t.city, i = t.postalCode, iU.sendUserPurchaseStatusEvent({
                                                             triggerContext: l,
-                                                            status: i_.ENUM_PURCHASE_STATUS.PASSED_GET_APPROXIMATE_USER_LOCATION,
-                                                            viewName: i_.ENUM_VIEW_NAME.CREDIT_BALANCE_BIILLING_ADDRESS_FORM
-                                                        }), oM.some(function(e) {
+                                                            status: iU.ENUM_PURCHASE_STATUS.PASSED_GET_APPROXIMATE_USER_LOCATION,
+                                                            viewName: iU.ENUM_VIEW_NAME.CREDIT_BALANCE_BIILLING_ADDRESS_FORM
+                                                        }), oH.some(function(e) {
                                                             return e.code === n
-                                                        }) && (null == (e = oI[n]) ? void 0 : e.some(function(e) {
+                                                        }) && (null == (e = oW[n]) ? void 0 : e.some(function(e) {
                                                             return e.value === r
                                                         })) && g({
                                                             country: n,
@@ -9251,10 +9317,10 @@ function() {
                                                             postalCode: i
                                                         }), [3, 3];
                                                     case 2:
-                                                        return o.sent(), i_.sendUserPurchaseStatusEvent({
+                                                        return o.sent(), iU.sendUserPurchaseStatusEvent({
                                                             triggerContext: l,
-                                                            status: i_.ENUM_PURCHASE_STATUS.FAILED_GET_APPROXIMATE_USER_LOCATION,
-                                                            viewName: i_.ENUM_VIEW_NAME.CREDIT_BALANCE_BIILLING_ADDRESS_FORM
+                                                            status: iU.ENUM_PURCHASE_STATUS.FAILED_GET_APPROXIMATE_USER_LOCATION,
+                                                            viewName: iU.ENUM_VIEW_NAME.CREDIT_BALANCE_BIILLING_ADDRESS_FORM
                                                         }), [3, 3];
                                                     case 3:
                                                         return [2]
@@ -9266,12 +9332,12 @@ function() {
                                 }
                             })
                         })()
-                    }, [a, u]), f) ? null : (0, w.jsxs)("div", {
+                    }, [a, u]), f) ? null : (0, _.jsxs)("div", {
                         className: "billing-info-container",
-                        children: [(0, w.jsx)("h5", {
+                        children: [(0, _.jsx)("h5", {
                             className: "billing-info-title",
-                            children: c(sr) || sa
-                        }), (0, w.jsx)(st, {
+                            children: c(sd) || sf
+                        }), (0, _.jsx)(sl, {
                             processAddressSave: n,
                             initialAddress: null != (t = null != a ? a : v) ? t : b,
                             hasSavedAddress: void 0 !== v,
@@ -9282,8 +9348,8 @@ function() {
                             triggeringContext: l
                         })]
                     })
-                }, oU),
-                so = function(e) {
+                }, oD),
+                sp = function(e) {
                     var t = e.processAddressSave,
                         n = e.onUpdateAddress,
                         r = e.prefilledAddress,
@@ -9292,7 +9358,7 @@ function() {
                         o = e.hideSaveSection,
                         s = e.onSavedAddressLoaded,
                         u = e.triggeringContext;
-                    return (0, w.jsx)(si, {
+                    return (0, _.jsx)(sh, {
                         processAddressSave: t,
                         onUpdateAddress: n,
                         prefilledAddress: r,
@@ -9303,38 +9369,38 @@ function() {
                         triggeringContext: u
                     })
                 },
-                ss = window.PropTypes,
-                su = n.n(ss),
-                sl = n(611),
-                sc = n.n(sl),
-                sd = function() {
+                sv = window.PropTypes,
+                sm = n.n(sv),
+                sy = n(611),
+                sb = n.n(sy),
+                sg = function() {
                     if ("u" > typeof document) {
                         var e = document.querySelector('meta[name="page-meta"]');
                         return null == e ? void 0 : e.dataset.internalPageName
                     }
                 },
-                sf = ["JPY"];
+                sE = ["JPY"];
 
-            function sh(e) {
+            function sS(e) {
                 var t = function(e) {
                         var t, n = e.amount,
                             r = e.currencyCode,
                             a = e.tagClassName,
                             i = Math.abs(n),
                             o = "".concat(i).concat(r),
-                            s = sc()("price-tag", a);
+                            s = sb()("price-tag", a);
                         try {
-                            var u, l = (u = Intl.NumberFormat().resolvedOptions().locale).startsWith("ar-") ? (iB("PriceTag_ArabicLocaleTriggered"), u.replace("ar-", "en-")) : u,
+                            var u, l = (u = Intl.NumberFormat().resolvedOptions().locale).startsWith("ar-") ? (ij("PriceTag_ArabicLocaleTriggered"), u.replace("ar-", "en-")) : u,
                                 c = {
                                     style: "currency",
                                     currency: r,
                                     notation: "standard"
                                 };
-                            i >= 1e4 && !sf.includes(r) && (c.minimumFractionDigits = 0, c.maximumFractionDigits = 2, c.maximumSignificantDigits = 21, c.notation = "compact"), s.split(" ").includes("navbar-compact") && (c.maximumSignificantDigits = 4), o = Intl.NumberFormat(l, c).format(i)
+                            i >= 1e4 && !sE.includes(r) && (c.minimumFractionDigits = 0, c.maximumFractionDigits = 2, c.maximumSignificantDigits = 21, c.notation = "compact"), s.split(" ").includes("navbar-compact") && (c.maximumSignificantDigits = 4), o = Intl.NumberFormat(l, c).format(i)
                         } catch (e) {
-                            iL("PriceTag_NumberFormatLocaleException", {
+                            iG("PriceTag_NumberFormatLocaleException", {
                                 currencyCode: null === r ? "null" : void 0 === r ? "undefined" : "" === r ? "empty" : "string" == typeof r && /^[a-z]{3}$/i.test(r) ? r.toUpperCase() : "invalid",
-                                internalPageName: null != (t = sd()) ? t : "unknown"
+                                internalPageName: null != (t = sg()) ? t : "unknown"
                             })
                         }
                         return {
@@ -9350,26 +9416,26 @@ function() {
                     n = t.formattedAmount,
                     r = t.isNegative,
                     a = t.className;
-                return (0, w.jsxs)("div", {
+                return (0, _.jsxs)("div", {
                     className: "inline-flex items-center gap-xsmall",
-                    children: [r && (0, w.jsx)("span", {
+                    children: [r && (0, _.jsx)("span", {
                         className: a,
                         children: "-"
-                    }), (0, w.jsx)("span", {
+                    }), (0, _.jsx)("span", {
                         className: a,
                         children: n
                     })]
                 })
             }
-            sh.propTypes = {
-                amount: su().number.isRequired,
-                currencyCode: su().string.isRequired
+            sS.propTypes = {
+                amount: sm().number.isRequired,
+                currencyCode: sm().string.isRequired
             };
-            var sp = {
+            var sC = {
                     common: ["CommonUI.Controls", "CommonUI.Features", "IAPExperience.PurchaseError", "Feature.NotApproved", "Feature.PaymentRedeem", "Feature.Payment", "Feature.BillingAddress"],
                     feature: "Purchasing.RedeemGameCard"
                 },
-                sv = function(e) {
+                sw = function(e) {
                     var t = e.translate,
                         n = e.tax,
                         r = e.taxRate,
@@ -9377,53 +9443,53 @@ function() {
                         i = e.visible,
                         o = e.isLoading,
                         s = void 0 !== o && o,
-                        u = (0, k.useMemo)(function() {
+                        u = (0, M.useMemo)(function() {
                             return t("Label.Tax") || "Tax"
                         }, [t]),
-                        l = (0, k.useMemo)(function() {
+                        l = (0, M.useMemo)(function() {
                             return s || null == r || !a ? null : (100 * r).toFixed(2)
                         }, [r, s, a]),
-                        c = (0, k.useMemo)(function() {
+                        c = (0, M.useMemo)(function() {
                             return t("Description.TaxInfoTooltip") || "Tax is determined by billing information"
                         }, [t]);
-                    return void 0 === i || i ? (0, w.jsxs)("div", {
+                    return void 0 === i || i ? (0, _.jsxs)("div", {
                         className: "tax-line flex justify-between row-pad",
-                        children: [(0, w.jsxs)("span", {
+                        children: [(0, _.jsxs)("span", {
                             className: "flex items-center gap-xsmall bold",
-                            children: [u, l && " (".concat(l, "%)"), (0, w.jsx)(I.Tooltip, {
+                            children: [u, l && " (".concat(l, "%)"), (0, _.jsx)(D.Tooltip, {
                                 id: "tax-info-tooltip",
                                 placement: "right",
                                 content: c,
-                                children: (0, w.jsx)(ok, {
+                                children: (0, _.jsx)(oF, {
                                     name: "icon-regular-circle-i",
                                     size: "Large"
                                 })
                             })]
-                        }), a ? s ? (0, w.jsxs)("div", {
+                        }), a ? s ? (0, _.jsxs)("div", {
                             className: "calculating-tax",
-                            children: [(0, w.jsx)("span", {
+                            children: [(0, _.jsx)("span", {
                                 className: "loading-spinner"
-                            }), (0, w.jsx)("span", {
+                            }), (0, _.jsx)("span", {
                                 children: t("Label.CalculatingTax") || "Calculating tax..."
                             })]
-                        }) : n ? (0, w.jsx)(sh, {
+                        }) : n ? (0, _.jsx)(sS, {
                             amount: -1 * (n.amount || 0),
                             currencyCode: n.currencyCode
-                        }) : (0, w.jsx)("span", {
+                        }) : (0, _.jsx)("span", {
                             className: "text-placeholder",
                             children: "—"
-                        }) : (0, w.jsx)("span", {
+                        }) : (0, _.jsx)("span", {
                             className: "text-placeholder",
                             children: "—"
                         })]
                     }) : null
                 },
-                sm = R((0, I.createModal)(), 2),
-                sy = sm[0],
-                sb = sm[1],
-                sg = (0, M.withTranslations)(function(e) {
+                sx = I((0, D.createModal)(), 2),
+                sP = sx[0],
+                s_ = sx[1],
+                sT = (0, L.withTranslations)(function(e) {
                     var t = e.translate,
-                        n = oA(),
+                        n = oB(),
                         r = n.isPurchaseModalOpen,
                         a = n.isLoading,
                         i = n.creditBalance,
@@ -9443,30 +9509,30 @@ function() {
                         g = n.prefilledAddress,
                         E = n.isPurchasable,
                         S = n.setSavedUserAddress,
-                        C = R((0, k.useState)(!1), 2),
-                        x = C[0],
-                        P = C[1];
-                    (0, k.useEffect)(function() {
-                        r ? (sb.open(), i_.sendUserPurchaseFlowEvent({
-                            triggerContext: i_.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE,
+                        C = I((0, M.useState)(!1), 2),
+                        w = C[0],
+                        x = C[1];
+                    (0, M.useEffect)(function() {
+                        r ? (s_.open(), iU.sendUserPurchaseFlowEvent({
+                            triggerContext: iU.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE,
                             isMidPurchaseStep: !0,
-                            viewName: p ? i_.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITH_TAX : i_.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITHOUT_TAX,
-                            purchaseEventType: i_.ENUM_PURCHASE_EVENT_TYPE.VIEW_SHOWN
-                        })) : sb.close()
+                            viewName: p ? iU.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITH_TAX : iU.ENUM_VIEW_NAME.CREDIT_PACKAGE_PURCHASE_MODAL_WITHOUT_TAX,
+                            purchaseEventType: iU.ENUM_PURCHASE_EVENT_TYPE.VIEW_SHOWN
+                        })) : s_.close()
                     }, [r, p]);
-                    var _ = (0, k.useCallback)(function(e) {
-                            return D(function() {
+                    var P = (0, M.useCallback)(function(e) {
+                            return F(function() {
                                 var t;
-                                return L(this, function(n) {
+                                return G(this, function(n) {
                                     switch (n.label) {
                                         case 0:
                                             return n.trys.push([0, 2, , 3]), [4, v(e)];
                                         case 1:
-                                            return n.sent(), od(!0, p, !0), [3, 3];
+                                            return n.sent(), og(!0, p, !0), [3, 3];
                                         case 2:
-                                            return t = n.sent(), od(!1, p, !0), iD("Error_CreditConversion_ApiFailed", {
+                                            return t = n.sent(), og(!1, p, !0), iF("Error_CreditConversion_ApiFailed", {
                                                 call: "UpdateAddress",
-                                                statusCode: ox(t)
+                                                statusCode: ok(t)
                                             }, t), [3, 3];
                                         case 3:
                                             return [2]
@@ -9474,148 +9540,148 @@ function() {
                                 })
                             })()
                         }, [v, p]),
-                        T = (0, k.useCallback)(function() {
-                            p && P(!0), y().catch(function(e) {
-                                of(!1, p, !0), iD("Error_CreditConversion_ApiFailed", {
+                        T = (0, M.useCallback)(function() {
+                            p && x(!0), y().catch(function(e) {
+                                oE(!1, p, !0), iF("Error_CreditConversion_ApiFailed", {
                                     call: "ProcessPaymentAction",
-                                    statusCode: ox(e)
+                                    statusCode: ok(e)
                                 }, e)
-                            }), of(!0, p, !0)
+                            }), oE(!0, p, !0)
                         }, [p, y]);
-                    return (0, w.jsx)(sy, {
+                    return (0, _.jsx)(sP, {
                         id: "purchase-product-modal",
                         title: t("Heading.BuyRobuxWithCredit"),
                         onNeutral: b,
-                        body: (0, w.jsxs)("div", {
+                        body: (0, _.jsxs)("div", {
                             className: "flex flex-direction-column",
-                            children: [p && (0, w.jsxs)(O().Fragment, {
-                                children: [(0, w.jsx)("div", {
+                            children: [p && (0, _.jsxs)(B().Fragment, {
+                                children: [(0, _.jsx)("div", {
                                     className: "order-summary bold",
-                                    children: t(i0) || "Order Summary"
-                                }), (0, w.jsxs)("div", {
+                                    children: t(i7) || "Order Summary"
+                                }), (0, _.jsxs)("div", {
                                     className: "purchase-banner",
-                                    children: [(0, w.jsx)("span", {
+                                    children: [(0, _.jsx)("span", {
                                         className: "purchase-text",
-                                        children: t(i1) || "Robux purchased"
-                                    }), (0, w.jsxs)("span", {
+                                        children: t(i9) || "Robux purchased"
+                                    }), (0, _.jsxs)("span", {
                                         className: "robux-amount-container",
-                                        children: [(0, w.jsxs)("div", {
+                                        children: [(0, _.jsxs)("div", {
                                             className: "robux-amount",
-                                            children: [(0, w.jsxs)("span", {
+                                            children: [(0, _.jsxs)("span", {
                                                 className: "low-cogs-robux-amount-inline",
-                                                children: [(0, w.jsx)("span", {
+                                                children: [(0, _.jsx)("span", {
                                                     className: "icon-robux-28x28",
                                                     style: {
                                                         transform: "translateY(-2px)"
                                                     }
                                                 }), l]
-                                            }), (0, w.jsxs)("span", {
+                                            }), (0, _.jsxs)("span", {
                                                 className: "high-cogs-robux-amount-inline",
-                                                children: [(0, w.jsx)("span", {
+                                                children: [(0, _.jsx)("span", {
                                                     className: "icon-robux-gray-16x16",
                                                     style: {
                                                         transform: "translateY(-2px)"
                                                     }
-                                                }), i4[l]]
+                                                }), on[l]]
                                             })]
-                                        }), (0, w.jsx)("div", {
+                                        }), (0, _.jsx)("div", {
                                             className: "robux-amount-text",
-                                            children: t(i2) || "Includes up to 25% more Robux"
+                                            children: t(oe) || "Includes up to 25% more Robux"
                                         })]
                                     })]
                                 })]
-                            }, "purchase-banner-sections"), (0, w.jsxs)("div", {
+                            }, "purchase-banner-sections"), (0, _.jsxs)("div", {
                                 className: "available-credit flex justify-between row-pad",
-                                children: [(0, w.jsx)("span", {
+                                children: [(0, _.jsx)("span", {
                                     className: "bold",
                                     children: t("Label.AvailableCredit") || "Available Credit"
-                                }), (0, w.jsx)(sh, {
+                                }), (0, _.jsx)(sS, {
                                     amount: i,
                                     currencyCode: s
                                 })]
-                            }), (0, w.jsxs)("div", {
+                            }), (0, _.jsxs)("div", {
                                 className: "balance-due flex justify-between row-pad",
-                                children: [(0, w.jsx)("span", {
+                                children: [(0, _.jsx)("span", {
                                     className: "bold",
                                     children: (t("Label.BalanceDue") || "Balance Due:").replace(":", "")
-                                }), (0, w.jsx)(sh, {
+                                }), (0, _.jsx)(sS, {
                                     amount: -1 * o,
                                     currencyCode: s
                                 })]
-                            }), (0, w.jsx)(sv, {
+                            }), (0, _.jsx)(sw, {
                                 visible: p,
                                 translate: t,
                                 tax: c,
                                 taxRate: d,
                                 isLoading: f,
                                 taxDisplay: h
-                            }), (0, w.jsx)("div", {
+                            }), (0, _.jsx)("div", {
                                 className: "rbx-divider"
-                            }), (0, w.jsxs)("div", {
+                            }), (0, _.jsxs)("div", {
                                 className: "remaining-balance flex justify-between row-pad",
-                                children: [(0, w.jsx)("span", {
+                                children: [(0, _.jsx)("span", {
                                     className: "bold",
-                                    children: t(iV) || "Remaining Balance"
-                                }), (0, w.jsx)(sh, {
+                                    children: t(iZ) || "Remaining Balance"
+                                }), (0, _.jsx)(sS, {
                                     amount: i - o - (h && c ? c.amount : 0),
                                     currencyCode: s
                                 })]
-                            }), !p && (0, w.jsxs)("div", {
+                            }), !p && (0, _.jsxs)("div", {
                                 className: "purchase-prompt",
-                                children: [1 === u ? t("Message.Step1LargestAvailablePackageYouCanBuy") || "Largest package you can buy with your available credit:" : t("Message.Step2NextLargestPackage"), (0, w.jsxs)("span", {
+                                children: [1 === u ? t("Message.Step1LargestAvailablePackageYouCanBuy") || "Largest package you can buy with your available credit:" : t("Message.Step2NextLargestPackage"), (0, _.jsxs)("span", {
                                     className: "robux-amount-inline",
-                                    children: [" ", (0, w.jsx)("span", {
+                                    children: [" ", (0, _.jsx)("span", {
                                         className: "icon-robux-16x16",
                                         style: {
                                             transform: "translateY(-2px)"
                                         }
                                     }), l]
-                                }), ". ", t(iz)]
-                            }), p && (0, w.jsx)(O().Fragment, {
-                                children: (0, w.jsx)("div", {
+                                }), ". ", t(i2)]
+                            }), p && (0, _.jsx)(B().Fragment, {
+                                children: (0, _.jsx)("div", {
                                     className: "billing-info-section",
-                                    children: (0, w.jsx)(so, {
-                                        processAddressSave: x,
-                                        onUpdateAddress: _,
+                                    children: (0, _.jsx)(sp, {
+                                        processAddressSave: w,
+                                        onUpdateAddress: P,
                                         onTaxDisplayChange: m,
                                         prefilledAddress: g,
                                         onSavedAddressLoaded: S,
-                                        triggeringContext: i_.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE
+                                        triggeringContext: iU.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE
                                     })
                                 })
-                            }, "tax-flow-sections"), (0, w.jsx)("div", {
+                            }, "tax-flow-sections"), (0, _.jsx)("div", {
                                 className: "modal-footer-buttons flex justify-between mt-4",
-                                children: a ? (0, w.jsxs)("button", {
+                                children: a ? (0, _.jsxs)("button", {
                                     type: "button",
                                     className: "btn-growth-md btn-full-width mr-2 loading-button-container",
                                     disabled: !0,
-                                    children: [(0, w.jsx)("span", {
+                                    children: [(0, _.jsx)("span", {
                                         className: "loading-button-text",
-                                        children: t(iX)
-                                    }), (0, w.jsx)("span", {
+                                        children: t(i0)
+                                    }), (0, _.jsx)("span", {
                                         className: "spinner spinner-sm loading-button-spinner"
                                     })]
-                                }) : (0, w.jsx)(I.Button, {
-                                    variant: I.Button.variants.growth,
-                                    size: I.Button.sizes.medium,
-                                    width: I.Button.widths.full,
+                                }) : (0, _.jsx)(D.Button, {
+                                    variant: D.Button.variants.growth,
+                                    size: D.Button.sizes.medium,
+                                    width: D.Button.widths.full,
                                     onClick: T,
                                     isDisabled: !E,
                                     className: "mr-2",
-                                    children: t(iX)
+                                    children: t(i0)
                                 })
                             })]
                         }),
                         actionButtonShow: !1,
                         size: "md"
                     })
-                }, sp),
-                sE = R((0, I.createModal)(), 2),
-                sS = sE[0],
-                sC = sE[1],
-                sw = (0, M.withTranslations)(function(e) {
+                }, sC),
+                sA = I((0, D.createModal)(), 2),
+                sU = sA[0],
+                sN = sA[1],
+                sR = (0, L.withTranslations)(function(e) {
                     var t = e.translate,
-                        n = oA(),
+                        n = oB(),
                         r = n.isConvertModalOpen,
                         a = n.isLoading,
                         i = n.isPurchasable,
@@ -9634,37 +9700,37 @@ function() {
                         b = n.closeConvertModal,
                         g = n.prefilledAddress,
                         E = n.setSavedUserAddress,
-                        S = R((0, k.useState)(!1), 2),
+                        S = I((0, M.useState)(!1), 2),
                         C = S[0],
-                        x = S[1];
-                    (0, k.useEffect)(function() {
-                        r ? (sC.open(), i_.sendUserPurchaseFlowEvent({
-                            triggerContext: i_.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE,
+                        w = S[1];
+                    (0, M.useEffect)(function() {
+                        r ? (sN.open(), iU.sendUserPurchaseFlowEvent({
+                            triggerContext: iU.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE,
                             isMidPurchaseStep: !0,
-                            viewName: p ? i_.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITH_TAX : i_.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITHOUT_TAX,
-                            purchaseEventType: i_.ENUM_PURCHASE_EVENT_TYPE.VIEW_SHOWN
-                        })) : sC.close()
+                            viewName: p ? iU.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITH_TAX : iU.ENUM_VIEW_NAME.CREDIT_CONVERSION_MODAL_WITHOUT_TAX,
+                            purchaseEventType: iU.ENUM_PURCHASE_EVENT_TYPE.VIEW_SHOWN
+                        })) : sN.close()
                     }, [r, p]);
-                    var P = (0, k.useCallback)(function() {
-                            null == r$ || r$.dispatchEvent(new r$.CustomEvent("price-tag:render", {
+                    var x = (0, M.useCallback)(function() {
+                            null == r2 || r2.dispatchEvent(new r2.CustomEvent("price-tag:render", {
                                 detail: {
                                     targetSelector: ".fiat-price-tag"
                                 }
                             }))
                         }, []),
-                        _ = (0, k.useCallback)(function(e) {
-                            return D(function() {
+                        P = (0, M.useCallback)(function(e) {
+                            return F(function() {
                                 var t;
-                                return L(this, function(n) {
+                                return G(this, function(n) {
                                     switch (n.label) {
                                         case 0:
                                             return n.trys.push([0, 2, , 3]), [4, v(e)];
                                         case 1:
-                                            return n.sent(), od(!0, p, !1), [3, 3];
+                                            return n.sent(), og(!0, p, !1), [3, 3];
                                         case 2:
-                                            return t = n.sent(), od(!1, p, !1), iD("Error_CreditConversion_ApiFailed", {
+                                            return t = n.sent(), og(!1, p, !1), iF("Error_CreditConversion_ApiFailed", {
                                                 call: "UpdateAddress",
-                                                statusCode: ox(t)
+                                                statusCode: ok(t)
                                             }, t), [3, 3];
                                         case 3:
                                             return [2]
@@ -9672,100 +9738,100 @@ function() {
                                 })
                             })()
                         }, [p, v]),
-                        T = (0, k.useCallback)(function() {
-                            p && x(!0), y().catch(function(e) {
-                                of(!1, p, !1), iD("Error_CreditConversion_ApiFailed", {
+                        T = (0, M.useCallback)(function() {
+                            p && w(!0), y().catch(function(e) {
+                                oE(!1, p, !1), iF("Error_CreditConversion_ApiFailed", {
                                     call: "ProcessPaymentAction",
-                                    statusCode: ox(e)
+                                    statusCode: ok(e)
                                 }, e)
-                            }), of(!0, p, !1)
+                            }), oE(!0, p, !1)
                         }, [p, y]);
-                    return (0, w.jsx)(sS, {
+                    return (0, _.jsx)(sU, {
                         id: "convert-credit-modal",
                         title: t("Label.ConvertCreditSuccess"),
                         onNeutral: b,
-                        body: [p && (0, w.jsxs)(O().Fragment, {
-                            children: [(0, w.jsx)("div", {
+                        body: [p && (0, _.jsxs)(B().Fragment, {
+                            children: [(0, _.jsx)("div", {
                                 className: "order-summary bold",
-                                children: t(i0) || "Order Summary"
-                            }, "order-summary"), (0, w.jsxs)("div", {
+                                children: t(i7) || "Order Summary"
+                            }, "order-summary"), (0, _.jsxs)("div", {
                                 className: "purchase-banner",
-                                children: [(0, w.jsx)("span", {
+                                children: [(0, _.jsx)("span", {
                                     className: "purchase-text",
-                                    children: t(i1) || "Robux purchased"
-                                }), (0, w.jsxs)("span", {
+                                    children: t(i9) || "Robux purchased"
+                                }), (0, _.jsxs)("span", {
                                     className: "robux-amount-container",
-                                    children: [(0, w.jsxs)("div", {
+                                    children: [(0, _.jsxs)("div", {
                                         className: "robux-amount",
-                                        children: [(0, w.jsxs)("span", {
+                                        children: [(0, _.jsxs)("span", {
                                             className: "low-cogs-robux-amount-inline",
-                                            children: [(0, w.jsx)("span", {
+                                            children: [(0, _.jsx)("span", {
                                                 className: "icon-robux-28x28",
                                                 style: {
                                                     transform: "translateY(-2px)"
                                                 }
                                             }), u]
-                                        }), u > 5 && (0, w.jsxs)("span", {
+                                        }), u > 5 && (0, _.jsxs)("span", {
                                             className: "high-cogs-robux-amount-inline",
-                                            children: [(0, w.jsx)("span", {
+                                            children: [(0, _.jsx)("span", {
                                                 className: "icon-robux-gray-16x16",
                                                 style: {
                                                     transform: "translateY(-2px)"
                                                 }
                                             }), Math.floor(u / 1.25)]
                                         })]
-                                    }), (0, w.jsx)("div", {
+                                    }), (0, _.jsx)("div", {
                                         className: "robux-amount-text",
-                                        children: t(i2) || "Includes up to 25% more Robux"
+                                        children: t(oe) || "Includes up to 25% more Robux"
                                     })]
                                 })]
-                            }, "purchase-banner"), (0, w.jsxs)("div", {
+                            }, "purchase-banner"), (0, _.jsxs)("div", {
                                 className: "available-credit flex justify-between row-pad",
-                                children: [(0, w.jsx)("span", {
+                                children: [(0, _.jsx)("span", {
                                     className: "bold",
                                     children: t("Label.AvailableCredit") || "Available Credit"
-                                }), (0, w.jsx)(sh, {
+                                }), (0, _.jsx)(sS, {
                                     amount: o,
                                     currencyCode: s
                                 })]
-                            }, "available-credit"), (0, w.jsxs)("div", {
+                            }, "available-credit"), (0, _.jsxs)("div", {
                                 className: "convertible-credit flex justify-between row-pad",
-                                children: [(0, w.jsx)("span", {
+                                children: [(0, _.jsx)("span", {
                                     className: "bold",
-                                    children: t(iY) || "Convertible Credit"
-                                }), (0, w.jsx)(sh, {
+                                    children: t(i$) || "Convertible Credit"
+                                }), (0, _.jsx)(sS, {
                                     amount: o - (h && c ? c.amount : 0),
                                     currencyCode: s
                                 })]
-                            }, "convertible-credit"), (0, w.jsx)(sv, {
+                            }, "convertible-credit"), (0, _.jsx)(sw, {
                                 translate: t,
                                 tax: c,
                                 taxRate: d,
                                 isLoading: f,
                                 taxDisplay: h
-                            }, "tax-line"), (0, w.jsx)("div", {
+                            }, "tax-line"), (0, _.jsx)("div", {
                                 className: "rbx-divider"
-                            }, "divider"), (0, w.jsxs)("div", {
+                            }, "divider"), (0, _.jsxs)("div", {
                                 className: "remaining-balance flex justify-between row-pad",
-                                children: [(0, w.jsx)("span", {
+                                children: [(0, _.jsx)("span", {
                                     className: "bold",
-                                    children: t(iV) || "Remaining Balance"
-                                }), (0, w.jsx)(sh, {
+                                    children: t(iZ) || "Remaining Balance"
+                                }), (0, _.jsx)(sS, {
                                     amount: 0,
                                     currencyCode: s
                                 })]
-                            }), (0, w.jsx)("div", {
+                            }), (0, _.jsx)("div", {
                                 className: "billing-info-section",
-                                children: (0, w.jsx)(so, {
+                                children: (0, _.jsx)(sp, {
                                     processAddressSave: C,
-                                    onUpdateAddress: _,
+                                    onUpdateAddress: P,
                                     onTaxDisplayChange: m,
                                     prefilledAddress: g,
                                     onSavedAddressLoaded: E,
-                                    triggeringContext: i_.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE
+                                    triggeringContext: iU.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE
                                 })
                             }, "billing-info-section")]
-                        }, "tax-flow-sections"), !p && (0, w.jsx)("div", {
+                        }, "tax-flow-sections"), !p && (0, _.jsx)("div", {
                             className: "conversion-message",
                             style: {
                                 marginTop: "12px"
@@ -9779,130 +9845,130 @@ function() {
                                     remainingCreditBalance: "<span class='fiat-price-tag' style='margin-left: 0.25rem' data-amount=".concat(o, " data-currency-code=").concat(s, "></span>"),
                                     lineBreaker: "<br /><br />",
                                     robuxConversionAmount: '<span class="icon-robux-16x16" style="transform: translateY(-2px)"></span><b>'.concat(u, "</b>")
-                                }), " ").concat(t(iz))
+                                }), " ").concat(t(i2))
                             },
-                            ref: P
-                        }, "conversion-message-".concat(u, "-").concat(o)), (0, w.jsx)("div", {
+                            ref: x
+                        }, "conversion-message-".concat(u, "-").concat(o)), (0, _.jsx)("div", {
                             className: "modal-footer-buttons flex justify-between mt-4",
-                            children: a ? (0, w.jsxs)("button", {
+                            children: a ? (0, _.jsxs)("button", {
                                 type: "button",
                                 className: "btn-growth-md btn-full-width mr-2 loading-button-container",
                                 disabled: !0,
-                                children: [(0, w.jsx)("span", {
+                                children: [(0, _.jsx)("span", {
                                     className: "loading-button-text",
-                                    children: t(iq)
-                                }), (0, w.jsx)("span", {
+                                    children: t(i1)
+                                }), (0, _.jsx)("span", {
                                     className: "spinner spinner-sm loading-button-spinner"
                                 })]
-                            }) : (0, w.jsx)(I.Button, {
-                                variant: I.Button.variants.growth,
-                                size: I.Button.sizes.medium,
-                                width: I.Button.widths.full,
+                            }) : (0, _.jsx)(D.Button, {
+                                variant: D.Button.variants.growth,
+                                size: D.Button.sizes.medium,
+                                width: D.Button.widths.full,
                                 onClick: T,
                                 isDisabled: !i,
                                 className: "mr-2",
-                                children: t(iq)
+                                children: t(i1)
                             })
                         }, "modal-footer-buttons")],
                         actionButtonShow: !1,
                         size: "md"
                     })
-                }, sp),
-                sx = function(e) {
+                }, sC),
+                sk = function(e) {
                     var t = e.systemFeedbackService,
                         n = e.translate,
                         r = e.onSuccess,
-                        a = (0, k.useRef)(null),
+                        a = (0, M.useRef)(null),
                         i = function() {
-                            var e = oA().startCreditConversionFlow;
-                            return (0, k.useEffect)(function() {
+                            var e = oB().startCreditConversionFlow;
+                            return (0, M.useEffect)(function() {
                                 a.current = e
-                            }, [e]), (0, w.jsxs)(k.Fragment, {
-                                children: [(0, w.jsx)(sg, {}), (0, w.jsx)(sw, {})]
+                            }, [e]), (0, _.jsxs)(M.Fragment, {
+                                children: [(0, _.jsx)(sT, {}), (0, _.jsx)(sR, {})]
                             })
                         };
                     return [function() {
-                        return (0, w.jsx)(oT, {
+                        return (0, _.jsx)(oM, {
                             systemFeedbackService: t,
                             translate: n,
                             onSuccess: r,
-                            children: (0, w.jsx)(i, {})
+                            children: (0, _.jsx)(i, {})
                         })
                     }, function(e) {
                         var t;
                         null == (t = a.current) || t.call(a, e)
                     }]
                 },
-                sP = function() {
-                    var e = R((0, I.createModal)(), 2),
+                sO = function() {
+                    var e = I((0, D.createModal)(), 2),
                         t = e[0],
                         n = e[1],
-                        r = (0, k.useRef)(null),
-                        a = (0, k.useRef)(null);
+                        r = (0, M.useRef)(null),
+                        a = (0, M.useRef)(null);
                     return [function(e) {
                         var i = e.translate,
                             o = e.systemFeedbackService,
                             s = e.onSuccess,
-                            u = iG(),
-                            l = R((0, k.useState)(!1), 2),
+                            u = iK(!0),
+                            l = I((0, M.useState)(!1), 2),
                             c = l[0],
                             d = l[1],
-                            f = R((0, k.useState)(void 0), 2),
+                            f = I((0, M.useState)(void 0), 2),
                             h = f[0],
                             p = f[1],
-                            v = R((0, k.useState)(void 0), 2),
+                            v = I((0, M.useState)(void 0), 2),
                             m = v[0],
                             y = v[1],
-                            b = R((0, k.useState)(void 0), 2),
+                            b = I((0, M.useState)(void 0), 2),
                             g = b[0],
                             E = b[1],
-                            S = R((0, k.useState)(0), 2),
+                            S = I((0, M.useState)(0), 2),
                             C = S[0],
-                            x = S[1],
-                            P = R((0, k.useState)(void 0), 2),
-                            _ = P[0],
-                            T = P[1],
-                            A = R((0, k.useState)(0), 2),
+                            w = S[1],
+                            x = I((0, M.useState)(void 0), 2),
+                            P = x[0],
+                            T = x[1],
+                            A = I((0, M.useState)(0), 2),
                             U = A[0],
                             N = A[1],
-                            M = R((0, k.useState)(""), 2),
-                            B = M[0],
-                            j = M[1],
-                            F = R((0, k.useState)(!1), 2),
-                            G = F[0],
-                            W = F[1],
-                            H = R((0, k.useState)(void 0), 2),
+                            R = I((0, M.useState)(""), 2),
+                            k = R[0],
+                            O = R[1],
+                            L = I((0, M.useState)(!1), 2),
+                            j = L[0],
+                            W = L[1],
+                            H = I((0, M.useState)(void 0), 2),
                             V = H[0],
                             Y = H[1],
-                            X = R((0, k.useState)(!1), 2),
+                            X = I((0, M.useState)(!1), 2),
                             q = X[0],
                             z = X[1],
-                            K = R((0, k.useState)(!1), 2),
+                            K = I((0, M.useState)(!1), 2),
                             Q = (K[0], K[1]),
-                            J = R((0, k.useState)(!1), 2),
+                            J = I((0, M.useState)(!1), 2),
                             Z = J[0],
                             $ = J[1],
-                            ee = R((0, k.useState)(!1), 2),
+                            ee = I((0, M.useState)(!1), 2),
                             et = ee[0],
                             en = ee[1],
-                            er = R((0, k.useState)(!1), 2),
+                            er = I((0, M.useState)(!1), 2),
                             ea = er[0],
                             ei = er[1],
-                            eo = R((0, k.useState)(!1), 2),
+                            eo = I((0, M.useState)(!1), 2),
                             es = eo[0],
                             eu = eo[1],
-                            el = R((0, k.useState)(void 0), 2),
+                            el = I((0, M.useState)(void 0), 2),
                             ec = el[0],
                             ed = el[1],
-                            ef = (0, k.useCallback)(function(e) {
-                                return D(function() {
+                            ef = (0, M.useCallback)(function(e) {
+                                return F(function() {
                                     var t, n, r, a, i;
-                                    return L(this, function(o) {
+                                    return G(this, function(o) {
                                         switch (o.label) {
                                             case 0:
-                                                return o.trys.push([0, 2, 3, 4]), z(!0), [4, ou(u, e)];
+                                                return o.trys.push([0, 2, 3, 4]), z(!0), [4, om(u, e)];
                                             case 1:
-                                                return (t = o.sent().data).isSuccess && (d(t.robloxManagedTax), p(t.checkoutSessionId), y(t.providerPayload.CheckoutSessionToken), Q(t.hasBillingAddress), void 0 !== t.taxRate && E(t.taxRate), x(null != (n = t.providerPayload.RobuxConversionAmount) ? n : 0), T(null != (r = t.providerPayload.StrikethroughRobuxConversionAmount) ? r : void 0), N(null != (a = t.providerPayload.AvailableCreditBalance) ? a : 0), j(null != (i = t.providerPayload.CurrencyCode) ? i : ""), Y(iH(t.providerPayload.TaxAmount, t.providerPayload.CurrencyCode, t.hasBillingAddress || void 0 !== e)), ol(!0, t.robloxManagedTax, !1, null !== t.taxRate)), [3, 4];
+                                                return (t = o.sent().data).isSuccess && (d(t.robloxManagedTax), p(t.checkoutSessionId), y(t.providerPayload.CheckoutSessionToken), Q(t.hasBillingAddress), void 0 !== t.taxRate && E(t.taxRate), w(null != (n = t.providerPayload.RobuxConversionAmount) ? n : 0), T(null != (r = t.providerPayload.StrikethroughRobuxConversionAmount) ? r : void 0), N(null != (a = t.providerPayload.AvailableCreditBalance) ? a : 0), O(null != (i = t.providerPayload.CurrencyCode) ? i : ""), Y(iJ(t.providerPayload.TaxAmount, t.providerPayload.CurrencyCode, t.hasBillingAddress || void 0 !== e)), oy(!0, t.robloxManagedTax, !1, null !== t.taxRate)), [3, 4];
                                             case 2:
                                                 return o.sent(), eu(!0), [3, 4];
                                             case 3:
@@ -9913,53 +9979,53 @@ function() {
                                     })
                                 })()
                             }, [u]);
-                        (0, k.useEffect)(function() {
+                        (0, M.useEffect)(function() {
                             r.current = ed, a.current = ef
-                        }, [ef]), (0, k.useEffect)(function() {
+                        }, [ef]), (0, M.useEffect)(function() {
                             var e = U > 0 && C > 0;
-                            ei(!es && (!c || G && !q) && e)
-                        }, [U, C, c, G, q, es]);
-                        var eh = (0, k.useCallback)(function(e) {
-                                return D(function() {
+                            ei(!es && (!c || j && !q) && e)
+                        }, [U, C, c, j, q, es]);
+                        var eh = (0, M.useCallback)(function(e) {
+                                return F(function() {
                                     var t, n, r, a, i, o, s, u, l;
-                                    return L(this, function(d) {
+                                    return G(this, function(d) {
                                         switch (d.label) {
                                             case 0:
                                                 if (d.trys.push([0, 2, , 3]), !h) return [2];
-                                                return z(!0), [4, op(e, h)];
+                                                return z(!0), [4, oC(e, h)];
                                             case 1:
-                                                return r = (n = (t = d.sent().data).providerPayload).AvailableCreditBalance, a = n.CurrencyCode, i = n.TaxAmount, o = n.CheckoutSessionToken, s = n.RobuxConversionAmount, u = n.StrikethroughRobuxConversionAmount, n.TotalDue, l = t.taxRate, x(null != s ? s : 0), T(null != u ? u : void 0), N(r), j(a), Y(iH(i, a, !0)), E(l), y(o), z(!1), od(!0, c, !1), [3, 3];
+                                                return r = (n = (t = d.sent().data).providerPayload).AvailableCreditBalance, a = n.CurrencyCode, i = n.TaxAmount, o = n.CheckoutSessionToken, s = n.RobuxConversionAmount, u = n.StrikethroughRobuxConversionAmount, n.TotalDue, l = t.taxRate, w(null != s ? s : 0), T(null != u ? u : void 0), N(r), O(a), Y(iJ(i, a, !0)), E(l), y(o), z(!1), og(!0, c, !1), [3, 3];
                                             case 2:
-                                                return d.sent(), eu(!0), od(!1, c, !1), [3, 3];
+                                                return d.sent(), eu(!0), og(!1, c, !1), [3, 3];
                                             case 3:
                                                 return [2]
                                         }
                                     })
                                 })()
                             }, [h, c]),
-                            ep = (0, k.useCallback)(function(e) {
+                            ep = (0, M.useCallback)(function(e) {
                                 W(e)
                             }, []),
-                            ev = (0, k.useCallback)(function(e, t) {
+                            ev = (0, M.useCallback)(function(e, t) {
                                 var n = !t;
-                                e ? (o.success(i(n ? iJ : iK)), s && s(n)) : o.warning(i(n ? iZ : iQ) || i(i$) || "Something went wrong! Please try again later.", 200, 5e3)
+                                e ? (o.success(i(n ? i5 : i3)), s && s(n)) : o.warning(i(n ? i6 : i4) || i(i8) || "Something went wrong! Please try again later.", 200, 5e3)
                             }, [o, i, s]),
-                            em = (0, k.useCallback)(function(e, t) {
-                                o.warning(e, 200, 5e3), n.close(), t && r$ && (r$.location.href = t3.urlService.getAbsoluteUrl("/upgrades/robux"))
+                            em = (0, M.useCallback)(function(e, t) {
+                                o.warning(e, 200, 5e3), n.close(), t && r2 && (r2.location.href = t6.urlService.getAbsoluteUrl("/upgrades/robux"))
                             }, [o]),
-                            ey = (0, k.useCallback)(function() {
-                                return D(function() {
+                            ey = (0, M.useCallback)(function() {
+                                return F(function() {
                                     var e;
-                                    return L(this, function(t) {
+                                    return G(this, function(t) {
                                         switch (t.label) {
                                             case 0:
                                                 c && $(!0), en(!0), t.label = 1;
                                             case 1:
                                                 if (t.trys.push([1, 6, 7, 8]), !m) return [3, 3];
-                                                return [4, iW(function() {
-                                                    return ov(0, "", "", m, null == u ? void 0 : u.id, h)
+                                                return [4, iQ(function() {
+                                                    return ow(0, "", "", m, null == u ? void 0 : u.id, h)
                                                 }, {
-                                                    failedStatusPrefix: i3,
+                                                    failedStatusPrefix: ot,
                                                     onStatusError: function() {
                                                         ev(!1, 0), en(!1)
                                                     },
@@ -9970,10 +10036,10 @@ function() {
                                             case 2:
                                                 return t.sent(), [3, 5];
                                             case 3:
-                                                return [4, iW(function() {
-                                                    return os(0)
+                                                return [4, iQ(function() {
+                                                    return ov(0)
                                                 }, {
-                                                    failedStatusPrefix: i3,
+                                                    failedStatusPrefix: ot,
                                                     onStatusError: function() {
                                                         ev(!1, 0), en(!1)
                                                     },
@@ -9985,14 +10051,14 @@ function() {
                                             case 4:
                                                 t.sent(), t.label = 5;
                                             case 5:
-                                                return of(!0, c, !1), [3, 8];
+                                                return oE(!0, c, !1), [3, 8];
                                             case 6:
-                                                if (e = t.sent(), of(!1, c, !1), oy(e)) return em(og({
+                                                if (e = t.sent(), oE(!1, c, !1), oP(e)) return em(oT({
                                                     translate: i,
                                                     violation: e.data.failureReason,
                                                     timeoutDurationInMinutes: e.data.expirationTimeInMinutes
-                                                }), !1), oo("ProcessPayment_EconomicRestriction"), [2];
-                                                return em(i(i$) || "Something went wrong! Please try again later.", !0), oo("ProcessPayment_Unexpected"), [3, 8];
+                                                }), !1), op("ProcessPayment_EconomicRestriction"), [2];
+                                                return em(i(i8) || "Something went wrong! Please try again later.", !0), op("ProcessPayment_Unexpected"), [3, 8];
                                             case 7:
                                                 return en(!1), [7];
                                             case 8:
@@ -10001,109 +10067,109 @@ function() {
                                     })
                                 })()
                             }, [c, m, null == u ? void 0 : u.id, h, ev, em, i]);
-                        return (0, w.jsx)(t, {
+                        return (0, _.jsx)(t, {
                             id: "convert-credit-modal",
                             title: i("Heading.ConvertCreditToRobux") || "Convert credit to Robux",
                             onNeutral: function() {
                                 return n.close()
                             },
-                            body: [(0, w.jsx)("div", {
+                            body: [(0, _.jsx)("div", {
                                 className: "order-summary bold",
-                                children: i(i0) || "Order Summary"
-                            }, "order-summary"), (0, w.jsxs)("div", {
+                                children: i(i7) || "Order Summary"
+                            }, "order-summary"), (0, _.jsxs)("div", {
                                 className: "purchase-banner",
-                                children: [(0, w.jsx)("span", {
+                                children: [(0, _.jsx)("span", {
                                     className: "purchase-text",
-                                    children: i(i1) || "Robux purchased"
-                                }), (0, w.jsx)("span", {
+                                    children: i(i9) || "Robux purchased"
+                                }), (0, _.jsx)("span", {
                                     className: "robux-amount-container",
-                                    children: (0, w.jsxs)("div", {
+                                    children: (0, _.jsxs)("div", {
                                         className: "robux-amount",
-                                        children: [(0, w.jsxs)("span", {
+                                        children: [(0, _.jsxs)("span", {
                                             className: "low-cogs-robux-amount-inline",
-                                            children: [(0, w.jsx)("span", {
+                                            children: [(0, _.jsx)("span", {
                                                 className: "icon-robux-28x28",
                                                 style: {
                                                     transform: "translateY(-2px)"
                                                 }
                                             }), C]
-                                        }), C > (null != _ ? _ : Math.floor(C / 1.25)) && (0, w.jsxs)("span", {
+                                        }), C > (null != P ? P : Math.floor(C / 1.25)) && (0, _.jsxs)("span", {
                                             className: "high-cogs-robux-amount-inline",
-                                            children: [(0, w.jsx)("span", {
+                                            children: [(0, _.jsx)("span", {
                                                 className: "icon-robux-gray-16x16",
                                                 style: {
                                                     transform: "translateY(-2px)"
                                                 }
-                                            }), null != _ ? _ : Math.floor(C / 1.25)]
+                                            }), null != P ? P : Math.floor(C / 1.25)]
                                         })]
                                     })
                                 })]
-                            }, "purchase-banner"), (0, w.jsxs)("div", {
+                            }, "purchase-banner"), (0, _.jsxs)("div", {
                                 className: "available-credit flex justify-between row-pad",
-                                children: [(0, w.jsx)("span", {
+                                children: [(0, _.jsx)("span", {
                                     className: "bold",
                                     children: i("Label.AvailableCredit") || "Available Credit"
-                                }), (0, w.jsx)(sh, {
+                                }), (0, _.jsx)(sS, {
                                     amount: U,
-                                    currencyCode: B
+                                    currencyCode: k
                                 })]
-                            }, "available-credit"), c && (0, w.jsxs)(O().Fragment, {
-                                children: [(0, w.jsx)(sv, {
+                            }, "available-credit"), c && (0, _.jsxs)(B().Fragment, {
+                                children: [(0, _.jsx)(sw, {
                                     translate: i,
                                     tax: V,
                                     taxRate: g,
                                     isLoading: q,
-                                    taxDisplay: G
-                                }, "tax-line"), (0, w.jsxs)("div", {
+                                    taxDisplay: j
+                                }, "tax-line"), (0, _.jsxs)("div", {
                                     className: "convertible-credit flex justify-between row-pad",
-                                    children: [(0, w.jsx)("span", {
+                                    children: [(0, _.jsx)("span", {
                                         className: "bold",
-                                        children: i(iY) || "Convertible Credit"
-                                    }), (0, w.jsx)(sh, {
-                                        amount: U - (G && V ? V.amount : 0),
-                                        currencyCode: B
+                                        children: i(i$) || "Convertible Credit"
+                                    }), (0, _.jsx)(sS, {
+                                        amount: U - (j && V ? V.amount : 0),
+                                        currencyCode: k
                                     })]
                                 }, "convertible-credit")]
-                            }, "tax-flow-sections"), (0, w.jsx)("div", {
+                            }, "tax-flow-sections"), (0, _.jsx)("div", {
                                 className: "rbx-divider"
-                            }, "divider"), (0, w.jsxs)("div", {
+                            }, "divider"), (0, _.jsxs)("div", {
                                 className: "remaining-balance flex justify-between row-pad",
-                                children: [(0, w.jsx)("span", {
+                                children: [(0, _.jsx)("span", {
                                     className: "bold",
-                                    children: i(iV) || "Remaining balance"
-                                }), (0, w.jsx)(sh, {
+                                    children: i(iZ) || "Remaining balance"
+                                }), (0, _.jsx)(sS, {
                                     amount: 0,
-                                    currencyCode: B
+                                    currencyCode: k
                                 })]
-                            }, "remaining-balance"), c && (0, w.jsx)("div", {
+                            }, "remaining-balance"), c && (0, _.jsx)("div", {
                                 className: "billing-info-section",
-                                children: (0, w.jsx)(so, {
+                                children: (0, _.jsx)(sp, {
                                     processAddressSave: Z,
                                     onUpdateAddress: eh,
                                     prefilledAddress: ec,
                                     onTaxDisplayChange: ep,
-                                    triggeringContext: i_.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE
+                                    triggeringContext: iU.ENUM_TRIGGERING_CONTEXT.WEB_REDEEM_PAGE
                                 })
-                            }, "billing-info-section"), (0, w.jsx)("div", {
+                            }, "billing-info-section"), (0, _.jsx)("div", {
                                 className: "modal-footer-buttons flex justify-between mt-4",
-                                children: et ? (0, w.jsxs)("button", {
+                                children: et ? (0, _.jsxs)("button", {
                                     type: "button",
                                     className: "btn-growth-md btn-full-width mr-2 loading-button-container",
                                     disabled: !0,
-                                    children: [(0, w.jsx)("span", {
+                                    children: [(0, _.jsx)("span", {
                                         className: "loading-button-text",
-                                        children: i(iq)
-                                    }), (0, w.jsx)("span", {
+                                        children: i(i1)
+                                    }), (0, _.jsx)("span", {
                                         className: "spinner spinner-sm loading-button-spinner"
                                     })]
-                                }) : (0, w.jsx)(I.Button, {
-                                    variant: I.Button.variants.growth,
-                                    size: I.Button.sizes.medium,
-                                    width: I.Button.widths.full,
+                                }) : (0, _.jsx)(D.Button, {
+                                    variant: D.Button.variants.growth,
+                                    size: D.Button.sizes.medium,
+                                    width: D.Button.widths.full,
                                     onClick: ey,
                                     isDisabled: !ea,
                                     className: "mr-2",
-                                    children: i(iq)
+                                    children: i(i1)
                                 })
                             }, "modal-footer-buttons")],
                             actionButtonShow: !1,
@@ -10119,7 +10185,7 @@ function() {
                         }
                     }]
                 },
-                s_ = function(e) {
+                sI = function(e) {
                     var t = e.translate,
                         n = e.systemFeedbackService,
                         r = e.showConvertButton,
@@ -10129,7 +10195,7 @@ function() {
                         s = e.setZeroBalance,
                         u = t("Heading.SavedCreditCard.RobloxCredit"),
                         l = t("Label.SavedCreditCard.Balance"),
-                        c = R(sx({
+                        c = I(sk({
                             systemFeedbackService: n,
                             translate: t,
                             onSuccess: function(e) {
@@ -10138,95 +10204,95 @@ function() {
                         }), 2),
                         d = c[0],
                         f = c[1],
-                        h = R(sP(), 2),
+                        h = I(sO(), 2),
                         p = h[0],
                         v = h[1];
-                    return (0, w.jsxs)("div", {
+                    return (0, _.jsxs)("div", {
                         className: "roblox-credit-container",
-                        children: [(0, w.jsx)(d, {}), o && (0, w.jsx)(p, {
+                        children: [(0, _.jsx)(d, {}), o && (0, _.jsx)(p, {
                             systemFeedbackService: n,
                             translate: t,
                             onSuccess: function() {
                                 s()
                             }
-                        }), (0, w.jsxs)("div", {
+                        }), (0, _.jsxs)("div", {
                             className: "roblox-credit-header-container",
-                            children: [(0, w.jsx)("span", {
-                                className: "payment-method-image cardIcon ".concat(t6("robloxCredit"))
-                            }), (0, w.jsx)("div", {
+                            children: [(0, _.jsx)("span", {
+                                className: "payment-method-image cardIcon ".concat(t9("robloxCredit"))
+                            }), (0, _.jsx)("div", {
                                 className: "roblox-credit-header text-emphasis",
                                 children: u
                             })]
-                        }), (0, w.jsxs)("div", {
+                        }), (0, _.jsxs)("div", {
                             className: "roblox-credit-balance",
-                            children: [(0, w.jsx)("div", {
+                            children: [(0, _.jsx)("div", {
                                 className: "balance-prefix",
                                 children: l
-                            }), (0, w.jsx)(sh, {
+                            }), (0, _.jsx)(sS, {
                                 amount: a,
                                 currencyCode: i
                             })]
-                        }), r ? (0, w.jsx)(I.Button, {
+                        }), r ? (0, _.jsx)(D.Button, {
                             className: "convert-to-robux-button btn-secondary-md",
                             onClick: function() {
-                                (0, V.fireEvent)(ns), o ? v.open() : f()
+                                (0, q.fireEvent)(nc), o ? v.open() : f()
                             },
                             children: t("Heading.SavedCreditCard.ConvertToRobux")
                         }) : null]
                     })
                 },
-                sT = function(e) {
+                sM = function(e) {
                     var t = e.translate,
                         n = e.systemFeedbackService,
-                        r = R((0, k.useState)(!0), 2),
+                        r = I((0, M.useState)(!0), 2),
                         a = r[0],
                         i = r[1],
-                        o = R((0, k.useState)(!1), 2),
+                        o = I((0, M.useState)(!1), 2),
                         s = o[0],
                         u = o[1],
-                        l = R((0, k.useState)(!1), 2),
+                        l = I((0, M.useState)(!1), 2),
                         c = l[0],
                         d = l[1],
-                        f = R((0, k.useState)(0), 2),
+                        f = I((0, M.useState)(0), 2),
                         h = f[0],
                         p = f[1],
-                        v = R((0, k.useState)(0), 2),
+                        v = I((0, M.useState)(0), 2),
                         m = v[0],
                         y = v[1],
-                        b = R((0, k.useState)("USD"), 2),
+                        b = I((0, M.useState)("USD"), 2),
                         g = b[0],
                         E = b[1],
-                        S = R((0, k.useState)(!1), 2),
+                        S = I((0, M.useState)(!1), 2),
                         C = S[0],
-                        x = S[1],
-                        P = t("Heading.SavedCreditCard.OtherPaymentMethods");
-                    return ((0, k.useEffect)(function() {
-                        D(function() {
+                        w = S[1],
+                        x = t("Heading.SavedCreditCard.OtherPaymentMethods");
+                    return ((0, M.useEffect)(function() {
+                        F(function() {
                             var e, t, r, a, o, s, l;
-                            return L(this, function(c) {
+                            return G(this, function(c) {
                                 switch (c.label) {
                                     case 0:
                                         i(!0), c.label = 1;
                                     case 1:
-                                        return c.trys.push([1, 3, , 4]), [4, n1()];
+                                        return c.trys.push([1, 3, , 4]), [4, n4()];
                                     case 2:
-                                        return t = (e = R.apply(void 0, [c.sent(), 6]))[0], r = e[1], a = e[2], o = e[3], s = e[4], l = e[5], u(t), d(r), p(a), y(o), E(s), x(l), [3, 4];
+                                        return t = (e = I.apply(void 0, [c.sent(), 6]))[0], r = e[1], a = e[2], o = e[3], s = e[4], l = e[5], u(t), d(r), p(a), y(o), E(s), w(l), [3, 4];
                                     case 3:
-                                        return c.sent(), n.warning(ra), [3, 4];
+                                        return c.sent(), n.warning(rs), [3, 4];
                                     case 4:
                                         return i(!1), [2]
                                 }
                             })
                         })()
-                    }, [m]), s) ? (0, w.jsx)("div", {
+                    }, [m]), s) ? (0, _.jsx)("div", {
                         className: "other-payment-methods-container"
-                    }) : (0, w.jsxs)("div", {
+                    }) : (0, _.jsxs)("div", {
                         className: "other-payment-methods-container",
-                        children: [(0, w.jsx)("h5", {
-                            children: P
-                        }), a ? (0, w.jsx)("span", {
+                        children: [(0, _.jsx)("h5", {
+                            children: x
+                        }), a ? (0, _.jsx)("span", {
                             className: "spinner spinner-default"
-                        }) : (0, w.jsx)(s_, {
+                        }) : (0, _.jsx)(sI, {
                             translate: t,
                             systemFeedbackService: n,
                             showConvertButton: c,
@@ -10240,81 +10306,81 @@ function() {
                         })]
                     })
                 },
-                sA = R((h = (f = R((0, I.createModal)(), 2))[0], [function(e) {
+                sB = I((h = (f = I((0, D.createModal)(), 2))[0], [function(e) {
                     var t = e.translate,
                         n = e.systemFeedbackService,
                         r = e.onSuccess,
                         a = e.stripeEmail,
                         i = e.robloxEmail,
-                        o = (0, eo.useStripe)(),
-                        s = (0, eo.useElements)(),
-                        u = R((0, k.useState)(!1), 2),
+                        o = (0, el.useStripe)(),
+                        s = (0, el.useElements)(),
+                        u = I((0, M.useState)(!1), 2),
                         l = u[0],
                         c = u[1],
-                        d = R((0, k.useState)(!1), 2),
+                        d = I((0, M.useState)(!1), 2),
                         f = d[0],
                         v = d[1],
-                        m = R((0, k.useState)("" !== a ? a : i), 2),
+                        m = I((0, M.useState)("" !== a ? a : i), 2),
                         y = m[0],
                         b = m[1],
-                        g = R((0, k.useState)(null), 2),
+                        g = I((0, M.useState)(null), 2),
                         E = g[0],
                         S = g[1],
                         C = "",
-                        P = t("Heading.SavedCreditCard.AddPaymentMethod"),
-                        _ = function() {
-                            return D(function() {
-                                return L(this, function(e) {
+                        w = t("Heading.SavedCreditCard.AddPaymentMethod"),
+                        x = function() {
+                            return F(function() {
+                                return G(this, function(e) {
                                     switch (e.label) {
                                         case 0:
                                             var t, n;
-                                            return e.trys.push([0, 2, , 3]), (0, V.fireEvent)(nk), [4, (t = nZ.Stripe, n = C, D(function() {
+                                            return e.trys.push([0, 2, , 3]), (0, q.fireEvent)(nM), [4, (t = n1.Stripe, n = C, F(function() {
                                                 var e;
-                                                return L(this, function(r) {
+                                                return G(this, function(r) {
                                                     return e = {
                                                         withCredentials: !0,
-                                                        url: "".concat(x.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-profile/by-provider-id/").concat(t, "/").concat(n)
-                                                    }, [2, t3.httpService.get(e, {
+                                                        url: "".concat(T.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-profile/by-provider-id/").concat(t, "/").concat(n)
+                                                    }, [2, t6.httpService.get(e, {
                                                         paymentProvider: t,
                                                         providerPaymentProfileId: n
                                                     })]
                                                 })
                                             })())];
                                         case 1:
-                                            if (e.sent()) return (0, V.fireEvent)(nO), [2, !0];
+                                            if (e.sent()) return (0, q.fireEvent)(nB), [2, !0];
                                             return [3, 3];
                                         case 2:
-                                            return e.sent(), (0, V.fireEvent)(nI), [3, 3];
+                                            return e.sent(), (0, q.fireEvent)(nD), [3, 3];
                                         case 3:
                                             return [2, !1]
                                     }
                                 })
                             })()
                         },
-                        T = function(e, a, i) {
-                            return D(function() {
-                                return L(this, function(o) {
+                        P = function(e, a, i) {
+                            return F(function() {
+                                return G(this, function(o) {
                                     switch (o.label) {
                                         case 0:
                                             return o.trys.push([0, 2, , 3]), [4, e()];
                                         case 1:
                                             if (o.sent()) return n.success(t("Response.SavedCreditCard.SavePaymentMethodSuccess")), r(), c(!1), p.close(), [2];
-                                            if (0 === i) return (0, V.fireEvent)(nH), n.warning(t(rr)), c(!1), p.close(), [2];
+                                            if (0 === i) return (0, q.fireEvent)(nX), n.warning(t(ro)), c(!1), p.close(), [2];
                                             return setTimeout(function() {
-                                                T(e, a, i - 1)
+                                                P(e, a, i - 1)
                                             }, a), [3, 3];
                                         case 2:
-                                            return o.sent(), (0, V.fireEvent)(nI), [3, 3];
+                                            return o.sent(), (0, q.fireEvent)(nD), [3, 3];
                                         case 3:
                                             return [2]
                                     }
                                 })
                             })()
                         };
-                    return (0, w.jsx)(h, {
+                    return (0, _.jsx)(h, {
                         id: "add-card-modal",
-                        title: P,
-                        body: (0, w.jsx)(rh, {
+                        title: w,
+                        body: (0, _.jsx)(rm, {
                             translate: t,
                             elements: s,
                             onFormChange: function(e) {
@@ -10328,20 +10394,20 @@ function() {
                             stripeErrorCode: E
                         }),
                         loading: l,
-                        neutralButtonText: t(rt),
-                        actionButtonText: t(rn),
+                        neutralButtonText: t(ra),
+                        actionButtonText: t(ri),
                         onNeutral: function() {
-                            (0, V.fireEvent)(t9), p.close()
+                            (0, q.fireEvent)(nn), p.close()
                         },
                         onAction: function() {
-                            (0, V.fireEvent)(ne), D(function() {
+                            (0, q.fireEvent)(nr), F(function() {
                                 var e, r, u, l, d, f, h, v;
-                                return L(this, function(m) {
+                                return G(this, function(m) {
                                     switch (m.label) {
                                         case 0:
                                             if (!o || !s) return p.close(), [2];
                                             c(!0), S(null), e = "" === a && y !== i ? {
-                                                return_url: t4(),
+                                                return_url: t8(),
                                                 payment_method_data: {
                                                     billing_details: {
                                                         email: y
@@ -10349,36 +10415,36 @@ function() {
                                                     allow_redisplay: "always"
                                                 }
                                             } : {
-                                                return_url: t4(),
+                                                return_url: t8(),
                                                 payment_method_data: {
                                                     allow_redisplay: "always"
                                                 }
                                             }, m.label = 1;
                                         case 1:
-                                            return m.trys.push([1, 3, , 4]), (0, V.fireEvent)(nG), [4, o.confirmSetup({
+                                            return m.trys.push([1, 3, , 4]), (0, q.fireEvent)(nV), [4, o.confirmSetup({
                                                 elements: s,
                                                 redirect: "if_required",
                                                 confirmParams: e
                                             })];
                                         case 2:
-                                            if ((null == (l = m.sent()) || null == (r = l.setupIntent) ? void 0 : r.status) === "succeeded")(0, V.fireEvent)(nW), (C = null != (d = null == l || null == (h = l.setupIntent) || null == (f = h.payment_method) ? void 0 : f.toString()) ? d : "") && T(_, 5e3, 3);
+                                            if ((null == (l = m.sent()) || null == (r = l.setupIntent) ? void 0 : r.status) === "succeeded")(0, q.fireEvent)(nY), (C = null != (d = null == l || null == (h = l.setupIntent) || null == (f = h.payment_method) ? void 0 : f.toString()) ? d : "") && P(x, 5e3, 3);
                                             else if (null == l || null == (u = l.error) ? void 0 : u.code) {
-                                                switch ((0, V.fireEvent)(nH), l.error.code) {
-                                                    case nV:
-                                                    case nY:
+                                                switch ((0, q.fireEvent)(nX), l.error.code) {
+                                                    case nq:
+                                                    case nz:
                                                         S(null == l || null == (v = l.error) ? void 0 : v.code);
                                                         break;
                                                     case "card_declined":
                                                         n.warning(t("Description.SavedCreditCard.CardDeclinedErrorMessage") || "Card declined. Please review the card details or try a different card."), p.close();
                                                         break;
                                                     default:
-                                                        n.warning(t(rr)), p.close()
+                                                        n.warning(t(ro)), p.close()
                                                 }
                                                 c(!1)
                                             }
                                             return [3, 4];
                                         case 3:
-                                            return m.sent(), (0, V.fireEvent)(nH), n.warning(t(rr)), p.close(), c(!1), [3, 4];
+                                            return m.sent(), (0, q.fireEvent)(nX), n.warning(t(ro)), p.close(), c(!1), [3, 4];
                                         case 4:
                                             return [2]
                                     }
@@ -10391,119 +10457,119 @@ function() {
                         disableActionButton: f
                     })
                 }, p = f[1]]), 2),
-                sU = sA[0],
-                sN = sA[1],
-                sR = function(e) {
+                sD = sB[0],
+                sL = sB[1],
+                sj = function(e) {
                     var t, n = e.translate,
                         r = e.systemFeedbackService,
                         a = e.hideAddCardButton,
                         i = e.shouldDisplaySavedPaymentMethods,
                         o = e.hideSavedPaymentMethodsIfNoSavedCards,
-                        s = !!x.DeviceMeta && ((0, x.DeviceMeta)().isAndroidApp || (0, x.DeviceMeta)().isIosApp),
-                        u = R((0, k.useState)(!0), 2),
+                        s = !!T.DeviceMeta && ((0, T.DeviceMeta)().isAndroidApp || (0, T.DeviceMeta)().isIosApp),
+                        u = I((0, M.useState)(!0), 2),
                         l = u[0],
                         c = u[1],
-                        d = R((0, k.useState)([]), 2),
+                        d = I((0, M.useState)([]), 2),
                         f = d[0],
                         h = d[1],
-                        p = R((0, k.useState)(null), 2),
+                        p = I((0, M.useState)(null), 2),
                         v = p[0],
                         m = p[1],
-                        y = R((0, k.useState)(""), 2),
+                        y = I((0, M.useState)(""), 2),
                         b = y[0],
                         g = y[1],
-                        E = R((0, k.useState)(""), 2),
+                        E = I((0, M.useState)(""), 2),
                         S = E[0],
                         C = E[1],
-                        P = R((0, k.useState)(""), 2),
-                        _ = P[0],
-                        T = P[1],
+                        w = I((0, M.useState)(""), 2),
+                        x = w[0],
+                        P = w[1],
                         A = n("Heading.SavedCreditCard.SavedPaymentMethod"),
                         U = n("Description.SavedCreditCard.NoSavedPaymentMethods"),
                         N = function() {
-                            return D(function() {
+                            return F(function() {
                                 var e, t;
-                                return L(this, function(a) {
+                                return G(this, function(a) {
                                     switch (a.label) {
                                         case 0:
-                                            return a.trys.push([0, 2, , 3]), (0, V.fireEvent)(nb), [4, D(function() {
+                                            return a.trys.push([0, 2, , 3]), (0, q.fireEvent)(nS), [4, F(function() {
                                                 var e;
-                                                return L(this, function(t) {
+                                                return G(this, function(t) {
                                                     return e = {
                                                         withCredentials: !0,
-                                                        url: "".concat(x.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-profiles")
-                                                    }, [2, t3.httpService.get(e)]
+                                                        url: "".concat(T.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-profiles")
+                                                    }, [2, t6.httpService.get(e)]
                                                 })
                                             })()];
                                         case 1:
-                                            return (null == (t = a.sent()) || null == (e = t.data) ? void 0 : e.length) > 0 && i && h(t.data.slice()), (0, V.fireEvent)(ng), [3, 3];
+                                            return (null == (t = a.sent()) || null == (e = t.data) ? void 0 : e.length) > 0 && i && h(t.data.slice()), (0, q.fireEvent)(nC), [3, 3];
                                         case 2:
-                                            return a.sent(), (0, V.fireEvent)(nE), r.warning(n(ra)), [3, 3];
+                                            return a.sent(), (0, q.fireEvent)(nw), r.warning(n(rs)), [3, 3];
                                         case 3:
                                             return c(!1), [2]
                                     }
                                 })
                             })()
                         };
-                    (0, k.useEffect)(function() {
+                    (0, M.useEffect)(function() {
                         N()
                     }, [a, i]);
-                    var O = (0, k.useCallback)(function() {
-                            return D(function() {
-                                return L(this, function(e) {
+                    var R = (0, M.useCallback)(function() {
+                            return F(function() {
+                                return G(this, function(e) {
                                     switch (e.label) {
                                         case 0:
-                                            return [4, D(function() {
+                                            return [4, F(function() {
                                                 var e, t;
-                                                return L(this, function(a) {
+                                                return G(this, function(a) {
                                                     switch (a.label) {
                                                         case 0:
-                                                            return a.trys.push([0, 2, , 3]), e = x.EnvironmentUrls.websiteUrl.includes("sitetest1") ? "pk_test_51LNM0XG5RADBkfjhYJlpADA2ArzWIh7gTWTodYNbpEzSiT55dul3VJhaBIVHL0CNyO0gECOz1vPnWArAkjwQ8NBO00Cdf2PxED" : x.EnvironmentUrls.websiteUrl.includes("sitetest3") ? "pk_test_51LNOeQHDRNiW7vlLcKH8TGCpJ7zhaidLdSegE22GCuvQbVUX2xDiGJY6WYaldYyo6qgVxmy1SnSVpSdaqyjfqclU00NQwWntIe" : "pk_live_51LKpO9C8tJWGhK4HEHtny9Dg7xXiQJ1i349cq6KBDusbl8bRHO7QmCKKhX18LPjSirMNTvj3tesq6mhIQuPioeAd0062ZCgoF3", (0, V.fireEvent)(nL), [4, ei(e)];
+                                                            return a.trys.push([0, 2, , 3]), e = T.EnvironmentUrls.websiteUrl.includes("sitetest1") ? "pk_test_51LNM0XG5RADBkfjhYJlpADA2ArzWIh7gTWTodYNbpEzSiT55dul3VJhaBIVHL0CNyO0gECOz1vPnWArAkjwQ8NBO00Cdf2PxED" : T.EnvironmentUrls.websiteUrl.includes("sitetest3") ? "pk_test_51LNOeQHDRNiW7vlLcKH8TGCpJ7zhaidLdSegE22GCuvQbVUX2xDiGJY6WYaldYyo6qgVxmy1SnSVpSdaqyjfqclU00NQwWntIe" : "pk_live_51LKpO9C8tJWGhK4HEHtny9Dg7xXiQJ1i349cq6KBDusbl8bRHO7QmCKKhX18LPjSirMNTvj3tesq6mhIQuPioeAd0062ZCgoF3", (0, q.fireEvent)(nG), [4, eu(e)];
                                                         case 1:
-                                                            return t = a.sent(), (0, V.fireEvent)(nj), m(t), [3, 3];
+                                                            return t = a.sent(), (0, q.fireEvent)(nW), m(t), [3, 3];
                                                         case 2:
-                                                            return a.sent(), (0, V.fireEvent)(nF), r.warning(n(ra)), [3, 3];
+                                                            return a.sent(), (0, q.fireEvent)(nH), r.warning(n(rs)), [3, 3];
                                                         case 3:
                                                             return [2]
                                                     }
                                                 })
                                             })()];
                                         case 1:
-                                            return e.sent(), [4, D(function() {
+                                            return e.sent(), [4, F(function() {
                                                 var e, t, a, i, o, s, u, l, c, d, f;
-                                                return L(this, function(h) {
+                                                return G(this, function(h) {
                                                     switch (h.label) {
                                                         case 0:
                                                             var p;
-                                                            return h.trys.push([0, 2, , 3]), (0, V.fireEvent)(nf), [4, (p = nZ.Stripe, D(function() {
+                                                            return h.trys.push([0, 2, , 3]), (0, q.fireEvent)(nv), [4, (p = n1.Stripe, F(function() {
                                                                 var e;
-                                                                return L(this, function(t) {
+                                                                return G(this, function(t) {
                                                                     return e = {
                                                                         withCredentials: !0,
-                                                                        url: "".concat(x.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-profile/prepare")
-                                                                    }, [2, t3.httpService.post(e, {
+                                                                        url: "".concat(T.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-profile/prepare")
+                                                                    }, [2, t6.httpService.post(e, {
                                                                         paymentProvider: p
                                                                     })]
                                                                 })
                                                             })())];
                                                         case 1:
-                                                            return c = h.sent(), (0, V.fireEvent)(nh), g(null != (e = null == c || null == (i = c.data) || null == (a = i.providerPayload) ? void 0 : a.clientSecret) ? e : ""), (null == c || null == (s = c.data) || null == (o = s.providerPayload) ? void 0 : o.stripeCustomerEmail) ? (C(null == c || null == (f = c.data) || null == (d = f.providerPayload) ? void 0 : d.stripeCustomerEmail), (0, V.fireEvent)(ni)) : (0, V.fireEvent)(no), T(null != (t = null == c || null == (l = c.data) || null == (u = l.providerPayload) ? void 0 : u.robloxUserEmail) ? t : ""), [3, 3];
+                                                            return c = h.sent(), (0, q.fireEvent)(nm), g(null != (e = null == c || null == (i = c.data) || null == (a = i.providerPayload) ? void 0 : a.clientSecret) ? e : ""), (null == c || null == (s = c.data) || null == (o = s.providerPayload) ? void 0 : o.stripeCustomerEmail) ? (C(null == c || null == (f = c.data) || null == (d = f.providerPayload) ? void 0 : d.stripeCustomerEmail), (0, q.fireEvent)(nu)) : (0, q.fireEvent)(nl), P(null != (t = null == c || null == (l = c.data) || null == (u = l.providerPayload) ? void 0 : u.robloxUserEmail) ? t : ""), [3, 3];
                                                         case 2:
-                                                            return h.sent(), (0, V.fireEvent)(np), r.warning(n(ra)), [3, 3];
+                                                            return h.sent(), (0, q.fireEvent)(ny), r.warning(n(rs)), [3, 3];
                                                         case 3:
                                                             return [2]
                                                     }
                                                 })
                                             })()];
                                         case 2:
-                                            return e.sent(), sN.open(), (0, V.fireEvent)(t7), [2]
+                                            return e.sent(), sL.open(), (0, q.fireEvent)(nt), [2]
                                     }
                                 })
                             })()
                         }, []),
-                        M = (0, k.useCallback)(function() {
-                            return D(function() {
-                                return L(this, function(e) {
+                        k = (0, M.useCallback)(function() {
+                            return F(function() {
+                                return G(this, function(e) {
                                     switch (e.label) {
                                         case 0:
                                             return [4, N()];
@@ -10513,28 +10579,28 @@ function() {
                                 })
                             })()
                         }, [a, i]),
-                        B = function(e) {
+                        O = function(e) {
                             if (f) {
                                 var t = f.slice();
                                 t.splice(e, 1), h(t)
                             }
                         },
-                        j = !(o && (null == f ? void 0 : f.length) === 0);
+                        B = !(o && (null == f ? void 0 : f.length) === 0);
                     return l || (f && f.length > 0 ? t = null == f ? void 0 : f.map(function(e, t) {
                         var a = e.providerPayload;
-                        return "paypal" === a.paymentProfileType ? (0, w.jsx)(rd, {
+                        return "paypal" === a.paymentProfileType ? (0, _.jsx)(rp, {
                             translate: n,
                             systemFeedbackService: r,
                             updatePaymentProfiles: function() {
-                                B(t)
+                                O(t)
                             },
                             paymentProfileId: e.id,
                             email: a.Email
-                        }, e.id.substring(0, 4)) : "card" === a.paymentProfileType ? (0, w.jsx)(rc, {
+                        }, e.id.substring(0, 4)) : "card" === a.paymentProfileType ? (0, _.jsx)(rh, {
                             translate: n,
                             systemFeedbackService: r,
                             updatePaymentProfiles: function() {
-                                B(t)
+                                O(t)
                             },
                             paymentProfileId: e.id,
                             cardType: a.CardNetwork,
@@ -10542,12 +10608,12 @@ function() {
                             expMonth: a.ExpMonth,
                             expYear: a.ExpYear
                         }, e.id.substring(0, 4)) : null
-                    }) : (t = j && (0, w.jsx)("div", {
+                    }) : (t = B && (0, _.jsx)("div", {
                         className: "no-payment-methods-text",
                         children: U
-                    }), (0, V.fireEvent)(nS))), (0, w.jsxs)("div", {
+                    }), (0, q.fireEvent)(nx))), (0, _.jsxs)("div", {
                         className: "payment-methods-settings-container",
-                        children: [v && b ? (0, w.jsx)(eo.Elements, {
+                        children: [v && b ? (0, _.jsx)(el.Elements, {
                             stripe: v && b ? v : null,
                             options: v && b ? {
                                 clientSecret: b,
@@ -10560,36 +10626,36 @@ function() {
                                     labels: "above"
                                 }
                             } : void 0,
-                            children: (0, w.jsx)(sU, {
+                            children: (0, _.jsx)(sD, {
                                 translate: n,
                                 systemFeedbackService: r,
                                 onSuccess: function() {
-                                    M()
+                                    k()
                                 },
                                 stripeEmail: S,
-                                robloxEmail: _
+                                robloxEmail: x
                             })
-                        }, b) : null, j && (0, w.jsxs)("div", {
+                        }, b) : null, B && (0, _.jsxs)("div", {
                             className: "saved-payment-method-header-container",
-                            children: [(0, w.jsx)("h5", {
+                            children: [(0, _.jsx)("h5", {
                                 children: A
-                            }), s || a ? null : (0, w.jsx)(I.Button, {
+                            }), s || a ? null : (0, _.jsx)(D.Button, {
                                 className: "add-card-button btn-secondary-md",
                                 onClick: function() {
-                                    O(), (0, V.fireEvent)(t7)
+                                    R(), (0, q.fireEvent)(nt)
                                 },
                                 children: n("Action.Add")
                             })]
-                        }), l ? (0, w.jsx)("span", {
+                        }), l ? (0, _.jsx)("span", {
                             className: "spinner spinner-default"
-                        }) : t, s ? null : (0, w.jsx)(sT, {
+                        }) : t, s ? null : (0, _.jsx)(sM, {
                             translate: n,
                             systemFeedbackService: r
                         })]
                     })
                 },
-                sk = window.Roblox["core-scripts"].meta.user,
-                sO = function(e) {
+                sF = window.Roblox["core-scripts"].meta.user,
+                sG = function(e) {
                     var t = e.translate,
                         n = e.subscriptionIconClassName,
                         r = e.subscriptionName,
@@ -10601,55 +10667,55 @@ function() {
                         l = "".concat(u, " ").concat(o),
                         c = t("Label.SavedCreditCard.ExpiresOn"),
                         d = "".concat(c, " ").concat(s);
-                    return (0, w.jsxs)("div", {
+                    return (0, _.jsxs)("div", {
                         className: "subscription-container",
-                        children: [(0, w.jsx)("span", {
+                        children: [(0, _.jsx)("span", {
                             className: n
-                        }), (0, w.jsxs)("div", {
+                        }), (0, _.jsxs)("div", {
                             className: "subscription-desc",
-                            children: [(0, w.jsx)("div", {
+                            children: [(0, _.jsx)("div", {
                                 className: "subscription-header font-bold",
                                 children: r
-                            }), "" !== o ? (0, w.jsx)("p", {
+                            }), "" !== o ? (0, _.jsx)("p", {
                                 children: l
-                            }) : (0, w.jsx)("div", {
+                            }) : (0, _.jsx)("div", {
                                 className: "expiration-text",
                                 children: d
                             })]
-                        }), "" !== o && a ? (0, w.jsx)(I.Button, {
+                        }), "" !== o && a ? (0, _.jsx)(D.Button, {
                             className: "cancel-subscription-button btn-secondary-md",
                             onClick: function() {
-                                (0, V.fireEvent)(nc), window.location.href = i
+                                (0, q.fireEvent)(nh), window.location.href = i
                             },
-                            children: t(rt)
+                            children: t(ra)
                         }) : null]
                     })
                 },
-                sI = function(e) {
+                sW = function(e) {
                     var t = e.translate,
                         n = e.systemFeedbackService,
-                        r = R((0, k.useState)(null), 2),
+                        r = I((0, M.useState)(null), 2),
                         a = r[0],
                         i = r[1],
-                        o = R((0, k.useState)(!0), 2),
+                        o = I((0, M.useState)(!0), 2),
                         s = o[0],
                         u = o[1],
                         l = t("Label.DevSubs") || "Subscriptions",
                         c = t("Description.SavedCreditCard.NoPremium"),
                         d = "";
-                    (0, k.useEffect)(function() {
-                        D(function() {
+                    (0, M.useEffect)(function() {
+                        F(function() {
                             var e, r, a;
-                            return L(this, function(o) {
+                            return G(this, function(o) {
                                 switch (o.label) {
                                     case 0:
                                         u(!0), o.label = 1;
                                     case 1:
-                                        return o.trys.push([1, 3, , 4]), (0, V.fireEvent)(nP), [4, n0(null != (e = null == (r = (0, sk.authenticatedUser)()) ? void 0 : r.id) ? e : 0)];
+                                        return o.trys.push([1, 3, , 4]), (0, q.fireEvent)(nA), [4, n3(null != (e = null == (r = (0, sF.authenticatedUser)()) ? void 0 : r.id) ? e : 0)];
                                     case 2:
-                                        return (null == (a = o.sent()) ? void 0 : a.status) === 200 && ((0, V.fireEvent)(n_), i(null == a ? void 0 : a.data)), [3, 4];
+                                        return (null == (a = o.sent()) ? void 0 : a.status) === 200 && ((0, q.fireEvent)(nU), i(null == a ? void 0 : a.data)), [3, 4];
                                     case 3:
-                                        return 404 === o.sent().status ? (0, V.fireEvent)(nu) : ((0, V.fireEvent)(nT), n.warning(t(ra))), [3, 4];
+                                        return 404 === o.sent().status ? (0, q.fireEvent)(nd) : ((0, q.fireEvent)(nN), n.warning(t(rs))), [3, 4];
                                     case 4:
                                         return u(!1), [2]
                                 }
@@ -10659,7 +10725,7 @@ function() {
                     var f = "",
                         h = "";
                     if (null == a ? void 0 : a.subscriptionProductModel.subscriptionName) {
-                        var p = new x.Intl().getDateTimeFormatter();
+                        var p = new T.Intl().getDateTimeFormatter();
                         (null == a ? void 0 : a.subscriptionProductModel.renewal) && (f = p.getCustomDateTime(null == a ? void 0 : a.subscriptionProductModel.renewal, {
                             month: "short",
                             day: "2-digit",
@@ -10670,25 +10736,25 @@ function() {
                             year: "numeric"
                         }))
                     }
-                    return s ? (0, w.jsxs)("div", {
-                        children: [(0, w.jsx)("h2", {
+                    return s ? (0, _.jsxs)("div", {
+                        children: [(0, _.jsx)("h2", {
                             className: "main-header",
                             children: l
-                        }), (0, w.jsx)("span", {
+                        }), (0, _.jsx)("span", {
                             className: "spinner spinner-default"
                         })]
-                    }) : null !== a ? (0, w.jsxs)("div", {
-                        children: [(0, w.jsx)("h2", {
+                    }) : null !== a ? (0, _.jsxs)("div", {
+                        children: [(0, _.jsx)("h2", {
                             className: "main-header",
                             children: l
-                        }), (0, w.jsx)(sO, {
+                        }), (0, _.jsx)(sG, {
                             translate: t,
                             subscriptionIconClassName: "icon-premium-medium",
                             subscriptionName: null == a ? void 0 : a.subscriptionProductModel.subscriptionName,
                             showCancelButton: function() {
-                                var e = (0, r3.getDeviceMeta)();
+                                var e = (0, r6.getDeviceMeta)();
                                 if (a && "isDesktop" === a.subscriptionProductModel.purchasePlatform) {
-                                    if (!(null == e ? void 0 : e.isInApp) || e.isUniversalApp && e.isDesktop && !e.isUWPApp) return d = t3.urlService.getAbsoluteUrl("/upgrades/cancel-subscription"), !0
+                                    if (!(null == e ? void 0 : e.isInApp) || e.isUniversalApp && e.isDesktop && !e.isUWPApp) return d = t6.urlService.getAbsoluteUrl("/upgrades/cancel-subscription"), !0
                                 } else if (a && "isAndroidApp" === a.subscriptionProductModel.purchasePlatform && (null == e ? void 0 : e.isAndroidApp)) return d = "https://play.google.com/store/account/subscriptions", !0;
                                 return !1
                             }(),
@@ -10696,29 +10762,29 @@ function() {
                             autoRenewDate: f,
                             expirationDate: h
                         })]
-                    }) : (0, w.jsxs)("div", {
-                        children: [(0, w.jsx)("h2", {
+                    }) : (0, _.jsxs)("div", {
+                        children: [(0, _.jsx)("h2", {
                             className: "main-header",
                             children: l
-                        }), (0, w.jsxs)("div", {
+                        }), (0, _.jsxs)("div", {
                             className: "subscription-container",
-                            children: [(0, w.jsx)("p", {
+                            children: [(0, _.jsx)("p", {
                                 className: "no-subscription-text",
                                 children: c
-                            }), (0, w.jsx)(I.Button, {
+                            }), (0, _.jsx)(D.Button, {
                                 className: "subscribe-button btn-secondary-md",
                                 onClick: function() {
-                                    (0, V.fireEvent)(nl), window.location.href = t3.urlService.getAbsoluteUrl("/premium/membership")
+                                    (0, q.fireEvent)(nf), window.location.href = t6.urlService.getAbsoluteUrl("/premium/membership")
                                 },
                                 children: t("Action.Subscribe")
                             })]
                         })]
                     })
                 },
-                sM = ((v = {}).Default = "NotificationsOnlyOnThresholdPassed", v.AllNotifications = "NotificationsEveryAmountSpent", v.NotificationsOff = "NotificationsOff", v),
-                sB = ((m = {}).Enabled = "Enabled", m.Disabled = "Disabled", m),
-                sD = ((y = {}).None = "None", y.ParentalConsent = "ParentalConsent", y.SelfUpdateSetting = "SelfUpdateSetting", y.ContentAgeRestrictionVerification = "ContentAgeRestrictionVerification", y.FacialAgeEstimation = "FacialAgeEstimation", y.IdVerification = "IdVerification", y.VpcForFae = "VpcForFae", y.AgeCheckPending = "AgeCheckPending", y.ParentConsentInherited = "ParentConsentInherited", y.Inherited = "Inherited", y.ReadableButNotActionable = "ReadableButNotActionable", y),
-                sL = function(e) {
+                sH = ((v = {}).Default = "NotificationsOnlyOnThresholdPassed", v.AllNotifications = "NotificationsEveryAmountSpent", v.NotificationsOff = "NotificationsOff", v),
+                sV = ((m = {}).Enabled = "Enabled", m.Disabled = "Disabled", m),
+                sY = ((y = {}).None = "None", y.ParentalConsent = "ParentalConsent", y.SelfUpdateSetting = "SelfUpdateSetting", y.ContentAgeRestrictionVerification = "ContentAgeRestrictionVerification", y.FacialAgeEstimation = "FacialAgeEstimation", y.IdVerification = "IdVerification", y.VpcForFae = "VpcForFae", y.AgeCheckPending = "AgeCheckPending", y.ParentConsentInherited = "ParentConsentInherited", y.Inherited = "Inherited", y.ReadableButNotActionable = "ReadableButNotActionable", y),
+                sX = function(e) {
                     var t = e.translate,
                         n = e.titleResourceId,
                         r = e.translatedTitle,
@@ -10737,10 +10803,10 @@ function() {
                         m = e.onHide,
                         y = void 0 === m ? function() {} : m,
                         b = e.onNeutral,
-                        g = R((0, k.useState)(!1), 2),
+                        g = I((0, M.useState)(!1), 2),
                         E = g[0],
                         S = g[1],
-                        C = (0, k.useMemo)(function() {
+                        C = (0, M.useMemo)(function() {
                             return {
                                 open: function() {
                                     S(!0)
@@ -10750,11 +10816,11 @@ function() {
                                 }
                             }
                         }, []),
-                        x = sc()({
+                        w = sb()({
                             "modal-half-width-button": s,
                             "modal-full-width-button": !s
                         });
-                    return [(0, w.jsxs)(I.Modal, {
+                    return [(0, _.jsxs)(D.Modal, {
                         show: E,
                         onHide: function() {
                             C.close(), y()
@@ -10765,52 +10831,52 @@ function() {
                         "aria-labelledby": "user-settings-modal-title",
                         scrollable: !0,
                         centered: !0,
-                        children: [(0, w.jsxs)(I.Modal.Header, {
+                        children: [(0, _.jsxs)(D.Modal.Header, {
                             useBaseBootstrapComponent: !0,
-                            children: [(0, w.jsx)("div", {
+                            children: [(0, _.jsx)("div", {
                                 className: "user-settings-modal-title-container",
-                                children: (0, w.jsx)(I.Modal.Title, {
+                                children: (0, _.jsx)(D.Modal.Title, {
                                     id: "user-settings-modal-title",
                                     children: r || n && t(n)
                                 })
-                            }), (0, w.jsx)("button", {
+                            }), (0, _.jsx)("button", {
                                 type: "button",
                                 className: "close close-button",
                                 onClick: function() {
                                     C.close(), y()
                                 },
-                                children: (0, w.jsx)("span", {
+                                children: (0, _.jsx)("span", {
                                     className: "icon-close"
                                 })
                             })]
-                        }), (0, w.jsx)(I.Modal.Body, {
+                        }), (0, _.jsx)(D.Modal.Body, {
                             children: i || a && t(a)
-                        }), (0, w.jsxs)(I.Modal.Footer, {
-                            children: [o && (0, w.jsx)(I.Button, {
-                                className: x,
-                                variant: I.Button.variants.primary,
-                                size: I.Button.sizes.medium,
+                        }), (0, _.jsxs)(D.Modal.Footer, {
+                            children: [o && (0, _.jsx)(D.Button, {
+                                className: w,
+                                variant: D.Button.variants.primary,
+                                size: D.Button.sizes.medium,
                                 isDisabled: f,
                                 onClick: function() {
                                     v && C.close(), null == d || d()
                                 },
                                 children: t(o)
-                            }), s && (0, w.jsx)(I.Button, {
-                                className: x,
-                                variant: I.Button.variants.secondary,
-                                size: I.Button.sizes.medium,
+                            }), s && (0, _.jsx)(D.Button, {
+                                className: w,
+                                variant: D.Button.variants.secondary,
+                                size: D.Button.sizes.medium,
                                 isDisabled: h,
                                 onClick: function() {
                                     C.close(), null == b || b()
                                 },
                                 children: t(s)
                             })]
-                        }), u && c && (0, w.jsx)("div", {
+                        }), u && c && (0, _.jsx)("div", {
                             className: "text-footer user-settings-modal-text-footer border-top",
-                            children: (0, w.jsxs)("span", {
-                                children: [(0, w.jsx)("div", {
+                            children: (0, _.jsxs)("span", {
+                                children: [(0, _.jsx)("div", {
                                     className: "icon-moreinfo"
-                                }), (0, w.jsx)("a", {
+                                }), (0, _.jsx)("a", {
                                     className: "text-link user-settings-modal-text-footer-link",
                                     target: "_blank",
                                     rel: "noreferrer",
@@ -10821,129 +10887,129 @@ function() {
                         })]
                     }), C]
                 },
-                sj = "authPageload",
-                sF = "authButtonClick",
-                sG = "authModalShown",
-                sW = "settingsSpending",
-                sH = "spendingDisplayAllowPurchases",
-                sV = "spendingHideAllowPurchases",
-                sY = "allowPurchases",
-                sX = "spendLimit",
-                sq = "askParentConfirm",
-                sz = "cancelModal",
-                sK = "askParent",
-                sQ = "askParentConfirm",
-                sJ = "cancelAskParentConfirm",
-                sZ = "cancelRequest",
-                s$ = "doNotCancelRequest",
-                s0 = "Spending",
-                s1 = "Ask My Parent",
-                s2 = "Ask your parent",
-                s3 = "Ask now",
-                s4 = "Cancel",
-                s5 = "Cancel request",
-                s6 = "Do Not Cancel",
-                s8 = function(e, t) {
-                    oh.eventStreamService.sendEventWithTarget(e, sW, t)
-                },
-                s7 = function(e) {
-                    s8(sj, {
-                        state: e,
-                        associatedText: s0
-                    })
-                },
-                s9 = function(e) {
-                    s8(sF, {
-                        btn: sK,
-                        state: e,
-                        associatedText: s1
-                    })
-                },
-                ue = function(e) {
-                    s8(sG, {
-                        field: sq,
-                        state: e,
-                        associatedText: s2
-                    })
-                },
-                ut = function(e) {
-                    s8(sF, {
-                        btn: sQ,
-                        state: e,
-                        associatedText: s3
-                    })
-                },
-                un = function(e) {
-                    s8(sF, {
-                        btn: sJ,
-                        state: e,
-                        associatedText: s4
-                    })
-                },
-                ur = function(e) {
-                    s8(sG, {
-                        state: e,
-                        field: sz,
-                        associatedText: s5
-                    })
-                },
-                ua = function(e) {
-                    s8(sG, {
-                        state: e,
-                        field: sz,
-                        associatedText: s5
-                    })
-                },
-                ui = function(e) {
-                    s8(sF, {
-                        btn: sZ,
-                        state: e,
-                        associatedText: s5
-                    })
+                sq = "authPageload",
+                sz = "authButtonClick",
+                sK = "authModalShown",
+                sQ = "settingsSpending",
+                sJ = "spendingDisplayAllowPurchases",
+                sZ = "spendingHideAllowPurchases",
+                s$ = "allowPurchases",
+                s0 = "spendLimit",
+                s1 = "askParentConfirm",
+                s2 = "cancelModal",
+                s3 = "askParent",
+                s4 = "askParentConfirm",
+                s5 = "cancelAskParentConfirm",
+                s6 = "cancelRequest",
+                s8 = "doNotCancelRequest",
+                s7 = "Spending",
+                s9 = "Ask My Parent",
+                ue = "Ask your parent",
+                ut = "Ask now",
+                un = "Cancel",
+                ur = "Cancel request",
+                ua = "Do Not Cancel",
+                ui = function(e, t) {
+                    oS.eventStreamService.sendEventWithTarget(e, sQ, t)
                 },
                 uo = function(e) {
-                    s8(sF, {
-                        btn: s$,
+                    ui(sq, {
                         state: e,
-                        associatedText: s6
+                        associatedText: s7
                     })
                 },
                 us = function(e) {
+                    ui(sz, {
+                        btn: s3,
+                        state: e,
+                        associatedText: s9
+                    })
+                },
+                uu = function(e) {
+                    ui(sK, {
+                        field: s1,
+                        state: e,
+                        associatedText: ue
+                    })
+                },
+                ul = function(e) {
+                    ui(sz, {
+                        btn: s4,
+                        state: e,
+                        associatedText: ut
+                    })
+                },
+                uc = function(e) {
+                    ui(sz, {
+                        btn: s5,
+                        state: e,
+                        associatedText: un
+                    })
+                },
+                ud = function(e) {
+                    ui(sK, {
+                        state: e,
+                        field: s2,
+                        associatedText: ur
+                    })
+                },
+                uf = function(e) {
+                    ui(sK, {
+                        state: e,
+                        field: s2,
+                        associatedText: ur
+                    })
+                },
+                uh = function(e) {
+                    ui(sz, {
+                        btn: s6,
+                        state: e,
+                        associatedText: ur
+                    })
+                },
+                up = function(e) {
+                    ui(sz, {
+                        btn: s8,
+                        state: e,
+                        associatedText: ua
+                    })
+                },
+                uv = function(e) {
                     var t = e.systemFeedbackService,
                         n = e.translate,
                         r = e.onSuccess,
                         a = e.consentId,
                         i = e.state,
-                        o = R(sL({
+                        o = I(sX({
                             translate: n,
-                            titleResourceId: n9,
+                            titleResourceId: rn,
                             bodyResourceId: "Description.CancelSettingUpdateRequest",
                             actionButtonTextResourceId: "Action.Dialog.Yes",
                             neutralButtonTextResourceId: "Action.Dialog.No",
                             size: "sm",
                             onAction: function() {
-                                return D(function() {
-                                    return L(this, function(e) {
+                                return F(function() {
+                                    return G(this, function(e) {
                                         switch (e.label) {
                                             case 0:
-                                                if (ui(i), !a) return [3, 4];
+                                                if (uh(i), !a) return [3, 4];
                                                 e.label = 1;
                                             case 1:
-                                                return e.trys.push([1, 3, , 4]), [4, D(function() {
+                                                return e.trys.push([1, 3, , 4]), [4, F(function() {
                                                     var e;
-                                                    return L(this, function(t) {
+                                                    return G(this, function(t) {
                                                         return e = {
                                                             withCredentials: !0,
-                                                            url: "".concat(x.EnvironmentUrls.apiGatewayUrl, "/child-requests-api/v1/cancel-consent-request")
-                                                        }, [2, t3.httpService.post(e, {
+                                                            url: "".concat(T.EnvironmentUrls.apiGatewayUrl, "/child-requests-api/v1/cancel-consent-request")
+                                                        }, [2, t6.httpService.post(e, {
                                                             consentId: a
                                                         })]
                                                     })
                                                 })()];
                                             case 2:
-                                                return e.sent(), r(), t.success(n(ri)), [3, 4];
+                                                return e.sent(), r(), t.success(n(ru)), [3, 4];
                                             case 3:
-                                                return e.sent(), t.warning(n(ra)), [3, 4];
+                                                return e.sent(), t.warning(n(rs)), [3, 4];
                                             case 4:
                                                 return [2]
                                         }
@@ -10951,19 +11017,19 @@ function() {
                                 })()
                             },
                             onNeutral: function() {
-                                uo(i)
+                                up(i)
                             }
                         }), 2),
                         s = o[0],
                         u = o[1];
                     return [s, {
                         open: function() {
-                            ua(i), u.open()
+                            uf(i), u.open()
                         },
                         close: u.close
                     }]
                 },
-                uu = function(e) {
+                um = function(e) {
                     var t = e.title,
                         n = e.description,
                         r = e.currentSettingValueComponent,
@@ -10972,39 +11038,39 @@ function() {
                         o = e.onClick,
                         s = e.footer,
                         u = e.disabled,
-                        l = sc()("spending-settings-list-item-container", {
+                        l = sb()("spending-settings-list-item-container", {
                             "text-disabled": u
                         }),
-                        c = sc()("spending-settings-list-item-info", {
+                        c = sb()("spending-settings-list-item-info", {
                             "text-disabled": u
                         }),
-                        d = sc()("spending-settings-list-item-value-arrow", {
+                        d = sb()("spending-settings-list-item-value-arrow", {
                             "text-disabled": u
                         });
-                    return (0, w.jsxs)("div", {
-                        children: [(0, w.jsxs)("button", {
+                    return (0, _.jsxs)("div", {
+                        children: [(0, _.jsxs)("button", {
                             className: l,
                             type: "button",
                             onClick: o,
                             disabled: u,
-                            children: [(0, w.jsxs)("div", {
+                            children: [(0, _.jsxs)("div", {
                                 className: c,
-                                children: [(0, w.jsx)("span", {
+                                children: [(0, _.jsx)("span", {
                                     className: "spending-setting-name font-body ",
                                     children: t
-                                }), n && (0, w.jsx)("span", {
+                                }), n && (0, _.jsx)("span", {
                                     className: "small text",
                                     children: n
                                 })]
-                            }), a, (r || i) && (0, w.jsxs)("div", {
+                            }), a, (r || i) && (0, _.jsxs)("div", {
                                 className: d,
-                                children: [r, i && (0, w.jsx)("div", {
-                                    children: (0, w.jsx)("span", {
+                                children: [r, i && (0, _.jsx)("div", {
+                                    children: (0, _.jsx)("span", {
                                         className: "icon-chevron-heavy-right"
                                     })
                                 })]
                             })]
-                        }), s && (0, w.jsx)("p", {
+                        }), s && (0, _.jsx)("p", {
                             className: "spending-settings-list-item-footer small text",
                             dangerouslySetInnerHTML: {
                                 __html: s
@@ -11012,7 +11078,7 @@ function() {
                         })]
                     })
                 };
-            uu.defaultProps = {
+            um.defaultProps = {
                 description: void 0,
                 currentSettingValueComponent: void 0,
                 metadata: void 0,
@@ -11021,42 +11087,42 @@ function() {
                 footer: void 0,
                 disabled: !1
             };
-            var ul = function(e) {
+            var uy = function(e) {
                     var t = e.translate;
-                    return (0, w.jsxs)("div", {
+                    return (0, _.jsxs)("div", {
                         className: "setting-option-pill xsmall ",
-                        children: [(0, w.jsx)("span", {
+                        children: [(0, _.jsx)("span", {
                             className: "icon-uiblox-pending themified-icon"
-                        }), (0, w.jsx)("span", {
+                        }), (0, _.jsx)("span", {
                             className: "setting-option-label",
                             children: t("Label.Pending")
                         })]
                     })
                 },
-                uc = function(e) {
+                ub = function(e) {
                     var t = e.enablePurchaseSettings,
                         n = e.translate,
                         r = e.systemFeedbackService,
-                        a = R((0, k.useState)(null), 2),
+                        a = I((0, M.useState)(null), 2),
                         i = a[0],
                         o = a[1],
-                        s = R((0, k.useState)(), 2),
+                        s = I((0, M.useState)(), 2),
                         u = s[0],
                         l = s[1],
-                        c = (null == t ? void 0 : t.currentValue) === sB.Disabled,
+                        c = (null == t ? void 0 : t.currentValue) === sV.Disabled,
                         d = function() {
-                            return D(function() {
+                            return F(function() {
                                 var e, t;
-                                return L(this, function(a) {
+                                return G(this, function(a) {
                                     switch (a.label) {
                                         case 0:
                                             var i;
-                                            return a.trys.push([0, 2, , 3]), [4, (i = null != (e = null == (t = (0, sk.authenticatedUser)()) ? void 0 : t.id) ? e : 0, D(function() {
+                                            return a.trys.push([0, 2, , 3]), [4, (i = null != (e = null == (t = (0, sF.authenticatedUser)()) ? void 0 : t.id) ? e : 0, F(function() {
                                                 var e;
-                                                return L(this, function(t) {
+                                                return G(this, function(t) {
                                                     switch (t.label) {
                                                         case 0:
-                                                            return [4, n4(i, void 0, e = [])];
+                                                            return [4, n8(i, void 0, e = [])];
                                                         case 1:
                                                             return t.sent(), [2, e.find(function(e) {
                                                                 var t;
@@ -11068,29 +11134,29 @@ function() {
                                         case 1:
                                             return l(a.sent()), [3, 3];
                                         case 2:
-                                            return a.sent(), r.warning(n(ra)), [3, 3];
+                                            return a.sent(), r.warning(n(rs)), [3, 3];
                                         case 3:
                                             return [2]
                                     }
                                 })
                             })()
                         };
-                    (0, k.useEffect)(function() {
-                        D(function() {
-                            return L(this, function(e) {
+                    (0, M.useEffect)(function() {
+                        F(function() {
+                            return G(this, function(e) {
                                 switch (e.label) {
                                     case 0:
-                                        return e.trys.push([0, 2, , 3]), [4, n3()];
+                                        return e.trys.push([0, 2, , 3]), [4, n6()];
                                     case 1:
                                         return o(e.sent()), [3, 3];
                                     case 2:
-                                        return e.sent(), r.warning(n(ra)), [3, 3];
+                                        return e.sent(), r.warning(n(rs)), [3, 3];
                                     case 3:
                                         return [2]
                                 }
                             })
                         })(), d()
-                    }, []), (0, k.useEffect)(function() {
+                    }, []), (0, M.useEffect)(function() {
                         window.dispatchEvent(new CustomEvent("price-tag:render", {
                             detail: {
                                 targetSelector: ".fiat-spending-limit-tag",
@@ -11098,25 +11164,25 @@ function() {
                             }
                         }))
                     }, [i]);
-                    var f = R(sL({
+                    var f = I(sX({
                             translate: n,
-                            titleResourceId: n7,
+                            titleResourceId: rt,
                             bodyResourceId: "Description.AskMoreRobux",
                             actionButtonTextResourceId: "Action.AskMoreRobux",
-                            neutralButtonTextResourceId: rt,
+                            neutralButtonTextResourceId: ra,
                             size: "sm",
                             onAction: function() {
-                                return D(function() {
-                                    return L(this, function(e) {
+                                return F(function() {
+                                    return G(this, function(e) {
                                         switch (e.label) {
                                             case 0:
-                                                return ut(sX), [4, D(function() {
-                                                    return L(this, function(e) {
+                                                return ul(s0), [4, F(function() {
+                                                    return G(this, function(e) {
                                                         switch (e.label) {
                                                             case 0:
-                                                                return e.trys.push([0, 3, , 4]), [4, x.AccessManagementUpsellV2Service.startAccessManagementUpsell({
-                                                                    featureName: nX,
-                                                                    namespace: nq,
+                                                                return e.trys.push([0, 3, , 4]), [4, T.AccessManagementUpsellV2Service.startAccessManagementUpsell({
+                                                                    featureName: nK,
+                                                                    namespace: nQ,
                                                                     isAsyncCall: !1,
                                                                     usePrologue: !1,
                                                                     ampRecourseData: {
@@ -11129,7 +11195,7 @@ function() {
                                                             case 2:
                                                                 return e.sent(), [3, 4];
                                                             case 3:
-                                                                return e.sent(), r.warning(n(ra)), [3, 4];
+                                                                return e.sent(), r.warning(n(rs)), [3, 4];
                                                             case 4:
                                                                 return [2]
                                                         }
@@ -11142,23 +11208,23 @@ function() {
                                 })()
                             },
                             onNeutral: function() {
-                                un(sX)
+                                uc(s0)
                             }
                         }), 2),
                         h = f[0],
                         p = f[1],
                         v = (null == i ? void 0 : i.monthlySpendLimit) !== null && (null == i ? void 0 : i.monthlySpendLimit) !== void 0,
-                        m = (0, w.jsx)("span", {
+                        m = (0, _.jsx)("span", {
                             className: "fiat-spending-limit-tag",
                             "data-amount": null == i ? void 0 : i.monthlySpendLimit,
                             "data-currency-code": null == i ? void 0 : i.monthlySpendLimitCurrencyType
                         }),
-                        y = R(us({
+                        y = I(uv({
                             systemFeedbackService: r,
                             translate: n,
                             consentId: null == u ? void 0 : u.id,
                             onSuccess: d,
-                            state: sX
+                            state: s0
                         }), 2),
                         b = y[0],
                         g = y[1],
@@ -11168,92 +11234,92 @@ function() {
                                 linkEnd: "</a>"
                             })
                         };
-                    if (v) return (0, w.jsxs)("div", {
+                    if (v) return (0, _.jsxs)("div", {
                         className: "section-content spending-setting-container",
-                        children: [(0, w.jsx)(uu, {
+                        children: [(0, _.jsx)(um, {
                             disabled: c,
-                            title: n(re),
-                            currentSettingValueComponent: (0, w.jsxs)(O().Fragment, {
-                                children: [u && (0, w.jsx)(ul, {
+                            title: n(rr),
+                            currentSettingValueComponent: (0, _.jsxs)(B().Fragment, {
+                                children: [u && (0, _.jsx)(uy, {
                                     translate: n
                                 }), m]
                             }),
                             onClick: function() {
-                                c || (u ? g.open() : (ue(sX), p.open()))
+                                c || (u ? g.open() : (uu(s0), p.open()))
                             },
                             showArrow: !0,
                             footer: E()
-                        }), (0, w.jsx)("div", {
+                        }), (0, _.jsx)("div", {
                             className: "request-consent-button-container",
-                            children: u && (0, w.jsx)(I.Button, {
-                                variant: I.Button.variants.secondary,
+                            children: u && (0, _.jsx)(D.Button, {
+                                variant: D.Button.variants.secondary,
                                 onClick: function() {
-                                    ur(sX), g.open()
+                                    ud(s0), g.open()
                                 },
-                                children: n(n9)
+                                children: n(rn)
                             })
                         }), h, b]
                     });
-                    var S = (0, w.jsx)("span", {
+                    var S = (0, _.jsx)("span", {
                         className: "text-description",
                         children: n("Label.NoLimit")
                     });
-                    return (0, w.jsx)("div", {
+                    return (0, _.jsx)("div", {
                         className: "section-content spending-setting-container",
-                        children: (0, w.jsx)(uu, {
-                            title: n(re),
+                        children: (0, _.jsx)(um, {
+                            title: n(rr),
                             currentSettingValueComponent: S,
                             footer: E()
                         })
                     })
                 },
-                ud = function(e) {
+                ug = function(e) {
                     var t = e.translate;
-                    return (0, w.jsxs)("div", {
+                    return (0, _.jsxs)("div", {
                         className: "setting-option-pill xsmall ",
-                        children: [(0, w.jsx)("span", {
+                        children: [(0, _.jsx)("span", {
                             className: "icon-status-private themified-icon"
-                        }), (0, w.jsx)("span", {
+                        }), (0, _.jsx)("span", {
                             className: "setting-option-label",
                             children: t("Label.Parent")
                         })]
                     })
                 },
-                uf = function() {
+                uE = function() {
                     var e = new CustomEvent("refetchUserSettingsEvent");
                     window.dispatchEvent(e)
                 },
-                uh = function(e) {
+                uS = function(e) {
                     var t = e.enablePurchaseSettings,
                         n = e.refetchEnablePurchaseSettings,
                         r = e.translate,
                         a = e.systemFeedbackService,
-                        i = R((0, k.useState)(), 2),
+                        i = I((0, M.useState)(), 2),
                         o = i[0],
                         s = i[1],
-                        u = R((0, k.useState)(!1), 2),
+                        u = I((0, M.useState)(!1), 2),
                         l = u[0],
                         c = u[1],
-                        d = R((0, k.useState)(!1), 2),
+                        d = I((0, M.useState)(!1), 2),
                         f = d[0],
                         h = d[1],
-                        p = R((0, k.useState)(!1), 2),
+                        p = I((0, M.useState)(!1), 2),
                         v = p[0],
                         m = p[1],
-                        y = t.currentValue === sB.Enabled,
+                        y = t.currentValue === sV.Enabled,
                         b = function() {
-                            return D(function() {
+                            return F(function() {
                                 var e, t;
-                                return L(this, function(n) {
+                                return G(this, function(n) {
                                     switch (n.label) {
                                         case 0:
                                             var i;
-                                            return n.trys.push([0, 2, , 3]), [4, (i = null != (e = null == (t = (0, sk.authenticatedUser)()) ? void 0 : t.id) ? e : 0, D(function() {
+                                            return n.trys.push([0, 2, , 3]), [4, (i = null != (e = null == (t = (0, sF.authenticatedUser)()) ? void 0 : t.id) ? e : 0, F(function() {
                                                 var e;
-                                                return L(this, function(t) {
+                                                return G(this, function(t) {
                                                     switch (t.label) {
                                                         case 0:
-                                                            return [4, n4(i, void 0, e = [])];
+                                                            return [4, n8(i, void 0, e = [])];
                                                         case 1:
                                                             return t.sent(), [2, e.find(function(e) {
                                                                 var t;
@@ -11265,7 +11331,7 @@ function() {
                                         case 1:
                                             return s(n.sent()), h(y), m(!1), [3, 3];
                                         case 2:
-                                            return n.sent(), a.warning(r(ra)), [3, 3];
+                                            return n.sent(), a.warning(r(rs)), [3, 3];
                                         case 3:
                                             return [2]
                                     }
@@ -11276,39 +11342,39 @@ function() {
                             var e;
                             null == (e = t.options) || e.forEach(function(e) {
                                 var n = e.requirement;
-                                e.option.optionValue !== t.currentValue && n === sD.ParentalConsent && c(!0), h(y)
+                                e.option.optionValue !== t.currentValue && n === sY.ParentalConsent && c(!0), h(y)
                             })
                         };
-                    (0, k.useEffect)(function() {
+                    (0, M.useEffect)(function() {
                         b(), g()
                     }, [t]);
-                    var E = R(us({
+                    var E = I(uv({
                             systemFeedbackService: a,
                             translate: r,
                             consentId: null == o ? void 0 : o.id,
                             onSuccess: b,
-                            state: sY
+                            state: s$
                         }), 2),
                         S = E[0],
                         C = E[1],
-                        P = function() {
-                            return D(function() {
+                        w = function() {
+                            return F(function() {
                                 var e;
-                                return L(this, function(t) {
+                                return G(this, function(t) {
                                     switch (t.label) {
                                         case 0:
                                             if (!l) return [3, 2];
-                                            return [4, D(function() {
-                                                return L(this, function(e) {
+                                            return [4, F(function() {
+                                                return G(this, function(e) {
                                                     switch (e.label) {
                                                         case 0:
-                                                            return e.trys.push([0, 3, , 4]), [4, x.AccessManagementUpsellV2Service.startAccessManagementUpsell({
-                                                                featureName: nX,
-                                                                namespace: nq,
+                                                            return e.trys.push([0, 3, , 4]), [4, T.AccessManagementUpsellV2Service.startAccessManagementUpsell({
+                                                                featureName: nK,
+                                                                namespace: nQ,
                                                                 isAsyncCall: !1,
                                                                 usePrologue: !1,
                                                                 ampRecourseData: {
-                                                                    enablePurchases: sB.Enabled
+                                                                    enablePurchases: sV.Enabled
                                                                 }
                                                             })];
                                                         case 1:
@@ -11316,7 +11382,7 @@ function() {
                                                         case 2:
                                                             return e.sent(), [3, 4];
                                                         case 3:
-                                                            return e.sent(), a.warning(r(ra)), [3, 4];
+                                                            return e.sent(), a.warning(r(rs)), [3, 4];
                                                         case 4:
                                                             return [2]
                                                     }
@@ -11326,20 +11392,20 @@ function() {
                                             return t.sent(), [3, 3];
                                         case 2:
                                             var i;
-                                            (i = e = f ? sB.Disabled : sB.Enabled, D(function() {
+                                            (i = e = f ? sV.Disabled : sV.Enabled, F(function() {
                                                 var e;
-                                                return L(this, function(t) {
+                                                return G(this, function(t) {
                                                     return e = {
                                                         withCredentials: !0,
-                                                        url: "".concat(x.EnvironmentUrls.userSettingsApi, "/v1/user-settings")
-                                                    }, [2, t3.httpService.post(e, {
+                                                        url: "".concat(T.EnvironmentUrls.userSettingsApi, "/v1/user-settings")
+                                                    }, [2, t6.httpService.post(e, {
                                                         enablePurchases: i
                                                     })]
                                                 })
                                             })()).then(function() {
-                                                h(e === sB.Enabled), a.success(r(ri)), n(), uf()
+                                                h(e === sV.Enabled), a.success(r(ru)), n(), uE()
                                             }).catch(function(e) {
-                                                a.warning(r(ra))
+                                                a.warning(r(rs))
                                             }), t.label = 3;
                                         case 3:
                                             return [2]
@@ -11347,22 +11413,22 @@ function() {
                                 })
                             })()
                         };
-                    return (0, w.jsxs)(O().Fragment, {
-                        children: [(0, w.jsxs)("div", {
+                    return (0, _.jsxs)(B().Fragment, {
+                        children: [(0, _.jsxs)("div", {
                             className: "section-content spending-setting-container",
-                            children: [(0, w.jsx)(uu, {
+                            children: [(0, _.jsx)(um, {
                                 title: r("Heading.AllowPurchases"),
-                                currentSettingValueComponent: (0, w.jsxs)(O().Fragment, {
-                                    children: [o && (0, w.jsx)(ul, {
+                                currentSettingValueComponent: (0, _.jsxs)(B().Fragment, {
+                                    children: [o && (0, _.jsx)(uy, {
                                         translate: r
-                                    }), l && !o && (0, w.jsx)(ud, {
+                                    }), l && !o && (0, _.jsx)(ug, {
                                         translate: r
-                                    }), (0, w.jsx)(I.Toggle, {
+                                    }), (0, _.jsx)(D.Toggle, {
                                         id: "allow-purchases-toggle",
                                         isOn: f,
                                         onToggle: function() {
-                                            return D(function() {
-                                                return L(this, function(e) {
+                                            return F(function() {
+                                                return G(this, function(e) {
                                                     switch (e.label) {
                                                         case 0:
                                                             if (o) return C.open(), [2];
@@ -11370,7 +11436,7 @@ function() {
                                                                 return !e
                                                             }), m(!0), [2];
                                                             if (l) return [3, 2];
-                                                            return [4, P()];
+                                                            return [4, w()];
                                                         case 1:
                                                             return e.sent(), [2];
                                                         case 2:
@@ -11389,83 +11455,83 @@ function() {
                                     inExperienceSubscriptionsLinkStart: '<a href="https://help.roblox.com/hc/articles/20292312961556" class="text-link" target="_blank">',
                                     inExperienceSubscriptionsLinkEnd: "</a>"
                                 })
-                            }), (0, w.jsxs)("div", {
+                            }), (0, _.jsxs)("div", {
                                 className: "request-consent-button-container",
-                                children: [v && !o && (0, w.jsx)(I.Button, {
+                                children: [v && !o && (0, _.jsx)(D.Button, {
                                     className: "enable-purchase-action-button",
-                                    variant: I.Button.variants.primary,
+                                    variant: D.Button.variants.primary,
                                     onClick: function() {
-                                        return D(function() {
-                                            return L(this, function(e) {
+                                        return F(function() {
+                                            return G(this, function(e) {
                                                 switch (e.label) {
                                                     case 0:
-                                                        return s9(sY), [4, P()];
+                                                        return us(s$), [4, w()];
                                                     case 1:
                                                         return e.sent(), [2]
                                                 }
                                             })
                                         })()
                                     },
-                                    children: r(n7)
-                                }), o && (0, w.jsx)(I.Button, {
+                                    children: r(rt)
+                                }), o && (0, _.jsx)(D.Button, {
                                     className: "enable-purchase-action-button",
-                                    variant: I.Button.variants.secondary,
+                                    variant: D.Button.variants.secondary,
                                     onClick: function() {
-                                        ur(sY), C.open()
+                                        ud(s$), C.open()
                                     },
-                                    children: r(n9)
+                                    children: r(rn)
                                 })]
                             })]
                         }), S]
                     })
                 },
-                up = function(e) {
+                uC = function(e) {
                     var t = e.translate,
                         n = e.systemFeedbackService,
-                        r = !!x.DeviceMeta && ((0, x.DeviceMeta)().isAndroidApp || (0, x.DeviceMeta)().isIosApp),
-                        a = R((0, k.useState)(!0), 2),
+                        r = !!T.DeviceMeta && ((0, T.DeviceMeta)().isAndroidApp || (0, T.DeviceMeta)().isIosApp),
+                        a = I((0, M.useState)(!0), 2),
                         i = a[0],
                         o = a[1],
-                        s = R((0, k.useState)(!0), 2),
+                        s = I((0, M.useState)(!0), 2),
                         u = s[0],
                         l = s[1],
-                        c = R((0, k.useState)(!1), 2),
+                        c = I((0, M.useState)(!1), 2),
                         d = c[0],
                         f = c[1],
-                        h = R((0, k.useState)(0), 2),
+                        h = I((0, M.useState)(0), 2),
                         p = h[0],
                         v = h[1],
-                        m = R((0, k.useState)(0), 2),
+                        m = I((0, M.useState)(0), 2),
                         y = m[0],
                         b = m[1],
-                        g = R((0, k.useState)("USD"), 2),
+                        g = I((0, M.useState)("USD"), 2),
                         E = g[0],
                         S = g[1],
-                        C = t(n5);
-                    return ((0, k.useEffect)(function() {
-                        D(function() {
+                        C = t(n7);
+                    return ((0, M.useEffect)(function() {
+                        F(function() {
                             var e, t, r, a, i, s;
-                            return L(this, function(u) {
+                            return G(this, function(u) {
                                 switch (u.label) {
                                     case 0:
                                         o(!0), u.label = 1;
                                     case 1:
-                                        return u.trys.push([1, 3, , 4]), [4, n1()];
+                                        return u.trys.push([1, 3, , 4]), [4, n4()];
                                     case 2:
-                                        return t = (e = R.apply(void 0, [u.sent(), 5]))[0], r = e[1], a = e[2], i = e[3], s = e[4], l(t), f(r), v(a), b(i), S(s), [3, 4];
+                                        return t = (e = I.apply(void 0, [u.sent(), 5]))[0], r = e[1], a = e[2], i = e[3], s = e[4], l(t), f(r), v(a), b(i), S(s), [3, 4];
                                     case 3:
-                                        return u.sent(), n.warning(ra), [3, 4];
+                                        return u.sent(), n.warning(rs), [3, 4];
                                     case 4:
                                         return o(!1), [2]
                                 }
                             })
                         })()
-                    }, [y]), r || u) ? (0, w.jsx)("div", {}) : (0, w.jsxs)("div", {
-                        children: [(0, w.jsx)("h2", {
+                    }, [y]), r || u) ? (0, _.jsx)("div", {}) : (0, _.jsxs)("div", {
+                        children: [(0, _.jsx)("h2", {
                             children: C
-                        }), i ? (0, w.jsx)("span", {
+                        }), i ? (0, _.jsx)("span", {
                             className: "spinner spinner-default"
-                        }) : (0, w.jsx)(s_, {
+                        }) : (0, _.jsx)(sI, {
                             translate: t,
                             systemFeedbackService: n,
                             showConvertButton: d,
@@ -11478,60 +11544,60 @@ function() {
                         })]
                     })
                 },
-                uv = function(e) {
+                uw = function(e) {
                     var t, n = e.translate,
                         r = e.systemFeedbackService,
-                        a = R((0, k.useState)(null), 2),
+                        a = I((0, M.useState)(null), 2),
                         i = a[0],
                         o = a[1],
-                        s = R((0, k.useState)(!0), 2),
+                        s = I((0, M.useState)(!0), 2),
                         u = s[0],
                         l = s[1];
-                    if ((0, k.useEffect)(function() {
-                            D(function() {
-                                return L(this, function(e) {
+                    if ((0, M.useEffect)(function() {
+                            F(function() {
+                                return G(this, function(e) {
                                     switch (e.label) {
                                         case 0:
-                                            return e.trys.push([0, 2, , 3]), [4, n3()];
+                                            return e.trys.push([0, 2, , 3]), [4, n6()];
                                         case 1:
                                             return o(e.sent()), [3, 3];
                                         case 2:
-                                            return e.sent(), r.warning(n(ra)), [3, 3];
+                                            return e.sent(), r.warning(n(rs)), [3, 3];
                                         case 3:
                                             return l(!1), [2]
                                     }
                                 })
                             })()
-                        }, []), u) return (0, w.jsx)("div", {
+                        }, []), u) return (0, _.jsx)("div", {
                         className: "section-content spending-setting-container",
-                        children: (0, w.jsx)("span", {
+                        children: (0, _.jsx)("span", {
                             className: "spinner spinner-default"
                         })
                     });
                     if (!(null == i ? void 0 : i.isSpendNotificationSettingEnabledForUser)) return null;
                     switch (i.spendNotificationSetting) {
-                        case sM.AllNotifications:
+                        case sH.AllNotifications:
                             t = n("Description.SpendNotifications.AllTransactions");
                             break;
-                        case sM.Default:
+                        case sH.Default:
                             t = n("Description.SpendNotifications.HighSpend");
                             break;
                         default:
                             t = void 0
                     }
-                    return t ? (0, w.jsx)("div", {
+                    return t ? (0, _.jsx)("div", {
                         className: "section-content spending-setting-container",
-                        children: (0, w.jsx)(uu, {
+                        children: (0, _.jsx)(um, {
                             title: n("Heading.SpendNotifications"),
                             description: t
                         })
                     }) : null
                 },
-                um = function() {
-                    var e = R((0, k.useState)(!1), 2),
+                ux = function() {
+                    var e = I((0, M.useState)(!1), 2),
                         t = e[0],
                         n = e[1],
-                        r = (0, k.useMemo)(function() {
+                        r = (0, M.useMemo)(function() {
                             return {
                                 open: function() {
                                     n(!0)
@@ -11546,19 +11612,19 @@ function() {
                             a = e.systemFeedbackService,
                             i = e.onUpdateSuccess,
                             o = e.address,
-                            s = R((0, k.useState)(!1), 2),
+                            s = I((0, M.useState)(!1), 2),
                             u = s[0],
                             l = s[1],
-                            c = R((0, k.useState)(!1), 2),
+                            c = I((0, M.useState)(!1), 2),
                             d = c[0],
                             f = c[1],
-                            h = R((0, k.useState)(!1), 2),
+                            h = I((0, M.useState)(!1), 2),
                             p = h[0],
                             v = h[1],
-                            m = R((0, k.useState)(), 2),
+                            m = I((0, M.useState)(), 2),
                             y = m[0],
                             b = m[1],
-                            g = (0, k.useCallback)(function(e) {
+                            g = (0, M.useCallback)(function(e) {
                                 switch (e.country) {
                                     case "US":
                                         e.city && e.state && e.postalCode && (e.country !== o.country || e.state !== o.state || e.city !== o.city || e.postalCode !== o.postalCode) && (f(!0), b(e));
@@ -11567,85 +11633,85 @@ function() {
                                         e.city && e.state && (e.country !== o.country || e.state !== o.state || e.city !== o.city) && (f(!0), b(e))
                                 }
                             }, [o.city, o.country, o.postalCode, o.state]),
-                            E = (0, k.useCallback)(function() {
+                            E = (0, M.useCallback)(function() {
                                 l(!0), v(!0)
                             }, []),
-                            S = (0, k.useCallback)(function() {
+                            S = (0, M.useCallback)(function() {
                                 y && (i(y), a.success(n("Description.SavedBillingAddress.UpdatedBillingAddressSuccess")), l(!1), r.close())
                             }, [i, a, n, y]);
-                        return (0, w.jsxs)(I.Modal, {
+                        return (0, _.jsxs)(D.Modal, {
                             show: t,
                             onHide: r.close,
                             size: "md",
                             id: "update-payment-method-modal",
-                            children: [(0, w.jsx)(I.Modal.Header, {
+                            children: [(0, _.jsx)(D.Modal.Header, {
                                 title: n("Heading.SavedBillingAddress.UpdateBillingAddress"),
                                 onClose: r.close
-                            }), (0, w.jsx)(I.Modal.Body, {
-                                children: (0, w.jsx)(so, {
+                            }), (0, _.jsx)(D.Modal.Body, {
+                                children: (0, _.jsx)(sp, {
                                     prefilledAddress: o,
                                     onUpdateAddress: g,
                                     processAddressSave: p,
                                     onUpdateSuccess: S,
                                     hideSaveSection: !0,
-                                    triggeringContext: i_.ENUM_TRIGGERING_CONTEXT.WEB_PAYMENT_METHODS_SETTING
+                                    triggeringContext: iU.ENUM_TRIGGERING_CONTEXT.WEB_PAYMENT_METHODS_SETTING
                                 })
-                            }), (0, w.jsx)("div", {
+                            }), (0, _.jsx)("div", {
                                 className: "footer-divider"
-                            }), (0, w.jsx)(I.Modal.Footer, {
-                                children: (0, w.jsxs)("div", {
+                            }), (0, _.jsx)(D.Modal.Footer, {
+                                children: (0, _.jsxs)("div", {
                                     className: "modal-buttons",
-                                    children: [(0, w.jsx)(I.Button, {
-                                        variant: I.Button.variants.secondary,
-                                        width: I.Button.widths.full,
-                                        size: I.Button.sizes.large,
+                                    children: [(0, _.jsx)(D.Button, {
+                                        variant: D.Button.variants.secondary,
+                                        width: D.Button.widths.full,
+                                        size: D.Button.sizes.large,
                                         className: "action-button",
                                         onClick: function() {
                                             r.close()
                                         },
-                                        children: n(rt)
-                                    }), (0, w.jsx)(I.Button, {
-                                        width: I.Button.widths.full,
-                                        size: I.Button.sizes.large,
+                                        children: n(ra)
+                                    }), (0, _.jsx)(D.Button, {
+                                        width: D.Button.widths.full,
+                                        size: D.Button.sizes.large,
                                         className: "action-button",
                                         isLoading: u,
                                         isDisabled: !d,
                                         onClick: E,
-                                        children: n(rn)
+                                        children: n(ri)
                                     })]
                                 })
                             })]
                         })
                     }, r]
                 },
-                uy = function(e) {
+                uP = function(e) {
                     var t = e.systemFeedbackService,
                         n = e.translate,
-                        r = R((0, k.useState)(), 2),
+                        r = I((0, M.useState)(), 2),
                         a = r[0],
                         i = r[1],
                         o = n("Heading.SavedGiftCardInformation"),
                         s = n("Heading.SavedBillingAddress.DeleteBillingAddress"),
                         u = n("Description.SavedBillingAddress.AreYouSureDeleteBillingAddress"),
-                        l = R(ro(), 2),
+                        l = I(rl(), 2),
                         c = l[0],
                         d = l[1],
-                        f = R(um(), 2),
+                        f = I(ux(), 2),
                         h = f[0],
                         p = f[1];
-                    if ((0, k.useEffect)(function() {
-                            D(function() {
+                    if ((0, M.useEffect)(function() {
+                            F(function() {
                                 var e, t, n;
-                                return L(this, function(r) {
+                                return G(this, function(r) {
                                     switch (r.label) {
                                         case 0:
-                                            return r.trys.push([0, 2, , 3]), [4, D(function() {
+                                            return r.trys.push([0, 2, , 3]), [4, F(function() {
                                                 var e, t;
-                                                return L(this, function(n) {
+                                                return G(this, function(n) {
                                                     return e = {
                                                         withCredentials: !0,
-                                                        url: "".concat(x.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/user-settings-address")
-                                                    }, t = {}, [2, t3.httpService.get(e, t)]
+                                                        url: "".concat(T.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/user-settings-address")
+                                                    }, t = {}, [2, t6.httpService.get(e, t)]
                                                 })
                                             })()];
                                         case 1:
@@ -11664,116 +11730,116 @@ function() {
                             })()
                         }, []), !a) return null;
                     var v = a.postalCode ? "".concat(a.city, ", ").concat(a.state, ", ").concat(a.postalCode, ", ").concat(a.country) : "".concat(a.city, ", ").concat(a.state, ", ").concat(a.country);
-                    return (0, w.jsxs)("div", {
+                    return (0, _.jsxs)("div", {
                         className: "saved-gift-card-information-container",
-                        children: [(0, w.jsxs)("h5", {
+                        children: [(0, _.jsxs)("h5", {
                             children: [" ", o, " "]
-                        }), (0, w.jsxs)("div", {
+                        }), (0, _.jsxs)("div", {
                             className: "billing-address-container",
-                            children: [(0, w.jsx)(c, {
+                            children: [(0, _.jsx)(c, {
                                 translate: n,
                                 header: s,
                                 cancelText: u,
                                 onDelete: function() {
-                                    return D(function() {
-                                        return L(this, function(e) {
+                                    return F(function() {
+                                        return G(this, function(e) {
                                             switch (e.label) {
                                                 case 0:
-                                                    return e.trys.push([0, 2, , 3]), [4, D(function() {
+                                                    return e.trys.push([0, 2, , 3]), [4, F(function() {
                                                         var e, t;
-                                                        return L(this, function(n) {
+                                                        return G(this, function(n) {
                                                             return e = {
                                                                 withCredentials: !0,
-                                                                url: "".concat(x.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/user-settings-address")
-                                                            }, t = {}, [2, t3.httpService.patch(e, t)]
+                                                                url: "".concat(T.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/user-settings-address")
+                                                            }, t = {}, [2, t6.httpService.patch(e, t)]
                                                         })
                                                     })()];
                                                 case 1:
                                                     return e.sent(), t.success(n("Description.SavedBillingAddress.DeleteBillingAddressSuccess")), i(void 0), [3, 3];
                                                 case 2:
-                                                    return e.sent(), t.warning(n(ra)), [3, 3];
+                                                    return e.sent(), t.warning(n(rs)), [3, 3];
                                                 case 3:
                                                     return [2]
                                             }
                                         })
                                     })()
                                 }
-                            }), (0, w.jsx)(h, {
+                            }), (0, _.jsx)(h, {
                                 translate: n,
                                 systemFeedbackService: t,
                                 onUpdateSuccess: function(e) {
                                     i(e)
                                 },
                                 address: a
-                            }), (0, w.jsx)("p", {
+                            }), (0, _.jsx)("p", {
                                 className: "billing-address-label",
                                 children: v
-                            }), (0, w.jsx)("button", {
+                            }), (0, _.jsx)("button", {
                                 type: "button",
                                 className: "btn-generic-edit-sm",
                                 onClick: function() {
                                     p.open()
                                 },
-                                children: (0, w.jsx)("span", {
+                                children: (0, _.jsx)("span", {
                                     className: "icon-edit"
                                 })
-                            }), (0, w.jsx)("button", {
+                            }), (0, _.jsx)("button", {
                                 type: "button",
                                 className: "btn-generic-trash-bin-sm",
                                 onClick: function() {
                                     d.open()
                                 },
-                                children: (0, w.jsx)("span", {
+                                children: (0, _.jsx)("span", {
                                     className: "icon-trash-bin"
                                 })
                             })]
                         })]
                     })
                 },
-                ub = function(e) {
+                u_ = function(e) {
                     var t = e.translate,
                         n = e.systemFeedbackService,
-                        r = R((0, k.useState)(!0), 2),
+                        r = I((0, M.useState)(!0), 2),
                         a = r[0],
                         i = r[1],
-                        o = R((0, k.useState)(!1), 2),
+                        o = I((0, M.useState)(!1), 2),
                         s = o[0],
                         u = o[1],
-                        l = R((0, k.useState)(!1), 2),
+                        l = I((0, M.useState)(!1), 2),
                         c = l[0],
                         d = l[1],
-                        f = R((0, k.useState)(!1), 2),
+                        f = I((0, M.useState)(!1), 2),
                         h = f[0],
                         p = f[1],
-                        v = R((0, k.useState)(), 2),
+                        v = I((0, M.useState)(), 2),
                         m = v[0],
                         y = v[1],
-                        b = R((0, k.useState)(), 2),
+                        b = I((0, M.useState)(), 2),
                         g = b[0],
                         E = b[1],
-                        S = R((0, k.useState)(), 2),
+                        S = I((0, M.useState)(), 2),
                         C = S[0],
-                        P = S[1],
-                        _ = R((0, k.useState)(!1), 2),
-                        T = _[0],
-                        A = _[1],
+                        w = S[1],
+                        x = I((0, M.useState)(!1), 2),
+                        P = x[0],
+                        A = x[1],
                         U = function() {
-                            return D(function() {
-                                return L(this, function(e) {
+                            return F(function() {
+                                return G(this, function(e) {
                                     switch (e.label) {
                                         case 0:
-                                            return e.trys.push([0, 2, , 3]), [4, D(function() {
+                                            return e.trys.push([0, 2, , 3]), [4, F(function() {
                                                 var e, t, n;
-                                                return L(this, function(r) {
+                                                return G(this, function(r) {
                                                     switch (r.label) {
                                                         case 0:
                                                             return e = {
                                                                 withCredentials: !0,
-                                                                url: "".concat(x.EnvironmentUrls.userSettingsApi, "/v1/user-settings/settings-and-options")
-                                                            }, [4, t3.httpService.get(e)];
+                                                                url: "".concat(T.EnvironmentUrls.userSettingsApi, "/v1/user-settings/settings-and-options")
+                                                            }, [4, t6.httpService.get(e)];
                                                         case 1:
-                                                            return n = nK({}, (t = r.sent()).data), Object.entries(t.data).forEach(function(e) {
-                                                                var t, r = R(e, 2),
+                                                            return n = nZ({}, (t = r.sent()).data), Object.entries(t.data).forEach(function(e) {
+                                                                var t, r = I(e, 2),
                                                                     a = r[0],
                                                                     i = r[1];
                                                                 ((null == i ? void 0 : i.options) === void 0 || (null == i || null == (t = i.options) ? void 0 : t.length) === 0) && delete n[a]
@@ -11782,96 +11848,96 @@ function() {
                                                 })
                                             })()];
                                         case 1:
-                                            return P(e.sent()), [3, 3];
+                                            return w(e.sent()), [3, 3];
                                         case 2:
-                                            return e.sent(), n.warning(t(ra)), [3, 3];
+                                            return e.sent(), n.warning(t(rs)), [3, 3];
                                         case 3:
                                             return [2]
                                     }
                                 })
                             })()
                         };
-                    (0, k.useEffect)(function() {
-                        D(function() {
+                    (0, M.useEffect)(function() {
+                        F(function() {
                             var e;
-                            return L(this, function(r) {
+                            return G(this, function(r) {
                                 switch (r.label) {
                                     case 0:
-                                        return r.trys.push([0, 2, , 3]), (0, V.fireEvent)(nv), [4, D(function() {
+                                        return r.trys.push([0, 2, , 3]), (0, q.fireEvent)(nb), [4, F(function() {
                                             var e;
-                                            return L(this, function(t) {
+                                            return G(this, function(t) {
                                                 return e = {
                                                     withCredentials: !0,
-                                                    url: "".concat(x.EnvironmentUrls.usersApi, "/v1/birthdate")
-                                                }, [2, t3.httpService.get(e)]
+                                                    url: "".concat(T.EnvironmentUrls.usersApi, "/v1/birthdate")
+                                                }, [2, t6.httpService.get(e)]
                                             })
                                         })()];
                                     case 1:
-                                        return e = r.sent(), (0, V.fireEvent)(nm),
+                                        return e = r.sent(), (0, q.fireEvent)(ng),
                                             function(e, t) {
-                                                G(2, arguments);
-                                                var n = W(e),
-                                                    r = W(t),
-                                                    a = H(n, r),
+                                                V(2, arguments);
+                                                var n = Y(e),
+                                                    r = Y(t),
+                                                    a = X(n, r),
                                                     i = Math.abs(function(e, t) {
-                                                        G(2, arguments);
-                                                        var n = W(e),
-                                                            r = W(t);
+                                                        V(2, arguments);
+                                                        var n = Y(e),
+                                                            r = Y(t);
                                                         return n.getFullYear() - r.getFullYear()
                                                     }(n, r));
                                                 n.setFullYear(1584), r.setFullYear(1584);
-                                                var o = H(n, r) === -a,
+                                                var o = X(n, r) === -a,
                                                     s = a * (i - Number(o));
                                                 return 0 === s ? 0 : s
                                             }(new Date, new Date(e.data.birthYear, e.data.birthMonth - 1, e.data.birthDay)) >= 18 && i(!1), [3, 3];
                                     case 2:
-                                        return r.sent(), (0, V.fireEvent)(ny), n.warning(t(ra)), [3, 3];
+                                        return r.sent(), (0, q.fireEvent)(nE), n.warning(t(rs)), [3, 3];
                                     case 3:
                                         return [2]
                                 }
                             })
-                        })(), D(function() {
+                        })(), F(function() {
                             var e;
-                            return L(this, function(r) {
+                            return G(this, function(r) {
                                 switch (r.label) {
                                     case 0:
-                                        return r.trys.push([0, 2, , 3]), [4, D(function() {
+                                        return r.trys.push([0, 2, , 3]), [4, F(function() {
                                             var e;
-                                            return L(this, function(t) {
+                                            return G(this, function(t) {
                                                 return e = {
                                                     withCredentials: !0,
-                                                    url: "".concat(x.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/stripe/enabled-for-user")
-                                                }, [2, t3.httpService.get(e)]
+                                                    url: "".concat(T.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/stripe/enabled-for-user")
+                                                }, [2, t6.httpService.get(e)]
                                             })
                                         })()];
                                     case 1:
                                         return d((e = r.sent()).data.isPaymentProviderEnabledForUser), p(e.data.isUserVpcApproved), [3, 3];
                                     case 2:
-                                        return r.sent(), n.warning(t(ra)), [3, 3];
+                                        return r.sent(), n.warning(t(rs)), [3, 3];
                                     case 3:
                                         return [2]
                                 }
                             })
-                        })(), D(function() {
+                        })(), F(function() {
                             var e;
-                            return L(this, function(r) {
+                            return G(this, function(r) {
                                 switch (r.label) {
                                     case 0:
-                                        return r.trys.push([0, 3, , 4]), [4, D(function() {
-                                            return L(this, function(e) {
-                                                return [2, x.Guac.callBehaviour("account-settings-ui")]
+                                        return r.trys.push([0, 3, , 4]), [4, F(function() {
+                                            return G(this, function(e) {
+                                                return [2, T.Guac.callBehaviour("account-settings-ui")]
                                             })
                                         })()];
                                     case 1:
-                                        return y(r.sent()), [4, D(function() {
+                                        return y(r.sent()), [4, F(function() {
                                             var e;
-                                            return L(this, function(t) {
+                                            return G(this, function(t) {
                                                 switch (t.label) {
                                                     case 0:
                                                         return e = {
                                                             withCredentials: !0,
-                                                            url: "".concat(x.EnvironmentUrls.userSettingsApi, "/v1/user-settings/metadata")
-                                                        }, [4, t3.httpService.get(e)];
+                                                            url: "".concat(T.EnvironmentUrls.userSettingsApi, "/v1/user-settings/metadata")
+                                                        }, [4, t6.httpService.get(e)];
                                                     case 1:
                                                         return [2, t.sent().data]
                                                 }
@@ -11880,25 +11946,25 @@ function() {
                                     case 2:
                                         return (e = r.sent()) && E(e), [3, 4];
                                     case 3:
-                                        return r.sent(), n.warning(t(ra)), [3, 4];
+                                        return r.sent(), n.warning(t(rs)), [3, 4];
                                     case 4:
                                         return [2]
                                 }
                             })
-                        })(), U(), D(function() {
+                        })(), U(), F(function() {
                             var e, t;
-                            return L(this, function(n) {
+                            return G(this, function(n) {
                                 switch (n.label) {
                                     case 0:
-                                        return n.trys.push([0, 2, , 3]), [4, D(function() {
+                                        return n.trys.push([0, 2, , 3]), [4, F(function() {
                                             var e;
-                                            return L(this, function(t) {
+                                            return G(this, function(t) {
                                                 switch (t.label) {
                                                     case 0:
                                                         return e = {
                                                             withCredentials: !0,
-                                                            url: "".concat(x.EnvironmentUrls.apiGatewayUrl, "/parental-controls-api/v1/parental-controls/get-linked-parents")
-                                                        }, [4, t3.httpService.get(e)];
+                                                            url: "".concat(T.EnvironmentUrls.apiGatewayUrl, "/parental-controls-api/v1/parental-controls/get-linked-parents")
+                                                        }, [4, t6.httpService.get(e)];
                                                     case 1:
                                                         return [2, t.sent().data]
                                                 }
@@ -11914,15 +11980,15 @@ function() {
                                         return [2]
                                 }
                             })
-                        })(), D(function() {
+                        })(), F(function() {
                             var e;
-                            return L(this, function(t) {
+                            return G(this, function(t) {
                                 switch (t.label) {
                                     case 0:
                                         return e = {
                                             withCredentials: !0,
-                                            url: "".concat(x.EnvironmentUrls.apiGatewayUrl, "/v1/subscriptions/metadata")
-                                        }, [4, t3.httpService.get(e)];
+                                            url: "".concat(T.EnvironmentUrls.apiGatewayUrl, "/v1/subscriptions/metadata")
+                                        }, [4, t6.httpService.get(e)];
                                     case 1:
                                         return [2, t.sent().data.isPaymentMethodChangesEnabled]
                                 }
@@ -11933,14 +11999,14 @@ function() {
                             A(!1)
                         })
                     }, []);
-                    var N = (0, k.useRef)(!0);
-                    (0, k.useEffect)(function() {
-                        N.current && C && m && (N.current = !1, (null == m ? void 0 : m.renamePaymentsToSpendingTab) && s7(C.enablePurchases ? sH : sV))
+                    var N = (0, M.useRef)(!0);
+                    (0, M.useEffect)(function() {
+                        N.current && C && m && (N.current = !1, (null == m ? void 0 : m.renamePaymentsToSpendingTab) && uo(C.enablePurchases ? sJ : sZ))
                     }, [m, C]);
-                    var O = null;
+                    var R = null;
                     switch (null == m ? void 0 : m.spendingNotificationDescription) {
-                        case n2.GlobalTeen:
-                            O = (0, w.jsx)("div", {
+                        case n5.GlobalTeen:
+                            R = (0, _.jsx)("div", {
                                 className: "text-description text-new-line",
                                 dangerouslySetInnerHTML: {
                                     __html: t("Description.SpendingPaymentMethods", {
@@ -11950,70 +12016,70 @@ function() {
                                 }
                             });
                             break;
-                        case n2.U13:
-                            O = (0, w.jsx)("div", {
+                        case n5.U13:
+                            R = (0, _.jsx)("div", {
                                 className: "text-description text-new-line",
                                 children: t("Description.ChildSide.SpendingRestrictions")
                             });
-                        case n2.O18:
+                        case n5.O18:
                     }
-                    return (0, w.jsxs)("div", {
+                    return (0, _.jsxs)("div", {
                         className: "setting-container",
-                        children: [(0, w.jsx)("h2", {
-                            children: (null == m ? void 0 : m.renamePaymentsToSpendingTab) ? t("Heading.Tab.Spending") : t(n5)
-                        }), O, (null == C ? void 0 : C.enablePurchases) !== void 0 && (0, w.jsx)(uh, {
+                        children: [(0, _.jsx)("h2", {
+                            children: (null == m ? void 0 : m.renamePaymentsToSpendingTab) ? t("Heading.Tab.Spending") : t(n7)
+                        }), R, (null == C ? void 0 : C.enablePurchases) !== void 0 && (0, _.jsx)(uS, {
                             enablePurchaseSettings: C.enablePurchases,
                             refetchEnablePurchaseSettings: U,
                             translate: t,
                             systemFeedbackService: n
-                        }), (null == g ? void 0 : g.displaySpendLimitSettings) && (0, w.jsx)(uc, {
+                        }), (null == g ? void 0 : g.displaySpendLimitSettings) && (0, _.jsx)(ub, {
                             enablePurchaseSettings: null == C ? void 0 : C.enablePurchases,
                             translate: t,
                             systemFeedbackService: n
-                        }), a && s && (0, w.jsx)(uv, {
+                        }), a && s && (0, _.jsx)(uw, {
                             translate: t,
                             systemFeedbackService: n
-                        }), a && !T ? (0, w.jsx)(up, {
+                        }), a && !P ? (0, _.jsx)(uC, {
                             translate: t,
                             systemFeedbackService: n
-                        }) : (0, w.jsx)(sR, {
+                        }) : (0, _.jsx)(sj, {
                             translate: t,
                             systemFeedbackService: n,
                             hideAddCardButton: a || !c,
                             shouldDisplaySavedPaymentMethods: c && h,
                             hideSavedPaymentMethodsIfNoSavedCards: a
-                        }), (0, w.jsx)(uy, {
+                        }), (0, _.jsx)(uP, {
                             systemFeedbackService: n,
                             translate: t
-                        }), !T && (0, w.jsx)(sI, {
+                        }), !P && (0, _.jsx)(sW, {
                             translate: t,
                             systemFeedbackService: n
                         })]
                     })
                 },
-                ug = (0, M.withTranslations)(function(e) {
+                uT = (0, L.withTranslations)(function(e) {
                     var t = e.translate,
-                        n = R((0, I.createSystemFeedback)(), 2),
+                        n = I((0, D.createSystemFeedback)(), 2),
                         r = n[0],
                         a = n[1];
-                    return (0, w.jsxs)(O().Fragment, {
-                        children: [(0, w.jsx)(ub, {
+                    return (0, _.jsxs)(B().Fragment, {
+                        children: [(0, _.jsx)(u_, {
                             translate: t,
                             systemFeedbackService: a
-                        }), (0, w.jsx)(r, {})]
+                        }), (0, _.jsx)(r, {})]
                     })
                 }, {
                     common: ["CommonUI.Features", "CommonUI.Controls", "Purchasing.RedeemGameCard", "Feature.Payment"],
                     feature: "Feature.AccountSettings"
                 });
-            Object.assign(P(), {
+            Object.assign(A(), {
                 PaymentSetting: {
                     renderComponent: function(e) {
                         var t = document.getElementById(e);
-                        return null !== t && ((0, _.renderWithErrorBoundary)((0, w.jsx)(ug, {}), t), !0)
+                        return null !== t && ((0, U.renderWithErrorBoundary)((0, _.jsx)(uT, {}), t), !0)
                     }
                 }
             })
         }()
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "PaymentMethodsSetting");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/paymentMethodsSetting-1052115ce3a22b47.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/paymentMethodsSetting-9578bd94c9f847a6.js.map

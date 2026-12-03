@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "c29cf7b3-4bc1-b8f5-4b95-cb82048c5c45")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "43acc978-39ea-23fd-4c1b-8d6e1e410d2a")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 913893, 207120, e => {
@@ -31,7 +31,7 @@
 
     function s(e, t, i, n) {
         return new(i || (i = Promise))(function(r, s) {
-            function l(e) {
+            function o(e) {
                 try {
                     a(n.next(e))
                 } catch (e) {
@@ -39,7 +39,7 @@
                 }
             }
 
-            function o(e) {
+            function l(e) {
                 try {
                     a(n.throw(e))
                 } catch (e) {
@@ -51,13 +51,13 @@
                 var t;
                 e.done ? r(e.value) : ((t = e.value) instanceof i ? t : new i(function(e) {
                     e(t)
-                })).then(l, o)
+                })).then(o, l)
             }
             a((n = n.apply(e, t || [])).next())
         })
     }
 
-    function l(e, t) {
+    function o(e, t) {
         var i, n, r, s = {
                 label: 0,
                 sent: function() {
@@ -67,16 +67,16 @@
                 trys: [],
                 ops: []
             },
-            l = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-        return l.next = o(0), l.throw = o(1), l.return = o(2), "function" == typeof Symbol && (l[Symbol.iterator] = function() {
+            o = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+        return o.next = l(0), o.throw = l(1), o.return = l(2), "function" == typeof Symbol && (o[Symbol.iterator] = function() {
             return this
-        }), l;
+        }), o;
 
-        function o(o) {
+        function l(l) {
             return function(a) {
-                var u = [o, a];
+                var u = [l, a];
                 if (i) throw TypeError("Generator is already executing.");
-                for (; l && (l = 0, u[0] && (s = 0)), s;) try {
+                for (; o && (o = 0, u[0] && (s = 0)), s;) try {
                     if (i = 1, n && (r = 2 & u[0] ? n.return : u[0] ? n.throw || ((r = n.return) && r.call(n), 0) : n.next) && !(r = r.call(n, u[1])).done) return r;
                     switch (n = 0, r && (u = [2 & u[0], r.value]), u[0]) {
                         case 0:
@@ -129,7 +129,7 @@
         }
     }
 
-    function o(e, t) {
+    function l(e, t) {
         return null == e ? e : {
             seconds: (0, i.u)(e, "Seconds") ? e.Seconds : void 0,
             nanos: (0, i.u)(e, "Nanos") ? e.Nanos : void 0
@@ -224,7 +224,7 @@
     }
 
     function m(e) {
-        var t, n, r, s, l, a, u, c, d, p, v, m, R, f, b, g;
+        var t, n, r, s, o, a, u, c, d, p, v, m, R, f, b, g;
         return null == (t = e) ? t : {
             id: (0, i.u)(t, "id") ? t.id : void 0,
             marketplaceItemDetails: (0, i.u)(t, "marketplaceItemDetails") ? null == (n = t.marketplaceItemDetails) ? n : {
@@ -238,14 +238,14 @@
             createdTime: (0, i.u)(t, "createdTime") ? new Date(t.createdTime) : void 0,
             name: (0, i.u)(t, "name") ? t.name : void 0,
             description: (0, i.u)(t, "description") ? t.description : void 0,
-            creator: (0, i.u)(t, "creator") ? null == (l = t.creator) ? l : {
-                user: (0, i.u)(l, "User") ? null == (a = l.User) ? a : {
+            creator: (0, i.u)(t, "creator") ? null == (o = t.creator) ? o : {
+                user: (0, i.u)(o, "User") ? null == (a = o.User) ? a : {
                     userId: (0, i.u)(a, "UserId") ? a.UserId : void 0
                 } : void 0,
-                group: (0, i.u)(l, "Group") ? null == (u = l.Group) ? u : {
+                group: (0, i.u)(o, "Group") ? null == (u = o.Group) ? u : {
                     groupId: (0, i.u)(u, "GroupId") ? u.GroupId : void 0
                 } : void 0,
-                kindCase: (0, i.u)(l, "KindCase") ? l.KindCase : void 0
+                kindCase: (0, i.u)(o, "KindCase") ? o.KindCase : void 0
             } : void 0,
             moderationStatus: (0, i.u)(t, "moderationStatus") ? t.moderationStatus : void 0,
             isUpdating: (0, i.u)(t, "isUpdating") ? t.isUpdating : void 0,
@@ -261,8 +261,8 @@
                 status: (0, i.u)(c, "Status") ? c.Status : void 0
             } : void 0,
             scheduledRelease: (0, i.u)(t, "scheduledRelease") ? null == (p = t.scheduledRelease) ? p : {
-                onSaleTime: (0, i.u)(p, "OnSaleTime") ? o(p.OnSaleTime) : void 0,
-                offSaleTime: (0, i.u)(p, "OffSaleTime") ? o(p.OffSaleTime) : void 0
+                onSaleTime: (0, i.u)(p, "OnSaleTime") ? l(p.OnSaleTime) : void 0,
+                offSaleTime: (0, i.u)(p, "OffSaleTime") ? l(p.OffSaleTime) : void 0
             } : void 0,
             cannotBePublishedReason: (0, i.u)(t, "cannotBePublishedReason") ? t.cannotBePublishedReason : void 0,
             dynamicPriceConfiguration: (0, i.u)(t, "dynamicPriceConfiguration") ? null == (v = t.dynamicPriceConfiguration) ? v : {
@@ -468,8 +468,8 @@
     r(S, A), S.prototype.v1BundlesCreateContextPostRaw = function(e, t) {
         return s(this, void 0, void 0, function() {
             var n, r, s;
-            return l(this, function(l) {
-                switch (l.label) {
+            return o(this, function(o) {
+                switch (o.label) {
                     case 0:
                         if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1BundlesCreateContextPost.");
                         return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
@@ -508,7 +508,7 @@
                             }(e.request)
                         }, t)];
                     case 1:
-                        return s = l.sent(), [2, new i.H(s, function(e) {
+                        return s = o.sent(), [2, new i.H(s, function(e) {
                             return null == e ? e : {
                                 operationId: (0, i.u)(e, "operationId") ? e.operationId : void 0
                             }
@@ -518,7 +518,7 @@
         })
     }, S.prototype.v1BundlesCreateContextPost = function(e, t) {
         return s(this, void 0, void 0, function() {
-            return l(this, function(i) {
+            return o(this, function(i) {
                 switch (i.label) {
                     case 0:
                         return [4, this.v1BundlesCreateContextPostRaw(e, t)];
@@ -532,7 +532,7 @@
     }, S.prototype.v1BundlesMetadataGetRaw = function(e) {
         return s(this, void 0, void 0, function() {
             var t, n, r;
-            return l(this, function(s) {
+            return o(this, function(s) {
                 switch (s.label) {
                     case 0:
                         return t = {}, n = {}, [4, this.request({
@@ -557,7 +557,7 @@
         })
     }, S.prototype.v1BundlesMetadataGet = function(e) {
         return s(this, void 0, void 0, function() {
-            return l(this, function(t) {
+            return o(this, function(t) {
                 switch (t.label) {
                     case 0:
                         return [4, this.v1BundlesMetadataGetRaw(e)];
@@ -571,8 +571,8 @@
     }, S.prototype.v1BundlesPostRaw = function(e, t) {
         return s(this, void 0, void 0, function() {
             var n, r, s;
-            return l(this, function(l) {
-                switch (l.label) {
+            return o(this, function(o) {
+                switch (o.label) {
                     case 0:
                         if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1BundlesPost.");
                         return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
@@ -593,7 +593,7 @@
                             }(e.request)
                         }, t)];
                     case 1:
-                        return s = l.sent(), [2, new i.H(s, function(e) {
+                        return s = o.sent(), [2, new i.H(s, function(e) {
                             return null == e ? e : {
                                 creationStatusId: (0, i.u)(e, "creationStatusId") ? e.creationStatusId : void 0
                             }
@@ -603,7 +603,7 @@
         })
     }, S.prototype.v1BundlesPost = function(e, t) {
         return s(this, void 0, void 0, function() {
-            return l(this, function(i) {
+            return o(this, function(i) {
                 switch (i.label) {
                     case 0:
                         return [4, this.v1BundlesPostRaw(e, t)];
@@ -617,8 +617,8 @@
     }, S.prototype.v1BundlesStatusCreationStatusIdGetRaw = function(e, t) {
         return s(this, void 0, void 0, function() {
             var n, r, s;
-            return l(this, function(l) {
-                switch (l.label) {
+            return o(this, function(o) {
+                switch (o.label) {
                     case 0:
                         if (null === e.creationStatusId || void 0 === e.creationStatusId) throw new i.w("creationStatusId", "Required parameter requestParameters.creationStatusId was null or undefined when calling v1BundlesStatusCreationStatusIdGet.");
                         return n = {}, r = {}, [4, this.request({
@@ -629,7 +629,7 @@
                             query: n
                         }, t)];
                     case 1:
-                        return s = l.sent(), [2, new i.H(s, function(e) {
+                        return s = o.sent(), [2, new i.H(s, function(e) {
                             return null == e ? e : {
                                 bundleId: (0, i.u)(e, "bundleId") ? e.bundleId : void 0,
                                 status: (0, i.u)(e, "status") ? e.status : void 0
@@ -640,7 +640,7 @@
         })
     }, S.prototype.v1BundlesStatusCreationStatusIdGet = function(e, t) {
         return s(this, void 0, void 0, function() {
-            return l(this, function(i) {
+            return o(this, function(i) {
                 switch (i.label) {
                     case 0:
                         return [4, this.v1BundlesStatusCreationStatusIdGetRaw(e, t)];
@@ -659,8 +659,8 @@
             return r(t, e), t.prototype.v1CollectiblesBulkUpdatePatchRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1CollectiblesBulkUpdatePatch.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
@@ -688,13 +688,13 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.V(s)]
+                                return s = o.sent(), [2, new i.V(s)]
                         }
                     })
                 })
             }, t.prototype.v1CollectiblesBulkUpdatePatch = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesBulkUpdatePatchRaw(e, t)];
@@ -706,8 +706,8 @@
             }, t.prototype.v1CollectiblesCheckItemConfigurationAccessGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.targetType || void 0 === e.targetType) throw new i.w("targetType", "Required parameter requestParameters.targetType was null or undefined when calling v1CollectiblesCheckItemConfigurationAccessGet.");
                                 if (null === e.targetId || void 0 === e.targetId) throw new i.w("targetId", "Required parameter requestParameters.targetId was null or undefined when calling v1CollectiblesCheckItemConfigurationAccessGet.");
@@ -719,7 +719,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         isAllowed: (0, i.u)(e, "isAllowed") ? e.isAllowed : void 0,
                                         deniedReason: (0, i.u)(e, "deniedReason") ? e.deniedReason : void 0
@@ -730,7 +730,7 @@
                 })
             }, t.prototype.v1CollectiblesCheckItemConfigurationAccessGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesCheckItemConfigurationAccessGetRaw(e, t)];
@@ -744,8 +744,8 @@
             }, t.prototype.v1CollectiblesCheckItemPublishAccessGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.targetType || void 0 === e.targetType) throw new i.w("targetType", "Required parameter requestParameters.targetType was null or undefined when calling v1CollectiblesCheckItemPublishAccessGet.");
                                 if (null === e.targetId || void 0 === e.targetId) throw new i.w("targetId", "Required parameter requestParameters.targetId was null or undefined when calling v1CollectiblesCheckItemPublishAccessGet.");
@@ -758,7 +758,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         isAllowed: (0, i.u)(e, "isAllowed") ? e.isAllowed : void 0,
                                         deniedReason: (0, i.u)(e, "deniedReason") ? e.deniedReason : void 0
@@ -769,7 +769,7 @@
                 })
             }, t.prototype.v1CollectiblesCheckItemPublishAccessGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesCheckItemPublishAccessGetRaw(e, t)];
@@ -783,8 +783,8 @@
             }, t.prototype.v1CollectiblesCheckItemUploadAccessGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.targetType || void 0 === e.targetType) throw new i.w("targetType", "Required parameter requestParameters.targetType was null or undefined when calling v1CollectiblesCheckItemUploadAccessGet.");
                                 return n = {}, void 0 !== e.targetType && (n.targetType = e.targetType), void 0 !== e.groupId && (n.groupId = e.groupId), r = {}, [4, this.request({
@@ -795,7 +795,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         isAllowed: (0, i.u)(e, "isAllowed") ? e.isAllowed : void 0,
                                         deniedReason: (0, i.u)(e, "deniedReason") ? e.deniedReason : void 0
@@ -806,7 +806,7 @@
                 })
             }, t.prototype.v1CollectiblesCheckItemUploadAccessGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesCheckItemUploadAccessGetRaw(e, t)];
@@ -820,8 +820,8 @@
             }, t.prototype.v1CollectiblesCollectibleItemIdPatchRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.collectibleItemId || void 0 === e.collectibleItemId) throw new i.w("collectibleItemId", "Required parameter requestParameters.collectibleItemId was null or undefined when calling v1CollectiblesCollectibleItemIdPatch.");
                                 if (null === e.updateCollectibleItemRequest || void 0 === e.updateCollectibleItemRequest) throw new i.w("updateCollectibleItemRequest", "Required parameter requestParameters.updateCollectibleItemRequest was null or undefined when calling v1CollectiblesCollectibleItemIdPatch.");
@@ -848,13 +848,13 @@
                                     }(e.updateCollectibleItemRequest)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.V(s)]
+                                return s = o.sent(), [2, new i.V(s)]
                         }
                     })
                 })
             }, t.prototype.v1CollectiblesCollectibleItemIdPatch = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesCollectibleItemIdPatchRaw(e, t)];
@@ -866,8 +866,8 @@
             }, t.prototype.v1CollectiblesCollectibleItemIdRestockEligibilityGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.collectibleItemId || void 0 === e.collectibleItemId) throw new i.w("collectibleItemId", "Required parameter requestParameters.collectibleItemId was null or undefined when calling v1CollectiblesCollectibleItemIdRestockEligibilityGet.");
                                 return n = {}, r = {}, [4, this.request({
@@ -878,7 +878,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         isRestockingEnabled: (0, i.u)(e, "isRestockingEnabled") ? e.isRestockingEnabled : void 0,
                                         isEligible: (0, i.u)(e, "isEligible") ? e.isEligible : void 0,
@@ -893,7 +893,7 @@
                 })
             }, t.prototype.v1CollectiblesCollectibleItemIdRestockEligibilityGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesCollectibleItemIdRestockEligibilityGetRaw(e, t)];
@@ -907,8 +907,8 @@
             }, t.prototype.v1CollectiblesCollectibleItemIdRestockPostRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.collectibleItemId || void 0 === e.collectibleItemId) throw new i.w("collectibleItemId", "Required parameter requestParameters.collectibleItemId was null or undefined when calling v1CollectiblesCollectibleItemIdRestockPost.");
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1CollectiblesCollectibleItemIdRestockPost.");
@@ -926,7 +926,7 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         newTotalQuantity: (0, i.u)(e, "newTotalQuantity") ? e.newTotalQuantity : void 0
                                     }
@@ -936,7 +936,7 @@
                 })
             }, t.prototype.v1CollectiblesCollectibleItemIdRestockPost = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesCollectibleItemIdRestockPostRaw(e, t)];
@@ -950,8 +950,8 @@
             }, t.prototype.v1CollectiblesCollectibleItemIdRestockingFeesGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.collectibleItemId || void 0 === e.collectibleItemId) throw new i.w("collectibleItemId", "Required parameter requestParameters.collectibleItemId was null or undefined when calling v1CollectiblesCollectibleItemIdRestockingFeesGet.");
                                 if (null === e.additionalQuantity || void 0 === e.additionalQuantity) throw new i.w("additionalQuantity", "Required parameter requestParameters.additionalQuantity was null or undefined when calling v1CollectiblesCollectibleItemIdRestockingFeesGet.");
@@ -963,7 +963,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         restockingFeeInRobux: (0, i.u)(e, "restockingFeeInRobux") ? e.restockingFeeInRobux : void 0,
                                         unitRestockingFeeInRobux: (0, i.u)(e, "unitRestockingFeeInRobux") ? e.unitRestockingFeeInRobux : void 0
@@ -974,7 +974,7 @@
                 })
             }, t.prototype.v1CollectiblesCollectibleItemIdRestockingFeesGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesCollectibleItemIdRestockingFeesGetRaw(e, t)];
@@ -988,8 +988,8 @@
             }, t.prototype.v1CollectiblesCollectibleItemIdSaleScheduleDeleteRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.collectibleItemId || void 0 === e.collectibleItemId) throw new i.w("collectibleItemId", "Required parameter requestParameters.collectibleItemId was null or undefined when calling v1CollectiblesCollectibleItemIdSaleScheduleDelete.");
                                 return n = {}, r = {}, [4, this.request({
@@ -1000,13 +1000,13 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s)]
+                                return s = o.sent(), [2, new i.H(s)]
                         }
                     })
                 })
             }, t.prototype.v1CollectiblesCollectibleItemIdSaleScheduleDelete = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesCollectibleItemIdSaleScheduleDeleteRaw(e, t)];
@@ -1020,7 +1020,7 @@
             }, t.prototype.v1CollectiblesCommissionRatesGetRaw = function(e) {
                 return s(this, void 0, void 0, function() {
                     var t, n, r;
-                    return l(this, function(s) {
+                    return o(this, function(s) {
                         switch (s.label) {
                             case 0:
                                 return t = {}, n = {}, [4, this.request({
@@ -1044,7 +1044,7 @@
                 })
             }, t.prototype.v1CollectiblesCommissionRatesGet = function(e) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                    return o(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1CollectiblesCommissionRatesGetRaw(e)];
@@ -1058,7 +1058,7 @@
             }, t.prototype.v1CollectiblesMetadataGetRaw = function(e) {
                 return s(this, void 0, void 0, function() {
                     var t, n, r;
-                    return l(this, function(s) {
+                    return o(this, function(s) {
                         switch (s.label) {
                             case 0:
                                 return t = {}, n = {}, [4, this.request({
@@ -1111,7 +1111,7 @@
                 })
             }, t.prototype.v1CollectiblesMetadataGet = function(e) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                    return o(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1CollectiblesMetadataGetRaw(e)];
@@ -1125,8 +1125,8 @@
             }, t.prototype.v1CollectiblesPostRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1CollectiblesPost.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
@@ -1163,7 +1163,7 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         status: (0, i.u)(e, "status") ? e.status : void 0
                                     }
@@ -1173,7 +1173,7 @@
                 })
             }, t.prototype.v1CollectiblesPost = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesPostRaw(e, t)];
@@ -1187,8 +1187,8 @@
             }, t.prototype.v1CollectiblesPriceFloorGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.targetType || void 0 === e.targetType) throw new i.w("targetType", "Required parameter requestParameters.targetType was null or undefined when calling v1CollectiblesPriceFloorGet.");
                                 if (null === e.targetId || void 0 === e.targetId) throw new i.w("targetId", "Required parameter requestParameters.targetId was null or undefined when calling v1CollectiblesPriceFloorGet.");
@@ -1201,7 +1201,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         priceFloorInRobux: (0, i.u)(e, "priceFloorInRobux") ? e.priceFloorInRobux : void 0,
                                         displayName: (0, i.u)(e, "displayName") ? e.displayName : void 0
@@ -1212,7 +1212,7 @@
                 })
             }, t.prototype.v1CollectiblesPriceFloorGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesPriceFloorGetRaw(e, t)];
@@ -1226,8 +1226,8 @@
             }, t.prototype.v1CollectiblesPublishingFeesGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.targetType || void 0 === e.targetType) throw new i.w("targetType", "Required parameter requestParameters.targetType was null or undefined when calling v1CollectiblesPublishingFeesGet.");
                                 if (null === e.targetID || void 0 === e.targetID) throw new i.w("targetID", "Required parameter requestParameters.targetID was null or undefined when calling v1CollectiblesPublishingFeesGet.");
@@ -1244,7 +1244,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         publishingFeeInRobux: (0, i.u)(e, "publishingFeeInRobux") ? e.publishingFeeInRobux : void 0,
                                         unitPublishingFeeInRobux: (0, i.u)(e, "unitPublishingFeeInRobux") ? e.unitPublishingFeeInRobux : void 0,
@@ -1257,7 +1257,7 @@
                 })
             }, t.prototype.v1CollectiblesPublishingFeesGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesPublishingFeesGetRaw(e, t)];
@@ -1271,8 +1271,8 @@
             }, t.prototype.v1CollectiblesRegionalPricingPreviewGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.targetType || void 0 === e.targetType) throw new i.w("targetType", "Required parameter requestParameters.targetType was null or undefined when calling v1CollectiblesRegionalPricingPreviewGet.");
                                 if (null === e.targetId || void 0 === e.targetId) throw new i.w("targetId", "Required parameter requestParameters.targetId was null or undefined when calling v1CollectiblesRegionalPricingPreviewGet.");
@@ -1287,7 +1287,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         regionalPrices: (0, i.u)(e, "regionalPrices") ? e.regionalPrices.map(R) : void 0
                                     }
@@ -1297,7 +1297,7 @@
                 })
             }, t.prototype.v1CollectiblesRegionalPricingPreviewGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesRegionalPricingPreviewGetRaw(e, t)];
@@ -1311,7 +1311,7 @@
             }, t.prototype.v1CollectiblesRegionalPricingRepresentativeCountriesGetRaw = function(e) {
                 return s(this, void 0, void 0, function() {
                     var t, n, r;
-                    return l(this, function(s) {
+                    return o(this, function(s) {
                         switch (s.label) {
                             case 0:
                                 return t = {}, n = {}, [4, this.request({
@@ -1332,7 +1332,7 @@
                 })
             }, t.prototype.v1CollectiblesRegionalPricingRepresentativeCountriesGet = function(e) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                    return o(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1CollectiblesRegionalPricingRepresentativeCountriesGetRaw(e)];
@@ -1346,8 +1346,8 @@
             }, t.prototype.v1CollectiblesRentalPricingPreviewGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.targetType || void 0 === e.targetType) throw new i.w("targetType", "Required parameter requestParameters.targetType was null or undefined when calling v1CollectiblesRentalPricingPreviewGet.");
                                 if (null === e.targetId || void 0 === e.targetId) throw new i.w("targetId", "Required parameter requestParameters.targetId was null or undefined when calling v1CollectiblesRentalPricingPreviewGet.");
@@ -1363,7 +1363,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         rentalPrices: (0, i.u)(e, "rentalPrices") ? e.rentalPrices.map(h) : void 0,
                                         regionalRentalPrices: (0, i.u)(e, "regionalRentalPrices") ? e.regionalRentalPrices.map(w) : void 0
@@ -1374,7 +1374,7 @@
                 })
             }, t.prototype.v1CollectiblesRentalPricingPreviewGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesRentalPricingPreviewGetRaw(e, t)];
@@ -1388,8 +1388,8 @@
             }, t.prototype.v1CollectiblesRevenueSplitGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.targetType || void 0 === e.targetType) throw new i.w("targetType", "Required parameter requestParameters.targetType was null or undefined when calling v1CollectiblesRevenueSplitGet.");
                                 if (null === e.targetID || void 0 === e.targetID) throw new i.w("targetID", "Required parameter requestParameters.targetID was null or undefined when calling v1CollectiblesRevenueSplitGet.");
@@ -1405,7 +1405,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         revenueSplit: (0, i.u)(e, "RevenueSplit") ? d(e.RevenueSplit) : void 0
                                     }
@@ -1415,7 +1415,7 @@
                 })
             }, t.prototype.v1CollectiblesRevenueSplitGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesRevenueSplitGetRaw(e, t)];
@@ -1429,8 +1429,8 @@
             }, t.prototype.v1CollectiblesUpdateItemDisplayInformationPatchRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1CollectiblesUpdateItemDisplayInformationPatch.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
@@ -1449,13 +1449,13 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s)]
+                                return s = o.sent(), [2, new i.H(s)]
                         }
                     })
                 })
             }, t.prototype.v1CollectiblesUpdateItemDisplayInformationPatch = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CollectiblesUpdateItemDisplayInformationPatchRaw(e, t)];
@@ -1519,8 +1519,8 @@
             r(t, e), t.prototype.v1ContentMetadataAppealPostRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1ContentMetadataAppealPost.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
@@ -1538,7 +1538,7 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         success: (0, i.u)(e, "success") ? e.success : void 0
                                     }
@@ -1548,7 +1548,7 @@
                 })
             }, t.prototype.v1ContentMetadataAppealPost = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1ContentMetadataAppealPostRaw(e, t)];
@@ -1562,8 +1562,8 @@
             }, t.prototype.v1ContentMetadataAppealStatusGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.targetType || void 0 === e.targetType) throw new i.w("targetType", "Required parameter requestParameters.targetType was null or undefined when calling v1ContentMetadataAppealStatusGet.");
                                 if (null === e.targetId || void 0 === e.targetId) throw new i.w("targetId", "Required parameter requestParameters.targetId was null or undefined when calling v1ContentMetadataAppealStatusGet.");
@@ -1576,7 +1576,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         appealStatus: (0, i.u)(e, "appealStatus") ? e.appealStatus : void 0
                                     }
@@ -1586,7 +1586,7 @@
                 })
             }, t.prototype.v1ContentMetadataAppealStatusGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1ContentMetadataAppealStatusGetRaw(e, t)];
@@ -1605,8 +1605,8 @@
             return r(t, e), t.prototype.v1DelistItemPostRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.targetType || void 0 === e.targetType) throw new i.w("targetType", "Required parameter requestParameters.targetType was null or undefined when calling v1DelistItemPost.");
                                 if (null === e.targetId || void 0 === e.targetId) throw new i.w("targetId", "Required parameter requestParameters.targetId was null or undefined when calling v1DelistItemPost.");
@@ -1618,13 +1618,13 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s)]
+                                return s = o.sent(), [2, new i.H(s)]
                         }
                     })
                 })
             }, t.prototype.v1DelistItemPost = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1DelistItemPostRaw(e, t)];
@@ -1650,8 +1650,8 @@
             return r(t, e), t.prototype.v1FoldersFolderIdDeleteRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.folderId || void 0 === e.folderId) throw new i.w("folderId", "Required parameter requestParameters.folderId was null or undefined when calling v1FoldersFolderIdDelete.");
                                 return n = {}, r = {}, [4, this.request({
@@ -1662,13 +1662,13 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.V(s)]
+                                return s = o.sent(), [2, new i.V(s)]
                         }
                     })
                 })
             }, t.prototype.v1FoldersFolderIdDelete = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1FoldersFolderIdDeleteRaw(e, t)];
@@ -1680,8 +1680,8 @@
             }, t.prototype.v1FoldersFolderIdGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.folderId || void 0 === e.folderId) throw new i.w("folderId", "Required parameter requestParameters.folderId was null or undefined when calling v1FoldersFolderIdGet.");
                                 return n = {}, r = {}, [4, this.request({
@@ -1692,7 +1692,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return f(e)
                                 })]
                         }
@@ -1700,7 +1700,7 @@
                 })
             }, t.prototype.v1FoldersFolderIdGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1FoldersFolderIdGetRaw(e, t)];
@@ -1714,8 +1714,8 @@
             }, t.prototype.v1FoldersFolderIdItemsDeleteRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.folderId || void 0 === e.folderId) throw new i.w("folderId", "Required parameter requestParameters.folderId was null or undefined when calling v1FoldersFolderIdItemsDelete.");
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1FoldersFolderIdItemsDelete.");
@@ -1732,13 +1732,13 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.V(s)]
+                                return s = o.sent(), [2, new i.V(s)]
                         }
                     })
                 })
             }, t.prototype.v1FoldersFolderIdItemsDelete = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1FoldersFolderIdItemsDeleteRaw(e, t)];
@@ -1750,8 +1750,8 @@
             }, t.prototype.v1FoldersFolderIdItemsGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.folderId || void 0 === e.folderId) throw new i.w("folderId", "Required parameter requestParameters.folderId was null or undefined when calling v1FoldersFolderIdItemsGet.");
                                 return n = {}, void 0 !== e.limit && (n.limit = e.limit), void 0 !== e.cursor && (n.cursor = e.cursor), r = {}, [4, this.request({
@@ -1762,7 +1762,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         items: (0, i.u)(e, "items") ? e.items.map(g) : void 0,
                                         nextCursor: (0, i.u)(e, "nextCursor") ? e.nextCursor : void 0,
@@ -1774,7 +1774,7 @@
                 })
             }, t.prototype.v1FoldersFolderIdItemsGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1FoldersFolderIdItemsGetRaw(e, t)];
@@ -1788,8 +1788,8 @@
             }, t.prototype.v1FoldersFolderIdItemsPostRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.folderId || void 0 === e.folderId) throw new i.w("folderId", "Required parameter requestParameters.folderId was null or undefined when calling v1FoldersFolderIdItemsPost.");
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1FoldersFolderIdItemsPost.");
@@ -1806,13 +1806,13 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.V(s)]
+                                return s = o.sent(), [2, new i.V(s)]
                         }
                     })
                 })
             }, t.prototype.v1FoldersFolderIdItemsPost = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1FoldersFolderIdItemsPostRaw(e, t)];
@@ -1824,8 +1824,8 @@
             }, t.prototype.v1FoldersFolderIdPatchRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.folderId || void 0 === e.folderId) throw new i.w("folderId", "Required parameter requestParameters.folderId was null or undefined when calling v1FoldersFolderIdPatch.");
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1FoldersFolderIdPatch.");
@@ -1842,13 +1842,13 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.V(s)]
+                                return s = o.sent(), [2, new i.V(s)]
                         }
                     })
                 })
             }, t.prototype.v1FoldersFolderIdPatch = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1FoldersFolderIdPatchRaw(e, t)];
@@ -1860,8 +1860,8 @@
             }, t.prototype.v1FoldersGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 return n = {}, void 0 !== e.groupId && (n.groupId = e.groupId), r = {}, [4, this.request({
                                     path: "/v1/folders",
@@ -1871,7 +1871,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         folders: (0, i.u)(e, "folders") ? e.folders.map(f) : void 0
                                     }
@@ -1881,7 +1881,7 @@
                 })
             }, t.prototype.v1FoldersGet = function() {
                 return s(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), l(this, function(i) {
+                    return void 0 === e && (e = {}), o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1FoldersGetRaw(e, t)];
@@ -1895,8 +1895,8 @@
             }, t.prototype.v1FoldersPostRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1FoldersPost.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
@@ -1914,7 +1914,7 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         folderId: (0, i.u)(e, "folderId") ? e.folderId : void 0
                                     }
@@ -1924,7 +1924,7 @@
                 })
             }, t.prototype.v1FoldersPost = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1FoldersPostRaw(e, t)];
@@ -1944,8 +1944,8 @@
             return r(t, e), t.prototype.v1CreationsGetAssetDetailsPostRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1CreationsGetAssetDetailsPost.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
@@ -1961,7 +1961,7 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return e.map(u)
                                 })]
                         }
@@ -1969,7 +1969,7 @@
                 })
             }, t.prototype.v1CreationsGetAssetDetailsPost = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CreationsGetAssetDetailsPostRaw(e, t)];
@@ -1983,8 +1983,8 @@
             }, t.prototype.v1CreationsGetAssetsGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.assetType || void 0 === e.assetType) throw new i.w("assetType", "Required parameter requestParameters.assetType was null or undefined when calling v1CreationsGetAssetsGet.");
                                 return n = {}, void 0 !== e.assetType && (n.assetType = e.assetType), void 0 !== e.isArchived && (n.isArchived = e.isArchived), void 0 !== e.groupId && (n.groupId = e.groupId), void 0 !== e.limit && (n.limit = e.limit), void 0 !== e.cursor && (n.cursor = e.cursor), r = {}, [4, this.request({
@@ -1995,7 +1995,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         previousPageCursor: (0, i.u)(e, "previousPageCursor") ? e.previousPageCursor : void 0,
                                         nextPageCursor: (0, i.u)(e, "nextPageCursor") ? e.nextPageCursor : void 0,
@@ -2007,7 +2007,7 @@
                 })
             }, t.prototype.v1CreationsGetAssetsGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1CreationsGetAssetsGetRaw(e, t)];
@@ -2021,7 +2021,7 @@
             }, t.prototype.v1GetCommissionRatesGetRaw = function(e) {
                 return s(this, void 0, void 0, function() {
                     var t, n, r;
-                    return l(this, function(s) {
+                    return o(this, function(s) {
                         switch (s.label) {
                             case 0:
                                 return t = {}, n = {}, [4, this.request({
@@ -2040,7 +2040,7 @@
                 })
             }, t.prototype.v1GetCommissionRatesGet = function(e) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                    return o(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1GetCommissionRatesGetRaw(e)];
@@ -2060,8 +2060,8 @@
             return r(t, e), t.prototype.v1ItemsByCreatorGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 return n = {}, void 0 !== e.bundleType && (n.bundleType = e.bundleType), void 0 !== e.assetType && (n.assetType = e.assetType), void 0 !== e.cursor && (n.cursor = e.cursor), void 0 !== e.limit && (n.limit = e.limit), void 0 !== e.groupId && (n.groupId = e.groupId), void 0 !== e.taxonomy && (n.taxonomy = e.taxonomy), r = {}, [4, this.request({
                                     path: "/v1/items/by-creator",
@@ -2071,7 +2071,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         items: (0, i.u)(e, "items") ? e.items.map(m) : void 0,
                                         nextCursor: (0, i.u)(e, "nextCursor") ? e.nextCursor : void 0,
@@ -2083,7 +2083,7 @@
                 })
             }, t.prototype.v1ItemsByCreatorGet = function() {
                 return s(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), l(this, function(i) {
+                    return void 0 === e && (e = {}), o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1ItemsByCreatorGetRaw(e, t)];
@@ -2097,8 +2097,8 @@
             }, t.prototype.v1ItemsByTokenGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.tokenId || void 0 === e.tokenId) throw new i.w("tokenId", "Required parameter requestParameters.tokenId was null or undefined when calling v1ItemsByTokenGet.");
                                 if (null === e.limit || void 0 === e.limit) throw new i.w("limit", "Required parameter requestParameters.limit was null or undefined when calling v1ItemsByTokenGet.");
@@ -2110,7 +2110,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         items: (0, i.u)(e, "items") ? e.items.map(m) : void 0,
                                         nextCursor: (0, i.u)(e, "nextCursor") ? e.nextCursor : void 0,
@@ -2122,7 +2122,7 @@
                 })
             }, t.prototype.v1ItemsByTokenGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1ItemsByTokenGetRaw(e, t)];
@@ -2136,8 +2136,8 @@
             }, t.prototype.v1ItemsCategoriesGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 return n = {}, void 0 !== e.categoryDomain && (n.categoryDomain = e.categoryDomain), r = {}, [4, this.request({
                                     path: "/v1/items/categories",
@@ -2147,7 +2147,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         categoriesVersionId: (0, i.u)(e, "categoriesVersionId") ? e.categoriesVersionId : void 0,
                                         categories: (0, i.u)(e, "categories") ? e.categories.map(q) : void 0
@@ -2158,7 +2158,7 @@
                 })
             }, t.prototype.v1ItemsCategoriesGet = function() {
                 return s(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), l(this, function(i) {
+                    return void 0 === e && (e = {}), o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1ItemsCategoriesGetRaw(e, t)];
@@ -2172,8 +2172,8 @@
             }, t.prototype.v1ItemsGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.itemType || void 0 === e.itemType) throw new i.w("itemType", "Required parameter requestParameters.itemType was null or undefined when calling v1ItemsGet.");
                                 if (null === e.itemId || void 0 === e.itemId) throw new i.w("itemId", "Required parameter requestParameters.itemId was null or undefined when calling v1ItemsGet.");
@@ -2185,7 +2185,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         item: (0, i.u)(e, "item") ? m(e.item) : void 0
                                     }
@@ -2195,7 +2195,7 @@
                 })
             }, t.prototype.v1ItemsGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1ItemsGetRaw(e, t)];
@@ -2209,8 +2209,8 @@
             }, t.prototype.v1ItemsPriceFloorGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.collectibleItemType || void 0 === e.collectibleItemType) throw new i.w("collectibleItemType", "Required parameter requestParameters.collectibleItemType was null or undefined when calling v1ItemsPriceFloorGet.");
                                 if (null === e.creationType || void 0 === e.creationType) throw new i.w("creationType", "Required parameter requestParameters.creationType was null or undefined when calling v1ItemsPriceFloorGet.");
@@ -2224,7 +2224,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         priceFloor: (0, i.u)(e, "priceFloor") ? e.priceFloor : void 0,
                                         paidItemPublishingFee: (0, i.u)(e, "paidItemPublishingFee") ? F(e.paidItemPublishingFee) : void 0,
@@ -2236,7 +2236,7 @@
                 })
             }, t.prototype.v1ItemsPriceFloorGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1ItemsPriceFloorGetRaw(e, t)];
@@ -2250,8 +2250,8 @@
             }, t.prototype.v1ItemsSearchPostRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1ItemsSearchPost.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
@@ -2272,7 +2272,7 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         items: (0, i.u)(e, "items") ? e.items.map(m) : void 0,
                                         totalResults: (0, i.u)(e, "totalResults") ? e.totalResults : void 0,
@@ -2284,7 +2284,7 @@
                 })
             }, t.prototype.v1ItemsSearchPost = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1ItemsSearchPostRaw(e, t)];
@@ -2298,8 +2298,8 @@
             }, t.prototype.v1ItemsUploadFeeGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 return n = {}, void 0 !== e.bundleType && (n.bundleType = e.bundleType), void 0 !== e.assetType && (n.assetType = e.assetType), r = {}, [4, this.request({
                                     path: "/v1/items/upload-fee",
@@ -2309,7 +2309,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         canAfford: (0, i.u)(e, "canAfford") ? e.canAfford : void 0,
                                         price: (0, i.u)(e, "price") ? e.price : void 0,
@@ -2321,7 +2321,7 @@
                 })
             }, t.prototype.v1ItemsUploadFeeGet = function() {
                 return s(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), l(this, function(i) {
+                    return void 0 === e && (e = {}), o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1ItemsUploadFeeGetRaw(e, t)];
@@ -2346,8 +2346,8 @@
             return r(t, e), t.prototype.v1AssetTypesAssetTypeAgentsGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.assetType || void 0 === e.assetType) throw new i.w("assetType", "Required parameter requestParameters.assetType was null or undefined when calling v1AssetTypesAssetTypeAgentsGet.");
                                 if (null === e.actionType || void 0 === e.actionType) throw new i.w("actionType", "Required parameter requestParameters.actionType was null or undefined when calling v1AssetTypesAssetTypeAgentsGet.");
@@ -2360,7 +2360,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         agents: (0, i.u)(e, "agents") ? e.agents.map(a) : void 0
                                     }
@@ -2370,7 +2370,7 @@
                 })
             }, t.prototype.v1AssetTypesAssetTypeAgentsGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1AssetTypesAssetTypeAgentsGetRaw(e, t)];
@@ -2384,8 +2384,8 @@
             }, t.prototype.v1PermissionsActionAllowedForItemTypeGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.action || void 0 === e.action) throw new i.w("action", "Required parameter requestParameters.action was null or undefined when calling v1PermissionsActionAllowedForItemTypeGet.");
                                 return n = {}, void 0 !== e.action && (n.action = e.action), void 0 !== e.groupId && (n.groupId = e.groupId), void 0 !== e.assetType && (n.assetType = e.assetType), void 0 !== e.bundleType && (n.bundleType = e.bundleType), void 0 !== e.lookType && (n.lookType = e.lookType), void 0 !== e.trustedCreatorCheck && (n.trustedCreatorCheck = e.trustedCreatorCheck), r = {}, [4, this.request({
@@ -2396,7 +2396,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         isActionAllowed: (0, i.u)(e, "isActionAllowed") ? e.isActionAllowed : void 0,
                                         metadataPermissions: (0, i.u)(e, "metadataPermissions") ? e.metadataPermissions : void 0
@@ -2407,7 +2407,7 @@
                 })
             }, t.prototype.v1PermissionsActionAllowedForItemTypeGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1PermissionsActionAllowedForItemTypeGetRaw(e, t)];
@@ -2421,8 +2421,8 @@
             }, t.prototype.v1PermissionsGroupsGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.action || void 0 === e.action) throw new i.w("action", "Required parameter requestParameters.action was null or undefined when calling v1PermissionsGroupsGet.");
                                 return n = {}, void 0 !== e.action && (n.action = e.action), r = {}, [4, this.request({
@@ -2433,7 +2433,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         allowedGroups: (0, i.u)(e, "allowedGroups") ? e.allowedGroups.map(y) : void 0
                                     }
@@ -2443,7 +2443,7 @@
                 })
             }, t.prototype.v1PermissionsGroupsGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1PermissionsGroupsGetRaw(e, t)];
@@ -2457,8 +2457,8 @@
             }, t.prototype.v1PermissionsItemTypesGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.action || void 0 === e.action) throw new i.w("action", "Required parameter requestParameters.action was null or undefined when calling v1PermissionsItemTypesGet.");
                                 if (null === e.targetTypes || void 0 === e.targetTypes) throw new i.w("targetTypes", "Required parameter requestParameters.targetTypes was null or undefined when calling v1PermissionsItemTypesGet.");
@@ -2470,7 +2470,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return null == e ? e : {
                                         allowedAssetTypes: (0, i.u)(e, "allowedAssetTypes") ? e.allowedAssetTypes : void 0,
                                         allowedBundleTypes: (0, i.u)(e, "allowedBundleTypes") ? e.allowedBundleTypes : void 0
@@ -2481,7 +2481,7 @@
                 })
             }, t.prototype.v1PermissionsItemTypesGet = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1PermissionsItemTypesGetRaw(e, t)];
@@ -2501,8 +2501,8 @@
             return r(t, e), t.prototype.v1PreferencesPublishingDeleteRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 return n = {}, void 0 !== e.groupId && (n.groupId = e.groupId), r = {}, [4, this.request({
                                     path: "/v1/preferences/publishing",
@@ -2512,13 +2512,13 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.V(s)]
+                                return s = o.sent(), [2, new i.V(s)]
                         }
                     })
                 })
             }, t.prototype.v1PreferencesPublishingDelete = function() {
                 return s(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), l(this, function(i) {
+                    return void 0 === e && (e = {}), o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1PreferencesPublishingDeleteRaw(e, t)];
@@ -2530,8 +2530,8 @@
             }, t.prototype.v1PreferencesPublishingGetRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 return n = {}, void 0 !== e.groupId && (n.groupId = e.groupId), r = {}, [4, this.request({
                                     path: "/v1/preferences/publishing",
@@ -2541,7 +2541,7 @@
                                     query: n
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return G(e)
                                 })]
                         }
@@ -2549,7 +2549,7 @@
                 })
             }, t.prototype.v1PreferencesPublishingGet = function() {
                 return s(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), l(this, function(i) {
+                    return void 0 === e && (e = {}), o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1PreferencesPublishingGetRaw(e, t)];
@@ -2563,8 +2563,8 @@
             }, t.prototype.v1PreferencesPublishingPatchRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1PreferencesPublishingPatch.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
@@ -2590,7 +2590,7 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return G(e)
                                 })]
                         }
@@ -2598,7 +2598,7 @@
                 })
             }, t.prototype.v1PreferencesPublishingPatch = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1PreferencesPublishingPatchRaw(e, t)];
@@ -2612,8 +2612,8 @@
             }, t.prototype.v1PreferencesPublishingPostRaw = function(e, t) {
                 return s(this, void 0, void 0, function() {
                     var n, r, s;
-                    return l(this, function(l) {
-                        switch (l.label) {
+                    return o(this, function(o) {
+                        switch (o.label) {
                             case 0:
                                 if (null === e.request || void 0 === e.request) throw new i.w("request", "Required parameter requestParameters.request was null or undefined when calling v1PreferencesPublishingPost.");
                                 return n = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
@@ -2639,7 +2639,7 @@
                                     }(e.request)
                                 }, t)];
                             case 1:
-                                return s = l.sent(), [2, new i.H(s, function(e) {
+                                return s = o.sent(), [2, new i.H(s, function(e) {
                                     return G(e)
                                 })]
                         }
@@ -2647,7 +2647,7 @@
                 })
             }, t.prototype.v1PreferencesPublishingPost = function(e, t) {
                 return s(this, void 0, void 0, function() {
-                    return l(this, function(i) {
+                    return o(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 return [4, this.v1PreferencesPublishingPostRaw(e, t)];
@@ -3156,17 +3156,17 @@
         getCollectibleCommissionRates() {
             return this.collectiblesApi.v1CollectiblesCommissionRatesGet()
         }
-        getCollectiblePublishingFees(e, t, i, n, r, s, l) {
-            let o = {
+        getCollectiblePublishingFees(e, t, i, n, r, s, o) {
+            let l = {
                 targetType: e ? Q.NUMBER_1 : Q.NUMBER_0,
                 targetID: t,
                 quantity: i,
                 publishingType: 1 === n ? V.NUMBER_1 : V.NUMBER_2,
                 saleLocation: r,
                 resaleRestriction: s ? j.NUMBER_1 : j.NUMBER_2,
-                isFree: l
+                isFree: o
             };
-            return this.collectiblesApi.v1CollectiblesPublishingFeesGet(o)
+            return this.collectiblesApi.v1CollectiblesPublishingFeesGet(l)
         }
         getPriceFloor(e, t, i) {
             let n = {
@@ -3201,16 +3201,16 @@
                 }
             })
         }
-        publishCollectible(e, t, i, n, r, s, l, o, a, u, c, d, p, v, h, m, R, f, b, g, w, y) {
-            let I = {
+        publishCollectible(e, t, i, n, r, s, o, l, a, u, c, d, p, v, h, m, R, f, b, g, w) {
+            let y = {
                 idempotencyToken: e,
                 targetId: t,
                 targetType: i ? P.NUMBER_1 : P.NUMBER_0,
                 publishingType: n ? U.NUMBER_1 : U.NUMBER_2,
                 agreedPublishingFee: r,
                 creatorUserId: s,
-                creatorGroupId: l,
-                publisherUserId: o,
+                creatorGroupId: o,
+                publisherUserId: l,
                 quantity: a,
                 quantityLimitPerUser: u,
                 resaleRestriction: c ? B.NUMBER_1 : B.NUMBER_2,
@@ -3223,30 +3223,28 @@
                 onSaleTime: null != f ? f : void 0,
                 offSaleTime: null != b ? b : void 0,
                 optOutFromRegionalPricing: null != g && g,
-                isRentalOptIn: null != w && w,
-                agreementId: y
+                agreementId: w
             };
             return this.collectiblesApi.v1CollectiblesPost({
-                request: I
+                request: y
             })
         }
-        updateCollectibleInformation(e, t, i, n, r, s, l, o, a, u, c, d) {
-            let p = {
+        updateCollectibleInformation(e, t, i, n, r, s, o, l, a, u, c) {
+            let d = {
                 saleLocationConfiguration: t,
                 saleStatus: i ? M.NUMBER_0 : M.NUMBER_1,
                 quantityLimitPerUser: n,
                 resaleRestriction: r ? _.NUMBER_1 : _.NUMBER_2,
                 priceInRobux: s,
-                priceOffset: l,
-                isFree: o,
+                priceOffset: o,
+                isFree: l,
                 onSaleTime: null != a ? a : void 0,
                 offSaleTime: null != u ? u : void 0,
-                optOutFromRegionalPricing: null != c && c,
-                isRentalOptIn: d
+                optOutFromRegionalPricing: null != c && c
             };
             return this.collectiblesApi.v1CollectiblesCollectibleItemIdPatch({
                 collectibleItemId: e,
-                updateCollectibleItemRequest: p
+                updateCollectibleItemRequest: d
             })
         }
         cancelScheduledSaleStatus(e) {
@@ -3285,12 +3283,12 @@
             })
         }
         async getPriceFloorFromVariables(e, t, i, n, r, s) {
-            let l = arguments.length > 6 && void 0 !== arguments[6] && arguments[6];
+            let o = arguments.length > 6 && void 0 !== arguments[6] && arguments[6];
             return this.marketplaceItemApi.v1ItemsPriceFloorGet({
                 collectibleItemType: e,
                 creationType: t,
                 isPbr: i,
-                isEmissive: l,
+                isEmissive: o,
                 assetType: n,
                 bundleType: r,
                 categoryId: s
@@ -3339,7 +3337,7 @@
             return this.collectiblesApi.v1CollectiblesRegionalPricingPreviewGet(s)
         }
         getRentalPricingPreview(e, t, i, n, r, s) {
-            let l = {
+            let o = {
                 targetType: e ? D.NUMBER_1 : D.NUMBER_0,
                 targetId: t,
                 publishingType: i ? V.NUMBER_1 : V.NUMBER_2,
@@ -3347,19 +3345,19 @@
                 priceOffset: r,
                 includeRegionalPricing: s
             };
-            return this.collectiblesApi.v1CollectiblesRentalPricingPreviewGet(l)
+            return this.collectiblesApi.v1CollectiblesRentalPricingPreviewGet(o)
         }
-        getRevenueSplit(e, t, i, n, r, s, l) {
-            let o = {
+        getRevenueSplit(e, t, i, n, r, s, o) {
+            let l = {
                 targetType: e ? D.NUMBER_1 : D.NUMBER_0,
                 targetID: t,
                 collectibleItemType: i ? V.NUMBER_1 : V.NUMBER_2,
                 minimumPrice: n,
                 priceOffset: r,
                 purchasePlatform: s,
-                licenseId: l
+                licenseId: o
             };
-            return this.collectiblesApi.v1CollectiblesRevenueSplitGet(o)
+            return this.collectiblesApi.v1CollectiblesRevenueSplitGet(l)
         }
         getFolder(e) {
             return this.foldersApi.v1FoldersFolderIdGet({
@@ -3475,5 +3473,5 @@
     e.s(["f", 0, et], 913893)
 }]);
 
-//# debugId=c29cf7b3-4bc1-b8f5-4b95-cb82048c5c45
-//# sourceMappingURL=3crauhlza_rpv.js.map
+//# debugId=43acc978-39ea-23fd-4c1b-8d6e1e410d2a
+//# sourceMappingURL=3iy46iuhgzp13.js.map

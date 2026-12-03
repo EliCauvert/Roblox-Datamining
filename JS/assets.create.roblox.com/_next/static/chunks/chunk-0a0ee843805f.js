@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "64b0cda3-ba72-26aa-e4af-67144928e2b5")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "db85b987-963e-398a-724d-c192ffa85299")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 39873, e => {
@@ -960,7 +960,14 @@
                 let t = "/dashboard/creations/experiences/".concat(e, "/observability/client-sessions");
                 return void 0 === a ? t : "".concat(t, "?filter_ExitReason=").concat(encodeURIComponent(a))
             },
-            getClientSessionDetailsUrl: (e, a) => "/dashboard/creations/experiences/".concat(e, "/observability/client-sessions/").concat(a),
+            getClientSessionDetailsUrl: (e, a, t) => {
+                let r = "/dashboard/creations/experiences/".concat(e, "/observability/client-sessions/").concat(a);
+                return void 0 === t ? r : "".concat(r, "?timestamp=").concat(t)
+            },
+            getObservabilityServerJobUrl: (e, a, t) => {
+                let r = "/dashboard/creations/experiences/".concat(e, "/observability/server-jobs/").concat(a);
+                return void 0 === t ? r : "".concat(r, "?timestamp=").concat(t)
+            },
             getObservabilityDataCapturesUrl: e => "/dashboard/creations/experiences/".concat(e, "/observability/data-captures"),
             getObservabilityDataCaptureCreateUrl: e => "/dashboard/creations/experiences/".concat(e, "/observability/data-captures/create"),
             getObservabilityDataCaptureEditUrl: (e, a) => "/dashboard/creations/experiences/".concat(e, "/observability/data-captures/").concat(d(a), "/edit"),
@@ -1091,5 +1098,5 @@
     }, "getGroupRoleUrl", 0, e => "/dashboard/group/roles/".concat(e), "getRoadmapUrl", 0, () => "/roadmap", "getUrl", 0, () => "/"])
 }]);
 
-//# debugId=64b0cda3-ba72-26aa-e4af-67144928e2b5
-//# sourceMappingURL=0uibuqnms0nnc.js.map
+//# debugId=db85b987-963e-398a-724d-c192ffa85299
+//# sourceMappingURL=20gak9f6zcq-s.js.map

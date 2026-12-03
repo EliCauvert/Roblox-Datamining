@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "9ce497f3-49ae-5f15-70d4-7af9bb70ab8f")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "83a02bc8-c6d6-a9de-e02e-5a4125c14f28")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 463693, e => {
@@ -244,50 +244,51 @@
     }));
     e.s(["f", 0, e => {
         let {
-            children: l
+            children: l,
+            getLoginArgs: u
         } = e, {
             classes: {
-                loading: u,
-                content: g,
-                background: h
+                loading: g,
+                content: h,
+                background: b
             }
         } = m(), {
-            status: b,
-            user: v,
-            login: p
-        } = (0, i.s)(), f = (0, s.f)(), [w, E] = (0, a.useState)(!1);
+            status: v,
+            user: p,
+            login: f
+        } = (0, i.s)(), w = (0, s.f)(), [E, S] = (0, a.useState)(!1);
         (0, a.useEffect)(() => {
-            "unauthenticated" === b && p().catch(e => {
-                (0, r.y)(e), E(!0)
-            }), "logged-out" === b && n.default.push(d.f.getUrl())
-        }, [p, b]);
-        let S = (0, t.jsx)("div", {
-            className: h,
+            "unauthenticated" === v && f(null == u ? void 0 : u()).catch(e => {
+                (0, r.y)(e), S(!0)
+            }), "logged-out" === v && n.default.push(d.f.getUrl())
+        }, [u, f, v]);
+        let C = (0, t.jsx)("div", {
+            className: b,
             children: (0, t.jsx)("div", {
-                className: g,
+                className: h,
                 children: (0, t.jsx)(o.f, {
                     classes: {
-                        root: u
+                        root: g
                     },
                     title: "loading"
                 })
             })
         });
-        return "initial" !== b && "loading" !== b && f ? "error" === b || w ? (0, t.jsx)("div", {
-            className: h,
+        return "initial" !== v && "loading" !== v && w ? "error" === v || E ? (0, t.jsx)("div", {
+            className: b,
             children: (0, t.jsx)("div", {
-                className: g,
+                className: h,
                 children: (0, t.jsx)(c.f, {
                     onReload: () => {
                         n.default.reload()
                     }
                 })
             })
-        }) : "moderated" === b ? (0, t.jsx)(t.Fragment, {
+        }) : "moderated" === v ? (0, t.jsx)(t.Fragment, {
             children: l
-        }) : "success" !== b || null === v ? S : (0, t.jsx)(t.Fragment, {
+        }) : "success" !== v || null === p ? C : (0, t.jsx)(t.Fragment, {
             children: l
-        }) : S
+        }) : C
     }])
 }, 358763, e => {
     "use strict";
@@ -952,5 +953,5 @@
     }])
 }]);
 
-//# debugId=9ce497f3-49ae-5f15-70d4-7af9bb70ab8f
-//# sourceMappingURL=07mgm17tqlbg-.js.map
+//# debugId=83a02bc8-c6d6-a9de-e02e-5a4125c14f28
+//# sourceMappingURL=2uqa8ttgyimzb.js.map
