@@ -19,6 +19,7 @@ return function(p1)
 		Size = p1.size,
 		Position = p1.pos,
 		LayoutOrder = p1.layoutOrder,
-		RichText = p1.richText
+		RichText = p1.richText,
+		AutomaticSize = p1.automaticSize
 	})
 end

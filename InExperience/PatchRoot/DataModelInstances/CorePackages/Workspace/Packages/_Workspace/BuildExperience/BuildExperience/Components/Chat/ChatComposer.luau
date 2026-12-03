@@ -8,6 +8,7 @@ local FFlagBuildExperienceInGameShellComposer = require(Parent.SharedFlags).FFla
 local FFlagBuildExperienceFTUXChipSendGuidanceModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXChipSendGuidance)
 local FFlagBuildChatPasteAsAttachmentModule = require(BuildExperience.Flags.FFlagBuildChatPasteAsAttachment)
 local FFlagBuildChatAttachmentMenuModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentMenu)
+local FFlagBuildChatAttachmentsInComposerModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentsInComposer)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -41,7 +42,7 @@ local _ = function(p1, p2)
 end
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), SignalsModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperienceModelPickerModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachmentMenuModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), SplitPastedTextModule (copy), UseReleaseFocusOnDownSwipeModule (copy), FFlagBuildExperienceSingleLineComposerModule (copy), View (copy), ChatAttachmentMenuContainerModule (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), ModelPickerContainerModule (copy), FFlagBuildExperienceInGameShellComposer (copy), ChatActionsRowModule (copy), EducationalTooltip (copy), FoundationModule (copy), Composer (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), SignalsModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperienceModelPickerModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachmentMenuModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), SplitPastedTextModule (copy), UseReleaseFocusOnDownSwipeModule (copy), FFlagBuildExperienceSingleLineComposerModule (copy), View (copy), ChatAttachmentMenuContainerModule (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), ModelPickerContainerModule (copy), FFlagBuildExperienceInGameShellComposer (copy), ChatActionsRowModule (copy), EducationalTooltip (copy), FoundationModule (copy), Composer (copy), FFlagBuildChatAttachmentsInComposerModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -71,14 +72,14 @@ return function(Frame)
 	local HasOnOpenCaptureGallery: boolean = if FFlagBuildChatAttachmentMenuModule then #Frame.attachmentMenuItems > 0 else Frame.isAttachmentSupported and Frame.onOpenCaptureGallery ~= nil
 	local IsOpen = false
 	
-	local function v39(_) end
+	local function v40(_) end
 	
 	if FFlagBuildExperienceFTUXChipSendGuidanceModule then
-		IsOpen, v39 = ReactModule.useState(false)
+		IsOpen, v40 = ReactModule.useState(false)
 		ReactModule.useEffect(function()
-			-- upvalues: Frame (copy), v39 (ref)
+			-- upvalues: Frame (copy), v40 (ref)
 			if Frame.isFtuxSendGated ~= true then
-				v39(false)
+				v40(false)
 			end
 		end, { Frame.isFtuxSendGated })
 	end
@@ -111,18 +112,18 @@ return function(Frame)
 		Frame.onChanged(Text)
 	end, { Frame.onChanged, UseMemoResult })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: v1 (ref), FFlagBuildExperienceFTUXChipSendGuidanceModule (upval), Frame (copy), IsIsReadOnly (copy), FFlagBuildExperienceModelPickerModule (upval), HasComposerErrorText (copy), HasSendableAttachments (copy), v39 (ref), UseMemoResult (copy)
+		-- upvalues: v1 (ref), FFlagBuildExperienceFTUXChipSendGuidanceModule (upval), Frame (copy), IsIsReadOnly (copy), FFlagBuildExperienceModelPickerModule (upval), HasComposerErrorText (copy), HasSendableAttachments (copy), v40 (ref), UseMemoResult (copy)
 		if v1 then return end
 		if not FFlagBuildExperienceFTUXChipSendGuidanceModule or Frame.isFtuxSendGated ~= true then
 			if FFlagBuildExperienceFTUXChipSendGuidanceModule then
-				v39(false)
+				v40(false)
 			end
 			if Frame.onSend() then
 				UseMemoResult.setIsComposerEmpty(not FFlagBuildExperienceModelPickerModule or string.gsub(Frame.text:getValue(), "^%s*(.-)%s*$", "%1") == "")
 			end
 			return
 		elseif not IsIsReadOnly and (FFlagBuildExperienceModelPickerModule or not HasComposerErrorText) and (Frame.isSendBlocked ~= true and (string.gsub(Frame.text:getValue(), "^%s*(.-)%s*$", "%1") ~= "" or HasSendableAttachments)) then
-			v39(true)
+			v40(true)
 		end
 	end, if FFlagBuildExperienceFTUXChipSendGuidanceModule then {
 		Frame.onSend, UseMemoResult, v1, IsIsReadOnly, HasComposerErrorText,
@@ -307,8 +308,8 @@ return function(Frame)
 			align = FoundationModule.Enums.PopoverAlign.End,
 			isOpen = IsOpen,
 			onPressedOutside = function()
-				-- upvalues: v39 (ref)
-				v39(false)
+				-- upvalues: v40 (ref)
+				v40(false)
 			end,
 			side = FoundationModule.Enums.PopoverSide.Top
 		}, { Anchor = Element3 })
@@ -335,6 +336,7 @@ return function(Frame)
 			Leading = Element,
 			Spacer = ReactModule.createElement(View, { LayoutOrder = 2, tag = "fill" }),
 			Trailing = Element3
-		}) else nil
+		}) else nil,
+		headerElement = if FFlagBuildChatAttachmentsInComposerModule then Frame.attachmentRow else nil
 	})
 end

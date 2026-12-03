@@ -4,7 +4,6 @@
 		ICONS = {
 			DEFAULT_SPEAKER = "icons/controls/voice/speaker_0_dark",
 			MUTED_SPEAKER = "rbxasset://textures/ui/VoiceChat/SpeakerLight/Muted.png",
-			SPEAKER_OFF = "rbxasset://textures/ui/VoiceChat/SpeakerLight/Muted.png",
 			ANIMATED_SPEAKER_FORMAT = "icons/controls/voice/speaker_%d_dark"
 		},
 		VOICE_VOLUME = { MIN = 0, MAX = 2, DEFAULT = 1 }

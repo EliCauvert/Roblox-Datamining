@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,Request sent
 Authentication.AccountSwitch.Action.SwitchAccount,Switch Accounts
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,Switch accounts
 Authentication.CrossDevice.Heading.QuickLogin,Quick Sign-in
+Authentication.Login.Action.DownloadNow,Download Now
 Authentication.Login.Action.Leave,Leave
 Authentication.Login.Action.QuickSignIn,Quick sign-in
 Authentication.Login.Action.Save,Save
@@ -2178,6 +2179,7 @@ Feature.Build.Action.DontAskAgain,Don't ask again
 Feature.Build.Action.DontShowAgain,Don't show again
 Feature.Build.Action.EarnRobux,Earn Robux
 Feature.Build.Action.Edit,Edit
+Feature.Build.Action.Files,Files
 Feature.Build.Action.HideAutosaved,Hide autosaved
 Feature.Build.Action.KeepBuilding,Keep going
 Feature.Build.Action.ManageLimit,Manage limit
@@ -2437,6 +2439,8 @@ Feature.Build.Label.DeveloperProducts,Developer products
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,Easy-to-read results
 Feature.Build.Label.Error,
+Feature.Build.Label.FileSizeKb,{number} KB
+Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Free
 Feature.Build.Label.FreeBuildUsage,Free Build usage
@@ -2616,6 +2620,7 @@ Feature.Build.Message.AdsStatsEmptyFree,Run a free ad so more people can find yo
 Feature.Build.Message.AllFriendsAdded,You've invited all your friends as early testers.
 Feature.Build.Message.AnswerBuildQuestion,Answer Build's question below.
 Feature.Build.Message.AssetDetailsUnavailable,Details couldn't load
+Feature.Build.Message.AttachmentsLoadFailed,One or more attachments failed to load.
 Feature.Build.Message.AudienceIneligible,Not eligible for this audience
 Feature.Build.Message.BuildAccountBlocked,Build isn't available for your account right now.
 Feature.Build.Message.BuildBusy,Build is busy. Wait a minute and try again.
@@ -2636,6 +2641,8 @@ Feature.Build.Message.ExpandAudience,Expand your audience eligibility on Creator
 Feature.Build.Message.ExperiencesLoadFailed,Couldn't load experiences
 Feature.Build.Message.FailedTitle,Failed {TITLE}
 Feature.Build.Message.FailedWithTitle,Failed: {TITLE}
+Feature.Build.Message.FileTypesNotSupported,One or more file types are not supported.
+Feature.Build.Message.FilesExceedSizeLimit,One or more files exceed the {size} limit.
 Feature.Build.Message.FinishedTitle,Finished {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Couldn't load friends. Try again.
 Feature.Build.Message.GameNotCreated,Your game wasn't created. Try again.
@@ -2650,6 +2657,7 @@ Feature.Build.Message.LimitBelowSpend,You've already spent {ALREADY_SPENT} Robux
 Feature.Build.Message.LinkCopied,Link copied to clipboard.
 Feature.Build.Message.LoadingVersions,Loading version history...
 Feature.Build.Message.MakeGamesByChatting,Got a game idea? Soon you can make it real just by chatting.
+Feature.Build.Message.MaxFiles,You've reached the maximum number of files. Remove a file to add more.
 Feature.Build.Message.NoAssetsFound,No assets here yet.
 Feature.Build.Message.NoCapturesAvailable,No captures yet
 Feature.Build.Message.NoDescriptionProvided,No description provided.
@@ -5189,6 +5197,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Share via Chat...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Share This Event
 Feature.VirtualEvents.UnfollowEvent,Unfollow Event
+Feature.VotingPanel.Label.BuyGamePassMessage,You must own this pass before you can vote on it.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

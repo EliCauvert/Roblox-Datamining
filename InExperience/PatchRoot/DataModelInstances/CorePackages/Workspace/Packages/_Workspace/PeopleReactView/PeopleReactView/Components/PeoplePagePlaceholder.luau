@@ -104,7 +104,7 @@ return ReactModule.memo(function(p1)
 		}, Elements1)
 	else
 		local Elements2 = {}
-		local PersonRowPlaceholderTagModule = GetPersonRowPlaceholderTagModule(IsUseDeviceOrientationResultMatch1, false)
+		local PersonRowPlaceholderTagModule = GetPersonRowPlaceholderTagModule(IsUseDeviceOrientationResultMatch1)
 		
 		for i2 = 1, PLACEHOLDERROWCOUNT do
 			Elements2["Row" .. i2] = ReactModule.createElement(View, {

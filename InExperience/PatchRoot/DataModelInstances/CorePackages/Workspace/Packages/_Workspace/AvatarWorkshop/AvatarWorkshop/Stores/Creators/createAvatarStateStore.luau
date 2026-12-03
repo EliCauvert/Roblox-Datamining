@@ -161,6 +161,9 @@ return function()
 			if SignalResult.gearId then
 				t[SignalResult.gearId] = true
 			end
+			for _, value1 in HumanoidDescriptionAssetsModule.getEquippedEmotes(SignalResult.humanoidDescription) do
+				t[value1] = true
+			end
 		end
 		return t
 	end)
@@ -199,6 +202,29 @@ return function()
 				return HumanoidDescriptionAssetsModule.equipAsset(p5, p4, Value)
 			end)
 		end
+	end
+	
+	local Computed4 = CreateComputedFunction(function(p5)
+		-- upvalues: Signal (copy), HumanoidDescriptionAssetsModule (upval)
+		local SignalResult = Signal(p5)
+		
+		return if SignalResult then HumanoidDescriptionAssetsModule.getEquippedEmotes(SignalResult.humanoidDescription) else {}
+	end)
+	
+	local function equipEmote(p5, p6)
+		-- upvalues: editDescription (copy), HumanoidDescriptionAssetsModule (upval)
+		editDescription(function(p7)
+			-- upvalues: HumanoidDescriptionAssetsModule (upval), p6 (copy), p5 (copy)
+			return HumanoidDescriptionAssetsModule.setEmoteSlot(p7, p6, p5)
+		end)
+	end
+	
+	local function unequipEmote(p5)
+		-- upvalues: editDescription (copy), HumanoidDescriptionAssetsModule (upval)
+		editDescription(function(p6)
+			-- upvalues: HumanoidDescriptionAssetsModule (upval), p5 (copy)
+			return HumanoidDescriptionAssetsModule.clearEmoteSlot(p6, p5)
+		end)
 	end
 	
 	local function takeOffOutfit(p5)
@@ -242,7 +268,7 @@ return function()
 		end
 	end
 	
-	local Computed4 = CreateComputedFunction(function(p7): boolean
+	local Computed5 = CreateComputedFunction(function(p7): boolean
 		-- upvalues: Signal (copy), Signal1 (copy)
 		return Signal(p7) ~= Signal1(p7)
 	end)
@@ -281,7 +307,8 @@ return function()
 		getGearId = Computed2,
 		getLoadCurrentAvatarFailed = Signal3,
 		getEquippedAssetIds = Computed3,
-		getHasChanges = Computed4,
+		getEquippedEmotes = Computed4,
+		getHasChanges = Computed5,
 		getHasPendingAvatar = Signal4,
 		load = load,
 		toggleOutfit = toggleOutfit,
@@ -290,6 +317,8 @@ return function()
 		setGearId = setGearId,
 		setBodyPartColors = setBodyPartColors,
 		toggleAsset = toggleAsset,
+		equipEmote = equipEmote,
+		unequipEmote = unequipEmote,
 		save = function(): boolean
 			-- upvalues: Signal (copy), Signal1 (copy), SaveAvatarModule (upval), getDroppedAssetIds (copy), HumanoidDescriptionAssetsModule (upval), Signal2 (copy), editDescription (copy), Signal2_1 (copy), Signal2_3 (copy)
 			local SignalResult = Signal(false)

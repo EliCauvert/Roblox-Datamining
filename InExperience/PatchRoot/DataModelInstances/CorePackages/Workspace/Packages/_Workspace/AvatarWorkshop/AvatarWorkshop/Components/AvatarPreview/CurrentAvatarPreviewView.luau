@@ -8,7 +8,7 @@ local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 return function(p1)
 	-- upvalues: ReactModule (copy), FoundationModule (copy), InGameAvatarPreviewContainerModule (copy)
 	return ReactModule.createElement(FoundationModule.View, {
-		tag = "size-full-full radius-medium bg-shift-200",
+		tag = "size-full-full",
 		testId = "avatar-workshop-avatar-preview"
 	}, {
 		Preview = if p1.avatarState then ReactModule.createElement(InGameAvatarPreviewContainerModule, { avatarState = p1.avatarState }) elseif p1.loadFailed then ReactModule.createElement(FoundationModule.View, {

@@ -5,45 +5,17 @@ local ReactIsModule = require(Parent.ReactIs)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local FoundationModule = require(Parent.Foundation)
-local Radius = FoundationModule.Enums.Radius
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local Skeleton = FoundationModule.Skeleton
 local View = FoundationModule.View
 local _ = require(PeopleReactView.Stores.GetScrollingFrameStore)
 local PersonCardModule = require(PeopleReactView.Components.Card.PersonCard)
 local LazyScrollingComponentModule = require(PeopleReactView.Components.Common.LazyScrollingComponent)
 local GetPersonCardHeightModule = require(PeopleReactView.Utils.getPersonCardHeight)
-local FlagsService = require(Parent.PeopleService).getService("Flags")
-local GetFFlagPeoplePageEnablePersonSignalStoreFunction = FlagsService.GetFFlagPeoplePageEnablePersonSignalStore
-local FFlagPeoplePageRemoveSkeletons = FlagsService.FFlagPeoplePageRemoveSkeletons
+local GetFFlagPeoplePageEnablePersonSignalStoreFunction = require(Parent.PeopleService).getService("Flags").GetFFlagPeoplePageEnablePersonSignalStore
 local FFlagDeferPeoplePageContentsBesideSideSheet = require(Parent.SharedFlags).FFlagDeferPeoplePageContentsBesideSideSheet
 local MemoResult = ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagPeoplePageRemoveSkeletons (copy), ReactModule (copy), View (copy), Skeleton (copy), Radius (copy)
-	local UseTokensResult = UseTokensFunction()
-	
-	return if FFlagPeoplePageRemoveSkeletons then ReactModule.createElement(View, { tag = "bg-surface-100 radius-medium", Size = p1.size }) else ReactModule.createElement(View, { tag = "col bg-surface-100 radius-medium", Size = p1.size }, {
-		ThumbnailContainer = ReactModule.createElement(View, {
-			tag = "size-full aspect-1-1 padding-small",
-			LayoutOrder = 1
-		}, {
-			ThumbnailSkeleton = ReactModule.createElement(Skeleton, { Size = UDim2.fromScale(1, 1), radius = Radius.Small })
-		}),
-		Details = ReactModule.createElement(View, {
-			tag = "size-full-1400 col align-y-center gap-xsmall padding-x-small",
-			LayoutOrder = 2
-		}, {
-			NameSkeleton = ReactModule.createElement(Skeleton, {
-				LayoutOrder = 1,
-				Size = UDim2.new(0.9, 0, 0, UseTokensResult.Size.Size_350),
-				radius = Radius.Small
-			}),
-			HandleSkeleton = ReactModule.createElement(Skeleton, {
-				LayoutOrder = 2,
-				Size = UDim2.new(0.6, 0, 0, UseTokensResult.Size.Size_350),
-				radius = Radius.Small
-			})
-		})
-	})
+	-- upvalues: ReactModule (copy), View (copy)
+	return ReactModule.createElement(View, { tag = "bg-surface-100 radius-medium", Size = p1.size })
 end)
 
 return ReactModule.memo(function(p1)

@@ -31,7 +31,7 @@
 		AgeVerification = "age_verification",
 		Voice = "voice"
 	},
-	NotificationDialogType = { ChatNudge = "nudge", ChatTimeout = "timeout" },
+	NotificationDialogType = { Nudge = "nudge", Timeout = "timeout" },
 	NotificationModalType = { Dialog = "dialog", Toast = "toast" },
 	PunishmentTypeDescription = {
 		ChatTimeout = "Chat Timeout",

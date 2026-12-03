@@ -81,7 +81,7 @@ function ViewFullProfile(p1)
 							name = AppPage.GenericWebPage,
 							detail = UrlBuilder.new({ base = UrlBase.WWW, path = `profiles/{ProfileId}` })(),
 							extraProps = { titleKey = TextKeysModule.Profile }
-						} else MakeViewGroupPageModule(ProfileId)
+						} else MakeViewGroupPageModule(ProfileId, nil, if FFlagEnableGroupSidebarSdui then UseProfileWrapperContextModuleResult.sourceInfo.source else nil)
 						
 						if FFlagEnableGroupSidebarSdui then
 							OpenViewGroupPageModule(Config, UseDispatchResult)

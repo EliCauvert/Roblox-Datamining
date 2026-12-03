@@ -8,10 +8,7 @@ return function(p1)
 	-- upvalues: ReactModule (copy), FoundationModule (copy), DividerOrientation (copy), FFlagAlignSideSheetWindowCloseRight (copy)
 	return (ReactModule.createElement(FoundationModule.View, { tag = "size-full-full" }, {
 		LeftPanel = ReactModule.createElement(FoundationModule.View, { tag = "col", Size = UDim2.fromScale(0.67, 1) }, {
-			Header = ReactModule.createElement(FoundationModule.View, {
-				tag = "size-full-0 auto-y padding-bottom-small",
-				LayoutOrder = 1
-			}, { HeaderSlot = p1.headerSlot }),
+			Header = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", LayoutOrder = 1 }, { HeaderSlot = p1.headerSlot }),
 			LeftItemContainer = ReactModule.createElement(FoundationModule.View, { tag = "fill size-full-0", LayoutOrder = 2 }, { LeftItem = p1.leftItemSlot })
 		}),
 		RightPanel = ReactModule.createElement(FoundationModule.View, {

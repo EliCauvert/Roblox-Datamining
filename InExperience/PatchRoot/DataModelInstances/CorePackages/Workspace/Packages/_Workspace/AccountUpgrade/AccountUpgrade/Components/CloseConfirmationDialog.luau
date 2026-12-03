@@ -10,6 +10,7 @@ local View = FoundationModule.View
 local Text = FoundationModule.Text
 local Icon = FoundationModule.Icon
 local IconSize = FoundationModule.Enums.IconSize
+local IconVariant = FoundationModule.Enums.IconVariant
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local DialogSize = FoundationModule.Enums.DialogSize
 local Orientation = FoundationModule.Enums.Orientation
@@ -19,7 +20,7 @@ local FFlagLuaAppSsoLinkCandidateModule = require(AccountUpgrade.Flags.FFlagLuaA
 local Frozen = table.freeze({})
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), UseMobilePageModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagLuaAppSsoLinkCandidateModule (copy), Frozen (copy), UseLocalizationFunction (copy), ReactModule (copy), ButtonVariant (copy), Dialog (copy), DialogSize (copy), View (copy), Icon (copy), IconSize (copy), Text (copy), Orientation (copy)
+	-- upvalues: FoundationModule (copy), UseMobilePageModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagLuaAppSsoLinkCandidateModule (copy), Frozen (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), Icon (copy), IconVariant (copy), IconSize (copy), Text (copy), ButtonVariant (copy), Dialog (copy), DialogSize (copy), Orientation (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseMobilePageModuleResult = UseMobilePageModule()
 	local UseFocusRootResult = UseFocusRootFunction({
@@ -44,6 +45,7 @@ return function(p1)
 	local UseRefResult = ReactModule.useRef(false)
 	local OnSignOutFunction = p1.onSignOut
 	local OnBackFunction = p1.onBack
+	local TitleName: string = `{TestId}--title`
 	
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
@@ -61,17 +63,29 @@ return function(p1)
 			},
 			testId = `{TestId}--header`
 		}, {
-			Icon = if Frozen1.icon then ReactModule.createElement(Icon, {
-				LayoutOrder = 0,
-				name = Frozen1.icon,
-				size = IconSize.Large,
-				testId = `{TestId}--icon`
-			}) else nil,
-			Title = ReactModule.createElement(Text, {
+			Title = if Frozen1.icon then ReactModule.createElement(View, {
+				tag = "row align-y-center gap-small size-full-0 auto-y",
+				LayoutOrder = 1
+			}, {
+				Icon = ReactModule.createElement(Icon, {
+					LayoutOrder = 1,
+					name = Frozen1.icon,
+					variant = IconVariant.Filled,
+					size = IconSize.Large,
+					style = UseTokensResult.Color.System.Warning,
+					testId = `{TestId}--icon`
+				}),
+				Title = ReactModule.createElement(Text, {
+					tag = "fill auto-y text-heading-small text-wrap text-align-x-left content-emphasis",
+					LayoutOrder = 2,
+					Text = config.titleText,
+					testId = TitleName
+				})
+			}) else ReactModule.createElement(Text, {
 				tag = "size-full-0 auto-y text-heading-small text-wrap text-align-x-left content-emphasis",
 				LayoutOrder = 1,
 				Text = config.titleText,
-				testId = `{TestId}--title`
+				testId = TitleName
 			}),
 			Body = ReactModule.createElement(Dialog.Text, { LayoutOrder = 2, Text = config.bodyText })
 		}),

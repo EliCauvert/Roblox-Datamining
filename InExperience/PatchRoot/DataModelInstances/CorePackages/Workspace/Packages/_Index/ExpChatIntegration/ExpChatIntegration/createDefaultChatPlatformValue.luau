@@ -1,4 +1,6 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("ExpChatIntegration").Parent.Signals)
+﻿local Parent = script:FindFirstAncestor("ExpChatIntegration").Parent
+local SignalsModule = require(Parent.Signals)
+local FFlagFriendsChatSuggestedUsersXSmallRows = require(Parent.SharedFlags).FFlagFriendsChatSuggestedUsersXSmallRows
 local _ = require(script.Parent.ChatPlatformTypes)
 local ChatWindowSettings = {
 	ChatWindowBackgroundTransparency = 0.3,
@@ -22,8 +24,9 @@ local config1 = {
 }
 
 return function()
-	-- upvalues: SignalsModule (copy), ChatWindowSettings (copy), config (copy), config1 (copy)
+	-- upvalues: FFlagFriendsChatSuggestedUsersXSmallRows (copy), SignalsModule (copy), ChatWindowSettings (copy), config (copy), config1 (copy)
 	return {
+		getChatWindowWidth = if FFlagFriendsChatSuggestedUsersXSmallRows then SignalsModule.createSignal(nil) else nil,
 		getChatInputBarSettings = SignalsModule.createSignal({}),
 		chatWindowSettings = ChatWindowSettings,
 		getInterpolators = SignalsModule.createSignal(config),

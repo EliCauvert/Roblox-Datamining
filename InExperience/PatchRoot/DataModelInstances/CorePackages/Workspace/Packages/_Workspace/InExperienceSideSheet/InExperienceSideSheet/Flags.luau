@@ -7,6 +7,7 @@ return {
 	FFlagSideSheetEmphasizeLeave = require(script.FFlagSideSheetEmphasizeLeave),
 	FFlagSideSheetFullWidthScrollView = require(script.FFlagSideSheetFullWidthScrollView),
 	FFlagKeepSideSheetOpenBesideMenu = SharedFlagsModule.FFlagKeepSideSheetOpenBesideMenu,
+	FFlagMoveTraversalButtonToSideSheet = SharedFlagsModule.FFlagMoveTraversalButtonToSideSheet,
 	FFlagSideSheetOpenPeoplePage = SharedFlagsModule.FFlagSideSheetOpenPeoplePage,
 	FFlagSideSheetOpenPeoplePageRestoreChat = game:DefineFastFlag("SideSheetOpenPeoplePageRestoreChat2", false),
 	FFlagPioneerLogoutButtonLabel = game:DefineFastFlag("PioneerLogoutButtonLabel", false),

@@ -2,7 +2,6 @@
 local ChartHeaderNames = require(script.Parent.Parent.Parent.Constants).DebugVisualizationsFormatting.ChartHeaderNames
 local DebugVisualizationsStaticContentModule = require(script.Parent.DebugVisualizationsStaticContent)
 local SlimDevConsole2 = game:DefineFastFlag("SlimDevConsole2", false)
-local SlimTintContextFilter = game:DefineFastFlag("SlimTintContextFilter", false)
 local SlimTintModeTelemetry = game:DefineFastFlag("SlimTintModeTelemetry", false)
 local DebugVisualizationsTelemetryModule = require(script.Parent.DebugVisualizationsTelemetry)
 local config = {
@@ -133,7 +132,7 @@ function DebugVisualizationsDataModule:_toggleValue(Key, Value)
 end
 
 function _constructInfo(p1, p2)
-	-- upvalues: SlimDevConsole2 (copy), SlimTintContextFilter (copy)
+	-- upvalues: SlimDevConsole2 (copy)
 	local Value = nil
 	local DropDownList = nil
 	local EnumItems = nil
@@ -146,22 +145,12 @@ function _constructInfo(p1, p2)
 		
 		if Success and Result then
 			Value = Result[p2.getter](Result)
+			EnumItems = {}
+			DropDownList = {}
 			
-			if SlimTintContextFilter then
-				EnumItems = {}
-				DropDownList = {}
-				
-				for i, availableTintMode in ipairs((Result:GetAvailableTintModes(Enum.SlimViewContext.Player, true))) do
-					EnumItems[i] = Enum.SlimTintMode[availableTintMode]
-					DropDownList[i] = availableTintMode
-				end
-			else
-				EnumItems = Value.EnumType:GetEnumItems()
-				DropDownList = {}
-				
-				for i1, enumItem in ipairs(EnumItems) do
-					DropDownList[i1] = enumItem.Name
-				end
+			for i, availableTintMode in ipairs((Result:GetAvailableTintModes(Enum.SlimViewContext.Player, true))) do
+				EnumItems[i] = Enum.SlimTintMode[availableTintMode]
+				DropDownList[i] = availableTintMode
 			end
 		end
 	else
@@ -170,8 +159,8 @@ function _constructInfo(p1, p2)
 	end
 	local Tagstring = ""
 	
-	for i2, tag in ipairs(p2.tags) do
-		Tagstring = (Tagstring .. tag) .. (if i2 == #p2.tags then "" else ", ")
+	for i1, tag in ipairs(p2.tags) do
+		Tagstring = (Tagstring .. tag) .. (if i1 == #p2.tags then "" else ", ")
 	end
 	local config = {
 		Name = p2.name,

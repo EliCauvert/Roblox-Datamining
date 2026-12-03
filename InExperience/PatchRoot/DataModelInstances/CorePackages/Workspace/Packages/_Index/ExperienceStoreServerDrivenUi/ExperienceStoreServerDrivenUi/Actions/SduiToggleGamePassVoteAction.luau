@@ -1,4 +1,5 @@
-﻿local Parent = script:FindFirstAncestor("ExperienceStoreServerDrivenUi").Parent
+﻿local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
+local Parent = ExperienceStoreServerDrivenUi.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local FoundationModule = require(Parent.Foundation)
 local SignalsModule = require(Parent.Signals)
@@ -6,21 +7,26 @@ local GetSduiPageEntrySnackbarStoreFunction = require(Parent.SduiSharedUtilities
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
+local FFlagGameItemDetailsHideErrorSnackbarIconModule = require(ExperienceStoreServerDrivenUi.Flags.FFlagGameItemDetailsHideErrorSnackbarIcon)
+local FFlagGameItemDetailsBuyGamePassVoteMessageModule = require(ExperienceStoreServerDrivenUi.Flags.FFlagGameItemDetailsBuyGamePassVoteMessage)
 local config = {
 	FloodCheckThresholdMet = "Feature.Toast.VoteError.FloodCheckThresholdMet"
 }
 
+if FFlagGameItemDetailsBuyGamePassVoteMessageModule then
+	config.BuyGamePass = "Feature.VotingPanel.Label.BuyGamePassMessage"
+end
 local function showVoteErrorSnackbar(p1, ReasonForNotVoteable)
-	-- upvalues: config (copy), GetSduiPageEntrySnackbarStoreFunction (copy), FoundationModule (copy), SduiErrorType (copy), SduiActionType (copy)
+	-- upvalues: config (copy), GetSduiPageEntrySnackbarStoreFunction (copy), FFlagGameItemDetailsHideErrorSnackbarIconModule (copy), FoundationModule (copy), SduiErrorType (copy), SduiActionType (copy)
 	local ConfigKey = p1.configKey
 	
 	if ConfigKey == nil then return end
 	local Entry = ReasonForNotVoteable and config[ReasonForNotVoteable] or "Feature.Toast.VoteError.NotSaved"
 	local Success, Result = pcall(function()
-		-- upvalues: GetSduiPageEntrySnackbarStoreFunction (upval), ConfigKey (copy), p1 (copy), Entry (copy), FoundationModule (upval)
+		-- upvalues: GetSduiPageEntrySnackbarStoreFunction (upval), ConfigKey (copy), p1 (copy), Entry (copy), FFlagGameItemDetailsHideErrorSnackbarIconModule (upval), FoundationModule (upval)
 		GetSduiPageEntrySnackbarStoreFunction().show(ConfigKey, {
 			title = p1.dependencies.localization:Format(Entry),
-			icon = FoundationModule.Enums.IconName.X
+			icon = if FFlagGameItemDetailsHideErrorSnackbarIconModule then nil else FoundationModule.Enums.IconName.X
 		})
 	end)
 	

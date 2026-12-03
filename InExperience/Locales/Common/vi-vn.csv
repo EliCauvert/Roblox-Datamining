@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,Đã gửi yêu cầu
 Authentication.AccountSwitch.Action.SwitchAccount,Chuyển đổi tài khoản
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,Đăng Nhập Nhanh
+Authentication.Login.Action.DownloadNow,Tải Xuống Ngay
 Authentication.Login.Action.Leave,Rời khỏi
 Authentication.Login.Action.QuickSignIn,Đăng nhập nhanh
 Authentication.Login.Action.Save,Lưu
@@ -5180,6 +5181,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Chia Sẻ Qua Khung Trò Chuyện..
 Feature.VirtualEvents.ShareModalLinkCopy,Sao Chép
 Feature.VirtualEvents.ShareModalTitle,Chia Sẻ Sự Kiện Này
 Feature.VirtualEvents.UnfollowEvent,Hủy Theo Dõi Sự Kiện
+Feature.VotingPanel.Label.BuyGamePassMessage,Bạn phải sở hữu vé này thì mới được phép bình chọn.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

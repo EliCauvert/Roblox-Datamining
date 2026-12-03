@@ -18,15 +18,23 @@ local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.Robl
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local UseAppFocusRootFunction = FocusNavigationUtilsModule.useAppFocusRoot
+local StartupMessageLocalizationKeysModule = require(script.Parent.StartupMessageLocalizationKeys)
 local ShowStartupMessageOnUnhide = game:DefineFastFlag("ShowStartupMessageOnUnhide", false)
+local StartupMessagePassOsVersionParams = game:DefineFastFlag("StartupMessagePassOsVersionParams", false)
+local StartupMessageValidateLocalizationKeys = game:DefineFastFlag("StartupMessageValidateLocalizationKeys", false)
 local StartupMessageActionButtonEnabledEngineFeature = game:GetEngineFeature("StartupMessageActionButtonEnabled")
 
 local function selectScreenSize(p1)
 	return p1.ScreenSize
 end
 
+local function _(p1): boolean
+	-- upvalues: StartupMessageLocalizationKeysModule (copy)
+	return p1 ~= nil and StartupMessageLocalizationKeysModule[p1] == true
+end
+
 return function()
-	-- upvalues: UseRoactServiceFunction (copy), AppLinking (copy), AppLogging (copy), ShowStartupMessageOnUnhide (copy), AppAppLifecycleObserverService (copy), AppStartupMessageService (copy), UseSelectorFunction (copy), selectScreenSize (copy), UseDispatchFunction (copy), UseDesignTokensFunction (copy), ReactModule (copy), StartupMessageActionButtonEnabledEngineFeature (copy), UseLocalizationFunction (copy), DashModule (copy), LocalizationService (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), UseAppFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy)
+	-- upvalues: UseRoactServiceFunction (copy), AppLinking (copy), AppLogging (copy), ShowStartupMessageOnUnhide (copy), AppAppLifecycleObserverService (copy), AppStartupMessageService (copy), UseSelectorFunction (copy), selectScreenSize (copy), UseDispatchFunction (copy), UseDesignTokensFunction (copy), ReactModule (copy), StartupMessageValidateLocalizationKeys (copy), StartupMessageLocalizationKeysModule (copy), StartupMessageActionButtonEnabledEngineFeature (copy), DashModule (copy), UseLocalizationFunction (copy), LocalizationService (copy), StartupMessagePassOsVersionParams (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), UseAppFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(AppLinking)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppLogging)
 	local UseRoactServiceResult2 = if ShowStartupMessageOnUnhide then UseRoactServiceFunction(AppAppLifecycleObserverService) else nil
@@ -59,13 +67,45 @@ return function()
 		end, { UseRoactServiceResult2, UseResult })
 	end
 	local StartupMessage = UseRoactServiceResult3:getStartupMessage()
+	local Flag = false
+	repeat
+		if not StartupMessageValidateLocalizationKeys or not StartupMessage then break end
+		local TitleLocalizationKey1 = StartupMessage.titleLocalizationKey
+		
+		if TitleLocalizationKey1 ~= nil and StartupMessageLocalizationKeysModule[TitleLocalizationKey1] == true then
+			local BodyLocalizationKey1 = StartupMessage.bodyLocalizationKey
+			
+			if BodyLocalizationKey1 ~= nil and StartupMessageLocalizationKeysModule[BodyLocalizationKey1] == true then break end
+		end
+		StartupMessage = nil
+		Flag = true
+	until true
 	local NoUseStateResult: boolean = StartupMessage and not UseStateResult or false
 	local StartupMessage1 = StartupMessage or {}
 	local TitleLocalizationKey = StartupMessage1.titleLocalizationKey
 	local BodyLocalizationKey = StartupMessage1.bodyLocalizationKey
 	local ActionButtonLocalizationKey = if StartupMessageActionButtonEnabledEngineFeature then StartupMessage1.actionButtonLocalizationKey else nil
+	
+	if StartupMessageValidateLocalizationKeys and ActionButtonLocalizationKey and (ActionButtonLocalizationKey == nil or StartupMessageLocalizationKeysModule[ActionButtonLocalizationKey] ~= true) then
+		ActionButtonLocalizationKey = nil
+		Flag = true
+	end
 	local LoggingEventName = StartupMessage1.loggingEventName
 	local Links = StartupMessage1.links or {}
+	
+	if StartupMessageValidateLocalizationKeys then
+		local FilterResult = DashModule.filter(Links, function(p1): boolean
+			-- upvalues: StartupMessageLocalizationKeysModule (upval)
+			local LocalizationKey = p1.localizationKey
+			
+			return LocalizationKey ~= nil and StartupMessageLocalizationKeysModule[LocalizationKey] == true
+		end)
+		
+		if #FilterResult < #Links then
+			Flag = true
+		end
+		Links = FilterResult
+	end
 	local UseLocalizationResult = UseLocalizationFunction(DashModule.map(Links, function(p1)
 		return p1.localizationKey
 	end))
@@ -83,7 +123,12 @@ return function()
 	local UseLocalizationResult1 = UseLocalizationFunction({
 		buttonText = "CommonUI.Messages.Action.Dismiss",
 		titleText = TitleLocalizationKey,
-		bodyText = BodyLocalizationKey and { BodyLocalizationKey, date = Date },
+		bodyText = BodyLocalizationKey and {
+			BodyLocalizationKey,
+			date = Date,
+			currentOsVersion = if StartupMessagePassOsVersionParams then StartupMessage1.currentOsVersion else nil,
+			minimumOsVersion = if StartupMessagePassOsVersionParams then StartupMessage1.minimumOsVersion else nil
+		},
 		actionButtonText = ActionButtonLocalizationKey
 	})
 	local UseResult1 = ReactModule.useCallback(function()
@@ -142,6 +187,17 @@ return function()
 			UseStateResult2_1(true)
 		end
 	end, { UseStateResult1, NoUseStateResult, LoggingEventName })
+	ReactModule.useEffect(function()
+		-- upvalues: Flag (ref), UseRoactServiceResult1 (copy)
+		if Flag then
+			UseRoactServiceResult1:logEphemeralCounterEvent({
+				eventName = "StartupMessageUnknownLocalizationKey",
+				description = "Startup message, link or action button dropped for a key not in StartupMessageLocalizationKeys",
+				backends = { "EphemeralCounter" },
+				lastUpdated = { 26, 12, 3 }
+			})
+		end
+	end, { Flag })
 	
 	return {
 		displayStartupMessage = NoUseStateResult,

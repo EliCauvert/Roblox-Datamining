@@ -1,9 +1,10 @@
-﻿local Groups = script:FindFirstAncestor("Groups")
+﻿local HttpService = game:GetService("HttpService")
+local Groups = script:FindFirstAncestor("Groups")
 local SignalsModule = require(Groups.Parent.Signals)
 local FoldSearchTextModule = require(Groups.Common.foldSearchText)
 
-return function(GroupId, Tbl, p1)
-	-- upvalues: Groups (copy), SignalsModule (copy), FoldSearchTextModule (copy)
+return function(GroupId, Tbl, p1, EnterFrom)
+	-- upvalues: Groups (copy), SignalsModule (copy), HttpService (copy), FoldSearchTextModule (copy)
 	local SidebarChangeCountsModule = require(Groups.Common.sidebarChangeCounts)
 	
 	local function _(GroupId)
@@ -28,11 +29,16 @@ return function(GroupId, Tbl, p1)
 	local Signal8, Signal2_7 = SignalsModule.createSignal(p1)
 	local t = {}
 	local DelayedThread = nil
+	local Guid = HttpService:GenerateGUID(false)
+	local ClockTime = nil
+	local Flag = false
+	local t1 = {}
+	local Flag1 = false
+	local Signal9, Signal2_8 = SignalsModule.createSignal(false)
 	
 	local _ = function(p2)
-		-- upvalues: Signal4 (copy), Signal2_5 (copy), Signal2_3 (copy)
+		-- upvalues: Signal4 (copy), Signal2_3 (copy)
 		if p2 ~= Signal4(false) then
-			Signal2_5(Vector2.zero)
 			Signal2_3(p2)
 		end
 	end
@@ -90,7 +96,7 @@ return function(GroupId, Tbl, p1)
 			Signal2_4(Copy)
 		end,
 		setSearchText = function(p2)
-			-- upvalues: DelayedThread (ref), Signal2_7 (copy), Signal2_1 (copy), Signal4 (copy), Signal2_5 (copy), Signal2_3 (copy), FoldSearchTextModule (upval)
+			-- upvalues: DelayedThread (ref), Signal2_7 (copy), Signal2_1 (copy), Signal4 (copy), Signal2_3 (copy), FoldSearchTextModule (upval)
 			if DelayedThread then
 				task.cancel(DelayedThread)
 				DelayedThread = nil
@@ -100,21 +106,79 @@ return function(GroupId, Tbl, p1)
 			
 			if p2 ~= "" then
 				DelayedThread = task.delay(0.4, function()
-					-- upvalues: DelayedThread (upval), FoldSearchTextModule (upval), p2 (copy), Signal4 (upval), Signal2_5 (upval), Signal2_3 (upval)
+					-- upvalues: DelayedThread (upval), FoldSearchTextModule (upval), p2 (copy), Signal4 (upval), Signal2_3 (upval)
 					DelayedThread = nil
 					local FoldSearchTextModuleResult = FoldSearchTextModule(p2)
 					
 					if FoldSearchTextModuleResult ~= Signal4(false) then
-						Signal2_5(Vector2.zero)
 						Signal2_3(FoldSearchTextModuleResult)
 					end
 				end)
 			elseif Signal4(false) ~= "" then
-				Signal2_5(Vector2.zero)
 				Signal2_3("")
 				
 				return
 			end
+		end,
+		pageActive = Signal9,
+		setPageActive = Signal2_8,
+		sessionId = function()
+			-- upvalues: Guid (ref)
+			return Guid
+		end,
+		startSession = function()
+			-- upvalues: ClockTime (ref), Flag (ref), Guid (ref), HttpService (upval), Flag1 (ref), EnterFrom (copy)
+			if ClockTime ~= nil then
+				return nil
+			end
+			if Flag then
+				Guid = HttpService:GenerateGUID(false)
+			end
+			Flag = true
+			ClockTime = os.clock()
+			Flag1 = false
+			
+			return { sessionId = Guid, enterFrom = EnterFrom }
+		end,
+		exposePage = function(): boolean
+			-- upvalues: ClockTime (ref), Flag1 (ref)
+			if ClockTime == nil or Flag1 then
+				return false
+			else
+				Flag1 = true
+				
+				return true
+			end
+		end,
+		endSession = function()
+			-- upvalues: ClockTime (ref), Guid (ref)
+			local ClockTime1 = ClockTime
+			
+			if ClockTime1 == nil then
+				return nil
+			else
+				ClockTime = nil
+				
+				return {
+					sessionId = Guid,
+					sessionDuration = math.round((os.clock() - ClockTime1) * 1000)
+				}
+			end
+		end,
+		registerRowImpression = function(Key, p2)
+			-- upvalues: t1 (copy)
+			t1[Key] = p2
+			
+			return function()
+				-- upvalues: t1 (upval), Key (copy), p2 (copy)
+				if t1[Key] == p2 then
+					t1[Key] = nil
+				end
+			end
+		end,
+		rowImpressionId = function(p2)
+			-- upvalues: t1 (copy)
+			return t1[p2]
 		end,
 		dispose = function()
 			-- upvalues: DelayedThread (ref)

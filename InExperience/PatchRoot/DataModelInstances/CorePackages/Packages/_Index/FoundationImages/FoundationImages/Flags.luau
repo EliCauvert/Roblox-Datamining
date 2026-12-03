@@ -1,3 +1,6 @@
-﻿return {
-	FoundationImagesWhitelistedIconAssets = require(script:FindFirstAncestor("FoundationImages").Parent.SafeFlags).createGetFString("FoundationImagesWhitelistedIconAssets", "")()
+﻿local SafeFlagsModule = require(script:FindFirstAncestor("FoundationImages").Parent.SafeFlags)
+
+return {
+	FoundationImagesWhitelistedIconAssets = SafeFlagsModule.createGetFString("FoundationImagesWhitelistedIconAssets", "")(),
+	FoundationImagesLazyDeprecatedIcons = SafeFlagsModule.createGetFFlag("FoundationImagesLazyDeprecatedIcons")()
 }

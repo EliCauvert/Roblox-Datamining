@@ -12,6 +12,7 @@ return {
 	Analytics = require(script.Analytics.AnalyticsConstants),
 	Flags = FlagsModule,
 	SideSheet = if IsFIntSideSheetLoadBehaviorMatch then require(script.SideSheet) else nil,
+	SideSheetTraversalButton = if FlagsModule.FFlagMoveTraversalButtonToSideSheet then require(script.Components.SideSheetTraversalButton) else nil,
 	AccountUpsell = if IsFIntSideSheetLoadBehaviorMatch then require(script.Components.AccountUpsell) else CreateLazyComponentFunction(function()
 		return require(script.Components.AccountUpsell)
 	end),

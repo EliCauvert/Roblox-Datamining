@@ -91,13 +91,7 @@ return ReactModule.memo(function(View)
 			onCreate = View.onCreate,
 			isCompactTouch = View.isCompactTouch
 		}),
-		Content = ReactModule.createElement(FoundationModule.View, {
-			LayoutOrder = 2,
-			tag = {
-				["fill size-full-0"] = true,
-				["padding-top-medium"] = not View.isCompactTouch
-			}
-		}, {
+		Content = ReactModule.createElement(FoundationModule.View, { tag = "fill size-full-0", LayoutOrder = 2 }, {
 			Entry = pageEntry(View, "groupSidebar", SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 				-- upvalues: SignalsModule (upval), GetSidebarEntryIdentifierModule (upval), View (copy)
 				return SignalsModule.createComputed(function(p1)
@@ -108,7 +102,7 @@ return ReactModule.memo(function(View)
 		})
 	})
 	local Element1 = if ShowOverview then ReactModule.createElement(FoundationModule.View, {
-		LayoutOrder = 2,
+		LayoutOrder = 3,
 		tag = "fill size-0-full clip",
 		testId = "GroupSidebarPage.Overview"
 	}, {
@@ -121,7 +115,15 @@ return ReactModule.memo(function(View)
 		BackgroundTransparency = UseTokensResult.Color.Surface.Surface_0.Transparency
 	}, {
 		Layout = ReactModule.createElement(FoundationModule.View, { tag = "size-full", testId = "GroupSidebarPage" }, {
-			Content = if ShowOverview then ReactModule.createElement(FoundationModule.View, { tag = "row size-full" }, { Sidebar = Element, Overview = Element1 }) else Element
+			Content = if ShowOverview then ReactModule.createElement(FoundationModule.View, { tag = "row size-full" }, {
+				Sidebar = Element,
+				Divider = ReactModule.createElement(FoundationModule.Divider, {
+					LayoutOrder = 2,
+					testId = "GroupSidebarPage.Divider",
+					orientation = FoundationModule.Enums.Orientation.Vertical
+				}),
+				Overview = Element1
+			}) else Element
 		})
 	})
 end)

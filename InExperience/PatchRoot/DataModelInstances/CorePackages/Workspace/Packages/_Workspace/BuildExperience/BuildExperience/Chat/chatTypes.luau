@@ -7,9 +7,17 @@ return {
 	getResourceAttachmentUri = function(p1)
 		return if p1.type == "resource_link" then p1.uri else p1.resource.uri
 	end,
+	hasEmbeddedResourceAttachment = function(List): boolean
+		for _, value in List do
+			if value.type == "resource" then
+				return true
+			end
+		end
+		return false
+	end,
 	makeAssistantTurnAnchorKey = function(p1, p2)
-		local P1 = p1 or "project"
+		local P2 = p1 or "project"
 		
-		return if p2 == nil then nil else `turn:{P1}:sequence:{p2}`
+		return if p2 == nil then nil else `turn:{P2}:sequence:{p2}`
 	end
 }

@@ -1,8 +1,11 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
-local ReactModule = require(Moments.Parent.React)
+local Parent = Moments.Parent
+local ReactModule = require(Parent.React)
 local AvatarMomentContainerModule = require(script.AvatarMomentContainer)
+local DeferredAvatarMomentContainerModule = require(script.DeferredAvatarMomentContainer)
 local _ = require(Moments.Components.Feed.FeedTypes)
 local MakeRecommendationAttributionModule = require(Moments.Analytics.makeRecommendationAttribution)
+local FFlagMomentsDeferAvatarPostsHydration = require(Parent.SharedFlags).FFlagMomentsDeferAvatarPostsHydration
 local FFlagMomentsRecommendationContentTypeModule = require(Moments.Flags.FFlagMomentsRecommendationContentType)
 
 return {
@@ -30,8 +33,8 @@ return {
 			end
 		end,
 		render = function(Item, Index)
-			-- upvalues: ReactModule (copy), AvatarMomentContainerModule (copy)
-			return ReactModule.createElement(AvatarMomentContainerModule, { index = Index, item = Item })
+			-- upvalues: FFlagMomentsDeferAvatarPostsHydration (copy), ReactModule (copy), DeferredAvatarMomentContainerModule (copy), AvatarMomentContainerModule (copy)
+			return if FFlagMomentsDeferAvatarPostsHydration and Item.deferred ~= nil then ReactModule.createElement(DeferredAvatarMomentContainerModule, { index = Index, item = Item }) else ReactModule.createElement(AvatarMomentContainerModule, { index = Index, item = Item })
 		end
 	}
 }

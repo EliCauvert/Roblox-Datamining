@@ -1,6 +1,6 @@
 ﻿local _ = require(script.Common.FocusNavHelper)
 local UsePlayerListFocusNavigationModule = require(script.Hooks.usePlayerListFocusNavigation)
-local FFlagPlayerListUseFocusNavHookModule = require(script.Flags.FFlagPlayerListUseFocusNavHook)
+local FFlagAddNewPlayerListMobileFocusNavModule = require(script.Flags.FFlagAddNewPlayerListMobileFocusNav)
 
 return {
 	["jest.config"] = script["jest.config"],
@@ -9,14 +9,11 @@ return {
 	PlayerListVisibilityStore = require(script.Common.PlayerListVisibilityStore),
 	PlayerRelationshipStore = require(script.Common.PlayerRelationshipStore),
 	Flags = {
-		FFlagAddNewPlayerListFocusNav = require(script.Flags.FFlagAddNewPlayerListFocusNav),
-		FFlagAddNewPlayerListMobileFocusNav = require(script.Flags.FFlagAddNewPlayerListMobileFocusNav),
+		FFlagAddNewPlayerListMobileFocusNav = FFlagAddNewPlayerListMobileFocusNavModule,
 		FFlagRemoveNewPlayerListOverlay = require(script.Flags.FFlagRemoveNewPlayerListOverlay),
 		FFlagEnableMobilePlayerListOnConsole = require(script.Flags.FFlagEnableMobilePlayerListOnConsole),
 		FFlagEnableMobilePlayerListOnGamepad = require(script.Flags.FFlagEnableMobilePlayerListOnGamepad),
 		FFlagPlayerListIgnoreDevGamepadBindings = require(script.Flags.FFlagPlayerListIgnoreDevGamepadBindings),
-		FFlagPlayerListUseFocusNavHook = FFlagPlayerListUseFocusNavHookModule,
-		FFlagPlayerListDropDownShowPlatformName = require(script.Flags.FFlagPlayerListDropDownShowPlatformName),
 		FFlagPlayerListFoundationSubscriptionIcon = require(script.Flags.FFlagPlayerListFoundationSubscriptionIcon),
 		FFlagPlayerListFixPlatformLeaderboardSizing = require(script.Flags.FFlagPlayerListFixPlatformLeaderboardSizing),
 		FFlagPlayerListReskin = require(script.Flags.FFlagPlayerListReskin),
@@ -29,7 +26,7 @@ return {
 	Hooks = {
 		useLeaderboardStore = require(script.Hooks.useLeaderboardStore),
 		useLegacyVisibilityMirror = require(script.Hooks.useLegacyVisibilityMirror),
-		usePlayerListFocusNavigation = if FFlagPlayerListUseFocusNavHookModule then UsePlayerListFocusNavigationModule else nil,
+		usePlayerListFocusNavigation = if FFlagAddNewPlayerListMobileFocusNavModule then UsePlayerListFocusNavigationModule else nil,
 		usePlatformLeaderboard = require(script.Hooks.usePlatformLeaderboard)
 	},
 	Common = {

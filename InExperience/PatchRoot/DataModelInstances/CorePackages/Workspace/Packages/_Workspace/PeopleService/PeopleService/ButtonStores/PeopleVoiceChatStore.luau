@@ -13,7 +13,6 @@ local VOICESTATE = ConstantsModule.VOICE_STATE
 local VoiceStore = require(Parent1.ExpChat).Stores.GetVoiceStore(false)
 local NewResult = require(Parent1.CoreScriptsInitializer).CoreLogger:new(script.Name)
 local GetFFlagVoiceChatUILoggingModule = require(Flags:WaitForChild("GetFFlagVoiceChatUILogging"))
-local GetFFlagNewPeoplePageIconsFunction = require(Parent.Flags).GetFFlagNewPeoplePageIcons
 local GetFFlagAddPeoplePageCardLayoutFunction = require(Parent.Flags).GetFFlagAddPeoplePageCardLayout
 local FFlagVoiceVolumeControlsPerUserPlayerListButton = require(Parent.Flags).FFlagVoiceVolumeControlsPerUserPlayerListButton
 local FFlagVoiceVolumeControlsPerUserPlayerGridMenu = require(Parent.Flags).FFlagVoiceVolumeControlsPerUserPlayerGridMenu
@@ -29,7 +28,7 @@ local VOICEVOLUME = ConstantsModule1.VOICE_CHAT.VOICE_VOLUME
 local PlayerMuteStatusIcons = Default.PlayerMuteStatusIcons
 
 return ((function()
-	-- upvalues: SignalsModule (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (copy), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (copy), RunService (copy), FRAMEBUFFER (copy), PlayerMuteStatusIcons (copy), Default (copy), VoiceStore (copy), Players (copy), VOICESTATE (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy), ConstantsModule (copy), VOICEVOLUME (copy), LuaFlagVoiceChatDisableSubscribeRetryForMultistream (copy), VoiceChatMultistreamSubscriptionsEnabledEngineFeature (copy), ICONS (copy), GetFFlagNewPeoplePageIconsFunction (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), VoiceVolumeControlsEligibility (copy), VoiceChatService (copy), GetFFlagVoiceChatUILoggingModule (copy), NewResult (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), Parent (copy)
+	-- upvalues: SignalsModule (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (copy), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (copy), RunService (copy), FRAMEBUFFER (copy), PlayerMuteStatusIcons (copy), Default (copy), VoiceStore (copy), Players (copy), VOICESTATE (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy), ConstantsModule (copy), VOICEVOLUME (copy), LuaFlagVoiceChatDisableSubscribeRetryForMultistream (copy), VoiceChatMultistreamSubscriptionsEnabledEngineFeature (copy), ICONS (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), VoiceVolumeControlsEligibility (copy), VoiceChatService (copy), GetFFlagVoiceChatUILoggingModule (copy), NewResult (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), Parent (copy)
 	local Signal, Signal2 = SignalsModule.createSignal(false)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(false)
 	local Signal3, Signal2_2 = SignalsModule.createSignal(nil)
@@ -243,12 +242,12 @@ return ((function()
 	end
 	
 	local function getPlayerAnimatedIcon(p4)
-		-- upvalues: SignalsModule (upval), VoiceStore (upval), ICONS (upval), VOICESTATE (upval), GetFFlagNewPeoplePageIconsFunction (upval), Signal6 (copy)
+		-- upvalues: SignalsModule (upval), VoiceStore (upval), ICONS (upval), VOICESTATE (upval), Signal6 (copy)
 		return SignalsModule.createComputed(function(p5)
-			-- upvalues: VoiceStore (upval), p4 (copy), ICONS (upval), VOICESTATE (upval), GetFFlagNewPeoplePageIconsFunction (upval), Signal6 (upval)
+			-- upvalues: VoiceStore (upval), p4 (copy), ICONS (upval), VOICESTATE (upval), Signal6 (upval)
 			local LOCALMUTED = VoiceStore.getOrCreateVoiceState(p4)(p5)
 			
-			return if LOCALMUTED then if LOCALMUTED == VOICESTATE.LOCAL_MUTED or LOCALMUTED == VOICESTATE.MUTED then if GetFFlagNewPeoplePageIconsFunction() then ICONS.MUTED_SPEAKER else ICONS.SPEAKER_OFF elseif LOCALMUTED == VOICESTATE.TALKING then string.format(ICONS.ANIMATED_SPEAKER_FORMAT, math.floor(0.5 + 5 * Signal6(p5)) * 20) else ICONS.DEFAULT_SPEAKER else ICONS.DEFAULT_SPEAKER
+			return if LOCALMUTED then if LOCALMUTED == VOICESTATE.LOCAL_MUTED or LOCALMUTED == VOICESTATE.MUTED then ICONS.MUTED_SPEAKER elseif LOCALMUTED == VOICESTATE.TALKING then string.format(ICONS.ANIMATED_SPEAKER_FORMAT, math.floor(0.5 + 5 * Signal6(p5)) * 20) else ICONS.DEFAULT_SPEAKER else ICONS.DEFAULT_SPEAKER
 		end)
 	end
 	
@@ -292,7 +291,7 @@ return ((function()
 		return VOICEVOLUME.DEFAULT
 	end
 	
-	local function subscribePlayerVoiceVolume(UserId, Callback)
+	local function subscribePlayerVoiceVolume(UserId, Callback1)
 		-- upvalues: FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VOICESTATE (upval), VOICEVOLUME (upval), SignalsModule (upval)
 		if not FFlagVoiceVolumeControlsPerUserPlayerListButton and not FFlagVoiceVolumeControlsPerUserPlayerGridMenu then
 			return function() end
@@ -303,7 +302,7 @@ return ((function()
 			return function() end
 		end
 		local Connection = Player:GetPropertyChangedSignal("VoiceChatVolume"):Connect(function()
-			-- upvalues: Callback (copy), UserId (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VOICESTATE (upval), VOICEVOLUME (upval)
+			-- upvalues: Callback1 (copy), UserId (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VOICESTATE (upval), VOICEVOLUME (upval)
 			local DEFAULT = nil
 			repeat
 				if FFlagVoiceVolumeControlsPerUserPlayerListButton or FFlagVoiceVolumeControlsPerUserPlayerGridMenu then
@@ -316,17 +315,17 @@ return ((function()
 				end
 				DEFAULT = VOICEVOLUME.DEFAULT
 			until true
-			Callback(DEFAULT)
+			Callback1(DEFAULT)
 		end)
-		local Callback1 = nil
+		local Callback = nil
 		
 		if FFlagVoiceChatVolumePerUserMuteVolumeSync then
 			local Computed = SignalsModule.createComputed(function(p4): boolean
 				-- upvalues: UserId (copy), VoiceStore (upval), VOICESTATE (upval)
 				return if UserId then VoiceStore.getOrCreateVoiceState(UserId)(p4) == VOICESTATE.LOCAL_MUTED else false
 			end)
-			Callback1 = SignalsModule.createEffect(function(p4)
-				-- upvalues: Computed (copy), Callback (copy), UserId (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VOICESTATE (upval), VOICEVOLUME (upval)
+			Callback = SignalsModule.createEffect(function(p4)
+				-- upvalues: Computed (copy), Callback1 (copy), UserId (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (upval), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (upval), Players (upval), FFlagVoiceChatVolumePerUserMuteVolumeSync (upval), VoiceStore (upval), VOICESTATE (upval), VOICEVOLUME (upval)
 				Computed(p4)
 				local DEFAULT = nil
 				repeat
@@ -340,15 +339,15 @@ return ((function()
 					end
 					DEFAULT = VOICEVOLUME.DEFAULT
 				until true
-				Callback(DEFAULT)
+				Callback1(DEFAULT)
 			end)
 		end
 		return function()
-			-- upvalues: Connection (copy), Callback1 (ref)
+			-- upvalues: Connection (copy), Callback (ref)
 			Connection:Disconnect()
 			
-			if Callback1 then
-				Callback1()
+			if Callback then
+				Callback()
 			end
 		end
 	end

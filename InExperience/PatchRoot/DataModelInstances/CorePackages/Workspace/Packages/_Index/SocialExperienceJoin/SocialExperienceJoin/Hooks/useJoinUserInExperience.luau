@@ -7,15 +7,17 @@ local RoactUtilsModule = require(Parent.RoactUtils)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local RobloxAppSessionizationModule = require(Parent.RobloxAppSessionization)
+local GamesModule = require(SocialExperienceJoin.Rodux.Games)
 local EventNamesModule = require(SocialExperienceJoin.Analytics.EventNames)
 local JoinExperienceStatusModule = require(SocialExperienceJoin.Analytics.JoinExperienceStatus)
 local InitializeSocialExperienceJoinAnalyticsModule = require(SocialExperienceJoin.Analytics.initializeSocialExperienceJoinAnalytics)
 local ConstantsModule = require(SocialExperienceJoin.Common.Constants)
 local NetworkingGamesModule = require(SocialExperienceJoin.Networking.NetworkingGames)
+local MyRoduxNetworkingModule = require(SocialExperienceJoin.Networking.myRoduxNetworking)
 local UseAgeCheckUpsellStateModule = require(script.Parent.useAgeCheckUpsellState)
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
-local PlayabilityStatus = require(SocialExperienceJoin.Rodux.Games).Enums.PlayabilityStatus
-local NetworkStatus = require(SocialExperienceJoin.Networking.myRoduxNetworking).Enum.NetworkStatus
+local PlayabilityStatus = GamesModule.Enums.PlayabilityStatus
+local NetworkStatus = MyRoduxNetworkingModule.Enum.NetworkStatus
 local LaunchGameFunction = require(Parent.GameLaunch).LaunchGame
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local SetGamePlaySessionFunction = RobloxAppSessionizationModule.SetGamePlaySession
@@ -28,12 +30,10 @@ local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3D
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local AppGame = RoactServiceTagsModule.AppGame
 local UseLocalUserIdFunction = RobloxAppHooksModule.useLocalUserId
-local GetDeepValueFunction = require(Parent.LuaSocialLibrariesDeps).SocialLibraries.config({}).Dictionary.getDeepValue
 local FFlagProfilePlatformImproveGameDetailsAnalytics = require(Parent.SharedFlags).FFlagProfilePlatformImproveGameDetailsAnalytics
 local FFlagGameJoinCardSourceAttribution = require(Parent.SharedFlags).FFlagGameJoinCardSourceAttribution
 local FFlagJoinabilityCTARefactor = require(Parent.SharedFlags).FFlagJoinabilityCTARefactor
-local FFlagSocialExperienceJoinPresenceStoreMigrationModule = require(SocialExperienceJoin.Flags.FFlagSocialExperienceJoinPresenceStoreMigration)
-local UseGetPresenceByUserId = if FFlagSocialExperienceJoinPresenceStoreMigrationModule then require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId else nil
+local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
 local CentralOverlayModule = require(Parent.CentralOverlay)
 local SetCentralOverlayFunction = CentralOverlayModule.Actions.SetCentralOverlay
 local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
@@ -44,7 +44,7 @@ local SocialJoinPassPlaceIdToLaunch = game:DefineFastFlag("SocialJoinPassPlaceId
 local config = { skipFetch = true }
 
 return function(UserId, p1)
-	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), AppSessionService (copy), AppGame (copy), ReactModule (copy), InitializeSocialExperienceJoinAnalyticsModule (copy), UseLocalUserIdFunction (copy), FFlagSocialExperienceJoinPresenceStoreMigrationModule (copy), UseGetPresenceByUserId (copy), config (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), ConstantsModule (copy), NetworkingGamesModule (copy), NetworkStatus (copy), UseAgeCheckUpsellStateModule (copy), SetGamePlaySessionFunction (copy), SessionType (copy), EventNamesModule (copy), FFlagJoinabilityCTARefactor (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), JoinExperienceStatusModule (copy), PromiseModule (copy), SocialJoinUseUnifiedPurchaseFlow (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), CloseCentralOverlayFunction (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), PlayabilityStatus (copy), GameJoinCardOnBeforeJoinCallback (copy), LaunchGameFunction (copy), SocialJoinPassPlaceIdToLaunch (copy), FFlagGameJoinCardSourceAttribution (copy)
+	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), AppSessionService (copy), AppGame (copy), ReactModule (copy), InitializeSocialExperienceJoinAnalyticsModule (copy), UseLocalUserIdFunction (copy), UseGetPresenceByUserIdFunction (copy), config (copy), UseSelectorFunction (copy), NetworkingGamesModule (copy), NetworkStatus (copy), UseAgeCheckUpsellStateModule (copy), SetGamePlaySessionFunction (copy), SessionType (copy), EventNamesModule (copy), FFlagJoinabilityCTARefactor (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), JoinExperienceStatusModule (copy), PromiseModule (copy), SocialJoinUseUnifiedPurchaseFlow (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), CloseCentralOverlayFunction (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), PlayabilityStatus (copy), GameJoinCardOnBeforeJoinCallback (copy), LaunchGameFunction (copy), SocialJoinPassPlaceIdToLaunch (copy), FFlagGameJoinCardSourceAttribution (copy), ConstantsModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(AppSessionService)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppGame)
@@ -53,10 +53,10 @@ return function(UserId, p1)
 		return InitializeSocialExperienceJoinAnalyticsModule(p1.analyticProps)
 	end, {})
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
-	local UseGetPresenceByUserIdResult = if FFlagSocialExperienceJoinPresenceStoreMigrationModule then UseGetPresenceByUserId(UserId, config) else nil
+	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(UserId, config)
 	local UseSelectorResult = UseSelectorFunction(function(p2)
-		-- upvalues: p1 (copy), FFlagSocialExperienceJoinPresenceStoreMigrationModule (upval), UseGetPresenceByUserIdResult (ref), GetDeepValueFunction (upval), ConstantsModule (upval), UserId (copy), NetworkingGamesModule (upval), NetworkStatus (upval)
-		local Presence = if p1.presence then p1.presence elseif FFlagSocialExperienceJoinPresenceStoreMigrationModule then UseGetPresenceByUserIdResult else GetDeepValueFunction(p2, `{ConstantsModule.RODUX_KEY}.Presence.byUserId.{UserId}`)
+		-- upvalues: p1 (copy), UseGetPresenceByUserIdResult (copy), NetworkingGamesModule (upval), NetworkStatus (upval)
+		local Presence = if p1.presence then p1.presence else UseGetPresenceByUserIdResult
 		local Text: string = if Presence and Presence.universeId then tostring(Presence.universeId) else ""
 		
 		return {

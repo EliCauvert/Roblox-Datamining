@@ -128,7 +128,9 @@ local MarketplaceUnifiedActionNumbers = {
 	WIDGET_LOADED = 8,
 	UI_ELEMENT_IMPRESSION = 9,
 	PAGE_VIEW = 10,
-	PAGE_EXIT = 11
+	PAGE_EXIT = 11,
+	SUCCESS = 12,
+	FAILURE = 13
 }
 local MarketplaceUnifiedItemTypeNumbers = {
 	UNDEFINED_ITEM_TYPE = 0,

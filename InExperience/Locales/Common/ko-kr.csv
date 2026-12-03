@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,요청 전송 완료
 Authentication.AccountSwitch.Action.SwitchAccount,계정 전환
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,빠른 로그인
+Authentication.Login.Action.DownloadNow,지금 다운로드
 Authentication.Login.Action.Leave,나가기
 Authentication.Login.Action.QuickSignIn,
 Authentication.Login.Action.Save,저장
@@ -5181,6 +5182,7 @@ Feature.VirtualEvents.ShareModalCallToAction,채팅을 통해 공유...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,이 이벤트 공유
 Feature.VirtualEvents.UnfollowEvent,이벤트 언팔로우
+Feature.VotingPanel.Label.BuyGamePassMessage,투표하려면 먼저 이 패스를 보유해야 합니다.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

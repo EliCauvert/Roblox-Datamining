@@ -10,6 +10,7 @@ local MomentsGetMomentsUserStoreModule = require(Parent.DataHydration.MomentsGet
 local MomentsGetPostAssetStoreModule = require(Parent.DataHydration.MomentsGetPostAssetStore)
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
 local CreatePendingFeedGetterModule = require(script.Parent.createPendingFeedGetter)
+local DeferAvatarMomentFeedItemsModule = require(script.Parent.deferAvatarMomentFeedItems)
 local HydrateAvatarMomentFeedItemsModule = require(script.Parent.hydrateAvatarMomentFeedItems)
 local ShouldShowMomentInFeedModule = require(script.Parent.shouldShowMomentInFeed)
 local ReportUnavailableFeedItemModule = require(script.Parent.reportUnavailableFeedItem)
@@ -20,10 +21,11 @@ local FFlagMomentsOptimisticProfilePending = SharedFlagsModule.FFlagMomentsOptim
 local FFlagMomentsRemoveDeletedFromProfile = SharedFlagsModule.FFlagMomentsRemoveDeletedFromProfile
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagProfileRenderAvatarMoments = SharedFlagsModule.FFlagProfileRenderAvatarMoments
+local FFlagMomentsDeferAvatarPostsHydration = SharedFlagsModule.FFlagMomentsDeferAvatarPostsHydration
 local MomentsGetMomentsCommentsStoreModule = if FFlagMomentsComments then require(Parent.DataHydration.MomentsGetMomentsCommentsStore) else nil
 
 return function(p1, p2)
-	-- upvalues: MomentsGetMomentsUserStoreModule (copy), FFlagMomentsComments (copy), MomentsGetMomentsCommentsStoreModule (copy), FFlagProfileRenderAvatarMoments (copy), MomentsGetPostAssetStoreModule (copy), FFlagMomentsOptimisticProfilePending (copy), CreatePendingFeedGetterModule (copy), RecommendationSource (copy), GetReactionsStoreModule (copy), GetShareCountsStoreModule (copy), FFlagMomentsRemoveDeletedFromProfile (copy), GetDeletedMomentsStoreModule (copy), Analytics (copy), ShouldShowMomentInFeedModule (copy), ReportUnavailableFeedItemModule (copy), HydrateAvatarMomentFeedItemsModule (copy)
+	-- upvalues: MomentsGetMomentsUserStoreModule (copy), FFlagMomentsComments (copy), MomentsGetMomentsCommentsStoreModule (copy), FFlagProfileRenderAvatarMoments (copy), MomentsGetPostAssetStoreModule (copy), FFlagMomentsOptimisticProfilePending (copy), CreatePendingFeedGetterModule (copy), RecommendationSource (copy), GetReactionsStoreModule (copy), GetShareCountsStoreModule (copy), FFlagMomentsRemoveDeletedFromProfile (copy), GetDeletedMomentsStoreModule (copy), Analytics (copy), ShouldShowMomentInFeedModule (copy), ReportUnavailableFeedItemModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), DeferAvatarMomentFeedItemsModule (copy), HydrateAvatarMomentFeedItemsModule (copy)
 	local P1 = p2 or {}
 	local MomentsGetMomentsUserStoreModuleResult = if P1.userStore == nil then MomentsGetMomentsUserStoreModule(false) else P1.userStore
 	local CommentsStore = nil
@@ -44,7 +46,7 @@ return function(p1, p2)
 		getPendingItems = if FFlagMomentsOptimisticProfilePending then CreatePendingFeedGetterModule(p1, MomentsGetMomentsUserStoreModuleResult) else nil,
 		recommendationSource = RecommendationSource.Profile,
 		fetchAsync = function(NextCursor)
-			-- upvalues: CommentsStore (ref), MomentsGetMomentsUserStoreModuleResult (copy), p1 (copy), FFlagProfileRenderAvatarMoments (upval), GetReactionsStoreModule (upval), GetShareCountsStoreModule (upval), FFlagMomentsRemoveDeletedFromProfile (upval), FFlagMomentsOptimisticProfilePending (upval), GetDeletedMomentsStoreModule (upval), Analytics (upval), RecommendationSource (upval), ShouldShowMomentInFeedModule (upval), ReportUnavailableFeedItemModule (upval), PostAssetStore (copy), HydrateAvatarMomentFeedItemsModule (upval), InitialIndex (copy), FFlagMomentsComments (upval)
+			-- upvalues: CommentsStore (ref), MomentsGetMomentsUserStoreModuleResult (copy), p1 (copy), FFlagProfileRenderAvatarMoments (upval), GetReactionsStoreModule (upval), GetShareCountsStoreModule (upval), FFlagMomentsRemoveDeletedFromProfile (upval), FFlagMomentsOptimisticProfilePending (upval), GetDeletedMomentsStoreModule (upval), Analytics (upval), RecommendationSource (upval), ShouldShowMomentInFeedModule (upval), ReportUnavailableFeedItemModule (upval), FFlagMomentsDeferAvatarPostsHydration (upval), PostAssetStore (copy), DeferAvatarMomentFeedItemsModule (upval), HydrateAvatarMomentFeedItemsModule (upval), InitialIndex (copy), FFlagMomentsComments (upval)
 			local OwnerGeneration = if CommentsStore == nil then nil else CommentsStore.getOwnerGeneration(false)
 			local v1 = nil
 			local Items = {}
@@ -83,7 +85,11 @@ return function(p1, p2)
 					end
 				end
 				if FFlagProfileRenderAvatarMoments and T ~= nil then
-					if PostAssetStore ~= nil then
+					if FFlagMomentsDeferAvatarPostsHydration then
+						if PostAssetStore ~= nil then
+							DeferAvatarMomentFeedItemsModule(T, PostAssetStore)
+						end
+					elseif PostAssetStore ~= nil then
 						T = HydrateAvatarMomentFeedItemsModule(T, PostAssetStore)
 					end
 					for _, value1 in T do

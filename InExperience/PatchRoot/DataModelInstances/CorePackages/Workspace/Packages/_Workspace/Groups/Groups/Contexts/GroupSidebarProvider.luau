@@ -9,12 +9,13 @@ return function(p1)
 	-- upvalues: FFlagEnableGroupSidebarSdui (copy), ReactModule (copy), CreateGroupSidebarStateModule (copy), GroupSidebarContextModule (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CreateGroupSidebarStateModule (upval), p1 (copy)
-		return CreateGroupSidebarStateModule(p1.initialGroupId, p1.initialExpanded, p1.revealGroupId)
+		return CreateGroupSidebarStateModule(p1.initialGroupId, p1.initialExpanded, p1.revealGroupId, p1.enterFrom)
 	end, {
 		if FFlagEnableGroupSidebarSdui then p1.resetKey else nil,
 		p1.initialGroupId,
 		p1.initialExpanded,
-		p1.revealGroupId
+		p1.revealGroupId,
+		p1.enterFrom
 	})
 	ReactModule.useEffect(function()
 		-- upvalues: UseMemoResult (copy)

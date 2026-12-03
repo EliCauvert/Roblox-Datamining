@@ -10,14 +10,14 @@ return {
 	configName = "ChatToastNudge",
 	shouldTriggerVisualTreatment = function(p1): boolean
 		-- upvalues: Constants (copy)
-		return p1.type == Constants.NotificationDialogType.ChatNudge and p1.modalType == Constants.NotificationModalType.Toast and p1.abuseVector == Constants.AbuseVectorType.ExperienceChat
+		return p1.type == Constants.NotificationDialogType.Nudge and p1.modalType == Constants.NotificationModalType.Toast and p1.abuseVector == Constants.AbuseVectorType.ExperienceChat
 	end,
 	shouldTriggerBehavioralTreatment = function(_): boolean
 		return false
 	end,
 	shouldTriggerEventReceived = function(p1): boolean
 		-- upvalues: Constants (copy)
-		return p1.type == Constants.NotificationDialogType.ChatNudge and p1.modalType == Constants.NotificationModalType.Toast and p1.abuseVector == Constants.AbuseVectorType.ExperienceChat
+		return p1.type == Constants.NotificationDialogType.Nudge and p1.modalType == Constants.NotificationModalType.Toast and p1.abuseVector == Constants.AbuseVectorType.ExperienceChat
 	end,
 	onTriggerVisualTreatment = function(Callback: (any) -> (), Detail)
 		-- upvalues: Constants (copy), FFlagExpChatDictationStopOnSafetyIntervention (copy), ExperienceChatInterventionShownSignal (copy)

@@ -34,7 +34,6 @@ local Constants = require(CorePackages.Packages.UIBlox).App.Style.Constants
 local UiModeStyleProvider = require(CorePackages.Workspace.Packages.Style).UiModeStyleProvider
 local CanPlayEmotesModule = require(Parent.Utility.CanPlayEmotes)
 local ConstantsModule1 = require(Parent.Constants)
-local FFlagFixEmotesMenuAvailabilityModule = require(Parent.Flags.FFlagFixEmotesMenuAvailability)
 local EmotesMenuModule = require(Parent.Components.EmotesMenu)
 local EmotesMenuReducerModule = require(Reducers.EmotesMenuReducer)
 local OpenMenuModule = require(Thunks.OpenMenu)
@@ -170,7 +169,6 @@ function Module:_onNumberEmotesLoadedChanged(NumberEmotesLoaded: number)
 end
 
 function Module:_onHumanoidDescriptionChanged(HumanoidDescription)
-	-- upvalues: FFlagFixEmotesMenuAvailabilityModule (copy)
 	if self.equippedEmotesChangedConn then
 		self.equippedEmotesChangedConn:Disconnect()
 		self.equippedEmotesChangedConn = nil
@@ -198,15 +196,9 @@ function Module:_onHumanoidDescriptionChanged(HumanoidDescription)
 			self:_onEmotesChanged(NewEmotes)
 		end)
 		self:_onEmotesChanged(HumanoidDescription:GetEmotes())
-		self.numberEmotesLoadedChangedConn = HumanoidDescription:GetPropertyChangedSignal("NumberEmotesLoaded"):Connect(function(p1)
-			-- upvalues: FFlagFixEmotesMenuAvailabilityModule (upval), self (copy), HumanoidDescription (copy)
-			if FFlagFixEmotesMenuAvailabilityModule then
-				self:_onNumberEmotesLoadedChanged(HumanoidDescription.NumberEmotesLoaded)
-				
-				return
-			else
-				self:_onNumberEmotesLoadedChanged(p1)
-			end
+		self.numberEmotesLoadedChangedConn = HumanoidDescription:GetPropertyChangedSignal("NumberEmotesLoaded"):Connect(function(_)
+			-- upvalues: self (copy), HumanoidDescription (copy)
+			self:_onNumberEmotesLoadedChanged(HumanoidDescription.NumberEmotesLoaded)
 		end)
 		self:_onNumberEmotesLoadedChanged(HumanoidDescription.NumberEmotesLoaded)
 		self.humanoidDescriptionAncestryConn = HumanoidDescription.AncestryChanged:Connect(function(Child, NewParent)

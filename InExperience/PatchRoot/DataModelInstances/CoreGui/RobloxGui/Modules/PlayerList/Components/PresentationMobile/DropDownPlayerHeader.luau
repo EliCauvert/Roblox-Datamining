@@ -20,7 +20,6 @@ local EmojiTextLabel = UIBloxModule.Core.Text.EmojiTextLabel
 local Emoji = UIBloxModule.App.Emoji.Enum.Emoji
 local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagEnableVerifiedBadgeStore = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableVerifiedBadgeStore
-local FFlagPlayerListDropDownShowPlatformName = PlayerListModule.Flags.FFlagPlayerListDropDownShowPlatformName
 local _, Result = pcall(function()
 	return game:GetService("PlatformFriendsService")
 end)
@@ -38,18 +37,17 @@ DropDownPlayerHeader.validateProps = TModule.strictInterface({
 })
 
 function DropDownPlayerHeader.render(p1)
-	-- upvalues: WithLayoutValuesFunction (copy), WithStyleFunction (copy), FFlagEnableVerifiedBadgeStore (copy), UserLibModule (copy), FFlagPlayerListDropDownShowPlatformName (copy), RoactModule (copy), EmojiTextLabel (copy), CryoModule (copy), Emoji (copy), FFlagEnableMobilePlayerListOnConsole (copy), NormalizeFontFaceFunction (copy), View (copy), Result (copy), Image (copy), Text (copy)
+	-- upvalues: WithLayoutValuesFunction (copy), WithStyleFunction (copy), FFlagEnableVerifiedBadgeStore (copy), UserLibModule (copy), FFlagEnableMobilePlayerListOnConsole (copy), RoactModule (copy), EmojiTextLabel (copy), CryoModule (copy), Emoji (copy), NormalizeFontFaceFunction (copy), View (copy), Result (copy), Image (copy), Text (copy)
 	return WithLayoutValuesFunction(function(p2)
-		-- upvalues: WithStyleFunction (upval), p1 (copy), FFlagEnableVerifiedBadgeStore (upval), UserLibModule (upval), FFlagPlayerListDropDownShowPlatformName (upval), RoactModule (upval), EmojiTextLabel (upval), CryoModule (upval), Emoji (upval), FFlagEnableMobilePlayerListOnConsole (upval), NormalizeFontFaceFunction (upval), View (upval), Result (upval), Image (upval), Text (upval)
+		-- upvalues: WithStyleFunction (upval), p1 (copy), FFlagEnableVerifiedBadgeStore (upval), UserLibModule (upval), FFlagEnableMobilePlayerListOnConsole (upval), RoactModule (upval), EmojiTextLabel (upval), CryoModule (upval), Emoji (upval), NormalizeFontFaceFunction (upval), View (upval), Result (upval), Image (upval), Text (upval)
 		return WithStyleFunction(function(p3)
-			-- upvalues: p2 (ref), p1 (upval), FFlagEnableVerifiedBadgeStore (upval), UserLibModule (upval), FFlagPlayerListDropDownShowPlatformName (upval), RoactModule (upval), EmojiTextLabel (upval), CryoModule (upval), Emoji (upval), FFlagEnableMobilePlayerListOnConsole (upval), NormalizeFontFaceFunction (upval), View (upval), Result (upval), Image (upval), Text (upval)
+			-- upvalues: p2 (ref), p1 (upval), FFlagEnableVerifiedBadgeStore (upval), UserLibModule (upval), FFlagEnableMobilePlayerListOnConsole (upval), RoactModule (upval), EmojiTextLabel (upval), CryoModule (upval), Emoji (upval), NormalizeFontFaceFunction (upval), View (upval), Result (upval), Image (upval), Text (upval)
 			p2 = p1.props.layoutValues
 			local Tokens = p1.props.tokens
 			local Size3000 = Tokens.Size.Size_3000
 			local Size500 = Tokens.Size.Size_500
 			local Player = p1.props.player
-			local IsNotPlatformNameMatch = if FFlagPlayerListDropDownShowPlatformName then p1.props.platformName and p1.props.platformName ~= "" else nil
-			local CanShowPlatformProfile = if FFlagPlayerListDropDownShowPlatformName then p1.props.canShowPlatformProfile else nil
+			local CanShowPlatformProfile = if FFlagEnableMobilePlayerListOnConsole then p1.props.canShowPlatformProfile else nil
 			
 			return RoactModule.createElement("TextButton", {
 				BackgroundTransparency = 1,
@@ -128,7 +126,7 @@ function DropDownPlayerHeader.render(p1)
 								MinTextSize = p3.Font.BaseSize * p3.Font.Footer.RelativeSize
 							})
 						}),
-						PlatformName = FFlagPlayerListDropDownShowPlatformName and (IsNotPlatformNameMatch and RoactModule.createElement(View, {
+						PlatformName = (if FFlagEnableMobilePlayerListOnConsole then p1.props.platformName and p1.props.platformName ~= "" else nil) and RoactModule.createElement(View, {
 							LayoutOrder = 3,
 							tag = "row align-y-center gap-xsmall radius-small",
 							Size = UDim2.new(1, 0, 0, Size500),
@@ -163,7 +161,7 @@ function DropDownPlayerHeader.render(p1)
 									Transparency = if CanShowPlatformProfile then p3.Theme.TextMuted.Transparency else math.clamp(p3.Theme.TextMuted.Transparency + 0.3, 0, 1)
 								}
 							})
-						}))
+						})
 					})
 				}),
 				AvatarImage = RoactModule.createElement("ImageLabel", {
@@ -191,7 +189,7 @@ function DropDownPlayerHeader.render(p1)
 end
 
 return function(p1)
-	-- upvalues: UseLayoutValuesFunction (copy), UseTokensFunction (copy), FFlagEnableVerifiedBadgeStore (copy), UseVerifiedBadgeFunction (copy), FFlagPlayerListDropDownShowPlatformName (copy), UserProfilesModule (copy), Result (copy), RoactModule (copy), DropDownPlayerHeader (copy), CryoModule (copy)
+	-- upvalues: UseLayoutValuesFunction (copy), UseTokensFunction (copy), FFlagEnableVerifiedBadgeStore (copy), UseVerifiedBadgeFunction (copy), FFlagEnableMobilePlayerListOnConsole (copy), UserProfilesModule (copy), Result (copy), RoactModule (copy), DropDownPlayerHeader (copy), CryoModule (copy)
 	local UseLayoutValuesResult = UseLayoutValuesFunction()
 	local UseTokensResult = UseTokensFunction()
 	local UseVerifiedBadgeResult = if FFlagEnableVerifiedBadgeStore then UseVerifiedBadgeFunction(p1.player) else nil
@@ -199,7 +197,7 @@ return function(p1)
 	local PlatformProfileIdFromId = nil
 	local v1: boolean? = nil
 	
-	if FFlagPlayerListDropDownShowPlatformName then
+	if FFlagEnableMobilePlayerListOnConsole then
 		local Text = tostring(p1.player.UserId)
 		local UseUserProfilesFetchResult = UserProfilesModule.Hooks.useUserProfilesFetch({
 			userIds = { Text },
@@ -216,8 +214,8 @@ return function(p1)
 		layoutValues = UseLayoutValuesResult,
 		tokens = UseTokensResult,
 		showVerifiedBadge = if FFlagEnableVerifiedBadgeStore then UseVerifiedBadgeResult else nil,
-		platformName = if FFlagPlayerListDropDownShowPlatformName then PlatformNameFromId else nil,
-		platformProfileId = if FFlagPlayerListDropDownShowPlatformName then PlatformProfileIdFromId else nil,
-		canShowPlatformProfile = if FFlagPlayerListDropDownShowPlatformName then v1 else nil
+		platformName = if FFlagEnableMobilePlayerListOnConsole then PlatformNameFromId else nil,
+		platformProfileId = if FFlagEnableMobilePlayerListOnConsole then PlatformProfileIdFromId else nil,
+		canShowPlatformProfile = if FFlagEnableMobilePlayerListOnConsole then v1 else nil
 	}))
 end

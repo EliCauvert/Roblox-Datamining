@@ -5,7 +5,12 @@ local ReactModule = require(Parent.React)
 local ToastNotificationModule = require(Parent.ToastNotification)
 local ToastNotificationsProtocolModule = require(Parent.ToastNotificationsProtocol)
 local CallToastUpdateModule = require(FriendsCalling.Enums.CallToastUpdate)
+local FFlagFriendsCallingDebugTraceLuaModule = require(FriendsCalling.Flags.FFlagFriendsCallingDebugTraceLua)
 local LoggerModule = require(FriendsCalling.Logger)
+local LogFriendsCallingTelemetryModule = require(FriendsCalling.Telemetry.logFriendsCallingTelemetry)
+local FriendsCallingTelemetryEventModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEvent)
+local FriendsCallingTelemetryEventTypeModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEventType)
+local FriendsCallingTelemetrySurfaceModule = require(FriendsCalling.Enums.FriendsCallingTelemetrySurface)
 local LifecycleEvents = ToastNotificationModule.LifecycleEvents
 local NotificationTypeEnum = ToastNotificationModule.ToastNotificationTypeModule.NotificationTypeEnum
 local Default = ToastNotificationsProtocolModule.ToastNotificationProtocol.default
@@ -30,6 +35,38 @@ local _ = function(FriendsCallingInstances, CallId)
 	return nil
 end
 
+local function readCallPayload(ActionEventParams)
+	-- upvalues: HttpService (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy)
+	local Success, Result = pcall(function()
+		-- upvalues: HttpService (upval), ActionEventParams (copy)
+		return HttpService:JSONDecode(ActionEventParams).callData
+	end)
+	
+	if not Success or typeof(Result) ~= "string" then
+		LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.Toast, FriendsCallingTelemetryEventModule.ToastPayloadDecodeFailed, FriendsCallingTelemetryEventTypeModule.Error, nil, {
+			error = if Success then "missing callData" else tostring(Result)
+		})
+		
+		return nil, nil
+	end
+	local Success1, Result1 = pcall(function()
+		-- upvalues: HttpService (upval), Result (copy)
+		return HttpService:JSONDecode(Result).callId
+	end)
+	
+	if not Success1 then
+		LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.Toast, FriendsCallingTelemetryEventModule.ToastPayloadDecodeFailed, FriendsCallingTelemetryEventTypeModule.Error, nil, { error = tostring(Result1) })
+		
+		return nil, nil
+	elseif typeof(Result1) == "string" then
+		return Result1, Result
+	else
+		LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.Toast, FriendsCallingTelemetryEventModule.ToastPayloadDecodeFailed, FriendsCallingTelemetryEventTypeModule.Error, nil, { error = "missing callId" })
+		
+		return nil, Result
+	end
+end
+
 local _ = function(p1, Dismiss)
 	-- upvalues: CallToastUpdateModule (copy), Default (copy)
 	if Dismiss == CallToastUpdateModule.ShowMissed then
@@ -43,7 +80,7 @@ local _ = function(p1, Dismiss)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), CallToastUpdateModule (copy), LoggerModule (copy), Default (copy), NotificationTypeEnum (copy), HttpService (copy), FriendsCallingPhase (copy), FriendsCallingEndReason (copy), config (copy), LifecycleEvents (copy)
+	-- upvalues: ReactModule (copy), CallToastUpdateModule (copy), LoggerModule (copy), Default (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), NotificationTypeEnum (copy), readCallPayload (copy), HttpService (copy), FriendsCallingPhase (copy), FriendsCallingEndReason (copy), config (copy), LifecycleEvents (copy)
 	local FriendsCallingService = p1.friendsCallingService or game:GetService("FriendsCallingService")
 	local UseRefResult = ReactModule.useRef({})
 	
@@ -57,38 +94,73 @@ return function(p1)
 		end
 	end
 	
-	local _ = function(p3, Dismiss)
-		-- upvalues: UseRefResult (copy), CallToastUpdateModule (upval), LoggerModule (upval), Default (upval)
-		local CurrentEntry = UseRefResult.current[p3]
+	local _ = function(p3)
+		-- upvalues: UseRefResult (copy)
+		for i, value in UseRefResult.current do
+			if value == p3 then
+				return i
+			end
+		end
+		return nil
+	end
+	
+	local function updateToast(CallId, Dismiss)
+		-- upvalues: UseRefResult (copy), CallToastUpdateModule (upval), LoggerModule (upval), Default (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval)
+		local CurrentEntry = UseRefResult.current[CallId]
 		
 		if CurrentEntry == nil or Dismiss == CallToastUpdateModule.Keep then return end
-		UseRefResult.current[p3] = nil
-		LoggerModule:debug("{} - toast {}: notificationId={}, callId={}", script.Name, Dismiss, CurrentEntry, p3)
+		UseRefResult.current[CallId] = nil
+		LoggerModule:debug("{} - toast {}: notificationId={}, callId={}", script.Name, Dismiss, CurrentEntry, CallId)
 		
 		if Dismiss == CallToastUpdateModule.ShowMissed then
 			Default:updateNotification(CurrentEntry, "missed")
-			
-			return
-		end
-		if Dismiss == CallToastUpdateModule.Dismiss then
+		elseif Dismiss == CallToastUpdateModule.Dismiss then
 			Default:dismissNotification(CurrentEntry)
+		end
+		if FFlagFriendsCallingDebugTraceLuaModule then
+			LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.Toast, FriendsCallingTelemetryEventModule.ToastUpdated, FriendsCallingTelemetryEventTypeModule.CheckPoint, CallId, { update = Dismiss })
 		end
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: Default (upval), NotificationTypeEnum (upval), HttpService (upval), UseRefResult (copy), FriendsCallingService (copy), LoggerModule (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval)
-		local ListenToDisplayNotificationResult = Default:listenToDisplayNotification(function(p3)
-			-- upvalues: NotificationTypeEnum (upval), HttpService (upval), UseRefResult (upval), FriendsCallingService (upval), LoggerModule (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval), Default (upval)
-			if p3 == nil or p3.notificationType ~= NotificationTypeEnum.VoiceCallReceived then return end
-			local CallData = HttpService:JSONDecode(p3.lifecycleData).callData
-			local CallId = HttpService:JSONDecode(CallData).callId
-			
-			if p3.content ~= nil and p3.content.currentState == "missed" then
-				local NotificationId = p3.notificationId
+		-- upvalues: Default (upval), NotificationTypeEnum (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), readCallPayload (upval), UseRefResult (copy), HttpService (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), FriendsCallingService (copy), LoggerModule (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval)
+		local ListenToDisplayNotificationResult = Default:listenToDisplayNotification(function(p4)
+			-- upvalues: NotificationTypeEnum (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), readCallPayload (upval), UseRefResult (upval), HttpService (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), FriendsCallingService (upval), LoggerModule (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval), Default (upval)
+			if p4 == nil or p4.notificationType ~= NotificationTypeEnum.VoiceCallReceived then return end
+			local CallId = nil
+			local CallData = nil
+			if FFlagFriendsCallingDebugTraceLuaModule then
+				local CallPayload, CallPayload2 = readCallPayload(p4.lifecycleData)
 				
-				for i, value in UseRefResult.current do
-					if value == NotificationId then
-						UseRefResult.current[i] = nil
+				if CallPayload == nil or CallPayload2 == nil then
+					if p4.content ~= nil and p4.content.currentState == "missed" then
+						local NotificationId = p4.notificationId
+						
+						for i, value in UseRefResult.current do
+							if value == NotificationId then
+								UseRefResult.current[i] = nil
+								break
+							end
+						end
+					end
+					return
+				else
+					CallId = CallPayload
+					CallData = CallPayload2
+				end
+			else
+				CallData = HttpService:JSONDecode(p4.lifecycleData).callData
+				CallId = HttpService:JSONDecode(CallData).callId
+			end
+			if p4.content ~= nil and p4.content.currentState == "missed" then
+				if FFlagFriendsCallingDebugTraceLuaModule then
+					LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.Toast, FriendsCallingTelemetryEventModule.IncomingToast, FriendsCallingTelemetryEventTypeModule.CheckPoint, CallId, { branch = "showingMissed" })
+				end
+				local NotificationId = p4.notificationId
+				
+				for i1, value1 in UseRefResult.current do
+					if value1 == NotificationId then
+						UseRefResult.current[i1] = nil
 						break
 					end
 				end
@@ -102,13 +174,19 @@ return function(p1)
 						break
 					end
 				end
-				LoggerModule:debug("{} - display: notificationId={}, callId={}, phase={}, endReason={}", script.Name, p3.notificationId, CallId, if FriendsCallingInstance then FriendsCallingInstance.Phase.Name else "<no instance>", if FriendsCallingInstance then FriendsCallingInstance.EndReason.Name else "")
+				LoggerModule:debug("{} - display: notificationId={}, callId={}, phase={}, endReason={}", script.Name, p4.notificationId, CallId, if FriendsCallingInstance then FriendsCallingInstance.Phase.Name else "<no instance>", if FriendsCallingInstance then FriendsCallingInstance.EndReason.Name else "")
 				local Entry = if FriendsCallingInstance then if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or CallToastUpdateModule.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then CallToastUpdateModule.Dismiss else CallToastUpdateModule.Keep else CallToastUpdateModule.Keep
 				
+				if FFlagFriendsCallingDebugTraceLuaModule then
+					LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.Toast, FriendsCallingTelemetryEventModule.IncomingToast, FriendsCallingTelemetryEventTypeModule.CheckPoint, CallId, {
+						branch = if FriendsCallingInstance == nil then "receiveCall" else Entry,
+						phase = if FriendsCallingInstance then FriendsCallingInstance.Phase.Name else "none"
+					})
+				end
 				if Entry == CallToastUpdateModule.Keep then
-					UseRefResult.current[CallId] = p3.notificationId
+					UseRefResult.current[CallId] = p4.notificationId
 				else
-					local NotificationId = p3.notificationId
+					local NotificationId = p4.notificationId
 					
 					if Entry == CallToastUpdateModule.ShowMissed then
 						Default:updateNotification(NotificationId, "missed")
@@ -121,15 +199,30 @@ return function(p1)
 				end
 			end
 		end)
-		local ListenToDismissNotificationResult = Default:listenToDismissNotification(function(p4)
-			-- upvalues: LoggerModule (upval), UseRefResult (upval)
-			if p4 ~= nil then
-				LoggerModule:debug("{} - toast dismissed: notificationId={}", script.Name, p4.notificationId)
-				local NotificationId = p4.notificationId
+		local ListenToDismissNotificationResult = Default:listenToDismissNotification(function(p5)
+			-- upvalues: LoggerModule (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), UseRefResult (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval)
+			if p5 ~= nil then
+				LoggerModule:debug("{} - toast dismissed: notificationId={}", script.Name, p5.notificationId)
 				
-				for i, value in UseRefResult.current do
-					if value == NotificationId then
-						UseRefResult.current[i] = nil
+				if FFlagFriendsCallingDebugTraceLuaModule then
+					local NotificationId = p5.notificationId
+					local v1 = nil
+					
+					for i, value in UseRefResult.current do
+						if value == NotificationId then
+							v1 = i
+							break
+						end
+					end
+					if v1 ~= nil then
+						LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.Toast, FriendsCallingTelemetryEventModule.ToastDismissed, FriendsCallingTelemetryEventTypeModule.CheckPoint, v1)
+					end
+				end
+				local NotificationId1 = p5.notificationId
+				
+				for i1, value1 in UseRefResult.current do
+					if value1 == NotificationId1 then
+						UseRefResult.current[i1] = nil
 						break
 					end
 				end
@@ -143,55 +236,24 @@ return function(p1)
 		end
 	end, { FriendsCallingService })
 	ReactModule.useEffect(function()
-		-- upvalues: LoggerModule (upval), UseRefResult (copy), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval), Default (upval), FriendsCallingService (copy)
+		-- upvalues: LoggerModule (upval), UseRefResult (copy), updateToast (copy), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval), FriendsCallingService (copy)
 		local ChangedConnections = {}
 		local ChildAddedConnection = FriendsCallingService.ChildAdded:Connect(function(Child)
-			-- upvalues: ChangedConnections (copy), LoggerModule (upval), UseRefResult (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval), Default (upval)
-			if Child.ClassName ~= "FriendsCallingInstance" or ChangedConnections[Child] ~= nil then return end
-			ChangedConnections[Child] = Child.Changed:Connect(function(Property)
-				-- upvalues: LoggerModule (upval), Child (copy), UseRefResult (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval), Default (upval)
-				LoggerModule:debug("{} - call {}: callId={}, phase={}, endReason={}, followed={}", script.Name, Property, Child.CallId, Child.Phase.Name, Child.EndReason.Name, (tostring(UseRefResult.current[Child.CallId] ~= nil)))
-				local CallId = Child.CallId
-				local Entry = if Child.Phase == FriendsCallingPhase.Ended and Child.EndReason ~= FriendsCallingEndReason.None then config[Child.EndReason.Name] or CallToastUpdateModule.Dismiss elseif Child.Phase == FriendsCallingPhase.Active then CallToastUpdateModule.Dismiss else CallToastUpdateModule.Keep
-				local CurrentEntry = UseRefResult.current[CallId]
+			-- upvalues: ChangedConnections (copy), LoggerModule (upval), UseRefResult (upval), updateToast (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval)
+			if Child.ClassName == "FriendsCallingInstance" and ChangedConnections[Child] == nil then
+				ChangedConnections[Child] = Child.Changed:Connect(function(Property)
+					-- upvalues: LoggerModule (upval), Child (copy), UseRefResult (upval), updateToast (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval)
+					LoggerModule:debug("{} - call {}: callId={}, phase={}, endReason={}, followed={}", script.Name, Property, Child.CallId, Child.Phase.Name, Child.EndReason.Name, (tostring(UseRefResult.current[Child.CallId] ~= nil)))
+					updateToast(Child.CallId, if Child.Phase == FriendsCallingPhase.Ended and Child.EndReason ~= FriendsCallingEndReason.None then config[Child.EndReason.Name] or CallToastUpdateModule.Dismiss elseif Child.Phase == FriendsCallingPhase.Active then CallToastUpdateModule.Dismiss else CallToastUpdateModule.Keep)
+				end)
+				LoggerModule:debug("{} - call {}: callId={}, phase={}, endReason={}, followed={}", script.Name, "followed", Child.CallId, Child.Phase.Name, Child.EndReason.Name, (tostring(UseRefResult.current[Child.CallId] ~= nil)))
+				updateToast(Child.CallId, if Child.Phase == FriendsCallingPhase.Ended and Child.EndReason ~= FriendsCallingEndReason.None then config[Child.EndReason.Name] or CallToastUpdateModule.Dismiss elseif Child.Phase == FriendsCallingPhase.Active then CallToastUpdateModule.Dismiss else CallToastUpdateModule.Keep)
 				
-				if CurrentEntry ~= nil then
-					if Entry == CallToastUpdateModule.Keep then return end
-					UseRefResult.current[CallId] = nil
-					LoggerModule:debug("{} - toast {}: notificationId={}, callId={}", script.Name, Entry, CurrentEntry, CallId)
-					
-					if Entry == CallToastUpdateModule.ShowMissed then
-						Default:updateNotification(CurrentEntry, "missed")
-						
-						return
-					end
-					if Entry == CallToastUpdateModule.Dismiss then
-						Default:dismissNotification(CurrentEntry)
-					end
-				end
-			end)
-			LoggerModule:debug("{} - call {}: callId={}, phase={}, endReason={}, followed={}", script.Name, "followed", Child.CallId, Child.Phase.Name, Child.EndReason.Name, (tostring(UseRefResult.current[Child.CallId] ~= nil)))
-			local CallId = Child.CallId
-			local Entry = if Child.Phase == FriendsCallingPhase.Ended and Child.EndReason ~= FriendsCallingEndReason.None then config[Child.EndReason.Name] or CallToastUpdateModule.Dismiss elseif Child.Phase == FriendsCallingPhase.Active then CallToastUpdateModule.Dismiss else CallToastUpdateModule.Keep
-			local CurrentEntry = UseRefResult.current[CallId]
-			
-			if CurrentEntry ~= nil then
-				if Entry == CallToastUpdateModule.Keep then return end
-				UseRefResult.current[CallId] = nil
-				LoggerModule:debug("{} - toast {}: notificationId={}, callId={}", script.Name, Entry, CurrentEntry, CallId)
-				
-				if Entry == CallToastUpdateModule.ShowMissed then
-					Default:updateNotification(CurrentEntry, "missed")
-					
-					return
-				end
-				if Entry == CallToastUpdateModule.Dismiss then
-					Default:dismissNotification(CurrentEntry)
-				end
+				return
 			end
 		end)
 		local ChildRemovedConnection = FriendsCallingService.ChildRemoved:Connect(function(Child)
-			-- upvalues: ChangedConnections (copy), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval), LoggerModule (upval), UseRefResult (upval), Default (upval)
+			-- upvalues: ChangedConnections (copy), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval), LoggerModule (upval), UseRefResult (upval), updateToast (upval)
 			local ChangedConnection = ChangedConnections[Child]
 			
 			if ChangedConnection == nil then return end
@@ -203,64 +265,18 @@ return function(p1)
 				Entry = CallToastUpdateModule.Dismiss
 			end
 			LoggerModule:debug("{} - call released: callId={}, phase={}, endReason={}, update={}, followed={}", script.Name, Child.CallId, Child.Phase.Name, Child.EndReason.Name, Entry, (tostring(UseRefResult.current[Child.CallId] ~= nil)))
-			local CallId = Child.CallId
-			local CurrentEntry = UseRefResult.current[CallId]
-			
-			if CurrentEntry ~= nil then
-				if Entry == CallToastUpdateModule.Keep then return end
-				UseRefResult.current[CallId] = nil
-				LoggerModule:debug("{} - toast {}: notificationId={}, callId={}", script.Name, Entry, CurrentEntry, CallId)
-				
-				if Entry == CallToastUpdateModule.ShowMissed then
-					Default:updateNotification(CurrentEntry, "missed")
-					
-					return
-				end
-				if Entry == CallToastUpdateModule.Dismiss then
-					Default:dismissNotification(CurrentEntry)
-				end
-			end
+			updateToast(Child.CallId, Entry)
 		end)
 		
 		for _, FriendsCallingInstance in FriendsCallingService:GetChildren() do
 			if FriendsCallingInstance.ClassName == "FriendsCallingInstance" and ChangedConnections[FriendsCallingInstance] == nil then
 				ChangedConnections[FriendsCallingInstance] = FriendsCallingInstance.Changed:Connect(function(Property)
-					-- upvalues: LoggerModule (upval), FriendsCallingInstance (copy), UseRefResult (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval), Default (upval)
+					-- upvalues: LoggerModule (upval), FriendsCallingInstance (copy), UseRefResult (upval), updateToast (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), CallToastUpdateModule (upval)
 					LoggerModule:debug("{} - call {}: callId={}, phase={}, endReason={}, followed={}", script.Name, Property, FriendsCallingInstance.CallId, FriendsCallingInstance.Phase.Name, FriendsCallingInstance.EndReason.Name, (tostring(UseRefResult.current[FriendsCallingInstance.CallId] ~= nil)))
-					local CallId = FriendsCallingInstance.CallId
-					local Entry = if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or CallToastUpdateModule.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then CallToastUpdateModule.Dismiss else CallToastUpdateModule.Keep
-					local CurrentEntry = UseRefResult.current[CallId]
-					
-					if CurrentEntry ~= nil then
-						if Entry == CallToastUpdateModule.Keep then return end
-						UseRefResult.current[CallId] = nil
-						LoggerModule:debug("{} - toast {}: notificationId={}, callId={}", script.Name, Entry, CurrentEntry, CallId)
-						
-						if Entry == CallToastUpdateModule.ShowMissed then
-							Default:updateNotification(CurrentEntry, "missed")
-							
-							return
-						end
-						if Entry == CallToastUpdateModule.Dismiss then
-							Default:dismissNotification(CurrentEntry)
-						end
-					end
+					updateToast(FriendsCallingInstance.CallId, if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or CallToastUpdateModule.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then CallToastUpdateModule.Dismiss else CallToastUpdateModule.Keep)
 				end)
 				LoggerModule:debug("{} - call {}: callId={}, phase={}, endReason={}, followed={}", script.Name, "followed", FriendsCallingInstance.CallId, FriendsCallingInstance.Phase.Name, FriendsCallingInstance.EndReason.Name, (tostring(UseRefResult.current[FriendsCallingInstance.CallId] ~= nil)))
-				local CallId = FriendsCallingInstance.CallId
-				local Entry = if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or CallToastUpdateModule.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then CallToastUpdateModule.Dismiss else CallToastUpdateModule.Keep
-				local CurrentEntry = UseRefResult.current[CallId]
-				
-				if CurrentEntry ~= nil and Entry ~= CallToastUpdateModule.Keep then
-					UseRefResult.current[CallId] = nil
-					LoggerModule:debug("{} - toast {}: notificationId={}, callId={}", script.Name, Entry, CurrentEntry, CallId)
-					
-					if Entry == CallToastUpdateModule.ShowMissed then
-						Default:updateNotification(CurrentEntry, "missed")
-					elseif Entry == CallToastUpdateModule.Dismiss then
-						Default:dismissNotification(CurrentEntry)
-					end
-				end
+				updateToast(FriendsCallingInstance.CallId, if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or CallToastUpdateModule.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then CallToastUpdateModule.Dismiss else CallToastUpdateModule.Keep)
 			end
 		end
 		return function()
@@ -274,44 +290,70 @@ return function(p1)
 		end
 	end, { FriendsCallingService })
 	ReactModule.useEffect(function()
-		-- upvalues: LifecycleEvents (upval), NotificationTypeEnum (upval), HttpService (upval), LoggerModule (upval), FriendsCallingService (copy)
-		return LifecycleEvents:RegisterCallback(LifecycleEvents.ToastEvents.UserAction, NotificationTypeEnum.VoiceCallReceived, function(p4)
-			-- upvalues: HttpService (upval), LoggerModule (upval), FriendsCallingService (upval)
-			local VisualItem = p4 and p4.visualItem
+		-- upvalues: LifecycleEvents (upval), NotificationTypeEnum (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), readCallPayload (upval), HttpService (upval), LoggerModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), FriendsCallingService (copy)
+		return LifecycleEvents:RegisterCallback(LifecycleEvents.ToastEvents.UserAction, NotificationTypeEnum.VoiceCallReceived, function(p6)
+			-- upvalues: FFlagFriendsCallingDebugTraceLuaModule (upval), readCallPayload (upval), HttpService (upval), LoggerModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), FriendsCallingService (upval)
+			local VisualItem = p6 and p6.visualItem
 			
-			if p4 == nil or p4.userActionType ~= "click" or VisualItem == nil then return end
-			local CallData = HttpService:JSONDecode(VisualItem.actionEventParams).callData
-			local CallId = HttpService:JSONDecode(CallData).callId
+			if p6 == nil or p6.userActionType ~= "click" or VisualItem == nil then return end
+			local CallData = nil
+			local CallId = nil
+			if FFlagFriendsCallingDebugTraceLuaModule then
+				local CallPayload, CallPayload2 = readCallPayload(VisualItem.actionEventParams)
+				
+				if CallPayload2 == nil or CallPayload == nil and VisualItem.visualItemName ~= "Call" then return end
+				CallId = CallPayload
+				CallData = CallPayload2
+			else
+				CallData = HttpService:JSONDecode(VisualItem.actionEventParams).callData
+				CallId = HttpService:JSONDecode(CallData).callId
+			end
 			LoggerModule:debug("{} - toast button: {}, callId={}", script.Name, VisualItem.visualItemName, CallId)
 			
 			if VisualItem.visualItemName == "AnswerCall" then
+				if FFlagFriendsCallingDebugTraceLuaModule then
+					LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.Toast, FriendsCallingTelemetryEventModule.UserToastAnswer, FriendsCallingTelemetryEventTypeModule.UserAction, CallId)
+				end
 				FriendsCallingService:AnswerCall(CallId)
 				
 				return
-			end
-			if VisualItem.visualItemName == "DeclineCall" then
+			elseif VisualItem.visualItemName == "DeclineCall" then
+				if FFlagFriendsCallingDebugTraceLuaModule then
+					LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.Toast, FriendsCallingTelemetryEventModule.UserToastDecline, FriendsCallingTelemetryEventTypeModule.UserAction, CallId)
+				end
 				FriendsCallingService:EndCall(CallId, "ToastEndAction")
 				
 				return
-			end
-			if VisualItem.visualItemName == "Call" then
-				local Data = HttpService:JSONDecode(CallData)
-				local ConversationId = Data.conversationId
-				local IsNotConversationIdMatch: boolean = ConversationId ~= nil and ConversationId ~= ""
-				
-				if not IsNotConversationIdMatch and Data.inviterUserId == nil then
-					LoggerModule:warning("{} - Cannot call back {}: no conversation or caller", script.Name, CallId)
+			else
+				if VisualItem.visualItemName == "Call" then
+					local Data = HttpService:JSONDecode(CallData)
+					local ConversationId = Data.conversationId
+					local IsNotConversationIdMatch: boolean = ConversationId ~= nil and ConversationId ~= ""
 					
-					return
-				end
-				local Config = if IsNotConversationIdMatch then { conversationId = ConversationId } else { participantIds = { Data.inviterUserId } }
-				local Success, Result = pcall(function()
-					-- upvalues: FriendsCallingService (upval), Config (copy)
-					FriendsCallingService:StartCall(Config)
-				end)
-				
-				if not Success then
-					LoggerModule:warning("{} - Calling back {} failed: {}", script.Name, CallId, (tostring(Result)))
+					if FFlagFriendsCallingDebugTraceLuaModule then
+						LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.Toast, FriendsCallingTelemetryEventModule.UserToastCallBack, FriendsCallingTelemetryEventTypeModule.UserAction, CallId, { hasConversation = IsNotConversationIdMatch })
+					end
+					if IsNotConversationIdMatch or Data.inviterUserId ~= nil then
+						local Config = if IsNotConversationIdMatch then { conversationId = ConversationId } else { participantIds = { Data.inviterUserId } }
+						local Success, Result = pcall(function()
+							-- upvalues: FriendsCallingService (upval), Config (copy)
+							FriendsCallingService:StartCall(Config)
+						end)
+						
+						if not Success then
+							if FFlagFriendsCallingDebugTraceLuaModule then
+								LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.Toast, FriendsCallingTelemetryEventModule.UserToastCallBackFailed, FriendsCallingTelemetryEventTypeModule.Error, CallId, { error = tostring(Result) })
+							end
+							LoggerModule:warning("{} - Calling back {} failed: {}", script.Name, CallId, (tostring(Result)))
+						end
+					else
+						if FFlagFriendsCallingDebugTraceLuaModule then
+							LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.Toast, FriendsCallingTelemetryEventModule.UserToastCallBackFailed, FriendsCallingTelemetryEventTypeModule.Error, CallId, { error = "no conversation or caller" })
+						end
+						LoggerModule:warning("{} - Cannot call back {}: no conversation or caller", script.Name, CallId)
+						
+						return
+					end
 				end
 			end
 		end)

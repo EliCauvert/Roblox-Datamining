@@ -5,6 +5,7 @@ local PromiseModule = require(CorePackages.Packages.Promise)
 local RoactModule = require(CorePackages.Packages.Roact)
 local v1 = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Common.httpRequest)((game:GetService("HttpRbxApiService")))
 local TeleportHistoryButtonsEngineFeature = game:GetEngineFeature("TeleportHistoryButtons")
+local FFlagMoveTraversalButtonToSideSheet = require(CorePackages.Workspace.Packages.SharedFlags).FFlagMoveTraversalButtonToSideSheet
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local GetGameNameAndDescriptionFunction = require(CorePackages.Workspace.Packages.GameDetailRodux).GetGameNameAndDescription
 local Flag = false
@@ -50,38 +51,44 @@ local DeferResult = PromiseModule.defer(function(Callback: () -> ())
 		Callback()
 	end
 end)
-local config = {
+local BackButtonController = {
 	getTooltipText = function()
 		-- upvalues: Name (ref), RobloxTranslatorModule (copy)
 		return if Name == nil then RobloxTranslatorModule:FormatByKey("InGame.CommonUI.Label.ReturnFallback") else RobloxTranslatorModule:FormatByKey("InGame.CommonUI.Label.ReturnTo", { placeName = Name })
 	end
 }
 
-function config.getTooltipTextTimeout()
-	-- upvalues: Name (ref), PromiseModule (copy), DeferResult (copy), config (copy)
+function BackButtonController.getTooltipTextTimeout()
+	-- upvalues: Name (ref), PromiseModule (copy), DeferResult (copy), BackButtonController (copy)
 	if Name == nil then
 		PromiseModule.any({ DeferResult, PromiseModule.delay(1) }):await()
 	end
-	return config.getTooltipText()
+	return BackButtonController.getTooltipText()
 end
 
-function config.getMenuText()
-	-- upvalues: RoactModule (copy), config (copy), Name (ref), DeferResult (copy)
-	local Binding, Binding2 = RoactModule.createBinding(config.getTooltipText())
+if FFlagMoveTraversalButtonToSideSheet then
+	function BackButtonController.onTooltipTextReady(p1)
+		-- upvalues: DeferResult (copy)
+		DeferResult:andThen(p1)
+	end
+end
+function BackButtonController.getMenuText()
+	-- upvalues: RoactModule (copy), BackButtonController (copy), Name (ref), DeferResult (copy)
+	local Binding, Binding2 = RoactModule.createBinding(BackButtonController.getTooltipText())
 	
 	if Name == nil then
 		pcall(function()
-			-- upvalues: DeferResult (upval), Binding2 (copy), config (upval)
+			-- upvalues: DeferResult (upval), Binding2 (copy), BackButtonController (upval)
 			DeferResult:andThen(function()
-				-- upvalues: Binding2 (upval), config (upval)
-				Binding2(config.getTooltipText())
+				-- upvalues: Binding2 (upval), BackButtonController (upval)
+				Binding2(BackButtonController.getTooltipText())
 			end)
 		end)
 	end
 	return Binding
 end
 
-function config.initiateBackButtonTeleport(AdTeleportMethod)
+function BackButtonController.initiateBackButtonTeleport(AdTeleportMethod)
 	-- upvalues: TeleportHistoryButtonsEngineFeature (copy), Flag (ref), AdService (copy), TeleportService (copy)
 	if TeleportHistoryButtonsEngineFeature then
 		if Flag then
@@ -93,9 +100,9 @@ function config.initiateBackButtonTeleport(AdTeleportMethod)
 	AdService:ReturnToPublisherExperience(AdTeleportMethod)
 end
 
-function config.hasReturnUniverse(): boolean
+function BackButtonController.hasReturnUniverse(): boolean
 	-- upvalues: v2 (ref)
 	return v2 > 0
 end
 
-return config
+return BackButtonController

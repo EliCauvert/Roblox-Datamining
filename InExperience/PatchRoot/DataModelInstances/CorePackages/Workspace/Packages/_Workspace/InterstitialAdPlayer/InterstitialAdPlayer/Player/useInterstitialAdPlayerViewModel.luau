@@ -7,6 +7,7 @@ local _ = require(InterstitialAdPlayer.Environment)
 local _ = require(InterstitialAdPlayer.Player.InterstitialAdPlayerView)
 local _ = require(InterstitialAdPlayer.types)
 local UseIconFontLoadedModule = require(InterstitialAdPlayer.Components.useIconFontLoaded)
+local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 
 local function _(p1)
 	return p1
@@ -27,7 +28,7 @@ local function sameView(List, ViewResult): boolean
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), AdSessionModule (copy), sameView (copy), UseIconFontLoadedModule (copy), VideoPlayerModule (copy)
+	-- upvalues: ReactModule (copy), AdSessionModule (copy), sameView (copy), UseIconFontLoadedModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), VideoPlayerModule (copy)
 	local Host = p1.host
 	local Environment = p1.environment
 	local Config = Host.config
@@ -154,6 +155,7 @@ return function(p1)
 			-- upvalues: Environment (copy), Config (copy), Host (copy)
 			return Environment.reportAd(Config, Host.userId, p2, p3)
 		end,
+		reportAnalytics = if FFlagLuaAppStudioPrerollAdSimulationModule then Environment.reportAdAnalytics else nil,
 		illegalContentReportingUrl = ReactModule.useMemo(function()
 			-- upvalues: Environment (copy), Config (copy), Host (copy)
 			return Environment.illegalContentReportingUrl(Config.creativeAssetId, Host.userId)

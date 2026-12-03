@@ -2,10 +2,13 @@
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
-local FFlagComposerFooter = require(script:FindFirstAncestor("AppBlox").Parent.SharedFlags).FFlagComposerFooter
+local SharedFlagsModule = require(script:FindFirstAncestor("AppBlox").Parent.SharedFlags)
+local FFlagComposerFooter = SharedFlagsModule.FFlagComposerFooter
+local FFlagComposerHeader = SharedFlagsModule.FFlagComposerHeader
 local ComposerMultiLineCaretFix = game:DefineFastFlag("ComposerMultiLineCaretFix", false)
 local ComposerDraftTextBindingSync = game:DefineFastFlag("ComposerDraftTextBindingSync", false)
 local Components = Foundation.Components
+local DividerModule = require(Components.Divider)
 local IconModule = require(Components.Icon)
 local PaddingModule = require(Components.Padding)
 local NormalizeFontFaceModule = require(Foundation.Utility.normalizeFontFace)
@@ -85,7 +88,7 @@ local MemoResult = ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 end))
 
 return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), FFlagComposerFooter (copy), ReactModule (copy), GetBindableValueModule (copy), UseTextInputVariantsModule (copy), InputVariantModule (copy), UseStyleTagsModule (copy), UsePreferredInputModule (copy), UseComposerFocusLockModule (copy), GetDisabledStyleModule (copy), GetMultiLineTextHeightModule (copy), ComposerDebugModule (copy), MeasureTextLineCountModule (copy), NormalizeFontFaceModule (copy), ComposerMultiLineCaretFix (copy), InputFocusBehaviorModule (copy), ComposerDraftTextBindingSync (copy), UseComposerKeyboardConnectionsModule (copy), ControlStateModule (copy), RadiusModule (copy), TruncateTextToCursorModule (copy), UseBindableModule (copy), ReactUtilsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), StateLayerAffordanceModule (copy), ScrollViewModule (copy), MemoResult (copy), MapBindableModule (copy), IconModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), FFlagComposerFooter (copy), FFlagComposerHeader (copy), ReactModule (copy), GetBindableValueModule (copy), UseTextInputVariantsModule (copy), InputVariantModule (copy), UseStyleTagsModule (copy), UsePreferredInputModule (copy), UseComposerFocusLockModule (copy), GetDisabledStyleModule (copy), GetMultiLineTextHeightModule (copy), ComposerDebugModule (copy), MeasureTextLineCountModule (copy), NormalizeFontFaceModule (copy), ComposerMultiLineCaretFix (copy), InputFocusBehaviorModule (copy), ComposerDraftTextBindingSync (copy), UseComposerKeyboardConnectionsModule (copy), ControlStateModule (copy), RadiusModule (copy), TruncateTextToCursorModule (copy), UseBindableModule (copy), ReactUtilsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), StateLayerAffordanceModule (copy), DividerModule (copy), ScrollViewModule (copy), MemoResult (copy), MapBindableModule (copy), IconModule (copy)
 	local Tbl1 = Tbl
 	
 	if Tbl.Selectable == nil then
@@ -95,6 +98,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 	local WithDefaultsModuleResult = WithDefaultsModule(Tbl1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local HasFooterElement: boolean = FFlagComposerFooter and WithDefaultsModuleResult.footerElement ~= nil
+	local HasHeaderElement: boolean = FFlagComposerHeader and WithDefaultsModuleResult.headerElement ~= nil
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(nil)
@@ -116,7 +120,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 	local IsDisabled = WithDefaultsModuleResult.isDisabled
 	local UseRefResult10 = ReactModule.useRef(IsDisabled)
 	UseRefResult10.current = IsDisabled
-	local NoHasFooterElement: boolean = WithDefaultsModuleResult.isDisabled and (WithDefaultsModuleResult.trailingElement == nil and not HasFooterElement)
+	local NoHasHeaderElement: boolean = WithDefaultsModuleResult.isDisabled and (WithDefaultsModuleResult.trailingElement == nil and (not HasFooterElement and not HasHeaderElement))
 	local UsePreferredInputModuleResult = UsePreferredInputModule()
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
 	local IsUsePreferredInputModuleResultMatch = UsePreferredInputModuleResult == Enum.PreferredInput.Touch
@@ -756,11 +760,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 		},
 		onActivated = if IsDisabled then nil else UseResult5,
 		onStateChanged = UseResult19,
-		isDisabled = NoHasFooterElement,
+		isDisabled = NoHasHeaderElement,
 		backgroundStyle = if Container.bgStyle then GetDisabledStyleModule({
 			Color3 = Container.bgStyle.Color3,
 			Transparency = if WithDefaultsModuleResult.backgroundGradient then 0 else Container.bgStyle.Transparency
-		}, NoHasFooterElement) else nil,
+		}, NoHasHeaderElement) else nil,
 		stateLayer = { affordance = StateLayerAffordanceModule.None },
 		layout = if FFlagComposerFooter then {
 			FillDirection = Enum.FillDirection.Vertical,
@@ -771,6 +775,17 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 	}), {
 		DragDetector = UseMemoResult8,
 		Background = WithDefaultsModuleResult.backgroundGradient,
+		Header = if HasHeaderElement then ReactModule.createElement(ReactModule.Fragment, nil, {
+			Content = ReactModule.createElement(ViewModule, {
+				LayoutOrder = -1,
+				tag = "size-full-0 auto-y",
+				testId = `{WithDefaultsModuleResult.testId}--header`
+			}, WithDefaultsModuleResult.headerElement),
+			Divider = ReactModule.createElement(DividerModule, {
+				LayoutOrder = 0,
+				testId = `{WithDefaultsModuleResult.testId}--header-divider`
+			})
+		}) else nil,
 		InputRow = ReactModule.createElement(if FFlagComposerFooter then ViewModule else ReactModule.Fragment, if FFlagComposerFooter then {
 			LayoutOrder = 1,
 			Size = UDim2.new(1, 0, 0, UseMemoResult3_1),
@@ -785,7 +800,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 			Leading = if WithDefaultsModuleResult.leadingElement then ReactModule.createElement(ViewModule, {
 				LayoutOrder = 1,
 				tag = "col align-y-bottom self-stretch size-0-full auto-x",
-				GroupTransparency = if NoHasFooterElement then ConstantsModule.DISABLED_TRANSPARENCY else nil,
+				GroupTransparency = if NoHasHeaderElement then ConstantsModule.DISABLED_TRANSPARENCY else nil,
 				testId = `{WithDefaultsModuleResult.testId}--leading`
 			}, WithDefaultsModuleResult.leadingElement) else nil,
 			TextBoxWrapper = ReactModule.createElement(if IsLargestAbove then ScrollViewModule else ViewModule, {
@@ -843,7 +858,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 							ref = UseRefResult2
 						}) else nil
 					}),
-					MobileFocusTarget = if IsLargestAbove and IsUsePreferredInputModuleResultMatch and not UseStateResult3 and not IsDisabled then ReactModule.createElement(ViewModule, {
+					MobileFocusTarget = if IsLargestAbove and (IsUsePreferredInputModuleResultMatch and not UseStateResult3 and not IsDisabled) then ReactModule.createElement(ViewModule, {
 						tag = "size-full",
 						ZIndex = 2,
 						onActivated = UseResult5,
@@ -870,7 +885,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 						onCursorPositionChanged = if IsLargestAbove then UseResult23 else nil,
 						onInputEnded = UseResult17,
 						manualFocusRelease = if IsUsePreferredInputModuleResultMatch then WithDefaultsModuleResult.manualFocusRelease else nil,
-						shouldEmitReturnEvents = IsUsePreferredInputModuleResultMatch and (WithDefaultsModuleResult.manualFocusRelease == true and WithDefaultsModuleResult.alwaysMultiLine == true) or nil
+						shouldEmitReturnEvents = IsUsePreferredInputModuleResultMatch and WithDefaultsModuleResult.manualFocusRelease == true and WithDefaultsModuleResult.alwaysMultiLine == true or nil
 					}) else nil
 				})
 			}),
@@ -896,7 +911,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 			}) else nil,
 			Trailing = if WithDefaultsModuleResult.trailingElement then ReactModule.createElement(ViewModule, {
 				LayoutOrder = 4,
-				GroupTransparency = if NoHasFooterElement then ConstantsModule.DISABLED_TRANSPARENCY else nil,
+				GroupTransparency = if NoHasHeaderElement then ConstantsModule.DISABLED_TRANSPARENCY else nil,
 				tag = {
 					["col align-y-bottom self-stretch size-0-full auto-x"] = WithDefaultsModuleResult.trailingAlignBottom == true,
 					["row align-y-center size-0-full auto-x"] = WithDefaultsModuleResult.trailingAlignBottom ~= true

@@ -6,7 +6,12 @@ local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local UserProfileStore = require(Parent.UserProfiles.Stores).UserProfileStore
 local _ = require(FriendsCalling.Components.CallParticipant.CallParticipantCard)
+local FFlagFriendsCallingDebugTraceLuaModule = require(FriendsCalling.Flags.FFlagFriendsCallingDebugTraceLua)
 local GetFriendsCallingStoreModule = require(FriendsCalling.Stores.GetFriendsCallingStore)
+local LogFriendsCallingTelemetryModule = require(FriendsCalling.Telemetry.logFriendsCallingTelemetry)
+local FriendsCallingTelemetryEventModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEvent)
+local FriendsCallingTelemetryEventTypeModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEventType)
+local FriendsCallingTelemetrySurfaceModule = require(FriendsCalling.Enums.FriendsCallingTelemetrySurface)
 local LoggerModule = require(FriendsCalling.Logger)
 local GetLocalUserIdModule = require(FriendsCalling.Utils.getLocalUserId)
 local FriendsCallingParticipantStatus = Enum.FriendsCallingParticipantStatus
@@ -70,7 +75,7 @@ local _ = function(p3)
 end
 
 return function(p4)
-	-- upvalues: GetFriendsCallingStoreModule (copy), UseSignalStateFunction (copy), CryoModule (copy), ReactModule (copy), UserProfileStore (copy), SignalsModule (copy), FriendsCallingPhase (copy), LoggerModule (copy), toCards (copy), GetLocalUserIdModule (copy)
+	-- upvalues: GetFriendsCallingStoreModule (copy), UseSignalStateFunction (copy), CryoModule (copy), ReactModule (copy), UserProfileStore (copy), SignalsModule (copy), FriendsCallingPhase (copy), LoggerModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), toCards (copy), GetLocalUserIdModule (copy)
 	local FriendsCallingStoreModule = GetFriendsCallingStoreModule(false)
 	local UseSignalStateResult = UseSignalStateFunction(FriendsCallingStoreModule.getIsExpanded)
 	local MapResult = CryoModule.List.map(p4.participants, function(p5): string
@@ -106,10 +111,37 @@ return function(p4)
 		-- upvalues: LoggerModule (upval), CallId (copy), Name (copy), UseStateResult1 (copy)
 		LoggerModule:debug("{} - pip applied: callId={}, phase={}, connectedAt={}", script.Name, CallId, Name, (tostring(UseStateResult1)))
 	end, { CallId, UseStateResult1, Name })
+	local Expand = FriendsCallingStoreModule.expand
+	local Collapse = FriendsCallingStoreModule.collapse
+	
+	if FFlagFriendsCallingDebugTraceLuaModule then
+		ReactModule.useEffect(function()
+			-- upvalues: LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy), UseSignalStateResult (copy)
+			LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.PipExpandedChanged, FriendsCallingTelemetryEventTypeModule.CheckPoint, CallId, { isExpanded = UseSignalStateResult })
+		end, { CallId, UseSignalStateResult })
+		ReactModule.useEffect(function()
+			-- upvalues: UseStateResult1 (copy), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy)
+			if UseStateResult1 ~= nil then
+				LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.PipConnected, FriendsCallingTelemetryEventTypeModule.CheckPoint, CallId, { connectedAt = UseStateResult1 })
+				
+				return
+			end
+		end, { CallId, UseStateResult1 })
+		Expand = ReactModule.useCallback(function()
+			-- upvalues: LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy), FriendsCallingStoreModule (copy)
+			LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.UserExpandPip, FriendsCallingTelemetryEventTypeModule.UserAction, CallId)
+			FriendsCallingStoreModule.expand()
+		end, { CallId, FriendsCallingStoreModule.expand })
+		Collapse = ReactModule.useCallback(function()
+			-- upvalues: LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy), FriendsCallingStoreModule (copy)
+			LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.UserCollapsePip, FriendsCallingTelemetryEventTypeModule.UserAction, CallId)
+			FriendsCallingStoreModule.collapse()
+		end, { CallId, FriendsCallingStoreModule.collapse })
+	end
 	local config = {
 		isExpanded = UseSignalStateResult,
-		onExpand = FriendsCallingStoreModule.expand,
-		onCollapse = FriendsCallingStoreModule.collapse,
+		onExpand = Expand,
+		onCollapse = Collapse,
 		connectedAt = UseStateResult1,
 		isRinging = p4.phase == FriendsCallingPhase.Ringing,
 		participants = toCards(p4, UseSignalStateResult1)

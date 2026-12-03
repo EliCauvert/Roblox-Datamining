@@ -16,10 +16,8 @@ local OverlayProvider = FoundationModule.OverlayProvider
 local PopoverSide = FoundationModule.Enums.PopoverSide
 local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
-local PlaytestModeDismissTooltip = game:DefineFastFlag("PlaytestModeDismissTooltip", false)
-local FFlagEnableConsoleExpControls = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableConsoleExpControls
-local EnabledResult = if PlaytestModeDismissTooltip then require(CorePackages.Workspace.Packages.Chrome).Enabled() else nil
-local GamepadConnectorModule = if PlaytestModeDismissTooltip and FFlagEnableConsoleExpControls and EnabledResult then require(script.Parent.Parent.GamepadConnector) else nil
+local EnabledResult = require(CorePackages.Workspace.Packages.Chrome).Enabled()
+local GamepadConnectorModule = if require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableConsoleExpControls and EnabledResult then require(script.Parent.Parent.GamepadConnector) else nil
 local PlaytestModeTooltipExcludeBuildMode = game:DefineFastFlag("PlaytestModeTooltipExcludeBuildMode", false)
 local FFlagPlaytestModeTooltipOncePerWeek = require(CorePackages.Workspace.Packages.SharedFlags).FFlagPlaytestModeTooltipOncePerWeek
 local FFlagPlaytestModeTooltipOnlyPrivateTesters = require(CorePackages.Workspace.Packages.SharedFlags).FFlagPlaytestModeTooltipOnlyPrivateTesters
@@ -27,10 +25,10 @@ local PlaytestModeTooltipLearnMoreUrl = game:DefineFastString("PlaytestModeToolt
 local PlaytestModeTooltipDisplayOrder = game:DefineFastInt("PlaytestModeTooltipDisplayOrder", -1)
 local Flag = false
 local Flag1 = false
-local NewObservableValue = if PlaytestModeDismissTooltip then ObservableValue.new(false) else nil
+local NewObservableValue = ObservableValue.new(false)
 
 local function getCanShow(AnchorRef, Enabled1, p1, Enabled): boolean
-	-- upvalues: FFlagPlaytestModeTooltipOncePerWeek (copy), FFlagPlaytestModeTooltipOnlyPrivateTesters (copy), PlaytestModeTooltipExcludeBuildMode (copy), BuildModeLaunchModule (copy), Flag1 (ref), GetPlaytestModeStoreModule (copy), Flag (ref), PlaytestModeDismissTooltip (copy)
+	-- upvalues: FFlagPlaytestModeTooltipOncePerWeek (copy), FFlagPlaytestModeTooltipOnlyPrivateTesters (copy), PlaytestModeTooltipExcludeBuildMode (copy), BuildModeLaunchModule (copy), Flag1 (ref), GetPlaytestModeStoreModule (copy), Flag (ref)
 	if FFlagPlaytestModeTooltipOncePerWeek and not p1 then
 		return false
 	elseif FFlagPlaytestModeTooltipOnlyPrivateTesters and Enabled ~= true then
@@ -44,11 +42,11 @@ local function getCanShow(AnchorRef, Enabled1, p1, Enabled): boolean
 	elseif Flag then
 		return false
 	end
-	return AnchorRef ~= nil and (AnchorRef.current ~= nil and (not PlaytestModeDismissTooltip or Enabled1 ~= false))
+	return AnchorRef ~= nil and (AnchorRef.current ~= nil and Enabled1 ~= false)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseLocalizationFunction (copy), FFlagPlaytestModeTooltipOnlyPrivateTesters (copy), UseIsPlaytestModeModule (copy), SignalsReactModule (copy), GetPlaytestModeStoreModule (copy), PlaytestModeDismissTooltip (copy), UseObservableValueModule (copy), GamepadConnectorModule (copy), NewObservableValue (copy), ReactModule (copy), getCanShow (copy), FFlagPlaytestModeTooltipOncePerWeek (copy), Flag1 (ref), Flag (ref), LinkingProtocol (copy), PlaytestModeTooltipLearnMoreUrl (copy), SettingsShowSignal (copy), OverlayProvider (copy), PlaytestModeTooltipDisplayOrder (copy), EducationalTooltip (copy), PopoverSide (copy), PopoverAlign (copy), ButtonVariant (copy)
+	-- upvalues: UseLocalizationFunction (copy), FFlagPlaytestModeTooltipOnlyPrivateTesters (copy), UseIsPlaytestModeModule (copy), SignalsReactModule (copy), GetPlaytestModeStoreModule (copy), UseObservableValueModule (copy), GamepadConnectorModule (copy), NewObservableValue (copy), ReactModule (copy), getCanShow (copy), FFlagPlaytestModeTooltipOncePerWeek (copy), Flag1 (ref), Flag (ref), LinkingProtocol (copy), PlaytestModeTooltipLearnMoreUrl (copy), SettingsShowSignal (copy), OverlayProvider (copy), PlaytestModeTooltipDisplayOrder (copy), EducationalTooltip (copy), PopoverSide (copy), PopoverAlign (copy), ButtonVariant (copy)
 	local UseLocalizationResult = UseLocalizationFunction(if FFlagPlaytestModeTooltipOnlyPrivateTesters then {
 		title = "CoreScripts.FTUX.Heading.YouAreAnEarlyTester",
 		text = "CoreScripts.FTUX.Description.WhiteMenuPreviewing",
@@ -62,8 +60,8 @@ return ReactModule.memo(function(p1)
 	})
 	local UseIsPlaytestModeModuleResult = UseIsPlaytestModeModule()
 	local UseSignalStateResult = if FFlagPlaytestModeTooltipOnlyPrivateTesters then SignalsReactModule.useSignalState(GetPlaytestModeStoreModule(false).getIsPrivatePlaytester) else nil
-	local UseObservableValueModuleResult = if PlaytestModeDismissTooltip then UseObservableValueModule(if GamepadConnectorModule == nil then NewObservableValue else GamepadConnectorModule:getShowTopBar()) else nil
-	local UseStateResult, UseStateResult2 = ReactModule.useState((getCanShow(p1.anchorRef, if PlaytestModeDismissTooltip then UseObservableValueModuleResult else nil, UseIsPlaytestModeModuleResult, UseSignalStateResult)))
+	local UseObservableValueModuleResult = UseObservableValueModule(if GamepadConnectorModule == nil then NewObservableValue else GamepadConnectorModule:getShowTopBar())
+	local UseStateResult, UseStateResult2 = ReactModule.useState((getCanShow(p1.anchorRef, UseObservableValueModuleResult, UseIsPlaytestModeModuleResult, UseSignalStateResult)))
 	
 	if FFlagPlaytestModeTooltipOncePerWeek then
 		ReactModule.useEffect(function()
@@ -84,50 +82,40 @@ return ReactModule.memo(function(p1)
 		UseStateResult2(false)
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: LinkingProtocol (upval), PlaytestModeTooltipLearnMoreUrl (upval), PlaytestModeDismissTooltip (upval), UseResult (copy), Flag (upval), UseStateResult2 (copy)
+		-- upvalues: LinkingProtocol (upval), PlaytestModeTooltipLearnMoreUrl (upval), UseResult (copy)
 		LinkingProtocol.default:openURL(PlaytestModeTooltipLearnMoreUrl)
-		
-		if PlaytestModeDismissTooltip then
-			UseResult()
-			
-			return
-		else
-			Flag = true
-			UseStateResult2(false)
-		end
-	end, { if PlaytestModeDismissTooltip then UseResult else nil })
+		UseResult()
+	end, { UseResult })
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult2 (copy), getCanShow (upval), p1 (copy), PlaytestModeDismissTooltip (upval), UseObservableValueModuleResult (ref), UseIsPlaytestModeModuleResult (copy), UseSignalStateResult (ref)
-		UseStateResult2((getCanShow(p1.anchorRef, if PlaytestModeDismissTooltip then UseObservableValueModuleResult else nil, UseIsPlaytestModeModuleResult, UseSignalStateResult)))
+		-- upvalues: UseStateResult2 (copy), getCanShow (upval), p1 (copy), UseObservableValueModuleResult (copy), UseIsPlaytestModeModuleResult (copy), UseSignalStateResult (ref)
+		UseStateResult2((getCanShow(p1.anchorRef, UseObservableValueModuleResult, UseIsPlaytestModeModuleResult, UseSignalStateResult)))
 	end, {
 		p1.anchorRef,
-		if PlaytestModeDismissTooltip then UseObservableValueModuleResult else nil,
+		UseObservableValueModuleResult,
 		if FFlagPlaytestModeTooltipOncePerWeek then UseIsPlaytestModeModuleResult else nil,
 		if FFlagPlaytestModeTooltipOnlyPrivateTesters then UseSignalStateResult else nil
 	})
-	
-	if PlaytestModeDismissTooltip then
-		ReactModule.useEffect(function()
-			-- upvalues: UseStateResult (copy), UseObservableValueModuleResult (ref), UseResult (copy)
-			if UseStateResult and not UseObservableValueModuleResult then
+	ReactModule.useEffect(function()
+		-- upvalues: UseStateResult (copy), UseObservableValueModuleResult (copy), UseResult (copy)
+		if UseStateResult and not UseObservableValueModuleResult then
+			UseResult()
+		end
+	end, { UseStateResult, UseObservableValueModuleResult })
+	ReactModule.useEffect(function()
+		-- upvalues: SettingsShowSignal (upval), UseResult (copy)
+		local Connection = SettingsShowSignal:connect(function(p2)
+			-- upvalues: UseResult (upval)
+			if p2 then
 				UseResult()
 			end
-		end, { UseStateResult, UseObservableValueModuleResult })
-		ReactModule.useEffect(function()
-			-- upvalues: SettingsShowSignal (upval), UseResult (copy)
-			local Connection = SettingsShowSignal:connect(function(p2)
-				-- upvalues: UseResult (upval)
-				if p2 then
-					UseResult()
-				end
-			end)
-			
-			return function()
-				-- upvalues: Connection (copy)
-				Connection:Disconnect()
-			end
-		end, { UseResult })
-	end
+		end)
+		
+		return function()
+			-- upvalues: Connection (copy)
+			Connection:Disconnect()
+		end
+	end, { UseResult })
+	
 	if (FFlagPlaytestModeTooltipOncePerWeek or not Flag and UseIsPlaytestModeModuleResult) and UseStateResult then
 		return ReactModule.createElement(OverlayProvider, { DisplayOrder = PlaytestModeTooltipDisplayOrder }, {
 			Tooltip = ReactModule.createElement(EducationalTooltip, {

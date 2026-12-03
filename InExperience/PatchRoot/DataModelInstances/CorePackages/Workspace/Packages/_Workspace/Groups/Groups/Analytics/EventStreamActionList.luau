@@ -112,5 +112,134 @@ for _, value2 in { "sequenceNumber", "timeSinceLastAction" } do
 end
 config2.formatRulesForAdditionalInfo = Copy2
 EventStreamActionListModule[CommunityActivityTimeSlice] = config2
+EventStreamActionListModule[EventNamesModule.CommunitySidebarPageExposure] = {
+	context = "communitySidebar",
+	eventType = "groupPageExposureEvent",
+	additionalInfo = {
+		exposureType = "communitySidebar",
+		groupId = 0,
+		locationTab = "sidebar",
+		pageRoute = "/sidebar"
+	},
+	formatRulesForAdditionalInfo = { sessionId = DashModule.identity }
+}
+EventStreamActionListModule[EventNamesModule.CommunitySidebarSessionStart] = {
+	context = "communitySidebar",
+	eventType = "cmntySessionStart",
+	additionalInfo = {
+		groupId = 0,
+		locationTab = "sidebar",
+		pageRoute = "/sidebar"
+	},
+	formatRulesForAdditionalInfo = {
+		sessionId = DashModule.identity,
+		enterFrom = DashModule.identity
+	}
+}
+EventStreamActionListModule[EventNamesModule.CommunitySidebarSessionEnd] = {
+	context = "communitySidebar",
+	eventType = "cmntySessionEnd",
+	additionalInfo = {
+		groupId = 0,
+		locationTab = "sidebar",
+		pageRoute = "/sidebar"
+	},
+	formatRulesForAdditionalInfo = {
+		sessionId = DashModule.identity,
+		sessionDuration = DashModule.identity
+	}
+}
+EventStreamActionListModule[EventNamesModule.CommunitySidebarEntrypointExposure] = {
+	context = "communitiesPage",
+	eventType = "cmntyEntrypointExposure",
+	additionalInfo = { entryPoint = "communitiesPage", pageRoute = "/sidebar" },
+	formatRulesForAdditionalInfo = {
+		groupId = DashModule.identity,
+		entrypointImpressionId = DashModule.identity,
+		sessionId = DashModule.identity
+	}
+}
+EventStreamActionListModule[EventNamesModule.CommunitySidebarEntrypointClick] = {
+	context = "communitiesPage",
+	eventType = "cmntyEntrypointClick",
+	additionalInfo = { entryPoint = "communitiesPage", pageRoute = "/sidebar" },
+	formatRulesForAdditionalInfo = {
+		groupId = DashModule.identity,
+		entrypointImpressionId = DashModule.identity,
+		sessionId = DashModule.identity
+	}
+}
+EventStreamActionListModule[EventNamesModule.CommunitySidebarSectionClicked] = {
+	context = "communitySidebar",
+	eventType = "groupPageClickEvent",
+	additionalInfo = {
+		clickTargetType = "tab",
+		locationTab = "sidebar",
+		pageRoute = "/sidebar"
+	},
+	formatRulesForAdditionalInfo = {
+		groupId = DashModule.identity,
+		clickTargetId = DashModule.identity,
+		sessionId = DashModule.identity
+	}
+}
+EventStreamActionListModule[EventNamesModule.CommunitySidebarCategoryClicked] = {
+	context = "communitySidebar",
+	eventType = "groupPageClickEvent",
+	additionalInfo = {
+		clickTargetType = "changeCategory",
+		locationTab = "sidebar",
+		pageRoute = "/sidebar"
+	},
+	formatRulesForAdditionalInfo = {
+		groupId = DashModule.identity,
+		clickTargetId = DashModule.identity,
+		sessionId = DashModule.identity
+	}
+}
+EventStreamActionListModule[EventNamesModule.CommunitySidebarSectionToggled] = {
+	context = "communitySidebar",
+	eventType = "cmntySidebarSectionToggled",
+	additionalInfo = { locationTab = "sidebar", pageRoute = "/sidebar" },
+	formatRulesForAdditionalInfo = {
+		groupId = DashModule.identity,
+		section = DashModule.identity,
+		expanded = DashModule.identity,
+		sessionId = DashModule.identity
+	}
+}
+EventStreamActionListModule[EventNamesModule.CommunitySidebarExploreClicked] = {
+	context = "communitySidebar",
+	eventType = "groupPageClickEvent",
+	additionalInfo = {
+		clickTargetType = "explore",
+		groupId = 0,
+		locationTab = "sidebar",
+		pageRoute = "/sidebar"
+	},
+	formatRulesForAdditionalInfo = { sessionId = DashModule.identity }
+}
+EventStreamActionListModule[EventNamesModule.CommunitySidebarSearchClicked] = {
+	context = "communitySidebar",
+	eventType = "groupPageClickEvent",
+	additionalInfo = {
+		clickTargetType = "search",
+		groupId = 0,
+		locationTab = "sidebar",
+		pageRoute = "/sidebar"
+	},
+	formatRulesForAdditionalInfo = { sessionId = DashModule.identity }
+}
+EventStreamActionListModule[EventNamesModule.CommunitySidebarCreateClicked] = {
+	context = "communitySidebar",
+	eventType = "groupPageClickEvent",
+	additionalInfo = {
+		clickTargetType = "createGroup",
+		groupId = 0,
+		locationTab = "sidebar",
+		pageRoute = "/sidebar"
+	},
+	formatRulesForAdditionalInfo = { sessionId = DashModule.identity }
+}
 
 return EventStreamActionListModule

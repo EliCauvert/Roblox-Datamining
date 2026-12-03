@@ -1125,6 +1125,10 @@ return function(p1)
 			-- upvalues: p1 (copy)
 			return p1.CanViewBuildComingSoon or false
 		end,
+		getEnableInAppFeedbackAbuseReport = function()
+			-- upvalues: p1 (copy)
+			return p1.EnableInAppFeedbackAbuseReport or false
+		end,
 		getShouldFullscreenElementsIgnoreSafeArea = function()
 			-- upvalues: p1 (copy)
 			return p1.ShouldFullscreenElementsIgnoreSafeArea or false

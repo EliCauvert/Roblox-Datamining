@@ -125,6 +125,8 @@ return function(p2)
 			ListHeaderComponent = p2.ListHeaderSlot,
 			ListFooterComponent = Element,
 			onEndReached = p2.onEndReached,
+			onScroll = p2.onScroll,
+			scrollEventThrottle = if p2.onScroll then 0 else nil,
 			onEndReachedThreshold = p2.onEndReachedThreshold or 2,
 			windowSize = p2.windowSize or 10,
 			initialNumToRender = p2.initialNumToRender or 8,

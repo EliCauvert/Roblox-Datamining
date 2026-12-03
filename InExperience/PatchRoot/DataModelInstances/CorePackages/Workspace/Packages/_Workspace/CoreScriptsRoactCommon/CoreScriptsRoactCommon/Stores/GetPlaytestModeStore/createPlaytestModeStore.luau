@@ -11,7 +11,6 @@ local PrivacyType = UniverseConfigurationModule.PrivacyType
 local PlaytestModeAnalyticsModule = require(CoreScriptsRoactCommon.Analytics.PlaytestModeAnalytics)
 local BuildModeLaunchModule = require(Parent.BuildExperiencePlaytestLaunch.BuildModeLaunch)
 local DebugEnablePlaytestMode = game:DefineFastFlag("DebugEnablePlaytestMode", false)
-local FFlagAddPlaytestModeAnalyticsModule = require(CoreScriptsRoactCommon.Flags.FFlagAddPlaytestModeAnalytics)
 local FFlagPlaytestModeExcludeBuildModeModule = require(CoreScriptsRoactCommon.Flags.FFlagPlaytestModeExcludeBuildMode)
 local FFlagPlaytestModeExcludeStudioModule = require(CoreScriptsRoactCommon.Flags.FFlagPlaytestModeExcludeStudio)
 local FFlagPlaytestModeIncludeTeamTestModule = require(CoreScriptsRoactCommon.Flags.FFlagPlaytestModeIncludeTeamTest)
@@ -19,7 +18,7 @@ local FFlagPlaytestModeTooltipOncePerWeek = require(Parent.SharedFlags).FFlagPla
 local FFlagPlaytestModeTooltipOnlyPrivateTesters = require(Parent.SharedFlags).FFlagPlaytestModeTooltipOnlyPrivateTesters
 
 return function()
-	-- upvalues: CreateSignalFunction (copy), AppStorageService (copy), SignalsModule (copy), GetIsPrivatePlaytesterStoreFunction (copy), GetUniverseConfigurationStoreFunction (copy), PrivacyType (copy), DebugEnablePlaytestMode (copy), FFlagPlaytestModeExcludeBuildModeModule (copy), BuildModeLaunchModule (copy), FFlagPlaytestModeIncludeTeamTestModule (copy), RunService (copy), FFlagAddPlaytestModeAnalyticsModule (copy), PlaytestModeAnalyticsModule (copy), FFlagPlaytestModeExcludeStudioModule (copy), FFlagPlaytestModeTooltipOnlyPrivateTesters (copy), FFlagPlaytestModeTooltipOncePerWeek (copy)
+	-- upvalues: CreateSignalFunction (copy), AppStorageService (copy), SignalsModule (copy), GetIsPrivatePlaytesterStoreFunction (copy), GetUniverseConfigurationStoreFunction (copy), PrivacyType (copy), DebugEnablePlaytestMode (copy), FFlagPlaytestModeExcludeBuildModeModule (copy), BuildModeLaunchModule (copy), FFlagPlaytestModeIncludeTeamTestModule (copy), RunService (copy), PlaytestModeAnalyticsModule (copy), FFlagPlaytestModeExcludeStudioModule (copy), FFlagPlaytestModeTooltipOnlyPrivateTesters (copy), FFlagPlaytestModeTooltipOncePerWeek (copy)
 	local Signal, Signal2 = CreateSignalFunction(false)
 	
 	local function getHasTooltipCooldownExpired(): boolean
@@ -62,7 +61,7 @@ return function()
 	
 	return {
 		getIsPlaytestMode = SignalsModule.createComputed(function(p1): boolean
-			-- upvalues: DebugEnablePlaytestMode (upval), FFlagPlaytestModeExcludeBuildModeModule (upval), BuildModeLaunchModule (upval), FFlagPlaytestModeIncludeTeamTestModule (upval), RunService (upval), FFlagAddPlaytestModeAnalyticsModule (upval), PlaytestModeAnalyticsModule (upval), Computed (copy), Signal (copy), Computed1 (copy), FFlagPlaytestModeExcludeStudioModule (upval)
+			-- upvalues: DebugEnablePlaytestMode (upval), FFlagPlaytestModeExcludeBuildModeModule (upval), BuildModeLaunchModule (upval), FFlagPlaytestModeIncludeTeamTestModule (upval), RunService (upval), PlaytestModeAnalyticsModule (upval), Computed (copy), Signal (copy), Computed1 (copy), FFlagPlaytestModeExcludeStudioModule (upval)
 			if DebugEnablePlaytestMode then
 				return true
 			end
@@ -70,27 +69,22 @@ return function()
 				return false
 			end
 			if FFlagPlaytestModeIncludeTeamTestModule and RunService:IsTeamTest() then
-				if FFlagAddPlaytestModeAnalyticsModule then
-					if RunService:IsStudio() then
-						PlaytestModeAnalyticsModule.logPlaytestModeEnabled("studio_team_test")
-					else
-						PlaytestModeAnalyticsModule.logPlaytestModeEnabled("team_test_server")
-					end
+				if RunService:IsStudio() then
+					PlaytestModeAnalyticsModule.logPlaytestModeEnabled("studio_team_test")
+				else
+					PlaytestModeAnalyticsModule.logPlaytestModeEnabled("team_test_server")
 				end
 				return true
 			elseif Computed(p1) then
-				if FFlagAddPlaytestModeAnalyticsModule then
-					PlaytestModeAnalyticsModule.logPlaytestModeEnabled("private_playtester")
-				end
+				PlaytestModeAnalyticsModule.logPlaytestModeEnabled("private_playtester")
+				
+				return true
+			elseif Signal(p1) and Computed1(p1) and (not FFlagPlaytestModeExcludeStudioModule or not RunService:IsStudio()) then
+				PlaytestModeAnalyticsModule.logPlaytestModeEnabled("private_game")
+				
 				return true
 			else
-				if not Signal(p1) or not Computed1(p1) or FFlagPlaytestModeExcludeStudioModule and RunService:IsStudio() then
-					return false
-				end
-				if FFlagAddPlaytestModeAnalyticsModule then
-					PlaytestModeAnalyticsModule.logPlaytestModeEnabled("private_game")
-				end
-				return true
+				return false
 			end
 		end),
 		getIsPrivatePlaytester = if FFlagPlaytestModeTooltipOnlyPrivateTesters then Computed else nil,

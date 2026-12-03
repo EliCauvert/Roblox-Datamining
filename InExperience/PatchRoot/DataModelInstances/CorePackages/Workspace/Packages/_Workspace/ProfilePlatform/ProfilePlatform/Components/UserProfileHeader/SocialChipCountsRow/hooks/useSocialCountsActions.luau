@@ -10,7 +10,6 @@ local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseProfileFormFactorModule = require(ProfilePlatform.Hooks.useProfileFormFactor)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
-local FFlagCreateConnectionsHub = require(Parent.SharedFlags).FFlagCreateConnectionsHub
 local FFlagEnableSocialTabsPage = require(Parent.SharedFlags).FFlagEnableSocialTabsPage
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
@@ -19,13 +18,13 @@ local FStringSocialTabsPageIxpLayerModule = require(ProfilePlatform.Flags.FStrin
 local IXPServiceWrapper = if FFlagSocialTabsPageIxpEnabledModule then require(Parent.IXPServiceWrapper).IXPServiceWrapper else nil
 
 return function(ProfileId, p1, p2, MutualFriendIds, Title, p3)
-	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagEnableSocialTabsPage (copy), UseProfileFormFactorModule (copy), ReactModule (copy), AppPage (copy), EventNamesModule (copy), FFlagSocialTabsPageIxpEnabledModule (copy), IXPServiceWrapper (copy), FStringSocialTabsPageIxpLayerModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), Url (copy), TextKeysModule (copy), FFlagCreateConnectionsHub (copy), UrlBuilder (copy)
+	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagEnableSocialTabsPage (copy), UseProfileFormFactorModule (copy), ReactModule (copy), AppPage (copy), EventNamesModule (copy), FFlagSocialTabsPageIxpEnabledModule (copy), IXPServiceWrapper (copy), FStringSocialTabsPageIxpLayerModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), Url (copy), TextKeysModule (copy), UrlBuilder (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
 	local NoIsFullView = if FFlagEnableSocialTabsPage then not UseProfileFormFactorModule().isFullView else nil
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: MutualFriendIds (copy), AppPage (upval), p2 (copy), EventNamesModule (upval), FFlagSocialTabsPageIxpEnabledModule (upval), IXPServiceWrapper (upval), FStringSocialTabsPageIxpLayerModule (upval), FFlagEnableSocialTabsPage (upval), p1 (copy), ProfileId (copy), Title (copy), NoIsFullView (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), Url (upval), TextKeysModule (upval), p3 (copy), FFlagCreateConnectionsHub (upval), UseNavigationResult (copy), UrlBuilder (upval)
+		-- upvalues: MutualFriendIds (copy), AppPage (upval), p2 (copy), EventNamesModule (upval), FFlagSocialTabsPageIxpEnabledModule (upval), IXPServiceWrapper (upval), FStringSocialTabsPageIxpLayerModule (upval), FFlagEnableSocialTabsPage (upval), p1 (copy), ProfileId (copy), Title (copy), NoIsFullView (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), Url (upval), TextKeysModule (upval), p3 (copy), UseNavigationResult (copy), UrlBuilder (upval)
 		local function buildTabConfig()
 			-- upvalues: MutualFriendIds (upval), AppPage (upval)
 			local List = {}
@@ -124,38 +123,18 @@ return function(ProfileId, p1, p2, MutualFriendIds, Title, p3)
 				end
 			end,
 			friendsCount = function()
-				-- upvalues: p2 (upval), EventNamesModule (upval), FFlagSocialTabsPageIxpEnabledModule (upval), p1 (upval), p3 (upval), IXPServiceWrapper (upval), FStringSocialTabsPageIxpLayerModule (upval), FFlagCreateConnectionsHub (upval), UseNavigationResult (upval), AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (upval), NavigateDownFunction (upval), FFlagEnableSocialTabsPage (upval), ProfileId (upval), Title (upval), buildTabConfig (copy), NoIsFullView (upval), UrlBuilder (upval), TextKeysModule (upval)
+				-- upvalues: p2 (upval), EventNamesModule (upval), FFlagSocialTabsPageIxpEnabledModule (upval), p1 (upval), p3 (upval), IXPServiceWrapper (upval), FStringSocialTabsPageIxpLayerModule (upval), UseNavigationResult (upval), AppPage (upval), FFlagEnableSocialTabsPage (upval), ProfileId (upval), Title (upval), buildTabConfig (copy), NoIsFullView (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (upval), NavigateDownFunction (upval), UrlBuilder (upval), TextKeysModule (upval)
 				p2.fireAnalyticsEvent(EventNamesModule.FriendsButton)
 				
 				if FFlagSocialTabsPageIxpEnabledModule and not p1 and p3 then
 					IXPServiceWrapper:LogFlagLinkedUserLayerExposure(FStringSocialTabsPageIxpLayerModule)
 				end
 				if p1 then
-					if FFlagCreateConnectionsHub then
-						UseNavigationResult.navigate(AppPage.CoHubMyConnections)
-						
-						return
-					end
-					local config = {
-						name = AppPage.ViewFriends,
-						extraProps = {
-							navigateToFriendsLandingEventStart = {
-								startPage = AppPage.ProfilePlatform,
-								startTime = os.clock()
-							}
-						}
-					}
+					UseNavigationResult.navigate(AppPage.CoHubMyConnections)
 					
-					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-						
-						return
-					else
-						UseDispatchResult(NavigateDownFunction(config))
-						
-						return
-					end
-				elseif FFlagEnableSocialTabsPage then
+					return
+				end
+				if FFlagEnableSocialTabsPage then
 					local config = {
 						name = AppPage.SocialTabsPage,
 						extraProps = {

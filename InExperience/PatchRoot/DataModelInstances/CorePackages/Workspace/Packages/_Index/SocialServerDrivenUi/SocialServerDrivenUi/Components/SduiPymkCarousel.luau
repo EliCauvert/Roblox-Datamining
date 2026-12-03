@@ -11,7 +11,6 @@ local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local PymkNavigationBridgeModule = require(SocialServerDrivenUi.System.PymkNavigationBridge)
 local NormalizeDirectRecommendationsModule = require(SocialServerDrivenUi.Common.normalizeDirectRecommendations)
-local FFlagCreateConnectionsHub = SharedFlagsModule.FFlagCreateConnectionsHub
 local FFlagLuaAppEnableSduiHomePage = SharedFlagsModule.FFlagLuaAppEnableSduiHomePage
 local FFlagPymkCarouselExtendProps = SharedFlagsModule.FFlagPymkCarouselExtendProps
 local FFlagProfilePlatformSeededPymk = SharedFlagsModule.FFlagProfilePlatformSeededPymk
@@ -31,7 +30,7 @@ local function readRecommendationHydration(Items, Store, p1)
 end
 
 return function(p2)
-	-- upvalues: t (copy), SduiCoreSystemModule (copy), FFlagPymkCarouselExtendProps (copy), FriendRecommendations (copy), ReactModule (copy), SignalsModule (copy), NormalizeDirectRecommendationsModule (copy), readRecommendationHydration (copy), SignalsReactModule (copy), PymkNavigationBridgeModule (copy), SetCurrentToastMessageFunction (copy), FFlagCreateConnectionsHub (copy), AppPage (copy), PYMKCarouselModule (copy), FFlagLuaAppEnableSduiHomePage (copy), FFlagProfilePlatformSeededPymk (copy)
+	-- upvalues: t (copy), SduiCoreSystemModule (copy), FFlagPymkCarouselExtendProps (copy), FriendRecommendations (copy), ReactModule (copy), SignalsModule (copy), NormalizeDirectRecommendationsModule (copy), readRecommendationHydration (copy), SignalsReactModule (copy), PymkNavigationBridgeModule (copy), SetCurrentToastMessageFunction (copy), AppPage (copy), PYMKCarouselModule (copy), FFlagLuaAppEnableSduiHomePage (copy), FFlagProfilePlatformSeededPymk (copy)
 	local Items = p2.items or t
 	local Dependencies = p2.sduiContext.dependencies
 	local Number: number = tonumber(SduiCoreSystemModule.findAnalyticsField("collectionPosition", p2.analyticsContext.analyticsData or {}, -1)) or -1
@@ -59,14 +58,8 @@ return function(p2)
 			Dependencies.dispatch(SetCurrentToastMessageFunction({ toastMessage = ToastMessage }))
 		end, { Dependencies.dispatch }),
 		goToAddFriendsPage = ReactModule.useCallback(function(_)
-			-- upvalues: FFlagCreateConnectionsHub (upval), Dependencies (copy), AppPage (upval), PymkNavigationBridgeModule (upval)
-			if FFlagCreateConnectionsHub then
-				Dependencies.getNavigation().navigate(AppPage.CoHubAddConnections)
-				
-				return
-			else
-				PymkNavigationBridgeModule.requestOpenAddFriends()
-			end
+			-- upvalues: Dependencies (copy), AppPage (upval)
+			Dependencies.getNavigation().navigate(AppPage.CoHubAddConnections)
 		end, { Dependencies.getNavigation }),
 		pageContext = p2.sduiContext.appPage,
 		scrollViewPositionChangedSignal = p2.scrollViewPositionChangedSignal,

@@ -8,7 +8,7 @@ local function SkeletonRow(p1)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	
 	return ReactModule.createElement(FoundationModule.View, {
-		tag = "row align-y-center gap-medium size-full-1200 padding-x-small padding-y-xsmall",
+		tag = "row align-y-center gap-large size-full-1200 padding-y-xsmall padding-left-medium padding-right-small",
 		LayoutOrder = p1.layoutOrder
 	}, {
 		Leading = ReactModule.createElement(FoundationModule.View, {
@@ -46,6 +46,7 @@ return function()
 		tag = "col gap-xxsmall size-full-0 auto-y",
 		testId = "GroupSidebar.Skeleton",
 		padding = {
+			top = UDim.new(0, UseTokensResult.Padding.Medium),
 			left = UDim.new(0, UseTokensResult.Padding.Medium),
 			right = UDim.new(0, UseTokensResult.Padding.Medium)
 		}

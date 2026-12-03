@@ -2,7 +2,6 @@
 local CreateLazyComponentFunction = require(Parent.RoactUtils).Components.createLazyComponent
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagEnableHomeRobloxLogo = SharedFlagsModule.FFlagEnableHomeRobloxLogo
-local FFlagEnableFlyoutOnNavRail = SharedFlagsModule.FFlagEnableFlyoutOnNavRail
 local FFlagEnableFlyoutNavRailBumperNavigation = SharedFlagsModule.FFlagEnableFlyoutNavRailBumperNavigation
 local FFlagFlyoutUseOpenHook = SharedFlagsModule.FFlagFlyoutUseOpenHook
 local FFlagSendLogOutClickTelemetry = SharedFlagsModule.FFlagSendLogOutClickTelemetry
@@ -19,7 +18,7 @@ return {
 		end),
 		FlyoutLeftHeader = require(script.Components.FlyoutLeftHeader),
 		FlyoutStatusListener = if FFlagEnableHomeRobloxLogo then nil else require(script.Components.FlyoutStatusListener),
-		FlyoutHamburgerButton = if FFlagEnableFlyoutOnNavRail then require(script.Components.FlyoutHamburgerButton) else nil
+		FlyoutHamburgerButton = require(script.Components.FlyoutHamburgerButton)
 	},
 	Utils = {
 		shouldShowLeftHeader = require(script.Utils.shouldShowLeftHeader),

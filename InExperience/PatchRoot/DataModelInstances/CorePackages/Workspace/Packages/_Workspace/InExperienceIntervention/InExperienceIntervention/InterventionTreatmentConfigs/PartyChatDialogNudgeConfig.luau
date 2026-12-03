@@ -26,15 +26,15 @@ return {
 	configName = "PartyChatDialogNudge",
 	shouldTriggerVisualTreatment = function(p1): boolean
 		-- upvalues: Constants (copy)
-		return p1.type == Constants.NotificationDialogType.ChatNudge and p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat
+		return p1.type == Constants.NotificationDialogType.Nudge and p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat
 	end,
 	shouldTriggerBehavioralTreatment = function(p1): boolean
 		-- upvalues: FFlagAppChatReactiveFeatureRestrictions (copy), Constants (copy)
-		return FFlagAppChatReactiveFeatureRestrictions and (p1.type == Constants.NotificationDialogType.ChatNudge and (p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat) and p1.acknowledgeable == true)
+		return FFlagAppChatReactiveFeatureRestrictions and (p1.type == Constants.NotificationDialogType.Nudge and (p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat) and p1.acknowledgeable == true)
 	end,
 	shouldTriggerEventReceived = function(p1): boolean
 		-- upvalues: Constants (copy)
-		return p1.type == Constants.NotificationDialogType.ChatNudge and p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat
+		return p1.type == Constants.NotificationDialogType.Nudge and p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat
 	end,
 	onTriggerVisualTreatment = function(Callback: (any) -> (), Detail)
 		-- upvalues: FFlagAppChatUniversalFeatureRestriction (copy), ShowFeatureRestrictionFromRealtimeModule (copy), AbuseVectorModule (copy), onPartyChatNudgeUFRAppeal (copy), onPartyChatNudgeUFRShown (copy), FFlagAppChatReactiveFeatureRestrictions (copy), onPartyChatNudgeAcknowledgementSuccess (copy), Constants (copy)

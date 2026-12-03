@@ -16,7 +16,6 @@ local ConstantsService = PeopleServiceModule.getService("Constants")
 local FlagsService = PeopleServiceModule.getService("Flags")
 local GetFFlagNewPeopleButtonOrderFunction = FlagsService.GetFFlagNewPeopleButtonOrder
 local RbxAnalyticsServiceExposePlaySessionIdEngineFeature = game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
-local GetFFlagNewPeoplePageIconsFunction = FlagsService.GetFFlagNewPeoplePageIcons
 local GetFFlagAddPeoplePageCardLayoutFunction = FlagsService.GetFFlagAddPeoplePageCardLayout
 local FFlagStandardizeSafetyIcon = require(Parent.SharedFlags).FFlagStandardizeSafetyIcon
 local FFlagPeopleListButtonOverflowModule = require(PeopleReactView.Flags.FFlagPeopleListButtonOverflow)
@@ -27,7 +26,7 @@ local function getPlaySessionId()
 end
 
 return function(UserId, Enabled)
-	-- upvalues: PeopleServiceModule (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), FFlagPeopleListButtonOverflowModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), ReactModule (copy), Players (copy), getPlaySessionId (copy), UseSignalStateFunction (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), ConstantsService (copy), GetFFlagNewPeopleButtonOrderFunction (copy), GetFFlagNewPeoplePageIconsFunction (copy), ButtonVariant (copy), FFlagStandardizeSafetyIcon (copy), GuiService (copy)
+	-- upvalues: PeopleServiceModule (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), FFlagPeopleListButtonOverflowModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), ReactModule (copy), Players (copy), getPlaySessionId (copy), UseSignalStateFunction (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), ConstantsService (copy), GetFFlagNewPeopleButtonOrderFunction (copy), ButtonVariant (copy), FFlagStandardizeSafetyIcon (copy), GuiService (copy)
 	local PeopleVoiceChatStoreService = PeopleServiceModule.getService("PeopleVoiceChatStore")
 	local PeopleReportAbuseMenuService = PeopleServiceModule.getService("PeopleReportAbuseMenu")
 	local PeopleAnalyticsManagerService = PeopleServiceModule.getService("PeopleAnalyticsManager")
@@ -82,7 +81,7 @@ return function(UserId, Enabled)
 	end, { UserId })
 	
 	return (ReactModule.useMemo(function()
-		-- upvalues: ConstantsService (upval), PlayerAnimatedIcon (copy), PlayerMuteState (copy), UseSignalStateResult (copy), PeopleAnalyticsManagerService (copy), UserId (copy), PlayerIsLocalMuted (copy), GetFFlagAddPeoplePageCardLayoutFunction (upval), PeopleVoiceChatStoreService (copy), GetFFlagNewPeopleButtonOrderFunction (upval), UseSignalStateResult2 (copy), UseLocalizationResult (copy), GetFFlagNewPeoplePageIconsFunction (upval), ConstantsModule (upval), UseMemoResult6 (copy), UseMemoResult1 (copy), PeopleBlockStatusStoreService (copy), ButtonVariant (upval), IsUseDeviceOrientationResultMatch (copy), UseMemoResult4 (copy), UseMemoResult3 (copy), UseMemoResult5 (copy), UseSignalStateResult1 (copy), FriendStatusStoreService (copy), FFlagStandardizeSafetyIcon (upval), PeopleReportAbuseMenuService (copy), GuiService (upval), UseMemoResult2 (copy), SettingsHubService (copy)
+		-- upvalues: ConstantsService (upval), PlayerAnimatedIcon (copy), PlayerMuteState (copy), UseSignalStateResult (copy), PeopleAnalyticsManagerService (copy), UserId (copy), PlayerIsLocalMuted (copy), GetFFlagAddPeoplePageCardLayoutFunction (upval), PeopleVoiceChatStoreService (copy), GetFFlagNewPeopleButtonOrderFunction (upval), UseSignalStateResult2 (copy), UseLocalizationResult (copy), ConstantsModule (upval), UseMemoResult6 (copy), UseMemoResult1 (copy), PeopleBlockStatusStoreService (copy), ButtonVariant (upval), IsUseDeviceOrientationResultMatch (copy), UseMemoResult4 (copy), UseMemoResult3 (copy), UseMemoResult5 (copy), UseSignalStateResult1 (copy), FriendStatusStoreService (copy), FFlagStandardizeSafetyIcon (upval), PeopleReportAbuseMenuService (copy), GuiService (upval), UseMemoResult2 (copy), SettingsHubService (copy)
 		local List = {}
 		local config = {
 			isBuilderIcon = false,
@@ -108,9 +107,10 @@ return function(UserId, Enabled)
 			table.insert(List, config)
 		end
 		local config1 = {
+			isBuilderIcon = true,
 			id = ConstantsService.PERSON_BUTTONS.BLOCK_PLAYER,
 			text = if UseSignalStateResult2 then UseLocalizationResult.unblock else nil,
-			onIcon = if UseSignalStateResult2 then nil elseif GetFFlagNewPeoplePageIconsFunction() then ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.BLOCK_NEW else ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.BLOCK_LEGACY,
+			onIcon = if UseSignalStateResult2 then nil else ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.BLOCK_NEW,
 			shouldShow = function()
 				-- upvalues: UseMemoResult6 (upval)
 				return UseMemoResult6
@@ -127,8 +127,7 @@ return function(UserId, Enabled)
 				end
 			end,
 			buttonVariant = if UseSignalStateResult2 then ButtonVariant.Subtle else nil,
-			layoutOrder = if GetFFlagNewPeopleButtonOrderFunction() then 10 else 40,
-			isBuilderIcon = GetFFlagNewPeoplePageIconsFunction()
+			layoutOrder = if GetFFlagNewPeopleButtonOrderFunction() then 10 else 40
 		}
 		
 		if GetFFlagAddPeoplePageCardLayoutFunction() then
@@ -138,10 +137,11 @@ return function(UserId, Enabled)
 		end
 		local config2 = {
 			layoutOrder = 60,
+			isBuilderIcon = true,
 			id = ConstantsService.PERSON_BUTTONS.ADD_FRIEND,
 			text = if IsUseDeviceOrientationResultMatch then nil else UseMemoResult4,
-			onIcon = if IsUseDeviceOrientationResultMatch then if GetFFlagNewPeoplePageIconsFunction() then ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.ADD_FRIEND_NEW else ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.ADD_FRIEND_LEGACY else nil,
-			offIcon = if IsUseDeviceOrientationResultMatch then if GetFFlagNewPeoplePageIconsFunction() then ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.FRIEND_NEW else ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.FRIEND_LEGACY else nil,
+			onIcon = if IsUseDeviceOrientationResultMatch then ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.ADD_FRIEND_NEW else nil,
+			offIcon = if IsUseDeviceOrientationResultMatch then ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.FRIEND_NEW else nil,
 			buttonState = UseMemoResult3,
 			buttonVariant = if IsUseDeviceOrientationResultMatch then nil else UseMemoResult5,
 			shouldShow = function()
@@ -154,8 +154,7 @@ return function(UserId, Enabled)
 				FriendStatusStoreService.sendFriendRequest(UseMemoResult1)
 			end,
 			isDisabled = FriendStatusStoreService.getIsFriendButtonDisabled(UserId),
-			isGrayedOut = FriendStatusStoreService.getIsFriendButtonGrayedOut(UserId),
-			isBuilderIcon = GetFFlagNewPeoplePageIconsFunction()
+			isGrayedOut = FriendStatusStoreService.getIsFriendButtonGrayedOut(UserId)
 		}
 		
 		if GetFFlagAddPeoplePageCardLayoutFunction() then
@@ -164,8 +163,9 @@ return function(UserId, Enabled)
 			table.insert(List, config2)
 		end
 		local config3 = {
+			isBuilderIcon = true,
 			id = ConstantsService.PERSON_BUTTONS.REPORT_PLAYER,
-			onIcon = if FFlagStandardizeSafetyIcon then ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.REPORT_PLAYER_FLAG elseif GetFFlagNewPeoplePageIconsFunction() then ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.REPORT_PLAYER_NEW else ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.REPORT_PLAYER_LEGACY,
+			onIcon = if FFlagStandardizeSafetyIcon then ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.REPORT_PLAYER_FLAG else ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.REPORT_PLAYER_NEW,
 			shouldShow = function()
 				-- upvalues: UseMemoResult6 (upval)
 				return UseMemoResult6
@@ -176,8 +176,7 @@ return function(UserId, Enabled)
 					PeopleReportAbuseMenuService:ReportPlayer(UseMemoResult1, if GetFFlagAddPeoplePageCardLayoutFunction() then p1 else "MenuPlayerList")
 				end
 			end,
-			layoutOrder = if GetFFlagNewPeopleButtonOrderFunction() then 40 else 30,
-			isBuilderIcon = GetFFlagNewPeoplePageIconsFunction()
+			layoutOrder = if GetFFlagNewPeopleButtonOrderFunction() then 40 else 30
 		}
 		
 		if GetFFlagAddPeoplePageCardLayoutFunction() then
@@ -185,10 +184,11 @@ return function(UserId, Enabled)
 		else
 			table.insert(List, config3)
 		end
-		local config4 = {
+		local config11 = {
 			layoutOrder = 20,
+			isBuilderIcon = true,
 			id = ConstantsService.PERSON_BUTTONS.INSPECT,
-			onIcon = if GetFFlagNewPeoplePageIconsFunction() then ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.INSPECT_NEW else ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.INSPECT_LEGACY,
+			onIcon = ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.ICON.INSPECT_NEW,
 			shouldShow = function()
 				-- upvalues: GuiService (upval)
 				return GuiService:GetInspectMenuEnabled()
@@ -208,16 +208,15 @@ return function(UserId, Enabled)
 						HubRefResult:SetVisibility(false)
 					end
 				end
-			end,
-			isBuilderIcon = GetFFlagNewPeoplePageIconsFunction()
+			end
 		}
 		
 		if GetFFlagAddPeoplePageCardLayoutFunction() then
-			List[ConstantsService.PERSON_BUTTONS.INSPECT] = config4
+			List[ConstantsService.PERSON_BUTTONS.INSPECT] = config11
 			
 			return List
 		else
-			table.insert(List, config4)
+			table.insert(List, config11)
 			
 			return List
 		end

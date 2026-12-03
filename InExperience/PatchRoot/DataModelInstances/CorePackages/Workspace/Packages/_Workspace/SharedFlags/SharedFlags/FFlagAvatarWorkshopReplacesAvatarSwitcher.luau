@@ -1,1 +1,1 @@
-﻿return (game:DefineFastFlag("AvatarWorkshopReplacesAvatarSwitcher", false))
+﻿return (game:DefineFastFlag("AvatarWorkshopReplacesAvatarSwitcher2", false))

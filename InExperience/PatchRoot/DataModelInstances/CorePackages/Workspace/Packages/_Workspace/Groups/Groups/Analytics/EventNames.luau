@@ -7,5 +7,16 @@
 	GroupHeaderOverflowMenuItemClicked = "GroupHeaderOverflowMenuItemClicked",
 	CommunitySessionStart = "CommunitySessionStart",
 	CommunitySessionEnd = "CommunitySessionEnd",
-	CommunityActivityTimeSlice = "CommunityActivityTimeSlice"
+	CommunityActivityTimeSlice = "CommunityActivityTimeSlice",
+	CommunitySidebarPageExposure = "CommunitySidebarPageExposure",
+	CommunitySidebarSessionStart = "CommunitySidebarSessionStart",
+	CommunitySidebarSessionEnd = "CommunitySidebarSessionEnd",
+	CommunitySidebarEntrypointExposure = "CommunitySidebarEntrypointExposure",
+	CommunitySidebarEntrypointClick = "CommunitySidebarEntrypointClick",
+	CommunitySidebarSectionClicked = "CommunitySidebarSectionClicked",
+	CommunitySidebarCategoryClicked = "CommunitySidebarCategoryClicked",
+	CommunitySidebarSectionToggled = "CommunitySidebarSectionToggled",
+	CommunitySidebarExploreClicked = "CommunitySidebarExploreClicked",
+	CommunitySidebarSearchClicked = "CommunitySidebarSearchClicked",
+	CommunitySidebarCreateClicked = "CommunitySidebarCreateClicked"
 }

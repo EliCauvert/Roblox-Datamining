@@ -6,7 +6,12 @@ local CallCardStatusModule = require(script.Parent.CallCardStatus)
 local GetCallCardModule = require(script.Parent.getCallCard)
 local _ = require(script.Parent.mapCallCard)
 local ParseCallCardModule = require(script.Parent.parseCallCard)
+local FFlagFriendsCallingDebugTraceLuaModule = require(Parent.FriendsCalling.FFlagFriendsCallingDebugTraceLua)
 local GetFriendsCallingStoreModule = require(Parent.FriendsCalling.GetFriendsCallingStore)
+local LogFriendsCallingTelemetryModule = require(Parent.FriendsCalling.logFriendsCallingTelemetry)
+local FriendsCallingTelemetryEventModule = require(Parent.FriendsCalling.FriendsCallingTelemetryEvent)
+local FriendsCallingTelemetryEventTypeModule = require(Parent.FriendsCalling.FriendsCallingTelemetryEventType)
+local FriendsCallingTelemetrySurfaceModule = require(Parent.FriendsCalling.FriendsCallingTelemetrySurface)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local config = {
 	[CallCardStatusModule.Answered] = true,
@@ -26,7 +31,7 @@ local function sameSnapshot(p1, p2): boolean
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), SignalsModule (copy), GetFriendsCallingStoreModule (copy), config1 (copy), sameSnapshot (copy), UseSignalStateFunction (copy), config (copy), GetCallCardModule (copy), ParseCallCardModule (copy), RealtimeDeliveryModule (copy)
+	-- upvalues: ReactModule (copy), SignalsModule (copy), GetFriendsCallingStoreModule (copy), config1 (copy), sameSnapshot (copy), UseSignalStateFunction (copy), config (copy), GetCallCardModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), ParseCallCardModule (copy), RealtimeDeliveryModule (copy)
 	local CallId = p1.callId
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseRefResult = ReactModule.useRef(0)
@@ -60,16 +65,23 @@ return function(p1)
 	local UseSignalStateResult1 = if UseSignalStateResult.callId == CallId then UseSignalStateResult else nil
 	local Status = if UseSignalStateResult1 == nil then nil else UseSignalStateResult1.status
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult (copy), config (upval), UseRefResult2 (copy), UseRefResult (copy), GetCallCardModule (upval), CallId (copy), UseStateResult2 (copy), ParseCallCardModule (upval), p1 (copy)
+		-- upvalues: UseMemoResult (copy), config (upval), UseRefResult2 (copy), UseRefResult (copy), GetCallCardModule (upval), CallId (copy), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), ParseCallCardModule (upval), p1 (copy), UseStateResult2 (copy)
 		if UseMemoResult(false).status == nil and not config[UseRefResult2.current.status] then
 			UseRefResult.current += 1
 			local Current = UseRefResult.current
 			GetCallCardModule(CallId, function(p2)
-				-- upvalues: Current (copy), UseRefResult (upval), UseStateResult2 (upval), ParseCallCardModule (upval), p1 (upval)
+				-- upvalues: Current (copy), UseRefResult (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (upval), ParseCallCardModule (upval), p1 (upval), UseStateResult2 (upval)
 				if Current == UseRefResult.current then
-					UseStateResult2(ParseCallCardModule.applyCallCardRefresh(p1, p2))
+					local ApplyCallCardRefreshResult = ParseCallCardModule.applyCallCardRefresh(p1, p2)
+					
+					if FFlagFriendsCallingDebugTraceLuaModule then
+						LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallCard, FriendsCallingTelemetryEventModule.CallCardRefreshed, FriendsCallingTelemetryEventTypeModule.CheckPoint, CallId, { status = ApplyCallCardRefreshResult.status })
+					end
+					UseStateResult2(ApplyCallCardRefreshResult)
 					
 					return
+				elseif FFlagFriendsCallingDebugTraceLuaModule then
+					LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallCard, FriendsCallingTelemetryEventModule.CallCardRefreshStale, FriendsCallingTelemetryEventTypeModule.CheckPoint, CallId)
 				end
 			end)
 			
@@ -114,14 +126,31 @@ return function(p1)
 	local IsInitiator = if InitiatorUserId == nil or InitiatorUserId == 0 or LocalPlayer == nil then UseStateResult1.isInitiator else LocalPlayer.UserId == InitiatorUserId
 	
 	if Status == nil then
-		return UseStateResult1, OtherCallId, false
+		local v1 = false
+		local v2 = nil
+		
+		if not FFlagFriendsCallingDebugTraceLuaModule then
+			return UseStateResult1, OtherCallId, v1, v2, nil
+		elseif UseStateResult == nil or UseStateResult.callId ~= CallId then
+			return UseStateResult1, OtherCallId, v1, v2, "message"
+		else
+			return UseStateResult1, OtherCallId, v1, v2, "refresh"
+		end
 	else
-		return {
+		local config2 = {
 			durationSeconds = nil,
 			callId = UseStateResult1.callId,
 			isInitiator = IsInitiator,
 			status = Status,
 			enableJoin = UseStateResult1.enableJoin
-		}, OtherCallId, true
+		}
+		local v3 = true
+		local Status1 = if FFlagFriendsCallingDebugTraceLuaModule then Status else nil
+		
+		if FFlagFriendsCallingDebugTraceLuaModule then
+			return config2, OtherCallId, v3, Status1, "live"
+		else
+			return config2, OtherCallId, v3, Status1, nil
+		end
 	end
 end

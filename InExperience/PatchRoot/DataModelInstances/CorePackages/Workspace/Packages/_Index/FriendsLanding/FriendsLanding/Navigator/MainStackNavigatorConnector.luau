@@ -4,15 +4,12 @@ local MainStackNavigatorModule = require(FriendsLanding.Navigator.MainStackNavig
 local FriendsLandingHeaderBarModule = require(FriendsLanding.Components.FriendsLandingHeaderBar)
 local IsFromConnectionsHubModule = require(FriendsLanding.Navigator.isFromConnectionsHub)
 local ConstantsModule = require(FriendsLanding.Common.Constants)
-local FFlagCreateConnectionsHub = require(FriendsLanding.Parent.SharedFlags).FFlagCreateConnectionsHub
 local FFlagFixFriendsListGapInConnectionsHubModule = require(FriendsLanding.Flags.FFlagFixFriendsListGapInConnectionsHub)
 local MainStackNavigatorConnector = Roact.PureComponent:extend("MainStackNavigatorConnector")
 
 function MainStackNavigatorConnector.render(p1)
-	-- upvalues: FFlagCreateConnectionsHub (copy), IsFromConnectionsHubModule (copy), Roact (copy), MainStackNavigatorModule (copy), FriendsLandingHeaderBarModule (copy), FFlagFixFriendsListGapInConnectionsHubModule (copy), ConstantsModule (copy)
-	local Navigation = p1.props.navigation
-	local IsFromConnectionsHubModule1 = FFlagCreateConnectionsHub and IsFromConnectionsHubModule(Navigation)
-	local Inverted = not (FFlagCreateConnectionsHub and IsFromConnectionsHubModule1)
+	-- upvalues: IsFromConnectionsHubModule (copy), Roact (copy), MainStackNavigatorModule (copy), FriendsLandingHeaderBarModule (copy), FFlagFixFriendsListGapInConnectionsHubModule (copy), ConstantsModule (copy)
+	local Inverted = not IsFromConnectionsHubModule(p1.props.navigation)
 	local Element = Roact.createElement(MainStackNavigatorModule, { navigation = p1.props.navigation })
 	
 	return Roact.createFragment({

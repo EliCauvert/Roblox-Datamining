@@ -51,6 +51,10 @@ function DataProvider.didMount(p1)
 	
 	if GetFFlagVoiceDebugConsoleV2Module() then
 		p1.state.DevConsoleData.VoiceDebugData:start()
+		
+		if not p1.props.isVisible then
+			p1.state.DevConsoleData.VoiceDebugData:pausePartyPoll()
+		end
 	elseif EngineFeature then
 		p1.state.DevConsoleData.VoiceChatData:start()
 	end
@@ -60,6 +64,27 @@ function DataProvider.didMount(p1)
 				value:start()
 			end
 		end
+	end
+end
+
+function DataProvider.didUpdate(p2, p3)
+	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy)
+	if GetFFlagVoiceDebugConsoleV2Module() and p2.props.isVisible ~= p3.isVisible then
+		local VoiceDebugData = p2.state.DevConsoleData.VoiceDebugData
+		
+		if p2.props.isVisible then
+			VoiceDebugData:resumePartyPoll()
+			
+			return
+		end
+		VoiceDebugData:pausePartyPoll()
+	end
+end
+
+function DataProvider.willUnmount(p2)
+	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy)
+	if GetFFlagVoiceDebugConsoleV2Module() then
+		p2.state.DevConsoleData.VoiceDebugData:stop()
 	end
 end
 
@@ -79,5 +104,8 @@ function DataProvider.render(p4)
 end
 
 return RoactRoduxModule.UNSTABLE_connect2(function(p4, _)
-	return { isDeveloperView = p4.MainView.isDeveloperView }
+	return {
+		isDeveloperView = p4.MainView.isDeveloperView,
+		isVisible = not p4.DisplayOptions or p4.DisplayOptions.isVisible
+	}
 end, nil)(DataProvider)

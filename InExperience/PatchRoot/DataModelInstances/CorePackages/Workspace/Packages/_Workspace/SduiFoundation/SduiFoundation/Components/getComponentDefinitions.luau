@@ -5,10 +5,13 @@ local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiComponentType = SduiCoreSystemModule.SduiComponentType
 local SduiParsers = SduiCoreSystemModule.SduiParsers
 local ParseBooleanProp = SduiParsers.parseBooleanProp_
+local ParseCallbackProp = SduiParsers.parseCallbackProp_
 local ParseColorTokenProp = SduiParsers.parseColorTokenProp_
+local ParseIconProp = SduiParsers.parseIconProp_
 local ParseIntegerProp = SduiParsers.parseIntegerProp_
 local ParseNumberProp = SduiParsers.parseNumberProp_
 local ParseStringProp = SduiParsers.parseStringProp_
+local ParseUDimProp = SduiParsers.parseUDimProp_
 local ParseUDim2Prop = SduiParsers.parseUDim2Prop_
 local ParseVector2Prop = SduiParsers.parseVector2Prop_
 local GetLuaTableEnumParserFunction = SduiParsers.getLuaTableEnumParser
@@ -16,12 +19,40 @@ local FFlagSduiFoundationFloatingBannerModule = require(SduiFoundation.Flags.FFl
 local FFlagSduiFoundationRatingModule = require(SduiFoundation.Flags.FFlagSduiFoundationRating)
 local FFlagSduiFoundationStatusBadgeModule = require(SduiFoundation.Flags.FFlagSduiFoundationStatusBadge)
 local FFlagSduiFoundationStatusIndicatorModule = require(SduiFoundation.Flags.FFlagSduiFoundationStatusIndicator)
+local FFlagMigrateSduiButton = require(Parent.SharedFlags).FFlagMigrateSduiButton
 local FFlagMigrateSduiIcon = require(Parent.SharedFlags).FFlagMigrateSduiIcon
 local FFlagMigrateSduiSkeleton = require(Parent.SharedFlags).FFlagMigrateSduiSkeleton
 
 return function()
-	-- upvalues: SduiComponentType (copy), FFlagSduiFoundationFloatingBannerModule (copy), SduiFoundation (copy), FFlagMigrateSduiIcon (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseColorTokenProp (copy), ParseVector2Prop (copy), ParseIntegerProp (copy), ParseUDim2Prop (copy), ParseBooleanProp (copy), ParseNumberProp (copy), ParseStringProp (copy), FFlagSduiFoundationRatingModule (copy), FFlagMigrateSduiSkeleton (copy), FFlagSduiFoundationStatusBadgeModule (copy), FFlagSduiFoundationStatusIndicatorModule (copy)
+	-- upvalues: SduiComponentType (copy), FFlagMigrateSduiButton (copy), SduiFoundation (copy), ParseVector2Prop (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseIconProp (copy), ParseNumberProp (copy), ParseBooleanProp (copy), ParseIntegerProp (copy), ParseCallbackProp (copy), ParseUDim2Prop (copy), ParseStringProp (copy), ParseUDimProp (copy), FFlagSduiFoundationFloatingBannerModule (copy), FFlagMigrateSduiIcon (copy), ParseColorTokenProp (copy), FFlagSduiFoundationRatingModule (copy), FFlagMigrateSduiSkeleton (copy), FFlagSduiFoundationStatusBadgeModule (copy), FFlagSduiFoundationStatusIndicatorModule (copy)
 	return {
+		[SduiComponentType.Button] = if FFlagMigrateSduiButton then {
+			getLazyComponent = function()
+				-- upvalues: SduiFoundation (upval)
+				return require(SduiFoundation.Components.SduiButton)
+			end,
+			propParsers = {
+				anchorPoint = ParseVector2Prop,
+				cursorType = GetLuaTableEnumParserFunction(FoundationModule.Enums.CursorType, "string"),
+				fillBehavior = GetLuaTableEnumParserFunction(FoundationModule.Enums.FillBehavior, "string"),
+				icon = ParseIconProp,
+				inputDelay = ParseNumberProp,
+				isDisabled = ParseBooleanProp,
+				isLoading = ParseBooleanProp,
+				layoutOrder = ParseIntegerProp,
+				onActivated = ParseCallbackProp,
+				position = ParseUDim2Prop,
+				selectable = ParseBooleanProp,
+				size = GetLuaTableEnumParserFunction(FoundationModule.Enums.InputSize, "string"),
+				tag = ParseStringProp,
+				testId = ParseStringProp,
+				text = ParseStringProp,
+				variant = GetLuaTableEnumParserFunction(FoundationModule.Enums.ButtonVariant, "string"),
+				visible = ParseBooleanProp,
+				width = ParseUDimProp,
+				zIndex = ParseNumberProp
+			}
+		} else nil,
 		[SduiComponentType.FloatingBanner] = if FFlagSduiFoundationFloatingBannerModule then {
 			getLazyComponent = function()
 				-- upvalues: SduiFoundation (upval)

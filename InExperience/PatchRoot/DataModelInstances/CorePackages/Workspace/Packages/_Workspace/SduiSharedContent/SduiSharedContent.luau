@@ -1,7 +1,6 @@
 ﻿return {
 	["jest.config"] = script["jest.config"],
 	SduiBadge = require(script.Components.SduiBadge),
-	SduiButton = require(script.Components.SduiButton),
 	SduiContentRow = require(script.Components.SduiContentRow),
 	SduiAttributionRow = require(script.Components.SduiAttributionRow),
 	SduiActionBar = require(script.Components.SduiActionBar),

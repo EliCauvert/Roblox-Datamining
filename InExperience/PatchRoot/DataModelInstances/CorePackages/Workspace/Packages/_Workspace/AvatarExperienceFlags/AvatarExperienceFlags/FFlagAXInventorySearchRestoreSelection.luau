@@ -1,0 +1,3 @@
+﻿local FFlagAXEnableInventorySearchModule = require(script.Parent.FFlagAXEnableInventorySearch)
+
+return game:DefineFastFlag("AXInventorySearchRestoreSelection", false) and FFlagAXEnableInventorySearchModule

@@ -17,10 +17,11 @@ local FFlagUserTileAddContextualInfoIcon = require(Parent.SharedFlags).FFlagUser
 local FFlagUserTileTitleStackAddExtraInfo = require(Parent.SharedFlags).FFlagUserTileTitleStackAddExtraInfo
 local FFlagUserTileUnfilteredChatIndicator = require(Parent.SharedFlags).FFlagUserTileUnfilteredChatIndicator
 local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
+local FFlagUserListXSmallRow = require(Parent.SharedFlags).FFlagUserListXSmallRow
 local FFlagProfilePlatformUniformIdentityBadgeSize = require(Parent.SharedFlags).FFlagProfilePlatformUniformIdentityBadgeSize
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), ControlState (copy), View (copy), LayoutModeModule (copy), Enums (copy), FFlagSocialCarouselInGamePlayIcon (copy), AvatarPileModule (copy), AvatarModule (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), TitleStackModule (copy), FFlagUserTileShowBadges (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FFlagUserTileAddContextualInfoIcon (copy), FFlagUserTileUnfilteredChatIndicator (copy), FFlagEnableBlackbirdCheck (copy), FFlagUserTileTitleStackAddExtraInfo (copy)
+	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), ControlState (copy), View (copy), LayoutModeModule (copy), Enums (copy), FFlagSocialCarouselInGamePlayIcon (copy), FFlagUserListXSmallRow (copy), AvatarPileModule (copy), AvatarModule (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), TitleStackModule (copy), FFlagUserTileShowBadges (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FFlagUserTileAddContextualInfoIcon (copy), FFlagUserTileUnfilteredChatIndicator (copy), FFlagEnableBlackbirdCheck (copy), FFlagUserTileTitleStackAddExtraInfo (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local HasOnActivated = p1.onActivated ~= nil
 	local IsShowInsignia: boolean = FFlagTrustedFriendStarEnabled and p1.showInsignia == true
@@ -47,9 +48,10 @@ return function(p1)
 		AvatarThumbnail = ReactModule.createElement(View, {
 			tag = "size-full aspect-1-1",
 			LayoutOrder = 1,
-			Size = p1.avatarSize
+			Size = p1.avatarSize,
+			Visible = (not FFlagUserListXSmallRow or not p1.hideAvatar) and nil
 		}, {
-			AvatarComponent = if p1.facePileSecondUserId then ReactModule.createElement(AvatarPileModule, {
+			AvatarComponent = if FFlagUserListXSmallRow and p1.hideAvatar then nil elseif p1.facePileSecondUserId then ReactModule.createElement(AvatarPileModule, {
 				layoutOrder = 1,
 				ZIndex = 2,
 				primaryUserId = p1.userId,

@@ -105,13 +105,13 @@ return {
 		}
 	end,
 	[EnumsModule.ProfileActions.ViewCommunity] = function(p1)
-		-- upvalues: ButtonVariant (copy), EnumsModule (copy), ProfileTypes (copy), EventNamesModule (copy), MakeViewGroupPageModule (copy), GetProfilePlatformModule (copy), GetAvailableCommunityComponentsModule (copy), FFlagEnableGroupSidebarSdui (copy), OpenViewGroupPageModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy)
+		-- upvalues: ButtonVariant (copy), EnumsModule (copy), ProfileTypes (copy), EventNamesModule (copy), FFlagEnableGroupSidebarSdui (copy), MakeViewGroupPageModule (copy), GetProfilePlatformModule (copy), GetAvailableCommunityComponentsModule (copy), OpenViewGroupPageModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy)
 		return {
 			variant = ButtonVariant.SubEmphasis,
 			text = p1.localized[EnumsModule.ProfileActions.ViewCommunity],
 			onActivated = {
 				[ProfileTypes.Community] = function()
-					-- upvalues: p1 (copy), EventNamesModule (upval), MakeViewGroupPageModule (upval), GetProfilePlatformModule (upval), GetAvailableCommunityComponentsModule (upval), FFlagEnableGroupSidebarSdui (upval), OpenViewGroupPageModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), NavigateDownFunction (upval)
+					-- upvalues: p1 (copy), EventNamesModule (upval), FFlagEnableGroupSidebarSdui (upval), MakeViewGroupPageModule (upval), GetProfilePlatformModule (upval), GetAvailableCommunityComponentsModule (upval), OpenViewGroupPageModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), NavigateDownFunction (upval)
 					p1.analytics.fireAnalyticsEvent(EventNamesModule.CTAButtonViewCommunity, {
 						buttonSurface = p1.buttonSurface,
 						btnContext = p1.profileWrapperContext.sourceInfo.source
@@ -124,7 +124,7 @@ return {
 							profileId = p1.profileId,
 							components = GetAvailableCommunityComponentsModule()
 						}))
-					end)
+					end, if FFlagEnableGroupSidebarSdui then p1.profileWrapperContext.sourceInfo.source else nil)
 					
 					if FFlagEnableGroupSidebarSdui then
 						OpenViewGroupPageModule(ViewGroupPageModule, p1.dispatch)

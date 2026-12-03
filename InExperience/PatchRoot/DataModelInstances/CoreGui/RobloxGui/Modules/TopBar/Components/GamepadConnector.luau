@@ -8,7 +8,6 @@ local ResponsiveModule = require(CorePackages.Workspace.Packages.Responsive)
 local InputModeStore = ResponsiveModule.GetInputModeStore(false)
 local IXPServiceWrapper = require(CorePackages.Workspace.Packages.IxpServiceWrapper).IXPServiceWrapper
 local AppUserLayers = require(CorePackages.Workspace.Packages.ExperimentLayers).AppUserLayers
-local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local SignalsModule = require(CorePackages.Packages.Signals)
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpControls
@@ -16,8 +15,7 @@ local FFlagShowUnibarOnVirtualCursor = SharedFlagsModule.FFlagShowUnibarOnVirtua
 local FFlagConsoleChatUseChromeFocusUtils = SharedFlagsModule.FFlagConsoleChatUseChromeFocusUtils
 local FFlagExperienceMenuGamepadExposureEnabled = SharedFlagsModule.FFlagExperienceMenuGamepadExposureEnabled
 local PTFBackButtonAlwaysAsButtonBEngineFeature = game:GetEngineFeature("PTFBackButtonAlwaysAsButtonB")
-local FFlagAddNewPlayerListFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListFocusNav
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListMobileFocusNav
+local FFlagAddNewPlayerListMobileFocusNav = require(CorePackages.Workspace.Packages.PlayerList).Flags.FFlagAddNewPlayerListMobileFocusNav
 local Parent = script.Parent.Parent.Parent
 local TopBar = Parent.TopBar
 local FFlagAddTopBarScrimModule = require(TopBar.Flags.FFlagAddTopBarScrim)
@@ -78,7 +76,7 @@ local Module = {}
 Module.__index = Module
 
 function Module.new()
-	-- upvalues: GuiService (copy), ServiceModule (copy), FFlagUseObservableDefaultForChromeFocusedModule (copy), ObservableValue (copy), EnabledResult (copy), FFlagEnableConsoleExpControls (copy), UserInputService (copy), ConstantsModule1 (copy), FFlagAddNewPlayerListFocusNav (copy), SettingsShowSignal (copy), PlayerListManagerModule (copy), FFlagAddNewPlayerListMobileFocusNav (copy), IsSpatialFunction (copy), FFlagEnableUISelector (copy), GetUiSelectorSignalStore (copy), FFlagShowUnibarOnVirtualCursor (copy), GamepadService (copy), MenuIconSelectedSignal (copy), FFlagAddTopBarScrimModule (copy), SignalsModule (copy), Module (copy)
+	-- upvalues: GuiService (copy), ServiceModule (copy), FFlagUseObservableDefaultForChromeFocusedModule (copy), ObservableValue (copy), EnabledResult (copy), FFlagEnableConsoleExpControls (copy), UserInputService (copy), ConstantsModule1 (copy), SettingsShowSignal (copy), PlayerListManagerModule (copy), FFlagAddNewPlayerListMobileFocusNav (copy), IsSpatialFunction (copy), FFlagEnableUISelector (copy), GetUiSelectorSignalStore (copy), FFlagShowUnibarOnVirtualCursor (copy), GamepadService (copy), MenuIconSelectedSignal (copy), FFlagAddTopBarScrimModule (copy), SignalsModule (copy), Module (copy)
 	local config = {
 		_loggedExperienceMenuGamepadExposure = false,
 		_devSetCoreGuiNavEnabled = GuiService.CoreGuiNavigationEnabled,
@@ -113,7 +111,7 @@ function Module.new()
 		end
 		config._gamepadActive = NewFunction(Flag)
 		config._tiltMenuOpen = ObservableValue.new(false)
-		config._playerListModalOpen = if FFlagAddNewPlayerListFocusNav then ObservableValue.new(false) else nil
+		config._playerListModalOpen = ObservableValue.new(false)
 		config._showTopBar = ObservableValue.new(true)
 		UserInputService.LastInputTypeChanged:Connect(function(LastInputType)
 			-- upvalues: config (copy), ConstantsModule1 (upval)
@@ -132,17 +130,15 @@ function Module.new()
 			-- upvalues: config (copy)
 			config._tiltMenuOpen:set(p2)
 		end)
+		PlayerListManagerModule:GetVisibilityChangedEvent().Event:Connect(function()
+			-- upvalues: FFlagAddNewPlayerListMobileFocusNav (upval), PlayerListManagerModule (upval), config (copy)
+			config._playerListModalOpen:set((not FFlagAddNewPlayerListMobileFocusNav or PlayerListManagerModule:GetIsModal()) and PlayerListManagerModule:GetVisibility())
+		end)
 		
-		if FFlagAddNewPlayerListFocusNav then
-			PlayerListManagerModule:GetVisibilityChangedEvent().Event:Connect(function()
-				-- upvalues: FFlagAddNewPlayerListMobileFocusNav (upval), PlayerListManagerModule (upval), config (copy)
-				config._playerListModalOpen:set((not FFlagAddNewPlayerListMobileFocusNav or PlayerListManagerModule:GetIsModal()) and PlayerListManagerModule:GetVisibility())
-			end)
-		end
 		if not IsSpatialFunction() then
 			local function Callback()
-				-- upvalues: config (copy), FFlagEnableUISelector (upval), GetUiSelectorSignalStore (upval), UserInputService (upval), FFlagAddNewPlayerListFocusNav (upval), FFlagShowUnibarOnVirtualCursor (upval), GamepadService (upval), GuiService (upval)
-				local Inverted = not config._gamepadActive:get() or (config._chromeFocused:get() or ((if config._selectedCoreObject:get() == nil then UserInputService.TouchEnabled else not FFlagEnableUISelector or (not GetUiSelectorSignalStore(false).getVisibility() or UserInputService.TouchEnabled)) or (config._tiltMenuOpen:get() or (FFlagAddNewPlayerListFocusNav and config._playerListModalOpen:get() or (FFlagShowUnibarOnVirtualCursor and GamepadService.GamepadCursorEnabled or GamepadService.GamepadCursorEnabled)))))
+				-- upvalues: config (copy), FFlagEnableUISelector (upval), GetUiSelectorSignalStore (upval), UserInputService (upval), FFlagShowUnibarOnVirtualCursor (upval), GamepadService (upval), GuiService (upval)
+				local Inverted = not config._gamepadActive:get() or (config._chromeFocused:get() or ((if config._selectedCoreObject:get() == nil then UserInputService.TouchEnabled else not FFlagEnableUISelector or (not GetUiSelectorSignalStore(false).getVisibility() or UserInputService.TouchEnabled)) or (config._tiltMenuOpen:get() or (config._playerListModalOpen:get() or (FFlagShowUnibarOnVirtualCursor and GamepadService.GamepadCursorEnabled or GamepadService.GamepadCursorEnabled)))))
 				config._showTopBar:set(Inverted)
 				
 				if Inverted then
@@ -189,7 +185,7 @@ function Module:connectToTopbar()
 		if PTFBackButtonAlwaysAsButtonBEngineFeature then
 			ContextActionService:BindCoreAction("ToggleUISelector", self:_bindSelf(self._toggleUiSelector), false, Enum.KeyCode.ButtonB)
 		end
-		local function v57()
+		local function v55()
 			-- upvalues: self (copy), GuiService (upval), FFlagAddTopBarScrimModule (upval), ServiceModule (upval), ConstantsModule (upval)
 			local IsTopBarFocused = self:_isTopBarFocused()
 			GuiService:SetMenuIsOpen(IsTopBarFocused, "TopbarMenu")
@@ -207,8 +203,8 @@ function Module:connectToTopbar()
 			end
 		end
 		
-		table.insert(self._connections, self._chromeFocused:connect(v57))
-		table.insert(self._connections, MenuIconSelectedSignal:connect(v57))
+		table.insert(self._connections, self._chromeFocused:connect(v55))
+		table.insert(self._connections, MenuIconSelectedSignal:connect(v55))
 	end
 end
 

@@ -1,14 +1,24 @@
-﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local UseTokensFunction = FoundationModule.Hooks.useTokens
+local TileShapeModule = require(AvatarWorkshop.Constants.TileShape)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), StateLayerAffordance (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), TileShapeModule (copy), StateLayerAffordance (copy)
 	local UseTokensResult = UseTokensFunction()
 	
-	return ReactModule.createElement(FoundationModule.View, { tag = "size-full auto-y aspect-1-1 radius-circle" }, {
+	return ReactModule.createElement(FoundationModule.View, {
+		tag = "radius-circle",
+		Size = UDim2.new(1, 0, 0, TileShapeModule.MAX_THUMBNAIL_HEIGHT),
+		aspectRatio = {
+			AspectRatio = 1,
+			AspectType = Enum.AspectType.FitWithinMaxSize,
+			DominantAxis = Enum.DominantAxis.Width
+		}
+	}, {
 		Color = ReactModule.createElement(FoundationModule.View, {
 			tag = "size-full radius-circle",
 			backgroundStyle = { Transparency = 0, Color3 = p1.color },

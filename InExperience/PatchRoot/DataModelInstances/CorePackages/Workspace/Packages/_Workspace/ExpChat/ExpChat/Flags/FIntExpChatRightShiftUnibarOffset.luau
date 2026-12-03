@@ -1,1 +1,1 @@
-﻿return game:DefineFastInt("ExpChatRightShiftUnibarOffset", 76)
+﻿return game:DefineFastInt("ExpChatRightShiftUnibarOffset", 70)

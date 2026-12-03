@@ -4,12 +4,14 @@ local LaunchGameFunction = require(Parent.GameLaunch).LaunchGame
 local FFlagDeferInExperienceRbxmDownload = require(Parent.SharedFlags).FFlagDeferInExperienceRbxmDownload
 local FFlagLuaAppFixLaunchGameSourceParam = require(Parent.SharedFlags).FFlagLuaAppFixLaunchGameSourceParam
 local FFlagSduiLaunchExperienceCheckPlayabilityBeforeLaunch = require(Parent.SharedFlags).FFlagSduiLaunchExperienceCheckPlayabilityBeforeLaunch
+local FFlagSduiActionsInheritPageSource = require(Parent.SharedFlags).FFlagSduiActionsInheritPageSource
 local SduiReportGamePlayIntentFunction = require(Parent.SduiSharedContent).sduiReportGamePlayIntent
 local LaunchUnlessNotPlayableFunction = require(Parent.GamePlayButton).LaunchUnlessNotPlayable
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local ExecuteActionFunction = SduiCoreSystemModule.executeAction
+local GetActionTelemetryFieldValueFunction = SduiCoreSystemModule.getActionTelemetryFieldValue
 local LaunchExperience = SduiActionType.LaunchExperience
 
 local function launchExperience(PlaceId, UniverseId, LaunchSource, ExperienceJoinData, AnalyticsContext, SduiContext)
@@ -31,7 +33,7 @@ local function launchExperience(PlaceId, UniverseId, LaunchSource, ExperienceJoi
 end
 
 return function(p1, AnalyticsContext, SduiContext, _)
-	-- upvalues: SduiErrorType (copy), LaunchExperience (copy), FFlagDeferInExperienceRbxmDownload (copy), CryoModule (copy), FFlagSduiLaunchExperienceCheckPlayabilityBeforeLaunch (copy), launchExperience (copy), SduiActionType (copy), ExecuteActionFunction (copy), LaunchUnlessNotPlayableFunction (copy), SduiReportGamePlayIntentFunction (copy), FFlagLuaAppFixLaunchGameSourceParam (copy), LaunchGameFunction (copy)
+	-- upvalues: SduiErrorType (copy), LaunchExperience (copy), FFlagSduiActionsInheritPageSource (copy), GetActionTelemetryFieldValueFunction (copy), FFlagDeferInExperienceRbxmDownload (copy), CryoModule (copy), FFlagSduiLaunchExperienceCheckPlayabilityBeforeLaunch (copy), launchExperience (copy), SduiActionType (copy), ExecuteActionFunction (copy), LaunchUnlessNotPlayableFunction (copy), SduiReportGamePlayIntentFunction (copy), FFlagLuaAppFixLaunchGameSourceParam (copy), LaunchGameFunction (copy)
 	local ActionParams = p1 and p1.actionParams or nil
 	
 	if ActionParams == nil then
@@ -56,6 +58,15 @@ return function(p1, AnalyticsContext, SduiContext, _)
 	end
 	local UniverseId = ActionParams.universeId
 	local LaunchSource = ActionParams.launchSource
+	
+	if FFlagSduiActionsInheritPageSource and (LaunchSource == nil or LaunchSource == "") then
+		local LaunchSource1 = GetActionTelemetryFieldValueFunction(p1, AnalyticsContext, "launchSource")
+		
+		if LaunchSource1 == nil or LaunchSource1 == "" then
+			LaunchSource1 = GetActionTelemetryFieldValueFunction(p1, AnalyticsContext, "channel")
+		end
+		LaunchSource = if LaunchSource1 == nil or LaunchSource1 == "" then nil else tostring(LaunchSource1)
+	end
 	local ExperienceJoinData = ActionParams.experienceJoinData
 	
 	if FFlagDeferInExperienceRbxmDownload then
@@ -76,7 +87,7 @@ return function(p1, AnalyticsContext, SduiContext, _)
 		end
 	elseif ActionParams.checkPlayabilityBeforeLaunch == true then
 		local function launch()
-			-- upvalues: launchExperience (upval), PlaceId (copy), UniverseId (copy), LaunchSource (copy), ExperienceJoinData (ref), AnalyticsContext (copy), SduiContext (copy)
+			-- upvalues: launchExperience (upval), PlaceId (copy), UniverseId (copy), LaunchSource (ref), ExperienceJoinData (ref), AnalyticsContext (copy), SduiContext (copy)
 			launchExperience(PlaceId, UniverseId, LaunchSource, ExperienceJoinData, AnalyticsContext, SduiContext)
 		end
 		

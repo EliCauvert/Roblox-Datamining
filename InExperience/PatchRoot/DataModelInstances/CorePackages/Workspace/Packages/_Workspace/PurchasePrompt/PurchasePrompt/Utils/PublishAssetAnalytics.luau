@@ -1,19 +1,18 @@
 ﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
-local IECFunnelContextIds = game:DefineFastFlag("IECFunnelContextIds", false)
 local ItemDetails = nil
 local ItemDetails1 = nil
 
 local function sendEvent(Section, Action, Element)
-	-- upvalues: RbxAnalyticsService (copy), ItemDetails (ref), ItemDetails1 (ref), IECFunnelContextIds (copy)
+	-- upvalues: RbxAnalyticsService (copy), ItemDetails (ref), ItemDetails1 (ref)
 	RbxAnalyticsService:SendEventDeferred("client", "publish_avatar_prompt", "iec_funnel_user_creation", {
 		section = Section,
 		action = Action,
 		element = Element,
 		itemType = ItemDetails,
 		itemSubType = ItemDetails1,
-		universeid = if IECFunnelContextIds then tostring(game.GameId) else nil,
-		placeid = if IECFunnelContextIds then tostring(game.PlaceId) else nil,
-		sessionid = if IECFunnelContextIds then RbxAnalyticsService:GetSessionId() else nil
+		universeid = tostring(game.GameId),
+		placeid = tostring(game.PlaceId),
+		sessionid = RbxAnalyticsService:GetSessionId()
 	})
 end
 

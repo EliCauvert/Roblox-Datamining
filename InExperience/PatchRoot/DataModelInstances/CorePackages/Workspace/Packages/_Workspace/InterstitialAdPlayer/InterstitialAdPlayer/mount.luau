@@ -9,6 +9,7 @@ local EnvironmentModule = require(InterstitialAdPlayer.Environment)
 local InterstitialAdPlayerContainerModule = require(InterstitialAdPlayer.Player.InterstitialAdPlayerContainer)
 local ProvidersModule = require(InterstitialAdPlayer.Providers)
 local _ = require(InterstitialAdPlayer.types)
+local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 
 local function _(Name, DisplayOrder, ScreenInsets)
 	-- upvalues: CoreGui (copy)
@@ -42,8 +43,8 @@ local function missingField(p1)
 end
 
 return {
-	mount = function(Host)
-		-- upvalues: missingField (copy), AdSessionModule (copy), CoreGui (copy), ReactRobloxModule (copy), ReactModule (copy), FoundationModule (copy), OverlayStyleLink (copy), ProvidersModule (copy), InterstitialAdPlayerContainerModule (copy), EnvironmentModule (copy)
+	mount = function(Host, p1)
+		-- upvalues: missingField (copy), AdSessionModule (copy), CoreGui (copy), ReactRobloxModule (copy), ReactModule (copy), FoundationModule (copy), OverlayStyleLink (copy), ProvidersModule (copy), InterstitialAdPlayerContainerModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), EnvironmentModule (copy)
 		local MissingFieldResult = missingField(Host.config)
 		
 		if MissingFieldResult then
@@ -73,7 +74,10 @@ return {
 			Root:render(ReactModule.createElement(FoundationModule.FoundationProvider, { overlayGui = InterstitialAdOverlay }, {
 				OverlayStyleLink = ReactModule.createElement(OverlayStyleLink, { overlayGui = InterstitialAdOverlay }),
 				Providers = ReactModule.createElement(ProvidersModule, nil, {
-					Player = ReactModule.createElement(InterstitialAdPlayerContainerModule, { host = Host, environment = EnvironmentModule.default() })
+					Player = ReactModule.createElement(InterstitialAdPlayerContainerModule, {
+						host = Host,
+						environment = if FFlagLuaAppStudioPrerollAdSimulationModule and p1 then p1 else EnvironmentModule.default()
+					})
 				})
 			}))
 			

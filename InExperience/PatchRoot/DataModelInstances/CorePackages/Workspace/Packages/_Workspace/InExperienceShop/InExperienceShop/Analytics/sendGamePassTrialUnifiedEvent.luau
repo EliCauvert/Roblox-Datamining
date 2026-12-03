@@ -8,8 +8,6 @@ local SendUnifiedEventLogFunction = AvatarExperienceAnalyticsModule.sendUnifiedE
 local GetShopUnifiedLoggingSurfaceModule = require(script.Parent.getShopUnifiedLoggingSurface)
 
 return {
-	successAction = 12,
-	failureAction = 13,
 	trialElement = "GAME_PASS_TRIAL",
 	send = function(p1)
 		-- upvalues: GetShopUnifiedLoggingSurfaceModule (copy), MarketplaceUnifiedItemType (copy), HttpService (copy), AvatarExperienceAnalyticsModule (copy), SendPassthroughUnifiedEventLogFunction (copy), SendUnifiedEventLogFunction (copy)
@@ -37,5 +35,7 @@ return {
 		end
 	end,
 	clickAction = MarketplaceUnifiedActionNumbers.UI_ELEMENT_CLICK,
-	impressionAction = MarketplaceUnifiedActionNumbers.UI_ELEMENT_IMPRESSION
+	impressionAction = MarketplaceUnifiedActionNumbers.UI_ELEMENT_IMPRESSION,
+	successAction = MarketplaceUnifiedActionNumbers.SUCCESS,
+	failureAction = MarketplaceUnifiedActionNumbers.FAILURE
 }

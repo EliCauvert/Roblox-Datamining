@@ -15,6 +15,7 @@ local CreatePendingFeedGetterModule = require(script.Parent.createPendingFeedGet
 local MomentsGetMomentsUserStoreModule = require(Parent.DataHydration.MomentsGetMomentsUserStore)
 local GetLocalUserIdModule = require(Moments.Utils.getLocalUserId)
 local FetchMomentsByIdsModule = require(script.Parent.fetchMomentsByIds)
+local DeferAvatarMomentFeedItemsModule = require(script.Parent.deferAvatarMomentFeedItems)
 local HydrateAvatarMomentFeedItemsModule = require(script.Parent.hydrateAvatarMomentFeedItems)
 local ShouldShowMomentInFeedModule = require(script.Parent.shouldShowMomentInFeed)
 local ReportUnavailableFeedItemModule = require(script.Parent.reportUnavailableFeedItem)
@@ -26,6 +27,7 @@ local FFlagMomentsOptimisticProfilePending = SharedFlagsModule.FFlagMomentsOptim
 local FFlagMomentsModeratedMomentPageModule = require(Moments.Flags.FFlagMomentsModeratedMomentPage)
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsRenderAvatarPostsInFeed = SharedFlagsModule.FFlagMomentsRenderAvatarPostsInFeed
+local FFlagMomentsDeferAvatarPostsHydration = SharedFlagsModule.FFlagMomentsDeferAvatarPostsHydration
 local FFlagMomentsCommentDeepLinks = SharedFlagsModule.FFlagMomentsCommentDeepLinks
 local MomentsGetMomentsCommentsStoreModule = if FFlagMomentsComments then require(Parent.DataHydration.MomentsGetMomentsCommentsStore) else nil
 local MomentStatus = require(Parent.MomentsTypes).Enums.MomentStatus
@@ -141,7 +143,7 @@ local function loadDeepLinkedMomentsForUnavailableDialog(Callback, DeepLinkedMom
 end
 
 return function(Callback, p2)
-	-- upvalues: MomentsGetMomentsTrendingStoreModule (copy), FFlagMomentsComments (copy), MomentsGetMomentsCommentsStoreModule (copy), GetDeepLinkStoreModule (copy), defaultFetchDeepLinkedMoments (copy), FFlagMomentsOptimisticProfilePending (copy), GetLocalUserIdModule (copy), CreatePendingFeedGetterModule (copy), MomentsGetMomentsUserStoreModule (copy), RecommendationSource (copy), GetReactionsStoreModule (copy), GetShareCountsStoreModule (copy), ShouldShowMomentInFeedModule (copy), FFlagMomentsCommentDeepLinks (copy), loadDeepLinkedMomentsForUnavailableDialog (copy), FFlagMomentsModeratedMomentPageModule (copy), makeUnavailableMomentItem (copy), Analytics (copy), ReportUnavailableFeedItemModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), HydrateAvatarMomentFeedItemsModule (copy), MomentsGetPostAssetStoreModule (copy)
+	-- upvalues: MomentsGetMomentsTrendingStoreModule (copy), FFlagMomentsComments (copy), MomentsGetMomentsCommentsStoreModule (copy), GetDeepLinkStoreModule (copy), defaultFetchDeepLinkedMoments (copy), FFlagMomentsOptimisticProfilePending (copy), GetLocalUserIdModule (copy), CreatePendingFeedGetterModule (copy), MomentsGetMomentsUserStoreModule (copy), RecommendationSource (copy), GetReactionsStoreModule (copy), GetShareCountsStoreModule (copy), ShouldShowMomentInFeedModule (copy), FFlagMomentsCommentDeepLinks (copy), loadDeepLinkedMomentsForUnavailableDialog (copy), FFlagMomentsModeratedMomentPageModule (copy), makeUnavailableMomentItem (copy), Analytics (copy), ReportUnavailableFeedItemModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsDeferAvatarPostsHydration (copy), DeferAvatarMomentFeedItemsModule (copy), MomentsGetPostAssetStoreModule (copy), HydrateAvatarMomentFeedItemsModule (copy)
 	local P18 = p2 or {}
 	local MomentsGetMomentsTrendingStoreModuleResult = if P18.trendingStore == nil then MomentsGetMomentsTrendingStoreModule(false) else P18.trendingStore
 	local CommentsStore = nil
@@ -171,7 +173,7 @@ return function(Callback, p2)
 		getPendingItems = GetPendingItems,
 		recommendationSource = RecommendationSource.Trending,
 		fetchAsync = function(p3)
-			-- upvalues: CommentsStore (ref), NextCursor (ref), P18 (copy), MomentsGetMomentsTrendingStoreModuleResult (copy), Callback (copy), GetReactionsStoreModule (upval), GetShareCountsStoreModule (upval), DeepLinkStore (copy), ShouldShowMomentInFeedModule (upval), FFlagMomentsCommentDeepLinks (upval), loadDeepLinkedMomentsForUnavailableDialog (upval), FetchDeepLinkedMoments (copy), DeepLinkFetchTimeoutSeconds (copy), FFlagMomentsModeratedMomentPageModule (upval), makeUnavailableMomentItem (upval), FFlagMomentsComments (upval), FFlagMomentsOptimisticProfilePending (upval), Analytics (upval), RecommendationSource (upval), ReportUnavailableFeedItemModule (upval), FFlagMomentsRenderAvatarPostsInFeed (upval), HydrateAvatarMomentFeedItemsModule (upval), MomentsGetPostAssetStoreModule (upval)
+			-- upvalues: CommentsStore (ref), NextCursor (ref), P18 (copy), MomentsGetMomentsTrendingStoreModuleResult (copy), Callback (copy), GetReactionsStoreModule (upval), GetShareCountsStoreModule (upval), DeepLinkStore (copy), ShouldShowMomentInFeedModule (upval), FFlagMomentsCommentDeepLinks (upval), loadDeepLinkedMomentsForUnavailableDialog (upval), FetchDeepLinkedMoments (copy), DeepLinkFetchTimeoutSeconds (copy), FFlagMomentsModeratedMomentPageModule (upval), makeUnavailableMomentItem (upval), FFlagMomentsComments (upval), FFlagMomentsOptimisticProfilePending (upval), Analytics (upval), RecommendationSource (upval), ReportUnavailableFeedItemModule (upval), FFlagMomentsRenderAvatarPostsInFeed (upval), FFlagMomentsDeferAvatarPostsHydration (upval), DeferAvatarMomentFeedItemsModule (upval), MomentsGetPostAssetStoreModule (upval), HydrateAvatarMomentFeedItemsModule (upval)
 			local OwnerGeneration = if CommentsStore == nil then nil else CommentsStore.getOwnerGeneration(false)
 			local SignalTracker = P18.signalTracker
 			local v2, v3 = MomentsGetMomentsTrendingStoreModuleResult.getTrending(Callback(false), p3 or NextCursor, if SignalTracker then SignalTracker:getSignalsPayload() else nil):await()
@@ -200,7 +202,7 @@ return function(Callback, p2)
 			end
 			GetReactionsStoreModule(false).setBatchReactionCounts(v3.reactionsByMomentId or {})
 			GetShareCountsStoreModule(false).setBatchShareCounts(v3.shareInfoByMomentId or {})
-			local List = {}
+			local HydrateAvatarMomentFeedItemsModuleResult = {}
 			local Callback1: (() -> ())? = nil
 			local MomentId = nil
 			local MomentId1 = nil
@@ -234,7 +236,7 @@ return function(Callback, p2)
 					local FeedItemId = nil
 					
 					if Moment ~= nil and ShouldShowMomentInFeedModule(Moment) then
-						table.insert(List, { kind = "moment", moment = Moment })
+						table.insert(HydrateAvatarMomentFeedItemsModuleResult, { kind = "moment", moment = Moment })
 						MomentId = Moment.momentId
 						Flag = true
 						
@@ -251,11 +253,11 @@ return function(Callback, p2)
 							if CommentsByFeedItemId1 == nil then
 								v4 = v6
 							else
-								local V81 = v6 or {}
+								local V83 = v6 or {}
 								for i1, value1 in CommentsByFeedItemId1 do
-									V81[i1] = value1
+									V83[i1] = value1
 								end
-								v4 = V81
+								v4 = V83
 							end
 							if DeepLinkedMomentsForUnavailableDialog.reactionsByMomentId then
 								GetReactionsStoreModule(false).setBatchReactionCounts(DeepLinkedMomentsForUnavailableDialog.reactionsByMomentId)
@@ -272,7 +274,7 @@ return function(Callback, p2)
 									IsFeedItemIdMatch = RecommendationMetadata ~= nil and RecommendationMetadata.feedItemId == DeepLinkedMomentId
 								end
 								if ShouldShowMomentInFeedModule(moment2) and IsFeedItemIdMatch then
-									table.insert(List, { kind = "moment", moment = moment2 })
+									table.insert(HydrateAvatarMomentFeedItemsModuleResult, { kind = "moment", moment = moment2 })
 									Flag = true
 									
 									if FFlagMomentsCommentDeepLinks then
@@ -283,7 +285,7 @@ return function(Callback, p2)
 							v5 = not Flag
 							
 							if FFlagMomentsModeratedMomentPageModule and v5 then
-								table.insert(List, (makeUnavailableMomentItem(DeepLinkedMomentId, DeepLinkedMomentsForUnavailableDialog.moments, v3.moments)))
+								table.insert(HydrateAvatarMomentFeedItemsModuleResult, (makeUnavailableMomentItem(DeepLinkedMomentId, DeepLinkedMomentsForUnavailableDialog.moments, v3.moments)))
 							end
 						end
 					end
@@ -316,13 +318,13 @@ return function(Callback, p2)
 					CommentsStore1.upsertMomentComments(v4, OwnerGeneration)
 				end
 			end
-			local Entry = List[1]
+			local HydrateAvatarMomentFeedItemsModuleResultEntry = HydrateAvatarMomentFeedItemsModuleResult[1]
 			
-			if FFlagMomentsOptimisticProfilePending and p3 == nil and Entry ~= nil then
-				if Entry.kind == "moment" then
-					MomentId1 = Entry.moment.momentId
-				elseif Entry.kind == "unavailableMoment" then
-					MomentId1 = Entry.targetId
+			if FFlagMomentsOptimisticProfilePending and p3 == nil and HydrateAvatarMomentFeedItemsModuleResultEntry ~= nil then
+				if HydrateAvatarMomentFeedItemsModuleResultEntry.kind == "moment" then
+					MomentId1 = HydrateAvatarMomentFeedItemsModuleResultEntry.moment.momentId
+				elseif HydrateAvatarMomentFeedItemsModuleResultEntry.kind == "unavailableMoment" then
+					MomentId1 = HydrateAvatarMomentFeedItemsModuleResultEntry.targetId
 				end
 			end
 			for _, moment in v3.moments do
@@ -330,17 +332,21 @@ return function(Callback, p2)
 				
 				if MomentId == nil or moment.momentId ~= MomentId then
 					if ShouldShowMomentInFeedModule(moment) then
-						table.insert(List, { kind = "moment", moment = moment })
+						table.insert(HydrateAvatarMomentFeedItemsModuleResult, { kind = "moment", moment = moment })
 					else
 						ReportUnavailableFeedItemModule(moment, RecommendationSource.Trending)
 					end
 				end
 			end
 			if FFlagMomentsRenderAvatarPostsInFeed then
-				List = HydrateAvatarMomentFeedItemsModule(List, P18.postAssetStore or MomentsGetPostAssetStoreModule(false))
+				if FFlagMomentsDeferAvatarPostsHydration then
+					DeferAvatarMomentFeedItemsModule(HydrateAvatarMomentFeedItemsModuleResult, P18.postAssetStore or MomentsGetPostAssetStoreModule(false))
+				else
+					HydrateAvatarMomentFeedItemsModuleResult = HydrateAvatarMomentFeedItemsModule(HydrateAvatarMomentFeedItemsModuleResult, P18.postAssetStore or MomentsGetPostAssetStoreModule(false))
+				end
 			end
 			return {
-				items = List,
+				items = HydrateAvatarMomentFeedItemsModuleResult,
 				initialMomentId = MomentId1,
 				nextCursor = v3.nextCursor,
 				onAccepted = Callback1

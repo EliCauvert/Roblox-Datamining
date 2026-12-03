@@ -33,9 +33,6 @@
 				MICROPHONE_MUTED = "microphone-slash",
 				HEADPHONE_NEW = "headphones",
 				HEADPHONE_MUTED_NEW = "headphones-slash",
-				HEADPHONE_LEGACY = "icons/controls/headphone",
-				HEADPHONE_MUTED_LEGACY = "icons/controls/headphoneDeafen",
-				INVITE_FRIENDS_LEGACY = "icons/actions/friends/friendInvite",
 				INVITE_FRIENDS_NEW = "person-arrow-from-bottom-right"
 			}
 		},
@@ -52,14 +49,9 @@
 			},
 			ICON = {
 				ADD_FRIEND_NEW = "person-plus",
-				ADD_FRIEND_LEGACY = "icons/actions/friends/friendAdd",
 				BLOCK_NEW = "circle-slash",
-				BLOCK_LEGACY = "icons/actions/block",
-				FRIEND_LEGACY = "icons/menu/friends",
 				FRIEND_NEW = "two-people",
-				REPORT_PLAYER_LEGACY = "icons/actions/feedback",
 				REPORT_PLAYER_NEW = "speech-bubble-exclamation",
-				INSPECT_LEGACY = "icons/actions/zoomIn",
 				INSPECT_NEW = "magnifying-glass-plus",
 				REPORT_PLAYER_FLAG = require(script:FindFirstAncestor("PeopleReactView").Parent.Foundation).Enums.IconName.Flag
 			}

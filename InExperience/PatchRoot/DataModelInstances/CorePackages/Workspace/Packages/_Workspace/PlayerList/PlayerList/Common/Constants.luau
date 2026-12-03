@@ -1,4 +1,5 @@
 ﻿return {
+	PLAYER_LIST_MENU = if game:DefineFastFlag("PlayerListAddPlayerListMenuConstant", false) then "PlayerListMenu" else nil,
 	SELECTED_TITLE_PLAYER_ID = -1,
 	HEADER_HEIGHT = 36,
 	COLUMN_HEADER_HEIGHT = 22,

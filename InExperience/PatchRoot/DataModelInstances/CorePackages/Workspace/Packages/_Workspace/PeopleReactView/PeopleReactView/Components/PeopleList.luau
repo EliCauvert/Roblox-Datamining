@@ -5,32 +5,25 @@ local PeopleServiceModule = require(Parent.PeopleService)
 local SignalsReactModule = require(Parent.SignalsReact)
 local View = require(Parent.Foundation).View
 local UseSignalStateFunction = SignalsReactModule.useSignalState
-local PersonRowModule = require(PeopleReactView.Components.List.PersonRow)
 local LazyPersonRowModule = require(PeopleReactView.Components.List.LazyPersonRow)
 local _ = require(PeopleReactView.Stores.GetScrollingFrameStore)
-local FlagsService = PeopleServiceModule.getService("Flags")
-local GetFFlagAddPeoplePageCardLayoutFunction = FlagsService.GetFFlagAddPeoplePageCardLayout
-local FFlagEnablePeopleListLazyRender = FlagsService.FFlagEnablePeopleListLazyRender
+local GetFFlagAddPeoplePageCardLayoutFunction = PeopleServiceModule.getService("Flags").GetFFlagAddPeoplePageCardLayout
 
 local function MemoizedPersonRow(p1)
-	-- upvalues: ReactModule (copy), FFlagEnablePeopleListLazyRender (copy), LazyPersonRowModule (copy), PersonRowModule (copy)
+	-- upvalues: ReactModule (copy), LazyPersonRowModule (copy)
 	return ReactModule.useMemo(function()
-		-- upvalues: FFlagEnablePeopleListLazyRender (upval), ReactModule (upval), LazyPersonRowModule (upval), p1 (copy), PersonRowModule (upval)
-		return if FFlagEnablePeopleListLazyRender then ReactModule.createElement(LazyPersonRowModule, {
+		-- upvalues: ReactModule (upval), LazyPersonRowModule (upval), p1 (copy)
+		return (ReactModule.createElement(LazyPersonRowModule, {
 			key = tostring(p1.person.UserId),
 			person = p1.person,
 			layoutOrder = p1.index,
 			scrollingFrameStore = p1.scrollingFrameStore
-		}) else ReactModule.createElement(PersonRowModule, {
-			key = tostring(p1.person.UserId),
-			person = p1.person,
-			layoutOrder = p1.index
-		})
+		}))
 	end, { p1.person.UserId, p1.index, p1.scrollingFrameStore })
 end
 
 local function buildPersonRows(List, Current, Current1, ScrollingFrameStore)
-	-- upvalues: ReactModule (copy), MemoizedPersonRow (copy), FFlagEnablePeopleListLazyRender (copy)
+	-- upvalues: ReactModule (copy), MemoizedPersonRow (copy)
 	local Elements = {}
 	local t = {}
 	local v1 = 0
@@ -68,7 +61,7 @@ local function buildPersonRows(List, Current, Current1, ScrollingFrameStore)
 			Elements[Player1.UserId] = ReactModule.createElement(MemoizedPersonRow, {
 				person = Player1,
 				index = Floored,
-				scrollingFrameStore = if FFlagEnablePeopleListLazyRender then ScrollingFrameStore else nil
+				scrollingFrameStore = ScrollingFrameStore
 			})
 			t[Player1.UserId] = Floored
 			v1 = Floored
@@ -78,14 +71,14 @@ local function buildPersonRows(List, Current, Current1, ScrollingFrameStore)
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: ReactModule (copy), PeopleServiceModule (copy), UseSignalStateFunction (copy), buildPersonRows (copy), FFlagEnablePeopleListLazyRender (copy), View (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy)
+	-- upvalues: ReactModule (copy), PeopleServiceModule (copy), UseSignalStateFunction (copy), buildPersonRows (copy), View (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef({})
 	local UseRefResult2 = ReactModule.useRef({})
 	UseRefResult1.current, UseRefResult2.current = buildPersonRows(UseSignalStateFunction(ReactModule.useMemo(function()
 		-- upvalues: PeopleServiceModule (upval)
 		return PeopleServiceModule.getService("PeopleListStore")
-	end, {}).people), UseRefResult1.current, UseRefResult2.current, if FFlagEnablePeopleListLazyRender then Frame.scrollingFrameStore else nil)
+	end, {}).people), UseRefResult1.current, UseRefResult2.current, Frame.scrollingFrameStore)
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y col gap-small",

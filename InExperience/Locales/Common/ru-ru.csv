@@ -40,6 +40,7 @@ Amp.Upsell.Title.AskYourParent,Спроси родителей
 Amp.Upsell.Title.RequestSent,Запрос отправлен
 Authentication.AccountSwitch.Action.SwitchAccount,Переключить аккаунт
 Authentication.CrossDevice.Heading.QuickLogin,Быстрый вход
+Authentication.Login.Action.DownloadNow,Загрузить сейчас
 Authentication.Login.Action.QuickSignIn,
 Authentication.Login.Action.Save,Сохранить
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,Выполни выход из Roblox для смены аккаунта для {platformAccountName}
@@ -2722,6 +2723,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Поделиться в чате...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Поделиться этим событием
 Feature.VirtualEvents.UnfollowEvent,Отписаться от события
+Feature.VotingPanel.Label.BuyGamePassMessage,"Необходимо иметь этот пропуск, чтобы голосовать за него."
 IAPExperience.BuyRobux.Alert.SuccessfulMessage,Успешная покупка Robux!
 IAPExperience.BuyRobux.Banner.Text,Robux позволяет покупать обновления для аватара или специальные способности в плейсах
 IAPExperience.BuyRobux.Banner.Title,Разблокировать Roblox

@@ -1,4 +1,5 @@
-﻿local Parent = script:FindFirstAncestor("ExperienceStoreServerDrivenUi").Parent
+﻿local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
+local Parent = ExperienceStoreServerDrivenUi.Parent
 local CentralOverlayModule = require(Parent.CentralOverlay)
 local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
 local SetCentralOverlayFunction = CentralOverlayModule.Actions.SetCentralOverlay
@@ -11,10 +12,11 @@ local GetSduiPageEntrySnackbarStoreFunction = require(Parent.SduiSharedUtilities
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiActionType = SduiCoreSystemModule.SduiActionType
+local FFlagGameItemDetailsHideErrorSnackbarIconModule = require(ExperienceStoreServerDrivenUi.Flags.FFlagGameItemDetailsHideErrorSnackbarIcon)
 local Effects = {}
 
 local function showSnackbarIfRevokeFails(p1, p2)
-	-- upvalues: DataHydrationModule (copy), Effects (copy), SignalsModule (copy), GetSduiPageEntrySnackbarStoreFunction (copy), FoundationModule (copy), SduiErrorType (copy), SduiActionType (copy)
+	-- upvalues: DataHydrationModule (copy), Effects (copy), SignalsModule (copy), GetSduiPageEntrySnackbarStoreFunction (copy), FFlagGameItemDetailsHideErrorSnackbarIconModule (copy), FoundationModule (copy), SduiErrorType (copy), SduiActionType (copy)
 	local RevokeOwnershipResult = DataHydrationModule.Game.getGamePassStore(false).revokeOwnership(p1)
 	local t = {}
 	local Flag = false
@@ -31,7 +33,7 @@ local function showSnackbarIfRevokeFails(p1, p2)
 	end
 	
 	local Effect: () -> () = SignalsModule.createEffect(function(p3)
-		-- upvalues: RevokeOwnershipResult (copy), Flag (ref), Effects (upval), t (copy), p2 (copy), GetSduiPageEntrySnackbarStoreFunction (upval), FoundationModule (upval), SduiErrorType (upval), SduiActionType (upval)
+		-- upvalues: RevokeOwnershipResult (copy), Flag (ref), Effects (upval), t (copy), p2 (copy), GetSduiPageEntrySnackbarStoreFunction (upval), FFlagGameItemDetailsHideErrorSnackbarIconModule (upval), FoundationModule (upval), SduiErrorType (upval), SduiActionType (upval)
 		local RevokeOwnershipResultResult = RevokeOwnershipResult(p3)
 		
 		if RevokeOwnershipResultResult == nil then return end
@@ -46,10 +48,10 @@ local function showSnackbarIfRevokeFails(p1, p2)
 		
 		if RevokeOwnershipResultResult.type == "error" and ConfigKey then
 			local Success, Result = pcall(function()
-				-- upvalues: GetSduiPageEntrySnackbarStoreFunction (upval), ConfigKey (copy), p2 (upval), FoundationModule (upval)
+				-- upvalues: GetSduiPageEntrySnackbarStoreFunction (upval), ConfigKey (copy), p2 (upval), FFlagGameItemDetailsHideErrorSnackbarIconModule (upval), FoundationModule (upval)
 				GetSduiPageEntrySnackbarStoreFunction().show(ConfigKey, {
 					title = p2.dependencies.localization:Format("Feature.Item.Message.ItemNotDeleted"),
-					icon = FoundationModule.Enums.IconName.X
+					icon = if FFlagGameItemDetailsHideErrorSnackbarIconModule then nil else FoundationModule.Enums.IconName.X
 				})
 			end)
 			

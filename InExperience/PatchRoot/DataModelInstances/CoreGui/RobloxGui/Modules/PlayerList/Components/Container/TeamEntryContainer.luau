@@ -1,30 +1,23 @@
 ﻿local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local ReactModule = require(CorePackages.Packages.React)
+local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local _ = require(CorePackages.Workspace.Packages.LeaderboardStore)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
 local GameTranslatorModule = require(CoreGui:WaitForChild("RobloxGui").Modules.GameTranslator)
-local UseLeaderboardStoreFunction = require(CorePackages.Workspace.Packages.PlayerList).Hooks.useLeaderboardStore
+local UseLeaderboardStoreFunction = PlayerListModule.Hooks.useLeaderboardStore
 local TeamEntryViewModule = require(script.Parent.Parent.Parent.Components.PresentationCommon.TeamEntryView)
-local FFlagPlayerListFixLeaderstatsStacking = require(CorePackages.Workspace.Packages.SharedFlags).FFlagPlayerListFixLeaderstatsStacking
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseLeaderboardStoreFunction (copy), SignalsReactModule (copy), GameTranslatorModule (copy), CoreGui (copy), FFlagPlayerListFixLeaderstatsStacking (copy), ReactModule (copy), TeamEntryViewModule (copy)
-	local GameStatsList = UseLeaderboardStoreFunction().getGameStatsList()
-	local Stats = p1.teamData.stats
-	local UseSignalStateResult = if FFlagPlayerListFixLeaderstatsStacking then nil else SignalsReactModule.useSignalState(GameStatsList.getCount)
-	local UseSignalStateResult1 = if FFlagPlayerListFixLeaderstatsStacking then nil else SignalsReactModule.useSignalState(Stats.getCount)
-	
+	-- upvalues: UseLeaderboardStoreFunction (copy), SignalsReactModule (copy), GameTranslatorModule (copy), CoreGui (copy), ReactModule (copy), TeamEntryViewModule (copy)
 	return ReactModule.createElement(TeamEntryViewModule, {
 		teamName = SignalsReactModule.useSignalBinding(function(p2)
 			-- upvalues: GameTranslatorModule (upval), CoreGui (upval), p1 (copy)
 			return GameTranslatorModule:TranslateGameText(CoreGui, p1.teamData.name(p2))
 		end),
 		teamColor = SignalsReactModule.useSignalState(p1.teamData.color),
-		gameStatsCount = if FFlagPlayerListFixLeaderstatsStacking then nil else UseSignalStateResult,
-		teamStatsCount = if FFlagPlayerListFixLeaderstatsStacking then nil else UseSignalStateResult1,
-		gameStats = GameStatsList,
-		teamStats = Stats,
+		gameStats = UseLeaderboardStoreFunction().getGameStatsList(),
+		teamStats = p1.teamData.stats,
 		size = p1.size,
 		entrySizeX = p1.entrySizeX,
 		layoutOrder = p1.layoutOrder,

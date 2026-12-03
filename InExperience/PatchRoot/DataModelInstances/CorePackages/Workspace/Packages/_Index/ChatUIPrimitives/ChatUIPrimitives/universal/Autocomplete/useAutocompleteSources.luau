@@ -6,6 +6,7 @@ local TextBoxRangeModule = require(script.Parent.textBoxRange)
 local UseAutocompleteKeyboardNavigationModule = require(script.Parent.useAutocompleteKeyboardNavigation)
 local FFlagExpChatAutocompleteRematchOnCursorMoveModule = require(ChatUIPrimitives.Flags.FFlagExpChatAutocompleteRematchOnCursorMove)
 local FFlagExpChatComposerReportFocusAfterPickModule = require(ChatUIPrimitives.Flags.FFlagExpChatComposerReportFocusAfterPick)
+local FFlagExpChatAutocompleteResyncKeyboardOnPickModule = require(ChatUIPrimitives.Flags.FFlagExpChatAutocompleteResyncKeyboardOnPick)
 local config = {
 	activated = false,
 	selectedIndex = 0,
@@ -41,6 +42,16 @@ local _ = function(p1)
 	return t
 end
 
+local _ = function(TextBox): boolean
+	if TextBox:IsFocused() then
+		TextBox:ReleaseFocus()
+		
+		return true
+	else
+		return false
+	end
+end
+
 local _ = function(p2, p3)
 	if #p2 <= p3 then
 		return p2
@@ -54,7 +65,7 @@ local _ = function(p2, p3)
 end
 
 return function(p4, Current, p5, Current1)
-	-- upvalues: ReactModule (copy), config (copy), TextBoxRangeModule (copy), FFlagExpChatAutocompleteRematchOnCursorMoveModule (copy), FFlagExpChatComposerReportFocusAfterPickModule (copy), UseAutocompleteKeyboardNavigationModule (copy), AssertUniqueSourceIdsModule (copy)
+	-- upvalues: ReactModule (copy), config (copy), TextBoxRangeModule (copy), FFlagExpChatAutocompleteRematchOnCursorMoveModule (copy), FFlagExpChatComposerReportFocusAfterPickModule (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (copy), UseAutocompleteKeyboardNavigationModule (copy), AssertUniqueSourceIdsModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(config)
 	local UseRefResult = ReactModule.useRef(UseStateResult)
 	UseRefResult.current = UseStateResult
@@ -92,10 +103,10 @@ return function(p4, Current, p5, Current1)
 		return UseRefResult4.current
 	end
 	
-	local _ = function(p6)
-		-- upvalues: UseRefResult6 (copy), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (copy), p4 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (copy)
+	local _ = function(p6, Flag)
+		-- upvalues: UseRefResult6 (copy), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (copy), p4 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), UseRefResult9 (copy)
 		task.defer(function()
-			-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), p6 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (upval)
+			-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), p6 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), Flag (copy), UseRefResult9 (upval)
 			UseRefResult6.current = false
 			
 			if FFlagExpChatAutocompleteRematchOnCursorMoveModule then
@@ -109,7 +120,7 @@ return function(p4, Current, p5, Current1)
 			if p6 ~= nil then
 				TextBoxRangeModule.placeCursor(Current, p6)
 			end
-			if FFlagExpChatComposerReportFocusAfterPickModule then
+			if FFlagExpChatComposerReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule and Flag then
 				local CurrentFunction: () -> () = UseRefResult9.current
 				
 				if CurrentFunction ~= nil and Current:IsFocused() then
@@ -120,7 +131,7 @@ return function(p4, Current, p5, Current1)
 	end
 	
 	local function commitRow(SelectedIndex): boolean
-		-- upvalues: UseRefResult (copy), p4 (copy), UseRefResult6 (copy), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (copy), UseRefResult2 (copy), UseRefResult4 (copy), UseStateResult2 (copy), config (upval), UseRefResult1 (copy)
+		-- upvalues: UseRefResult (copy), p4 (copy), UseRefResult6 (copy), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), UseRefResult9 (copy), UseRefResult2 (copy), UseRefResult4 (copy), UseStateResult2 (copy), config (upval), UseRefResult1 (copy)
 		local Current = UseRefResult.current
 		local Row = Current.rows[SelectedIndex]
 		local Current1 = p4.current
@@ -128,8 +139,9 @@ return function(p4, Current, p5, Current1)
 		if Row == nil or Current1 == nil then
 			UseRefResult6.current = true
 			local v1 = nil
+			local Flag = nil
 			task.defer(function()
-				-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), v1 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (upval)
+				-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), v1 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), Flag (copy), UseRefResult9 (upval)
 				UseRefResult6.current = false
 				
 				if FFlagExpChatAutocompleteRematchOnCursorMoveModule then
@@ -143,7 +155,7 @@ return function(p4, Current, p5, Current1)
 				if v1 ~= nil then
 					TextBoxRangeModule.placeCursor(Current, v1)
 				end
-				if FFlagExpChatComposerReportFocusAfterPickModule then
+				if FFlagExpChatComposerReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule and Flag then
 					local CurrentFunction: () -> () = UseRefResult9.current
 					
 					if CurrentFunction ~= nil and Current:IsFocused() then
@@ -160,8 +172,9 @@ return function(p4, Current, p5, Current1)
 		if Section == nil or CurrentEntry == nil then
 			UseRefResult6.current = true
 			local v2 = nil
+			local Flag1 = nil
 			task.defer(function()
-				-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), v2 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (upval)
+				-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), v2 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), Flag1 (copy), UseRefResult9 (upval)
 				UseRefResult6.current = false
 				
 				if FFlagExpChatAutocompleteRematchOnCursorMoveModule then
@@ -175,7 +188,7 @@ return function(p4, Current, p5, Current1)
 				if v2 ~= nil then
 					TextBoxRangeModule.placeCursor(Current, v2)
 				end
-				if FFlagExpChatComposerReportFocusAfterPickModule then
+				if FFlagExpChatComposerReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule and Flag1 then
 					local CurrentFunction: () -> () = UseRefResult9.current
 					
 					if CurrentFunction ~= nil and Current:IsFocused() then
@@ -202,8 +215,9 @@ return function(p4, Current, p5, Current1)
 				end
 				Current21 = UseRefResult4.current
 			until true
+			local Flag2 = nil
 			task.defer(function()
-				-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), Current21 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (upval)
+				-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), Current21 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), Flag2 (copy), UseRefResult9 (upval)
 				UseRefResult6.current = false
 				
 				if FFlagExpChatAutocompleteRematchOnCursorMoveModule then
@@ -217,7 +231,7 @@ return function(p4, Current, p5, Current1)
 				if Current21 ~= nil then
 					TextBoxRangeModule.placeCursor(Current, Current21)
 				end
-				if FFlagExpChatComposerReportFocusAfterPickModule then
+				if FFlagExpChatComposerReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule and Flag2 then
 					local CurrentFunction: () -> () = UseRefResult9.current
 					
 					if CurrentFunction ~= nil and Current:IsFocused() then
@@ -229,13 +243,25 @@ return function(p4, Current, p5, Current1)
 			return true
 		elseif v3.kind == "insert" then
 			UseRefResult6.current = true
+			local Flag3 = nil
+			
+			if FFlagExpChatAutocompleteResyncKeyboardOnPickModule then
+				if Current1:IsFocused() then
+					Current1:ReleaseFocus()
+					Flag3 = true
+				else
+					Flag3 = false
+				end
+			else
+				Flag3 = nil
+			end
 			local SpliceResult, SpliceResult2 = TextBoxRangeModule.splice(Current1, Section.replaceStart, Section.replaceFinish, v3.text)
 			
 			if SpliceResult then
 				UseStateResult2(config)
 			end
 			task.defer(function()
-				-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), SpliceResult2 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (upval)
+				-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), SpliceResult2 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), Flag3 (copy), UseRefResult9 (upval)
 				UseRefResult6.current = false
 				
 				if FFlagExpChatAutocompleteRematchOnCursorMoveModule then
@@ -249,7 +275,7 @@ return function(p4, Current, p5, Current1)
 				if SpliceResult2 ~= nil then
 					TextBoxRangeModule.placeCursor(Current, SpliceResult2)
 				end
-				if FFlagExpChatComposerReportFocusAfterPickModule then
+				if FFlagExpChatComposerReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule and Flag3 then
 					local CurrentFunction: () -> () = UseRefResult9.current
 					
 					if CurrentFunction ~= nil and Current:IsFocused() then
@@ -260,16 +286,17 @@ return function(p4, Current, p5, Current1)
 			
 			return SpliceResult == true
 		elseif v3.kind == "sendDraft" then
-			local Current3 = UseRefResult1.current
-			local OnAction = if Current3 == nil then nil else Current3.onAction
+			local Current4 = UseRefResult1.current
+			local OnAction = if Current4 == nil then nil else Current4.onAction
 			
 			if OnAction ~= nil and OnAction(v3) then
 				UseRefResult6.current = true
 				Current1.Text = ""
 				UseStateResult2(config)
 				local v4 = 1
+				local Flag4 = nil
 				task.defer(function()
-					-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), v4 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (upval)
+					-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), v4 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), Flag4 (copy), UseRefResult9 (upval)
 					UseRefResult6.current = false
 					
 					if FFlagExpChatAutocompleteRematchOnCursorMoveModule then
@@ -283,7 +310,7 @@ return function(p4, Current, p5, Current1)
 					if v4 ~= nil then
 						TextBoxRangeModule.placeCursor(Current, v4)
 					end
-					if FFlagExpChatComposerReportFocusAfterPickModule then
+					if FFlagExpChatComposerReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule and Flag4 then
 						local CurrentFunction: () -> () = UseRefResult9.current
 						
 						if CurrentFunction ~= nil and Current:IsFocused() then
@@ -294,50 +321,11 @@ return function(p4, Current, p5, Current1)
 				
 				return true
 			end
-			local Current5 = p4.current
-			local Current6 = nil
-			repeat
-				if Current5 ~= nil then
-					local Cursor = TextBoxRangeModule.readCursor(Current5)
-					
-					if Cursor ~= nil then
-						Current6 = Cursor
-						break
-					end
-				end
-				Current6 = UseRefResult4.current
-			until true
-			task.defer(function()
-				-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), Current6 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (upval)
-				UseRefResult6.current = false
-				
-				if FFlagExpChatAutocompleteRematchOnCursorMoveModule then
-					UseRefResult7.current = 0
-				end
-				local Current = p4.current
-				
-				if Current == nil then return end
-				Current:CaptureFocus()
-				
-				if Current6 ~= nil then
-					TextBoxRangeModule.placeCursor(Current, Current6)
-				end
-				if FFlagExpChatComposerReportFocusAfterPickModule then
-					local CurrentFunction: () -> () = UseRefResult9.current
-					
-					if CurrentFunction ~= nil and Current:IsFocused() then
-						CurrentFunction()
-					end
-				end
-			end)
-			
-			return true
-		else
-			local Current4 = p4.current
+			local Current6 = p4.current
 			local Current7 = nil
 			repeat
-				if Current4 ~= nil then
-					local Cursor = TextBoxRangeModule.readCursor(Current4)
+				if Current6 ~= nil then
+					local Cursor = TextBoxRangeModule.readCursor(Current6)
 					
 					if Cursor ~= nil then
 						Current7 = Cursor
@@ -346,8 +334,9 @@ return function(p4, Current, p5, Current1)
 				end
 				Current7 = UseRefResult4.current
 			until true
+			local Flag5 = nil
 			task.defer(function()
-				-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), Current7 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (upval)
+				-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), Current7 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), Flag5 (copy), UseRefResult9 (upval)
 				UseRefResult6.current = false
 				
 				if FFlagExpChatAutocompleteRematchOnCursorMoveModule then
@@ -361,7 +350,47 @@ return function(p4, Current, p5, Current1)
 				if Current7 ~= nil then
 					TextBoxRangeModule.placeCursor(Current, Current7)
 				end
-				if FFlagExpChatComposerReportFocusAfterPickModule then
+				if FFlagExpChatComposerReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule and Flag5 then
+					local CurrentFunction: () -> () = UseRefResult9.current
+					
+					if CurrentFunction ~= nil and Current:IsFocused() then
+						CurrentFunction()
+					end
+				end
+			end)
+			
+			return true
+		else
+			local Current5 = p4.current
+			local Current3 = nil
+			repeat
+				if Current5 ~= nil then
+					local Cursor = TextBoxRangeModule.readCursor(Current5)
+					
+					if Cursor ~= nil then
+						Current3 = Cursor
+						break
+					end
+				end
+				Current3 = UseRefResult4.current
+			until true
+			local Flag6 = nil
+			task.defer(function()
+				-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), Current3 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), Flag6 (copy), UseRefResult9 (upval)
+				UseRefResult6.current = false
+				
+				if FFlagExpChatAutocompleteRematchOnCursorMoveModule then
+					UseRefResult7.current = 0
+				end
+				local Current = p4.current
+				
+				if Current == nil then return end
+				Current:CaptureFocus()
+				
+				if Current3 ~= nil then
+					TextBoxRangeModule.placeCursor(Current, Current3)
+				end
+				if FFlagExpChatComposerReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule and Flag6 then
 					local CurrentFunction: () -> () = UseRefResult9.current
 					
 					if CurrentFunction ~= nil and Current:IsFocused() then
@@ -375,7 +404,7 @@ return function(p4, Current, p5, Current1)
 	end
 	
 	local UseResult = ReactModule.useCallback(function(Text)
-		-- upvalues: UseRefResult6 (copy), UseRefResult1 (copy), UseRefResult (copy), UseStateResult2 (copy), config (upval), p4 (copy), TextBoxRangeModule (upval), UseRefResult4 (copy), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (copy), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (copy)
+		-- upvalues: UseRefResult6 (copy), UseRefResult1 (copy), UseRefResult (copy), UseStateResult2 (copy), config (upval), p4 (copy), TextBoxRangeModule (upval), UseRefResult4 (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (copy), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (copy)
 		if UseRefResult6.current then return end
 		local Current = UseRefResult1.current
 		
@@ -398,6 +427,7 @@ return function(p4, Current, p5, Current1)
 			
 			if Current3 ~= nil then
 				local SpliceResult2 = nil
+				local Flag = nil
 				for _, source in Current.sources do
 					local NoMatchCompletion = source.matchCompletion == nil
 					local MatchCompletionResult = nil
@@ -408,41 +438,62 @@ return function(p4, Current, p5, Current1)
 					end
 					if not NoMatchCompletion then
 						UseRefResult6.current = true
+						
+						if FFlagExpChatAutocompleteResyncKeyboardOnPickModule then
+							if Current3:IsFocused() then
+								Current3:ReleaseFocus()
+								Flag = true
+							else
+								Flag = false
+							end
+						else
+							Flag = nil
+						end
 						local SpliceResult
 						SpliceResult, SpliceResult2 = TextBoxRangeModule.splice(Current3, MatchCompletionResult.replaceStart, MatchCompletionResult.replaceFinish, MatchCompletionResult.replacement)
 						
-						if not SpliceResult then
-							UseRefResult6.current = false
-							continue
-						end
-						if UseRefResult.current.activated then
-							UseStateResult2(config)
-						end
-						task.defer(function()
-							-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), SpliceResult2 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), UseRefResult9 (upval)
-							UseRefResult6.current = false
-							
-							if FFlagExpChatAutocompleteRematchOnCursorMoveModule then
-								UseRefResult7.current = 0
+						if SpliceResult then
+							if UseRefResult.current.activated then
+								UseStateResult2(config)
 							end
-							local Current = p4.current
+							task.defer(function()
+								-- upvalues: UseRefResult6 (upval), FFlagExpChatAutocompleteRematchOnCursorMoveModule (upval), UseRefResult7 (upval), p4 (upval), SpliceResult2 (copy), TextBoxRangeModule (upval), FFlagExpChatComposerReportFocusAfterPickModule (upval), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (upval), Flag (copy), UseRefResult9 (upval)
+								UseRefResult6.current = false
+								
+								if FFlagExpChatAutocompleteRematchOnCursorMoveModule then
+									UseRefResult7.current = 0
+								end
+								local Current = p4.current
+								
+								if Current == nil then return end
+								Current:CaptureFocus()
+								
+								if SpliceResult2 ~= nil then
+									TextBoxRangeModule.placeCursor(Current, SpliceResult2)
+								end
+								if FFlagExpChatComposerReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule and Flag then
+									local CurrentFunction: () -> () = UseRefResult9.current
+									
+									if CurrentFunction ~= nil and Current:IsFocused() then
+										CurrentFunction()
+									end
+								end
+							end)
 							
-							if Current == nil then return end
-							Current:CaptureFocus()
+							return
+						else
+							UseRefResult6.current = false
 							
-							if SpliceResult2 ~= nil then
-								TextBoxRangeModule.placeCursor(Current, SpliceResult2)
-							end
-							if FFlagExpChatComposerReportFocusAfterPickModule then
+							if Flag then
+								Current3:CaptureFocus()
 								local CurrentFunction: () -> () = UseRefResult9.current
 								
-								if CurrentFunction ~= nil and Current:IsFocused() then
+								if CurrentFunction ~= nil and Current3:IsFocused() then
 									CurrentFunction()
+									continue
 								end
 							end
-						end)
-						
-						return
+						end
 					end
 				end
 			end

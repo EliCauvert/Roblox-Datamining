@@ -1,6 +1,5 @@
 ﻿local IAPExperience = script:FindFirstAncestor("IAPExperience")
 local DecodeLuauUnicodeEscapesModule = require(IAPExperience.Utility.decodeLuauUnicodeEscapes)
-local FFlagCartPricingSupportGameItemOfferModule = require(IAPExperience.Flags.FFlagCartPricingSupportGameItemOffer)
 local DiscountType = require(script.Parent.Parent.PricingTypes).DiscountType
 local config = {
 	RobloxPlus = "ROBLOX_PLUS",
@@ -14,8 +13,7 @@ local function _(p1)
 end
 
 local _ = function(p1): boolean
-	-- upvalues: FFlagCartPricingSupportGameItemOfferModule (copy)
-	return p1 == "MARKETPLACE_OFFER" or FFlagCartPricingSupportGameItemOfferModule and p1 == "OFFER"
+	return p1 == "MARKETPLACE_OFFER" or p1 == "OFFER"
 end
 
 local function consolidateRobloxPlusDiscounts(List)
@@ -132,7 +130,7 @@ return {
 	end,
 	consolidateRobloxPlusDiscounts = if require(IAPExperience.Parent.SharedFlags).FFlagPurchasePromptFetchCartPricingForLooks then consolidateRobloxPlusDiscounts else nil,
 	computePriceWithoutOffersDiscounts = function(List, Total): number
-		-- upvalues: config (copy), FFlagCartPricingSupportGameItemOfferModule (copy)
+		-- upvalues: config (copy)
 		local Total1: number = Total
 		
 		if type(List) ~= "table" then
@@ -150,7 +148,7 @@ return {
 							if type(discount) == "table" then
 								local DiscountType = discount.discountType
 								
-								if DiscountType == config.MarketplaceOffer or FFlagCartPricingSupportGameItemOfferModule and DiscountType == config.Offer then
+								if DiscountType == config.MarketplaceOffer or DiscountType == config.Offer then
 									local RobuxDiscountAmount: number = discount.robuxDiscountAmount
 									
 									if type(RobuxDiscountAmount) == "number" and RobuxDiscountAmount > 0 then

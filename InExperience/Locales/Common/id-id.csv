@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,Permintaan terkirim
 Authentication.AccountSwitch.Action.SwitchAccount,Beralih Akun
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,Beralih akun
 Authentication.CrossDevice.Heading.QuickLogin,Log In Cepat
+Authentication.Login.Action.DownloadNow,Download Sekarang
 Authentication.Login.Action.Leave,Keluar
 Authentication.Login.Action.QuickSignIn,Log in cepat
 Authentication.Login.Action.Save,Simpan
@@ -5178,6 +5179,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Bagikan via Chat...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Bagikan Acara Ini
 Feature.VirtualEvents.UnfollowEvent,Berhenti Mengikuti Acara
+Feature.VotingPanel.Label.BuyGamePassMessage,Kamu harus memiliki pas ini sebelum dapat memilih.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

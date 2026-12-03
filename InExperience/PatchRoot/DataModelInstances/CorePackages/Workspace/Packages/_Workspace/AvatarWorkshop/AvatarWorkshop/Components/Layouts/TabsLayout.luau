@@ -8,6 +8,7 @@ return function(p1)
 		Tabs = ReactModule.createElement(FoundationModule.Tabs, {
 			LayoutOrder = 1,
 			tabs = p1.tabs,
+			size = FoundationModule.Enums.InputSize.XSmall,
 			activeTabId = p1.activeTabId,
 			onActivated = p1.onTabActivated,
 			testId = p1.testId

@@ -288,10 +288,16 @@ end
 local function SearchProviderLifecycle(p3)
 	-- upvalues: Moments (copy), ReactModule (copy), MomentSearchProviderModule (copy)
 	local CreateMomentSearchProviderModule = require(Moments.Components.MomentSearch.createMomentSearchProvider)
+	local UseMomentsSessionResult = require(Moments.Stores.GetMomentsStore.MomentsSessionContext).useMomentsSession()
 	local UseRefResult = ReactModule.useRef(nil)
 	
 	if p3.provider == nil and UseRefResult.current == nil then
-		UseRefResult.current = CreateMomentSearchProviderModule()
+		UseRefResult.current = CreateMomentSearchProviderModule({
+			getSessionId = function()
+				-- upvalues: UseMomentsSessionResult (copy)
+				return UseMomentsSessionResult.getMomentsSessionId(false)
+			end
+		})
 	end
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy)

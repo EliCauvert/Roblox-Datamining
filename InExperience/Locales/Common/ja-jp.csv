@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,リクエストを送信しました
 Authentication.AccountSwitch.Action.SwitchAccount,アカウントを切り替える
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,クイックログイン
+Authentication.Login.Action.DownloadNow,今すぐダウンロード
 Authentication.Login.Action.Leave,
 Authentication.Login.Action.QuickSignIn,クイックサインイン
 Authentication.Login.Action.Save,保存
@@ -5179,6 +5180,7 @@ Feature.VirtualEvents.ShareModalCallToAction,チャットでシェア...
 Feature.VirtualEvents.ShareModalLinkCopy,コピーする
 Feature.VirtualEvents.ShareModalTitle,このイベントをシェアする
 Feature.VirtualEvents.UnfollowEvent,イベントのフォロー解除
+Feature.VotingPanel.Label.BuyGamePassMessage,投票する前に、このパスを所有することが必須です。
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

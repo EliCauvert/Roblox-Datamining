@@ -1,5 +1,6 @@
 ﻿local t = {}
 local t1 = {}
+local t2 = {}
 
 local function _(p1, Key, Value)
 	local List = p1[Key]
@@ -123,6 +124,37 @@ return {
 		end
 		if Callback then
 			Callback(p3, p4, p5, p6)
+		end
+	end,
+	registerExplore = function(Key, Value)
+		-- upvalues: t2 (copy)
+		local Entry = t2[Key]
+		
+		if not Entry then
+			Entry = {}
+			t2[Key] = Entry
+		end
+		table.insert(Entry, Value)
+		
+		return function()
+			-- upvalues: Entry (ref), Value (copy), t2 (copy), Key (copy)
+			local FoundIndex: number? = table.find(Entry, Value)
+			
+			if FoundIndex then
+				table.remove(Entry, FoundIndex)
+			end
+			if #Entry == 0 and t2[Key] == Entry then
+				t2[Key] = nil
+			end
+		end
+	end,
+	exploreClicked = function(p7)
+		-- upvalues: t2 (copy)
+		local Entry = if p7 then t2[p7] else nil
+		local Callback: () -> () = if Entry then Entry[#Entry] else nil
+		
+		if Callback then
+			Callback()
 		end
 	end
 }

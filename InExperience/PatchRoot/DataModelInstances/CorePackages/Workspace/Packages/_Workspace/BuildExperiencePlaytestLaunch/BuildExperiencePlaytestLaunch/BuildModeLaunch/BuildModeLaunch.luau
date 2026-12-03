@@ -1,7 +1,9 @@
 ﻿local HttpService = game:GetService("HttpService")
 local MemStorageService = game:GetService("MemStorageService")
 local NotificationService = game:GetService("NotificationService")
-local FFlagBuildExperienceLibrary = require(script:FindFirstAncestor("BuildExperiencePlaytestLaunch").Parent.SharedFlags).FFlagBuildExperienceLibrary
+local BuildExperiencePlaytestLaunch = script:FindFirstAncestor("BuildExperiencePlaytestLaunch")
+local FFlagBuildExperienceLibrary = require(BuildExperiencePlaytestLaunch.Parent.SharedFlags).FFlagBuildExperienceLibrary
+local FFlagBuildModeLaunchKeepsWrittenPayloadModule = require(BuildExperiencePlaytestLaunch.Flags.FFlagBuildModeLaunchKeepsWrittenPayload)
 
 local function _(Text: string): string?
 	if type(Text) == "string" then
@@ -14,22 +16,27 @@ local function _(Text: string): string?
 	return nil
 end
 
+local function getGamePlaceId()
+	return game.PlaceId
+end
+
 local BuildModeLaunchModule = {}
 BuildModeLaunchModule.__index = BuildModeLaunchModule
 
-function BuildModeLaunchModule.new()
-	-- upvalues: BuildModeLaunchModule (copy)
+function BuildModeLaunchModule.new(p1)
+	-- upvalues: getGamePlaceId (copy), BuildModeLaunchModule (copy)
 	return (setmetatable({
 		cachedResult = nil,
 		cachedSelectedTheme = nil,
 		cachedChatSessionId = nil,
 		cachedChatPlaceId = nil,
-		cachedTeamTestPlaceId = nil
+		cachedTeamTestPlaceId = nil,
+		getCurrentPlaceId = p1 or getGamePlaceId
 	}, BuildModeLaunchModule))
 end
 
 function BuildModeLaunchModule:set(ChatSessionId, ChatPlaceId, p1)
-	-- upvalues: FFlagBuildExperienceLibrary (copy), NotificationService (copy), MemStorageService (copy), HttpService (copy)
+	-- upvalues: FFlagBuildExperienceLibrary (copy), NotificationService (copy), FFlagBuildModeLaunchKeepsWrittenPayloadModule (copy), MemStorageService (copy), HttpService (copy)
 	local config = { hasBuildMode = true }
 	
 	if p1 then
@@ -58,7 +65,18 @@ function BuildModeLaunchModule:set(ChatSessionId, ChatPlaceId, p1)
 		config.chatSessionId = ChatSessionId
 		config.chatPlaceId = ChatPlaceId
 	until true
-	self.cachedResult = nil
+	if FFlagBuildModeLaunchKeepsWrittenPayloadModule then
+		config.targetPlaceId = ChatPlaceId
+		self.cachedResult = true
+		self.cachedTeamTestPlaceId = config.teamTestPlaceId
+		
+		if FFlagBuildExperienceLibrary then
+			self.cachedChatSessionId = if ChatSessionId == "" or ChatPlaceId == nil then nil else ChatSessionId
+			self.cachedChatPlaceId = if self.cachedChatSessionId == nil then nil else ChatPlaceId
+		end
+	else
+		self.cachedResult = nil
+	end
 	MemStorageService:SetItem("BuildExperienceLaunchData", HttpService:JSONEncode(config))
 end
 
@@ -69,7 +87,7 @@ function BuildModeLaunchModule:clear()
 end
 
 function BuildModeLaunchModule:hasBuildMode()
-	-- upvalues: FFlagBuildExperienceLibrary (copy), MemStorageService (copy), HttpService (copy)
+	-- upvalues: FFlagBuildExperienceLibrary (copy), MemStorageService (copy), HttpService (copy), FFlagBuildModeLaunchKeepsWrittenPayloadModule (copy)
 	if self.cachedResult ~= nil then
 		return self.cachedResult
 	end
@@ -96,6 +114,9 @@ function BuildModeLaunchModule:hasBuildMode()
 	MemStorageService:SetItem("BuildExperienceLaunchData", "")
 	self.cachedResult = Result.hasBuildMode == true
 	
+	if FFlagBuildModeLaunchKeepsWrittenPayloadModule and type(Result.targetPlaceId) == "number" and Result.targetPlaceId ~= self.getCurrentPlaceId() then
+		self.cachedResult = false
+	end
 	if self.cachedResult and type(Result.teamTestPlaceId) == "number" then
 		self.cachedTeamTestPlaceId = Result.teamTestPlaceId
 	end

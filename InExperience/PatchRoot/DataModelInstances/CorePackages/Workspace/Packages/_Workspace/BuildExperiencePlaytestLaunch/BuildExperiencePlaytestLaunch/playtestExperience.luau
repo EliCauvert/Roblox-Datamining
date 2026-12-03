@@ -1,6 +1,7 @@
 ﻿local Players = game:GetService("Players")
 local TeleportService = game:GetService("TeleportService")
-local Parent = script:FindFirstAncestor("BuildExperiencePlaytestLaunch").Parent
+local BuildExperiencePlaytestLaunch = script:FindFirstAncestor("BuildExperiencePlaytestLaunch")
+local Parent = BuildExperiencePlaytestLaunch.Parent
 local SharedFlagsModule = require(Parent.SharedFlags)
 local TeamCreateUtilsModule = require(script.Parent.teamCreateUtils)
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
@@ -12,6 +13,7 @@ local TeleportToPlaceModule = require(script.Parent.teleportToPlace)
 local Debug = CreatorAgentChatModule.debug
 local FFlagBuildExperienceLibrary = SharedFlagsModule.FFlagBuildExperienceLibrary
 local FFlagLuaAppPrivatePlaytestEarlyTesting = SharedFlagsModule.FFlagLuaAppPrivatePlaytestEarlyTesting
+local FFlagBuildModeLaunchKeepsWrittenPayloadModule = require(BuildExperiencePlaytestLaunch.Flags.FFlagBuildModeLaunchKeepsWrittenPayload)
 
 local function _(p1, p2): boolean
 	return p2 ~= 0 and p2 == p1
@@ -34,7 +36,7 @@ local _ = function(p1)
 end
 
 return function(PlaceId, Source, p1): string
-	-- upvalues: Debug (copy), TeamCreateUtilsModule (copy), FFlagLuaAppPrivatePlaytestEarlyTesting (copy), Players (copy), TeleportService (copy), BuildModeLaunchModule (copy), TeleportToPlaceModule (copy), FFlagBuildExperienceLibrary (copy), PlaytestRejoinModule (copy), LeaveExperienceModule (copy), LaunchExperienceModule (copy)
+	-- upvalues: Debug (copy), TeamCreateUtilsModule (copy), FFlagLuaAppPrivatePlaytestEarlyTesting (copy), Players (copy), TeleportService (copy), BuildModeLaunchModule (copy), FFlagBuildModeLaunchKeepsWrittenPayloadModule (copy), TeleportToPlaceModule (copy), FFlagBuildExperienceLibrary (copy), PlaytestRejoinModule (copy), LeaveExperienceModule (copy), LaunchExperienceModule (copy)
 	local CurrentPlaceId = if p1 and p1.currentPlaceId ~= nil then p1.currentPlaceId else game.PlaceId
 	local IsTeamTest = if p1 then p1.isTeamTest else nil
 	local IsEarlyTesting = if p1 then p1.isEarlyTesting else nil
@@ -54,7 +56,7 @@ return function(PlaceId, Source, p1): string
 		if p1 and p1.onTeleportFailed then
 			local OnTeleportFailedFunction = p1.onTeleportFailed
 			
-			local function v22()
+			local function v24()
 				-- upvalues: Callback3 (ref), OnTeleportFailedFunction (copy)
 				if Callback3 then
 					Callback3()
@@ -65,9 +67,9 @@ return function(PlaceId, Source, p1): string
 			
 			local LocalPlayer = Players.LocalPlayer
 			local TeleportInitFailedConnection = TeleportService.TeleportInitFailed:Connect(function(Player)
-				-- upvalues: LocalPlayer (copy), v22 (copy)
+				-- upvalues: LocalPlayer (copy), v24 (copy)
 				if Player == LocalPlayer then
-					v22()
+					v24()
 				end
 			end)
 			
@@ -76,7 +78,7 @@ return function(PlaceId, Source, p1): string
 				TeleportInitFailedConnection:Disconnect()
 			end
 		end
-		BuildModeLaunchModule:set()
+		BuildModeLaunchModule:set(nil, if FFlagBuildModeLaunchKeepsWrittenPayloadModule then PlaceId else nil)
 		TeleportToPlaceModule(PlaceId)
 		
 		return "teleport_pending"

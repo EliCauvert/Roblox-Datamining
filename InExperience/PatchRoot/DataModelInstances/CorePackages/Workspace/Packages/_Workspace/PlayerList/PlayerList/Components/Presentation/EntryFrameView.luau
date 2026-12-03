@@ -3,11 +3,10 @@ local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local CryoModule = require(Parent1.Cryo)
 local View = require(Parent1.Foundation).View
-local FFlagAddNewPlayerListFocusNavModule = require(Parent.Flags.FFlagAddNewPlayerListFocusNav)
 local FFlagRemoveNewPlayerListOverlayModule = require(Parent.Flags.FFlagRemoveNewPlayerListOverlay)
 
 local function EntryFrameView(p1)
-	-- upvalues: ReactModule (copy), View (copy), FFlagRemoveNewPlayerListOverlayModule (copy), FFlagAddNewPlayerListFocusNavModule (copy)
+	-- upvalues: ReactModule (copy), View (copy), FFlagRemoveNewPlayerListOverlayModule (copy)
 	return ReactModule.createElement(View, {
 		Size = p1.size,
 		BackgroundTransparency = if FFlagRemoveNewPlayerListOverlayModule then nil else 1,
@@ -22,7 +21,7 @@ local function EntryFrameView(p1)
 		Active = if FFlagRemoveNewPlayerListOverlayModule then nil else not p1.isTeamFrame,
 		onActivated = p1.onActivated,
 		onStateChanged = p1.onStateChanged,
-		ref = if FFlagAddNewPlayerListFocusNavModule then p1.forwardRef else p1.firstPlayerRef
+		ref = p1.forwardRef
 	}, if FFlagRemoveNewPlayerListOverlayModule then p1.children else {
 		BackgroundFrame = ReactModule.createElement("Frame", {
 			ZIndex = 0,
@@ -49,7 +48,7 @@ local function EntryFrameView(p1)
 	})
 end
 
-return if FFlagAddNewPlayerListFocusNavModule then ReactModule.memo((ReactModule.forwardRef(function(p1, ForwardRef)
+return ReactModule.memo((ReactModule.forwardRef(function(p1, ForwardRef)
 	-- upvalues: ReactModule (copy), EntryFrameView (copy), CryoModule (copy)
 	return ReactModule.createElement(EntryFrameView, CryoModule.Dictionary.join(p1, { forwardRef = ForwardRef }))
-end))) else ReactModule.memo(EntryFrameView)
+end)))

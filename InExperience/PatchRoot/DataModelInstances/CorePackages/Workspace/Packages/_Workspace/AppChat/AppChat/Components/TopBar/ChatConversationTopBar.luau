@@ -18,6 +18,8 @@ local SquadButtonSourceEnum = require(Parent.Squads.Enums).SquadButtonSourceEnum
 local SquadComponentAccessWrapperModule = require(Parent.Squads.SquadComponentAccessWrapper)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagFriendsCallingClientGateDEV = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
+local FFlagFriendsCallingDebugTraceLuaModule = require(Parent.FriendsCalling.FFlagFriendsCallingDebugTraceLua)
+local FriendsCallingTelemetrySurfaceModule = require(Parent.FriendsCalling.FriendsCallingTelemetrySurface)
 local UseIsCallButtonEligibleModule = if FFlagFriendsCallingClientGateDEV then require(AppChat.Hooks.useIsCallButtonEligible) else nil
 local UseIsCallButtonDisabledModule = if FFlagFriendsCallingClientGateDEV then require(Parent.FriendsCalling.useIsCallButtonDisabled) else nil
 local GetFFlagIsSquadEnabledFunction = SharedFlagsModule.GetFFlagIsSquadEnabled
@@ -29,7 +31,7 @@ local function noOp()
 end
 
 return function(p1)
-	-- upvalues: GetTopBarStoreModule (copy), UseSignalStateFunction (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonEligibleModule (copy), UseIsCallButtonDisabledModule (copy), UseChatPlacementContextFunction (copy), UseLocalizationFunction (copy), AppHeaderBarModule (copy), CreateBackFuncModule (copy), StartConversationCallModule (copy), ReactModule (copy), GetFFlagIsSquadEnabledFunction (copy), FoundationModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), EnumScreensModule (copy), SquadButtonSourceEnum (copy), HeaderBarTitleLeftAlignedModule (copy), ChatTopBarBaseModule (copy), noOp (copy)
+	-- upvalues: GetTopBarStoreModule (copy), UseSignalStateFunction (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonEligibleModule (copy), UseIsCallButtonDisabledModule (copy), UseChatPlacementContextFunction (copy), UseLocalizationFunction (copy), AppHeaderBarModule (copy), CreateBackFuncModule (copy), StartConversationCallModule (copy), ReactModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), FriendsCallingTelemetrySurfaceModule (copy), GetFFlagIsSquadEnabledFunction (copy), FoundationModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), EnumScreensModule (copy), SquadButtonSourceEnum (copy), HeaderBarTitleLeftAlignedModule (copy), ChatTopBarBaseModule (copy), noOp (copy)
 	local ScreenName = p1.screenName
 	local Navigation = p1.navigation
 	local UseSignalStateResult = UseSignalStateFunction((GetTopBarStoreModule(false).getScreenTopBar(ScreenName)))
@@ -53,9 +55,9 @@ return function(p1)
 	})
 	local BackButton = if BackButtonEnabled then MakeBackButtonFunction(BackFuncModule) else nil
 	local UseResult = if StartConversationCallModule == nil then nil else ReactModule.useCallback(function()
-		-- upvalues: ConversationId (copy), StartConversationCallModule (upval)
+		-- upvalues: ConversationId (copy), StartConversationCallModule (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), FriendsCallingTelemetrySurfaceModule (upval)
 		if ConversationId ~= nil then
-			StartConversationCallModule(ConversationId)
+			StartConversationCallModule(ConversationId, if FFlagFriendsCallingDebugTraceLuaModule then FriendsCallingTelemetrySurfaceModule.ChatConversationTopBar else nil)
 			
 			return
 		end

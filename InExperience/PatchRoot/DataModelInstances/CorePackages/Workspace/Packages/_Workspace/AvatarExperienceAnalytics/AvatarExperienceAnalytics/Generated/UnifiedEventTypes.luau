@@ -75,6 +75,7 @@ local PayloadKeyChecks = {
 	targetId = { luauType = "number" },
 	taxonomyId = { luauType = "string" },
 	themeId = { luauType = "string" },
+	trialStatus = { luauType = "string" },
 	uiTreatmentType = { toEnum = UnifiedEventEnumsModule.toWidgetUiTreatment },
 	universeId = { luauType = "number" },
 	widgetAbsPosition = { luauType = "number" },
@@ -146,7 +147,9 @@ local PayloadShapes = {
 	{
 		actions = {
 			UnifiedEventEnumsModule.MarketplaceUnifiedAction.PURCHASE_ATTEMPT,
-			UnifiedEventEnumsModule.MarketplaceUnifiedAction.PURCHASE_SUCCESS
+			UnifiedEventEnumsModule.MarketplaceUnifiedAction.PURCHASE_SUCCESS,
+			UnifiedEventEnumsModule.MarketplaceUnifiedAction.SUCCESS,
+			UnifiedEventEnumsModule.MarketplaceUnifiedAction.FAILURE
 		},
 		required = { "itemId", "itemType", "surface" },
 		forbidden = {
@@ -223,7 +226,9 @@ local PayloadShapes = {
 	{
 		actions = {
 			UnifiedEventEnumsModule.MarketplaceUnifiedAction.PURCHASE_ATTEMPT,
-			UnifiedEventEnumsModule.MarketplaceUnifiedAction.PURCHASE_SUCCESS
+			UnifiedEventEnumsModule.MarketplaceUnifiedAction.PURCHASE_SUCCESS,
+			UnifiedEventEnumsModule.MarketplaceUnifiedAction.SUCCESS,
+			UnifiedEventEnumsModule.MarketplaceUnifiedAction.FAILURE
 		},
 		required = {
 			"itemId", "itemType", "requestId", "surface", "uiTreatmentType", "widgetId",
@@ -298,7 +303,9 @@ local PayloadShapes = {
 	{
 		actions = {
 			UnifiedEventEnumsModule.MarketplaceUnifiedAction.PURCHASE_ATTEMPT,
-			UnifiedEventEnumsModule.MarketplaceUnifiedAction.PURCHASE_SUCCESS
+			UnifiedEventEnumsModule.MarketplaceUnifiedAction.PURCHASE_SUCCESS,
+			UnifiedEventEnumsModule.MarketplaceUnifiedAction.SUCCESS,
+			UnifiedEventEnumsModule.MarketplaceUnifiedAction.FAILURE
 		},
 		required = { "elementName", "itemId", "itemType", "surface" },
 		forbidden = {

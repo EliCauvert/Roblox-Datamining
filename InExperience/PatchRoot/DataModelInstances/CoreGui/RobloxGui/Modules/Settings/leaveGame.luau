@@ -9,6 +9,9 @@ local FFlagEnableGameLeftMessage = SharedFlagsModule.FFlagEnableGameLeftMessage
 local FFlagSurvBloxEventTypeEnabled = SharedFlagsModule.FFlagSurvBloxEventTypeEnabled
 local RbxAnalyticsServiceExposePlaySessionIdEngineFeature = game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
 local IsExitModalRemovedModule = require(RobloxGui.Modules.Settings.Flags.isExitModalRemoved)
+local FFlagErrorPromptUseLeaveGameHelper = SharedFlagsModule.FFlagErrorPromptUseLeaveGameHelper
+local IsPioneerLaunchFunction = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
+local FFlagErrorPromptUseLeaveGameHelper1 = FFlagErrorPromptUseLeaveGameHelper or IsPioneerLaunchFunction()
 local FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry = require(CorePackages.Workspace.Packages.VoiceChatCore).Flags.GetFFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry()
 local FFlagLeaveGameButtonKeepsFocusWhileLeavingModule = require(RobloxGui.Modules.Settings.Flags.FFlagLeaveGameButtonKeepsFocusWhileLeaving)
 local PerfUtilsModule = require(RobloxGui.Modules.Common.PerfUtils)
@@ -24,14 +27,16 @@ local FFlagLeaveActionChromeShortcutTelemetryModule = require(RobloxGui.Modules.
 local GetDefaultQualityLevelFunction = require(CorePackages.Workspace.Packages.AppCommonLib).GetDefaultQualityLevel
 local ConstantsModule = require(RobloxGui.Modules:WaitForChild("InGameMenu"):WaitForChild("Resources"):WaitForChild("Constants"))
 local ReactSchedulingTrackerModule = require(RobloxGui.Modules.Common.ReactSchedulingTracker)
-local Default = if FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry then require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default else nil
+local Default = if FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry and not FFlagErrorPromptUseLeaveGameHelper1 then require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default else nil
 
 return function(p1, p2)
-	-- upvalues: FFlagEnableGameLeftMessage (copy), MessageBus (copy), ConstantsModule (copy), GetFFlagEnableInGameMenuDurationLoggerModule (copy), PerfUtilsModule (copy), ReactSchedulingTrackerModule (copy), CorePackages (copy), FFlagLeaveGameButtonKeepsFocusWhileLeavingModule (copy), GuiService (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), FFlagLeaveActionChromeShortcutTelemetryModule (copy), CryoModule (copy), FFlagSurvBloxEventTypeEnabled (copy), SurveyEventPublisherModule (copy), WebViewEventTypeModule (copy), Players (copy), NewResult (copy), FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry (copy), Default (copy), RunService (copy), ExperienceService (copy), GetDefaultQualityLevelFunction (copy), IsExitModalRemovedModule (copy)
+	-- upvalues: FFlagErrorPromptUseLeaveGameHelper1 (copy), FFlagEnableGameLeftMessage (copy), MessageBus (copy), ConstantsModule (copy), GetFFlagEnableInGameMenuDurationLoggerModule (copy), PerfUtilsModule (copy), ReactSchedulingTrackerModule (copy), CorePackages (copy), FFlagLeaveGameButtonKeepsFocusWhileLeavingModule (copy), GuiService (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), FFlagLeaveActionChromeShortcutTelemetryModule (copy), CryoModule (copy), FFlagSurvBloxEventTypeEnabled (copy), SurveyEventPublisherModule (copy), WebViewEventTypeModule (copy), Players (copy), NewResult (copy), FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry (copy), Default (ref), RobloxGui (copy), RunService (copy), ExperienceService (copy), GetDefaultQualityLevelFunction (copy), IsExitModalRemovedModule (copy)
+	local IsSkipSessionTelemetry: boolean = FFlagErrorPromptUseLeaveGameHelper1 and (p2 ~= nil and p2.skipSessionTelemetry == true)
+	
 	if FFlagEnableGameLeftMessage and (not p2 or not p2.inhibitAppRating) then
 		MessageBus.publish(ConstantsModule.OnAppRatingPromptEventDescriptor, { gameTime = game:getGameTime() })
 	end
-	if GetFFlagEnableInGameMenuDurationLoggerModule() then
+	if GetFFlagEnableInGameMenuDurationLoggerModule() and not IsSkipSessionTelemetry then
 		PerfUtilsModule.leavingGame()
 	end
 	ReactSchedulingTrackerModule:reportSession()
@@ -68,7 +73,10 @@ return function(p1, p2)
 	end
 	NewResult:sendCoreGuiFinalAnalytic()
 	
-	if FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry then
+	if FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry and not IsSkipSessionTelemetry then
+		if FFlagErrorPromptUseLeaveGameHelper1 then
+			Default = require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
+		end
 		Default:ReportVoiceVolumeImpressionsIfNeeded()
 	end
 	RunService.RenderStepped:wait()

@@ -26,15 +26,15 @@ return {
 	configName = "PartyChatDialogNudge",
 	shouldTriggerVisualTreatment = function(p1): boolean
 		-- upvalues: Constants (copy)
-		return p1.type == Constants.NotificationDialogType.ChatTimeout and p1.abuseVector == Constants.AbuseVectorType.PartyChat
+		return p1.type == Constants.NotificationDialogType.Timeout and p1.abuseVector == Constants.AbuseVectorType.PartyChat
 	end,
 	shouldTriggerBehavioralTreatment = function(p1): boolean
 		-- upvalues: Constants (copy)
-		return p1.type == Constants.NotificationDialogType.ChatTimeout and p1.abuseVector == Constants.AbuseVectorType.PartyChat
+		return p1.type == Constants.NotificationDialogType.Timeout and p1.abuseVector == Constants.AbuseVectorType.PartyChat
 	end,
 	shouldTriggerEventReceived = function(p1): boolean
 		-- upvalues: Constants (copy)
-		return p1.type == Constants.NotificationDialogType.ChatTimeout and p1.abuseVector == Constants.AbuseVectorType.PartyChat
+		return p1.type == Constants.NotificationDialogType.Timeout and p1.abuseVector == Constants.AbuseVectorType.PartyChat
 	end,
 	onTriggerVisualTreatment = function(Callback: (any) -> (), Detail)
 		-- upvalues: FFlagAppChatUniversalFeatureRestriction (copy), ShowFeatureRestrictionFromRealtimeModule (copy), AbuseVectorModule (copy), onPartyChatTimeoutUFRAppeal (copy), onPartyChatTimeoutUFRShown (copy), FFlagAppChatReactiveFeatureRestrictions (copy), onPartyChatTimeoutAcknowledgementSuccess (copy), Constants (copy)

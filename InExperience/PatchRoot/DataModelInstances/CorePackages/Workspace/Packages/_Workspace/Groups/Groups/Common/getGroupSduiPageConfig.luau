@@ -17,12 +17,12 @@ local Frozen = table.freeze({
 		protoModule = "group_overview_page",
 		protoMessage = "GroupOverviewPage",
 		allowNoConfigsBuilt = true,
+		keepsSavedPage = true,
 		buildUrl = UrlBuilder.new({
 			path = "v1/groups/{groupId}/pages/overview",
 			base = HttpModule.Url.GROUPS_URL
 		}),
 		requestContentType = if FFlagEnableGroupSidebarSdui then nil else "Proto",
-		keepsSavedPage = if FFlagEnableGroupHeader then true else nil,
 		replacesSavedEntries = if FFlagEnableGroupHeader then true else nil
 	}),
 	sidebar = table.freeze({

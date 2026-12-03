@@ -14,23 +14,22 @@ local EnableHomeBetaBadge = game:DefineFastFlag("EnableHomeBetaBadge", false)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagAppIaHomeSubTab = SharedFlagsModule.FFlagAppIaHomeSubTab
 local FFlagEnableCoreContentBadge = SharedFlagsModule.FFlagEnableCoreContentBadge
-local FFlagEnableFlyoutOnNavRail = SharedFlagsModule.FFlagEnableFlyoutOnNavRail
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ConstantsModule (copy), FFlagEnableFlyoutOnNavRail (copy), UseNavBarPlacementFunction (copy), Placement (copy), FFlagEnableCoreContentBadge (copy), UseAppPolicyFunction (copy), AppPage (copy), FFlagAppIaHomeSubTab (copy), NavigationRoduxModule (copy), ReactModule (copy), FoundationModule (copy), EnableHomeBetaBadge (copy), FlyoutHamburgerButtonModule (copy)
+	-- upvalues: UseTokensFunction (copy), ConstantsModule (copy), UseNavBarPlacementFunction (copy), Placement (copy), FFlagEnableCoreContentBadge (copy), UseAppPolicyFunction (copy), AppPage (copy), FFlagAppIaHomeSubTab (copy), NavigationRoduxModule (copy), ReactModule (copy), FoundationModule (copy), EnableHomeBetaBadge (copy), FlyoutHamburgerButtonModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Size500 = UseTokensResult.Size.Size_500
 	local _Vector2 = Vector2.new(Size500 * ConstantsModule.ROBLOX_LOGO_ASPECT_RATIO, Size500)
-	local IsUseNavBarPlacementResultMatch = if FFlagEnableFlyoutOnNavRail then UseNavBarPlacementFunction() == Placement.Bottom else nil
+	local IsUseNavBarPlacementResultMatch = UseNavBarPlacementFunction() == Placement.Bottom
 	local UseAppPolicyResult = if FFlagEnableCoreContentBadge then UseAppPolicyFunction(function(p2)
 		return p2.getCoreContentBadgeText()
 	end) else nil
 	local IsNotUseAppPolicyResultMatch: boolean = if FFlagEnableCoreContentBadge then UseAppPolicyResult and UseAppPolicyResult ~= "" else false
 	local AlwaysShowLogo = p1.alwaysShowLogo or (p1.routeName == AppPage.Home or FFlagAppIaHomeSubTab and p1.routeName == NavigationRoduxModule.Constants.HomeContainerName)
-	local NoFFlagEnableFlyoutOnNavRail = p1.isFlyoutEntrypointEnabled and (not FFlagEnableFlyoutOnNavRail or IsUseNavBarPlacementResultMatch)
+	local IsUseNavBarPlacementResultMatch1: boolean = p1.isFlyoutEntrypointEnabled and IsUseNavBarPlacementResultMatch
 	
 	return ReactModule.createElement(FoundationModule.View, { tag = "auto-xy row align-x-left align-y-center" }, {
-		FlyoutHamburgerButton = if NoFFlagEnableFlyoutOnNavRail then ReactModule.createElement(FlyoutHamburgerButtonModule, {
+		FlyoutHamburgerButton = if IsUseNavBarPlacementResultMatch1 then ReactModule.createElement(FlyoutHamburgerButtonModule, {
 			LayoutOrder = 1,
 			titleText = p1.titleText,
 			isAlternateEntryPointEnabled = p1.isAlternateEntryPointEnabled

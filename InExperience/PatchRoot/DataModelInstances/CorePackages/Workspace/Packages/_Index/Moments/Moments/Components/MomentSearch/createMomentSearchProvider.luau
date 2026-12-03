@@ -1,19 +1,46 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local Players = game:GetService("Players")
+local SharedFlagsModule = require(Parent.SharedFlags)
 local _ = require(Parent.MomentsTypes)
+local DataHydrationUtilsModule = require(Parent.DataHydration.DataHydrationUtils)
 local GetModeratedItemsStoreModule = require(Moments.Stores.GetModeratedItemsStore)
 local GetDeletedMomentsStoreModule = require(Moments.Stores.GetDeletedMomentsStore)
-local MomentsGetMomentsCommentsStoreModule = if require(Parent.SharedFlags).FFlagMomentsComments then require(Parent.DataHydration.MomentsGetMomentsCommentsStore) else nil
+local GetMomentsStoreModule = require(Moments.Stores.GetMomentsStore)
+local MomentsGetMomentsCommentsStoreModule = if SharedFlagsModule.FFlagMomentsComments then require(Parent.DataHydration.MomentsGetMomentsCommentsStore) else nil
 local MomentsCreateSearchStoreModule = require(Parent.DataHydration.MomentsCreateSearchStore)
+local MomentsGetMomentsTrendingStoreModule = require(Parent.DataHydration.MomentsGetMomentsTrendingStore)
+local _ = require(Parent.DataHydration.MomentsStoreTypes)
 local _ = require(script.Parent.MomentSearchProvider)
 local GetReactionsStoreModule = require(Moments.Stores.GetReactionsStore)
 local GetShareCountsStoreModule = require(Moments.Stores.GetShareCountsStore)
 local ShouldShowMomentInFeedModule = require(Moments.Stores.GetMomentsStore.shouldShowMomentInFeed)
 
-return function(p1)
-	-- upvalues: MomentsCreateSearchStoreModule (copy), MomentsGetMomentsCommentsStoreModule (copy), ShouldShowMomentInFeedModule (copy), GetModeratedItemsStoreModule (copy), GetDeletedMomentsStoreModule (copy), GetReactionsStoreModule (copy), GetShareCountsStoreModule (copy)
-	local P0 = p1 or MomentsCreateSearchStoreModule()
+return function(Store)
+	-- upvalues: MomentsCreateSearchStoreModule (copy), MomentsGetMomentsTrendingStoreModule (copy), GetMomentsStoreModule (copy), MomentsGetMomentsCommentsStoreModule (copy), DataHydrationUtilsModule (copy), ShouldShowMomentInFeedModule (copy), GetModeratedItemsStoreModule (copy), GetDeletedMomentsStoreModule (copy), GetReactionsStoreModule (copy), GetShareCountsStoreModule (copy), Players (copy), SharedFlagsModule (copy)
+	local Config = if typeof(Store) == "table" then if typeof(Store.searchAsync) == "function" then { store = Store } else Store else {}
+	local Store1 = Config.store or MomentsCreateSearchStoreModule()
+	local TrendingStore = Config.trendingStore or MomentsGetMomentsTrendingStoreModule(false)
+	local GetSessionId = Config.getSessionId or function()
+		-- upvalues: GetMomentsStoreModule (upval)
+		return GetMomentsStoreModule().getMomentsSessionId(false)
+	end
 	local MomentsGetMomentsCommentsStoreModuleResult = if MomentsGetMomentsCommentsStoreModule then MomentsGetMomentsCommentsStoreModule(false) else nil
+	local T = {}
+	local Count = 0
+	local Flag = false
+	
+	local function _()
+		-- upvalues: T (ref), Count (ref)
+		T = {}
+		Count += 1
+	end
+	
+	local ObserveLocalPlayerUserIdResult = DataHydrationUtilsModule.observeLocalPlayerUserId(function()
+		-- upvalues: T (ref), Count (ref)
+		T = {}
+		Count += 1
+	end)
 	
 	local function isEligible(Moment): boolean
 		-- upvalues: ShouldShowMomentInFeedModule (upval), GetModeratedItemsStoreModule (upval), GetDeletedMomentsStoreModule (upval)
@@ -21,10 +48,10 @@ return function(p1)
 	end
 	
 	return {
-		searchAsync = function(p2, p3)
-			-- upvalues: MomentsGetMomentsCommentsStoreModuleResult (copy), P0 (copy), GetReactionsStoreModule (upval), GetShareCountsStoreModule (upval), isEligible (copy)
+		searchAsync = function(p1, p2)
+			-- upvalues: MomentsGetMomentsCommentsStoreModuleResult (copy), Store1 (copy), GetReactionsStoreModule (upval), GetShareCountsStoreModule (upval), isEligible (copy)
 			local OwnerGeneration = if MomentsGetMomentsCommentsStoreModuleResult then MomentsGetMomentsCommentsStoreModuleResult.getOwnerGeneration(false) else nil
-			local SearchAsyncResult = P0.searchAsync(p2, p3)
+			local SearchAsyncResult = Store1.searchAsync(p1, p2)
 			
 			if MomentsGetMomentsCommentsStoreModuleResult and OwnerGeneration ~= nil and SearchAsyncResult.commentsByFeedItemId then
 				MomentsGetMomentsCommentsStoreModuleResult.upsertMomentComments(SearchAsyncResult.commentsByFeedItemId, OwnerGeneration)
@@ -44,18 +71,63 @@ return function(p1)
 				reset = SearchAsyncResult.reset
 			}
 		end,
-		getMoment = function(p4)
-			-- upvalues: P0 (copy), isEligible (copy)
-			local Moment = P0.getMoment(p4)
+		fetchRecommendationsAsync = function()
+			-- upvalues: Count (ref), Players (upval), SharedFlagsModule (upval), MomentsGetMomentsCommentsStoreModuleResult (copy), TrendingStore (copy), GetSessionId (copy), Flag (ref), GetReactionsStoreModule (upval), GetShareCountsStoreModule (upval), isEligible (copy), T (ref)
+			Count += 1
+			local Count1: number = Count
+			local UserId = if Players.LocalPlayer then Players.LocalPlayer.UserId else nil
+			local OwnerGeneration = if SharedFlagsModule.FFlagMomentsComments and MomentsGetMomentsCommentsStoreModuleResult then MomentsGetMomentsCommentsStoreModuleResult.getOwnerGeneration(false) else nil
+			local v1, v2 = TrendingStore.getTrending(GetSessionId(), nil):await()
+			
+			if Flag or Count1 ~= Count then
+				error("recommendations request superseded")
+			end
+			if UserId ~= (if Players.LocalPlayer then Players.LocalPlayer.UserId else nil) then
+				error("recommendations request owner changed")
+			end
+			if not v1 then
+				error(v2)
+			end
+			GetReactionsStoreModule(false).setBatchReactionCounts(v2.reactionsByMomentId or {})
+			GetShareCountsStoreModule(false).setBatchShareCounts(v2.shareInfoByMomentId or {})
+			
+			if SharedFlagsModule.FFlagMomentsComments and MomentsGetMomentsCommentsStoreModuleResult and OwnerGeneration ~= nil and v2.commentsByFeedItemId then
+				MomentsGetMomentsCommentsStoreModuleResult.upsertMomentComments(v2.commentsByFeedItemId, OwnerGeneration)
+			end
+			local MomentIds = {}
+			local t = {}
+			
+			for _, moment in v2.moments do
+				if isEligible(moment) then
+					t[moment.momentId] = moment
+					table.insert(MomentIds, moment.momentId)
+				end
+			end
+			T = t
+			
+			return { momentIds = MomentIds }
+		end,
+		getMoment = function(p3)
+			-- upvalues: Store1 (copy), T (ref), isEligible (copy)
+			local Moment = Store1.getMoment(p3) or T[p3]
 			
 			return if Moment == nil or not isEligible(Moment) then nil else Moment
 		end,
-		getReactionCount = function(p4)
+		getReactionCount = function(p3)
 			-- upvalues: GetReactionsStoreModule (upval)
-			return GetReactionsStoreModule(false).getTotalReactionCountForMoment(p4)(false)
+			return GetReactionsStoreModule(false).getTotalReactionCountForMoment(p3)(false)
 		end,
-		recommendedMomentIds = {},
-		suggestedQueries = {},
-		dispose = P0.dispose
+		dispose = function()
+			-- upvalues: Flag (ref), T (ref), Count (ref), ObserveLocalPlayerUserIdResult (copy), Store1 (copy)
+			if not Flag then
+				Flag = true
+				T = {}
+				Count += 1
+				ObserveLocalPlayerUserIdResult()
+				Store1.dispose()
+				
+				return
+			end
+		end
 	}
 end

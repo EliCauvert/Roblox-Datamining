@@ -1,0 +1,7 @@
+﻿local GetFFlagDevConsoleVoiceDebugPlayerVisibleModule = require(script.Parent.GetFFlagDevConsoleVoiceDebugPlayerVisible)
+local GetFFlagDevConsoleVoiceDebugRoleSwitcherModule = require(script.Parent.GetFFlagDevConsoleVoiceDebugRoleSwitcher)
+
+return function()
+	-- upvalues: GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), GetFFlagDevConsoleVoiceDebugRoleSwitcherModule (copy)
+	return GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() or GetFFlagDevConsoleVoiceDebugRoleSwitcherModule()
+end

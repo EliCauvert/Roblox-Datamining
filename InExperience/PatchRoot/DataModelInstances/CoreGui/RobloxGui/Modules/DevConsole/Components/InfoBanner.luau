@@ -7,6 +7,7 @@ return function(p1)
 	return RoactModule.createElement("Frame", {
 		BorderSizePixel = 0,
 		Size = UDim2.new(1, 0, 0, 20),
+		AutomaticSize = if p1.autoHeight then Enum.AutomaticSize.Y else nil,
 		LayoutOrder = p1.layoutOrder,
 		BackgroundColor3 = ConstantsModule.Color.TextBoxGray
 	}, {
@@ -17,7 +18,8 @@ return function(p1)
 		}),
 		Label = RoactModule.createElement(CellLabelModule, {
 			text = p1.text,
-			size = UDim2.new(1, -10, 1, 0),
+			size = UDim2.new(1, -10, if p1.autoHeight then 0 else 1, 0),
+			automaticSize = if p1.autoHeight then Enum.AutomaticSize.Y else nil,
 			pos = UDim2.new(0, 10, 0, 0)
 		})
 	})

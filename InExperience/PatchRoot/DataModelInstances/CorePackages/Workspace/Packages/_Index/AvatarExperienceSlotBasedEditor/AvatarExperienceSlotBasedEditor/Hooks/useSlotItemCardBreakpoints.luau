@@ -3,7 +3,9 @@ local FoundationModule = require(Parent.Foundation)
 local ResponsiveModule = require(Parent.Responsive)
 local IconSize = FoundationModule.Enums.IconSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local FFlagAXMigrateBuilderIcons = require(Parent.AvatarExperienceFlags).FFlagAXMigrateBuilderIcons
+local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
+local FFlagAXMigrateBuilderIcons = AvatarExperienceFlagsModule.FFlagAXMigrateBuilderIcons
+local FFlagAXInventorySearchRestoreSelection = AvatarExperienceFlagsModule.FFlagAXInventorySearchRestoreSelection
 
 local function _(p1, p2: number, p3): number
 	return (math.floor((p1 - (p2 - 1) * p3) / p2))
@@ -15,7 +17,7 @@ local _ = function(ItemGap, Medium, Portrait)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), IconSize (copy), FFlagAXMigrateBuilderIcons (copy)
+	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), IconSize (copy), FFlagAXMigrateBuilderIcons (copy), FFlagAXInventorySearchRestoreSelection (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseResponsiveResult = ResponsiveModule.useResponsive()
 	local UseOrientationResult = ResponsiveModule.useOrientation()
@@ -83,7 +85,7 @@ return function(p1)
 		navigationFrameHeight = NewNewXOffset,
 		slotItemCardThumbnailStyles = SlotItemCardThumbnailStyles,
 		scrollingFramePadding = ScrollingFramePadding,
-		enableSnapToSelectedSlot = UseOrientationResult == ResponsiveModule.BreakpointConfig.Enum.Landscape,
+		enableSnapToSelectedSlot = if FFlagAXInventorySearchRestoreSelection then true else UseOrientationResult == ResponsiveModule.BreakpointConfig.Enum.Landscape,
 		slotCardTotalHeight = NewXOffset
 	}
 end

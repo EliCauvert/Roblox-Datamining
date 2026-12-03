@@ -43,6 +43,7 @@ end
 return function(p2)
 	-- upvalues: UseTokensFunction (copy), GetInventoryPageStoreModule (copy), UseSignalStateFunction (copy), GetUiStateStoreModule (copy), GetAvatarStateStoreModule (copy), UseStartSaveAvatarFlowModule (copy), InventoryPagesDataModule (copy), ScreensModule (copy), ReactModule (copy), getPinnedAssets (copy), PinEquippedItemsModule (copy), InventoryGridConstantsModule (copy), doNothing (copy), GetOutfitKindModule (copy), IsWearingOutfitModule (copy), GetOutfitAvatarStateModule (copy), AssetTypeFromId (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy)
 	local PageData = p2.pageData
+	local GetAssetCardStateFunction = p2.getAssetCardState
 	local AssetTypes = PageData.assetTypes
 	local IsShowTitles = PageData.showTitles == true
 	local UseTokensResult = UseTokensFunction()
@@ -89,7 +90,7 @@ return function(p2)
 		return if UseStateResult then PinEquippedItemsModule(UseSignalStateResult2, UseStateResult.ids) else UseSignalStateResult2
 	end, { UseSignalStateResult2, UseStateResult })
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult (copy), IsPageDataMatch (copy), InventoryGridConstantsModule (upval), UseStartSaveAvatarFlowModuleResult (copy), InventoryPageStoreModule (copy), doNothing (upval), GetOutfitKindModule (upval), UseSignalStateResult10 (copy), IsWearingOutfitModule (upval), GetOutfitAvatarStateModule (upval), UseSignalStateResult1 (copy), AssetTypeFromId (upval), UseStateResult (copy), UseSignalStateResult9 (copy), AssetTypes (copy), GetRbxThumbFunction (upval), ThumbnailType (upval), ThumbnailSize (upval), IsShowTitles (copy)
+		-- upvalues: UseMemoResult (copy), IsPageDataMatch (copy), InventoryGridConstantsModule (upval), UseStartSaveAvatarFlowModuleResult (copy), InventoryPageStoreModule (copy), doNothing (upval), GetOutfitKindModule (upval), UseSignalStateResult10 (copy), IsWearingOutfitModule (upval), GetOutfitAvatarStateModule (upval), UseSignalStateResult1 (copy), AssetTypeFromId (upval), UseStateResult (copy), GetAssetCardStateFunction (copy), UseSignalStateResult9 (copy), AssetTypes (copy), GetRbxThumbFunction (upval), ThumbnailType (upval), ThumbnailSize (upval), IsShowTitles (copy)
 		local Buffer = table.create(#UseMemoResult + (if IsPageDataMatch then 1 else 0))
 		
 		if IsPageDataMatch then
@@ -125,7 +126,11 @@ return function(p2)
 				local Number: number? = tonumber(ItemId)
 				local AssetTypeFromIdEntry = if Item then AssetTypeFromId[Item.itemCategory.itemSubType] elseif UseStateResult then UseStateResult.assetTypes[ItemId] else nil
 				
-				if Number and AssetTypeFromIdEntry then
+				if Number and AssetTypeFromIdEntry and GetAssetCardStateFunction then
+					local AssetCardState = GetAssetCardStateFunction(Number)
+					IsSelected = AssetCardState.isSelected
+					OnActivated = AssetCardState.onActivated
+				elseif Number and AssetTypeFromIdEntry then
 					IsSelected = UseSignalStateResult9[Number] == true
 					
 					OnActivated = function()
@@ -146,7 +151,8 @@ return function(p2)
 	end, {
 		UseMemoResult, UseStateResult, InventoryPageStoreModule, UseSignalStateResult1,
 		UseSignalStateResult9, UseSignalStateResult10, IsPageDataMatch,
-		UseStartSaveAvatarFlowModuleResult, IsShowTitles, AssetTypes
+		UseStartSaveAvatarFlowModuleResult, IsShowTitles, AssetTypes,
+		GetAssetCardStateFunction
 	})
 	local V44 = v1 or IsPageDataMatch and UseSignalStateResult5
 	

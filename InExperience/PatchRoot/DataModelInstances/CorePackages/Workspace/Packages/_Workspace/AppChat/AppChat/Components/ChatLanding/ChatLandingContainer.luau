@@ -84,7 +84,6 @@ local IsChatVisible = if FFlagSignalsNavDeferProjection then require(AppChat.Uti
 local GetFFlagChatTabHideGroupsLinkOnVRModule = require(AppChat.Flags.getFFlagChatTabHideGroupsLinkOnVR)
 local GetTopBarStoreModule = require(AppChat.Stores.GetTopBarStore)
 local PartyPageCarouselExperimentation = require(Parent.SocialExperiments).PartyPageCarouselExperimentation
-local FFlagCreateConnectionsHub = require(Parent.SharedFlags).FFlagCreateConnectionsHub
 local SquadQuickStartExperimentation = require(Parent.SocialExperiments).SquadQuickStartExperimentation
 local UseCanAccessPartyModule = require(Parent.Squads.useCanAccessParty)
 local UseConversationListModule = require(AppChat.Hooks.useConversationList)
@@ -134,7 +133,7 @@ local _ = function(p2)
 end
 
 function ChatLandingContainer(p2)
-	-- upvalues: CryoModule (copy), config (copy), UseAnalyticsModule (copy), UseChatPlacementContextFunction (copy), UseDispatchFunction (copy), UseIsChatEnabledModule (copy), UseIsGroupChatEnabledModule (copy), UseIsChatEnabledFromReasonModule (copy), UseIsInExperienceModule (copy), UseAppChatIsWideModeModule (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), UseIsAppLoadedModule (copy), UseAreConversationsFetchingModule (copy), UseHasConversationsModule (copy), UseIsOldestConversationFetchedModule (copy), UseLocalUserIdFunction (copy), UseNavigationFunction (copy), UseThemeBackgroundFunction (copy), UseStyleFunction (copy), UseTextSizeOffsetFunction (copy), UseAnalyticsModule1 (copy), FFlagAppChatConsoleFocusFixesModule (copy), UseTokensFunction (copy), FFlagCreateConnectionsHub (copy), UseGetConversationsModule (copy), ShouldReadConversationListFromSignalsStore (copy), UseConversationListModule (copy), FFlagAppChatConversationLoadRetryModule (copy), UseSelectorFunction (copy), AppChatNetworkingModule (copy), RoduxNetworkingModule (copy), FFlagAppChatServerSideConversationSearchModule (copy), FFlagAppChatSkipSearchWhenChatDisabledModule (copy), UseConversationSearchListPropsModule (copy), FFlagAppChatSearchSendPlacementModule (copy), FFlagAppChatSearchSessionTelemetryModule (copy), UseChatSearchSessionModule (copy), UseEffectFunction (copy), GetConversationIdsModule (copy), NewResult (copy), HttpService (copy), UsePreviousFunction (copy), FetchConversationsByPageModule (copy), ReactModule (copy), GetOtherParticipantsModule (copy), UseIsUserPendingModule (copy), ConversationChannelsModule (copy), GetConversationTitleModule (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), ChatLandingTelemetryStateModule (copy), UseEffectOnMountFunction (copy), ChatLandingTelemetryEventsModule (copy), UseLocalizationFunction (copy), UseCallbackFunction (copy), PartyPageCarouselExperimentation (copy), EventNamesModule (copy), Text (copy), Text1 (copy), EnumScreensModule (copy), CreateConversationModule (copy), ParseCreateConversationErrorsModule (copy), CreateConversationErrorModule (copy), UseChatSettingsRetrievalStatusModule (copy), UseIsExternalNavigationAvailableModule (copy), FFlagAppIaScrollAway (copy), AppNavBarModule (copy), UseCanAccessPartyModule (copy), SquadQuickStartExperimentation (copy), ChatLoadingContainerModule (copy), FoundationModule (copy), NoFriendsView (copy), EmptyStateTypeModule (copy), AppPage (copy), NoConversationsLandingModule (copy), ConversationListWithTopBarModule (copy), FFlagEnableScrollAwayContentScrollableFix (copy), VisibilityControl (copy), GetFFlagChatTabHideGroupsLinkOnVRModule (copy), IsVRAppBuildFunction (copy), GetTopBarStoreModule (copy), ConversationGroupsEntryContainerModule (copy), UseChatIsVisibleModule (copy), FFlagAppChatVisibleIsInConversationModule (copy), GetIsInConversationForTelemetryModule (copy), FFlagSignalsNavDeferProjection (copy), UseSignalsEffect (copy), IsChatVisible (copy), FFlagSignalsNavP3hMisc (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseAnalyticsModule (copy), UseChatPlacementContextFunction (copy), UseDispatchFunction (copy), UseIsChatEnabledModule (copy), UseIsGroupChatEnabledModule (copy), UseIsChatEnabledFromReasonModule (copy), UseIsInExperienceModule (copy), UseAppChatIsWideModeModule (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), UseIsAppLoadedModule (copy), UseAreConversationsFetchingModule (copy), UseHasConversationsModule (copy), UseIsOldestConversationFetchedModule (copy), UseLocalUserIdFunction (copy), UseNavigationFunction (copy), UseThemeBackgroundFunction (copy), UseStyleFunction (copy), UseTextSizeOffsetFunction (copy), UseAnalyticsModule1 (copy), FFlagAppChatConsoleFocusFixesModule (copy), UseTokensFunction (copy), UseGetConversationsModule (copy), ShouldReadConversationListFromSignalsStore (copy), UseConversationListModule (copy), FFlagAppChatConversationLoadRetryModule (copy), UseSelectorFunction (copy), AppChatNetworkingModule (copy), RoduxNetworkingModule (copy), FFlagAppChatServerSideConversationSearchModule (copy), FFlagAppChatSkipSearchWhenChatDisabledModule (copy), UseConversationSearchListPropsModule (copy), FFlagAppChatSearchSendPlacementModule (copy), FFlagAppChatSearchSessionTelemetryModule (copy), UseChatSearchSessionModule (copy), UseEffectFunction (copy), GetConversationIdsModule (copy), NewResult (copy), HttpService (copy), UsePreviousFunction (copy), FetchConversationsByPageModule (copy), ReactModule (copy), GetOtherParticipantsModule (copy), UseIsUserPendingModule (copy), ConversationChannelsModule (copy), GetConversationTitleModule (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), ChatLandingTelemetryStateModule (copy), UseEffectOnMountFunction (copy), ChatLandingTelemetryEventsModule (copy), UseLocalizationFunction (copy), UseCallbackFunction (copy), PartyPageCarouselExperimentation (copy), EventNamesModule (copy), Text (copy), Text1 (copy), EnumScreensModule (copy), CreateConversationModule (copy), ParseCreateConversationErrorsModule (copy), CreateConversationErrorModule (copy), UseChatSettingsRetrievalStatusModule (copy), UseIsExternalNavigationAvailableModule (copy), FFlagAppIaScrollAway (copy), AppNavBarModule (copy), UseCanAccessPartyModule (copy), SquadQuickStartExperimentation (copy), ChatLoadingContainerModule (copy), FoundationModule (copy), NoFriendsView (copy), EmptyStateTypeModule (copy), AppPage (copy), NoConversationsLandingModule (copy), ConversationListWithTopBarModule (copy), FFlagEnableScrollAwayContentScrollableFix (copy), VisibilityControl (copy), GetFFlagChatTabHideGroupsLinkOnVRModule (copy), IsVRAppBuildFunction (copy), GetTopBarStoreModule (copy), ConversationGroupsEntryContainerModule (copy), UseChatIsVisibleModule (copy), FFlagAppChatVisibleIsInConversationModule (copy), GetIsInConversationForTelemetryModule (copy), FFlagSignalsNavDeferProjection (copy), UseSignalsEffect (copy), IsChatVisible (copy), FFlagSignalsNavP3hMisc (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p2)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseChatPlacementContextResult = UseChatPlacementContextFunction()
@@ -162,7 +161,7 @@ function ChatLandingContainer(p2)
 	local UseAnalyticsModuleResult1 = UseAnalyticsModule1()
 	local UseTokensResult = if FFlagAppChatConsoleFocusFixesModule then UseTokensFunction() else nil
 	local NewSize = if FFlagAppChatConsoleFocusFixesModule then UseTokensResult.Size.Size_1600 + 2 * UseTextSizeOffsetResult else 64 + 2 * UseTextSizeOffsetResult
-	local NavigateToLuaAppPagesScreenProps = if FFlagCreateConnectionsHub then UseNavigationResult.getScreenProps("navigateToLuaAppPages", {}) else nil
+	local NavigateToLuaAppPagesScreenProps = UseNavigationResult.getScreenProps("navigateToLuaAppPages", {})
 	local UseGetConversationsModuleResult = UseGetConversationsModule()
 	local Items = {}
 	local ListStatus = {}
@@ -294,12 +293,12 @@ function ChatLandingContainer(p2)
 	local EmitFunction = UseTelemetryModuleResult.emit
 	
 	if ShouldReadConversationListFromSignalsStore then
-		local UseRefResult = ReactModule.useRef(UseTelemetryModuleResult.emit)
-		UseRefResult.current = UseTelemetryModuleResult.emit
+		local UseRefResult1 = ReactModule.useRef(UseTelemetryModuleResult.emit)
+		UseRefResult1.current = UseTelemetryModuleResult.emit
 		
 		EmitFunction = function(...)
-			-- upvalues: UseRefResult (copy)
-			UseRefResult.current(...)
+			-- upvalues: UseRefResult1 (copy)
+			UseRefResult1.current(...)
 		end
 	end
 	local UseSetStateResult = ChatLandingTelemetryStateModule.useSetState()
@@ -458,16 +457,9 @@ function ChatLandingContainer(p2)
 					UseTelemetryModuleResult.emit(ChatLandingTelemetryEventsModule.ChatEmptyStateScreenRendered, { emptyStateType = EmptyStateTypeModule.NoFriendsView })
 				end,
 				openAddFriendsPage = function()
-					-- upvalues: UseTelemetryModuleResult (copy), ChatLandingTelemetryEventsModule (upval), FFlagCreateConnectionsHub (upval), NavigateToLuaAppPagesScreenProps (copy), AppPage (upval), JoinResult (copy)
+					-- upvalues: UseTelemetryModuleResult (copy), ChatLandingTelemetryEventsModule (upval), NavigateToLuaAppPagesScreenProps (copy), AppPage (upval)
 					UseTelemetryModuleResult.emit(ChatLandingTelemetryEventsModule.ChatAddFriendsBtnClicked, {})
-					
-					if FFlagCreateConnectionsHub then
-						NavigateToLuaAppPagesScreenProps[AppPage.CoHubAddConnections]()
-						
-						return
-					else
-						JoinResult.navigateToAddFriends()
-					end
+					NavigateToLuaAppPagesScreenProps[AppPage.CoHubAddConnections]()
 				end,
 				addFriendsBtnEnabled = UseIsExternalNavigationAvailableModuleResult[EnumScreensModule.AddFriends]
 			})
@@ -482,7 +474,7 @@ function ChatLandingContainer(p2)
 			canNavigateToPrivacySettings = UseIsExternalNavigationAvailableModuleResult[EnumScreensModule.PrivacySettings],
 			canNavigateToAddFriends = UseIsExternalNavigationAvailableModuleResult[EnumScreensModule.AddFriends],
 			onCallToAction = function(p3)
-				-- upvalues: JoinResult (copy), UseTelemetryModuleResult (copy), ChatLandingTelemetryEventsModule (upval), FFlagCreateConnectionsHub (upval), NavigateToLuaAppPagesScreenProps (copy), AppPage (upval)
+				-- upvalues: JoinResult (copy), UseTelemetryModuleResult (copy), ChatLandingTelemetryEventsModule (upval), NavigateToLuaAppPagesScreenProps (copy), AppPage (upval)
 				if p3 == "privacy" then
 					JoinResult.navigateToPrivacy()
 					
@@ -490,13 +482,7 @@ function ChatLandingContainer(p2)
 				end
 				if p3 == "friends" then
 					UseTelemetryModuleResult.emit(ChatLandingTelemetryEventsModule.ChatAddFriendsBtnClicked, {})
-					
-					if FFlagCreateConnectionsHub then
-						NavigateToLuaAppPagesScreenProps[AppPage.CoHubAddConnections]()
-						
-						return
-					end
-					JoinResult.navigateToAddFriends()
+					NavigateToLuaAppPagesScreenProps[AppPage.CoHubAddConnections]()
 				end
 			end,
 			fireRenderEvent = function(p3)
@@ -592,23 +578,23 @@ function ChatLandingContainer(p2)
 			end)
 		end
 	end
-	local UseRefResult1 = ReactModule.useRef({
+	local UseRefResult = ReactModule.useRef({
 		isChatEnabled = UseIsChatEnabledModuleResult,
 		isChatLoading = IsNotDone
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult1 (copy), UseIsChatEnabledModuleResult (copy), IsNotDone (copy)
-		UseRefResult1.current = {
+		-- upvalues: UseRefResult (copy), UseIsChatEnabledModuleResult (copy), IsNotDone (copy)
+		UseRefResult.current = {
 			isChatEnabled = UseIsChatEnabledModuleResult,
 			isChatLoading = IsNotDone
 		}
 	end, { UseIsChatEnabledModuleResult, IsNotDone })
 	UseEffectFunction(function()
-		-- upvalues: UseChatIsVisibleModuleResult (copy), EmitFunction (ref), ChatLandingTelemetryEventsModule (upval), UseRefResult1 (copy)
+		-- upvalues: UseChatIsVisibleModuleResult (copy), EmitFunction (ref), ChatLandingTelemetryEventsModule (upval), UseRefResult (copy)
 		return function()
-			-- upvalues: UseChatIsVisibleModuleResult (upval), EmitFunction (upval), ChatLandingTelemetryEventsModule (upval), UseRefResult1 (upval)
+			-- upvalues: UseChatIsVisibleModuleResult (upval), EmitFunction (upval), ChatLandingTelemetryEventsModule (upval), UseRefResult (upval)
 			if UseChatIsVisibleModuleResult then
-				EmitFunction(ChatLandingTelemetryEventsModule.AppChatClosed, UseRefResult1.current)
+				EmitFunction(ChatLandingTelemetryEventsModule.AppChatClosed, UseRefResult.current)
 			end
 		end
 	end, { UseChatIsVisibleModuleResult })

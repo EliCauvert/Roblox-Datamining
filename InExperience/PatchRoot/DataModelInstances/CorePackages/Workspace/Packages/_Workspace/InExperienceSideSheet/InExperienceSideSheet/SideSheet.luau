@@ -54,6 +54,7 @@ local FFlagKeepSideSheetOpenBesideMenu = FlagsModule.FFlagKeepSideSheetOpenBesid
 local FFlagSideSheetOpenPeoplePage = FlagsModule.FFlagSideSheetOpenPeoplePage
 local FFlagSideSheetOpenPeoplePageRestoreChat = FlagsModule.FFlagSideSheetOpenPeoplePageRestoreChat
 local FFlagSideSheetFullWidthScrollView = FlagsModule.FFlagSideSheetFullWidthScrollView
+local FFlagMoveTraversalButtonToSideSheet = SharedFlagsModule.FFlagMoveTraversalButtonToSideSheet
 local FFlagSideSheetUnifiedMenuOrder = SharedFlagsModule.FFlagSideSheetUnifiedMenuOrder
 local FFlagEnableSideSheetWidgets = SharedFlagsModule.FFlagEnableSideSheetWidgets
 local FFlagSideSheetFocusNav = SharedFlagsModule.FFlagSideSheetFocusNav
@@ -70,6 +71,8 @@ local list = {
 	Enum.KeyCode.W, Enum.KeyCode.A, Enum.KeyCode.S, Enum.KeyCode.D
 }
 local config = {
+	TraversalButton = -2,
+	TraversalDivider = -1,
 	ExperienceDetails = 0,
 	HeaderDivider = 1,
 	TopWidgets = 2,
@@ -121,10 +124,10 @@ local UseFocusGuiObject = if FFlagSideSheetFocusNav then require(Parent.ReactFoc
 local Root = nil
 
 local function SideSheetContent(p1)
-	-- upvalues: UseScaledValueFunction (copy), UseStyleSheetFunction (copy), FFlagSideSheetFullWidthScrollView (copy), UseTokensFunction (copy), UseBackgroundStyleModule (copy), SignalsReactModule (copy), getDeviceSafePadding (copy), UseDrawerShouldMountFunction (copy), FFlagSideSheetOpenPeoplePage (copy), FFlagKeepSideSheetOpenBesideMenu (copy), GetSideSheetVisibilityModule (copy), GetIsPeoplePageOpenModule (copy), GetDidSideSheetOpenWithPeoplePageModule (copy), GetHasRoomForPeoplePageModule (copy), getIsMenuShownBesideSideSheet (copy), getIsWindowShownBesideSideSheet (copy), getScrollableContentTopWidgetIntegrations (copy), FFlagEnableSideSheetWidgets1 (copy), ReactModule (copy), SidesheetAnalyticsModule (copy), FFlagSideSheetFocusNav (copy), IsNotFIntSideSheetLoadBehaviorMatch (copy), UseFocusGuiObject (ref), UseLastInputModeFunction (copy), FFlagSideSheetOpenPeoplePageRestoreChat (copy), UsePreferredInputFunction (copy), SignalsModule (copy), GuiService (copy), NextWrappedIntegerFunction (copy), ResponsiveModule (copy), MouseIconOverrideService (copy), FFlagShowSwitchServerButton (copy), IsPioneerLaunchFunction (copy), GetSwitchServerStoreFunction (copy), SwitchServerTelemetry (copy), ContextActionService (copy), list (copy), ToggleSideSheetModule (copy), FFlagUseAnimateScrollViewToSelectionHelper (copy), UseSideSheetFocusNavScrollViewAnimationModule (copy), ConstantsModule (copy), GetSideSheetConfigStoreModule (copy), ClosePeoplePageOpenedWithSideSheetModule (copy), InExperienceSideSheet (copy), RegisterInGameMenuPeoplePageActionsModule (copy), AnalyticsConstantsModule (copy), UserProfileRowModule (copy), config (copy), ExperienceDetailsRowModule (copy), FFlagSideSheetUnifiedMenuOrder (copy), View (copy), Divider (copy), SideSheetWidgetListModule (copy), ChromeModule (copy), VerticalListModule (copy), getAboveFoldIntegrations (copy), getBelowFoldIntegrations (copy), getScrollableContentBottomWidgetIntegrations (copy), ScrollView (copy), FooterModule (copy), FFlagEnableWhatsNew (copy), WhatsNewAnchor (copy), DrawerContainer (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
+	-- upvalues: UseScaledValueFunction (copy), UseStyleSheetFunction (copy), FFlagSideSheetFullWidthScrollView (copy), FFlagMoveTraversalButtonToSideSheet (copy), UseTokensFunction (copy), UseBackgroundStyleModule (copy), SignalsReactModule (copy), getDeviceSafePadding (copy), UseDrawerShouldMountFunction (copy), FFlagSideSheetOpenPeoplePage (copy), FFlagKeepSideSheetOpenBesideMenu (copy), GetSideSheetVisibilityModule (copy), GetIsPeoplePageOpenModule (copy), GetDidSideSheetOpenWithPeoplePageModule (copy), GetHasRoomForPeoplePageModule (copy), getIsMenuShownBesideSideSheet (copy), getIsWindowShownBesideSideSheet (copy), getScrollableContentTopWidgetIntegrations (copy), FFlagEnableSideSheetWidgets1 (copy), ReactModule (copy), SidesheetAnalyticsModule (copy), FFlagSideSheetFocusNav (copy), IsNotFIntSideSheetLoadBehaviorMatch (copy), UseFocusGuiObject (ref), UseLastInputModeFunction (copy), FFlagSideSheetOpenPeoplePageRestoreChat (copy), UsePreferredInputFunction (copy), SignalsModule (copy), GuiService (copy), NextWrappedIntegerFunction (copy), ResponsiveModule (copy), MouseIconOverrideService (copy), FFlagShowSwitchServerButton (copy), IsPioneerLaunchFunction (copy), GetSwitchServerStoreFunction (copy), SwitchServerTelemetry (copy), ContextActionService (copy), list (copy), ToggleSideSheetModule (copy), FFlagUseAnimateScrollViewToSelectionHelper (copy), UseSideSheetFocusNavScrollViewAnimationModule (copy), ConstantsModule (copy), GetSideSheetConfigStoreModule (copy), ClosePeoplePageOpenedWithSideSheetModule (copy), InExperienceSideSheet (copy), RegisterInGameMenuPeoplePageActionsModule (copy), AnalyticsConstantsModule (copy), UserProfileRowModule (copy), config (copy), ExperienceDetailsRowModule (copy), FFlagSideSheetUnifiedMenuOrder (copy), View (copy), Divider (copy), SideSheetWidgetListModule (copy), ChromeModule (copy), VerticalListModule (copy), getAboveFoldIntegrations (copy), getBelowFoldIntegrations (copy), getScrollableContentBottomWidgetIntegrations (copy), ScrollView (copy), FooterModule (copy), FFlagEnableWhatsNew (copy), WhatsNewAnchor (copy), DrawerContainer (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local UseScaledValueResult = UseScaledValueFunction(320)
 	local UseStyleSheetResult = UseStyleSheetFunction()
-	local UseTokensResult = if FFlagSideSheetFullWidthScrollView then UseTokensFunction() else nil
+	local UseTokensResult = if FFlagSideSheetFullWidthScrollView or FFlagMoveTraversalButtonToSideSheet then UseTokensFunction() else nil
 	local UseBackgroundStyleModuleResult = UseBackgroundStyleModule()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(getDeviceSafePadding)
 	local UseDrawerShouldMountResult = UseDrawerShouldMountFunction()
@@ -430,6 +433,18 @@ local function SideSheetContent(p1)
 			Padding = if FFlagSideSheetFullWidthScrollView then ReactModule.createElement("UIPadding", {
 				PaddingLeft = UDim.new(0, UseTokensResult.Padding.XLarge),
 				PaddingRight = UDim.new(0, UseTokensResult.Padding.XLarge)
+			}) else nil,
+			TraversalButton = if FFlagMoveTraversalButtonToSideSheet and p1.TraversalButton then ReactModule.createElement(p1.TraversalButton, { layoutOrder = config.TraversalButton }) else nil,
+			TraversalDivider = if FFlagMoveTraversalButtonToSideSheet and p1.TraversalButton then ReactModule.createElement(View, {
+				testId = "side-sheet-traversal-divider",
+				Size = UDim2.new(1, 0, 0, UseTokensResult.Stroke.Standard),
+				LayoutOrder = config.TraversalDivider
+			}, {
+				DividerBleed = ReactModule.createElement(View, {
+					testId = "side-sheet-traversal-divider-bleed",
+					Position = UDim2.fromOffset(-UseTokensResult.Padding.XLarge, 0),
+					Size = UDim2.new(1, UseTokensResult.Padding.XLarge * 2, 1, 0)
+				}, { Divider = ReactModule.createElement(Divider) })
 			}) else nil,
 			HeaderRow = if IsPioneerLaunchFunction() then ReactModule.createElement(UserProfileRowModule, { layoutOrder = config.ExperienceDetails }) else ReactModule.createElement(ExperienceDetailsRowModule, { layoutOrder = config.ExperienceDetails }),
 			HeaderDivider = if v1 then nil else ReactModule.createElement(View, {

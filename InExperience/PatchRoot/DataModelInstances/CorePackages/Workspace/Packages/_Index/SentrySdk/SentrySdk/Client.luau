@@ -3,7 +3,7 @@ local VersionModule = require(script.Parent.Version)
 local IsStudio = game:GetService("RunService"):IsStudio()
 
 local function _(): boolean
-	return type(_G.LUAUFORGE_BUNDLED_FILE_PATH) == "string"
+	return type(_G.LUAUWEAVE_BUNDLED_FILE_PATH) == "string"
 end
 
 local _ = function(p1): boolean
@@ -84,18 +84,18 @@ function ClientModule:new(Config, HttpService)
 end
 
 function ClientModule:_buildDebugMeta()
-	local LUAUFORGESENTRYDEBUGIDS = _G.LUAUFORGE_SENTRY_DEBUG_IDS
+	local LUAUWEAVESENTRYDEBUGIDS = _G.LUAUWEAVE_SENTRY_DEBUG_IDS
 	
-	if type(LUAUFORGESENTRYDEBUGIDS) ~= "table" then
+	if type(LUAUWEAVESENTRYDEBUGIDS) ~= "table" then
 		return nil
 	end
 	local Images = {}
 	
-	for Code_file, lUAUFORGESENTRYDEBUGID in LUAUFORGESENTRYDEBUGIDS do
+	for Code_file, lUAUWEAVESENTRYDEBUGID in LUAUWEAVESENTRYDEBUGIDS do
 		table.insert(Images, {
 			type = "sourcemap",
 			code_file = Code_file,
-			debug_id = lUAUFORGESENTRYDEBUGID
+			debug_id = lUAUWEAVESENTRYDEBUGID
 		})
 	end
 	return if #Images == 0 then nil else { images = Images }
@@ -186,7 +186,7 @@ function ClientModule:capture_exception(p1, p2, List, Threads, p3, p4, p5, List1
 	if p1.stacktrace and p1.stacktrace.frames and #p1.stacktrace.frames > 0 then
 		config.stacktrace = p1.stacktrace
 		
-		if type(_G.LUAUFORGE_BUNDLED_FILE_PATH) == "string" then
+		if type(_G.LUAUWEAVE_BUNDLED_FILE_PATH) == "string" then
 			for _, frame in p1.stacktrace.frames do
 				frame.platform = "javascript"
 			end

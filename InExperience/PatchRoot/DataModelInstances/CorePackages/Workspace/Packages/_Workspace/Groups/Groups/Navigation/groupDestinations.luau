@@ -1,7 +1,7 @@
 ﻿return table.freeze({
-	events = { webTab = "events" },
-	store = { webTab = "store" },
-	chat = { webTab = nil },
-	posts = { webTab = "forums" },
-	announcements = { webTab = "announcements" }
+	events = { webTab = "events", tabKey = "events" },
+	store = { webTab = "store", tabKey = "store" },
+	chat = { webTab = nil, tabKey = "chat" },
+	posts = { webTab = "forums", tabKey = "forums" },
+	announcements = { webTab = "announcements", tabKey = "forums" }
 })

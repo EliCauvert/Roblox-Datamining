@@ -2,15 +2,15 @@
 local Parent = FriendsChat.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Foundation)
-local ExpChatSharedModule = require(Parent.ExpChatShared)
 local AutocompleteModule = require(Parent.ChatUIPrimitives.Autocomplete)
 local _ = require(Parent.ChatUIPrimitives.MessageComposer)
 local MessageDraftModelModule = require(Parent.ChatUIPrimitives.MessageDraftModel)
 local FFlagFriendsChatVoiceTypingModule = require(FriendsChat.Flags.FFlagFriendsChatVoiceTyping)
-local NewResult = ExpChatSharedModule.Logger:new(script.Name)
+local FFlagExpChatComposerTextWrap = require(Parent.SharedFlags).FFlagExpChatComposerTextWrap
+local NewResult = require(Parent.ExpChatShared).Logger:new(script.Name)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), MessageDraftModelModule (copy), AutocompleteModule (copy), FFlagFriendsChatVoiceTypingModule (copy), NewResult (copy)
+	-- upvalues: ReactModule (copy), MessageDraftModelModule (copy), AutocompleteModule (copy), FFlagFriendsChatVoiceTypingModule (copy), NewResult (copy), FFlagExpChatComposerTextWrap (copy)
 	local CanLocalUserChat = p1.canLocalUserChat
 	local TimeoutOverlay = p1.timeoutOverlay
 	local OnSendFunction = p1.onSend
@@ -68,6 +68,7 @@ return function(p1)
 		end, { OnFocusGainedFunction, OnFocusLostFunction }),
 		placeholderText = p1.placeholderText,
 		maximumCharacterLimit = p1.maximumCharacterLimit,
+		textWrapped = if FFlagExpChatComposerTextWrap then true else nil,
 		textBoxRef = p1.textBoxRef,
 		navigationTargetRef = p1.navigationTargetRef,
 		transparency = p1.transparency

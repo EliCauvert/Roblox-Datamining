@@ -9,10 +9,9 @@ local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local LayoutValuesContextModule = require(script.Parent.LayoutValuesContext)
 local FFlagEnableMobilePlayerListOnConsoleModule = require(Parent.Flags.FFlagEnableMobilePlayerListOnConsole)
-local FFlagPlayerListDropDownShowPlatformNameModule = require(Parent.Flags.FFlagPlayerListDropDownShowPlatformName)
 
 return function()
-	-- upvalues: ReactModule (copy), LayoutValuesContextModule (copy), UseTokensFunction (copy), FFlagEnableMobilePlayerListOnConsoleModule (copy), UseScaledValueFunction (copy), SignalsReactModule (copy), DisplayModule (copy), FFlagPlayerListDropDownShowPlatformNameModule (copy), CryoModule (copy)
+	-- upvalues: ReactModule (copy), LayoutValuesContextModule (copy), UseTokensFunction (copy), FFlagEnableMobilePlayerListOnConsoleModule (copy), UseScaledValueFunction (copy), SignalsReactModule (copy), DisplayModule (copy), CryoModule (copy)
 	local UseContextResult = ReactModule.useContext(LayoutValuesContextModule)
 	local UseTokensResult = UseTokensFunction()
 	local UseScaledValueResultRatio = if FFlagEnableMobilePlayerListOnConsoleModule then UseScaledValueFunction(UseContextResult.PlayerDropDownSizeX * 10) / 10 else nil
@@ -65,7 +64,7 @@ return function()
 		DropDownRightOptionSize = UseTokensResult.Size.Size_1400,
 		DropDownIconSize = UseTokensResult.Size.Size_900,
 		DropDownHeaderSizeY = UseTokensResult.Size.Size_2000,
-		DropDownHeaderBackgroundSize = if FFlagPlayerListDropDownShowPlatformNameModule then UseTokensResult.Size.Size_1800 else UseTokensResult.Size.Size_1600,
+		DropDownHeaderBackgroundSize = if FFlagEnableMobilePlayerListOnConsoleModule then UseTokensResult.Size.Size_1800 else UseTokensResult.Size.Size_1600,
 		DropDownHeaderDisplayNameTextSize = if FFlagEnableMobilePlayerListOnConsoleModule then UseTokensResult.FontSize.FontSize_400 else nil,
 		DropDownHeaderPlayerNameTextSize = if FFlagEnableMobilePlayerListOnConsoleModule then UseTokensResult.FontSize.FontSize_300 else nil,
 		DropDownScreenSidePadding = Size100,

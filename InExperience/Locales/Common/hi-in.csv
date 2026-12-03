@@ -60,6 +60,7 @@ Amp.Upsell.Title.RequestSent,रिक्वेस्ट भेजी गई
 Authentication.AccountSwitch.Action.SwitchAccount,अकाउंट बदलें
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,क्विक साइन-इन
+Authentication.Login.Action.DownloadNow,अभी डाउनलोड करें
 Authentication.Login.Action.Leave,छोड़ें
 Authentication.Login.Action.QuickSignIn,क्विक साइन-इन करें
 Authentication.Login.Action.Save,सेव करें
@@ -5161,6 +5162,7 @@ Feature.VirtualEvents.ShareModalCallToAction,चैट के ज़रिए �
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,यह इवेंट शेयर करें
 Feature.VirtualEvents.UnfollowEvent,इवेंट अनफ़ॉलो करें
+Feature.VotingPanel.Label.BuyGamePassMessage,इस पास को वोट करने से पहले आपके इसका ओनर बनना होगा.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

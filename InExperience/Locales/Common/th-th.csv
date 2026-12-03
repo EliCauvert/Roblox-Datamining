@@ -60,6 +60,7 @@ Amp.Upsell.Title.RequestSent,ส่งคำขอแล้ว
 Authentication.AccountSwitch.Action.SwitchAccount,สลับบัญชี
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,ลงชื่อเข้าใช้ด่วน
+Authentication.Login.Action.DownloadNow,ดาวน์โหลดตอนนี้
 Authentication.Login.Action.Leave,ออก
 Authentication.Login.Action.QuickSignIn,
 Authentication.Login.Action.Save,บันทึก
@@ -5163,6 +5164,7 @@ Feature.VirtualEvents.ShareModalCallToAction,แชร์ผ่านแชท
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,แชร์กิจกรรมนี้
 Feature.VirtualEvents.UnfollowEvent,เลิกติดตามกิจกรรม
+Feature.VotingPanel.Label.BuyGamePassMessage,คุณต้องเป็นเจ้าของบัตรผ่านนี้ก่อนจึงจะสามารถโหวตได้
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

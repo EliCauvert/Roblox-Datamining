@@ -15,7 +15,7 @@ local SQUAREASPECT = TileShapeModule.SQUARE_ASPECT
 local TALLASPECT = TileShapeModule.TALL_ASPECT
 
 return function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), Character (copy), TALLASPECT (copy), SQUAREASPECT (copy), ReactModule (copy), FoundationModule (copy), StateLayerAffordance (copy), Image (copy), FillBehavior (copy), InputSize (copy), ButtonVariant (copy), IconSize (copy)
+	-- upvalues: UseLocalizationFunction (copy), Character (copy), TALLASPECT (copy), SQUAREASPECT (copy), ReactModule (copy), FoundationModule (copy), StateLayerAffordance (copy), Image (copy), TileShapeModule (copy), FillBehavior (copy), InputSize (copy), ButtonVariant (copy), IconSize (copy)
 	local UseLocalizationResult = UseLocalizationFunction({ detailsText = "Feature.Avatar.Label.DetailsButton" })
 	local Text = if Frame.username and Frame.hasVerifiedBadge then `{Frame.username}{Character}` else Frame.username
 	local HasTitle: boolean = Frame.title ~= nil or Text ~= nil or Frame.price ~= nil
@@ -29,7 +29,7 @@ return function(Frame)
 			Thumbnail = ReactModule.createElement(Image, {
 				LayoutOrder = 1,
 				tag = {
-					["size-full radius-medium clip bg-shift-200"] = true,
+					["radius-medium clip bg-shift-200"] = true,
 					["stroke-system-contrast"] = Frame.isSelected
 				},
 				aspectRatio = {
@@ -37,6 +37,7 @@ return function(Frame)
 					AspectType = Enum.AspectType.FitWithinMaxSize,
 					DominantAxis = Enum.DominantAxis.Width
 				},
+				Size = UDim2.new(1, 0, 0, TileShapeModule.MAX_THUMBNAIL_HEIGHT),
 				ScaleType = Enum.ScaleType.Crop,
 				Image = Frame.image
 			}, {

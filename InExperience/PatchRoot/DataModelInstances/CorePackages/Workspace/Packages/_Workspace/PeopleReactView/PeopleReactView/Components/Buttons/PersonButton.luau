@@ -14,9 +14,7 @@ local IconSize = FoundationModule.Enums.IconSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseCursorFunction = FoundationModule.Hooks.useCursor
 local UseSignalStateFunction = SignalsReactModule.useSignalState
-local FlagsService = PeopleServiceModule.getService("Flags")
-local GetFFlagAddPeoplePageCardLayoutFunction = FlagsService.GetFFlagAddPeoplePageCardLayout
-local GetFFlagNewPeoplePageIconsFunction = FlagsService.GetFFlagNewPeoplePageIcons
+local GetFFlagAddPeoplePageCardLayoutFunction = PeopleServiceModule.getService("Flags").GetFFlagAddPeoplePageCardLayout
 
 local function useIconName(Frame, p1, p2)
 	-- upvalues: ReactModule (copy)
@@ -41,10 +39,10 @@ local function _(IsDisabled, p1)
 end
 
 local _ = function(p1, p2)
-	-- upvalues: ReactModule (copy), GetFFlagNewPeoplePageIconsFunction (copy)
+	-- upvalues: ReactModule (copy)
 	return ReactModule.useMemo(function(): UDim2
-		-- upvalues: p1 (copy), GetFFlagNewPeoplePageIconsFunction (upval), p2 (copy)
-		return if p1 then if GetFFlagNewPeoplePageIconsFunction() then UDim2.fromOffset(p2.Size.Size_1800 * 2, p2.Size.Size_1000) else UDim2.new(0, p2.Size.Size_1800 * 2, 1, 0) else UDim2.fromOffset(p2.Size.Size_1000, p2.Size.Size_1000)
+		-- upvalues: p1 (copy), p2 (copy)
+		return if p1 then UDim2.fromOffset(p2.Size.Size_1800 * 2, p2.Size.Size_1000) else UDim2.fromOffset(p2.Size.Size_1000, p2.Size.Size_1000)
 	end, { p1 })
 end
 
@@ -97,7 +95,7 @@ local _ = function(Text, p1, p2, OnActivated, LayoutOrder)
 end
 
 return function(Frame: Frame)
-	-- upvalues: UseTokensFunction (copy), UseSignalStateFunction (copy), SignalsModule (copy), ReactModule (copy), GetFFlagNewPeoplePageIconsFunction (copy), UseCursorFunction (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), View (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), MemoizedIconElement (copy)
+	-- upvalues: UseTokensFunction (copy), UseSignalStateFunction (copy), SignalsModule (copy), ReactModule (copy), UseCursorFunction (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), View (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), MemoizedIconElement (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseSignalStateResult = UseSignalStateFunction(Frame.isDisabled or SignalsModule.createSignal(false))
 	local UseSignalStateResult1 = UseSignalStateFunction(type(Frame.text) == "function" and Frame.text or SignalsModule.createSignal(Frame.text))
@@ -114,8 +112,8 @@ return function(Frame: Frame)
 			["radius-medium row align-y-center align-x-center bg-action-standard"] = Frame.text == nil
 		},
 		Size = ReactModule.useMemo(function(): UDim2
-			-- upvalues: HasText (copy), GetFFlagNewPeoplePageIconsFunction (upval), UseTokensResult (copy)
-			return if HasText then if GetFFlagNewPeoplePageIconsFunction() then UDim2.fromOffset(UseTokensResult.Size.Size_1800 * 2, UseTokensResult.Size.Size_1000) else UDim2.new(0, UseTokensResult.Size.Size_1800 * 2, 1, 0) else UDim2.fromOffset(UseTokensResult.Size.Size_1000, UseTokensResult.Size.Size_1000)
+			-- upvalues: HasText (copy), UseTokensResult (copy)
+			return if HasText then UDim2.fromOffset(UseTokensResult.Size.Size_1800 * 2, UseTokensResult.Size.Size_1000) else UDim2.fromOffset(UseTokensResult.Size.Size_1000, UseTokensResult.Size.Size_1000)
 		end, { HasText }),
 		LayoutOrder = Frame.LayoutOrder,
 		onActivated = Frame.onActivated,

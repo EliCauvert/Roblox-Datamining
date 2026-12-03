@@ -28,7 +28,18 @@ local ConvertTimeStampModule = require(script.Parent.Parent.Parent.Util.convertT
 local VoiceDebugFieldMetaModule = require(script.Parent.VoiceDebugFieldMeta)
 local VoiceDebugFieldDisplayOrderModule = require(script.Parent.VoiceDebugFieldDisplayOrder)
 local GetFFlagVoiceDebugConsoleV2Module = require(script.Parent.GetFFlagVoiceDebugConsoleV2)
-local GetFFlagDevConsoleVoiceDebugPlayerVisibleModule = require(script.Parent.Parent.GetFFlagDevConsoleVoiceDebugPlayerVisible)
+local ShouldShowVoiceDebugRoleViewsModule = require(script.Parent.Parent.ShouldShowVoiceDebugRoleViews)
+local GetFFlagDevConsoleVoiceDebugRoleSwitcherModule = require(script.Parent.Parent.GetFFlagDevConsoleVoiceDebugRoleSwitcher)
+local InfoBannerModule = require(Components.InfoBanner)
+local VoiceDebugViewerRoleModule = require(script.Parent.VoiceDebugViewerRole)
+local VoiceDebugRoleAccessModule = require(script.Parent.VoiceDebugRoleAccess)
+local VoiceDebugRoleDerivedModule = require(script.Parent.VoiceDebugRoleDerived)
+local VoiceDebugRoleConstantsModule = require(script.Parent.VoiceDebugRoleConstants)
+local VoiceDebugRoleConnectivityModule = require(script.Parent.VoiceDebugRoleConnectivity)
+local VoiceDebugRoleSubscriptionsModule = require(script.Parent.VoiceDebugRoleSubscriptions)
+local VoiceDebugRoleMessageLogModule = require(script.Parent.VoiceDebugRoleMessageLog)
+local VoiceDebugRoleClientActivityModule = require(script.Parent.VoiceDebugRoleClientActivity)
+local VoiceDebugRoleSwitcherModule = require(script.Parent.VoiceDebugRoleSwitcher)
 local FreezeToggleModule = require(script.Parent.FreezeToggle)
 local VoiceSourceToggleModule = require(script.Parent.VoiceSourceToggle)
 local config1 = {
@@ -45,13 +56,7 @@ for _, value in {
 } do
 	table.insert(Copy, value)
 end
-local Copy1 = table.clone(Copy)
-table.insert(Copy1, table.find(Copy1, "incomingLossPercent") + 1, "outgoingLossPercent")
-
-local function _()
-	-- upvalues: GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), Copy1 (copy), Copy (copy)
-	return if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then Copy1 else Copy
-end
+table.insert(Copy, table.find(Copy, "incomingLossPercent") + 1, "outgoingLossPercent")
 
 local function getX(p1)
 	return p1.time
@@ -61,7 +66,7 @@ local function getY(p1)
 	return p1.value
 end
 
-local _ = function(p1)
+local function _(p1)
 	-- upvalues: VoiceDebugFieldMetaModule (copy)
 	local Unit = VoiceDebugFieldMetaModule[p1] and VoiceDebugFieldMetaModule[p1].unit
 	
@@ -123,7 +128,8 @@ local function HealthCard(p1)
 		Stroke = RoactModule.createElement("UIStroke", {
 			Thickness = 1,
 			Transparency = 0.5,
-			Color = ConstantsModule.Color.BorderGray
+			Color = ConstantsModule.Color.BorderGray,
+			BorderStrokePosition = Enum.BorderStrokePosition.Inner
 		}),
 		Padding = RoactModule.createElement("UIPadding", {
 			PaddingLeft = UDim.new(0, 8),
@@ -168,7 +174,7 @@ end
 local MainViewVoiceDebug = RoactModule.PureComponent:extend("MainViewVoiceDebug")
 
 function MainViewVoiceDebug.init(p1)
-	-- upvalues: RoactModule (copy)
+	-- upvalues: GetFFlagDevConsoleVoiceDebugRoleSwitcherModule (copy), RoactModule (copy)
 	function p1.onUtilTabHeightChanged(UtilTabHeight)
 		-- upvalues: p1 (copy)
 		p1:setState({ utilTabHeight = UtilTabHeight })
@@ -221,6 +227,15 @@ function MainViewVoiceDebug.init(p1)
 				frozen = true,
 				series = p1.props.VoiceDebugData:getSeriesSnapshot()
 			})
+		end
+	end
+	
+	function p1.onViewerRoleSelected(ViewerRoleOverride)
+		-- upvalues: GetFFlagDevConsoleVoiceDebugRoleSwitcherModule (upval), p1 (copy)
+		if GetFFlagDevConsoleVoiceDebugRoleSwitcherModule() then
+			p1:setState({ viewerRoleOverride = ViewerRoleOverride })
+			
+			return
 		end
 	end
 	
@@ -324,6 +339,139 @@ function MainViewVoiceDebug.renderHealthStrip(p1)
 			value = string.format("%s / %s", tostring(Stats.incomingStreams or "—"), (tostring(Stats.outgoingStreams or "—")))
 		})
 	})
+end
+
+function MainViewVoiceDebug.getViewerRole(p1)
+	-- upvalues: GetFFlagDevConsoleVoiceDebugRoleSwitcherModule (copy), VoiceDebugViewerRoleModule (copy)
+	return if GetFFlagDevConsoleVoiceDebugRoleSwitcherModule() then VoiceDebugViewerRoleModule.resolveViewerRole(p1.props.viewerRole, p1.state.viewerRoleOverride) else p1.props.viewerRole
+end
+
+function MainViewVoiceDebug.isRoleSwitcherVisible(p1): boolean
+	-- upvalues: GetFFlagDevConsoleVoiceDebugRoleSwitcherModule (copy), VoiceDebugViewerRoleModule (copy), VoiceDebugRoleConstantsModule (copy)
+	return GetFFlagDevConsoleVoiceDebugRoleSwitcherModule() and VoiceDebugRoleConstantsModule.MIN_SWITCHABLE_ROLES <= #VoiceDebugViewerRoleModule.permittedRoles(p1.props.viewerRole)
+end
+
+function MainViewVoiceDebug.renderRoleSwitcher(p1, LayoutOrder)
+	-- upvalues: RoactModule (copy), VoiceDebugRoleSwitcherModule (copy), VoiceDebugViewerRoleModule (copy)
+	return if p1:isRoleSwitcherVisible() then RoactModule.createElement(VoiceDebugRoleSwitcherModule, {
+		tabRole = p1.props.viewerRole,
+		selectedRole = VoiceDebugViewerRoleModule.resolveTabRole(p1:getViewerRole()),
+		onRoleSelected = p1.onViewerRoleSelected,
+		layoutOrder = LayoutOrder
+	}) else nil
+end
+
+function MainViewVoiceDebug.isRoleView(ViewerRole)
+	-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), VoiceDebugViewerRoleModule (copy)
+	return ShouldShowVoiceDebugRoleViewsModule() and VoiceDebugViewerRoleModule.isRoleView(ViewerRole:getViewerRole())
+end
+
+function MainViewVoiceDebug.renderRoleHealthStrip(p1)
+	-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), VoiceDebugViewerRoleModule (copy), VoiceDebugRoleDerivedModule (copy), VoiceDebugRoleConstantsModule (copy), RoactModule (copy), MainRowPadding (copy), HealthCard (copy), VoiceDebugFieldMetaModule (copy)
+	if not ShouldShowVoiceDebugRoleViewsModule() then
+		return nil
+	end
+	local Stats = p1.state.stats
+	local Series = p1.state.series
+	local IsViewerRoleMatch = p1:getViewerRole() == VoiceDebugViewerRoleModule.Player
+	local RateConnectionQualityResult = VoiceDebugRoleDerivedModule.rateConnectionQuality(Stats)
+	local Text = VoiceDebugRoleConstantsModule.Text
+	local config = {
+		Layout = RoactModule.createElement("UIListLayout", {
+			FillDirection = Enum.FillDirection.Horizontal,
+			SortOrder = Enum.SortOrder.LayoutOrder,
+			Padding = UDim.new(0, MainRowPadding)
+		}),
+		Quality = RoactModule.createElement(HealthCard, {
+			layoutOrder = 1,
+			caption = Text.ConnectionCaption,
+			value = RateConnectionQualityResult or Text.Unknown,
+			severity = RateConnectionQualityResult and VoiceDebugRoleConstantsModule.QUALITY_SEVERITY[RateConnectionQualityResult],
+			subCaption = if IsViewerRoleMatch then Text.ConnectionSubCaptionPlayer else Text.ConnectionSubCaptionCreator
+		})
+	}
+	
+	if IsViewerRoleMatch then
+		local IncomingStreams = Stats.incomingStreams
+		local OutgoingStreams = Stats.outgoingStreams
+		local IsMINACTIVESTREAMSBelow: boolean = type(OutgoingStreams) == "number" and VoiceDebugRoleConstantsModule.MIN_ACTIVE_STREAMS <= OutgoingStreams
+		config.Hearing = RoactModule.createElement(HealthCard, {
+			layoutOrder = 2,
+			severity = nil,
+			caption = Text.HearingCaption,
+			value = if type(IncomingStreams) == "number" then string.format(if IncomingStreams == VoiceDebugRoleConstantsModule.SINGULAR_COUNT then Text.HearingValueSingularFormat else Text.HearingValueFormat, IncomingStreams) else Text.Unknown,
+			subCaption = if type(OutgoingStreams) == "number" then if IsMINACTIVESTREAMSBelow then Text.MicConnected else Text.NoMicConnected else Text.Unknown
+		})
+	else
+		local RttMs = Stats.rttMs
+		local RTTDECIMALS = VoiceDebugRoleConstantsModule.RTT_DECIMALS
+		local config1 = {
+			layoutOrder = 2,
+			caption = Text.RoundTripCaption,
+			value = if type(RttMs) == "number" then string.format("%." .. tostring(RTTDECIMALS or 0) .. "f", RttMs) else "—",
+			severity = VoiceDebugFieldMetaModule.getFieldSeverity("rttMs", Stats.rttMs),
+			subCaption = if MillisecondsUnit then string.format("%s · peak %s%s", MillisecondsUnit, Formatted, MillisecondsUnit) else string.format("peak %s", Formatted)
+		}
+		local RttMs1 = Series.rttMs
+		local MillisecondsUnit = Text.MillisecondsUnit
+		local Formatted: string = RttMs1 and string.format("%.1f", RttMs1.max) or "—"
+		config.RoundTrip = RoactModule.createElement(HealthCard, config1)
+		local IncomingLossPercent = Stats.incomingLossPercent
+		local LOSSDECIMALS = VoiceDebugRoleConstantsModule.LOSS_DECIMALS
+		local config2 = {
+			layoutOrder = 3,
+			caption = Text.LossInCaption,
+			value = if type(IncomingLossPercent) == "number" then string.format("%." .. tostring(LOSSDECIMALS or 0) .. "f", IncomingLossPercent) else "—",
+			severity = VoiceDebugFieldMetaModule.getFieldSeverity("incomingLossPercent", Stats.incomingLossPercent),
+			subCaption = if PercentUnit then string.format("%s · peak %s%s", PercentUnit, Formatted1, PercentUnit) else string.format("peak %s", Formatted1)
+		}
+		local IncomingLossPercent1 = Series.incomingLossPercent
+		local PercentUnit = Text.PercentUnit
+		local Formatted1: string = IncomingLossPercent1 and string.format("%.1f", IncomingLossPercent1.max) or "—"
+		config.LossIn = RoactModule.createElement(HealthCard, config2)
+		local IncomingJitterMs = Stats.incomingJitterMs
+		local JITTERDECIMALS = VoiceDebugRoleConstantsModule.JITTER_DECIMALS
+		local config3 = {
+			layoutOrder = 4,
+			caption = Text.JitterInCaption,
+			value = if type(IncomingJitterMs) == "number" then string.format("%." .. tostring(JITTERDECIMALS or 0) .. "f", IncomingJitterMs) else "—",
+			severity = VoiceDebugFieldMetaModule.getFieldSeverity("incomingJitterMs", Stats.incomingJitterMs),
+			subCaption = if MillisecondsUnit1 then string.format("%s · peak %s%s", MillisecondsUnit1, Formatted2, MillisecondsUnit1) else string.format("peak %s", Formatted2)
+		}
+		local IncomingJitterMs1 = Series.incomingJitterMs
+		local MillisecondsUnit1 = Text.MillisecondsUnit
+		local Formatted2: string = IncomingJitterMs1 and string.format("%.1f", IncomingJitterMs1.max) or "—"
+		config.JitterIn = RoactModule.createElement(HealthCard, config3)
+		config.Streams = RoactModule.createElement(HealthCard, {
+			layoutOrder = 5,
+			severity = nil,
+			caption = Text.StreamsCaption,
+			value = string.format(Text.StreamsValueFormat, tostring(Stats.incomingStreams or Text.Unknown), (tostring(Stats.outgoingStreams or Text.Unknown))),
+			subCaption = Text.StreamsSubCaption
+		})
+	end
+	return RoactModule.createElement("Frame", {
+		LayoutOrder = 0,
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, 0, 0, 56)
+	}, config)
+end
+
+function MainViewVoiceDebug.renderRoleTipBanner(p1)
+	-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), VoiceDebugViewerRoleModule (copy), VoiceDebugRoleDerivedModule (copy), VoiceDebugRoleConstantsModule (copy), RoactModule (copy), InfoBannerModule (copy)
+	if not ShouldShowVoiceDebugRoleViewsModule() then
+		return nil
+	elseif p1:getViewerRole() == VoiceDebugViewerRoleModule.Player then
+		local RateConnectionQualityResult = VoiceDebugRoleDerivedModule.rateConnectionQuality(p1.state.stats)
+		
+		return if RateConnectionQualityResult == nil or RateConnectionQualityResult == VoiceDebugRoleConstantsModule.QualityRating.Good then nil else RoactModule.createElement(InfoBannerModule, {
+			layoutOrder = 1,
+			autoHeight = true,
+			text = VoiceDebugRoleConstantsModule.Text.PlayerTip
+		})
+	else
+		return nil
+	end
 end
 
 local function buildStatRow(p1, Key, Stat, Count)
@@ -453,7 +601,7 @@ local function buildGraphElement(Sery, p1, SelectedGraphKeyByGroupEntry, LayoutO
 end
 
 function MainViewVoiceDebug.renderStatLabels(p1, List)
-	-- upvalues: buildStatRow (copy), LineGraphHeight (copy), MainRowPadding (copy), buildGraphElement (copy), GetFFlagVoiceDebugConsoleV2Module (copy), list (copy), VoiceDebugFieldMetaModule (copy), RoactModule (copy), ConstantsModule (copy), config1 (copy)
+	-- upvalues: buildStatRow (copy), LineGraphHeight (copy), MainRowPadding (copy), buildGraphElement (copy), GetFFlagVoiceDebugConsoleV2Module (copy), list (copy), VoiceDebugFieldMetaModule (copy), RoactModule (copy), ConstantsModule (copy), VoiceDebugRoleAccessModule (copy), config1 (copy)
 	local TextLabels = {}
 	local LayoutOrder = 0
 	local Count = 0
@@ -555,19 +703,29 @@ function MainViewVoiceDebug.renderStatLabels(p1, List)
 			TextLabels[value4] = buildStatRow(p1, value4, p1.state.stats[value4], LayoutOrder)
 		end
 	end
-	local FFlagVoiceDebugConsoleV2Module = GetFFlagVoiceDebugConsoleV2Module()
-	
-	for stat in p1.state.stats do
-		if not TextLabels[stat] and (FFlagVoiceDebugConsoleV2Module or not config1[stat]) then
-			LayoutOrder += 1
-			Count += 20
-			TextLabels[stat] = buildStatRow(p1, stat, p1.state.stats[stat], LayoutOrder)
+	if p1:isRoleView() then
+		for stat1 in p1.state.stats do
+			if not TextLabels[stat1] and VoiceDebugRoleAccessModule.canSeeStat(p1:getViewerRole(), stat1) then
+				LayoutOrder += 1
+				Count += 20
+				TextLabels[stat1] = buildStatRow(p1, stat1, p1.state.stats[stat1], LayoutOrder)
+			end
+		end
+	else
+		local FFlagVoiceDebugConsoleV2Module = GetFFlagVoiceDebugConsoleV2Module()
+		
+		for stat in p1.state.stats do
+			if not TextLabels[stat] and (FFlagVoiceDebugConsoleV2Module or not config1[stat]) then
+				LayoutOrder += 1
+				Count += 20
+				TextLabels[stat] = buildStatRow(p1, stat, p1.state.stats[stat], LayoutOrder)
+			end
 		end
 	end
 	return TextLabels, Count
 end
 
-function MainViewVoiceDebug.renderGraphs(p2, List)
+function MainViewVoiceDebug.renderGraphs(p2, FilterStatKeysResult)
 	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), VoiceDebugFieldMetaModule (copy), RoactModule (copy), LineGraphModule (copy), LineGraphHeight (copy), getX (copy), getY (copy), ConvertTimeStampModule (copy)
 	local Elements = {}
 	local LayoutOrder = 0
@@ -575,7 +733,7 @@ function MainViewVoiceDebug.renderGraphs(p2, List)
 	if GetFFlagVoiceDebugConsoleV2Module() then
 		return Elements, LayoutOrder
 	end
-	for _, value in List do
+	for _, value in FilterStatKeysResult do
 		local VoiceDebugFieldMetaModuleEntry = VoiceDebugFieldMetaModule[value]
 		local Sery = p2.state.series[value]
 		
@@ -605,13 +763,16 @@ function MainViewVoiceDebug.renderGraphs(p2, List)
 end
 
 function MainViewVoiceDebug.render(p3)
-	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), Copy1 (copy), Copy (copy), VoiceDebugFieldDisplayOrderModule (copy), LineGraphHeight (copy), MainRowPadding (copy), RoactModule (copy), UtilAndTabModule (copy), ConstantsModule (copy), VoiceSourceToggleModule (copy), FreezeToggleModule (copy), CollapsibleSectionModule (copy), MainViewConnectivityPanelModule (copy), MainViewSubscriptionsPanelModule (copy), MainViewRemoteOperationsPanelModule (copy), MainViewClientOperationQueuePanelModule (copy)
+	-- upvalues: VoiceDebugRoleConstantsModule (copy), VoiceDebugRoleAccessModule (copy), Copy (copy), GetFFlagVoiceDebugConsoleV2Module (copy), VoiceDebugFieldDisplayOrderModule (copy), LineGraphHeight (copy), MainRowPadding (copy), RoactModule (copy), UtilAndTabModule (copy), ConstantsModule (copy), VoiceSourceToggleModule (copy), FreezeToggleModule (copy), CollapsibleSectionModule (copy), VoiceDebugViewerRoleModule (copy), VoiceDebugRoleConnectivityModule (copy), MainViewConnectivityPanelModule (copy), VoiceDebugRoleSubscriptionsModule (copy), MainViewSubscriptionsPanelModule (copy), VoiceDebugRoleMessageLogModule (copy), MainViewRemoteOperationsPanelModule (copy), VoiceDebugRoleClientActivityModule (copy), MainViewClientOperationQueuePanelModule (copy)
 	local Size = p3.props.size
 	local FormFactor = p3.props.formFactor
 	local TabList = p3.props.tabList
-	local Copy2 = GetFFlagVoiceDebugConsoleV2Module() and (if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then Copy1 else Copy) or VoiceDebugFieldDisplayOrderModule
-	local RenderStatLabelsResult, RenderStatLabelsResult2 = p3:renderStatLabels(Copy2)
-	local RenderGraphsResult, RenderGraphsResult2 = p3:renderGraphs(Copy2)
+	local IsRoleView = p3:isRoleView()
+	local ViewerRole = if IsRoleView then p3:getViewerRole() else nil
+	local IsOffsetAbove = Size.X.Offset >= VoiceDebugRoleConstantsModule.ROLE_SWITCHER_INLINE_MIN_WINDOW_WIDTH
+	local FilterStatKeysResult = if IsRoleView then VoiceDebugRoleAccessModule.filterStatKeys(ViewerRole, Copy) else GetFFlagVoiceDebugConsoleV2Module() and Copy or VoiceDebugFieldDisplayOrderModule
+	local RenderStatLabelsResult, RenderStatLabelsResult2 = p3:renderStatLabels(FilterStatKeysResult)
+	local RenderGraphsResult, RenderGraphsResult2 = p3:renderGraphs(FilterStatKeysResult)
 	local NewRenderGraphsResult = RenderGraphsResult2 * LineGraphHeight + math.max(0, RenderGraphsResult2 - 1) * MainRowPadding
 	
 	return RoactModule.createElement("Frame", { BackgroundTransparency = 1, LayoutOrder = 3, Size = Size }, {
@@ -644,6 +805,7 @@ function MainViewVoiceDebug.render(p3)
 					VerticalAlignment = Enum.VerticalAlignment.Center,
 					Padding = UDim.new(0, 8)
 				}),
+				RoleSwitcher = if IsOffsetAbove then p3:renderRoleSwitcher(VoiceDebugRoleConstantsModule.ROLE_SWITCHER_LAYOUT_ORDER) else nil,
 				VoiceSourceToggle = GetFFlagVoiceDebugConsoleV2Module() and RoactModule.createElement(VoiceSourceToggleModule, {
 					layoutOrder = 1,
 					source = p3.state.source,
@@ -669,13 +831,15 @@ function MainViewVoiceDebug.render(p3)
 				Padding = UDim.new(0, MainRowPadding)
 			}),
 			ContentPadding = RoactModule.createElement("UIPadding", { PaddingRight = UDim.new(0, 24) }),
+			RoleSwitcherRow = if IsOffsetAbove then nil else p3:renderRoleSwitcher(0),
 			MetricsSection = RoactModule.createElement(CollapsibleSectionModule, {
 				title = "Metrics",
 				layoutOrder = 1,
 				headerNote = string.format("Data may lag up to %ds", p3.props.VoiceDebugData.PARTY_STATS_POLL_INTERVAL_SECONDS)
 			}, {
-				HealthStrip = p3:renderHealthStrip(),
-				StatsContainer = RoactModule.createElement("Frame", {
+				HealthStrip = if IsRoleView then p3:renderRoleHealthStrip() else p3:renderHealthStrip(),
+				TipBanner = if IsRoleView then p3:renderRoleTipBanner() else nil,
+				StatsContainer = if IsRoleView and ViewerRole == VoiceDebugViewerRoleModule.Player then nil else RoactModule.createElement("Frame", {
 					LayoutOrder = 2,
 					BackgroundTransparency = 1,
 					Size = UDim2.new(1, 0, 0, RenderStatLabelsResult2)
@@ -684,13 +848,29 @@ function MainViewVoiceDebug.render(p3)
 					Labels = RoactModule.createFragment(RenderStatLabelsResult)
 				})
 			}),
-			ConnectivityContainer = RoactModule.createElement(MainViewConnectivityPanelModule, { layoutOrder = 2, connectivity = p3.state.connectivity }),
-			SubscriptionsContainer = RoactModule.createElement(MainViewSubscriptionsPanelModule, { layoutOrder = 3, subscriptions = p3.state.subscriptions }),
-			RemoteOperationsContainer = RoactModule.createElement(MainViewRemoteOperationsPanelModule, {
+			ConnectivityContainer = if IsRoleView then RoactModule.createElement(VoiceDebugRoleConnectivityModule, {
+				layoutOrder = 2,
+				connectivity = p3.state.connectivity,
+				viewerRole = ViewerRole
+			}) else RoactModule.createElement(MainViewConnectivityPanelModule, { layoutOrder = 2, connectivity = p3.state.connectivity }),
+			SubscriptionsContainer = if IsRoleView then RoactModule.createElement(VoiceDebugRoleSubscriptionsModule, {
+				layoutOrder = 3,
+				subscriptions = p3.state.subscriptions,
+				viewerRole = ViewerRole
+			}) else RoactModule.createElement(MainViewSubscriptionsPanelModule, { layoutOrder = 3, subscriptions = p3.state.subscriptions }),
+			RemoteOperationsContainer = if IsRoleView then RoactModule.createElement(VoiceDebugRoleMessageLogModule, {
+				layoutOrder = 4,
+				remoteOperations = p3.state.remoteOperations,
+				viewerRole = ViewerRole
+			}) else RoactModule.createElement(MainViewRemoteOperationsPanelModule, {
 				layoutOrder = 4,
 				remoteOperations = p3.state.remoteOperations
 			}),
-			ClientOperationQueueContainer = RoactModule.createElement(MainViewClientOperationQueuePanelModule, {
+			ClientOperationQueueContainer = if IsRoleView then RoactModule.createElement(VoiceDebugRoleClientActivityModule, {
+				layoutOrder = 5,
+				remoteOperations = p3.state.remoteOperations,
+				viewerRole = ViewerRole
+			}) else RoactModule.createElement(MainViewClientOperationQueuePanelModule, {
 				layoutOrder = 5,
 				remoteOperations = p3.state.remoteOperations
 			}),

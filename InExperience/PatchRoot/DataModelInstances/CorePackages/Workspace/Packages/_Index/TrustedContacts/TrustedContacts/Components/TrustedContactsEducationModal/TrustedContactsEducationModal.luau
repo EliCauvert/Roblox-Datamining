@@ -20,8 +20,6 @@ local UseTCAnalyticsFunction = AnalyticsModule.useTCAnalytics
 local EventNames = AnalyticsModule.EventNames
 local FStringCanAccessTrustedContactsAmpNameSpace = require(Parent.SharedFlags).FStringCanAccessTrustedContactsAmpNameSpace
 local FStringIsVerified18PlusAmpFeature = require(Parent.SharedFlags).FStringIsVerified18PlusAmpFeature
-local FFlagCreateConnectionsHub = require(Parent.SharedFlags).FFlagCreateConnectionsHub
-local ConsoleFriendsPageNavigation = game:DefineFastFlag("ConsoleFriendsPageNavigation", false)
 
 local function TextWithIcon(p1)
 	-- upvalues: ReactModule (copy), Icon (copy), IconSize (copy), Text (copy)
@@ -48,7 +46,7 @@ local function TextWithIcon(p1)
 end
 
 return function(_)
-	-- upvalues: UseScreenSizeFunction (copy), UseNavigationFunction (copy), UseTokensFunction (copy), ReactModule (copy), AccessResponseEnum (copy), AmpApiProvider (copy), FStringIsVerified18PlusAmpFeature (copy), FStringCanAccessTrustedContactsAmpNameSpace (copy), UseTCAnalyticsFunction (copy), EventNames (copy), FFlagCreateConnectionsHub (copy), AppPage (copy), ConsoleFriendsPageNavigation (copy), UseLocalizationFunction (copy), PartialPageModal (copy), ButtonType (copy), Skeleton (copy), Text (copy), TextWithIcon (copy)
+	-- upvalues: UseScreenSizeFunction (copy), UseNavigationFunction (copy), UseTokensFunction (copy), ReactModule (copy), AccessResponseEnum (copy), AmpApiProvider (copy), FStringIsVerified18PlusAmpFeature (copy), FStringCanAccessTrustedContactsAmpNameSpace (copy), UseTCAnalyticsFunction (copy), EventNames (copy), AppPage (copy), UseLocalizationFunction (copy), PartialPageModal (copy), ButtonType (copy), Skeleton (copy), Text (copy), TextWithIcon (copy)
 	local UseScreenSizeResult = UseScreenSizeFunction()
 	local UseNavigationResult = UseNavigationFunction()
 	local UseTokensResult = UseTokensFunction()
@@ -73,21 +71,9 @@ return function(_)
 		UseNavigationResult.pop()
 	end, { UseNavigationResult })
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), FFlagCreateConnectionsHub (upval), UseNavigationResult (copy), AppPage (upval), ConsoleFriendsPageNavigation (upval)
+		-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), UseNavigationResult (copy), AppPage (upval)
 		FireAnalyticsEventFunction(EventNames.TCEducationManageConnectionsClicked)
-		
-		if FFlagCreateConnectionsHub then
-			UseNavigationResult.navigate(AppPage.CoHubMyConnections)
-			
-			return
-		end
-		if ConsoleFriendsPageNavigation then
-			UseNavigationResult.navigate(AppPage.ViewFriends)
-			
-			return
-		else
-			UseNavigationResult.replace(AppPage.ViewFriends)
-		end
+		UseNavigationResult.navigate(AppPage.CoHubMyConnections)
 	end, { UseNavigationResult })
 	local FeatureFriendsTCEducationTitle = UseLocalizationFunction({
 		title = "Feature.Friends.TCEducation.Title",

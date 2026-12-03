@@ -24,7 +24,6 @@ local AppNavTelemetryModule = require(Parent.Telemetry.AppNavTelemetry)
 local WebViewRedesignEnabledEngineFeature = game:GetEngineFeature("WebViewRedesignEnabled")
 local FFlagAddGamepadBumperNavigation = require(Parent1.SharedFlags).FFlagAddGamepadBumperNavigation
 local FFlagShrinkAppNavBar = require(Parent1.SharedFlags).FFlagShrinkAppNavBar
-local FFlagEnableFlyoutOnNavRail = require(Parent1.SharedFlags).FFlagEnableFlyoutOnNavRail
 local FFlagEnableNavRailTooltipAndTruncation = require(Parent1.SharedFlags).FFlagEnableNavRailTooltipAndTruncation
 local AppNavBarGateFooterVisibleOnPlacement = game:DefineFastFlag("AppNavBarGateFooterVisibleOnPlacement", false)
 local AppNavBarFooterVisibleWithoutScrollAway = game:DefineFastFlag("AppNavBarFooterVisibleWithoutScrollAway", false)
@@ -41,7 +40,7 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), FFlagEnableNavRailTooltipAndTruncation (copy), UseTokensFunction (copy), UseAppPolicyFunction (copy), UseRoactServiceFunction (copy), RoactServiceTagsModule (copy), ReactModule (copy), StudioCTAIconModule (copy), WebViewRedesignEnabledEngineFeature (copy), ConstantsModule (copy), FFlagEnableFlyoutOnNavRail (copy), AppNavItemModule (copy), FFlagShrinkAppNavBar (copy), PopoverSide (copy), PopoverAlign (copy), GetScrollAwayEnabledModule (copy), AppNavBarFooterVisibleWithoutScrollAway (copy), VisibilityControlModule (copy), AppNavBarGateFooterVisibleOnPlacement (copy), PlacementModule (copy), AppNavTelemetryModule (copy), NavigationBar (copy), NavigationBarAlignment (copy), NavigationRailV2 (copy), NavigationRailAlignment (copy), FFlagAddGamepadBumperNavigation (copy)
+	-- upvalues: CryoModule (copy), config (copy), FFlagEnableNavRailTooltipAndTruncation (copy), UseTokensFunction (copy), UseAppPolicyFunction (copy), UseRoactServiceFunction (copy), RoactServiceTagsModule (copy), ReactModule (copy), StudioCTAIconModule (copy), WebViewRedesignEnabledEngineFeature (copy), ConstantsModule (copy), AppNavItemModule (copy), FFlagShrinkAppNavBar (copy), PopoverSide (copy), PopoverAlign (copy), GetScrollAwayEnabledModule (copy), AppNavBarFooterVisibleWithoutScrollAway (copy), VisibilityControlModule (copy), AppNavBarGateFooterVisibleOnPlacement (copy), PlacementModule (copy), AppNavTelemetryModule (copy), NavigationBar (copy), NavigationBarAlignment (copy), NavigationRailV2 (copy), NavigationRailAlignment (copy), FFlagAddGamepadBumperNavigation (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseTokensResult = if FFlagEnableNavRailTooltipAndTruncation then UseTokensFunction() else nil
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
@@ -67,38 +66,21 @@ return ReactModule.memo(function(p1)
 		UseRoactServiceResult1,
 		JoinResult.buildCreatorWebNavUrl
 	})
-	local Items = nil
-	local SelectedIndex = nil
+	local List = {}
+	local List1 = {}
 	
-	if FFlagEnableFlyoutOnNavRail then
-		local List = {}
-		local List1 = {}
-		
-		if JoinResult.menuItem ~= nil then
-			table.insert(List, JoinResult.menuItem)
-		end
-		if UseAppPolicyResult then
-			table.insert(List1, {
-				isSecondary = true,
-				renderIcon = UseResult,
-				onActivated = UseResult1
-			})
-		end
-		Items = CryoModule.List.join(List, JoinResult.items, List1)
-		SelectedIndex = JoinResult.selectedIndex + #List
-	else
-		Items = JoinResult.items
-		SelectedIndex = JoinResult.selectedIndex
-		
-		if UseAppPolicyResult then
-			Items = CryoModule.List.join(Items)
-			table.insert(Items, {
-				isSecondary = true,
-				renderIcon = UseResult,
-				onActivated = UseResult1
-			})
-		end
+	if JoinResult.menuItem ~= nil then
+		table.insert(List, JoinResult.menuItem)
 	end
+	if UseAppPolicyResult then
+		table.insert(List1, {
+			isSecondary = true,
+			renderIcon = UseResult,
+			onActivated = UseResult1
+		})
+	end
+	local JoinResult1 = CryoModule.List.join(List, JoinResult.items, List1)
+	local NewSelectedIndex = JoinResult.selectedIndex + #List
 	local Element = nil
 	local UseResult2 = ReactModule.useCallback(function(Item, IsChecked)
 		-- upvalues: ReactModule (upval), AppNavItemModule (upval), FFlagShrinkAppNavBar (upval), JoinResult (copy), FFlagEnableNavRailTooltipAndTruncation (upval)
@@ -112,7 +94,7 @@ return ReactModule.memo(function(p1)
 			enableTooltip = not FFlagEnableNavRailTooltipAndTruncation and nil
 		})
 	end, { JoinResult.systemBarLabelTextSizeBinding })
-	local UseResult3 = ReactModule.useCallback(function(Item, IsChecked)
+	local UseResult21 = ReactModule.useCallback(function(Item, IsChecked)
 		-- upvalues: ReactModule (upval), AppNavItemModule (upval), FFlagShrinkAppNavBar (upval), JoinResult (copy), FFlagEnableNavRailTooltipAndTruncation (upval), PopoverSide (upval), PopoverAlign (upval)
 		return ReactModule.createElement(AppNavItemModule, {
 			isCenterPositioned = false,
@@ -139,13 +121,13 @@ return ReactModule.memo(function(p1)
 		})
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagEnableFlyoutOnNavRail (upval), Items (ref), SelectedIndex (ref), JoinResult (copy), AppNavTelemetryModule (upval)
-		local Item = if FFlagEnableFlyoutOnNavRail then Items[SelectedIndex] else JoinResult.items[JoinResult.selectedIndex]
+		-- upvalues: JoinResult1 (copy), NewSelectedIndex (copy), AppNavTelemetryModule (upval)
+		local JoinResultEntry = JoinResult1[NewSelectedIndex]
 		
-		if Item ~= nil and Item.page ~= nil then
-			AppNavTelemetryModule.logSwitchTabEnd(Item.page)
+		if JoinResultEntry ~= nil and JoinResultEntry.page ~= nil then
+			AppNavTelemetryModule.logSwitchTabEnd(JoinResultEntry.page)
 		end
-	end, if FFlagEnableFlyoutOnNavRail then { Items, SelectedIndex } else { JoinResult.items, JoinResult.selectedIndex })
+	end, { JoinResult1, NewSelectedIndex })
 	ReactModule.useEffect(function()
 		-- upvalues: AppNavTelemetryModule (upval), JoinResult (copy)
 		AppNavTelemetryModule.logVisibilityEnd(JoinResult.isVisible)
@@ -160,26 +142,29 @@ return ReactModule.memo(function(p1)
 			animated = true,
 			active = true,
 			alignment = NavigationBarAlignment.EvenlyDistributed,
-			items = Items,
+			items = JoinResult1,
 			isVisible = JoinResult.isVisible,
 			size = JoinResult.size,
 			renderItem = UseResult2,
 			position = JoinResult.position,
-			selection = SelectedIndex,
+			selection = NewSelectedIndex,
 			clipsDescendants = JoinResult.clipsDescendants,
 			visibility = FooterBinding,
 			spacing = if FFlagEnableNavRailTooltipAndTruncation then UDim.new(0, UseTokensResult.Gap.Small) else nil
 		})
-	elseif JoinResult.placement == PlacementModule.Left then
+		
+		return Element
+	end
+	if JoinResult.placement == PlacementModule.Left then
 		Element = ReactModule.createElement(NavigationRailV2, {
 			animated = true,
 			alignment = NavigationRailAlignment.Justified,
-			items = Items,
-			renderItem = UseResult3,
+			items = JoinResult1,
+			renderItem = UseResult21,
 			size = JoinResult.size,
 			isVisible = JoinResult.isVisible,
 			position = JoinResult.position,
-			selection = SelectedIndex,
+			selection = NewSelectedIndex,
 			clipsDescendants = JoinResult.clipsDescendants,
 			leadingComponent = if FFlagAddGamepadBumperNavigation then JoinResult.leadingComponent else nil,
 			trailingComponent = if FFlagAddGamepadBumperNavigation then JoinResult.trailingComponent else nil,

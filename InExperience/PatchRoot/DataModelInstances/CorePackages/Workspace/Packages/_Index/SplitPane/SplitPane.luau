@@ -1,4 +1,5 @@
 ﻿local AppSplitViewModule = require(script.Parent.AppSplitView)
+local FFlagSplitPaneEnableStackVisibilityRules = require(script.Parent.SharedFlags).FFlagSplitPaneEnableStackVisibilityRules
 
 return {
 	SplitPaneStore = require(script.Stores.SplitPaneStore),
@@ -14,6 +15,9 @@ return {
 	routeIdentityMatches = require(script.Utils.routeIdentityMatches),
 	SplitPaneVariant = require(script.Utils.SplitPaneVariant),
 	getOnScreenContextValue = require(script.Utils.getOnScreenContextValue),
+	getTopOpaqueScreenIndex = if FFlagSplitPaneEnableStackVisibilityRules then require(script.Utils.getTopOpaqueScreenIndex) else nil,
+	getVisibleScreenIndices = if FFlagSplitPaneEnableStackVisibilityRules then require(script.Utils.getVisibleScreenIndices) else nil,
+	stackScreenRules = if FFlagSplitPaneEnableStackVisibilityRules then require(script.Utils.stackScreenRules) else nil,
 	OnScreenCardProvider = require(script.Components.OnScreenCardProvider),
 	OnScreenStore = require(script.Stores.OnScreenStore),
 	createNavigationHandle = require(script.Utils.createNavigationHandle),

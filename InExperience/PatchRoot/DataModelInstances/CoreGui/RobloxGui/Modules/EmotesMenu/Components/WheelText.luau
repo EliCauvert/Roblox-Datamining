@@ -2,20 +2,17 @@
 local StarterPlayer = game:GetService("StarterPlayer")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
-local Parent = script.Parent.Parent
-local ConstantsModule = require(Parent.Constants)
+local ConstantsModule = require(script.Parent.Parent.Constants)
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
-local FFlagFixEmotesMenuAvailabilityModule = require(Parent.Flags.FFlagFixEmotesMenuAvailability)
 local WheelText = RoactModule.PureComponent:extend("WheelText")
 
 function WheelText.getWheelText(p1)
-	-- upvalues: StarterPlayer (copy), FFlagFixEmotesMenuAvailabilityModule (copy), RobloxTranslatorModule (copy), ConstantsModule (copy)
+	-- upvalues: StarterPlayer (copy), RobloxTranslatorModule (copy), ConstantsModule (copy)
 	local CurrentEmotes = p1.props.emotesPage.currentEmotes
 	local Locale = p1.props.locale
-	local NumberEmotesLoaded = p1.props.emotesPage.numberEmotesLoaded
 	
 	if next(CurrentEmotes) == nil then
-		return if StarterPlayer.UserEmotesEnabled and (FFlagFixEmotesMenuAvailabilityModule or NumberEmotesLoaded == 0) then RobloxTranslatorModule:FormatByKeyForLocale(ConstantsModule.LocalizationKeys.NoEmotesEquipped, Locale) else RobloxTranslatorModule:FormatByKeyForLocale(ConstantsModule.LocalizationKeys.EmotesDisabled, Locale)
+		return if StarterPlayer.UserEmotesEnabled then RobloxTranslatorModule:FormatByKeyForLocale(ConstantsModule.LocalizationKeys.NoEmotesEquipped, Locale) else RobloxTranslatorModule:FormatByKeyForLocale(ConstantsModule.LocalizationKeys.EmotesDisabled, Locale)
 	else
 		local CurrentEmote = CurrentEmotes[p1.props.emotesWheel.focusedSegmentIndex]
 		

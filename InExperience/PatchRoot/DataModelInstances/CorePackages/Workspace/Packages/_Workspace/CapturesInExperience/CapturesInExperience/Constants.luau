@@ -1,12 +1,14 @@
-﻿return {
+﻿local Parent = script.Parent.Parent
+local ConstantsModule = require(Parent.InExperienceSideSheetStore.Constants)
+local IsSideSheetEnabledModule = require(Parent.SharedFlags.FFlagCapturesGalleryAboveSideSheet) and (require(Parent.SharedFlags).FFlagKeepSideSheetOpenBesideMenu and require(Parent.InExperienceSideSheetUtils.isSideSheetEnabled))
+
+return {
 	AnalyticsSource = "Captures",
 	CapturesContext = "Captures",
 	CapturesActiveLocalStorageKey = "ScreenshotsFeatureActiveUserIds",
 	DeleteWarningModalOptOutStorageKey = "CapturesDeleteModalOptOutUserIds",
 	LastFlashOccurrenceTsLocalStorageKey = "LastFlashOccurrenceTimestampMs",
 	CaptureControlsPositionStorageKey = "CaptureControlsPosition",
-	CarouselDisplayOrder = 7,
-	CreationFlowDisplayOrder = 8,
 	HotkeyTooltipDisplayOrder = 6,
 	LoggerKey = "Captures",
 	OverlayName = "CaptureOverlay",
@@ -18,6 +20,8 @@
 	CaptureSaveTimeout = 60,
 	ToastDuration = 2,
 	CarouselDirection = { Left = "Left", Right = "Right" },
+	CarouselDisplayOrder = if IsSideSheetEnabledModule then ConstantsModule.GalleryCarouselDisplayOrder else 7,
+	CreationFlowDisplayOrder = if IsSideSheetEnabledModule then ConstantsModule.GalleryCreationFlowDisplayOrder else 8,
 	StatusCodes = { OK = 200, FORBIDDEN = 403 },
 	ZIndex = { Entrypoint = 1, Toasts = 5 },
 	AssetTypeIdToAccessoryTypeEnum = {

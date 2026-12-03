@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,Talep gönderildi
 Authentication.AccountSwitch.Action.SwitchAccount,Hesap Değiştir
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,Hesap değiştir
 Authentication.CrossDevice.Heading.QuickLogin,Hızlı giriş
+Authentication.Login.Action.DownloadNow,Şimdi İndir
 Authentication.Login.Action.Leave,Ayrıl
 Authentication.Login.Action.QuickSignIn,
 Authentication.Login.Action.Save,Kaydet
@@ -5136,6 +5137,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Sohbet yoluyla Paylaş...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Bu Etkinliği Paylaş
 Feature.VirtualEvents.UnfollowEvent,Etkinliği Takip Etmeyi Bırak
+Feature.VotingPanel.Label.BuyGamePassMessage,Oy verebilmen için bu bilete sahip olman gerekiyor.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

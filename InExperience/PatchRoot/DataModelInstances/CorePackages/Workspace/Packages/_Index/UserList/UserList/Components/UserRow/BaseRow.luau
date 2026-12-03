@@ -7,6 +7,7 @@ local _ = require(UserList.Common.Types)
 local EnumsModule = require(UserList.Common.Enums)
 local ConstantsModule = require(UserList.Common.Constants)
 local TextKeysModule = require(UserList.Common.TextKeys)
+local GetRowSizeSpecModule = require(script.Parent.getRowSizeSpec)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FFlagFriendsPageViewBtnEnabled = require(Parent.SharedFlags).FFlagFriendsPageViewBtnEnabled
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
@@ -15,6 +16,7 @@ local FFlagUserListSurfaceExtensions = require(Parent.SharedFlags).FFlagUserList
 local FFlagUserListClientRowProps = require(Parent.SharedFlags).FFlagUserListClientRowProps
 local FFlagUserListInviteCta = require(Parent.SharedFlags).FFlagUserListInviteCta
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
+local FFlagUserListXSmallRow = require(Parent.SharedFlags).FFlagUserListXSmallRow
 local View = FoundationModule.View
 local Button = FoundationModule.Button
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
@@ -27,7 +29,19 @@ local StatusIndicator = FoundationModule.StatusIndicator
 local StatusIndicatorVariant = FoundationModule.Enums.StatusIndicatorVariant
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FillBehavior = FoundationModule.Enums.FillBehavior
+local IconName = FoundationModule.Enums.IconName
 local config = {
+	Accept = IconName.Check,
+	Add = IconName.PersonPlus,
+	Chat = IconName.SpeechBubbleAlignCenter,
+	Join = IconName.PlaySmall,
+	Dismiss = IconName.X,
+	Pending = IconName.PersonPlus,
+	View = IconName.CircleI,
+	Invite = IconName.CircleI,
+	Invited = IconName.CircleI
+}
+local config1 = {
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorUp = Enum.SelectionBehavior.Escape,
@@ -35,14 +49,14 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagUserListSurfaceExtensions (copy), ConstantsModule (copy), FFlagUserListClientRowProps (copy), EnumsModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagUserListInviteCta (copy), FFlagFriendsPageViewBtnEnabled (copy), FFlagUserListCtaIntegrationEnabled (copy), ReactModule (copy), View (copy), UserTile (copy), FoundationModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagProfilePlatformSeededPymk (copy), config (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), Skeleton (copy), Radius (copy), IconButton (copy), IconSize (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagUserListSurfaceExtensions (copy), ConstantsModule (copy), FFlagUserListXSmallRow (copy), FFlagUserListClientRowProps (copy), EnumsModule (copy), ReactModule (copy), GetRowSizeSpecModule (copy), config (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagUserListInviteCta (copy), FFlagFriendsPageViewBtnEnabled (copy), FFlagUserListCtaIntegrationEnabled (copy), View (copy), UserTile (copy), FoundationModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagProfilePlatformSeededPymk (copy), config1 (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), IconButton (copy), IconSize (copy), ButtonVariant (copy), Button (copy), InputSize (copy), FillBehavior (copy), Skeleton (copy), Radius (copy)
 	local UseTokensResult = UseTokensFunction()
 	local IsDisableRowActivation: boolean = FFlagUserListSurfaceExtensions and p1.disableRowActivation == true
 	local IsRowSizeMatch = false
 	local v1 = false
 	local USERROWHEIGHT = ConstantsModule.USER_ROW_HEIGHT
 	
-	if FFlagUserListClientRowProps then
+	if not FFlagUserListXSmallRow and FFlagUserListClientRowProps then
 		IsRowSizeMatch = p1.layoutMode == EnumsModule.RowLayoutMode.Wide and p1.rowSize == EnumsModule.RowSize.Small
 		local IsIsContextualInfoLoading: boolean = p1.isContextualInfoLoading == true or p1.contextualInfo ~= nil and p1.contextualInfo.text ~= nil
 		v1 = IsRowSizeMatch and IsIsContextualInfoLoading
@@ -50,6 +64,22 @@ return ReactModule.memo(function(p1)
 		if IsRowSizeMatch then
 			USERROWHEIGHT = if IsIsContextualInfoLoading then UseTokensResult.Size.Size_1400 else UseTokensResult.Size.Size_1000
 		end
+	end
+	local UseMemoResult = nil
+	local Icon = nil
+	
+	if FFlagUserListXSmallRow then
+		local IsIsContextualInfoLoading: boolean = p1.isContextualInfoLoading == true or p1.contextualInfo ~= nil and p1.contextualInfo.text ~= nil
+		UseMemoResult = ReactModule.useMemo(function()
+			-- upvalues: GetRowSizeSpecModule (upval), UseTokensResult (copy), p1 (copy), FFlagUserListClientRowProps (upval), IsIsContextualInfoLoading (copy)
+			return GetRowSizeSpecModule(UseTokensResult, p1.layoutMode, if FFlagUserListClientRowProps then p1.rowSize else nil, IsIsContextualInfoLoading)
+		end, {
+			UseTokensResult,
+			p1.layoutMode,
+			p1.rowSize,
+			IsIsContextualInfoLoading
+		})
+		Icon = if UseMemoResult.iconOnlyPrimaryCta and p1.primaryCta then p1.primaryCta.icon or config[p1.primaryCta.type] else nil
 	end
 	local UseLocalizationResult = UseLocalizationFunction({
 		Accept = TextKeysModule.Accept,
@@ -66,8 +96,8 @@ return ReactModule.memo(function(p1)
 		LayoutOrder = p1.layoutOrder,
 		tag = {
 			["size-full-0 auto-y align-y-center"] = true,
-			["row gap-medium padding-top-medium padding-bottom-medium padding-right-xsmall flex-x-between"] = if FFlagUserListClientRowProps then p1.layoutMode == EnumsModule.RowLayoutMode.Wide and not v1 else p1.layoutMode == EnumsModule.RowLayoutMode.Wide,
-			["row flex-x-between gap-medium padding-bottom-xsmall padding-right-xsmall padding-top-medium"] = if FFlagUserListClientRowProps then v1 else nil,
+			["row gap-medium padding-top-medium padding-bottom-medium padding-right-xsmall flex-x-between"] = if FFlagUserListXSmallRow then UseMemoResult.rowPadding == "Standard" elseif FFlagUserListClientRowProps then p1.layoutMode == EnumsModule.RowLayoutMode.Wide and not v1 else p1.layoutMode == EnumsModule.RowLayoutMode.Wide,
+			["row flex-x-between gap-medium padding-bottom-xsmall padding-right-xsmall padding-top-medium"] = if FFlagUserListXSmallRow then UseMemoResult.rowPadding == "TrimmedBottom" elseif FFlagUserListClientRowProps then v1 else nil,
 			["col gap-small padding-medium bg-surface-100 radius-medium"] = p1.layoutMode == EnumsModule.RowLayoutMode.Compact
 		}
 	}, {
@@ -77,7 +107,7 @@ return ReactModule.memo(function(p1)
 				fill = p1.layoutMode == EnumsModule.RowLayoutMode.Wide,
 				["size-full-0 auto-y"] = p1.layoutMode == EnumsModule.RowLayoutMode.Compact
 			},
-			Size = if FFlagUserListClientRowProps then if p1.layoutMode == EnumsModule.RowLayoutMode.Wide then UDim2.new(0, 0, 0, USERROWHEIGHT) else nil elseif p1.layoutMode == EnumsModule.RowLayoutMode.Wide then UDim2.new(0, 0, 0, ConstantsModule.USER_ROW_HEIGHT) else nil
+			Size = if FFlagUserListXSmallRow then if UseMemoResult.tileHeight then UDim2.fromOffset(0, UseMemoResult.tileHeight) else nil elseif FFlagUserListClientRowProps then if p1.layoutMode == EnumsModule.RowLayoutMode.Wide then UDim2.new(0, 0, 0, USERROWHEIGHT) else nil elseif p1.layoutMode == EnumsModule.RowLayoutMode.Wide then UDim2.new(0, 0, 0, ConstantsModule.USER_ROW_HEIGHT) else nil
 		}, {
 			UserTile = ReactModule.createElement(UserTile, {
 				userId = p1.userId or "",
@@ -92,11 +122,12 @@ return ReactModule.memo(function(p1)
 				isSubtitleLoading = p1.isSubtitleLoading,
 				contextualInfo = p1.contextualInfo and p1.contextualInfo.text,
 				isContextualInfoLoading = p1.isContextualInfoLoading,
-				avatarSize = if FFlagUserListClientRowProps then if p1.layoutMode == EnumsModule.RowLayoutMode.Compact then UDim2.new(0, UseTokensResult.Size.Size_1400, 0, UseTokensResult.Size.Size_1400) elseif IsRowSizeMatch then UDim2.new(0, UseTokensResult.Size.Size_1000, 0, UseTokensResult.Size.Size_1000) else nil elseif p1.layoutMode == EnumsModule.RowLayoutMode.Compact then UDim2.new(0, UseTokensResult.Size.Size_1400, 0, UseTokensResult.Size.Size_1400) else nil,
-				subtitleStyle = if FFlagUserListClientRowProps and IsRowSizeMatch then UseTokensResult.Typography.BodySmall else nil,
+				avatarSize = if FFlagUserListXSmallRow then UseMemoResult.avatarSize elseif FFlagUserListClientRowProps then if p1.layoutMode == EnumsModule.RowLayoutMode.Compact then UDim2.new(0, UseTokensResult.Size.Size_1400, 0, UseTokensResult.Size.Size_1400) elseif IsRowSizeMatch then UDim2.new(0, UseTokensResult.Size.Size_1000, 0, UseTokensResult.Size.Size_1000) else nil elseif p1.layoutMode == EnumsModule.RowLayoutMode.Compact then UDim2.new(0, UseTokensResult.Size.Size_1400, 0, UseTokensResult.Size.Size_1400) else nil,
+				subtitleStyle = if FFlagUserListXSmallRow then if UseMemoResult.useSmallSubtitle then UseTokensResult.Typography.BodySmall else nil elseif FFlagUserListClientRowProps and IsRowSizeMatch then UseTokensResult.Typography.BodySmall else nil,
 				trustedConnectionIndicatorEnabled = p1.trustedConnectionIndicatorEnabled,
 				isRobloxSubscriber = if FFlagEnableBlackbirdCheck then p1.isRobloxSubscriber else nil,
-				customTextTruncation = if FFlagProfilePlatformSeededPymk then p1.textTruncation else nil
+				customTextTruncation = if FFlagProfilePlatformSeededPymk then p1.textTruncation else nil,
+				hideAvatar = if FFlagUserListXSmallRow then UseMemoResult.hideAvatar else nil
 			})
 		}),
 		TrailingSection = ReactModule.createElement(View, {
@@ -106,12 +137,20 @@ return ReactModule.memo(function(p1)
 				["row align-y-center auto-xy"] = p1.layoutMode == EnumsModule.RowLayoutMode.Wide,
 				["col size-full-0 auto-y align-x-center"] = p1.layoutMode == EnumsModule.RowLayoutMode.Compact
 			},
-			selectionGroup = if IsDisableRowActivation and p1.layoutMode == EnumsModule.RowLayoutMode.Wide then config else nil
+			selectionGroup = if IsDisableRowActivation and p1.layoutMode == EnumsModule.RowLayoutMode.Wide then config1 else nil
 		}, {
 			StatusIndicatorContainer = if p1.shouldShowNewIndicator then ReactModule.createElement(View, { LayoutOrder = 1, tag = "auto-xy padding-right-small" }, {
 				StatusIndicator = ReactModule.createElement(StatusIndicator, { variant = StatusIndicatorVariant.Emphasis })
 			}) else nil,
-			PrimaryActionCta = if p1.primaryCta and p1.primaryCta.onActivated then if p1.layoutMode == EnumsModule.RowLayoutMode.Wide then ReactModule.createElement(View, {
+			PrimaryActionCta = if p1.primaryCta and p1.primaryCta.onActivated then if FFlagUserListXSmallRow and Icon then ReactModule.createElement(IconButton, {
+				LayoutOrder = 2,
+				icon = Icon,
+				size = IconSize.Small,
+				variant = (FFlagFriendsPageViewBtnEnabled or FFlagUserListCtaIntegrationEnabled) and p1.primaryCta.variant or ButtonVariant.SoftEmphasis,
+				onActivated = p1.primaryCta.onActivated,
+				isDisabled = p1.primaryCta.isDisabled,
+				isLoading = p1.primaryCta.isLoading
+			}) elseif p1.layoutMode == EnumsModule.RowLayoutMode.Wide then ReactModule.createElement(View, {
 				LayoutOrder = 2,
 				tag = "auto-xy",
 				sizeConstraint = {
@@ -139,10 +178,10 @@ return ReactModule.memo(function(p1)
 				width = if p1.layoutMode == EnumsModule.RowLayoutMode.Compact then UDim.new(1, 0) else nil
 			}) elseif FFlagUserListCtaIntegrationEnabled and p1.ctaLoading and p1.layoutMode == EnumsModule.RowLayoutMode.Wide then ReactModule.createElement(Skeleton, {
 				LayoutOrder = 2,
-				Size = UDim2.fromOffset(p1.ctaLoading.minWidth or 0, UseTokensResult.Size.Size_800),
+				Size = UDim2.fromOffset(if FFlagUserListXSmallRow and UseMemoResult.iconOnlyPrimaryCta then UseTokensResult.Size.Size_800 else p1.ctaLoading.minWidth or 0, UseTokensResult.Size.Size_800),
 				radius = Radius.Medium
 			}) else nil,
-			SecondaryActionCta = if p1.layoutMode == EnumsModule.RowLayoutMode.Wide and p1.secondaryCta and p1.secondaryCta.icon and p1.secondaryCta.onActivated then ReactModule.createElement(IconButton, {
+			SecondaryActionCta = if p1.layoutMode == EnumsModule.RowLayoutMode.Wide and (p1.secondaryCta and p1.secondaryCta.icon and p1.secondaryCta.onActivated) then ReactModule.createElement(IconButton, {
 				LayoutOrder = 3,
 				icon = p1.secondaryCta.icon,
 				size = IconSize.Small,

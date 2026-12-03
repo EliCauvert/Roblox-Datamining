@@ -5,10 +5,13 @@ local ReactIsModule = require(Parent.ReactIs)
 local FoundationModule = require(Parent.Foundation)
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local FFlagChatInputBarGuardInvalidUtf8 = require(Parent.SharedFlags).FFlagChatInputBarGuardInvalidUtf8
+local FFlagExpChatComposerTextWrap = require(Parent.SharedFlags).FFlagExpChatComposerTextWrap
 local FFlagExpChatHidePlaceholderUnderOverlayModule = require(ChatUIPrimitives.Flags.FFlagExpChatHidePlaceholderUnderOverlay)
 local FFlagExpChatComposerKeepTrayEntryMountedModule = require(ChatUIPrimitives.Flags.FFlagExpChatComposerKeepTrayEntryMounted)
 local FFlagExpChatComposerKeepTrayEntryOnDisabledOverlayModule = require(ChatUIPrimitives.Flags.FFlagExpChatComposerKeepTrayEntryOnDisabledOverlay)
 local FFlagExpChatComposerReportFocusAfterPickModule = require(ChatUIPrimitives.Flags.FFlagExpChatComposerReportFocusAfterPick)
+local FFlagExpChatAutocompleteResyncKeyboardOnPickModule = require(ChatUIPrimitives.Flags.FFlagExpChatAutocompleteResyncKeyboardOnPick)
+local FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule = require(ChatUIPrimitives.Flags.FFlagExpChatLegacyAutocompleteReportFocusAfterPick)
 local GetTextLengthIfValidUtf8Module = require(script.Parent.getTextLengthIfValidUtf8)
 local ChannelChipModule = require(script.Parent.ChannelChip)
 local _ = require(ChatUIPrimitives.universal.Autocomplete.AutocompleteTypes)
@@ -288,13 +291,14 @@ local function renderLegacy(p1)
 end
 
 local function renderComposer(p1)
-	-- upvalues: ReactModule (copy), FoundationModule (copy), renderDropdown (copy), FFlagExpChatComposerKeepTrayEntryMountedModule (copy), renderSideChip (copy), ReactIsModule (copy), NormalizeFontFaceFunction (copy), FFlagExpChatHidePlaceholderUnderOverlayModule (copy), renderSendButton (copy)
+	-- upvalues: FFlagExpChatComposerTextWrap (copy), ReactModule (copy), FoundationModule (copy), renderDropdown (copy), FFlagExpChatComposerKeepTrayEntryMountedModule (copy), renderSideChip (copy), ReactIsModule (copy), NormalizeFontFaceFunction (copy), FFlagExpChatHidePlaceholderUnderOverlayModule (copy), renderSendButton (copy)
 	local Tokens = p1.tokens
 	local Props = p1.props
 	local FontSize = Tokens.Typography.BodyMedium.FontSize
 	local HasPrimary = Props.primary ~= nil
 	local NoShouldReplaceDisabledContent = not p1.shouldReplaceDisabledContent
 	local NewSendButtonContainerWidth = p1.sendButtonContainerWidth + 6
+	local IsTextWrapped: boolean = FFlagExpChatComposerTextWrap and Props.textWrapped == true
 	local CreateElementFunction4 = ReactModule.createElement
 	local View = FoundationModule.View
 	local config = { tag = "size-full-0 auto-y", ref = p1.barContainerRef }
@@ -312,12 +316,12 @@ local function renderComposer(p1)
 			Visible = p1.showLeadingAction
 		}, { Action = p1.leadingAddon }) else nil elseif p1.showLeadingAction then ReactModule.createElement(FoundationModule.View, { LayoutOrder = 1, tag = "auto-xy" }, { Action = p1.leadingAddon }) else nil
 	}
-	local CreateElementFunction = ReactModule.createElement
+	local CreateElementFunction2 = ReactModule.createElement
 	local View2 = FoundationModule.View
 	local config4 = {
 		LayoutOrder = 2,
 		tag = "grow size-0 auto-y",
-		cornerRadius = UDim.new(0, Tokens.Radius.Circle),
+		cornerRadius = UDim.new(0, if IsTextWrapped then 20 else Tokens.Radius.Circle),
 		backgroundStyle = p1.pillBackgroundStyle,
 		stroke = p1.pillStroke,
 		sizeConstraint = { MinSize = Vector2.new(0, 40) },
@@ -331,13 +335,13 @@ local function renderComposer(p1)
 	if p1.shouldReplaceDisabledContent then
 		TextContainer = nil
 	else
-		local CreateElementFunction2 = ReactModule.createElement
+		local CreateElementFunction = ReactModule.createElement
 		local View3 = FoundationModule.View
 		local config6 = {
 			tag = "auto-y",
 			ClipsDescendants = true,
-			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.fromScale(0, 0.5),
+			AnchorPoint = if IsTextWrapped then Vector2.new(0, 0) else Vector2.new(0, 0.5),
+			Position = if IsTextWrapped then UDim2.fromScale(0, 0) else UDim2.fromScale(0, 0.5),
 			Size = UDim2.new(1, -NewSendButtonContainerWidth, 0, 0),
 			padding = {
 				left = UDim.new(0, 16),
@@ -391,12 +395,12 @@ local function renderComposer(p1)
 				FontFace = Props.fontFace or NormalizeFontFaceFunction(Tokens.Typography.BodyMedium.Font),
 				PlaceholderText = if FFlagExpChatHidePlaceholderUnderOverlayModule and Props.centerOverlay ~= nil and Props.centerOverlayTextHidden then "" else Props.placeholderText or "",
 				PlaceholderColor3 = p1.composerPlaceholderColor,
-				Size = UDim2.fromScale(1, 0),
+				Size = if IsTextWrapped then UDim2.new(1, 0, 0, 20) else UDim2.fromScale(1, 0),
 				Text = Props.defaultValue or "",
 				TextColor3 = p1.textColor,
 				TextSize = FontSize,
 				TextTransparency = if Props.centerOverlay == nil or not Props.centerOverlayTextHidden then p1.textTransparency else 1,
-				TextWrapped = false,
+				TextWrapped = IsTextWrapped,
 				TextXAlignment = Enum.TextXAlignment.Left,
 				TextYAlignment = Enum.TextYAlignment.Center,
 				TextEditable = Props.enableFocusedWrite ~= false,
@@ -410,7 +414,7 @@ local function renderComposer(p1)
 				Selectable = Props.selectionImageObject ~= nil or nil
 			})
 		}) else nil
-		TextContainer = CreateElementFunction2(View3, config6, config7)
+		TextContainer = CreateElementFunction(View3, config6, config7)
 	end
 	config5.TextContainer = TextContainer
 	config5.SendButtonContainer = if NoShouldReplaceDisabledContent then ReactModule.createElement("CanvasGroup", {
@@ -427,14 +431,14 @@ local function renderComposer(p1)
 		}),
 		SendButton = if HasPrimary then Props.primary else renderSendButton(p1)
 	}) else nil
-	config3.InputGroup = CreateElementFunction(View2, config4, config5)
+	config3.InputGroup = CreateElementFunction2(View2, config4, config5)
 	config1.Container = CreateElementFunction3(View1, config2, config3)
 	
 	return CreateElementFunction4(View, config, config1)
 end
 
 return ReactModule.memo(function(Props)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), ReactIsModule (copy), deriveBackgroundStyle (copy), deriveTransparency (copy), UseChatAutocompleteEngineModule (copy), UseAutocompleteSourcesModule (copy), FFlagExpChatComposerReportFocusAfterPickModule (copy), FFlagChatInputBarGuardInvalidUtf8 (copy), GetTextLengthIfValidUtf8Module (copy), UseExpressionTrayModule (copy), ExpressionTrayViewModule (copy), FFlagExpChatComposerKeepTrayEntryOnDisabledOverlayModule (copy), FFlagExpChatComposerKeepTrayEntryMountedModule (copy), renderComposer (copy), renderLegacy (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), ReactIsModule (copy), deriveBackgroundStyle (copy), deriveTransparency (copy), UseChatAutocompleteEngineModule (copy), FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule (copy), FFlagExpChatAutocompleteResyncKeyboardOnPickModule (copy), UseAutocompleteSourcesModule (copy), FFlagExpChatComposerReportFocusAfterPickModule (copy), FFlagChatInputBarGuardInvalidUtf8 (copy), GetTextLengthIfValidUtf8Module (copy), UseExpressionTrayModule (copy), ExpressionTrayViewModule (copy), FFlagExpChatComposerKeepTrayEntryOnDisabledOverlayModule (copy), FFlagExpChatComposerKeepTrayEntryMountedModule (copy), renderComposer (copy), renderLegacy (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ThemedColors = Props.themedColors
 	local SurfaceColor3 = if ThemedColors then UseTokensResult.Color.Surface.Surface_100.Color3 else UseTokensResult.DarkMode.Surface.Surface_100.Color3
@@ -503,8 +507,8 @@ return ReactModule.memo(function(Props)
 	local UseRefResult = ReactModule.useRef(nil)
 	local TextBoxRef = Props.textBoxRef or UseRefResult
 	local UseRefResult1 = ReactModule.useRef(nil)
-	local UseChatAutocompleteEngineModuleResult = UseChatAutocompleteEngineModule(TextBoxRef, Props.autocomplete)
-	local UseAutocompleteSourcesModuleResult = UseAutocompleteSourcesModule(TextBoxRef, Props.autocompleteOptions, nil, if FFlagExpChatComposerReportFocusAfterPickModule then Props.onFocusGained else nil)
+	local UseChatAutocompleteEngineModuleResult = UseChatAutocompleteEngineModule(TextBoxRef, Props.autocomplete, if FFlagExpChatLegacyAutocompleteReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule then Props.onFocusGained else nil)
+	local UseAutocompleteSourcesModuleResult = UseAutocompleteSourcesModule(TextBoxRef, Props.autocompleteOptions, nil, if FFlagExpChatComposerReportFocusAfterPickModule or FFlagExpChatAutocompleteResyncKeyboardOnPickModule then Props.onFocusGained else nil)
 	local UseChatAutocompleteEngineModuleResult1 = if Props.autocompleteOptions == nil then UseChatAutocompleteEngineModuleResult else UseAutocompleteSourcesModuleResult
 	local UseRefResult11 = ReactModule.useRef(Props.defaultValue or "")
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function(): boolean

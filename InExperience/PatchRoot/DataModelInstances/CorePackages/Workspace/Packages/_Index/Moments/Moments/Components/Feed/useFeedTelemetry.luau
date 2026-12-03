@@ -7,6 +7,7 @@ local NavigationDestinationTypeModule = require(Moments.Enums.NavigationDestinat
 local FFlagMomentsFixRecommendationImpressionLifecycleModule = require(Moments.Flags.FFlagMomentsFixRecommendationImpressionLifecycle)
 local FFlagMomentsNavigationEventModule = require(Moments.Flags.FFlagMomentsNavigationEvent)
 local FFlagMomentsEndDwellWhenAppHiddenModule = require(Moments.Flags.FFlagMomentsEndDwellWhenAppHidden)
+local FFlagMomentsDeferAvatarPostsHydration = require(Parent.SharedFlags).FFlagMomentsDeferAvatarPostsHydration
 local HttpService = game:GetService("HttpService")
 
 local function _(p1)
@@ -26,7 +27,7 @@ local _ = function(Current, LeftItemId, ToIndex)
 end
 
 return function(Pager, p1)
-	-- upvalues: ReactModule (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), SignalsModule (copy), HttpService (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), Parent (copy)
+	-- upvalues: ReactModule (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), SignalsModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), HttpService (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), Parent (copy)
 	local Active = p1.active
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(1)
@@ -96,9 +97,9 @@ return function(Pager, p1)
 		return Current2
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: SignalsModule (upval), Pager (copy), FFlagMomentsNavigationEventModule (upval), UseRefResult (copy), UseRefResult5 (copy), NavigationDestinationTypeModule (upval), UseResult (copy), UseRefResult13 (copy), UseRefResult10 (copy), UseRefResult8 (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult4 (copy), HttpService (upval), UseRefResult3 (copy), FFlagMomentsEndDwellWhenAppHiddenModule (upval), UseRefResult14 (copy), UseRefResult9 (copy)
+		-- upvalues: SignalsModule (upval), Pager (copy), FFlagMomentsNavigationEventModule (upval), UseRefResult (copy), UseRefResult5 (copy), NavigationDestinationTypeModule (upval), FFlagMomentsDeferAvatarPostsHydration (upval), UseRefResult8 (copy), UseResult (copy), UseRefResult13 (copy), UseRefResult10 (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult4 (copy), HttpService (upval), UseRefResult3 (copy), FFlagMomentsEndDwellWhenAppHiddenModule (upval), UseRefResult14 (copy), UseRefResult9 (copy)
 		local Effect = SignalsModule.createEffect(function(p2)
-			-- upvalues: Pager (upval), FFlagMomentsNavigationEventModule (upval), UseRefResult (upval), UseRefResult5 (upval), NavigationDestinationTypeModule (upval), UseResult (upval), UseRefResult13 (upval), UseRefResult10 (upval), UseRefResult8 (upval), UseRefResult1 (upval), UseRefResult2 (upval), UseRefResult4 (upval), HttpService (upval), UseRefResult3 (upval), FFlagMomentsEndDwellWhenAppHiddenModule (upval), UseRefResult14 (upval), UseRefResult9 (upval)
+			-- upvalues: Pager (upval), FFlagMomentsNavigationEventModule (upval), UseRefResult (upval), UseRefResult5 (upval), NavigationDestinationTypeModule (upval), FFlagMomentsDeferAvatarPostsHydration (upval), UseRefResult8 (upval), UseResult (upval), UseRefResult13 (upval), UseRefResult10 (upval), UseRefResult1 (upval), UseRefResult2 (upval), UseRefResult4 (upval), HttpService (upval), UseRefResult3 (upval), FFlagMomentsEndDwellWhenAppHiddenModule (upval), UseRefResult14 (upval), UseRefResult9 (upval)
 			local CurrentItem = Pager.getCurrentItem(p2)
 			local Unknown = nil
 			
@@ -110,14 +111,23 @@ return function(Pager, p1)
 				Unknown = if Current1 == nil or ItemId == nil or Current1.leftItemId ~= ItemId or Current1.toIndex ~= CurrentIndex then NavigationDestinationTypeModule.Unknown else Current1.destination
 				UseRefResult5.current = nil
 			end
+			local CurrentResult = nil
+			
+			if FFlagMomentsDeferAvatarPostsHydration and CurrentItem ~= nil then
+				CurrentResult = UseRefResult8.current(CurrentItem, p2)
+				local Current = UseRefResult.current
+				
+				if Current ~= nil and CurrentResult ~= nil and Current.itemId == CurrentResult.itemId then return end
+			end
 			UseResult(Unknown)
 			
 			if CurrentItem == nil then return end
 			if (CurrentItem.kind == "endState" or CurrentItem.kind == "caughtUp") and (UseRefResult13.current and UseRefResult10.current) then
 				UseRefResult10.current(Pager.getCurrentIndex(false))
 			end
-			local CurrentResult = UseRefResult8.current(CurrentItem)
-			
+			if not FFlagMomentsDeferAvatarPostsHydration then
+				CurrentResult = UseRefResult8.current(CurrentItem)
+			end
 			if CurrentResult == nil then return end
 			UseRefResult.current = CurrentResult
 			UseRefResult1.current = Pager.getCurrentIndex(false)

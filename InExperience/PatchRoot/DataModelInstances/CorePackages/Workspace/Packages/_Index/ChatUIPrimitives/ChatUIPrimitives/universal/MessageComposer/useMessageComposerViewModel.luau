@@ -12,6 +12,7 @@ local _ = require(ChatUIPrimitives.Components.ChatInputBar.ChatInputBarView)
 local GetTextLengthIfValidUtf8Module = require(ChatUIPrimitives.Components.ChatInputBar.getTextLengthIfValidUtf8)
 local ModerationTimeoutModule = require(script.Parent.ModerationTimeout)
 local FFlagExpChatMessageComposerDictationModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageComposerDictation)
+local FFlagExpChatComposerTextWrap = require(Parent.SharedFlags).FFlagExpChatComposerTextWrap
 local UseChatInputBarDictationModule = require(ChatUIPrimitives.Components.ChatInputBar.Dictation.useChatInputBarDictation)
 local ComponentsModule = require(Parent.DictationCore.Components)
 local _ = require(Parent.DictationCore.Constants)
@@ -19,7 +20,7 @@ local GetDictationInputModeModule = require(ChatUIPrimitives.Components.ChatInpu
 local DictationWaveformOverlayModule = require(ChatUIPrimitives.Components.ChatInputBar.Dictation.DictationWaveformOverlay)
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), MessageDraftModelModule (copy), MessageDraftFromExpressionContentModule (copy), ModerationTimeoutModule (copy), FFlagExpChatMessageComposerDictationModule (copy), GetTextLengthIfValidUtf8Module (copy), UseChatInputBarDictationModule (copy), GetDictationInputModeModule (copy), ComponentsModule (copy), DictationWaveformOverlayModule (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), MessageDraftModelModule (copy), MessageDraftFromExpressionContentModule (copy), ModerationTimeoutModule (copy), FFlagExpChatMessageComposerDictationModule (copy), GetTextLengthIfValidUtf8Module (copy), UseChatInputBarDictationModule (copy), GetDictationInputModeModule (copy), ComponentsModule (copy), DictationWaveformOverlayModule (copy), FFlagExpChatComposerTextWrap (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseCursorResult = FoundationModule.Hooks.useCursor(FoundationModule.Enums.CursorType.RoundedRect)
 	local ModerationTimeout = p1.moderationTimeout
@@ -225,6 +226,7 @@ return function(p1)
 		onSideChipActivated = if DestinationSubtitle then DestinationSubtitle.onActivated else nil,
 		placeholderText = p1.placeholderText,
 		maximumCharacterLimit = p1.maximumCharacterLimit,
+		textWrapped = if FFlagExpChatComposerTextWrap then p1.textWrapped else nil,
 		autocompleteOptions = UseMemoResult,
 		textBoxRef = TextBoxRef,
 		selectionImageObject = UseCursorResult,

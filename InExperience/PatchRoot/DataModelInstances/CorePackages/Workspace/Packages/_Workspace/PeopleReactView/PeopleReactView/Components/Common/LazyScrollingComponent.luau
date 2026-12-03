@@ -2,11 +2,10 @@
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local View = require(Parent.Foundation).View
-local FFlagEnablePeopleListLazyRender = require(Parent.PeopleService).getService("Flags").FFlagEnablePeopleListLazyRender
 local PeoplePageLazyRenderThreshold = game:DefineFastInt("PeoplePageLazyRenderThreshold", 100)
 
 function LazyScrollingComponent(p1)
-	-- upvalues: ReactModule (copy), PeoplePageLazyRenderThreshold (copy), SignalsModule (copy), View (copy), FFlagEnablePeopleListLazyRender (copy)
+	-- upvalues: ReactModule (copy), PeoplePageLazyRenderThreshold (copy), SignalsModule (copy), View (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseResult = ReactModule.useCallback(function(p2, p3, p4): boolean
 		-- upvalues: PeoplePageLazyRenderThreshold (upval)
@@ -48,7 +47,7 @@ function LazyScrollingComponent(p1)
 	end, { UseStateResult })
 	
 	return if UseStateResult then p1.children else ReactModule.createElement(View, {
-		tag = if FFlagEnablePeopleListLazyRender then "size-full-0 auto-xy" else "auto-xy",
+		tag = "size-full-0 auto-xy",
 		ref = UseRefResult,
 		LayoutOrder = p1.placeholderLayoutOrder
 	}, { Placeholder = p1.placeholder })

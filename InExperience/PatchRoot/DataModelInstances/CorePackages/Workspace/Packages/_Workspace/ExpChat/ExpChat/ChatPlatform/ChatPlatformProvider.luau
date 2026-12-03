@@ -9,10 +9,12 @@ local ClientSettingsModule = require(ExpChat.ClientSettings)
 local ClientSettingsUtilityModule = require(ExpChat.ClientSettings.ClientSettingsUtility)
 local GetChatConfigurationStoreModule = require(ExpChat.Stores.GetChatConfigurationStore)
 local GetTransparencyStoreModule = require(ExpChat.Stores.GetTransparencyStore)
+local GetChatLayoutStoreModule = require(ExpChat.Stores.GetChatLayoutStore)
 local Provider = require(Parent.ExpChatIntegration.ChatPlatformContext).Provider
 local UsePropSignalFunction = require(Parent.ChatUIPrimitives).Hooks.usePropSignal
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local FFlagExpChatUseChatConfigStore = SharedFlagsModule.FFlagExpChatUseChatConfigStore
+local FFlagFriendsChatSuggestedUsersXSmallRows = SharedFlagsModule.FFlagFriendsChatSuggestedUsersXSmallRows
 local ChatWindowSettings = {
 	ChatWindowBackgroundColor3 = ConfigModule.ChatWindowBackgroundColor3,
 	ChatWindowBackgroundTransparency = ConfigModule.ChatWindowBackgroundTransparency,
@@ -35,7 +37,7 @@ local function makeInterpolators(UseContextResult)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ClientSettingsModule (copy), FFlagExpChatUseChatConfigStore (copy), SignalsReactModule (copy), GetChatConfigurationStoreModule (copy), UseSelectorFunction (copy), makeInterpolators (copy), UsePropSignalFunction (copy), ChatWindowSettings (copy), GetTransparencyStoreModule (copy), Provider (copy)
+	-- upvalues: ReactModule (copy), ClientSettingsModule (copy), FFlagExpChatUseChatConfigStore (copy), SignalsReactModule (copy), GetChatConfigurationStoreModule (copy), UseSelectorFunction (copy), makeInterpolators (copy), UsePropSignalFunction (copy), FFlagFriendsChatSuggestedUsersXSmallRows (copy), GetChatLayoutStoreModule (copy), ChatWindowSettings (copy), GetTransparencyStoreModule (copy), Provider (copy)
 	local UseContextResult = ReactModule.useContext(ClientSettingsModule)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: makeInterpolators (upval), UseContextResult (copy)
@@ -48,8 +50,9 @@ return function(p1)
 	
 	return ReactModule.createElement(Provider, {
 		value = ReactModule.useMemo(function()
-			-- upvalues: UsePropSignalResult (copy), ChatWindowSettings (upval), UsePropSignalResult1 (copy), GetTransparencyStoreModule (upval)
+			-- upvalues: FFlagFriendsChatSuggestedUsersXSmallRows (upval), GetChatLayoutStoreModule (upval), UsePropSignalResult (copy), ChatWindowSettings (upval), UsePropSignalResult1 (copy), GetTransparencyStoreModule (upval)
 			return {
+				getChatWindowWidth = if FFlagFriendsChatSuggestedUsersXSmallRows then GetChatLayoutStoreModule(false).getChatWindowWidth else nil,
 				getChatInputBarSettings = UsePropSignalResult,
 				chatWindowSettings = ChatWindowSettings,
 				getInterpolators = UsePropSignalResult1,

@@ -13,7 +13,7 @@ local config = {
 	position = UDim2.fromScale(0, 0)
 }
 
-local function renderCard(p1, ConversationId, AnalyticsInfo, p2)
+local function renderCard(p1, ConversationId, OtherParticipantIds, AnalyticsInfo, p2)
 	-- upvalues: CardComponent (copy), CryoModule (copy), ReactModule (copy), AltTextCard (copy), FoundationModule (copy)
 	local List = {}
 	
@@ -24,7 +24,10 @@ local function renderCard(p1, ConversationId, AnalyticsInfo, p2)
 			}
 			break
 		end
-		local JoinResult = CryoModule.Dictionary.join(component.data, { conversationId = ConversationId })
+		local JoinResult = CryoModule.Dictionary.join(component.data, {
+			conversationId = ConversationId,
+			otherParticipantIds = OtherParticipantIds
+		})
 		
 		if AnalyticsInfo then
 			JoinResult = CryoModule.Dictionary.join(JoinResult, AnalyticsInfo)
@@ -45,7 +48,7 @@ return function(p3)
 	local List = {}
 	
 	for _, card in pairs(UnionResult.cards) do
-		table.insert(List, renderCard(card, UnionResult.conversationId, UnionResult.analyticsInfo, UseTokensResult))
+		table.insert(List, renderCard(card, UnionResult.conversationId, UnionResult.otherParticipantIds, UnionResult.analyticsInfo, UseTokensResult))
 	end
 	return ReactModule.createElement(FoundationModule.View, {
 		AutomaticSize = Enum.AutomaticSize.XY,

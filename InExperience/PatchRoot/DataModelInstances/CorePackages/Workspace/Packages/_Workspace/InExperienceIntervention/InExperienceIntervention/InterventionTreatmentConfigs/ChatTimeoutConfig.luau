@@ -10,15 +10,15 @@ return {
 	configName = "ChatTimeout",
 	shouldTriggerVisualTreatment = function(p1): boolean
 		-- upvalues: Constants (copy)
-		return p1.type == Constants.NotificationDialogType.ChatTimeout and p1.abuseVector == Constants.AbuseVectorType.ExperienceChat and not p1.acknowledgeable
+		return p1.type == Constants.NotificationDialogType.Timeout and p1.abuseVector == Constants.AbuseVectorType.ExperienceChat and not p1.acknowledgeable
 	end,
 	shouldTriggerBehavioralTreatment = function(p1): boolean
 		-- upvalues: Constants (copy)
-		return p1.type == Constants.NotificationDialogType.ChatTimeout and p1.abuseVector == Constants.AbuseVectorType.ExperienceChat
+		return p1.type == Constants.NotificationDialogType.Timeout and p1.abuseVector == Constants.AbuseVectorType.ExperienceChat
 	end,
 	shouldTriggerEventReceived = function(p1): boolean
 		-- upvalues: Constants (copy)
-		return p1.type == Constants.NotificationDialogType.ChatTimeout and p1.abuseVector == Constants.AbuseVectorType.ExperienceChat
+		return p1.type == Constants.NotificationDialogType.Timeout and p1.abuseVector == Constants.AbuseVectorType.ExperienceChat
 	end,
 	onTriggerVisualTreatment = function(Callback: (any) -> (), Detail)
 		-- upvalues: Constants (copy), FFlagExpChatDictationStopOnSafetyIntervention (copy), ExperienceChatInterventionShownSignal (copy)

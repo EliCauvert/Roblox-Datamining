@@ -1253,7 +1253,7 @@ end
 
 function VoiceChatServiceManager:_onUFRInterventionReceived(p4)
 	-- upvalues: Constants (copy), GetActiveInterventionTimeoutEndModule (copy), GetServerNowModule (copy), ConstantsModule (copy)
-	if p4.type ~= Constants.NotificationDialogType.ChatTimeout then return end
+	if p4.type ~= Constants.NotificationDialogType.Timeout then return end
 	local ActiveInterventionTimeoutEndModule, ActiveInterventionTimeoutEndModule2 = GetActiveInterventionTimeoutEndModule(p4, GetServerNowModule())
 	
 	if ActiveInterventionTimeoutEndModule then

@@ -60,6 +60,7 @@ Amp.Upsell.Title.RequestSent,Richiesta inviata
 Authentication.AccountSwitch.Action.SwitchAccount,Cambia Account
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,Cambia account
 Authentication.CrossDevice.Heading.QuickLogin,Accesso rapido
+Authentication.Login.Action.DownloadNow,Scarica ora
 Authentication.Login.Action.Leave,Esci
 Authentication.Login.Action.QuickSignIn,
 Authentication.Login.Action.Save,Salva
@@ -5161,6 +5162,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Condividi tramite Chat...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Condividi questo evento
 Feature.VirtualEvents.UnfollowEvent,Evento annulla segui
+Feature.VotingPanel.Label.BuyGamePassMessage,Devi possedere questo pass prima di poterlo votare.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

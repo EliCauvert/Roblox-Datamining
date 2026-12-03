@@ -2,6 +2,7 @@
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
+local _ = require(Parent.DataHydration.MomentsStoreTypes)
 local _ = require(Parent.MomentsTypes)
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)

@@ -33,6 +33,7 @@ local GetFFlagPreventSuperBriefPeekViewCloseFunction = require(Parent.SharedFlag
 local AXMigratePeekViewToFocusNavigation = game:DefineFastFlag("AXMigratePeekViewToFocusNavigation", false)
 local FixPeekViewAnimationJitter = game:DefineFastFlag("FixPeekViewAnimationJitter", false)
 local FFlagPeekViewFixBriefHeightLayoutRace = require(Parent.SharedFlags).FFlagPeekViewFixBriefHeightLayoutRace
+local FFlagPeekViewFixFullHeightLayoutRace = require(Parent.SharedFlags).FFlagPeekViewFixFullHeightLayoutRace
 local _Rect = Rect.new(9, 9, 9, 9)
 local IconsNavigationSwipe = UIBloxModule.App.ImageSet.Images["icons/navigation/swipe"]
 local ScaledFIntPeekViewTransitionDelayTiming = 0.1 * GetFIntPeekViewTransitionDelayTimingFunction()
@@ -73,7 +74,7 @@ PeekView.defaultProps = {
 }
 
 function PeekView.init(p1)
-	-- upvalues: UserGameSettings (copy), Hidden (copy), GetInputGroupFunction (copy), UserInputService (copy), RoactModule (copy), UIBloxModule (copy), Closed (copy), SuperBrief (copy), Brief (copy), Full (copy), AXMigratePeekViewToFocusNavigation (copy), SwitchAccountScrimErrorFunction (copy), NewResult (copy), FixPeekViewAnimationJitter (copy), FFlagPeekViewFixBriefHeightLayoutRace (copy), EnableFastScrollingFixTest (copy), GetFFlagPreventSuperBriefPeekViewCloseFunction (copy), PeekViewStateModule (copy), InputTypeConstants (copy), PeekViewDismissedEventModule (copy), Extended (copy), ArgCheckModule (copy), RunService (copy), ScaledFIntPeekViewTransitionDelayTiming (copy), GuiService (copy)
+	-- upvalues: UserGameSettings (copy), Hidden (copy), GetInputGroupFunction (copy), UserInputService (copy), RoactModule (copy), UIBloxModule (copy), Closed (copy), SuperBrief (copy), Brief (copy), Full (copy), AXMigratePeekViewToFocusNavigation (copy), SwitchAccountScrimErrorFunction (copy), NewResult (copy), FixPeekViewAnimationJitter (copy), FFlagPeekViewFixFullHeightLayoutRace (copy), FFlagPeekViewFixBriefHeightLayoutRace (copy), EnableFastScrollingFixTest (copy), GetFFlagPreventSuperBriefPeekViewCloseFunction (copy), PeekViewStateModule (copy), InputTypeConstants (copy), PeekViewDismissedEventModule (copy), Extended (copy), ArgCheckModule (copy), RunService (copy), ScaledFIntPeekViewTransitionDelayTiming (copy), GuiService (copy)
 	p1.isMounted = false
 	p1.isTouched = false
 	p1.isInGoToState = false
@@ -261,10 +262,32 @@ function PeekView.init(p1)
 		end
 	end
 	
-	if FFlagPeekViewFixBriefHeightLayoutRace then
+	if FFlagPeekViewFixFullHeightLayoutRace then
+		function p1.reapplyFullViewHeight()
+			-- upvalues: AXMigratePeekViewToFocusNavigation (upval), p1 (copy)
+			local Current = if AXMigratePeekViewToFocusNavigation then p1.props.swipeScrollingFrameRef.current else p1.swipeScrollingFrameRef.current
+			local Current1 = if AXMigratePeekViewToFocusNavigation then p1.props.containerFrameRef.current else p1.containerFrameRef.current
+			
+			if not Current or not Current1 then return end
+			local Smallest = math.min(if AXMigratePeekViewToFocusNavigation then p1.props.getFullViewY() else p1.getFullViewY(), Current.AbsoluteCanvasSize.Y - Current.AbsoluteWindowSize.Y)
+			
+			if Current.CanvasPosition.Y < Smallest then
+				Current.CanvasPosition = Vector2.new(0, Smallest)
+			end
+		end
+	end
+	if FFlagPeekViewFixBriefHeightLayoutRace or FFlagPeekViewFixFullHeightLayoutRace then
 		function p1.onAbsoluteCanvasSizeChanged()
-			-- upvalues: p1 (copy), Brief (upval), SuperBrief (upval), AXMigratePeekViewToFocusNavigation (upval)
+			-- upvalues: p1 (copy), FFlagPeekViewFixFullHeightLayoutRace (upval), Full (upval), FFlagPeekViewFixBriefHeightLayoutRace (upval), Brief (upval), SuperBrief (upval), AXMigratePeekViewToFocusNavigation (upval)
 			if not p1.isMounted or p1:isAnimating() or p1.isTouched then return end
+			if FFlagPeekViewFixFullHeightLayoutRace then
+				if p1.viewType == Full then
+					p1.reapplyFullViewHeight()
+					
+					return
+				end
+				if not FFlagPeekViewFixBriefHeightLayoutRace then return end
+			end
 			if p1.viewType ~= Brief and p1.viewType ~= SuperBrief then return end
 			local ViewSize = p1.getViewSize(p1.viewType)
 			
@@ -358,7 +381,7 @@ function PeekView.init(p1)
 	end
 	
 	function p1.checkGoTo()
-		-- upvalues: p1 (copy), AXMigratePeekViewToFocusNavigation (upval), PeekViewStateModule (upval)
+		-- upvalues: p1 (copy), AXMigratePeekViewToFocusNavigation (upval), PeekViewStateModule (upval), FFlagPeekViewFixFullHeightLayoutRace (upval), Full (upval)
 		if p1.isInGoToState then return end
 		if p1.isTouched then return end
 		local Current = if AXMigratePeekViewToFocusNavigation then p1.props.swipeScrollingFrameRef.current else p1.swipeScrollingFrameRef.current
@@ -378,6 +401,7 @@ function PeekView.init(p1)
 		local IsYMatch: boolean = p1.viewType == PeekViewStateModule.Full and Y1 == FullViewY
 		
 		if (p1.viewType == PeekViewStateModule.Brief and Y1 == BriefViewY or IsYMatch) and Y == 0 then return end
+		if FFlagPeekViewFixFullHeightLayoutRace and p1.viewType == Full and Y1 <= BriefViewY and Current.AbsoluteCanvasSize.Y - Current.AbsoluteWindowSize.Y - 1 < Y1 then return end
 		if FullViewY < Y1 then
 			p1:handleCurYAboveFullViewY(IsYBelow)
 			
@@ -766,7 +790,7 @@ function PeekView.handleThumbstickInput(p1, p2, p3)
 end
 
 function PeekView.renderWithStyle(p1, p2)
-	-- upvalues: RoactModule (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagProfilePlatformPeekDraggerContrast (copy), AXMigratePeekViewToFocusNavigation (copy), SuperBrief (copy), ImageSetLabel (copy), IconsNavigationSwipe (copy), Focusable (copy), RoactGamepadModule (copy), FFlagPeekViewFixBriefHeightLayoutRace (copy), _Rect (copy), Brief (copy), Full (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigationUtilsModule (copy), ExternalEventConnection (copy), UserInputService (copy)
+	-- upvalues: RoactModule (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagProfilePlatformPeekDraggerContrast (copy), AXMigratePeekViewToFocusNavigation (copy), SuperBrief (copy), ImageSetLabel (copy), IconsNavigationSwipe (copy), Focusable (copy), RoactGamepadModule (copy), FFlagPeekViewFixBriefHeightLayoutRace (copy), FFlagPeekViewFixFullHeightLayoutRace (copy), _Rect (copy), Brief (copy), Full (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigationUtilsModule (copy), ExternalEventConnection (copy), UserInputService (copy)
 	local Prop = p1.props[RoactModule.Children]
 	local BottomDockedContainerHeight: number = p1.props.bottomDockedContainerHeight
 	local BottomDockedContainerContent = p1.props.bottomDockedContainerContent
@@ -847,7 +871,7 @@ function PeekView.renderWithStyle(p1, p2)
 			[RoactModule.Ref] = if AXMigratePeekViewToFocusNavigation then p1.props.swipeScrollingFrameRef else p1.swipeScrollingFrameRef,
 			[RoactModule.Change.CanvasPosition] = p1.onSwipeScrollingFrameCanvasPositionChanged,
 			[RoactModule.Change.AbsoluteWindowSize] = p1.onAbsoluteWindowSizeChanged,
-			[RoactModule.Change.AbsoluteCanvasSize] = if FFlagPeekViewFixBriefHeightLayoutRace then p1.onAbsoluteCanvasSizeChanged else nil
+			[RoactModule.Change.AbsoluteCanvasSize] = if FFlagPeekViewFixBriefHeightLayoutRace or FFlagPeekViewFixFullHeightLayoutRace then p1.onAbsoluteCanvasSizeChanged else nil
 		}, {
 			UIListLayout = RoactModule.createElement("UIListLayout", {
 				Padding = UDim.new(0, 0),

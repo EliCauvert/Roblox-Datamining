@@ -24,7 +24,6 @@ local StatusIndicator = FoundationModule.StatusIndicator
 local StatusIndicatorVariant = FoundationModule.Enums.StatusIndicatorVariant
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagLuaAppFixNotificationBadgeCountsSync = require(Parent.SharedFlags).FFlagLuaAppFixNotificationBadgeCountsSync
-local FFlagEnableFlyoutOnNavRail = require(Parent.SharedFlags).FFlagEnableFlyoutOnNavRail
 local FFlagFlyoutUseOpenHook = require(Parent.SharedFlags).FFlagFlyoutUseOpenHook
 local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 local FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore = require(Parent.SharedFlags).FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore
@@ -61,7 +60,7 @@ local function getTotalNotificationCount(p1, Amount: number, Amount1: number, Am
 end
 
 return function(p1)
-	-- upvalues: UseSelectorFunction (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy), FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore (copy), UseFriendRequestsBadgeCountModule (copy), getTotalNotificationCount (copy), UseTokensFunction (copy), FFlagFlyoutUseOpenHook (copy), UseOpenFlyoutSidePanelModule (copy), UseSetDrawerVisibleFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), FlyoutAnalyticsModule (copy), FlyoutTooltipManagerModule (copy), UseLocalizationFunction (copy), CoreGui (copy), TooltipOrientation (copy), UserInputService (copy), FFlagEnableFlyoutOnNavRail (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestIdFunction (copy), FoundationModule (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), FlyoutAlternateEntryPointModule (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), WithTooltipFunction (copy)
+	-- upvalues: UseSelectorFunction (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy), FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore (copy), UseFriendRequestsBadgeCountModule (copy), getTotalNotificationCount (copy), UseTokensFunction (copy), FFlagFlyoutUseOpenHook (copy), UseOpenFlyoutSidePanelModule (copy), UseSetDrawerVisibleFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), FlyoutAnalyticsModule (copy), FlyoutTooltipManagerModule (copy), UseLocalizationFunction (copy), CoreGui (copy), TooltipOrientation (copy), UserInputService (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestIdFunction (copy), FoundationModule (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), FlyoutAlternateEntryPointModule (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), WithTooltipFunction (copy)
 	local UseSelectorResult = UseSelectorFunction(function(p2)
 		return p2.NotificationBadgeCounts or {}
 	end)
@@ -144,7 +143,7 @@ return function(p1)
 			end
 		end
 	end, { UseStateResult, UseResult })
-	local _UDim2: UDim2 = if p1.isAlternateEntryPointEnabled then UDim2.new(1, 0, 0, UseTokensResult.Size.Size_100) elseif FFlagEnableFlyoutOnNavRail and p1.isIconCentered then UDim2.new(1, -UseTokensResult.Size.Size_100, 0, UseTokensResult.Size.Size_150) else UDim2.new(1, -UseTokensResult.Size.Size_200, 0, UseTokensResult.Size.Size_150)
+	local _UDim2: UDim2 = if p1.isAlternateEntryPointEnabled then UDim2.new(1, 0, 0, UseTokensResult.Size.Size_100) elseif p1.isIconCentered then UDim2.new(1, -UseTokensResult.Size.Size_100, 0, UseTokensResult.Size.Size_150) else UDim2.new(1, -UseTokensResult.Size.Size_200, 0, UseTokensResult.Size.Size_150)
 	
 	return ReactModule.createElement("TextButton", {
 		AutoButtonColor = false,
@@ -152,7 +151,7 @@ return function(p1)
 		BorderSizePixel = 0,
 		Text = "",
 		Size = UDim2.fromOffset(UseTokensResult.Size.Size_900, UseTokensResult.Size.Size_1000),
-		Selectable = if FFlagEnableFlyoutOnNavRail then p1.selectable else nil,
+		Selectable = p1.selectable,
 		[ReactModule.Event.Activated] = UseOpenFlyoutSidePanelModuleResult,
 		[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow then GetTestIdFunction("core-ui-flyout-hamburger") else nil,
 		ref = p1.buttonRef
@@ -167,8 +166,8 @@ return function(p1)
 		}) else nil,
 		HamburgerButton = ReactModule.createElement(FoundationModule.View, {
 			tag = "auto-xy",
-			Position = if FFlagEnableFlyoutOnNavRail and p1.isIconCentered then UDim2.new(0.5, 0, 0.5, 0) else UDim2.new(0, 0, 0.5, 0),
-			AnchorPoint = if FFlagEnableFlyoutOnNavRail and p1.isIconCentered then Vector2.new(0.5, 0.5) else Vector2.new(0, 0.5)
+			Position = if p1.isIconCentered then UDim2.new(0.5, 0, 0.5, 0) else UDim2.new(0, 0, 0.5, 0),
+			AnchorPoint = if p1.isIconCentered then Vector2.new(0.5, 0.5) else Vector2.new(0, 0.5)
 		}, {
 			Hamburger = if p1.isAlternateEntryPointEnabled then ReactModule.createElement(FlyoutAlternateEntryPointModule) else ReactModule.createElement(Icon, {
 				name = BuilderIconsModule.Icon.ThreeBarsHorizontal,

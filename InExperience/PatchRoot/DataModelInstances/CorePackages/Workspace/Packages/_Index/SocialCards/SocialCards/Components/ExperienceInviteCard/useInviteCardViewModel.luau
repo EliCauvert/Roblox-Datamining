@@ -100,7 +100,7 @@ local function createGetters(Callback)
 	}
 end
 
-return function(Callback)
+return function(Callback, ConversationId)
 	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), createGetters (copy), SignalsModule (copy), InviteCardStatus (copy), UseSignalStateFunction (copy), UseSignalBindingFunction (copy), JoinInviteModule (copy), ResolveInviteLinkModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		unavailable = "Feature.Chat.Label.Unavailable",
@@ -136,14 +136,19 @@ return function(Callback)
 	local UseSignalBindingResult1 = UseSignalBindingFunction(UseMemoResult1.title)
 	local UseSignalBindingResult2 = UseSignalBindingFunction(UseMemoResult1.description)
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult (copy), UseRefResult (copy), Callback (copy), JoinInviteModule (upval), ResolveInviteLinkModule (upval)
+		-- upvalues: UseMemoResult (copy), UseRefResult (copy), Callback (copy), ConversationId (copy), JoinInviteModule (upval), ResolveInviteLinkModule (upval)
 		local RootPlaceId = UseMemoResult.experience(false).rootPlaceId
 		
 		if RootPlaceId == nil or UseRefResult.current then return end
 		local CallbackResult = Callback(false)
+		local config = {
+			universeId = CallbackResult.universeId,
+			rootPlaceId = RootPlaceId,
+			conversationId = ConversationId
+		}
 		
 		if CallbackResult.shareLinkId == nil then
-			JoinInviteModule({ placeId = RootPlaceId })
+			JoinInviteModule({ placeId = RootPlaceId }, config)
 			
 			return
 		else
@@ -152,12 +157,12 @@ return function(Callback)
 				universeId = CallbackResult.universeId,
 				rootPlaceId = RootPlaceId
 			}):andThen(function(Result)
-				-- upvalues: UseRefResult (upval), JoinInviteModule (upval), RootPlaceId (copy)
+				-- upvalues: UseRefResult (upval), JoinInviteModule (upval), RootPlaceId (copy), config (copy)
 				UseRefResult.current = false
-				JoinInviteModule(Result or { placeId = RootPlaceId })
+				JoinInviteModule(Result or { placeId = RootPlaceId }, config)
 			end)
 		end
-	end, { Callback, UseMemoResult })
+	end, { Callback, UseMemoResult, ConversationId })
 	
 	return {
 		status = UseSignalStateResult,

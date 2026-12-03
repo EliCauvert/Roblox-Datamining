@@ -16,7 +16,6 @@ local CreateLayoutValuesModule = require(Parent.Common.CreateLayoutValues)
 local PlatformLeaderboardContainerModule = require(Parent.Components.Containers.PlatformLeaderboardContainer)
 local FocusNavigationContext = ReactFocusNavigationModule.FocusNavigationContext
 local FocusNavigationService = ReactFocusNavigationModule.FocusNavigationService
-local FFlagAddNewPlayerListFocusNavModule = require(Parent.Flags.FFlagAddNewPlayerListFocusNav)
 local FFlagEnablePlayerListExposureEventsModule = require(Parent.Flags.FFlagEnablePlayerListExposureEvents)
 local FFlagPlayerListLocalizeGameTextModule = require(Parent.Flags.FFlagPlayerListLocalizeGameText)
 local FFlagPlayerListReskinModule = require(Parent.Flags.FFlagPlayerListReskin)
@@ -33,7 +32,7 @@ local function _()
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagPlayerListReskinModule (copy), ReactModule (copy), CreateLayoutValuesModule (copy), FocusNavigationService (copy), ReactFocusNavigationModule (copy), SignalsReactModule (copy), FFlagEnablePlayerListExposureEventsModule (copy), IXPService (copy), FStringPlayerListIXPLayerModule (copy), FFlagPlayerListLocalizeGameTextModule (copy), InExperienceLocalesModule (copy), LocalizationService (copy), SignalsModule (copy), PlayerListVisibilityStoreModule (copy), LeaderboardViewChangeTelemetryModule (ref), Parent (copy), PlatformLeaderboardContainerModule (copy), LeaderboardStoreContextModule (copy), LayoutValuesContextModule (copy), FFlagAddNewPlayerListFocusNavModule (copy), FocusNavigationContext (copy), GameTextTranslatorContextModule (copy), LocalizationProvider (copy)
+	-- upvalues: FFlagPlayerListReskinModule (copy), ReactModule (copy), CreateLayoutValuesModule (copy), FocusNavigationService (copy), ReactFocusNavigationModule (copy), SignalsReactModule (copy), FFlagEnablePlayerListExposureEventsModule (copy), IXPService (copy), FStringPlayerListIXPLayerModule (copy), FFlagPlayerListLocalizeGameTextModule (copy), InExperienceLocalesModule (copy), LocalizationService (copy), SignalsModule (copy), PlayerListVisibilityStoreModule (copy), LeaderboardViewChangeTelemetryModule (ref), Parent (copy), PlatformLeaderboardContainerModule (copy), LeaderboardStoreContextModule (copy), LayoutValuesContextModule (copy), FocusNavigationContext (copy), GameTextTranslatorContextModule (copy), LocalizationProvider (copy)
 	local UseMemoResult = nil
 	local UseMemoResult1 = nil
 	if FFlagPlayerListReskinModule then
@@ -83,13 +82,12 @@ return ReactModule.memo(function(p1)
 			end)
 		end, {})
 	end
-	local Element = if FFlagPlayerListReskinModule then ReactModule.createElement(PlatformLeaderboardContainerModule, {}, p1.children) else p1.children
-	local Element1 = ReactModule.createElement(LeaderboardStoreContextModule.Provider, { value = UseSignalStateResult }, {
-		LayoutValuesProvider = ReactModule.createElement(LayoutValuesContextModule.Provider, { value = UseMemoResult }, if FFlagAddNewPlayerListFocusNavModule then {
-			FocusNavigationProvider = ReactModule.createElement(FocusNavigationContext.Provider, { value = UseMemoResult1 }, Element)
-		} else Element)
+	local Element = ReactModule.createElement(LeaderboardStoreContextModule.Provider, { value = UseSignalStateResult }, {
+		LayoutValuesProvider = ReactModule.createElement(LayoutValuesContextModule.Provider, { value = UseMemoResult }, {
+			FocusNavigationProvider = ReactModule.createElement(FocusNavigationContext.Provider, { value = UseMemoResult1 }, if FFlagPlayerListReskinModule then ReactModule.createElement(PlatformLeaderboardContainerModule, {}, p1.children) else p1.children)
+		})
 	})
-	local Element2 = if FFlagPlayerListLocalizeGameTextModule and p1.translateGameText then ReactModule.createElement(GameTextTranslatorContextModule.Provider, { value = p1.translateGameText }, { LeaderboardStoreProvider = Element1 }) else Element1
+	local Element1 = if FFlagPlayerListLocalizeGameTextModule and p1.translateGameText then ReactModule.createElement(GameTextTranslatorContextModule.Provider, { value = p1.translateGameText }, { LeaderboardStoreProvider = Element }) else Element
 	
-	return if FFlagPlayerListLocalizeGameTextModule then ReactModule.createElement(LocalizationProvider, { localization = UseMemoResult2 }, { LeaderboardTree = Element2 }) else Element2
+	return if FFlagPlayerListLocalizeGameTextModule then ReactModule.createElement(LocalizationProvider, { localization = UseMemoResult2 }, { LeaderboardTree = Element1 }) else Element1
 end)

@@ -7,7 +7,7 @@ local LeaderboardStoreModule = require(CorePackages.Workspace.Packages.Leaderboa
 local _ = require(CorePackages.Workspace.Packages.PlayerIconInfoStore)
 local UseLeaderboardStoreFunction = PlayerListModule.Hooks.useLeaderboardStore
 local TeamListViewModule = require(script.Parent.Parent.Parent.Components.PresentationCommon.TeamListView)
-local FFlagPlayerListUseFocusNavHook = PlayerListModule.Flags.FFlagPlayerListUseFocusNavHook
+local FFlagAddNewPlayerListMobileFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListMobileFocusNav
 
 return ReactModule.memo(RoactRoduxModule.connect(function(p1)
 	return {
@@ -17,7 +17,7 @@ return ReactModule.memo(RoactRoduxModule.connect(function(p1)
 		playerRelationship = p1.playerRelationship
 	}
 end)(function(p1)
-	-- upvalues: UseLeaderboardStoreFunction (copy), SignalsReactModule (copy), ReactModule (copy), LeaderboardStoreModule (copy), FFlagPlayerListUseFocusNavHook (copy), TeamListViewModule (copy)
+	-- upvalues: UseLeaderboardStoreFunction (copy), SignalsReactModule (copy), ReactModule (copy), LeaderboardStoreModule (copy), FFlagAddNewPlayerListMobileFocusNav (copy), TeamListViewModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(UseLeaderboardStoreFunction().getTeamList().getCount)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(p1.teamData.players.getCount)
 	local UseSignalBindingResult = SignalsReactModule.useSignalBinding(p1.teamData.order)
@@ -39,7 +39,7 @@ end)(function(p1)
 	local v1 = nil
 	local v2 = nil
 	
-	if FFlagPlayerListUseFocusNavHook then
+	if FFlagAddNewPlayerListMobileFocusNav then
 		v1, v14 = ReactModule.useMemo(function()
 			-- upvalues: p1 (copy)
 			if p1.registerTeamInstance and p1.teamId then
@@ -51,7 +51,7 @@ end)(function(p1)
 			end
 		end, { p1.registerTeamInstance, p1.teamId, p1.teamData })
 	end
-	if FFlagPlayerListUseFocusNavHook then
+	if FFlagAddNewPlayerListMobileFocusNav then
 		ReactModule.useEffect(function()
 			-- upvalues: p1 (copy)
 			return function()
@@ -70,13 +70,12 @@ end)(function(p1)
 		teamData = p1.teamData,
 		playerIconInfos = p1.playerIconInfos,
 		playerRelationships = p1.playerRelationships,
-		firstPlayerRef = p1.firstPlayerRef,
 		setDropDownPlayerDimensionY = p1.setDropDownPlayerDimensionY,
 		prevFocusedEntry = p1.prevFocusedEntry,
 		destroyedFocusedPlayerId = p1.destroyedFocusedPlayerId,
-		registerPlayerInstance = if FFlagPlayerListUseFocusNavHook then v1 else nil,
-		unregisterPlayerInstance = if FFlagPlayerListUseFocusNavHook then v2 else nil,
-		setSelectedPlayerId = if FFlagPlayerListUseFocusNavHook then p1.setSelectedPlayerId else nil,
+		registerPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then v1 else nil,
+		unregisterPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then v2 else nil,
+		setSelectedPlayerId = if FFlagAddNewPlayerListMobileFocusNav then p1.setSelectedPlayerId else nil,
 		isSmallTouchDevice = p1.isSmallTouchDevice,
 		isDirectionalPreferred = p1.isDirectionalPreferred
 	})

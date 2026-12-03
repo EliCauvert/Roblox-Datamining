@@ -51,7 +51,6 @@ local SetSettingsModule = require(Parent.Actions.SetSettings)
 if not Players.LocalPlayer then
 	Players:GetPropertyChangedSignal("LocalPlayer"):Wait()
 end
-local FFlagAddNewPlayerListFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListFocusNav
 local FStringPlayerListOverrideTypeModule = require(Parent.Flags.FStringPlayerListOverrideType)
 local FFlagReplacePlayerIconRoduxWithSignal = require(CorePackages.Workspace.Packages.SharedFlags).FFlagReplacePlayerIconRoduxWithSignal
 local FFlagBadgeVisibilitySettingEnabled = require(CorePackages.Workspace.Packages.SharedFlags).FFlagBadgeVisibilitySettingEnabled
@@ -155,7 +154,7 @@ local PlayerListController = {}
 PlayerListController.__index = PlayerListController
 
 function PlayerListController.new()
-	-- upvalues: PlayerListController (copy), FFlagPlayerListReskin (copy), GlobalConfigModule (copy), RoactModule (copy), RoduxModule (copy), ReducerModule (copy), setupSettings (copy), StarterGui (copy), SetPlayerListEnabledModule (copy), SetSmallTouchDeviceModule (copy), UserInputService (copy), FFlagAddNewPlayerListMobileFocusNav (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FFlagEnableMobilePlayerListOnConsole (copy), FStringPlayerListOverrideTypeModule (copy), SetTenFootInterfaceModule (copy), TenFootInterfaceModule (copy), SetSubjectToChinaPoliciesModule (copy), CachedPolicyServiceModule (copy), ColorMode (copy), Constants (copy), RoactRoduxModule (copy), PlayerListSwitcherModule (copy), ApolloProvider (copy), ApolloClientModule (copy), SetIsUsingGamepadModule (copy), LeaderboardStoreInstanceManager (copy), FFlagReplacePlayerIconRoduxWithSignal (copy), PlayerIconInfoStore (copy), PlayerListContainer (copy), RobloxGui (copy), CoreGui (copy), FFlagAddNewPlayerListFocusNav (copy), FFlagTopBarSignalizeSetCores (copy), SignalsModule (copy), InExperienceTopBarModule (copy)
+	-- upvalues: PlayerListController (copy), FFlagPlayerListReskin (copy), GlobalConfigModule (copy), RoactModule (copy), RoduxModule (copy), ReducerModule (copy), setupSettings (copy), StarterGui (copy), SetPlayerListEnabledModule (copy), SetSmallTouchDeviceModule (copy), UserInputService (copy), FFlagAddNewPlayerListMobileFocusNav (copy), GuiService (copy), UtilityModule (copy), IsReskinConsoleMobileRouteFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), FFlagEnableMobilePlayerListOnConsole (copy), FStringPlayerListOverrideTypeModule (copy), SetTenFootInterfaceModule (copy), TenFootInterfaceModule (copy), SetSubjectToChinaPoliciesModule (copy), CachedPolicyServiceModule (copy), ColorMode (copy), Constants (copy), RoactRoduxModule (copy), PlayerListSwitcherModule (copy), ApolloProvider (copy), ApolloClientModule (copy), SetIsUsingGamepadModule (copy), LeaderboardStoreInstanceManager (copy), FFlagReplacePlayerIconRoduxWithSignal (copy), PlayerIconInfoStore (copy), PlayerListContainer (copy), RobloxGui (copy), CoreGui (copy), FFlagTopBarSignalizeSetCores (copy), SignalsModule (copy), InExperienceTopBarModule (copy)
 	local self = setmetatable({}, PlayerListController)
 	
 	if FFlagPlayerListReskin then
@@ -253,10 +252,8 @@ function PlayerListController.new()
 	self.coreGuiEnabled = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList)
 	self:_updateMounted()
 	self.SetVisibleChangedEvent = Instance.new("BindableEvent")
+	self.VisibilityChangedEvent = Instance.new("BindableEvent")
 	
-	if FFlagAddNewPlayerListFocusNav then
-		self.VisibilityChangedEvent = Instance.new("BindableEvent")
-	end
 	if FFlagTopBarSignalizeSetCores then
 		self.disposeEffect = SignalsModule.createEffect(function(p1)
 			-- upvalues: InExperienceTopBarModule (upval), self (copy)
@@ -268,11 +265,11 @@ function PlayerListController.new()
 		end)
 	end
 	self.store.changed:connect(function(Value, p1)
-		-- upvalues: self (copy), FFlagAddNewPlayerListFocusNav (upval)
+		-- upvalues: self (copy)
 		if Value.displayOptions.setVisible ~= p1.displayOptions.setVisible then
 			self.SetVisibleChangedEvent:Fire(Value.displayOptions.setVisible)
 		end
-		if FFlagAddNewPlayerListFocusNav and Value.displayOptions.isVisible ~= p1.displayOptions.isVisible then
+		if Value.displayOptions.isVisible ~= p1.displayOptions.isVisible then
 			self.VisibilityChangedEvent:Fire(Value.displayOptions.isVisible)
 		end
 	end)
@@ -880,11 +877,10 @@ function PlayerListController.GetVisibility(p1)
 	return if FFlagPlayerListReskin then PlayerListVisibilityStore.getEffectiveVisible(false) else p1.store:getState().displayOptions.isVisible
 end
 
-if FFlagAddNewPlayerListFocusNav then
-	function PlayerListController:GetVisibilityChangedEvent()
-		return self.VisibilityChangedEvent
-	end
+function PlayerListController:GetVisibilityChangedEvent()
+	return self.VisibilityChangedEvent
 end
+
 function PlayerListController.GetSetVisible(p1)
 	-- upvalues: FFlagPlayerListReskin (copy), PlayerListVisibilityStore (copy)
 	return if FFlagPlayerListReskin then PlayerListVisibilityStore.getVisible(false) else p1.store:getState().displayOptions.setVisible

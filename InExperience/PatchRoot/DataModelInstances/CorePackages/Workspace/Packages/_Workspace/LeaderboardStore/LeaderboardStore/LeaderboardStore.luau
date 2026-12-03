@@ -1,6 +1,5 @@
 ﻿local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local Parent = script.Parent.Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
 local CoreScriptsRoactCommonModule = require(Parent.CoreScriptsRoactCommon)
 local CreateSignalMapFunction = CoreScriptsRoactCommonModule.Utilities.createSignalMap
@@ -9,8 +8,6 @@ local CreatePlayerStoreModule = require(script.Parent.createPlayerStore)
 local CreateTeamStoreModule = require(script.Parent.createTeamStore)
 local _ = require(script.Parent.LeaderboardStoreTypes)
 local FilterNewPlayerListValueStat = game:DefineFastFlag("FilterNewPlayerListValueStat", false)
-local PlayerListHideUnusedStats = game:DefineFastFlag("PlayerListHideUnusedStats", false)
-local FFlagPlayerListFixLeaderstatsStacking = SharedFlagsModule.FFlagPlayerListFixLeaderstatsStacking
 local LeaderboardStore = {}
 LeaderboardStore.__index = LeaderboardStore
 
@@ -213,7 +210,7 @@ local function compareGameStats(p3, p4): boolean
 end
 
 function LeaderboardStore:_updateGameStatsToShow()
-	-- upvalues: SortTableByValueFunction (copy), compareGameStats (copy), PlayerListHideUnusedStats (copy), SignalsModule (copy)
+	-- upvalues: SortTableByValueFunction (copy), compareGameStats (copy), SignalsModule (copy)
 	local t = {}
 	local SortTableByValueResult = SortTableByValueFunction(self._gameStatMetadata, compareGameStats)
 	self._topGameStatSortOrder = {}
@@ -221,7 +218,7 @@ function LeaderboardStore:_updateGameStatsToShow()
 	
 	for i, value in ipairs(SortTableByValueResult) do
 		if Count >= 4 then break end
-		if not PlayerListHideUnusedStats or self._gameStatMetadata[value.key].isUsed then
+		if self._gameStatMetadata[value.key].isUsed then
 			local Key = value.key
 			t[Key] = i
 			
@@ -262,7 +259,7 @@ function LeaderboardStore:_updateGameStatOrder(p3, p4)
 end
 
 function LeaderboardStore:_updateServerAddOrder()
-	-- upvalues: RobloxReplicatedStorage (copy), SignalsModule (copy), FilterNewPlayerListValueStat (copy), PlayerListHideUnusedStats (copy)
+	-- upvalues: RobloxReplicatedStorage (copy), SignalsModule (copy), FilterNewPlayerListValueStat (copy)
 	local LeaderstatsOrderAttribute = {}
 	LeaderstatsOrderAttribute = RobloxReplicatedStorage:GetAttribute("LeaderstatsOrder") or {}
 	RobloxReplicatedStorage:GetAttributeChangedSignal("LeaderstatsOrder"):Connect(function()
@@ -308,19 +305,13 @@ function LeaderboardStore:_updateServerAddOrder()
 		childAdded(child)
 	end
 	self._serverAddOrderEffectCleanup = SignalsModule.createEffect(function(p3)
-		-- upvalues: self (copy), FilterNewPlayerListValueStat (upval), PlayerListHideUnusedStats (upval)
+		-- upvalues: self (copy), FilterNewPlayerListValueStat (upval)
 		local Flag = false
 		
 		for i, value in pairs((self._getServerAddOrder(p3))) do
-			if not FilterNewPlayerListValueStat or value ~= 0 then
-				if self._gameStatMetadata[i] then
-					if self._gameStatMetadata[i].hasPriority ~= true then
-						self._gameStatMetadata[i].priority = value * -1
-						Flag = true
-					end
-				elseif not PlayerListHideUnusedStats then
-					self._gameStatMetadata[i] = { hasPriority = false, priority = value * -1 }
-				end
+			if (not FilterNewPlayerListValueStat or value ~= 0) and (self._gameStatMetadata[i] and self._gameStatMetadata[i].hasPriority ~= true) then
+				self._gameStatMetadata[i].priority = value * -1
+				Flag = true
 			end
 		end
 		if Flag then
@@ -351,14 +342,13 @@ function LeaderboardStore:_updateGameStatPriority(Object)
 end
 
 function LeaderboardStore:_addGameStat(Object)
-	-- upvalues: PlayerListHideUnusedStats (copy)
 	if self._gameStatMetadata[Object.Name] == nil then
 		self._gameStatMetadata[Object.Name] = {}
 	end
 	self._gameStatMetadata[Object.Name].isNumber = Object:IsA("NumberValue") or (Object:IsA("IntValue") or (Object:IsA("DoubleConstrainedValue") or Object:IsA("IntConstrainedValue")))
 	self:_updateGameStatPriority(Object)
 	
-	if PlayerListHideUnusedStats and not self._gameStatMetadata[Object.Name].isUsed then
+	if not self._gameStatMetadata[Object.Name].isUsed then
 		self._gameStatMetadata[Object.Name].isUsed = true
 		self:_updateGameStatsToShow()
 	end
@@ -383,38 +373,37 @@ function LeaderboardStore:_removeGameStat(p3)
 	end
 end
 
-if FFlagPlayerListFixLeaderstatsStacking then
-	function LeaderboardStore:_checkGameStatsExist()
-		local t = {}
+function LeaderboardStore:_checkGameStatsExist()
+	local t = {}
+	
+	for i, _ in self._gameStatMetadata do
+		t[i] = false
+	end
+	for i1, _ in self._playerStores do
+		local Leaderstats = i1:FindFirstChild("leaderstats")
 		
-		for i, _ in self._gameStatMetadata do
-			t[i] = false
-		end
-		for i1, _ in self._playerStores do
-			local Leaderstats = i1:FindFirstChild("leaderstats")
-			
-			if Leaderstats then
-				for ChildName, _ in t do
-					if Leaderstats:FindFirstChild(ChildName) then
-						t[ChildName] = true
-					end
+		if Leaderstats then
+			for ChildName, _ in t do
+				if Leaderstats:FindFirstChild(ChildName) then
+					t[ChildName] = true
 				end
 			end
 		end
-		for i2, value in t do
-			if not value then
-				self._gameStatsUsage[i2] = nil
-				self._topGameStatsOrder.removeData(i2, false)
-				self._topGameStatsOrderSetter[i2] = nil
-				self._gameStatMetadata[i2] = nil
-				self:_updateGameStatsToShow()
-				self:_updateAllTeamStats(i2)
-			end
+	end
+	for i2, value in t do
+		if not value then
+			self._gameStatsUsage[i2] = nil
+			self._topGameStatsOrder.removeData(i2, false)
+			self._topGameStatsOrderSetter[i2] = nil
+			self._gameStatMetadata[i2] = nil
+			self:_updateGameStatsToShow()
+			self:_updateAllTeamStats(i2)
 		end
 	end
 end
+
 function LeaderboardStore._createPlayerStore(p3, Player)
-	-- upvalues: CreatePlayerStoreModule (copy), FFlagPlayerListFixLeaderstatsStacking (copy)
+	-- upvalues: CreatePlayerStoreModule (copy)
 	return CreatePlayerStoreModule(Player, function(p4)
 		-- upvalues: p3 (copy)
 		p3:_addGameStat(p4)
@@ -427,10 +416,10 @@ function LeaderboardStore._createPlayerStore(p3, Player)
 	end, function(p4, p5)
 		-- upvalues: p3 (copy)
 		p3:_sortPlayers(p4, p5)
-	end, if FFlagPlayerListFixLeaderstatsStacking then function()
+	end, function()
 		-- upvalues: p3 (copy)
 		p3:_checkGameStatsExist()
-	end else nil)
+	end)
 end
 
 function LeaderboardStore:_createTeamStore(p3)

@@ -9,7 +9,6 @@ local GameTranslatorModule = require(CoreGui:WaitForChild("RobloxGui").Modules.G
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
 local UseStyleFunction = require(CorePackages.Packages.UIBlox).Core.Style.useStyle
-local FFlagPlayerListFixLeaderstatsStacking = require(CorePackages.Workspace.Packages.SharedFlags).FFlagPlayerListFixLeaderstatsStacking
 local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
 local config = {
 	showDivider = false,
@@ -21,7 +20,7 @@ local config = {
 }
 
 return ReactModule.memo(function(List)
-	-- upvalues: config (copy), UseLayoutValuesFunction (copy), UseStyleFunction (copy), ReactModule (copy), RobloxTranslatorModule (copy), NormalizeFontFaceFunction (copy), FFlagEnableMobilePlayerListOnConsole (copy), FFlagPlayerListFixLeaderstatsStacking (copy), SignalsReactModule (copy), GameTranslatorModule (copy), CoreGui (copy), CorePackages (copy)
+	-- upvalues: config (copy), UseLayoutValuesFunction (copy), UseStyleFunction (copy), ReactModule (copy), RobloxTranslatorModule (copy), NormalizeFontFaceFunction (copy), FFlagEnableMobilePlayerListOnConsole (copy), SignalsReactModule (copy), GameTranslatorModule (copy), CoreGui (copy), CorePackages (copy)
 	local t = {}
 	
 	for i, value in pairs(config) do
@@ -34,7 +33,7 @@ return ReactModule.memo(function(List)
 	local UseStyleResult = UseStyleFunction()
 	local CustomTextColor = t.useCustomTextColor and t.customTextColor or UseStyleResult.Theme.TextMuted.Color
 	local Transparency = if t.useCustomTextColor then 0 else UseStyleResult.Theme.TextMuted.Transparency
-	local TextLabels = {
+	local config1 = {
 		layout = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			FillDirection = Enum.FillDirection.Horizontal,
@@ -57,45 +56,22 @@ return ReactModule.memo(function(List)
 	}
 	local MaxLeaderstats = UseLayoutValuesResult.MaxLeaderstats
 	
-	if FFlagPlayerListFixLeaderstatsStacking then
-		for i2, value2 in SignalsReactModule.useSignalState(t.gameStats.getAllData) do
-			if MaxLeaderstats >= value2.order(false) then
-				TextLabels["stat_" .. i2] = ReactModule.createElement("TextLabel", {
-					BackgroundTransparency = 1,
-					LayoutOrder = value2.order(false) + 1,
-					Size = UDim2.new(0, UseLayoutValuesResult.StatEntrySizeX, 1, 0),
-					Text = GameTranslatorModule:TranslateGameText(CoreGui, i2),
-					TextXAlignment = Enum.TextXAlignment.Center,
-					TextYAlignment = Enum.TextYAlignment.Center,
-					FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.CaptionSmall.Font),
-					TextSize = if FFlagEnableMobilePlayerListOnConsole then UseLayoutValuesResult.TitleBarTextSize else UseStyleResult.Font.BaseSize * UseStyleResult.Font.Footer.RelativeSize,
-					TextTransparency = Transparency,
-					TextColor3 = CustomTextColor,
-					TextTruncate = Enum.TextTruncate.AtEnd
-				})
-			end
+	for i2, value2 in SignalsReactModule.useSignalState(t.gameStats.getAllData) do
+		if MaxLeaderstats >= value2.order(false) then
+			config1["stat_" .. i2] = ReactModule.createElement("TextLabel", {
+				BackgroundTransparency = 1,
+				LayoutOrder = value2.order(false) + 1,
+				Size = UDim2.new(0, UseLayoutValuesResult.StatEntrySizeX, 1, 0),
+				Text = GameTranslatorModule:TranslateGameText(CoreGui, i2),
+				TextXAlignment = Enum.TextXAlignment.Center,
+				TextYAlignment = Enum.TextYAlignment.Center,
+				FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.CaptionSmall.Font),
+				TextSize = if FFlagEnableMobilePlayerListOnConsole then UseLayoutValuesResult.TitleBarTextSize else UseStyleResult.Font.BaseSize * UseStyleResult.Font.Footer.RelativeSize,
+				TextTransparency = Transparency,
+				TextColor3 = CustomTextColor,
+				TextTruncate = Enum.TextTruncate.AtEnd
+			})
 		end
-	elseif t.gameStatsCount and t.gameStatsCount > 0 then
-		t.gameStats.iterateData(function(Text, p1)
-			-- upvalues: MaxLeaderstats (copy), GameTranslatorModule (upval), CoreGui (upval), TextLabels (copy), ReactModule (upval), UseLayoutValuesResult (copy), NormalizeFontFaceFunction (upval), UseStyleResult (copy), FFlagEnableMobilePlayerListOnConsole (upval), Transparency (copy), CustomTextColor (copy)
-			if MaxLeaderstats >= p1.order(false) then
-				TextLabels["stat_" .. Text] = ReactModule.createElement("TextLabel", {
-					BackgroundTransparency = 1,
-					LayoutOrder = p1.order(false) + 1,
-					Size = UDim2.new(0, UseLayoutValuesResult.StatEntrySizeX, 1, 0),
-					Text = GameTranslatorModule:TranslateGameText(CoreGui, Text),
-					TextXAlignment = Enum.TextXAlignment.Center,
-					TextYAlignment = Enum.TextYAlignment.Center,
-					FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.CaptionSmall.Font),
-					TextSize = if FFlagEnableMobilePlayerListOnConsole then UseLayoutValuesResult.TitleBarTextSize else UseStyleResult.Font.BaseSize * UseStyleResult.Font.Footer.RelativeSize,
-					TextTransparency = Transparency,
-					TextColor3 = CustomTextColor,
-					TextTruncate = Enum.TextTruncate.AtEnd
-				})
-				
-				return
-			end
-		end, false)
 	end
 	local Color = if t.showBackground then if require(CorePackages.Workspace.Packages.Chrome).Enabled() then UseStyleResult.Theme.BackgroundUIContrast.Color else UseStyleResult.Theme.BackgroundContrast.Color else Color3.fromRGB(0, 0, 0)
 	local t1 = {}
@@ -116,7 +92,7 @@ return ReactModule.memo(function(List)
 		Visible = t.contentsVisible,
 		Position = t.showBackground and UDim2.new(0, 0, 0, -2) or UDim2.new(0, 0, 0, 0),
 		Size = UDim2.new(1, 0, 1, 0)
-	}, TextLabels)
+	}, config1)
 	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,

@@ -32,6 +32,7 @@ local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseMostRecentOrDefaultFocusBehaviorFunction = ReactFocusNavigationModule.useMostRecentOrDefaultFocusBehavior
 local FFlagLuaAppInterstitialAdBadgeAfterFontsModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdBadgeAfterFonts)
 local FFlagLuaAppInterstitialAdVideoUsage = VideoPlayerModule.FFlagLuaAppInterstitialAdVideoUsage
+local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 local _Vector2 = Vector2.new(320, 320)
 local BackgroundStyle = { Transparency = 0, Color3 = Color3.new(0, 0, 0) }
 local InterstitialAd = if FFlagLuaAppInterstitialAdVideoUsage then Enum.InternalVideoUsage:FromName("InterstitialAd") else nil
@@ -191,7 +192,7 @@ local function ReportAdFocusRoot(p1)
 end
 
 return function(p1)
-	-- upvalues: UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), UseMostRecentOrDefaultFocusBehaviorFunction (copy), ReactModule (copy), View (copy), SelectionGroup (copy), StateLayerAffordance (copy), PlaybackToggleIndicatorModule (copy), OverMediaControlsModule (copy), Ease (copy), Ease1 (copy), InfoPanel (copy), _Vector2 (copy), BackgroundStyle (copy), InterstitialAd (copy), WhyThisAdDialogModule (copy), ReportAdErrorBoundaryModule (copy), ReportAdFocusRoot (copy), ReportAdDialogModule (copy)
+	-- upvalues: UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), UseMostRecentOrDefaultFocusBehaviorFunction (copy), ReactModule (copy), View (copy), SelectionGroup (copy), StateLayerAffordance (copy), PlaybackToggleIndicatorModule (copy), OverMediaControlsModule (copy), Ease (copy), Ease1 (copy), InfoPanel (copy), _Vector2 (copy), BackgroundStyle (copy), InterstitialAd (copy), WhyThisAdDialogModule (copy), ReportAdErrorBoundaryModule (copy), ReportAdFocusRoot (copy), ReportAdDialogModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy)
 	local View1 = p1.view
 	local Video = p1.video
 	local UseMostRecentOrDefaultFocusBehaviorResult, UseMostRecentOrDefaultFocusBehaviorResult2 = UseMostRecentOrDefaultFocusBehaviorFunction((UseFocusRootFunction({
@@ -294,6 +295,7 @@ return function(p1)
 				Dialog = ReactModule.createElement(ReportAdDialogModule, {
 					illegalContentReportingUrl = p1.illegalContentReportingUrl,
 					reportAbuse = p1.reportAbuse,
+					reportAnalytics = if FFlagLuaAppStudioPrerollAdSimulationModule then p1.reportAnalytics else nil,
 					onOpenExternally = p1.onOpenExternally,
 					onClose = p1.onCloseOverlay
 				})

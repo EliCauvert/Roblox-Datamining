@@ -82,7 +82,8 @@ local function GroupsWithContext(p1)
 		resetKey = `{UseGroupsWrapperContextModuleResult.userId}:{UseGroupsWrapperContextModuleResult.groupId or "primary"}:{UseGroupsWrapperContextModuleResult.expandedBranch or ""}`,
 		initialGroupId = if UseGroupsWrapperContextModuleResult.expandedBranch then nil else UseGroupsWrapperContextModuleResult.groupId,
 		initialExpanded = UseMemoResult,
-		revealGroupId = UseGroupsWrapperContextModuleResult.groupId
+		revealGroupId = UseGroupsWrapperContextModuleResult.groupId,
+		enterFrom = UseGroupsWrapperContextModuleResult.enterFrom
 	}, Config) else Config)
 end
 

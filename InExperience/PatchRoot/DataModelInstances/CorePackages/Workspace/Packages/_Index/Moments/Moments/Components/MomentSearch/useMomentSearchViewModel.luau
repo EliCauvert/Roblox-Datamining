@@ -17,12 +17,15 @@ local ToMediaItemModule = require(Moments.Components.Feed.Media.toMediaItem)
 local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local GetMomentsCapabilitiesFunction = MomentsCommonModule.Stores.GetMomentsCapabilities
+local FormFactor = MomentsCommonModule.Enums.FormFactor
+local UseFormFactorFunction = MomentsCommonModule.Hooks.useFormFactor
 local config = {
 	search = "Feature.Moments.Label.Search",
 	empty = "CommonUI.Controls.NoResultsFound",
 	error = "Feature.Moments.Label.Error",
 	retry = "Feature.Moments.Action.TryAgain",
 	more = "Feature.Moments.Action.LoadMore",
+	cancel = "Feature.Moments.Action.Cancel",
 	recommended = "Feature.Moments.Label.FeedRecommended"
 }
 
@@ -31,7 +34,7 @@ local function initialState()
 end
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), LocalizationModule (copy), config (copy), ReactModule (copy), MomentsCommonModule (copy), GetMomentsCapabilitiesFunction (copy), UseSignalStateFunction (copy), initialState (copy), ToMediaItemModule (copy), LocalizationService (copy), CreateSnapshotFeedSourceModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), InputHandlersModule (copy)
+	-- upvalues: FoundationModule (copy), LocalizationModule (copy), config (copy), ReactModule (copy), MomentsCommonModule (copy), UseFormFactorFunction (copy), GetMomentsCapabilitiesFunction (copy), UseSignalStateFunction (copy), initialState (copy), FormFactor (copy), ToMediaItemModule (copy), LocalizationService (copy), CreateSnapshotFeedSourceModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), InputHandlersModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseLocalizationResult = LocalizationModule.Hooks.useLocalization(config)
 	local UseContextResult = ReactModule.useContext(LocalizationModule.LocalizationRoactContext)
@@ -49,18 +52,22 @@ return function(p1)
 	end
 	local UseDeviceInsetsResult = MomentsCommonModule.Hooks.useDeviceInsets()
 	local UseStatusBarHeightResult = MomentsCommonModule.Hooks.useStatusBarHeight()
+	local UseFormFactorResult = UseFormFactorFunction()
 	local MomentsCapabilities = GetMomentsCapabilitiesFunction(false)
 	local UseSignalStateResult = UseSignalStateFunction(MomentsCapabilities.getIsInfiniteScrollEnabled)
 	local UseSignalStateResult1 = UseSignalStateFunction(MomentsCapabilities.getMaxMomentsBeforeEndState)
 	local UseSignalStateResult2 = UseSignalStateFunction(MomentsCapabilities.getIsEngagementMetricsEnabled)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(initialState)
+	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
+	local Popover: string = if UseFormFactorResult == FormFactor.Wide and UseStateResult.status == "idle" and not UseStateResult1 then "popover" else "compact"
 	local UseRefResult = ReactModule.useRef(UseStateResult)
 	local UseRefResult1 = ReactModule.useRef(0)
 	local UseRefResult2 = ReactModule.useRef(true)
-	local UseStateResult1, UseStateResult2_1 = ReactModule.useState("")
+	local UseStateResult3, UseStateResult2_2 = ReactModule.useState("")
 	local UseRefResult3 = ReactModule.useRef("")
-	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(0)
-	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(nil)
+	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(0)
+	local UseStateResult5, UseStateResult2_4 = ReactModule.useState(nil)
+	local UseStateResult6, UseStateResult2_5 = ReactModule.useState({})
 	local UseRefResult4 = ReactModule.useRef(nil)
 	local UseRefResult5 = ReactModule.useRef(nil)
 	
@@ -87,6 +94,26 @@ return function(p1)
 			end
 		end
 	end, { p1.autoFocus })
+	ReactModule.useEffect(function()
+		-- upvalues: p1 (copy), UseRefResult2 (copy), UseStateResult2_5 (copy)
+		local Flag = false
+		task.spawn(function()
+			-- upvalues: p1 (upval), Flag (ref), UseRefResult2 (upval), UseStateResult2_5 (upval)
+			local Success, Result = pcall(p1.provider.fetchRecommendationsAsync)
+			
+			if Flag or not UseRefResult2.current then return end
+			if Success and typeof(Result) == "table" and typeof(Result.momentIds) == "table" then
+				UseStateResult2_5(Result.momentIds)
+				
+				return
+			end
+		end)
+		
+		return function()
+			-- upvalues: Flag (ref)
+			Flag = true
+		end
+	end, { p1.provider })
 	
 	local function request(Query, Cursor)
 		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseStateResult2 (copy), p1 (copy), UseRefResult2 (copy)
@@ -145,10 +172,10 @@ return function(p1)
 	end
 	
 	local function submit(Current)
-		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2_1 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult4 (copy), UseRefResult5 (copy), request (copy)
+		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2_2 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult4 (copy), UseRefResult5 (copy), UseStateResult2_1 (copy), request (copy)
 		UseRefResult1.current += 1
 		UseRefResult3.current = Current
-		UseStateResult2_1(Current)
+		UseStateResult2_2(Current)
 		local Current1 = { query = "", cursor = nil, status = "idle", ids = {} }
 		UseRefResult.current = Current1
 		UseStateResult2(Current1)
@@ -162,16 +189,17 @@ return function(p1)
 		local SS = Current:match("^%s*(.-)%s*$") or ""
 		
 		if SS ~= "" then
+			UseStateResult2_1(true)
 			request(SS, nil)
 		end
 	end
 	
 	local function onChanged(Current)
-		-- upvalues: UseRefResult3 (copy), UseRefResult1 (copy), UseStateResult2_1 (copy), UseRefResult (copy), UseStateResult2 (copy)
+		-- upvalues: UseRefResult3 (copy), UseRefResult1 (copy), UseStateResult2_2 (copy), UseRefResult (copy), UseStateResult2 (copy)
 		if Current ~= UseRefResult3.current then
 			UseRefResult1.current += 1
 			UseRefResult3.current = Current
-			UseStateResult2_1(Current)
+			UseStateResult2_2(Current)
 			local Current1 = { query = "", cursor = nil, status = "idle", ids = {} }
 			UseRefResult.current = Current1
 			UseStateResult2(Current1)
@@ -205,7 +233,7 @@ return function(p1)
 	end
 	
 	local function makeTiles(Tbl, p2)
-		-- upvalues: p1 (copy), ToMediaItemModule (upval), LocalizationModule (upval), LocalizationService (upval), UseRefResult4 (copy), UseStateResult2_3 (copy)
+		-- upvalues: p1 (copy), ToMediaItemModule (upval), LocalizationModule (upval), LocalizationService (upval), UseRefResult4 (copy), UseStateResult2_4 (copy)
 		local List = {}
 		
 		for _, Id in Tbl do
@@ -222,15 +250,16 @@ return function(p1)
 				table.insert(List, {
 					id = Id,
 					mediaItem = MediaItemModule,
-					title = Moment.metadata.description or "",
+					title = Moment.metadata.experienceName or "",
+					universeId = Moment.metadata.universeId,
 					reactionText = if ReactionCount == nil then nil else LocalizationModule.abbreviateCount(ReactionCount, LocalizationService.RobloxLocaleId),
 					onActivated = function()
-						-- upvalues: UseRefResult4 (upval), p1 (upval), Id (copy), UseStateResult2_3 (upval), Tbl (copy)
+						-- upvalues: UseRefResult4 (upval), p1 (upval), Id (copy), UseStateResult2_4 (upval), Tbl (copy)
 						if UseRefResult4.current then
 							UseRefResult4.current.releaseFocus()
 						end
 						if p1.provider.getMoment(Id) ~= nil then
-							UseStateResult2_3({ ids = table.clone(Tbl), id = Id })
+							UseStateResult2_4({ ids = table.clone(Tbl), id = Id })
 							
 							return
 						end
@@ -242,20 +271,20 @@ return function(p1)
 	end
 	
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseStateResult4 (copy), p1 (copy), UseSignalStateResult (copy), UseSignalStateResult1 (copy), CreateSnapshotFeedSourceModule (upval), MomentsCommonModule (upval)
-		if UseStateResult4 == nil then
+		-- upvalues: UseStateResult5 (copy), p1 (copy), UseSignalStateResult (copy), UseSignalStateResult1 (copy), CreateSnapshotFeedSourceModule (upval), MomentsCommonModule (upval)
+		if UseStateResult5 == nil then
 			return nil
 		end
 		local List = {}
 		local Count: number? = nil
 		
-		for _, id in UseStateResult4.ids do
+		for _, id in UseStateResult5.ids do
 			local Moment = p1.provider.getMoment(id)
 			
 			if Moment then
 				table.insert(List, { kind = "moment", moment = Moment })
 				
-				if id == UseStateResult4.id then
+				if id == UseStateResult5.id then
 					Count = #List
 				end
 			end
@@ -282,24 +311,25 @@ return function(p1)
 			index = Count
 		}
 	end, {
-		UseStateResult4,
+		UseStateResult5,
 		p1.provider,
 		UseSignalStateResult,
 		UseSignalStateResult1
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult4 (copy), UseMemoResult (copy), UseStateResult2_3 (copy)
-		if UseStateResult4 ~= nil and UseMemoResult == nil then
-			UseStateResult2_3(nil)
+		-- upvalues: UseStateResult5 (copy), UseMemoResult (copy), UseStateResult2_4 (copy)
+		if UseStateResult5 ~= nil and UseMemoResult == nil then
+			UseStateResult2_4(nil)
 		end
-	end, { UseStateResult4, UseMemoResult, UseStateResult2_3 })
+	end, { UseStateResult5, UseMemoResult, UseStateResult2_4 })
 	
 	local function clearToLanding()
-		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2_1 (copy), UseStateResult2_3 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult4 (copy), UseRefResult5 (copy)
+		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2_2 (copy), UseStateResult2_4 (copy), UseStateResult2_1 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult4 (copy), UseRefResult5 (copy)
 		UseRefResult1.current += 1
 		UseRefResult3.current = ""
-		UseStateResult2_1("")
-		UseStateResult2_3(nil)
+		UseStateResult2_2("")
+		UseStateResult2_4(nil)
+		UseStateResult2_1(false)
 		local Current = { query = "", cursor = nil, status = "idle", ids = {} }
 		UseRefResult.current = Current
 		UseStateResult2(Current)
@@ -313,9 +343,9 @@ return function(p1)
 	end
 	
 	local function onNavigateBack()
-		-- upvalues: UseStateResult4 (copy), UseStateResult2_3 (copy), UseRefResult (copy), UseRefResult3 (copy), clearToLanding (copy), p1 (copy)
-		if UseStateResult4 ~= nil then
-			UseStateResult2_3(nil)
+		-- upvalues: UseStateResult5 (copy), UseStateResult2_4 (copy), UseRefResult (copy), UseRefResult3 (copy), clearToLanding (copy), p1 (copy)
+		if UseStateResult5 ~= nil then
+			UseStateResult2_4(nil)
 			
 			return
 		end
@@ -328,19 +358,8 @@ return function(p1)
 		end
 	end
 	
-	local Topics = {}
-	
-	for _, suggestedQuery in p1.provider.suggestedQueries do
-		table.insert(Topics, {
-			text = suggestedQuery,
-			onActivated = function()
-				-- upvalues: submit (copy), suggestedQuery (copy)
-				submit(suggestedQuery)
-			end
-		})
-	end
-	local ClampedValue = math.clamp(math.floor(UseStateResult3 / 140), 3, 6)
-	local Largest = math.max(0, (UseStateResult3 - (ClampedValue - 1) * 2) / ClampedValue)
+	local ClampedValue = math.clamp(math.floor(UseStateResult4 / 140), 3, 6)
+	local Largest = math.max(0, (UseStateResult4 - (ClampedValue - 1) * 2) / ClampedValue)
 	local IsFocusable: boolean? = nil
 	
 	if FFlagMomentsContextualMenuFocusNavigationModule then
@@ -351,7 +370,7 @@ return function(p1)
 		IsFocusable = UseRegistryEntryResult == nil and UseRegistryEntryResult1 == nil and UseRegistryEntryResult2 == nil
 	end
 	return {
-		text = UseStateResult1,
+		text = UseStateResult3,
 		onChanged = onChanged,
 		onSubmit = function()
 			-- upvalues: submit (copy), UseRefResult3 (copy)
@@ -361,9 +380,8 @@ return function(p1)
 		inputRef = UseRefResult4,
 		scrollRef = UseRefResult5,
 		status = UseStateResult.status,
-		showLanding = UseStateResult.status == "idle" and UseStateResult1:match("^%s*$") ~= nil,
-		topics = Topics,
-		recommendations = makeTiles(p1.provider.recommendedMomentIds, false),
+		showLanding = UseStateResult.status == "idle" and UseStateResult3:match("^%s*$") ~= nil,
+		recommendations = makeTiles(UseStateResult6, false),
 		results = makeTiles(UseStateResult.ids, UseSignalStateResult2),
 		hasMore = UseStateResult.cursor ~= nil,
 		onMore = onMore,
@@ -378,16 +396,16 @@ return function(p1)
 		cellSize = UDim2.fromOffset(Largest, Largest * 1.5),
 		columns = ClampedValue,
 		onSizeChanged = function(Frame)
-			-- upvalues: UseStateResult2_2 (copy)
-			UseStateResult2_2(Frame.AbsoluteSize.X)
+			-- upvalues: UseStateResult2_3 (copy)
+			UseStateResult2_3(Frame.AbsoluteSize.X)
 		end,
 		onScrolled = onLayoutOrScrollChanged,
 		onLayoutChanged = onLayoutOrScrollChanged,
-		padding = p1.padding or {
+		padding = p1.padding or (if Popover == "popover" then {} else {
 			top = UDim.new(0, UseStatusBarHeightResult),
 			left = UDim.new(0, UseDeviceInsetsResult.left),
 			right = UDim.new(0, UseDeviceInsetsResult.right)
-		},
+		}),
 		gap = UDim.new(0, UseTokensResult.Gap.Small),
 		labels = {
 			search = UseLocalizationResult.search,
@@ -395,45 +413,47 @@ return function(p1)
 			empty = UseLocalizationResult.empty,
 			error = UseLocalizationResult.error,
 			retry = UseLocalizationResult.retry,
-			more = UseLocalizationResult.more
+			more = UseLocalizationResult.more,
+			cancel = UseLocalizationResult.cancel
 		},
+		presentation = Popover,
+		onCancel = p1.onBack,
 		selectedSource = if UseMemoResult then UseMemoResult.source else nil,
 		selectedIndex = if UseMemoResult then UseMemoResult.index else 1,
 		backEventHandlers = {
 			[FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack] = {
 				handler = InputHandlersModule.onRelease(function(p3)
-					-- upvalues: UseStateResult4 (copy), UseStateResult2_3 (copy), UseRefResult (copy), UseRefResult3 (copy), clearToLanding (copy), p1 (copy)
-					if UseStateResult4 == nil then
+					-- upvalues: UseStateResult5 (copy), UseStateResult2_4 (copy), UseRefResult (copy), UseRefResult3 (copy), clearToLanding (copy), p1 (copy)
+					if UseStateResult5 == nil then
 						if UseRefResult.current.status == "idle" and UseRefResult3.current:match("^%s*$") ~= nil then
 							p1.onBack()
 						else
 							clearToLanding()
 						end
 					else
-						UseStateResult2_3(nil)
+						UseStateResult2_4(nil)
 					end
 					p3:cancel()
 				end)
 			}
 		},
 		onOpenRecommendations = function()
-			-- upvalues: p1 (copy), UseStateResult2_3 (copy)
-			local RecommendedMomentIds = p1.provider.recommendedMomentIds
+			-- upvalues: UseStateResult6 (copy), p1 (copy), UseStateResult2_4 (copy)
 			local Id = nil
 			
-			for _, recommendedMomentId in RecommendedMomentIds do
-				if p1.provider.getMoment(recommendedMomentId) ~= nil then
-					Id = recommendedMomentId
+			for _, value in UseStateResult6 do
+				if p1.provider.getMoment(value) ~= nil then
+					Id = value
 					break
 				end
 			end
 			if Id ~= nil then
-				UseStateResult2_3({ ids = table.clone(RecommendedMomentIds), id = Id })
+				UseStateResult2_4({ ids = table.clone(UseStateResult6), id = Id })
 			end
 		end,
 		onCloseViewer = function()
-			-- upvalues: UseStateResult2_3 (copy)
-			UseStateResult2_3(nil)
+			-- upvalues: UseStateResult2_4 (copy)
+			UseStateResult2_4(nil)
 		end,
 		playbackActive = p1.playbackActive ~= false,
 		bottomInset = p1.bottomInset or 0,

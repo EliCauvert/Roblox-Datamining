@@ -4,7 +4,8 @@ local Frozen = table.freeze({
 	BodyColors = true,
 	AvatarType = true,
 	Scales = true,
-	Assets = true
+	Assets = true,
+	Emotes = true
 })
 
 return function(p1)

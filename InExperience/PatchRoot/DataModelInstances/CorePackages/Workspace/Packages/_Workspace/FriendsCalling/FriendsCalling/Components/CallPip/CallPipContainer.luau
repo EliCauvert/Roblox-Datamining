@@ -8,7 +8,12 @@ local ResponsiveModule = require(Parent.Responsive)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local FriendsCallingExternalContextModule = require(FriendsCalling.Contexts.FriendsCallingExternalContext)
+local FFlagFriendsCallingDebugTraceLuaModule = require(FriendsCalling.Flags.FFlagFriendsCallingDebugTraceLua)
 local GetFriendsCallingStoreModule = require(FriendsCalling.Stores.GetFriendsCallingStore)
+local LogFriendsCallingTelemetryModule = require(FriendsCalling.Telemetry.logFriendsCallingTelemetry)
+local FriendsCallingTelemetryEventModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEvent)
+local FriendsCallingTelemetryEventTypeModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEventType)
+local FriendsCallingTelemetrySurfaceModule = require(FriendsCalling.Enums.FriendsCallingTelemetrySurface)
 local PassInputThroughModule = require(FriendsCalling.Utils.passInputThrough)
 local CollapsedCallOverlayModule = require(script.Parent.CollapsedCallOverlay)
 local ExpandedCallOverlayModule = require(script.Parent.ExpandedCallOverlay)
@@ -54,7 +59,7 @@ local function toggleConversationAudio(p1)
 end
 
 return function(p1)
-	-- upvalues: UseCallPipViewModelModule (copy), UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseDeviceOrientationFunction (copy), DeviceOrientationMode (copy), ReactModule (copy), FriendsCallingService (copy), FriendsCallingExternalContextModule (copy), FriendsCallingParticipantStatus (copy), GetFriendsCallingStoreModule (copy), FloatingWindowModule (copy), ResolveCardLayoutModule (copy), ExpandedCallOverlayModule (copy), toggleConversationAudio (copy), CollapsedCallOverlayModule (copy), renderStashedContent (copy), _UDim2_1 (copy), _UDim2 (copy)
+	-- upvalues: UseCallPipViewModelModule (copy), UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseDeviceOrientationFunction (copy), DeviceOrientationMode (copy), ReactModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), FriendsCallingService (copy), FriendsCallingExternalContextModule (copy), FriendsCallingParticipantStatus (copy), GetFriendsCallingStoreModule (copy), toggleConversationAudio (copy), FloatingWindowModule (copy), ResolveCardLayoutModule (copy), ExpandedCallOverlayModule (copy), CollapsedCallOverlayModule (copy), renderStashedContent (copy), _UDim2_1 (copy), _UDim2 (copy)
 	local Host = p1.host
 	local UseCallPipViewModelModuleResult = UseCallPipViewModelModule(p1.call)
 	local IsExpanded = UseCallPipViewModelModuleResult.isExpanded
@@ -70,7 +75,10 @@ return function(p1)
 	end, {})
 	local CallId = p1.call.callId
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: FriendsCallingService (upval), CallId (copy)
+		-- upvalues: FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy), FriendsCallingService (upval)
+		if FFlagFriendsCallingDebugTraceLuaModule then
+			LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.UserEndCall, FriendsCallingTelemetryEventTypeModule.UserAction, CallId, { reason = "LuaEndAction" })
+		end
 		FriendsCallingService:EndCall(CallId, "LuaEndAction")
 	end, { CallId })
 	local UseFriendsCallingExternalResult = FriendsCallingExternalContextModule.useFriendsCallingExternal()
@@ -92,26 +100,70 @@ return function(p1)
 	})
 	local Status = if UseCallPipViewModelModuleResult.selfParticipant then UseCallPipViewModelModuleResult.selfParticipant.status else nil
 	ReactModule.useEffect(function()
-		-- upvalues: Status (copy), FriendsCallingParticipantStatus (upval), TryMuteExperienceVoiceFunction (copy)
+		-- upvalues: Status (copy), FriendsCallingParticipantStatus (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy), TryMuteExperienceVoiceFunction (copy)
 		if Status == FriendsCallingParticipantStatus.Joined then
+			if FFlagFriendsCallingDebugTraceLuaModule then
+				LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.AutoMuteExperienceVoice, FriendsCallingTelemetryEventTypeModule.CheckPoint, CallId)
+			end
 			TryMuteExperienceVoiceFunction(false)
 		end
-	end, { Status, TryMuteExperienceVoiceFunction })
+	end, if FFlagFriendsCallingDebugTraceLuaModule then { CallId, Status, TryMuteExperienceVoiceFunction } else { Status, TryMuteExperienceVoiceFunction })
 	local UseResult3 = ReactModule.useCallback(function(Muted)
-		-- upvalues: TryMuteExperienceVoiceFunction (copy), GetFriendsCallingStoreModule (upval), CallId (copy), FriendsCallingService (upval)
+		-- upvalues: FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy), TryMuteExperienceVoiceFunction (copy), GetFriendsCallingStoreModule (upval), FriendsCallingService (upval)
+		if FFlagFriendsCallingDebugTraceLuaModule then
+			LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.UserSetMuted, FriendsCallingTelemetryEventTypeModule.UserAction, CallId, { muted = Muted })
+		end
 		if not Muted then
 			TryMuteExperienceVoiceFunction(true)
 			
-			if GetFriendsCallingStoreModule(false).getCallId(false) ~= CallId then return end
+			if GetFriendsCallingStoreModule(false).getCallId(false) ~= CallId then
+				if FFlagFriendsCallingDebugTraceLuaModule then
+					LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.UnmuteAbortedCallChanged, FriendsCallingTelemetryEventTypeModule.Error, CallId)
+				end
+				return
+			end
 		end
 		FriendsCallingService:SetMuted(Muted)
 	end, { CallId, TryMuteExperienceVoiceFunction })
+	local UseResult4 = if FFlagFriendsCallingDebugTraceLuaModule then ReactModule.useCallback(function(Muted)
+		-- upvalues: LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy), FriendsCallingService (upval)
+		LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.UserSetVolume, FriendsCallingTelemetryEventTypeModule.UserAction, CallId, { muted = Muted, volume = if Muted then 0 else 0.5 })
+		FriendsCallingService:SetVolume(if Muted then 0 else 0.5)
+	end, { CallId }) else toggleConversationAudio
 	local Volume = p1.call.volume
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
-	local UseResult4 = ReactModule.useCallback(function(p2)
+	local UseResult5 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseStateResult2_1 (copy), FloatingWindowModule (upval)
 		UseStateResult2_1(if p2.kind == FloatingWindowModule.PlacementKind.Stashed then p2.edge else nil)
 	end, {})
+	local UseResult6 = UseResult5
+	
+	if FFlagFriendsCallingDebugTraceLuaModule then
+		UseResult6 = ReactModule.useCallback(function(p2)
+			-- upvalues: UseResult5 (copy), FloatingWindowModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy)
+			UseResult5(p2)
+			local config = { kind = tostring(p2.kind) }
+			
+			if p2.kind == FloatingWindowModule.PlacementKind.Stashed then
+				config.edge = tostring(p2.edge)
+			elseif p2.kind == FloatingWindowModule.PlacementKind.CornerDocked then
+				config.corner = tostring(p2.corner)
+			end
+			LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.PipPlacementChanged, FriendsCallingTelemetryEventTypeModule.CheckPoint, CallId, config)
+		end, { CallId, UseResult5 })
+		local UseRefResult = ReactModule.useRef(false)
+		ReactModule.useEffect(function()
+			-- upvalues: UseRefResult (copy), UseStateResult1 (copy), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy)
+			if UseRefResult.current or UseStateResult1 ~= nil then
+				UseRefResult.current = true
+				LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.PipStashed, FriendsCallingTelemetryEventTypeModule.CheckPoint, CallId, {
+					edge = if UseStateResult1 == nil then "none" else tostring(UseStateResult1)
+				})
+				
+				return
+			end
+		end, { CallId, UseStateResult1 })
+	end
 	local ResolveCardLayoutModuleResult = ResolveCardLayoutModule({
 		deviceBounds = UseDeviceInsetsResult,
 		topStaysOpen = Host.isInExperience,
@@ -127,7 +179,7 @@ return function(p1)
 		onDragInputTarget = UseResult,
 		onEndCall = UseResult1,
 		onOpenChat = if ConversationId == "" or OnOpenChatFunction == nil then nil else UseResult2,
-		onToggleConversationAudio = toggleConversationAudio,
+		onToggleConversationAudio = UseResult4,
 		onToggleMicrophone = UseResult3,
 		participants = Participants,
 		selfParticipant = UseCallPipViewModelModuleResult.selfParticipant,
@@ -136,7 +188,7 @@ return function(p1)
 	}) else ReactModule.createElement(CollapsedCallOverlayModule, {
 		isRinging = IsRinging,
 		onDragInputTarget = UseResult,
-		onToggleConversationAudio = toggleConversationAudio,
+		onToggleConversationAudio = UseResult4,
 		onToggleMicrophone = UseResult3,
 		participant = Participants[1],
 		selfParticipant = UseCallPipViewModelModuleResult.selfParticipant,
@@ -155,7 +207,7 @@ return function(p1)
 		enableStash = not IsExpanded,
 		initialCenter = UDim2.fromScale(0.85, 0.2),
 		onActivated = if IsExpanded then nil else UseCallPipViewModelModuleResult.onExpand,
-		onPlacementChanged = UseResult4,
+		onPlacementChanged = UseResult6,
 		screenInsets = Enum.ScreenInsets.None,
 		size = if UseStateResult1 == nil then if IsExpanded then ResolveCardLayoutModuleResult.expanded.size else _UDim2 else _UDim2_1,
 		stashOptions = StashOptions

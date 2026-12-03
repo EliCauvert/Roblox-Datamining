@@ -72,7 +72,7 @@ local function ContainerWidthFrame(p1)
 end
 
 local function GroupOverviewPaneContent(p1)
-	-- upvalues: NavigationModule (copy), UsePageScopeRefFunction (copy), ReactModule (copy), createPageTimer (copy), RegisterOverviewPaneActionsModule (copy), FFlagEnableGroupHeader (copy), FetchSduiPageOnMountModule (copy), FetchGroupSduiPageModule (copy), SidebarChangeCountsModule (copy), SduiSharedUtilitiesModule (copy), SignalsModule (copy), DataStatus (copy), RefreshSduiPageModule (copy), useFinishPageTimerWhenEmpty (copy), GroupPageFrameContextModule (copy), GroupPageFrameSelectionScrollModule (copy), SduiPageEntryPoint (copy), AppPage (copy), ConstantsModule (copy), GroupPageContentLoadingModule (copy), View (copy), FFlagGroupSduiPublishContainerWidth (copy), ContainerWidthFrame (copy)
+	-- upvalues: NavigationModule (copy), UsePageScopeRefFunction (copy), ReactModule (copy), createPageTimer (copy), RegisterOverviewPaneActionsModule (copy), FFlagEnableGroupHeader (copy), FetchSduiPageOnMountModule (copy), ConstantsModule (copy), FetchGroupSduiPageModule (copy), SidebarChangeCountsModule (copy), SduiSharedUtilitiesModule (copy), SignalsModule (copy), DataStatus (copy), RefreshSduiPageModule (copy), useFinishPageTimerWhenEmpty (copy), GroupPageFrameContextModule (copy), GroupPageFrameSelectionScrollModule (copy), SduiPageEntryPoint (copy), AppPage (copy), GroupPageContentLoadingModule (copy), View (copy), FFlagGroupSduiPublishContainerWidth (copy), ContainerWidthFrame (copy)
 	local Config = p1.config
 	local UseRouteNameResult = NavigationModule.useRouteName()
 	UsePageScopeRefFunction(Config.configKey)
@@ -83,15 +83,15 @@ local function GroupOverviewPaneContent(p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseStateResult1 = UseStateResult or UseMemoResult
 	ReactModule.useEffect(function()
-		-- upvalues: RegisterOverviewPaneActionsModule (upval), FFlagEnableGroupHeader (upval), FetchSduiPageOnMountModule (upval), Config (copy), UseMemoResult (copy), FetchGroupSduiPageModule (upval)
+		-- upvalues: RegisterOverviewPaneActionsModule (upval), FFlagEnableGroupHeader (upval), FetchSduiPageOnMountModule (upval), Config (copy), UseMemoResult (copy), ConstantsModule (upval), FetchGroupSduiPageModule (upval)
 		RegisterOverviewPaneActionsModule()
 		
 		if FFlagEnableGroupHeader then
-			FetchSduiPageOnMountModule(Config, UseMemoResult)
+			FetchSduiPageOnMountModule(Config, UseMemoResult, ConstantsModule.OVERVIEW_STALE_TIME_SEC)
 			
 			return
 		else
-			FetchGroupSduiPageModule(Config, UseMemoResult)
+			FetchGroupSduiPageModule(Config, UseMemoResult, nil, ConstantsModule.OVERVIEW_STALE_TIME_SEC)
 		end
 	end, { Config, UseMemoResult })
 	local UseResult = ReactModule.useCallback(function()

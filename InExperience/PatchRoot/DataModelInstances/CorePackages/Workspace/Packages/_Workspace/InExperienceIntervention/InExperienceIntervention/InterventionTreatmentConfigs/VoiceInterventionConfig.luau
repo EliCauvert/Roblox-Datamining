@@ -8,7 +8,7 @@ local _ = require(InExperienceIntervention.Utils.Types)
 
 local function isVoiceRestriction(p1): boolean
 	-- upvalues: Constants (copy)
-	return p1.abuseVector == Constants.AbuseVectorType.Voice and (p1.type == Constants.NotificationDialogType.ChatNudge or p1.type == Constants.NotificationDialogType.ChatTimeout)
+	return p1.abuseVector == Constants.AbuseVectorType.Voice and (p1.type == Constants.NotificationDialogType.Nudge or p1.type == Constants.NotificationDialogType.Timeout)
 end
 
 local function onVoiceRestrictionAppeal() end

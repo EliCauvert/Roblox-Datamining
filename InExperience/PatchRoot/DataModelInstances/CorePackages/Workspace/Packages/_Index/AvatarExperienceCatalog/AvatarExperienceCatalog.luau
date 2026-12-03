@@ -95,7 +95,6 @@ return {
 		logEditorTaxonomyExposureIfApplicable = require(script.Utils.logEditorTaxonomyExposureIfApplicable),
 		TryOns = {
 			getEquippableAssetsFromTryOnItems = require(script.Utils.TryOns.getEquippableAssetsFromTryOnItems),
-			getDoesBundleHaveClothingOrAccessories = require(script.Utils.TryOns.getDoesBundleHaveClothingOrAccessories),
 			getTryOnItemsContainsOnlyMakeupTypes = require(script.Utils.TryOns.getTryOnItemsContainsOnlyMakeupTypes)
 		}
 	},

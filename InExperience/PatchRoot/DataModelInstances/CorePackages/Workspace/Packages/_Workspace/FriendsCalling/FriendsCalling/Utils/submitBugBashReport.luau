@@ -1,5 +1,11 @@
-﻿local HttpService = game:GetService("HttpService")
-local _ = require(script:FindFirstAncestor("FriendsCalling").Stores.GetRecentCallsStore.createRecentCallsStore)
+﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
+local HttpService = game:GetService("HttpService")
+local FFlagFriendsCallingDebugTraceLuaModule = require(FriendsCalling.Flags.FFlagFriendsCallingDebugTraceLua)
+local _ = require(FriendsCalling.Stores.GetRecentCallsStore.createRecentCallsStore)
+local LogFriendsCallingTelemetryModule = require(FriendsCalling.Telemetry.logFriendsCallingTelemetry)
+local FriendsCallingTelemetryEventModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEvent)
+local FriendsCallingTelemetryEventTypeModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEventType)
+local FriendsCallingTelemetrySurfaceModule = require(FriendsCalling.Enums.FriendsCallingTelemetrySurface)
 
 local function serializeRecentCalls(RecentCalls)
 	local List = {}
@@ -62,7 +68,7 @@ local function getLogUrl(Lowered): string
 end
 
 return function(LogReporterService, Attributes)
-	-- upvalues: HttpService (copy), getLogUrl (copy), toUnpaddedBase64 (copy), joinIds (copy), serializeRecentCalls (copy)
+	-- upvalues: HttpService (copy), getLogUrl (copy), toUnpaddedBase64 (copy), joinIds (copy), serializeRecentCalls (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy)
 	local Lowered = string.lower(HttpService:GenerateGUID(false))
 	local LogUrl = getLogUrl(Lowered)
 	local Acf7a0a09d95195b4c5199480f9af1a3a0f8385c0485140f38ce5e9bc280060b = toUnpaddedBase64("acf7a0a09d95195b4c5199480f9af1a3a0f8385c0485140f38ce5e9bc280060b")
@@ -98,5 +104,15 @@ return function(LogReporterService, Attributes)
 		recentCalls = if Success then Result else `JSONEncode failed: {Result}`
 	}, 2)
 	
+	if FFlagFriendsCallingDebugTraceLuaModule then
+		LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.BugBashReport, FriendsCallingTelemetryEventModule.BugBashReportSubmitted, FriendsCallingTelemetryEventTypeModule.UserAction, config.callId, {
+			reportId = Lowered,
+			host = config.host,
+			callPhase = config.callPhase,
+			callingStatus = config.callingStatus,
+			recentCallIds = config.recentCallIds,
+			reportedUserCount = #Attributes.reportedUserIds
+		})
+	end
 	return { reportId = Lowered, logUrl = LogUrl }
 end

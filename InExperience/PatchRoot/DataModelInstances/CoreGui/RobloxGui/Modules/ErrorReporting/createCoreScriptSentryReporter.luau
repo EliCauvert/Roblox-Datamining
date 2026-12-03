@@ -7,6 +7,7 @@ local FFlagCoreScriptSentryReportDeviceContextModule = require(script.Parent.Par
 local SystemInfoProtocol = if FFlagCoreScriptSentryReportDeviceContextModule then require(CorePackages.Workspace.Packages.SystemInfoProtocol).SystemInfoProtocol else nil
 local FFlagCoreScriptSentrySetUserModule = require(script.Parent.Parent.Flags.FFlagCoreScriptSentrySetUser)
 local FFlagCoreScriptSentryReportTagsModule = require(script.Parent.Parent.Flags.FFlagCoreScriptSentryReportTags)
+local FFlagCoreScriptSentryReportCountryCodeModule = require(script.Parent.Parent.Flags.FFlagCoreScriptSentryReportCountryCode)
 
 local function getDeviceAttributes(RunService)
 	-- upvalues: SystemInfoProtocol (copy)
@@ -47,6 +48,15 @@ local function _(p1)
 	return if Success and Result ~= nil and Result ~= "" then Result else HttpService:GenerateGUID(false)
 end
 
+local _ = function(p1)
+	local Success, Result = pcall(function()
+		-- upvalues: p1 (copy)
+		return p1:GetItem("CountryCode")
+	end)
+	
+	return if Success and Result ~= nil and Result ~= "" then Result else "Unknown"
+end
+
 local config = {
 	client_platform = "Platform",
 	place_id = "PlaceId",
@@ -69,18 +79,27 @@ local function getTags(Attributes)
 end
 
 return function(p1)
-	-- upvalues: RunService (copy), AppStorageService (copy), FFlagCoreScriptSentryReportTagsModule (copy), getTags (copy), FFlagCoreScriptSentryReportDeviceContextModule (copy), getDeviceAttributes (copy), SentryReporter (copy), HttpService (copy), FFlagCoreScriptSentrySetUserModule (copy)
+	-- upvalues: RunService (copy), AppStorageService (copy), FFlagCoreScriptSentryReportTagsModule (copy), getTags (copy), FFlagCoreScriptSentryReportCountryCodeModule (copy), FFlagCoreScriptSentryReportDeviceContextModule (copy), getDeviceAttributes (copy), SentryReporter (copy), HttpService (copy), FFlagCoreScriptSentrySetUserModule (copy)
 	local RunService1 = p1.runService or RunService
 	local AppStorageService1 = p1.appStorageService or AppStorageService
 	local IsStudio = false
 	
 	local function processErrorReport(p2)
-		-- upvalues: p1 (copy), FFlagCoreScriptSentryReportTagsModule (upval), getTags (upval), FFlagCoreScriptSentryReportDeviceContextModule (upval), getDeviceAttributes (upval), RunService1 (copy)
+		-- upvalues: p1 (copy), FFlagCoreScriptSentryReportTagsModule (upval), getTags (upval), FFlagCoreScriptSentryReportCountryCodeModule (upval), AppStorageService1 (copy), FFlagCoreScriptSentryReportDeviceContextModule (upval), getDeviceAttributes (upval), RunService1 (copy)
 		local ProcessErrorReportResult = p1.processErrorReportMethod(p2)
 		ProcessErrorReportResult:addCustomMetadata({ CoreScripts = ProcessErrorReportResult.attributes })
 		
 		if FFlagCoreScriptSentryReportTagsModule then
 			ProcessErrorReportResult.tags = getTags(ProcessErrorReportResult.attributes)
+		end
+		if FFlagCoreScriptSentryReportCountryCodeModule then
+			ProcessErrorReportResult.tags = ProcessErrorReportResult.tags or {}
+			local Tags = ProcessErrorReportResult.tags
+			local Success, Result = pcall(function()
+				-- upvalues: AppStorageService1 (copy)
+				return AppStorageService1:GetItem("CountryCode")
+			end)
+			Tags.country_code = if Success and Result ~= nil and Result ~= "" then Result else "Unknown"
 		end
 		if FFlagCoreScriptSentryReportDeviceContextModule then
 			ProcessErrorReportResult:addAttributes((getDeviceAttributes(RunService1)))

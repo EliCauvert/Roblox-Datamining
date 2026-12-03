@@ -1,15 +1,17 @@
 ﻿local TiltLoadingScreen = script:FindFirstAncestor("TiltLoadingScreen")
-local Parent = TiltLoadingScreen.Parent.Parent
-local ReactModule = require(Parent.React)
-local FoundationModule = require(Parent.Foundation)
+local Parent = TiltLoadingScreen.Parent
+local Parent1 = Parent.Parent
+local ReactModule = require(Parent1.React)
+local FoundationModule = require(Parent1.Foundation)
 local View = FoundationModule.View
 local Text = FoundationModule.Text
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local TiltKeyartModule = require(TiltLoadingScreen.Components.TiltKeyart)
 local VerifiedBadgeModule = require(TiltLoadingScreen.Components.VerifiedBadge)
-local VerifiedBadgeModule1 = require(Parent.VerifiedBadges.VerifiedBadge)
-local FFlagUnifyVerifiedBadgeComponent = require(Parent.SharedFlags).FFlagUnifyVerifiedBadgeComponent
-local FFlagLoadingScreenMilestones = require(Parent.SharedFlags).FFlagLoadingScreenMilestones
+local VerifiedBadgeModule1 = require(Parent1.VerifiedBadges.VerifiedBadge)
+local FFlagUnifyVerifiedBadgeComponent = require(Parent1.SharedFlags).FFlagUnifyVerifiedBadgeComponent
+local FFlagLoadingScreenMilestones = require(Parent1.SharedFlags).FFlagLoadingScreenMilestones
+local FFlagTiltLoadingScreenCompactLandscapeKeyartModule = require(Parent.Flags.FFlagTiltLoadingScreenCompactLandscapeKeyart)
 local _ = require(TiltLoadingScreen.Types)
 local TILTDEGREES = require(TiltLoadingScreen.Constants).KEYART.TILT_DEGREES
 local config = {
@@ -49,7 +51,7 @@ local _ = function(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), config (copy), FFlagLoadingScreenMilestones (copy), ReactModule (copy), View (copy), TiltKeyartModule (copy), Text (copy), FFlagUnifyVerifiedBadgeComponent (copy), VerifiedBadgeModule1 (copy), VerifiedBadgeModule (copy)
+	-- upvalues: UseTokensFunction (copy), config (copy), FFlagLoadingScreenMilestones (copy), ReactModule (copy), View (copy), TiltKeyartModule (copy), FFlagTiltLoadingScreenCompactLandscapeKeyartModule (copy), Text (copy), FFlagUnifyVerifiedBadgeComponent (copy), VerifiedBadgeModule1 (copy), VerifiedBadgeModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Animation = p1.animation or config
 	local EmphasisColor3 = UseTokensResult.Color.Content.Emphasis.Color3
@@ -86,7 +88,8 @@ return ReactModule.memo(function(p1)
 				thumbnailUrl = ThumbnailUrl,
 				onThumbnailLoaded = p1.onThumbnailLoaded,
 				keyart = Animation.keyart,
-				frame = Animation.frame
+				frame = Animation.frame,
+				compact = if FFlagTiltLoadingScreenCompactLandscapeKeyartModule then p1.compactKeyart else nil
 			}),
 			TitleCreator = ReactModule.createElement(View, {
 				tag = "col align-x-center gap-xsmall auto-y padding-y-xsmall",

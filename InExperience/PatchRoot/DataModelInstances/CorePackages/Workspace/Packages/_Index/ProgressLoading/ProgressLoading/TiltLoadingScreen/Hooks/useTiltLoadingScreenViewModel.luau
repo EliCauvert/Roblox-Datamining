@@ -4,12 +4,13 @@ local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local SignalsReactModule = require(Parent1.SignalsReact)
 local ConstantsModule = require(TiltLoadingScreen.Constants)
+local FFlagTiltLoadingScreenCompactLandscapeKeyartModule = require(Parent.Flags.FFlagTiltLoadingScreenCompactLandscapeKeyart)
 local CreateTiltLoadingScreenModelModule = require(TiltLoadingScreen.Models.createTiltLoadingScreenModel)
 local LoadingScreenTelemetryModule = require(Parent.LoadingScreenTelemetry)
 local _ = require(TiltLoadingScreen.Types)
 
 return function(p1, Vector, p2)
-	-- upvalues: ReactModule (copy), CreateTiltLoadingScreenModelModule (copy), SignalsReactModule (copy), LoadingScreenTelemetryModule (copy), ConstantsModule (copy)
+	-- upvalues: ReactModule (copy), CreateTiltLoadingScreenModelModule (copy), SignalsReactModule (copy), LoadingScreenTelemetryModule (copy), ConstantsModule (copy), FFlagTiltLoadingScreenCompactLandscapeKeyartModule (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CreateTiltLoadingScreenModelModule (upval), p1 (copy), p2 (copy)
 		return CreateTiltLoadingScreenModelModule(p1, nil, p2)
@@ -42,9 +43,11 @@ return function(p1, Vector, p2)
 			end
 		end
 	end, {})
+	local IsSmallestBelow = math.min(Vector.X, Vector.Y) <= ConstantsModule.MOBILE_BREAKPOINT
 	
 	return {
-		isMobile = math.min(Vector.X, Vector.Y) <= ConstantsModule.MOBILE_BREAKPOINT,
+		isMobile = IsSmallestBelow,
+		isCompactKeyart = FFlagTiltLoadingScreenCompactLandscapeKeyartModule and (IsSmallestBelow and Vector.Y < Vector.X),
 		gameData = ReactModule.useMemo(function()
 			-- upvalues: UseSignalStateResult (copy)
 			return if UseSignalStateResult then {

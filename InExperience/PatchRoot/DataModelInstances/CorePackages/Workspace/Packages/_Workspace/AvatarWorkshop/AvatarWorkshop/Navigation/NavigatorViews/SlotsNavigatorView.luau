@@ -53,6 +53,7 @@ return function(p1)
 				p1.navigation.navigate(RouteName)
 			end
 		end, { p1.navigation, RouteNames }),
+		contentKey = ActiveRouteModule.key,
 		testId = if Key then `--avatar-workshop-slots-{Key}` else "--avatar-workshop-slots"
 	}, {
 		Content = ReactModule.createElement(RoactNavigationModule.RobloxSwitchView, p1)

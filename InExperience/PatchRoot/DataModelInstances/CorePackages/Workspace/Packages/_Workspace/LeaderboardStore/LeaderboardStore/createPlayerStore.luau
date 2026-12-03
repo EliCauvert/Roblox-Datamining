@@ -5,10 +5,9 @@ local CreateRBXEventSignalModule = require(script.Parent.createRBXEventSignal)
 local IsValidStatModule = require(script.Parent.isValidStat)
 local GetScoreValueModule = require(script.Parent.getScoreValue)
 local _ = require(script.Parent.LeaderboardStoreTypes)
-local FFlagPlayerListFixLeaderstatsStacking = require(Parent.SharedFlags).FFlagPlayerListFixLeaderstatsStacking
 
-return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callback4)
-	-- upvalues: SignalsModule (copy), CreateSignalMapFunction (copy), CreateRBXEventSignalModule (copy), GetScoreValueModule (copy), IsValidStatModule (copy), FFlagPlayerListFixLeaderstatsStacking (copy)
+return function(Player: Player, Callback1, Callback4, Callback2, Callback3, Callback)
+	-- upvalues: SignalsModule (copy), CreateSignalMapFunction (copy), CreateRBXEventSignalModule (copy), GetScoreValueModule (copy), IsValidStatModule (copy)
 	local Connections = {}
 	local t = {}
 	local Signal, Signal2 = SignalsModule.createSignal(0)
@@ -45,19 +44,19 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 	end
 	
 	local function onStatAdded(p1)
-		-- upvalues: CreateRBXEventSignalModule (upval), SignalsModule (upval), GetScoreValueModule (upval), Callback (copy), SignalMap (copy), Callback1 (copy), Team (ref), Callback2 (copy), t (ref)
+		-- upvalues: CreateRBXEventSignalModule (upval), SignalsModule (upval), GetScoreValueModule (upval), Callback1 (copy), SignalMap (copy), Callback2 (copy), Team (ref), Callback3 (copy), t (ref)
 		local RBXEventSignalModule, RBXEventSignalModule2 = CreateRBXEventSignalModule(p1.Changed, p1.Value)
 		local Computed = SignalsModule.createComputed(function(p2)
 			-- upvalues: GetScoreValueModule (upval), RBXEventSignalModule (copy)
 			return GetScoreValueModule(RBXEventSignalModule(p2))
 		end)
-		Callback(p1)
+		Callback1(p1)
 		SignalMap.setData(p1.Name, Computed, false)
 		local Effect = SignalsModule.createEffect(function(p2)
-			-- upvalues: Computed (copy), Callback1 (upval), Team (upval), p1 (copy), Callback2 (upval)
+			-- upvalues: Computed (copy), Callback2 (upval), Team (upval), p1 (copy), Callback3 (upval)
 			Computed(p2)
-			Callback1(Team, p1.Name)
 			Callback2(Team, p1.Name)
+			Callback3(Team, p1.Name)
 		end)
 		local Name = p1.Name
 		local StatChanged = {
@@ -73,8 +72,8 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 		end
 		t[Name].StatChanged = StatChanged
 		local ChildAddedConnection = p1.ChildAdded:Connect(function()
-			-- upvalues: Callback (upval), p1 (copy)
-			Callback(p1)
+			-- upvalues: Callback1 (upval), p1 (copy)
+			Callback1(p1)
 		end)
 		local Name1 = p1.Name
 		
@@ -83,8 +82,8 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 		end
 		t[Name1].StatChildAdded = ChildAddedConnection
 		local ChildRemovedConnection = p1.ChildRemoved:Connect(function()
-			-- upvalues: Callback (upval), p1 (copy)
-			Callback(p1)
+			-- upvalues: Callback1 (upval), p1 (copy)
+			Callback1(p1)
 		end)
 		local Name2 = p1.Name
 		
@@ -95,7 +94,7 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 	end
 	
 	local function onStatRemoved(p1)
-		-- upvalues: t (ref), SignalMap (copy), Callback3 (copy)
+		-- upvalues: t (ref), SignalMap (copy), Callback4 (copy)
 		local Entry = t[p1.Name]
 		
 		if Entry == nil then return end
@@ -106,7 +105,7 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 		end
 		t[p1.Name] = nil
 		SignalMap.removeData(p1.Name, false)
-		Callback3(p1)
+		Callback4(p1)
 	end
 	
 	local function leaderstatsAdded(Leaderstats)
@@ -149,18 +148,16 @@ return function(Player: Player, Callback, Callback3, Callback1, Callback2, Callb
 	end
 	
 	local function onPlayerChildRemoved(Object)
-		-- upvalues: IsValidStatModule (upval), onStatRemoved (copy), FFlagPlayerListFixLeaderstatsStacking (upval), Callback4 (copy), Callback2 (copy), Team (ref)
+		-- upvalues: IsValidStatModule (upval), onStatRemoved (copy), Callback (copy), Callback3 (copy), Team (ref)
 		if Object.Name == "leaderstats" then
 			for _, child in ipairs((Object:GetChildren())) do
 				if IsValidStatModule(child) then
 					onStatRemoved(child)
 				end
 			end
-			if FFlagPlayerListFixLeaderstatsStacking then
-				Callback4()
-			end
+			Callback()
 		end
-		Callback2(Team)
+		Callback3(Team)
 	end
 	
 	Team = Player.Team or "Neutral";

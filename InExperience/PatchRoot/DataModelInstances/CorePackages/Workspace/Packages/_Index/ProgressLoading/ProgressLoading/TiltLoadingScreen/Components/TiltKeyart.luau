@@ -1,12 +1,14 @@
 ﻿local TiltLoadingScreen = script:FindFirstAncestor("TiltLoadingScreen")
-local Parent = TiltLoadingScreen.Parent.Parent
-local ReactModule = require(Parent.React)
-local FoundationModule = require(Parent.Foundation)
+local Parent = TiltLoadingScreen.Parent
+local Parent1 = Parent.Parent
+local ReactModule = require(Parent1.React)
+local FoundationModule = require(Parent1.Foundation)
 local View = FoundationModule.View
 local Image = FoundationModule.Image
 local Skeleton = FoundationModule.Skeleton
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local FFlagLoadingScreenMilestones = require(Parent.SharedFlags).FFlagLoadingScreenMilestones
+local FFlagLoadingScreenMilestones = require(Parent1.SharedFlags).FFlagLoadingScreenMilestones
+local FFlagTiltLoadingScreenCompactLandscapeKeyartModule = require(Parent.Flags.FFlagTiltLoadingScreenCompactLandscapeKeyart)
 local TILTDEGREES = require(TiltLoadingScreen.Constants).KEYART.TILT_DEGREES
 local _ = require(TiltLoadingScreen.Types)
 local config = {
@@ -21,13 +23,13 @@ local config1 = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), config (copy), config1 (copy), TILTDEGREES (copy), FFlagLoadingScreenMilestones (copy), View (copy), Skeleton (copy), Image (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), config (copy), config1 (copy), FFlagTiltLoadingScreenCompactLandscapeKeyartModule (copy), TILTDEGREES (copy), FFlagLoadingScreenMilestones (copy), View (copy), Skeleton (copy), Image (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local Keyart = p1.keyart or config
 	local Frame = p1.frame or config1
-	local ScaledSize = UseTokensResult.Size.Size_2400 * 2
-	local ScaledSizeRatio = ScaledSize / (math.cos((math.rad(TILTDEGREES))) + math.sin((math.rad(TILTDEGREES))))
+	local XOffset = (if FFlagTiltLoadingScreenCompactLandscapeKeyartModule and p1.compact then UseTokensResult.Size.Size_1800 else UseTokensResult.Size.Size_2400) * 2
+	local XOffsetRatio = XOffset / (math.cos((math.rad(TILTDEGREES))) + math.sin((math.rad(TILTDEGREES))))
 	local UseResult = ReactModule.useCallback(function(AssetFetchStatus)
 		-- upvalues: UseStateResult2 (copy)
 		if AssetFetchStatus == Enum.AssetFetchStatus.Success then
@@ -52,15 +54,15 @@ return ReactModule.memo(function(p1)
 	end
 	return ReactModule.createElement(View, {
 		testId = "tilt-keyart",
-		Size = UDim2.fromOffset(ScaledSize, ScaledSize)
+		Size = UDim2.fromOffset(XOffset, XOffset)
 	}, {
 		Square = ReactModule.createElement(View, {
 			tag = "position-center-center anchor-center-center stroke-standard stroke-system-neutral",
 			testId = "tilt-keyart-frame",
 			ZIndex = 1,
 			Size = Frame.sizeScale:map(function(p2): UDim2
-				-- upvalues: ScaledSizeRatio (copy)
-				return UDim2.fromOffset(ScaledSizeRatio * p2, ScaledSizeRatio * p2)
+				-- upvalues: XOffsetRatio (copy)
+				return UDim2.fromOffset(XOffsetRatio * p2, XOffsetRatio * p2)
 			end),
 			Rotation = Frame.rotation,
 			GroupTransparency = Frame.groupTransparency,
@@ -73,8 +75,8 @@ return ReactModule.memo(function(p1)
 			testId = "tilt-keyart-card",
 			ZIndex = 2,
 			Size = Keyart.sizeScale:map(function(p2): UDim2
-				-- upvalues: ScaledSizeRatio (copy)
-				return UDim2.fromOffset(ScaledSizeRatio * p2, ScaledSizeRatio * p2)
+				-- upvalues: XOffsetRatio (copy)
+				return UDim2.fromOffset(XOffsetRatio * p2, XOffsetRatio * p2)
 			end),
 			Rotation = Keyart.rotation
 		}, {

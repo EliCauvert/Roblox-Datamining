@@ -1,0 +1,1 @@
+﻿return game:DefineFastInt("BuildChatTextAttachmentMaxUtf16CodeUnits", 4096)

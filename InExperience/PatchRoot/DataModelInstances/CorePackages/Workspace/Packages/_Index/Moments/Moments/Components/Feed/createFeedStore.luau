@@ -3,7 +3,9 @@ local Parent = Moments.Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local SignalsModule = require(Parent.Signals)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
-local FFlagMomentsOptimisticProfilePending = require(Parent.SharedFlags).FFlagMomentsOptimisticProfilePending
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagMomentsOptimisticProfilePending = SharedFlagsModule.FFlagMomentsOptimisticProfilePending
+local FFlagMomentsDeferAvatarPostsHydration = SharedFlagsModule.FFlagMomentsDeferAvatarPostsHydration
 local CreatePendingFeedOverlayModule = require(script.Parent.createPendingFeedOverlay)
 local GetDeletedMomentsStoreModule = require(Moments.Stores.GetDeletedMomentsStore)
 local FFlagMomentsParentTimeLimit = MomentsCommonModule.Flags.FFlagMomentsParentTimeLimit
@@ -27,7 +29,7 @@ local function _(p1): boolean
 end
 
 return function(p1, Callback, p2, p3, p4)
-	-- upvalues: CreatePagerStoreModule (copy), FFlagMomentsOptimisticProfilePending (copy), CreatePendingFeedOverlayModule (copy), CreateSignalFunction (copy), Analytics (copy), FFlagMomentsParentTimeLimit (copy), config1 (copy), config2 (copy), SignalsExperimentalModule (copy), FFlagMomentsFixTappedMomentIndexModule (copy), config (copy), MomentsSurfaceLoadManager (copy), Parent (copy), FFlagMomentsModeratedMomentPageModule (copy), isTerminalPage (copy), SignalsModule (copy), GetDeletedMomentsStoreModule (copy)
+	-- upvalues: CreatePagerStoreModule (copy), FFlagMomentsOptimisticProfilePending (copy), CreatePendingFeedOverlayModule (copy), CreateSignalFunction (copy), Analytics (copy), FFlagMomentsParentTimeLimit (copy), config1 (copy), config2 (copy), SignalsExperimentalModule (copy), FFlagMomentsFixTappedMomentIndexModule (copy), config (copy), MomentsSurfaceLoadManager (copy), Parent (copy), FFlagMomentsModeratedMomentPageModule (copy), isTerminalPage (copy), SignalsModule (copy), GetDeletedMomentsStoreModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy)
 	local IsEndsWithCaughtUp = p1.endsWithCaughtUp == true
 	local PagerStoreModule = CreatePagerStoreModule()
 	local PendingFeedOverlayModule = if FFlagMomentsOptimisticProfilePending and p1.getPendingItems ~= nil then CreatePendingFeedOverlayModule() else nil
@@ -1371,6 +1373,32 @@ return function(p1, Callback, p2, p3, p4)
 		end
 	end
 	
+	local function reconcileStatusAfterRemoval()
+		-- upvalues: PagerStoreModule (copy), Status (ref), FFlagMomentsParentTimeLimit (upval), Flag3 (ref), PendingFeedOverlayModule (copy), Loading2 (copy)
+		if PagerStoreModule.getCount(false) == 0 and (Status == "Loaded" or Status == "LoadingMore") then
+			Status = "Empty"
+			local LoadingMore: string = Status
+			
+			if FFlagMomentsParentTimeLimit and Flag3 then
+				LoadingMore = "LimitReached"
+			elseif PendingFeedOverlayModule ~= nil then
+				local Count = 0
+				
+				for _, value in PagerStoreModule.getItems(false) do
+					if value.kind ~= "skeleton" and (value.kind ~= "endState" and value.kind ~= "caughtUp") then
+						Count += 1
+					end
+				end
+				if Count > 0 then
+					LoadingMore = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
+				elseif Status == "Loaded" then
+					LoadingMore = "Empty"
+				end
+			end
+			Loading2(LoadingMore)
+		end
+	end
+	
 	local function retry()
 		-- upvalues: PendingFeedOverlayModule (copy), Signal1 (copy), runFetch (copy), PagerStoreModule (copy)
 		if PendingFeedOverlayModule == nil or Signal1(false) == nil then
@@ -1515,6 +1543,7 @@ return function(p1, Callback, p2, p3, p4)
 		loadMore = loadMore,
 		loadBeyondLimit = loadBeyondLimit,
 		prependItem = prependItem,
+		reconcileStatusAfterRemoval = if FFlagMomentsDeferAvatarPostsHydration then reconcileStatusAfterRemoval else nil,
 		refresh = loadInitial,
 		retry = retry,
 		dispose = dispose

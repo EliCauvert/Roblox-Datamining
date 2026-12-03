@@ -1,7 +1,6 @@
-﻿return function(p1, p2)
+﻿return function(p1)
 	return {
-		["radius-medium bg-surface-200"] = not p2,
-		["row gap-medium padding-small radius-medium bg-surface-200"] = p2,
+		["radius-medium bg-surface-200"] = true,
 		["size-full-2600"] = p1,
 		["size-full-1500"] = not p1
 	}

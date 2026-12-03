@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("ErrorPromptUseLeaveGameHelper", false)
+﻿return game:DefineFastFlag("ErrorPromptUseLeaveGameHelper2", false)

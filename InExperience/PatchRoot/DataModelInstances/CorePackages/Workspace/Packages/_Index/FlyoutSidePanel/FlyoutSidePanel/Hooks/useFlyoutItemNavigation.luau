@@ -12,6 +12,7 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagFlyoutFilterWebViewsAndBrowserLinks = SharedFlagsModule.FFlagFlyoutFilterWebViewsAndBrowserLinks
+local FFlagEnableGroupSidebarSdui = SharedFlagsModule.FFlagEnableGroupSidebarSdui
 local FFlagFlyoutResolveItemContextOnActivationModule = require(FlyoutSidePanel.Flags.FFlagFlyoutResolveItemContextOnActivation)
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local LinkingProtocolModule = require(Parent.LinkingProtocol)
@@ -19,15 +20,14 @@ local DeepLinkSource = LinkingProtocolModule.Enums.DeepLinkSource
 local Default = LinkingProtocolModule.LinkingProtocol.default
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local AppEventIngestService = require(Parent.RoactServiceTags).AppEventIngestService
-local FFlagCreateConnectionsHub = require(Parent.SharedFlags).FFlagCreateConnectionsHub
 local FlyoutContentSettingsModule = require(script.Parent.Parent.Config.FlyoutContentSettings)
 local FlyoutAnalyticsModule = require(script.Parent.Parent.Analytics.FlyoutAnalytics)
 local FlyoutGiftCardSourceParam = game:DefineFastString("FlyoutGiftCardSourceParam", "flyout-side-panel")
 
 return function(p1, Callback, p2)
-	-- upvalues: UseDispatchFunction (copy), FFlagCreateConnectionsHub (copy), FFlagEnableArgus (copy), UseNavigationFunction (copy), UseSelectorFunction (copy), UseAppPolicyFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), FFlagFlyoutResolveItemContextOnActivationModule (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), Default (copy), DeepLinkSource (copy), FlyoutContentSettingsModule (copy), FlyoutGiftCardSourceParam (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (copy), FlyoutAnalyticsModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), UseSelectorFunction (copy), UseAppPolicyFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), FFlagFlyoutResolveItemContextOnActivationModule (copy), AppPage (copy), FFlagEnableArgus (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), FFlagEnableGroupSidebarSdui (copy), Default (copy), DeepLinkSource (copy), FlyoutContentSettingsModule (copy), FlyoutGiftCardSourceParam (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (copy), FlyoutAnalyticsModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
-	local UseNavigationResult = if FFlagCreateConnectionsHub or FFlagEnableArgus then UseNavigationFunction() else nil
+	local UseNavigationResult = UseNavigationFunction()
 	local UseSelectorResult = UseSelectorFunction(function(p3)
 		return p3.LocalUserId
 	end)
@@ -40,7 +40,7 @@ return function(p1, Callback, p2)
 	local UseRoactServiceResult = UseRoactServiceFunction(AppEventIngestService)
 	
 	return ReactModule.useCallback(function()
-		-- upvalues: Callback (copy), FFlagFlyoutResolveItemContextOnActivationModule (upval), p1 (copy), FFlagCreateConnectionsHub (upval), AppPage (upval), UseNavigationResult (copy), FFlagEnableArgus (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), Default (upval), DeepLinkSource (upval), FlyoutContentSettingsModule (upval), UseSelectorResult (copy), UseAppPolicyResult (copy), FlyoutGiftCardSourceParam (upval), p2 (copy), UseAppPolicyResult1 (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (upval), FlyoutAnalyticsModule (upval), UseRoactServiceResult (copy)
+		-- upvalues: Callback (copy), FFlagFlyoutResolveItemContextOnActivationModule (upval), p1 (copy), AppPage (upval), UseNavigationResult (copy), FFlagEnableArgus (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), FFlagEnableGroupSidebarSdui (upval), Default (upval), DeepLinkSource (upval), FlyoutContentSettingsModule (upval), UseSelectorResult (copy), UseAppPolicyResult (copy), FlyoutGiftCardSourceParam (upval), p2 (copy), UseAppPolicyResult1 (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (upval), FlyoutAnalyticsModule (upval), UseRoactServiceResult (copy)
 		Callback()
 		local Url = nil
 		local Context = if FFlagFlyoutResolveItemContextOnActivationModule and p1.getContext then p1.getContext() else p1.context
@@ -51,7 +51,7 @@ return function(p1, Callback, p2)
 			elseif Context.appPage then
 				local AppPage1 = Context.appPage
 				
-				if FFlagCreateConnectionsHub and AppPage1 == AppPage.CoHubMyConnections then
+				if AppPage1 == AppPage.CoHubMyConnections then
 					UseNavigationResult.navigate(AppPage1)
 				elseif FFlagEnableArgus and AppPage1 == AppPage.Moments then
 					local config = { source = "flyout_menu", name = AppPage.MomentsImmersive }
@@ -64,7 +64,10 @@ return function(p1, Callback, p2)
 				elseif AppPage1 == AppPage.Moments then
 					UseNavigationResult.navigate(AppPage1, { source = "flyout_menu" })
 				else
-					local config = { name = AppPage1 }
+					local config = {
+						name = AppPage1,
+						extraProps = if FFlagEnableGroupSidebarSdui then Context.extraProps else nil
+					}
 					
 					if FFlagSignalsNavP3Dispatch then
 						NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
@@ -121,7 +124,6 @@ return function(p1, Callback, p2)
 		FlyoutAnalyticsModule.sendMoreLegacyAndFlyoutItemClickEvent(UseRoactServiceResult, p1.itemType, UseSelectorResult, Url)
 	end, {
 		p1, Callback, UseSelectorResult, UseAppPolicyResult, UseRoactServiceResult, p2,
-		UseDispatchResult, UseAppPolicyResult1,
-		if FFlagCreateConnectionsHub then UseNavigationResult.navigate else nil
+		UseDispatchResult, UseAppPolicyResult1, UseNavigationResult.navigate
 	})
 end

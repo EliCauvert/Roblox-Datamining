@@ -12,6 +12,7 @@ local FFlagTraversalHistoryDiscoveryTelemetry = require(Parent.SharedFlags).FFla
 local FFlagLuaAppMigrateGameEventsTelemetryService = require(Parent.SharedFlags).FFlagLuaAppMigrateGameEventsTelemetryService
 local FFlagLuaAppGameEventsTelemetryServiceShadowTraffic = require(Parent.SharedFlags).FFlagLuaAppGameEventsTelemetryServiceShadowTraffic
 local FFlagLuaAppContinueSortInstantPlay = require(Parent.SharedFlags).FFlagLuaAppContinueSortInstantPlay
+local FFlagEnableExperienceInviteCardJoinAnalytics = require(Parent.SharedFlags).FFlagEnableExperienceInviteCardJoinAnalytics
 local LuaAppGamePlayIntentEventThrottlingHundredthsPercent = game:DefineFastInt("LuaAppGamePlayIntentEventThrottlingHundredthsPercent", 10000)
 local LuaAppGamePlayIntentShadowThrottlingHundredthsPercent = game:DefineFastInt("LuaAppGamePlayIntentShadowThrottlingHundredthsPercent", 10000)
 local ConstantsModule = require(DiscoveryAnalytics.Constants)
@@ -53,7 +54,14 @@ local StrictInterfaceResult = TModule.strictInterface({
 	analyticsData = TModule.optional(TModule.table),
 	actionType = TModule.optional(TModule.string)
 })
-local StrictInterfaceResult1 = if FFlagTraversalHistoryDiscoveryTelemetry then TModule.strictInterface({
+local StrictInterfaceResult1 = if FFlagEnableExperienceInviteCardJoinAnalytics then TModule.strictInterface({
+	placeId = TModule.string,
+	rootPlaceId = TModule.number,
+	universeId = TModule.string,
+	joinAttemptId = TModule.optional(TModule.string),
+	conversationId = TModule.optional(TModule.string)
+}) else nil
+local StrictInterfaceResult2 = if FFlagTraversalHistoryDiscoveryTelemetry then TModule.strictInterface({
 	placeId = TModule.string,
 	universeId = TModule.string,
 	sortEntryIndex = TModule.string,
@@ -137,6 +145,7 @@ local config = {
 		conversationId = TModule.optional(TModule.string),
 		pageName = TModule.optional(TModule.string)
 	}),
+	[ConstantsModule.Context.ChatInviteCard] = if FFlagEnableExperienceInviteCardJoinAnalytics then StrictInterfaceResult1 else nil,
 	[ConstantsModule.Context.PlayerContextualMenu] = TModule.strictInterface({
 		friendId = TModule.string,
 		pageName = TModule.string,
@@ -159,7 +168,7 @@ local config = {
 		tileType = TModule.string,
 		actionType = TModule.optional(TModule.string)
 	}),
-	[ConstantsModule.Context.InExpHistoryTile] = if FFlagTraversalHistoryDiscoveryTelemetry then StrictInterfaceResult1 else nil,
+	[ConstantsModule.Context.InExpHistoryTile] = if FFlagTraversalHistoryDiscoveryTelemetry then StrictInterfaceResult2 else nil,
 	[ConstantsModule.Context.InstantPlay] = if FFlagLuaAppContinueSortInstantPlay then StrictInterfaceResult else nil
 }
 

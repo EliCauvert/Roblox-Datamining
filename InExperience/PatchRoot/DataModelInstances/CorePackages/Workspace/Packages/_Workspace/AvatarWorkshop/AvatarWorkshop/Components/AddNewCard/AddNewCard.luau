@@ -17,9 +17,10 @@ return function(Frame)
 			stateLayer = { affordance = StateLayerAffordance.None }
 		}, {
 			Thumbnail = ReactModule.createElement(FoundationModule.Image, {
-				tag = "size-full radius-medium clip bg-shift-200",
+				tag = "radius-medium clip bg-shift-200",
 				LayoutOrder = 1,
 				Image = "",
+				Size = UDim2.new(1, 0, 0, TileShapeModule.MAX_THUMBNAIL_HEIGHT),
 				aspectRatio = {
 					AspectRatio = if Frame.tileShape == "Tall" then TileShapeModule.TALL_ASPECT else TileShapeModule.SQUARE_ASPECT,
 					AspectType = Enum.AspectType.FitWithinMaxSize,

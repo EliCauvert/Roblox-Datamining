@@ -11,7 +11,7 @@
 	},
 	LayoutMode = { Vertical = "vertical", Horizontal = "horizontal" },
 	RowLayoutMode = { Compact = "compact", Wide = "wide" },
-	RowSize = { Small = "small", Medium = "medium" },
+	RowSize = { XSmall = "xsmall", Small = "small", Medium = "medium" },
 	ButtonTypes = {
 		Accept = "Accept",
 		Add = "Add",

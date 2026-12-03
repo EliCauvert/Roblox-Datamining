@@ -5,6 +5,7 @@ local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local AddNewCardModule = require(AvatarWorkshop.Components.AddNewCard.AddNewCard)
 local ItemCardModule = require(AvatarWorkshop.Components.ItemCard.ItemCard)
+local ItemSlotsLayoutContextModule = require(AvatarWorkshop.Components.Layouts.ItemSlotsLayoutContext)
 local _ = require(AvatarWorkshop.Constants.TileShape)
 local VirtualizedGridModule = require(AvatarWorkshop.Components.VirtualizedGrid.VirtualizedGrid)
 local InventoryGridConstantsModule = require(script.Parent.InventoryGridConstants)
@@ -50,21 +51,31 @@ local function renderFooter(p1, p2)
 	}) else nil
 end
 
+local function insetFromTop(Element, Offset)
+	-- upvalues: ReactModule (copy), FoundationModule (copy)
+	return ReactModule.createElement(FoundationModule.View, {
+		tag = "size-full",
+		padding = { top = UDim.new(0, Offset) }
+	}, { State = Element })
+end
+
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), renderItem (copy), FoundationModule (copy), VirtualizedGridModule (copy), keyExtractor (copy), renderFooter (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), ItemSlotsLayoutContextModule (copy), renderItem (copy), insetFromTop (copy), FoundationModule (copy), VirtualizedGridModule (copy), keyExtractor (copy), renderFooter (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		loadItemsError = "Feature.AvatarWorkshop.Message.LoadItemsError",
 		loadMoreItemsError = "Feature.AvatarWorkshop.Message.LoadMoreItemsError",
 		noItemsOwned = "Feature.AvatarWorkshop.Message.NoItemsOwned",
 		tryAgain = "Feature.AvatarWorkshop.Action.TryAgain"
 	})
+	local UseContextResult = ReactModule.useContext(ItemSlotsLayoutContextModule)
+	local ContentInsetTop = UseContextResult.contentInsetTop
 	local TileShape = p1.tileShape
 	local UseResult = ReactModule.useCallback(function(p2)
 		-- upvalues: renderItem (upval), TileShape (copy)
 		return renderItem(p2, TileShape)
 	end, { TileShape })
 	
-	return if p1.hasFetchError then ReactModule.createElement(FoundationModule.View, {
+	return if p1.hasFetchError then insetFromTop(ReactModule.createElement(FoundationModule.View, {
 		tag = "size-full padding-large",
 		testId = "InventoryGridView"
 	}, {
@@ -75,17 +86,17 @@ return function(p1)
 				onActivated = p1.onRetry
 			}
 		})
-	}) elseif p1.isLoadingInitialPage then ReactModule.createElement(FoundationModule.View, {
+	}), ContentInsetTop) elseif p1.isLoadingInitialPage then insetFromTop(ReactModule.createElement(FoundationModule.View, {
 		tag = "align-x-center align-y-center size-full",
 		testId = "InventoryGridView"
 	}, {
 		Loading = ReactModule.createElement(FoundationModule.Loading)
-	}) elseif p1.isEmpty then ReactModule.createElement(FoundationModule.View, {
+	}), ContentInsetTop) elseif p1.isEmpty then insetFromTop(ReactModule.createElement(FoundationModule.View, {
 		tag = "size-full padding-large",
 		testId = "InventoryGridView"
 	}, {
 		EmptyState = ReactModule.createElement(FoundationModule.Empty, { text = UseLocalizationResult.noItemsOwned })
-	}) else ReactModule.createElement(FoundationModule.View, {
+	}), ContentInsetTop) else ReactModule.createElement(FoundationModule.View, {
 		tag = "size-full padding-x-large",
 		testId = "InventoryGridView"
 	}, {
@@ -98,11 +109,12 @@ return function(p1)
 			onGridWidthChanged = p1.onGridWidthChanged,
 			rowGap = p1.rowGap,
 			columnGap = p1.columnGap,
-			contentPaddingTop = p1.contentPaddingY,
+			contentPaddingTop = p1.contentPaddingY + ContentInsetTop,
 			contentPaddingBottom = p1.contentPaddingY,
 			renderItem = UseResult,
 			keyExtractor = keyExtractor,
 			onEndReached = p1.onEndReached,
+			onScroll = UseContextResult.onContentScrolled,
 			ListFooterSlot = renderFooter(p1, UseLocalizationResult)
 		})
 	})

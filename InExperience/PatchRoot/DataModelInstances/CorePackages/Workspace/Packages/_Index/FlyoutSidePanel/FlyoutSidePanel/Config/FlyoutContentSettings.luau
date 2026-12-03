@@ -11,11 +11,11 @@ local CONTINUEPLAYINGURI = ConstantsModule.CONTINUE_PLAYING_URI
 local SharedFlagsModule = require(Parent.SharedFlags)
 local GetFStringPlatformEventUrlFunction = SharedFlagsModule.GetFStringPlatformEventUrl
 local FlyoutMomentsPlaceURI = game:DefineFastString("FlyoutMomentsPlaceURI", "roblox://experiences/start?placeId=119524072047648")
-local FFlagCreateConnectionsHub = SharedFlagsModule.FFlagCreateConnectionsHub
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagEnableBlackbird = SharedFlagsModule.FFlagEnableBlackbird
 local FFlagEnableBlackbirdOnFlyoutMenu = SharedFlagsModule.FFlagEnableBlackbirdOnFlyoutMenu
 local FFlagFlyoutAddAdjustScreenModule = require(script.Parent.Parent.Flags.FFlagFlyoutAddAdjustScreen)
+local FFlagEnableGroupSidebarSdui = SharedFlagsModule.FFlagEnableGroupSidebarSdui
 local FFlagFlyoutSidePanelTradesEntryModule = require(script.Parent.Parent.Flags.FFlagFlyoutSidePanelTradesEntry)
 local FFlagFlyoutFilterWebViewsAndBrowserLinks = SharedFlagsModule.FFlagFlyoutFilterWebViewsAndBrowserLinks
 local FFlagEnableLuaCommunityList = SharedFlagsModule.FFlagEnableLuaCommunityList
@@ -91,10 +91,11 @@ local DestinationType = {
 }
 
 local function getCommunitiesContext()
-	-- upvalues: CommunityListRouting (copy), AppPage (copy), DestinationType (copy), UrlBuilder (copy)
+	-- upvalues: CommunityListRouting (copy), AppPage (copy), DestinationType (copy), FFlagEnableGroupSidebarSdui (copy), UrlBuilder (copy)
 	return if CommunityListRouting.getShouldUseLuaCommunityList() then {
 		appPage = AppPage.Groups,
-		destinationType = DestinationType.AppPage
+		destinationType = DestinationType.AppPage,
+		extraProps = if FFlagEnableGroupSidebarSdui then { enterFrom = "flyout_menu" } else nil
 	} else {
 		url = UrlBuilder.static.groups(),
 		destinationType = DestinationType.WebView
@@ -165,7 +166,7 @@ local ItemInfo = {
 		textKey = ItemTextKey[ItemType.Connections],
 		icon = BuilderIconsModule.Icon.TwoPeople,
 		context = {
-			appPage = if FFlagCreateConnectionsHub then AppPage.CoHubMyConnections else AppPage.ViewFriends,
+			appPage = AppPage.CoHubMyConnections,
 			destinationType = DestinationType.AppPage
 		}
 	},

@@ -7,12 +7,14 @@ local Constants = require(Parent.NavigationRodux).Constants
 local SplitPaneContextModule = require(script.Parent.Parent.Context.SplitPaneContext)
 local SplitPaneStoreModule = require(script.Parent.Parent.Stores.SplitPaneStore)
 local IsSupportPaneScreenModule = require(script.Parent.Parent.Utils.isSupportPaneScreen)
+local StackScreenRulesModule = require(script.Parent.Parent.Utils.stackScreenRules)
 local SplitPaneVariantModule = require(script.Parent.Parent.Utils.SplitPaneVariant)
 local SplitPaneTelemetryModule = require(script.Parent.Parent.Telemetry.SplitPaneTelemetry)
 local FFlagEnableSplitPaneTelemetry = require(Parent.SharedFlags).FFlagEnableSplitPaneTelemetry
 local FFlagAXPauseSceneWhenSplitPaneCollapsed = require(Parent.SharedFlags).FFlagAXPauseSceneWhenSplitPaneCollapsed
 local FFlagFixSplitPaneGamepadLayoutJitter = require(Parent.SharedFlags).FFlagFixSplitPaneGamepadLayoutJitter
 local FFlagSplitPaneAvatarOnlyAlwaysExpanded = require(Parent.SharedFlags).FFlagSplitPaneAvatarOnlyAlwaysExpanded
+local FFlagSplitPaneEnableStackVisibilityRules = require(Parent.SharedFlags).FFlagSplitPaneEnableStackVisibilityRules
 local SupportPaneInputRulesModule = require(script.Parent.Parent.Utils.supportPaneInputRules)
 local UsePreferredInputFunction = ResponsiveModule.usePreferredInput
 local SupportPaneMode = AppSplitViewModule.Enums.SupportPaneMode
@@ -42,7 +44,7 @@ local function resolveTemporarySupportPaneMode(Current: number, Count: number, p
 end
 
 return function(Entry, Tbl, List, p1)
-	-- upvalues: SplitPaneStoreModule (copy), TempRnSwitchNavigatorName (copy), ReactModule (copy), UsePreferredInputFunction (copy), FFlagFixSplitPaneGamepadLayoutJitter (copy), FFlagSplitPaneAvatarOnlyAlwaysExpanded (copy), SplitPaneVariantModule (copy), SupportPaneMode (copy), SupportPaneInputRulesModule (copy), SignalsReactModule (copy), SplitPaneContextModule (copy), FFlagAXPauseSceneWhenSplitPaneCollapsed (copy), FFlagEnableSplitPaneTelemetry (copy), SplitPaneTelemetryModule (copy), resolveTemporarySupportPaneMode (copy), IsSupportPaneScreenModule (copy)
+	-- upvalues: SplitPaneStoreModule (copy), TempRnSwitchNavigatorName (copy), ReactModule (copy), UsePreferredInputFunction (copy), FFlagFixSplitPaneGamepadLayoutJitter (copy), FFlagSplitPaneAvatarOnlyAlwaysExpanded (copy), SplitPaneVariantModule (copy), SupportPaneMode (copy), SupportPaneInputRulesModule (copy), SignalsReactModule (copy), SplitPaneContextModule (copy), FFlagSplitPaneEnableStackVisibilityRules (copy), StackScreenRulesModule (copy), FFlagAXPauseSceneWhenSplitPaneCollapsed (copy), FFlagEnableSplitPaneTelemetry (copy), SplitPaneTelemetryModule (copy), resolveTemporarySupportPaneMode (copy), IsSupportPaneScreenModule (copy)
 	local Store = SplitPaneStoreModule.getStore()
 	local CountList: number = if p1 then #List else 0
 	local IsRouteNameMatch: boolean = Entry[1] ~= nil and (Entry[1].descriptor ~= nil and (Entry[1].descriptor.state ~= nil and Entry[1].descriptor.state.routeName == TempRnSwitchNavigatorName))
@@ -54,8 +56,8 @@ return function(Entry, Tbl, List, p1)
 		local IsCountListMatch: boolean = Current > 0 and CountList == 0
 		local IsCountListAbove: boolean = Current == 0 and CountList > 0
 		
-		local ResolveOpenedModeResult = nil
 		local Flag = nil
+		local ResolveOpenedModeResult = nil
 		if IsCountListAbove then
 			if FFlagSplitPaneAvatarOnlyAlwaysExpanded and SplitPaneVariantModule.isSupportPaneAlwaysExpanded() then
 				ResolveOpenedModeResult = SupportPaneMode.Expanded
@@ -95,30 +97,38 @@ return function(Entry, Tbl, List, p1)
 		end
 	end
 	if UseSignalStateResult2 then
-		local v1 = 0
+		local TopEligibleIndex = 0
 		
-		for i, value1 in Entry do
-			local Options = value1.descriptor.options
-			
-			if Options ~= nil and Options.splitPaneEligibility ~= nil then
-				v1 = i
+		if FFlagSplitPaneEnableStackVisibilityRules then
+			TopEligibleIndex = StackScreenRulesModule.getTopEligibleIndex(Entry)
+		else
+			for i, value1 in Entry do
+				local Options = value1.descriptor.options
+				
+				if Options ~= nil and Options.splitPaneEligibility ~= nil then
+					TopEligibleIndex = i
+				end
 			end
 		end
 		for i1, value2 in Entry do
-			local Options = value2.descriptor.options
-			local NoOptions = Options == nil or not Options.transparent or Options.overlayEnabled or Options.splitPaneEligibility ~= nil
-			local Key = nil
-			local Entry2 = nil
-			
-			if not NoOptions then
-				Key = value2.descriptor.key
-				Entry2 = Copy[Key]
-				NoOptions = Entry2 == nil
+			if FFlagSplitPaneEnableStackVisibilityRules then
+				if not StackScreenRulesModule.isLiftableOverlayScreen(value2) then
+					continue
+				end
+			else
+				local Options = value2.descriptor.options
+				
+				if Options == nil or not Options.transparent or Options.overlayEnabled or Options.splitPaneEligibility ~= nil then
+					continue
+				end
 			end
-			if not NoOptions then
+			local Key = value2.descriptor.key
+			local Entry2 = Copy[Key]
+			
+			if Entry2 ~= nil then
 				Copy[Key] = nil
 				
-				if v1 < i1 then
+				if TopEligibleIndex < i1 then
 					OverlaySlotChildren[Key] = Entry2
 				end
 			end

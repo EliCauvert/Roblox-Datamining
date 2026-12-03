@@ -2,6 +2,7 @@
 local FlyoutContentSettingsModule = require(script.Parent.Parent.Config.FlyoutContentSettings)
 local Default = require(script:FindFirstAncestor("FlyoutSidePanel").Parent.LoggingProtocol).default
 local FlyoutRemoveAddSessionInfo = game:DefineFastFlag("FlyoutRemoveAddSessionInfo", false)
+local FlyoutRemoveLegacyMoreGridItemClick = game:DefineFastFlag("FlyoutRemoveLegacyMoreGridItemClick", false)
 local config = {
 	eventName = "coreui_flyout_side_panel_open",
 	description = "FlyoutSidePanel open event, source can be Home, Chat, or Charts",
@@ -119,16 +120,19 @@ return {
 		logEventHelper(config6, "flyout_switch_account_click", p1)
 	end,
 	sendMoreLegacyAndFlyoutItemClickEvent = function(p1, p2, LocalUserId, Url)
-		-- upvalues: FlyoutContentSettingsModule (copy), logEventHelper (copy), config4 (copy), config1 (copy)
+		-- upvalues: FlyoutContentSettingsModule (copy), logEventHelper (copy), config4 (copy), config1 (copy), FlyoutRemoveLegacyMoreGridItemClick (copy)
 		local EventNameMapping = if p2 and FlyoutContentSettingsModule.EventNameMappings[p2] then FlyoutContentSettingsModule.EventNameMappings[p2] else p2 or ""
 		local config = { source = "click", integrationId = EventNameMapping }
 		logEventHelper(config4, "flyout_item_click", config)
 		logEventHelper(config1, "flyout_close", config)
-		p1:setRBXEventStream("moreGridItem", "moreGridItemClick", {
-			itemType = EventNameMapping,
-			localUserId = LocalUserId,
-			url = Url
-		})
+		
+		if not FlyoutRemoveLegacyMoreGridItemClick then
+			p1:setRBXEventStream("moreGridItem", "moreGridItemClick", {
+				itemType = EventNameMapping,
+				localUserId = LocalUserId,
+				url = Url
+			})
+		end
 	end,
 	sendPageLoadEvent = function(p1, RootPageTitle)
 		-- upvalues: LocalizationService (copy), logEventHelper (copy), config (copy)

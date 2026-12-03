@@ -76,6 +76,7 @@ Amp.Upsell.Title.RequestSent,已傳送請求
 Authentication.AccountSwitch.Action.SwitchAccount,切換帳戶
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,切換帳號
 Authentication.CrossDevice.Heading.QuickLogin,快速登入
+Authentication.Login.Action.DownloadNow,立即下載
 Authentication.Login.Action.Leave,離開
 Authentication.Login.Action.QuickSignIn,
 Authentication.Login.Action.Save,儲存
@@ -5179,6 +5180,7 @@ Feature.VirtualEvents.ShareModalCallToAction,分享到聊天室……
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,分享此活動
 Feature.VirtualEvents.UnfollowEvent,取消追蹤活動
+Feature.VotingPanel.Label.BuyGamePassMessage,若要投票，請先取得此遊戲的特權證。
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

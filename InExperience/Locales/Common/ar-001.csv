@@ -60,6 +60,7 @@ Amp.Upsell.Title.RequestSent,تم إرسال الطلب
 Authentication.AccountSwitch.Action.SwitchAccount,تبديل الحسابات
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,تسجيل دخول سريع
+Authentication.Login.Action.DownloadNow,تنزيل الآن
 Authentication.Login.Action.Leave,مغادرة
 Authentication.Login.Action.QuickSignIn,
 Authentication.Login.Action.Save,حفظ
@@ -2111,6 +2112,7 @@ Feature.Build.Action.DontAskAgain,عدم السؤال مرة أخرى
 Feature.Build.Action.DontShowAgain,عدم الإظهار مرة أخرى
 Feature.Build.Action.EarnRobux,اربح عملات Robux
 Feature.Build.Action.Edit,تحرير
+Feature.Build.Action.Files,الملفات
 Feature.Build.Action.HideAutosaved,إخفاء ما تم حفظه تلقائيًا
 Feature.Build.Action.KeepBuilding,
 Feature.Build.Action.ManageLimit,إدارة الحد
@@ -5115,6 +5117,7 @@ Feature.VirtualEvents.ShareModalCallToAction,مشاركة في الدردشة...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,شارك هذا الحدث
 Feature.VirtualEvents.UnfollowEvent,إلغاء متابعة الحدث
+Feature.VotingPanel.Label.BuyGamePassMessage,يتعين عليك امتلاك الباس قبل التصويت.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

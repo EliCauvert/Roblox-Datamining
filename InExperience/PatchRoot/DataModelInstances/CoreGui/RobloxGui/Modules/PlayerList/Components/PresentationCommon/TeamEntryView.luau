@@ -12,16 +12,14 @@ local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
 local UseStyleFunction = require(CorePackages.Packages.UIBlox).Core.Style.useStyle
 local EntryFrameView = PlayerListModule.Presentation.EntryFrameView
 local StatEntryContainerModule = require(Parent.Parent.Components.Container.StatEntryContainer)
-local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
-local FFlagPlayerListFixLeaderstatsStacking = SharedFlagsModule.FFlagPlayerListFixLeaderstatsStacking
-local FFlagFontFacePlayerList = SharedFlagsModule.FFlagFontFacePlayerList
+local FFlagFontFacePlayerList = require(CorePackages.Workspace.Packages.SharedFlags).FFlagFontFacePlayerList
 local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagPlayerListContrastingTeamText = PlayerListModule.Flags.FFlagPlayerListContrastingTeamText
 local GetContrastingContentStyleFunction = PlayerListModule.Common.getContrastingContentStyle
 local CellExtenderModule = require(Parent.Presentation.CellExtender)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), FFlagFontFacePlayerList (copy), FFlagPlayerListContrastingTeamText (copy), UseTokensFunction (copy), FFlagEnableMobilePlayerListOnConsole (copy), NormalizeFontFaceFunction (copy), EnabledFunction (copy), GetContrastingContentStyleFunction (copy), ReactModule (copy), FFlagPlayerListFixLeaderstatsStacking (copy), SignalsReactModule (copy), StatEntryContainerModule (copy), EntryFrameView (copy), CellExtenderModule (copy)
+	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), FFlagFontFacePlayerList (copy), FFlagPlayerListContrastingTeamText (copy), UseTokensFunction (copy), FFlagEnableMobilePlayerListOnConsole (copy), NormalizeFontFaceFunction (copy), EnabledFunction (copy), GetContrastingContentStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), StatEntryContainerModule (copy), EntryFrameView (copy), CellExtenderModule (copy)
 	local UseLayoutValuesResult = UseLayoutValuesFunction()
 	local UseStyleResult = UseStyleFunction()
 	local UseTokensResult = if FFlagFontFacePlayerList or FFlagPlayerListContrastingTeamText then UseTokensFunction() else nil
@@ -75,10 +73,10 @@ return ReactModule.memo(function(p1)
 	})
 	local OverlayStyle = { Transparency = 1, Color = Color3.new(1, 1, 1) }
 	local MaxLeaderstats = UseLayoutValuesResult.MaxLeaderstats
-	local UseSignalStateResult = if FFlagPlayerListFixLeaderstatsStacking then SignalsReactModule.useSignalState(p1.gameStats.getAllData) else nil
+	local UseSignalStateResult = SignalsReactModule.useSignalState(p1.gameStats.getAllData)
 	
 	if IsSmallTouchDevice then
-		local Elements = {
+		local config = {
 			UIListLayout = ReactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				FillDirection = Enum.FillDirection.Horizontal,
@@ -104,33 +102,16 @@ return ReactModule.memo(function(p1)
 			})
 		}
 		
-		if FFlagPlayerListFixLeaderstatsStacking then
-			for StatName, value in UseSignalStateResult do
-				if MaxLeaderstats >= value.order(false) then
-					Elements["GameStat_" .. StatName] = ReactModule.createElement(StatEntryContainerModule, {
-						isTeamEntry = true,
-						showStatTitle = false,
-						statName = StatName,
-						stat = p1.teamStats.getData(StatName, false),
-						textStyle = TextEmphasis
-					})
-				end
+		for StatName1, value1 in UseSignalStateResult do
+			if MaxLeaderstats >= value1.order(false) then
+				config["GameStat_" .. StatName1] = ReactModule.createElement(StatEntryContainerModule, {
+					isTeamEntry = true,
+					showStatTitle = false,
+					statName = StatName1,
+					stat = p1.teamStats.getData(StatName1, false),
+					textStyle = TextEmphasis
+				})
 			end
-		elseif p1.gameStatsCount and p1.teamStatsCount and p1.gameStatsCount > 0 and p1.teamStatsCount >= 0 then
-			p1.gameStats.iterateData(function(StatName, p2)
-				-- upvalues: MaxLeaderstats (copy), p1 (copy), Elements (copy), ReactModule (upval), StatEntryContainerModule (upval), TextEmphasis (ref)
-				if MaxLeaderstats >= p2.order(false) then
-					Elements["GameStat_" .. StatName] = ReactModule.createElement(StatEntryContainerModule, {
-						isTeamEntry = true,
-						showStatTitle = false,
-						statName = StatName,
-						stat = p1.teamStats.getData(StatName, false),
-						textStyle = TextEmphasis
-					})
-					
-					return
-				end
-			end, false)
 		end
 		return ReactModule.createElement("Frame", {
 			BorderSizePixel = 0,
@@ -139,9 +120,9 @@ return ReactModule.memo(function(p1)
 			Size = p1.size,
 			BackgroundColor3 = UseMemoResult.Color,
 			BackgroundTransparency = UseMemoResult.Transparency
-		}, Elements)
+		}, config)
 	else
-		local Elements1 = {
+		local config1 = {
 			UIListLayout = ReactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				FillDirection = Enum.FillDirection.Horizontal,
@@ -191,42 +172,22 @@ return ReactModule.memo(function(p1)
 			})
 		}
 		
-		if FFlagPlayerListFixLeaderstatsStacking then
-			for StatName1, value1 in UseSignalStateResult do
-				if MaxLeaderstats >= value1.order(false) then
-					Elements1["GameStat_" .. StatName1] = ReactModule.createElement(StatEntryContainerModule, {
-						isTeamEntry = true,
-						showStatTitle = false,
-						doubleOverlay = false,
-						statName = StatName1,
-						stat = p1.teamStats.getData(StatName1, false),
-						backgroundStyle = UseMemoResult,
-						overlayStyle = OverlayStyle,
-						textStyle = TextEmphasis
-					})
-				end
+		for StatName, value in UseSignalStateResult do
+			if MaxLeaderstats >= value.order(false) then
+				config1["GameStat_" .. StatName] = ReactModule.createElement(StatEntryContainerModule, {
+					isTeamEntry = true,
+					showStatTitle = false,
+					doubleOverlay = false,
+					statName = StatName,
+					stat = p1.teamStats.getData(StatName, false),
+					backgroundStyle = UseMemoResult,
+					overlayStyle = OverlayStyle,
+					textStyle = TextEmphasis
+				})
 			end
-		elseif p1.gameStatsCount and p1.teamStatsCount and p1.gameStatsCount > 0 and p1.teamStatsCount >= 0 then
-			p1.gameStats.iterateData(function(StatName, p2)
-				-- upvalues: MaxLeaderstats (copy), p1 (copy), Elements1 (copy), ReactModule (upval), StatEntryContainerModule (upval), UseMemoResult (copy), OverlayStyle (copy), TextEmphasis (ref)
-				if MaxLeaderstats >= p2.order(false) then
-					Elements1["GameStat_" .. StatName] = ReactModule.createElement(StatEntryContainerModule, {
-						isTeamEntry = true,
-						showStatTitle = false,
-						doubleOverlay = false,
-						statName = StatName,
-						stat = p1.teamStats.getData(StatName, false),
-						backgroundStyle = UseMemoResult,
-						overlayStyle = OverlayStyle,
-						textStyle = TextEmphasis
-					})
-					
-					return
-				end
-			end, false)
 		end
 		if not IsDirectionalPreferred then
-			Elements1.BackgroundExtender = ReactModule.createElement(CellExtenderModule, {
+			config1.BackgroundExtender = ReactModule.createElement(CellExtenderModule, {
 				layoutOrder = 100,
 				doubleOverlay = false,
 				size = UDim2.new(0, UseLayoutValuesResult.ExtraContainerPadding, 1, 0),
@@ -241,6 +202,6 @@ return ReactModule.memo(function(p1)
 			Size = p1.size,
 			BackgroundColor3 = Color3.new(1, 1, 1),
 			LayoutOrder = p1.layoutOrder
-		}, Elements1)
+		}, config1)
 	end
 end)

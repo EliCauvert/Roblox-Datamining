@@ -1,6 +1,10 @@
-﻿return {
+﻿local Parent = script.Parent
+local FFlagMigrateSduiSkeleton = require(Parent.SharedFlags).FFlagMigrateSduiSkeleton
+
+return {
 	registerFoundationComponents = require(script.System.registerFoundationComponents),
+	SduiButton = if require(Parent.SharedFlags).FFlagMigrateSduiButton then nil else require(script.Components.SduiButton),
 	SduiIcon = require(script.Components.SduiIcon),
-	SduiSkeleton = if require(script.Parent.SharedFlags).FFlagMigrateSduiSkeleton then nil else require(script.Components.SduiSkeleton),
+	SduiSkeleton = if FFlagMigrateSduiSkeleton then nil else require(script.Components.SduiSkeleton),
 	["jest.config"] = script["jest.config"]
 }

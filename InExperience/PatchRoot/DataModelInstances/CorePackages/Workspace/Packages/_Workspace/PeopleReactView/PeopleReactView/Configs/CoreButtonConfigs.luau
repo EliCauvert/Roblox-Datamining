@@ -11,9 +11,7 @@ local SignalsModule = require(Parent.Signals)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SwitchServerModule = require(Parent.SwitchServer)
-local FlagsService = PeopleServiceModule.getService("Flags")
-local GetFFlagNewPeoplePageIconsFunction = FlagsService.GetFFlagNewPeoplePageIcons
-local FFlagEnablePeoplePageButtonOnMount = FlagsService.FFlagEnablePeoplePageButtonOnMount
+local FFlagEnablePeoplePageButtonOnMount = PeopleServiceModule.getService("Flags").FFlagEnablePeoplePageButtonOnMount
 local FFlagShowSwitchServerButton = SharedFlagsModule.FFlagShowSwitchServerButton
 local FFlagHidePeoplePageInviteFriends = SharedFlagsModule.FFlagHidePeoplePageInviteFriends
 local FFlagAddInviteFriendsIntegration = SharedFlagsModule.FFlagAddInviteFriendsIntegration
@@ -39,7 +37,7 @@ local function _()
 end
 
 return function(p1, p2)
-	-- upvalues: FFlagShowSwitchServerButton (copy), FFlagPeopleTabUseSwitchServerModule (copy), ReactModule (copy), SignalsModule (copy), RunService (copy), RobloxReplicatedStorage (copy), UseSignalStateFunction (copy), GetSwitchServerStoreFunction (copy), UseLocalizationFunction (copy), ConstantsModule (copy), FFlagGameInviteInExpJoinOrInviteLabelModule (copy), Constants (copy), PeopleServiceModule (copy), UseSignalBindingFunction (copy), FFlagHidePeoplePageInviteFriends (copy), FFlagAddInviteFriendsIntegration (copy), IsSideSheetEnabledModule (copy), IsPlatformInviteUIEnabledModule (copy), GetFFlagNewPeoplePageIconsFunction (copy), Players (copy), STANDARDSERVER (copy), FFlagEnablePeoplePageButtonOnMount (copy), Flag (ref), SwitchServerTelemetry (copy)
+	-- upvalues: FFlagShowSwitchServerButton (copy), FFlagPeopleTabUseSwitchServerModule (copy), ReactModule (copy), SignalsModule (copy), RunService (copy), RobloxReplicatedStorage (copy), UseSignalStateFunction (copy), GetSwitchServerStoreFunction (copy), UseLocalizationFunction (copy), ConstantsModule (copy), FFlagGameInviteInExpJoinOrInviteLabelModule (copy), Constants (copy), PeopleServiceModule (copy), UseSignalBindingFunction (copy), FFlagHidePeoplePageInviteFriends (copy), FFlagAddInviteFriendsIntegration (copy), IsSideSheetEnabledModule (copy), IsPlatformInviteUIEnabledModule (copy), Players (copy), STANDARDSERVER (copy), FFlagEnablePeoplePageButtonOnMount (copy), Flag (ref), SwitchServerTelemetry (copy)
 	local UseMemoResult = if FFlagShowSwitchServerButton and not FFlagPeopleTabUseSwitchServerModule then ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), RunService (upval), RobloxReplicatedStorage (upval)
 		local Signal, Signal2 = SignalsModule.createSignal(nil)
@@ -102,16 +100,16 @@ return function(p1, p2)
 	end)
 	
 	return (ReactModule.useMemo(function()
-		-- upvalues: FFlagHidePeoplePageInviteFriends (upval), FFlagAddInviteFriendsIntegration (upval), IsSideSheetEnabledModule (upval), FFlagGameInviteInExpJoinOrInviteLabelModule (upval), IsPlatformInviteUIEnabledModule (upval), UseLocalizationResult (copy), GetFFlagNewPeoplePageIconsFunction (upval), ConstantsModule (upval), RunService (upval), Players (upval), SettingsHubService (copy), PeopleAnalyticsManagerService (copy), MapResult (copy), AllPlayersMuted (copy), UseSignalStateResult2 (copy), UseSignalBindingResult (copy), PeopleVoiceChatStoreService (copy), FFlagShowSwitchServerButton (upval), Constants (upval), FFlagPeopleTabUseSwitchServerModule (upval), UseSignalStateResult1 (copy), UseSignalStateResult (copy), STANDARDSERVER (upval), p2 (copy), FFlagEnablePeoplePageButtonOnMount (upval), Flag (upval), SwitchServerTelemetry (upval), MapResult1 (copy), LocalMuted (copy), p1 (copy), UseSignalBindingResult1 (copy)
+		-- upvalues: FFlagHidePeoplePageInviteFriends (upval), FFlagAddInviteFriendsIntegration (upval), IsSideSheetEnabledModule (upval), FFlagGameInviteInExpJoinOrInviteLabelModule (upval), IsPlatformInviteUIEnabledModule (upval), UseLocalizationResult (copy), ConstantsModule (upval), RunService (upval), Players (upval), SettingsHubService (copy), PeopleAnalyticsManagerService (copy), MapResult (copy), AllPlayersMuted (copy), UseSignalStateResult2 (copy), UseSignalBindingResult (copy), PeopleVoiceChatStoreService (copy), FFlagShowSwitchServerButton (upval), Constants (upval), FFlagPeopleTabUseSwitchServerModule (upval), UseSignalStateResult1 (copy), UseSignalStateResult (copy), STANDARDSERVER (upval), p2 (copy), FFlagEnablePeoplePageButtonOnMount (upval), Flag (upval), SwitchServerTelemetry (upval), MapResult1 (copy), LocalMuted (copy), p1 (copy), UseSignalBindingResult1 (copy)
 		local List = {}
 		
 		if not FFlagHidePeoplePageInviteFriends or not FFlagAddInviteFriendsIntegration or not IsSideSheetEnabledModule then
 			table.insert(List, {
 				id = "inviteFriends",
+				isNewIcon = true,
 				layoutOrder = 1,
 				text = if FFlagGameInviteInExpJoinOrInviteLabelModule and not IsPlatformInviteUIEnabledModule() then UseLocalizationResult.joinOrInvite else UseLocalizationResult.inviteFriends,
-				onIcon = if GetFFlagNewPeoplePageIconsFunction() then ConstantsModule.PEOPLEPAGE.CORE_BUTTONS.ICON.INVITE_FRIENDS_NEW else ConstantsModule.PEOPLEPAGE.CORE_BUTTONS.ICON.INVITE_FRIENDS_LEGACY,
-				isNewIcon = GetFFlagNewPeoplePageIconsFunction(),
+				onIcon = ConstantsModule.PEOPLEPAGE.CORE_BUTTONS.ICON.INVITE_FRIENDS_NEW,
 				shouldShow = function(): boolean
 					-- upvalues: RunService (upval), Players (upval)
 					return not RunService:IsStudio() and (Players.LocalPlayer ~= nil and Players.LocalPlayer.UserId > 0)
@@ -129,12 +127,12 @@ return function(p1, p2)
 		end
 		table.insert(List, {
 			id = "muteAll",
+			isNewIcon = true,
 			layoutOrder = 2,
 			text = MapResult,
-			onIcon = if GetFFlagNewPeoplePageIconsFunction() then ConstantsModule.PEOPLEPAGE.CORE_BUTTONS.ICON.HEADPHONE_NEW else ConstantsModule.PEOPLEPAGE.CORE_BUTTONS.ICON.HEADPHONE_LEGACY,
-			offIcon = if GetFFlagNewPeoplePageIconsFunction() then ConstantsModule.PEOPLEPAGE.CORE_BUTTONS.ICON.HEADPHONE_MUTED_NEW else ConstantsModule.PEOPLEPAGE.CORE_BUTTONS.ICON.HEADPHONE_MUTED_LEGACY,
+			onIcon = ConstantsModule.PEOPLEPAGE.CORE_BUTTONS.ICON.HEADPHONE_NEW,
+			offIcon = ConstantsModule.PEOPLEPAGE.CORE_BUTTONS.ICON.HEADPHONE_MUTED_NEW,
 			buttonState = AllPlayersMuted,
-			isNewIcon = GetFFlagNewPeoplePageIconsFunction(),
 			shouldShow = function()
 				-- upvalues: UseSignalStateResult2 (upval)
 				return UseSignalStateResult2

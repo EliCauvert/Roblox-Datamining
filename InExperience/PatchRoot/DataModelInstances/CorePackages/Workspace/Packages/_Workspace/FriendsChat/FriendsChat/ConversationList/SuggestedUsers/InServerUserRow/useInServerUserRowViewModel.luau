@@ -12,6 +12,8 @@ local UserListModule = require(Parent.UserList)
 local _ = require(FriendsChat.ConversationList.SuggestedUsers.SuggestedUserTypes)
 local ShowSuggestedUserToastModule = require(FriendsChat.ConversationList.SuggestedUsers.showSuggestedUserToast)
 local UseFriendChatCtaModule = require(FriendsChat.ConversationList.SuggestedUsers.useFriendChatCta)
+local UseSuggestedUserRowSizeModule = require(FriendsChat.ConversationList.SuggestedUsers.useSuggestedUserRowSize)
+local FFlagFriendsChatSuggestedUsersXSmallRowsModule = require(FriendsChat.Flags.FFlagFriendsChatSuggestedUsersXSmallRows)
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local ClientCtaActions = UserListModule.Enums.ClientCtaActions
 local ContextInfoTypes = UserListModule.Enums.ContextInfoTypes
@@ -65,7 +67,7 @@ local function useInServerContextualInfo(UserId, p1, FriendStatus, InThisServer)
 end
 
 return function(p1)
-	-- upvalues: FriendsHydrationReactModule (copy), config (copy), config3 (copy), UseLocalizationFunction (copy), config2 (copy), useInServerContextualInfo (copy), ReactModule (copy), UseFriendChatCtaModule (copy), ClientCtaActions (copy), DataHydrationModule (copy), FriendRequestsModule (copy), RowLayoutMode (copy), RowSize (copy), ShowSuggestedUserToastModule (copy), FriendshipOriginSourceType (copy)
+	-- upvalues: FriendsHydrationReactModule (copy), config (copy), config3 (copy), UseLocalizationFunction (copy), config2 (copy), useInServerContextualInfo (copy), ReactModule (copy), UseFriendChatCtaModule (copy), FFlagFriendsChatSuggestedUsersXSmallRowsModule (copy), UseSuggestedUserRowSizeModule (copy), ClientCtaActions (copy), DataHydrationModule (copy), FriendRequestsModule (copy), RowLayoutMode (copy), RowSize (copy), ShowSuggestedUserToastModule (copy), FriendshipOriginSourceType (copy)
 	local UserId = p1.userId
 	local UseGetFriendshipStatusResult = FriendsHydrationReactModule.useGetFriendshipStatus(UserId, config)
 	local IsUseGetFriendshipStatusResultMatch = UseGetFriendshipStatusResult == Enum.FriendStatus.Friend
@@ -78,6 +80,7 @@ return function(p1)
 		return { text = StartChatting }
 	end, { StartChatting })
 	local UseFriendChatCtaModuleResult, UseFriendChatCtaModuleResult2 = UseFriendChatCtaModule(UserId, IsUseGetFriendshipStatusResultMatch, p1.onConversationActivated)
+	local UseSuggestedUserRowSizeModuleResult = if FFlagFriendsChatSuggestedUsersXSmallRowsModule then UseSuggestedUserRowSizeModule() else nil
 	local UseResult = ReactModule.useCallback(function(AcceptFriendRequest)
 		-- upvalues: ClientCtaActions (upval), DataHydrationModule (upval), UserId (copy), config (upval), FriendRequestsModule (upval)
 		if AcceptFriendRequest == ClientCtaActions.RequestFriendship then
@@ -97,7 +100,7 @@ return function(p1)
 	return if IsUseGetFriendshipStatusResultMatch or Entry ~= nil then {
 		entityId = UserId,
 		layoutMode = RowLayoutMode.Wide,
-		rowSize = RowSize.Small,
+		rowSize = if FFlagFriendsChatSuggestedUsersXSmallRowsModule then UseSuggestedUserRowSizeModuleResult else RowSize.Small,
 		primaryClientAction = Entry,
 		primaryCta = if IsUseGetFriendshipStatusResultMatch then UseFriendChatCtaModuleResult else nil,
 		onActivated = if IsUseGetFriendshipStatusResultMatch then UseFriendChatCtaModuleResult2 else nil,

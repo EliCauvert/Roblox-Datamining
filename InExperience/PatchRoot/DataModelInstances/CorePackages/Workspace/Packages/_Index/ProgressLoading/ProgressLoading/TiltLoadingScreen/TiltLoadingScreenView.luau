@@ -18,11 +18,12 @@ local TiltLockupModule = require(script.Parent.Components.TiltLockup)
 local TiltLoadingScreenStatusPanelModule = require(script.Parent.Components.TiltLoadingScreenStatusPanel)
 local FFlagTiltLoadingScreenConsoleHints = require(Parent.SharedFlags).FFlagTiltLoadingScreenConsoleHints
 local FFlagTiltLoadingScreenNoRootCanvasGroup = require(Parent.SharedFlags).FFlagTiltLoadingScreenNoRootCanvasGroup
+local FFlagTiltLoadingScreenCompactLandscapeKeyartModule = require(ProgressLoading.Flags.FFlagTiltLoadingScreenCompactLandscapeKeyart)
 local FFlagTiltLoadingScreenDelayCancelButtonModule = require(ProgressLoading.Flags.FFlagTiltLoadingScreenDelayCancelButton)
 local _ = require(script.Parent.Types)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagTiltLoadingScreenConsoleHints (copy), FFlagTiltLoadingScreenNoRootCanvasGroup (copy), ReactModule (copy), View (copy), IsPioneerLaunchFunction (copy), FFlagTiltLoadingScreenDelayCancelButtonModule (copy), IconButton (copy), Enums (copy), Icon (copy), IconSize (copy), Text (copy), TiltLockupModule (copy), Badge (copy), TiltLoadingScreenStatusPanelModule (copy), Progress (copy), ProgressShape (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagTiltLoadingScreenConsoleHints (copy), FFlagTiltLoadingScreenNoRootCanvasGroup (copy), ReactModule (copy), View (copy), IsPioneerLaunchFunction (copy), FFlagTiltLoadingScreenDelayCancelButtonModule (copy), IconButton (copy), Enums (copy), Icon (copy), IconSize (copy), Text (copy), TiltLockupModule (copy), FFlagTiltLoadingScreenCompactLandscapeKeyartModule (copy), Badge (copy), TiltLoadingScreenStatusPanelModule (copy), Progress (copy), ProgressShape (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		autoTranslate = "CoreScripts.TopBar.LoadingScreen.AutoTranslate",
@@ -110,7 +111,8 @@ return ReactModule.memo(function(p1)
 						isCreatorVerified = if p1.gameData then p1.gameData.verified else nil,
 						thumbnailUrl = p1.thumbnailUrl,
 						onThumbnailLoaded = p1.onThumbnailLoaded,
-						animation = p1.animation
+						animation = p1.animation,
+						compactKeyart = if FFlagTiltLoadingScreenCompactLandscapeKeyartModule then p1.isCompactKeyart else nil
 					}),
 					AutoTranslate = if p1.isAutoTranslated then ReactModule.createElement(View, {
 						LayoutOrder = 2,

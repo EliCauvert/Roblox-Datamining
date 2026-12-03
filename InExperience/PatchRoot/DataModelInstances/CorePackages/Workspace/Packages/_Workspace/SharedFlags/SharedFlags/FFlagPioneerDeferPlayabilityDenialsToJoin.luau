@@ -1,0 +1,10 @@
+﻿local FFlagPioneerLeaveLogsOutModule = require(script.Parent.FFlagPioneerLeaveLogsOut)
+local FFlagPioneerLeaveOnInExpFaeDownAgeModule = require(script.Parent.FFlagPioneerLeaveOnInExpFaeDownAge)
+local FFlagPioneerBlockedViewForIneligibleUsersModule = require(script.Parent.FFlagPioneerBlockedViewForIneligibleUsers)
+local FFlagEnablePioneerAgeRestrictedInterstitialModule = require(script.Parent.FFlagEnablePioneerAgeRestrictedInterstitial)
+local FFlagPioneerPreLaunchPlayabilityCheckModule = require(script.Parent.FFlagPioneerPreLaunchPlayabilityCheck)
+local FFlagPioneerRejoinAfterLeaveModule = require(script.Parent.FFlagPioneerRejoinAfterLeave)
+local GetFFlagInExperienceContainerScreenSizeReducerModule = require(script.Parent.GetFFlagInExperienceContainerScreenSizeReducer)
+local GetFFlagMoveAmpUpsellOffNavigateDownModule = require(script.Parent.GetFFlagMoveAmpUpsellOffNavigateDown)
+
+return game:DefineFastFlag("PioneerDeferPlayabilityDenialsToJoin", false) and (FFlagPioneerPreLaunchPlayabilityCheckModule and (FFlagPioneerRejoinAfterLeaveModule and (FFlagPioneerLeaveLogsOutModule and (FFlagPioneerLeaveOnInExpFaeDownAgeModule and (FFlagPioneerBlockedViewForIneligibleUsersModule and (FFlagEnablePioneerAgeRestrictedInterstitialModule and (GetFFlagInExperienceContainerScreenSizeReducerModule() and GetFFlagMoveAmpUpsellOffNavigateDownModule())))))))

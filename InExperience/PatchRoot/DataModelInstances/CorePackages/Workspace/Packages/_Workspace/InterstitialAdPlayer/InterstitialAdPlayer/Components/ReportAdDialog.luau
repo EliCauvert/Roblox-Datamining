@@ -1,4 +1,5 @@
-﻿local Parent = script:FindFirstAncestor("InterstitialAdPlayer").Parent
+﻿local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
+local Parent = InterstitialAdPlayer.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
@@ -11,6 +12,7 @@ local ColorMode = FoundationModule.Enums.ColorMode
 local InputSize = FoundationModule.Enums.InputSize
 local AppStyleProvider = UIBloxModule.App.Style.AppStyleProvider
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 local ReportCategories = {
 	{
 		localizationKey = "CoreScripts.Ads.Label.InappropriateAd",
@@ -19,7 +21,7 @@ local ReportCategories = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), View (copy), Button (copy), ButtonVariant (copy), InputSize (copy), AppStyleProvider (copy), ColorMode (copy), DefaultTwoStepReportFlowModule (copy), ReportCategories (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), View (copy), Button (copy), ButtonVariant (copy), InputSize (copy), AppStyleProvider (copy), ColorMode (copy), DefaultTwoStepReportFlowModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), ReportCategories (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		IllegalContent = "CoreScripts.Ads.Label.IllegalContentReportingLink"
 	})
@@ -52,6 +54,7 @@ return function(p1)
 			onCloseProps = { hasPreviousSteps = false, onAbandon = p1.onClose },
 			onSubmitProps = { hasNextSteps = false, onSubmit = p1.reportAbuse },
 			onComplete = p1.onClose,
+			onSubmitAnalytics = if FFlagLuaAppStudioPrerollAdSimulationModule then p1.reportAnalytics else nil,
 			reportCategories = ReportCategories,
 			reportCategoryDefaultKey = ReportCategories[1].value,
 			localizationKeys = {

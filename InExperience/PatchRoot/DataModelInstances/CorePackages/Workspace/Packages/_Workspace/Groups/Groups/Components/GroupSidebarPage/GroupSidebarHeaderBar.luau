@@ -26,30 +26,41 @@ end
 local function CompactHeaderBar(Frame)
 	-- upvalues: ReactModule (copy), FoundationModule (copy), backButton (copy), createAction (copy), IconName (copy)
 	return ReactModule.createElement(FoundationModule.View, {
-		tag = "row align-y-center gap-small size-full-1400 padding-x-medium",
+		tag = "col size-full-0 auto-y",
 		testId = "GroupSidebar.Header",
 		LayoutOrder = Frame.LayoutOrder
 	}, {
-		Back = backButton(Frame, 1),
-		Label = ReactModule.createElement(FoundationModule.View, {
-			tag = "row align-y-center fill size-0-full",
+		Bar = ReactModule.createElement(FoundationModule.View, {
+			tag = "row align-y-center gap-small size-full-1400 padding-x-medium",
+			LayoutOrder = 1
+		}, {
+			Back = backButton(Frame, 1),
+			Label = ReactModule.createElement(FoundationModule.View, {
+				tag = "row align-y-center fill size-0-full",
+				LayoutOrder = 2
+			}, {
+				Title = ReactModule.createElement(FoundationModule.Text, {
+					tag = "size-full-0 auto-y text-heading-medium text-align-x-left text-truncate-end content-emphasis",
+					testId = "GroupSidebar.Title",
+					Text = Frame.title
+				})
+			}),
+			Actions = createAction(Frame, ReactModule.createElement(FoundationModule.IconButton, {
+				isCircular = true,
+				testId = "GroupSidebar.Create",
+				icon = IconName.PlusSmall,
+				size = FoundationModule.Enums.InputSize.Medium,
+				variant = FoundationModule.Enums.ButtonVariant.Utility,
+				onActivated = Frame.onCreate,
+				isDisabled = not Frame.canCreate
+			}))
+		}),
+		Divider = ReactModule.createElement(FoundationModule.View, {
+			tag = "size-full-0 auto-y padding-x-large padding-top-xsmall",
 			LayoutOrder = 2
 		}, {
-			Title = ReactModule.createElement(FoundationModule.Text, {
-				tag = "size-full-0 auto-y text-heading-medium text-align-x-left text-truncate-end content-emphasis",
-				testId = "GroupSidebar.Title",
-				Text = Frame.title
-			})
-		}),
-		Actions = createAction(Frame, ReactModule.createElement(FoundationModule.IconButton, {
-			isCircular = true,
-			testId = "GroupSidebar.Create",
-			icon = IconName.PlusSmall,
-			size = FoundationModule.Enums.InputSize.Medium,
-			variant = FoundationModule.Enums.ButtonVariant.Utility,
-			onActivated = Frame.onCreate,
-			isDisabled = not Frame.canCreate
-		}))
+			Line = ReactModule.createElement(FoundationModule.Divider, {})
+		})
 	})
 end
 
@@ -92,7 +103,8 @@ return function(Frame)
 				}, {
 					Icon = ReactModule.createElement(FoundationModule.Icon, {
 						name = IconName.PlusSmall,
-						size = FoundationModule.Enums.IconSize.Large
+						size = FoundationModule.Enums.IconSize.Large,
+						style = UseTokensResult.Color.Content.Emphasis
 					})
 				}))
 			}),
