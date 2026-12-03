@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("FriendsCallingCallPip_DEV3", false)
+﻿return game:DefineFastFlag("FriendsCallingCallPip_DEV4", false)

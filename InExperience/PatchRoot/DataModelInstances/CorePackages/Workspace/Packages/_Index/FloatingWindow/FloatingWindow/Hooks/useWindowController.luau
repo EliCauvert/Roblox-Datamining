@@ -119,6 +119,11 @@ return function(p1)
 		moveTo(p2, true)
 	end
 	
+	local _ = function(): boolean
+		-- upvalues: UseRefResult (copy), UseRefResult1 (copy)
+		return UseRefResult.current ~= nil and UseRefResult1.current ~= nil
+	end
+	
 	local function placeFor(Center)
 		-- upvalues: UseRefResult (copy), UseRefResult5 (copy), UseRefResult1 (copy), UseRefResult2 (copy), EdgeModule (upval)
 		local Current = UseRefResult.current
@@ -141,6 +146,7 @@ return function(p1)
 	
 	local UseResult11 = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), GeometryModule (upval), UseRefResult5 (copy), p1 (copy), _UDim2 (upval), Idle (copy), UseBindingResult (copy), placeFor (copy), SnapModule (upval), Behavior (copy), StashOptions (copy), StashModule (upval), UseRefResult6 (copy), moveTo (copy), setDock (copy), UseResult1 (copy), UseStateResult2 (copy)
+		if UseRefResult.current == nil or UseRefResult1.current == nil then return end
 		local AbsoluteSize = UseRefResult.current.AbsoluteSize
 		local AbsoluteSize1 = UseRefResult1.current.AbsoluteSize
 		
@@ -182,7 +188,10 @@ return function(p1)
 		end
 	end, { p1.draggable, p1.dragInputTarget })
 	local UseResult2 = ReactModule.useCallback(function(_, p2)
-		-- upvalues: UseRefResult3 (copy), Idle (copy), DragThreshold (copy), UseRefResult4 (copy), UseRefResult5 (copy), placeFor (copy), StashOptions (copy), StashModule (upval), GeometryModule (upval), UseResult1 (copy)
+		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseRefResult3 (copy), Idle (copy), DragThreshold (copy), UseRefResult4 (copy), UseRefResult5 (copy), placeFor (copy), StashOptions (copy), StashModule (upval), GeometryModule (upval), UseResult1 (copy)
+		if UseRefResult.current == nil or UseRefResult1.current == nil then
+			return nil
+		end
 		local Direction = p2 - UseRefResult3.current
 		local Magnitude: number = Direction.Magnitude
 		
@@ -206,7 +215,12 @@ return function(p1)
 		initialized = UseStateResult,
 		onDragContinue = UseResult2,
 		onDragEnd = ReactModule.useCallback(function(_, p2)
-			-- upvalues: UseResult2 (copy), Idle (copy), SnapModule (upval), Behavior (copy), UseRefResult2 (copy), placeFor (copy), UseRefResult4 (copy), moveTo (copy), p1 (copy), StashOptions (copy), StashModule (upval), setDock (copy), UseResult1 (copy)
+			-- upvalues: UseRefResult (copy), UseRefResult1 (copy), Idle (copy), UseResult2 (copy), SnapModule (upval), Behavior (copy), UseRefResult2 (copy), placeFor (copy), UseRefResult4 (copy), moveTo (copy), p1 (copy), StashOptions (copy), StashModule (upval), setDock (copy), UseResult1 (copy)
+			if UseRefResult.current == nil or UseRefResult1.current == nil then
+				Idle.current = "Idle"
+				
+				return
+			end
 			local UseResultResult = UseResult2(nil, p2)
 			Idle.current = "Idle"
 			local SnapModuleEntry = SnapModule[Behavior]
