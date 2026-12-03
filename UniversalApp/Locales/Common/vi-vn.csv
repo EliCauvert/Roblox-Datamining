@@ -356,7 +356,6 @@ Authentication.Login.Description.VerificationCodeSentTo,"Nếu tài khoản Robl
 Authentication.Login.Error.PasskeyOnlyAccount,Tài khoản của bạn được thiết lập ở chế độ chỉ cho phép đăng nhập bằng khóa bảo mật. Hãy đăng nhập bằng khóa bảo mật hoặc tiến hành khôi phục tài khoản.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Không xác minh được tài khoản trên nền tảng. Vui lòng thử lại sau.
 Authentication.Login.Header.LeaveAccountSetup,Rời khỏi quá trình thiết lập tài khoản?
-Authentication.Login.Header.SignInToAddProvider,Đăng nhập để thêm {provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Bạn đã có tài khoản rồi
 Authentication.Login.Heading.EnterYourCode,Nhập mã của bạn
 Authentication.Login.Heading.GetStarted,Bắt đầu
@@ -3717,7 +3716,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,Gói Đăng Ký Không Hoạt Độn
 Feature.DevSubs.Label.RenewalDate,Ngày tái tục: {date}
 Feature.DevSubs.Message.ConfirmCancellation,Bạn có chắc muốn hủy đăng ký không?
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount} / tháng
-Feature.DeveloperProducts.Heading.Products,
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,Tên có thể chứa thông tin cá nhân
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,Tên của bạn đã được thay đổi trong 7 ngày qua
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,Tên không phù hợp với Roblox
@@ -5816,16 +5814,12 @@ Feature.Squads.Label.WaitingForCombinedName,Đang chờ {combinedName} tham gia
 Feature.Squads.Label.WaitingForOthers,Đang chờ người khác tham gia
 Feature.Squads.Label.WillYouJoinScheduledParty,Bạn có muốn tham gia Party của {displayName} không?
 Feature.Squads.Label.YouJoinedFriendParty,Bạn đã tham gia party của {combinedName}
-Feature.Subscription.Action.ReportSubscription,Báo Cáo Gói Đăng Ký
-Feature.Subscription.Action.SeeMore,Xem Thêm
 Feature.Subscription.Action.Subscribe,Đăng Ký
 Feature.Subscription.Action.SubscribePayAnotherWay,Thanh toán bằng phương thức khác
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,Đăng ký bằng thẻ tín dụng/thẻ ghi nợ
 Feature.Subscription.Action.SubscribeWithRobloxCredit,Đăng ký bằng Điểm Credit Roblox
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/tháng
 Feature.Subscription.Error.GenericSubscribeError,Đã xảy ra sự cố trong quá trình thử đăng ký. Vui lòng thử lại sau.
 Feature.Subscription.Footer.PurchasePromptLegalText,"Khi nhấp chuột vào ""Đăng ký"", bạn đồng ý với Điều khoản sử dụng. Hệ thống sẽ tự động thu phí hằng tháng và bạn có thể hủy bỏ bất cứ lúc nào."
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,Bạn đã đạt giới hạn mua hàng tháng được thiết lập trong Giám sát của cha mẹ. Bạn sẽ không thể thực hiện giao dịch mua mới cho đến tháng tiếp theo.
 Feature.Subscription.Message.ReportSubmitted,
 Feature.Subscription.Text.DisclaimerTextMonthly,Gia hạn hàng tháng. Hủy bỏ bất cứ lúc nào.
@@ -5996,6 +5990,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Chia Sẻ Qua Khung Trò Chuyện..
 Feature.VirtualEvents.ShareModalLinkCopy,Sao Chép
 Feature.VirtualEvents.ShareModalTitle,Chia Sẻ Sự Kiện Này
 Feature.VirtualEvents.UnfollowEvent,Hủy Theo Dõi Sự Kiện
+Feature.VotingPanel.Label.BuyGamePassMessage,Bạn phải sở hữu vé này thì mới được phép bình chọn.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

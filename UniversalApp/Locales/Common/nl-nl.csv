@@ -339,7 +339,6 @@ Authentication.Login.Description.VerificationCodeSentTo,"Als er een Roblox-accou
 Authentication.Login.Error.PasskeyOnlyAccount,Voor je account is alleen een toegangssleutel ingesteld om je aan te melden. Probeer je aan te melden met je toegangssleutel of herstel je account.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Kan platformaccount niet verifiëren. Probeer het later opnieuw.
 Authentication.Login.Header.LeaveAccountSetup,Stoppen met het instellen van je account?
-Authentication.Login.Header.SignInToAddProvider,Meld je aan om {provider} toe te voegen
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Je hebt al een account
 Authentication.Login.Heading.EnterYourCode,Voer je code in
 Authentication.Login.Heading.GetStarted,Aan de slag
@@ -3699,7 +3698,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,Inactieve abonnementen
 Feature.DevSubs.Label.RenewalDate,Verlengingsdatum: {date}
 Feature.DevSubs.Message.ConfirmCancellation,Weet je zeker dat je je abonnement wilt annuleren?
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount} /maand
-Feature.DeveloperProducts.Heading.Products,Producten
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,Naam kan persoonlijke gegevens bevatten
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,Je naam is in de afgelopen zeven dagen al gewijzigd
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,Naam niet geschikt voor Roblox
@@ -5798,16 +5796,12 @@ Feature.Squads.Label.WaitingForCombinedName,Wachtend tot {combinedName} meedoet
 Feature.Squads.Label.WaitingForOthers,Wachtend tot anderen meedoen
 Feature.Squads.Label.WillYouJoinScheduledParty,Wil je deelnemen aan de party van {displayName}?
 Feature.Squads.Label.YouJoinedFriendParty,Je doet mee met de party van {combinedName}
-Feature.Subscription.Action.ReportSubscription,Abonnement melden
-Feature.Subscription.Action.SeeMore,
 Feature.Subscription.Action.Subscribe,
 Feature.Subscription.Action.SubscribePayAnotherWay,Op een andere manier betalen
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,Abonneren met creditcard/betaalkaart
 Feature.Subscription.Action.SubscribeWithRobloxCredit,Abonneren met Roblox-tegoed
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/maand
 Feature.Subscription.Error.GenericSubscribeError,Er is iets misgegaan bij het abonneren. Probeer het later opnieuw.
 Feature.Subscription.Footer.PurchasePromptLegalText,"Door op ""Abonneren"" te klikken, ga je akkoord met de Gebruiksvoorwaarden. Er worden elke maand automatisch kosten in rekening gebracht en je kunt op elk moment opzeggen."
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,Je hebt de maandelijkse aankooplimiet bereikt die is ingesteld in Ouderlijk toezicht. Je kunt pas volgende maand een nieuwe aankoop doen.
 Feature.Subscription.Message.ReportSubmitted,Melding ingezonden en zal binnenkort door ons team worden beoordeeld.
 Feature.Subscription.Text.DisclaimerTextMonthly,Wordt maandelijks verlengd. Annuleer op elk gewenst moment.
@@ -5978,6 +5972,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Delen via chat ...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Dit evenement delen
 Feature.VirtualEvents.UnfollowEvent,Evenement ontvolgen
+Feature.VotingPanel.Label.BuyGamePassMessage,Je moet deze pas bezitten voordat je erop kunt stemmen.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

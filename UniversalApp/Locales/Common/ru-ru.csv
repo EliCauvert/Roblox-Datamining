@@ -1777,7 +1777,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,Неактивные подписк�
 Feature.DevSubs.Label.RenewalDate,Дата продления: {date}
 Feature.DevSubs.Message.ConfirmCancellation,Ты действительно хочешь отменить подписку?
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount} в месяц
-Feature.DeveloperProducts.Heading.Products,Товары
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,Имя может содержать личную информацию.
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,Твоё имя уже было изменено за последние 7 дней
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,Имя не подходит для Roblox
@@ -2868,15 +2867,11 @@ Feature.Squads.Label.Volume,Объём
 Feature.Squads.Label.WaitingForCombinedName,Ожидание присоединения {combinedName}
 Feature.Squads.Label.WaitingForOthers,Ожидание игроков
 Feature.Squads.Label.YouJoinedFriendParty,Ты присоединяешься к команде {combinedName}
-Feature.Subscription.Action.ReportSubscription,Пожаловаться на подписку
-Feature.Subscription.Action.SeeMore,
 Feature.Subscription.Action.Subscribe,
 Feature.Subscription.Action.SubscribePayAnotherWay,Оплатить другим способом
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,Подписаться с кредитной/дебетовой картой
 Feature.Subscription.Action.SubscribeWithRobloxCredit,"Подписаться, используя баланс Roblox"
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/мес.
 Feature.Subscription.Error.GenericSubscribeError,Что-то пошло не так при попытке подписаться. Повтори попытку позже.
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,"Достигнут месячный лимит на покупку, установленный в родительском контроле. Ты не сможешь совершить новую покупку до следующего месяца."
 Feature.Subscription.Message.ReportSubmitted,Сообщение получено и будет рассмотрено в ближайшее время.
 Feature.Subscription.Text.DisclaimerTextMonthly,Обновляется ежемесячно. Можно отменить в любое время.
@@ -3009,6 +3004,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Поделиться в чате...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Поделиться этим событием
 Feature.VirtualEvents.UnfollowEvent,Отписаться от события
+Feature.VotingPanel.Label.BuyGamePassMessage,"Необходимо иметь этот пропуск, чтобы голосовать за него."
 IAPExperience.BuyRobux.Alert.SuccessfulMessage,Успешная покупка Robux!
 IAPExperience.BuyRobux.Banner.Text,Robux позволяет покупать обновления для аватара или специальные способности в плейсах
 IAPExperience.BuyRobux.Banner.Title,Разблокировать Roblox

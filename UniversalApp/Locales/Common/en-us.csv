@@ -357,7 +357,6 @@ Authentication.Login.Description.VerificationCodeSentTo,"If a Roblox account exi
 Authentication.Login.Error.PasskeyOnlyAccount,Your account only has a passkey set up for sign-in. Try signing in with your passkey or recover your account.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Cannot verify platform account. Please try again later.
 Authentication.Login.Header.LeaveAccountSetup,Leave account setup?
-Authentication.Login.Header.SignInToAddProvider,Sign in to add {provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,You already have an account
 Authentication.Login.Heading.EnterYourCode,Enter your code
 Authentication.Login.Heading.GetStarted,Get started
@@ -2479,6 +2478,7 @@ Feature.Build.Action.DontAskAgain,Don't ask again
 Feature.Build.Action.DontShowAgain,Don't show again
 Feature.Build.Action.EarnRobux,Earn Robux
 Feature.Build.Action.Edit,Edit
+Feature.Build.Action.Files,Files
 Feature.Build.Action.HideAutosaved,Hide autosaved
 Feature.Build.Action.KeepBuilding,Keep going
 Feature.Build.Action.ManageLimit,Manage limit
@@ -2738,6 +2738,8 @@ Feature.Build.Label.DeveloperProducts,Developer products
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,Easy-to-read results
 Feature.Build.Label.Error,
+Feature.Build.Label.FileSizeKb,{number} KB
+Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Free
 Feature.Build.Label.FreeBuildUsage,Free Build usage
@@ -2917,6 +2919,7 @@ Feature.Build.Message.AdsStatsEmptyFree,Run a free ad so more people can find yo
 Feature.Build.Message.AllFriendsAdded,You've invited all your friends as early testers.
 Feature.Build.Message.AnswerBuildQuestion,Answer Build's question below.
 Feature.Build.Message.AssetDetailsUnavailable,Details couldn't load
+Feature.Build.Message.AttachmentsLoadFailed,One or more attachments failed to load.
 Feature.Build.Message.AudienceIneligible,Not eligible for this audience
 Feature.Build.Message.BuildAccountBlocked,Build isn't available for your account right now.
 Feature.Build.Message.BuildBusy,Build is busy. Wait a minute and try again.
@@ -2937,6 +2940,8 @@ Feature.Build.Message.ExpandAudience,Expand your audience eligibility on Creator
 Feature.Build.Message.ExperiencesLoadFailed,Couldn't load experiences
 Feature.Build.Message.FailedTitle,Failed {TITLE}
 Feature.Build.Message.FailedWithTitle,Failed: {TITLE}
+Feature.Build.Message.FileTypesNotSupported,One or more file types are not supported.
+Feature.Build.Message.FilesExceedSizeLimit,One or more files exceed the {size} limit.
 Feature.Build.Message.FinishedTitle,Finished {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Couldn't load friends. Try again.
 Feature.Build.Message.GameNotCreated,Your game wasn't created. Try again.
@@ -2951,6 +2956,7 @@ Feature.Build.Message.LimitBelowSpend,You've already spent {ALREADY_SPENT} Robux
 Feature.Build.Message.LinkCopied,Link copied to clipboard.
 Feature.Build.Message.LoadingVersions,Loading version history...
 Feature.Build.Message.MakeGamesByChatting,Got a game idea? Soon you can make it real just by chatting.
+Feature.Build.Message.MaxFiles,You've reached the maximum number of files. Remove a file to add more.
 Feature.Build.Message.NoAssetsFound,No assets here yet.
 Feature.Build.Message.NoCapturesAvailable,No captures yet
 Feature.Build.Message.NoDescriptionProvided,No description provided.
@@ -3727,7 +3733,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,Inactive Subscriptions
 Feature.DevSubs.Label.RenewalDate,Renewal date: {date}
 Feature.DevSubs.Message.ConfirmCancellation,Are you sure you want to cancel your subscription?
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount} / month
-Feature.DeveloperProducts.Heading.Products,Products
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,Name might contain private information
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,Your Name has already been changed in the past 7 days
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,Name is not appropriate for Roblox
@@ -5835,16 +5840,12 @@ Feature.Squads.Label.WaitingForCombinedName,Waiting for {combinedName} to join
 Feature.Squads.Label.WaitingForOthers,Waiting for others to join
 Feature.Squads.Label.WillYouJoinScheduledParty,Will you join {displayName}'s Party?
 Feature.Squads.Label.YouJoinedFriendParty,You joined {combinedName}'s party
-Feature.Subscription.Action.ReportSubscription,Report Subscription
-Feature.Subscription.Action.SeeMore,See More
 Feature.Subscription.Action.Subscribe,
 Feature.Subscription.Action.SubscribePayAnotherWay,Pay another way
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,Subscribe with credit/debit card
 Feature.Subscription.Action.SubscribeWithRobloxCredit,Subscribe with Roblox Credit
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/month
 Feature.Subscription.Error.GenericSubscribeError,Something went wrong while trying to subscribe. Please try again later.
 Feature.Subscription.Footer.PurchasePromptLegalText,"By clicking ""Subscribe"", you agree to the Terms of Use. You will be automatically charged each month and can cancel at any time."
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,You have reached the monthly purchasing limit set in Parental Controls. You will not be able to make a new purchase until next month.
 Feature.Subscription.Message.ReportSubmitted,
 Feature.Subscription.Text.DisclaimerTextMonthly,Renews monthly. Cancel anytime.
@@ -6015,6 +6016,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Share via Chat...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Share This Event
 Feature.VirtualEvents.UnfollowEvent,Unfollow Event
+Feature.VotingPanel.Label.BuyGamePassMessage,You must own this pass before you can vote on it.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

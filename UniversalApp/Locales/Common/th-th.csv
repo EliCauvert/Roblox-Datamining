@@ -339,7 +339,6 @@ Authentication.Login.Description.VerificationCodeSentTo,หากมีบัญ
 Authentication.Login.Error.PasskeyOnlyAccount,บัญชีของคุณตั้งค่าให้ลงชื่อเข้าใช้ด้วยพาสคีย์เท่านั้น ลองลงชื่อเข้าใช้ด้วยพาสคีย์หรือกู้คืนบัญชี
 Authentication.Login.Error.PlatformAccountConnectionFailure,ไม่สามารถยืนยันบัญชีแพลตฟอร์มได้ โปรดลองอีกครั้งในภายหลัง
 Authentication.Login.Header.LeaveAccountSetup,ต้องการออกจากการตั้งค่าบัญชีใช่ไหม?
-Authentication.Login.Header.SignInToAddProvider,ลงชื่อเข้าใช้เพื่อเพิ่ม {provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,คุณมีบัญชีผู้ใช้อยู่แล้วหรือเปล่า?
 Authentication.Login.Heading.EnterYourCode,กรอกรหัสของคุณ
 Authentication.Login.Heading.GetStarted,เริ่มใช้งาน
@@ -3700,7 +3699,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,การเป็นสมาชิ
 Feature.DevSubs.Label.RenewalDate,วันที่ต่ออายุ: {date}
 Feature.DevSubs.Message.ConfirmCancellation,คุณแน่ใจหรือไม่ว่าคุณต้องการยกเลิกการเป็นสมาชิกของคุณ?
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount}/เดือน
-Feature.DeveloperProducts.Heading.Products,
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,ชื่อสามารถมีข้อมูลส่วนตัวได้
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,ชื่อของคุณได้รับการเปลี่ยนแปลงใน 7 วันที่ผ่านมา
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,ชื่อไม่เหมาะสมสำหรับ Roblox
@@ -5799,16 +5797,12 @@ Feature.Squads.Label.WaitingForCombinedName,กำลังรอให้ {comb
 Feature.Squads.Label.WaitingForOthers,กำลังรอให้คนอื่นมาเข้าร่วม
 Feature.Squads.Label.WillYouJoinScheduledParty,คุณจะเข้าร่วม Party ของ {displayName} ไหม?
 Feature.Squads.Label.YouJoinedFriendParty,คุณเข้าร่วม Party ของ {combinedName} แล้ว
-Feature.Subscription.Action.ReportSubscription,รายงานเกี่ยวกับการสมัครสมาชิก
-Feature.Subscription.Action.SeeMore,
 Feature.Subscription.Action.Subscribe,สมัคร
 Feature.Subscription.Action.SubscribePayAnotherWay,ชำระด้วยวิธีอื่น
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,สมัครสมาชิกโดยใช้บัตรเครดิต/เดบิต
 Feature.Subscription.Action.SubscribeWithRobloxCredit,สมัครสมาชิกโดยใช้เครดิต Roblox
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/เดือน
 Feature.Subscription.Error.GenericSubscribeError,มีปัญหาบางอย่างเกิดขึ้นในระหว่างทำการสมัครสมาชิก โปรดลองอีกครั้งในภายหลัง
 Feature.Subscription.Footer.PurchasePromptLegalText,"การคลิก ""สมัครสมาชิก"" จะถือว่าคุณยอมรับข้อกำหนดการใช้งาน ระบบจะเรียกเก็บเงินจากคุณโดยอัตโนมัติทุกเดือนและยกเลิกได้ทุกเมื่อ"
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,คุณทำการซื้อถึงขีดจำกัดที่ตั้งไว้ในการควบคุมโดยผู้ปกครองแล้ว คุณจะไม่สามารถทำการซื้อใหม่ได้จนกว่าจะถึงเดือนหน้า
 Feature.Subscription.Message.ReportSubmitted,
 Feature.Subscription.Text.DisclaimerTextMonthly,ต่ออายุรายเดือน ยกเลิกได้ตลอดเวลา
@@ -5979,6 +5973,7 @@ Feature.VirtualEvents.ShareModalCallToAction,แชร์ผ่านแชท
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,แชร์กิจกรรมนี้
 Feature.VirtualEvents.UnfollowEvent,เลิกติดตามกิจกรรม
+Feature.VotingPanel.Label.BuyGamePassMessage,คุณต้องเป็นเจ้าของบัตรผ่านนี้ก่อนจึงจะสามารถโหวตได้
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

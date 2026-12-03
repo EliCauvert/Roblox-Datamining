@@ -356,7 +356,6 @@ Authentication.Login.Description.VerificationCodeSentTo,"Jeżeli istnieje konto 
 Authentication.Login.Error.PasskeyOnlyAccount,Na Twoim koncie skonfigurowano wyłącznie logowanie za pomocą klucza dostępu. Spróbuj zalogować się za pomocą klucza dostępu lub odzyskaj konto.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Nie można zweryfikować konta na platformie. Spróbuj ponownie później.
 Authentication.Login.Header.LeaveAccountSetup,Wyjść z konfiguracji konta?
-Authentication.Login.Header.SignInToAddProvider,"Zaloguj się, aby dodać {provider}"
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Masz już konto
 Authentication.Login.Heading.EnterYourCode,
 Authentication.Login.Heading.GetStarted,Rozpocznij
@@ -3717,7 +3716,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,Nieaktywne subskrypcje
 Feature.DevSubs.Label.RenewalDate,Data odnowienia: {date}
 Feature.DevSubs.Message.ConfirmCancellation,Czy na pewno chcesz anulować subskrypcję?
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount}/miesiąc
-Feature.DeveloperProducts.Heading.Products,Produkty
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,"Możliwe, że nazwa zawiera dane osobowe"
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,Twoja nazwa została już zmieniona w ciągu ostatnich 7 dni
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,Nazwa jest nieodpowiednia dla platformy Roblox
@@ -5816,16 +5814,12 @@ Feature.Squads.Label.WaitingForCombinedName,Oczekiwanie na dołączenie użytkow
 Feature.Squads.Label.WaitingForOthers,"Oczekiwanie, aż inni dołączą"
 Feature.Squads.Label.WillYouJoinScheduledParty,Czy dołączysz do Party użytkownika {displayName}?
 Feature.Squads.Label.YouJoinedFriendParty,Dołączasz do imprezy użytkownika {combinedName}
-Feature.Subscription.Action.ReportSubscription,Zgłoś subskrypcję
-Feature.Subscription.Action.SeeMore,Zobacz więcej
 Feature.Subscription.Action.Subscribe,
 Feature.Subscription.Action.SubscribePayAnotherWay,Zapłać w inny sposób
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,Zapłać za subskrypcję kartą kredytową/debetową
 Feature.Subscription.Action.SubscribeWithRobloxCredit,Zapłać za subskrypcję kredytami Roblox
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/miesiąc
 Feature.Subscription.Error.GenericSubscribeError,Coś poszło nie tak przy próbie wykupienia subskrypcji. Spróbuj ponownie później.
 Feature.Subscription.Footer.PurchasePromptLegalText,"Klikając przycisk „Subskrybuj”, akceptujesz Warunki korzystania z usługi. Opłata będzie pobierana automatycznie co miesiąc. Możesz anulować subskrypcję w dowolnym momencie."
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,Osiągnięto miesięczny limit zakupów skonfigurowany w ustawieniach kontroli rodzicielskiej. Nowego zakupu będzie można dokonać w dopiero w przyszłym miesiącu.
 Feature.Subscription.Message.ReportSubmitted,Zgłoszenie zostało przesłane i nasz zespół wkrótce mu się przyjrzy.
 Feature.Subscription.Text.DisclaimerTextMonthly,Odnowienie co miesiąc. Możliwość anulowania w dowolnym momencie.
@@ -5996,6 +5990,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Udostępnij na czacie...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Udostępnij to wydarzenie
 Feature.VirtualEvents.UnfollowEvent,Przestań obserwować wydarzenie
+Feature.VotingPanel.Label.BuyGamePassMessage,"Aby zagłosować na tę przepustkę, najpierw ją kup."
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

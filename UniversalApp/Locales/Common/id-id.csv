@@ -356,7 +356,6 @@ Authentication.Login.Description.VerificationCodeSentTo,"Jika ada akun Roblox, k
 Authentication.Login.Error.PasskeyOnlyAccount,Akunmu hanya memiliki passkey yang diatur untuk log in. Coba log in dengan passkey atau pulihkan akunmu.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Tidak dapat memverifikasi akun platform. Coba lagi nanti.
 Authentication.Login.Header.LeaveAccountSetup,Keluar dari proses pengaturan akun?
-Authentication.Login.Header.SignInToAddProvider,Log in untuk menambahkan {provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Kamu sudah punya akun
 Authentication.Login.Heading.EnterYourCode,Masukkan kodemu
 Authentication.Login.Heading.GetStarted,Memulai
@@ -3715,7 +3714,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,Subscription Tidak Aktif
 Feature.DevSubs.Label.RenewalDate,Tanggal perpanjangan: {date}
 Feature.DevSubs.Message.ConfirmCancellation,Kamu yakin ingin membatalkan subscription kamu?
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount} / bulan
-Feature.DeveloperProducts.Heading.Products,
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,Nama mungkin mengandung informasi pribadi
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,Nama kamu sudah diubah dalam 7 hari terakhir
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,Nama tidak pantas untuk Roblox
@@ -5814,16 +5812,12 @@ Feature.Squads.Label.WaitingForCombinedName,Menunggu {combinedName} bergabung
 Feature.Squads.Label.WaitingForOthers,Menunggu pengguna lain bergabung
 Feature.Squads.Label.WillYouJoinScheduledParty,Apakah kamu ingin bergabung ke Party {displayName}?
 Feature.Squads.Label.YouJoinedFriendParty,Kamu bergabung ke party {combinedName}
-Feature.Subscription.Action.ReportSubscription,Laporkan Subscription
-Feature.Subscription.Action.SeeMore,Lihat Selengkapnya
 Feature.Subscription.Action.Subscribe,
 Feature.Subscription.Action.SubscribePayAnotherWay,Bayar dengan cara lain
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,Subscribe dengan kartu kredit/debit
 Feature.Subscription.Action.SubscribeWithRobloxCredit,Subscribe dengan Dana Roblox
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/bulan
 Feature.Subscription.Error.GenericSubscribeError,Terjadi masalah saat subscribe. Coba lagi nanti.
 Feature.Subscription.Footer.PurchasePromptLegalText,"Dengan mengklik ""Subscribe"", kamu menyetujui Ketentuan Penggunaan. Biaya akan otomatis ditagihkan setiap bulan, dan kamu bisa membatalkannya kapan saja."
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,Kamu telah mencapai batas pembelian bulanan yang ditetapkan di Kendali Orang Tua. Kamu tidak akan dapat melakukan pembelian baru hingga bulan depan.
 Feature.Subscription.Message.ReportSubmitted,
 Feature.Subscription.Text.DisclaimerTextMonthly,Diperpanjang setiap bulan. Batalkan kapan saja.
@@ -5994,6 +5988,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Bagikan via Chat...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Bagikan Acara Ini
 Feature.VirtualEvents.UnfollowEvent,Berhenti Mengikuti Acara
+Feature.VotingPanel.Label.BuyGamePassMessage,Kamu harus memiliki pas ini sebelum dapat memilih.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

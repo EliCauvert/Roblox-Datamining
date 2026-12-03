@@ -1,10 +1,10 @@
-﻿_G.LUAUFORGE_SENTRY_DEBUG_IDS = _G.LUAUFORGE_SENTRY_DEBUG_IDS or {}
+﻿_G.LUAUWEAVE_SENTRY_DEBUG_IDS = _G.LUAUWEAVE_SENTRY_DEBUG_IDS or {}
 local DebugInfo = debug.info(1, "s")
 
 if DebugInfo and type(DebugInfo) == "string" then
-	_G.LUAUFORGE_SENTRY_DEBUG_IDS[DebugInfo] = "7b0e8c3d-1bed-5787-ada9-f13f0435e64f"
+	_G.LUAUWEAVE_SENTRY_DEBUG_IDS[DebugInfo] = "b26e25ed-57b9-5fee-a6aa-cb7ebe6081a3"
 end
-local _ = _G.LUAUFORGE_SENTRY_DEBUG_IDS
+local _ = _G.LUAUWEAVE_SENTRY_DEBUG_IDS
 _G.ENVIRONMENT = "PRODUCTION"
 _ = "apps/UniversalApp/build/app/bootstrap.luau"
 local v1 = nil
@@ -318,7 +318,7 @@ if game:DefineFastFlag("LuaAppLoadChunksFromManifest", false) then
 				}
 			})
 		end
-	})).resolveChunk("bundled").loadModule("LUAUFORGE_MAIN")
+	})).resolveChunk("bundled").loadModule("LUAUWEAVE_MAIN")
 else
 	local _ = function(_)
 		local t = {}
@@ -410,5 +410,5 @@ else
 		end
 	end
 	
-	resolveChunk("bundled").loadModule("LUAUFORGE_MAIN")
+	resolveChunk("bundled").loadModule("LUAUWEAVE_MAIN")
 end

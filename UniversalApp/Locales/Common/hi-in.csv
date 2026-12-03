@@ -339,7 +339,6 @@ Authentication.Login.Description.VerificationCodeSentTo,"अगर कोई Rob
 Authentication.Login.Error.PasskeyOnlyAccount,"आपके अकाउंट में साइन-इन करने के लिए सिर्फ़ पास-की सेटअप है. अपने अकाउंट को वापस पाने के लिए, अपनी पास-की से साइन-इन करके देखें."
 Authentication.Login.Error.PlatformAccountConnectionFailure,प्लैटफ़ॉर्म अकाउंट वेरिफ़ाई नहीं किया जा सका. बाद में फिर से कोशिश करें.
 Authentication.Login.Header.LeaveAccountSetup,अकाउंट सेटअप छोड़ना है?
-Authentication.Login.Header.SignInToAddProvider,{provider} को जोड़ने के लिए साइन-इन करें
 Authentication.Login.Header.YouAlreadyHaveAnAccount,आपके पास पहले से ही एक अकाउंट है
 Authentication.Login.Heading.EnterYourCode,अपना कोड डालें :
 Authentication.Login.Heading.GetStarted,शुरू करें
@@ -3697,7 +3696,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,इनऐक्टिव सब्�
 Feature.DevSubs.Label.RenewalDate,रिन्यूअल की तारीख: {date}
 Feature.DevSubs.Message.ConfirmCancellation,वाकई अपना सब्सक्रिप्शन कैंसिल करना है?
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount} / महीना
-Feature.DeveloperProducts.Heading.Products,प्रॉडक्ट्स
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,नाम में निजी जानकारी हो सकती है
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,पिछले 7 दिनों में आपका नाम पहले ही बदला जा चुका है
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,यह नाम Roblox के लिए सही नहीं है
@@ -5795,16 +5793,12 @@ Feature.Squads.Label.WaitingForCombinedName,{combinedName} के जॉइन �
 Feature.Squads.Label.WaitingForOthers,दूसरों के जॉइन करने का इंतज़ार किया जा रहा है
 Feature.Squads.Label.WillYouJoinScheduledParty,क्या आप {displayName} की पार्टी में शामिल होंगे?
 Feature.Squads.Label.YouJoinedFriendParty,आपने {combinedName} की पार्टी जॉइन की है
-Feature.Subscription.Action.ReportSubscription,सब्सक्रिप्शन की रिपोर्ट करें
-Feature.Subscription.Action.SeeMore,
 Feature.Subscription.Action.Subscribe,
 Feature.Subscription.Action.SubscribePayAnotherWay,दूसरे तरीके से पेमेंट करें
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,क्रेडिट/डेबिट कार्ड से सब्सक्राइब करें
 Feature.Subscription.Action.SubscribeWithRobloxCredit,Roblox क्रेडिट से सब्सक्राइब करें
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/महीना
 Feature.Subscription.Error.GenericSubscribeError,सब्सक्राइब करते समय कुछ गड़बड़ी हुई. थोड़ी देर बाद कोशिश करें.
 Feature.Subscription.Footer.PurchasePromptLegalText,"""सब्सक्राइब करें"" पर क्लिक करने का मतलब है कि आप उपयोग की शर्तों से सहमत हैं. आपसे हर महीने का शुल्क अपने-आप ले लिया जाएगा और सब्सक्रिप्शन कभी भी कैंसिल किया जा सकता है."
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,आपने पैरेंटल कंट्रोल में अपनी मासिक खरीदारी सीमा पार कर ली है. अगले महीने फिर से कोशिश करें.
 Feature.Subscription.Message.ReportSubmitted,रिपोर्ट सबमिट की गई और हमारी टीम जल्दी ही इसका रिव्यू करेगी.
 Feature.Subscription.Text.DisclaimerTextMonthly,हर महीने रिन्यू किया जाता है. कभी भी कैंसिल करें.
@@ -5975,6 +5969,7 @@ Feature.VirtualEvents.ShareModalCallToAction,चैट के ज़रिए �
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,यह इवेंट शेयर करें
 Feature.VirtualEvents.UnfollowEvent,इवेंट अनफ़ॉलो करें
+Feature.VotingPanel.Label.BuyGamePassMessage,इस पास को वोट करने से पहले आपके इसका ओनर बनना होगा.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

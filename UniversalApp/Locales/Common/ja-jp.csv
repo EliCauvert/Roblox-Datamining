@@ -356,7 +356,6 @@ Authentication.Login.Description.VerificationCodeSentTo,Robloxアカウントが
 Authentication.Login.Error.PasskeyOnlyAccount,アカウントにはログイン用のパスキーが設定されています。パスキーでログインするか、アカウントを回復してください。
 Authentication.Login.Error.PlatformAccountConnectionFailure,プラットフォーム用アカウントを確認できません。後でもう一度お試しください。
 Authentication.Login.Header.LeaveAccountSetup,アカウントの設定をやめますか？
-Authentication.Login.Header.SignInToAddProvider,ログインして{provider}を追加
 Authentication.Login.Header.YouAlreadyHaveAnAccount,すでにアカウントを持っている
 Authentication.Login.Heading.EnterYourCode,
 Authentication.Login.Heading.GetStarted,始める
@@ -3717,7 +3716,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,無効となっている定期購入
 Feature.DevSubs.Label.RenewalDate,更新日: {date}
 Feature.DevSubs.Message.ConfirmCancellation,定期購入をキャンセルしますか？
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount} / 1ヶ月
-Feature.DeveloperProducts.Heading.Products,
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,名前に個人情報が含まれている可能性があります。
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,過去7日間で名前がすでに変更されています
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,名前がRobloxでは適切ではありません
@@ -5814,16 +5812,12 @@ Feature.Squads.Label.WaitingForCombinedName,{combinedName} が参加するのを
 Feature.Squads.Label.WaitingForOthers, 他のプレイヤーを待っています
 Feature.Squads.Label.WillYouJoinScheduledParty,{displayName}さんのパーティーに参加しますか？
 Feature.Squads.Label.YouJoinedFriendParty,{combinedName} のパーティに参加しました
-Feature.Subscription.Action.ReportSubscription,定期購入の規約違反を報告
-Feature.Subscription.Action.SeeMore,
 Feature.Subscription.Action.Subscribe,申し込む
 Feature.Subscription.Action.SubscribePayAnotherWay,別の方法で支払う
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,クレジットカードかデビットカードで定期購入
 Feature.Subscription.Action.SubscribeWithRobloxCredit,Robloxクレジットで定期購入
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/月額
 Feature.Subscription.Error.GenericSubscribeError,定期購入（購読）手続き中に問題が発生しました。また後でお試しください。
 Feature.Subscription.Footer.PurchasePromptLegalText,「定期購入」をクリックすると、利用規約に同意したものとみなされます。毎月自動的に料金が課金され、いつでもキャンセルできます。
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,保護者コントロールで設定された月間購入限度額に達しました。来月まで新しく購入することはできません。
 Feature.Subscription.Message.ReportSubmitted,
 Feature.Subscription.Text.DisclaimerTextMonthly,毎月更新。いつでもキャンセル可。
@@ -5994,6 +5988,7 @@ Feature.VirtualEvents.ShareModalCallToAction,チャットでシェア...
 Feature.VirtualEvents.ShareModalLinkCopy,コピーする
 Feature.VirtualEvents.ShareModalTitle,このイベントをシェアする
 Feature.VirtualEvents.UnfollowEvent,イベントのフォロー解除
+Feature.VotingPanel.Label.BuyGamePassMessage,投票する前に、このパスを所有することが必須です。
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

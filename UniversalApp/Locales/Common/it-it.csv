@@ -340,7 +340,6 @@ Authentication.Login.Description.VerificationCodeSentTo,"Se esiste un account Ro
 Authentication.Login.Error.PasskeyOnlyAccount,Il tuo account dispone solo di una passkey configurata per l'accesso. Prova ad accedere con la passkey o ripristina l'account.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Impossibile verificare l'account della piattaforma. Riprova più tardi.
 Authentication.Login.Header.LeaveAccountSetup,Vuoi interrompere la configurazione dell'account?
-Authentication.Login.Header.SignInToAddProvider,Accedi per aggiungere {provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Hai già un account
 Authentication.Login.Heading.EnterYourCode,
 Authentication.Login.Heading.GetStarted,Inizia
@@ -3699,7 +3698,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,Abbonamenti inattivi
 Feature.DevSubs.Label.RenewalDate,Data rinnovo: {date}
 Feature.DevSubs.Message.ConfirmCancellation,Vuoi davvero annullare il tuo abbonamento?
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount}/mese
-Feature.DeveloperProducts.Heading.Products,Prodotti
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,Il nome potrebbe contenere informazioni private
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,Il tuo nome è già stato cambiato negli ultimi 7 giorni
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,
@@ -5796,16 +5794,12 @@ Feature.Squads.Label.WaitingForCombinedName,In attesa che {combinedName} si unis
 Feature.Squads.Label.WaitingForOthers,In attesa che gli altri si uniscano
 Feature.Squads.Label.WillYouJoinScheduledParty,Vuoi unirti al Party di {displayName}?
 Feature.Squads.Label.YouJoinedFriendParty,Partecipi al Party di {combinedName}
-Feature.Subscription.Action.ReportSubscription,Segnala Abbonamento
-Feature.Subscription.Action.SeeMore,Vedi di più
 Feature.Subscription.Action.Subscribe,Abbonati
 Feature.Subscription.Action.SubscribePayAnotherWay,Paga in un altro modo
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,Iscriviti con carta di credito/debito
 Feature.Subscription.Action.SubscribeWithRobloxCredit,Iscriviti con il credito Roblox
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/mese
 Feature.Subscription.Error.GenericSubscribeError,Qualcosa è andato storto durante la sottoscrizione. Riprova più tardi.
 Feature.Subscription.Footer.PurchasePromptLegalText,"Cliccando su ""Abbonati"", accetti i Termini di utilizzo. Ti verrà addebitato automaticamente un importo a cadenza mensile fino all'eventuale disdetta."
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,Hai raggiunto il limite di acquisto mensile impostato nel controllo genitoriale. Non potrai effettuare un nuovo acquisto fino al prossimo mese.
 Feature.Subscription.Message.ReportSubmitted,
 Feature.Subscription.Text.DisclaimerTextMonthly,Rinnova mensilmente. Annulla in qualsiasi momento.
@@ -5976,6 +5970,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Condividi tramite Chat...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Condividi questo evento
 Feature.VirtualEvents.UnfollowEvent,Evento annulla segui
+Feature.VotingPanel.Label.BuyGamePassMessage,Devi possedere questo pass prima di poterlo votare.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

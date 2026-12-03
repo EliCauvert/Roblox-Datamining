@@ -357,7 +357,6 @@ Authentication.Login.Description.VerificationCodeSentTo,Roblox 계정이 있는 
 Authentication.Login.Error.PasskeyOnlyAccount,계정에 로그인용 패스키만 설정되어 있습니다. 패스키로 로그인을 시도하거나 계정을 복구하세요.
 Authentication.Login.Error.PlatformAccountConnectionFailure,플랫폼 계정을 인증할 수 없습니다. 나중에 다시 시도하세요.
 Authentication.Login.Header.LeaveAccountSetup,계정 설정을 중단하시겠어요?
-Authentication.Login.Header.SignInToAddProvider,{provider}을(를) 추가하려면 로그인하세요
 Authentication.Login.Header.YouAlreadyHaveAnAccount,이미 계정을 가지고 계십니다
 Authentication.Login.Heading.EnterYourCode,
 Authentication.Login.Heading.GetStarted,시작하기
@@ -3719,7 +3718,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,비활성화된 가입
 Feature.DevSubs.Label.RenewalDate,갱신일: {date}
 Feature.DevSubs.Message.ConfirmCancellation,정말로 가입을 취소할까요?
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount}/월
-Feature.DeveloperProducts.Heading.Products,
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,이름에 개인정보가 포함되어 있을 수 있습니다
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,지난 7일 동안 이름을 변경한 적이 있습니다
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,Roblox에서 사용하기에 적합하지 않은 이름입니다
@@ -5819,16 +5817,12 @@ Feature.Squads.Label.WaitingForCombinedName,{combinedName} 님이 참가하기�
 Feature.Squads.Label.WaitingForOthers,다른 참가자가 참가하길 기다리는 중
 Feature.Squads.Label.WillYouJoinScheduledParty,{displayName} 님의 파티에 참가하시겠어요?
 Feature.Squads.Label.YouJoinedFriendParty,{combinedName} 님의 파티에 합류했습니다
-Feature.Subscription.Action.ReportSubscription,구독 신고
-Feature.Subscription.Action.SeeMore,
 Feature.Subscription.Action.Subscribe,
 Feature.Subscription.Action.SubscribePayAnotherWay,다른 방법으로 결제
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,신용카드 또는 체크카드로 구독
 Feature.Subscription.Action.SubscribeWithRobloxCredit,Roblox 크레딧으로 구독
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/월
 Feature.Subscription.Error.GenericSubscribeError,구독을 처리하는 중에 문제가 발생했습니다. 나중에 다시 시도하세요.
 Feature.Subscription.Footer.PurchasePromptLegalText,'구독'을 클릭하면 이용 약관에 동의하는 것으로 간주됩니다. 매월 자동으로 요금이 청구되며 언제든지 구독을 취소하실 수 있습니다.
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,자녀 보호 기능으로 설정된 월별 구매 한도에 도달했습니다. 다음 달까지 신규 구매가 불가합니다.
 Feature.Subscription.Message.ReportSubmitted,
 Feature.Subscription.Text.DisclaimerTextMonthly,매월 갱신됩니다. 언제든지 취소할 수 있습니다.
@@ -5999,6 +5993,7 @@ Feature.VirtualEvents.ShareModalCallToAction,채팅을 통해 공유...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,이 이벤트 공유
 Feature.VirtualEvents.UnfollowEvent,이벤트 언팔로우
+Feature.VotingPanel.Label.BuyGamePassMessage,투표하려면 먼저 이 패스를 보유해야 합니다.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

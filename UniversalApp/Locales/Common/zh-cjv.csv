@@ -348,7 +348,6 @@ Authentication.Login.Description.VerificationCodeSentTo,如果 Roblox 帐户存�
 Authentication.Login.Error.PasskeyOnlyAccount,你的帐户只设置了登录密码。请尝试使用你的通行密钥登录，或恢复你的帐户。
 Authentication.Login.Error.PlatformAccountConnectionFailure,无法验证平台帐户。请稍后重试。
 Authentication.Login.Header.LeaveAccountSetup,离开帐户设置页面？
-Authentication.Login.Header.SignInToAddProvider,登录并添加{provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,你已有帐户
 Authentication.Login.Heading.EnterYourCode,
 Authentication.Login.Heading.GetStarted,开始
@@ -2471,6 +2470,7 @@ Feature.Build.Action.DontAskAgain,不再询问
 Feature.Build.Action.DontShowAgain,不再显示
 Feature.Build.Action.EarnRobux,赚取 Robux
 Feature.Build.Action.Edit,编辑
+Feature.Build.Action.Files,
 Feature.Build.Action.HideAutosaved,隐藏自动保存版本
 Feature.Build.Action.KeepBuilding,
 Feature.Build.Action.ManageLimit,管理限额
@@ -2730,6 +2730,8 @@ Feature.Build.Label.DeveloperProducts,
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,易于阅读的结果
 Feature.Build.Label.Error,
+Feature.Build.Label.FileSizeKb,
+Feature.Build.Label.FileSizeMb,
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,免费
 Feature.Build.Label.FreeBuildUsage,免费 Build 使用额度
@@ -2909,6 +2911,7 @@ Feature.Build.Message.AdsStatsEmptyFree,投放免费广告，让更多人找到�
 Feature.Build.Message.AllFriendsAdded,你已邀请所有好友成为初期测试玩家。
 Feature.Build.Message.AnswerBuildQuestion,在下方回答 Build 的问题。
 Feature.Build.Message.AssetDetailsUnavailable,无法加载详细信息
+Feature.Build.Message.AttachmentsLoadFailed,
 Feature.Build.Message.AudienceIneligible,不具备面向此受众发布的资格
 Feature.Build.Message.BuildAccountBlocked,你的帐户目前无法使用 Build。
 Feature.Build.Message.BuildBusy,Build 忙碌中。请稍后重试。
@@ -2929,6 +2932,8 @@ Feature.Build.Message.ExpandAudience,在创作者中心扩大受众适用范围
 Feature.Build.Message.ExperiencesLoadFailed,无法加载体验
 Feature.Build.Message.FailedTitle,{TITLE}失败
 Feature.Build.Message.FailedWithTitle,失败：{TITLE}
+Feature.Build.Message.FileTypesNotSupported,
+Feature.Build.Message.FilesExceedSizeLimit,
 Feature.Build.Message.FinishedTitle,{TITLE}已完成
 Feature.Build.Message.FriendsLoadFailed,无法加载好友。请重试。
 Feature.Build.Message.GameNotCreated,你的游戏未创建。请重试。
@@ -2943,6 +2948,7 @@ Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} R
 Feature.Build.Message.LinkCopied,链接已复制到剪贴板。
 Feature.Build.Message.LoadingVersions,正在加载版本历史记录…
 Feature.Build.Message.MakeGamesByChatting,有游戏创意吗？很快，你只需聊天就能将它变为现实。
+Feature.Build.Message.MaxFiles,
 Feature.Build.Message.NoAssetsFound,这里尚无素材。
 Feature.Build.Message.NoCapturesAvailable,尚无截图
 Feature.Build.Message.NoDescriptionProvided,没有提供描述。
@@ -3717,7 +3723,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,不活跃的订阅
 Feature.DevSubs.Label.RenewalDate,续订日期：{date}
 Feature.DevSubs.Message.ConfirmCancellation,确定要取消订阅？
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount} / 月
-Feature.DeveloperProducts.Heading.Products,
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,名称可能包含私人信息
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,过去 7 天内你已更改过你的名称
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,名称含有不当内容，无法在 Roblox 使用
@@ -5824,16 +5829,12 @@ Feature.Squads.Label.WaitingForCombinedName,正在等待 {combinedName} 加入
 Feature.Squads.Label.WaitingForOthers,等待他人加入
 Feature.Squads.Label.WillYouJoinScheduledParty,你要加入“{displayName}”的 Party 吗？
 Feature.Squads.Label.YouJoinedFriendParty,你加入了“{combinedName}”的 Party
-Feature.Subscription.Action.ReportSubscription,报告订阅
-Feature.Subscription.Action.SeeMore,
 Feature.Subscription.Action.Subscribe,
 Feature.Subscription.Action.SubscribePayAnotherWay,以另一种方式支付
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,使用信用卡/借记卡订阅
 Feature.Subscription.Action.SubscribeWithRobloxCredit,使用 Roblox 点数订阅
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/月
 Feature.Subscription.Error.GenericSubscribeError,尝试订阅时出错。请稍后重试。
 Feature.Subscription.Footer.PurchasePromptLegalText,点按“订阅”，即表示你同意《使用条款》。系统将自动按月向你收取费用，你可以随时取消订阅。
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,你已达到家长控制中设置的每月购买限额。在下个月之前，你将无法进行新的购买。
 Feature.Subscription.Message.ReportSubmitted,举报已提交，我们的团队将很快对其进行审查。
 Feature.Subscription.Text.DisclaimerTextMonthly,每月续费。可随时取消。
@@ -6004,6 +6005,7 @@ Feature.VirtualEvents.ShareModalCallToAction,分享至聊天窗口...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,分享此活动
 Feature.VirtualEvents.UnfollowEvent,取消关注活动
+Feature.VotingPanel.Label.BuyGamePassMessage,你必须先拥有此游戏通行证才能投票。
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

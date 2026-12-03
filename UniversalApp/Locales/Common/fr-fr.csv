@@ -356,7 +356,6 @@ Authentication.Login.Description.VerificationCodeSentTo,"Si tu as déjà un comp
 Authentication.Login.Error.PasskeyOnlyAccount,Ton compte n'a qu'un passkey configuré pour te connecter. Essaie de te connecter avec ton mot de passe ou de récupérer ton compte.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Impossible de vérifier le compte de la plateforme. Réessayer plus tard.
 Authentication.Login.Header.LeaveAccountSetup,Quitter la configuration du compte ?
-Authentication.Login.Header.SignInToAddProvider,Connecte-toi pour ajouter {provider}
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Tu as déjà un compte
 Authentication.Login.Heading.EnterYourCode,Saisis ton code
 Authentication.Login.Heading.GetStarted,Commencer
@@ -3717,7 +3716,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,Abonnements inactifs
 Feature.DevSubs.Label.RenewalDate,Date de renouvellement: {date}
 Feature.DevSubs.Message.ConfirmCancellation,Es-tu sûr de vouloir annuler ton abonnement?
 Feature.DevSubs.UserManagement.MonthlyPrice,{robuxAmount} / mois
-Feature.DeveloperProducts.Heading.Products,Produits
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,Le nom peut contenir des informations privées
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,Ton nom a déjà été changé au cours des 7 derniers jours
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,Le nom n'est pas approprié pour Roblox
@@ -5816,16 +5814,12 @@ Feature.Squads.Label.WaitingForCombinedName,En attente de l'adhésion de {combin
 Feature.Squads.Label.WaitingForOthers,Attendre que d'autres te rejoignent
 Feature.Squads.Label.WillYouJoinScheduledParty,Veux-tu rejoindre la party de : {displayName} ?
 Feature.Squads.Label.YouJoinedFriendParty,Tu as rejoint la Party de {combinedName}
-Feature.Subscription.Action.ReportSubscription,Signaler l'abonnement
-Feature.Subscription.Action.SeeMore,En voir plus
 Feature.Subscription.Action.Subscribe,
 Feature.Subscription.Action.SubscribePayAnotherWay,Autre moyen de paiement
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,Abonne-toi avec une carte de crédit/débit
 Feature.Subscription.Action.SubscribeWithRobloxCredit,Abonne-toi avec du Crédit Roblox
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/mois
 Feature.Subscription.Error.GenericSubscribeError,Une erreur s'est produite lors de la tentative d'abonnement. Réessayer plus tard.
 Feature.Subscription.Footer.PurchasePromptLegalText,"En cliquant sur « S'abonner », tu acceptes les Conditions d'utilisation. L'abonnement est facturé automatiquement chaque mois. Tu peux l'annuler à tout moment."
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,Tu as atteint la limite d'achat mensuelle définie dans les Contrôles Parentaux. Tu ne peux pas effectuer de nouvel achat avant le mois prochain.
 Feature.Subscription.Message.ReportSubmitted,
 Feature.Subscription.Text.DisclaimerTextMonthly,Renouvelle mensuellement. Annuler à tout moment.
@@ -5996,6 +5990,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Partager via le tchat...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Partager cet événement
 Feature.VirtualEvents.UnfollowEvent,Ne plus suivre l'événement
+Feature.VotingPanel.Label.BuyGamePassMessage,Tu dois avoir ce passe avant de pouvoir voter.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,

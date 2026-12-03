@@ -356,7 +356,6 @@ Authentication.Login.Description.VerificationCodeSentTo,Bir Roblox hesabı varsa
 Authentication.Login.Error.PasskeyOnlyAccount,Hesabına yalnızca giriş yapmak için bir geçiş anahtarı ayarlanmış. Geçiş anahtarınla giriş yapmayı dene veya hesabını kurtar.
 Authentication.Login.Error.PlatformAccountConnectionFailure,Platform hesabı doğrulanamıyor. Lütfen daha sonra tekrar dene.
 Authentication.Login.Header.LeaveAccountSetup,Hesap kurulumundan ayrılmak mı istiyorsun?
-Authentication.Login.Header.SignInToAddProvider,{provider} eklemek için giriş yap
 Authentication.Login.Header.YouAlreadyHaveAnAccount,Zaten bir hesabın var
 Authentication.Login.Heading.EnterYourCode,Kodunu gir
 Authentication.Login.Heading.GetStarted,Başla
@@ -3673,7 +3672,6 @@ Feature.DevSubs.Label.InactiveSubscriptions,Etkin Olmayan Abonelikler
 Feature.DevSubs.Label.RenewalDate,Yenilenme tarihi: {date}
 Feature.DevSubs.Message.ConfirmCancellation,Aboneliğini iptal etmek istediğine emin misin?
 Feature.DevSubs.UserManagement.MonthlyPrice,Ayda {robuxAmount}
-Feature.DeveloperProducts.Heading.Products,Ürünler
 Feature.DisplayName.ErrorMessage.AgedUpNameContainPII,"Ad, özel bilgiler içerebilir"
 Feature.DisplayName.ErrorMessage.AgedUpNameHasChanged,Adın son 7 gün içinde zaten değiştirildi
 Feature.DisplayName.ErrorMessage.AgedUpNameInappropriate,"Ad, Roblox için uygun değil"
@@ -5772,16 +5770,12 @@ Feature.Squads.Label.WaitingForCombinedName,{combinedName} katılsın diye bekle
 Feature.Squads.Label.WaitingForOthers,Diğerlerinin katılması bekleniyor
 Feature.Squads.Label.WillYouJoinScheduledParty,{displayName} tarafından düzenlenen Partiye katılacak mısın?
 Feature.Squads.Label.YouJoinedFriendParty,{combinedName} adlı arkadaşının partisine katıldın
-Feature.Subscription.Action.ReportSubscription,Aboneliği Bildir
-Feature.Subscription.Action.SeeMore,Daha Fazlasını Gör
 Feature.Subscription.Action.Subscribe,
 Feature.Subscription.Action.SubscribePayAnotherWay,Başka bir yöntemle öde
 Feature.Subscription.Action.SubscribeWithCreditDebitCard,Kredi/banka kartı ile abone ol
 Feature.Subscription.Action.SubscribeWithRobloxCredit,Roblox Kredisi ile Abone Ol
-Feature.Subscription.Email.PricePerMonthLabel,{purchasePrice}/aylık
 Feature.Subscription.Error.GenericSubscribeError,Abone olmaya çalışırken bir şeyler ters gitti. Lütfen daha sonra tekrar dene.
 Feature.Subscription.Footer.PurchasePromptLegalText,"""Abone ol""a tıklayarak Kullanım Koşulları'nı kabul etmiş olursun. Sen iptal edene kadar her ay senden otomatik olarak ücret alınır."
-Feature.Subscription.Heading.Subscriptions,
 Feature.Subscription.Message.MonthlySpendRestrictionsMonthlyLimitExceed,Ebeveyn Denetimlerinde belirlenmiş olan aylık satın alım sınırına ulaştın. Gelecek aya kadar yeni bir satın alım işlemi yapamayacaksın.
 Feature.Subscription.Message.ReportSubmitted,
 Feature.Subscription.Text.DisclaimerTextMonthly,Aylık olarak yenilenir. İstediğin zaman iptal edebilirsin.
@@ -5952,6 +5946,7 @@ Feature.VirtualEvents.ShareModalCallToAction,Sohbet yoluyla Paylaş...
 Feature.VirtualEvents.ShareModalLinkCopy,
 Feature.VirtualEvents.ShareModalTitle,Bu Etkinliği Paylaş
 Feature.VirtualEvents.UnfollowEvent,Etkinliği Takip Etmeyi Bırak
+Feature.VotingPanel.Label.BuyGamePassMessage,Oy verebilmen için bu bilete sahip olman gerekiyor.
 Features.Transfers.Action.BuyRobux,
 Features.Transfers.Action.Continue,
 Features.Transfers.Action.Ok,
