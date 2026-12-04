@@ -3,6 +3,7 @@ local Parent = Moments.Parent
 local _ = require(Parent.HttpClient)
 local EventNames = require(Parent.MomentsCommon).Analytics.EventNames
 local _ = require(Moments.Components.Comments.createCommentsAnalyticsSession)
+local _ = require(Moments.Components.Comments.createCommentsRecommendationSession)
 local GetCommentsFailureReasonModule = require(Moments.Analytics.getCommentsFailureReason)
 local MomentsCommentsModule = require(Parent.DataHydration.MomentsComments)
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
@@ -16,6 +17,8 @@ local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsCommentActionsRealtimeModule = require(Moments.Flags.FFlagMomentsCommentActionsRealtime)
 local FFlagMomentsCommentsCountAnalyticsModule = require(Moments.Flags.FFlagMomentsCommentsCountAnalytics)
 local FFlagMomentsCommentDeepLinks = SharedFlagsModule.FFlagMomentsCommentDeepLinks
+local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
+local MomentsResolveEmoteIdModule = if FFlagMomentsCommentLevelEventsModule then require(Parent.DataHydration.MomentsResolveEmoteId) else nil
 local _ = require(Moments.Stores.GetCommentReactionsStore.createCommentReactionsStore)
 local LoadStatus = require(Moments.Components.Comments.GetCommentCollectionStore.CommentCollectionTypes).LoadStatus
 local list = { 250, 500 }
@@ -197,7 +200,7 @@ end
 local function noOp() end
 
 return function(p1)
-	-- upvalues: MomentsCommentsModule (copy), defaultSchedule (copy), defaultReadStatusCode (copy), defaultReadRetryAfter (copy), SignalsModule (copy), parseHttpDateMs (copy), LoadStatus (copy), SignalsExperimentalModule (copy), config (copy), config2 (copy), FFlagMomentsCommentActionsRealtimeModule (copy), observeRequest (copy), GetCommentsFailureReasonModule (copy), list (copy), FFlagMomentsComments (copy), EventNames (copy), FFlagMomentsCommentsCountAnalyticsModule (copy), FFlagMomentsCommentDeepLinks (copy), config1 (copy), rejectReactionMutation (copy), noOp (copy)
+	-- upvalues: MomentsCommentsModule (copy), defaultSchedule (copy), defaultReadStatusCode (copy), defaultReadRetryAfter (copy), SignalsModule (copy), parseHttpDateMs (copy), LoadStatus (copy), MomentsResolveEmoteIdModule (copy), SignalsExperimentalModule (copy), config (copy), config2 (copy), FFlagMomentsCommentActionsRealtimeModule (copy), observeRequest (copy), FFlagMomentsCommentLevelEventsModule (copy), GetCommentsFailureReasonModule (copy), list (copy), FFlagMomentsComments (copy), EventNames (copy), FFlagMomentsCommentsCountAnalyticsModule (copy), FFlagMomentsCommentDeepLinks (copy), config1 (copy), rejectReactionMutation (copy), noOp (copy)
 	local CollectionStore = p1.collectionStore
 	local CommentsStore = p1.commentsStore
 	local ReactionStore = p1.reactionStore
@@ -222,9 +225,9 @@ return function(p1)
 	local T = {}
 	local t1 = {}
 	local FeedItemIds = {}
-	local Callback1: (() -> ())? = nil
-	local Signal, Signal2 = SignalsModule.createSignal(0)
 	local Callback: (() -> ())? = nil
+	local Signal, Signal2 = SignalsModule.createSignal(0)
+	local Callback1: (() -> ())? = nil
 	local OwnerGeneration = CommentsStore.getOwnerGeneration(false)
 	local Flag = false
 	local CommentPostedCallback = nil
@@ -324,7 +327,7 @@ return function(p1)
 	end
 	
 	local function clearReactionState()
-		-- upvalues: t (copy), cancelReactionRequest (copy), t1 (copy), Callback1 (ref), FeedItemIds (copy), ReactionStore (copy)
+		-- upvalues: t (copy), cancelReactionRequest (copy), t1 (copy), Callback (ref), FeedItemIds (copy), ReactionStore (copy)
 		local List = {}
 		
 		for i in t do
@@ -346,9 +349,9 @@ return function(p1)
 				Entry()
 			end
 		end
-		if Callback1 ~= nil then
-			Callback1()
-			Callback1 = nil
+		if Callback ~= nil then
+			Callback()
+			Callback = nil
 		end
 		table.clear(FeedItemIds)
 		ReactionStore.clear()
@@ -378,7 +381,7 @@ return function(p1)
 	end
 	
 	local function setReactionCooldown(p2)
-		-- upvalues: NowMs (copy), ReactionStore (copy), parseHttpDateMs (upval), Callback1 (ref), Schedule (copy)
+		-- upvalues: NowMs (copy), ReactionStore (copy), parseHttpDateMs (upval), Callback (ref), Schedule (copy)
 		local NowMsResult: number = NowMs()
 		local CooldownUntilMs: number = ReactionStore.getCooldownUntilMs(false)
 		local v3 = nil
@@ -398,12 +401,12 @@ return function(p1)
 		local Largest = math.max(CooldownUntilMs, NowMsResult + v3)
 		ReactionStore.setCooldownUntilMs(Largest)
 		
-		if Callback1 ~= nil then
-			Callback1()
+		if Callback ~= nil then
+			Callback()
 		end
-		Callback1 = Schedule(math.max(0, Largest - NowMsResult), function()
-			-- upvalues: Callback1 (upval), ReactionStore (upval), Largest (copy)
-			Callback1 = nil
+		Callback = Schedule(math.max(0, Largest - NowMsResult), function()
+			-- upvalues: Callback (upval), ReactionStore (upval), Largest (copy)
+			Callback = nil
 			
 			if ReactionStore.getCooldownUntilMs(false) == Largest then
 				ReactionStore.setCooldownUntilMs(0)
@@ -412,16 +415,16 @@ return function(p1)
 	end
 	
 	local _ = function()
-		-- upvalues: Callback (ref), Signal2 (copy)
-		if Callback ~= nil then
-			Callback()
-			Callback = nil
+		-- upvalues: Callback1 (ref), Signal2 (copy)
+		if Callback1 ~= nil then
+			Callback1()
+			Callback1 = nil
 		end
 		Signal2(0)
 	end
 	
 	local function setPostCooldown(p2)
-		-- upvalues: NowMs (copy), Signal (copy), parseHttpDateMs (upval), Signal2 (copy), Callback (ref), Schedule (copy)
+		-- upvalues: NowMs (copy), Signal (copy), parseHttpDateMs (upval), Signal2 (copy), Callback1 (ref), Schedule (copy)
 		local NowMsResult: number = NowMs()
 		local SignalResult: number = Signal(false)
 		local v3 = nil
@@ -441,12 +444,12 @@ return function(p1)
 		local Largest = math.max(SignalResult, NowMsResult + v3)
 		Signal2(Largest)
 		
-		if Callback ~= nil then
-			Callback()
+		if Callback1 ~= nil then
+			Callback1()
 		end
-		Callback = Schedule(math.max(0, Largest - NowMsResult), function()
-			-- upvalues: Callback (upval), Signal (upval), Largest (copy), Signal2 (upval)
-			Callback = nil
+		Callback1 = Schedule(math.max(0, Largest - NowMsResult), function()
+			-- upvalues: Callback1 (upval), Signal (upval), Largest (copy), Signal2 (upval)
+			Callback1 = nil
 			
 			if Signal(false) == Largest then
 				Signal2(0)
@@ -455,7 +458,7 @@ return function(p1)
 	end
 	
 	local _ = function(): boolean
-		-- upvalues: Signal (copy), NowMs (copy), Callback (ref), Signal2 (copy)
+		-- upvalues: Signal (copy), NowMs (copy), Callback1 (ref), Signal2 (copy)
 		local SignalResult = Signal(false)
 		
 		if SignalResult == 0 then
@@ -464,9 +467,9 @@ return function(p1)
 		if NowMs() < SignalResult then
 			return true
 		end
-		if Callback ~= nil then
-			Callback()
-			Callback = nil
+		if Callback1 ~= nil then
+			Callback1()
+			Callback1 = nil
 		end
 		Signal2(0)
 		
@@ -499,6 +502,30 @@ return function(p1)
 		local v3 = v1
 		
 		return if p1.getAnalyticsSession == nil or v3 == nil or v3.feedItemId ~= FeedItemId then nil else p1.getAnalyticsSession(FeedItemId, v3.sessionId)
+	end
+	
+	local _ = function(FeedItemId)
+		-- upvalues: v1 (ref), p1 (copy)
+		local v3 = v1
+		
+		return if p1.getCommentActionLogger == nil or v3 == nil or v3.feedItemId ~= FeedItemId then nil else p1.getCommentActionLogger(FeedItemId, v3.sessionId)
+	end
+	
+	local function logConfirmedReaction(p2, Verb, Callback: (any, any, any, any) -> ())
+		-- upvalues: CatalogStore (copy), MomentsResolveEmoteIdModule (upval), CommentsStore (copy)
+		if Callback == nil then return end
+		local ReactionTypeForEmoteIdResult = nil
+		local GetCachedEmojiCatalog = if CatalogStore == nil then nil else CatalogStore.getCachedEmojiCatalog
+		
+		if GetCachedEmojiCatalog ~= nil then
+			local CachedEmojiCatalog = GetCachedEmojiCatalog(false)
+			
+			if CachedEmojiCatalog.source == "cache" and CachedEmojiCatalog.status == "Ready" then
+				ReactionTypeForEmoteIdResult = MomentsResolveEmoteIdModule.reactionTypeForEmoteId(CachedEmojiCatalog.emojis, p2.emoteId)
+			end
+		end
+		local DataResult = CommentsStore.getCachedComment(p2.commentId).data(false)
+		Callback(p2.commentId, if Verb == "PUT" then "REACTION_ADD" else "REACTION_REMOVE", ReactionTypeForEmoteIdResult, DataResult ~= nil and DataResult.isAuthoredByViewer)
 	end
 	
 	local _ = function(p2, p3, Status, FailureReason)
@@ -650,8 +677,8 @@ return function(p1)
 	
 	local _ = nil
 	
-	local function v106(p2)
-		-- upvalues: Flag (ref), t (copy), CommentsStore (copy), ReactionStore (copy), rollbackReaction (copy), NowMs (copy), Schedule (copy), v106 (ref), t1 (copy), FeedItemIds (copy), ReadRetryAfter (copy), PutReaction (copy), DeleteReaction (copy), p1 (copy), FFlagMomentsCommentActionsRealtimeModule (upval), observeRequest (upval), commitProjectedReaction (copy), ReadStatusCode (copy), MomentsCommentsModule (upval), GetCommentsFailureReasonModule (upval), setReactionCooldown (copy), list (upval), applyTerminalFailure (copy)
+	local function v111(p2)
+		-- upvalues: Flag (ref), t (copy), CommentsStore (copy), ReactionStore (copy), rollbackReaction (copy), NowMs (copy), Schedule (copy), v111 (ref), t1 (copy), FeedItemIds (copy), ReadRetryAfter (copy), PutReaction (copy), DeleteReaction (copy), p1 (copy), FFlagMomentsCommentActionsRealtimeModule (upval), observeRequest (upval), FFlagMomentsCommentLevelEventsModule (upval), logConfirmedReaction (copy), commitProjectedReaction (copy), ReadStatusCode (copy), MomentsCommentsModule (upval), GetCommentsFailureReasonModule (upval), setReactionCooldown (copy), list (upval), applyTerminalFailure (copy)
 		if Flag or t[p2.commentId] ~= p2 or CommentsStore.getOwnerGeneration(false) ~= p2.ownerGeneration or ReactionStore.getIntent(p2.commentId, false) == nil then return end
 		if not p2.syncIsUncertain and p2.desiredEmoteId == p2.syncedEmoteId then
 			t[p2.commentId] = nil
@@ -668,9 +695,9 @@ return function(p1)
 			
 			if NowMsResult - p2.startedAtMs + CooldownUntilMsDelta <= 2000 then
 				p2.cancelRetry = Schedule(CooldownUntilMsDelta, function()
-					-- upvalues: p2 (copy), v106 (upval)
+					-- upvalues: p2 (copy), v111 (upval)
 					p2.cancelRetry = nil
-					v106(p2)
+					v111(p2)
 				end)
 				
 				return
@@ -739,6 +766,7 @@ return function(p1)
 				local Generation2 = p2.generation
 				local DesiredEmoteId = p2.desiredEmoteId
 				local Verb = p2.verb
+				local LogCommentAction = p2.logCommentAction
 				local StatusCode = nil
 				local v3 = nil
 				local v4 = (if Verb == "PUT" then PutReaction else DeleteReaction)(p2.feedItemId, p2.commentId, p2.emoteId, p1.network, {
@@ -762,7 +790,7 @@ return function(p1)
 					end
 				end
 				p2.cancelRequest = observeRequest(v4, function(p3)
-					-- upvalues: Flag (upval), t (upval), p2 (copy), CommentsStore (upval), FFlagMomentsCommentActionsRealtimeModule (upval), Verb (copy), DesiredEmoteId (copy), Generation2 (copy), commitProjectedReaction (upval), t1 (upval), Schedule (upval), ReactionStore (upval), FeedItemIds (upval), v106 (upval), ReadStatusCode (upval), StatusCode (ref), MomentsCommentsModule (upval), GetCommentsFailureReasonModule (upval), rollbackReaction (upval), setReactionCooldown (upval), v3 (ref), list (upval), NowMs (upval), applyTerminalFailure (upval)
+					-- upvalues: Flag (upval), t (upval), p2 (copy), CommentsStore (upval), FFlagMomentsCommentActionsRealtimeModule (upval), Verb (copy), FFlagMomentsCommentLevelEventsModule (upval), logConfirmedReaction (upval), LogCommentAction (copy), DesiredEmoteId (copy), Generation2 (copy), commitProjectedReaction (upval), t1 (upval), Schedule (upval), ReactionStore (upval), FeedItemIds (upval), v111 (upval), ReadStatusCode (upval), StatusCode (ref), MomentsCommentsModule (upval), GetCommentsFailureReasonModule (upval), rollbackReaction (upval), setReactionCooldown (upval), v3 (ref), list (upval), NowMs (upval), applyTerminalFailure (upval)
 					if Flag or t[p2.commentId] ~= p2 or CommentsStore.getOwnerGeneration(false) ~= p2.ownerGeneration then return end
 					p2.cancelRequest = nil
 					
@@ -775,6 +803,9 @@ return function(p1)
 								action = if Verb == "PUT" then "add" else "remove"
 							})
 						end
+					end
+					if FFlagMomentsCommentLevelEventsModule and p3.status == "succeeded" then
+						logConfirmedReaction(p2, Verb, LogCommentAction)
 					end
 					if p3.status == "succeeded" then
 						p2.syncedEmoteId = DesiredEmoteId
@@ -826,7 +857,7 @@ return function(p1)
 									return
 								end
 							elseif p2.readyToCommit then
-								v106(p2)
+								v111(p2)
 							end
 							return
 						end
@@ -872,11 +903,11 @@ return function(p1)
 							
 							if p2.attempt <= 2 and (Entry1 ~= nil and NowMs() - p2.startedAtMs + Entry1 <= 2000) then
 								p2.cancelRetry = Schedule(Entry1, function()
-									-- upvalues: p2 (upval), t (upval), CommentsStore (upval), v106 (upval)
+									-- upvalues: p2 (upval), t (upval), CommentsStore (upval), v111 (upval)
 									p2.cancelRetry = nil
 									
 									if t[p2.commentId] == p2 and CommentsStore.getOwnerGeneration(false) == p2.ownerGeneration then
-										v106(p2)
+										v111(p2)
 									end
 								end)
 								
@@ -904,7 +935,7 @@ return function(p1)
 							
 							return
 						elseif p2.readyToCommit then
-							v106(p2)
+							v111(p2)
 						end
 					end
 				end)
@@ -913,7 +944,7 @@ return function(p1)
 	end
 	
 	local function scheduleReactionCommit(p2)
-		-- upvalues: ReactionDebounceMs (copy), v106 (ref), Schedule (copy), Flag (ref), t (copy)
+		-- upvalues: ReactionDebounceMs (copy), v111 (ref), Schedule (copy), Flag (ref), t (copy)
 		if p2.cancelDebounce ~= nil then
 			p2.cancelDebounce()
 			p2.cancelDebounce = nil
@@ -922,14 +953,14 @@ return function(p1)
 		
 		if ReactionDebounceMs > 0 then
 			p2.cancelDebounce = Schedule(ReactionDebounceMs, function()
-				-- upvalues: p2 (copy), Flag (upval), t (upval), v106 (upval)
+				-- upvalues: p2 (copy), Flag (upval), t (upval), v111 (upval)
 				p2.cancelDebounce = nil
 				
 				if Flag or t[p2.commentId] ~= p2 then return end
 				p2.readyToCommit = true
 				
 				if p2.cancelRequest == nil and p2.cancelRetry == nil then
-					v106(p2)
+					v111(p2)
 				end
 			end)
 			
@@ -938,12 +969,12 @@ return function(p1)
 		p2.readyToCommit = true
 		
 		if p2.cancelRequest == nil and p2.cancelRetry == nil then
-			v106(p2)
+			v111(p2)
 		end
 	end
 	
 	local function beginReactionMutation(FeedItemId, Key, EmoteId, p2, DesiredEmoteId, Verb, SyncedEmoteId): boolean
-		-- upvalues: Flag (ref), ReactionStore (copy), NowMs (copy), t1 (copy), t (copy), CommentsStore (copy), FFlagMomentsCommentActionsRealtimeModule (upval), v1 (ref), p1 (copy), FeedItemIds (copy), scheduleReactionCommit (copy)
+		-- upvalues: Flag (ref), ReactionStore (copy), NowMs (copy), t1 (copy), t (copy), CommentsStore (copy), FFlagMomentsCommentActionsRealtimeModule (upval), v1 (ref), p1 (copy), FFlagMomentsCommentLevelEventsModule (upval), FeedItemIds (copy), scheduleReactionCommit (copy)
 		if Flag or ReactionStore.getRestriction(FeedItemId, Key, false) ~= nil then
 			return false
 		end
@@ -999,6 +1030,10 @@ return function(p1)
 		if FFlagMomentsCommentActionsRealtimeModule then
 			local v3 = v1
 			Entry1.analyticsSession = if p1.getAnalyticsSession == nil or v3 == nil or v3.feedItemId ~= FeedItemId then nil else p1.getAnalyticsSession(FeedItemId, v3.sessionId)
+		end
+		if FFlagMomentsCommentLevelEventsModule then
+			local v4 = v1
+			Entry1.logCommentAction = if p1.getCommentActionLogger == nil or v4 == nil or v4.feedItemId ~= FeedItemId then nil else p1.getCommentActionLogger(FeedItemId, v4.sessionId)
 		end
 		FeedItemIds[Key] = FeedItemId
 		scheduleReactionCommit(Entry1)
@@ -1583,7 +1618,7 @@ return function(p1)
 	end
 	
 	local Effect = SignalsModule.createEffect(function(p3)
-		-- upvalues: CommentsStore (copy), OwnerGeneration (ref), FFlagMomentsComments (upval), CommentPostedCallback (ref), v1 (ref), v2 (ref), EventNames (upval), AnalyticsSession (ref), T (ref), clearReactionState (copy), Callback (ref), Signal2 (copy), CollectionStore (copy)
+		-- upvalues: CommentsStore (copy), OwnerGeneration (ref), FFlagMomentsComments (upval), CommentPostedCallback (ref), v1 (ref), v2 (ref), EventNames (upval), AnalyticsSession (ref), T (ref), clearReactionState (copy), Callback1 (ref), Signal2 (copy), CollectionStore (copy)
 		local OwnerGeneration1 = CommentsStore.getOwnerGeneration(p3)
 		
 		if OwnerGeneration1 == OwnerGeneration then return end
@@ -1632,9 +1667,9 @@ return function(p1)
 			clearReactionState()
 		end
 		if FFlagMomentsComments then
-			if Callback ~= nil then
-				Callback()
-				Callback = nil
+			if Callback1 ~= nil then
+				Callback1()
+				Callback1 = nil
 			end
 			Signal2(0)
 		end
@@ -1745,7 +1780,7 @@ return function(p1)
 			end
 		end,
 		submitComment = function(FeedItemId, SessionId, p4)
-			-- upvalues: v1 (ref), Flag (ref), CommentsStore (copy), v2 (ref), CollectionStore (copy), FFlagMomentsComments (upval), Signal (copy), NowMs (copy), Callback (ref), Signal2 (copy), p1 (copy), AnalyticsSession (ref), CommentPostedCallback (ref), startPendingPost (copy)
+			-- upvalues: v1 (ref), Flag (ref), CommentsStore (copy), v2 (ref), CollectionStore (copy), FFlagMomentsComments (upval), Signal (copy), NowMs (copy), Callback1 (ref), Signal2 (copy), p1 (copy), AnalyticsSession (ref), CommentPostedCallback (ref), startPendingPost (copy)
 			local v7 = v1
 			local v8 = if Flag or v7 == nil or v7.feedItemId ~= FeedItemId or v7.sessionId ~= SessionId or v7.ownerGeneration ~= CommentsStore.getOwnerGeneration(false) or v7.refCount == 0 then nil else v7
 			
@@ -1761,9 +1796,9 @@ return function(p1)
 				elseif NowMs() < SignalResult then
 					Flag1 = true
 				else
-					if Callback ~= nil then
-						Callback()
-						Callback = nil
+					if Callback1 ~= nil then
+						Callback1()
+						Callback1 = nil
 					end
 					Signal2(0)
 					Flag1 = false
@@ -1787,7 +1822,7 @@ return function(p1)
 			return (startPendingPost(v8, FeedItemId, SessionId, PendingSubmission))
 		end,
 		retryPendingSubmission = function(FeedItemId, SessionId)
-			-- upvalues: v1 (ref), Flag (ref), CommentsStore (copy), v2 (ref), CollectionStore (copy), FFlagMomentsComments (upval), Signal (copy), NowMs (copy), Callback (ref), Signal2 (copy), startPendingPost (copy)
+			-- upvalues: v1 (ref), Flag (ref), CommentsStore (copy), v2 (ref), CollectionStore (copy), FFlagMomentsComments (upval), Signal (copy), NowMs (copy), Callback1 (ref), Signal2 (copy), startPendingPost (copy)
 			local v7 = v1
 			local v8 = if Flag or v7 == nil or v7.feedItemId ~= FeedItemId or v7.sessionId ~= SessionId or v7.ownerGeneration ~= CommentsStore.getOwnerGeneration(false) or v7.refCount == 0 then nil else v7
 			
@@ -1808,9 +1843,9 @@ return function(p1)
 				elseif NowMs() < SignalResult then
 					Flag1 = true
 				else
-					if Callback ~= nil then
-						Callback()
-						Callback = nil
+					if Callback1 ~= nil then
+						Callback1()
+						Callback1 = nil
 					end
 					Signal2(0)
 					Flag1 = false
@@ -1845,19 +1880,19 @@ return function(p1)
 		ensureReactionPresent = if FFlagMomentsComments then ensureReactionPresent else rejectReactionMutation,
 		ensureReactionAbsent = if FFlagMomentsComments then ensureReactionAbsent else rejectReactionMutation,
 		clearReactionState = if FFlagMomentsComments then clearReactionState else noOp,
-		deleteComment = function(FeedItemId, Key, Callback2, Callback): boolean
+		deleteComment = function(FeedItemId, Key, Callback2, Callback1): boolean
 			-- upvalues: Flag (ref), T (ref), CommentsStore (copy), FFlagMomentsComments (upval), p1 (copy), v1 (ref), FFlagMomentsCommentActionsRealtimeModule (upval), DeleteComment (copy), observeRequest (upval), MomentsCommentsModule (upval), ReadStatusCode (copy), GetCommentsFailureReasonModule (upval), removeDeletedComment (copy)
 			if Flag or T[Key] ~= nil then
 				return false
 			end
 			local OwnerGeneration = CommentsStore.getOwnerGeneration(false)
-			local Callback1 = nil
+			local Callback = nil
 			
 			if FFlagMomentsComments and p1.getCommentDeletedCallback ~= nil then
 				local v7 = v1
 				
 				if v7 ~= nil and v7.feedItemId == FeedItemId then
-					Callback1 = p1.getCommentDeletedCallback(FeedItemId, v7.sessionId)
+					Callback = p1.getCommentDeletedCallback(FeedItemId, v7.sessionId)
 				end
 			end
 			local AnalyticsSession = nil
@@ -1874,7 +1909,7 @@ return function(p1)
 			local config = { cancel = function() end }
 			T[Key] = config
 			config.cancel = observeRequest(DeleteCommentResult, function(p4)
-				-- upvalues: T (upval), Key (copy), config (copy), Flag (upval), CommentsStore (upval), OwnerGeneration (copy), MomentsCommentsModule (upval), ReadStatusCode (upval), FFlagMomentsCommentActionsRealtimeModule (upval), AnalyticsSession (ref), GetCommentsFailureReasonModule (upval), removeDeletedComment (upval), FeedItemId (copy), FFlagMomentsComments (upval), Callback (copy), Callback2 (copy), Callback1 (ref)
+				-- upvalues: T (upval), Key (copy), config (copy), Flag (upval), CommentsStore (upval), OwnerGeneration (copy), MomentsCommentsModule (upval), ReadStatusCode (upval), FFlagMomentsCommentActionsRealtimeModule (upval), AnalyticsSession (ref), GetCommentsFailureReasonModule (upval), removeDeletedComment (upval), FeedItemId (copy), FFlagMomentsComments (upval), Callback1 (copy), Callback2 (copy), Callback (ref)
 				if T[Key] ~= config then return end
 				T[Key] = nil
 				
@@ -1898,14 +1933,14 @@ return function(p1)
 				if p4.status == "succeeded" or IsStatusCodeMatch then
 					removeDeletedComment(FeedItemId, Key, OwnerGeneration)
 					
-					if FFlagMomentsComments and p4.status == "succeeded" and Callback ~= nil then
-						Callback()
+					if FFlagMomentsComments and p4.status == "succeeded" and Callback1 ~= nil then
+						Callback1()
 					end
 				elseif Callback2 ~= nil then
 					Callback2()
 				end
-				if FFlagMomentsComments and p4.status == "succeeded" and Callback1 ~= nil then
-					Callback1()
+				if FFlagMomentsComments and p4.status == "succeeded" and Callback ~= nil then
+					Callback()
 				end
 			end)
 			
@@ -1969,7 +2004,7 @@ return function(p1)
 			end
 		end,
 		dispose = function()
-			-- upvalues: Flag (ref), Effect (copy), FFlagMomentsComments (upval), CommentPostedCallback (ref), v1 (ref), v2 (ref), CommentsStore (copy), EventNames (upval), AnalyticsSession (ref), T (ref), clearReactionState (copy), Callback (ref), Signal2 (copy), CollectionStore (copy)
+			-- upvalues: Flag (ref), Effect (copy), FFlagMomentsComments (upval), CommentPostedCallback (ref), v1 (ref), v2 (ref), CommentsStore (copy), EventNames (upval), AnalyticsSession (ref), T (ref), clearReactionState (copy), Callback1 (ref), Signal2 (copy), CollectionStore (copy)
 			if Flag then return end
 			Flag = true
 			Effect()
@@ -2017,9 +2052,9 @@ return function(p1)
 				clearReactionState()
 			end
 			if FFlagMomentsComments then
-				if Callback ~= nil then
-					Callback()
-					Callback = nil
+				if Callback1 ~= nil then
+					Callback1()
+					Callback1 = nil
 				end
 				Signal2(0)
 			end

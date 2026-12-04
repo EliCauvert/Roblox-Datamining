@@ -193,7 +193,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,头部笼架未紧�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,修改后的外部笼架顶点中有 {irrelevant_percent}% 未覆盖配饰。请调整笼架，使其更贴合配饰形状。
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,“{cage_name}”的 UV 值不正确。其中有 {incorrect_uv_count} 个错误 UV（{unreferenced_vertex_count} 个未引用，{non_template_uv_count} 个非模板，{duplicate_mapping_count} 个重复映射），{unmatched_template_count} 个未匹配的模板顶点。
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,“{partName}”有 {degenerate_triangle_percent}% 的退化三角形。
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,动态头部存在表情质量问题。屏幕上的左眼（可视化插件中头部左侧的红点）闭合：{left_eye_close}；屏幕上的右眼（可视化插件中头部右侧的蓝点）闭合：{right_eye_close}；嘴部张开（可视化插件中的绿点）：{mouth_open}；高兴：{is_happy}；悲伤：{is_sad}。
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,接头配置异常。接头总数：{joint_number}；左手接头：{left_hand_joint_number}；右手接头：{right_hand_joint_number}。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,在总计 {num_disconnected_components} 个组件中，“{partName}”有 {num_small_volume_islands} 个小的不相连网格孤岛。请移除浮动几何体。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,“{partName}”包含非流形几何体。请检查是否存在非平面面、自相交表面或由两个以上面共用的边。
@@ -560,7 +560,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,以开始游戏
 CommonUI.Features.Label.CreateGames,创作
 CommonUI.Features.Label.DevSubs,订阅
 CommonUI.Features.Label.Friends,
-CommonUI.Features.Label.Game,作品
 CommonUI.Features.Label.Games,游戏
 CommonUI.Features.Label.GiftCards,购买礼品卡
 CommonUI.Features.Label.Groups,社区
@@ -614,11 +613,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,Roblox 不久后将不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
-CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,Roblox 不久后将不再支持 iOS {currentOsVersion}。请将你的设备升级至 iOS {minimumOsVersion} 或更高版本，以继续在 Roblox 上游玩。
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,从 2026 年 6 月 5 日起，Roblox 将不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
-CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,从 {date}开始，Roblox 将不再支持 iOS {currentOsVersion}。请将你的设备升级至 iOS {minimumOsVersion} 或更高版本，以继续在 Roblox 上游玩。
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox 不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
-CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox 已不再支持 iOS {currentOsVersion}。请将你的设备升级至 iOS {minimumOsVersion} 或更高版本，以继续在 Roblox 上游玩。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,请安装并玩新发布的 PlayStation®5 版 Roblox。自 {date}起，PlayStation®5 版玩家将无法再玩 PlayStation®4 版 Roblox。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox 现已在 PlayStation®5 上推出
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,PlayStation®5 不再支持 PlayStation®4 版 Roblox。若要继续游玩，请下载新的 PlayStation®5 版 Roblox App。
@@ -634,6 +633,7 @@ CommonUI.UserAgreements.Popup.Agreement.TransferPersonalInformationPolicy,个人
 CommonUI.UserAgreements.Popup.DefaultAgreementTitle,更新协议
 CommonUI.UserAgreements.Popup.TitleOnWebview,
 CoreScripts.Ads.Action.Close,
+CoreScripts.Ads.Action.GoAdFree,无广告体验
 CoreScripts.Ads.Action.Watch,观看
 CoreScripts.Ads.ImmersiveBrandedAds.WhyThisAd,此体验中的用户可以看到这则非个性化广告。此广告由广告主“{AdvertiserName}”付费。
 CoreScripts.Ads.Label.IllegalContentReportingLink,举报非法内容或对儿童有害的内容
@@ -643,6 +643,7 @@ CoreScripts.Ads.Label.InExperienceDisclosureStatic,Roblox 不会使用行为信�
 CoreScripts.Ads.Label.InappropriateAd,不当广告
 CoreScripts.Ads.Label.InterstitialAdDisclosure,你看到的这个广告基于非个性化因素（可能包括设备信息、地理位置和年龄）推送，旨在向你展示适当的内容。如需修改广告偏好设置，请访问帐户设置下的“隐私和内容成熟度”页面。
 CoreScripts.Ads.Label.InterstitialAdPaidForBy,此赞助内容由{PayerName}付费。
+CoreScripts.Ads.Label.InterstitialEndCardAutoJoin,游戏将在 {RBX_NUMBER} 秒后自动加入
 CoreScripts.Ads.Label.InterstitialLeaveWarning,你可能会断开与当前体验的连接，也无法重新加入好友所在的服务器。
 CoreScripts.Ads.Label.ReportAd,举报广告
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,这是测试广告。真实广告将在你的体验中显示。
@@ -650,6 +651,7 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,你马上就要获得奖励�
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,这是测试广告。你的体验不符合条件，因此不会显示真实广告。
 CoreScripts.Ads.Label.SkipAd,跳过广告
 CoreScripts.Ads.Label.SkipIn,{RBX_NUMBER} 后可跳过
+CoreScripts.Ads.Label.SkipToGameIn,
 CoreScripts.Ads.Label.SponsoredAds,赞助
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,推广体验由创作者付费。对于欧盟用户，系统可能会根据设备类型、位置和受众特征等一般信息来向你显示广告。对于欧盟外的用户，系统可能还会根据其他信息来显示广告。
 CoreScripts.Ads.Label.Teleporting,传送中...
@@ -1348,7 +1350,7 @@ CoreScripts.TopBar.ControlMessageSound,声音追踪
 CoreScripts.TopBar.DynamicAvatarMissingErrorBody,“虚拟形象”>“自定义”>“头部与身体”
 CoreScripts.TopBar.DynamicAvatarMissingErrorHeader,装备动态头部来眨眼！
 CoreScripts.TopBar.Emotes,动作
-CoreScripts.TopBar.GameNamePlaceHolder,
+CoreScripts.TopBar.GameNamePlaceHolder,作品
 CoreScripts.TopBar.HideChat,隐藏聊天窗口
 CoreScripts.TopBar.Inventory,
 CoreScripts.TopBar.JoinVoice,获取语音聊天
@@ -1982,6 +1984,14 @@ Feature.Avatar.Message.LCSortUnequipBody,是否确定要解除装备道具？
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,未装备层叠妆容道具，装备后即可编辑。
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,你尚未应用你的调整。是否确定要离开？
 Feature.Avatar.Message.LeavingComposerWithoutSave,如果你离开，你所做的更改将不会被保存。
+Feature.Avatar.Message.LookApiAvatarHashModerated,
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,
+Feature.Avatar.Message.LookApiInvalidOutfit,
+Feature.Avatar.Message.LookApiInvalidOwnership,
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,
+Feature.Avatar.Message.LookApiUnownedBackground,
+Feature.Avatar.Message.LookApiUnownedEmote,
 Feature.Avatar.Message.LooksAvatarSaved,你可以在自定义中编辑虚拟形象名称
 Feature.Avatar.Message.LooksCharacterSaved,你可以随时在自定义选项中编辑你的角色名称
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,网络错误，请稍后重试
@@ -2127,6 +2137,9 @@ Feature.AvatarWorkshop.Heading.AddAvatar,添加虚拟形象？
 Feature.AvatarWorkshop.Heading.Customize,
 Feature.AvatarWorkshop.Heading.YourAvatars,你的虚拟形象
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
+Feature.AvatarWorkshop.Message.AvatarAdded,
+Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,
+Feature.AvatarWorkshop.Message.CannotShowAvatarParts,
 Feature.AvatarWorkshop.Message.LoadItemsError,加载你的道具时出现问题。
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,无法加载更多道具。
 Feature.AvatarWorkshop.Message.NoItemsOwned,你在这里还没有任何道具。
@@ -2171,7 +2184,7 @@ Feature.Build.Action.DontAskAgain,不再询问
 Feature.Build.Action.DontShowAgain,不再显示
 Feature.Build.Action.EarnRobux,赚取 Robux
 Feature.Build.Action.Edit,编辑
-Feature.Build.Action.Files,
+Feature.Build.Action.Files,文件
 Feature.Build.Action.HideAutosaved,隐藏自动保存版本
 Feature.Build.Action.KeepBuilding,
 Feature.Build.Action.ManageLimit,管理限额
@@ -2182,6 +2195,7 @@ Feature.Build.Action.NotifyMe,通知我
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,打开设置
 Feature.Build.Action.Options,选项
+Feature.Build.Action.Photos,照片
 Feature.Build.Action.Play,游玩
 Feature.Build.Action.Playtest,游戏测试
 Feature.Build.Action.Preview,
@@ -2445,6 +2459,7 @@ Feature.Build.Label.GroupGames,群组游戏
 Feature.Build.Label.Groups,群组
 Feature.Build.Label.Hi,你好
 Feature.Build.Label.IconThumbnails,标志和缩略图
+Feature.Build.Label.ImageNumber,
 Feature.Build.Label.Images2D,2D 图片
 Feature.Build.Label.InProgress,进行中
 Feature.Build.Label.InputNeeded,需要输入内容
@@ -2607,6 +2622,7 @@ Feature.Build.Message.AccountRequirements,你的帐户不符合使用 Build 的�
 Feature.Build.Message.AccountTooNew,你的帐户刚刚创建，暂时无法发布。请在帐户创建 2 天后重试。
 Feature.Build.Message.AdCampaignCreateFailed,无法创建广告活动。请重试。
 Feature.Build.Message.AdPerformanceLoadFailed,无法加载你的广告结果。请稍后再来。
+Feature.Build.Message.AdsDataDelayed,
 Feature.Build.Message.AdsStatsEmpty,投放广告，让更多人找到你的游戏。
 Feature.Build.Message.AdsStatsEmptyFree,投放免费广告，让更多人找到你的游戏。
 Feature.Build.Message.AllFriendsAdded,你已邀请所有好友成为初期测试玩家。
@@ -2633,8 +2649,10 @@ Feature.Build.Message.ExpandAudience,在创作者中心扩大受众适用范围
 Feature.Build.Message.ExperiencesLoadFailed,无法加载体验
 Feature.Build.Message.FailedTitle,{TITLE}失败
 Feature.Build.Message.FailedWithTitle,失败：{TITLE}
+Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,
 Feature.Build.Message.FilesExceedSizeLimit,
+Feature.Build.Message.FilesTruncated,
 Feature.Build.Message.FinishedTitle,{TITLE}已完成
 Feature.Build.Message.FriendsLoadFailed,无法加载好友。请重试。
 Feature.Build.Message.GameNotCreated,你的游戏未创建。请重试。
@@ -2642,7 +2660,11 @@ Feature.Build.Message.GamePublishFailed,你的游戏无法发布。请重试。
 Feature.Build.Message.GameShared,游戏已分享
 Feature.Build.Message.GameSharedWith,游戏已分享给{DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,{DISPLAY_NAME}，你好！
+Feature.Build.Message.ImageModRejected,
 Feature.Build.Message.ImageUploadFailed,无法上传你的图片。请重试。
+Feature.Build.Message.ImageUploadFailedClickRetry,
+Feature.Build.Message.ImageUploadFailedTapRetry,
+Feature.Build.Message.ImagesTruncated,
 Feature.Build.Message.InvalidMessage,信息出错了。请编辑并重试。
 Feature.Build.Message.InvitesLoadFailed,无法加载邀请
 Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} Robux。设置的限额至少应达到该金额。
@@ -2650,6 +2672,7 @@ Feature.Build.Message.LinkCopied,链接已复制到剪贴板。
 Feature.Build.Message.LoadingVersions,正在加载版本历史记录…
 Feature.Build.Message.MakeGamesByChatting,有游戏创意吗？很快，你只需聊天就能将它变为现实。
 Feature.Build.Message.MaxFiles,
+Feature.Build.Message.MaxImages,
 Feature.Build.Message.NoAssetsFound,这里尚无素材。
 Feature.Build.Message.NoCapturesAvailable,尚无截图
 Feature.Build.Message.NoDescriptionProvided,没有提供描述。
@@ -3170,7 +3193,7 @@ Feature.Catalog.Message.HoldingPolicyL1,从转售中购买将最多存放 {days}
 Feature.Catalog.Message.HoldingPolicyL2,购买后，原始销售将会进入最多 {purchaseDays} 天的存放期。道具只能在存放期结束后进行转售，转售将会进入最多 {resaleDays} 天的存放期。只有 Premium 用户可以转售道具。
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,道具类型决定了道具的定价规则
+Feature.Catalog.Message.PriceCouldBeDifferent,道具类别决定了道具的定价规则
 Feature.Catalog.Message.ReportCatalogItemPhrase,您可以向我们的管理员团队提交举报。我们将会对该物品进行审核，采取适当措施。
 Feature.Catalog.Message.ResaleFeePolicy,所有商城交易的收入（包括转卖）将有 Roblox 和与交易相关的用户共享。以转卖为例，当用户接受你的价格时，你（转卖者）将会获得他人已付的 Robux 金额的 {yourSharePercent}%。Roblox 和其他用户（包括道具创作者）将获得剩余的 {robloxFeePercent}%。
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -4173,7 +4196,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,暂无评论
 Feature.Moments.Label.NonInfiniteScrollEndTitle,还有更多精彩瞬间可供观看
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,照片
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,精彩瞬间已删除
 Feature.Moments.Label.PostFeedbackModeratedBadge,未通过审核
 Feature.Moments.Label.PostFeedbackPostingBadge,正在发布…
@@ -4184,7 +4207,7 @@ Feature.Moments.Label.PostRemovedBody,你发布的精彩瞬间违反了社区准
 Feature.Moments.Label.PostedOnDate,发布于 {date}
 Feature.Moments.Label.PublishingRodeoBody,此过程不会花太长时间。
 Feature.Moments.Label.Reactions,
-Feature.Moments.Label.RecommendedMoments,
+Feature.Moments.Label.RecommendedMoments,推荐的精彩瞬间
 Feature.Moments.Label.ReportReason.BreaksRules,此帖子违反了规定
 Feature.Moments.Label.ReportReason.IntellectualProperty,此帖侵犯了我的知识产权
 Feature.Moments.Label.ReportSubmittedBody,感谢你的反馈。
@@ -4447,6 +4470,8 @@ Feature.Profile.Label.DisplayNameFailed,无法保存昵称，请重试。
 Feature.Profile.Label.DisplayNameModalCaption,你的昵称每 7 天只能更改一次。
 Feature.Profile.Label.DisplayNameTooShort,昵称应至少包含 3 个字符。
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 管理员
+Feature.Profile.Label.InsigniaVerified,已验证
 Feature.Profile.Label.IsMakingGameIn,正在使用以下工具制作游戏：
 Feature.Profile.Label.IsMakingGameInBuild,正在 Build 中制作游戏
 Feature.Profile.Label.NoBioYet,暂无个人简介

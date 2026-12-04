@@ -163,7 +163,7 @@ return function(p1)
 						LayoutOrder = 2,
 						isCircular = true,
 						testId = "friends-calling-pip-speaker",
-						icon = if IsCallVolumeMatch then IconName.SpeakerSlash else IconName.Speaker,
+						icon = if IsCallVolumeMatch then IconName.HeadphonesSlash else IconName.Headphones,
 						onActivated = function()
 							-- upvalues: p1 (copy), IsCallVolumeMatch (copy)
 							p1.onToggleConversationAudio(not IsCallVolumeMatch)

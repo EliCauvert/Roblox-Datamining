@@ -250,7 +250,10 @@ return function(p1, EventContext, JoinResult)
 		end
 		TelemetryService:LogEvent(Config, {
 			eventContext = EventContext,
-			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+			standardizedFields = {
+				Enum.TelemetryStandardizedField.AddSessionInfo,
+				Enum.TelemetryStandardizedField.AddOsInfo
+			},
 			customFields = JoinResult1,
 			legacyOverrideTargetForEventIngest = GetPlatformTargetFunction()
 		})
@@ -297,7 +300,10 @@ return function(p1, EventContext, JoinResult)
 	if FFlagLuaAppGameEventsTelemetryServiceShadowTraffic then
 		TelemetryService:LogEvent(Config1, {
 			eventContext = EventContext,
-			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+			standardizedFields = {
+				Enum.TelemetryStandardizedField.AddSessionInfo,
+				Enum.TelemetryStandardizedField.AddOsInfo
+			},
 			customFields = {
 				placeId = JoinResult.placeId,
 				rootPlaceId = JoinResult.rootPlaceId,

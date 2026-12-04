@@ -11,6 +11,9 @@ return function(EventContext)
 	-- upvalues: TelemetryService (copy), config (copy)
 	TelemetryService:LogEvent(config, {
 		eventContext = EventContext,
-		standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" }
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddSessionInfo,
+			Enum.TelemetryStandardizedField.AddOsInfo
+		}
 	})
 end

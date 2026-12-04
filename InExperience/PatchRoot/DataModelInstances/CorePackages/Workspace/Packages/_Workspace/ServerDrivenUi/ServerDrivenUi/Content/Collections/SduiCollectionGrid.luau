@@ -42,6 +42,7 @@ local FFlagSduiCollectionGridRevealRows = require(Parent.SharedFlags).FFlagSduiC
 local FFlagLuaAppSduiSearchResultsVideoPreview = require(Parent.SharedFlags).FFlagLuaAppSduiSearchResultsVideoPreview
 local FFlagLuaAppSduiFullBleedHero = require(Parent.SharedFlags).FFlagLuaAppSduiFullBleedHero
 local FFlagLuaAppSduiGameDwell = require(Parent.SharedFlags).FFlagLuaAppSduiGameDwell
+local FFlagLuaAppSduiGameDwellDeferSend = require(Parent.SharedFlags).FFlagLuaAppSduiGameDwellDeferSend
 
 local function _(p1, p2, p3): UDim2
 	local ColSpan = p1.colSpan or 1
@@ -53,7 +54,7 @@ end
 local t = {}
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagLuaAppCompositionAlways (copy), ReactModule (copy), t (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsReactModule (copy), UseCollectionLayoutParamsFunction (copy), CollectionItemSize (copy), CryoModule (copy), UseCollectionLayoutFunction (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), UseCollectionAnalyticsContextFunction (copy), UseCollectionImpressionsSignalFunction (copy), GetImpressionsTagModule (copy), FFlagLuaAppSduiGameDwell (copy), CreateGameDwellObserverFunction (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), SendLegacyGameImpressionsForSduiModule (copy), UseTokensFunction (copy), FFlagSduiPreferredTextSizeLineBudgets (copy), UsePreferredTextSizeLineBudgetFunction (copy), FFlagLuaAppSduiFullBleedHero (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy), GetViewportAutoplayAnchorTileTagFunction (copy), FFlagSduiFixSearchTelemetry (copy), SduiCollectionAnalyticsBuilder (copy), FFlagSduiErrorPaths (copy), ViewportAutoplayGridCellTag (copy), GetSduiComponentWrapperFunction (copy), SduiCollectionItemModule (copy), CombineReactTagsFunction (copy), FFlagSduiCollectionGridRevealRows (copy), SduiCollectionGridRevealRowsModule (copy), CollectionGrid (copy), WaitForPropWrapper (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy)
+	-- upvalues: FFlagLuaAppCompositionAlways (copy), ReactModule (copy), t (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsReactModule (copy), UseCollectionLayoutParamsFunction (copy), CollectionItemSize (copy), CryoModule (copy), UseCollectionLayoutFunction (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), UseCollectionAnalyticsContextFunction (copy), UseCollectionImpressionsSignalFunction (copy), GetImpressionsTagModule (copy), FFlagLuaAppSduiGameDwell (copy), CreateGameDwellObserverFunction (copy), FFlagLuaAppSduiGameDwellDeferSend (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), SendLegacyGameImpressionsForSduiModule (copy), UseTokensFunction (copy), FFlagSduiPreferredTextSizeLineBudgets (copy), UsePreferredTextSizeLineBudgetFunction (copy), FFlagLuaAppSduiFullBleedHero (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy), GetViewportAutoplayAnchorTileTagFunction (copy), FFlagSduiFixSearchTelemetry (copy), SduiCollectionAnalyticsBuilder (copy), FFlagSduiErrorPaths (copy), ViewportAutoplayGridCellTag (copy), GetSduiComponentWrapperFunction (copy), SduiCollectionItemModule (copy), CombineReactTagsFunction (copy), FFlagSduiCollectionGridRevealRows (copy), SduiCollectionGridRevealRowsModule (copy), CollectionGrid (copy), WaitForPropWrapper (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy)
 	local FFlagLuaAppCompositionAlways1 = FFlagLuaAppCompositionAlways or (p1.appCompositionEnabled or p1.sduiContext.appCompositionEnabled)
 	local LayoutOrder = p1.layoutOrder
 	local SduiContext = p1.sduiContext
@@ -118,7 +119,7 @@ return ReactModule.memo(function(p1)
 		local Current = UseCollectionAnalyticsContextResult2.current
 		local IsDwellLoggingEnabled = p1.dwellLoggingEnabled == true
 		UseMemoResult1 = ReactModule.useMemo(function()
-			-- upvalues: IsDwellLoggingEnabled (copy), CreateGameDwellObserverFunction (upval), SduiContext (copy), UseCollectionAnalyticsContextResult2 (copy), UseRefResult1 (copy), p1 (copy)
+			-- upvalues: IsDwellLoggingEnabled (copy), CreateGameDwellObserverFunction (upval), SduiContext (copy), UseCollectionAnalyticsContextResult2 (copy), UseRefResult1 (copy), p1 (copy), FFlagLuaAppSduiGameDwellDeferSend (upval)
 			return if IsDwellLoggingEnabled then CreateGameDwellObserverFunction({
 				pageContext = SduiContext.routeName or SduiContext.appPage,
 				getCollectionData = function()
@@ -129,11 +130,13 @@ return ReactModule.memo(function(p1)
 					-- upvalues: UseRefResult1 (upval)
 					return UseRefResult1.current[p2]
 				end,
-				collectionItemSize = p1.collectionItemSize
+				collectionItemSize = p1.collectionItemSize,
+				scrollViewPositionChangedSignal = if FFlagLuaAppSduiGameDwellDeferSend then p1.scrollViewPositionChangedSignal else nil
 			}) else nil
 		end, {
 			IsDwellLoggingEnabled, SduiContext.routeName, SduiContext.appPage,
 			UseCollectionAnalyticsContextResult2, UseRefResult1, p1.collectionItemSize,
+			if FFlagLuaAppSduiGameDwellDeferSend then p1.scrollViewPositionChangedSignal else nil,
 			if Current then Current.collectionId else nil,
 			if Current then Current.collectionPosition else nil,
 			if Current then Current.collectionComponentType else nil,

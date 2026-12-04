@@ -11,6 +11,7 @@ local GetCommentReactionsStoreModule = require(Moments.Stores.GetCommentReaction
 local CreateCommentsListCoordinatorModule = require(script.Parent.createCommentsListCoordinator)
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsCommentDeepLinks = SharedFlagsModule.FFlagMomentsCommentDeepLinks
+local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
 
 local function getCommentPostedCallback(p1, p2)
 	local RecommendationSession = require(script.Parent.Parent.Sheet.getCommentsSheetStore)(false).getRecommendationSession(p1, p2)
@@ -30,8 +31,14 @@ local function getCommentDeletedCallback(p1, p2)
 	return if RecommendationSession == nil then nil else RecommendationSession.logCommentDelete
 end
 
+local function getCommentActionLogger(p1, p2)
+	local RecommendationSession = require(script.Parent.Parent.Sheet.getCommentsSheetStore)(false).getRecommendationSession(p1, p2)
+	
+	return if RecommendationSession == nil then nil else RecommendationSession.logCommentAction
+end
+
 return SignalsModule.createComputed(function(_)
-	-- upvalues: MomentsGetMomentsCommentsStoreModule (copy), CreateCommentsListCoordinatorModule (copy), GetCommentCollectionStoreModule (copy), FFlagMomentsComments (copy), GetCommentReactionsStoreModule (copy), MomentsGetMomentsReactionsStoreModule (copy), GetCommentSessionFiltersStoreModule (copy), MomentsCommentsModule (copy), getCommentPostedCallback (copy), getCommentDeletedCallback (copy), FFlagMomentsCommentDeepLinks (copy), getPinnedCommentId (copy)
+	-- upvalues: MomentsGetMomentsCommentsStoreModule (copy), CreateCommentsListCoordinatorModule (copy), GetCommentCollectionStoreModule (copy), FFlagMomentsComments (copy), GetCommentReactionsStoreModule (copy), MomentsGetMomentsReactionsStoreModule (copy), GetCommentSessionFiltersStoreModule (copy), MomentsCommentsModule (copy), getCommentPostedCallback (copy), getCommentDeletedCallback (copy), FFlagMomentsCommentDeepLinks (copy), getPinnedCommentId (copy), FFlagMomentsCommentLevelEventsModule (copy), getCommentActionLogger (copy)
 	return CreateCommentsListCoordinatorModule({
 		collectionStore = GetCommentCollectionStoreModule(false),
 		commentsStore = MomentsGetMomentsCommentsStoreModule(false),
@@ -44,6 +51,7 @@ return SignalsModule.createComputed(function(_)
 			return require(script.Parent.Parent.Sheet.getCommentsSheetStore)(false).getAnalyticsSession(p1, p2)
 		end else nil,
 		getCommentDeletedCallback = if FFlagMomentsComments then getCommentDeletedCallback else nil,
-		getPinnedCommentId = if FFlagMomentsCommentDeepLinks then getPinnedCommentId else nil
+		getPinnedCommentId = if FFlagMomentsCommentDeepLinks then getPinnedCommentId else nil,
+		getCommentActionLogger = if FFlagMomentsCommentLevelEventsModule then getCommentActionLogger else nil
 	})
 end)

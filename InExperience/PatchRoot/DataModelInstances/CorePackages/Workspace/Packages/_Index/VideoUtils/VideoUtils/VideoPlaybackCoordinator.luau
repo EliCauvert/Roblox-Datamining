@@ -5,15 +5,22 @@ local Parent = VideoUtils.Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local Signal = require(Parent.AppCommonLib).Signal
 local _ = require(VideoUtils.Analytics.VideoAnalyticsTypes)
+local VideoEndReason = require(VideoUtils.Analytics.Enums).VideoEndReason
 local GetIsInstanceVisibleModule = require(VideoUtils.getIsInstanceVisible)
 local FFlagLuaAppEdpMediaGalleryFullScreen = require(Parent.SharedFlags).FFlagLuaAppEdpMediaGalleryFullScreen
 local FFlagLuaAppOneByTwoHoverIdleAutoplay = require(Parent.SharedFlags).FFlagLuaAppOneByTwoHoverIdleAutoplay
 local FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback = require(Parent.SharedFlags).FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback
+local FFlagPromptsVideoSheetSupport = require(Parent.SharedFlags).FFlagPromptsVideoSheetSupport
 local VideoPlaybackCoordinatorModule = {}
 VideoPlaybackCoordinatorModule.__index = VideoPlaybackCoordinatorModule
 VideoPlaybackCoordinatorModule.preferredFramerateThrottling = false
 VideoPlaybackCoordinatorModule.isSettingFramerateThrottleAllowedByPolicy = false
 local Count = 0
+local List = {}
+local Count1 = 0
+local t = {}
+local Default = nil
+VideoPlaybackCoordinatorModule.exclusiveHoldChanged = if FFlagPromptsVideoSheetSupport then Signal.new() else nil
 
 function VideoPlaybackCoordinatorModule.new()
 	-- upvalues: Signal (copy), VideoPlaybackCoordinatorModule (copy)
@@ -60,6 +67,8 @@ function VideoPlaybackCoordinatorModule:forcePlayback(PlayingVideoKey, p1, p2, p
 end
 
 function VideoPlaybackCoordinatorModule:requestPlayback(PlayingVideoKey, p1, Delay, PlayingVideoItemIndex, VideoAnalytics)
+	-- upvalues: FFlagPromptsVideoSheetSupport (copy), Default (ref), List (copy)
+	if FFlagPromptsVideoSheetSupport and self == Default and #List > 0 then return end
 	if self.playingVideoKey == PlayingVideoKey then return end
 	if self.videoDwellTaskHandles[PlayingVideoKey] ~= nil then return end
 	if p1 then
@@ -94,13 +103,13 @@ function VideoPlaybackCoordinatorModule:__startPlayback(PlayingVideoKey, Playing
 	self.changed:fire(PlayingVideoKey)
 end
 
-function VideoPlaybackCoordinatorModule:cancelPlayback(PlayingVideoKey, p1, p2, p3)
+function VideoPlaybackCoordinatorModule:cancelPlayback(Key, OverlayTakeover, p1, p2)
 	-- upvalues: Count (ref), VideoPlaybackCoordinatorModule (copy)
-	if self.playingVideoKey == PlayingVideoKey then
-		self:__cancelCurrentPlayback(p1, p2, nil, p3)
-	elseif self.videoDwellTaskHandles[PlayingVideoKey] ~= nil then
-		task.cancel(self.videoDwellTaskHandles[PlayingVideoKey])
-		self.videoDwellTaskHandles[PlayingVideoKey] = nil
+	if self.playingVideoKey == Key then
+		self:__cancelCurrentPlayback(OverlayTakeover, p1, nil, p2)
+	elseif self.videoDwellTaskHandles[Key] ~= nil then
+		task.cancel(self.videoDwellTaskHandles[Key])
+		self.videoDwellTaskHandles[Key] = nil
 	end
 	if Count == 0 then
 		self:__setRunServiceThrottleFramerateEnabled(VideoPlaybackCoordinatorModule.preferredFramerateThrottling)
@@ -178,6 +187,113 @@ function VideoPlaybackCoordinatorModule.isAnyPlaying(): boolean
 	return Count > 0
 end
 
+local NewResult = nil
+
+local function _()
+	-- upvalues: NewResult (ref), VideoPlaybackCoordinatorModule (copy)
+	if NewResult == nil then
+		NewResult = VideoPlaybackCoordinatorModule.new()
+	end
+	return NewResult
+end
+
+local function notifyFeedPauseHandlers(p3)
+	-- upvalues: t (copy), VideoPlaybackCoordinatorModule (copy)
+	local List = {}
+	
+	for i in t do
+		table.insert(List, i)
+	end
+	for _, value in List do
+		value(p3)
+	end
+	VideoPlaybackCoordinatorModule.exclusiveHoldChanged:fire(p3)
+end
+
+function VideoPlaybackCoordinatorModule.isExclusiveHeld(): boolean
+	-- upvalues: FFlagPromptsVideoSheetSupport (copy), List (copy)
+	return FFlagPromptsVideoSheetSupport and #List > 0
+end
+
+function VideoPlaybackCoordinatorModule.registerFeedPauseHandler(Callback: (any) -> ())
+	-- upvalues: FFlagPromptsVideoSheetSupport (copy), t (copy), List (copy)
+	if not FFlagPromptsVideoSheetSupport then
+		return function() end
+	end
+	t[Callback] = true
+	
+	if #List > 0 then
+		Callback(true)
+	end
+	return function()
+		-- upvalues: t (upval), Callback (copy)
+		t[Callback] = nil
+	end
+end
+
+function VideoPlaybackCoordinatorModule.acquireExclusivePlayback(p4, Callback: (any) -> ())
+	-- upvalues: FFlagPromptsVideoSheetSupport (copy), NewResult (ref), VideoPlaybackCoordinatorModule (copy), List (copy), VideoEndReason (copy), Count1 (ref), notifyFeedPauseHandlers (copy)
+	if not FFlagPromptsVideoSheetSupport then
+		return function() end
+	end
+	if NewResult == nil then
+		NewResult = VideoPlaybackCoordinatorModule.new()
+	end
+	local NewResult1 = NewResult
+	local Entry = List[#List]
+	
+	if Entry ~= nil and Entry.isActive then
+		Entry.isActive = false
+		NewResult1:cancelPlayback(Entry.key, VideoEndReason.OverlayTakeover)
+		Entry.onActiveChanged(false)
+	end
+	Count1 += 1
+	local Text: string = `{p4}_{Count1}`
+	local config = { isActive = false, key = Text, onActiveChanged = Callback }
+	table.insert(List, config)
+	
+	if #List == 1 then
+		notifyFeedPauseHandlers(true)
+		VideoPlaybackCoordinatorModule.default:reset(VideoEndReason.OverlayTakeover)
+	end
+	if List[#List] == config then
+		config.isActive = true
+		NewResult1:requestPlayback(Text, false, 0)
+		Callback(true)
+	end
+	local Flag = false
+	
+	return function()
+		-- upvalues: Flag (ref), List (upval), config (copy), NewResult1 (copy), Text (copy), VideoEndReason (upval), notifyFeedPauseHandlers (upval)
+		if Flag then return end
+		Flag = true
+		local FoundIndex: number? = table.find(List, config)
+		
+		if FoundIndex == nil then return end
+		local IsFoundIndexMatch = FoundIndex == #List
+		table.remove(List, FoundIndex)
+		
+		if config.isActive then
+			config.isActive = false
+			NewResult1:cancelPlayback(Text, VideoEndReason.Unmounted)
+		end
+		if IsFoundIndexMatch then
+			local Entry = List[#List]
+			
+			if Entry == nil then
+				notifyFeedPauseHandlers(false)
+			else
+				Entry.isActive = true
+				NewResult1:requestPlayback(Entry.key, false, 0)
+				Entry.onActiveChanged(true)
+				
+				return
+			end
+		end
+	end
+end
+
 VideoPlaybackCoordinatorModule.default = VideoPlaybackCoordinatorModule.new()
+Default = VideoPlaybackCoordinatorModule.default
 
 return VideoPlaybackCoordinatorModule

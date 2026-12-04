@@ -3,9 +3,10 @@ local FFlagSduiTextEmptyFallback = require(Parent.SharedFlags).FFlagSduiTextEmpt
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local _ = require(Parent.SduiCompat)
+local FFlagSduiImageShare = require(Parent.SharedFlags).FFlagSduiImageShare
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FoundationModule (copy), FFlagSduiTextEmptyFallback (copy)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), FFlagSduiTextEmptyFallback (copy), FFlagSduiImageShare (copy)
 	return ReactModule.createElement(FoundationModule.Text, {
 		AnchorPoint = p1.anchorPoint,
 		AutomaticSize = p1.automaticSize,
@@ -16,6 +17,7 @@ return function(p1)
 		Size = p1.size,
 		SizeConstraint = p1.sizeConstraint,
 		Text = if FFlagSduiTextEmptyFallback then p1.text or "" else p1.text,
+		TextScaled = if FFlagSduiImageShare then p1.textScaled else nil,
 		TextTruncate = p1.textTruncate,
 		TextWrapped = p1.textWrapped,
 		TextXAlignment = p1.textXAlignment,

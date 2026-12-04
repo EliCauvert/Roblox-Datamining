@@ -40,22 +40,27 @@ return function(p1)
 	if Actions ~= nil then
 		Primary = Actions.primary
 		local Primary1 = Actions.primary
+		local v3 = nil
 		
 		if Primary1 == nil or p1.actionHandlers == nil then
-			v1 = nil
+			v3 = nil
 		else
 			local ActionHandler = p1.actionHandlers[Primary1.id]
-			v1 = if ActionHandler == nil or not ActionHandler.isEligible then nil else ActionHandler
+			v3 = if ActionHandler == nil or not ActionHandler.isEligible then nil else ActionHandler
 		end
+		v1 = v3
 		Secondary = Actions.secondary
 		local Secondary1 = Actions.secondary
+		local v4 = nil
 		
 		if Secondary1 == nil or p1.actionHandlers == nil then
-			v2 = nil
+			v4 = nil
 		else
 			local ActionHandler = p1.actionHandlers[Secondary1.id]
-			v2 = if ActionHandler == nil or not ActionHandler.isEligible then nil else ActionHandler
+			v4 = if ActionHandler == nil or not ActionHandler.isEligible then nil else ActionHandler
 		end
+		v2 = v4
+		
 		if v1 == nil then
 			Primary = Secondary
 			v1 = v2

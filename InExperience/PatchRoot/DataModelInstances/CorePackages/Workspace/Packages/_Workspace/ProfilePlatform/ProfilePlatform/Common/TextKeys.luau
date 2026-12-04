@@ -1,7 +1,6 @@
 ﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local FFlagJoinabilityCTARefactor = require(ProfilePlatform.Parent.SharedFlags).FFlagJoinabilityCTARefactor
 local FFlagProfilePlatformTradeActionLabelModule = require(ProfilePlatform.Flags.FFlagProfilePlatformTradeActionLabel)
-local ProfilePlatformExperiencesGamesLabel = game:DefineFastFlag("ProfilePlatformExperiencesGamesLabel", false)
 
 return {
 	Profile = "CommonUI.Features.Label.Profile",
@@ -122,7 +121,7 @@ return {
 	ContentTextLow = "Feature.Groups.Modal.ContentTextLow",
 	Continue = "Feature.Groups.Action.Continue",
 	Cancel = "Feature.Groups.Action.Cancel",
-	Experiences = if ProfilePlatformExperiencesGamesLabel then "CommonUI.Features.Label.Games" else "CommonUI.Features.Label.Game",
+	Experiences = "CommonUI.Features.Label.Games",
 	SocialMedia = "Feature.Groups.Heading.SocialMedia",
 	Facebook = "Feature.AccountSettings.Label.Facebook",
 	X = "Feature.AccountSettings.Label.X",

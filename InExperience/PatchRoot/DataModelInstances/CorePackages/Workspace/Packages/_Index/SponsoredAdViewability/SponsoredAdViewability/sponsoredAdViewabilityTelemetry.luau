@@ -1,7 +1,10 @@
 ﻿local TelemetryService = game:GetService("TelemetryService")
 local _ = require(script.Parent.sponsoredAdViewabilityState)
 local _ = require(script.Parent.sponsoredAdViewabilityTypes)
-local StandardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" }
+local StandardizedFields = {
+	Enum.TelemetryStandardizedField.AddSessionInfo,
+	Enum.TelemetryStandardizedField.AddOsInfo
+}
 local config = {
 	eventName = "SponsoredAdLoad",
 	description = "\t\tFires once per served sponsored ad when its tile begins to render on a surface.\n\t",

@@ -14,9 +14,9 @@ local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbi
 local FFlagUserListCtaIntegrationEnabled = require(Parent.SharedFlags).FFlagUserListCtaIntegrationEnabled
 local FFlagUserListSurfaceExtensions = require(Parent.SharedFlags).FFlagUserListSurfaceExtensions
 local FFlagUserListClientRowProps = require(Parent.SharedFlags).FFlagUserListClientRowProps
-local FFlagUserListInviteCta = require(Parent.SharedFlags).FFlagUserListInviteCta
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
 local FFlagUserListXSmallRow = require(Parent.SharedFlags).FFlagUserListXSmallRow
+local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
 local View = FoundationModule.View
 local Button = FoundationModule.Button
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
@@ -48,8 +48,17 @@ local config1 = {
 	SelectionBehaviorDown = Enum.SelectionBehavior.Escape
 }
 
+local function getInsigniaTileProps(p1)
+	-- upvalues: FFlagTrustedFriendStarEnabled (copy)
+	return if FFlagTrustedFriendStarEnabled then {
+		showInsignia = p1.showInsignia,
+		showTrustedLabel = not p1.showInsignia and nil,
+		isVerified = if p1.showInsignia then p1.isVerified else nil
+	} else {}
+end
+
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagUserListSurfaceExtensions (copy), ConstantsModule (copy), FFlagUserListXSmallRow (copy), FFlagUserListClientRowProps (copy), EnumsModule (copy), ReactModule (copy), GetRowSizeSpecModule (copy), config (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagUserListInviteCta (copy), FFlagFriendsPageViewBtnEnabled (copy), FFlagUserListCtaIntegrationEnabled (copy), View (copy), UserTile (copy), FoundationModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagProfilePlatformSeededPymk (copy), config1 (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), IconButton (copy), IconSize (copy), ButtonVariant (copy), Button (copy), InputSize (copy), FillBehavior (copy), Skeleton (copy), Radius (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagUserListSurfaceExtensions (copy), ConstantsModule (copy), FFlagUserListXSmallRow (copy), FFlagUserListClientRowProps (copy), EnumsModule (copy), ReactModule (copy), GetRowSizeSpecModule (copy), config (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagFriendsPageViewBtnEnabled (copy), FFlagUserListCtaIntegrationEnabled (copy), getInsigniaTileProps (copy), View (copy), UserTile (copy), FoundationModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagProfilePlatformSeededPymk (copy), config1 (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), IconButton (copy), IconSize (copy), ButtonVariant (copy), Button (copy), InputSize (copy), FillBehavior (copy), Skeleton (copy), Radius (copy)
 	local UseTokensResult = UseTokensFunction()
 	local IsDisableRowActivation: boolean = FFlagUserListSurfaceExtensions and p1.disableRowActivation == true
 	local IsRowSizeMatch = false
@@ -87,10 +96,11 @@ return ReactModule.memo(function(p1)
 		Chat = TextKeysModule.Chat,
 		Join = TextKeysModule.Join,
 		Pending = TextKeysModule.Pending,
-		[EnumsModule.ButtonTypes.Invite] = if FFlagUserListInviteCta then TextKeysModule.Invite else nil,
-		[EnumsModule.ButtonTypes.Invited] = if FFlagUserListInviteCta then TextKeysModule.Invited else nil,
+		[EnumsModule.ButtonTypes.Invite] = TextKeysModule.Invite,
+		[EnumsModule.ButtonTypes.Invited] = TextKeysModule.Invited,
 		[EnumsModule.ButtonTypes.View] = if FFlagFriendsPageViewBtnEnabled or FFlagUserListCtaIntegrationEnabled then TextKeysModule.View else nil
 	})
+	local InsigniaTileProps = getInsigniaTileProps(p1)
 	
 	return ReactModule.createElement(View, {
 		LayoutOrder = p1.layoutOrder,
@@ -126,6 +136,9 @@ return ReactModule.memo(function(p1)
 				subtitleStyle = if FFlagUserListXSmallRow then if UseMemoResult.useSmallSubtitle then UseTokensResult.Typography.BodySmall else nil elseif FFlagUserListClientRowProps and IsRowSizeMatch then UseTokensResult.Typography.BodySmall else nil,
 				trustedConnectionIndicatorEnabled = p1.trustedConnectionIndicatorEnabled,
 				isRobloxSubscriber = if FFlagEnableBlackbirdCheck then p1.isRobloxSubscriber else nil,
+				showInsignia = InsigniaTileProps.showInsignia,
+				showTrustedLabel = InsigniaTileProps.showTrustedLabel,
+				isVerified = InsigniaTileProps.isVerified,
 				customTextTruncation = if FFlagProfilePlatformSeededPymk then p1.textTruncation else nil,
 				hideAvatar = if FFlagUserListXSmallRow then UseMemoResult.hideAvatar else nil
 			})

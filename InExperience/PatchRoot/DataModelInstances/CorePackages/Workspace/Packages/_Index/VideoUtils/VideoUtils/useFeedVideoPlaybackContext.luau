@@ -7,6 +7,7 @@ local ResponsiveModule = require(Parent.Responsive)
 local UseNavigationFocusFunction = require(Parent.Navigation).useNavigationFocus
 local VideoEndReason = require(VideoUtils.Analytics.Enums).VideoEndReason
 local FeedVideoPlaybackContextModule = require(script.Parent.FeedVideoPlaybackContext)
+local VideoPlaybackCoordinatorModule = require(script.Parent.VideoPlaybackCoordinator)
 local _ = require(script.Parent.VideoPlaybackDetectionMethod)
 local _ = require(script.Parent.ViewportVideoAutoplayController)
 local FFlagLuaAppSuppressVideoDetectorDuringScroll = require(Parent.SharedFlags).FFlagLuaAppSuppressVideoDetectorDuringScroll
@@ -14,22 +15,23 @@ local FFlagLuaAppVideoAutoplayFeedElection = require(Parent.SharedFlags).FFlagLu
 local FFlagLuaAppOneByTwoHoverIdleAutoplay = require(Parent.SharedFlags).FFlagLuaAppOneByTwoHoverIdleAutoplay
 local FFlagLuaAppSduiSearchResultsVideoPreview = require(Parent.SharedFlags).FFlagLuaAppSduiSearchResultsVideoPreview
 local FFlagLuaAppVideoAutoplayPause = require(Parent.SharedFlags).FFlagLuaAppVideoAutoplayPause
+local FFlagPromptsVideoSheetSupport = require(Parent.SharedFlags).FFlagPromptsVideoSheetSupport
 local FFlagEnableOnScreenAPIIntegration = require(Parent.SharedFlags).FFlagEnableOnScreenAPIIntegration
 local UseIsRouteOnScreen = if FFlagEnableOnScreenAPIIntegration then require(Parent.RobloxAppNavigation).useIsRouteOnScreen else nil
 
-return function(p1, p2, p3, p4, Enabled, Enabled1)
-	-- upvalues: FFlagEnableOnScreenAPIIntegration (copy), UseIsRouteOnScreen (copy), UseNavigationFocusFunction (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (copy), ResponsiveModule (copy), ReactModule (copy), FFlagLuaAppVideoAutoplayPause (copy), FeedVideoPlaybackContextModule (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), FFlagLuaAppVideoAutoplayFeedElection (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy), AppLifecycleObserverService (copy), VideoEndReason (copy), ExperienceService (copy)
+return function(p1, p2, p3, p4, Enabled, Enabled2)
+	-- upvalues: FFlagEnableOnScreenAPIIntegration (copy), UseIsRouteOnScreen (copy), UseNavigationFocusFunction (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (copy), ResponsiveModule (copy), ReactModule (copy), FFlagLuaAppVideoAutoplayPause (copy), FeedVideoPlaybackContextModule (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), FFlagLuaAppVideoAutoplayFeedElection (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy), FFlagPromptsVideoSheetSupport (copy), VideoPlaybackCoordinatorModule (copy), VideoEndReason (copy), AppLifecycleObserverService (copy), ExperienceService (copy)
 	local UseIsRouteOnScreenResult = if FFlagEnableOnScreenAPIIntegration then UseIsRouteOnScreen() else UseNavigationFocusFunction()
 	local IsUsePreferredInputResultMatch = if FFlagLuaAppSuppressVideoDetectorDuringScroll then ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Touch else nil
-	local Enabled2 = nil
+	local Enabled1 = nil
 	local Callback = nil
 	
 	if FFlagLuaAppSuppressVideoDetectorDuringScroll then
-		Enabled2, Callback = ReactModule.useState(false)
+		Enabled1, Callback = ReactModule.useState(false)
 	end
 	local IsEnabled = FFlagLuaAppVideoAutoplayPause and Enabled == true or nil
 	local NoUseIsRouteOnScreenResult: boolean = (not FFlagLuaAppVideoAutoplayPause or not IsEnabled) and not UseIsRouteOnScreenResult
-	local IsEnabled1: boolean = FFlagLuaAppSuppressVideoDetectorDuringScroll and Enabled2 == true
+	local IsEnabled1: boolean = FFlagLuaAppSuppressVideoDetectorDuringScroll and Enabled1 == true
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FeedVideoPlaybackContextModule (upval), FFlagLuaAppOneByTwoHoverIdleAutoplay (upval), p1 (copy), FFlagLuaAppVideoAutoplayFeedElection (upval), p2 (copy), p3 (copy), FFlagLuaAppSduiSearchResultsVideoPreview (upval), p4 (copy)
 		return FeedVideoPlaybackContextModule.new(if FFlagLuaAppOneByTwoHoverIdleAutoplay then nil else p1, if FFlagLuaAppVideoAutoplayFeedElection then p2 else nil, if FFlagLuaAppOneByTwoHoverIdleAutoplay then p3 else nil, if FFlagLuaAppSduiSearchResultsVideoPreview then p4 else nil)
@@ -53,18 +55,44 @@ return function(p1, p2, p3, p4, Enabled, Enabled1)
 	})
 	
 	if FFlagLuaAppVideoAutoplayPause then
-		local IsEnabled2: boolean = Enabled1 == true or IsEnabled == true and not UseIsRouteOnScreenResult
+		local IsEnabled2: boolean = Enabled2 == true or IsEnabled == true and not UseIsRouteOnScreenResult
+		local UseRefResult = if FFlagPromptsVideoSheetSupport then ReactModule.useRef(IsEnabled2) else nil
+		
+		if FFlagPromptsVideoSheetSupport and UseRefResult then
+			UseRefResult.current = IsEnabled2
+		end
 		ReactModule.useEffect(function()
-			-- upvalues: UseMemoResult (copy), IsEnabled2 (copy)
+			-- upvalues: UseMemoResult (copy), FFlagPromptsVideoSheetSupport (upval), IsEnabled2 (copy), VideoPlaybackCoordinatorModule (upval)
 			local ViewportVideoAutoplayController = UseMemoResult.viewportVideoAutoplayController
 			
 			if ViewportVideoAutoplayController then
-				ViewportVideoAutoplayController:setPaused(IsEnabled2)
+				ViewportVideoAutoplayController:setPaused(if FFlagPromptsVideoSheetSupport then IsEnabled2 or VideoPlaybackCoordinatorModule.isExclusiveHeld() else IsEnabled2)
 			end
 		end, {
 			UseMemoResult.viewportVideoAutoplayController,
 			IsEnabled2
 		})
+		
+		if FFlagPromptsVideoSheetSupport then
+			ReactModule.useEffect(function()
+				-- upvalues: UseMemoResult (copy), UseRefResult (copy), VideoPlaybackCoordinatorModule (upval), VideoEndReason (upval)
+				local ViewportVideoAutoplayController = UseMemoResult.viewportVideoAutoplayController
+				
+				return VideoPlaybackCoordinatorModule.registerFeedPauseHandler(function(p5)
+					-- upvalues: UseRefResult (copy), ViewportVideoAutoplayController (copy), UseMemoResult (upval), VideoEndReason (upval)
+					local Current = UseRefResult.current or p5
+					
+					if ViewportVideoAutoplayController then
+						ViewportVideoAutoplayController:setPaused(Current)
+						
+						return
+					end
+					if Current then
+						UseMemoResult.videoPlaybackCoordinator:reset(VideoEndReason.OverlayTakeover)
+					end
+				end)
+			end, { UseMemoResult })
+		end
 	end
 	if FFlagLuaAppOneByTwoHoverIdleAutoplay then
 		ReactModule.useEffect(function()

@@ -202,7 +202,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"헤드 케이지�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,수정된 외부 케이지 버텍스의 {irrelevant_percent}%가 장신구를 포함하지 않습니다. 장신구 모양에 더 잘 맞도록 케이지를 조정하세요.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name}에 잘못된 UV 값이 있습니다. 잘못된 UV {incorrect_uv_count}개(미참조 {unreferenced_vertex_count}개, 템플릿 외 {non_template_uv_count}개, 중복 매핑 {duplicate_mapping_count}개), 일치하지 않는 템플릿 버텍스 {unmatched_template_count}개가 있습니다."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName}에는 퇴화 삼각형이 {degenerate_triangle_percent}% 존재합니다.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"다이내믹 헤드에 표정 품질 문제가 있습니다. 화면의 왼쪽 눈(시각화 플러그인에서 머리 왼쪽의 빨간색 점) 감기: {left_eye_close}, 화면의 오른쪽 눈(시각화 플러그인에서 머리 오른쪽의 파란색 점) 감기: {right_eye_close}, 입 벌리기(시각화 플러그인에서 녹색 점): {mouth_open}, 행복: {is_happy}, 슬픔: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"예상치 못한 조인트 구성입니다. 총 조인트 수: {joint_number}, 왼손 조인트 수: {left_hand_joint_number}, 오른손 조인트 수: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName}에 총 {num_disconnected_components}개의 구성 요소 중 {num_small_volume_islands}개의 소형 메시 분리 영역이 존재합니다. 플로팅 지오메트리를 제거하세요.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName}에 비다양체 지오메트리가 있습니다. 비평면 면, 자기 교차면 또는 두 개 이상의 면이 공유하는 모서리가 있는지 확인하세요."
@@ -568,7 +567,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,플레이
 CommonUI.Features.Label.CreateGames,
 CommonUI.Features.Label.DevSubs,가입
 CommonUI.Features.Label.Friends,친구
-CommonUI.Features.Label.Game,체험
 CommonUI.Features.Label.Games,게임
 CommonUI.Features.Label.GiftCards,기프트 카드 구매
 CommonUI.Features.Label.Groups,커뮤니티
@@ -622,8 +620,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,곧 Roblox에서 iOS 13 지원하지 않게 됩니다. 계속 플레이하려면 기기를 iOS 14 이상으로 업그레이드하세요.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,조만간 Roblox에서 iOS {currentOsVersion} 지원을 중단합니다. 계속 플레이하려면 기기를 iOS {minimumOsVersion} 이상으로 업그레이드하세요.
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,2026년 6월 5일부터 Roblox는 더 이상 iOS 13을 지원하지 않습니다. 계속 플레이하려면 기기를 iOS 14 이상으로 업그레이드하세요.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,{date}부터 Roblox에서 iOS {currentOsVersion} 지원을 중단합니다. 계속 플레이하려면 기기를 iOS {minimumOsVersion} 이상으로 업그레이드하세요.
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox는 더 이상 iOS 13을 지원하지 않습니다. 계속 플레이하려면 기기를 iOS 14 이상으로 업그레이드하세요.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox에서는 더 이상 iOS {currentOsVersion} 버전을 지원하지 않습니다. 계속 플레이하려면 기기를 iOS {minimumOsVersion} 이상으로 업그레이드하세요.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,새롭게 출시된 PlayStation®5용 Roblox를 설치하고 플레이하세요. {date}부터 PlayStation®5에서는 PlayStation®4용 Roblox를 플레이할 수 없습니다.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,이제 PlayStation®5에서 Roblox를 이용할 수 있습니다
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,PlayStation®4 버전의 Roblox는 더 이상 PlayStation®5에서 지원되지 않습니다. 계속 플레이하려면 PlayStation®5용 새 Roblox 앱을 다운로드하세요.
@@ -639,6 +640,7 @@ CommonUI.UserAgreements.Popup.Agreement.TransferPersonalInformationPolicy,개인
 CommonUI.UserAgreements.Popup.DefaultAgreementTitle,약관 업데이트
 CommonUI.UserAgreements.Popup.TitleOnWebview,약관
 CoreScripts.Ads.Action.Close,
+CoreScripts.Ads.Action.GoAdFree,광고 없는 환경으로 전환
 CoreScripts.Ads.Action.Watch,
 CoreScripts.Ads.ImmersiveBrandedAds.WhyThisAd,"이 광고는 개인 맞춤화되지 않은 광고로, 이 체험 내의 사용자에게 표시됩니다. 이 광고의 광고주는 {AdvertiserName}이며, 이 광고에 대한 비용을 지불했습니다."
 CoreScripts.Ads.Label.IllegalContentReportingLink,불법 콘텐츠나 아동에게 유해한 콘텐츠 신고
@@ -648,6 +650,7 @@ CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox는 행동 정보를 �
 CoreScripts.Ads.Label.InappropriateAd,부적절한 광고
 CoreScripts.Ads.Label.InterstitialAdDisclosure,"이 광고는 적절한 콘텐츠를 제공하기 위해 기기 정보, 위치, 연령 등의 비개인화 요소를 기반으로 표시됩니다. 광고 기본 설정을 변경하려면 계정 설정에서 '개인정보 및 콘텐츠 수위' 페이지를 방문하세요."
 CoreScripts.Ads.Label.InterstitialAdPaidForBy,이 스폰서십 비용은 {PayerName}에서 지급했습니다.
+CoreScripts.Ads.Label.InterstitialEndCardAutoJoin,{RBX_NUMBER}초 후에 게임에 자동 참가
 CoreScripts.Ads.Label.InterstitialLeaveWarning,"이 동작으로 인해 현재 체험과의 연결이 끊길 수 있으며, 나중에 친구와 같은 서버에 다시 참가하지 못할 수도 있습니다."
 CoreScripts.Ads.Label.ReportAd,광고 신고하기
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,테스트 광고입니다. 체험에는 실제 광고가 표시됩니다.
@@ -1128,7 +1131,7 @@ CoreScripts.InGameMenu.Report.Category.Description.Experience,부적절한 콘�
 CoreScripts.InGameMenu.Report.Category.Description.Other,"나를 계속 따라옴, 부적절한 셔츠를 입음 등."
 CoreScripts.InGameMenu.Report.Category.Description.Text,텍스트 채팅으로 악의적인 단어를 언급함.
 CoreScripts.InGameMenu.Report.Category.Description.Voice,목청껏 소리 지름.
-CoreScripts.InGameMenu.Report.Category.Header.Experience,
+CoreScripts.InGameMenu.Report.Category.Header.Experience,체험
 CoreScripts.InGameMenu.Report.Category.Header.Other,
 CoreScripts.InGameMenu.Report.Category.Header.Text,텍스트 채팅
 CoreScripts.InGameMenu.Report.Category.Header.Voice,음성 채팅
@@ -2175,6 +2178,7 @@ Feature.Build.Action.DontAskAgain,다시 묻지 않음
 Feature.Build.Action.DontShowAgain,
 Feature.Build.Action.EarnRobux,Robux 획득
 Feature.Build.Action.Edit,편집
+Feature.Build.Action.Files,파일
 Feature.Build.Action.HideAutosaved,자동 저장된 버전 숨기기
 Feature.Build.Action.KeepBuilding,
 Feature.Build.Action.ManageLimit,한도 관리
@@ -2185,6 +2189,7 @@ Feature.Build.Action.NotifyMe,알림 받기
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,설정 열기
 Feature.Build.Action.Options,옵션
+Feature.Build.Action.Photos,사진
 Feature.Build.Action.Play,
 Feature.Build.Action.Playtest,플레이테스트
 Feature.Build.Action.Preview,
@@ -2936,7 +2941,7 @@ Feature.Catalog.Label.BuyItems,
 Feature.Catalog.Label.BuyPrice,구매 가격:
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,카테고리
-Feature.Catalog.Label.CategoryType,종류
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,캐릭터
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,"여기서 착용해 본 아이템을 확인하고 제거하세요
 "
@@ -3142,7 +3147,6 @@ Feature.Catalog.LabelCollectibles,컬렉터블 아이템
 Feature.Catalog.LabelContentDeleted,삭제된 콘텐츠
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,재판매자 없음
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,어제
 Feature.Catalog.LabelPastWeek,
@@ -4175,7 +4179,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,코멘트 아직 없음
 Feature.Moments.Label.NonInfiniteScrollEndTitle,시청할 모멘트가 더 있습니다
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,사진
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,모멘트 삭제됨
 Feature.Moments.Label.PostFeedbackModeratedBadge,규제 조치됨
 Feature.Moments.Label.PostFeedbackPostingBadge,게시 중...
@@ -4186,6 +4190,7 @@ Feature.Moments.Label.PostRemovedBody,게시하신 모멘트는 당사 커뮤니
 Feature.Moments.Label.PostedOnDate,{date}에 게시됨
 Feature.Moments.Label.PublishingRodeoBody,오래 걸리지 않을 겁니다.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,추천 모멘트
 Feature.Moments.Label.ReportReason.BreaksRules,이 게시물이 규칙을 위반하였습니다
 Feature.Moments.Label.ReportReason.IntellectualProperty,이 게시물은 나의 지식 재산권을 침해합니다
 Feature.Moments.Label.ReportSubmittedBody,
@@ -4448,6 +4453,8 @@ Feature.Profile.Label.DisplayNameFailed,표시 이름을 저장할 수 없습니
 Feature.Profile.Label.DisplayNameModalCaption,표시 이름은 7일에 한 번만 변경할 수 있습니다.
 Feature.Profile.Label.DisplayNameTooShort,표시 이름의 길이는 최소 3자 이상이어야 합니다.
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 관리자
+Feature.Profile.Label.InsigniaVerified,인증 완료
 Feature.Profile.Label.IsMakingGameIn,님이 다음에서 게임을 만들고 있습니다:
 Feature.Profile.Label.IsMakingGameInBuild,위 사용자가 빌드에서 게임을 만드는 중입니다.
 Feature.Profile.Label.NoBioYet,아직 소개가 없습니다

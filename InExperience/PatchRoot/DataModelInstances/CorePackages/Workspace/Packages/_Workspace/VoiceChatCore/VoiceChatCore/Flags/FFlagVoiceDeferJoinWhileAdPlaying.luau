@@ -1,0 +1,1 @@
+﻿return game:DefineFastFlag("VoiceDeferJoinWhileAdPlaying", false) and game:GetEngineFeature("PlayersAdPlayingChanged")

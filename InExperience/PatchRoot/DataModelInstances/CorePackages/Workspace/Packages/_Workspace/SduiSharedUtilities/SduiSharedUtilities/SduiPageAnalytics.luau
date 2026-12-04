@@ -71,7 +71,7 @@ return {
 		-- upvalues: TelemetryService (copy), config (copy)
 		TelemetryService:LogEvent(config, {
 			customFields = CustomFields,
-			standardizedFields = { "addOSInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 		})
 	end,
 	sendPageStatusEvent = function(PageKey, p1, p2)
@@ -100,7 +100,7 @@ return {
 		-- upvalues: TelemetryService (copy), config1 (copy)
 		TelemetryService:LogEvent(config1, {
 			customFields = { surfaceKey = SurfaceKey },
-			standardizedFields = { "addOSInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 		})
 	end,
 	sendRequestOutcomeCounter = function(PageKey, Endpoint, Outcome, p1, HttpError)
@@ -133,14 +133,14 @@ return {
 				status = if p1 == "Ready" or p1 == "NotReady" or p1 == "Failed" then p1 else "unknown",
 				inFlight = tostring(p2)
 			},
-			standardizedFields = { "addOSInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 		})
 	end,
 	sendStaleResponseDiscarded = function(Surface, Mode, Stage)
 		-- upvalues: TelemetryService (copy), config8 (copy)
 		TelemetryService:LogCounter(config8, {
 			customFields = { surface = Surface, mode = Mode, stage = Stage },
-			standardizedFields = { "addOSInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 		})
 	end
 }

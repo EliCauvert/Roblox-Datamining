@@ -14,10 +14,10 @@ local HasUserSelectedTabModule = require(ExpChat.mountClientApp.helpers.hasUserS
 local StickyTabCountersModule = require(script.Parent.StickyTabCounters)
 local FFlagGlobalTextChatAddPlaySessionFieldModule = require(ExpChat.Flags.FFlagGlobalTextChatAddPlaySessionField)
 local Copy = table.clone(ExpChatSharedModule.Analytics.DefaultStandardizedFields)
-table.insert(Copy, "addPlaceInstanceId")
+table.insert(Copy, Enum.TelemetryStandardizedField.AddPlaceInstanceId)
 
 if FFlagGlobalTextChatAddPlaySessionFieldModule then
-	table.insert(Copy, "addPlaySessionId")
+	table.insert(Copy, Enum.TelemetryStandardizedField.AddPlaySessionId)
 end
 local ExpChatStickyTabTimeLimitSeconds = game:DefineFastInt("ExpChatStickyTabTimeLimitSeconds", 10)
 local StickyTabObserverModule = {}

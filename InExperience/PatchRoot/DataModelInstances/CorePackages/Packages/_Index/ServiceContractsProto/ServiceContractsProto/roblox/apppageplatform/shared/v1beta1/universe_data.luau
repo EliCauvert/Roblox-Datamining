@@ -44,7 +44,10 @@ function Module.new(p1)
 		age_rating_display_text = if p1 == nil or p1.age_rating_display_text == nil then nil else p1.age_rating_display_text,
 		rating_minimized_icon_content_id = if p1 == nil or p1.rating_minimized_icon_content_id == nil then nil else p1.rating_minimized_icon_content_id,
 		rating_descriptors = if p1 == nil or p1.rating_descriptors == nil then {} else p1.rating_descriptors,
-		interactive_elements = if p1 == nil or p1.interactive_elements == nil then {} else p1.interactive_elements
+		interactive_elements = if p1 == nil or p1.interactive_elements == nil then {} else p1.interactive_elements,
+		rating_full_icon_content_id = if p1 == nil or p1.rating_full_icon_content_id == nil then nil else p1.rating_full_icon_content_id,
+		rating_minimized_icon_aspect_ratio = if p1 == nil or p1.rating_minimized_icon_aspect_ratio == nil then nil else p1.rating_minimized_icon_aspect_ratio,
+		rating_full_icon_aspect_ratio = if p1 == nil or p1.rating_full_icon_aspect_ratio == nil then nil else p1.rating_full_icon_aspect_ratio
 	}, Module))
 end
 
@@ -211,6 +214,18 @@ function Module:encode()
 			Buf, Count = ProtoModule.writeString(WriteTagResult21, WriteTagResult2_20, interactiveElement)
 		end
 	end
+	if self.rating_full_icon_content_id ~= nil then
+		local WriteTagResult39, WriteTagResult2_38 = ProtoModule.writeTag(Buf, Count, 39, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult39, WriteTagResult2_38, self.rating_full_icon_content_id)
+	end
+	if self.rating_minimized_icon_aspect_ratio ~= nil then
+		local WriteTagResult40, WriteTagResult2_39 = ProtoModule.writeTag(Buf, Count, 40, ProtoModule.wireTypes.i32)
+		Buf, Count = ProtoModule.writeFloat(WriteTagResult40, WriteTagResult2_39, self.rating_minimized_icon_aspect_ratio)
+	end
+	if self.rating_full_icon_aspect_ratio ~= nil then
+		local WriteTagResult41, WriteTagResult2_40 = ProtoModule.writeTag(Buf, Count, 41, ProtoModule.wireTypes.i32)
+		Buf, Count = ProtoModule.writeFloat(WriteTagResult41, WriteTagResult2_40, self.rating_full_icon_aspect_ratio)
+	end
 	local Buf1 = buffer.create(Count)
 	buffer.copy(Buf1, 0, Buf, 0, Count)
 	
@@ -223,152 +238,162 @@ function Module.decode(Buf)
 	local v1 = 0
 	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v84 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, v90 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.id, v84 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.id, v90 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 4 then
-				NewModule.root_place_id, v84 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.root_place_id, v90 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 6 then
-				NewModule.creator_id, v84 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.creator_id, v90 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 7 then
-				NewModule.player_count, v84 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.player_count, v90 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 8 then
-				NewModule.total_up_votes, v84 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.total_up_votes, v90 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 9 then
-				NewModule.total_down_votes, v84 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.total_down_votes, v90 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 10 then
 				local VarInt
-				VarInt, v84 = ProtoModule.readVarInt(Buf, v1)
+				VarInt, v90 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_voice_supported = VarInt ~= 0
 			elseif Tag == 11 then
 				local VarInt1
-				VarInt1, v84 = ProtoModule.readVarInt(Buf, v1)
+				VarInt1, v90 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_camera_supported = VarInt1 ~= 0
 			elseif Tag == 15 then
-				NewModule.maximum_server_size, v84 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.maximum_server_size, v90 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 18 then
-				NewModule.favorite_count, v84 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.favorite_count, v90 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 19 then
-				NewModule.total_visits, v84 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.total_visits, v90 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 21 then
-				NewModule.game_minimum_age, v84 = ProtoModule.readVarIntI32(Buf, v1)
+				NewModule.game_minimum_age, v90 = ProtoModule.readVarIntI32(Buf, v1)
 			elseif Tag == 24 then
 				local VarInt2
-				VarInt2, v84 = ProtoModule.readVarInt(Buf, v1)
+				VarInt2, v90 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_officially_licensed = VarInt2 ~= 0
 			elseif Tag == 27 then
-				NewModule.preview_video_id, v84 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.preview_video_id, v90 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 30 then
-				NewModule.moment_video_asset_id, v84 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.moment_video_asset_id, v90 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 31 then
 				local VarInt3
-				VarInt3, v84 = ProtoModule.readVarInt(Buf, v1)
+				VarInt3, v90 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_community_licensed = VarInt3 ~= 0
 			else
 				local _
-				_, v84 = ProtoModule.readVarInt(Buf, v1)
+				_, v90 = ProtoModule.readVarInt(Buf, v1)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.name = buffer.tostring(Buffer1)
 			elseif Tag == 3 then
 				local Buffer2
-				Buffer2, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.description = buffer.tostring(Buffer2)
 			elseif Tag == 5 then
 				local Buffer3
-				Buffer3, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.creator_type = buffer.tostring(Buffer3)
 			elseif Tag == 12 then
 				local Buffer4
-				Buffer4, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.localized_fiat_price = buffer.tostring(Buffer4)
 			elseif Tag == 13 then
 				local Buffer5
-				Buffer5, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer5, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.genre_l1 = buffer.tostring(Buffer5)
 			elseif Tag == 14 then
 				local Buffer6
-				Buffer6, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer6, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.genre_l2 = buffer.tostring(Buffer6)
 			elseif Tag == 16 then
 				local Buffer7
-				Buffer7, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer7, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.created_date = buffer.tostring(Buffer7)
 			elseif Tag == 17 then
 				local Buffer9
-				Buffer9, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer9, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.updated_date = buffer.tostring(Buffer9)
 			elseif Tag == 20 then
 				local Buffer10
-				Buffer10, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer10, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.canonical_url_path = buffer.tostring(Buffer10)
 			elseif Tag == 22 then
 				local Buffer11
-				Buffer11, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer11, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.game_age_display_name = buffer.tostring(Buffer11)
 			elseif Tag == 23 then
 				local Buffer12
-				Buffer12, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer12, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.content_maturity = buffer.tostring(Buffer12)
 			elseif Tag == 25 then
 				local Buffer13
-				Buffer13, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer13, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.refund_policy_text = buffer.tostring(Buffer13)
 			elseif Tag == 26 then
 				local Buffer14
-				Buffer14, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer14, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.refund_article_id = buffer.tostring(Buffer14)
 			elseif Tag == 28 then
 				local Buffer15
-				Buffer15, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer15, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.creation_source = buffer.tostring(Buffer15)
 			elseif Tag == 29 then
 				local Buffer16
-				Buffer16, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer16, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.promotional_text = buffer.tostring(Buffer16)
 			elseif Tag == 32 then
 				local Buffer17
-				Buffer17, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer17, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.summary = buffer.tostring(Buffer17)
 			elseif Tag == 33 then
 				local Buffer18
-				Buffer18, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer18, v90 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.tags, buffer.tostring(Buffer18))
 			elseif Tag == 34 then
 				local Buffer19
-				Buffer19, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer19, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.rating_authority = buffer.tostring(Buffer19)
 			elseif Tag == 35 then
 				local Buffer20
-				Buffer20, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer20, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.age_rating_display_text = buffer.tostring(Buffer20)
 			elseif Tag == 36 then
 				local Buffer21
-				Buffer21, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer21, v90 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.rating_minimized_icon_content_id = buffer.tostring(Buffer21)
 			elseif Tag == 37 then
 				local Buffer22
-				Buffer22, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer22, v90 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.rating_descriptors, buffer.tostring(Buffer22))
 			elseif Tag == 38 then
 				local Buffer8
-				Buffer8, v84 = ProtoModule.readBuffer(Buf, v1)
+				Buffer8, v90 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.interactive_elements, buffer.tostring(Buffer8))
+			elseif Tag == 39 then
+				local Buffer23
+				Buffer23, v90 = ProtoModule.readBuffer(Buf, v1)
+				NewModule.rating_full_icon_content_id = buffer.tostring(Buffer23)
 			else
 				local VarInt4, VarInt2_1 = ProtoModule.readVarInt(Buf, v1)
 				v1 = VarInt2_1 + VarInt4
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
-			local _
-			_, v84 = ProtoModule.readFixed32(Buf, v1)
+			if Tag == 40 then
+				NewModule.rating_minimized_icon_aspect_ratio, v90 = ProtoModule.readFloat(Buf, v1)
+			elseif Tag == 41 then
+				NewModule.rating_full_icon_aspect_ratio, v90 = ProtoModule.readFloat(Buf, v1)
+			else
+				local _
+				_, v90 = ProtoModule.readFixed32(Buf, v1)
+			end
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v84 = ProtoModule.readFixed64(Buf, v1)
+			_, v90 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -377,6 +402,7 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
+	-- upvalues: ProtoModule (copy)
 	local t = {}
 	
 	if self.id ~= nil then
@@ -508,11 +534,20 @@ function Module:jsonEncode()
 		end
 		t.interactiveElements = InteractiveElements
 	end
+	if self.rating_full_icon_content_id ~= nil then
+		t.ratingFullIconContentId = self.rating_full_icon_content_id
+	end
+	if self.rating_minimized_icon_aspect_ratio ~= nil then
+		t.ratingMinimizedIconAspectRatio = ProtoModule.json.serializeNumber(self.rating_minimized_icon_aspect_ratio)
+	end
+	if self.rating_full_icon_aspect_ratio ~= nil then
+		t.ratingFullIconAspectRatio = ProtoModule.json.serializeNumber(self.rating_full_icon_aspect_ratio)
+	end
 	return t
 end
 
 function Module:jsonDecode()
-	-- upvalues: Module (copy)
+	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
 	
 	if self.id ~= nil then
@@ -752,6 +787,24 @@ function Module:jsonDecode()
 			table.insert(Interactive_elements, interactiveElement1)
 		end
 		NewModule.interactive_elements = Interactive_elements
+	end
+	if self.rating_full_icon_content_id ~= nil then
+		NewModule.rating_full_icon_content_id = self.rating_full_icon_content_id
+	end
+	if self.ratingFullIconContentId ~= nil then
+		NewModule.rating_full_icon_content_id = self.ratingFullIconContentId
+	end
+	if self.rating_minimized_icon_aspect_ratio ~= nil then
+		NewModule.rating_minimized_icon_aspect_ratio = ProtoModule.json.deserializeNumber(self.rating_minimized_icon_aspect_ratio)
+	end
+	if self.ratingMinimizedIconAspectRatio ~= nil then
+		NewModule.rating_minimized_icon_aspect_ratio = ProtoModule.json.deserializeNumber(self.ratingMinimizedIconAspectRatio)
+	end
+	if self.rating_full_icon_aspect_ratio ~= nil then
+		NewModule.rating_full_icon_aspect_ratio = ProtoModule.json.deserializeNumber(self.rating_full_icon_aspect_ratio)
+	end
+	if self.ratingFullIconAspectRatio ~= nil then
+		NewModule.rating_full_icon_aspect_ratio = ProtoModule.json.deserializeNumber(self.ratingFullIconAspectRatio)
 	end
 	return NewModule
 end

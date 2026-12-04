@@ -7,6 +7,7 @@ local GetFixedTabHeightModule = require(AvatarExperienceUIKit.Utils.getFixedTabH
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagAXCategoryMenuVisualFixes = AvatarExperienceFlagsModule.FFlagAXCategoryMenuVisualFixes
 local FFlagAXCategoryTabFullRowTapArea = AvatarExperienceFlagsModule.FFlagAXCategoryTabFullRowTapArea
+local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local BackgroundStyle = { Transparency = 1 }
@@ -20,7 +21,7 @@ local BackgroundStyle1 = { Transparency = 1 }
 local config1 = { offset = 0 }
 
 return (ReactModule.forwardRef(function(Frame, Ref)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), BackgroundStyle (copy), FFlagAXCategoryMenuVisualFixes (copy), GetFixedTabHeightModule (copy), config (copy), FFlagAXCategoryTabFullRowTapArea (copy), config1 (copy), Text (copy), BackgroundStyle1 (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), BackgroundStyle (copy), FFlagAXCategoryMenuVisualFixes (copy), GetFixedTabHeightModule (copy), config (copy), FFlagAXCategoryTabFullRowTapArea (copy), config1 (copy), FFlagLuaAppAddTestIdsForArrow (copy), Text (copy), BackgroundStyle1 (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Padding = Frame.padding or Vector2.new(UseTokensResult.Padding.Small, UseTokensResult.Padding.Medium)
 	
@@ -33,7 +34,8 @@ return (ReactModule.forwardRef(function(Frame, Ref)
 		AutomaticSize = if FFlagAXCategoryMenuVisualFixes then Enum.AutomaticSize.X else Enum.AutomaticSize.XY,
 		layout = if FFlagAXCategoryMenuVisualFixes then config else nil,
 		cursor = if FFlagAXCategoryMenuVisualFixes and FFlagAXCategoryTabFullRowTapArea then config1 else nil,
-		LayoutOrder = Frame.LayoutOrder
+		LayoutOrder = Frame.LayoutOrder,
+		testId = if FFlagLuaAppAddTestIdsForArrow then Frame.testId else nil
 	}, {
 		Text = ReactModule.createElement(Text, {
 			Text = Frame.text,

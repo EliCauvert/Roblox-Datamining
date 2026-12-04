@@ -1,13 +1,17 @@
 ﻿local _ = require(script.Parent.Types)
+local OnboardingAccountAge = game:DefineFastInt("OnboardingAccountAge", 28)
+local config = {
+	maxTourTips = 4,
+	maxOptOutCount = 3,
+	learnMoreLabel = "Learn more"
+}
 
+if not require(script.Parent.Flags.FFlagWhatsNewSkipTextLengthValidation) then
+	config.textMaxLength = 280
+end
 return {
-	DEFAULT = {
-		textMaxLength = 280,
-		maxTourTips = 4,
-		maxOptOutCount = 3,
-		learnMoreLabel = "Learn more"
-	},
-	OnboardingAccountAge = game:DefineFastInt("OnboardingAccountAge", 28),
+	DEFAULT = config,
+	OnboardingAccountAge = OnboardingAccountAge,
 	WarningCodes = {
 		GATEWAY_COPY_FALLBACK = "W_GATEWAY_COPY_FALLBACK",
 		TOUR_TIPS_TRUNCATED = "W_TOUR_TIPS_TRUNCATED"

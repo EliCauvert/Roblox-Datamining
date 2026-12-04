@@ -86,17 +86,22 @@ return {
 				backgroundStyle = UseTokensResult.Color.Extended.Black.Black_100
 			}, {
 				Labels = ReactModule.createElement(View, {
-					tag = "col align-x-center gap-small position-center-center anchor-center-center auto-xy"
+					tag = "col align-x-center gap-small position-center-center anchor-center-center size-full-0 auto-y padding-x-xlarge"
 				}, {
-					Label = ReactModule.createElement(Text, {
+					TopLabel = ReactModule.createElement(Text, {
 						LayoutOrder = 1,
-						Text = "Preroll ad placeholder",
-						tag = "auto-xy text-heading-medium content-emphasis"
+						Text = "A video ad would play here",
+						tag = "size-full-0 auto-y text-heading-medium text-wrap text-align-x-center content-emphasis"
 					}),
-					Hint = ReactModule.createElement(Text, {
+					MiddleLabel = ReactModule.createElement(Text, {
 						LayoutOrder = 2,
-						Text = "Toggle ad simulation in Player Emulator",
-						tag = "auto-xy text-body-large content-default"
+						Text = "Your game loads behind this ad. Make sure join-time moments start after the ad ends",
+						tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-center content-default"
+					}),
+					BottomLabel = ReactModule.createElement(Text, {
+						LayoutOrder = 3,
+						Text = "Turn this on or off in Player Emulator.",
+						tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-center content-default"
 					})
 				})
 			})

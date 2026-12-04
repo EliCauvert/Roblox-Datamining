@@ -94,6 +94,7 @@ local FFlagSkipVoiceInTeamCreateViewerModule = require(Flags.FFlagSkipVoiceInTea
 local GetFFlagCoreMicManagerRefactorModule = require(Flags.GetFFlagCoreMicManagerRefactor)
 local GetFFlagMicConsumerRegistryModule = require(Flags.GetFFlagMicConsumerRegistry)
 local FFlagMicSyncVoiceDeviceAcrossRejoinModule = require(Flags.FFlagMicSyncVoiceDeviceAcrossRejoin)
+local FFlagVoiceDeferJoinWhileAdPlayingModule = require(Flags.FFlagVoiceDeferJoinWhileAdPlaying)
 local MicInputManagerModule = if GetFFlagCoreMicManagerRefactorModule() then require(script.Parent.MicInputManager) else nil
 local WATCHEDNAMESPACES = ConstantsModule.WATCHED_NAMESPACES
 local WATCHEDMESSAGETYPES = ConstantsModule.WATCHED_MESSAGE_TYPES
@@ -2716,12 +2717,47 @@ function config1:_setupEarlyAudioDeviceGuard()
 	end
 end
 
+function config1:_waitForAdToStopPlaying(Players)
+	-- upvalues: PromiseModule (copy), NewResult (copy)
+	if Players:IsAdPlaying() then
+		NewResult:debug("Holding the voice join until the ad is done playing")
+		
+		return PromiseModule.new(function(Callback1, _, Callback: (any) -> ())
+			-- upvalues: Players (copy)
+			local Connection = nil
+			Connection = Players.AdPlayingChanged:Connect(function(p4)
+				-- upvalues: Connection (ref), Callback1 (copy)
+				if not p4 then
+					Connection:Disconnect()
+					Callback1()
+				end
+			end)
+			Callback(function()
+				-- upvalues: Connection (ref)
+				Connection:Disconnect()
+			end)
+		end)
+	else
+		return PromiseModule.resolve()
+	end
+end
+
 function config1:_asyncInit()
-	-- upvalues: NewResult (copy), MINVOICECHATAPIVERSIONISCONTEXTENABLED (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), VoiceChatService (copy), AnalyticsModule (copy), PromiseModule (copy)
+	-- upvalues: FFlagVoiceDeferJoinWhileAdPlayingModule (copy), Players (copy), NewResult (copy), MINVOICECHATAPIVERSIONISCONTEXTENABLED (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), VoiceChatService (copy), AnalyticsModule (copy), PromiseModule (copy)
 	self:CheckCallState()
 	self:_setupEarlyAudioDeviceGuard()
+	local CanUseServiceAsync = self:canUseServiceAsync()
 	
-	return self:canUseServiceAsync():andThen(function(_)
+	if FFlagVoiceDeferJoinWhileAdPlayingModule then
+		CanUseServiceAsync = CanUseServiceAsync:andThen(function(Result)
+			-- upvalues: self (copy), Players (upval)
+			return self:_waitForAdToStopPlaying(Players):andThen(function()
+				-- upvalues: Result (copy)
+				return Result
+			end)
+		end)
+	end
+	return CanUseServiceAsync:andThen(function(_)
 		-- upvalues: NewResult (upval), MINVOICECHATAPIVERSIONISCONTEXTENABLED (upval), self (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (upval), VoiceChatService (upval), AnalyticsModule (upval), PromiseModule (upval)
 		local ServiceName = "VoiceChatService"
 		

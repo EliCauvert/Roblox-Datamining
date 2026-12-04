@@ -112,8 +112,9 @@ return function(Frame)
 		})
 	end
 	local Match: string = string.match(Text, "^%s*(.-)%s*$") or ""
-	local v1: boolean = typeof(SelectedOptionId) == "table" and #SelectedOptionId > 0
-	local IsSubmitting = State.isSubmitting or (IsIsReadOnly or (if IsCustom then Match == "" else not v1))
+	local HasSelectedOptionId: boolean = if FFlagBuildExperienceAnswerFormModule then if typeof(SelectedOptionId) == "table" then #SelectedOptionId > 0 else SelectedOptionId ~= nil else typeof(SelectedOptionId) == "table" and #SelectedOptionId > 0
+	local HasOnAnswerBackByToolCallIdEntry: boolean = FFlagBuildExperienceAnswerFormModule and Actions.onAnswerBackByToolCallId[State.toolCallId] ~= nil
+	local IsSubmitting = State.isSubmitting or (IsIsReadOnly or (if IsCustom then Match == "" else not HasSelectedOptionId))
 	
 	return {
 		LayoutOrder = Frame.LayoutOrder,
@@ -128,8 +129,10 @@ return function(Frame)
 		customLabel = UseLocalizationResult.customOption,
 		progressText = UseLocalizationResult.progress,
 		errorText = Frame.errorText,
-		showForward = IsMultiSelect or IsCustom,
+		showForward = IsMultiSelect or (IsCustom or HasOnAnswerBackByToolCallIdEntry and (HasSelectedOptionId and not State.isSubmitting)),
 		isForwardDisabled = IsSubmitting,
+		showBack = if FFlagBuildExperienceAnswerFormModule then HasOnAnswerBackByToolCallIdEntry and State.questionIndex > 1 else nil,
+		isBackDisabled = if FFlagBuildExperienceAnswerFormModule then State.isSubmitting or IsIsReadOnly else nil,
 		footerInset = UseTokensResult.Padding.Small,
 		onCustomActivated = function()
 			-- upvalues: State (copy), IsIsReadOnly (copy), SetText (copy)
@@ -155,6 +158,18 @@ return function(Frame)
 				OnAnswerConfirmedByToolCallIdEntry()
 			end
 		end,
+		onBack = if FFlagBuildExperienceAnswerFormModule then function()
+			-- upvalues: State (copy), IsIsReadOnly (copy), Actions (copy), UseSignalStateResult (copy), Match (copy), SetText (copy)
+			if State.isSubmitting or IsIsReadOnly then return end
+			local OnAnswerBackByToolCallIdEntry: () -> () = Actions.onAnswerBackByToolCallId[State.toolCallId]
+			
+			if OnAnswerBackByToolCallIdEntry ~= nil then
+				if UseSignalStateResult ~= nil and Match == "" then
+					SetText(nil)
+				end
+				OnAnswerBackByToolCallIdEntry()
+			end
+		end else nil,
 		onStop = Frame.onStop
 	}
 end

@@ -1,9 +1,9 @@
 ﻿local TelemetryService = game:GetService("TelemetryService")
 local StandardizedFields = {
-	"addPlaceId",
-	"addUniverseId",
-	"addSessionInfo",
-	"addPlaySessionId"
+	Enum.TelemetryStandardizedField.AddPlaceId,
+	Enum.TelemetryStandardizedField.AddUniverseId,
+	Enum.TelemetryStandardizedField.AddSessionInfo,
+	Enum.TelemetryStandardizedField.AddPlaySessionId
 }
 local config = {
 	eventName = "PlayerSupportPromptAction",

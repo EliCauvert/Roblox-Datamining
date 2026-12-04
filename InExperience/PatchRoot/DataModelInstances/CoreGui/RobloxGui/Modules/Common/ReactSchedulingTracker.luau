@@ -199,18 +199,21 @@ function Module:transition(p1, p2)
 end
 
 local List = if TelemetryServiceMemoryCPUInfoEnabledEngineFeature then {
-	"addPlaceId", "addUniverseId", "addSessionId", "addOSInfo", "addSessionInfo",
-	"addMemoryInfo", "addCPUInfo"
+	Enum.TelemetryStandardizedField.AddPlaceId,
+	Enum.TelemetryStandardizedField.AddUniverseId,
+	Enum.TelemetryStandardizedField.AddOsInfo,
+	Enum.TelemetryStandardizedField.AddSessionInfo,
+	Enum.TelemetryStandardizedField.AddMemoryInfo,
+	Enum.TelemetryStandardizedField.AddCpuInfo
 } else {
-	"addPlaceId",
-	"addUniverseId",
-	"addSessionId",
-	"addOSInfo",
-	"addSessionInfo"
+	Enum.TelemetryStandardizedField.AddPlaceId,
+	Enum.TelemetryStandardizedField.AddUniverseId,
+	Enum.TelemetryStandardizedField.AddOsInfo,
+	Enum.TelemetryStandardizedField.AddSessionInfo
 }
 
 if TelemetryServicePlaySessionInfoEnabledEngineFeature then
-	table.insert(List, "addPlaySessionId")
+	table.insert(List, Enum.TelemetryStandardizedField.AddPlaySessionId)
 end
 local config = {
 	eventName = "ReactSessionSummary",

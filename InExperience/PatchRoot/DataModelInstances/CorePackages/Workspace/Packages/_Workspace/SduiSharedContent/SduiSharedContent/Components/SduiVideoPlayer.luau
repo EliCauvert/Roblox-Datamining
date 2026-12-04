@@ -5,6 +5,7 @@ local FindAnalyticsFieldInAncestorsFunction = SduiCoreSystemModule.findAnalytics
 local VideoUtilsModule = require(Parent.VideoUtils)
 local FFlagLuaAppHomeMomentVideoFallback = require(Parent.SharedFlags).FFlagLuaAppHomeMomentVideoFallback
 local FFlagLuaAppVideoPlayerTrimAndMusic = require(Parent.SharedFlags).FFlagLuaAppVideoPlayerTrimAndMusic
+local FFlagPromptsVideoSheetSupport = require(Parent.SharedFlags).FFlagPromptsVideoSheetSupport
 local config = { PlayWhenReady = "PlayWhenReady" }
 
 local function _(p1, p2)
@@ -25,8 +26,8 @@ local _ = function(Text: string)
 	return if Text == nil or Text == "" then nil elseif string.find(Text, "://", 1, true) then Text else `rbxassetid://{Text}`
 end
 
-return function(p1)
-	-- upvalues: config (copy), FindAnalyticsFieldInAncestorsFunction (copy), ReactModule (copy), SduiCoreSystemModule (copy), VideoUtilsModule (copy), FFlagLuaAppHomeMomentVideoFallback (copy), FFlagLuaAppVideoPlayerTrimAndMusic (copy)
+local function SduiVideoPlayer(p1)
+	-- upvalues: config (copy), FFlagPromptsVideoSheetSupport (copy), FindAnalyticsFieldInAncestorsFunction (copy), ReactModule (copy), SduiCoreSystemModule (copy), VideoUtilsModule (copy), FFlagLuaAppHomeMomentVideoFallback (copy), FFlagLuaAppVideoPlayerTrimAndMusic (copy)
 	local VideoAssetId: string = p1.videoAssetId
 	local VideoAssetId1 = if VideoAssetId == nil or VideoAssetId == "" then nil elseif string.find(VideoAssetId, "://", 1, true) then VideoAssetId else `rbxassetid://{VideoAssetId}`
 	local Loop = p1.loop ~= nil and p1.loop
@@ -50,6 +51,8 @@ return function(p1)
 		Flag = IsPlaybackEnabledByClient
 		Flag1 = true
 	end
+	local v1 = if FFlagPromptsVideoSheetSupport then p1 else nil
+	local ExclusivePlaybackEnabled = if FFlagPromptsVideoSheetSupport and v1 ~= nil and v1.exclusivePlaybackEnabled ~= nil then v1.exclusivePlaybackEnabled else Flag
 	local Source = FindAnalyticsFieldInAncestorsFunction("source", p1.analyticsContext)
 	local Text: string = if Source == nil then "" else tostring(Source)
 	local SourceId = FindAnalyticsFieldInAncestorsFunction("sourceId", p1.analyticsContext)
@@ -106,7 +109,7 @@ return function(p1)
 		musicStartTime = if FFlagLuaAppVideoPlayerTrimAndMusic then p1.musicStartTime else nil,
 		thumbnail = p1.loadingImage,
 		thumbnailComponentOverride = DefaultLoadingImageComponent,
-		shouldStartPlayback = Flag,
+		shouldStartPlayback = ExclusivePlaybackEnabled,
 		muted = NoMuted,
 		looped = Loop,
 		disableActivation = NoDisableControls,
@@ -116,6 +119,31 @@ return function(p1)
 		cornerRadius = p1.cornerRadius,
 		onVideoLoaded = p1.onVideoLoaded,
 		onVideoLooped = p1.onVideoLooped,
+		onExclusiveVideoEnded = if FFlagPromptsVideoSheetSupport and v1 ~= nil then v1.onExclusiveVideoEnded else nil,
+		onVideoLoadFailed = if FFlagPromptsVideoSheetSupport and v1 ~= nil then v1.onExclusiveVideoLoadFailed else nil,
 		videoAnalyticsContext = UseMemoResult
 	}) else nil
 end
+
+local function StandaloneSduiVideoPlayer(Tbl)
+	-- upvalues: config (copy), VideoUtilsModule (copy), ReactModule (copy), SduiVideoPlayer (copy)
+	local VideoAssetId: string = Tbl.videoAssetId
+	local VideoAssetId1 = if VideoAssetId == nil or VideoAssetId == "" then nil elseif string.find(VideoAssetId, "://", 1, true) then VideoAssetId else `rbxassetid://{VideoAssetId}`
+	local NoDisableControls = Tbl.disableControls == nil or Tbl.disableControls
+	local PlaybackBehavior = Tbl.playbackBehavior
+	local IsPlaybackEnabledByClient = Tbl.isPlaybackEnabledByClient
+	local UseExclusiveVideoPlaybackResult, UseExclusiveVideoPlaybackResult2 = VideoUtilsModule.useExclusiveVideoPlayback((if IsPlaybackEnabledByClient == nil then (PlaybackBehavior or config.PlayWhenReady) == config.PlayWhenReady else IsPlaybackEnabledByClient) and VideoAssetId1 ~= nil, Tbl.sduiContext.appPage, if Tbl.loadingImage == nil then Tbl.defaultLoadingImageComponent ~= nil else Tbl.loadingImage ~= "" or Tbl.defaultLoadingImageComponent ~= nil, VideoAssetId1)
+	local Copy = table.clone(Tbl)
+	Copy.exclusivePlaybackEnabled = UseExclusiveVideoPlaybackResult
+	Copy.onExclusiveVideoEnded = if NoDisableControls then UseExclusiveVideoPlaybackResult2 else nil
+	Copy.onExclusiveVideoLoadFailed = UseExclusiveVideoPlaybackResult2
+	
+	return ReactModule.createElement(SduiVideoPlayer, Copy)
+end
+
+local function SduiVideoPlayerWithExclusivePlayback(p1)
+	-- upvalues: ReactModule (copy), StandaloneSduiVideoPlayer (copy), SduiVideoPlayer (copy)
+	return if p1.isPlaybackEnabledByClient == nil then ReactModule.createElement(StandaloneSduiVideoPlayer, p1) else ReactModule.createElement(SduiVideoPlayer, p1)
+end
+
+return if FFlagPromptsVideoSheetSupport then SduiVideoPlayerWithExclusivePlayback else SduiVideoPlayer

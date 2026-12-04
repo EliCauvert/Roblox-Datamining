@@ -29,7 +29,6 @@ local Features = if FFlagEnableNewBackpack then require(CorePackages.Workspace.P
 local BackpackScriptModule = if FFlagEnableNewBackpack then nil else require(Modules.BackpackScript)
 local EmotesMenuMasterModule = require(Modules.EmotesMenu.EmotesMenuMaster)
 local ChatSelectorModule = require(Modules.ChatSelector)
-local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local PlayerListManagerModule = require(Modules.PlayerList.PlayerListManager)
 local IsNewInGameMenuEnabledModule = require(Modules.isNewInGameMenuEnabled)
 local InGameMenuConstantsModule = require(Modules.InGameMenuConstants)
@@ -53,7 +52,6 @@ local FFlagAddMenuNavigationToggleDialog = SharedFlagsModule.FFlagAddMenuNavigat
 local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpControls
 local FFlagExperienceMenuGamepadExposureEnabled = SharedFlagsModule.FFlagExperienceMenuGamepadExposureEnabled
 local FFlagMountCoreGuiBackpackModule = require(Modules.Flags.FFlagMountCoreGuiBackpack)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListMobileFocusNav
 local GetFFlagExpChatAlwaysRunTCSFunction = SharedFlagsModule.getFFlagExpChatAlwaysRunTCS
 local ToastNotification = nil
 local ToastNotificationWrapper = nil
@@ -82,7 +80,7 @@ GamepadMenu.validateProps = TModule.strictInterface({
 })
 
 function GamepadMenu.init(p1)
-	-- upvalues: FFlagMountCoreGuiBackpackModule (copy), StarterGui (copy), FFlagExperienceMenuGamepadExposureEnabled (copy), Default (copy), EnumGamepadMenuOptionsModule (copy), ChatSelectorModule (copy), Toast (ref), FFlagAddNewPlayerListMobileFocusNav (copy), PlayerListManagerModule (copy), LogGamepadOpenExperienceControlsMenuFunction (copy), GamepadMenu (copy), GuiService (copy), FFlagTopBarSignalizeScreenSize (copy), DisplayModule (copy), SignalsModule (copy)
+	-- upvalues: FFlagMountCoreGuiBackpackModule (copy), StarterGui (copy), FFlagExperienceMenuGamepadExposureEnabled (copy), Default (copy), EnumGamepadMenuOptionsModule (copy), ChatSelectorModule (copy), Toast (ref), PlayerListManagerModule (copy), LogGamepadOpenExperienceControlsMenuFunction (copy), GamepadMenu (copy), GuiService (copy), FFlagTopBarSignalizeScreenSize (copy), DisplayModule (copy), SignalsModule (copy)
 	if FFlagMountCoreGuiBackpackModule then
 		p1:setState({
 			selectedIndex = 1,
@@ -117,7 +115,7 @@ function GamepadMenu.init(p1)
 	end
 	
 	function p1:toggleMenuVisibleAction(UserInputState, _)
-		-- upvalues: p1 (copy), Toast (upval), FFlagAddNewPlayerListMobileFocusNav (upval), PlayerListManagerModule (upval), LogGamepadOpenExperienceControlsMenuFunction (upval)
+		-- upvalues: p1 (copy), Toast (upval), PlayerListManagerModule (upval), LogGamepadOpenExperienceControlsMenuFunction (upval)
 		if p1.props.menuOpen then
 			return Enum.ContextActionResult.Pass
 		end
@@ -133,7 +131,7 @@ function GamepadMenu.init(p1)
 		end
 		local NoIsGamepadMenuOpen = not p1.props.isGamepadMenuOpen
 		
-		if FFlagAddNewPlayerListMobileFocusNav and NoIsGamepadMenuOpen and PlayerListManagerModule:GetIsModal() and PlayerListManagerModule:GetVisibility() then
+		if NoIsGamepadMenuOpen and PlayerListManagerModule:GetIsModal() and PlayerListManagerModule:GetVisibility() then
 			PlayerListManagerModule:SetVisibility(false)
 		end
 		p1.props.setGamepadMenuOpen(NoIsGamepadMenuOpen)

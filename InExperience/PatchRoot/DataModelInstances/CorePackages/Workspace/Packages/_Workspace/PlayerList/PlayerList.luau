@@ -1,6 +1,4 @@
 ﻿local _ = require(script.Common.FocusNavHelper)
-local UsePlayerListFocusNavigationModule = require(script.Hooks.usePlayerListFocusNavigation)
-local FFlagAddNewPlayerListMobileFocusNavModule = require(script.Flags.FFlagAddNewPlayerListMobileFocusNav)
 
 return {
 	["jest.config"] = script["jest.config"],
@@ -9,7 +7,6 @@ return {
 	PlayerListVisibilityStore = require(script.Common.PlayerListVisibilityStore),
 	PlayerRelationshipStore = require(script.Common.PlayerRelationshipStore),
 	Flags = {
-		FFlagAddNewPlayerListMobileFocusNav = FFlagAddNewPlayerListMobileFocusNavModule,
 		FFlagRemoveNewPlayerListOverlay = require(script.Flags.FFlagRemoveNewPlayerListOverlay),
 		FFlagEnableMobilePlayerListOnConsole = require(script.Flags.FFlagEnableMobilePlayerListOnConsole),
 		FFlagEnableMobilePlayerListOnGamepad = require(script.Flags.FFlagEnableMobilePlayerListOnGamepad),
@@ -26,7 +23,7 @@ return {
 	Hooks = {
 		useLeaderboardStore = require(script.Hooks.useLeaderboardStore),
 		useLegacyVisibilityMirror = require(script.Hooks.useLegacyVisibilityMirror),
-		usePlayerListFocusNavigation = if FFlagAddNewPlayerListMobileFocusNavModule then UsePlayerListFocusNavigationModule else nil,
+		usePlayerListFocusNavigation = require(script.Hooks.usePlayerListFocusNavigation),
 		usePlatformLeaderboard = require(script.Hooks.usePlatformLeaderboard)
 	},
 	Common = {

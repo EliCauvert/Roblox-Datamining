@@ -1,17 +1,20 @@
 ﻿local VideoUtils = script:FindFirstAncestor("VideoUtils")
-local ReactModule = require(VideoUtils.Parent.React)
+local Parent = VideoUtils.Parent
+local ReactModule = require(Parent.React)
 local VideoEndReason = require(VideoUtils.Analytics.Enums).VideoEndReason
+local VideoPlaybackCoordinatorModule = require(VideoUtils.VideoPlaybackCoordinator)
+local FFlagPromptsVideoSheetSupport = require(Parent.SharedFlags).FFlagPromptsVideoSheetSupport
 
 return function(p1)
-	-- upvalues: ReactModule (copy), VideoEndReason (copy)
+	-- upvalues: ReactModule (copy), FFlagPromptsVideoSheetSupport (copy), VideoPlaybackCoordinatorModule (copy), VideoEndReason (copy)
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), VideoEndReason (upval)
-		if p1.isSelected then
+		-- upvalues: p1 (copy), FFlagPromptsVideoSheetSupport (upval), VideoPlaybackCoordinatorModule (upval), VideoEndReason (upval)
+		if not p1.isSelected then
+			p1.cancelVideoPlayback(VideoEndReason.Unselected)
+		elseif not FFlagPromptsVideoSheetSupport or not VideoPlaybackCoordinatorModule.isExclusiveHeld() then
 			p1.requestVideoPlayback(false)
 			
 			return
-		else
-			p1.cancelVideoPlayback(VideoEndReason.Unselected)
 		end
 	end, {
 		p1.isSelected,
@@ -19,5 +22,25 @@ return function(p1)
 		p1.cancelVideoPlayback
 	})
 	
+	if FFlagPromptsVideoSheetSupport then
+		ReactModule.useEffect(function()
+			-- upvalues: p1 (copy), VideoPlaybackCoordinatorModule (upval)
+			if p1.isSelected then
+				local ExclusiveHoldChangedConnection = VideoPlaybackCoordinatorModule.exclusiveHoldChanged:connect(function(p2)
+					-- upvalues: p1 (upval)
+					if not p2 then
+						p1.requestVideoPlayback(false)
+					end
+				end)
+				
+				return function()
+					-- upvalues: ExclusiveHoldChangedConnection (copy)
+					ExclusiveHoldChangedConnection:disconnect()
+				end
+			else
+				return nil
+			end
+		end, { p1.isSelected, p1.requestVideoPlayback })
+	end
 	return nil
 end

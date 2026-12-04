@@ -9,6 +9,7 @@ local GuiService = game:GetService("GuiService")
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagFixSelectionWithWebViews = SharedFlagsModule.FFlagFixSelectionWithWebViews
 local FFlagEnableFocusNavTelemetry = SharedFlagsModule.FFlagEnableFocusNavTelemetry
+local FFlagUAFocusEntryArrowsOnly = SharedFlagsModule.FFlagUAFocusEntryArrowsOnly
 local config = {
 	Keyboard = "Focus",
 	Gamepad = "Focus",
@@ -27,9 +28,15 @@ local config1 = {
 	[Enum.KeyCode.D] = true,
 	[Enum.KeyCode.Escape] = true
 }
+local config2 = {
+	[Enum.KeyCode.Up] = true,
+	[Enum.KeyCode.Down] = true,
+	[Enum.KeyCode.Left] = true,
+	[Enum.KeyCode.Right] = true
+}
 
 return function()
-	-- upvalues: UseLastInputMethodModule (copy), config (copy), UseFocusedTextBoxModule (copy), ReactModule (copy), GamepadService (copy), FFlagEnableFocusNavTelemetry (copy), UserInputService (copy), FFlagFixSelectionWithWebViews (copy), GuiService (copy), config1 (copy), VRService (copy)
+	-- upvalues: UseLastInputMethodModule (copy), config (copy), UseFocusedTextBoxModule (copy), ReactModule (copy), GamepadService (copy), FFlagEnableFocusNavTelemetry (copy), UserInputService (copy), FFlagFixSelectionWithWebViews (copy), GuiService (copy), config1 (copy), FFlagUAFocusEntryArrowsOnly (copy), config2 (copy), VRService (copy)
 	local UseLastInputMethodModuleResult = UseLastInputMethodModule()
 	local Entry = config[UseLastInputMethodModuleResult]
 	local UseFocusedTextBoxModuleResult = UseFocusedTextBoxModule()
@@ -38,12 +45,12 @@ return function()
 	local UseRefResult = ReactModule.useRef(if UseLastInputMethodModuleResult == "Keyboard" then "Cursor" else Entry)
 	local UseRefResult1 = if FFlagEnableFocusNavTelemetry then ReactModule.useRef(nil) else nil
 	ReactModule.useEffect(function()
-		-- upvalues: UserInputService (upval), FFlagFixSelectionWithWebViews (upval), GuiService (upval), config1 (upval), UseFocusedTextBoxModuleResult (copy), FFlagEnableFocusNavTelemetry (upval), UseRefResult1 (ref), UseStateResult2_1 (copy)
+		-- upvalues: UserInputService (upval), FFlagFixSelectionWithWebViews (upval), GuiService (upval), config1 (upval), FFlagUAFocusEntryArrowsOnly (upval), config2 (upval), UseFocusedTextBoxModuleResult (copy), FFlagEnableFocusNavTelemetry (upval), UseRefResult1 (ref), UseStateResult2_1 (copy)
 		local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input)
-			-- upvalues: FFlagFixSelectionWithWebViews (upval), GuiService (upval), config1 (upval), UseFocusedTextBoxModuleResult (upval), FFlagEnableFocusNavTelemetry (upval), UseRefResult1 (upval), UseStateResult2_1 (upval)
+			-- upvalues: FFlagFixSelectionWithWebViews (upval), GuiService (upval), config1 (upval), FFlagUAFocusEntryArrowsOnly (upval), config2 (upval), UseFocusedTextBoxModuleResult (upval), FFlagEnableFocusNavTelemetry (upval), UseRefResult1 (upval), UseStateResult2_1 (upval)
 			local NoFFlagFixSelectionWithWebViews = not FFlagFixSelectionWithWebViews or GuiService.CoreGuiNavigationEnabled
 			
-			if not config1[Input.KeyCode] or UseFocusedTextBoxModuleResult ~= nil or not NoFFlagFixSelectionWithWebViews then
+			if not (if FFlagUAFocusEntryArrowsOnly and game.GameId == 0 then config2 else config1)[Input.KeyCode] or UseFocusedTextBoxModuleResult ~= nil or not NoFFlagFixSelectionWithWebViews then
 				UseStateResult2_1(false)
 				
 				return

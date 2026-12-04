@@ -1,6 +1,7 @@
 ﻿local v1 = script
 local _ = require(v1.Analytics.EventNames)
 local _ = require(v1.Common.Types)
+local _ = require(v1.Common.getGroupSduiPageConfig)
 
 return {
 	GroupsInExperienceApp = require(v1.GroupsInExperienceApp),
@@ -19,6 +20,10 @@ return {
 	getGroupHeader = function()
 		-- upvalues: v1 (copy)
 		return require(v1.Common.GroupHeader)
+	end,
+	getGroupMembers = function()
+		-- upvalues: v1 (copy)
+		return require(v1.Common.GroupMembers)
 	end,
 	["jest.config"] = script["jest.config"]
 }

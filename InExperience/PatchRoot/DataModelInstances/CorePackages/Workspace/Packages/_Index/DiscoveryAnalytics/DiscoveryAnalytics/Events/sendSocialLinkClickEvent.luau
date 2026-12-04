@@ -26,7 +26,7 @@ return function(CustomFields)
 		FlaggedMutedErrorFunction("SocialLinkClickEventInterface", StrictInterfaceResultResult2)
 	end
 	TelemetryService:LogEvent(config, {
-		standardizedFields = { "addSessionInfo" },
+		standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo },
 		customFields = CustomFields
 	})
 end

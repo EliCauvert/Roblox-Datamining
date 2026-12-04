@@ -1,28 +1,24 @@
-﻿local ServerCoreScriptSourceCode = game:DefineFastFlag("ServerCoreScriptSourceCode", false)
-local ServerUtil = {
-	getFFlagServerCoreScriptSourceCode = function()
-		-- upvalues: ServerCoreScriptSourceCode (copy)
-		return ServerCoreScriptSourceCode
-	end
-}
+﻿local InsertService = game:GetService("InsertService")
+local Modules = game:GetService("CoreGui"):WaitForChild("RobloxGui", 1e999).Modules
 
-if ServerCoreScriptSourceCode then
-	local InsertService = game:GetService("InsertService")
-	local Modules = game:GetService("CoreGui"):WaitForChild("RobloxGui", 1e999).Modules
-	
-	local function getRelativePathArray(Modules, p1)
-		local List = {}
-		while p1 ~= Modules do
-			if p1 == nil then
-				return nil
-			end
-			table.insert(List, 1, p1.Name)
-			p1 = p1.Parent
+local function getRelativePathArray(Modules, p1)
+	local List = {}
+	while p1 ~= Modules do
+		if p1 == nil then
+			return nil
 		end
-		return List
+		table.insert(List, 1, p1.Name)
+		p1 = p1.Parent
 	end
-	
-	function ServerUtil.getSourceForServerScript(p2)
+	return List
+end
+
+local function _(): boolean
+	return script.Source == ""
+end
+
+return {
+	getSourceForServerScript = function(p2)
 		-- upvalues: Modules (copy), getRelativePathArray (copy)
 		if p2.Source ~= "" then
 			return p2.Source
@@ -42,13 +38,8 @@ if ServerCoreScriptSourceCode then
 			error("No source found for instance")
 		end
 		return Child.Source
-	end
-	
-	local function _(): boolean
-		return script.Source == ""
-	end
-	
-	function ServerUtil.initSourceCodeFolder()
+	end,
+	initSourceCodeFolder = function()
 		-- upvalues: InsertService (copy), Modules (copy)
 		if script.Source == "" then
 			local ServerCoreScriptsRbxm = InsertService:LoadLocalAsset("rbxasset://models/ServerCoreScripts.rbxm")
@@ -61,5 +52,4 @@ if ServerCoreScriptSourceCode then
 			return
 		end
 	end
-end
-return ServerUtil
+}

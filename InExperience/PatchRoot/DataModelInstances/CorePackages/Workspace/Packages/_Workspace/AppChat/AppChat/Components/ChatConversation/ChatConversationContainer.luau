@@ -84,8 +84,7 @@ local NavigateWithOsaGateFunction = require(AppChat.Utils).navigateWithOsaGate
 local FFlagAppChatConversationLoadingSkeletonModule = require(AppChat.Flags.FFlagAppChatConversationLoadingSkeleton)
 local FFlagAppChatUseDataHydrationForChatTimeoutsModule = require(AppChat.Flags.FFlagAppChatUseDataHydrationForChatTimeouts)
 local IsSyntheticSystemMessageIdModule = require(script.Parent.Utils.isSyntheticSystemMessageId)
-local FFlagAppChatConversationTrustedFriendUpsellBanner = require(Parent.SharedFlags).FFlagAppChatConversationTrustedFriendUpsellBanner
-local SeedConversationTopModalFromRequestModule = if FFlagAppChatConversationTrustedFriendUpsellBanner then require(AppChat.Sdui.seedConversationTopModalFromRequest) else nil
+local SeedConversationTopModalFromRequestModule = require(AppChat.Sdui.seedConversationTopModalFromRequest)
 local AppChatConversationPageSyntheticSystemMessageIxpEnabled = game:DefineFastFlag("AppChatConversationPageSyntheticSystemMessageIxpEnabled", false)
 local AppChatConversationPageSyntheticSystemMessageIxpLayer = game:DefineFastString("AppChatConversationPageSyntheticSystemMessageIxpLayer", "Party.ConversationPage")
 
@@ -163,7 +162,7 @@ local function getOsaState(Conversation, LocalUserId, UseUserProfilesFetchResult
 end
 
 function ChatConversationContainer(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseAnalyticsModule (copy), ReactModule (copy), RoactChatAnalyticsModule (copy), UseMapDispatchModule (copy), MapDispatchToPropsModule (copy), UseGetConversationFromIdModule (copy), UseRecipientIdsModule (copy), HttpService (copy), UseLocalUserIdFunction (copy), UseChatIsVisibleModule (copy), UseIsChatUserMessagesEnabledModule (copy), UseIsChatEnabledModule (copy), UseDispatchFunction (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), UseEffectFunction (copy), FFlagAppChatNavigateBackIfOSAUnacknowledged (copy), FFlagAppChatShowOSAOnPageEntry (copy), RoactNavigationModule (copy), NavigateWithOsaGateFunction (copy), ShouldShowOSAForConversationModule (copy), ShouldShowU13ChatOptInForConversationModule (copy), UseSignalFunction (copy), InterventionTreatmentShownSignal (copy), Constants (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNamesModule (copy), GetOtherParticipantsModule (copy), UserProfilesModule (copy), GetConversationTitleModule (copy), UseGetUsersModule (copy), UseGetUsersTypingModule (copy), SignalsMigrationConfigModule (copy), UseMessageItemListFunction (copy), SelectMessagesPureModule (copy), getOsaState (copy), EnumMessageTypesModule (copy), EnumCustomEntryTypesModule (copy), FFlagAppChatConversationLoadingSkeletonModule (copy), UseSelectorFunction (copy), AppChatNetworkingModule (copy), RoduxNetworkingModule (copy), GetCombinedNameFromProfileNamesModule (copy), GetFFlagEnableAppChatInExperienceFunction (copy), UseIsInExperienceModule (copy), FFlagAppChatSignalsReplyStoreModule (copy), GetReplyingToStoreModule (copy), GetConversationMessageViewModelStoreModule (copy), UseSignalStateFunction (copy), UseReplyingToMessageModule (copy), UseReplyingToMessageDispatchModule (copy), UseLocalizationFunction (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), ChatConversationTelemetryStateModule (copy), UseIsUserPendingModule (copy), UseCallbackWithDynamicConversationIdModule (copy), LoggerModule (copy), FFlagAppChatConversationTrustedFriendUpsellBanner (copy), SeedConversationTopModalFromRequestModule (copy), FFlagDebugEnableTCDoubleOptInDEV (copy), UseKeybindModule (copy), FFlagTCUpsellModalEnabledDEV (copy), UseShouldShowConversationOverlayModule (copy), FFlagAppChatUseDataHydrationForChatTimeoutsModule (copy), UseChatTimeoutDetailsFromHydrationModule (copy), UseChatTimeoutDetailsModule (copy), ChatConversationTelemetryEventsModule (copy), AppChatConversationPageSyntheticSystemMessageIxpEnabled (copy), IsSyntheticSystemMessageIdModule (copy), IXPService (copy), AppChatConversationPageSyntheticSystemMessageIxpLayer (copy), ConversationChannelsModule (copy), UseIsExternalNavigationAvailableModule (copy), EnumScreensModule (copy), ConversationModule (copy), GenericDialogTypeModule (copy), FFlagAppChatUniversalFeatureRestriction (copy), Parent (copy), FFlagAppChatReactiveFeatureRestrictions (copy), ChatInputBoxDisabledPressedSignal (copy), GetAllRemainingOlderMessagesModule (copy), GetOlderMessagesModule (copy), FIntAppChatGetAllMessagesDepthModule (copy), PendingStateConversationPageModule (copy), ChatConversationModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseAnalyticsModule (copy), ReactModule (copy), RoactChatAnalyticsModule (copy), UseMapDispatchModule (copy), MapDispatchToPropsModule (copy), UseGetConversationFromIdModule (copy), UseRecipientIdsModule (copy), HttpService (copy), UseLocalUserIdFunction (copy), UseChatIsVisibleModule (copy), UseIsChatUserMessagesEnabledModule (copy), UseIsChatEnabledModule (copy), UseDispatchFunction (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), UseEffectFunction (copy), FFlagAppChatNavigateBackIfOSAUnacknowledged (copy), FFlagAppChatShowOSAOnPageEntry (copy), RoactNavigationModule (copy), NavigateWithOsaGateFunction (copy), ShouldShowOSAForConversationModule (copy), ShouldShowU13ChatOptInForConversationModule (copy), UseSignalFunction (copy), InterventionTreatmentShownSignal (copy), Constants (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNamesModule (copy), GetOtherParticipantsModule (copy), UserProfilesModule (copy), GetConversationTitleModule (copy), UseGetUsersModule (copy), UseGetUsersTypingModule (copy), SignalsMigrationConfigModule (copy), UseMessageItemListFunction (copy), SelectMessagesPureModule (copy), getOsaState (copy), EnumMessageTypesModule (copy), EnumCustomEntryTypesModule (copy), FFlagAppChatConversationLoadingSkeletonModule (copy), UseSelectorFunction (copy), AppChatNetworkingModule (copy), RoduxNetworkingModule (copy), GetCombinedNameFromProfileNamesModule (copy), GetFFlagEnableAppChatInExperienceFunction (copy), UseIsInExperienceModule (copy), FFlagAppChatSignalsReplyStoreModule (copy), GetReplyingToStoreModule (copy), GetConversationMessageViewModelStoreModule (copy), UseSignalStateFunction (copy), UseReplyingToMessageModule (copy), UseReplyingToMessageDispatchModule (copy), UseLocalizationFunction (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), ChatConversationTelemetryStateModule (copy), UseIsUserPendingModule (copy), UseCallbackWithDynamicConversationIdModule (copy), LoggerModule (copy), SeedConversationTopModalFromRequestModule (copy), FFlagDebugEnableTCDoubleOptInDEV (copy), UseKeybindModule (copy), FFlagTCUpsellModalEnabledDEV (copy), UseShouldShowConversationOverlayModule (copy), FFlagAppChatUseDataHydrationForChatTimeoutsModule (copy), UseChatTimeoutDetailsFromHydrationModule (copy), UseChatTimeoutDetailsModule (copy), ChatConversationTelemetryEventsModule (copy), AppChatConversationPageSyntheticSystemMessageIxpEnabled (copy), IsSyntheticSystemMessageIdModule (copy), IXPService (copy), AppChatConversationPageSyntheticSystemMessageIxpLayer (copy), ConversationChannelsModule (copy), UseIsExternalNavigationAvailableModule (copy), EnumScreensModule (copy), ConversationModule (copy), GenericDialogTypeModule (copy), FFlagAppChatUniversalFeatureRestriction (copy), Parent (copy), FFlagAppChatReactiveFeatureRestrictions (copy), ChatInputBoxDisabledPressedSignal (copy), GetAllRemainingOlderMessagesModule (copy), GetOlderMessagesModule (copy), FIntAppChatGetAllMessagesDepthModule (copy), PendingStateConversationPageModule (copy), ChatConversationModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseResult = ReactModule.useCallback(function(p2)
@@ -287,7 +286,7 @@ function ChatConversationContainer(p1)
 	ConversationTitleModule = GetConversationTitleModule(UseGetConversationFromIdModuleResult)
 	local UseGetUsersModuleResult = UseGetUsersModule()
 	local UseGetUsersTypingModuleResult = UseGetUsersTypingModule(JoinResult.conversationId)
-	local UseRefResult1 = ReactModule.useRef({
+	local UseRefResult = ReactModule.useRef({
 		itemList = {},
 		previousMessagesState = {},
 		previousSendingMessagesState = {},
@@ -295,7 +294,7 @@ function ChatConversationContainer(p1)
 	})
 	local UseMessageItemListResult = if SignalsMigrationConfigModule.shouldReadMessageListFromSignalsStore then UseMessageItemListFunction(JoinResult.conversationId, UseGetUsersModuleResult, UseLocalUserIdResult, UseGetConversationFromIdModuleResult) else nil
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: SignalsMigrationConfigModule (upval), UseMessageItemListResult (ref), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), JoinResult (copy), UseRefResult1 (copy), SelectMessagesPureModule (upval), UseGetConversationFromIdModuleResult (ref), UseGetUsersModuleResult (copy), UseLocalUserIdResult (copy)
+		-- upvalues: SignalsMigrationConfigModule (upval), UseMessageItemListResult (ref), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), JoinResult (copy), UseRefResult (copy), SelectMessagesPureModule (upval), UseGetConversationFromIdModuleResult (ref), UseGetUsersModuleResult (copy), UseLocalUserIdResult (copy)
 		if SignalsMigrationConfigModule.shouldReadMessageListFromSignalsStore then
 			return UseMessageItemListResult
 		end
@@ -306,19 +305,19 @@ function ChatConversationContainer(p1)
 			AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingStarted.Name, config)
 			AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingStarted.Name, AppChatPerfTrackerModule.Milestone.DataProcessingStarted.Subphase.DataUpdate, config)
 		end
-		UseRefResult1.current = SelectMessagesPureModule({
+		UseRefResult.current = SelectMessagesPureModule({
 			conversation = UseGetConversationFromIdModuleResult,
 			conversationId = JoinResult.conversationId,
 			Users = UseGetUsersModuleResult,
 			localUserId = UseLocalUserIdResult
-		}, UseRefResult1.current)
+		}, UseRefResult.current)
 		
 		if IsActive then
 			local config = { conversationId = JoinResult.conversationId }
 			AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingCompleted.Name, config)
 			AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingCompleted.Name, AppChatPerfTrackerModule.Milestone.DataProcessingCompleted.Subphase.DataUpdate, config)
 		end
-		return UseRefResult1.current.itemList
+		return UseRefResult.current.itemList
 	end, {
 		UseGetConversationFromIdModuleResult,
 		JoinResult.conversationId,
@@ -357,8 +356,8 @@ function ChatConversationContainer(p1)
 			-- upvalues: AppChatNetworkingModule (upval), JoinResult (copy)
 			return AppChatNetworkingModule.rodux.GetOlderMessages.getStatus(p2, JoinResult.conversationId)
 		end)
-		local IsOsaCardReady = nil
 		local WillShowOsaCard = nil
+		local IsOsaCardReady = nil
 		
 		if OsaState.isFriendsConversation then
 			IsOsaCardReady = OsaState.isOsaCardReady
@@ -370,16 +369,16 @@ function ChatConversationContainer(p1)
 			IsOsaCardReady = UseSelectorResult == RoduxNetworkingModule.Enum.NetworkStatus.Done or OsaState.fetchedOldestMessage == true
 			WillShowOsaCard = UseSelectorResult == RoduxNetworkingModule.Enum.NetworkStatus.NotStarted or UseSelectorResult == RoduxNetworkingModule.Enum.NetworkStatus.Fetching
 		end
-		local UseRefResult2 = ReactModule.useRef({ conversationId = nil, hasLoadedFirstPage = false })
+		local UseRefResult1 = ReactModule.useRef({ conversationId = nil, hasLoadedFirstPage = false })
 		
-		if UseRefResult2.current.conversationId ~= JoinResult.conversationId then
-			UseRefResult2.current = {
+		if UseRefResult1.current.conversationId ~= JoinResult.conversationId then
+			UseRefResult1.current = {
 				hasLoadedFirstPage = false,
 				conversationId = JoinResult.conversationId
 			}
 		end
-		UseRefResult2.current.hasLoadedFirstPage = UseRefResult2.current.hasLoadedFirstPage or IsOsaCardReady
-		v2 = UseGetConversationFromIdModuleResult and (not UseRefResult2.current.hasLoadedFirstPage and WillShowOsaCard)
+		UseRefResult1.current.hasLoadedFirstPage = UseRefResult1.current.hasLoadedFirstPage or IsOsaCardReady
+		v2 = UseGetConversationFromIdModuleResult and (not UseRefResult1.current.hasLoadedFirstPage and WillShowOsaCard)
 	end
 	local CombinedNameFromProfileNamesModule = if FFlagAppChatUseUserProfileHydrationModule then GetCombinedNameFromProfileNamesModule(v1, UseGetUsersTypingModuleResult[1] and UseGetUsersTypingModuleResult[1].id) elseif UseGetUsersTypingModuleResult[1] and UseUserProfilesFetchResult.data then UserProfilesModule.Selectors.getCombinedNameFromId(UseUserProfilesFetchResult.data, UseGetUsersTypingModuleResult[1].id) else nil
 	local CombinedNameFromProfileNamesModule1 = if FFlagAppChatUseUserProfileHydrationModule then GetCombinedNameFromProfileNamesModule(v1, UseGetUsersTypingModuleResult[2] and UseGetUsersTypingModuleResult[2].id) elseif UseGetUsersTypingModuleResult[2] and UseUserProfilesFetchResult.data then UserProfilesModule.Selectors.getCombinedNameFromId(UseUserProfilesFetchResult.data, UseGetUsersTypingModuleResult[2].id) else nil
@@ -461,7 +460,7 @@ function ChatConversationContainer(p1)
 	local Source = UseGetConversationFromIdModuleResult and UseGetConversationFromIdModuleResult.source
 	local UseCallbackWithDynamicConversationIdModuleResult, UseCallbackWithDynamicConversationIdModuleResult2 = UseCallbackWithDynamicConversationIdModule(AppChatNetworkingModule.rodux.GetModalSequence.API, JoinResult.conversationId)
 	UseEffectFunction(function()
-		-- upvalues: UseCallbackWithDynamicConversationIdModuleResult2 (copy), UseIsUserPendingModuleResult (copy), Source (copy), UseDispatchResult (copy), AppChatNetworkingModule (upval), JoinResult (copy), UseIsInExperienceModuleResult (copy), LoggerModule (upval), UseCallbackWithDynamicConversationIdModuleResult (copy), FFlagAppChatConversationTrustedFriendUpsellBanner (upval), SeedConversationTopModalFromRequestModule (upval)
+		-- upvalues: UseCallbackWithDynamicConversationIdModuleResult2 (copy), UseIsUserPendingModuleResult (copy), Source (copy), UseDispatchResult (copy), AppChatNetworkingModule (upval), JoinResult (copy), UseIsInExperienceModuleResult (copy), LoggerModule (upval), UseCallbackWithDynamicConversationIdModuleResult (copy), SeedConversationTopModalFromRequestModule (upval)
 		if not UseCallbackWithDynamicConversationIdModuleResult2 then return end
 		if UseIsUserPendingModuleResult and Source == "channels" then
 			UseDispatchResult(AppChatNetworkingModule.rodux.GetPendingStateModal.API(JoinResult.conversationId, UseIsInExperienceModuleResult)):catch(function(Err)
@@ -470,15 +469,10 @@ function ChatConversationContainer(p1)
 			end)
 		end
 		if not UseIsUserPendingModuleResult then
-			local UseDispatchResultResult = UseDispatchResult(UseCallbackWithDynamicConversationIdModuleResult({
+			SeedConversationTopModalFromRequestModule(UseDispatchResult(UseCallbackWithDynamicConversationIdModuleResult({
 				modalSequence = AppChatNetworkingModule.Constants.ModalSequence.ConversationTopModal,
 				isInExperience = UseIsInExperienceModuleResult
-			}))
-			
-			if FFlagAppChatConversationTrustedFriendUpsellBanner then
-				UseDispatchResultResult = SeedConversationTopModalFromRequestModule(UseDispatchResultResult, JoinResult.conversationId)
-			end
-			UseDispatchResultResult:catch(function(Err)
+			})), JoinResult.conversationId):catch(function(Err)
 				-- upvalues: LoggerModule (upval)
 				LoggerModule:warning(`GetModalSequence for ConversationTopModal error in ChatConversationContainer {tostring(Err)}`)
 			end)
@@ -585,13 +579,13 @@ function ChatConversationContainer(p1)
 	local DecisionEventId = nil
 	local Duration = nil
 	local IsNotChannels = Source ~= "channels"
-	local UseSelectorResult1 = UseSelectorFunction(function(p2): boolean
+	local UseSelectorResult = UseSelectorFunction(function(p2): boolean
 		-- upvalues: IsNotChannels (copy), AppChatNetworkingModule (upval), JoinResult (copy), RoduxNetworkingModule (upval)
 		return (if IsNotChannels then AppChatNetworkingModule.rodux.GetChatModerationStatuses.getStatus(p2) else AppChatNetworkingModule.rodux.GetChatModerationStatuses.getStatus(p2, JoinResult.conversationId)) == RoduxNetworkingModule.Enum.NetworkStatus.NotStarted
 	end)
 	UseEffectFunction(function()
-		-- upvalues: UseSelectorResult1 (copy), FFlagAppChatUseDataHydrationForChatTimeoutsModule (upval), UseDispatchResult (copy), AppChatNetworkingModule (upval), IsNotChannels (copy), JoinResult (copy)
-		if UseSelectorResult1 and not FFlagAppChatUseDataHydrationForChatTimeoutsModule then
+		-- upvalues: UseSelectorResult (copy), FFlagAppChatUseDataHydrationForChatTimeoutsModule (upval), UseDispatchResult (copy), AppChatNetworkingModule (upval), IsNotChannels (copy), JoinResult (copy)
+		if UseSelectorResult and not FFlagAppChatUseDataHydrationForChatTimeoutsModule then
 			UseDispatchResult(AppChatNetworkingModule.rodux.GetChatModerationStatuses.API(if IsNotChannels then nil else { JoinResult.conversationId })):catch(function(Err)
 				warn("GetChatModerationStatuses error in ChatConversationContainer " .. tostring(Err))
 			end)
@@ -600,7 +594,7 @@ function ChatConversationContainer(p1)
 		JoinResult.conversationId,
 		IsNotChannels,
 		UseDispatchResult,
-		UseSelectorResult1
+		UseSelectorResult
 	})
 	local UseSignalStateResult = if FFlagAppChatUseDataHydrationForChatTimeoutsModule then UseSignalStateFunction(UseChatTimeoutDetailsFromHydrationModule({
 		conversationId = JoinResult.conversationId,
@@ -628,7 +622,7 @@ function ChatConversationContainer(p1)
 			end
 		end, { JoinResult.conversationId, Id })
 	end
-	local UseResult3 = ReactModule.useCallback(function(ConversationExitType)
+	local UseResult2 = ReactModule.useCallback(function(ConversationExitType)
 		-- upvalues: UseTelemetryModuleResult (copy), ChatConversationTelemetryEventsModule (upval), UseClearStateResult (copy)
 		UseTelemetryModuleResult.emit(ChatConversationTelemetryEventsModule.ScreenExit, { conversationExitType = ConversationExitType })
 		UseClearStateResult()
@@ -638,13 +632,13 @@ function ChatConversationContainer(p1)
 	local UseIsChatUserMessagesEnabledModuleResult2 = not UseIsChatUserMessagesEnabledModuleResult1 and UseIsChatUserMessagesEnabledModuleResult
 	local UseIsExternalNavigationAvailableModuleResult = UseIsExternalNavigationAvailableModule({ EnumScreensModule.ViewUserProfile })
 	local IsConversationTypeMatch = UseGetConversationFromIdModuleResult.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION
-	local UseSelectorResult = UseSelectorFunction(function(p2): boolean
+	local UseSelectorResult1 = UseSelectorFunction(function(p2): boolean
 		-- upvalues: IsConversationTypeMatch (copy), UseGetConversationFromIdModuleResult (ref)
 		return IsConversationTypeMatch and UseGetConversationFromIdModuleResult.initiator == p2.LocalUserId
 	end)
 	
 	local function OpenViewProfile(ParticipantId)
-		-- upvalues: UseIsExternalNavigationAvailableModuleResult (copy), EnumScreensModule (upval), UseResult (copy), JoinResult (copy), GenericDialogTypeModule (upval), UseIsUserPendingModuleResult (copy), IsConversationTypeMatch (copy), UseSelectorResult (copy)
+		-- upvalues: UseIsExternalNavigationAvailableModuleResult (copy), EnumScreensModule (upval), UseResult (copy), JoinResult (copy), GenericDialogTypeModule (upval), UseIsUserPendingModuleResult (copy), IsConversationTypeMatch (copy), UseSelectorResult1 (copy)
 		if UseIsExternalNavigationAvailableModuleResult[EnumScreensModule.ViewUserProfile] then
 			UseResult(ParticipantId)
 			
@@ -653,7 +647,7 @@ function ChatConversationContainer(p1)
 			JoinResult.navigateToScreen(GenericDialogTypeModule.ParticipantDialog, {
 				conversationId = JoinResult.conversationId,
 				participantId = ParticipantId,
-				showRemoveUserButton = not UseIsUserPendingModuleResult and (IsConversationTypeMatch and UseSelectorResult)
+				showRemoveUserButton = not UseIsUserPendingModuleResult and (IsConversationTypeMatch and UseSelectorResult1)
 			}, true)
 		end
 	end
@@ -667,7 +661,7 @@ function ChatConversationContainer(p1)
 		ConversationTitleModule,
 		JoinResult.updateConversationTitle
 	})
-	local UseResult4 = ReactModule.useCallback(function()
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: FFlagAppChatUniversalFeatureRestriction (upval), Parent (upval), JoinResult (copy), FFlagAppChatReactiveFeatureRestrictions (upval), ChatInputBoxDisabledPressedSignal (upval), TimeoutEndTimestamp (ref), DecisionEventId (ref), Duration (ref)
 		if not FFlagAppChatUniversalFeatureRestriction then
 			ChatInputBoxDisabledPressedSignal:fire({
@@ -702,27 +696,27 @@ function ChatConversationContainer(p1)
 	})
 	local UseStateResult, UseStateResult2 = ReactModule.useState(JoinResult.navigation and (JoinResult.navigation.isFocused and JoinResult.navigation.isFocused()))
 	local v7 = nil
-	local v8: boolean? = nil
+	local NoUseIsUserPendingModuleResult: boolean? = nil
 	
 	if FFlagAppChatPerfTrackingModule then
 		v7 = (not JoinResult.isFocused or JoinResult.isFocused()) and UseStateResult
-		v8 = v7 and not UseIsUserPendingModuleResult
+		NoUseIsUserPendingModuleResult = v7 and not UseIsUserPendingModuleResult
 	end
-	local UseResult2 = nil
+	local UseResult1 = nil
 	
 	if FFlagAppChatPerfTrackingModule then
-		local UseRefResult = ReactModule.useRef(false)
+		local UseRefResult2 = ReactModule.useRef(false)
 		ReactModule.useEffect(function()
-			-- upvalues: UseRefResult (copy), UseIsChatUserMessagesEnabledModuleResult1 (copy)
-			UseRefResult.current = not UseIsChatUserMessagesEnabledModuleResult1
+			-- upvalues: UseRefResult2 (copy), UseIsChatUserMessagesEnabledModuleResult1 (copy)
+			UseRefResult2.current = not UseIsChatUserMessagesEnabledModuleResult1
 		end, {
 			JoinResult.conversationId,
 			UseIsChatUserMessagesEnabledModuleResult1
 		})
-		local UseResult1 = ReactModule.useCallback(function(p2)
-			-- upvalues: AppChatPerfTrackerModule (upval), JoinResult (copy), v8 (ref), UseRefResult (copy), LoggerModule (upval), UseMemoResult (copy)
-			if not AppChatPerfTrackerModule.isActive(AppChatPerfTrackerModule.Events.ChatConversationTTI, { conversationId = JoinResult.conversationId }) or not v8 then return end
-			if UseRefResult.current then
+		local UseResult4 = ReactModule.useCallback(function(p2)
+			-- upvalues: AppChatPerfTrackerModule (upval), JoinResult (copy), NoUseIsUserPendingModuleResult (ref), UseRefResult2 (copy), LoggerModule (upval), UseMemoResult (copy)
+			if not AppChatPerfTrackerModule.isActive(AppChatPerfTrackerModule.Events.ChatConversationTTI, { conversationId = JoinResult.conversationId }) or not NoUseIsUserPendingModuleResult then return end
+			if UseRefResult2.current then
 				AppChatPerfTrackerModule.finish(AppChatPerfTrackerModule.Events.ChatConversationTTI, {
 					conversationId = JoinResult.conversationId,
 					numElementsRendered = #UseMemoResult
@@ -730,7 +724,7 @@ function ChatConversationContainer(p1)
 				
 				return
 			else
-				LoggerModule:debug("TTI: Messages ready but waiting for input bar (chatInputBarReady={}, reason={})", UseRefResult.current, p2)
+				LoggerModule:debug("TTI: Messages ready but waiting for input bar (chatInputBarReady={}, reason={})", UseRefResult2.current, p2)
 			end
 		end, {
 			JoinResult.conversationId,
@@ -739,14 +733,14 @@ function ChatConversationContainer(p1)
 			#UseMemoResult
 		})
 		ReactModule.useEffect(function()
-			-- upvalues: UseResult1 (copy)
-			UseResult1("messages_ready")
-		end, { UseResult1, #UseMemoResult, JoinResult.conversationId })
-		UseResult2 = ReactModule.useCallback(function()
-			-- upvalues: UseRefResult (copy), UseResult1 (copy)
-			UseRefResult.current = true
-			UseResult1("input_bar_ready")
-		end, { UseResult1 })
+			-- upvalues: UseResult4 (copy)
+			UseResult4("messages_ready")
+		end, { UseResult4, #UseMemoResult, JoinResult.conversationId })
+		UseResult1 = ReactModule.useCallback(function()
+			-- upvalues: UseRefResult2 (copy), UseResult4 (copy)
+			UseRefResult2.current = true
+			UseResult4("input_bar_ready")
+		end, { UseResult4 })
 	end
 	if FFlagAppChatPerfTrackingModule then
 		local UseRefResult3 = ReactModule.useRef(nil)
@@ -876,7 +870,7 @@ function ChatConversationContainer(p1)
 		networkErrorText = UseLocalizationResult.networkErrorText,
 		navigateToToast = JoinResult.navigateToToast,
 		wideMode = JoinResult.wideMode,
-		onConversationUnmount = UseResult3,
+		onConversationUnmount = UseResult2,
 		navigateBack = JoinResult.navigateBack
 	}) else ReactModule.createElement(ChatConversationModule, CryoModule.Dictionary.join(JoinResult, UseMapDispatchModuleResult, UseLocalizationResult, {
 		moreMenuEnabled = GetCanAccessParty,
@@ -890,7 +884,7 @@ function ChatConversationContainer(p1)
 		Users = UseGetUsersModuleResult,
 		usersTyping = UseGetUsersTypingModuleResult,
 		displayNamesAvailable = DisplayNamesAvailable,
-		onConversationUnmount = UseResult3,
+		onConversationUnmount = UseResult2,
 		recipientIdsSerialized = Result1,
 		chatIsVisible = UseChatIsVisibleModuleResult,
 		chatInputPlaceholder = ReplyToYourselfChatInputPlaceholder,
@@ -900,9 +894,9 @@ function ChatConversationContainer(p1)
 		shouldShowChatInputBar = UseIsChatUserMessagesEnabledModuleResult1,
 		shouldShowLegacyBottomModal = UseIsChatUserMessagesEnabledModuleResult2,
 		shouldDisableChatInputBar = IsTimedOut,
-		onChatInputBarReady = if FFlagAppChatPerfTrackingModule then UseResult2 else nil,
+		onChatInputBarReady = if FFlagAppChatPerfTrackingModule then UseResult1 else nil,
 		inputBarDisabledEndTimestampDisplay = TimeoutEndTimestamp,
-		onDisabledInputBarActivated = UseResult4,
+		onDisabledInputBarActivated = UseResult3,
 		scrollToTopOnInitialOsaLoad = OsaState.shouldShowOsaCardOnInitialLoad and OsaState.fetchedOldestMessage,
 		openMessageListAtStart = OsaState.shouldShowOsaCardOnInitialLoad,
 		navigateToSquadLobby = if GetCanAccessParty then JoinResult.navigateToSquadLobby else nil,
@@ -914,7 +908,7 @@ function ChatConversationContainer(p1)
 		networkErrorText = UseLocalizationResult.networkErrorText,
 		navigateToToast = JoinResult.navigateToToast,
 		wideMode = JoinResult.wideMode,
-		onConversationUnmount = UseResult3,
+		onConversationUnmount = UseResult2,
 		navigateBack = JoinResult.navigateBack,
 		style = JoinResult.style
 	}) else ReactModule.createElement(ChatConversationModule, CryoModule.Dictionary.join(JoinResult, UseMapDispatchModuleResult, UseLocalizationResult, {
@@ -929,7 +923,7 @@ function ChatConversationContainer(p1)
 		Users = UseGetUsersModuleResult,
 		usersTyping = UseGetUsersTypingModuleResult,
 		displayNamesAvailable = DisplayNamesAvailable,
-		onConversationUnmount = UseResult3,
+		onConversationUnmount = UseResult2,
 		recipientIdsSerialized = Result1,
 		chatIsVisible = UseChatIsVisibleModuleResult,
 		chatInputPlaceholder = ReplyToYourselfChatInputPlaceholder,
@@ -939,9 +933,9 @@ function ChatConversationContainer(p1)
 		shouldShowChatInputBar = UseIsChatUserMessagesEnabledModuleResult1,
 		shouldShowLegacyBottomModal = UseIsChatUserMessagesEnabledModuleResult2,
 		shouldDisableChatInputBar = IsTimedOut,
-		onChatInputBarReady = if FFlagAppChatPerfTrackingModule then UseResult2 else nil,
+		onChatInputBarReady = if FFlagAppChatPerfTrackingModule then UseResult1 else nil,
 		inputBarDisabledEndTimestampDisplay = TimeoutEndTimestamp,
-		onDisabledInputBarActivated = UseResult4,
+		onDisabledInputBarActivated = UseResult3,
 		scrollToTopOnInitialOsaLoad = OsaState.shouldShowOsaCardOnInitialLoad and OsaState.fetchedOldestMessage,
 		openMessageListAtStart = OsaState.shouldShowOsaCardOnInitialLoad,
 		navigateToSquadLobby = if GetCanAccessParty then JoinResult.navigateToSquadLobby else nil,

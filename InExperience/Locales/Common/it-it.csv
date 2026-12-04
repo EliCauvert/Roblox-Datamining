@@ -185,7 +185,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,La gabbia della tes
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,{irrelevant_percent}% dei vertici modificati della gabbia esterna non copre l'accessorio. Regola la gabbia in modo che si adatti meglio alla forma dell'accessorio.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} presenta valori UV non corretti. {incorrect_uv_count} UV non corretti ({unreferenced_vertex_count} senza riferimento, {non_template_uv_count} non appartenenti al modello, {duplicate_mapping_count} mappature duplicate), {unmatched_template_count} vertici del modello non corrispondenti."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} ha un {degenerate_triangle_percent}% di triangoli degenerati.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"La testa dinamica presenta problemi di qualità dell'espressione. Occhio sinistro sullo schermo (punti rossi sul lato sinistro della testa nel plugin di visualizzazione) chiuso: {left_eye_close}, occhio destro sullo schermo (punti blu sul lato destro della testa nel plugin di visualizzazione) chiuso: {right_eye_close}, bocca aperta (punti verdi nel plugin di visualizzazione): {mouth_open}, felice: {is_happy}, triste: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Configurazione delle articolazioni imprevista. Articolazioni totali: {joint_number}, articolazioni della mano sinistra: {left_hand_joint_number}, articolazioni della mano destra: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} presenta {num_small_volume_islands} piccole isole di mesh disconnesse su un totale di {num_disconnected_components} componenti. Rimuovi la geometria galleggiante.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} ha una geometria non manifold. Controlla la presenza di facce non planari, superfici autointersecanti o bordi condivisi da più di due facce."
@@ -551,7 +550,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,per giocare
 CommonUI.Features.Label.CreateGames,
 CommonUI.Features.Label.DevSubs,Abbonamenti
 CommonUI.Features.Label.Friends,Amici
-CommonUI.Features.Label.Game,Esperienze
 CommonUI.Features.Label.Games,Giochi
 CommonUI.Features.Label.GiftCards,Compra Carte regalo
 CommonUI.Features.Label.Groups,Community
@@ -605,8 +603,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,"A breve, Roblox non supporterà più iOS 13. Aggiorna il dispositivo alla versione iOS 14 o successiva per continuare a giocare."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,"A breve, Roblox non supporterà più iOS {currentOsVersion}. Aggiorna il dispositivo alla versione iOS {minimumOsVersion} o successiva per continuare a giocare."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,"A partire dal 5 giugno 2026, Roblox non supporterà più iOS 13. Aggiorna il tuo dispositivo a iOS 14 o a una versione successiva per continuare a giocare."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"A partire dal giorno {date}, Roblox non supporterà più iOS {currentOsVersion}. Aggiorna il dispositivo alla versione iOS {minimumOsVersion} o successiva per continuare a giocare."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox non supporta più iOS 13. Aggiorna il dispositivo alla versione iOS 14 o successiva per continuare a giocare.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox non supporta più iOS {currentOsVersion}. Aggiorna il dispositivo alla versione iOS {minimumOsVersion} o successiva per continuare a giocare.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,Installa e gioca alla nuova versione di Roblox per PlayStation®5. Roblox per PlayStation®4 non sarà disponibile per i giocatori su PlayStation®5 a partire dal giorno {date}.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox è ora disponibile per PlayStation®5
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,"La versione di Roblox per PlayStation®4 non è più supportata su PlayStation®5. Per continuare a giocare, scarica la nuova app Roblox per PlayStation®5."
@@ -622,6 +623,7 @@ CommonUI.UserAgreements.Popup.Agreement.TransferPersonalInformationPolicy,Trasfe
 CommonUI.UserAgreements.Popup.DefaultAgreementTitle,Accordi aggiornati
 CommonUI.UserAgreements.Popup.TitleOnWebview,
 CoreScripts.Ads.Action.Close,
+CoreScripts.Ads.Action.GoAdFree,Passa alla versione senza annunci
 CoreScripts.Ads.Action.Watch,Guarda
 CoreScripts.Ads.ImmersiveBrandedAds.WhyThisAd,Questo annuncio non personalizzato è visibile agli utenti di questa esperienza. {AdvertiserName} è l'inserzionista che ha pagato per pubblicare questo annuncio.
 CoreScripts.Ads.Label.IllegalContentReportingLink,Segnala contenuti illegali o pericolosi per i minori
@@ -631,6 +633,7 @@ CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox non ha utilizzato inf
 CoreScripts.Ads.Label.InappropriateAd,Pubblicità Inappropriata
 CoreScripts.Ads.Label.InterstitialAdDisclosure,"Stai visualizzando questo annuncio in base a fattori non personalizzati che possono includere informazioni sul dispositivo, area geografica ed età, per offrirti contenuti appropriati. Per modificare le preferenze sugli annunci, visita la pagina ""Privacy e maturità dei contenuti"" nelle impostazioni dell'account."
 CoreScripts.Ads.Label.InterstitialAdPaidForBy,Questa sponsorizzazione è stata pagata da {PayerName}.
+CoreScripts.Ads.Label.InterstitialEndCardAutoJoin,Partecipazione automatica al gioco tra {RBX_NUMBER} secondi
 CoreScripts.Ads.Label.InterstitialLeaveWarning,Ciò potrebbe disconnetterti dall'esperienza attuale e impedirti di ricollegarti allo stesso server con i tuoi amici in un secondo momento.
 CoreScripts.Ads.Label.ReportAd,Segnala annuncio
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,Questo è un annuncio di prova. Gli annunci reali verranno mostrati nella tua esperienza.
@@ -2157,6 +2160,7 @@ Feature.Build.Action.DontAskAgain,Non chiedermelo più
 Feature.Build.Action.DontShowAgain,Non mostrare più
 Feature.Build.Action.EarnRobux,Guadagna Robux
 Feature.Build.Action.Edit,Modifica
+Feature.Build.Action.Files,File
 Feature.Build.Action.HideAutosaved,Nascondi salvataggi automatici
 Feature.Build.Action.KeepBuilding,
 Feature.Build.Action.ManageLimit,Gestisci limite
@@ -2167,6 +2171,7 @@ Feature.Build.Action.NotifyMe,Notificami
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Apri Impostazioni
 Feature.Build.Action.Options,Opzioni
+Feature.Build.Action.Photos,Foto
 Feature.Build.Action.Play,Gioca
 Feature.Build.Action.Playtest,Test di giocabilità
 Feature.Build.Action.Preview,
@@ -2918,7 +2923,7 @@ Feature.Catalog.Label.BuyItems,Acquista articoli
 Feature.Catalog.Label.BuyPrice,Acquista Prezzo:
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,Categoria
-Feature.Catalog.Label.CategoryType,Tipo
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,Personaggi
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,Visualizza e rimuovi gli articoli che stai provando qui
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,Questa operazione rimuoverà dal tuo avatar tutti gli articoli non di proprietà.
@@ -3123,7 +3128,6 @@ Feature.Catalog.LabelCollectibles,Collezionabili
 Feature.Catalog.LabelContentDeleted,Contenuto eliminato
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Nessun rivenditore
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Giorno scorso
 Feature.Catalog.LabelPastWeek,
@@ -3149,7 +3153,7 @@ Feature.Catalog.Message.HoldingPolicyL1,Gli acquisti effettuati a scopo di riven
 Feature.Catalog.Message.HoldingPolicyL2,"Dopo l'acquisto, le vendite originali entrano in una sospensione per un massimo di {purchaseDays} giorni. L'articolo può essere rivenduto solo dopo questo periodo di detenzione e le rivendite avranno una sospensione fino a {resaleDays} giorni. Solo gli utenti premium possono rivendere gli articoli."
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,Il tipo di articolo determina le regole di determinazione del prezzo.
+Feature.Catalog.Message.PriceCouldBeDifferent,La categoria di un articolo determina le regole di determinazione del prezzo.
 Feature.Catalog.Message.ReportCatalogItemPhrase,Puoi inviare una segnalazione ai nostri moderatori. Verificheremo l'oggetto e prenderemo i provvedimenti opportuni.
 Feature.Catalog.Message.ResaleFeePolicy,"I ricavi di tutte le transazioni Marketplace, comprese le rivendite, sono condivisi tra Roblox e gli utenti coinvolti nella transazione. Per i rivenditori, questo significa che quando un utente accetta il vostro prezzo, {yourSharePercent}% dei Robux che pagano andranno a te come rivenditore. L'altro {robloxFeePercent}% andrà a Roblox e altri utenti, incluso il creatore di oggetti."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -4155,7 +4159,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Ancora nessun commento
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Ci sono altri Momenti da guardare
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,Foto
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Momento eliminato
 Feature.Moments.Label.PostFeedbackModeratedBadge,Moderato
 Feature.Moments.Label.PostFeedbackPostingBadge,Pubblicazione in corso...
@@ -4166,6 +4170,7 @@ Feature.Moments.Label.PostRemovedBody,Il Momento che hai pubblicato viola le nos
 Feature.Moments.Label.PostedOnDate,Pubblicato il {date}
 Feature.Moments.Label.PublishingRodeoBody,Non dovrebbe volerci molto.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,Momenti consigliati
 Feature.Moments.Label.ReportReason.BreaksRules,Questo post viola le regole
 Feature.Moments.Label.ReportReason.IntellectualProperty,Questo post viola la mia proprietà intellettuale
 Feature.Moments.Label.ReportSubmittedBody,Grazie per il tuo feedback.
@@ -4428,6 +4433,8 @@ Feature.Profile.Label.DisplayNameFailed,Il nome visualizzato non può essere sal
 Feature.Profile.Label.DisplayNameModalCaption,Il tuo nome visualizzato può essere cambiato solo una volta ogni 7 giorni.
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Amministratore di Roblox
+Feature.Profile.Label.InsigniaVerified,Verificato
 Feature.Profile.Label.IsMakingGameIn,sta creando un gioco in
 Feature.Profile.Label.IsMakingGameInBuild,sta creando un gioco in Build
 Feature.Profile.Label.NoBioYet,Ancora nessuna biografia

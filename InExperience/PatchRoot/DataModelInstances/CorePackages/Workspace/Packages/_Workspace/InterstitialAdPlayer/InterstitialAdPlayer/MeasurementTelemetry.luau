@@ -1,6 +1,21 @@
-﻿local _ = require(script.Parent.types)
+﻿local Parent = script.Parent
+local _ = require(Parent.types)
+local FFlagLuaAppInterstitialAdEndCardModule = require(Parent.Flags.FFlagLuaAppInterstitialAdEndCard)
 local LuaAppInterstitialAdMeasurementThrottleHundredthsPercent = game:DefineFastInt("LuaAppInterstitialAdMeasurementThrottleHundredthsPercent", 10000)
-local StandardizedFields = { "addOSInfo" }
+local StandardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
+local config = {
+	ImmersiveAdLoad = "An interstitial ad's video is downloaded and ready to play.",
+	ImmersiveAdVideoProgress = "An interstitial ad reached 0 (impression), 25, 50, 75 or 100 percent of its video.",
+	ImmersiveAdViewableImpression = "An interstitial ad played on screen for 2 continuous seconds.",
+	ImmersiveAdVideoMute = "The user muted an interstitial ad.",
+	ImmersiveAdVideoUnmute = "The user unmuted an interstitial ad.",
+	ImmersiveAdVideoPause = "The user paused an interstitial ad.",
+	ImmersiveAdVideoResume = "The user resumed an interstitial ad.",
+	ImmersiveAdClickCTA = "The user tapped a clickable element of an interstitial ad.",
+	ImmersiveAdVideoGenericError = "An interstitial ad failed to load, render or play.",
+	ImmersiveAdUnload = "An interstitial ad left the screen.",
+	ImmersiveAdEndCardClose = if FFlagLuaAppInterstitialAdEndCardModule then "An interstitial ad's end card closed: the user left it, or it joined the game by itself." else nil
+}
 
 local function makeConfig(EventName, Description)
 	-- upvalues: LuaAppInterstitialAdMeasurementThrottleHundredthsPercent (copy)
@@ -15,18 +30,7 @@ end
 
 local t = {}
 
-for i, value in {
-	ImmersiveAdLoad = "An interstitial ad's video is downloaded and ready to play.",
-	ImmersiveAdVideoProgress = "An interstitial ad reached 0 (impression), 25, 50, 75 or 100 percent of its video.",
-	ImmersiveAdViewableImpression = "An interstitial ad played on screen for 2 continuous seconds.",
-	ImmersiveAdVideoMute = "The user muted an interstitial ad.",
-	ImmersiveAdVideoUnmute = "The user unmuted an interstitial ad.",
-	ImmersiveAdVideoPause = "The user paused an interstitial ad.",
-	ImmersiveAdVideoResume = "The user resumed an interstitial ad.",
-	ImmersiveAdClickCTA = "The user tapped a clickable element of an interstitial ad.",
-	ImmersiveAdVideoGenericError = "An interstitial ad failed to load, render or play.",
-	ImmersiveAdUnload = "An interstitial ad left the screen."
-} do
+for i, value in config do
 	t[i] = makeConfig(i, value)
 end
 local MeasurementTelemetryModule = {

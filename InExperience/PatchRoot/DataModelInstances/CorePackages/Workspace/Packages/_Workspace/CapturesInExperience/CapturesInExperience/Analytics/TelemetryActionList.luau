@@ -609,6 +609,26 @@ return {
 			}
 		}
 	},
+	[EventNamesModule.CapturesControlsGalleryButtonClicked] = {
+		backendsList = {
+			{
+				type = SupportedTelemetryBackends.EventIngest,
+				overrideName = function()
+					-- upvalues: EventTypes (copy)
+					return EventTypes.ButtonClick
+				end,
+				staticCustomFields = {
+					eventContext = Contexts.Captures,
+					btn = EventNamesModule.CapturesControlsGalleryButtonClicked
+				},
+				dynamicCustomFields = {
+					galleryButtonContent = function(p1)
+						return p1
+					end
+				}
+			}
+		}
+	},
 	[EventNamesModule.CapturesCreateMomentToastDownloadActivated] = {
 		backendsList = {
 			{

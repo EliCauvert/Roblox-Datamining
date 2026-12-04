@@ -13,15 +13,13 @@ local FFlagUserTileShowShimmerWhenLoadingModule = require(UserTile.Flags.FFlagUs
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagUserTileShowBadges = require(Parent.SharedFlags).FFlagUserTileShowBadges
 local FFlagSocialCarouselInGamePlayIcon = require(Parent.SharedFlags).FFlagSocialCarouselInGamePlayIcon
-local FFlagUserTileAddContextualInfoIcon = require(Parent.SharedFlags).FFlagUserTileAddContextualInfoIcon
 local FFlagUserTileTitleStackAddExtraInfo = require(Parent.SharedFlags).FFlagUserTileTitleStackAddExtraInfo
-local FFlagUserTileUnfilteredChatIndicator = require(Parent.SharedFlags).FFlagUserTileUnfilteredChatIndicator
 local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
 local FFlagUserListXSmallRow = require(Parent.SharedFlags).FFlagUserListXSmallRow
 local FFlagProfilePlatformUniformIdentityBadgeSize = require(Parent.SharedFlags).FFlagProfilePlatformUniformIdentityBadgeSize
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), ControlState (copy), View (copy), LayoutModeModule (copy), Enums (copy), FFlagSocialCarouselInGamePlayIcon (copy), FFlagUserListXSmallRow (copy), AvatarPileModule (copy), AvatarModule (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), TitleStackModule (copy), FFlagUserTileShowBadges (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FFlagUserTileAddContextualInfoIcon (copy), FFlagUserTileUnfilteredChatIndicator (copy), FFlagEnableBlackbirdCheck (copy), FFlagUserTileTitleStackAddExtraInfo (copy)
+	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), ControlState (copy), View (copy), LayoutModeModule (copy), Enums (copy), FFlagSocialCarouselInGamePlayIcon (copy), FFlagUserListXSmallRow (copy), AvatarPileModule (copy), AvatarModule (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), TitleStackModule (copy), FFlagUserTileShowBadges (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FFlagEnableBlackbirdCheck (copy), FFlagUserTileTitleStackAddExtraInfo (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local HasOnActivated = p1.onActivated ~= nil
 	local IsShowInsignia: boolean = FFlagTrustedFriendStarEnabled and p1.showInsignia == true
@@ -80,7 +78,7 @@ return function(p1)
 			badgeSize = if FFlagProfilePlatformUniformIdentityBadgeSize or IsShowInsignia then p1.badgeSize else nil,
 			subtitle = p1.subtitle,
 			contextualInfo = p1.contextualInfo,
-			contextualInfoIcon = if FFlagUserTileAddContextualInfoIcon then p1.contextualInfoIcon else nil,
+			contextualInfoIcon = p1.contextualInfoIcon,
 			layoutMode = p1.layoutMode,
 			titleStyle = p1.titleStyle,
 			subtitleStyle = p1.subtitleStyle,
@@ -93,15 +91,14 @@ return function(p1)
 			customTextTruncation = p1.customTextTruncation,
 			isTrustedConnection = p1.isTrustedConnection,
 			trustedConnectionIndicatorEnabled = p1.trustedConnectionIndicatorEnabled,
-			shouldShowUnfilteredChatIndicator = if FFlagUserTileUnfilteredChatIndicator then p1.shouldShowUnfilteredChatIndicator else nil,
+			shouldShowUnfilteredChatIndicator = p1.shouldShowUnfilteredChatIndicator,
 			isRobloxSubscriber = if FFlagEnableBlackbirdCheck then p1.isRobloxSubscriber else nil,
 			extraInfo = p1.extraInfo,
 			isExtraInfoLoading = if FFlagUserTileTitleStackAddExtraInfo then p1.isExtraInfoLoading else nil,
 			extraInfoStyle = p1.extraInfoStyle,
 			onExtraInfoClicked = p1.onExtraInfoClicked,
 			showInsignia = if FFlagTrustedFriendStarEnabled then p1.showInsignia else nil,
-			showTrustedLabel = if FFlagTrustedFriendStarEnabled then p1.showTrustedLabel else nil,
-			onInsigniaActivated = if FFlagTrustedFriendStarEnabled then p1.onInsigniaActivated else nil
+			showTrustedLabel = if FFlagTrustedFriendStarEnabled then p1.showTrustedLabel else nil
 		})
 	})
 end

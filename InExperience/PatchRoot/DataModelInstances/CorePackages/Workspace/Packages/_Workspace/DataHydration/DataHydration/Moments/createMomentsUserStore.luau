@@ -229,6 +229,28 @@ return function(p1)
 			end
 			return false
 		end,
+		setPendingUserMomentCorrelationId = function(Key, MomentId, CorrelationId): boolean
+			-- upvalues: Signal1 (copy), Signal2_1 (copy)
+			local SignalResultEntry = Signal1(false)[Key]
+			
+			if SignalResultEntry == nil then
+				return false
+			end
+			for i, value in SignalResultEntry do
+				if value.moment.momentId == MomentId then
+					local Copy = table.clone(Signal1(false))
+					local Copy1 = table.clone(SignalResultEntry)
+					local Copy2 = table.clone(value)
+					Copy2.correlationId = CorrelationId
+					Copy1[i] = Copy2
+					Copy[Key] = Copy1
+					Signal2_1(Copy)
+					
+					return true
+				end
+			end
+			return false
+		end,
 		clear = function()
 			-- upvalues: Signal2_1 (copy), T (ref), AsPromiseResults (ref), TargetUserIds (ref), DataResolverModule (copy)
 			Signal2_1({})

@@ -17,6 +17,7 @@ local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local GetFFlagAppChatInExpToastSnoozeMenuDismissFixFunction = SharedFlagsModule.GetFFlagAppChatInExpToastSnoozeMenuDismissFix
 local FFlagAppChatToastChatTerminologyFixEnabled = SharedFlagsModule.FFlagAppChatToastChatTerminologyFixEnabled
+local FFlagAppChatEnableReactions = SharedFlagsModule.FFlagAppChatEnableReactions
 local config = {
 	hideAllChatToasts = false,
 	isAppChatVisible = false,
@@ -25,7 +26,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseLocalizationFunction (copy), FFlagAppChatToastChatTerminologyFixEnabled (copy), UniversalAppPolicyModule (copy), GetFFlagAppChatInExpToastSnoozeMenuDismissFixFunction (copy), UseIsChatEnabledModule (copy), ReactModule (copy), LifecycleEvents (copy), NotificationTypeEnum (copy), HttpService (copy), Default (copy), ShowNotificationSnoozeMenuSignal (copy), NotificationGroups (copy), ShouldHideFriendsChatToastModule (copy), DismissNotificationSnoozeMenuSignal (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseLocalizationFunction (copy), FFlagAppChatToastChatTerminologyFixEnabled (copy), UniversalAppPolicyModule (copy), GetFFlagAppChatInExpToastSnoozeMenuDismissFixFunction (copy), UseIsChatEnabledModule (copy), ReactModule (copy), LifecycleEvents (copy), NotificationTypeEnum (copy), HttpService (copy), Default (copy), ShowNotificationSnoozeMenuSignal (copy), NotificationGroups (copy), FFlagAppChatEnableReactions (copy), ShouldHideFriendsChatToastModule (copy), DismissNotificationSnoozeMenuSignal (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseLocalizationResult = UseLocalizationFunction({
 		snoozeDescription = "Feature.Chat.Description.SnoozeDescription",
@@ -59,10 +60,37 @@ return function(p1)
 		end
 	end, { JoinResult.navigateToChat, UseLocalizationResult })
 	ReactModule.useEffect(function()
-		-- upvalues: Default (upval), NotificationTypeEnum (upval), JoinResult (copy), ShouldHideFriendsChatToastModule (upval), IsAppChatVisible (ref), CanSeeChatTab (copy)
+		-- upvalues: FFlagAppChatEnableReactions (upval), LifecycleEvents (upval), NotificationTypeEnum (upval), HttpService (upval), Default (upval), JoinResult (copy), ShowNotificationSnoozeMenuSignal (upval), UseLocalizationResult (copy), NotificationGroups (upval)
+		return if FFlagAppChatEnableReactions then LifecycleEvents:RegisterCallback(LifecycleEvents.ToastEvents.UserAction, NotificationTypeEnum.ChatMessageReaction, function(p2)
+			-- upvalues: HttpService (upval), Default (upval), JoinResult (upval), ShowNotificationSnoozeMenuSignal (upval), UseLocalizationResult (upval), NotificationGroups (upval)
+			if p2 == nil or p2.userActionType ~= "click" or p2.visualItem == nil then return end
+			local EventName = p2.visualItem.eventName
+			local ActionEventParams = p2.visualItem.actionEventParams
+			
+			if EventName == "ChatMessageReactionBody" and p2.notificationData and ActionEventParams then
+				local Success, Result = pcall(HttpService.JSONDecode, HttpService, ActionEventParams)
+				
+				if Success and type(Result) == "table" and type(Result.conversationId) == "string" then
+					Default:dismissNotification(p2.notificationData.id)
+					JoinResult.navigateToChat(Result.conversationId)
+					
+					return
+				end
+			elseif EventName == "ChatMessageReactionSnoozeSingleMetaAction" then
+				ShowNotificationSnoozeMenuSignal:fire({
+					context = "Toast",
+					description = UseLocalizationResult.snoozeDescription,
+					notificationType = NotificationGroups.ChatMessageGroup,
+					title = UseLocalizationResult.snoozeTitle
+				})
+			end
+		end) else nil
+	end, { JoinResult.navigateToChat, UseLocalizationResult })
+	ReactModule.useEffect(function()
+		-- upvalues: Default (upval), NotificationTypeEnum (upval), FFlagAppChatEnableReactions (upval), JoinResult (copy), ShouldHideFriendsChatToastModule (upval), IsAppChatVisible (ref), CanSeeChatTab (copy)
 		local ListenToDisplayNotificationResult = Default:listenToDisplayNotification(function(p2)
-			-- upvalues: NotificationTypeEnum (upval), JoinResult (upval), ShouldHideFriendsChatToastModule (upval), IsAppChatVisible (upval), CanSeeChatTab (upval), Default (upval)
-			if p2.notificationType == NotificationTypeEnum.ChatNewMessage then
+			-- upvalues: NotificationTypeEnum (upval), FFlagAppChatEnableReactions (upval), JoinResult (upval), ShouldHideFriendsChatToastModule (upval), IsAppChatVisible (upval), CanSeeChatTab (upval), Default (upval)
+			if p2.notificationType == NotificationTypeEnum.ChatNewMessage or FFlagAppChatEnableReactions and p2.notificationType == NotificationTypeEnum.ChatMessageReaction then
 				local ShouldHideFriendsChatToastModule1 = JoinResult.visibleFriendsConversationId ~= nil and ShouldHideFriendsChatToastModule(p2, JoinResult.visibleFriendsConversationId)
 				
 				if IsAppChatVisible or not CanSeeChatTab or ShouldHideFriendsChatToastModule1 then

@@ -1,7 +1,7 @@
 ﻿local FIntBuildChatMaxResourceAttachmentsModule = require(script:FindFirstAncestor("BuildExperience").Flags.FIntBuildChatMaxResourceAttachments)
 local _ = require(script.Parent.chatTypes)
 
-return function(p1, p2): number
+return function(p1): number
 	-- upvalues: FIntBuildChatMaxResourceAttachmentsModule (copy)
-	return (math.max(0, FIntBuildChatMaxResourceAttachmentsModule - #p1 - p2))
+	return (math.max(0, FIntBuildChatMaxResourceAttachmentsModule - #p1))
 end

@@ -185,7 +185,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"हेड के�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,"बाहरी केज के बदले गए वर्टिसेज़ का {irrelevant_percent}% हिस्सा ऐक्सेसरीज़ को कवर नहीं करता है. कृपया केज को एडजस्ट करें, ताकि वह ऐक्सेसरी के आकार के मुताबिक बेहतर ढंग से फ़िट हो सके."
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} में गलत UV वैल्यू हैं. {incorrect_uv_count} गलत UV ({unreferenced_vertex_count} रेफ़रेंस नहीं दिए गए, {non_template_uv_count} नॉन-टेम्पलेट, {duplicate_mapping_count} डुप्लिकेट मैपिंग), {unmatched_template_count} अनमैच टेम्पलेट वर्टिसेज़."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} में {degenerate_triangle_percent}% डिजेनरेट ट्रायंगल हैं.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"डायनैमिक हेड में एक्सप्रेशन क्वॉलिटी से जुड़ी समस्याएँ हैं. स्क्रीन पर मौजूद बाईं आँख (विज़ुअलाइज़ेशन प्लग-इन में सिर की बाईं ओर लाल डॉट्स) बंद है : {left_eye_close}, स्क्रीन पर मौजूद दाईं आँख (विज़ुअलाइज़ेशन प्लग-इन में सिर की दाईं ओर नीले डॉट्स) बंद है : {right_eye_close}, मुँह खुला (विज़ुअलाइज़ेशन प्लग-इन में हरे डॉट्स) है : {mouth_open}, खुश : {is_happy}, उदास : {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"इस जॉइंट कॉन्फ़िगरेशन की उम्मीद नहीं थी. कुल जॉइंट : {joint_number}, बाएँ हाथ के जॉइंट : {left_hand_joint_number}, दाएँ हाथ के जॉइंट : {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} में कुल {num_disconnected_components} कॉम्पोनेंट में से {num_small_volume_islands} छोटे डिस्कनेक्ट हुए मेश आइलैंड मौजूद हैं. कृपया फ़्लोटिंग ज्योमेट्री हटा दें.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} में नॉन-मैनिफ़ोल्ड ज्योमेट्री है. कृपया देखें कि कहीं नॉन-प्लेनर फ़ेस, आपस में कटती हुई सर्फ़ेस या दो से ज़्यादा फ़ेस द्वारा शेयर किए जाने वाले एज तो नहीं हैं."
@@ -550,7 +549,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,खेलने के लि
 CommonUI.Features.Label.CreateGames,
 CommonUI.Features.Label.DevSubs,सब्सक्रिप्शन
 CommonUI.Features.Label.Friends,फ़्रेंड्स
-CommonUI.Features.Label.Game,एक्सपीरिएंस
 CommonUI.Features.Label.Games,गेम्स
 CommonUI.Features.Label.GiftCards,गिफ़्ट कार्ड्स खरीदें
 CommonUI.Features.Label.Groups,कम्यूनिटी
@@ -604,8 +602,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,"आने वाले समय में Roblox, iOS 13 पर काम नहीं करेगा. खेलना जारी रखने के लिए, डिवाइस को iOS 14 या इसके बाद के वर्ज़न पर अपग्रेड करें."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,"आने वाले समय में Roblox, iOS {currentOsVersion} पर काम नहीं करेगा. खेलना जारी रखने के लिए, कृपया अपने डिवाइस को iOS {minimumOsVersion} या इसके बाद के वर्ज़न पर अपडेट करें."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,"5 जून, 2026 से Roblox, iOS 13 पर काम नहीं करेगा. खेलना जारी रखने के लिए, कृपया अपने डिवाइस को iOS 14 या उसके बाद के वर्ज़न पर अपग्रेड करें."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"{date} से Roblox, iOS {currentOsVersion} पर काम नहीं करेगा. खेलना जारी रखने के लिए, कृपया अपने डिवाइस को iOS {minimumOsVersion} या इसके बाद के वर्ज़न पर अपग्रेड करें."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,"Roblox iOS 13 को सपोर्ट नहीं करता है. खेलना जारी रखने के लिए, डिवाइस को iOS 14 या उससे आगे के वर्ज़न पर अपग्रेड करें."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,"Roblox अब iOS {currentOsVersion} पर काम नहीं करता है. खेलना जारी रखने के लिए, कृपया अपने डिवाइस को iOS {minimumOsVersion} या इसके बाद के वर्ज़न पर अपग्रेड करें."
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,"कृपया PlayStation®5 के लिए नए रिलीज़ किए गए Roblox को इंस्टॉल करें और खेलें. PlayStation®5 पर खेलने वाले प्लेयर्स के लिए, {date} से PlayStation®4 पर Roblox उपलब्ध नहीं रहेगा."
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox अब PlayStation®5 पर उपलब्ध है
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,"Roblox का PlayStation®4 वर्ज़न अब PlayStation®5 पर काम नहीं करता. खेलना जारी रखने के लिए, कृपया PlayStation®5 के लिए नया Roblox ऐप डाउनलोड करें."
@@ -621,6 +622,7 @@ CommonUI.UserAgreements.Popup.Agreement.TransferPersonalInformationPolicy,अन
 CommonUI.UserAgreements.Popup.DefaultAgreementTitle,अपडेट किया गया एग्रीमेंट
 CommonUI.UserAgreements.Popup.TitleOnWebview,
 CoreScripts.Ads.Action.Close,
+CoreScripts.Ads.Action.GoAdFree,ऐड हटाएँ
 CoreScripts.Ads.Action.Watch,
 CoreScripts.Ads.ImmersiveBrandedAds.WhyThisAd,"पर्सनलाइज़ नहीं किया गया यह ऐड, इस एक्सपीरियंस में यूज़र्स को दिख रहा है. इसका ऐडवरटाइज़र {AdvertiserName} है और इसी ने इस ऐड का पेमेंट किया है."
 CoreScripts.Ads.Label.IllegalContentReportingLink,गैरकानूनी कॉन्टेंट या बच्चों के लिए नुकसानदेह कॉन्टेंट की रिपोर्ट करें
@@ -630,6 +632,7 @@ CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox ने इस ऐड 
 CoreScripts.Ads.Label.InappropriateAd,अनुचित ऐड
 CoreScripts.Ads.Label.InterstitialAdDisclosure,"यह ऐड आपको उन फ़ैक्टर्स के आधार पर दिखाया जा रहा है, जो पर्सनलाइज़ वाली कैटगरी में नहीं आते हैं. इनमें डिवाइस की जानकारी, लोकेशन और उम्र शामिल हैं. इनसे आपको सही कॉन्टेंट दिखाने में मदद मिलती है. ऐड से जुड़ी अपनी पसंद बदलने के लिए, अकाउंट सेटिंग्स में, ""प्राइवेसी और कॉन्टेंट मैच्योरिटी"" पेज पर जाएँ."
 CoreScripts.Ads.Label.InterstitialAdPaidForBy,इस स्पॉन्सरशिप का पेमेंट {PayerName} ने किया है.
+CoreScripts.Ads.Label.InterstitialEndCardAutoJoin,गेम {RBX_NUMBER}से. में अपने-आप शुरू हो जाएगा
 CoreScripts.Ads.Label.InterstitialLeaveWarning,"यह आपको एक्सपीरिएंस से डिस्कनेक्ट कर सकता है. साथ ही, आपको बाद में अपने फ़्रेंड्स के साथ उसी सर्वर से फिर से जुड़ने से रोक सकता है."
 CoreScripts.Ads.Label.ReportAd,ऐड की रिपोर्ट करें
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,यह एक टेस्ट ऐड है. असली ऐड आपके एक्सपीरिएंस में दिखाए जाएँगे.
@@ -1111,7 +1114,7 @@ CoreScripts.InGameMenu.Report.Category.Description.Experience,इस एक्�
 CoreScripts.InGameMenu.Report.Category.Description.Other,"यह व्यक्ति खराब-सी शर्ट पहने मेरा पीछा कर रहा है, वगैरह."
 CoreScripts.InGameMenu.Report.Category.Description.Text,इस व्यक्ति ने टेक्स्ट चैट में कोई अपशब्द टाइप किया था.
 CoreScripts.InGameMenu.Report.Category.Description.Voice,यह व्यक्ति बहुत तेज़ आवाज़ में चिल्ला रहा था.
-CoreScripts.InGameMenu.Report.Category.Header.Experience,
+CoreScripts.InGameMenu.Report.Category.Header.Experience,एक्सपीरिएंस
 CoreScripts.InGameMenu.Report.Category.Header.Other,
 CoreScripts.InGameMenu.Report.Category.Header.Text,टेक्स्ट चैट
 CoreScripts.InGameMenu.Report.Category.Header.Voice,वॉइस चैट
@@ -2157,6 +2160,7 @@ Feature.Build.Action.DontAskAgain,दोबारा न पूछें
 Feature.Build.Action.DontShowAgain,
 Feature.Build.Action.EarnRobux,Robux कमाएँ
 Feature.Build.Action.Edit,एडिट करें
+Feature.Build.Action.Files,फ़ाइलें
 Feature.Build.Action.HideAutosaved,ऑटो-सेव किए गए छिपाएँ
 Feature.Build.Action.KeepBuilding,इसी तरह आगे बढ़ते रहें
 Feature.Build.Action.ManageLimit,लिमिट मैनेज करें
@@ -2167,6 +2171,7 @@ Feature.Build.Action.NotifyMe,मुझे नोटिफ़ाई करें
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,सेटिंग्स खोलें
 Feature.Build.Action.Options,विकल्प
+Feature.Build.Action.Photos,फ़ोटो
 Feature.Build.Action.Play,खेलें
 Feature.Build.Action.Playtest,प्लेटेस्ट
 Feature.Build.Action.Preview,
@@ -2918,7 +2923,7 @@ Feature.Catalog.Label.BuyItems,
 Feature.Catalog.Label.BuyPrice,खरीदारी वाली कीमत :
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,कैटगरी
-Feature.Catalog.Label.CategoryType,टाइप
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,कैरेक्टर
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,अपने आज़माए जा रहे आइटम यहाँ देखें और हटाएँ
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,"ऐसा करने से वे सभी अनओन्ड आइटम हटा दिए जाएँगे, जिन्हें आपने अपने अवतार में पहन रखा है."
@@ -3123,7 +3128,6 @@ Feature.Catalog.LabelCollectibles,कलेक्टिबल्स
 Feature.Catalog.LabelContentDeleted,कॉन्टेंट डिलीट किया गया
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,कोई रीसेलर नहीं
-Feature.Catalog.LabelOffSale,ऑफ़सेल
 Feature.Catalog.LabelPants,पैंट्स
 Feature.Catalog.LabelPastDay,पिछला दिन
 Feature.Catalog.LabelPastWeek,पिछला हफ़्ता
@@ -3149,7 +3153,7 @@ Feature.Catalog.Message.HoldingPolicyL1,रीसेल में की गई 
 Feature.Catalog.Message.HoldingPolicyL2,"खरीदारी करने के बाद, ओरिजनल बिक्री {purchaseDays} दिनों तक होल्ड में रहती है. होल्डिंग की यह अवधि खत्म होने के बाद ही आइटम को फिर से बेचा जा सकता है और फिर यह आइटम {resaleDays} दिनों तक रीसेल में होल्ड पर रहता है. सिर्फ़ Premium यूज़र्स ही आइटम को रीसेल कर सकते हैं."
 Feature.Catalog.Message.MustWearClothing,अवतार के लिए कम-से-कम ड्रेस या ऐक्सेसरी आइटम पहनना ज़रूरी है
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,आइटम टाइप के मुताबिक उसकी कीमत तय करने के नियम निर्धारित होते हैं
+Feature.Catalog.Message.PriceCouldBeDifferent,आइटम की कैटगरी के मुताबिक उसकी कीमत तय की जाती है
 Feature.Catalog.Message.ReportCatalogItemPhrase,आप हमारी मॉडरेशन टीम को रिपोर्ट भेज सकते हैं. हम आइटम रिव्यू करके सही ऐक्शन लेंगे.
 Feature.Catalog.Message.ResaleFeePolicy,"मार्केटप्लेस के सभी लेन-देन से होने वाली आय, जिसमें रीसेल भी शामिल है, उसे Roblox और लेन-देन में शामिल यूज़र्स के बीच शेयर किया जाता है. रीसेल के लिए इसका मतलब है कि जब कोई यूज़र आपकी तय की गई कीमत को स्वीकार करता है, तो उनके पेमेंट किए गए Robux का {yourSharePercent}% हिस्सा रीसेलर के तौर पर आपको मिलेगा. बाकी का {robloxFeePercent}% Roblox और आइटम क्रिएटर के साथ ही अन्य यूज़र्स को मिलेगा."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -4155,7 +4159,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,अभी तक कोई कमेंट नहीं है
 Feature.Moments.Label.NonInfiniteScrollEndTitle,देखने के लिए और भी कई Moments हैं
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,फ़ोटो
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment डिलीट किया गया
 Feature.Moments.Label.PostFeedbackModeratedBadge,मॉडरेट किया गया
 Feature.Moments.Label.PostFeedbackPostingBadge,पोस्ट किया जा रहा है…
@@ -4166,6 +4170,7 @@ Feature.Moments.Label.PostRemovedBody,आपका पोस्ट किया 
 Feature.Moments.Label.PostedOnDate,{date} को पोस्ट किया गया
 Feature.Moments.Label.PublishingRodeoBody,इसमें ज़्यादा समय नहीं लगना चाहिए.
 Feature.Moments.Label.Reactions,प्रतिक्रियाएँ
+Feature.Moments.Label.RecommendedMoments,सुझाए गए Moments
 Feature.Moments.Label.ReportReason.BreaksRules,इस पोस्ट से नियमों का उल्लंघन हुआ है
 Feature.Moments.Label.ReportReason.IntellectualProperty,इस पोस्ट से मेरी बौद्धिक संपदा का उल्लंघन हुआ है
 Feature.Moments.Label.ReportSubmittedBody,
@@ -4428,6 +4433,8 @@ Feature.Profile.Label.DisplayNameFailed,डिसप्ले नाम से�
 Feature.Profile.Label.DisplayNameModalCaption,आपका डिसप्ले नाम हर 7 दिन में सिर्फ़ एक बार बदला जा सकता है
 Feature.Profile.Label.DisplayNameTooShort,डिसप्ले नाम में कम से कम 3 कैरेक्टर होने चाहिए.
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox ऐडमिन
+Feature.Profile.Label.InsigniaVerified,वेरिफ़ाई किया गया
 Feature.Profile.Label.IsMakingGameIn,द्वारा इसमें गेम बनाया जा रहा है
 Feature.Profile.Label.IsMakingGameInBuild,द्वारा 'बिल्ड' में एक गेम बनाया जा रहा है
 Feature.Profile.Label.NoBioYet,अभी तक कोई बायो नहीं दिया गया है
@@ -5542,7 +5549,7 @@ InGame.InspectMenu.Description.SingleBundleNotice,यह आइटम किस�
 InGame.InspectMenu.Label.Avatar,{PLAYER_NAME} का अवतार
 InGame.InspectMenu.Label.Limited,
 InGame.InspectMenu.Label.LimitedItems,लिमिटेड आइटम
-InGame.InspectMenu.Label.Offsale,
+InGame.InspectMenu.Label.Offsale,ऑफ़सेल
 InGame.InspectMenu.Label.Owned,
 InGame.InspectMenu.Label.OwnedItems,मालिकाना हक वाले आइटम ({QUANTITY})
 InGame.InspectMenu.Label.PremiumOnly,सिर्फ़ Premium

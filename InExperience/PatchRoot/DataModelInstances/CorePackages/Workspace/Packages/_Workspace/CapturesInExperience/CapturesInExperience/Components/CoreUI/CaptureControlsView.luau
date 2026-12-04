@@ -133,8 +133,11 @@ end)(function(p1)
 		UseDispatchResult(TakeCaptureModule())
 	end, { UsePlayShutterSoundModuleResult })
 	local UseCallbackResult1 = if FFlagCapturesControlsGalleryButtonModule then UseCallbackFunction(function()
-		-- upvalues: GetLatestCaptureStoreModule (upval), OpenGallery (copy), UseLatestCaptureModuleResult (copy), UseSelectorResult (copy), FindCaptureIndexModule (upval), UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), CarouselOpenedModule (upval)
+		-- upvalues: GetLatestCaptureStoreModule (upval), UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseLatestCaptureModuleResult (copy), OpenGallery (copy), UseSelectorResult (copy), FindCaptureIndexModule (upval), UseDispatchResult (copy), CarouselOpenedModule (upval)
 		local LatestCaptureFilePath = GetLatestCaptureStoreModule(false).getLatestCaptureFilePath(false)
+		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesControlsGalleryButtonClicked, {
+			galleryButtonContent = if UseLatestCaptureModuleResult then "Thumbnail" else "Icon"
+		})
 		
 		if not OpenGallery() or UseLatestCaptureModuleResult == nil or UseSelectorResult == nil then return end
 		local CaptureIndexModule = FindCaptureIndexModule(UseSelectorResult, UseLatestCaptureModuleResult, LatestCaptureFilePath)

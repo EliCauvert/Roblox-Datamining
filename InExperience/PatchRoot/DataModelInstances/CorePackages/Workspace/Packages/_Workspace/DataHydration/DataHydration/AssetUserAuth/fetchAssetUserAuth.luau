@@ -73,15 +73,35 @@ return {
 		
 		return multipartRequest((p3 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()), "PATCH", ("%s/assets/user-auth/v1/assets/%s?updateMask=icon"):format(P17.baseUrl or UrlBase.APIS, p1), ((((("" .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"request\"" .. "\r\n") .. "Content-Type: application/json" .. "\r\n") .. "\r\n") .. HttpService:JSONEncode({ assetId = tonumber(p1), icon = `assets/{p2}` }) .. "\r\n") .. "--" .. "-------PublishServiceCreateAsset" .. "--" .. "\r\n", "asset-user-auth.update-icon")
 	end,
+	getAsset = function(p1, Input, p2)
+		-- upvalues: UrlBase (copy), HttpService (copy), FetchFunction (copy), AsPromiseFunction (copy)
+		local P20 = p2 or {}
+		local Network = P20.network
+		local AssetsName: string = ("%s/assets/user-auth/v1/assets/%s"):format(P20.baseUrl or UrlBase.APIS, p1)
+		
+		if Input then
+			AssetsName = ("%s?readMask=%s"):format(AssetsName, HttpService:UrlEncode(Input))
+		end
+		return AsPromiseFunction((FetchFunction({
+			method = "GET",
+			analyticsKey = "asset-user-auth.get-asset",
+			network = Network,
+			retry = if p2 then p2.retry else nil,
+			url = AssetsName,
+			decode = function(p3)
+				return p3
+			end
+		})))
+	end,
 	getPreviews = function(p1, p2)
 		-- upvalues: UrlBase (copy), FetchFunction (copy), AsPromiseFunction (copy)
-		local P19 = p2 or {}
+		local P23 = p2 or {}
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "GET",
 			analyticsKey = "asset-user-auth.get-previews",
-			network = P19.network,
-			url = ("%s/assets/user-auth/v1/assets/%s?readMask=previews"):format(P19.baseUrl or UrlBase.APIS, p1),
+			network = P23.network,
+			url = ("%s/assets/user-auth/v1/assets/%s?readMask=previews"):format(P23.baseUrl or UrlBase.APIS, p1),
 			decode = function(p3)
 				return p3.previews or {}
 			end
@@ -89,16 +109,16 @@ return {
 	end,
 	updatePreviews = function(p1, Previews, p2)
 		-- upvalues: UrlBase (copy), HttpService (copy), multipartRequest (copy), WithCsrfRetryModule (copy), HttpClientModule (copy)
-		local P23 = p2 or {}
-		local _ = P23.network
+		local P27 = p2 or {}
+		local _ = P27.network
 		
-		return multipartRequest((p2 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()), "PATCH", ("%s/assets/user-auth/v1/assets/%s?updateMask=previews"):format(P23.baseUrl or UrlBase.APIS, p1), ((((("" .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"request\"" .. "\r\n") .. "Content-Type: application/json" .. "\r\n") .. "\r\n") .. HttpService:JSONEncode({ assetId = tonumber(p1), previews = Previews }) .. "\r\n") .. "--" .. "-------PublishServiceCreateAsset" .. "--" .. "\r\n", "asset-user-auth.update-previews")
+		return multipartRequest((p2 or {}).network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork()), "PATCH", ("%s/assets/user-auth/v1/assets/%s?updateMask=previews"):format(P27.baseUrl or UrlBase.APIS, p1), ((((("" .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"request\"" .. "\r\n") .. "Content-Type: application/json" .. "\r\n") .. "\r\n") .. HttpService:JSONEncode({ assetId = tonumber(p1), previews = Previews }) .. "\r\n") .. "--" .. "-------PublishServiceCreateAsset" .. "--" .. "\r\n", "asset-user-auth.update-previews")
 	end,
 	createImageAsset = function(Text, p1, p2, p3)
 		-- upvalues: UrlBase (copy), HttpService (copy), multipartRequest (copy), WithCsrfRetryModule (copy), HttpClientModule (copy)
-		local P27 = p3 or {}
-		local _ = P27.network
-		local AssetsName: string = ("%s/assets/user-auth/v1/assets"):format(P27.baseUrl or UrlBase.APIS)
+		local P31 = p3 or {}
+		local _ = P31.network
+		local AssetsName: string = ("%s/assets/user-auth/v1/assets"):format(P31.baseUrl or UrlBase.APIS)
 		local Text1 = (((("" .. "--" .. "-------PublishServiceCreateAsset" .. "\r\n") .. "Content-Disposition: form-data; name=\"request\"" .. "\r\n") .. "Content-Type: application/json" .. "\r\n") .. "\r\n") .. HttpService:JSONEncode({
 			assetType = "Image",
 			displayName = p2.displayName or "Game Thumbnail",
@@ -115,13 +135,13 @@ return {
 	end,
 	fetchOperation = function(p1, p2)
 		-- upvalues: UrlBase (copy), FetchFunction (copy), AsPromiseFunction (copy)
-		local P29 = p2 or {}
+		local P33 = p2 or {}
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "GET",
 			analyticsKey = "asset-user-auth.get-operation",
-			network = P29.network,
-			url = ("%s/assets/user-auth/v1/operations/%s"):format(P29.baseUrl or UrlBase.APIS, p1),
+			network = P33.network,
+			url = ("%s/assets/user-auth/v1/operations/%s"):format(P33.baseUrl or UrlBase.APIS, p1),
 			decode = function(p3)
 				return p3
 			end

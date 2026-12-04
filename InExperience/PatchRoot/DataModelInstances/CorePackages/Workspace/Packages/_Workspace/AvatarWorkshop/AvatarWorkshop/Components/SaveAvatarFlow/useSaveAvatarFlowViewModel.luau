@@ -31,10 +31,15 @@ return function()
 	local UseSignalStateResult3 = UseSignalStateFunction(UseSignalStateResult.getDefaultName)
 	local UseSignalStateResult4 = UseSignalStateFunction(UseSignalStateResult.getSaveFailure)
 	local UseSignalStateResult5 = UseSignalStateFunction(UseSignalStateResult.getCanRetry)
+	local UseSignalStateResult6 = UseSignalStateFunction(UseSignalStateResult.getAddedAvatar)
 	local UseCanUseCustomOutfitNamesModuleResult = UseCanUseCustomOutfitNamesModule()
 	ReactModule.useEffect(function()
 		-- upvalues: UseSignalStateResult (copy)
-		return UseSignalStateResult.cancel
+		return function()
+			-- upvalues: UseSignalStateResult (upval)
+			UseSignalStateResult.cancel()
+			UseSignalStateResult.dismissAddedAvatar()
+		end
 	end, { UseSignalStateResult })
 	local UseLocalizationResult = UseLocalizationFunction({
 		tryAgain = "Feature.AvatarWorkshop.Action.TryAgain",
@@ -73,6 +78,32 @@ return function()
 	end, {
 		UseShowToastModuleResult, UseDismissToastModuleResult, Message, TryAgain,
 		Retry, DismissFailure
+	})
+	local DismissAddedAvatarFunction = UseSignalStateResult.dismissAddedAvatar
+	local Name = if UseSignalStateResult6 then UseSignalStateResult6.name else ""
+	local CommonUIFeaturesLabelAvatar = UseLocalizationFunction({ name = "CommonUI.Features.Label.Avatar" })
+	local Text = UseLocalizationFunction({
+		text = {
+			"Feature.AvatarWorkshop.Message.AvatarAdded",
+			avatarName = if Name == "" then CommonUIFeaturesLabelAvatar.name else Name
+		}
+	}).text
+	ReactModule.useEffect(function()
+		-- upvalues: UseSignalStateResult6 (copy), UseShowToastModuleResult (copy), Text (copy), DismissAddedAvatarFunction (copy)
+		if UseSignalStateResult6 ~= nil then
+			UseShowToastModuleResult({
+				testId = "avatar-workshop-avatar-added-toast",
+				title = Text
+			})
+			DismissAddedAvatarFunction()
+			
+			return
+		end
+	end, {
+		UseShowToastModuleResult,
+		DismissAddedAvatarFunction,
+		UseSignalStateResult6,
+		Text
 	})
 	local ConfirmAvatarFunction = UseSignalStateResult.confirmAvatar
 	

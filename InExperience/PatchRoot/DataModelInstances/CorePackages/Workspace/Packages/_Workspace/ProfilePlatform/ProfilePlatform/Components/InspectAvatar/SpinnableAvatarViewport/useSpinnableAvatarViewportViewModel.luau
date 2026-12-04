@@ -20,6 +20,7 @@ local TapTargetsModule = require(AvatarSpin.TapTargets)
 local _ = require(script.Parent.SpinnableAvatarViewportView)
 local UseSpinDragInputModule = require(script.Parent.useSpinDragInput)
 local UseSpinRenderLoopModule = require(script.Parent.useSpinRenderLoop)
+local _ = require(script.Parent.Types)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 local IsItemPurchasableFunction = InspectAvatarUtilsModule.isItemPurchasable

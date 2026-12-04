@@ -18,12 +18,8 @@ local DebugServerPlatformLeaderboardDevMock = game:DefineFastFlag("DebugServerPl
 local EmoteSkinningDisableEnabled = game:DefineFastFlag("EmoteSkinningDisableEnabled", false)
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui", 1e999)
 assert(RobloxGui ~= nil, "RobloxGui should exist")
-local ServerUtilModule = require(RobloxGui.Modules.Server.ServerUtil)
 local GetServerArchitectureSuffixModule = require(RobloxGui.Modules.Server.getServerArchitectureSuffix)
-
-if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
-	ServerUtilModule.initSourceCodeFolder()
-end
+require(RobloxGui.Modules.Server.ServerUtil).initSourceCodeFolder()
 require(RobloxGui.Modules.Server.RemoteAllowList)()
 ScriptContext:AddCoreScriptLocal("ServerCoreScripts/OpenCloud/OpenCloudV2", script.Parent)
 ScriptContext:AddCoreScriptLocal("ServerCoreScripts/OpenCloud/OpenCloudClientLibraryCoreScript", script.Parent)

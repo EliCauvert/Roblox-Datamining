@@ -3,10 +3,13 @@ local Parent = BuildExperience.Parent
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
 local FFlagBuildChatPasteAsAttachmentModule = require(BuildExperience.Flags.FFlagBuildChatPasteAsAttachment)
+local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
+local FFlagBuildChatAttachPhotosModule = require(BuildExperience.Flags.FFlagBuildChatAttachPhotos)
 local UseBuildModelSelectionModule = require(BuildExperience.Chat.useBuildModelSelection)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local ChatTypesModule = require(BuildExperience.Chat.chatTypes)
+local GetRemainingImageAttachmentsModule = require(BuildExperience.Chat.getRemainingImageAttachments)
 local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
 local UseChatPlaytestFooterModule = require(BuildExperience.Chat.useChatPlaytestFooter)
 local UseBuildPromptDraftModule = require(BuildExperience.Chat.useBuildPromptDraft)
@@ -34,7 +37,7 @@ local UseChatSheetFundingRecoveryModule = require(BuildExperience.Components.Cha
 local function noop() end
 
 return function(p1)
-	-- upvalues: noop (copy), GetAssistantBuildStoreModule (copy), SignalsReactModule (copy), FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule (copy), GetIsBottomSheetModule (copy), ReactModule (copy), GetCreatorAgentResumeStoreModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), ResponsiveModule (copy), UseChatSessionCoreModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceModelPickerModule (copy), UseBuildModelSelectionModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), UseBuildPromptDraftModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), UseChatPlaytestFooterModule (copy), FFlagBuildExperienceInstanceSelection (copy), GetPlayButtonStoreModule (copy), ChatTypesModule (copy), FFlagBuildExperienceInGameCaptureToChat (copy), FFlagBuildExperienceAnalytics (copy), UseChatSheetFundingRecoveryModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy)
+	-- upvalues: noop (copy), GetAssistantBuildStoreModule (copy), SignalsReactModule (copy), FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule (copy), GetIsBottomSheetModule (copy), ReactModule (copy), GetCreatorAgentResumeStoreModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), ResponsiveModule (copy), UseChatSessionCoreModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceModelPickerModule (copy), UseBuildModelSelectionModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), UseBuildPromptDraftModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), UseChatPlaytestFooterModule (copy), FFlagBuildExperienceInstanceSelection (copy), GetPlayButtonStoreModule (copy), ChatTypesModule (copy), FFlagBuildExperienceInGameCaptureToChat (copy), GetRemainingImageAttachmentsModule (copy), FFlagBuildExperienceAnalytics (copy), UseChatSheetFundingRecoveryModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy)
 	local OnClose = p1.onClose or noop
 	local NoIsOpen = p1.isOpen == nil or p1.isOpen
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetAssistantBuildStoreModule().getIsDisabled)
@@ -107,12 +110,12 @@ return function(p1)
 	if FFlagBuildExperienceInGameCaptureToChat then
 		local UseRefResult = ReactModule.useRef(nil)
 		ReactModule.useEffect(function()
-			-- upvalues: p1 (copy), UseRefResult (copy), UseChatSessionCoreModuleResult (copy)
+			-- upvalues: p1 (copy), UseRefResult (copy), UseChatSessionCoreModuleResult (copy), GetRemainingImageAttachmentsModule (upval)
 			if p1.captureToAttach == nil or UseRefResult.current == p1.captureToAttach then return end
 			UseRefResult.current = p1.captureToAttach
 			local Copy = table.clone(UseChatSessionCoreModuleResult.composerImages)
 			
-			if #Copy >= 2 then
+			if GetRemainingImageAttachmentsModule(Copy) == 0 then
 				table.remove(Copy, 1)
 			end
 			table.insert(Copy, { capture = p1.captureToAttach })
@@ -211,6 +214,8 @@ return function(p1)
 		onRetryComposerImage = UseChatSessionCoreModuleResult.retryComposerImage,
 		composerResourceAttachments = UseChatSessionCoreModuleResult.composerResourceAttachments,
 		onAddComposerResourceAttachment = if FFlagBuildChatPasteAsAttachmentModule then UseChatSessionCoreModuleResult.addComposerResourceAttachment else nil,
+		onAddComposerPickedTextFiles = if FFlagBuildChatAttachTextFilesModule then UseChatSessionCoreModuleResult.addComposerPickedTextFiles else nil,
+		onAddComposerPickedImages = if FFlagBuildChatAttachPhotosModule then UseChatSessionCoreModuleResult.addComposerPickedImages else nil,
 		onRemoveComposerResourceAttachment = UseChatSessionCoreModuleResult.removeComposerResourceAttachmentAtIndex,
 		isComposerSendBlocked = UseChatSessionCoreModuleResult.isComposerSendBlocked,
 		textBoxRef = UseChatSessionCoreModuleResult.textBoxRef,

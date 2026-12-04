@@ -4,33 +4,21 @@ local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local ServerUtilModule = require(RobloxGui.Modules.Server.ServerUtil)
 local SendChatAnalyticsModule = require(RobloxGui.Modules.Server.SendChatAnalytics)
 
-local function LoadScript(ChildName, Parent)
+local function _(ChildName, Parent)
 	-- upvalues: ServerUtilModule (copy)
-	local ChildName1 = script.Parent:WaitForChild(ChildName)
 	local Script1 = Instance.new("Script")
 	Script1.Name = ChildName
-	
-	if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
-		Script1.Source = ServerUtilModule.getSourceForServerScript(ChildName1)
-	else
-		Script1.Source = ChildName1.Source
-	end
+	Script1.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild(ChildName)))
 	Script1.Parent = Parent
 	
 	return Script1
 end
 
-local function _(Object, ChildName, Parent)
+local _ = function(Object, ChildName, Parent)
 	-- upvalues: ServerUtilModule (copy)
-	local ChildName1 = Object:WaitForChild(ChildName)
 	local Module = Instance.new("ModuleScript")
 	Module.Name = ChildName
-	
-	if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
-		Module.Source = ServerUtilModule.getSourceForServerScript(ChildName1)
-	else
-		Module.Source = ChildName1.Source
-	end
+	Module.Source = ServerUtilModule.getSourceForServerScript((Object:WaitForChild(ChildName)))
 	Module.Parent = Parent
 	
 	return Module
@@ -53,7 +41,7 @@ local function makeDefaultLocalizationTable(Parent)
 end
 
 return function()
-	-- upvalues: Chat (copy), makeDefaultLocalizationTable (copy), LoadScript (copy), ServerUtilModule (copy), ServerScriptService (copy), SendChatAnalyticsModule (copy)
+	-- upvalues: Chat (copy), makeDefaultLocalizationTable (copy), ServerUtilModule (copy), ServerScriptService (copy), SendChatAnalyticsModule (copy)
 	local t = {}
 	local ChatLocalization = Chat:FindFirstChild("ChatLocalization")
 	
@@ -71,47 +59,26 @@ return function()
 		t.ChatServiceRunner = "True"
 	else
 		Archivable = false
-		ChatServiceRunner = LoadScript("ChatServiceRunner", Chat)
-		local ChatService = script.Parent:WaitForChild("ChatService")
-		local ChatService1 = Instance.new("ModuleScript")
-		ChatService1.Name = "ChatService"
-		
-		if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
-			ChatService1.Source = ServerUtilModule.getSourceForServerScript(ChatService)
-		else
-			ChatService1.Source = ChatService.Source
-		end
-		ChatService1.Parent = ChatServiceRunner
-		local ChatChannel = script.Parent:WaitForChild("ChatChannel")
-		local ChatChannel1 = Instance.new("ModuleScript")
-		ChatChannel1.Name = "ChatChannel"
-		
-		if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
-			ChatChannel1.Source = ServerUtilModule.getSourceForServerScript(ChatChannel)
-		else
-			ChatChannel1.Source = ChatChannel.Source
-		end
-		ChatChannel1.Parent = ChatServiceRunner
-		local Speaker = script.Parent:WaitForChild("Speaker")
-		local Speaker1 = Instance.new("ModuleScript")
-		Speaker1.Name = "Speaker"
-		
-		if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
-			Speaker1.Source = ServerUtilModule.getSourceForServerScript(Speaker)
-		else
-			Speaker1.Source = Speaker.Source
-		end
-		Speaker1.Parent = ChatServiceRunner
-		local Util = script.Parent:WaitForChild("Util")
-		local Util1 = Instance.new("ModuleScript")
-		Util1.Name = "Util"
-		
-		if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
-			Util1.Source = ServerUtilModule.getSourceForServerScript(Util)
-		else
-			Util1.Source = Util.Source
-		end
-		Util1.Parent = ChatServiceRunner
+		ChatServiceRunner = Instance.new("Script")
+		ChatServiceRunner.Name = "ChatServiceRunner"
+		ChatServiceRunner.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild("ChatServiceRunner")))
+		ChatServiceRunner.Parent = Chat
+		local ChatService = Instance.new("ModuleScript")
+		ChatService.Name = "ChatService"
+		ChatService.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild("ChatService")))
+		ChatService.Parent = ChatServiceRunner
+		local ChatChannel = Instance.new("ModuleScript")
+		ChatChannel.Name = "ChatChannel"
+		ChatChannel.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild("ChatChannel")))
+		ChatChannel.Parent = ChatServiceRunner
+		local Speaker = Instance.new("ModuleScript")
+		Speaker.Name = "Speaker"
+		Speaker.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild("Speaker")))
+		Speaker.Parent = ChatServiceRunner
+		local Util = Instance.new("ModuleScript")
+		Util.Name = "Util"
+		Util.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild("Util")))
+		Util.Parent = ChatServiceRunner
 	end
 	local ChatModules = Chat:FindFirstChild("ChatModules")
 	
@@ -143,35 +110,23 @@ return function()
 				end
 			else
 				local Name = Children[i].Name
-				local Name1 = script.Parent.DefaultChatModules:WaitForChild(Name)
 				local Module = Instance.new("ModuleScript")
 				Module.Name = Name
-				
-				if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
-					Module.Source = ServerUtilModule.getSourceForServerScript(Name1)
-				else
-					Module.Source = Name1.Source
-				end
+				Module.Source = ServerUtilModule.getSourceForServerScript((script.Parent.DefaultChatModules:WaitForChild(Name)))
 				Module.Parent = ChatModules
 			end
 		end
 		for _, child in pairs(script.Parent.DefaultChatModules.Utility:GetChildren()) do
 			if ChatModules.Utility:FindFirstChild(child.Name) then
 				t[child.Name] = "True"
-				continue
-			end
-			local Name = child.Name
-			local Utility = ChatModules.Utility
-			local Name2 = script.Parent.DefaultChatModules.Utility:WaitForChild(Name)
-			local Module = Instance.new("ModuleScript")
-			Module.Name = Name
-			
-			if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
-				Module.Source = ServerUtilModule.getSourceForServerScript(Name2)
 			else
-				Module.Source = Name2.Source
+				local Name = child.Name
+				local Utility = ChatModules.Utility
+				local Module = Instance.new("ModuleScript")
+				Module.Name = Name
+				Module.Source = ServerUtilModule.getSourceForServerScript((script.Parent.DefaultChatModules.Utility:WaitForChild(Name)))
+				Module.Parent = Utility
 			end
-			Module.Parent = Utility
 		end
 	end
 	if not ServerScriptService:FindFirstChild("ChatServiceRunner") then

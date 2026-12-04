@@ -1,9 +1,12 @@
 ﻿local DiscoveryAnalytics = script:FindFirstAncestor("DiscoveryAnalytics")
-local CalculateRowPositionFieldsFunction = require(DiscoveryAnalytics.Parent.UnifiedLogging).calculateRowPositionFields
+local Parent = DiscoveryAnalytics.Parent
+local CalculateRowPositionFieldsFunction = require(Parent.UnifiedLogging).calculateRowPositionFields
 local DwellTrackerModule = require(script.Parent.DwellTracker)
 local GameDwellItemModule = require(script.Parent.GameDwellItem)
 local BuildGameDwellEventModule = require(script.Parent.buildGameDwellEvent)
+local CreateDeferredDwellSenderModule = require(script.Parent.createDeferredDwellSender)
 local SendGameDwellEventModule = require(DiscoveryAnalytics.Events.sendGameDwellEvent)
+local FFlagLuaAppSduiGameDwellDeferSend = require(Parent.SharedFlags).FFlagLuaAppSduiGameDwellDeferSend
 
 local function itemFromAnalytics(p1, Cell, ItemData)
 	-- upvalues: CalculateRowPositionFieldsFunction (copy)
@@ -35,11 +38,11 @@ local function itemFromAnalytics(p1, Cell, ItemData)
 end
 
 return function(p1)
-	-- upvalues: itemFromAnalytics (copy), GameDwellItemModule (copy), SendGameDwellEventModule (copy), BuildGameDwellEventModule (copy), DwellTrackerModule (copy)
+	-- upvalues: FFlagLuaAppSduiGameDwellDeferSend (copy), itemFromAnalytics (copy), GameDwellItemModule (copy), SendGameDwellEventModule (copy), BuildGameDwellEventModule (copy), DwellTrackerModule (copy), CreateDeferredDwellSenderModule (copy)
 	local v1 = nil
 	
-	local function _(p2)
-		-- upvalues: v1 (ref)
+	local function detach(p2)
+		-- upvalues: v1 (ref), FFlagLuaAppSduiGameDwellDeferSend (upval)
 		local v2 = v1
 		
 		if not v2 then return end
@@ -48,11 +51,19 @@ return function(p1)
 		for _, connection in v2.connections do
 			connection:Disconnect()
 		end
+		if FFlagLuaAppSduiGameDwellDeferSend and v2.scrollConnection then
+			v2.scrollConnection:disconnect()
+			v2.scrollConnection = nil
+		end
 		v2.tracker.close(p2 or "collectionReplaced")
+		
+		if FFlagLuaAppSduiGameDwellDeferSend then
+			v2.deferredSender.flushAll()
+		end
 	end
 	
-	local function createTracker(p3, p4: number)
-		-- upvalues: p1 (copy), itemFromAnalytics (upval), GameDwellItemModule (upval), SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), DwellTrackerModule (upval)
+	local function createTracker(p3, p4: number, p5)
+		-- upvalues: p1 (copy), itemFromAnalytics (upval), GameDwellItemModule (upval), FFlagLuaAppSduiGameDwellDeferSend (upval), SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), DwellTrackerModule (upval)
 		local config = {
 			measurementVersion = 1,
 			gameSetTypeId = tostring(p3.collectionId),
@@ -82,54 +93,63 @@ return function(p1)
 				return (itemFromAnalytics(p3, Cell, p1.getItemData(Cell)))
 			end,
 			identity = GameDwellItemModule.identity,
-			sendStarts = function(p5)
+			sendStarts = if FFlagLuaAppSduiGameDwellDeferSend then function(p6)
+				-- upvalues: p5 (copy), SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), config (copy), p1 (upval)
+				p5.enqueue(function()
+					-- upvalues: SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), config (upval), p6 (copy), p1 (upval)
+					SendGameDwellEventModule("gameDwellStart", BuildGameDwellEventModule.starts(config, p6), p1.pageContext)
+				end)
+			end else function(p6)
 				-- upvalues: SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), config (copy), p1 (upval)
-				SendGameDwellEventModule("gameDwellStart", BuildGameDwellEventModule.starts(config, p5), p1.pageContext)
+				SendGameDwellEventModule("gameDwellStart", BuildGameDwellEventModule.starts(config, p6), p1.pageContext)
 			end,
-			sendEnds = function(p5)
+			sendEnds = if FFlagLuaAppSduiGameDwellDeferSend then function(p6)
+				-- upvalues: p5 (copy), SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), config (copy), p1 (upval)
+				p5.enqueue(function()
+					-- upvalues: SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), config (upval), p6 (copy), p1 (upval)
+					SendGameDwellEventModule("gameDwellEnd", BuildGameDwellEventModule.ends(config, p6), p1.pageContext)
+				end)
+			end else function(p6)
 				-- upvalues: SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), config (copy), p1 (upval)
-				SendGameDwellEventModule("gameDwellEnd", BuildGameDwellEventModule.ends(config, p5), p1.pageContext)
+				SendGameDwellEventModule("gameDwellEnd", BuildGameDwellEventModule.ends(config, p6), p1.pageContext)
 			end
 		})
 	end
 	
 	return {
 		attach = function(Callback, p3)
-			-- upvalues: v1 (ref), p1 (copy), createTracker (copy)
-			local v3 = v1
-			
-			if v3 then
-				v1 = nil
-				
-				for _, connection in v3.connections do
-					connection:Disconnect()
-				end
-				v3.tracker.close("collectionReplaced")
-			end
+			-- upvalues: detach (copy), p1 (copy), FFlagLuaAppSduiGameDwellDeferSend (upval), CreateDeferredDwellSenderModule (upval), createTracker (copy), v1 (ref)
+			detach()
 			local CollectionData = p1.getCollectionData()
 			local CollectionId = if type(CollectionData) == "table" then CollectionData.collectionId else nil
 			
 			if CollectionId == nil or CollectionId == -1 then
 				return function() end
 			else
+				local DeferredDwellSenderModule = if FFlagLuaAppSduiGameDwellDeferSend then CreateDeferredDwellSenderModule() else nil
 				local config = {
 					blocked = {},
 					connections = {},
-					tracker = createTracker(table.clone(CollectionData), p3)
+					scrollConnection = if FFlagLuaAppSduiGameDwellDeferSend and p1.scrollViewPositionChangedSignal then p1.scrollViewPositionChangedSignal:connect(DeferredDwellSenderModule.recordScrollActivity) else nil,
+					tracker = createTracker(table.clone(CollectionData), p3, if FFlagLuaAppSduiGameDwellDeferSend then DeferredDwellSenderModule else nil),
+					deferredSender = if FFlagLuaAppSduiGameDwellDeferSend then DeferredDwellSenderModule else nil
 				}
 				v1 = config
 				
 				local function _(p4, IsBlockedEntry)
-					-- upvalues: v1 (upval), config (copy), Callback (copy)
+					-- upvalues: v1 (upval), config (copy), FFlagLuaAppSduiGameDwellDeferSend (upval), Callback (copy)
 					if v1 ~= config or config.blocked[p4] == true == IsBlockedEntry then return end
 					config.blocked[p4] = if IsBlockedEntry then true else nil
 					
 					if IsBlockedEntry then
 						config.tracker.close(p4)
 						
-						return
-					end
-					if next(config.blocked) == nil then
+						if FFlagLuaAppSduiGameDwellDeferSend then
+							config.deferredSender.flushAll()
+							
+							return
+						end
+					elseif next(config.blocked) == nil then
 						Callback()
 					end
 				end
@@ -138,11 +158,15 @@ return function(p1)
 				local ExperienceService = game:GetService("ExperienceService")
 				config.connections = {
 					AppLifecycleObserverService.OnHide:Connect(function()
-						-- upvalues: v1 (upval), config (copy)
+						-- upvalues: v1 (upval), config (copy), FFlagLuaAppSduiGameDwellDeferSend (upval)
 						if v1 == config then
 							if config.blocked.background == true then return end
 							config.blocked.background = true
 							config.tracker.close("background")
+							
+							if FFlagLuaAppSduiGameDwellDeferSend then
+								config.deferredSender.flushAll()
+							end
 						end
 					end),
 					AppLifecycleObserverService.OnUnhide:Connect(function()
@@ -157,11 +181,15 @@ return function(p1)
 						end
 					end),
 					ExperienceService:RegisterForExperienceJoin(function()
-						-- upvalues: v1 (upval), config (copy)
+						-- upvalues: v1 (upval), config (copy), FFlagLuaAppSduiGameDwellDeferSend (upval)
 						if v1 == config then
 							if config.blocked.experience == true then return end
 							config.blocked.experience = true
 							config.tracker.close("experience")
+							
+							if FFlagLuaAppSduiGameDwellDeferSend then
+								config.deferredSender.flushAll()
+							end
 						end
 					end),
 					ExperienceService:RegisterForExperienceLeave(function()
@@ -178,41 +206,40 @@ return function(p1)
 				}
 				
 				return function(p4)
-					-- upvalues: v1 (upval), config (copy)
+					-- upvalues: v1 (upval), config (copy), detach (upval)
 					if v1 == config then
-						local v4 = v1
-						
-						if not v4 then return end
-						v1 = nil
-						
-						for _, connection in v4.connections do
-							connection:Disconnect()
-						end
-						v4.tracker.close(p4 or "collectionReplaced")
+						detach(p4)
 					end
 				end
 			end
 		end,
-		sample = function(p4, p5)
-			-- upvalues: v1 (ref)
-			local v4 = v1
+		sample = function(p3, p4)
+			-- upvalues: v1 (ref), FFlagLuaAppSduiGameDwellDeferSend (upval)
+			local v3 = v1
 			
-			if not v4 then return end
-			if not p5 then
-				v4.tracker.close("detectorUnavailable")
+			if not v3 then return end
+			if not p4 then
+				v3.tracker.close("detectorUnavailable")
 				
-				return
-			end
-			if next(v4.blocked) == nil then
-				v4.tracker.sample(p4)
+				if FFlagLuaAppSduiGameDwellDeferSend then
+					v3.deferredSender.flushAll()
+					
+					return
+				end
+			elseif next(v3.blocked) == nil then
+				v3.tracker.sample(p3)
 			end
 		end,
-		focusChanged = function(p4)
-			-- upvalues: v1 (ref)
-			local v4 = v1
+		focusChanged = function(p3)
+			-- upvalues: v1 (ref), FFlagLuaAppSduiGameDwellDeferSend (upval)
+			local v3 = v1
 			
-			if v4 and not p4 then
-				v4.tracker.close("navigation")
+			if v3 and not p3 then
+				v3.tracker.close("navigation")
+				
+				if FFlagLuaAppSduiGameDwellDeferSend then
+					v3.deferredSender.flushAll()
+				end
 			end
 		end
 	}

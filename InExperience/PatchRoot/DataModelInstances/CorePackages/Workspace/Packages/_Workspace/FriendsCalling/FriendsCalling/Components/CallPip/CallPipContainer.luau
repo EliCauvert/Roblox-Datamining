@@ -197,7 +197,7 @@ return function(p1)
 	
 	return ReactModule.createElement(FloatingWindowModule.Window, {
 		testId = "friends-calling-pip",
-		behavior = if IsExpanded then FloatingWindowModule.Behaviors.Contained else FloatingWindowModule.Behaviors.CornerDock,
+		behavior = FloatingWindowModule.Behaviors.CornerDock,
 		boundsInsets = if IsExpanded then ResolveCardLayoutModuleResult.expanded.boundsInsets else ResolveCardLayoutModuleResult.collapsed.boundsInsets,
 		children = if UseStateResult1 == nil then Element else renderStashedContent(UseStateResult1, UseResult, StashOptions.visiblePixels),
 		displayOrder = Host.displayOrder,

@@ -17,6 +17,7 @@ local FFlagFacialAnimationStreamingValidateAnimatorBeforeRemovingModule = requir
 local FFlagFacialAnimationStreamingSearchForReplacementWhenRemovingAnimatorModule = require(RobloxGui.Modules.Flags.FFlagFacialAnimationStreamingSearchForReplacementWhenRemovingAnimator)
 local FFlagStopStreamTrackOnDeathModule = require(RobloxGui.Modules.Flags.FFlagStopStreamTrackOnDeath)
 local FFlagFacialAnimationStreamingClearAllConnectionsFix2Module = require(RobloxGui.Modules.Flags.FFlagFacialAnimationStreamingClearAllConnectionsFix2)
+local FFlagFacialAnimationStreamingClearCharacterConnectionsModule = require(RobloxGui.Modules.Flags.FFlagFacialAnimationStreamingClearCharacterConnections)
 local FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule = require(RobloxGui.Modules.Flags.FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2C)
 local GetFFlagAvatarChatServiceEnabledFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagAvatarChatServiceEnabled
 local AvatarChatService = if GetFFlagAvatarChatServiceEnabledFunction() then game:GetService("AvatarChatService") else nil
@@ -49,6 +50,12 @@ local Player = {
 	EmoteFinished = "EmoteFinished",
 	PlayerDied = "PlayerDied"
 }
+local list = {
+	Player.CharacterDescendantAdded, Player.CharacterDescendantRemoving,
+	Player.AnimatorDataModelReady, Player.PlayerEmoted, Player.EmoteFinished,
+	Player.PlayerDied
+}
+local FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 = FFlagFacialAnimationStreamingClearAllConnectionsFix2Module or FFlagFacialAnimationStreamingClearCharacterConnectionsModule
 local _ = RobloxTranslatorModule:FormatByKey("Feature.FaceChat.Message.PlaceUnavailable")
 local Flag = false
 local Timestamp = os.time()
@@ -58,6 +65,7 @@ local t2 = {}
 local t3 = {}
 local t4 = {}
 local t5 = {}
+local t6 = {}
 local TrackerErrorConnection = nil
 local TrackerPromptConnection = nil
 local EventConnection = nil
@@ -89,8 +97,8 @@ local _ = function(Player: Player, p1)
 end
 
 local function clearAllConnections(Player1: Player)
-	-- upvalues: FFlagFacialAnimationStreamingClearAllConnectionsFix2Module (copy), Player (copy), t3 (copy)
-	if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module then
+	-- upvalues: FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 (copy), Player (copy), t3 (copy)
+	if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 then
 		for _, value in pairs(Player) do
 			if t3[Player1.UserId] and t3[Player1.UserId][value] then
 				t3[Player1.UserId][value]:Disconnect()
@@ -369,7 +377,7 @@ local function onAnimatorAdded(Player1: Player, Object)
 			t3[Player1.UserId][AnimatorDataModelReady]:Disconnect()
 			t3[Player1.UserId][AnimatorDataModelReady] = nil
 		end
-		local function v105()
+		local function v109()
 			-- upvalues: Object (copy), Player1 (copy), LoadStreamAnimationReplaceErrorsWithTelemetryFeatureEngineFeature (upval), t2 (upval), FaceAnimatorService (upval), Players (upval), NewResult (upval), FFlagFacialAnimationStreamingValidateAnimatorBeforeRemovingModule (upval), t4 (upval)
 			local config = { animation = Instance.new("TrackerStreamAnimation") }
 			
@@ -405,12 +413,12 @@ local function onAnimatorAdded(Player1: Player, Object)
 		end
 		
 		if Object:IsDescendantOf(game) then
-			v105()
+			v109()
 			
 			return
 		else
 			t3[Player1.UserId][Player.AnimatorDataModelReady] = Object.AncestryChanged:Connect(function(_, _)
-				-- upvalues: Object (copy), Player1 (copy), Player (upval), t3 (upval), v105 (copy)
+				-- upvalues: Object (copy), Player1 (copy), Player (upval), t3 (upval), v109 (copy)
 				if Object:IsDescendantOf(game) then
 					local AnimatorDataModelReady = Player.AnimatorDataModelReady
 					
@@ -418,7 +426,7 @@ local function onAnimatorAdded(Player1: Player, Object)
 						t3[Player1.UserId][AnimatorDataModelReady]:Disconnect()
 						t3[Player1.UserId][AnimatorDataModelReady] = nil
 					end
-					v105()
+					v109()
 				end
 			end)
 		end
@@ -611,7 +619,7 @@ local function onCharacterDescendantRemoving(Player1: Player, Object)
 end
 
 local function onCharacterAdded(Player1: Player, Character)
-	-- upvalues: NewResult (copy), Player (copy), t3 (copy), onCharacterDescendantAdded (copy), onCharacterDescendantRemoving (copy), FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule (copy), onFaceControlsAdded (copy), getPlayerFaceControls (copy), onHumanoidAdded (copy), getPlayerHumanoid (copy), onAnimatorAdded (copy), getPlayerAnimator (copy)
+	-- upvalues: NewResult (copy), FFlagFacialAnimationStreamingClearCharacterConnectionsModule (copy), t6 (copy), Player (copy), t3 (copy), onCharacterDescendantAdded (copy), onCharacterDescendantRemoving (copy), FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule (copy), onFaceControlsAdded (copy), getPlayerFaceControls (copy), onHumanoidAdded (copy), getPlayerHumanoid (copy), onAnimatorAdded (copy), getPlayerAnimator (copy)
 	local v1 = ""
 	local Name = ""
 	
@@ -624,6 +632,10 @@ local function onCharacterAdded(Player1: Player, Character)
 		end
 	end
 	NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player character added", v1, Name))
+	
+	if FFlagFacialAnimationStreamingClearCharacterConnectionsModule then
+		t6[Player1.UserId] = Character
+	end
 	local CharacterDescendantAdded = Player.CharacterDescendantAdded
 	
 	if t3[Player1.UserId] and t3[Player1.UserId][CharacterDescendantAdded] then
@@ -652,8 +664,8 @@ local function onCharacterAdded(Player1: Player, Character)
 	onAnimatorAdded(Player1, getPlayerAnimator(Player1))
 end
 
-local _ = function(Player1: Player, _)
-	-- upvalues: NewResult (copy), FFlagFacialAnimationStreamingClearAllConnectionsFix2Module (copy), Player (copy), t3 (copy), clearAllConnections (copy), clearCharacterAnimations (copy)
+local function onCharacterRemoving(Player1: Player, p1)
+	-- upvalues: NewResult (copy), FFlagFacialAnimationStreamingClearCharacterConnectionsModule (copy), t6 (copy), list (copy), t3 (copy), FFlagFacialAnimationStreamingClearAllConnectionsFix2Module (copy), Player (copy), clearAllConnections (copy), clearCharacterAnimations (copy)
 	local v1 = ""
 	local Name = ""
 	
@@ -667,7 +679,35 @@ local _ = function(Player1: Player, _)
 	end
 	NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player character removing", v1, Name))
 	
-	if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module then
+	if FFlagFacialAnimationStreamingClearCharacterConnectionsModule then
+		local Entry = t6[Player1.UserId]
+		
+		if Entry == nil or p1 == Entry then
+			t6[Player1.UserId] = nil
+			
+			for _, value in list do
+				if t3[Player1.UserId] and t3[Player1.UserId][value] then
+					t3[Player1.UserId][value]:Disconnect()
+					t3[Player1.UserId][value] = nil
+				end
+			end
+		else
+			local v2 = ""
+			local Name1 = ""
+			
+			if Player1 then
+				if Player1.UserId then
+					v2 = tostring(Player1.UserId)
+				end
+				if Player1.Name then
+					Name1 = Player1.Name
+				end
+			end
+			NewResult:trace(string.format("%s {id: %s, name: %s}.", "Ignoring removal of a character that is no longer bound", v2, Name1))
+			
+			return
+		end
+	elseif FFlagFacialAnimationStreamingClearAllConnectionsFix2Module then
 		local CharacterDescendantAdded = Player.CharacterDescendantAdded
 		
 		if t3[Player1.UserId] and t3[Player1.UserId][CharacterDescendantAdded] then
@@ -687,53 +727,53 @@ local _ = function(Player1: Player, _)
 end
 
 local function playerUpdate(Player1: Player)
-	-- upvalues: NewResult (copy), t1 (copy), FFlagFacialAnimationStreamingClearAllConnectionsFix2Module (copy), t2 (copy), clearAllConnections (copy), onCharacterAdded (copy), t3 (copy), Player (copy), clearCharacterAnimations (copy), onPlayerChatted (copy)
-	local v1 = ""
+	-- upvalues: NewResult (copy), t1 (copy), FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 (copy), t2 (copy), clearAllConnections (copy), onCharacterAdded (copy), t3 (copy), Player (copy), onCharacterRemoving (copy), onPlayerChatted (copy), clearCharacterAnimations (copy), FFlagFacialAnimationStreamingClearCharacterConnectionsModule (copy), t4 (copy), t5 (copy), t6 (copy)
+	local v3 = ""
 	local Name = ""
 	
 	if Player1 then
 		if Player1.UserId then
-			v1 = tostring(Player1.UserId)
+			v3 = tostring(Player1.UserId)
 		end
 		if Player1.Name then
 			Name = Player1.Name
 		end
 	end
-	NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player update", v1, Name))
+	NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player update", v3, Name))
 	local Entry = t1[Player1.UserId]
 	
-	if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module and Entry and t2[Player1.UserId] then
-		local v2 = ""
+	if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 and Entry and t2[Player1.UserId] then
+		local v4 = ""
 		local Name1 = ""
 		
 		if Player1 then
 			if Player1.UserId then
-				v2 = tostring(Player1.UserId)
+				v4 = tostring(Player1.UserId)
 			end
 			if Player1.Name then
 				Name1 = Player1.Name
 			end
 		end
-		NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player already setup", v2, Name1))
+		NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player already setup", v4, Name1))
 		
 		return
 	else
 		clearAllConnections(Player1)
 		
 		if Entry then
-			if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module or not t2[Player1.UserId] then
-				local v3 = ""
+			if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 or not t2[Player1.UserId] then
+				local v5 = ""
 				local Name1 = ""
 				
 				if Player1 then
 					if Player1.UserId then
-						v3 = tostring(Player1.UserId)
+						v5 = tostring(Player1.UserId)
 					end
 					if Player1.Name then
 						Name1 = Player1.Name
 					end
 				end
-				NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player update - joined", v3, Name1))
+				NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player update - joined", v5, Name1))
 				
 				if Player1.Character then
 					onCharacterAdded(Player1, Player1.Character)
@@ -742,38 +782,9 @@ local function playerUpdate(Player1: Player)
 					-- upvalues: onCharacterAdded (upval), Player1 (copy)
 					onCharacterAdded(Player1, Character)
 				end)
-				t3[Player1.UserId][Player.CharacterRemoving] = Player1.CharacterRemoving:Connect(function(_)
-					-- upvalues: Player1 (copy), NewResult (upval), FFlagFacialAnimationStreamingClearAllConnectionsFix2Module (upval), Player (upval), t3 (upval), clearAllConnections (upval), clearCharacterAnimations (upval)
-					local v4 = ""
-					local Name = ""
-					
-					if Player1 then
-						if Player1.UserId then
-							v4 = tostring(Player1.UserId)
-						end
-						if Player1.Name then
-							Name = Player1.Name
-						end
-					end
-					NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player character removing", v4, Name))
-					
-					if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module then
-						local CharacterDescendantAdded = Player.CharacterDescendantAdded
-						
-						if t3[Player1.UserId] and t3[Player1.UserId][CharacterDescendantAdded] then
-							t3[Player1.UserId][CharacterDescendantAdded]:Disconnect()
-							t3[Player1.UserId][CharacterDescendantAdded] = nil
-						end
-						local CharacterDescendantRemoving = Player.CharacterDescendantRemoving
-						
-						if t3[Player1.UserId] and t3[Player1.UserId][CharacterDescendantRemoving] then
-							t3[Player1.UserId][CharacterDescendantRemoving]:Disconnect()
-							t3[Player1.UserId][CharacterDescendantRemoving] = nil
-						end
-					else
-						clearAllConnections(Player1)
-					end
-					clearCharacterAnimations(Player1)
+				t3[Player1.UserId][Player.CharacterRemoving] = Player1.CharacterRemoving:Connect(function(Character)
+					-- upvalues: onCharacterRemoving (upval), Player1 (copy)
+					onCharacterRemoving(Player1, Character)
 				end)
 				t3[Player1.UserId][Player.PlayerChatted] = Player1.Chatted:Connect(function(Message)
 					-- upvalues: onPlayerChatted (upval), Player1 (copy)
@@ -782,43 +793,50 @@ local function playerUpdate(Player1: Player)
 				
 				return
 			else
-				local v4 = ""
+				local v6 = ""
 				local Name2 = ""
 				
 				if Player1 then
 					if Player1.UserId then
-						v4 = tostring(Player1.UserId)
+						v6 = tostring(Player1.UserId)
 					end
 					if Player1.Name then
 						Name2 = Player1.Name
 					end
 				end
-				NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player already setup", v4, Name2))
+				NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player already setup", v6, Name2))
 				
 				return
 			end
 		else
-			local v5 = ""
+			local v7 = ""
 			local Name3 = ""
 			
 			if Player1 then
 				if Player1.UserId then
-					v5 = tostring(Player1.UserId)
+					v7 = tostring(Player1.UserId)
 				end
 				if Player1.Name then
 					Name3 = Player1.Name
 				end
 			end
-			NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player update - left", v5, Name3))
+			NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player update - left", v7, Name3))
 			clearCharacterAnimations(Player1)
+			
+			if FFlagFacialAnimationStreamingClearCharacterConnectionsModule then
+				t3[Player1.UserId] = nil
+				t4[Player1.UserId] = nil
+				t5[Player1.UserId] = nil
+				t6[Player1.UserId] = nil
+			end
 		end
 	end
 end
 
-local _ = function(p1, Paused)
+local _ = function(p2, Paused)
 	-- upvalues: t2 (copy)
-	if t2[p1] and t2[p1].animationTrack then
-		t2[p1].animationTrack:TogglePause(Paused)
+	if t2[p2] and t2[p2].animationTrack then
+		t2[p2].animationTrack:TogglePause(Paused)
 	end
 end
 
@@ -830,35 +848,35 @@ local function JoinAllExistingPlayers()
 	end
 	Players.PlayerRemoving:Connect(function(Player: Player)
 		-- upvalues: NewResult (upval), t1 (upval), playerUpdate (upval)
-		local v1 = ""
+		local v3 = ""
 		local Name = ""
 		
 		if Player then
 			if Player.UserId then
-				v1 = tostring(Player.UserId)
+				v3 = tostring(Player.UserId)
 			end
 			if Player.Name then
 				Name = Player.Name
 			end
 		end
-		NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player leaving game", v1, Name))
+		NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player leaving game", v3, Name))
 		t1[Player.UserId] = nil
 		playerUpdate(Player)
 	end)
 	Players.PlayerAdded:Connect(function(Player: Player)
 		-- upvalues: NewResult (upval), t1 (upval), playerUpdate (upval)
-		local v1 = ""
+		local v3 = ""
 		local Name = ""
 		
 		if Player then
 			if Player.UserId then
-				v1 = tostring(Player.UserId)
+				v3 = tostring(Player.UserId)
 			end
 			if Player.Name then
 				Name = Player.Name
 			end
 		end
-		NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player joining game", v1, Name))
+		NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player joining game", v3, Name))
 		t1[Player.UserId] = true
 		playerUpdate(Player)
 	end)
@@ -890,18 +908,18 @@ local function ConnectStateChangeCallback()
 				local Player = Players:GetPlayerByUserId(UserId)
 				
 				if Player then
-					local v1 = ""
+					local v3 = ""
 					local Name = ""
 					
 					if Player then
 						if Player.UserId then
-							v1 = tostring(Player.UserId)
+							v3 = tostring(Player.UserId)
 						end
 						if Player.Name then
 							Name = Player.Name
 						end
 					end
-					NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player leaving chat", v1, Name))
+					NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player leaving chat", v3, Name))
 					t[Player.UserId] = nil
 					playerUpdate(Player)
 				end
@@ -910,18 +928,18 @@ local function ConnectStateChangeCallback()
 				local Player = Players:GetPlayerByUserId(UserId1)
 				
 				if Player then
-					local v2 = ""
+					local v4 = ""
 					local Name = ""
 					
 					if Player then
 						if Player.UserId then
-							v2 = tostring(Player.UserId)
+							v4 = tostring(Player.UserId)
 						end
 						if Player.Name then
 							Name = Player.Name
 						end
 					end
-					NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player joining chat", v2, Name))
+					NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player joining chat", v4, Name))
 					t[Player.UserId] = true
 					playerUpdate(Player)
 				end
@@ -934,7 +952,7 @@ local function ConnectStateChangeCallback()
 	end
 end
 
-local function AttemptToShowCameraPerformanceToast(p1)
+local function AttemptToShowCameraPerformanceToast(p2)
 	-- upvalues: GetFFlagUXForCameraPerformanceIXPEnabledModule (copy), IXPServiceWrapper (copy), GetFStringUXForCameraPerformanceIXPLayerNameModule (copy), Timestamp (copy), FIntUXForCameraPerformanceSessionDelayModule (copy), AttemptToShowCameraPerformanceToast (copy), AppStorageService (copy), FIntUXForCameraPerformanceDeviceDelayModule (copy), TrackerMenuModule (copy), TrackerPromptTypeModule (copy), RbxAnalyticsService (copy), Players (copy)
 	if GetFFlagUXForCameraPerformanceIXPEnabledModule() then
 		local Success, Result = pcall(function()
@@ -948,7 +966,7 @@ local function AttemptToShowCameraPerformanceToast(p1)
 	end
 	local Elapsed = os.time() - Timestamp
 	
-	if not p1 and Elapsed < FIntUXForCameraPerformanceSessionDelayModule then
+	if not p2 and Elapsed < FIntUXForCameraPerformanceSessionDelayModule then
 		task.delay(FIntUXForCameraPerformanceSessionDelayModule - Elapsed, function()
 			-- upvalues: AttemptToShowCameraPerformanceToast (upval)
 			AttemptToShowCameraPerformanceToast(true)
@@ -982,7 +1000,7 @@ end
 
 function InitializeVoiceChat()
 	-- upvalues: ConnectStateChangeCallback (copy), Default1 (copy), NewResult (copy), EventConnection (ref), FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule (copy), Players (copy), FaceAnimatorService (copy)
-	local function v170()
+	local function v173()
 		-- upvalues: ConnectStateChangeCallback (upval)
 		ConnectStateChangeCallback()
 	end
@@ -995,19 +1013,19 @@ function InitializeVoiceChat()
 	Default1:asyncInit():catch(function(_)
 		-- upvalues: NewResult (upval)
 		NewResult:trace("VoiceChat:asyncInit failed (possibly denied mic permission)")
-	end):finally(v170)
-	EventConnection = Default1.muteChanged.Event:connect(function(p1)
+	end):finally(v173)
+	EventConnection = Default1.muteChanged.Event:connect(function(p2)
 		-- upvalues: FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule (upval), Players (upval), NewResult (upval), FaceAnimatorService (upval)
 		if FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule then
 			local LocalPlayer = Players.LocalPlayer
 			local FaceControls = if LocalPlayer and LocalPlayer.Character then LocalPlayer.Character:FindFirstChildWhichIsA("FaceControls", true) else nil
-			NewResult:trace("Syncing audio processing with VoiceChat mute changed: muted=" .. tostring(p1) .. " hasFaceControls=" .. tostring(FaceControls ~= nil))
-			FaceAnimatorService.AudioAnimationEnabled = not p1 and FaceControls ~= nil
+			NewResult:trace("Syncing audio processing with VoiceChat mute changed: muted=" .. tostring(p2) .. " hasFaceControls=" .. tostring(FaceControls ~= nil))
+			FaceAnimatorService.AudioAnimationEnabled = not p2 and FaceControls ~= nil
 			
 			return
 		else
-			NewResult:trace("Syncing audio processing with VoiceChat mute changed: muted=" .. tostring(p1))
-			FaceAnimatorService.AudioAnimationEnabled = not p1
+			NewResult:trace("Syncing audio processing with VoiceChat mute changed: muted=" .. tostring(p2))
+			FaceAnimatorService.AudioAnimationEnabled = not p2
 		end
 	end)
 	local NoLocalMuted = false
@@ -1033,7 +1051,7 @@ function CleanupVoiceChat()
 	end
 end
 
-function InitializeFacialAnimationStreaming(p1)
+function InitializeFacialAnimationStreaming(p2)
 	-- upvalues: Flag (ref), TrackerErrorConnection (ref), FaceAnimatorService (copy), NewResult (copy), TrackerMenuModule (copy), TrackerPromptTypeModule (copy), FFlagDisableCameraOnLowspecAndroidCallsModule (copy), IsCamEnabledForUserAndPlaceModule (ref), GetFFlagAvatarChatServiceEnabledFunction (copy), AvatarChatService (copy), FaceAnimatorNotifyLODRecommendCameraInputDisableEngineFeature (copy), TrackerPromptConnection (ref), FFlagUXForCameraPerformanceEnabledModule (copy), AttemptToShowCameraPerformanceToast (copy), Default (copy), Enums (copy), JoinAllExistingPlayers (copy), FacialAnimationStreamingHeartbeatStatsModule (copy)
 	if Flag then return end
 	Flag = true
@@ -1066,7 +1084,7 @@ function InitializeFacialAnimationStreaming(p1)
 		return
 	end
 	if GetFFlagAvatarChatServiceEnabledFunction() then
-		FaceAnimatorService:Init(AvatarChatService:IsEnabled(p1, Enum.AvatarChatServiceFeature.UserVideo), AvatarChatService:IsEnabled(p1, Enum.AvatarChatServiceFeature.UserAudio))
+		FaceAnimatorService:Init(AvatarChatService:IsEnabled(p2, Enum.AvatarChatServiceFeature.UserVideo), AvatarChatService:IsEnabled(p2, Enum.AvatarChatServiceFeature.UserAudio))
 	end
 	if FaceAnimatorNotifyLODRecommendCameraInputDisableEngineFeature then
 		TrackerPromptConnection = FaceAnimatorService.TrackerPrompt:Connect(function(Prompt)
@@ -1151,35 +1169,35 @@ Connection = FaceAnimatorService:GetPropertyChangedSignal("AudioAnimationEnabled
 	if not LocalPlayer then return end
 	if FaceAnimatorService.AudioAnimationEnabled or FaceAnimatorService.VideoAnimationEnabled then
 		if t2[LocalPlayer.UserId] and t2[LocalPlayer.UserId].animationTrack then
-			local v1 = ""
+			local v3 = ""
 			local Name = ""
 			
 			if LocalPlayer then
 				if LocalPlayer.UserId then
-					v1 = tostring(LocalPlayer.UserId)
+					v3 = tostring(LocalPlayer.UserId)
 				end
 				if LocalPlayer.Name then
 					Name = LocalPlayer.Name
 				end
 			end
-			NewResult:trace(string.format("%s {id: %s, name: %s}.", "Resuming facial streaming animations...", v1, Name))
+			NewResult:trace(string.format("%s {id: %s, name: %s}.", "Resuming facial streaming animations...", v3, Name))
 			t2[LocalPlayer.UserId].animationTrack:AdjustWeight(1, 0.5)
 			
 			return
 		end
 	elseif t2[LocalPlayer.UserId] and t2[LocalPlayer.UserId].animationTrack then
-		local v2 = ""
+		local v4 = ""
 		local Name = ""
 		
 		if LocalPlayer then
 			if LocalPlayer.UserId then
-				v2 = tostring(LocalPlayer.UserId)
+				v4 = tostring(LocalPlayer.UserId)
 			end
 			if LocalPlayer.Name then
 				Name = LocalPlayer.Name
 			end
 		end
-		NewResult:trace(string.format("%s {id: %s, name: %s}.", "Pausing facial streaming animations...", v2, Name))
+		NewResult:trace(string.format("%s {id: %s, name: %s}.", "Pausing facial streaming animations...", v4, Name))
 		t2[LocalPlayer.UserId].animationTrack:AdjustWeight(0.1, 0.5)
 	end
 end)
@@ -1190,35 +1208,35 @@ Connection1 = FaceAnimatorService:GetPropertyChangedSignal("VideoAnimationEnable
 	if not LocalPlayer then return end
 	if FaceAnimatorService.AudioAnimationEnabled or FaceAnimatorService.VideoAnimationEnabled then
 		if t2[LocalPlayer.UserId] and t2[LocalPlayer.UserId].animationTrack then
-			local v1 = ""
+			local v3 = ""
 			local Name = ""
 			
 			if LocalPlayer then
 				if LocalPlayer.UserId then
-					v1 = tostring(LocalPlayer.UserId)
+					v3 = tostring(LocalPlayer.UserId)
 				end
 				if LocalPlayer.Name then
 					Name = LocalPlayer.Name
 				end
 			end
-			NewResult:trace(string.format("%s {id: %s, name: %s}.", "Resuming facial streaming animations...", v1, Name))
+			NewResult:trace(string.format("%s {id: %s, name: %s}.", "Resuming facial streaming animations...", v3, Name))
 			t2[LocalPlayer.UserId].animationTrack:AdjustWeight(1, 0.5)
 			
 			return
 		end
 	elseif t2[LocalPlayer.UserId] and t2[LocalPlayer.UserId].animationTrack then
-		local v2 = ""
+		local v4 = ""
 		local Name = ""
 		
 		if LocalPlayer then
 			if LocalPlayer.UserId then
-				v2 = tostring(LocalPlayer.UserId)
+				v4 = tostring(LocalPlayer.UserId)
 			end
 			if LocalPlayer.Name then
 				Name = LocalPlayer.Name
 			end
 		end
-		NewResult:trace(string.format("%s {id: %s, name: %s}.", "Pausing facial streaming animations...", v2, Name))
+		NewResult:trace(string.format("%s {id: %s, name: %s}.", "Pausing facial streaming animations...", v4, Name))
 		t2[LocalPlayer.UserId].animationTrack:AdjustWeight(0.1, 0.5)
 	end
 end)

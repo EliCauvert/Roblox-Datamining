@@ -2,6 +2,7 @@
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local Icon = FoundationModule.Icon
 local Progress = FoundationModule.Progress
 local Text = FoundationModule.Text
@@ -9,9 +10,10 @@ local View = FoundationModule.View
 local IconSize = FoundationModule.Enums.IconSize
 local ProgressShape = FoundationModule.Enums.ProgressShape
 local ProgressSize = FoundationModule.Enums.ProgressSize
+local FFlagMomentsPostFeedbackM2 = SharedFlagsModule.FFlagMomentsPostFeedbackM2
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), View (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), Text (copy)
+	-- upvalues: ReactModule (copy), View (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), Icon (copy), BuilderIconsModule (copy), FFlagMomentsPostFeedbackM2 (copy), IconSize (copy), Text (copy)
 	return ReactModule.createElement(View, {
 		tag = "row align-x-left align-y-center gap-medium size-full-0 auto-y padding-large radius-medium bg-shift-300",
 		testId = "moments-post-status-row",
@@ -29,12 +31,15 @@ return function(Frame)
 			}) else ReactModule.createElement(Icon, {
 				testId = "moments-post-status-row-warning",
 				name = BuilderIconsModule.Icon.TriangleExclamation,
-				size = IconSize.Medium
+				size = if FFlagMomentsPostFeedbackM2 then IconSize.XLarge else IconSize.Medium
 			})
 		}),
 		Text = ReactModule.createElement(View, {
 			LayoutOrder = 2,
-			tag = "col align-x-left align-y-center grow auto-y"
+			tag = {
+				["col align-x-left align-y-center grow gap-xsmall auto-y"] = FFlagMomentsPostFeedbackM2,
+				["col align-x-left align-y-center grow auto-y"] = not FFlagMomentsPostFeedbackM2
+			}
 		}, {
 			Title = ReactModule.createElement(Text, {
 				LayoutOrder = 1,

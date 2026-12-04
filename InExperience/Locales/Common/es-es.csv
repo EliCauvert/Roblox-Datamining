@@ -202,7 +202,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"La jaula de cabeza
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,El {irrelevant_percent}% de los vértices de la caja exterior modificada no cubren el accesorio. Ajusta la caja para que se adapte mejor a la forma del accesorio.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"La jaula {cage_name} tiene valores UV incorrectos. {incorrect_uv_count} UV incorrectos ({unreferenced_vertex_count} sin referencia, {non_template_uv_count} no pertenecen a la plantilla, {duplicate_mapping_count} asignaciones duplicadas), {unmatched_template_count} vértices de la plantilla que no coinciden."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} tiene un {degenerate_triangle_percent}% de triángulos degenerados.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"La cabeza dinámica tiene problemas de calidad de expresión. Ojo izquierdo en la pantalla (puntos rojos en el lado izquierdo de la cabeza en el complemento de visualización) cerrado: {left_eye_close}, ojo derecho en la pantalla (puntos azules en el lado derecho de la cabeza en el complemento de visualización) cerrado: {right_eye_close}, boca abierta (puntos verdes en el complemento de visualización): {mouth_open}, feliz: {is_happy}, triste: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Configuración de articulaciones inesperada. Total de articulaciones: {joint_number}, articulaciones de la mano izquierda: {left_hand_joint_number}, articulaciones de la mano derecha: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} tiene {num_small_volume_islands} pequeñas islas de malla desconectadas de un total de {num_disconnected_components} componentes. Elimina la geometría flotante.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} tiene una geometría no múltiple. Verifica si hay caras no planas, superficies que se cruzan consigo mismas o aristas compartidas por más de dos caras."
@@ -569,7 +568,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,para jugar
 CommonUI.Features.Label.CreateGames,
 CommonUI.Features.Label.DevSubs,Suscripciones
 CommonUI.Features.Label.Friends,Amigos
-CommonUI.Features.Label.Game,Experiencias
 CommonUI.Features.Label.Games,Juegos
 CommonUI.Features.Label.GiftCards,Comprar tarjetas regalo
 CommonUI.Features.Label.Groups,Comunidades
@@ -2177,6 +2175,7 @@ Feature.Build.Action.DontAskAgain,No volver a preguntar
 Feature.Build.Action.DontShowAgain,
 Feature.Build.Action.EarnRobux,Gana Robux
 Feature.Build.Action.Edit,Editar
+Feature.Build.Action.Files,Archivos
 Feature.Build.Action.HideAutosaved,Ocultar guardado automático
 Feature.Build.Action.KeepBuilding,Sigue adelante
 Feature.Build.Action.ManageLimit,Administrar límite
@@ -2938,7 +2937,7 @@ Feature.Catalog.Label.BuyItems,Comprar objetos
 Feature.Catalog.Label.BuyPrice,Precio de compra:
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,Categoría
-Feature.Catalog.Label.CategoryType,Tipo
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,Personajes
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,Ver y eliminar objetos que estás probando aquí
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,Esto eliminará todos los objetos que no posees y que llevas en tu avatar.
@@ -3143,7 +3142,6 @@ Feature.Catalog.LabelCollectibles,Coleccionables
 Feature.Catalog.LabelContentDeleted,Contenido eliminado
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Sin reventa
-Feature.Catalog.LabelOffSale,Fuera de oferta
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Día anterior
 Feature.Catalog.LabelPastWeek,Semana pasada
@@ -3169,7 +3167,7 @@ Feature.Catalog.Message.HoldingPolicyL1,Las compras procedentes de las reventas 
 Feature.Catalog.Message.HoldingPolicyL2,"Después de la compra, las ventas originales se retienen hasta {purchaseDays} día(s). El objeto solo puede revenderse después de que finalice este periodo de retención y las reventas se retienen hasta {resaleDays} día(s). Solo los usuarios Premium pueden revender objetos."
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,El tipo de artículo determina las reglas de precios de un artículo
+Feature.Catalog.Message.PriceCouldBeDifferent,La categoría de artículo determina las reglas de precios de un artículo
 Feature.Catalog.Message.ReportCatalogItemPhrase,Puedes enviar un informe a nuestro equipo de moderación. Revisaremos su contenido y tomaremos las medidas necesarias.
 Feature.Catalog.Message.ResaleFeePolicy,"Las ganancias de todas las transacciones en Mercado, incluyendo las reventas, se comparten entre Roblox y los usuarios involucrados en la transacción. En caso de una reventa, cuando un usuario acepte un precio, el {yourSharePercent}% de Robux que se pague irá a ti como revendedor. El otro {robloxFeePercent}% irá a Roblox y a otros usuarios, como el creador del objeto."
 Feature.Catalog.Message.SuccessfullyPosted,

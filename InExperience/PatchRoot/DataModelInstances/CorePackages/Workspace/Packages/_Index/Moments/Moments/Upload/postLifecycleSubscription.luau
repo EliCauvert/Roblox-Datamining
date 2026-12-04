@@ -9,14 +9,6 @@ local GetLocalUserIdModule = require(Moments.Utils.getLocalUserId)
 local MomentsPostReviewTelemetry = game:DefineFastFlag("MomentsPostReviewTelemetry", false)
 local MomentsUpload = require(Parent.Loggers).Logger:new("Moments.Upload")
 local Signal, Signal2 = require(Parent.Signals).createSignal({})
-
-local function _(Key)
-	-- upvalues: Signal (copy), Signal2 (copy)
-	local Copy = table.clone(Signal(false))
-	Copy[Key] = (Copy[Key] or 0) + 1
-	Signal2(Copy)
-end
-
 local t = {}
 local MomentsPostLifecycleV1 = nil
 local OnUnhideConnection = nil
@@ -96,5 +88,11 @@ return {
 	getWakeVersion = function(p1, p2)
 		-- upvalues: Signal (copy)
 		return Signal(p1)[p2] or 0
+	end,
+	wake = function(Key)
+		-- upvalues: Signal (copy), Signal2 (copy)
+		local Copy = table.clone(Signal(false))
+		Copy[Key] = (Copy[Key] or 0) + 1
+		Signal2(Copy)
 	end
 }

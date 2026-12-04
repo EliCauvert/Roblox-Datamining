@@ -1,123 +1,117 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
-local CardDensityModule = require(Foundation.Enums.CardDensity)
-local CardHeaderSizeModule = require(Foundation.Enums.CardHeaderSize)
+local AccessoryTypeModule = require(Foundation.Enums.AccessoryType)
+local _ = require(Foundation.Enums.CardHeaderSize)
 local CardHeightModule = require(Foundation.Enums.CardHeight)
-local CardMediaAspectRatioModule = require(Foundation.Enums.CardMediaAspectRatio)
 local CardMediaPlacementModule = require(Foundation.Enums.CardMediaPlacement)
-local CardVariantModule = require(Foundation.Enums.CardVariant)
+local ControlStateModule = require(Foundation.Enums.ControlState)
 local CardActionsModule = require(script.Parent.Subcomponents.CardActions)
 local CardHeaderModule = require(script.Parent.Subcomponents.CardHeader)
 local CardMediaModule = require(script.Parent.Subcomponents.CardMedia)
+local _ = require(script.Parent.Types)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
+local CardMediaLayoutModule = require(script.Parent.cardMediaLayout)
+local ConstantsModule = require(script.Parent.constants)
+local UseCardBodyModule = require(script.Parent.useCardBody)
 local UseCardVariantsModule = require(script.Parent.useCardVariants)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Ratio2x1 = CardMediaAspectRatioModule.Ratio2x1
 local config = {
-	[CardMediaAspectRatioModule.Ratio1x1] = 1,
-	[CardMediaAspectRatioModule.Ratio5x4] = 1.25,
-	[CardMediaAspectRatioModule.Ratio4x3] = 1.3333333333333333,
-	[CardMediaAspectRatioModule.Ratio3x2] = 1.5,
-	[CardMediaAspectRatioModule.Ratio16x9] = 1.7777777777777777,
-	[CardMediaAspectRatioModule.Ratio2x1] = 2
-}
-local config1 = {
 	testId = "--foundation-card",
-	variant = CardVariantModule.Standard,
-	density = CardDensityModule.Default,
+	variant = require(Foundation.Enums.CardVariant).Standard,
+	density = require(Foundation.Enums.CardDensity).Default,
 	height = CardHeightModule.Fit
 }
-local config2 = {
-	[CardDensityModule.Compact] = CardHeaderSizeModule.Small,
-	[CardDensityModule.Default] = CardHeaderSizeModule.Medium,
-	[CardDensityModule.Comfortable] = CardHeaderSizeModule.Large
-}
 
-local function resolveMedia(Src)
-	-- upvalues: CardMediaPlacementModule (copy), config (copy), Ratio2x1 (copy)
-	if typeof(Src) == "string" then
-		return {
-			width = 136,
-			src = Src,
-			placement = CardMediaPlacementModule.End,
-			aspectRatio = config[Ratio2x1]
-		}
-	elseif typeof(Src) == "table" then
-		local Placement = Src.placement or CardMediaPlacementModule.End
-		
-		return {
-			src = Src.image,
-			placement = Placement,
-			width = if Placement == CardMediaPlacementModule.End and Src.width ~= nil then Src.width else 136,
-			aspectRatio = config[if Placement == CardMediaPlacementModule.Bottom and Src.aspectRatio ~= nil then Src.aspectRatio else Ratio2x1]
-		}
-	else
-		return nil
-	end
+local function _(p1): boolean
+	return p1 == nil or #p1 == 0
 end
 
-local function _(p1, p2): number
-	-- upvalues: CardMediaPlacementModule (copy)
-	return if p1 == nil or p1.placement ~= CardMediaPlacementModule.Bottom then 0 else math.round(p2 / p1.aspectRatio)
+local function resolveBadge(Text)
+	-- upvalues: AccessoryTypeModule (copy)
+	local Config = if typeof(Text) == "string" then { type = AccessoryTypeModule.Badge, text = Text } else Text
+	repeat
+		if Config == nil then break end
+		local Text1 = Config.text
+		
+		if Text1 == nil or #Text1 == 0 then
+			local Icon = Config.icon
+			
+			if Icon == nil or #Icon == 0 then continue end
+		end
+		return Config
+	until true
+	return nil
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseTokensModule (copy), config2 (copy), resolveMedia (copy), CardMediaPlacementModule (copy), CardHeightModule (copy), UseCardVariantsModule (copy), ReactModule (copy), CardActionsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), CardHeaderModule (copy), CardMediaModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ConstantsModule (copy), resolveBadge (copy), CardMediaLayoutModule (copy), CardMediaPlacementModule (copy), CardHeightModule (copy), UseCardVariantsModule (copy), ReactModule (copy), ControlStateModule (copy), UseCardBodyModule (copy), CardActionsModule (copy), CardMediaModule (copy), ViewModule (copy), WithCommonPropsModule (copy), CardHeaderModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
-	local HeaderSize = WithDefaultsModuleResult.headerSize or config2[WithDefaultsModuleResult.density]
-	local HasTitle: boolean = WithDefaultsModuleResult.title ~= nil or WithDefaultsModuleResult.description ~= nil
-	local ResolveMediaResult = resolveMedia(WithDefaultsModuleResult.media)
-	local IsPlacementMatch: boolean = ResolveMediaResult ~= nil and ResolveMediaResult.placement == CardMediaPlacementModule.End
+	local HeaderSize = WithDefaultsModuleResult.headerSize or ConstantsModule.DEFAULT_HEADER_SIZES[WithDefaultsModuleResult.density]
+	local ResolveBadgeResult = resolveBadge(WithDefaultsModuleResult.badge)
+	local HasTitle: boolean = WithDefaultsModuleResult.title ~= nil or WithDefaultsModuleResult.description ~= nil or ResolveBadgeResult ~= nil
+	local ResolveResult = CardMediaLayoutModule.resolve(WithDefaultsModuleResult.media)
+	local IsPlacementMatch: boolean = ResolveResult ~= nil and ResolveResult.placement == CardMediaPlacementModule.End
+	local IsPlacementMatch1: boolean = ResolveResult ~= nil and ResolveResult.placement == CardMediaPlacementModule.Background
 	local HasOnOverflow: boolean = WithDefaultsModuleResult.onOverflow ~= nil or WithDefaultsModuleResult.onClose ~= nil
 	local NoIsPlacementMatch: boolean = HasTitle and not IsPlacementMatch
 	local IsHeightMatch = WithDefaultsModuleResult.height == CardHeightModule.Fill
-	local UseCardVariantsModuleResult = UseCardVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.variant, WithDefaultsModuleResult.density, HeaderSize, WithDefaultsModuleResult.height, IsPlacementMatch, if WithDefaultsModuleResult.eyebrow == nil then WithDefaultsModuleResult.description == nil else WithDefaultsModuleResult.title == nil and WithDefaultsModuleResult.description == nil, NoIsPlacementMatch)
+	local UseCardVariantsModuleResult = UseCardVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.variant, WithDefaultsModuleResult.density, HeaderSize, WithDefaultsModuleResult.height, IsPlacementMatch, IsPlacementMatch1, NoIsPlacementMatch)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
-	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
+	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(ControlStateModule.Initialize)
+	local HasOnActivated: boolean = IsPlacementMatch1 and WithDefaultsModuleResult.onActivated ~= nil
+	local UseCardBodyModuleResult = UseCardBodyModule(IsPlacementMatch1)
 	local Element = if HasOnOverflow then ReactModule.createElement(CardActionsModule, {
 		testId = WithDefaultsModuleResult.testId,
 		variantProps = UseCardVariantsModuleResult,
 		onOverflow = WithDefaultsModuleResult.onOverflow,
 		onClose = WithDefaultsModuleResult.onClose,
 		overflowRef = WithDefaultsModuleResult.overflowRef,
-		isOverMedia = IsPlacementMatch,
+		isOverMedia = IsPlacementMatch or IsPlacementMatch1,
 		isInline = NoIsPlacementMatch
 	}) else nil
-	local Rounded: number = if ResolveMediaResult == nil or ResolveMediaResult.placement ~= CardMediaPlacementModule.Bottom then 0 else math.round(UseStateResult / ResolveMediaResult.aspectRatio)
-	local Y = UseStateResult1 + Rounded
+	local BottomHeight = CardMediaLayoutModule.getBottomHeight(ResolveResult, UseCardBodyModuleResult.width)
+	local Y = UseStateResult + BottomHeight
+	local Element1 = if ResolveResult then ReactModule.createElement(CardMediaModule, {
+		image = ResolveResult.image,
+		width = ResolveResult.width,
+		placement = ResolveResult.placement,
+		bodyAbsoluteSize = UseCardBodyModuleResult.bodyAbsoluteSize,
+		scrimType = ResolveResult.scrimType,
+		controlState = if HasOnActivated then UseBindingResult else nil,
+		isFillHeight = IsHeightMatch,
+		bottomHeight = BottomHeight,
+		tag = UseCardVariantsModuleResult.media.tag,
+		testId = WithDefaultsModuleResult.testId
+	}) else nil
 	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		tag = UseCardVariantsModuleResult.container.tag,
 		sizeConstraint = if IsHeightMatch then { MinSize = Vector2.new(0, Y) } else nil,
 		onActivated = WithDefaultsModuleResult.onActivated,
+		onStateChanged = if HasOnActivated then UseBindingResult2 else nil,
 		ref = Ref
 	}), {
 		Body = ReactModule.createElement(ViewModule, {
 			tag = UseCardVariantsModuleResult.body.tag,
-			onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-				-- upvalues: UseStateResult2 (copy)
-				local X = Frame.AbsoluteSize.X
-				UseStateResult2(function(X1)
-					-- upvalues: X (copy)
-					return if X1 == X then X1 else X
-				end)
-			end, {})
+			ref = UseCardBodyModuleResult.sizeProps.ref,
+			onAbsoluteSizeChanged = UseCardBodyModuleResult.sizeProps.onAbsoluteSizeChanged
 		}, {
 			Content = ReactModule.createElement(ViewModule, {
 				LayoutOrder = 1,
 				tag = UseCardVariantsModuleResult.content.tag,
 				onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-					-- upvalues: UseStateResult2_1 (copy)
-					UseStateResult2_1(Frame.AbsoluteSize.Y)
+					-- upvalues: UseStateResult2 (copy)
+					UseStateResult2(Frame.AbsoluteSize.Y)
 				end, {})
 			}, {
 				Header = if HasTitle then ReactModule.createElement(CardHeaderModule, {
 					testId = WithDefaultsModuleResult.testId,
-					variantProps = UseCardVariantsModuleResult,
+					headerSize = HeaderSize,
+					badge = ResolveBadgeResult,
 					eyebrow = WithDefaultsModuleResult.eyebrow,
 					icon = WithDefaultsModuleResult.icon,
 					title = WithDefaultsModuleResult.title,
@@ -131,16 +125,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 					testId = `{WithDefaultsModuleResult.testId}--content`
 				}, WithDefaultsModuleResult.children) else nil
 			}),
-			Media = if ResolveMediaResult then ReactModule.createElement(CardMediaModule, {
-				image = ResolveMediaResult.src,
-				width = ResolveMediaResult.width,
-				isEnd = IsPlacementMatch,
-				isFillHeight = IsHeightMatch,
-				bottomHeight = Rounded,
-				tag = UseCardVariantsModuleResult.media.tag,
-				testId = WithDefaultsModuleResult.testId
-			}) else nil
+			Media = if IsPlacementMatch1 then nil else Element1
 		}),
+		ImmersiveBackground = if IsPlacementMatch1 then Element1 else nil,
 		Actions = if NoIsPlacementMatch then nil else Element
 	})
 end))

@@ -9,6 +9,9 @@ local UseLastInputModeFunction = require(Parent.FocusNavigationUtils).useLastInp
 local ConstantsModule = require(ProfilePlatform.Common.Constants)
 local UseProfileScrollContextModule = require(ProfilePlatform.Contexts.ProfileScrollContext.useProfileScrollContext)
 local FFlagProfilePlatformNewProfileHeader = require(Parent.SharedFlags).FFlagProfilePlatformNewProfileHeader
+local FFlagProfileInspectAvatarSlideIn = require(Parent.SharedFlags).FFlagProfileInspectAvatarSlideIn
+local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
+local UseInspectAvatarChromeFadeModule = if FFlagProfileInspectAvatarSlideIn then require(ProfilePlatform.Components.InspectAvatar.SlideIn.useInspectAvatarChromeFade) else nil
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
 local Divider = FoundationModule.Divider
@@ -16,9 +19,10 @@ local IconsNavigationClose = Images["icons/navigation/close"]
 local NewUSERPROFILEHEADERHEIGHT = ConstantsModule.USER_PROFILE_HEADER_HEIGHT + ConstantsModule.CTA_BUTTON_HEIGHT + ConstantsModule.PAGE_PADDING
 
 return function(p1)
-	-- upvalues: UseLastInputModeFunction (copy), UseStyleFunction (copy), UseProfileScrollContextModule (copy), ReactModule (copy), FFlagProfilePlatformNewProfileHeader (copy), NewUSERPROFILEHEADERHEIGHT (copy), View (copy), ImageSetLabel (copy), IconsNavigationClose (copy), Divider (copy)
+	-- upvalues: UseLastInputModeFunction (copy), UseStyleFunction (copy), FFlagProfileInspectAvatarSlideIn (copy), UseProfileWrapperContextModule (copy), UseInspectAvatarChromeFadeModule (copy), UseProfileScrollContextModule (copy), ReactModule (copy), FFlagProfilePlatformNewProfileHeader (copy), NewUSERPROFILEHEADERHEIGHT (copy), View (copy), ImageSetLabel (copy), IconsNavigationClose (copy), Divider (copy)
 	local IsFocus = UseLastInputModeFunction() == "Focus"
 	local UseStyleResult = UseStyleFunction()
+	local UseInspectAvatarChromeFadeModuleResult = if FFlagProfileInspectAvatarSlideIn then UseInspectAvatarChromeFadeModule((tostring(UseProfileWrapperContextModule().profileId))) else nil
 	local UseProfileScrollContextModuleResult = UseProfileScrollContextModule()
 	local ScrollY = if UseProfileScrollContextModuleResult then UseProfileScrollContextModuleResult.scrollY else 0
 	local UseResult = ReactModule.useCallback(function()
@@ -36,8 +40,7 @@ return function(p1)
 			return p1.backgroundTransparency
 		end
 	end, { p1.backgroundTransparency, ScrollY })
-	
-	return (ReactModule.createElement(View, {
+	local Element = ReactModule.createElement(View, {
 		tag = "bg-surface-0 position-top-left size-full-full",
 		ZIndex = 100,
 		backgroundStyle = { Transparency = UseMemoResult }
@@ -72,5 +75,11 @@ return function(p1)
 			Size = UDim2.new(1, 0, 0, 1),
 			Visible = UseMemoResult < 1
 		})
-	}))
+	})
+	
+	return if FFlagProfileInspectAvatarSlideIn and UseInspectAvatarChromeFadeModuleResult then ReactModule.createElement(View, {
+		tag = "size-full",
+		ZIndex = 100,
+		GroupTransparency = UseInspectAvatarChromeFadeModuleResult
+	}, { TopBar = Element }) else Element
 end

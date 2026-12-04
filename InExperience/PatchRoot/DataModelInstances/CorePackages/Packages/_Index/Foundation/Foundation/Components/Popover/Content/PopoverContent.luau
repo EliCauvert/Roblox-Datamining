@@ -3,7 +3,6 @@ local Parent = Foundation.Parent
 local ConstantsModule = require(Foundation.Constants)
 local DashModule = require(Parent.Dash)
 local FlagsModule = require(Foundation.Utility.Flags)
-local ImageModule = require(Foundation.Components.Image)
 local PopoverContextModule = require(script.Parent.Parent.PopoverContext)
 local ViewModule = require(Foundation.Components.View)
 local IsPointInGuiObjectBoundsModule = require(Foundation.Utility.isPointInGuiObjectBounds)
@@ -33,11 +32,9 @@ local config1 = {
 	[RadiusModule.Medium] = "radius-medium",
 	[RadiusModule.Circle] = "radius-circle"
 }
-local SHADOWIMAGE = ConstantsModule.SHADOW_IMAGE
-local SHADOWSIZE = ConstantsModule.SHADOW_SIZE
 
 return ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), PopoverContextModule (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePointerPositionModule (copy), UseFloatingModule (copy), IsPointInGuiObjectBoundsModule (copy), FlagsModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), config1 (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), DashModule (copy), ElevationOwnerScope (copy), ReactRobloxModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), PopoverContextModule (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePointerPositionModule (copy), UseFloatingModule (copy), IsPointInGuiObjectBoundsModule (copy), FlagsModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), config1 (copy), DashModule (copy), ElevationOwnerScope (copy), ReactRobloxModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseContextResult = ReactModule.useContext(PopoverContextModule)
 	local IsInstance = typeof(UseContextResult.anchor) == "Instance"
@@ -116,7 +113,7 @@ return ReactModule.forwardRef(function(p1, p2)
 			ref = UseResult,
 			testId = `{UseContextResult.testId}--backdrop`
 		}) else nil,
-		Shadow = if FlagsModule.FoundationPopoverOverlayShadow then ReactModule.createElement(ViewModule, {
+		Shadow = ReactModule.createElement(ViewModule, {
 			ZIndex = 2,
 			AnchorPoint = UseFloatingModuleResult6,
 			Size = UseFloatingModuleResult3,
@@ -124,23 +121,6 @@ return ReactModule.forwardRef(function(p1, p2)
 				return UDim2.fromOffset(Vector.X, Vector.Y)
 			end),
 			tag = `shadow-overlay-300 {config1[WithDefaultsModuleResult.radius]}`,
-			testId = `{UseContextResult.testId}--shadow`
-		}) else ReactModule.createElement(ImageModule, {
-			ZIndex = 2,
-			AnchorPoint = UseFloatingModuleResult6,
-			Image = SHADOWIMAGE,
-			Size = UseFloatingModuleResult3:map(function(p3): UDim2
-				-- upvalues: SHADOWSIZE (upval)
-				return p3 + UDim2.fromOffset(SHADOWSIZE, SHADOWSIZE)
-			end),
-			Position = ReactModule.joinBindings({ UseFloatingModuleResult, UseFloatingModuleResult6 }):map(function(Entry): UDim2
-				-- upvalues: SHADOWSIZE (upval)
-				return UDim2.fromOffset(Entry[1].X + SHADOWSIZE / 2 * (if Entry[2].X == 0 then -1 else 1), Entry[1].Y + SHADOWSIZE / 2 * (if Entry[2].Y == 0 then -1 else 1) + 2)
-			end),
-			slice = {
-				center = Rect.new(SHADOWSIZE, SHADOWSIZE, SHADOWSIZE + 1, SHADOWSIZE + 1)
-			},
-			imageStyle = UseTokensModuleResult.Color.Extended.Black.Black_20,
 			testId = `{UseContextResult.testId}--shadow`
 		}),
 		Arrow = if HasArrow then ReactModule.createElement(ViewModule, {

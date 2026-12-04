@@ -81,7 +81,6 @@ local config = {
 	FFlagSpatialUIFixMenuPanelChatExclusive = require(RobloxGui.Modules.Settings.Flags.FFlagSpatialUIFixMenuPanelChatExclusive),
 	FFlagAppChatLeaveMenuHandoffToSideSheet = require(RobloxGui.Modules.Settings.Flags.FFlagAppChatLeaveMenuHandoffToSideSheet),
 	FFlagRemoveLoadingTimeout = require(RobloxGui.Modules.Flags.FFlagRemoveLoadingTimeout),
-	FFlagAddNewPlayerListMobileFocusNav = require(CorePackages.Workspace.Packages.PlayerList).Flags.FFlagAddNewPlayerListMobileFocusNav,
 	ChromeEnabled = require(CorePackages.Workspace.Packages.Chrome).Enabled(),
 	FFlagRespawnChromeShortcutTelemetry = require(RobloxGui.Modules.Chrome.Flags.FFlagRespawnChromeShortcutTelemetry),
 	FFlagLocalizeVersionLabels = settings():GetFFlag("LocalizeVersionLabels"),
@@ -2365,12 +2364,12 @@ local function CreateSettingsHub()
 			Flag2 = false
 		end
 	end)
-	local Callback1 = nil
+	local Callback = nil
 	
 	local function v182(p2: number, p3)
-		-- upvalues: config (upval), config2 (copy), Callback1 (ref)
+		-- upvalues: config (upval), config2 (copy), Callback (ref)
 		if config.FFlagInExperienceReportClosingBugfix and not config2.HubBar.Visible then return end
-		local CallbackResult: number = Callback1(config2.Pages.CurrentPage)
+		local CallbackResult: number = Callback(config2.Pages.CurrentPage)
 		
 		if CallbackResult < 0 then return end
 		local NewCallbackResult = CallbackResult + p2
@@ -2427,7 +2426,7 @@ local function CreateSettingsHub()
 	if SettingsHubRaceConditionFix then
 		setupVoiceListeners()
 	end
-	Callback1 = function(CurrentPage)
+	Callback = function(CurrentPage)
 		-- upvalues: config2 (copy)
 		local TabHeader = CurrentPage:GetTabHeader()
 		
@@ -3033,7 +3032,7 @@ local function CreateSettingsHub()
 		Tween:Play()
 	end
 	
-	local Callback = if config.FFlagSettingsHubIndependentBackgroundVisibility then function(Visible, p10, p11)
+	local Callback2 = if config.FFlagSettingsHubIndependentBackgroundVisibility then function(Visible, p10, p11)
 		-- upvalues: config2 (copy), FFlagKeepSideSheetOpenBesideMenu (upval), InExperienceAppChatModalModule (upval), ConstantsModule (upval), FFlagSideSheetOpenPeoplePage (upval), GetDidSideSheetOpenWithPeoplePageFunction (upval), GetSideSheetVisibilityFunction (upval), GetIsPeoplePageOpenFunction (upval), GetSideSheetAnimationDurationFunction (upval), config (upval), ThemeModule (upval), TweenService (upval)
 		if not config2.DarkenBackground then return end
 		if FFlagKeepSideSheetOpenBesideMenu then
@@ -3074,7 +3073,7 @@ local function CreateSettingsHub()
 	end else nil
 	
 	setVisibilityInternal = function(Visible, p10, CurrentPage, _, Source1)
-		-- upvalues: FFlagSideSheetOpenPeoplePage (upval), GetDidSideSheetOpenWithPeoplePageFunction (upval), GetSideSheetVisibilityFunction (upval), GetIsPeoplePageOpenFunction (upval), FFlagKeepSideSheetOpenBesideMenu (upval), shouldInsetMenuForSideSheet (copy), config2 (copy), ToggleSideSheetFunction (upval), LogSidesheetClosedFunction (upval), Source (upval), config (upval), PerfUtilsModule (upval), SetIsMenuShownBesideSideSheetFunction (upval), RobloxGui (upval), Callback (ref), onScreenSizeChanged (copy), UtilityModule (upval), mountMenuButtons (copy), GuiService (upval), ThemeModule (upval), ExperienceMenuSessionManagerInstance (upval), ConstantsModule (upval), GetSideSheetAnimationDurationFunction (upval), GameSettings (upval), TweenService (upval), ContextActionService (upval), IsSideSheetEnabledModule (upval), FunctionToBind (copy), FunctionToBind1 (copy), setBottomBarSelection (copy), UserInputService (upval), v184 (copy), LastInputTypeChangedConnection (upval), VRService (upval), MouseIconOverrideService (upval), SettingsHubCursorOverride (upval), removeBottomBarBindings (copy), ChatSelectorModule (upval), FFlagEnableNewBackpack (upval), Features (upval), InExperienceAppChatModalModule (upval), Flag (upval), SHIELDINACTIVEPOSITION (upval), RbxAnalyticsService (upval)
+		-- upvalues: FFlagSideSheetOpenPeoplePage (upval), GetDidSideSheetOpenWithPeoplePageFunction (upval), GetSideSheetVisibilityFunction (upval), GetIsPeoplePageOpenFunction (upval), FFlagKeepSideSheetOpenBesideMenu (upval), shouldInsetMenuForSideSheet (copy), config2 (copy), ToggleSideSheetFunction (upval), LogSidesheetClosedFunction (upval), Source (upval), config (upval), PerfUtilsModule (upval), SetIsMenuShownBesideSideSheetFunction (upval), RobloxGui (upval), Callback2 (ref), onScreenSizeChanged (copy), UtilityModule (upval), mountMenuButtons (copy), GuiService (upval), ThemeModule (upval), ExperienceMenuSessionManagerInstance (upval), ConstantsModule (upval), GetSideSheetAnimationDurationFunction (upval), GameSettings (upval), TweenService (upval), ContextActionService (upval), IsSideSheetEnabledModule (upval), FunctionToBind (copy), FunctionToBind1 (copy), setBottomBarSelection (copy), UserInputService (upval), v184 (copy), LastInputTypeChangedConnection (upval), VRService (upval), MouseIconOverrideService (upval), SettingsHubCursorOverride (upval), removeBottomBarBindings (copy), ChatSelectorModule (upval), FFlagEnableNewBackpack (upval), Features (upval), InExperienceAppChatModalModule (upval), Flag (upval), SHIELDINACTIVEPOSITION (upval), RbxAnalyticsService (upval)
 		local IsPeoplePageOpen = if FFlagSideSheetOpenPeoplePage then GetDidSideSheetOpenWithPeoplePageFunction() and (GetSideSheetVisibilityFunction() and GetIsPeoplePageOpenFunction()) else FFlagSideSheetOpenPeoplePage and (GetSideSheetVisibilityFunction() and GetIsPeoplePageOpenFunction())
 		local ShouldInsetMenuForSideSheet = FFlagKeepSideSheetOpenBesideMenu and shouldInsetMenuForSideSheet()
 		local IsKeepSideSheetOpenForMenuReplacement = false
@@ -3139,7 +3138,7 @@ local function CreateSettingsHub()
 		local PlayerListManagerModule = require(RobloxGui.Modules.PlayerList.PlayerListManager)
 		
 		if config.FFlagSettingsHubIndependentBackgroundVisibility then
-			Callback(config2.Visible, P95, IsPeoplePageOpen)
+			Callback2(config2.Visible, P95, IsPeoplePageOpen)
 		end
 		if config2.Visible then
 			config2.ResizedConnection = RobloxGui.Changed:connect(function(p11)
@@ -3293,12 +3292,8 @@ local function CreateSettingsHub()
 				config2:SwitchToPage(config2:GetFirstPageWithTabHeader(), nil, 1, true)
 			end
 			if not config.isInExperienceUIVREnabled or config.InExperienceUIVRIXP:isMovePanelToCenter() or not VRService.VREnabled then
-				if config.FFlagAddNewPlayerListMobileFocusNav then
-					if PlayerListManagerModule:GetIsModal() then
-						PlayerListManagerModule:SetVisibility(false)
-					else
-						PlayerListManagerModule:HideTemp("SettingsMenu", true)
-					end
+				if PlayerListManagerModule:GetIsModal() then
+					PlayerListManagerModule:SetVisibility(false)
 				else
 					PlayerListManagerModule:HideTemp("SettingsMenu", true)
 				end
@@ -3308,10 +3303,10 @@ local function CreateSettingsHub()
 				if FFlagEnableNewBackpack then
 					Features.setVisibility(Features.FeatureName.Backpack, false)
 				else
-					local BackpackScriptModule1 = require(RobloxGui.Modules.BackpackScript)
+					local BackpackScriptModule = require(RobloxGui.Modules.BackpackScript)
 					
-					if BackpackScriptModule1.IsOpen then
-						BackpackScriptModule1:OpenClose()
+					if BackpackScriptModule.IsOpen then
+						BackpackScriptModule:OpenClose()
 					end
 				end
 			end
@@ -3421,14 +3416,14 @@ local function CreateSettingsHub()
 					if config.ChromeEnabled and config.FFlagEnableConsoleExpControls then
 						require(RobloxGui.Modules.Chrome.Service):setShortcutBar(nil)
 					end
-					local In = Enum.EasingDirection.In
-					local Quad = Enum.EasingStyle.Quad
+					local Out = Enum.EasingDirection.In
+					local Quart = Enum.EasingStyle.Quad
 					
 					if if IsPeoplePageOpen == nil then FFlagSideSheetOpenPeoplePage and GetDidSideSheetOpenWithPeoplePageFunction() and (GetSideSheetVisibilityFunction() and GetIsPeoplePageOpenFunction()) else IsPeoplePageOpen then
-						In = Enum.EasingDirection.Out
-						Quad = Enum.EasingStyle.Quart
+						Out = Enum.EasingDirection.Out
+						Quart = Enum.EasingStyle.Quart
 					end
-					config2.Shield:TweenPositionInternal(SHIELDINACTIVEPOSITION, In, Quad, SideSheetAnimationDuration, true, function()
+					config2.Shield:TweenPositionInternal(SHIELDINACTIVEPOSITION, Out, Quart, SideSheetAnimationDuration, true, function()
 						-- upvalues: config2 (upval), handleShieldClose (copy)
 						config2.Shield.Visible = config2.Visible
 						handleShieldClose()
@@ -3512,11 +3507,11 @@ local function CreateSettingsHub()
 	end
 	
 	function config2:SetBackgroundVisibility(Visible, p10)
-		-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), config2 (copy), Callback (ref)
+		-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), config2 (copy), Callback2 (ref)
 		local IsFadingOutSideSheetDarkenBackground = FFlagKeepSideSheetOpenBesideMenu and (Visible and config2._isFadingOutSideSheetDarkenBackground)
 		
 		if config2.DarkenBackground.Visible ~= Visible or IsFadingOutSideSheetDarkenBackground then
-			Callback(Visible, p10)
+			Callback2(Visible, p10)
 			
 			return
 		end

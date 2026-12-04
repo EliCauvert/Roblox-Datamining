@@ -3,9 +3,13 @@ local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
 local IconVariant = require(Parent.BuilderIcons).IconVariant
+local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local CloseAffordanceModule = require(Foundation.Components.CloseAffordance)
 local CloseAffordanceVariantModule = require(Foundation.Enums.CloseAffordanceVariant)
 local ColorNamespaceModule = require(Foundation.Enums.ColorNamespace)
+local FlagsModule = require(Foundation.Utility.Flags)
 local IconModule = require(Foundation.Components.Icon)
 local InputSizeModule = require(Foundation.Enums.InputSize)
 local PresentationContextModule = require(Foundation.Providers.Style.PresentationContext)
@@ -21,7 +25,7 @@ local config = { testId = "--foundation-snackbar" }
 local config1 = { colorNamespace = ColorNamespaceModule.Inverse }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseScaledValueModule (copy), IconVariant (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), PresentationContextModule (copy), config1 (copy), IconModule (copy), DashModule (copy), TextModule (copy), StateLayerModeModule (copy), CloseAffordanceModule (copy), InputSizeModule (copy), CloseAffordanceVariantModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseScaledValueModule (copy), IconVariant (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), PresentationContextModule (copy), config1 (copy), IconModule (copy), DashModule (copy), TextModule (copy), StateLayerModeModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), InputSizeModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local IsNotIconMatch: boolean = WithDefaultsModuleResult.icon and WithDefaultsModuleResult.icon ~= ""
@@ -85,7 +89,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				Text = Action.text,
 				testId = `{WithDefaultsModuleResult.testId}--action`
 			}) else nil,
-			CloseAffordance = if WithDefaultsModuleResult.onClose == nil then nil else ReactModule.createElement(CloseAffordanceModule, {
+			CloseAffordance = if WithDefaultsModuleResult.onClose == nil then nil elseif FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
+				LayoutOrder = 2,
+				onActivated = WithDefaultsModuleResult.onClose,
+				action = ActionAffordanceActionModule.Dismiss,
+				size = InputSizeModule.Small,
+				variant = ActionAffordanceVariantModule.Utility,
+				testId = `{WithDefaultsModuleResult.testId}--close-affordance`
+			}) else ReactModule.createElement(CloseAffordanceModule, {
 				LayoutOrder = 2,
 				onActivated = WithDefaultsModuleResult.onClose,
 				size = InputSizeModule.Small,

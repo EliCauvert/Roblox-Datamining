@@ -5,6 +5,7 @@ local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local FFlagMomentsCommentsRevealAfterMeasureModule = require(Moments.Flags.FFlagMomentsCommentsRevealAfterMeasure)
 local FFlagMomentsCommentsAttachSheetScrollerModule = require(Moments.Flags.FFlagMomentsCommentsAttachSheetScroller)
+local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
 local GetCommentCollectionStoreModule = require(Moments.Components.Comments.GetCommentCollectionStore)
 local GetCommentsListCoordinatorModule = require(Moments.Components.Comments.List.getCommentsListCoordinator)
 local _ = require(script.Parent.Parent.getCommentsPanelState)
@@ -12,7 +13,7 @@ local _ = require(script.Parent.CommentsPanelBodyView)
 local UseVisibleContentHeightModule = require(script.Parent.useVisibleContentHeight)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), GetCommentCollectionStoreModule (copy), SignalsReactModule (copy), GetCommentsListCoordinatorModule (copy), UseVisibleContentHeightModule (copy), FFlagMomentsCommentsRevealAfterMeasureModule (copy), FFlagMomentsCommentsAttachSheetScrollerModule (copy)
+	-- upvalues: ReactModule (copy), GetCommentCollectionStoreModule (copy), SignalsReactModule (copy), GetCommentsListCoordinatorModule (copy), UseVisibleContentHeightModule (copy), FFlagMomentsCommentsRevealAfterMeasureModule (copy), FFlagMomentsCommentsAttachSheetScrollerModule (copy), FFlagMomentsCommentLevelEventsModule (copy)
 	local FeedItemId = p1.feedItemId
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), FeedItemId (copy)
@@ -112,6 +113,7 @@ return function(p1)
 		isListRevealed = IsListRevealed,
 		onListRevealed = UseResult1,
 		scrollingFrame = if FFlagMomentsCommentsAttachSheetScrollerModule then p1.scrollingFrame else nil,
-		revealPlaceholdersVisible = RevealPlaceholdersVisible
+		revealPlaceholdersVisible = RevealPlaceholdersVisible,
+		actionsFrame = if FFlagMomentsCommentLevelEventsModule then p1.actionsFrame else nil
 	}
 end

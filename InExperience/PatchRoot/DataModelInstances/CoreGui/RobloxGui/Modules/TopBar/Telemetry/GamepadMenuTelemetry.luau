@@ -26,7 +26,11 @@ function GamepadMenuTelemetryModule:onOptionSelected()
 		throttlingPercentage = GamepadMenuActionThrottleHundrethsPercent,
 		lastUpdated = { 25, 4, 30 }
 	}
-	local List = { "addPlaceId", "addUniverseId", "addSessionInfo" }
+	local List = {
+		Enum.TelemetryStandardizedField.AddPlaceId,
+		Enum.TelemetryStandardizedField.AddUniverseId,
+		Enum.TelemetryStandardizedField.AddSessionInfo
+	}
 	local UsedShortcut = self.usedShortcut
 	local Callback = tostring
 	local CallbackResult = if UsedShortcut == nil then nil else Callback(UsedShortcut)
@@ -39,9 +43,13 @@ function GamepadMenuTelemetryModule:onOptionSelected()
 	}
 	
 	if TelemetryServicePlaySessionInfoEnabledEngineFeature then
-		table.insert(List, "addPlaySessionId")
+		table.insert(List, Enum.TelemetryStandardizedField.AddPlaySessionId)
 	else
-		List = { "addPlaceId", "addUniverseId", "addSessionInfo" }
+		List = {
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddUniverseId,
+			Enum.TelemetryStandardizedField.AddSessionInfo
+		}
 		CustomFields.playsessionid = RbxAnalyticsService:GetPlaySessionId()
 	end
 	TelemetryService:LogEvent(config, { standardizedFields = List, customFields = CustomFields })

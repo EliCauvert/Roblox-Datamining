@@ -202,7 +202,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Head cage does not
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,{irrelevant_percent}% of the modified outer cage vertices do not cover the accessory. Please adjust the cage to better fit the accessory shape.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"The {cage_name} has incorrect UV values. {incorrect_uv_count} incorrect UVs ({unreferenced_vertex_count} unreferenced, {non_template_uv_count} non-template, {duplicate_mapping_count} duplicate mappings), {unmatched_template_count} unmatched template vertices."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} has {degenerate_triangle_percent}% degenerate triangles.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Dynamic head has expression quality issues. Left eye on the screen (red dots on the left side of the head in the Visualization Plugin) close: {left_eye_close}, right eye on the screen (blue dots on the right side of the head in the Visualization Plugin) close: {right_eye_close}, mouth open (green dots in the Visualization Plugin): {mouth_open}, happy: {is_happy}, sad: {is_sad}."
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Dynamic head has expression quality issues. Left eye on the screen (red dots on the left side of the head in the Visualization Plugin) close: {left_eye_close}, right eye on the screen (blue dots on the right side of the head in the Visualization Plugin) close: {right_eye_close}, mouth open (green dots in the Visualization Plugin): {mouth_open}, happy: {is_happy}, sad: {is_sad}. Higher is better, and a score of {threshold} or less fails the upload. Eye close is 1.00 when the eye closes fully and 0 when it doesn't move. A negative score means the expression moved the wrong way or too far, for example the eye opened wider, or the upper lid went far past the lower lid. A score of -1.00 can also mean the top and bottom dots of that eye or the mouth sit at the same height in the neutral pose, so there's no opening to measure."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Unexpected joint configuration. Total joints: {joint_number}, left hand joints: {left_hand_joint_number}, right hand joints: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} has {num_small_volume_islands} small disconnected mesh islands out of {num_disconnected_components} total components. Please remove floating geometry.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} has non-manifold geometry. Please check for non-planar faces, self-intersecting surfaces, or edges shared by more than two faces."
@@ -211,7 +211,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,{mesh_outside_outer
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,Validation data for {measureName} could not be computed because the input data was incomplete or invalid. This does not block your upload.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,Texture {textureName} has low complexity. The texture may lack sufficient detail or variation.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,Texture {textureName} has a low resolution of {texture_width}x{texture_height}. Consider using a higher resolution texture.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} has {intersecting_tri_face_percent}% self-intersecting faces, which exceeds the allowed {threshold}%."
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} has {intersecting_tri_face_percent}% self-intersecting faces, which exceeds the allowed {threshold}%. The Visualization Plugin outlines these faces in red. Move their vertices so the surface no longer passes through itself. In a cage, this is usually a spot where the cage folds over itself."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} has {uv_outside_bound_vert_percent}% UV vertices outside the [0,1] bounds."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName} has {similar_vertex_percent}% similar vertices, which exceeds the allowed {threshold}%."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,Accessory attachment '{AttachmentName}' in '{PartName}' must be placed close to the surface of the mesh. Current position [{CurrentPosition}] is outside the valid region. Move it closer to [{ClosestValidPosition}].
@@ -346,11 +346,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart} cannot exten
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,The InternalOverrideFACSData property on FaceControls must be empty on upload.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,Base face is missing required eye features. Add eyes to the base face and try again.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,Base face is missing a required mouth. Add a mouth to the base face and try again.
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,Cannot detect happiness expression. Adjust the mouth cage or happy expression FACS so the projected mouth mesh deforms as expected.
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,Cannot detect happiness expression. Adjust the mouth cage (green dots in the Visualization Plugin) or happy expression FACS so the projected mouth mesh deforms as expected.
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,Left eye on the screen (red dots on the left side of the head in the Visualization Plugin) doesn't close enough. Check the right eye FACS controls and the corresponding cage.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,Cannot detect mouth open expression. Adjust the mouth cage or mouth-open FACS so the projected mouth mesh deforms as expected.
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,Cannot detect mouth open expression. Adjust the mouth cage (green dots in the Visualization Plugin) or mouth-open FACS so the projected mouth mesh deforms as expected.
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,Right eye on the screen (blue dots on the right side of the head in the Visualization Plugin) doesn't close enough. Check the left eye FACS controls and the corresponding cage.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,Cannot detect sadness expression. Adjust the mouth cage or sad expression FACS so the projected mouth mesh deforms as expected.
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,Cannot detect sadness expression. Adjust the mouth cage (green dots in the Visualization Plugin) or sad expression FACS so the projected mouth mesh deforms as expected.
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,"FACs was detected expanding your head to {modPercent}%, but altering the head is against marketplace policy for facial animations."
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"Dynamic heads can have at most {maxFacsJointCount} FACS joints, but this head has {actualJointCount}. Please reduce the number of FACS joints and try again."
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,"FACs was detected shrinking your head to {modPercent}%, but altering the head is against marketplace policy for facial animations."
@@ -406,13 +406,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,Texture resolution {si
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,Opaque pixels in ColorMap for {instanceName} were found within a restricted UV area of [{minBound}] and [{maxBound}] for asset type {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,Opaque area of ColorMap for {instanceName} does not fall within allowed UV area of [{minBound}] and [{maxBound}] for asset type {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,The following instances have an invalid material: {InstanceNameList}. Only these materials are allowed: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,Body cage intersects with the body mesh. {negtiveSDFPercent}% of body cage vertices are inside the body mesh.
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"Body cage intersects with the body mesh. {negtiveSDFPercent}% of body cage vertices are inside the body mesh. Move those cage vertices out until they sit just outside the mesh, including over added details such as muscles."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"Body cage is too far from the body mesh. Maximum distance between body cage and mesh is {max_sdf}, which is above allowed threshold {max_sdf_threshold}"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,Head cage intersects with head mesh. {negtiveSDFPercent}% of head cage vertices are inside head mesh.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,"Head cage is too far from Head mesh. Maximum distance between head cage and mesh is {max_sdf}, which is above allowed threshold {max_sdf_threshold}"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,Outer cage intersects with the render mesh. {negtiveSDFPercent}% of outer cage vertices are inside render mesh.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"Outer cage is too far from the render mesh. Maximum distance between outer cage and mesh is {max_sdf}, which is above allowed threshold {max_sdf_threshold}"
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% of the modified outer cage vertices do not cover the accessory. Make sure you are moving the outer cage only where needed.
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,"{outer_cage_face_irrelevant_percent}% of the modified outer cage vertices do not cover the accessory. Make sure you are moving the outer cage only where needed. To fix this, move the outer cage vertices that are far from the accessory back to exactly the same positions as the inner cage. You usually don't need to change the accessory itself. The Visualization Plugin outlines the cage faces that don't cover the accessory in red."
 Common.UGCValidation.ErrorLabel.MeasureCageUV,There are {incorrect_uv_count} UV values in cage {cage_name} that are incorrect or do not belong to the template. Please correct the cage UV.
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,{mesh_outside_outer_cage_percent}% of mesh vertices for the accessory are outside its outer cage. Make adjustments to have more of the accessory placed between the cages.
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName} has size larger than max allowed bounding size. The max size for type {assetTypeName} is [{maxSizeX}, {maxSizeY}, {maxSizeZ}]."
@@ -442,7 +442,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName} is pointi
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName} '{InstancePath}' has invalid properties: {ProblematicProperties}. A shown byte limit was exceeded (a limit of 0 means the property must be empty); any other property contains NaN/Inf values or exceeds its default size limit.
 Common.UGCValidation.ErrorLabel.PropertyNotFound,Property '{PropertyName}' was not found on '{InstancePath}'.
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,Property '{PropertyName}' on '{InstancePath}' is invalid. Expected to be {ComparisonMethod} {ExpectedValue}.
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Rendered animation is missing one or more required facial expressions (eye close, mouth open, happy, sad)."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Rendered animation is missing one or more required facial expressions (eye close, mouth open, happy, sad). In the Visualization Plugin, red and blue dots mark the left and right eye on the screen, and green dots mark the mouth."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,Rig attachment '{AttachmentName}' in '{PartName}' must be placed near the joint boundary where this body part connects to an adjacent part. Current position [{CurrentPosition}] is too far from the connection plane. Move it closer to [{ClosestValidPosition}].
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,Failed to load texture '{FieldName}' for SurfaceAppearance '{FullName}'. Make sure the texture exists and try again.
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance ({FullName}) has an invalid AlphaMode. Expected Enum.AlphaMode.Overlay.
@@ -569,7 +569,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,to play
 CommonUI.Features.Label.CreateGames,
 CommonUI.Features.Label.DevSubs,Subscriptions
 CommonUI.Features.Label.Friends,Friends
-CommonUI.Features.Label.Game,Experiences
 CommonUI.Features.Label.Games,Games
 CommonUI.Features.Label.GiftCards,Buy Gift Cards
 CommonUI.Features.Label.Groups,Communities
@@ -643,6 +642,7 @@ CommonUI.UserAgreements.Popup.Agreement.TransferPersonalInformationPolicy,Transf
 CommonUI.UserAgreements.Popup.DefaultAgreementTitle,Updated Agreement
 CommonUI.UserAgreements.Popup.TitleOnWebview,
 CoreScripts.Ads.Action.Close,
+CoreScripts.Ads.Action.GoAdFree,Go ad free
 CoreScripts.Ads.Action.Watch,Watch
 CoreScripts.Ads.ImmersiveBrandedAds.WhyThisAd,This non-personalized ad is visible to users in this experience. {AdvertiserName} is the Advertiser and paid for this ad.
 CoreScripts.Ads.Label.IllegalContentReportingLink,Report illegal content or content harmful to children
@@ -652,6 +652,7 @@ CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox did not use behaviora
 CoreScripts.Ads.Label.InappropriateAd,Inappropriate Ad
 CoreScripts.Ads.Label.InterstitialAdDisclosure,"You are seeing this ad based on non-personalized factors that may include device info, location, and age to serve you appropriate content. To change your Ad Preferences, visit the ""Privacy & Content Maturity"" page under account settings."
 CoreScripts.Ads.Label.InterstitialAdPaidForBy,This sponsorship was paid for by {PayerName}.
+CoreScripts.Ads.Label.InterstitialEndCardAutoJoin,Game auto join in {RBX_NUMBER}s
 CoreScripts.Ads.Label.InterstitialLeaveWarning,This may disconnect you from current experience and prevent you from rejoining the same server with your friends later.
 CoreScripts.Ads.Label.ReportAd,Report Ad
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,This is a test ad. Real ads will be shown in your experience.
@@ -659,6 +660,7 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,You're so close to earning y
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,This is a test ad. Real ads won’t be shown because your experience is not eligible.
 CoreScripts.Ads.Label.SkipAd,Skip ad
 CoreScripts.Ads.Label.SkipIn,Skip in {RBX_NUMBER}
+CoreScripts.Ads.Label.SkipToGameIn,Skip to game in {RBX_NUMBER}s
 CoreScripts.Ads.Label.SponsoredAds,Sponsored
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Sponsored Experiences are paid for by Creators. For EU users, they may be shown to you based on general information about your device type, location, and demographics. Outside of the EU, ads may also be shown based on additional information."
 CoreScripts.Ads.Label.Teleporting,Teleporting...
@@ -1991,6 +1993,14 @@ Feature.Avatar.Message.LCSortUnequipBody,Would you like to unequip the item?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,No Layered Makeup Items Equipped. Equip Item to Edit.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,You haven't applied your adjustments. Are you sure you want to leave?
 Feature.Avatar.Message.LeavingComposerWithoutSave,The changes you made will not be saved if you leave.
+Feature.Avatar.Message.LookApiAvatarHashModerated,This outfit has been moderated.
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,You can only select one emote and one background.
+Feature.Avatar.Message.LookApiInvalidOutfit,This outfit is not available to be uploaded to Moments.
+Feature.Avatar.Message.LookApiInvalidOwnership,You do not own all of the items in this outfit.
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,One or more items in your avatar are not publicly available.
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,The selected background requires Roblox Plus to use.
+Feature.Avatar.Message.LookApiUnownedBackground,You don't own the selected background.
+Feature.Avatar.Message.LookApiUnownedEmote,You don't own the selected emote.
 Feature.Avatar.Message.LooksAvatarSaved,You can always edit your avatar name in customization
 Feature.Avatar.Message.LooksCharacterSaved,You can always edit your character name in customization
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,"Network error, please try again later"
@@ -2135,6 +2145,9 @@ Feature.AvatarWorkshop.Heading.AddAvatar,Add avatar?
 Feature.AvatarWorkshop.Heading.Customize,Customize
 Feature.AvatarWorkshop.Heading.YourAvatars,Your avatars
 Feature.AvatarWorkshop.Label.DefaultAvatarName,My avatar
+Feature.AvatarWorkshop.Message.AvatarAdded,{avatarName} added
+Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,Your avatar may look different in game.
+Feature.AvatarWorkshop.Message.CannotShowAvatarParts,This game can't show parts of this avatar.
 Feature.AvatarWorkshop.Message.LoadItemsError,Something went wrong loading your items.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,Couldn't load more items.
 Feature.AvatarWorkshop.Message.NoItemsOwned,You don't own any items here yet.
@@ -2190,6 +2203,7 @@ Feature.Build.Action.NotifyMe,Notify me
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Open settings
 Feature.Build.Action.Options,Options
+Feature.Build.Action.Photos,Photos
 Feature.Build.Action.Play,Play
 Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
@@ -2453,6 +2467,7 @@ Feature.Build.Label.GroupGames,Group games
 Feature.Build.Label.Groups,Groups
 Feature.Build.Label.Hi,Hi
 Feature.Build.Label.IconThumbnails,Icon & thumbnails
+Feature.Build.Label.ImageNumber,Image {number}
 Feature.Build.Label.Images2D,2D images
 Feature.Build.Label.InProgress,In progress
 Feature.Build.Label.InputNeeded,Input needed
@@ -2615,12 +2630,13 @@ Feature.Build.Message.AccountRequirements,Your account doesn't meet the requirem
 Feature.Build.Message.AccountTooNew,Your account is too new to publish. Try again when it's 2 days old.
 Feature.Build.Message.AdCampaignCreateFailed,We couldn't create your campaign. Try again.
 Feature.Build.Message.AdPerformanceLoadFailed,Your ad results couldn't load. Check back later.
+Feature.Build.Message.AdsDataDelayed,Data may be delayed up to 48 hours.
 Feature.Build.Message.AdsStatsEmpty,Run an ad so more people can find your game.
 Feature.Build.Message.AdsStatsEmptyFree,Run a free ad so more people can find your game.
 Feature.Build.Message.AllFriendsAdded,You've invited all your friends as early testers.
 Feature.Build.Message.AnswerBuildQuestion,Answer Build's question below.
 Feature.Build.Message.AssetDetailsUnavailable,Details couldn't load
-Feature.Build.Message.AttachmentsLoadFailed,One or more attachments failed to load.
+Feature.Build.Message.AttachmentsLoadFailed,Some files didn't load.
 Feature.Build.Message.AudienceIneligible,Not eligible for this audience
 Feature.Build.Message.BuildAccountBlocked,Build isn't available for your account right now.
 Feature.Build.Message.BuildBusy,Build is busy. Wait a minute and try again.
@@ -2641,8 +2657,10 @@ Feature.Build.Message.ExpandAudience,Expand your audience eligibility on Creator
 Feature.Build.Message.ExperiencesLoadFailed,Couldn't load experiences
 Feature.Build.Message.FailedTitle,Failed {TITLE}
 Feature.Build.Message.FailedWithTitle,Failed: {TITLE}
-Feature.Build.Message.FileTypesNotSupported,One or more file types are not supported.
+Feature.Build.Message.FilePickerGenericError,Something went wrong. Try again.
+Feature.Build.Message.FileTypesNotSupported,Some files can't be added. Try a different file type.
 Feature.Build.Message.FilesExceedSizeLimit,One or more files exceed the {size} limit.
+Feature.Build.Message.FilesTruncated,We added {count} files. Add the rest in your next message.
 Feature.Build.Message.FinishedTitle,Finished {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Couldn't load friends. Try again.
 Feature.Build.Message.GameNotCreated,Your game wasn't created. Try again.
@@ -2650,14 +2668,19 @@ Feature.Build.Message.GamePublishFailed,Your game couldn't be published. Try aga
 Feature.Build.Message.GameShared,Game shared
 Feature.Build.Message.GameSharedWith,Game shared with {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"Hi, {DISPLAY_NAME}"
+Feature.Build.Message.ImageModRejected,Some images go against our rules and can't be added.
 Feature.Build.Message.ImageUploadFailed,Your images couldn't be uploaded. Try again.
+Feature.Build.Message.ImageUploadFailedClickRetry,Some images couldn’t be uploaded. Click to try again.
+Feature.Build.Message.ImageUploadFailedTapRetry,Some images couldn’t be uploaded. Tap to try again.
+Feature.Build.Message.ImagesTruncated,We added {count} images. Add the rest in your next message.
 Feature.Build.Message.InvalidMessage,Something went wrong with your message. Edit it and try again.
 Feature.Build.Message.InvitesLoadFailed,Couldn't load invites
 Feature.Build.Message.LimitBelowSpend,You've already spent {ALREADY_SPENT} Robux today. Set a limit that's at least that much.
 Feature.Build.Message.LinkCopied,Link copied to clipboard.
 Feature.Build.Message.LoadingVersions,Loading version history...
-Feature.Build.Message.MakeGamesByChatting,Got a game idea? Soon you can make it real just by chatting.
-Feature.Build.Message.MaxFiles,You've reached the maximum number of files. Remove a file to add more.
+Feature.Build.Message.MakeGamesByChatting,Your next favorite game might be one you make.
+Feature.Build.Message.MaxFiles,You can add up to {limit} files. Remove one to add more.
+Feature.Build.Message.MaxImages,You can add up to {limit} images. Remove one to add more.
 Feature.Build.Message.NoAssetsFound,No assets here yet.
 Feature.Build.Message.NoCapturesAvailable,No captures yet
 Feature.Build.Message.NoDescriptionProvided,No description provided.
@@ -3395,7 +3418,7 @@ Feature.CloudClient.Description.RobloxRealityOffer,"{productName} gives your fav
 Feature.CloudClient.Description.RobloxRealityPreview,Restyle is an early preview. Things may look different from the original game.
 Feature.CloudClient.Description.RobloxRealityPreviewV2,{productName} is an early preview. Things may look different from the original game.
 Feature.CloudClient.Heading.CloudPlayOffer,Play with Cloud Play
-Feature.CloudClient.Heading.GalleryUnavailableCloudPlay,Gallery isn’t available in Cloud Play yet.
+Feature.CloudClient.Heading.GalleryUnavailableCloudPlay,Gallery isn’t available with Cloud Play yet.
 Feature.CloudClient.Heading.GalleryUnavailableRobloxReality,Gallery isn’t available with Restyle yet.
 Feature.CloudClient.Heading.GalleryUnavailableRobloxRealityV2,Gallery isn’t available with {productName} yet.
 Feature.CloudClient.Heading.RobloxRealityOffer,Try your game with {productName}
@@ -4184,9 +4207,9 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,No comments yet
 Feature.Moments.Label.NonInfiniteScrollEndTitle,There are more Moments to watch
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,Photos
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment deleted
-Feature.Moments.Label.PostFeedbackModeratedBadge,Moderated
+Feature.Moments.Label.PostFeedbackModeratedBadge,Removed
 Feature.Moments.Label.PostFeedbackPostingBadge,Posting…
 Feature.Moments.Label.PostFeedbackPostingBody,This may take a minute
 Feature.Moments.Label.PostFeedbackPostingSnackbar,"Posting your Moment, keep the app open and we'll notify you"
@@ -4458,6 +4481,8 @@ Feature.Profile.Label.DisplayNameFailed,Display name cannot be saved. Try again.
 Feature.Profile.Label.DisplayNameModalCaption,Your display name can only be changed once every 7 days.
 Feature.Profile.Label.DisplayNameTooShort,Display name should have at least 3 characters.
 Feature.Profile.Label.EditBackground,Edit Background
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox Admin
+Feature.Profile.Label.InsigniaVerified,Verified
 Feature.Profile.Label.IsMakingGameIn,is making a game in
 Feature.Profile.Label.IsMakingGameInBuild,is making a game in Build
 Feature.Profile.Label.NoBioYet,No bio yet
@@ -4752,7 +4777,7 @@ Feature.SettingsHub.Label.LoadingFriendsListFailed,"An error occurred, please tr
 Feature.SettingsHub.Label.LogoutButton,Sign out
 Feature.SettingsHub.Label.LogoutConfirmation,Are you sure you want to sign out?
 Feature.SettingsHub.Label.MethodOfAbuse,Type Of Abuse?
-Feature.SettingsHub.Label.Moderated,
+Feature.SettingsHub.Label.Moderated,Moderated
 Feature.SettingsHub.Label.ModeratedInviteError,Experience invite was moderated and not sent.
 Feature.SettingsHub.Label.Mute,
 Feature.SettingsHub.Label.NoFriendsPageMessage,Add friends so you can explore together.
@@ -5648,7 +5673,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,Successfully add
 InstantApps.Shortcuts.Label.TryAgain,Try Again
 InstantApps.Shortcuts.Label.ViewShortcut,View Shortcut
 Notifications.Moments.Body.MomentPostFailed,"Something went wrong, try again later"
-Notifications.Moments.Body.MomentPostModerated,
+Notifications.Moments.Body.MomentPostModerated,The Moment you posted broke the rules of our community
 Notifications.Moments.Body.MomentPostSuccess,Others can now watch and react to it
 Notifications.Moments.Title.MomentPostFailed,Moment wasn't posted
 Notifications.Moments.Title.MomentPostModerated,

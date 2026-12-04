@@ -1,7 +1,11 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
+local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local CloseAffordanceModule = require(Foundation.Components.CloseAffordance)
 local CloseAffordanceVariantModule = require(Foundation.Enums.CloseAffordanceVariant)
+local FlagsModule = require(Foundation.Utility.Flags)
 local InputSizeModule = require(Foundation.Enums.InputSize)
 local ConstantsModule = require(Foundation.Constants)
 local TextModule = require(Foundation.Components.Text)
@@ -18,7 +22,7 @@ local config = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseInputChipVariantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), TextModule (copy), CloseAffordanceModule (copy), InputSizeModule (copy), CloseAffordanceVariantModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseInputChipVariantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), TextModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), InputSizeModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseInputChipVariantsModuleResult = UseInputChipVariantsModule(UseTokensModule(), WithDefaultsModuleResult.size)
 	
@@ -41,7 +45,15 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			padding = UseInputChipVariantsModuleResult.close.padding,
 			testId = `{WithDefaultsModuleResult.testId}--close-container`
 		}, {
-			CloseAffordance = ReactModule.createElement(CloseAffordanceModule, {
+			CloseAffordance = if FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
+				LayoutOrder = 1,
+				onActivated = if WithDefaultsModuleResult.isDisabled then nil else WithDefaultsModuleResult.onClose,
+				action = ActionAffordanceActionModule.Dismiss,
+				size = InputSizeModule.XSmall,
+				variant = ActionAffordanceVariantModule.UtilityCompact,
+				Selectable = not WithDefaultsModuleResult.isDisabled and nil,
+				testId = `{WithDefaultsModuleResult.testId}--close`
+			}) else ReactModule.createElement(CloseAffordanceModule, {
 				hasPadding = false,
 				LayoutOrder = 1,
 				onActivated = if WithDefaultsModuleResult.isDisabled then nil else WithDefaultsModuleResult.onClose,

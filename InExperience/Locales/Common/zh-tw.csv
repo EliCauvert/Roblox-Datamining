@@ -201,7 +201,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,頭部圍籠未緊�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,已修改的外部圍籠頂點中，有 {irrelevant_percent}% 未覆蓋飾品。請調整圍籠，使其更貼合飾品形狀。
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,{cage_name} 的 UV 值不正確。{incorrect_uv_count} 個 UV 不正確（{unreferenced_vertex_count} 個未參考、{non_template_uv_count} 個非範本、{duplicate_mapping_count} 個重複對映），以及 {unmatched_template_count} 個未匹配的範本頂點。
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} 有 {degenerate_triangle_percent}% 的退化三角形。
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,動態頭部出現表情品質問題。畫面上的左眼（視覺化外掛程式中頭部左側的紅色圓點）閉上：{left_eye_close}、畫面上的右眼（視覺化外掛程式中頭部右側的藍色圓點）閉上：{right_eye_close}、嘴巴張開（視覺化外掛程式中的綠色圓點）：{mouth_open}、開心：{is_happy}、悲傷：{is_sad}。
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,關節設定異常。關節總數：{joint_number}，左手關節：{left_hand_joint_number}，右手關節：{right_hand_joint_number}。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} 在總共 {num_disconnected_components} 個元件中，有 {num_small_volume_islands} 個小型未連接的網格島嶼。請移除浮動幾何。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,{partName} 具有非流形幾何。請檢查是否有非平面的面、自我相交表面，或是兩個以上的面共用的邊。
@@ -567,7 +566,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,開始遊戲
 CommonUI.Features.Label.CreateGames,創作
 CommonUI.Features.Label.DevSubs,訂閱
 CommonUI.Features.Label.Friends,好友
-CommonUI.Features.Label.Game,體驗
 CommonUI.Features.Label.Games,遊戲
 CommonUI.Features.Label.GiftCards,購買禮品卡
 CommonUI.Features.Label.Groups,社群
@@ -621,8 +619,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,Roblox 未來將停止支援 iOS 13。若要繼續遊玩，請將裝置升級至 iOS 14 以上。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,Roblox 未來將停止支援 iOS {currentOsVersion}。若要繼續遊玩，請將裝置升級至 iOS {minimumOsVersion} 以上。
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,自 2026 年 6 月 5 日起，Roblox 將不再支援 iOS 13。若要繼續遊玩，請將裝置升級至 iOS 14 以上
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,自 {date}起，Roblox 將停止支援 iOS {currentOsVersion}。若要繼續遊玩，請將裝置升級至 iOS {minimumOsVersion} 以上。
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox 已停止支援 iOS 13。若要繼續遊玩，請將裝置升級至 iOS 14 以上。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox 已停止支援 iOS {currentOsVersion}。若要繼續遊玩，請將裝置升級至 iOS {minimumOsVersion} 以上。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,請安裝並遊玩新推出的 PlayStation®5 版 Roblox。自 {date}起，PlayStation®5 將不再支援 PlayStation®4 版 Roblox。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox 現已在 PlayStation®5 上推出
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,PlayStation®5 不再支援 PlayStation®4 版 Roblox。若要繼續遊玩，請下載 PlayStation®5 版的全新 Roblox App。
@@ -638,6 +639,7 @@ CommonUI.UserAgreements.Popup.Agreement.TransferPersonalInformationPolicy,海外
 CommonUI.UserAgreements.Popup.DefaultAgreementTitle,更新協議
 CommonUI.UserAgreements.Popup.TitleOnWebview,
 CoreScripts.Ads.Action.Close,
+CoreScripts.Ads.Action.GoAdFree,享受無廣告
 CoreScripts.Ads.Action.Watch,觀看
 CoreScripts.Ads.ImmersiveBrandedAds.WhyThisAd,此體驗中的使用者會看到這項非個人化廣告。{AdvertiserName} 是支付此廣告費用的廣告商。
 CoreScripts.Ads.Label.IllegalContentReportingLink,檢舉非法內容或對兒童有害的內容
@@ -647,6 +649,7 @@ CoreScripts.Ads.Label.InExperienceDisclosureStatic,Roblox 不會使用行為資�
 CoreScripts.Ads.Label.InappropriateAd,不當廣告
 CoreScripts.Ads.Label.InterstitialAdDisclosure,這是系統根據裝置資訊、地點與年齡等非個人化因素，為您提供的適當相關廣告。若要變更廣告偏好設定，請前往帳號設定下的「隱私權和成年適宜內容」頁面。
 CoreScripts.Ads.Label.InterstitialAdPaidForBy,此贊助費用由 {PayerName} 支付。
+CoreScripts.Ads.Label.InterstitialEndCardAutoJoin,{RBX_NUMBER} 秒後自動加入遊戲
 CoreScripts.Ads.Label.InterstitialLeaveWarning,這可能會使你從目前的體驗斷線，且無法稍後重新加入好友所在的伺服器。
 CoreScripts.Ads.Label.ReportAd,檢舉廣告
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,這是測試廣告。您的體驗中會顯示真實廣告。
@@ -1128,7 +1131,7 @@ CoreScripts.InGameMenu.Report.Category.Description.Experience,此體驗有不當
 CoreScripts.InGameMenu.Report.Category.Description.Other,此人在跟蹤我、穿著不當的衣物等。
 CoreScripts.InGameMenu.Report.Category.Description.Text,此人在文字聊天使用了惡意字眼。
 CoreScripts.InGameMenu.Report.Category.Description.Voice,此人在語音聊天叫得異常大聲。
-CoreScripts.InGameMenu.Report.Category.Header.Experience,
+CoreScripts.InGameMenu.Report.Category.Header.Experience,體驗
 CoreScripts.InGameMenu.Report.Category.Header.Other,
 CoreScripts.InGameMenu.Report.Category.Header.Text,文字聊天
 CoreScripts.InGameMenu.Report.Category.Header.Voice,語音聊天
@@ -2175,6 +2178,7 @@ Feature.Build.Action.DontAskAgain,不要再詢問
 Feature.Build.Action.DontShowAgain,
 Feature.Build.Action.EarnRobux,賺取 Robux
 Feature.Build.Action.Edit,編輯
+Feature.Build.Action.Files,檔案
 Feature.Build.Action.HideAutosaved,隱藏自動儲存
 Feature.Build.Action.KeepBuilding,繼續運作
 Feature.Build.Action.ManageLimit,管理上限
@@ -2185,6 +2189,7 @@ Feature.Build.Action.NotifyMe,通知我
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,開啟設定
 Feature.Build.Action.Options,選項
+Feature.Build.Action.Photos,相片
 Feature.Build.Action.Play,遊玩
 Feature.Build.Action.Playtest,試玩
 Feature.Build.Action.Preview,
@@ -2936,7 +2941,7 @@ Feature.Catalog.Label.BuyItems,
 Feature.Catalog.Label.BuyPrice,購買價格：
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,類別
-Feature.Catalog.Label.CategoryType,類型
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,角色
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,在此查看並移除正在嘗試的物品
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,這會移除你在虛擬人偶上穿戴的所有不屬於你的道具。
@@ -3141,7 +3146,6 @@ Feature.Catalog.LabelCollectibles,收藏品
 Feature.Catalog.LabelContentDeleted,內容已刪除
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,沒有人轉賣
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,前一日
 Feature.Catalog.LabelPastWeek,前一週
@@ -3167,7 +3171,7 @@ Feature.Catalog.Message.HoldingPolicyL1,從轉售中購買將被扣留最多 {da
 Feature.Catalog.Message.HoldingPolicyL2,"購買後,原始銷售進入保留最多 {purchaseDays} 天。物品只能在這個持有期結束後轉售,轉售將被保留最多 {resaleDays} 天。只有高級用戶可以轉售物品。"
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,物品的定價規則取決於物品類型
+Feature.Catalog.Message.PriceCouldBeDifferent,物品的定價規則取決於物品類別
 Feature.Catalog.Message.ReportCatalogItemPhrase,您可以向管理員團隊送出檢舉報告，我們將會審核該道具並採取進一步行動。
 Feature.Catalog.Message.ResaleFeePolicy,所有市集交易的收入（包括轉賣收入）將會由 Roblox 和與交易相關的使用者共享。以轉賣為例，使用者接受您的價格時，您（轉賣者）將會獲得他付的 Robux 金額的 {yourSharePercent}%。Roblox 和其他使用者（包括道具創作者）將會獲得剩下的 {robloxFeePercent}%。
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -4173,7 +4177,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,尚無留言
 Feature.Moments.Label.NonInfiniteScrollEndTitle,還有更多美好時光可供觀看
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,相片
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,美好時光已刪除
 Feature.Moments.Label.PostFeedbackModeratedBadge,已受到審核
 Feature.Moments.Label.PostFeedbackPostingBadge,張貼中…
@@ -4184,6 +4188,7 @@ Feature.Moments.Label.PostRemovedBody,你張貼的「美好時光」違反了我
 Feature.Moments.Label.PostedOnDate,張貼日期：{date}
 Feature.Moments.Label.PublishingRodeoBody,這不會花太久時間。
 Feature.Moments.Label.Reactions,反應
+Feature.Moments.Label.RecommendedMoments,推薦的美好時光
 Feature.Moments.Label.ReportReason.BreaksRules,此貼文違反規定
 Feature.Moments.Label.ReportReason.IntellectualProperty,此貼文侵犯我的智慧財產權
 Feature.Moments.Label.ReportSubmittedBody,感謝你的回饋。
@@ -4446,6 +4451,8 @@ Feature.Profile.Label.DisplayNameFailed,無法儲存顯示名稱。請再試一�
 Feature.Profile.Label.DisplayNameModalCaption,您的顯示名稱每 7 天只能變更一次。
 Feature.Profile.Label.DisplayNameTooShort,顯示名稱至少要有 3 個字元。
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 管理員
+Feature.Profile.Label.InsigniaVerified,已驗證
 Feature.Profile.Label.IsMakingGameIn,正在以下地方製作一款遊戲：
 Feature.Profile.Label.IsMakingGameInBuild,正在組建中製作遊戲
 Feature.Profile.Label.NoBioYet,尚無簡介

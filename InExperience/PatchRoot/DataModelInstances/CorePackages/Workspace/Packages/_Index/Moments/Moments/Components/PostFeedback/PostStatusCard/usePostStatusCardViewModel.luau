@@ -17,6 +17,7 @@ local UseSignalStateFunction = SignalsReactModule.useSignalState
 local UseStatusBarHeightFunction = MomentsCommonModule.Hooks.useStatusBarHeight
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
+local FFlagMomentsPostFeedbackM2 = SharedFlagsModule.FFlagMomentsPostFeedbackM2
 local _ = require(script.Parent.PostStatusCardView)
 local GetPostStatusCardStoreModule = require(Moments.Stores.GetPostStatusCardStore)
 local MakePostFeedbackEventFieldsModule = require(Moments.Analytics.makePostFeedbackEventFields)
@@ -44,14 +45,16 @@ local config = {
 }
 
 local function _(p1): boolean
-	return p1.cardType == "Live" or p1.cardType == "UploadFailed"
+	-- upvalues: FFlagMomentsPostFeedbackM2 (copy)
+	return p1.cardType == "Live" or (p1.cardType == "UploadFailed" or FFlagMomentsPostFeedbackM2 and p1.cardType == "Moderated")
 end
 
 local _ = function(p1)
+	-- upvalues: FFlagMomentsPostFeedbackM2 (copy)
 	for i = #p1, 1, -1 do
 		local v1 = p1[i]
 		
-		if v1.cardType == "Live" or v1.cardType == "UploadFailed" then
+		if v1.cardType == "Live" or (v1.cardType == "UploadFailed" or FFlagMomentsPostFeedbackM2 and v1.cardType == "Moderated") then
 			return p1[i]
 		end
 	end
@@ -71,30 +74,34 @@ local _ = function(p2)
 end
 
 local function makeMedia(Current)
-	if Current.cardType ~= "Live" then
+	-- upvalues: FFlagMomentsPostFeedbackM2 (copy)
+	if FFlagMomentsPostFeedbackM2 and Current.cardType == "Moderated" then
+		return { kind = "moderated" }
+	elseif Current.cardType ~= "Live" then
 		return { kind = "unavailable" }
-	end
-	local LocalContent = Current.localContent
-	
-	if LocalContent == nil then
-		return { kind = "momentsIcon" }
 	else
-		local CaptureType = Current.captureType or Enum.CaptureType.Screenshot
+		local LocalContent = Current.localContent
 		
-		return {
-			kind = "thumbnail",
-			mediaItem = {
-				momentId = Current.id,
-				content = LocalContent,
-				posterContent = if CaptureType == Enum.CaptureType.Video then nil else LocalContent,
-				captureType = CaptureType
+		if LocalContent == nil then
+			return { kind = "momentsIcon" }
+		else
+			local CaptureType = Current.captureType or Enum.CaptureType.Screenshot
+			
+			return {
+				kind = "thumbnail",
+				mediaItem = {
+					momentId = Current.id,
+					content = LocalContent,
+					posterContent = if CaptureType == Enum.CaptureType.Video then nil else LocalContent,
+					captureType = CaptureType
+				}
 			}
-		}
+		end
 	end
 end
 
 return function()
-	-- upvalues: GetPostStatusCardStoreModule (copy), UseSignalStateFunction (copy), UseMomentsTabIsVisibleModule (copy), ReportModalCovering (copy), FeedPlaybackSuspension (copy), FFlagMomentsComments (copy), GetCommentsSheetStoreModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), GetPostInsightsPageStoreModule (copy), UsePostFeedbackStringsModule (copy), UseLocalizationFunction (copy), config (copy), UseTokensFunction (copy), UseStatusBarHeightFunction (copy), UseDeviceInsetsFunction (copy), UseMomentsSessionFunction (copy), ReactModule (copy), FFlagEnableArgus (copy), CreateRecommendationTelemetryModule (copy), UsePostStatusCardMotionModule (copy), MakePostFeedbackEventFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), makeMedia (copy), ButtonVariant (copy), MakeRecommendationAttributionModule (copy), ShareMomentModule (copy), SignalActionTypeModule (copy), FFlagMomentsFollowingFeedModule (copy)
+	-- upvalues: GetPostStatusCardStoreModule (copy), UseSignalStateFunction (copy), UseMomentsTabIsVisibleModule (copy), ReportModalCovering (copy), FeedPlaybackSuspension (copy), FFlagMomentsComments (copy), GetCommentsSheetStoreModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), GetPostInsightsPageStoreModule (copy), UsePostFeedbackStringsModule (copy), UseLocalizationFunction (copy), config (copy), UseTokensFunction (copy), UseStatusBarHeightFunction (copy), UseDeviceInsetsFunction (copy), UseMomentsSessionFunction (copy), ReactModule (copy), FFlagEnableArgus (copy), CreateRecommendationTelemetryModule (copy), FFlagMomentsPostFeedbackM2 (copy), UsePostStatusCardMotionModule (copy), MakePostFeedbackEventFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), makeMedia (copy), ButtonVariant (copy), MakeRecommendationAttributionModule (copy), ShareMomentModule (copy), SignalActionTypeModule (copy), FFlagMomentsFollowingFeedModule (copy)
 	local PostStatusCardStoreModule = GetPostStatusCardStoreModule(false)
 	local UseSignalStateResult = UseSignalStateFunction(PostStatusCardStoreModule.getCards)
 	local UseMomentsTabIsVisibleModuleResult = UseMomentsTabIsVisibleModule()
@@ -123,7 +130,7 @@ return function()
 		for i = #UseSignalStateResult, 1, -1 do
 			local UseSignalStateResultEntry = UseSignalStateResult[i]
 			
-			if UseSignalStateResultEntry.cardType ~= "Live" and UseSignalStateResultEntry.cardType ~= "UploadFailed" then
+			if UseSignalStateResultEntry.cardType ~= "Live" and (UseSignalStateResultEntry.cardType ~= "UploadFailed" and (not FFlagMomentsPostFeedbackM2 or UseSignalStateResultEntry.cardType ~= "Moderated")) then
 				continue
 			end
 			Current = UseSignalStateResult[i]
@@ -271,10 +278,11 @@ return function()
 		end
 	})
 	local IsLive = Current.cardType == "Live"
+	local IsModerated: boolean = FFlagMomentsPostFeedbackM2 and Current.cardType == "Moderated"
 	
 	return {
-		title = if IsLive then UsePostFeedbackStringsModuleResult.liveTitle else UsePostFeedbackStringsModuleResult.failedTitle,
-		body = if IsLive then UsePostFeedbackStringsModuleResult.liveBody else UsePostFeedbackStringsModuleResult.failedBody,
+		title = if IsLive then UsePostFeedbackStringsModuleResult.liveTitle elseif IsModerated then UsePostFeedbackStringsModuleResult.moderatedTitle else UsePostFeedbackStringsModuleResult.failedTitle,
+		body = if IsLive then UsePostFeedbackStringsModuleResult.liveBody elseif IsModerated then UsePostFeedbackStringsModuleResult.moderatedBody else UsePostFeedbackStringsModuleResult.failedBody,
 		media = UseMemoResult1,
 		actions = List,
 		shown = UsePostStatusCardMotionModuleResult.shown,

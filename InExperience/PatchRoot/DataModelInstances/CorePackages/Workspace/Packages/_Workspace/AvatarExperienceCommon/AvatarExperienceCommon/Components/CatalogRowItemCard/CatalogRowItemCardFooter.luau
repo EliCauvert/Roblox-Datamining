@@ -17,13 +17,12 @@ local FFlagAXMISSmallUIChanges = AvatarExperienceFlagsModule.FFlagAXMISSmallUICh
 local FFlagAXMISWithOffers = AvatarExperienceFlagsModule.FFlagAXMISWithOffers
 local FFlagAXDurables2Option = AvatarExperienceFlagsModule.FFlagAXDurables2Option
 local FFlagAXGifting = AvatarExperienceFlagsModule.FFlagAXGifting
-local FFlagAXMISOffersChip = AvatarExperienceFlagsModule.FFlagAXMISOffersChip
 local FFlagAXIaBPlusExclusiveUpsell = AvatarExperienceFlagsModule.FFlagAXIaBPlusExclusiveUpsell
 local Icon = FoundationModule.Icon
 local IconSize = FoundationModule.Enums.IconSize
 
 return function(Frame: Frame)
-	-- upvalues: UseTokensFunction (copy), FFlagAXDurablesForMIS (copy), FFlagAXEnableTimedOptionsForCatalogRowCard (copy), ReactModule (copy), CryoModule (copy), FFlagAXMISWithOffers (copy), IconSize (copy), FoundationModule (copy), ItemCardPriceLine (copy), FFlagAXMISSmallUIChanges (copy), FFlagAXIaBPlusExclusiveUpsell (copy), FFlagAXGifting (copy), FFlagAXDurables2Option (copy), ItemCardTitle (copy), Text (copy), Icon (copy), VerifiedBadgesModule (copy), FFlagAXMISOffersChip (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagAXDurablesForMIS (copy), FFlagAXEnableTimedOptionsForCatalogRowCard (copy), ReactModule (copy), CryoModule (copy), FFlagAXMISWithOffers (copy), IconSize (copy), FoundationModule (copy), ItemCardPriceLine (copy), FFlagAXMISSmallUIChanges (copy), FFlagAXIaBPlusExclusiveUpsell (copy), FFlagAXGifting (copy), FFlagAXDurables2Option (copy), ItemCardTitle (copy), Text (copy), Icon (copy), VerifiedBadgesModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Price = nil
 	local SetSelectedTimedOptionPriceFunction = nil
@@ -266,7 +265,7 @@ return function(Frame: Frame)
 		}, UseMemoResult),
 		BottomContent = if (FFlagAXDurablesForMIS or FFlagAXEnableTimedOptionsForCatalogRowCard) and v1 then ReactModule.createElement(FoundationModule.View, {
 			tag = if FFlagAXDurables2Option and Frame.hideTimedOptionSelections then "auto-x row gap-xsmall align-y-center position-bottom-left anchor-bottom-left" else "auto-xy row gap-xsmall align-y-center position-bottom-left anchor-bottom-left",
-			Size = if FFlagAXMISOffersChip then UDim2.fromOffset(0, UseTokensResult.Size.Size_800) else nil
+			Size = UDim2.fromOffset(0, UseTokensResult.Size.Size_800)
 		}, CryoModule.Dictionary.join(if FFlagAXDurables2Option and Frame.hideTimedOptionSelections and Frame.timedOptions and (not Frame.isOwned or Frame.expirationTime) and Frame.itemStatusInCheckout == nil then {} else UseMemoResult, {
 			WearTimeOptions = if FFlagAXDurables2Option and Frame.hideTimedOptionSelections then nil elseif Frame.timedOptions and (not Frame.isOwned or Frame.expirationTime) then ReactModule.createElement(FoundationModule.View, { tag = "auto-xy padding-left-small", LayoutOrder = 100 }, {
 				WearTimeSelectedOptionInList = if Frame.wearTimeSelectedOptionInList then ReactModule.createElement(Frame.wearTimeSelectedOptionInList, {
@@ -316,7 +315,7 @@ return function(Frame: Frame)
 					})
 				})
 			}) else nil,
-			OfferAppliedBadge = if FFlagAXMISOffersChip and not FFlagAXDurables2Option and Frame.offerApplied and (not Frame.timedOptions or Frame.isOwned and not Frame.expirationTime) then ReactModule.createElement(FoundationModule.Badge, {
+			OfferAppliedBadge = if FFlagAXDurables2Option or not Frame.offerApplied or Frame.timedOptions and (not Frame.isOwned or Frame.expirationTime) then nil else ReactModule.createElement(FoundationModule.Badge, {
 				LayoutOrder = 101,
 				icon = {
 					name = FoundationModule.Enums.IconName.TagSparkle,
@@ -326,7 +325,7 @@ return function(Frame: Frame)
 				variant = FoundationModule.Enums.BadgeVariant.Neutral,
 				shape = FoundationModule.Enums.BadgeShape.Pill,
 				size = FoundationModule.Enums.BadgeSize.XSmall
-			}) else nil
+			})
 		})) else nil
 	})
 end

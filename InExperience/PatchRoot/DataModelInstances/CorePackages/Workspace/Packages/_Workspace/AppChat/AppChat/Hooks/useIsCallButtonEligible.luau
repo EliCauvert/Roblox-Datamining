@@ -37,7 +37,7 @@ return function(Id)
 					local Conversation = GetConversationStoreModule(false).getConversation(Id, p1)
 					local Conversation1 = if Conversation == nil or Conversation.id ~= Id then nil else Conversation
 					
-					return not ConversationRoduxSeedModule.isFriendsPlaceholderConversation(Id, Conversation1) and (not Conversation1 or Conversation1.callButtonEligibility == nil)
+					return not ConversationRoduxSeedModule.isFriendsPlaceholderConversation(Id, Conversation1) and Conversation1 == nil
 				end
 			end)
 		end, { Id or false })))

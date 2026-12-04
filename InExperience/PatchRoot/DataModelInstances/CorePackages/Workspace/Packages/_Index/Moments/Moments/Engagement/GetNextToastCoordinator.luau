@@ -8,11 +8,12 @@ local GetCommentsSheetStoreModule = require(Moments.Components.Comments.Sheet.ge
 local GetExperienceDetailsSheetStoreModule = require(Moments.ExperienceDetailsSheet.Sheet.getExperienceDetailsSheetStore)
 local CreateNextToastCoordinatorModule = require(script.createNextToastCoordinator)
 local FFlagMomentsCreatorAnalyticsModule = require(Moments.Flags.FFlagMomentsCreatorAnalytics)
+local FFlagMomentsLinkCopiedOnceModule = require(Moments.Flags.FFlagMomentsLinkCopiedOnce)
 local GetPostStatusCardStoreModule = if require(Parent.SharedFlags).FFlagMomentsPostFeedback then require(Moments.Stores.GetPostStatusCardStore) else nil
 local GetPostInsightsPageStoreModule = if FFlagMomentsCreatorAnalyticsModule then require(Moments.Components.PostInsights.getPostInsightsPageStore) else nil
 
 local function createSessionCoordinator()
-	-- upvalues: GetToastStoreModule (copy), GetUploadStoreModule (copy), GetCommentsSheetStoreModule (copy), GetExperienceDetailsSheetStoreModule (copy), GetPostInsightsPageStoreModule (copy), GetPostStatusCardStoreModule (copy), CreateNextToastCoordinatorModule (copy), MomentsPostNextToastModule (copy)
+	-- upvalues: GetToastStoreModule (copy), GetUploadStoreModule (copy), GetCommentsSheetStoreModule (copy), GetExperienceDetailsSheetStoreModule (copy), GetPostInsightsPageStoreModule (copy), GetPostStatusCardStoreModule (copy), CreateNextToastCoordinatorModule (copy), MomentsPostNextToastModule (copy), FFlagMomentsLinkCopiedOnceModule (copy)
 	local ToastStoreModule = GetToastStoreModule(false)
 	local UploadStoreModule = GetUploadStoreModule(false)
 	local CommentsSheetStoreModule = GetCommentsSheetStoreModule(false)
@@ -25,11 +26,12 @@ local function createSessionCoordinator()
 	
 	return CreateNextToastCoordinatorModule({
 		postNextToast = MomentsPostNextToastModule,
-		getHasOtherToast = function(p1): boolean
-			-- upvalues: ToastStoreModule (copy), PostStatusCardStoreModule (copy)
+		getHasOtherToast = function(p1)
+			-- upvalues: ToastStoreModule (copy), FFlagMomentsLinkCopiedOnceModule (upval), PostStatusCardStoreModule (copy)
+			local HasPendingReplacement = FFlagMomentsLinkCopiedOnceModule and ToastStoreModule.getHasPendingReplacement(p1)
 			local v1: boolean = PostStatusCardStoreModule ~= nil and #PostStatusCardStoreModule.getCards(p1) > 0
 			
-			return #ToastStoreModule.getToasts(p1) > 0 or v1
+			return #ToastStoreModule.getToasts(p1) > 0 or (HasPendingReplacement or v1)
 		end,
 		getIsUploading = function(p1): boolean
 			-- upvalues: UploadStoreModule (copy)

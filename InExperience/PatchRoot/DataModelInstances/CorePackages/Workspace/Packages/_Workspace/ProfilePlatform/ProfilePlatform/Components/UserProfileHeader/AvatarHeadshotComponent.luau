@@ -11,6 +11,7 @@ local UseCurrentProfileFriendStatusModule = require(ProfilePlatform.Hooks.useCur
 local ConvertToFoundationPresenceEnumFunction = require(Parent.SocialCommon).Utils.convertToFoundationPresenceEnum
 local UseDynamicSizeMarginModule = require(ProfilePlatform.Hooks.useDynamicSizeMargin)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
+local FFlagProfileInspectAvatarSlideIn = require(Parent.SharedFlags).FFlagProfileInspectAvatarSlideIn
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
@@ -31,7 +32,7 @@ local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRo
 local GetBuilderIconForCurrentPlatformFunction = FoundationModule.Utility.getBuilderIconForCurrentPlatform
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagTrustedFriendStarEnabled (copy), UseDynamicSizeMarginModule (copy), UseLocalUserIdFunction (copy), ConvertToFoundationPresenceEnumFunction (copy), FFlagEnableFontStylisticAlternativesOnSocialScreens (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), GetBuilderIconForCurrentPlatformFunction (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), FFlagDisableCopyUsernameOnConsole (copy), ResponsiveModule (copy), FFlagEnableUserRecentActivityEntryPoint (copy), UseCurrentProfileFriendStatusModule (copy), EnumsModule (copy), UseNavigationFunction (copy), AppPage (copy), Default (copy), Contexts (copy), SetCurrentToastMessageFunction (copy), IconsActionsEditCopy (copy), ConstantsModule (copy), UserTile (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), LayoutMode (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagTrustedFriendStarEnabled (copy), UseDynamicSizeMarginModule (copy), UseLocalUserIdFunction (copy), ConvertToFoundationPresenceEnumFunction (copy), FFlagEnableFontStylisticAlternativesOnSocialScreens (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), GetBuilderIconForCurrentPlatformFunction (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), FFlagDisableCopyUsernameOnConsole (copy), ResponsiveModule (copy), FFlagEnableUserRecentActivityEntryPoint (copy), UseCurrentProfileFriendStatusModule (copy), EnumsModule (copy), UseNavigationFunction (copy), AppPage (copy), Default (copy), Contexts (copy), SetCurrentToastMessageFunction (copy), IconsActionsEditCopy (copy), FFlagProfileInspectAvatarSlideIn (copy), ConstantsModule (copy), UserTile (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), LayoutMode (copy)
 	local UseTokensResult = UseTokensFunction()
 	local IsShowInsignia: boolean = FFlagTrustedFriendStarEnabled and p1.showInsignia == true
 	local UseDynamicSizeMarginModuleResult, UseDynamicSizeMarginModuleResult2 = UseDynamicSizeMarginModule()
@@ -61,12 +62,14 @@ return function(p1)
 			toastIcon = IconsActionsEditCopy
 		}))
 	end)
+	local HasGroupTransparency: boolean = FFlagProfileInspectAvatarSlideIn and p1.groupTransparency ~= nil
 	
-	return ReactModule.createElement("Frame", {
+	return ReactModule.createElement(if HasGroupTransparency then "CanvasGroup" else "Frame", {
 		Size = UDim2.new(1, 0, 0, ConstantsModule.AVATAR_HEADSHOT_HEIGHT),
 		Position = UDim2.new(0, 0, 0, -(ConstantsModule.AVATAR_HEADSHOT_HEIGHT / 2) - UseTokensResult.Gap.Large),
 		LayoutOrder = p1.layoutOrder,
 		BackgroundTransparency = 1,
+		GroupTransparency = if HasGroupTransparency then p1.groupTransparency else nil,
 		[ReactModule.Change.AbsoluteSize] = UseDynamicSizeMarginModuleResult2
 	}, {
 		UIPadding = ReactModule.createElement("UIPadding", {

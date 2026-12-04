@@ -83,19 +83,22 @@ return function(Frame)
 			end
 		end, { Frame.isFtuxSendGated })
 	end
-	local UseResult = if FFlagBuildChatPasteAsAttachmentModule then ReactModule.useCallback(function(p1)
+	local UseResult = if FFlagBuildChatPasteAsAttachmentModule then ReactModule.useCallback(function(Text: string)
 		-- upvalues: Frame (copy), SplitPastedTextModule (upval), UseMemoResult (copy)
-		local Text: string = p1
-		
 		if Frame.onTextPasted ~= nil and Frame.textBoxRef ~= nil and Frame.textBoxRef.current ~= nil then
 			local Current = Frame.textBoxRef.current
 			local Value = Frame.text:getValue()
-			local SplitPastedTextModuleResult = SplitPastedTextModule(Value, p1, Current.getCursorPosition() or -1)
+			local SplitPastedTextModuleResult = SplitPastedTextModule(Value, Text, Current.getCursorPosition() or -1)
 			
 			if SplitPastedTextModuleResult ~= nil then
-				Text = Value
 				Frame.onTextPasted(SplitPastedTextModuleResult.pastedText)
-				Current.setCursorPosition(SplitPastedTextModuleResult.cursorPosition)
+				task.defer(function()
+					-- upvalues: Frame (upval), Value (copy), Current (copy), SplitPastedTextModuleResult (copy)
+					Frame.onChanged(Value)
+					Current.setCursorPosition(SplitPastedTextModuleResult.cursorPosition)
+				end)
+				
+				return
 			end
 		end
 		UseMemoResult.setIsComposerEmpty(string.gsub(Text, "^%s*(.-)%s*$", "%1") == "")

@@ -17,7 +17,7 @@ local MomentsAnalyticsEvent = SocialLuaAnalyticsModule.Telemetry.new({
 	backendsList = {
 		{
 			type = "EventIngest",
-			standardizedFields = { "addSessionInfo", "addSessionId" },
+			standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo },
 			overrideName = function(p1)
 				return p1.eventName
 			end,

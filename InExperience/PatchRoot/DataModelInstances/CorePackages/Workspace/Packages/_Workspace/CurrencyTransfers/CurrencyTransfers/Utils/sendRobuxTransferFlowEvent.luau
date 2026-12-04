@@ -6,8 +6,7 @@ function sendRobuxTransferFlowEvent(p1)
 	-- upvalues: Default (copy), RobuxTransferFlowTelemetryModule (copy)
 	Default:logRobloxTelemetryEvent(RobuxTransferFlowTelemetryModule.RobuxTransferFlowEvent, {
 		Default.StandardizedFields.addOsInfo,
-		Default.StandardizedFields.addSessionId,
-		"addSessionInfo"
+		Enum.TelemetryStandardizedField.AddSessionInfo
 	}, p1, "RobuxTransferFlow")
 end
 

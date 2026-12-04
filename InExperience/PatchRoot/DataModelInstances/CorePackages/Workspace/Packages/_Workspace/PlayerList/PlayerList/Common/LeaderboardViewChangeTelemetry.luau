@@ -22,11 +22,10 @@ local Flag1 = false
 local function log(Action, Tab)
 	-- upvalues: TelemetryService (ref), config (copy), config1 (copy)
 	local StandardizedFields = {
-		"addPlaceId",
-		"addUniverseId",
-		"addSessionInfo",
-		"addSessionId",
-		"addPlaySessionId"
+		Enum.TelemetryStandardizedField.AddPlaceId,
+		Enum.TelemetryStandardizedField.AddUniverseId,
+		Enum.TelemetryStandardizedField.AddSessionInfo,
+		Enum.TelemetryStandardizedField.AddPlaySessionId
 	}
 	local CustomFields = { action = Action }
 	

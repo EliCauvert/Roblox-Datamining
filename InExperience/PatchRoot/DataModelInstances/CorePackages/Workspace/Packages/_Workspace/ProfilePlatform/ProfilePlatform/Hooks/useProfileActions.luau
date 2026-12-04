@@ -29,7 +29,6 @@ local FFlagProfilePlatformAddTC = SharedFlagsModule.FFlagProfilePlatformAddTC
 local FFlagEnablePlatformProfileContextualMenuOption = require(Parent.SharedFlags).FFlagEnablePlatformProfileContextualMenuOption
 local FFlagProfilePlatformNewProfileHeader = SharedFlagsModule.FFlagProfilePlatformNewProfileHeader
 local FFlagProfileAboutDetailsUseSheet = SharedFlagsModule.FFlagProfileAboutDetailsUseSheet
-local FFlagProfilePlatformPassPresenceToJoinUserInExperience = SharedFlagsModule.FFlagProfilePlatformPassPresenceToJoinUserInExperience
 local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
 local FFlagProfilePlatformRefreshActionsRespectPoliciesModule = require(ProfilePlatform.Flags.FFlagProfilePlatformRefreshActionsRespectPolicies)
 local FFlagProfilePlatformEnableCurrencyTransfer = SharedFlagsModule.FFlagProfilePlatformEnableCurrencyTransfer
@@ -47,7 +46,7 @@ local Text = tostring(DateTime.now().UnixTimestampMillis)
 local config = { skipFetch = true }
 
 return function(ButtonSurface)
-	-- upvalues: UseLocalUserIdFunction (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), UseShortUrlFunction (copy), UseGetOrGenerateLinkUrlFunction (copy), UseEffectOnceFunction (copy), ReactModule (copy), Text (copy), TextKeysModule (copy), UseLocalizationFunction (copy), EnumsModule (copy), FFlagProfilePlatformAddTC (copy), FFlagProfilePlatformEnableEditAppearanceMenuModule (copy), FFlagProfilePlatformEditBackgroundMenuItemModule (copy), FFlagProfilePlatformEnableEditLookModule (copy), FFlagJoinabilityCTAContextCopy (copy), FFlagJoinabilityCTARefactor (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagEnablePlatformProfileContextualMenuOption (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), FFlagProfilePlatformEnableUserFollowModule (copy), UseGetPresenceByUserIdFunction (copy), config (copy), UseAboutSectionsModule (copy), FFlagProfileAboutDetailsUseSheet (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), UseActionsComponentRequestModule (copy), FFlagHideLeaveFromOpenCommunityOwnerModule (copy), UseProfileJsonModule (copy), ViewerOwnsOpenCommunityModule (copy), FFlagEnableFriendsWidgetDeepLink (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonDisabledModule (copy), UseJoinUserInExperienceFunction (copy), FFlagProfilePlatformPassPresenceToJoinUserInExperience (copy), UseProfileShareLinkFunction (copy), Contexts (copy), ProfileActionsModule (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), UseShortUrlFunction (copy), UseGetOrGenerateLinkUrlFunction (copy), UseEffectOnceFunction (copy), ReactModule (copy), Text (copy), TextKeysModule (copy), UseLocalizationFunction (copy), EnumsModule (copy), FFlagProfilePlatformAddTC (copy), FFlagProfilePlatformEnableEditAppearanceMenuModule (copy), FFlagProfilePlatformEditBackgroundMenuItemModule (copy), FFlagProfilePlatformEnableEditLookModule (copy), FFlagJoinabilityCTAContextCopy (copy), FFlagJoinabilityCTARefactor (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagEnablePlatformProfileContextualMenuOption (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), FFlagProfilePlatformEnableUserFollowModule (copy), UseGetPresenceByUserIdFunction (copy), config (copy), UseAboutSectionsModule (copy), FFlagProfileAboutDetailsUseSheet (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), UseActionsComponentRequestModule (copy), FFlagHideLeaveFromOpenCommunityOwnerModule (copy), UseProfileJsonModule (copy), ViewerOwnsOpenCommunityModule (copy), FFlagEnableFriendsWidgetDeepLink (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonDisabledModule (copy), UseJoinUserInExperienceFunction (copy), UseProfileShareLinkFunction (copy), Contexts (copy), ProfileActionsModule (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
@@ -159,7 +158,7 @@ return function(ButtonSurface)
 		analyticProps = if IsSourceMatch then { context = EnumsModule.Sources.FriendsWidget } else nil,
 		joinAttemptOrigin = if IsSourceMatch then EnumsModule.Sources.FriendsWidget else nil,
 		openGameDetailsPeekViewClosed = UseResult,
-		presence = if FFlagProfilePlatformPassPresenceToJoinUserInExperience then UseGetPresenceByUserIdResult else nil
+		presence = UseGetPresenceByUserIdResult
 	})
 	local QRCodePage = UseProfileWrapperContextModuleResult.navigateTo.qRCodePage
 	local EditUsername = UseProfileWrapperContextModuleResult.navigateTo.editUsername

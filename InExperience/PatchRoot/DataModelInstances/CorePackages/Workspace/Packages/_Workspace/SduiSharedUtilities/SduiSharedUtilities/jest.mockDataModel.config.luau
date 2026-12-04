@@ -5,7 +5,8 @@ return {
 	mockDataModel = true,
 	testMatch = {
 		"**/SduiPageAnalytics.test",
-		"**/createSduiApiStore.test"
+		"**/createSduiApiStore.test",
+		"**/captureScreenshotToShareableFileAsync.test"
 	},
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.LogHandler,

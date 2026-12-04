@@ -15,10 +15,9 @@ local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local ConversationModerationTypeChangedModule = require(AppChat.Conversations.Actions.ConversationModerationTypeChanged)
 local CryoModule = require(Parent.Cryo)
 local NewResult = require(AppChat.Logger):new(script.Name)
-local FFlagAppChatConversationTrustedFriendUpsellBanner = require(Parent.SharedFlags).FFlagAppChatConversationTrustedFriendUpsellBanner
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseSelectorFunction (copy), UseGetConversationFromIdModule (copy), UseIsInExperienceModule (copy), UseLocalUserIdFunction (copy), ReactModule (copy), ConversationChannelsModule (copy), RefreshConversationUnfilteredThreadsDetailsModule (copy), CryoModule (copy), ConversationModerationTypeChangedModule (copy), ReloadMessagesForConversationsModule (copy), RealtimeDeliveryModule (copy), TrustedConnections (copy), NewResult (copy), FFlagAppChatConversationTrustedFriendUpsellBanner (copy)
+	-- upvalues: UseDispatchFunction (copy), UseSelectorFunction (copy), UseGetConversationFromIdModule (copy), UseIsInExperienceModule (copy), UseLocalUserIdFunction (copy), ReactModule (copy), ConversationChannelsModule (copy), RefreshConversationUnfilteredThreadsDetailsModule (copy), CryoModule (copy), ConversationModerationTypeChangedModule (copy), ReloadMessagesForConversationsModule (copy), RealtimeDeliveryModule (copy), TrustedConnections (copy), NewResult (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseSelectorResult = UseSelectorFunction(function(p2)
 		return p2.ChatAppReducer.Conversations
@@ -66,7 +65,7 @@ return function(p1)
 		end
 	end, { UseDispatchResult, UseSelectorResult })
 	RealtimeDeliveryModule.useRealtimeNamespace(TrustedConnections.Namespace, function(Mouse)
-		-- upvalues: NewResult (upval), TrustedConnections (upval), UseLocalUserIdResult (copy), UseResult (copy), UseResult1 (copy), ConversationChannelsModule (upval), UseResult2 (copy), FFlagAppChatConversationTrustedFriendUpsellBanner (upval)
+		-- upvalues: NewResult (upval), TrustedConnections (upval), UseLocalUserIdResult (copy), UseResult (copy), UseResult1 (copy), ConversationChannelsModule (upval), UseResult2 (copy)
 		NewResult:debug("Received Realtime Event " .. TrustedConnections.Namespace .. " -> Actor: " .. tostring(Mouse.Actor) .. ", Target: " .. tostring(Mouse.Target) .. ", EventType: " .. tostring(Mouse.EventType))
 		local Text = tostring(Mouse.Actor)
 		local Text1 = tostring(Mouse.Target)
@@ -86,15 +85,15 @@ return function(p1)
 			return
 		elseif EventType ~= TrustedConnections.EventTypes.TrustedConnectionRequestSent then
 			NewResult:debug("EventType: " .. tostring(EventType) .. " is not suppoprted.")
-		elseif Text ~= UseLocalUserIdResult then
-			UseResult(Text)
 			
 			return
 		else
-			if FFlagAppChatConversationTrustedFriendUpsellBanner then
+			if Text == UseLocalUserIdResult then
 				UseResult(Text1)
 				
 				return
+			else
+				UseResult(Text)
 			end
 		end
 	end, { UseLocalUserIdResult, UseResult, UseResult1, UseResult2 })

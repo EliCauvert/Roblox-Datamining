@@ -4,7 +4,9 @@ local HttpService = game:GetService("HttpService")
 local DataHydrationModule = require(Parent.DataHydration)
 local Logging = require(Parent.AppCommonLib).Logging
 local FFlagSduiMarketplaceCatalogSortSupport = require(Parent.SharedFlags).FFlagSduiMarketplaceCatalogSortSupport
-local FFlagAXSduiSeeAllPageRequestId = require(Parent.AvatarExperienceFlags).FFlagAXSduiSeeAllPageRequestId
+local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
+local FFlagAXSduiSeeAllPageRequestId = AvatarExperienceFlagsModule.FFlagAXSduiSeeAllPageRequestId
+local FFlagAXSduiSeeAllResponsiveColumns = AvatarExperienceFlagsModule.FFlagAXSduiSeeAllResponsiveColumns
 local _ = require(AvatarExperienceCatalog.Models.WidgetListInfo)
 
 local function mapCardFootersToItemFooters(CardFooters)
@@ -24,18 +26,26 @@ local function _(p1)
 end
 
 local function buildTemplate(Template, Template1)
-	-- upvalues: mapCardFootersToItemFooters (copy)
+	-- upvalues: FFlagAXSduiSeeAllResponsiveColumns (copy), mapCardFootersToItemFooters (copy)
+	local Title = Template1.title or Template.title
+	local Description = Template1.description or Template.description
+	local Config = if Template.previewColumns then { default = Template.previewColumns } else nil
+	
+	if FFlagAXSduiSeeAllResponsiveColumns then
+		local PreviewColumnsByScreenSize = Template.previewColumnsByScreenSize
+		Config = if PreviewColumnsByScreenSize and next(PreviewColumnsByScreenSize) ~= nil then PreviewColumnsByScreenSize else nil
+	end
 	local CardStyle = Template.cardStyle
 	
 	return {
 		type = "ItemGroup",
 		title = nil,
 		description = nil,
-		localizedTitle = Template1.title or Template.title,
-		localizedDescription = Template1.description or Template.description,
+		localizedTitle = Title,
+		localizedDescription = Description,
 		itemFooters = mapCardFootersToItemFooters(Template.cardFooters),
 		cardStyle = if CardStyle then { thumbnailAspectRatio = CardStyle.thumbnailAspectRatio } else nil,
-		previewColumns = if Template.previewColumns then { default = Template.previewColumns } else nil,
+		previewColumns = Config,
 		previewRows = { default = 1 }
 	}
 end

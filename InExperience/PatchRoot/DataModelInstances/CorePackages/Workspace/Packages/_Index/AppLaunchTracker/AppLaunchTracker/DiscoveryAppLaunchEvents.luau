@@ -40,7 +40,7 @@ return {
 			for i, value in List do
 				config1[i] = value
 			end
-			p1:logRobloxTelemetryEvent(config, { p1.StandardizedFields.addOsInfo }, config1)
+			p1:logRobloxTelemetryEvent(config, { Enum.TelemetryStandardizedField.AddOsInfo }, config1)
 		end
 	end,
 	reportError = function(p3, ErrorTag)

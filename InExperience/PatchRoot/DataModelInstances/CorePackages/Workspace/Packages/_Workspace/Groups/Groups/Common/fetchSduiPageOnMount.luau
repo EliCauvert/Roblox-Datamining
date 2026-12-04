@@ -1,18 +1,21 @@
 ﻿local Groups = script:FindFirstAncestor("Groups")
-local SduiSharedUtilitiesModule = require(Groups.Parent.SduiSharedUtilities)
+local Parent = Groups.Parent
+local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
+local _ = require(Parent.Signals)
 local _ = require(Groups.Common.getGroupSduiPageConfig)
 local RefreshSduiPageModule = require(Groups.Common.refreshSduiPage)
 local SidebarChangeCountsModule = require(Groups.Common.sidebarChangeCounts)
 
-return function(p1, p2, p3)
+return function(p1, p2, p3, Callback)
 	-- upvalues: SidebarChangeCountsModule (copy), SduiSharedUtilitiesModule (copy), RefreshSduiPageModule (copy)
 	local ConfigKey = p1.configKey
+	local MissedWebViewReturnResult = Callback ~= nil and SidebarChangeCountsModule.missedWebViewReturn(ConfigKey, Callback(false))
 	
-	if SidebarChangeCountsModule.isOutdated(ConfigKey) or SduiSharedUtilitiesModule.getSduiApiStore().isInFlight(ConfigKey) then
-		RefreshSduiPageModule(p1, false, p2, p3)
+	if MissedWebViewReturnResult or SidebarChangeCountsModule.isOutdated(ConfigKey) or SduiSharedUtilitiesModule.getSduiApiStore().isInFlight(ConfigKey) then
+		RefreshSduiPageModule(p1, MissedWebViewReturnResult, p2, p3, Callback)
 		
 		return
 	else
-		SidebarChangeCountsModule.fetchCounted(p1, p2, false, p3)
+		SidebarChangeCountsModule.fetchCounted(p1, p2, false, p3, Callback)
 	end
 end

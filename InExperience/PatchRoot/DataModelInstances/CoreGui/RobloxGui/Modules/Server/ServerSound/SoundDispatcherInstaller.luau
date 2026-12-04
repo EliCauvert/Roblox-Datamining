@@ -13,24 +13,18 @@ local function _(): boolean
 	end
 end
 
-local function LoadScript(ChildName, Parent)
+local _ = function(ChildName, Parent)
 	-- upvalues: ServerUtilModule (copy)
-	local ChildName1 = script.Parent:WaitForChild(ChildName)
 	local Script1 = Instance.new("Script")
 	Script1.Name = ChildName
-	
-	if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
-		Script1.Source = ServerUtilModule.getSourceForServerScript(ChildName1)
-	else
-		Script1.Source = ChildName1.Source
-	end
+	Script1.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild(ChildName)))
 	Script1.Parent = Parent
 	
 	return Script1
 end
 
 return function()
-	-- upvalues: ServerScriptService (copy), StarterPlayer (copy), LoadScript (copy)
+	-- upvalues: ServerScriptService (copy), StarterPlayer (copy), ServerUtilModule (copy)
 	local v1 = nil
 	if ServerScriptService:FindFirstChild("SoundDispatcher") then
 		v1 = true
@@ -44,7 +38,10 @@ return function()
 	
 	if not SoundDispatcher then
 		Archivable = false
-		SoundDispatcher = LoadScript("SoundDispatcher", ServerScriptService)
+		SoundDispatcher = Instance.new("Script")
+		SoundDispatcher.Name = "SoundDispatcher"
+		SoundDispatcher.Source = ServerUtilModule.getSourceForServerScript((script.Parent:WaitForChild("SoundDispatcher")))
+		SoundDispatcher.Parent = ServerScriptService
 	end
 	if not ServerScriptService:FindFirstChild("SoundDispatcher") then
 		local SoundDispatcherClone = SoundDispatcher:Clone()

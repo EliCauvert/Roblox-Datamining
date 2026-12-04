@@ -18,5 +18,6 @@
 	CommunitySidebarSectionToggled = "CommunitySidebarSectionToggled",
 	CommunitySidebarExploreClicked = "CommunitySidebarExploreClicked",
 	CommunitySidebarSearchClicked = "CommunitySidebarSearchClicked",
-	CommunitySidebarCreateClicked = "CommunitySidebarCreateClicked"
+	CommunitySidebarCreateClicked = "CommunitySidebarCreateClicked",
+	GroupHeaderMembersClicked = "GroupHeaderMembersClicked"
 }

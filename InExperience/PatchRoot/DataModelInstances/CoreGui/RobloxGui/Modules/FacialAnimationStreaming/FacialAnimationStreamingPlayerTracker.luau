@@ -5,6 +5,7 @@ local FFlagFacialAnimationStreamingValidateAnimatorBeforeRemovingModule = requir
 local FFlagFacialAnimationStreamingSearchForReplacementWhenRemovingAnimatorModule = require(Flags.FFlagFacialAnimationStreamingSearchForReplacementWhenRemovingAnimator)
 local FFlagStopStreamTrackOnDeathModule = require(Flags.FFlagStopStreamTrackOnDeath)
 local FFlagFacialAnimationStreamingClearAllConnectionsFix2Module = require(Flags.FFlagFacialAnimationStreamingClearAllConnectionsFix2)
+local FFlagFacialAnimationStreamingClearCharacterConnectionsModule = require(Flags.FFlagFacialAnimationStreamingClearCharacterConnections)
 local FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule = require(Flags.FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2C)
 local Player = {
 	CharacterAdded = "CharacterAdded",
@@ -17,11 +18,17 @@ local Player = {
 	EmoteFinished = "EmoteFinished",
 	PlayerDied = "PlayerDied"
 }
+local list = {
+	Player.CharacterDescendantAdded, Player.CharacterDescendantRemoving,
+	Player.AnimatorDataModelReady, Player.PlayerEmoted, Player.EmoteFinished,
+	Player.PlayerDied
+}
+local FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 = FFlagFacialAnimationStreamingClearAllConnectionsFix2Module or FFlagFacialAnimationStreamingClearCharacterConnectionsModule
 
 return {
 	Connections = Player,
 	new = function(p1)
-		-- upvalues: FFlagFacialAnimationStreamingClearAllConnectionsFix2Module (copy), Player (copy), FFlagFacialAnimationStreamingClearTrackImprovementsV2Module (copy), LoadStreamAnimationReplaceErrorsWithTelemetryFeatureEngineFeature (copy), FFlagFacialAnimationStreamingValidateAnimatorBeforeRemovingModule (copy), FFlagStopStreamTrackOnDeathModule (copy), FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule (copy), FFlagFacialAnimationStreamingSearchForReplacementWhenRemovingAnimatorModule (copy)
+		-- upvalues: FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 (copy), Player (copy), FFlagFacialAnimationStreamingClearTrackImprovementsV2Module (copy), LoadStreamAnimationReplaceErrorsWithTelemetryFeatureEngineFeature (copy), FFlagFacialAnimationStreamingValidateAnimatorBeforeRemovingModule (copy), FFlagStopStreamTrackOnDeathModule (copy), FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule (copy), FFlagFacialAnimationStreamingSearchForReplacementWhenRemovingAnimatorModule (copy), FFlagFacialAnimationStreamingClearCharacterConnectionsModule (copy), list (copy), FFlagFacialAnimationStreamingClearAllConnectionsFix2Module (copy)
 		local Players = p1.Players
 		local FaceAnimatorService = p1.FaceAnimatorService
 		local EmoteHelper = p1.EmoteHelper
@@ -36,6 +43,7 @@ return {
 		local t2 = {}
 		local t3 = {}
 		local t4 = {}
+		local t5 = {}
 		
 		local function _(p2, Player: Player)
 			-- upvalues: Log (copy)
@@ -62,8 +70,8 @@ return {
 		end
 		
 		local function clearAllConnections(Player1: Player)
-			-- upvalues: FFlagFacialAnimationStreamingClearAllConnectionsFix2Module (upval), Player (upval), t2 (copy)
-			if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module then
+			-- upvalues: FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 (upval), Player (upval), t2 (copy)
+			if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 then
 				for _, value in pairs(Player) do
 					if t2[Player1.UserId] and t2[Player1.UserId][value] then
 						t2[Player1.UserId][value]:Disconnect()
@@ -342,7 +350,7 @@ return {
 					t2[Player1.UserId][AnimatorDataModelReady]:Disconnect()
 					t2[Player1.UserId][AnimatorDataModelReady] = nil
 				end
-				local function v73()
+				local function v77()
 					-- upvalues: CreateStreamAnimation (upval), Object (copy), Player1 (copy), LoadStreamAnimationReplaceErrorsWithTelemetryFeatureEngineFeature (upval), t1 (upval), FaceAnimatorService (upval), Players (upval), Log (upval), FFlagFacialAnimationStreamingValidateAnimatorBeforeRemovingModule (upval), t3 (upval)
 					local config = { animation = CreateStreamAnimation() }
 					
@@ -378,12 +386,12 @@ return {
 				end
 				
 				if Object:IsDescendantOf(game) then
-					v73()
+					v77()
 					
 					return
 				else
 					t2[Player1.UserId][Player.AnimatorDataModelReady] = Object.AncestryChanged:Connect(function(_, _)
-						-- upvalues: Object (copy), Player1 (copy), Player (upval), t2 (upval), v73 (copy)
+						-- upvalues: Object (copy), Player1 (copy), Player (upval), t2 (upval), v77 (copy)
 						if Object:IsDescendantOf(game) then
 							local AnimatorDataModelReady = Player.AnimatorDataModelReady
 							
@@ -391,7 +399,7 @@ return {
 								t2[Player1.UserId][AnimatorDataModelReady]:Disconnect()
 								t2[Player1.UserId][AnimatorDataModelReady] = nil
 							end
-							v73()
+							v77()
 						end
 					end)
 				end
@@ -584,7 +592,7 @@ return {
 		end
 		
 		local function onCharacterAdded(Player1: Player, Character)
-			-- upvalues: Log (copy), Player (upval), t2 (copy), onCharacterDescendantAdded (copy), onCharacterDescendantRemoving (copy), FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule (upval), onFaceControlsAdded (copy), getPlayerFaceControls (copy), onHumanoidAdded (copy), getPlayerHumanoid (copy), onAnimatorAdded (copy), getPlayerAnimator (copy)
+			-- upvalues: Log (copy), FFlagFacialAnimationStreamingClearCharacterConnectionsModule (upval), t5 (copy), Player (upval), t2 (copy), onCharacterDescendantAdded (copy), onCharacterDescendantRemoving (copy), FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule (upval), onFaceControlsAdded (copy), getPlayerFaceControls (copy), onHumanoidAdded (copy), getPlayerHumanoid (copy), onAnimatorAdded (copy), getPlayerAnimator (copy)
 			local v1 = ""
 			local Name = ""
 			
@@ -597,6 +605,10 @@ return {
 				end
 			end
 			Log:trace(string.format("%s {id: %s, name: %s}.", "Player character added", v1, Name))
+			
+			if FFlagFacialAnimationStreamingClearCharacterConnectionsModule then
+				t5[Player1.UserId] = Character
+			end
 			local CharacterDescendantAdded = Player.CharacterDescendantAdded
 			
 			if t2[Player1.UserId] and t2[Player1.UserId][CharacterDescendantAdded] then
@@ -625,8 +637,8 @@ return {
 			onAnimatorAdded(Player1, getPlayerAnimator(Player1))
 		end
 		
-		local _ = function(Player1: Player, _)
-			-- upvalues: Log (copy), FFlagFacialAnimationStreamingClearAllConnectionsFix2Module (upval), Player (upval), t2 (copy), clearAllConnections (copy), clearCharacterAnimations (copy)
+		local function onCharacterRemoving(Player1: Player, p2)
+			-- upvalues: Log (copy), FFlagFacialAnimationStreamingClearCharacterConnectionsModule (upval), t5 (copy), list (upval), t2 (copy), FFlagFacialAnimationStreamingClearAllConnectionsFix2Module (upval), Player (upval), clearAllConnections (copy), clearCharacterAnimations (copy)
 			local v1 = ""
 			local Name = ""
 			
@@ -640,7 +652,35 @@ return {
 			end
 			Log:trace(string.format("%s {id: %s, name: %s}.", "Player character removing", v1, Name))
 			
-			if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module then
+			if FFlagFacialAnimationStreamingClearCharacterConnectionsModule then
+				local Entry = t5[Player1.UserId]
+				
+				if Entry == nil or p2 == Entry then
+					t5[Player1.UserId] = nil
+					
+					for _, value in list do
+						if t2[Player1.UserId] and t2[Player1.UserId][value] then
+							t2[Player1.UserId][value]:Disconnect()
+							t2[Player1.UserId][value] = nil
+						end
+					end
+				else
+					local v2 = ""
+					local Name1 = ""
+					
+					if Player1 then
+						if Player1.UserId then
+							v2 = tostring(Player1.UserId)
+						end
+						if Player1.Name then
+							Name1 = Player1.Name
+						end
+					end
+					Log:trace(string.format("%s {id: %s, name: %s}.", "Ignoring removal of a character that is no longer bound", v2, Name1))
+					
+					return
+				end
+			elseif FFlagFacialAnimationStreamingClearAllConnectionsFix2Module then
 				local CharacterDescendantAdded = Player.CharacterDescendantAdded
 				
 				if t2[Player1.UserId] and t2[Player1.UserId][CharacterDescendantAdded] then
@@ -660,53 +700,53 @@ return {
 		end
 		
 		local function playerUpdate(Player1: Player)
-			-- upvalues: Log (copy), t (copy), FFlagFacialAnimationStreamingClearAllConnectionsFix2Module (upval), t1 (copy), clearAllConnections (copy), onCharacterAdded (copy), t2 (copy), Player (upval), clearCharacterAnimations (copy), onPlayerChatted (copy)
-			local v1 = ""
+			-- upvalues: Log (copy), t (copy), FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 (upval), t1 (copy), clearAllConnections (copy), onCharacterAdded (copy), t2 (copy), Player (upval), onCharacterRemoving (copy), onPlayerChatted (copy), clearCharacterAnimations (copy), FFlagFacialAnimationStreamingClearCharacterConnectionsModule (upval), t3 (copy), t4 (copy), t5 (copy)
+			local v3 = ""
 			local Name = ""
 			
 			if Player1 then
 				if Player1.UserId then
-					v1 = tostring(Player1.UserId)
+					v3 = tostring(Player1.UserId)
 				end
 				if Player1.Name then
 					Name = Player1.Name
 				end
 			end
-			Log:trace(string.format("%s {id: %s, name: %s}.", "Player update", v1, Name))
+			Log:trace(string.format("%s {id: %s, name: %s}.", "Player update", v3, Name))
 			local Entry = t[Player1.UserId]
 			
-			if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module and Entry and t1[Player1.UserId] then
-				local v2 = ""
+			if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 and Entry and t1[Player1.UserId] then
+				local v4 = ""
 				local Name1 = ""
 				
 				if Player1 then
 					if Player1.UserId then
-						v2 = tostring(Player1.UserId)
+						v4 = tostring(Player1.UserId)
 					end
 					if Player1.Name then
 						Name1 = Player1.Name
 					end
 				end
-				Log:trace(string.format("%s {id: %s, name: %s}.", "Player already setup", v2, Name1))
+				Log:trace(string.format("%s {id: %s, name: %s}.", "Player already setup", v4, Name1))
 				
 				return
 			else
 				clearAllConnections(Player1)
 				
 				if Entry then
-					if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module or not t1[Player1.UserId] then
-						local v3 = ""
+					if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module1 or not t1[Player1.UserId] then
+						local v5 = ""
 						local Name1 = ""
 						
 						if Player1 then
 							if Player1.UserId then
-								v3 = tostring(Player1.UserId)
+								v5 = tostring(Player1.UserId)
 							end
 							if Player1.Name then
 								Name1 = Player1.Name
 							end
 						end
-						Log:trace(string.format("%s {id: %s, name: %s}.", "Player update - joined", v3, Name1))
+						Log:trace(string.format("%s {id: %s, name: %s}.", "Player update - joined", v5, Name1))
 						
 						if Player1.Character then
 							onCharacterAdded(Player1, Player1.Character)
@@ -715,38 +755,9 @@ return {
 							-- upvalues: onCharacterAdded (upval), Player1 (copy)
 							onCharacterAdded(Player1, Character)
 						end)
-						t2[Player1.UserId][Player.CharacterRemoving] = Player1.CharacterRemoving:Connect(function(_)
-							-- upvalues: Player1 (copy), Log (upval), FFlagFacialAnimationStreamingClearAllConnectionsFix2Module (upval), Player (upval), t2 (upval), clearAllConnections (upval), clearCharacterAnimations (upval)
-							local v4 = ""
-							local Name = ""
-							
-							if Player1 then
-								if Player1.UserId then
-									v4 = tostring(Player1.UserId)
-								end
-								if Player1.Name then
-									Name = Player1.Name
-								end
-							end
-							Log:trace(string.format("%s {id: %s, name: %s}.", "Player character removing", v4, Name))
-							
-							if FFlagFacialAnimationStreamingClearAllConnectionsFix2Module then
-								local CharacterDescendantAdded = Player.CharacterDescendantAdded
-								
-								if t2[Player1.UserId] and t2[Player1.UserId][CharacterDescendantAdded] then
-									t2[Player1.UserId][CharacterDescendantAdded]:Disconnect()
-									t2[Player1.UserId][CharacterDescendantAdded] = nil
-								end
-								local CharacterDescendantRemoving = Player.CharacterDescendantRemoving
-								
-								if t2[Player1.UserId] and t2[Player1.UserId][CharacterDescendantRemoving] then
-									t2[Player1.UserId][CharacterDescendantRemoving]:Disconnect()
-									t2[Player1.UserId][CharacterDescendantRemoving] = nil
-								end
-							else
-								clearAllConnections(Player1)
-							end
-							clearCharacterAnimations(Player1)
+						t2[Player1.UserId][Player.CharacterRemoving] = Player1.CharacterRemoving:Connect(function(Character)
+							-- upvalues: onCharacterRemoving (upval), Player1 (copy)
+							onCharacterRemoving(Player1, Character)
 						end)
 						t2[Player1.UserId][Player.PlayerChatted] = Player1.Chatted:Connect(function(Message)
 							-- upvalues: onPlayerChatted (upval), Player1 (copy)
@@ -755,50 +766,57 @@ return {
 						
 						return
 					else
-						local v4 = ""
+						local v6 = ""
 						local Name2 = ""
 						
 						if Player1 then
 							if Player1.UserId then
-								v4 = tostring(Player1.UserId)
+								v6 = tostring(Player1.UserId)
 							end
 							if Player1.Name then
 								Name2 = Player1.Name
 							end
 						end
-						Log:trace(string.format("%s {id: %s, name: %s}.", "Player already setup", v4, Name2))
+						Log:trace(string.format("%s {id: %s, name: %s}.", "Player already setup", v6, Name2))
 						
 						return
 					end
 				else
-					local v5 = ""
+					local v7 = ""
 					local Name3 = ""
 					
 					if Player1 then
 						if Player1.UserId then
-							v5 = tostring(Player1.UserId)
+							v7 = tostring(Player1.UserId)
 						end
 						if Player1.Name then
 							Name3 = Player1.Name
 						end
 					end
-					Log:trace(string.format("%s {id: %s, name: %s}.", "Player update - left", v5, Name3))
+					Log:trace(string.format("%s {id: %s, name: %s}.", "Player update - left", v7, Name3))
 					clearCharacterAnimations(Player1)
+					
+					if FFlagFacialAnimationStreamingClearCharacterConnectionsModule then
+						t2[Player1.UserId] = nil
+						t3[Player1.UserId] = nil
+						t4[Player1.UserId] = nil
+						t5[Player1.UserId] = nil
+					end
 				end
 			end
 		end
 		
-		local function toggleMute(p2, Paused)
+		local function toggleMute(p3, Paused)
 			-- upvalues: t1 (copy)
-			if t1[p2] and t1[p2].animationTrack then
-				t1[p2].animationTrack:TogglePause(Paused)
+			if t1[p3] and t1[p3].animationTrack then
+				t1[p3].animationTrack:TogglePause(Paused)
 			end
 		end
 		
 		local config = {
-			setPlayerJoinedGame = function(Player: Player, p2)
+			setPlayerJoinedGame = function(Player: Player, p3)
 				-- upvalues: t (copy), playerUpdate (copy)
-				t[Player.UserId] = if p2 then true else nil
+				t[Player.UserId] = if p3 then true else nil
 				playerUpdate(Player)
 			end
 		}
@@ -810,34 +828,34 @@ return {
 			end
 			Players.PlayerRemoving:Connect(function(Player: Player)
 				-- upvalues: Log (upval), config (upval)
-				local v1 = ""
+				local v3 = ""
 				local Name = ""
 				
 				if Player then
 					if Player.UserId then
-						v1 = tostring(Player.UserId)
+						v3 = tostring(Player.UserId)
 					end
 					if Player.Name then
 						Name = Player.Name
 					end
 				end
-				Log:trace(string.format("%s {id: %s, name: %s}.", "Player leaving game", v1, Name))
+				Log:trace(string.format("%s {id: %s, name: %s}.", "Player leaving game", v3, Name))
 				config.setPlayerJoinedGame(Player, false)
 			end)
 			Players.PlayerAdded:Connect(function(Player: Player)
 				-- upvalues: Log (upval), config (upval)
-				local v1 = ""
+				local v3 = ""
 				local Name = ""
 				
 				if Player then
 					if Player.UserId then
-						v1 = tostring(Player.UserId)
+						v3 = tostring(Player.UserId)
 					end
 					if Player.Name then
 						Name = Player.Name
 					end
 				end
-				Log:trace(string.format("%s {id: %s, name: %s}.", "Player joining game", v1, Name))
+				Log:trace(string.format("%s {id: %s, name: %s}.", "Player joining game", v3, Name))
 				config.setPlayerJoinedGame(Player, true)
 			end)
 		end
@@ -854,26 +872,31 @@ return {
 		config.updateStreamTrackStatus = updateStreamTrackStatus
 		config.getPlayerFaceControls = getPlayerFaceControls
 		
-		function config.getStreamTrack(p2)
+		function config.getStreamTrack(p3)
 			-- upvalues: t1 (copy)
-			local Entry = t1[p2]
+			local Entry = t1[p3]
 			
 			return if Entry then Entry.animationTrack else nil
 		end
 		
-		function config.getConnectionCount(p2): number
+		function config.getConnectionCount(p3): number
 			-- upvalues: t2 (copy)
 			local Count = 0
-			local Entry = t2[p2] or {}
+			local Entry = t2[p3] or {}
 			for _ in Entry do
 				Count += 1
 			end
 			return Count
 		end
 		
-		function config.getTrackedAnimator(p3)
+		function config.getTrackedAnimator(p4)
 			-- upvalues: t3 (copy)
-			return t3[p3]
+			return t3[p4]
+		end
+		
+		function config.hasPlayerState(p4): boolean
+			-- upvalues: t2 (copy), t3 (copy), t4 (copy), t5 (copy), t1 (copy)
+			return t2[p4] ~= nil or (t3[p4] ~= nil or (t4[p4] ~= nil or t5[p4] ~= nil)) or t1[p4] ~= nil
 		end
 		
 		return config

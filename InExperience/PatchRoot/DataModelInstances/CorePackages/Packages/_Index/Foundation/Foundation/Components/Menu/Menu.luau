@@ -37,7 +37,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			ref = Ref,
 			selection = WithDefaultsModuleResult.selection,
 			selectionGroup = WithDefaultsModuleResult.selectionGroup,
-			keepMounted = WithDefaultsModuleResult.keepMounted
+			keepMounted = WithDefaultsModuleResult.keepMounted,
+			isFocusable = WithDefaultsModuleResult.isFocusable
 		}, ReactModule.createElement(ReactModule.Fragment, nil, {
 			Menu = ReactModule.createElement(BaseMenuModule.Root, {
 				items = WithDefaultsModuleResult.items,

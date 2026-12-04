@@ -5,6 +5,8 @@ local OtterModule = require(Parent.Otter)
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local UseAnimatedBindingFunction = require(Parent.ReactOtter).useAnimatedBinding
+local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local CloseAffordanceVariantModule = require(Foundation.Enums.CloseAffordanceVariant)
 local ConstantsModule = require(Foundation.Constants)
 local FlagsModule = require(Foundation.Utility.Flags)
@@ -28,6 +30,7 @@ local DialogSizeModule = require(Foundation.Enums.DialogSize)
 local ChildrenHasFullBleedModule = require(script.Parent.childrenHasFullBleed)
 local UseHardwareInsetsModule = require(script.Parent.useHardwareInsets)
 local UseScreenSizeModule = require(script.Parent.useScreenSize)
+local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
 local BackdropModule = require(Foundation.Components.Backdrop)
 local CloseAffordanceModule = require(Foundation.Components.CloseAffordance)
 local ImageModule = require(Foundation.Components.Image)
@@ -45,7 +48,7 @@ local SHADOWIMAGE = ConstantsModule.SHADOW_IMAGE
 local SHADOWSIZE = ConstantsModule.SHADOW_SIZE
 
 local function DrawerSideSheet(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseScreenSizeModule (copy), UseOverlayModule (copy), UseHardwareInsetsModule (copy), config (copy), ReactModule (copy), ChildrenHasFullBleedModule (copy), DashModule (copy), SheetTypeModule (copy), InternalDrawerModule (copy), InternalDrawerSideModule (copy), InternalDrawerBackdropModule (copy), InternalDrawerLayoutModule (copy), InternalDrawerShadowModule (copy), ViewModule (copy), SheetContextModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseScreenSizeModule (copy), UseOverlayModule (copy), UseHardwareInsetsModule (copy), config (copy), ReactModule (copy), ChildrenHasFullBleedModule (copy), DashModule (copy), SheetTypeModule (copy), InternalDrawerModule (copy), InternalDrawerSideModule (copy), InternalDrawerBackdropModule (copy), InternalDrawerLayoutModule (copy), InternalDrawerShadowModule (copy), ViewModule (copy), SheetContextModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseElevationModuleResult = UseElevationModule(ElevationLayerModule.Sheet, { stackAboveOwner = false })
@@ -126,7 +129,19 @@ local function DrawerSideSheet(p1, Ref)
 					ChildrenHasFullBleedModuleResult, IsDisplaySizeMatch
 				})
 			}, WithDefaultsModuleResult.children)),
-			CloseAffordance = ReactModule.createElement(CloseAffordanceModule, {
+			CloseAffordance = if FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
+				onActivated = UseResult,
+				action = ActionAffordanceActionModule.Dismiss,
+				ref = UseRefResult,
+				NextSelectionDown = UseStateResult1,
+				variant = if ChildrenHasFullBleedModuleResult then ActionAffordanceVariantModule.OverMedia else ActionAffordanceVariantModule.Utility,
+				Position = UDim2.new(1, -UseTokensModuleResult.Margin.Small, 0, UseTokensModuleResult.Margin.Small),
+				AnchorPoint = Vector2.new(1, 0),
+				Visible = UseBindingResult1:map(function(p2): boolean
+					return not p2
+				end),
+				testId = `{WithDefaultsModuleResult.testId}--close-affordance`
+			}) else ReactModule.createElement(CloseAffordanceModule, {
 				onActivated = UseResult,
 				ref = UseRefResult,
 				NextSelectionDown = UseStateResult1,
@@ -143,7 +158,7 @@ local function DrawerSideSheet(p1, Ref)
 end
 
 local function SideSheet(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseHardwareInsetsModule (copy), UseScreenSizeModule (copy), config (copy), ReactModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), DashModule (copy), SheetTypeModule (copy), ReactRobloxModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), FlagsModule (copy), BackdropModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseHardwareInsetsModule (copy), UseScreenSizeModule (copy), config (copy), ReactModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), DashModule (copy), SheetTypeModule (copy), ReactRobloxModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), BackdropModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
 	local UseOverlayModuleResult = UseOverlayModule()
 	local UseTokensModuleResult = UseTokensModule()
@@ -266,7 +281,19 @@ local function SideSheet(p1, Ref)
 			testId = WithDefaultsModuleResult.testId
 		}, {
 			Content = ReactModule.createElement(ViewModule, { tag = "col items-center size-full-full clip" }, ReactModule.createElement(SheetContextModule.Provider, { value = UseMemoResult }, ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children))),
-			CloseAffordance = ReactModule.createElement(CloseAffordanceModule, {
+			CloseAffordance = if FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
+				onActivated = UseResult,
+				action = ActionAffordanceActionModule.Dismiss,
+				ref = UseRefResult1,
+				NextSelectionDown = UseStateResult,
+				variant = if ChildrenHasFullBleedModuleResult then ActionAffordanceVariantModule.OverMedia else ActionAffordanceVariantModule.Utility,
+				Position = UDim2.new(1, -UseTokensModuleResult.Margin.Small, 0, UseTokensModuleResult.Margin.Small),
+				AnchorPoint = Vector2.new(1, 0),
+				Visible = UseBindingResult1:map(function(p2): boolean
+					return not p2
+				end),
+				testId = `{WithDefaultsModuleResult.testId}--close-affordance`
+			}) else ReactModule.createElement(CloseAffordanceModule, {
 				onActivated = UseResult,
 				ref = UseRefResult1,
 				NextSelectionDown = UseStateResult,

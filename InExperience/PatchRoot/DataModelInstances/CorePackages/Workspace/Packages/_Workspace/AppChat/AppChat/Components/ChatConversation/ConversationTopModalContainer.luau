@@ -17,11 +17,10 @@ local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispa
 local DismissedChatModalModule = require(AppChat.Conversations.Actions.DismissedChatModal)
 local UseIsGuiInChatVisibleModule = require(AppChat.Hooks.useIsGuiInChatVisible)
 local ConversationBannerContainerModule = require(script.Parent.ConversationBanner.ConversationBannerContainer)
-local FFlagAppChatConversationTrustedFriendUpsellBanner = require(Parent.SharedFlags).FFlagAppChatConversationTrustedFriendUpsellBanner
 local SduiConstantsModule = require(AppChat.Sdui.SduiConstants)
-local SduiSharedUtilitiesModule = if FFlagAppChatConversationTrustedFriendUpsellBanner then require(Parent.SduiSharedUtilities) else nil
-local SduiFeatureEntryPoint = if FFlagAppChatConversationTrustedFriendUpsellBanner then SduiSharedUtilitiesModule.SduiFeatureEntryPoint else nil
-local UseComponentConfig = if FFlagAppChatConversationTrustedFriendUpsellBanner then SduiSharedUtilitiesModule.useComponentConfig else nil
+local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
+local SduiFeatureEntryPoint = SduiSharedUtilitiesModule.SduiFeatureEntryPoint
+local UseComponentConfigFunction = SduiSharedUtilitiesModule.useComponentConfig
 local FIntAppChatModalSeenImpressionDelayMsModule = require(AppChat.Flags.FIntAppChatModalSeenImpressionDelayMs)
 local config = { setModalHeight = function(_) end }
 local config1 = {
@@ -30,7 +29,7 @@ local config1 = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), ModalConfigurationModule (copy), config1 (copy), UseDispatchFunction (copy), UseRecordModalSequenceResponseForConversationModule (copy), ReactModule (copy), UseIsGuiInChatVisibleModule (copy), FFlagAppChatConversationTrustedFriendUpsellBanner (copy), SduiConstantsModule (copy), UseComponentConfig (copy), UseRecordModalSeenWithDelayModule (copy), ModalSequence (copy), FIntAppChatModalSeenImpressionDelayMsModule (copy), NewResult (copy), DismissedChatModalModule (copy), AppChatNetworkingModule (copy), SduiFeatureEntryPoint (copy), ConversationTopModal (copy), FoundationModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), ModalConfigurationModule (copy), config1 (copy), UseDispatchFunction (copy), UseRecordModalSequenceResponseForConversationModule (copy), ReactModule (copy), UseIsGuiInChatVisibleModule (copy), SduiConstantsModule (copy), UseComponentConfigFunction (copy), UseRecordModalSeenWithDelayModule (copy), ModalSequence (copy), FIntAppChatModalSeenImpressionDelayMsModule (copy), NewResult (copy), DismissedChatModalModule (copy), AppChatNetworkingModule (copy), SduiFeatureEntryPoint (copy), ConversationTopModal (copy), FoundationModule (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseSelectorResult = UseSelectorFunction(function(p2)
 		-- upvalues: GetDeepValue2Module (upval), UnionResult (copy), ModalConfigurationModule (upval)
@@ -41,15 +40,16 @@ return ReactModule.memo(function(p1)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRecordModalSequenceResponseForConversationModuleResult = UseRecordModalSequenceResponseForConversationModule(UnionResult.conversationId)
 	local UseRefResult = ReactModule.useRef(nil)
-	local ConversationTopModalConfigKey = if FFlagAppChatConversationTrustedFriendUpsellBanner then SduiConstantsModule.getConversationTopModalConfigKey(UnionResult.conversationId) else nil
-	local UseComponentConfigResult = if FFlagAppChatConversationTrustedFriendUpsellBanner then UseComponentConfig(ConversationTopModalConfigKey, SduiConstantsModule.ConversationTopModalIdentifier) else nil
-	local HasUseComponentConfigResult: boolean = FFlagAppChatConversationTrustedFriendUpsellBanner and (Entry == nil and UseComponentConfigResult ~= nil)
+	local UseIsGuiInChatVisibleModuleResult = UseIsGuiInChatVisibleModule(UseRefResult, { UseRefResult.current, Entry })
+	local ConversationTopModalConfigKey = SduiConstantsModule.getConversationTopModalConfigKey(UnionResult.conversationId)
+	local UseComponentConfigResult = UseComponentConfigFunction(ConversationTopModalConfigKey, SduiConstantsModule.ConversationTopModalIdentifier)
+	local HasUseComponentConfigResult: boolean = Entry == nil and UseComponentConfigResult ~= nil
 	UseRecordModalSeenWithDelayModule({
 		modalSequence = ModalSequence.ConversationTopModal,
 		modalVariant = UseSelectorResult.modal_variant,
 		actionToRecord = ModalLayout.seen_record_action,
 		delayMs = FIntAppChatModalSeenImpressionDelayMsModule,
-		canRecordAction = UseIsGuiInChatVisibleModule(UseRefResult, { UseRefResult.current, Entry }) and Entry ~= nil,
+		canRecordAction = UseIsGuiInChatVisibleModuleResult and Entry ~= nil,
 		conversationId = UnionResult.conversationId
 	})
 	local UseResult = ReactModule.useCallback(function()

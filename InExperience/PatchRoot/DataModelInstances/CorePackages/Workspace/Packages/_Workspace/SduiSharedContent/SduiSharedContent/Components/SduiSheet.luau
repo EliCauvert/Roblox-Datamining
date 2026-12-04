@@ -3,6 +3,7 @@ local ReactModule = require(Parent.React)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local InputHandlersModule = require(Parent.InputHandlers)
 local _ = require(Parent.ReactFocusNavigation)
+local FFlagPromptsVideoSheetSupport = require(Parent.SharedFlags).FFlagPromptsVideoSheetSupport
 local Sheet = require(Parent.Foundation).Sheet
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
@@ -13,7 +14,7 @@ local EventMap = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), Sheet (copy)
+	-- upvalues: ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), Sheet (copy), FFlagPromptsVideoSheetSupport (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseRefResult = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
@@ -67,7 +68,7 @@ return ReactModule.memo(function(p1)
 		end else nil,
 		testId = p1.testId
 	}, {
-		Header = if p1.headerComponent then ReactModule.createElement(Sheet.Header, { hasCloseAffordance = p1.headerHasCloseAffordance == true }, { Content = p1.headerComponent }) else nil,
+		Header = if p1.headerComponent or FFlagPromptsVideoSheetSupport and p1.headerHasCloseAffordance then ReactModule.createElement(Sheet.Header, { hasCloseAffordance = p1.headerHasCloseAffordance == true }, { Content = p1.headerComponent }) else nil,
 		FullBleed = if p1.fullBleedComponent then ReactModule.createElement(Sheet.FullBleed, nil, { Content = p1.fullBleedComponent }) else nil,
 		Content = if p1.contentComponents then ReactModule.createElement(Sheet.Content, {
 			isContentFullBleed = p1.contentIsFullBleed,

@@ -7,8 +7,7 @@ local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TModule = require(CorePackages.Packages.t)
 local OtterModule = require(CorePackages.Packages.Otter)
 local ReactFocusNavigationModule = require(CorePackages.Packages.ReactFocusNavigation)
-local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
-local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
+local UseLayoutValuesFunction = require(CorePackages.Workspace.Packages.PlayerList).Common.useLayoutValues
 local Parent = script.Parent.Parent
 local WithLayoutValuesFunction = require(Parent.Connection.LayoutValues).WithLayoutValues
 local DropDownButtonModule = require(script.Parent.DropDownButton)
@@ -24,7 +23,6 @@ local Parent1 = Parent.Parent
 local ClosePlayerDropDownModule = require(Parent1.Actions.ClosePlayerDropDown)
 local SetPlayerListVisibilityModule = require(Parent1.Actions.SetPlayerListVisibility)
 local FFlagPlayerListReduceRerendersModule = require(Parent1.Flags.FFlagPlayerListReduceRerenders)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListMobileFocusNav
 local UnblockPlayerModule = require(Parent1.Thunks.UnblockPlayer)
 local RequestFriendshipModule = require(Parent1.Thunks.RequestFriendship)
 local SetPlayerIsBlockedModule = require(Parent1.Actions.SetPlayerIsBlocked)
@@ -102,7 +100,7 @@ function PlayerDropDown.createFriendButton(p1, PlayerRelationship)
 end
 
 function PlayerDropDown.createBlockButton(p1, PlayerRelationship)
-	-- upvalues: RobloxTranslatorModule (copy), Images (copy), RoactModule (copy), DropDownButtonModule (copy), OnBlockButtonActivatedModule (copy), FFlagAddNewPlayerListMobileFocusNav (copy)
+	-- upvalues: RobloxTranslatorModule (copy), Images (copy), RoactModule (copy), DropDownButtonModule (copy), OnBlockButtonActivatedModule (copy)
 	local SelectedPlayer = p1.props.selectedPlayer
 	local InGamePlayerDropDownBlock = RobloxTranslatorModule:FormatByKey("InGame.PlayerDropDown.Block")
 	local InGamePlayerDropDownUnBlock = RobloxTranslatorModule:FormatByKey("InGame.PlayerDropDown.UnBlock")
@@ -116,7 +114,7 @@ function PlayerDropDown.createBlockButton(p1, PlayerRelationship)
 		text = PlayerRelationship.isBlocked and InGamePlayerDropDownUnBlock or InGamePlayerDropDownBlock,
 		icon = Images["icons/actions/block"],
 		onActivated = function()
-			-- upvalues: PlayerRelationship (copy), p1 (copy), SelectedPlayer (copy), OnBlockButtonActivatedModule (upval), FFlagAddNewPlayerListMobileFocusNav (upval)
+			-- upvalues: PlayerRelationship (copy), p1 (copy), SelectedPlayer (copy), OnBlockButtonActivatedModule (upval)
 			if PlayerRelationship.isBlocked then
 				p1.props.unblockPlayer(SelectedPlayer)
 				
@@ -127,12 +125,12 @@ function PlayerDropDown.createBlockButton(p1, PlayerRelationship)
 						-- upvalues: p1 (upval), SelectedPlayer (upval)
 						p1.props.blockPlayerSuccess(SelectedPlayer)
 					end,
-					onBlockingModalClose = if FFlagAddNewPlayerListMobileFocusNav then function()
+					onBlockingModalClose = function()
 						-- upvalues: p1 (upval)
 						if p1.props.isUsingGamepad then
 							p1.props.focusGuiObject(p1.buttonsContainerRef.current)
 						end
-					end else nil
+					end
 				})
 			end
 		end
@@ -187,9 +185,9 @@ function PlayerDropDown.createInspectButton(p1)
 end
 
 function PlayerDropDown.render(p1)
-	-- upvalues: WithLayoutValuesFunction (copy), RoactModule (copy), DropDownPlayerHeaderModule (copy), LocalPlayer (copy), FFlagAddNewPlayerListMobileFocusNav (copy)
+	-- upvalues: WithLayoutValuesFunction (copy), RoactModule (copy), DropDownPlayerHeaderModule (copy), LocalPlayer (copy)
 	return WithLayoutValuesFunction(function(_)
-		-- upvalues: p1 (copy), RoactModule (upval), DropDownPlayerHeaderModule (upval), LocalPlayer (upval), FFlagAddNewPlayerListMobileFocusNav (upval)
+		-- upvalues: p1 (copy), RoactModule (upval), DropDownPlayerHeaderModule (upval), LocalPlayer (upval)
 		local LayoutValues = p1.props.layoutValues
 		local SelectedPlayer = p1.props.selectedPlayer
 		
@@ -237,11 +235,11 @@ function PlayerDropDown.render(p1)
 			AutoButtonColor = false,
 			Active = p1.props.isVisible,
 			Image = "",
-			SelectionGroup = if FFlagAddNewPlayerListMobileFocusNav then true else nil,
-			SelectionBehaviorUp = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			SelectionBehaviorDown = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			SelectionBehaviorLeft = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			SelectionBehaviorRight = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
+			SelectionGroup = true,
+			SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
 			[RoactModule.Event.Activated] = p1.props.closeDropDown,
 			[RoactModule.Ref] = p1.imageButtonRef
 		}, {
@@ -252,7 +250,7 @@ function PlayerDropDown.render(p1)
 				Size = UDim2.new(0, LayoutValues.PlayerDropDownSizeXMobile, 0, NewDropDownButtonPadding - LayoutValues.DropDownButtonPadding),
 				BackgroundTransparency = 1,
 				ClipsDescendants = true,
-				[RoactModule.Ref] = if FFlagAddNewPlayerListMobileFocusNav then p1.buttonsContainerRef else nil
+				[RoactModule.Ref] = p1.buttonsContainerRef
 			}, config)
 		})
 	end)
@@ -271,21 +269,13 @@ function PlayerDropDown.getButtonTransparency(p1)
 end
 
 function PlayerDropDown.didUpdate(p1, _, p2)
-	-- upvalues: OtterModule (copy), config (copy), FFlagAddNewPlayerListMobileFocusNav (copy)
+	-- upvalues: OtterModule (copy), config (copy)
 	p1.containerScaleMotor:setGoal(OtterModule.spring(p1:getScale(), config))
 	p1.transparencyMotor:setGoal(OtterModule.spring(p1:getTransparency(), config))
 	p1.buttonTransparencyMotor:setGoal(OtterModule.spring(p1:getButtonTransparency(), config))
 	
-	if FFlagAddNewPlayerListMobileFocusNav and p1.props.isUsingGamepad and (p2.contentVisible ~= p1.state.contentVisible or not p1.props.focusedGuiObject) and p1.state.contentVisible and p1.buttonsContainerRef.current then
+	if p1.props.isUsingGamepad and (p2.contentVisible ~= p1.state.contentVisible or not p1.props.focusedGuiObject) and p1.state.contentVisible and p1.buttonsContainerRef.current then
 		p1.props.focusGuiObject(p1.buttonsContainerRef.current)
-		
-		if not FFlagAddNewPlayerListMobileFocusNav then
-			p1.buttonsContainerRef.current.SelectionGroup = true
-			p1.buttonsContainerRef.current.SelectionBehaviorUp = Enum.SelectionBehavior.Stop
-			p1.buttonsContainerRef.current.SelectionBehaviorDown = Enum.SelectionBehavior.Stop
-			p1.buttonsContainerRef.current.SelectionBehaviorLeft = Enum.SelectionBehavior.Stop
-			p1.buttonsContainerRef.current.SelectionBehaviorRight = Enum.SelectionBehavior.Stop
-		end
 	end
 end
 
@@ -301,7 +291,6 @@ function PlayerDropDown.willUnmount(p1)
 end
 
 local function mapStateToProps(p1)
-	-- upvalues: FFlagAddNewPlayerListMobileFocusNav (copy)
 	local SelectedPlayer = p1.playerDropDown.selectedPlayer
 	
 	return {
@@ -310,7 +299,7 @@ local function mapStateToProps(p1)
 		playerRelationship = SelectedPlayer and p1.playerRelationship[SelectedPlayer.UserId],
 		inspectMenuEnabled = p1.displayOptions.inspectMenuEnabled,
 		isTenFootInterface = p1.displayOptions.isTenFootInterface,
-		isUsingGamepad = if FFlagAddNewPlayerListMobileFocusNav then p1.displayOptions.isUsingGamepad else nil,
+		isUsingGamepad = p1.displayOptions.isUsingGamepad,
 		subjectToChinaPolicies = p1.displayOptions.subjectToChinaPolicies,
 		preferredTransparency = p1.settings.preferredTransparency
 	}

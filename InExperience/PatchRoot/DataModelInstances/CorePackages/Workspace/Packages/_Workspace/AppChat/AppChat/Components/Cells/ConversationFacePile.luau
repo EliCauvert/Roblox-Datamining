@@ -5,7 +5,6 @@ local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local FoundationModule = require(Parent.Foundation)
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
-local FFlagUserTileUnfilteredChatIndicator = require(Parent.SharedFlags).FFlagUserTileUnfilteredChatIndicator
 local EscapeRichFormattingFunction = require(Parent.InlineRichText).escapeRichFormatting
 local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
 local UserTile = require(Parent.UserTile).UserTile
@@ -40,7 +39,7 @@ local _ = function(p1)
 end
 
 local function ConversationFacePileInner(p1)
-	-- upvalues: UseLocalUserIdFunction (copy), ReactModule (copy), UseSelectorFunction (copy), FFlagAppChatPresenceStoreMigrationModule (copy), SignalsModule (copy), GetResult (copy), PresenceType1 (copy), groupPresenceAggregateEquals (copy), SignalsReactModule (copy), UseFoundationPresenceModule (copy), UserPresence (copy), PresenceType (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), UserTile (copy), LayoutMode (copy), EscapeRichFormattingFunction (copy), FFlagUserTileUnfilteredChatIndicator (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), ReactModule (copy), UseSelectorFunction (copy), FFlagAppChatPresenceStoreMigrationModule (copy), SignalsModule (copy), GetResult (copy), PresenceType1 (copy), groupPresenceAggregateEquals (copy), SignalsReactModule (copy), UseFoundationPresenceModule (copy), UserPresence (copy), PresenceType (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), UserTile (copy), LayoutMode (copy), EscapeRichFormattingFunction (copy)
 	local ConversationId = p1.conversationId
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local LocalUserId = p1.localUserId
@@ -163,7 +162,7 @@ local function ConversationFacePileInner(p1)
 		customTextTruncation = Enum.TextTruncate.SplitWord,
 		trustedConnectionIndicatorEnabled = p1.trustedConnectionIndicatorEnabled,
 		isRobloxSubscriber = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberResult else nil,
-		shouldShowUnfilteredChatIndicator = if FFlagUserTileUnfilteredChatIndicator then p1.shouldShowUnfilteredChatIndicator else nil
+		shouldShowUnfilteredChatIndicator = p1.shouldShowUnfilteredChatIndicator
 	})
 end
 

@@ -3,7 +3,11 @@ local TelemetryService = game:GetService("TelemetryService")
 local QueueExperimentation = require(Parent.SocialExperiments).QueueExperimentation
 local IsJoinNewServerButtonEnabled = QueueExperimentation.getIsJoinNewServerButtonEnabled() or QueueExperimentation.getIsAutoJoinNewServerEnabled()
 local FIntLoadingScreenQueuedStateButtonClickThrottleHundredthsPercent = require(Parent.SharedFlags).FIntLoadingScreenQueuedStateButtonClickThrottleHundredthsPercent
-local StandardizedFields = { "addPlaceId", "addUniverseId", "addOSInfo" }
+local StandardizedFields = {
+	Enum.TelemetryStandardizedField.AddPlaceId,
+	Enum.TelemetryStandardizedField.AddUniverseId,
+	Enum.TelemetryStandardizedField.AddOsInfo
+}
 local config = {
 	eventName = "loadingScreenQueuedStateButtonClick",
 	description = "Event fired when the user clicks a queued-state action button on the loading screen.",

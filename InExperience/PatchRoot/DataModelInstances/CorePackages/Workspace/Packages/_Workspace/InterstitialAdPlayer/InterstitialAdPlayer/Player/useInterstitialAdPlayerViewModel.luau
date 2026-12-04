@@ -5,8 +5,12 @@ local ReactModule = require(Parent.React)
 local AdSessionModule = require(InterstitialAdPlayer.AdSession)
 local _ = require(InterstitialAdPlayer.Environment)
 local _ = require(InterstitialAdPlayer.Player.InterstitialAdPlayerView)
+local _ = require(InterstitialAdPlayer.PlusUpsell)
 local _ = require(InterstitialAdPlayer.types)
 local UseIconFontLoadedModule = require(InterstitialAdPlayer.Components.useIconFontLoaded)
+local FFlagLuaAppInterstitialAdEndCardModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdEndCard)
+local FFlagLuaAppInterstitialAdPlayerR1Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR1)
+local FFlagLuaAppInterstitialAdPlusUpsellModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsell)
 local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 
 local function _(p1)
@@ -27,8 +31,36 @@ local function sameView(List, ViewResult): boolean
 	return true
 end
 
+local function useGameName(Callback, PlaceId)
+	-- upvalues: ReactModule (copy)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
+	ReactModule.useEffect(function()
+		-- upvalues: Callback (copy), PlaceId (copy), UseStateResult2 (copy)
+		if Callback == nil then
+			return nil
+		else
+			local Flag = true
+			task.spawn(function()
+				-- upvalues: Callback (copy), PlaceId (upval), Flag (ref), UseStateResult2 (upval)
+				local CallbackResult = Callback(PlaceId)
+				
+				if Flag then
+					UseStateResult2(CallbackResult)
+				end
+			end)
+			
+			return function()
+				-- upvalues: Flag (ref)
+				Flag = false
+			end
+		end
+	end, { Callback, PlaceId })
+	
+	return UseStateResult
+end
+
 return function(p1)
-	-- upvalues: ReactModule (copy), AdSessionModule (copy), sameView (copy), UseIconFontLoadedModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), VideoPlayerModule (copy)
+	-- upvalues: ReactModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), sameView (copy), UseIconFontLoadedModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), useGameName (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), VideoPlayerModule (copy)
 	local Host = p1.host
 	local Environment = p1.environment
 	local Config = Host.config
@@ -47,10 +79,18 @@ return function(p1)
 	end)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(0)
+	local v1 = nil
+	local Callback = nil
+	
+	if FFlagLuaAppInterstitialAdEndCardModule then
+		v1, Callback = ReactModule.useBinding(0)
+	end
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(1.7777777777777777)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(nil)
+	local UseRefResult3 = if FFlagLuaAppInterstitialAdPlusUpsellModule then ReactModule.useRef(nil) else nil
+	local UseRefResult4 = if FFlagLuaAppInterstitialAdPlusUpsellModule then ReactModule.useRef(false) else nil
 	local UseResult = ReactModule.useCallback(function(List)
-		-- upvalues: Environment (copy), Config (copy), Host (copy), UseBindingResult2 (copy), Current (copy), UseBindingResult2_1 (copy), UseStateResult2 (copy), sameView (upval)
+		-- upvalues: Environment (copy), Config (copy), Host (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (upval), UseRefResult3 (copy), UseBindingResult2 (copy), Current (copy), UseBindingResult2_1 (copy), FFlagLuaAppInterstitialAdEndCardModule (upval), Callback (ref), UseStateResult2 (copy), sameView (upval)
 		for _, value in List do
 			if value.kind == "Measure" then
 				local Success, Result = pcall(function()
@@ -67,10 +107,21 @@ return function(p1)
 				Host.reportReadyToEnter()
 			elseif value.kind == "CloseBrowser" then
 				Environment.closeBrowser()
+			elseif FFlagLuaAppInterstitialAdPlusUpsellModule and value.kind == "ClosePlusUpsell" then
+				local CurrentFunction: () -> () = UseRefResult3.current
+				UseRefResult3.current = nil
+				
+				if CurrentFunction then
+					CurrentFunction()
+				end
 			end
 		end
 		UseBindingResult2(Current:progress())
 		UseBindingResult2_1(Current:enterFadeProgress())
+		
+		if FFlagLuaAppInterstitialAdEndCardModule then
+			Callback(Current:endCardTime())
+		end
 		local ViewResult = Current:view()
 		UseStateResult2(function(p2)
 			-- upvalues: sameView (upval), ViewResult (copy)
@@ -138,6 +189,51 @@ return function(p1)
 		Environment.inputBegan, Environment.isTypingText, Environment.leaveRequested,
 		Host.subscribeVisibility
 	})
+	
+	if FFlagLuaAppInterstitialAdPlusUpsellModule then
+		ReactModule.useEffect(function()
+			-- upvalues: Environment (copy), Config (copy), Host (copy), UseResult (copy), Current (copy)
+			local OffersPlusUpsellFunction = Environment.offersPlusUpsell
+			
+			if OffersPlusUpsellFunction == nil or Config.shouldShowSubscriptionUpsell ~= true then
+				return nil
+			else
+				local Flag = true
+				task.spawn(function()
+					-- upvalues: OffersPlusUpsellFunction (copy), Host (upval), Flag (ref), UseResult (upval), Current (upval)
+					local OffersPlusUpsellResult = OffersPlusUpsellFunction(Host.userId)
+					
+					if Flag then
+						UseResult(Current:setOffersPlusUpsell(OffersPlusUpsellResult))
+					end
+				end)
+				
+				return function()
+					-- upvalues: Flag (ref)
+					Flag = false
+				end
+			end
+		end, {
+			UseResult,
+			Current,
+			Environment.offersPlusUpsell,
+			Host.userId,
+			Config.shouldShowSubscriptionUpsell
+		})
+		ReactModule.useEffect(function()
+			-- upvalues: UseRefResult3 (copy)
+			return function()
+				-- upvalues: UseRefResult3 (upval)
+				local CurrentFunction: () -> () = UseRefResult3.current
+				UseRefResult3.current = nil
+				
+				if CurrentFunction then
+					CurrentFunction()
+				end
+			end
+		end, {})
+	end
+	local UseGameNameResult = if FFlagLuaAppInterstitialAdEndCardModule and not FFlagLuaAppInterstitialAdPlayerR1Module then useGameName(Environment.gameName, Host.experience.placeId) else nil
 	
 	return {
 		view = UseStateResult,
@@ -244,6 +340,59 @@ return function(p1)
 			-- upvalues: UseResult (copy), Current (copy)
 			UseResult(Current:back("Button"))
 		end,
+		onOpenPlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then function(p2)
+			-- upvalues: Environment (copy), UseRefResult3 (copy), Current (copy), UseResult (copy), Host (copy)
+			local OpenPlusUpsellFunction = Environment.openPlusUpsell
+			
+			if Environment.countPlusUpsell then
+				Environment.countPlusUpsell(if p2 == "chip" then "chip_tapped" else "menu_tapped")
+			end
+			if OpenPlusUpsellFunction == nil or not Current:canOpenOverlay("PlusUpsell") then return end
+			UseResult(Current:openOverlay("PlusUpsell"))
+			local OpenPlusUpsellResult = OpenPlusUpsellFunction(Host.experience.universeId, p2, {
+				onClosed = function(p3)
+					-- upvalues: UseRefResult3 (copy), UseResult (upval), Current (upval)
+					UseRefResult3.current = nil
+					
+					if p3 then
+						UseResult(Current:setOffersPlusUpsell(false))
+					end
+					if Current.overlay == "PlusUpsell" then
+						UseResult(Current:closeOverlay())
+					end
+				end,
+				onSubscribed = function()
+					-- upvalues: UseRefResult3 (copy), Current (upval), UseResult (upval)
+					UseRefResult3.current = nil
+					
+					if Current:isActive() then
+						UseResult(Current:subscribedToPlus())
+					end
+				end
+			})
+			
+			if OpenPlusUpsellResult then
+				UseRefResult3.current = OpenPlusUpsellResult
+				
+				return
+			else
+				UseResult(Current:closeOverlay())
+			end
+		end else nil,
+		onPlusUpsellChipShown = if FFlagLuaAppInterstitialAdPlusUpsellModule then function()
+			-- upvalues: UseRefResult4 (copy), Environment (copy)
+			if not UseRefResult4.current and Environment.countPlusUpsell then
+				UseRefResult4.current = true
+				Environment.countPlusUpsell("chip_shown")
+			end
+		end else nil,
+		onEndCardPlay = if FFlagLuaAppInterstitialAdEndCardModule then function()
+			-- upvalues: UseResult (copy), Current (copy)
+			UseResult(Current:playFromEndCard())
+		end else nil,
+		gameName = if FFlagLuaAppInterstitialAdEndCardModule then UseGameNameResult else nil,
+		universeId = if FFlagLuaAppInterstitialAdEndCardModule then Host.experience.universeId else nil,
+		endCardTime = if FFlagLuaAppInterstitialAdEndCardModule then v1 else nil,
 		onOpenExternally = Environment.openExternally
 	}
 end

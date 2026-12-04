@@ -11,54 +11,46 @@ local Success, Result = pcall(function()
 end)
 Result1 = Success and Result
 
-local function LoadLocalScript(Parent, ChildName, PlayerGui)
+local function _(Object, ChildName, Parent)
 	-- upvalues: ChatWindowInstallerCheckClassName (copy), ServerUtilModule (copy)
-	local ChildName1 = Parent:WaitForChild(ChildName)
+	local ChildName1 = Object:WaitForChild(ChildName)
 	
 	if ChatWindowInstallerCheckClassName and ChildName1.ClassName ~= "ModuleScript" then
 		return ChildName1:Clone()
-	end
-	local LocalScript = Instance.new("LocalScript")
-	LocalScript.Name = ChildName
-	
-	if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
+	else
+		local LocalScript = Instance.new("LocalScript")
+		LocalScript.Name = ChildName
 		LocalScript.Source = ServerUtilModule.getSourceForServerScript(ChildName1)
-	else
-		LocalScript.Source = ChildName1.Source
+		LocalScript.Parent = Parent
+		
+		return LocalScript
 	end
-	LocalScript.Parent = PlayerGui
-	
-	return LocalScript
 end
 
-local function LoadModule(Parent, Name, ChatMain)
+local _ = function(Object, ChildName, Parent)
 	-- upvalues: ChatWindowInstallerCheckClassName (copy), ServerUtilModule (copy)
-	local Name1 = Parent:WaitForChild(Name)
+	local ChildName1 = Object:WaitForChild(ChildName)
 	
-	if ChatWindowInstallerCheckClassName and Name1.ClassName ~= "ModuleScript" then
-		return Name1:Clone()
-	end
-	local Module = Instance.new("ModuleScript")
-	Module.Name = Name
-	
-	if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
-		Module.Source = ServerUtilModule.getSourceForServerScript(Name1)
+	if ChatWindowInstallerCheckClassName and ChildName1.ClassName ~= "ModuleScript" then
+		return ChildName1:Clone()
 	else
-		Module.Source = Name1.Source
+		local Module = Instance.new("ModuleScript")
+		Module.Name = ChildName
+		Module.Source = ServerUtilModule.getSourceForServerScript(ChildName1)
+		Module.Parent = Parent
+		
+		return Module
 	end
-	Module.Parent = ChatMain
-	
-	return Module
 end
 
-local function _(Object, ChildName, p1)
+local _ = function(Object, ChildName, p1)
 	local ChildName1 = Object:FindFirstChild(ChildName)
 	
 	return if ChildName1 and ChildName1:IsA("BoolValue") then ChildName1.Value else p1
 end
 
 return function()
-	-- upvalues: Chat (copy), LoadLocalScript (copy), LoadModule (copy), Result1 (ref), StarterPlayerScripts (copy), Players (copy), SendChatAnalyticsModule (copy)
+	-- upvalues: Chat (copy), ChatWindowInstallerCheckClassName (copy), ServerUtilModule (copy), Result1 (ref), StarterPlayerScripts (copy), Players (copy), SendChatAnalyticsModule (copy)
 	local t = {}
 	local Archivable = true
 	local ChatScript = Chat:FindFirstChild("ChatScript")
@@ -67,35 +59,164 @@ return function()
 		t.ChatScript = "True"
 	else
 		Archivable = false
-		ChatScript = LoadLocalScript(script.Parent, "ChatScript", Chat)
-		local ChatMain = LoadModule(script.Parent, "ChatMain", ChatScript)
-		LoadModule(script.Parent, "ChannelsBar", ChatMain)
-		LoadModule(script.Parent, "ChatBar", ChatMain)
-		LoadModule(script.Parent, "ChatChannel", ChatMain)
-		LoadModule(script.Parent, "MessageLogDisplay", ChatMain)
-		LoadModule(script.Parent, "ChatWindow", ChatMain)
-		LoadModule(script.Parent, "MessageLabelCreator", ChatMain)
-		LoadModule(script.Parent, "CommandProcessor", ChatMain)
-		LoadModule(script.Parent, "ChannelsTab", ChatMain)
-		LoadModule(script.Parent.Parent.Parent.Common, "ObjectPool", ChatMain)
-		LoadModule(script.Parent, "MessageSender", ChatMain)
-		LoadModule(script.Parent, "CurveUtil", ChatMain)
+		local ChatScript1 = script.Parent:WaitForChild("ChatScript")
 		
+		if ChatWindowInstallerCheckClassName and ChatScript1.ClassName ~= "ModuleScript" then
+			ChatScript = ChatScript1:Clone()
+		else
+			local ChatScript2 = Instance.new("LocalScript")
+			ChatScript2.Name = "ChatScript"
+			ChatScript2.Source = ServerUtilModule.getSourceForServerScript(ChatScript1)
+			ChatScript2.Parent = Chat
+			ChatScript = ChatScript2
+		end
+		local ChatMain = script.Parent:WaitForChild("ChatMain")
+		local Parent = nil
+		
+		if ChatWindowInstallerCheckClassName and ChatMain.ClassName ~= "ModuleScript" then
+			Parent = ChatMain:Clone()
+		else
+			local ChatMain1 = Instance.new("ModuleScript")
+			ChatMain1.Name = "ChatMain"
+			ChatMain1.Source = ServerUtilModule.getSourceForServerScript(ChatMain)
+			ChatMain1.Parent = ChatScript
+			Parent = ChatMain1
+		end
+		local ChannelsBar = script.Parent:WaitForChild("ChannelsBar")
+		
+		if ChatWindowInstallerCheckClassName and ChannelsBar.ClassName ~= "ModuleScript" then
+			local _ = ChannelsBar:Clone()
+		else
+			local ChannelsBar1 = Instance.new("ModuleScript")
+			ChannelsBar1.Name = "ChannelsBar"
+			ChannelsBar1.Source = ServerUtilModule.getSourceForServerScript(ChannelsBar)
+			ChannelsBar1.Parent = Parent
+		end
+		local ChatBar = script.Parent:WaitForChild("ChatBar")
+		
+		if ChatWindowInstallerCheckClassName and ChatBar.ClassName ~= "ModuleScript" then
+			local _ = ChatBar:Clone()
+		else
+			local ChatBar1 = Instance.new("ModuleScript")
+			ChatBar1.Name = "ChatBar"
+			ChatBar1.Source = ServerUtilModule.getSourceForServerScript(ChatBar)
+			ChatBar1.Parent = Parent
+		end
+		local ChatChannel = script.Parent:WaitForChild("ChatChannel")
+		
+		if ChatWindowInstallerCheckClassName and ChatChannel.ClassName ~= "ModuleScript" then
+			local _ = ChatChannel:Clone()
+		else
+			local ChatChannel1 = Instance.new("ModuleScript")
+			ChatChannel1.Name = "ChatChannel"
+			ChatChannel1.Source = ServerUtilModule.getSourceForServerScript(ChatChannel)
+			ChatChannel1.Parent = Parent
+		end
+		local MessageLogDisplay = script.Parent:WaitForChild("MessageLogDisplay")
+		
+		if ChatWindowInstallerCheckClassName and MessageLogDisplay.ClassName ~= "ModuleScript" then
+			local _ = MessageLogDisplay:Clone()
+		else
+			local MessageLogDisplay1 = Instance.new("ModuleScript")
+			MessageLogDisplay1.Name = "MessageLogDisplay"
+			MessageLogDisplay1.Source = ServerUtilModule.getSourceForServerScript(MessageLogDisplay)
+			MessageLogDisplay1.Parent = Parent
+		end
+		local ChatWindow = script.Parent:WaitForChild("ChatWindow")
+		
+		if ChatWindowInstallerCheckClassName and ChatWindow.ClassName ~= "ModuleScript" then
+			local _ = ChatWindow:Clone()
+		else
+			local ChatWindow1 = Instance.new("ModuleScript")
+			ChatWindow1.Name = "ChatWindow"
+			ChatWindow1.Source = ServerUtilModule.getSourceForServerScript(ChatWindow)
+			ChatWindow1.Parent = Parent
+		end
+		local MessageLabelCreator = script.Parent:WaitForChild("MessageLabelCreator")
+		
+		if ChatWindowInstallerCheckClassName and MessageLabelCreator.ClassName ~= "ModuleScript" then
+			local _ = MessageLabelCreator:Clone()
+		else
+			local MessageLabelCreator1 = Instance.new("ModuleScript")
+			MessageLabelCreator1.Name = "MessageLabelCreator"
+			MessageLabelCreator1.Source = ServerUtilModule.getSourceForServerScript(MessageLabelCreator)
+			MessageLabelCreator1.Parent = Parent
+		end
+		local CommandProcessor = script.Parent:WaitForChild("CommandProcessor")
+		
+		if ChatWindowInstallerCheckClassName and CommandProcessor.ClassName ~= "ModuleScript" then
+			local _ = CommandProcessor:Clone()
+		else
+			local CommandProcessor1 = Instance.new("ModuleScript")
+			CommandProcessor1.Name = "CommandProcessor"
+			CommandProcessor1.Source = ServerUtilModule.getSourceForServerScript(CommandProcessor)
+			CommandProcessor1.Parent = Parent
+		end
+		local ChannelsTab = script.Parent:WaitForChild("ChannelsTab")
+		
+		if ChatWindowInstallerCheckClassName and ChannelsTab.ClassName ~= "ModuleScript" then
+			local _ = ChannelsTab:Clone()
+		else
+			local ChannelsTab1 = Instance.new("ModuleScript")
+			ChannelsTab1.Name = "ChannelsTab"
+			ChannelsTab1.Source = ServerUtilModule.getSourceForServerScript(ChannelsTab)
+			ChannelsTab1.Parent = Parent
+		end
+		local ObjectPool = script.Parent.Parent.Parent.Common:WaitForChild("ObjectPool")
+		
+		if ChatWindowInstallerCheckClassName and ObjectPool.ClassName ~= "ModuleScript" then
+			local _ = ObjectPool:Clone()
+		else
+			local ObjectPool1 = Instance.new("ModuleScript")
+			ObjectPool1.Name = "ObjectPool"
+			ObjectPool1.Source = ServerUtilModule.getSourceForServerScript(ObjectPool)
+			ObjectPool1.Parent = Parent
+		end
+		local MessageSender = script.Parent:WaitForChild("MessageSender")
+		
+		if ChatWindowInstallerCheckClassName and MessageSender.ClassName ~= "ModuleScript" then
+			local _ = MessageSender:Clone()
+		else
+			local MessageSender1 = Instance.new("ModuleScript")
+			MessageSender1.Name = "MessageSender"
+			MessageSender1.Source = ServerUtilModule.getSourceForServerScript(MessageSender)
+			MessageSender1.Parent = Parent
+		end
+		local CurveUtil = script.Parent:WaitForChild("CurveUtil")
+		
+		if ChatWindowInstallerCheckClassName and CurveUtil.ClassName ~= "ModuleScript" then
+			local _ = CurveUtil:Clone()
+		else
+			local CurveUtil1 = Instance.new("ModuleScript")
+			CurveUtil1.Name = "CurveUtil"
+			CurveUtil1.Source = ServerUtilModule.getSourceForServerScript(CurveUtil)
+			CurveUtil1.Parent = Parent
+		end
 		if Result1 then
 			local ChatTranslationEnabled = Instance.new("BoolValue")
 			ChatTranslationEnabled.Name = "ChatTranslationEnabled"
 			ChatTranslationEnabled.Value = false
-			ChatTranslationEnabled.Parent = ChatMain
+			ChatTranslationEnabled.Parent = Parent
 		end
 	end
 	local Archivable1 = true
-	local BubbleChat = Chat:FindFirstChild("BubbleChat")
+	local LocalScript1 = Chat:FindFirstChild("BubbleChat")
 	
-	if BubbleChat then
+	if LocalScript1 then
 		t.BubbleChat = "True"
 	else
 		Archivable1 = false
-		BubbleChat = LoadLocalScript(script.Parent.BubbleChat, "BubbleChat", Chat)
+		local BubbleChat = script.Parent.BubbleChat:WaitForChild("BubbleChat")
+		
+		if ChatWindowInstallerCheckClassName and BubbleChat.ClassName ~= "ModuleScript" then
+			LocalScript1 = BubbleChat:Clone()
+		else
+			local BubbleChat1 = Instance.new("LocalScript")
+			BubbleChat1.Name = "BubbleChat"
+			BubbleChat1.Source = ServerUtilModule.getSourceForServerScript(BubbleChat)
+			BubbleChat1.Parent = Chat
+			LocalScript1 = BubbleChat1
+		end
 	end
 	local ClientChatModules = Chat:FindFirstChild("ClientChatModules")
 	
@@ -110,17 +231,44 @@ return function()
 	if ClientChatModules:FindFirstChild("ChatSettings") then
 		t.ChatSettings = "True"
 	else
-		LoadModule(script.Parent.DefaultClientChatModules, "ChatSettings", ClientChatModules)
+		local ChatSettings = script.Parent.DefaultClientChatModules:WaitForChild("ChatSettings")
+		
+		if ChatWindowInstallerCheckClassName and ChatSettings.ClassName ~= "ModuleScript" then
+			local _ = ChatSettings:Clone()
+		else
+			local ChatSettings1 = Instance.new("ModuleScript")
+			ChatSettings1.Name = "ChatSettings"
+			ChatSettings1.Source = ServerUtilModule.getSourceForServerScript(ChatSettings)
+			ChatSettings1.Parent = ClientChatModules
+		end
 	end
 	if ClientChatModules:FindFirstChild("ChatConstants") then
 		t.ChatConstants = "True"
 	else
-		LoadModule(script.Parent.DefaultClientChatModules, "ChatConstants", ClientChatModules)
+		local ChatConstants = script.Parent.DefaultClientChatModules:WaitForChild("ChatConstants")
+		
+		if ChatWindowInstallerCheckClassName and ChatConstants.ClassName ~= "ModuleScript" then
+			local _ = ChatConstants:Clone()
+		else
+			local ChatConstants1 = Instance.new("ModuleScript")
+			ChatConstants1.Name = "ChatConstants"
+			ChatConstants1.Source = ServerUtilModule.getSourceForServerScript(ChatConstants)
+			ChatConstants1.Parent = ClientChatModules
+		end
 	end
 	if ClientChatModules:FindFirstChild("ChatLocalization") then
 		t.ChatLocalization = "True"
 	else
-		LoadModule(script.Parent.DefaultClientChatModules, "ChatLocalization", ClientChatModules)
+		local ChatLocalization = script.Parent.DefaultClientChatModules:WaitForChild("ChatLocalization")
+		
+		if ChatWindowInstallerCheckClassName and ChatLocalization.ClassName ~= "ModuleScript" then
+			local _ = ChatLocalization:Clone()
+		else
+			local ChatLocalization1 = Instance.new("ModuleScript")
+			ChatLocalization1.Name = "ChatLocalization"
+			ChatLocalization1.Source = ServerUtilModule.getSourceForServerScript(ChatLocalization)
+			ChatLocalization1.Parent = ClientChatModules
+		end
 	end
 	local MessageCreatorModules = ClientChatModules:FindFirstChild("MessageCreatorModules")
 	
@@ -143,7 +291,17 @@ return function()
 			if MessageCreatorModules:FindFirstChild(Children[i].Name) then
 				t[Children[i].Name] = "True"
 			else
-				LoadModule(script.Parent.DefaultClientChatModules.MessageCreatorModules, Children[i].Name, MessageCreatorModules)
+				local Name = Children[i].Name
+				local Name1 = script.Parent.DefaultClientChatModules.MessageCreatorModules:WaitForChild(Name)
+				
+				if ChatWindowInstallerCheckClassName and Name1.ClassName ~= "ModuleScript" then
+					local _ = Name1:Clone()
+				else
+					local Module = Instance.new("ModuleScript")
+					Module.Name = Name
+					Module.Source = ServerUtilModule.getSourceForServerScript(Name1)
+					Module.Parent = MessageCreatorModules
+				end
 			end
 		end
 	end
@@ -168,7 +326,17 @@ return function()
 			if CommandModules:FindFirstChild(Children[i1].Name) then
 				t[Children[i1].Name] = "True"
 			else
-				LoadModule(script.Parent.DefaultClientChatModules.CommandModules, Children[i1].Name, CommandModules)
+				local Name = Children[i1].Name
+				local Name2 = script.Parent.DefaultClientChatModules.CommandModules:WaitForChild(Name)
+				
+				if ChatWindowInstallerCheckClassName and Name2.ClassName ~= "ModuleScript" then
+					local _ = Name2:Clone()
+				else
+					local Module = Instance.new("ModuleScript")
+					Module.Name = Name
+					Module.Source = ServerUtilModule.getSourceForServerScript(Name2)
+					Module.Parent = CommandModules
+				end
 			end
 		end
 	end
@@ -177,31 +345,57 @@ return function()
 		ChatScriptClone.Parent = StarterPlayerScripts
 		ChatScriptClone.Archivable = false
 		
-		for _, player in pairs((Players:GetPlayers())) do
-			if player:FindFirstChildOfClass("PlayerGui") then
+		for _, player1 in pairs((Players:GetPlayers())) do
+			if player1:FindFirstChildOfClass("PlayerGui") then
+				local PlayerGui = player1.PlayerGui
+				local ChatInstallVerifier = script.Parent:WaitForChild("ChatInstallVerifier")
+				local Copy = nil
+				
+				if ChatWindowInstallerCheckClassName and ChatInstallVerifier.ClassName ~= "ModuleScript" then
+					Copy = ChatInstallVerifier:Clone()
+				else
+					local ChatInstallVerifier1 = Instance.new("LocalScript")
+					ChatInstallVerifier1.Name = "ChatInstallVerifier"
+					ChatInstallVerifier1.Source = ServerUtilModule.getSourceForServerScript(ChatInstallVerifier)
+					ChatInstallVerifier1.Parent = PlayerGui
+					Copy = ChatInstallVerifier1
+				end
 				local ScriptToVerify = Instance.new("StringValue")
 				ScriptToVerify.Name = "ScriptToVerify"
 				ScriptToVerify.Value = "ChatScript"
-				ScriptToVerify.Parent = LoadLocalScript(script.Parent, "ChatInstallVerifier", player.PlayerGui)
+				ScriptToVerify.Parent = Copy
 			end
 		end
 	end
 	ChatScript.Archivable = Archivable
 	
 	if not StarterPlayerScripts:FindFirstChild("BubbleChat") then
-		local BubbleChatClone = BubbleChat:Clone()
-		BubbleChatClone.Parent = StarterPlayerScripts
-		BubbleChatClone.Archivable = false
+		local LocalScriptClone = LocalScript1:Clone()
+		LocalScriptClone.Parent = StarterPlayerScripts
+		LocalScriptClone.Archivable = false
 		
-		for _, player1 in pairs((Players:GetPlayers())) do
-			if player1:FindFirstChildOfClass("PlayerGui") then
+		for _, player in pairs((Players:GetPlayers())) do
+			if player:FindFirstChildOfClass("PlayerGui") then
+				local PlayerGui1 = player.PlayerGui
+				local ChatInstallVerifier = script.Parent:WaitForChild("ChatInstallVerifier")
+				local LocalScript = nil
+				
+				if ChatWindowInstallerCheckClassName and ChatInstallVerifier.ClassName ~= "ModuleScript" then
+					LocalScript = ChatInstallVerifier:Clone()
+				else
+					local ChatInstallVerifier2 = Instance.new("LocalScript")
+					ChatInstallVerifier2.Name = "ChatInstallVerifier"
+					ChatInstallVerifier2.Source = ServerUtilModule.getSourceForServerScript(ChatInstallVerifier)
+					ChatInstallVerifier2.Parent = PlayerGui1
+					LocalScript = ChatInstallVerifier2
+				end
 				local ScriptToVerify = Instance.new("StringValue")
 				ScriptToVerify.Name = "ScriptToVerify"
 				ScriptToVerify.Value = "BubbleChat"
-				ScriptToVerify.Parent = LoadLocalScript(script.Parent, "ChatInstallVerifier", player1.PlayerGui)
+				ScriptToVerify.Parent = LocalScript
 			end
 		end
 	end
-	BubbleChat.Archivable = Archivable1
+	LocalScript1.Archivable = Archivable1
 	SendChatAnalyticsModule("LoadClientDefaultChatForkedModules", t)
 end

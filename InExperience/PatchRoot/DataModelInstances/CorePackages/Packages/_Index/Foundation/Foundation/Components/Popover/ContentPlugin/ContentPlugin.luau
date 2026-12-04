@@ -155,7 +155,7 @@ return ReactModule.forwardRef(function(p1, p2)
 	})
 	local UseResult2 = ReactModule.useCallback(function(p3, p4, p5, p6, p7, p8, p9)
 		-- upvalues: UsePanelsContextModuleResult (copy), FlagsModule (upval)
-		return UsePanelsContextModuleResult.registerPopoverAsync(p3, p4, p5, p6, p7, if FlagsModule.FoundationPopoverPluginFocusable then p8 else nil, if FlagsModule.FoundationPopoverPluginPoolReclaim then p9 else nil)
+		return UsePanelsContextModuleResult.registerPopoverAsync(p3, p4, p5, p6, p7, p8, if FlagsModule.FoundationPopoverPluginPoolReclaim then p9 else nil)
 	end, { UsePanelsContextModuleResult.registerPopoverAsync })
 	local UseRefResult1 = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
@@ -183,7 +183,7 @@ return ReactModule.forwardRef(function(p1, p2)
 		position = UseMemoResult1,
 		depth = if RelativeIndex == nil then 0 else RelativeIndex,
 		parentPopoverId = Id,
-		isFocusable = if FlagsModule.FoundationPopoverPluginFocusable then WithDefaultsModuleResult.isFocusable else nil,
+		isFocusable = WithDefaultsModuleResult.isFocusable,
 		initialSize = if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else nil
 	})
 	ReactModule.useEffect(function()
@@ -220,15 +220,15 @@ return ReactModule.forwardRef(function(p1, p2)
 			end
 		end, { NoUseStateResult, UseStateResult })
 	end
-	local UseMemoResult2 = if FlagsModule.FoundationPopoverPluginPoolReclaim then nil else ReactModule.useMemo(function()
+	local UseMemoResult3 = if FlagsModule.FoundationPopoverPluginPoolReclaim then nil else ReactModule.useMemo(function()
 		-- upvalues: UseStateResult1 (copy), PositioningModule (upval), Position (copy), Offset (copy), Offset1 (copy), HasArrow (copy), SizeRatio (copy), PLUGINSHADOWSIZE (upval)
 		return if UseStateResult1 then PositioningModule.calculatePopoverBounds(Position, Offset, Offset1, if HasArrow then SizeRatio else 0, UseStateResult1) + Vector2.new(PLUGINSHADOWSIZE * 2, PLUGINSHADOWSIZE * 2) else nil
 	end, {
 		UseStateResult1, Position, Offset, Offset1, HasArrow, SizeRatio
 	})
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: FlagsModule (upval), NewPopoverBounds (ref), UseMemoResult2 (copy), UseStateResult1 (copy), UseBindingResult2_1 (copy), UseBindingResult2 (copy), UsePanelModuleResult (copy)
-		local NewPopoverBounds1 = if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult2
+		-- upvalues: FlagsModule (upval), NewPopoverBounds (ref), UseMemoResult3 (copy), UseStateResult1 (copy), UseBindingResult2_1 (copy), UseBindingResult2 (copy), UsePanelModuleResult (copy)
+		local NewPopoverBounds1 = if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult3
 		
 		if UseStateResult1 == nil or NewPopoverBounds1 == nil then
 			UseBindingResult2_1(UDim2.new())
@@ -244,11 +244,11 @@ return ReactModule.forwardRef(function(p1, p2)
 		end
 	end, {
 		UseStateResult1,
-		if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult2,
+		if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult3,
 		UsePanelModuleResult
 	})
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: v2 (ref), UseOverlayModuleResult (copy), UseMemoResult (copy), HasUseOverlayModuleResult (copy), FlagsModule (upval), NewPopoverBounds (ref), UseMemoResult2 (copy), UsePanelModuleResult (copy)
+		-- upvalues: v2 (ref), UseOverlayModuleResult (copy), UseMemoResult (copy), HasUseOverlayModuleResult (copy), FlagsModule (upval), NewPopoverBounds (ref), UseMemoResult3 (copy), UsePanelModuleResult (copy)
 		if v2 and UseOverlayModuleResult then
 			UseMemoResult.Visible = false
 			UseMemoResult.Position = UDim2.fromOffset(-10000, -10000)
@@ -264,7 +264,7 @@ return ReactModule.forwardRef(function(p1, p2)
 		if FlagsModule.FoundationPopoverPluginSettleRenders then
 			UseMemoResult.Visible = true
 		end
-		local NewPopoverBounds1 = if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult2
+		local NewPopoverBounds1 = if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult3
 		
 		if UsePanelModuleResult and NewPopoverBounds1 then
 			UseMemoResult.AutomaticSize = Enum.AutomaticSize.None
@@ -281,7 +281,7 @@ return ReactModule.forwardRef(function(p1, p2)
 		end
 	end, {
 		HasUseOverlayModuleResult, UseOverlayModuleResult, UsePanelModuleResult,
-		if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult2,
+		if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult3,
 		UseMemoResult, v2, WithDefaultsModuleResult.keepMounted
 	})
 	
@@ -299,8 +299,8 @@ return ReactModule.forwardRef(function(p1, p2)
 		end, { NoUseStateResult, UseStateResult })
 	end
 	local UseArrowPositionModuleResult = UseArrowPositionModule(UseBindingResult1, Position, WithDefaultsModuleResult.radius, v1, SizeRatio, if UsePluginAnchorModuleResult.isVirtual or typeof(UseContextResult1.anchor) ~= "Instance" then nil else UseContextResult1.anchor)
-	local Ready1: boolean = UsePanelModuleResult ~= nil and (if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult2) ~= nil
-	local UseMemoResult3 = ReactModule.useMemo(function()
+	local Ready1: boolean = UsePanelModuleResult ~= nil and (if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult3) ~= nil
+	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: UsePanelModuleResult (copy), Ready1 (copy)
 		return {
 			id = if UsePanelModuleResult then UsePanelModuleResult.popoverId else nil,
@@ -310,9 +310,9 @@ return ReactModule.forwardRef(function(p1, p2)
 	local Portal = nil
 	
 	if (HasUseOverlayModuleResult or v2) and UseMemoResult then
-		local NewPopoverBounds1 = if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult2
+		local NewPopoverBounds1 = if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult3
 		local XY = if NewPopoverBounds1 == nil then Enum.AutomaticSize.XY else nil
-		local NewPopoverBounds2 = if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult2
+		local NewPopoverBounds2 = if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult3
 		Portal = ReactRobloxModule.createPortal(ReactModule.createElement(ReactModule.Fragment, nil, {
 			StyleLink = ReactModule.createElement("StyleLink", { StyleSheet = UseStyleSheetResult }),
 			Container = ReactModule.createElement(ViewModule, {
@@ -342,7 +342,7 @@ return ReactModule.forwardRef(function(p1, p2)
 					onAbsoluteSizeChanged = if v2 then nil else UseResult1,
 					backgroundStyle = BackgroundStyle,
 					testId = `{UseContextResult1.testId}--content`
-				}, ReactModule.createElement(PluginPopoverParentContextModule.Provider, { value = UseMemoResult3 }, {
+				}, ReactModule.createElement(PluginPopoverParentContextModule.Provider, { value = UseMemoResult2 }, {
 					Nested = ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children)
 				}))
 			})

@@ -202,7 +202,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Cage kepala tidak 
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,{irrelevant_percent}% dari verteks cage luar yang dimodifikasi tidak mencakup aksesori. Sesuaikan cage agar lebih sesuai dengan bentuk aksesori.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} memiliki nilai UV yang salah. Terdapat {incorrect_uv_count} UV yang salah ({unreferenced_vertex_count} verteks tanpa referensi, {non_template_uv_count} UV yang bukan dari templat, {duplicate_mapping_count} pemetaan duplikat), {unmatched_template_count} verteks templat yang tidak sesuai."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} memiliki {degenerate_triangle_percent}% segitiga degenerasi.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Kepala dinamis memiliki masalah dengan kualitas ekspresinya. Mata kiri di layar (titik-titik merah di sisi kiri kepala di Plugin Visualisasi) tertutup: {left_eye_close}, mata kanan di layar (titik-titik biru di sisi kanan kepala di Plugin Visualisasi) tertutup: {right_eye_close}, mulut terbuka (titik-titik hijau di Plugin Visualisasi): {mouth_open}, senang: {is_happy}, sedih: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Konfigurasi sendi tidak terduga. Total sendi: {joint_number}, sendi tangan kiri: {left_hand_joint_number}, sendi tangan kanan: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} memiliki {num_small_volume_islands} mesh island kecil yang terputus dari {num_disconnected_components} total komponen. Hapus geometri yang mengambang.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} memiliki geometri non-manifold. Periksa apakah ada permukaan non-planar, permukaan yang saling berpotongan, atau tepi yang digunakan bersama oleh lebih dari 2 permukaan."
@@ -568,7 +567,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,untuk bermain
 CommonUI.Features.Label.CreateGames,
 CommonUI.Features.Label.DevSubs,Subscription
 CommonUI.Features.Label.Friends,Teman
-CommonUI.Features.Label.Game,Pengalaman Virtual
 CommonUI.Features.Label.Games,Game
 CommonUI.Features.Label.GiftCards,Beli Gift Card
 CommonUI.Features.Label.Groups,Komunitas
@@ -1129,7 +1127,7 @@ CoreScripts.InGameMenu.Report.Category.Description.Experience,Pengalaman virtual
 CoreScripts.InGameMenu.Report.Category.Description.Other,"Pengguna ini mengikuti saya, memakai baju ofensif, dll."
 CoreScripts.InGameMenu.Report.Category.Description.Text,Pengguna ini mengetik kata kasar di chat teks.
 CoreScripts.InGameMenu.Report.Category.Description.Voice,Pengguna ini berteriak sangat keras.
-CoreScripts.InGameMenu.Report.Category.Header.Experience,
+CoreScripts.InGameMenu.Report.Category.Header.Experience,Pengalaman Virtual
 CoreScripts.InGameMenu.Report.Category.Header.Other,
 CoreScripts.InGameMenu.Report.Category.Header.Text,Chat Teks
 CoreScripts.InGameMenu.Report.Category.Header.Voice,Chat Suara
@@ -2176,6 +2174,7 @@ Feature.Build.Action.DontAskAgain,Jangan tanya lagi
 Feature.Build.Action.DontShowAgain,Jangan tampilkan lagi
 Feature.Build.Action.EarnRobux,Dapatkan Robux
 Feature.Build.Action.Edit,Edit
+Feature.Build.Action.Files,File
 Feature.Build.Action.HideAutosaved,Sembunyikan yang disimpan otomatis
 Feature.Build.Action.KeepBuilding,
 Feature.Build.Action.ManageLimit,Kelola batas
@@ -2186,6 +2185,7 @@ Feature.Build.Action.NotifyMe,Beri saya notifikasi
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Buka pengaturan
 Feature.Build.Action.Options,Opsi
+Feature.Build.Action.Photos,Foto
 Feature.Build.Action.Play,Mainkan
 Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
@@ -3142,7 +3142,6 @@ Feature.Catalog.LabelCollectibles,Item Koleksi
 Feature.Catalog.LabelContentDeleted,Konten Dihapus
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Tidak Ada Reseller
-Feature.Catalog.LabelOffSale,Tidak Dijual
 Feature.Catalog.LabelPants,Celana
 Feature.Catalog.LabelPastDay,Hari Sebelumnya
 Feature.Catalog.LabelPastWeek,Minggu Lalu
@@ -3168,7 +3167,7 @@ Feature.Catalog.Message.HoldingPolicyL1,Pembelian dari penjualan kembali akan di
 Feature.Catalog.Message.HoldingPolicyL2,"Setelah pembelian, item orisinal akan ditahan hingga {purchaseDays} hari. Item tersebut hanya dapat dijual kembali setelah periode penahanan ini berakhir dan penjualan kembali akan memiliki masa penahanan hingga {resaleDays} hari. Hanya pengguna premium yang dapat menjual kembali item."
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,Tipe item menentukan aturan harga item
+Feature.Catalog.Message.PriceCouldBeDifferent,Kategori item menentukan aturan harga item
 Feature.Catalog.Message.ReportCatalogItemPhrase,Kamu dapat mengirim laporan kepada tim moderasi kami. Kami akan me-review item tersebut dan mengambil tindakan yang sesuai.
 Feature.Catalog.Message.ResaleFeePolicy,"Pendapatan dari semua transaksi Marketplace, termasuk penjualan kembali, dibagi antara Roblox dan pengguna yang terlibat di dalam transaksi. Untuk penjualan kembali, ini berarti ketika pengguna menyetujui harga yang ditetapkan, {yourSharePercent}% dari Robux yang mereka bayar akan diberikan kepada kamu sebagai penjual. {robloxFeePercent}% akan diberikan kepada Roblox dan pengguna lain, termasuk kreator item."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -4172,7 +4171,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Belum ada komentar
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Ada lebih banyak Moment untuk ditonton
 Feature.Moments.Label.Overview,Ikhtisar
-Feature.Moments.Label.Photos,Foto
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment dihapus
 Feature.Moments.Label.PostFeedbackModeratedBadge,Dimoderasi
 Feature.Moments.Label.PostFeedbackPostingBadge,Memosting...
@@ -4183,6 +4182,7 @@ Feature.Moments.Label.PostRemovedBody,Moment yang kamu posting bertentangan deng
 Feature.Moments.Label.PostedOnDate,Diposting pada {date}
 Feature.Moments.Label.PublishingRodeoBody,Ini tidak butuh waktu lama.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,Moment yang Direkomendasikan
 Feature.Moments.Label.ReportReason.BreaksRules,Postingan ini melanggar aturan
 Feature.Moments.Label.ReportReason.IntellectualProperty,Postingan ini melanggar hak kekayaan intelektual saya
 Feature.Moments.Label.ReportSubmittedBody,
@@ -5559,7 +5559,7 @@ InGame.InspectMenu.Description.SingleBundleNotice,Item ini bagian dari suatu bun
 InGame.InspectMenu.Label.Avatar,Avatar {PLAYER_NAME}
 InGame.InspectMenu.Label.Limited,
 InGame.InspectMenu.Label.LimitedItems,Item Terbatas
-InGame.InspectMenu.Label.Offsale,
+InGame.InspectMenu.Label.Offsale,Tidak Dijual
 InGame.InspectMenu.Label.Owned,
 InGame.InspectMenu.Label.OwnedItems,Item yang Dimiliki ({QUANTITY})
 InGame.InspectMenu.Label.PremiumOnly,Hanya Premium

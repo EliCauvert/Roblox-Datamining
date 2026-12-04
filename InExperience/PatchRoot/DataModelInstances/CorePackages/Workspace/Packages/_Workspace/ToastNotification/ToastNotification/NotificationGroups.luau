@@ -1,6 +1,6 @@
-﻿local NotificationTypeEnum = require(script.Parent.type).NotificationTypeEnum
-
-return {
+﻿local Parent = script.Parent
+local NotificationTypeEnum = require(Parent.type).NotificationTypeEnum
+local NotificationGroupsModule = {
 	ChatMessageGroup = {
 		NotificationTypeEnum.ChatNewMessage,
 		NotificationTypeEnum.SquadInvitation
@@ -14,3 +14,9 @@ return {
 	SquadNudgeInviteGroup = { NotificationTypeEnum.SquadNudgeInvite },
 	SquadStartPartyPromptGroup = { NotificationTypeEnum.SquadStartPartyPrompt }
 }
+
+if require(Parent.Parent.SharedFlags).FFlagAppChatEnableReactions then
+	table.insert(NotificationGroupsModule.ChatMessageGroup, NotificationTypeEnum.ChatMessageReaction)
+	table.insert(NotificationGroupsModule.ChatLandingNotificationsGroup, NotificationTypeEnum.ChatMessageReaction)
+end
+return NotificationGroupsModule

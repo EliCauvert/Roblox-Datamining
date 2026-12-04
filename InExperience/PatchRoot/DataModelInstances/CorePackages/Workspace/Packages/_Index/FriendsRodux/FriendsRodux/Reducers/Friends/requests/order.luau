@@ -1,9 +1,7 @@
 ﻿local FriendsRodux = script:FindFirstAncestor("FriendsRodux")
-local Parent = FriendsRodux.Parent
-local RoduxModule = require(Parent.Rodux)
+local RoduxModule = require(FriendsRodux.Parent.Rodux)
 local _ = require(FriendsRodux.roduxFriendsTypes)
-local FFlagAddFriendsRefreshRequestOrder = require(Parent.SharedFlags).FFlagAddFriendsRefreshRequestOrder
-local t = {}
+local config = { count = nil, requestsById = nil, lastCursor = nil }
 
 local function parkTrailingScores(p1, List)
 	local t = {}
@@ -12,9 +10,8 @@ local function parkTrailingScores(p1, List)
 		t[tostring(value.id)] = true
 	end
 	local List1 = {}
-	local Iterator = pairs
-	local RequestsById = p1 and p1.requestsById or {}
-	for UserId, Score in Iterator(RequestsById) do
+	local RequestsById = if p1 and p1.requestsById then p1.requestsById else {}
+	for UserId, Score in pairs(RequestsById) do
 		if not t[UserId] then
 			table.insert(List1, { userId = UserId, score = Score })
 		end
@@ -31,46 +28,36 @@ local function parkTrailingScores(p1, List)
 end
 
 return function(p2)
-	-- upvalues: RoduxModule (copy), t (copy), FFlagAddFriendsRefreshRequestOrder (copy), parkTrailingScores (copy)
-	return RoduxModule.createReducer(t, {
+	-- upvalues: RoduxModule (copy), config (copy), parkTrailingScores (copy)
+	return RoduxModule.createReducer(config, {
 		[p2.friendsNetworking.GetFriendRequests.Succeeded.name] = function(p3, p4)
-			-- upvalues: FFlagAddFriendsRefreshRequestOrder (upval), parkTrailingScores (upval)
-			local Amount = 0
+			-- upvalues: parkTrailingScores (upval)
+			local v1 = 0
+			local v2 = p3
 			
-			if FFlagAddFriendsRefreshRequestOrder and p4.queryArgs and p4.queryArgs.cursor == nil then
+			if p4.queryArgs and p4.queryArgs.cursor == nil then
 				local ParkTrailingScoresResult, ParkTrailingScoresResult2 = parkTrailingScores(p3, p4.responseBody.data)
-				p3 = { requestsById = ParkTrailingScoresResult }
-				Amount = ParkTrailingScoresResult2
+				v2 = { requestsById = ParkTrailingScoresResult }
+				v1 = ParkTrailingScoresResult2
 			end
-			local P5 = p3 or {}
-			local Count = P5.count or 0
-			local RequestsById = P5.requestsById or {}
+			local v3 = v2
+			local Count = v3.count or 0
+			local RequestsById = if v3.requestsById then v3.requestsById else {}
 			local Data = p4.responseBody.data
 			local NextPageCursor = p4.responseBody.nextPageCursor
 			
-			if NextPageCursor == P5.lastCursor and NextPageCursor ~= nil then
-				return P5
+			if NextPageCursor == v3.lastCursor and NextPageCursor ~= nil then
+				return v3
 			end
 			for i, entry in ipairs(Data) do
 				local NewCount = Count + i
 				
 				if not RequestsById[tostring(entry.id)] then
-					if FFlagAddFriendsRefreshRequestOrder then
-						RequestsById[tostring(entry.id)] = NewCount
-					elseif entry.isUnseen then
-						RequestsById[tostring(entry.id)] = -(tonumber((string.gsub(string.gsub(entry.friendRequest.sentAt, "%.%d+Z$", "Z"), "%D", ""))) or 0)
-					else
-						RequestsById[tostring(entry.id)] = NewCount
-					end
+					RequestsById[tostring(entry.id)] = NewCount
 				end
 			end
-			local NewCount = Count + #Data
-			
-			if FFlagAddFriendsRefreshRequestOrder then
-				NewCount += Amount
-			end
 			return {
-				count = NewCount,
+				count = Count + #Data + v1,
 				lastCursor = NextPageCursor,
 				requestsById = RequestsById
 			}

@@ -1,6 +1,4 @@
-﻿local Parent = script:FindFirstAncestor("GameJoinCard").Parent
-local TimeToInteractiveTracker = require(Parent.TimeToInteractiveTracker).TimeToInteractiveTracker
-local FFlagMobileGameJoinCardTTITracking = require(Parent.SharedFlags).FFlagMobileGameJoinCardTTITracking
+﻿local TimeToInteractiveTracker = require(script:FindFirstAncestor("GameJoinCard").Parent.TimeToInteractiveTracker).TimeToInteractiveTracker
 local EventName = {
 	MobileCardMounted = "MobileGameJoinCardOpened_Mounted",
 	MobileBannerMounted = "MobileGameJoinCardOpened_BannerLoaded",
@@ -16,23 +14,18 @@ return {
 	EventName = EventName,
 	Surface = Surface,
 	trackMobileCardClickStart = function()
-		-- upvalues: ScaledCurrentTime (ref), FFlagMobileGameJoinCardTTITracking (copy), TimeToInteractiveTracker (copy), EventName (copy), Surface (copy)
+		-- upvalues: ScaledCurrentTime (ref), TimeToInteractiveTracker (copy), EventName (copy), Surface (copy)
 		ScaledCurrentTime = tick() * 1000
-		
-		if FFlagMobileGameJoinCardTTITracking then
-			TimeToInteractiveTracker.trackStart(EventName.MobileCardMounted, true)
-			TimeToInteractiveTracker.updateMetadata(EventName.MobileCardMounted, {
-				category = "social_game_join_card",
-				page = Surface.MobileGameJoinCard
-			})
-			TimeToInteractiveTracker.trackStart(EventName.MobileBannerMounted, true)
-			TimeToInteractiveTracker.updateMetadata(EventName.MobileBannerMounted, {
-				category = "social_game_join_card",
-				page = Surface.MobileGameJoinCard
-			})
-			
-			return
-		end
+		TimeToInteractiveTracker.trackStart(EventName.MobileCardMounted, true)
+		TimeToInteractiveTracker.updateMetadata(EventName.MobileCardMounted, {
+			category = "social_game_join_card",
+			page = Surface.MobileGameJoinCard
+		})
+		TimeToInteractiveTracker.trackStart(EventName.MobileBannerMounted, true)
+		TimeToInteractiveTracker.updateMetadata(EventName.MobileBannerMounted, {
+			category = "social_game_join_card",
+			page = Surface.MobileGameJoinCard
+		})
 	end,
 	consumeMobileCardClickStartMs = function()
 		-- upvalues: ScaledCurrentTime (ref)
@@ -42,39 +35,23 @@ return {
 		return ScaledCurrentTime1
 	end,
 	trackCardMounted = function()
-		-- upvalues: FFlagMobileGameJoinCardTTITracking (copy), TimeToInteractiveTracker (copy), EventName (copy)
-		if FFlagMobileGameJoinCardTTITracking then
-			TimeToInteractiveTracker.trackEnd(EventName.MobileCardMounted)
-			
-			return
-		end
+		-- upvalues: TimeToInteractiveTracker (copy), EventName (copy)
+		TimeToInteractiveTracker.trackEnd(EventName.MobileCardMounted)
 	end,
 	trackBannerLoaded = function()
-		-- upvalues: FFlagMobileGameJoinCardTTITracking (copy), TimeToInteractiveTracker (copy), EventName (copy)
-		if FFlagMobileGameJoinCardTTITracking then
-			TimeToInteractiveTracker.trackEnd(EventName.MobileBannerMounted)
-			
-			return
-		end
+		-- upvalues: TimeToInteractiveTracker (copy), EventName (copy)
+		TimeToInteractiveTracker.trackEnd(EventName.MobileBannerMounted)
 	end,
 	trackPeopleListClickStart = function()
-		-- upvalues: FFlagMobileGameJoinCardTTITracking (copy), TimeToInteractiveTracker (copy), EventName (copy), Surface (copy)
-		if FFlagMobileGameJoinCardTTITracking then
-			TimeToInteractiveTracker.trackStart(EventName.PeopleListMounted, true)
-			TimeToInteractiveTracker.updateMetadata(EventName.PeopleListMounted, {
-				category = "social_game_join_card",
-				page = Surface.PeopleListContextualMenu
-			})
-			
-			return
-		end
+		-- upvalues: TimeToInteractiveTracker (copy), EventName (copy), Surface (copy)
+		TimeToInteractiveTracker.trackStart(EventName.PeopleListMounted, true)
+		TimeToInteractiveTracker.updateMetadata(EventName.PeopleListMounted, {
+			category = "social_game_join_card",
+			page = Surface.PeopleListContextualMenu
+		})
 	end,
 	trackPeopleListMounted = function()
-		-- upvalues: FFlagMobileGameJoinCardTTITracking (copy), TimeToInteractiveTracker (copy), EventName (copy)
-		if FFlagMobileGameJoinCardTTITracking then
-			TimeToInteractiveTracker.trackEnd(EventName.PeopleListMounted)
-			
-			return
-		end
+		-- upvalues: TimeToInteractiveTracker (copy), EventName (copy)
+		TimeToInteractiveTracker.trackEnd(EventName.PeopleListMounted)
 	end
 }

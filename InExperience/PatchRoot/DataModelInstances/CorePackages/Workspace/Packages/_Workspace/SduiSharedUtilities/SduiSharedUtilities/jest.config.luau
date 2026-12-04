@@ -3,7 +3,11 @@
 return {
 	displayName = "SduiSharedUtilities",
 	testMatch = { "**/*.test" },
-	testPathIgnorePatterns = { "SduiPageAnalytics.test", "createSduiApiStore.test" },
+	testPathIgnorePatterns = {
+		"SduiPageAnalytics.test",
+		"createSduiApiStore.test",
+		"captureScreenshotToShareableFileAsync.test"
+	},
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.LogHandler,
 		JestConfigsModule.setupFiles.UIBloxInitializer,

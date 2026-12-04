@@ -5,9 +5,12 @@ local HttpModule = require(Parent.Http)
 local _ = require(Parent.React)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
 local AbuseReportModule = require(InterstitialAdPlayer.AbuseReport)
+local FFlagLuaAppInterstitialAdEndCardModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdEndCard)
 local MeasurementTelemetryModule = require(InterstitialAdPlayer.MeasurementTelemetry)
+local PlusUpsellModule = require(InterstitialAdPlayer.PlusUpsell)
 local _ = require(InterstitialAdPlayer.types)
 local LuaAppInterstitialAdLearnMoreUrl = game:DefineFastString("LuaAppInterstitialAdLearnMoreUrl", "")
+local FFlagLuaAppInterstitialAdPlusUpsellModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsell)
 local Text = HttpModule.Url.APIS_URL .. "abuse-reporting/v1/abuse-report"
 local config = {
 	eventName = "InterstitialAdReportSentCounter",
@@ -20,6 +23,18 @@ local config1 = {
 	description = "\t\tCounts the interstitial ad's abuse reports that could not be filed.\n\t\tCustom field \"stage\" is where it failed: user (not signed in), encode or http.\n\t",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 11, 19 }
+}
+local config2 = {
+	eventName = "InterstitialAdPlusUpsellCounter",
+	description = "\t\tCounts what the interstitial ad's Plus upsell did, so its chip and menu item can be told apart and given rates.\n\t\tCustom field \"action\": chip_shown (once per ad), chip_tapped, menu_tapped or subscribed.\n\t\tCustom field \"source\", with subscribed only: chip or menu, what the upsell the user subscribed in was opened from.\n\t",
+	backends = { "RobloxTelemetryCounter" },
+	lastUpdated = { 26, 12, 2 }
+}
+local config3 = {
+	eventName = "InterstitialAdPlusUpsellUnexpectedCounter",
+	description = "\t\tCounts what the interstitial ad's Plus upsell did that the player doesn't expect.\n\t\tCustom field \"outcome\": open_failed (the upsell couldn't open) or the flow's complete reason when it isn't one the\n\t\tplayer handles (UpsellPurchaseFailed, which skipping the purchase result rules out, or a new reason).\n\t",
+	backends = { "RobloxTelemetryCounter" },
+	lastUpdated = { 26, 12, 2 }
 }
 
 local function readAppPolicy(MemStorageService, HttpService, p1)
@@ -37,13 +52,64 @@ local function readAppPolicy(MemStorageService, HttpService, p1)
 	end
 end
 
+local function plusUpsellDeps(HttpService, TelemetryService)
+	-- upvalues: HttpModule (copy), Parent (copy), config2 (copy), config3 (copy)
+	local RequestInternalWrapperResult = HttpModule.NetworkLayers.requestInternalWrapper(HttpService)
+	
+	return {
+		request = function(Text)
+			-- upvalues: RequestInternalWrapperResult (copy), HttpModule (upval)
+			local v1, v2 = RequestInternalWrapperResult(HttpModule.Url.APIS_URL .. Text, "GET"):await()
+			
+			return if v1 then v2 else nil
+		end,
+		openUpsell = function(p1, Callback)
+			-- upvalues: Parent (upval)
+			local RobloxSubscriptionPurchaseAppModule = require(Parent.RobloxSubscriptionPurchaseApp)
+			local RobloxSubscriptionFlowCompleteReason = RobloxSubscriptionPurchaseAppModule.RobloxSubscriptionFlowCompleteReason
+			local config = {
+				[RobloxSubscriptionFlowCompleteReason.UpsellPurchaseSucceeded] = "Succeeded",
+				[RobloxSubscriptionFlowCompleteReason.UpsellDismissed] = "Dismissed",
+				[RobloxSubscriptionFlowCompleteReason.UpsellPurchaseAttempted] = "Attempted"
+			}
+			
+			return RobloxSubscriptionPurchaseAppModule.initiateRobloxSubscriptionPurchase(nil, {
+				onFlowComplete = function(p2)
+					-- upvalues: Callback (copy), config (copy)
+					Callback(config[p2] or tostring(p2))
+				end
+			}, p1, RobloxSubscriptionPurchaseAppModule.SurfaceName.Unspecified, RobloxSubscriptionPurchaseAppModule.SurfaceContext.InGame, { skipWaitingForPurchaseResult = true })
+		end,
+		wait = function(Duration)
+			task.wait(Duration)
+		end,
+		spawn = function(Callback)
+			task.spawn(Callback)
+		end,
+		count = function(Action, Source)
+			-- upvalues: TelemetryService (copy), config2 (upval)
+			pcall(function()
+				-- upvalues: TelemetryService (upval), config2 (upval), Action (copy), Source (copy)
+				TelemetryService:LogCounter(config2, { customFields = { action = Action, source = Source } }, 1)
+			end)
+		end,
+		countUnexpected = function(Outcome)
+			-- upvalues: TelemetryService (copy), config3 (upval)
+			pcall(function()
+				-- upvalues: TelemetryService (upval), config3 (upval), Outcome (copy)
+				TelemetryService:LogCounter(config3, { customFields = { outcome = Outcome } }, 1)
+			end)
+		end
+	}
+end
+
 local function nowMs()
 	return DateTime.now().UnixTimestampMillis
 end
 
 return {
 	default = function()
-		-- upvalues: HttpModule (copy), LuaAppInterstitialAdLearnMoreUrl (copy), config (copy), config1 (copy), AbuseReportModule (copy), Text (copy), readAppPolicy (copy), UniversalAppPolicyModule (copy), nowMs (copy), MeasurementTelemetryModule (copy), VideoPlayerModule (copy)
+		-- upvalues: HttpModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), plusUpsellDeps (copy), LuaAppInterstitialAdLearnMoreUrl (copy), config (copy), config1 (copy), AbuseReportModule (copy), Text (copy), readAppPolicy (copy), UniversalAppPolicyModule (copy), nowMs (copy), PlusUpsellModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), MeasurementTelemetryModule (copy), VideoPlayerModule (copy)
 		local BrowserService = game:GetService("BrowserService")
 		local ContentProvider = game:GetService("ContentProvider")
 		local HttpService = game:GetService("HttpService")
@@ -54,6 +120,7 @@ return {
 		local WebViewService = game:GetService("WebViewService")
 		local RequestInternalWrapperResult = HttpModule.NetworkLayers.requestInternalWrapper(HttpService)
 		local WebViewServiceEngineFeature = game:GetEngineFeature("WebViewService")
+		local PlusUpsellDepsResult = if FFlagLuaAppInterstitialAdPlusUpsellModule then plusUpsellDeps(HttpService, TelemetryService) else nil
 		
 		return {
 			heartbeat = game:GetService("RunService").Heartbeat,
@@ -156,6 +223,29 @@ return {
 				return if AppPolicy == nil or UniversalAppPolicyModule.AppFeaturePolicies(AppPolicy).getShowIllegalContentReportingUI() then `{HttpModule.Url.BASE_URL}illegal-content-reporting?contentURL={HttpService:UrlEncode(`{HttpModule.Url.CREATOR_HUB_URL}store/asset/{p1}`)}` else nil
 			end,
 			nowMs = nowMs,
+			offersPlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then function(p1: number): boolean
+				-- upvalues: readAppPolicy (upval), MemStorageService (copy), HttpService (copy), UniversalAppPolicyModule (upval), PlusUpsellModule (upval), PlusUpsellDepsResult (copy)
+				if p1 <= 0 then
+					return false
+				else
+					local AppPolicy = readAppPolicy(MemStorageService, HttpService, p1)
+					
+					return (AppPolicy == nil or not UniversalAppPolicyModule.AppFeaturePolicies(AppPolicy).getDisableBlackbirdEntrypoints()) and PlusUpsellModule.isSubscriber(PlusUpsellDepsResult) == false
+				end
+			end else nil,
+			openPlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then function(p1, p2, p3)
+				-- upvalues: PlusUpsellModule (upval), PlusUpsellDepsResult (copy)
+				return PlusUpsellModule.open(PlusUpsellDepsResult, p1, p2, p3)
+			end else nil,
+			countPlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then PlusUpsellDepsResult.count else nil,
+			gameName = if FFlagLuaAppInterstitialAdEndCardModule then function(AssetId)
+				local Success, Result = pcall(function()
+					-- upvalues: AssetId (copy)
+					return game:GetService("MarketplaceService"):GetProductInfoAsync(AssetId)
+				end)
+				
+				return if Success and Result and typeof(Result.Name) == "string" and Result.Name ~= "" then Result.Name else nil
+			end else nil,
 			sink = MeasurementTelemetryModule.createSink(TelemetryService, nowMs),
 			VideoDisplay = VideoPlayerModule.VideoDisplay
 		}

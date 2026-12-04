@@ -1,0 +1,1 @@
+﻿return game:DefineFastFlag("LuaAppInterstitialAdPlayerR1", false)

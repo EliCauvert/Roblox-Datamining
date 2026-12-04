@@ -16,6 +16,7 @@ return {
 	isVideoEligibleForPlayability = require(script.isVideoEligibleForPlayability),
 	RoundIconButton = require(script.RoundIconButton),
 	useCanDevicePlayVideoPreview = require(script.useCanDevicePlayVideoPreview),
+	useExclusiveVideoPlayback = if require(script.Parent.SharedFlags).FFlagPromptsVideoSheetSupport then require(script.useExclusiveVideoPlayback) else nil,
 	useFeedVideoPlaybackContext = require(script.useFeedVideoPlaybackContext),
 	useTagAsViewportAutoplayCandidate = require(script.useTagAsViewportAutoplayCandidate),
 	ReadingOrderPosition = require(script.ReadingOrderPosition),

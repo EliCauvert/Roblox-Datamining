@@ -94,7 +94,10 @@ return function(p1, EventContext, p2, Tbl)
 		end
 		TelemetryService:LogEvent(Config, {
 			eventContext = EventContext,
-			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+			standardizedFields = {
+				Enum.TelemetryStandardizedField.AddSessionInfo,
+				Enum.TelemetryStandardizedField.AddOsInfo
+			},
 			customFields = Tbl,
 			legacyOverrideTargetForEventIngest = GetPlatformTargetFunction()
 		})
@@ -111,7 +114,10 @@ return function(p1, EventContext, p2, Tbl)
 		end
 		TelemetryService:LogEvent(Config1, {
 			eventContext = EventContext,
-			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+			standardizedFields = {
+				Enum.TelemetryStandardizedField.AddSessionInfo,
+				Enum.TelemetryStandardizedField.AddOsInfo
+			},
 			customFields = Copy,
 			legacyOverrideTargetForEventIngest = GetPlatformTargetFunction()
 		})

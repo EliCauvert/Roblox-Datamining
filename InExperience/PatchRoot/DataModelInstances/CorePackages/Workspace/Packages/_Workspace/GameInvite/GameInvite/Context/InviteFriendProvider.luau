@@ -7,7 +7,6 @@ local RoactUtilsModule = require(Parent1.RoactUtils)
 local InviteFriendContext = FriendsMenuModule.InviteFriendContext
 local InviteStatus = FriendsMenuModule.InviteStatus
 local GameInviteAnalyticsManagerModule = require(Parent.analytics.GameInviteAnalyticsManager)
-local FFlagGameInviteSpaceSendsModule = require(Parent.Flags.FFlagGameInviteSpaceSends)
 local SpacedSenderModule = require(Parent.utils.spacedSender)
 local ThrottleFunction = require(Parent1.NotificationsCommon).Throttle
 local ReceivedUserInviteStatusModule = require(Parent.State.Actions.ReceivedUserInviteStatus)
@@ -22,7 +21,7 @@ local FFlagUseSignalsForGameInvitesStatus = SharedFlagsModule.FFlagUseSignalsFor
 local GetGameInvitesStatusStore = if FFlagUseSignalsForGameInvitesStatus then require(Parent1.NotificationsCommon).GetGameInvitesStatusStore else nil
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), FFlagUseSignalsForGameInvitesStatus (copy), UseSignalStateFunction (copy), GetGameInvitesStatusStore (copy), UseSelectorFunction (copy), GetFFlagFriendsMenuDummyLoadingFriendsFixFunction (copy), InviteStatus (copy), ReceivedUserInviteStatusModule (copy), GameInviteAnalyticsManagerModule (copy), PostSendExperienceInviteModule (copy), NetworkImpl (copy), FFlagGameInviteSpaceSendsModule (copy), SpacedSenderModule (copy), Players (copy), ThrottleFunction (copy), InviteFriendContext (copy)
+	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), FFlagUseSignalsForGameInvitesStatus (copy), UseSignalStateFunction (copy), GetGameInvitesStatusStore (copy), UseSelectorFunction (copy), GetFFlagFriendsMenuDummyLoadingFriendsFixFunction (copy), InviteStatus (copy), ReceivedUserInviteStatusModule (copy), GameInviteAnalyticsManagerModule (copy), PostSendExperienceInviteModule (copy), NetworkImpl (copy), SpacedSenderModule (copy), Players (copy), ThrottleFunction (copy), InviteFriendContext (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRefResult = ReactModule.useRef(0)
 	local UseSignalStateResult = if FFlagUseSignalsForGameInvitesStatus then UseSignalStateFunction(GetGameInvitesStatusStore(false).getGameInvitesStatus) else UseSelectorFunction(function(p2)
@@ -32,7 +31,7 @@ return function(p1)
 	return ReactModule.createElement(InviteFriendContext.Provider, {
 		value = {
 			inviteSingleFriend = ThrottleFunction(function(Recipient_user_id, Recipient_row_number: number)
-				-- upvalues: UseRefResult (copy), GetFFlagFriendsMenuDummyLoadingFriendsFixFunction (upval), UseSignalStateResult (copy), InviteStatus (upval), p1 (copy), FFlagUseSignalsForGameInvitesStatus (upval), GetGameInvitesStatusStore (upval), UseDispatchResult (copy), ReceivedUserInviteStatusModule (upval), GameInviteAnalyticsManagerModule (upval), PostSendExperienceInviteModule (upval), NetworkImpl (upval), FFlagGameInviteSpaceSendsModule (upval), SpacedSenderModule (upval), Players (upval)
+				-- upvalues: UseRefResult (copy), GetFFlagFriendsMenuDummyLoadingFriendsFixFunction (upval), UseSignalStateResult (copy), InviteStatus (upval), p1 (copy), FFlagUseSignalsForGameInvitesStatus (upval), GetGameInvitesStatusStore (upval), UseDispatchResult (copy), ReceivedUserInviteStatusModule (upval), GameInviteAnalyticsManagerModule (upval), PostSendExperienceInviteModule (upval), NetworkImpl (upval), SpacedSenderModule (upval), Players (upval)
 				UseRefResult.current = math.max(Recipient_row_number, UseRefResult.current)
 				
 				if GetFFlagFriendsMenuDummyLoadingFriendsFixFunction() and (not Recipient_user_id or Recipient_user_id == "" or not tonumber(Recipient_user_id) or tonumber(Recipient_user_id) == 0) then return end
@@ -67,12 +66,10 @@ return function(p1)
 					else
 						UseDispatchResult(ReceivedUserInviteStatusModule(Recipient_user_id, InviteStatus.Pending))
 					end
-					local function v25()
+					SpacedSenderModule.send(function()
 						-- upvalues: PostSendExperienceInviteModule (upval), NetworkImpl (upval), Recipient_user_id (copy), Text (ref), p1 (upval)
 						return PostSendExperienceInviteModule(NetworkImpl, Recipient_user_id, Text, p1.trigger, p1.inviteMessageId, p1.launchData)
-					end
-					
-					;(if FFlagGameInviteSpaceSendsModule then SpacedSenderModule.send(v25) else PostSendExperienceInviteModule(NetworkImpl, Recipient_user_id, Text, p1.trigger, p1.inviteMessageId, p1.launchData)):andThen(function(Result)
+					end):andThen(function(Result)
 						-- upvalues: Players (upval), Recipient_user_id (copy), GameInviteAnalyticsManagerModule (upval), p1 (upval), FFlagUseSignalsForGameInvitesStatus (upval), GetGameInvitesStatusStore (upval), InviteStatus (upval), UseDispatchResult (upval), ReceivedUserInviteStatusModule (upval)
 						GameInviteAnalyticsManagerModule:onActivatedInviteSent(Players.LocalPlayer.UserId, Result.conversationId, { Recipient_user_id }, p1.rootPlaceId, p1.universeId)
 						

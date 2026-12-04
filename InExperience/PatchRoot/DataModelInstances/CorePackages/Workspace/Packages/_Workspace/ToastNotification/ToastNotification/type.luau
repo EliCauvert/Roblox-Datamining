@@ -62,6 +62,7 @@ return {
 	NotificationTypeEnum = {
 		CallReceived = "CallReceived",
 		ChatNewMessage = "ChatNewMessage",
+		ChatMessageReaction = "ChatMessageReaction",
 		ExperienceInvitation = "ExperienceInvitation",
 		ScheduledSquadReminder = "ScheduledSquadReminder",
 		ScheduledSquadHappeningNow = "ScheduledSquadHappeningNow",
@@ -78,7 +79,8 @@ return {
 		ClientNotification = "ClientNotification",
 		FriendRequestReceived = "FriendRequestReceived",
 		SecurityAlert = "SecurityAlert",
-		VoiceCallReceived = "VoiceCallReceived"
+		VoiceCallReceived = "VoiceCallReceived",
+		PresenceOnlineToast = "PresenceOnlineToast"
 	},
 	SnoozeActionEnum = { Mute = "Mute", Unmute = "Unmute" }
 }

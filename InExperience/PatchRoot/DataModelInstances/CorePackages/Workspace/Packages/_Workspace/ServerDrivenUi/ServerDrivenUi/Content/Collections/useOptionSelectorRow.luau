@@ -6,6 +6,7 @@ local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiComponentType = SduiCoreSystemModule.SduiComponentType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiVariableItemWidthCarouselModule = require(ServerDrivenUi.Content.Collections.SduiVariableItemWidthCarousel)
+local FFlagSduiOptionSelectorFeed = require(Parent.SharedFlags).FFlagSduiOptionSelectorFeed
 local FFlagSduiOptionImpressionsEventName = require(Parent.SharedFlags).FFlagSduiOptionImpressionsEventName
 local FFlagSduiOptionSelectorHeaderComponent = require(Parent.SharedFlags).FFlagSduiOptionSelectorHeaderComponent
 local FFlagSduiSearchGuidedPills = require(Parent.SharedFlags).FFlagSduiSearchGuidedPills
@@ -13,18 +14,18 @@ local FFlagSduiChartsSortDetailGenreFilter = require(Parent.SharedFlags).FFlagSd
 local FFlagSduiOptionSelectorAnchorTag = require(Parent.SharedFlags).FFlagSduiOptionSelectorAnchorTag
 local FFlagSduiOptionSelectorSkipSelectedRefresh = require(Parent.SharedFlags).FFlagSduiOptionSelectorSkipSelectedRefresh
 
-return function(p1)
-	-- upvalues: ReactModule (copy), SduiErrorType (copy), SduiComponentType (copy), FFlagSduiOptionSelectorSkipSelectedRefresh (copy), FFlagSduiChartsSortDetailGenreFilter (copy), FFlagSduiSearchGuidedPills (copy), FFlagSduiOptionSelectorAnchorTag (copy), CryoModule (copy), SduiVariableItemWidthCarouselModule (copy), FFlagSduiOptionImpressionsEventName (copy), FFlagSduiOptionSelectorHeaderComponent (copy)
+return function(p1, p2)
+	-- upvalues: ReactModule (copy), FFlagSduiOptionSelectorFeed (copy), SduiErrorType (copy), SduiComponentType (copy), FFlagSduiOptionSelectorSkipSelectedRefresh (copy), FFlagSduiChartsSortDetailGenreFilter (copy), FFlagSduiSearchGuidedPills (copy), FFlagSduiOptionSelectorAnchorTag (copy), CryoModule (copy), SduiVariableItemWidthCarouselModule (copy), FFlagSduiOptionImpressionsEventName (copy), FFlagSduiOptionSelectorHeaderComponent (copy)
 	local SduiContext = p1.sduiContext
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
-	local UseStateResult1 = UseStateResult or p1.selectedOption
+	local PendingOption = (if FFlagSduiOptionSelectorFeed and p2 then p2.pendingOption else nil) or (UseStateResult or p1.selectedOption)
 	local UseRefResult = ReactModule.useRef(0)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(nil)
 	end, { p1.selectedOption })
 	local UseResult = ReactModule.useCallback(function(SelectedOption)
-		-- upvalues: SduiContext (copy), SduiErrorType (upval), SduiComponentType (upval), FFlagSduiOptionSelectorSkipSelectedRefresh (upval), UseStateResult1 (copy), UseStateResult (copy), FFlagSduiChartsSortDetailGenreFilter (upval), FFlagSduiSearchGuidedPills (upval), UseStateResult2 (copy), UseRefResult (copy), p1 (copy)
+		-- upvalues: SduiContext (copy), SduiErrorType (upval), SduiComponentType (upval), FFlagSduiOptionSelectorSkipSelectedRefresh (upval), PendingOption (copy), UseStateResult (copy), FFlagSduiChartsSortDetailGenreFilter (upval), FFlagSduiSearchGuidedPills (upval), FFlagSduiOptionSelectorFeed (upval), p2 (copy), UseStateResult2 (copy), UseRefResult (copy), p1 (copy)
 		if typeof(SelectedOption) ~= "string" or SelectedOption == "" then
 			SduiContext.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 				propName = "optionId",
@@ -34,24 +35,28 @@ return function(p1)
 			
 			return
 		end
-		if (if FFlagSduiOptionSelectorSkipSelectedRefresh then UseStateResult1 else UseStateResult) == SelectedOption then return end
+		if (if FFlagSduiOptionSelectorSkipSelectedRefresh then PendingOption else UseStateResult) == SelectedOption then return end
+		local FFlagSduiChartsSortDetailGenreFilter1 = FFlagSduiChartsSortDetailGenreFilter or (FFlagSduiSearchGuidedPills or FFlagSduiOptionSelectorFeed and p2 ~= nil)
 		local Current = nil
 		
-		if not FFlagSduiChartsSortDetailGenreFilter and not FFlagSduiSearchGuidedPills then
+		if not FFlagSduiChartsSortDetailGenreFilter1 then
 			UseStateResult2(SelectedOption)
 			UseRefResult.current += 1
 			Current = UseRefResult.current
 		end
-		local OnOptionActivatedResult = p1.onOptionActivated(nil, nil, { selectedOption = SelectedOption })
+		local ActivateResult = if FFlagSduiOptionSelectorFeed and p2 then p2.activate(function()
+			-- upvalues: p1 (upval), SelectedOption (copy)
+			return p1.onOptionActivated(nil, nil, { selectedOption = SelectedOption })
+		end, SelectedOption) else p1.onOptionActivated(nil, nil, { selectedOption = SelectedOption })
 		
-		if FFlagSduiChartsSortDetailGenreFilter or FFlagSduiSearchGuidedPills then
-			if OnOptionActivatedResult == nil then return end
+		if FFlagSduiChartsSortDetailGenreFilter1 then
+			if ActivateResult == nil then return end
 			UseStateResult2(SelectedOption)
 			UseRefResult.current += 1
 			Current = UseRefResult.current
 		end
-		if typeof(OnOptionActivatedResult) == "table" and typeof(OnOptionActivatedResult.finally) == "function" then
-			OnOptionActivatedResult:finally(function()
+		if typeof(ActivateResult) == "table" and typeof(ActivateResult.finally) == "function" then
+			ActivateResult:finally(function()
 				-- upvalues: UseRefResult (upval), Current (ref), UseStateResult2 (upval)
 				if UseRefResult.current == Current then
 					UseStateResult2(nil)
@@ -68,14 +73,14 @@ return function(p1)
 			UseStateResult2(nil)
 		end
 	end, {
-		p1.onOptionActivated,
-		SduiContext,
+		p1.onOptionActivated, SduiContext,
 		if FFlagSduiOptionSelectorSkipSelectedRefresh then nil else UseStateResult,
 		UseRefResult,
-		if FFlagSduiOptionSelectorSkipSelectedRefresh then UseStateResult1 else nil
+		if FFlagSduiOptionSelectorSkipSelectedRefresh then PendingOption else nil,
+		if FFlagSduiOptionSelectorFeed then p2 else nil
 	})
 	local UseMemoResult, UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), SduiContext (copy), SduiErrorType (upval), SduiComponentType (upval), FFlagSduiOptionSelectorAnchorTag (upval), CryoModule (upval), UseStateResult1 (copy), UseResult (copy)
+		-- upvalues: p1 (copy), SduiContext (copy), SduiErrorType (upval), SduiComponentType (upval), FFlagSduiOptionSelectorAnchorTag (upval), CryoModule (upval), PendingOption (copy), UseResult (copy)
 		if not p1.optionItemConfigs or not p1.optionsData then
 			SduiContext.dependencies.logger.reportError(SduiErrorType.InvalidProps, {
 				componentType = SduiComponentType.OptionSelectorCollection,
@@ -97,7 +102,7 @@ return function(p1)
 			end
 			local Copy = table.clone(optionItemConfig)
 			Copy.props = CryoModule.Dictionary.join(optionItemConfig.props or {}, {
-				isChecked = Id ~= nil and Id == UseStateResult1,
+				isChecked = Id ~= nil and Id == PendingOption,
 				onActivated = function()
 					-- upvalues: UseResult (upval), Id (copy)
 					UseResult(Id)
@@ -113,18 +118,18 @@ return function(p1)
 	end, {
 		p1.optionItemConfigs,
 		p1.optionsData,
-		UseStateResult1,
+		PendingOption,
 		UseResult
 	})
 	
 	return ReactModule.createElement(SduiVariableItemWidthCarouselModule, {
-		layoutOrder = 1,
 		sideMargin = 0,
 		sduiContext = SduiContext,
 		analyticsContext = p1.analyticsContext,
 		componentConfig = p1.componentConfig,
 		debugName = if p1.debugName then `{p1.debugName}.OptionSelector` else nil,
 		index = p1.index,
+		layoutOrder = FFlagSduiOptionSelectorFeed and p1.layoutOrder or 1,
 		impressionEventName = if FFlagSduiOptionImpressionsEventName then p1.optionImpressionEventName else nil,
 		skipItemImpressionsLog = if FFlagSduiOptionImpressionsEventName then p1.skipOptionItemImpressionsLog else nil,
 		scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
@@ -139,6 +144,7 @@ return function(p1)
 		itemPadding = p1.itemPadding,
 		scrollButtonsEnabled = p1.scrollButtonsEnabled,
 		headerComponent = if FFlagSduiOptionSelectorHeaderComponent then p1.headerComponent else nil,
-		title = p1.title
+		title = p1.title,
+		subtitle = if FFlagSduiOptionSelectorFeed then p1.subtitle else nil
 	}), UseStateResult ~= nil
 end

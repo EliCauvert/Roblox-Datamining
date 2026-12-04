@@ -1,16 +1,32 @@
-﻿local Parent = script:FindFirstAncestor("GenericChallenges").Parent
+﻿local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
+local Parent = GenericChallenges.Parent
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.HttpClient)
 local IsChallengeHttpResponseModule = require(script.Parent.IsChallengeHttpResponse)
 local InterceptChallengeModule = require(script.Parent.InterceptChallenge)
+local ChallengeErrorModule = require(script.Parent.ChallengeError)
+local ErrorKindModule = require(GenericChallenges.Types.ErrorKind)
+local FFlagExternalIdentityAccessChallengeSupportModule = require(script.Parent.Flags.FFlagExternalIdentityAccessChallengeSupport)
+
+local function _(Tbl, p1)
+	-- upvalues: FFlagExternalIdentityAccessChallengeSupportModule (copy), ChallengeErrorModule (copy), ErrorKindModule (copy)
+	if FFlagExternalIdentityAccessChallengeSupportModule then
+		local Copy = table.clone(Tbl)
+		Copy.challengeErrorKind = ErrorKindModule.toRawValue(if ChallengeErrorModule.match(p1) then p1.kind else ErrorKindModule.Unknown)
+		
+		return Copy
+	else
+		return Tbl
+	end
+end
 
 return function(p1, p2)
-	-- upvalues: InterceptChallengeModule (copy), PromiseModule (copy), IsChallengeHttpResponseModule (copy)
-	local P1 = p2 or InterceptChallengeModule
+	-- upvalues: InterceptChallengeModule (copy), PromiseModule (copy), IsChallengeHttpResponseModule (copy), FFlagExternalIdentityAccessChallengeSupportModule (copy), ChallengeErrorModule (copy), ErrorKindModule (copy)
+	local P2 = p2 or InterceptChallengeModule
 	
 	return {
 		request = function(Tbl, Callback)
-			-- upvalues: PromiseModule (upval), p1 (copy), IsChallengeHttpResponseModule (upval), P1 (copy)
+			-- upvalues: PromiseModule (upval), p1 (copy), IsChallengeHttpResponseModule (upval), P2 (copy), FFlagExternalIdentityAccessChallengeSupportModule (upval), ChallengeErrorModule (upval), ErrorKindModule (upval)
 			local Flag = false
 			local Flag1 = false
 			local RequestResult = nil
@@ -42,16 +58,16 @@ return function(p1, p2)
 				end)
 			end
 			
-			RequestResult = p1.request(Tbl, function(p4, p5)
-				-- upvalues: RequestResult (ref), Flag (ref), Flag1 (ref), Callback (copy), IsChallengeHttpResponseModule (upval), P1 (upval), retryWithChallengeHeaders (copy)
+			RequestResult = p1.request(Tbl, function(p4, Tbl)
+				-- upvalues: RequestResult (ref), Flag (ref), Flag1 (ref), Callback (copy), IsChallengeHttpResponseModule (upval), P2 (upval), retryWithChallengeHeaders (copy), FFlagExternalIdentityAccessChallengeSupportModule (upval), ChallengeErrorModule (upval), ErrorKindModule (upval)
 				RequestResult = nil
 				
 				if Flag then return end
 				if p4 then
-					local Headers = p5.headers
+					local Headers = Tbl.headers
 					
-					if Headers and IsChallengeHttpResponseModule(p5.statusCode, Headers) then
-						local Success, Result = pcall(P1, {
+					if Headers and IsChallengeHttpResponseModule(Tbl.statusCode, Headers) then
+						local Success, Result = pcall(P2, {
 							rawResponseHeaders = Headers,
 							retryRequestCallback = retryWithChallengeHeaders
 						})
@@ -67,33 +83,49 @@ return function(p1, p2)
 									Flag1 = true
 									Callback(Success, Response)
 								end
-							end):catch(function()
-								-- upvalues: p4 (copy), p5 (copy), Flag (upval), Flag1 (upval), Callback (upval)
+							end):catch(function(Err)
+								-- upvalues: p4 (copy), Tbl (copy), FFlagExternalIdentityAccessChallengeSupportModule (upval), ChallengeErrorModule (upval), ErrorKindModule (upval), Flag (upval), Flag1 (upval), Callback (upval)
+								local Tbl1 = nil
+								if FFlagExternalIdentityAccessChallengeSupportModule then
+									local Copy = table.clone(Tbl)
+									Copy.challengeErrorKind = ErrorKindModule.toRawValue(if ChallengeErrorModule.match(Err) then Err.kind else ErrorKindModule.Unknown)
+									Tbl1 = Copy
+								else
+									Tbl1 = Tbl
+								end
 								if not Flag then
 									if Flag1 then return end
 									Flag1 = true
-									Callback(p4, p5)
+									Callback(p4, Tbl1)
 								end
 							end)
 							
 							return
 						end
+						local Tbl1 = nil
+						if FFlagExternalIdentityAccessChallengeSupportModule then
+							local Copy = table.clone(Tbl)
+							Copy.challengeErrorKind = ErrorKindModule.toRawValue(if ChallengeErrorModule.match(nil) then (nil).kind else ErrorKindModule.Unknown)
+							Tbl1 = Copy
+						else
+							Tbl1 = Tbl
+						end
 						if not Flag then
 							if Flag1 then return end
 							Flag1 = true
-							Callback(p4, p5)
+							Callback(p4, Tbl1)
 						end
 						return
 					elseif not Flag then
 						if Flag1 then return end
 						Flag1 = true
-						Callback(p4, p5)
+						Callback(p4, Tbl)
 					end
 					return
 				elseif not Flag then
 					if Flag1 then return end
 					Flag1 = true
-					Callback(p4, p5)
+					Callback(p4, Tbl)
 				end
 			end)
 			

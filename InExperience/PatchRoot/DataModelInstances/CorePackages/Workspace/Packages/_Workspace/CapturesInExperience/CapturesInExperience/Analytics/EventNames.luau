@@ -21,6 +21,7 @@
 	CapturesCarouselVideoShrank = "CapturesCarouselVideoShrank",
 	CapturesCoreGuiDisabled = "CapturesCoreGuiDisabled",
 	CapturesCoreGuiEnabled = "CapturesCoreGuiEnabled",
+	CapturesControlsGalleryButtonClicked = "CapturesControlsGalleryButtonClicked",
 	CapturesCreateMomentToastViewed = "CapturesCreateMomentToastViewed",
 	CapturesCreateMomentToastButtonActivated = "CapturesCreateMomentToastButtonActivated",
 	CapturesCreateMomentToastDownloadActivated = "CapturesCreateMomentToastDownloadActivated",

@@ -15,7 +15,6 @@ local FFlagAddTimerToBulkPurchaseBuyButtonModule = require(BulkPurchaseApp.Flags
 local FIntBulkPurchaseEnabledCountdownMSModule = require(BulkPurchaseApp.Flags.FIntBulkPurchaseEnabledCountdownMS)
 local FFlagAXAddPlusUpsellToBulkPurchaseModule = require(BulkPurchaseApp.Flags.FFlagAXAddPlusUpsellToBulkPurchase)
 local FFlagAXAddOffersToBulkPurchaseModule = require(BulkPurchaseApp.Flags.FFlagAXAddOffersToBulkPurchase)
-local FFlagAXUpdateBulkPurchaseOfferExpiryBadgeModule = require(BulkPurchaseApp.Flags.FFlagAXUpdateBulkPurchaseOfferExpiryBadge)
 local FFlagBulkPurchaseTestPurchaseHintModule = require(BulkPurchaseApp.Flags.FFlagBulkPurchaseTestPurchaseHint)
 local config = {
 	heading = "CoreScripts.BulkPurchasePrompt.RequestPrompt.PriceBox.TotalCost",
@@ -29,7 +28,7 @@ local config = {
 local _ = require(BulkPurchaseApp.Store.Types)
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), UseDiscountSummaryPropsModule (copy), FFlagAXAddOffersToBulkPurchaseModule (copy), UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), FFlagAXUpdateBulkPurchaseOfferExpiryBadgeModule (copy), OfferExpiryBadge (copy), View (copy), PriceBoxLineModule (copy), PriceBoxLineVariantEnumModule (copy), DiscountSummary (copy), FFlagAddTimerToBulkPurchaseBuyButtonModule (copy), FIntBulkPurchaseEnabledCountdownMSModule (copy), FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), BlackbirdUpsellBanner (copy), FFlagBulkPurchaseTestPurchaseHintModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), UseDiscountSummaryPropsModule (copy), FFlagAXAddOffersToBulkPurchaseModule (copy), UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), OfferExpiryBadge (copy), View (copy), PriceBoxLineModule (copy), PriceBoxLineVariantEnumModule (copy), DiscountSummary (copy), FFlagAddTimerToBulkPurchaseBuyButtonModule (copy), FIntBulkPurchaseEnabledCountdownMSModule (copy), FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), BlackbirdUpsellBanner (copy), FFlagBulkPurchaseTestPurchaseHintModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseDiscountSummaryPropsModuleResult = UseDiscountSummaryPropsModule(p1.discountInformation, p1.totalCost, if FFlagAXAddOffersToBulkPurchaseModule and p1.offerData then p1.offerData.savingsSummary else nil)
 	local UseMemoResult = nil
@@ -37,7 +36,7 @@ return function(p1)
 	if FFlagAXAddOffersToBulkPurchaseModule then
 		local UseTokensResult = UseTokensFunction()
 		UseMemoResult = ReactModule.useMemo(function()
-			-- upvalues: p1 (copy), ReactModule (upval), FoundationModule (upval), UseTokensResult (copy), FFlagAXUpdateBulkPurchaseOfferExpiryBadgeModule (upval), OfferExpiryBadge (upval)
+			-- upvalues: p1 (copy), ReactModule (upval), FoundationModule (upval), UseTokensResult (copy), OfferExpiryBadge (upval)
 			local TextButtons = {}
 			local OffersAvailable = if p1.offerData then p1.offerData.offersAvailable else nil
 			local ToggleOfferSelectedFunction = p1.toggleOfferSelected
@@ -62,7 +61,7 @@ return function(p1)
 						}, {
 							Checkbox = ReactModule.createElement(FoundationModule.Checkbox, {
 								LayoutOrder = 1,
-								label = if FFlagAXUpdateBulkPurchaseOfferExpiryBadgeModule then value.localizedDescription else "",
+								label = value.localizedDescription,
 								isChecked = value.selected,
 								onActivated = function()
 									-- upvalues: ToggleOfferSelectedFunction (copy), i (copy)
@@ -70,13 +69,7 @@ return function(p1)
 								end,
 								size = FoundationModule.Enums.InputSize.Small
 							}),
-							Label = if FFlagAXUpdateBulkPurchaseOfferExpiryBadgeModule then nil else ReactModule.createElement(FoundationModule.Text, {
-								RichText = true,
-								tag = "text-body-small content-default auto-xy",
-								LayoutOrder = 2,
-								Text = "<b>" .. value.localizedDescription .. "</b>"
-							}),
-							ExpiryBadge = if FFlagAXUpdateBulkPurchaseOfferExpiryBadgeModule and value.expirationTimeUtc then ReactModule.createElement(OfferExpiryBadge, {
+							ExpiryBadge = if value.expirationTimeUtc then ReactModule.createElement(OfferExpiryBadge, {
 								layoutOrder = 2,
 								expirationTimeInUTC = value.expirationTimeUtc
 							}) else nil

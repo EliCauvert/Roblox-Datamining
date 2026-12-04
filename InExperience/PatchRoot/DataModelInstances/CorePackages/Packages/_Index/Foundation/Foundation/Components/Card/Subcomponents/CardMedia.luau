@@ -1,32 +1,81 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
+local CardMediaPlacementModule = require(Foundation.Enums.CardMediaPlacement)
+local _ = require(Foundation.Enums.ControlState)
+local _ = require(Foundation.Enums.MediaScrimType)
+local MediaScrimModule = require(script.Parent.MediaScrim)
 local ImageModule = require(Foundation.Components.Image)
 local _ = require(Foundation.Components.Types)
+local ViewModule = require(Foundation.Components.View)
+local GetStateLayerStyleModule = require(Foundation.Components.Interactable.getStateLayerStyle)
+local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ImageModule (copy)
+	-- upvalues: UseTokensModule (copy), ReactModule (copy), GetStateLayerStyleModule (copy), CardMediaPlacementModule (copy), ImageModule (copy), MediaScrimModule (copy), ViewModule (copy)
+	local UseTokensModuleResult = UseTokensModule()
+	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(1)
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: ReactModule (upval), p1 (copy), UseBindingResult (copy)
+		return ReactModule.joinBindings({ size = p1.bodyAbsoluteSize, scale = UseBindingResult }):map(function(p2): UDim2
+			return UDim2.fromOffset(p2.size.X / p2.scale, p2.size.Y / p2.scale)
+		end)
+	end, { p1.bodyAbsoluteSize, UseBindingResult })
+	local UseResult = ReactModule.useCallback(function(Frame: Frame)
+		-- upvalues: UseBindingResult2 (copy)
+		if Frame.AbsoluteSize.X > 0 then
+			UseBindingResult2(Frame.AbsoluteSize.X / 100)
+		end
+	end, {})
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), GetStateLayerStyleModule (upval), UseTokensModuleResult (copy)
+		return if p1.controlState then p1.controlState:map(function(p2)
+			-- upvalues: GetStateLayerStyleModule (upval), UseTokensModuleResult (upval)
+			return GetStateLayerStyleModule(UseTokensModuleResult, nil, p2)
+		end) else nil
+	end, { p1.controlState, UseTokensModuleResult })
+	local Size: UDim2? = nil
 	local SizeConstraint = nil
 	local FlexItem = nil
-	local _UDim2 = nil
 	
-	if p1.isEnd then
-		_UDim2 = UDim2.new(0, p1.width, if p1.isFillHeight then 1 else 0, 0)
+	if p1.placement == CardMediaPlacementModule.End then
+		Size = UDim2.new(0, p1.width, if p1.isFillHeight then 1 else 0, 0)
 		SizeConstraint = { MaxSize = Vector2.new(p1.width, 1e999) }
 		FlexItem = {
 			FlexMode = Enum.UIFlexMode.Shrink,
 			ItemLineAlignment = Enum.ItemLineAlignment.Stretch
 		}
-	else
-		_UDim2 = UDim2.new(1, 0, 0, p1.bottomHeight)
+	elseif p1.placement ~= CardMediaPlacementModule.Background then
+		Size = UDim2.new(1, 0, 0, p1.bottomHeight)
 	end
-	return ReactModule.createElement(ImageModule, {
+	local Element = ReactModule.createElement(ImageModule, {
 		LayoutOrder = 2,
 		Image = p1.image,
 		ScaleType = Enum.ScaleType.Crop,
 		tag = p1.tag,
-		Size = _UDim2,
+		Size = Size,
 		sizeConstraint = SizeConstraint,
 		flexItem = FlexItem,
 		testId = `{p1.testId}--image`
-	})
+	}, if p1.placement == CardMediaPlacementModule.Background then {
+		MediaScrim = ReactModule.createElement(MediaScrimModule, {
+			scrimType = p1.scrimType,
+			tag = p1.tag,
+			testId = `{p1.testId}--media-scrim`
+		})
+	} else nil)
+	
+	return if p1.placement == CardMediaPlacementModule.Background then ReactModule.createElement(ViewModule, { ZIndex = 0, Size = UseMemoResult }, {
+		Reference = ReactModule.createElement(ViewModule, {
+			Size = UDim2.fromOffset(100, 0),
+			onAbsoluteSizeChanged = UseResult,
+			testId = `{p1.testId}--scale-reference`
+		}),
+		Image = Element,
+		StateLayer = if UseMemoResult1 then ReactModule.createElement(ViewModule, {
+			ZIndex = 2,
+			tag = p1.tag,
+			backgroundStyle = UseMemoResult1,
+			testId = `{p1.testId}--state-layer`
+		}) else nil
+	}) else Element
 end

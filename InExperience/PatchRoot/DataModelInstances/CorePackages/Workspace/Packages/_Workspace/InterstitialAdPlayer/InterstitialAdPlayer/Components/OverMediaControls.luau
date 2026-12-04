@@ -1,8 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("InterstitialAdPlayer").Parent
+﻿local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
+local Parent = InterstitialAdPlayer.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
+local FFlagLuaAppInterstitialAdPlayerR1Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR1)
 local Icon = FoundationModule.Icon
 local Image = FoundationModule.Image
 local Text = FoundationModule.Text
@@ -19,8 +21,12 @@ local config = {
 }
 
 return {
+	ctaLabelKey = function(p1)
+		-- upvalues: config (copy)
+		return if p1 == nil or config[p1] == nil then "CommonUI.Messages.Action.View" else config[p1]
+	end,
 	ClickOutButton = function(p1)
-		-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), config (copy), ReactModule (copy), View (copy), Image (copy), Text (copy), Icon (copy), IconSize (copy)
+		-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), config (copy), ReactModule (copy), View (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), Image (copy), Text (copy), Icon (copy), IconSize (copy)
 		local UseTokensResult = UseTokensFunction()
 		local CtaButtonType = p1.ctaButtonType
 		local UseLocalizationResult = UseLocalizationFunction({
@@ -32,12 +38,12 @@ return {
 		return ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			testId = "interstitial-ad-player--click-out",
-			tag = "row align-y-center gap-small size-0-800 auto-x padding-x-small radius-medium bg-over-media-0",
+			tag = if FFlagLuaAppInterstitialAdPlayerR1Module then "row align-y-center gap-small size-0-1000 auto-x padding-x-medium radius-medium bg-over-media-0" else "row align-y-center gap-small size-0-800 auto-x padding-x-small radius-medium bg-over-media-0",
 			onActivated = p1.onActivated
 		}, {
 			Logo = if Logo == nil or Logo == "" or UseStateResult then nil else ReactModule.createElement(Image, {
 				LayoutOrder = 0,
-				tag = "size-400 radius-small clip",
+				tag = if FFlagLuaAppInterstitialAdPlayerR1Module then "size-500 radius-small clip" else "size-400 radius-small clip",
 				Image = Logo,
 				onLoaded = function(AssetFetchStatus)
 					-- upvalues: UseStateResult2 (copy)
@@ -59,12 +65,33 @@ return {
 			})
 		})
 	end,
+	PlusUpsellChip = function(p1)
+		-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy), Text (copy)
+		return ReactModule.createElement(View, {
+			testId = "interstitial-ad-player--plus-upsell-chip",
+			tag = "row align-y-center gap-small size-0-800 auto-x padding-x-medium radius-circle bg-over-media-0",
+			onActivated = p1.onActivated
+		}, {
+			Mark = ReactModule.createElement(Icon, {
+				LayoutOrder = 1,
+				name = "roblox-plus",
+				size = IconSize.Small,
+				style = UseTokensFunction().Color.Content.Emphasis
+			}),
+			Label = ReactModule.createElement(Text, {
+				LayoutOrder = 2,
+				tag = "auto-xy text-label-medium content-emphasis",
+				Text = p1.text
+			})
+		})
+	end,
 	SkipButton = function(p1)
-		-- upvalues: ReactModule (copy), View (copy), Text (copy)
+		-- upvalues: ReactModule (copy), View (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), Text (copy)
 		return ReactModule.createElement(View, {
 			LayoutOrder = 2,
-			tag = "row align-y-center size-0-800 auto-x padding-x-medium radius-medium bg-over-media-0",
-			GroupTransparency = if p1.isDisabled then 0.5 else 0,
+			testId = if FFlagLuaAppInterstitialAdPlayerR1Module then "interstitial-ad-player--skip" else nil,
+			tag = if FFlagLuaAppInterstitialAdPlayerR1Module then "row align-y-center size-0-1000 auto-x padding-x-medium radius-medium bg-over-media-0" else "row align-y-center size-0-800 auto-x padding-x-medium radius-medium bg-over-media-0",
+			GroupTransparency = if FFlagLuaAppInterstitialAdPlayerR1Module then 0 elseif p1.isDisabled then 0.5 else 0,
 			onActivated = if p1.isDisabled then nil else p1.onActivated
 		}, {
 			Label = ReactModule.createElement(Text, {

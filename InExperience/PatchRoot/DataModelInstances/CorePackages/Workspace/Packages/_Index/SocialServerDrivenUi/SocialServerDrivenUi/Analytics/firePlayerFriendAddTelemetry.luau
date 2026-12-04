@@ -37,7 +37,10 @@ return function(PlayerId, p1, p2)
 		lastUpdated = { 26, 7, 17 }
 	}, {
 		eventContext = EventContext,
-		standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddSessionInfo,
+			Enum.TelemetryStandardizedField.AddOsInfo
+		},
 		customFields = {
 			actionType = "RequestFriendship",
 			playerId = PlayerId,

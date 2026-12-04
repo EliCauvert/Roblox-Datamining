@@ -6,7 +6,7 @@ local CryoModule = require(Parent.Cryo)
 local FFlagGlobalTextChatAddPlaySessionFieldModule = require(ExpChat.Flags.FFlagGlobalTextChatAddPlaySessionField)
 local FFlagExpChatGlobalTabDefaultModule = require(ExpChat.Flags.FFlagExpChatGlobalTabDefault)
 local Analytics = ExpChatSharedModule.Analytics
-local JoinResult = CryoModule.List.join(Analytics.DefaultStandardizedFields, { "addPlaceInstanceId" }, if FFlagGlobalTextChatAddPlaySessionFieldModule then { "addPlaySessionId" } else {})
+local JoinResult = CryoModule.List.join(Analytics.DefaultStandardizedFields, { Enum.TelemetryStandardizedField.AddPlaceInstanceId }, if FFlagGlobalTextChatAddPlaySessionFieldModule then { Enum.TelemetryStandardizedField.AddPlaySessionId } else {})
 
 return function(p1)
 	-- upvalues: ReactModule (copy), Analytics (copy), FFlagExpChatGlobalTabDefaultModule (copy), JoinResult (copy)

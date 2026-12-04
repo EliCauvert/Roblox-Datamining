@@ -2,6 +2,7 @@
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local DashModule = require(Parent.Dash)
+local FoundationModule = require(Parent.Foundation)
 local UserLibModule = require(Parent.UserLib)
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local Constants = UserLibModule.Utils.Constants
@@ -20,22 +21,48 @@ local UseProfileFormFactorModule = require(ProfilePlatform.Hooks.useProfileFormF
 local FFlagSocialEnableProfileInspectAndBuyAnalytics = require(Parent.SharedFlags).FFlagSocialEnableProfileInspectAndBuyAnalytics
 local FFlagProfileInspectAvatarBackgroundModule = require(ProfilePlatform.Flags.FFlagProfileInspectAvatarBackground)
 local FFlagProfileUnifiedPurchaseLoggingModule = require(ProfilePlatform.Flags.FFlagProfileUnifiedPurchaseLogging)
+local FFlagProfileInspectAvatarSpin = require(Parent.SharedFlags).FFlagProfileInspectAvatarSpin
+local FFlagProfileInspectAvatarSlideIn = require(Parent.SharedFlags).FFlagProfileInspectAvatarSlideIn
+local GetInspectAvatarHeroStoreModule = if FFlagProfileInspectAvatarSlideIn then require(ProfilePlatform.Stores.GetInspectAvatarHeroStore) else nil
+local UseInspectAvatarSlideInModule = if FFlagProfileInspectAvatarSlideIn then require(script.Parent.SlideIn.useInspectAvatarSlideIn) else nil
+local UseProfileScrollContextModule = require(ProfilePlatform.Contexts.ProfileScrollContext.useProfileScrollContext)
+local _ = require(Parent.EditProfileBackground)
 local UseInspectAvatarDataModule = require(script.Parent.useInspectAvatarData)
 local InspectAvatarUtilsModule = require(script.Parent.InspectAvatarUtils)
 local InspectAvatarSheetModule = require(script.Parent.InspectAvatarSheet)
+local _ = require(script.Parent.SpinnableAvatarViewport.Types)
 local _ = require(ProfilePlatform.Common.Types)
 local _ = require(ProfilePlatform.Analytics.sendProfilePurchaseEvents)
 local IsItemPurchasableFunction = InspectAvatarUtilsModule.isItemPurchasable
 local GetPriceStatusFunction = InspectAvatarUtilsModule.getPriceStatus
 local PriceStatusEnum = InspectAvatarUtilsModule.PriceStatusEnum
+local config = {
+	pin = "InspectAvatarPin",
+	callout = "InspectAvatarCallout"
+}
+
+local function isFullyOnScreen(Frame: Frame): boolean
+	local LayerCollector = Frame:FindFirstAncestorWhichIsA("LayerCollector")
+	
+	if LayerCollector then
+		local AbsolutePosition = Frame.AbsolutePosition
+		local AbsoluteSize = Frame.AbsoluteSize
+		local AbsoluteSize1 = LayerCollector.AbsoluteSize
+		
+		return AbsoluteSize.X > 0 and (AbsoluteSize.Y > 0 and (AbsolutePosition.X >= 0 and (AbsolutePosition.Y >= 0 and AbsolutePosition.X + AbsoluteSize.X <= AbsoluteSize1.X))) and AbsolutePosition.Y + AbsoluteSize.Y <= AbsoluteSize1.Y
+	else
+		return false
+	end
+end
 
 return function(p1)
-	-- upvalues: UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), UseMarketplaceAnalyticsContextModule (copy), RobloxAppHooksModule (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), UseSelectorFunction (copy), UseProfileCardWidthFunction (copy), UseProfileJsonComponentModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), ConstantsModule (copy), FFlagProfileInspectAvatarBackgroundModule (copy), UseAvatarBackgroundFromWrapperModule (copy), UseInspectAvatarDataModule (copy), ReactModule (copy), IsItemPurchasableFunction (copy), DashModule (copy), FFlagProfileUnifiedPurchaseLoggingModule (copy), InspectAvatarUtilsModule (copy), GetPriceStatusFunction (copy), PriceStatusEnum (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (copy), EventNamesModule (copy), InspectAvatarSheetModule (copy)
+	-- upvalues: UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), UseMarketplaceAnalyticsContextModule (copy), RobloxAppHooksModule (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), UseSelectorFunction (copy), UseProfileCardWidthFunction (copy), UseProfileJsonComponentModule (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), ConstantsModule (copy), FFlagProfileInspectAvatarBackgroundModule (copy), UseAvatarBackgroundFromWrapperModule (copy), UseInspectAvatarDataModule (copy), ReactModule (copy), IsItemPurchasableFunction (copy), DashModule (copy), FFlagProfileInspectAvatarSpin (copy), InspectAvatarUtilsModule (copy), FFlagProfileUnifiedPurchaseLoggingModule (copy), GetPriceStatusFunction (copy), PriceStatusEnum (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (copy), EventNamesModule (copy), FFlagProfileInspectAvatarSlideIn (copy), UseProfileScrollContextModule (copy), GetInspectAvatarHeroStoreModule (copy), isFullyOnScreen (copy), FoundationModule (copy), UseInspectAvatarSlideInModule (copy), config (copy), InspectAvatarSheetModule (copy)
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
 	local UseProfileAnalyticsContextModuleResult = UseProfileAnalyticsContextModule()
 	local UseMarketplaceAnalyticsContextModuleResult = UseMarketplaceAnalyticsContextModule()
 	local UseLocalRobuxBalanceResult = RobloxAppHooksModule.useLocalRobuxBalance()
-	local IsFormFactorMatch = UseProfileFormFactorModule().formFactor == EnumsModule.ProfileFormFactor.Wide
+	local UseProfileFormFactorModuleResult = UseProfileFormFactorModule()
+	local IsFormFactorMatch = UseProfileFormFactorModuleResult.formFactor == EnumsModule.ProfileFormFactor.Wide
 	local ProfileId = UseProfileWrapperContextModuleResult.profileId
 	local UseSelectorResult = UseSelectorFunction(function(p2)
 		return p2.TopBar.statusBarHeight
@@ -76,68 +103,79 @@ return function(p1)
 		end
 	end, { DisplayItems })
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: FFlagProfileUnifiedPurchaseLoggingModule (upval), DisplayItems (copy), UseStateResult (copy), IsItemPurchasableFunction (upval), InspectAvatarUtilsModule (upval), GetPriceStatusFunction (upval), PriceStatusEnum (upval), EnumsModule (upval)
-		local LineItems = {}
-		local TotalPrice = 0
-		local Count = 0
-		local List = {}
-		local PurchasedItemIds = {}
-		local PurchasedBundleIds = {}
-		local T = if FFlagProfileUnifiedPurchaseLoggingModule then {} else nil
-		local t = {}
-		
-		for _, displayItem in DisplayItems do
-			if displayItem.id then
-				local Id = displayItem.id
-				
-				if UseStateResult[Id] and IsItemPurchasableFunction(displayItem) then
-					local EffectivePrice: number = InspectAvatarUtilsModule.getEffectivePrice(displayItem)
-					table.insert(LineItems, {
-						collectibleProductId = GetPriceStatusFunction(displayItem) == PriceStatusEnum.PurchaseFromResale and displayItem.collectibleItemDetails and displayItem.collectibleItemDetails.collectibleLowestAvailableResaleProductId or displayItem.collectibleProductId,
-						agreedPriceRobux = EffectivePrice
-					})
-					TotalPrice += EffectivePrice
-					Count += 1
-					table.insert(PurchasedItemIds, Id)
+		-- upvalues: FFlagProfileInspectAvatarSpin (upval), DisplayItems (copy), UseStateResult (copy), InspectAvatarUtilsModule (upval), FFlagProfileUnifiedPurchaseLoggingModule (upval), IsItemPurchasableFunction (upval), GetPriceStatusFunction (upval), PriceStatusEnum (upval), EnumsModule (upval)
+		if FFlagProfileInspectAvatarSpin then
+			local List = {}
+			
+			for _, displayItem in DisplayItems do
+				if displayItem.id and UseStateResult[displayItem.id] then
+					table.insert(List, displayItem)
+				end
+			end
+			return InspectAvatarUtilsModule.buildPurchaseRequest(List, FFlagProfileUnifiedPurchaseLoggingModule)
+		else
+			local LineItems = {}
+			local TotalPrice = 0
+			local Count = 0
+			local List1 = {}
+			local PurchasedItemIds = {}
+			local PurchasedBundleIds = {}
+			local T = if FFlagProfileUnifiedPurchaseLoggingModule then {} else nil
+			local t = {}
+			
+			for _, displayItem1 in DisplayItems do
+				if displayItem1.id then
+					local Id = displayItem1.id
 					
-					if FFlagProfileUnifiedPurchaseLoggingModule and T then
-						table.insert(T, {
-							itemId = Id,
-							itemType = displayItem.itemType,
-							itemSubType = tonumber(displayItem.itemSubType),
-							priceInRobux = EffectivePrice
+					if UseStateResult[Id] and IsItemPurchasableFunction(displayItem1) then
+						local EffectivePrice: number = InspectAvatarUtilsModule.getEffectivePrice(displayItem1)
+						table.insert(LineItems, {
+							collectibleProductId = GetPriceStatusFunction(displayItem1) == PriceStatusEnum.PurchaseFromResale and displayItem1.collectibleItemDetails and displayItem1.collectibleItemDetails.collectibleLowestAvailableResaleProductId or displayItem1.collectibleProductId,
+							agreedPriceRobux = EffectivePrice
 						})
-					end
-					if displayItem.itemType == EnumsModule.ItemTypes.Bundle then
-						table.insert(PurchasedBundleIds, Id)
-					end
-					if #displayItem.bundleAssetIds > 0 then
-						for _, bundleAssetId in displayItem.bundleAssetIds do
-							if not t[bundleAssetId] then
-								t[bundleAssetId] = true
-								table.insert(List, bundleAssetId)
-							end
-						end
-					else
-						local Number: number? = tonumber(displayItem.id)
+						TotalPrice += EffectivePrice
+						Count += 1
+						table.insert(PurchasedItemIds, Id)
 						
-						if Number and not t[Number] then
-							t[Number] = true
-							table.insert(List, Number)
+						if FFlagProfileUnifiedPurchaseLoggingModule and T then
+							table.insert(T, {
+								itemId = Id,
+								itemType = displayItem1.itemType,
+								itemSubType = tonumber(displayItem1.itemSubType),
+								priceInRobux = EffectivePrice
+							})
+						end
+						if displayItem1.itemType == EnumsModule.ItemTypes.Bundle then
+							table.insert(PurchasedBundleIds, Id)
+						end
+						if #displayItem1.bundleAssetIds > 0 then
+							for _, bundleAssetId in displayItem1.bundleAssetIds do
+								if not t[bundleAssetId] then
+									t[bundleAssetId] = true
+									table.insert(List1, bundleAssetId)
+								end
+							end
+						else
+							local Number: number? = tonumber(displayItem1.id)
+							
+							if Number and not t[Number] then
+								t[Number] = true
+								table.insert(List1, Number)
+							end
 						end
 					end
 				end
 			end
+			return {
+				lineItems = LineItems,
+				totalPrice = TotalPrice,
+				count = Count,
+				purchasedWearIds = List1,
+				purchasedItemIds = PurchasedItemIds,
+				purchasedBundleIds = PurchasedBundleIds,
+				purchasedItems = T
+			}
 		end
-		return {
-			lineItems = LineItems,
-			totalPrice = TotalPrice,
-			count = Count,
-			purchasedWearIds = List,
-			purchasedItemIds = PurchasedItemIds,
-			purchasedBundleIds = PurchasedBundleIds,
-			purchasedItems = T
-		}
 	end, { DisplayItems, UseStateResult })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: DisplayItems (copy)
@@ -163,6 +201,161 @@ return function(p1)
 		end
 		return Numbers
 	end, { DisplayItems })
+	local UseResult = if FFlagProfileInspectAvatarSpin then ReactModule.useCallback(function(p2, Source, OwnedAssetIds)
+		-- upvalues: FFlagSocialEnableProfileInspectAndBuyAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseProfileWrapperContextModuleResult (copy), UseLocalRobuxBalanceResult (copy), p1 (copy), EnumsModule (upval), UseInspectAvatarDataModuleResult (copy), FFlagProfileUnifiedPurchaseLoggingModule (upval), UseMemoResult1 (copy)
+		if FFlagSocialEnableProfileInspectAndBuyAnalytics then
+			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.InspectAvatarBuyClicked, {
+				profileSessionId = UseProfileWrapperContextModuleResult.profileSessionId,
+				itemIds = table.concat(p2.purchasedItemIds, ","),
+				totalPrice = p2.totalPrice,
+				source = Source
+			})
+		end
+		if UseLocalRobuxBalanceResult == nil or UseLocalRobuxBalanceResult >= p2.totalPrice then
+			p1.navigation.navigate(EnumsModule.Screens.PurchaseConfirmationModal, {
+				totalPrice = p2.totalPrice,
+				itemCount = p2.count,
+				purchasableLineItems = p2.lineItems,
+				userId = UseInspectAvatarDataModuleResult.localUserId,
+				purchasedWearIds = p2.purchasedWearIds,
+				ownedAssetIds = OwnedAssetIds,
+				purchasedItemIds = p2.purchasedItemIds,
+				purchasedBundleIds = p2.purchasedBundleIds,
+				purchasedItems = if FFlagProfileUnifiedPurchaseLoggingModule then p2.purchasedItems else nil,
+				wearTypeMap = UseMemoResult1,
+				robuxBalance = UseLocalRobuxBalanceResult,
+				source = Source
+			})
+			
+			return
+		else
+			p1.navigation.navigate(EnumsModule.Screens.InsufficientRobuxDialog, {
+				totalPrice = p2.totalPrice,
+				robuxBalance = UseLocalRobuxBalanceResult
+			})
+		end
+	end, {
+		UseInspectAvatarDataModuleResult.localUserId, p1.navigation, UseMemoResult1,
+		UseLocalRobuxBalanceResult,
+		if FFlagSocialEnableProfileInspectAndBuyAnalytics then UseProfileAnalyticsContextModuleResult else nil,
+		if FFlagSocialEnableProfileInspectAndBuyAnalytics then UseProfileWrapperContextModuleResult.profileSessionId else nil
+	}) else nil
+	local UseResult1 = if FFlagProfileInspectAvatarSpin then ReactModule.useCallback(function(Id)
+		-- upvalues: UseInspectAvatarDataModuleResult (copy), DisplayItems (copy), InspectAvatarUtilsModule (upval), FFlagProfileUnifiedPurchaseLoggingModule (upval), UseResult (copy)
+		if not UseInspectAvatarDataModuleResult.localUserId or UseInspectAvatarDataModuleResult.isLoading then return end
+		local v1 = nil
+		
+		for _, displayItem in DisplayItems do
+			if displayItem.id == Id then
+				v1 = displayItem
+				break
+			end
+		end
+		if not v1 then return end
+		local PurchaseRequest = InspectAvatarUtilsModule.buildPurchaseRequest({ v1 }, FFlagProfileUnifiedPurchaseLoggingModule)
+		
+		if PurchaseRequest.count ~= 0 then
+			UseResult(PurchaseRequest, "callout", {})
+			
+			return
+		end
+	end, {
+		DisplayItems,
+		UseInspectAvatarDataModuleResult.localUserId,
+		UseInspectAvatarDataModuleResult.isLoading,
+		UseResult
+	}) else nil
+	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: p1 (copy)
+		p1.navigation.pop()
+	end, { p1.navigation })
+	local IsFormFactorMatch1 = if FFlagProfileInspectAvatarSlideIn then UseProfileFormFactorModuleResult.formFactor == EnumsModule.ProfileFormFactor.PeekView else nil
+	local IsPeekViewFullyOpen = if FFlagProfileInspectAvatarSlideIn then UseProfileScrollContextModule().isPeekViewFullyOpen else nil
+	local UseStateResult1 = if FFlagProfileInspectAvatarSlideIn then ReactModule.useState(function()
+		-- upvalues: GetInspectAvatarHeroStoreModule (upval), ProfileId (copy), IsFormFactorMatch1 (copy), IsPeekViewFullyOpen (copy), isFullyOnScreen (upval)
+		local Scene = GetInspectAvatarHeroStoreModule(false).getScenes(false)[tostring(ProfileId)]
+		
+		return if Scene and (not IsFormFactorMatch1 or IsPeekViewFullyOpen and isFullyOnScreen(Scene.viewportFrame)) then Scene else nil
+	end) else nil
+	local IsReducedMotion = if FFlagProfileInspectAvatarSlideIn then FoundationModule.Hooks.usePreferences().reducedMotion == true else nil
+	local UseInspectAvatarSlideInModuleResult = if FFlagProfileInspectAvatarSlideIn then UseInspectAvatarSlideInModule({
+		scene = UseStateResult1,
+		userId = tostring(ProfileId),
+		onClosed = UseResult2,
+		reducedMotion = IsReducedMotion,
+		keepScroll = IsFormFactorMatch1
+	}) else nil
+	local HasUseStateResult: boolean = FFlagProfileInspectAvatarSlideIn and UseStateResult1 ~= nil
+	local UseResult3 = ReactModule.useCallback(function(p2, p3, p4, p5)
+		-- upvalues: UseProfileWrapperContextModuleResult (copy), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), FFlagProfileInspectAvatarSpin (upval), config (upval), UseMarketplaceAnalyticsContextModuleResult (copy)
+		UseProfileWrapperContextModuleResult.navigateTo.itemOrBundleDetails(p2, p3)
+		UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.CatalogItemOpened, {
+			btnContext = FFlagProfileInspectAvatarSpin and p5 and config[p5] or "InspectAvatar",
+			btnUnitId = tostring(p2),
+			btnSortPosition = tostring(p4)
+		})
+		UseProfileWrapperContextModuleResult.externalAnalytics.catalogAnalytics.clickCatalogItemFromProfile(UseMarketplaceAnalyticsContextModuleResult, p2, p3, "InspectAvatar", p4)
+	end, {
+		UseProfileWrapperContextModuleResult.navigateTo.itemOrBundleDetails,
+		UseProfileWrapperContextModuleResult.externalAnalytics.catalogAnalytics,
+		UseProfileAnalyticsContextModuleResult,
+		UseMarketplaceAnalyticsContextModuleResult
+	})
+	local UseRefResult1 = if FFlagProfileInspectAvatarSpin then ReactModule.useRef(false) else nil
+	local UseResult4 = if FFlagProfileInspectAvatarSpin then ReactModule.useCallback(function()
+		-- upvalues: UseRefResult1 (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseProfileWrapperContextModuleResult (copy)
+		if UseRefResult1.current then return end
+		UseRefResult1.current = true
+		
+		if FFlagSocialEnableProfileInspectAndBuyAnalytics then
+			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.InspectAvatarSpinStarted, {
+				profileSessionId = UseProfileWrapperContextModuleResult.profileSessionId
+			})
+		end
+	end, {
+		UseProfileAnalyticsContextModuleResult,
+		UseProfileWrapperContextModuleResult.profileSessionId
+	}) else nil
+	local UseRefResult2 = if FFlagProfileInspectAvatarSpin then ReactModule.useRef(nil) else nil
+	local UseResult5 = if FFlagProfileInspectAvatarSpin then ReactModule.useCallback(function(List)
+		-- upvalues: InspectAvatarUtilsModule (upval), UseRefResult2 (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseProfileWrapperContextModuleResult (copy)
+		local List1 = {}
+		local List2 = {}
+		
+		for _, value in List do
+			table.insert(List1, value.id)
+			table.insert(List2, (tostring(InspectAvatarUtilsModule.getEffectivePrice(value))))
+		end
+		local Copy = table.clone(List1)
+		table.sort(Copy)
+		local Joined = table.concat(Copy, ",")
+		
+		if Joined == UseRefResult2.current then return end
+		UseRefResult2.current = Joined
+		
+		if FFlagSocialEnableProfileInspectAndBuyAnalytics then
+			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.InspectAvatarCalloutsShown, {
+				profileSessionId = UseProfileWrapperContextModuleResult.profileSessionId,
+				itemIds = table.concat(List1, ","),
+				prices = table.concat(List2, ","),
+				count = #List1
+			})
+		end
+	end, {
+		UseProfileAnalyticsContextModuleResult,
+		UseProfileWrapperContextModuleResult.profileSessionId
+	}) else nil
+	local UseRefResult3 = if FFlagProfileInspectAvatarSpin then ReactModule.useRef(nil) else nil
+	local UseResult6 = if FFlagProfileInspectAvatarSpin then ReactModule.useCallback(function(p2, p3, p4)
+		-- upvalues: UseRefResult3 (copy), UseResult3 (copy)
+		local Current = UseRefResult3.current
+		
+		if not Current or not Current.focusItem(p2) then
+			UseResult3(p2, p3, p4)
+			
+			return
+		end
+	end, { UseResult3 }) else nil
 	
 	return ReactModule.createElement(InspectAvatarSheetModule, {
 		displayItems = DisplayItems,
@@ -187,8 +380,13 @@ return function(p1)
 			end)
 		end, {}),
 		onBuyAll = ReactModule.useCallback(function()
-			-- upvalues: UseMemoResult (copy), UseInspectAvatarDataModuleResult (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseProfileWrapperContextModuleResult (copy), UseLocalRobuxBalanceResult (copy), p1 (copy), EnumsModule (upval), FFlagProfileUnifiedPurchaseLoggingModule (upval), UseMemoResult1 (copy)
+			-- upvalues: UseMemoResult (copy), UseInspectAvatarDataModuleResult (copy), FFlagProfileInspectAvatarSpin (upval), UseResult (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseProfileWrapperContextModuleResult (copy), UseLocalRobuxBalanceResult (copy), p1 (copy), EnumsModule (upval), FFlagProfileUnifiedPurchaseLoggingModule (upval), UseMemoResult1 (copy)
 			if #UseMemoResult.lineItems == 0 or not UseInspectAvatarDataModuleResult.localUserId then return end
+			if FFlagProfileInspectAvatarSpin then
+				UseResult(UseMemoResult, "buyAll", UseInspectAvatarDataModuleResult.ownedAssetIds)
+				
+				return
+			end
 			if FFlagSocialEnableProfileInspectAndBuyAnalytics then
 				UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.InspectAvatarBuyClicked, {
 					profileSessionId = UseProfileWrapperContextModuleResult.profileSessionId,
@@ -223,12 +421,10 @@ return function(p1)
 			UseInspectAvatarDataModuleResult.ownedAssetIds, p1.navigation, UseMemoResult1,
 			UseLocalRobuxBalanceResult,
 			if FFlagSocialEnableProfileInspectAndBuyAnalytics then UseProfileAnalyticsContextModuleResult else nil,
-			if FFlagSocialEnableProfileInspectAndBuyAnalytics then UseProfileWrapperContextModuleResult.profileSessionId else nil
+			if FFlagSocialEnableProfileInspectAndBuyAnalytics then UseProfileWrapperContextModuleResult.profileSessionId else nil,
+			if FFlagProfileInspectAvatarSpin then UseResult else nil
 		}),
-		onClose = ReactModule.useCallback(function()
-			-- upvalues: p1 (copy)
-			p1.navigation.pop()
-		end, { p1.navigation }),
+		onClose = if FFlagProfileInspectAvatarSlideIn and HasUseStateResult then UseInspectAvatarSlideInModuleResult.requestClose else UseResult2,
 		onDismiss = ReactModule.useCallback(function()
 			-- upvalues: p1 (copy), UseProfileWrapperContextModuleResult (copy)
 			p1.navigation.pop()
@@ -240,20 +436,12 @@ return function(p1)
 			p1.navigation,
 			UseProfileWrapperContextModuleResult.navigateTo
 		}),
-		openItemDetails = ReactModule.useCallback(function(p2, p3, p4)
-			-- upvalues: UseProfileWrapperContextModuleResult (copy), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseMarketplaceAnalyticsContextModuleResult (copy)
-			UseProfileWrapperContextModuleResult.navigateTo.itemOrBundleDetails(p2, p3)
-			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.CatalogItemOpened, {
-				btnContext = "InspectAvatar",
-				btnUnitId = tostring(p2),
-				btnSortPosition = tostring(p4)
-			})
-			UseProfileWrapperContextModuleResult.externalAnalytics.catalogAnalytics.clickCatalogItemFromProfile(UseMarketplaceAnalyticsContextModuleResult, p2, p3, "InspectAvatar", p4)
-		end, {
-			UseProfileWrapperContextModuleResult.navigateTo.itemOrBundleDetails,
-			UseProfileWrapperContextModuleResult.externalAnalytics.catalogAnalytics,
-			UseProfileAnalyticsContextModuleResult,
-			UseMarketplaceAnalyticsContextModuleResult
-		})
+		openItemDetails = UseResult3,
+		onBuyItem = if FFlagProfileInspectAvatarSpin then UseResult1 else nil,
+		slideIn = if FFlagProfileInspectAvatarSlideIn and HasUseStateResult then UseInspectAvatarSlideInModuleResult else nil,
+		openRowItem = if FFlagProfileInspectAvatarSpin then UseResult6 else nil,
+		spinControllerRef = if FFlagProfileInspectAvatarSpin then UseRefResult3 else nil,
+		onSpinStarted = if FFlagProfileInspectAvatarSpin then UseResult4 else nil,
+		onCalloutsShown = if FFlagProfileInspectAvatarSpin then UseResult5 else nil
 	})
 end

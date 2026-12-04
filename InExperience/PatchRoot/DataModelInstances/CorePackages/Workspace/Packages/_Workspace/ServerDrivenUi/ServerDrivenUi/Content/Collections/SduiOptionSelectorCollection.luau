@@ -3,13 +3,14 @@ local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local SduiPlaceholderWrapper = require(Parent.SduiSharedContent).SduiPlaceholderWrapper
+local FFlagSduiOptionSelectorFeed = require(Parent.SharedFlags).FFlagSduiOptionSelectorFeed
 local UseOptionSelectorRowModule = require(script.Parent.useOptionSelectorRow)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseOptionSelectorRowModule (copy), ReactModule (copy), CryoModule (copy), SduiPlaceholderWrapper (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagSduiOptionSelectorFeed (copy), CryoModule (copy), UseOptionSelectorRowModule (copy), ReactModule (copy), SduiPlaceholderWrapper (copy)
 	local UseTokensResult = UseTokensFunction()
 	local PaddingBetweenOptionSelectorAndCollection = p1.paddingBetweenOptionSelectorAndCollection or UseTokensResult.Size.Size_400
-	local UseOptionSelectorRowModuleResult, UseOptionSelectorRowModuleResult2 = UseOptionSelectorRowModule(p1)
+	local UseOptionSelectorRowModuleResult, UseOptionSelectorRowModuleResult2 = UseOptionSelectorRowModule(if FFlagSduiOptionSelectorFeed then CryoModule.Dictionary.join(p1, { layoutOrder = CryoModule.None }) else p1)
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,

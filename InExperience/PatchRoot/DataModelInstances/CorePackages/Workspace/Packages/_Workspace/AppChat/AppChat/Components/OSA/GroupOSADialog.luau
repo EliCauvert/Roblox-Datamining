@@ -129,16 +129,7 @@ return function(p1)
 	
 	if FFlagAppChatEnableU13ChatOptIn then
 		local ModalVariant1 = ModalVariant
-		
-		if ModalVariant1 then
-			ModalVariant = ModalVariant1
-		elseif ShouldShowU13ChatOptInForConversationModule(UseGetConversationFromIdModuleResult1) then
-			ModalVariant = ConstantsModule
-			ModalVariant = ModalVariant.OptInVariant
-			ModalVariant = ModalVariant.ChatOptInInfoCard
-		else
-			ModalVariant = OsaContextCard
-		end
+		ModalVariant = if ModalVariant1 then ModalVariant1 elseif ShouldShowU13ChatOptInForConversationModule(UseGetConversationFromIdModuleResult1) then ConstantsModule.OptInVariant.ChatOptInInfoCard else OsaContextCard
 	end
 	UseEffectFunction(function()
 		-- upvalues: UnionResult (copy), UseGetConversationFromIdModuleResult (copy), FFlagFriendsChatEnableConversationConsent (upval), UseDispatchResult (copy), APIFunction (upval), NewResult (upval), GetConversationStoreModule (upval), ReceivedConversationModule (upval), ConversationRoduxSeedModule (upval)

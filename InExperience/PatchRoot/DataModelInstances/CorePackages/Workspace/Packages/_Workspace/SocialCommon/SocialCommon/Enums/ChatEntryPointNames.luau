@@ -15,6 +15,7 @@
 	PartyNotificationPush = "PartyNotificationPush",
 	ChatDetailsParticipantDialog = "ChatDetailsParticipantDialog",
 	SchoolMemberList = "SchoolMemberList",
+	GroupMembersList = "GroupMembersList",
 	SocialTabsPage = "SocialTabsPage",
 	FriendsLandingPage = "FriendsLandingPage",
 	GameJoinCard = "GameJoinCard",

@@ -4,6 +4,7 @@ local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local Button = FoundationModule.Button
 local FoundationProvider = FoundationModule.FoundationProvider
 local Icon = FoundationModule.Icon
@@ -18,7 +19,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local ConstantsModule = require(Moments.Constants)
 
 local function renderMedia(Media, CornerRadius)
-	-- upvalues: ReactModule (copy), View (copy), MomentMediaTile (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy)
+	-- upvalues: ReactModule (copy), View (copy), MomentMediaTile (copy), SharedFlagsModule (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy)
 	if Media.kind == "thumbnail" then
 		local Copy = table.clone(Media.mediaItem)
 		Copy.cornerRadius = CornerRadius
@@ -32,14 +33,15 @@ local function renderMedia(Media, CornerRadius)
 		})
 	else
 		local IsMomentsIcon = Media.kind == "momentsIcon"
+		local IsModerated: boolean = SharedFlagsModule.FFlagMomentsPostFeedbackM2 and Media.kind == "moderated"
 		
 		return ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = "row align-x-center align-y-center size-1200-1200 radius-small bg-shift-200",
-			testId = if IsMomentsIcon then "moments-post-status-card-moments-icon" else "moments-post-status-card-unavailable"
+			testId = if IsMomentsIcon then "moments-post-status-card-moments-icon" elseif IsModerated then "moments-post-status-card-moderated" else "moments-post-status-card-unavailable"
 		}, {
 			Icon = ReactModule.createElement(Icon, {
-				name = if IsMomentsIcon then BuilderIconsModule.Icon.Moments else BuilderIconsModule.Icon.ArrowSpinClockwiseDashed,
+				name = if IsMomentsIcon then BuilderIconsModule.Icon.Moments elseif IsModerated then BuilderIconsModule.Icon.TriangleExclamation else BuilderIconsModule.Icon.ArrowSpinClockwiseDashed,
 				size = IconSize.Large
 			})
 		})

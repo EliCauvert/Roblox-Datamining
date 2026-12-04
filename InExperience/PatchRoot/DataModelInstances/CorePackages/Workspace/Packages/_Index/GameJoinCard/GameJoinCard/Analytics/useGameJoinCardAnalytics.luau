@@ -2,9 +2,7 @@
 local TelemetryService = game:GetService("TelemetryService")
 local Parent = script:FindFirstAncestor("GameJoinCard").Parent
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
-local SharedFlagsModule = require(Parent.SharedFlags)
-local FFlagGameJoinCardAnalyticsCardId = SharedFlagsModule.FFlagGameJoinCardAnalyticsCardId
-local FFlagSocialCarouselBuildPresence = SharedFlagsModule.FFlagSocialCarouselBuildPresence
+local FFlagSocialCarouselBuildPresence = require(Parent.SharedFlags).FFlagSocialCarouselBuildPresence
 local AgeCheckUpsellOutcome = require(script.Parent.AnalyticsConstants).AgeCheckUpsellOutcome
 local GameJoinCardAnalyticsThrottleHundredthsPercent = game:DefineFastInt("GameJoinCardAnalyticsThrottleHundredthsPercent", 10000)
 local config = {
@@ -53,7 +51,7 @@ local function _(p1)
 end
 
 local function buildGameJoinCardCommonFields(p1)
-	-- upvalues: Players (copy), FFlagGameJoinCardAnalyticsCardId (copy), FFlagSocialCarouselBuildPresence (copy)
+	-- upvalues: Players (copy), FFlagSocialCarouselBuildPresence (copy)
 	local t = {}
 	local LocalPlayer = Players.LocalPlayer
 	
@@ -76,7 +74,7 @@ local function buildGameJoinCardCommonFields(p1)
 	if p1.absolutePosition ~= nil then
 		t.carouselAbsolutePosition = math.floor(p1.absolutePosition)
 	end
-	if FFlagGameJoinCardAnalyticsCardId and p1.joinGameCardId and p1.joinGameCardId ~= "" then
+	if p1.joinGameCardId and p1.joinGameCardId ~= "" then
 		t.joinGameCardId = p1.joinGameCardId
 	end
 	if FFlagSocialCarouselBuildPresence and p1.cardType ~= nil then
@@ -93,7 +91,7 @@ return {
 		TelemetryService:LogEvent(config, {
 			eventContext = "gameJoinCard",
 			customFields = GameJoinCardCommonFields,
-			standardizedFields = { "addSessionInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo }
 		})
 	end,
 	logGameJoinCardPageLoaded = function(p1)
@@ -101,7 +99,7 @@ return {
 		TelemetryService:LogEvent(config1, {
 			eventContext = "gameJoinCard",
 			customFields = buildGameJoinCardCommonFields(p1 or {}),
-			standardizedFields = { "addSessionInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo }
 		})
 	end,
 	logJoinCardAgeCheckUpsellImpression = function(p1)
@@ -116,7 +114,7 @@ return {
 		TelemetryService:LogEvent(config2, {
 			eventContext = "gameJoinCard",
 			customFields = CustomFields,
-			standardizedFields = { "addSessionInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo }
 		})
 	end,
 	logJoinCardAgeCheckVerificationOutcome = function(CustomFields)
@@ -131,7 +129,7 @@ return {
 		TelemetryService:LogEvent(config3, {
 			eventContext = "gameJoinCard",
 			customFields = CustomFields1,
-			standardizedFields = { "addSessionInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo }
 		})
 	end,
 	logJoinCardCtaLoadTime = function(p1)
@@ -143,7 +141,7 @@ return {
 				ctaType = p1.ctaType,
 				wasCached = p1.wasCached
 			},
-			standardizedFields = { "addSessionInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo }
 		})
 	end
 }

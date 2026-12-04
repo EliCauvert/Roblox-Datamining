@@ -18,7 +18,6 @@ local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagAXGifting = AvatarExperienceFlagsModule.FFlagAXGifting
 local FFlagAXDurablesForMIS = AvatarExperienceFlagsModule.FFlagAXDurablesForMIS
 local FFlagAXDurables2Option = AvatarExperienceFlagsModule.FFlagAXDurables2Option
-local FFlagAXMISOffersChip = AvatarExperienceFlagsModule.FFlagAXMISOffersChip
 local FFlagAXMISSmallUIChanges = AvatarExperienceFlagsModule.FFlagAXMISSmallUIChanges
 local FFlagAXMISWithOffers = AvatarExperienceFlagsModule.FFlagAXMISWithOffers
 local AvatarExperienceTimedOptionsModule = require(Parent.AvatarExperienceTimedOptions)
@@ -56,7 +55,7 @@ local _ = function(Name): string
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: FoundationModule (copy), FFlagAXDurablesForMIS (copy), UseCheckoutRowItemCardViewModelModule (copy), FFlagAXDurables2Option (copy), UseLocalizationFunction (copy), ASSETTYPELOCALIZED (copy), BUNDLETYPELOCALIZED (copy), config (copy), FFlagAXMISOffersChip (copy), OFFERSLOCALIZED (copy), ReactModule (copy), FFlagAXMISWithOffers (copy), PurchaseItemsErrorStatusMapModule (copy), WearTimeOptionButton (copy), FFlagAXGifting (copy), Constants (copy), UseAvatarItemGiftEligibilityFunction (copy), AvatarItemGiftEntryPoint (copy), CatalogRowItemCard (copy), ItemCardThumbnail (copy), FFlagAXMISSmallUIChanges (copy), WearTimeSelectedOptionInList (copy)
+	-- upvalues: FoundationModule (copy), FFlagAXDurablesForMIS (copy), UseCheckoutRowItemCardViewModelModule (copy), FFlagAXDurables2Option (copy), UseLocalizationFunction (copy), ASSETTYPELOCALIZED (copy), BUNDLETYPELOCALIZED (copy), config (copy), OFFERSLOCALIZED (copy), ReactModule (copy), FFlagAXMISWithOffers (copy), PurchaseItemsErrorStatusMapModule (copy), WearTimeOptionButton (copy), FFlagAXGifting (copy), Constants (copy), UseAvatarItemGiftEligibilityFunction (copy), AvatarItemGiftEntryPoint (copy), CatalogRowItemCard (copy), ItemCardThumbnail (copy), FFlagAXMISSmallUIChanges (copy), WearTimeSelectedOptionInList (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ThumbnailSize = Frame.thumbnailSize or UseTokensResult.Size.Size_2100
 	local SelectedTimedOptionPrice = nil
@@ -72,7 +71,7 @@ return ReactModule.memo(function(Frame)
 	local UseLocalizationResult = UseLocalizationFunction(ASSETTYPELOCALIZED)
 	local UseLocalizationResult1 = UseLocalizationFunction(BUNDLETYPELOCALIZED)
 	local UseLocalizationResult2 = UseLocalizationFunction(config)
-	local UseLocalizationResult3 = if FFlagAXMISOffersChip then UseLocalizationFunction(OFFERSLOCALIZED) else nil
+	local UseLocalizationResult3 = UseLocalizationFunction(OFFERSLOCALIZED)
 	local BundleThumbnail: string = if Frame.itemType == Enum.AvatarItemType.Bundle.Name then "BundleThumbnail" else "Asset"
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Frame (copy), ASSETTYPELOCALIZED (upval), UseLocalizationResult (copy), BUNDLETYPELOCALIZED (upval), UseLocalizationResult1 (copy)
@@ -255,8 +254,8 @@ return ReactModule.memo(function(Frame)
 				footerSize = UDim2.fromScale(0, 1),
 				footerAutomaticSize = Enum.AutomaticSize.XY,
 				AutomaticSize = Enum.AutomaticSize.XY,
-				offersLocalized = if FFlagAXMISOffersChip then UseLocalizationResult3 else nil,
-				offerApplied = if FFlagAXMISOffersChip then Frame.offerApplied else nil
+				offersLocalized = UseLocalizationResult3,
+				offerApplied = Frame.offerApplied
 			})
 		}),
 		RightSlot = if FFlagAXDurables2Option then nil else ReactModule.createElement(FoundationModule.View, {

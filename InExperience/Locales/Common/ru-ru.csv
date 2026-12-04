@@ -194,7 +194,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,чтобы играть
 CommonUI.Features.Label.CreateGames,Studio
 CommonUI.Features.Label.DevSubs,Подписки
 CommonUI.Features.Label.Friends,Друзья
-CommonUI.Features.Label.Game,Плейсы
 CommonUI.Features.Label.GiftCards,Гифткарты
 CommonUI.Features.Label.Groups,Сообщества
 CommonUI.Features.Label.HelpAndSafety,Помощь и безопасность
@@ -1528,7 +1527,6 @@ Feature.Catalog.LabelCollectibles,Коллекционное
 Feature.Catalog.LabelContentDeleted,Содержимое удалено
 Feature.Catalog.LabelFree,Бесплатно
 Feature.Catalog.LabelNoResellers,Без посредников
-Feature.Catalog.LabelOffSale,Нет продаётся
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Вчера
 Feature.Catalog.LabelPastWeek,Прошлая неделя

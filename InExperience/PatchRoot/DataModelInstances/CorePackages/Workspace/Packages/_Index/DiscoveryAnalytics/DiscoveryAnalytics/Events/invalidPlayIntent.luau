@@ -26,7 +26,10 @@ return function(EventContext, p1)
 	end
 	TelemetryService:LogEvent(config, {
 		eventContext = EventContext,
-		standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddSessionInfo,
+			Enum.TelemetryStandardizedField.AddOsInfo
+		},
 		customFields = if FFlagLuaAppPlayButtonLoadingDurationTelemetry then p1 else {
 			universeId = p1.universeId,
 			playButtonState = p1.playButtonState,

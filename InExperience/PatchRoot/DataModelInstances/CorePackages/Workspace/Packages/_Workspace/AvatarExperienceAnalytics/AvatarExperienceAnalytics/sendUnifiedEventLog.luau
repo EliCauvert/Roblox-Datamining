@@ -17,27 +17,25 @@ local FFlagAXSendUnifiedEventLogWithInstance = AvatarExperienceFlagsModule.FFlag
 local FFlagAXDebugPanelImpressed = AvatarExperienceFlagsModule.FFlagAXDebugPanelImpressed
 local FFlagAXUnifiedEventPageContext = AvatarExperienceFlagsModule.FFlagAXUnifiedEventPageContext
 local FFlagAXUnifiedEventCounters = AvatarExperienceFlagsModule.FFlagAXUnifiedEventCounters
-local FFlagAXUnifiedEventDeviceTier = AvatarExperienceFlagsModule.FFlagAXUnifiedEventDeviceTier
 local FFlagAXUnifiedEventStrictPayloads = AvatarExperienceFlagsModule.FFlagAXUnifiedEventStrictPayloads
 local FFlagAXUnifiedEventJourneySession = AvatarExperienceFlagsModule.FFlagAXUnifiedEventJourneySession
 local UnifiedLoggingSurface = require(Parent.AvatarExperienceNavigation).Enums.UnifiedLoggingSurface
 local AXSendUnifiedEventsInStudio = game:DefineFastFlag("AXSendUnifiedEventsInStudio", false)
-local DeviceMemoryTier = if FFlagAXUnifiedEventDeviceTier then DeviceTier.GetDeviceMemoryTier() else nil
+local DeviceMemoryTier = DeviceTier.GetDeviceMemoryTier()
 
-return function(JoinResult, p1, p2)
-	-- upvalues: FFlagAXUnifiedEventPageContext (copy), SessionService (copy), UnifiedEventPageStoreModule (copy), CryoModule (copy), FFlagAXUnifiedEventDeviceTier (copy), DeviceMemoryTier (copy), FFlagAXUnifiedEventJourneySession (copy), JourneySessionModule (copy), FFlagAXUnifiedEventStrictPayloads (copy), UnifiedLoggingSurface (copy), FFlagAXDebugPanelImpressed (copy), DebugPanelModule (copy), FFlagAXSendUnifiedEventLogWithInstance (copy), UnifiedEventLogConstantsModule (copy), IsRunningInStudioFunction (copy), AXSendUnifiedEventsInStudio (copy), FFlagAXUnifiedEventCounters (copy), AXUnifiedEventFilterModule (copy), CheckUnifiedEventFieldsModule (copy), UnifiedEventCounterAggregatorModule (copy), AnalyticsServiceModule (copy)
+return function(p1, p2, p3)
+	-- upvalues: FFlagAXUnifiedEventPageContext (copy), SessionService (copy), UnifiedEventPageStoreModule (copy), CryoModule (copy), DeviceMemoryTier (copy), FFlagAXUnifiedEventJourneySession (copy), JourneySessionModule (copy), FFlagAXUnifiedEventStrictPayloads (copy), UnifiedLoggingSurface (copy), FFlagAXDebugPanelImpressed (copy), DebugPanelModule (copy), FFlagAXSendUnifiedEventLogWithInstance (copy), UnifiedEventLogConstantsModule (copy), IsRunningInStudioFunction (copy), AXSendUnifiedEventsInStudio (copy), FFlagAXUnifiedEventCounters (copy), AXUnifiedEventFilterModule (copy), CheckUnifiedEventFieldsModule (copy), UnifiedEventCounterAggregatorModule (copy), AnalyticsServiceModule (copy)
 	if FFlagAXUnifiedEventPageContext then
 		local Level2aSessionTag = SessionService:GetSessionTag("level2a")
 		local PageFields = UnifiedEventPageStoreModule.getPageFields()
-		JoinResult = CryoModule.Dictionary.join({
+		p1 = CryoModule.Dictionary.join({
 			navigationPage = PageFields.navigationPage,
 			navigationOpaquePage = PageFields.navigationOpaquePage,
 			sessionTag = if Level2aSessionTag == nil or Level2aSessionTag == "" then UnifiedEventPageStoreModule.UNKNOWN else Level2aSessionTag
-		}, JoinResult)
+		}, p1)
 	end
-	if FFlagAXUnifiedEventDeviceTier then
-		JoinResult = CryoModule.Dictionary.join({ deviceTier = DeviceMemoryTier or "Unknown" }, JoinResult)
-	end
+	local JoinResult = CryoModule.Dictionary.join({ deviceTier = DeviceMemoryTier or "Unknown" }, p1)
+	
 	if FFlagAXUnifiedEventJourneySession then
 		JoinResult = CryoModule.Dictionary.join(JoinResult, { journeySessionId = JourneySessionModule.get() })
 	end
@@ -48,14 +46,14 @@ return function(JoinResult, p1, p2)
 		DebugPanelModule.AnalyticsFeed.notify({
 			feedId = "ax.marketplaceLogging",
 			fields = JoinResult,
-			instance = if FFlagAXSendUnifiedEventLogWithInstance then p1 else nil,
+			instance = if FFlagAXSendUnifiedEventLogWithInstance then p2 else nil,
 			eventName = UnifiedEventLogConstantsModule.EVENT_NAME,
 			ctx = UnifiedEventLogConstantsModule.EVENT_NAME
 		})
 	end
 	if IsRunningInStudioFunction() and not AXSendUnifiedEventsInStudio then return end
 	if FFlagAXUnifiedEventCounters then
-		UnifiedEventCounterAggregatorModule.record(JoinResult, if p2 == nil or p2.filterPassed == nil then AXUnifiedEventFilterModule.filter(JoinResult, { skipReporting = true }) else p2.filterPassed, if FFlagAXUnifiedEventStrictPayloads and (p2 == nil or not p2.skipConformanceCheck) then CheckUnifiedEventFieldsModule(JoinResult) else nil)
+		UnifiedEventCounterAggregatorModule.record(JoinResult, if p3 == nil or p3.filterPassed == nil then AXUnifiedEventFilterModule.filter(JoinResult, { skipReporting = true }) else p3.filterPassed, if FFlagAXUnifiedEventStrictPayloads and (p3 == nil or not p3.skipConformanceCheck) then CheckUnifiedEventFieldsModule(JoinResult) else nil)
 	end
 	AnalyticsServiceModule.EventStream:sendTelemetryEvent(UnifiedEventLogConstantsModule.EVENT_NAME, UnifiedEventLogConstantsModule.EVENT_NAME, JoinResult)
 end

@@ -80,6 +80,9 @@
 	InspectAvatarPurchaseConfirmed = "InspectAvatarPurchaseConfirmed",
 	InspectAvatarInsufficientRobuxShown = "InspectAvatarInsufficientRobuxShown",
 	InspectAvatarBuyRobuxClicked = "InspectAvatarBuyRobuxClicked",
+	InspectAvatarSpinStarted = "InspectAvatarSpinStarted",
+	InspectAvatarCalloutsShown = "InspectAvatarCalloutsShown",
+	InspectAvatarShopChipShown = "InspectAvatarShopChipShown",
 	MomentsSeeAll = "MomentsSeeAll",
 	MomentOpened = "MomentOpened"
 }

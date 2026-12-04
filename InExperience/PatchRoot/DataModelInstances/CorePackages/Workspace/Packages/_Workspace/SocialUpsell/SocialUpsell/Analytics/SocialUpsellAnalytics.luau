@@ -44,9 +44,9 @@ function logUpsellEvent(EventName, CustomFields)
 		upsellIdentifier = if UpsellPurpose and UpsellEntrySurface and UpsellComponent then UpsellPurpose .. UpsellEntrySurface .. UpsellComponent else nil,
 		upsellPurpose = CustomFields.upsellPurpose
 	}
-	local List = { "addSessionInfo" }
-	table.insert(List, "addPlaceId")
-	table.insert(List, "addUniverseId")
+	local List = { Enum.TelemetryStandardizedField.AddSessionInfo }
+	table.insert(List, Enum.TelemetryStandardizedField.AddPlaceId)
+	table.insert(List, Enum.TelemetryStandardizedField.AddUniverseId)
 	TelemetryService:LogEvent(JoinResult, { customFields = CustomFields1, standardizedFields = List })
 end
 

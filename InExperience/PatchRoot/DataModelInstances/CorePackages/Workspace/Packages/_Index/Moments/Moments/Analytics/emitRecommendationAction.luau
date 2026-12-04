@@ -20,7 +20,10 @@ return function(p1)
 	local HttpService = game:GetService("HttpService")
 	local Guid = if p1.actionType == ConstantsModule.RecommendationActionType.Play then HttpService:GenerateGUID(false) else nil
 	game:GetService("TelemetryService"):LogEvent(config, {
-		standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddSessionInfo,
+			Enum.TelemetryStandardizedField.AddOsInfo
+		},
 		customFields = {
 			playsessionid = "",
 			universeid = ConstantsModule.MOMENTS_UNIVERSE_ID,

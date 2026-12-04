@@ -29,6 +29,10 @@ return function(Frame)
 				isChecked = option.isSelected,
 				isDisabled = IsSubmitting,
 				onActivated = option.onActivated
+			}) elseif FFlagBuildExperienceAnswerFormModule and option.isSelected then ReactModule.createElement(FoundationModule.Icon, {
+				name = FoundationModule.Enums.IconName.Check,
+				style = UseTokensResult.Color.Content.Emphasis,
+				testId = `AnswerForm.OptionSelected.{option.id}`
 			}) else nil
 		})
 		Elements[option.id] = ReactModule.createElement(View, {
@@ -155,6 +159,17 @@ return function(Frame)
 				tag = "position-center-center anchor-center-center auto-xy text-body-medium content-default",
 				Text = Frame.progressText
 			}),
+			Back = if FFlagBuildExperienceAnswerFormModule and Frame.showBack then ReactModule.createElement(IconButton, {
+				isCircular = true,
+				testId = "AnswerForm.Back",
+				icon = FoundationModule.Enums.IconName.ArrowLargeLeft,
+				size = FoundationModule.Enums.InputSize.Small,
+				variant = FoundationModule.Enums.ButtonVariant.Utility,
+				Position = UDim2.new(0, Frame.footerInset, 0.5, 0),
+				AnchorPoint = Vector2.new(0, 0.5),
+				isDisabled = Frame.isBackDisabled,
+				onActivated = Frame.onBack
+			}) else nil,
 			Forward = if Frame.showForward then ReactModule.createElement(IconButton, {
 				isCircular = true,
 				testId = "AnswerForm.Forward",

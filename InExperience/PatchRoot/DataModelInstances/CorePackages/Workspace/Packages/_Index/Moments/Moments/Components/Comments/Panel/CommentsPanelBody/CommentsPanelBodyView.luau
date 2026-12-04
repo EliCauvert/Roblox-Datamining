@@ -27,7 +27,8 @@ return function(p1)
 			sessionId = p1.sessionId,
 			isReadOnly = p1.isReadOnly,
 			scrollingFrame = if FFlagMomentsCommentsAttachSheetScrollerModule then p1.scrollingFrame else nil,
-			onRevealed = if FFlagMomentsCommentsRevealAfterMeasureModule then p1.onListRevealed else nil
+			onRevealed = if FFlagMomentsCommentsRevealAfterMeasureModule then p1.onListRevealed else nil,
+			actionsFrame = p1.actionsFrame
 		})
 	else
 		Element = ReactModule.createElement(CommentsPanelStateViewModule, {

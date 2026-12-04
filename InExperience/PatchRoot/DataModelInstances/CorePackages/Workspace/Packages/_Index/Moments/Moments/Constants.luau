@@ -12,6 +12,7 @@ return {
 	NonRootPlaceErrorMessages = "The Source Place and the Destination Place are not in the same Universe.",
 	UserCannotJoin = "A specified Member cannot join the Destination Place",
 	PostStatusToastNotificationType = "MomentPostStatus",
+	PostOutcomeToastNotificationType = "MomentPostOutcome",
 	DisplayOrder = { Feed = 100, FeedTopBar = 101, Modals = 400 },
 	ZIndex = { PostStatusCard = 9, Toasts = 10, Dialog = 20 },
 	MaxSize = { BottomUI = Vector2.new(600, 1e999) },

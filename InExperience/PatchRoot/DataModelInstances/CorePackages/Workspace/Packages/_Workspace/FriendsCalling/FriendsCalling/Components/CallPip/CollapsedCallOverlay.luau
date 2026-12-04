@@ -4,6 +4,7 @@ local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(FriendsCalling.Components.CallParticipant.CallParticipantCard)
 local ParticipantAvatarModule = require(FriendsCalling.Components.CallParticipant.ParticipantAvatar)
+local RingingIndicatorModule = require(FriendsCalling.Components.CallParticipant.RingingIndicator)
 local _ = require(FriendsCalling.Stores.GetFriendsCallingStore)
 local PassInputThroughModule = require(FriendsCalling.Utils.passInputThrough)
 local FriendsCallingParticipantStatus = Enum.FriendsCallingParticipantStatus
@@ -15,7 +16,7 @@ local Text = FoundationModule.Text
 local View = FoundationModule.View
 
 return function(p1)
-	-- upvalues: FriendsCallingParticipantStatus (copy), ReactModule (copy), View (copy), PassInputThroughModule (copy), Text (copy), ParticipantAvatarModule (copy), AvatarSize (copy), IconButton (copy), IconName (copy), InputSize (copy)
+	-- upvalues: FriendsCallingParticipantStatus (copy), ReactModule (copy), View (copy), PassInputThroughModule (copy), Text (copy), RingingIndicatorModule (copy), ParticipantAvatarModule (copy), AvatarSize (copy), IconButton (copy), IconName (copy), InputSize (copy)
 	local Participant = p1.participant
 	local IsRinging = if Participant == nil then p1.isRinging else Participant.showStatusAnimation
 	local SelfParticipant = p1.selfParticipant
@@ -32,10 +33,19 @@ return function(p1)
 			ref = PassInputThroughModule,
 			Size = UDim2.fromOffset(70, 70)
 		}, {
-			Content = if IsRinging then ReactModule.createElement(Text, {
-				tag = "auto-xy text-body-medium text-align-x-center content-default",
-				testId = "friends-calling-pip-ringing",
-				Text = if Participant == nil then "Ringing" else Participant.statusText or ""
+			Content = if IsRinging then ReactModule.createElement(View, {
+				tag = "row align-y-center gap-xsmall auto-xy position-center-center anchor-center-center"
+			}, {
+				Status = ReactModule.createElement(Text, {
+					LayoutOrder = 1,
+					tag = "auto-xy text-body-medium text-align-x-center content-default",
+					testId = "friends-calling-pip-ringing",
+					Text = if Participant == nil then "Ringing" else Participant.statusText or ""
+				}),
+				Animation = ReactModule.createElement(RingingIndicatorModule, {
+					LayoutOrder = 2,
+					testId = "friends-calling-participant-activity"
+				})
 			}) elseif Participant == nil then nil else ReactModule.createElement(ParticipantAvatarModule, {
 				ringSize = 70,
 				avatarSize = AvatarSize.XLarge,
@@ -52,7 +62,7 @@ return function(p1)
 				LayoutOrder = 1,
 				isCircular = true,
 				testId = "friends-calling-pip-speaker",
-				icon = if IsCallVolumeMatch then IconName.SpeakerSlash else IconName.Speaker,
+				icon = if IsCallVolumeMatch then IconName.HeadphonesSlash else IconName.Headphones,
 				onActivated = function()
 					-- upvalues: p1 (copy), IsCallVolumeMatch (copy)
 					p1.onToggleConversationAudio(not IsCallVolumeMatch)

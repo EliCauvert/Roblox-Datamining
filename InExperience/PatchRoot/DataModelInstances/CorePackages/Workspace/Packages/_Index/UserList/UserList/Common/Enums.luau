@@ -26,7 +26,8 @@
 	},
 	CtaSurfaces = {
 		SocialTabsPage = "SocialTabsPage",
-		FriendsLandingPage = "FriendsLandingPage"
+		FriendsLandingPage = "FriendsLandingPage",
+		GroupMembers = "GroupMembers"
 	},
 	ClientCtaActions = {
 		ViewProfile = "ViewProfile",

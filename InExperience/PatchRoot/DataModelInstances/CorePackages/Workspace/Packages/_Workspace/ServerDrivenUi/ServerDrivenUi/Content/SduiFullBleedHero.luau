@@ -6,6 +6,8 @@ local GetTestIdFunction = require(Parent.RoactUtils).getTestId
 local ResponsiveModule = require(Parent.Responsive)
 local _ = require(Parent.SduiCoreSystem)
 local VideoUtilsModule = require(Parent.VideoUtils)
+local FFlagLuaAppSduiFullBleedHeroThemeBackground = require(Parent.SharedFlags).FFlagLuaAppSduiFullBleedHeroThemeBackground
+local ThemeBackgroundModule = if FFlagLuaAppSduiFullBleedHeroThemeBackground then require(Parent.ThemeBackground) else nil
 local SduiGameVideoThumbnailModule = require(ServerDrivenUi.Content.SduiGameVideoThumbnail)
 local GetSduiFullBleedHeroFadesModule = require(ServerDrivenUi.Content.getSduiFullBleedHeroFades)
 local GetInputModeStoreFunction = ResponsiveModule.GetInputModeStore
@@ -17,7 +19,7 @@ local function _(p1: number): number
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), VideoEndReason (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), GetSduiFullBleedHeroFadesModule (copy), SduiGameVideoThumbnailModule (copy), GetTestIdFunction (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), VideoEndReason (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), FFlagLuaAppSduiFullBleedHeroThemeBackground (copy), ThemeBackgroundModule (copy), GetSduiFullBleedHeroFadesModule (copy), SduiGameVideoThumbnailModule (copy), GetTestIdFunction (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UniverseId = p1.universeId or ""
 	local PlaceId = p1.placeId or ""
@@ -74,16 +76,19 @@ return function(p1)
 	end, { UseResult, p1.verticalScrollingFrameRef })
 	local OnActivatedFunction = p1.onActivated
 	local SurfaceColor3 = UseTokensResult.Color.Surface.Surface_0.Color3
+	local HasUseThemeBackgroundResult = if FFlagLuaAppSduiFullBleedHeroThemeBackground then ThemeBackgroundModule.useThemeBackground() ~= nil else nil
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: GetSduiFullBleedHeroFadesModule (upval), p1 (copy)
-		return GetSduiFullBleedHeroFadesModule(p1.bottomFadeEasingExponent, p1.cornerScrimEasingExponent)
+		-- upvalues: GetSduiFullBleedHeroFadesModule (upval), p1 (copy), FFlagLuaAppSduiFullBleedHeroThemeBackground (upval)
+		return GetSduiFullBleedHeroFadesModule(p1.bottomFadeEasingExponent, p1.cornerScrimEasingExponent, if FFlagLuaAppSduiFullBleedHeroThemeBackground then p1.themeFadeEasingExponent else nil)
 	end, {
 		p1.bottomFadeEasingExponent,
-		p1.cornerScrimEasingExponent
+		p1.cornerScrimEasingExponent,
+		if FFlagLuaAppSduiFullBleedHeroThemeBackground then p1.themeFadeEasingExponent else nil
 	})
 	local BackgroundBottomBleed = p1.backgroundBottomBleed or 0
+	local ThemeFadeHeight = if FFlagLuaAppSduiFullBleedHeroThemeBackground then HasUseThemeBackgroundResult and p1.themeFadeHeight or 0 else nil
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseBindingResult (copy), BackgroundBottomBleed (copy)
+		-- upvalues: UseBindingResult (copy), BackgroundBottomBleed (copy), FFlagLuaAppSduiFullBleedHeroThemeBackground (upval), ThemeFadeHeight (copy)
 		return {
 			fadePosition = UseBindingResult:map(function(p2): UDim2
 				-- upvalues: BackgroundBottomBleed (upval)
@@ -100,9 +105,21 @@ return function(p1)
 			backgroundSize = UseBindingResult:map(function(p2): UDim2
 				-- upvalues: BackgroundBottomBleed (upval)
 				return UDim2.new(1, p2.leftBleed + p2.rightBleed, 1, p2.topBleed + BackgroundBottomBleed)
-			end)
+			end),
+			themeFadePosition = if FFlagLuaAppSduiFullBleedHeroThemeBackground and ThemeFadeHeight ~= nil and ThemeFadeHeight > 0 then UseBindingResult:map(function(p2): UDim2
+				-- upvalues: BackgroundBottomBleed (upval)
+				return UDim2.new(0, -p2.leftBleed, 1, BackgroundBottomBleed)
+			end) else nil,
+			themeFadeSize = if FFlagLuaAppSduiFullBleedHeroThemeBackground and ThemeFadeHeight ~= nil and ThemeFadeHeight > 0 then UseBindingResult:map(function(p2): UDim2
+				-- upvalues: ThemeFadeHeight (upval)
+				return UDim2.new(1, p2.leftBleed + p2.rightBleed, 0, ThemeFadeHeight)
+			end) else nil
 		}
-	end, { UseBindingResult, BackgroundBottomBleed })
+	end, {
+		UseBindingResult,
+		BackgroundBottomBleed,
+		if FFlagLuaAppSduiFullBleedHeroThemeBackground then ThemeFadeHeight else nil
+	})
 	
 	return ReactModule.createElement("Frame", {
 		Size = UDim2.fromScale(1, 1),
@@ -185,6 +202,19 @@ return function(p1)
 				})
 			})
 		}),
+		ThemeFade = if FFlagLuaAppSduiFullBleedHeroThemeBackground and ThemeFadeHeight ~= nil and ThemeFadeHeight > 0 and UseMemoResult.themeFadeTransparency then ReactModule.createElement("Frame", {
+			BackgroundTransparency = 0,
+			BorderSizePixel = 0,
+			ZIndex = 1,
+			Position = UseMemoResult1.themeFadePosition,
+			Size = UseMemoResult1.themeFadeSize,
+			BackgroundColor3 = SurfaceColor3
+		}, {
+			Gradient = ReactModule.createElement("UIGradient", {
+				Rotation = 90,
+				Transparency = UseMemoResult.themeFadeTransparency
+			})
+		}) else nil,
 		TapTarget = ReactModule.createElement("TextButton", {
 			Size = UDim2.fromScale(1, 1),
 			BackgroundTransparency = 1,

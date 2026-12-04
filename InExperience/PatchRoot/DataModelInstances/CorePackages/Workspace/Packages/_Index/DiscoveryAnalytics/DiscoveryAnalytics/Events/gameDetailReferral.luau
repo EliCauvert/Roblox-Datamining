@@ -108,7 +108,10 @@ return function(p1, EventContext, Tbl)
 		Tbl.isAd = if Tbl.isAd == true then "true" elseif Tbl.isAd == false then "false" else nil
 		TelemetryService:LogEvent(Config, {
 			eventContext = EventContext,
-			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+			standardizedFields = {
+				Enum.TelemetryStandardizedField.AddSessionInfo,
+				Enum.TelemetryStandardizedField.AddOsInfo
+			},
 			customFields = Tbl,
 			legacyOverrideTargetForEventIngest = GetPlatformTargetFunction()
 		})
@@ -121,7 +124,10 @@ return function(p1, EventContext, Tbl)
 		Copy.isAd = if Copy.isAd == true then "true" elseif Copy.isAd == false then "false" else Copy.isAd
 		TelemetryService:LogEvent(Config1, {
 			eventContext = EventContext,
-			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+			standardizedFields = {
+				Enum.TelemetryStandardizedField.AddSessionInfo,
+				Enum.TelemetryStandardizedField.AddOsInfo
+			},
 			customFields = Copy,
 			legacyOverrideTargetForEventIngest = GetPlatformTargetFunction()
 		})

@@ -13,6 +13,7 @@ return function(p1)
 	local Signal3, Signal2_2 = CreateSignalFunction(nil)
 	local Signal4, Signal2_3 = CreateSignalFunction(nil)
 	local Signal5, Signal2_4 = CreateSignalFunction(false)
+	local Signal6, Signal2_5 = CreateSignalFunction(nil)
 	local v1 = nil
 	local v2 = ""
 	local Flag = true
@@ -58,7 +59,7 @@ return function(p1)
 	end
 	
 	local function save()
-		-- upvalues: v1 (ref), Count (ref), Signal2_3 (copy), Signal2_4 (copy), Signal2 (copy), SaveAvatarFlowStepEnumModule (upval), p1 (copy), v2 (ref), OnSaved (ref), Flag (ref), Flag1 (ref), Signal2_1 (copy), Signal2_2 (copy), SaveOutfitFailureEnumModule (upval)
+		-- upvalues: v1 (ref), Count (ref), Signal2_3 (copy), Signal2_4 (copy), Signal2 (copy), SaveAvatarFlowStepEnumModule (upval), p1 (copy), v2 (ref), OnSaved (ref), Flag (ref), Flag1 (ref), Signal2_1 (copy), Signal2_2 (copy), Signal2_5 (copy), SaveOutfitFailureEnumModule (upval)
 		local v3 = v1
 		
 		if v3 ~= nil then
@@ -67,10 +68,11 @@ return function(p1)
 			Signal2_4(false)
 			Signal2(SaveAvatarFlowStepEnumModule.Saving)
 			p1.outfitSaverStore.saveAvatarAsOutfit(v3, v2):andThen(function(Result)
-				-- upvalues: Count (upval), Count1 (copy), OnSaved (upval), v1 (upval), v2 (upval), Flag (upval), Flag1 (upval), Signal2 (upval), Signal2_1 (upval), Signal2_2 (upval), Signal2_3 (upval), Signal2_4 (upval), SaveOutfitFailureEnumModule (upval), SaveAvatarFlowStepEnumModule (upval)
+				-- upvalues: Count (upval), Count1 (copy), OnSaved (upval), v2 (upval), v1 (upval), Flag (upval), Flag1 (upval), Signal2 (upval), Signal2_1 (upval), Signal2_2 (upval), Signal2_3 (upval), Signal2_4 (upval), Signal2_5 (upval), SaveOutfitFailureEnumModule (upval), SaveAvatarFlowStepEnumModule (upval)
 				if Count ~= Count1 then return end
 				if Result.success then
 					local Callback: () -> () = OnSaved
+					local Name: string = v2
 					Count += 1
 					v1 = nil
 					v2 = ""
@@ -82,6 +84,7 @@ return function(p1)
 					Signal2_2(nil)
 					Signal2_3(nil)
 					Signal2_4(false)
+					Signal2_5({ name = Name })
 					
 					if Callback then
 						Callback()
@@ -116,8 +119,13 @@ return function(p1)
 		getDefaultName = Signal3,
 		getSaveFailure = Signal4,
 		getCanRetry = Signal5,
+		getAddedAvatar = Signal6,
+		dismissAddedAvatar = function()
+			-- upvalues: Signal2_5 (copy)
+			Signal2_5(nil)
+		end,
 		start = function(p2)
-			-- upvalues: Signal (copy), SaveAvatarFlowStepEnumModule (upval), Count (ref), v1 (ref), v2 (ref), Flag (ref), OnSaved (ref), Flag1 (ref), Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy), Signal2_3 (copy), Signal2_4 (copy), p1 (copy)
+			-- upvalues: Signal (copy), SaveAvatarFlowStepEnumModule (upval), Count (ref), v1 (ref), v2 (ref), Flag (ref), OnSaved (ref), Flag1 (ref), Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy), Signal2_3 (copy), Signal2_4 (copy), Signal2_5 (copy), p1 (copy)
 			local SignalResult = Signal(false)
 			
 			if SignalResult ~= nil and SignalResult ~= SaveAvatarFlowStepEnumModule.SaveFailed then return end
@@ -132,6 +140,7 @@ return function(p1)
 			Signal2_2(nil)
 			Signal2_3(nil)
 			Signal2_4(false)
+			Signal2_5(nil)
 			OnSaved = if p2 then p2.onSaved else nil
 			local Flag2 = nil
 			

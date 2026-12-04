@@ -7,6 +7,9 @@ local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local GameConfigurationActionsModule = require(BuildExperience.utils.GameConfigurationActions)
 local ConfigurationActionTelemetryModule = require(BuildExperience.Telemetry.ConfigurationActionTelemetry)
 local FFlagBuildExperienceActionOutcomeTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceActionOutcomeTelemetry)
+local FFlagBuildExperienceTitleDescriptionSaveFooterModule = require(BuildExperience.Flags.FFlagBuildExperienceTitleDescriptionSaveFooter)
+local OverflowMenuPageShellModule = require(BuildExperience.Components.BuildPillMenu.OverflowMenuPageShell)
+local Button = FoundationModule.Button
 local IconButton = FoundationModule.IconButton
 local Text = FoundationModule.Text
 local TextArea = FoundationModule.TextArea
@@ -66,7 +69,7 @@ local function logSaveFailure(UseRefResult, UniverseId, Title, Description, p1)
 	end
 end
 
-return function(p1)
+local function TitleDescriptionPage(p1)
 	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceActionOutcomeTelemetryModule (copy), GameConfigurationActionsModule (copy), logSaveSuccess (copy), logSaveFailure (copy), View (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Text (copy), TextInput (copy), TextArea (copy)
 	local TestId = p1.testId or "title-description-page"
 	local TitleText = p1.titleText or ""
@@ -184,3 +187,132 @@ return function(p1)
 		})
 	})
 end
+
+local function TitleDescriptionSavePage(p1)
+	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceActionOutcomeTelemetryModule (copy), GameConfigurationActionsModule (copy), logSaveSuccess (copy), logSaveFailure (copy), OverflowMenuPageShellModule (copy), View (copy), TextInput (copy), TextArea (copy), Text (copy), Button (copy), InputSize (copy), ButtonVariant (copy)
+	local TestId = p1.testId or "title-description-page"
+	local TitleText = p1.titleText or ""
+	local DescriptionText = p1.descriptionText or ""
+	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(TitleText)
+	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(DescriptionText)
+	local UseLocalizationResult = UseLocalizationFunction({
+		descriptionLabel = LocalizationStringsModule.TITLE_DESCRIPTION_DESCRIPTION_LABEL,
+		save = LocalizationStringsModule.TITLE_DESCRIPTION_SAVE,
+		saveError = LocalizationStringsModule.TITLE_DESCRIPTION_SAVE_ERROR,
+		title = LocalizationStringsModule.TITLE_DESCRIPTION_TITLE,
+		titleLabel = LocalizationStringsModule.TITLE_DESCRIPTION_TITLE_LABEL
+	})
+	local UseRefResult = if FFlagBuildExperienceActionOutcomeTelemetryModule then ReactModule.useRef({
+		logged = nil,
+		loggedSuccess = false,
+		saved = { title = TitleText, description = DescriptionText }
+	}) else nil
+	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
+	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: p1 (copy)
+		p1.onBack()
+	end, { p1.onBack })
+	
+	return ReactModule.createElement(OverflowMenuPageShellModule, {
+		layoutOrder = p1.layoutOrder,
+		title = UseLocalizationResult.title,
+		onClose = UseResult,
+		isCloseDisabled = UseStateResult,
+		testId = TestId,
+		content = ReactModule.createElement(View, {
+			tag = "col gap-xlarge size-full-0 auto-y padding-y-large"
+		}, {
+			TitleInput = ReactModule.createElement(TextInput, {
+				LayoutOrder = 1,
+				isDisabled = UseStateResult,
+				label = UseLocalizationResult.titleLabel,
+				placeholder = p1.titlePlaceholder,
+				text = UseBindingResult,
+				width = UDim.new(1, 0),
+				onChanged = function(p2)
+					-- upvalues: UseBindingResult2 (copy), UseStateResult2_1 (copy)
+					UseBindingResult2(p2)
+					UseStateResult2_1(false)
+				end,
+				testId = `{TestId}-title-input`
+			}),
+			DescriptionInput = ReactModule.createElement(TextArea, {
+				LayoutOrder = 2,
+				numLines = 6,
+				isDisabled = UseStateResult,
+				label = UseLocalizationResult.descriptionLabel,
+				placeholder = p1.descriptionPlaceholder,
+				text = UseBindingResult1,
+				width = UDim.new(1, 0),
+				onChanged = function(p2)
+					-- upvalues: UseBindingResult2_1 (copy), UseStateResult2_1 (copy)
+					UseBindingResult2_1(p2)
+					UseStateResult2_1(false)
+				end,
+				testId = `{TestId}-description-input`
+			}),
+			SaveRow = ReactModule.createElement(View, {
+				LayoutOrder = 3,
+				tag = "row align-x-right align-y-center gap-medium size-full-0 auto-y"
+			}, {
+				Error = if UseStateResult1 then ReactModule.createElement(Text, {
+					LayoutOrder = 1,
+					tag = "fill auto-y text-body-small text-wrap text-align-x-left content-alert",
+					Text = UseLocalizationResult.saveError,
+					testId = `{TestId}-save-error`
+				}) else nil,
+				Save = ReactModule.createElement(Button, {
+					LayoutOrder = 2,
+					isLoading = UseStateResult,
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: p1 (copy), UseBindingResult (copy), UseBindingResult1 (copy), TitleText (copy), DescriptionText (copy), UseResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), GameConfigurationActionsModule (upval), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), logSaveSuccess (upval), UseRefResult (copy), logSaveFailure (upval)
+						local UniverseId = p1.universeId
+						local Value = UseBindingResult:getValue()
+						local Value1 = UseBindingResult1:getValue()
+						
+						if UniverseId == nil or Value == TitleText and Value1 == DescriptionText then
+							UseResult()
+							
+							return
+						end
+						UseStateResult2(true)
+						UseStateResult2_1(false)
+						local UpdateTitleDescriptionResult = GameConfigurationActionsModule.updateTitleDescription(UniverseId, Value, Value1)
+						
+						if FFlagBuildExperienceActionOutcomeTelemetryModule then
+							UpdateTitleDescriptionResult = UpdateTitleDescriptionResult:andThen(function()
+								-- upvalues: logSaveSuccess (upval), UseRefResult (upval), UniverseId (copy), Value (copy), Value1 (copy)
+								logSaveSuccess(UseRefResult, UniverseId, Value, Value1)
+							end)
+						end
+						UpdateTitleDescriptionResult:andThen(function()
+							-- upvalues: UseStateResult2 (upval), UseResult (upval)
+							UseStateResult2(false)
+							UseResult()
+						end):catch(function(Err)
+							-- upvalues: FFlagBuildExperienceActionOutcomeTelemetryModule (upval), logSaveFailure (upval), UseRefResult (upval), UniverseId (copy), Value (copy), Value1 (copy), UseStateResult2 (upval), UseStateResult2_1 (upval)
+							warn(`[BuildExperience] Failed to save title and description: {tostring(Err)}`)
+							
+							if FFlagBuildExperienceActionOutcomeTelemetryModule then
+								logSaveFailure(UseRefResult, UniverseId, Value, Value1, Err)
+							end
+							UseStateResult2(false)
+							UseStateResult2_1(true)
+						end)
+					end, {
+						UseResult, UseBindingResult, UseBindingResult1, TitleText, DescriptionText,
+						p1.universeId
+					}),
+					size = InputSize.Large,
+					testId = `{TestId}-save`,
+					text = UseLocalizationResult.save,
+					variant = ButtonVariant.Emphasis,
+					width = UDim.new(0.5, 0)
+				})
+			})
+		})
+	})
+end
+
+return if FFlagBuildExperienceTitleDescriptionSaveFooterModule then TitleDescriptionSavePage else TitleDescriptionPage

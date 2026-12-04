@@ -24,7 +24,7 @@ return function(CustomFields)
 		DiscoveryEventErrorLogger.reportError("OpenLeavingRobloxModalInterface", StrictInterfaceResultResult2)
 	end
 	TelemetryService:LogEvent(config, {
-		standardizedFields = { "addSessionInfo" },
+		standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo },
 		customFields = CustomFields
 	})
 end

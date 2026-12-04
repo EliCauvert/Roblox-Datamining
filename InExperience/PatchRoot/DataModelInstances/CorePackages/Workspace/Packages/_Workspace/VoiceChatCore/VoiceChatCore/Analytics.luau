@@ -241,7 +241,11 @@ function AnalyticsModule:reportJoinVoiceUpsellEvent(Text, PlaySessionId, User_is
 			sd_platform_id = SessionService:GetSessionID("level0"),
 			sd_logged_in_id = SessionService:GetSessionID("level1")
 		},
-		standardizedFields = { "addPlaceId", "addUniverseId", "addSessionInfo" }
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddUniverseId,
+			Enum.TelemetryStandardizedField.AddSessionInfo
+		}
 	})
 end
 
@@ -301,7 +305,10 @@ function AnalyticsModule:reportVoiceVolumeEligibility(p1)
 			enablesVoiceVolumeControls = p1.enablesVoiceVolumeControls,
 			isEligible = p1.isEligible
 		},
-		standardizedFields = { "addPlaceId", "addUniverseId" }
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddUniverseId
+		}
 	})
 end
 
@@ -322,7 +329,10 @@ function AnalyticsModule:reportVoiceVolumeImpressions(p1)
 			voiceJoinTimestampMs = p1.voiceJoinTimestampMs,
 			sliderSeenTimestampMs = p1.sliderSeenTimestampMs
 		},
-		standardizedFields = { "addPlaceId", "addUniverseId" }
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddUniverseId
+		}
 	})
 end
 

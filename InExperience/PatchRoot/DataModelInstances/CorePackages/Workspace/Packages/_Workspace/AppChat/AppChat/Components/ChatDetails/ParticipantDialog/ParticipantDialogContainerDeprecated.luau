@@ -1,7 +1,6 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local EnumScreensModule = require(AppChat.EnumScreens)
-local NetworkingFriendsModule = require(AppChat.Http.NetworkingFriends)
 local _ = require(AppChat.types)
 local UseAppPolicyModule = require(AppChat.Hooks.useAppPolicy)
 local UseIsExternalNavigationAvailableModule = require(AppChat.Hooks.useIsExternalNavigationAvailable)
@@ -12,13 +11,11 @@ local InputHandlersModule = require(Parent.InputHandlers)
 local ReactModule = require(Parent.React)
 local _ = require(Parent.ReactFocusNavigation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local FocusNavigableSurfaceWrapper = FocusNavigationUtilsModule.FocusNavigableSurfaceWrapper
 local AppFocusRoot = FocusNavigationUtilsModule.AppFocusRoot
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
-local FFlagAppChatMigrateFriendshipStatusesModule = require(AppChat.Flags.FFlagAppChatMigrateFriendshipStatuses)
 local UseGetFriendshipStatusFunction = require(Parent.FriendsHydrationReact).useGetFriendshipStatus
 local MemoFunction = ReactModule.memo
 local ParticipantDialogDeprecatedModule = require(script.Parent.ParticipantDialogDeprecated)
@@ -42,7 +39,7 @@ local config = {
 local config1 = { skipFetch = true }
 
 function ParticipantDialogContainerDeprecated(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseAppPolicyModule (copy), UseSelectorFunction (copy), ConversationModule (copy), UseDispatchFunction (copy), FFlagAppChatMigrateFriendshipStatusesModule (copy), UseGetFriendshipStatusFunction (copy), config1 (copy), ReactModule (copy), NetworkingFriendsModule (copy), UseLocalizationFunction (copy), UseIsExternalNavigationAvailableModule (copy), EnumScreensModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), PlayerContextualMenuWrapperModule (copy), FocusNavigableSurfaceWrapper (copy), ParticipantDialogDeprecatedModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseAppPolicyModule (copy), UseSelectorFunction (copy), ConversationModule (copy), UseGetFriendshipStatusFunction (copy), config1 (copy), UseLocalizationFunction (copy), UseIsExternalNavigationAvailableModule (copy), EnumScreensModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), PlayerContextualMenuWrapperModule (copy), FocusNavigableSurfaceWrapper (copy), ParticipantDialogDeprecatedModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseAppPolicyModuleResult = UseAppPolicyModule(function(p2)
 		return p2.getChatViewProfileOption()
@@ -54,30 +51,7 @@ function ParticipantDialogContainerDeprecated(p1)
 		
 		return Conversation and Conversation.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION
 	end)
-	local UseDispatchResult = UseDispatchFunction()
-	local IsUseGetFriendshipStatusResultMatch = nil
-	
-	if FFlagAppChatMigrateFriendshipStatusesModule then
-		IsUseGetFriendshipStatusResultMatch = UseGetFriendshipStatusFunction(JoinResult.participantId, if UseSelectorResult then nil else config1) == Enum.FriendStatus.Friend
-	else
-		IsUseGetFriendshipStatusResultMatch = UseSelectorFunction(function(p2): boolean
-			-- upvalues: JoinResult (copy)
-			local Friends = p2.ChatAppReducer and p2.ChatAppReducer.Friends
-			local FriendshipStatus = Friends and Friends.friendshipStatus
-			
-			return FriendshipStatus and FriendshipStatus[JoinResult.participantId] == Enum.FriendStatus.Friend
-		end)
-		ReactModule.useEffect(function()
-			-- upvalues: UseSelectorResult (copy), UseDispatchResult (copy), NetworkingFriendsModule (upval), JoinResult (copy)
-			if UseSelectorResult then
-				UseDispatchResult(NetworkingFriendsModule.GetExtendedFriendshipStatus.API({ targetUserId = JoinResult.participantId }))
-			end
-		end, {
-			JoinResult.participantId,
-			UseDispatchResult,
-			UseSelectorResult
-		})
-	end
+	local IsUseGetFriendshipStatusResultMatch = UseGetFriendshipStatusFunction(JoinResult.participantId, if UseSelectorResult then nil else config1) == Enum.FriendStatus.Friend
 	local ShowChatButton: boolean = if UseSelectorResult and IsUseGetFriendshipStatusResultMatch then true else false
 	local UseLocalizationResult = UseLocalizationFunction({
 		viewProfileText = JoinResult.viewProfileText,

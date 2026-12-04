@@ -5,6 +5,9 @@ local OtterModule = require(Parent.Otter)
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local UseAnimatedBindingFunction = require(Parent.ReactOtter).useAnimatedBinding
+local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local BackdropModule = require(Foundation.Components.Backdrop)
 local CloseAffordanceModule = require(Foundation.Components.CloseAffordance)
 local ConstantsModule = require(Foundation.Constants)
@@ -38,7 +41,7 @@ local SHADOWIMAGE = ConstantsModule.SHADOW_IMAGE
 local SHADOWSIZE = ConstantsModule.SHADOW_SIZE
 
 local function Dialog(p1)
-	-- upvalues: DashModule (copy), UseDialogVariantsFunction (copy), UseScaledValueModule (copy), ReactModule (copy), UseOverlayModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseDialogModule (copy), UseDialogResponsiveSizeModule (copy), UseTokensModule (copy), UsePreferencesModule (copy), UseAnimatedBindingFunction (copy), OtterModule (copy), ViewModule (copy), FlagsModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), WithCommonPropsModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), CloseAffordanceModule (copy), ElevationOwnerScope (copy), BackdropModule (copy), OnCloseCallbackReasonModule (copy), ReactRobloxModule (copy)
+	-- upvalues: DashModule (copy), UseDialogVariantsFunction (copy), UseScaledValueModule (copy), ReactModule (copy), UseOverlayModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseDialogModule (copy), UseDialogResponsiveSizeModule (copy), UseTokensModule (copy), UsePreferencesModule (copy), UseAnimatedBindingFunction (copy), OtterModule (copy), ViewModule (copy), FlagsModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), WithCommonPropsModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), ElevationOwnerScope (copy), BackdropModule (copy), OnCloseCallbackReasonModule (copy), ReactRobloxModule (copy)
 	local AssignResult = DashModule.assign({}, p1, { LayoutOrder = 1 })
 	local UseDialogVariantsResult = UseDialogVariantsFunction()
 	local UseScaledValueModuleResult = UseScaledValueModule(UseDialogVariantsResult.inner.maxWidth)
@@ -154,7 +157,17 @@ local function Dialog(p1)
 			selectionGroup = TypesModule.isolatedSelectionGroup,
 			onActivated = DashModule.noop
 		}), {
-			CloseAffordance = if AssignResult.onClose then ReactModule.createElement(CloseAffordanceModule, {
+			CloseAffordance = if AssignResult.onClose then if FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
+				ZIndex = 2,
+				onActivated = if UseResult and not ReducedMotion then UseResult else AssignResult.onClose,
+				action = ActionAffordanceActionModule.Dismiss,
+				variant = if UseDialogModuleResult.hasHeroMedia then ActionAffordanceVariantModule.OverMedia else ActionAffordanceVariantModule.Utility,
+				ref = UseDialogModuleResult.closeAffordanceRef,
+				NextSelectionDown = UseDialogModuleResult.contentStartRef,
+				Position = UDim2.new(1, -UseDialogVariantsResult.closeAffordance.offset, 0, UseDialogVariantsResult.closeAffordance.offset),
+				AnchorPoint = Vector2.new(1, 0),
+				testId = `{AssignResult.testId}--close-affordance`
+			}) else ReactModule.createElement(CloseAffordanceModule, {
 				ZIndex = 2,
 				onActivated = if UseResult and not ReducedMotion then UseResult else AssignResult.onClose,
 				ref = UseDialogModuleResult.closeAffordanceRef,

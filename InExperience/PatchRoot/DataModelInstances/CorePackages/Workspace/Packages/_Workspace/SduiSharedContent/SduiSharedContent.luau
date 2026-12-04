@@ -5,7 +5,6 @@
 	SduiAttributionRow = require(script.Components.SduiAttributionRow),
 	SduiActionBar = require(script.Components.SduiActionBar),
 	SduiDetailsPageImageHeader = require(script.Components.SduiDetailsPageImageHeader),
-	SduiChip = require(script.Components.SduiChip),
 	SduiDualActionChip = require(script.Components.SduiDualActionChip),
 	SduiExpandableText = require(script.Components.SduiExpandableText),
 	SduiInfoTable = require(script.Components.SduiInfoTable),

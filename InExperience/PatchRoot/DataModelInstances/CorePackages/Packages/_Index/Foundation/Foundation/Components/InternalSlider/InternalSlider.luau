@@ -54,7 +54,7 @@ local function getFullBounds()
 end
 
 return ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), OrientationModule (copy), UseTokensModule (copy), PresentationContextModule (copy), UseLastInputModeModule (copy), ReactModule (copy), GetKnobSizeModule (copy), UseSliderThumbsModule (copy), UseSliderCaptureModule (copy), UseSliderPointerDragModule (copy), InputModeModule (copy), GetKnobVisibilityModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), CursorTypeModule (copy), FlagsModule (copy), SizeAnchorModule (copy), _Vector2 (copy), SelectionGroup (copy), noop (copy), CursorComponentModule (copy), SliderThumbModule (copy), getFullBounds (copy), WithCommonPropsModule (copy), ConstantsModule (copy), config1 (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), OrientationModule (copy), UseTokensModule (copy), PresentationContextModule (copy), UseLastInputModeModule (copy), ReactModule (copy), GetKnobSizeModule (copy), UseSliderThumbsModule (copy), FlagsModule (copy), UseSliderCaptureModule (copy), UseSliderPointerDragModule (copy), InputModeModule (copy), GetKnobVisibilityModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), CursorTypeModule (copy), SizeAnchorModule (copy), _Vector2 (copy), SelectionGroup (copy), noop (copy), CursorComponentModule (copy), SliderThumbModule (copy), getFullBounds (copy), WithCommonPropsModule (copy), ConstantsModule (copy), config1 (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local IsOrientationMatch = WithDefaultsModuleResult.orientation == OrientationModule.Vertical
 	local UseTokensModuleResult = UseTokensModule()
@@ -105,15 +105,27 @@ return ReactModule.forwardRef(function(p1, p2)
 		isContained = WithDefaultsModuleResult.isContained
 	})
 	local UseSliderCaptureModuleResult = UseSliderCaptureModule({
-		thumbs = WithDefaultsModuleResult.thumbs,
+		thumbCount = if FlagsModule.FoundationSliderSharedCapture then #WithDefaultsModuleResult.thumbs else nil,
+		getValue = if FlagsModule.FoundationSliderSharedCapture then ReactModule.useCallback(function(p3)
+			-- upvalues: WithDefaultsModuleResult (copy)
+			return WithDefaultsModuleResult.thumbs[p3].value:getValue()
+		end, { WithDefaultsModuleResult.thumbs }) else nil,
+		onStep = if FlagsModule.FoundationSliderSharedCapture then ReactModule.useCallback(function(p3, p4)
+			-- upvalues: UseSliderThumbsModuleResult (copy)
+			UseSliderThumbsModuleResult.updateThumbValue(p3, UseSliderThumbsModuleResult.clampToNeighbors(p3, p4))
+		end, {
+			UseSliderThumbsModuleResult.updateThumbValue,
+			UseSliderThumbsModuleResult.clampToNeighbors
+		}) else nil,
+		thumbs = if FlagsModule.FoundationSliderSharedCapture then nil else WithDefaultsModuleResult.thumbs,
+		updateThumbValue = if FlagsModule.FoundationSliderSharedCapture then nil else UseSliderThumbsModuleResult.updateThumbValue,
+		clampToNeighbors = if FlagsModule.FoundationSliderSharedCapture then nil else UseSliderThumbsModuleResult.clampToNeighbors,
 		rootRef = UseRefResult,
 		range = WithDefaultsModuleResult.range,
 		step = WithDefaultsModuleResult.step,
 		isVertical = IsOrientationMatch,
 		isDisabled = WithDefaultsModuleResult.isDisabled,
 		lastInputMode = UseLastInputModeModuleResult,
-		updateThumbValue = UseSliderThumbsModuleResult.updateThumbValue,
-		clampToNeighbors = UseSliderThumbsModuleResult.clampToNeighbors,
 		onCaptureStarted = WithDefaultsModuleResult.onDragStarted,
 		onCaptureEnded = WithDefaultsModuleResult.onDragEnded
 	})

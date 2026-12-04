@@ -1,50 +1,70 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
+local _ = require(Foundation.Components.Types)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 
-return function(p1, p2, p3, p4, XOffset)
+return function(p1, p2, p3, XOffset, p4, Enabled)
 	-- upvalues: UseTokensModule (copy), ReactModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p2 (copy)
-		return if p2 == nil then nil else p2:map(function(p5: number): number
-			return 1 - p5
-		end)
-	end, { p2 })
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), p2 (copy), p3 (copy), UseTokensModuleResult (copy), p4 (copy), XOffset (copy)
-		if p1 and p2 ~= nil and p3 ~= nil then
-			local Size1000 = UseTokensModuleResult.Size.Size_1000
-			
-			return p2:map(function(p5: number): UDim2
-				-- upvalues: Size1000 (copy), p4 (upval), XOffset (upval)
-				local ScaledSize = Size1000 * (1 - p5)
-				
-				return if p4 and XOffset ~= nil then UDim2.fromOffset(XOffset, ScaledSize) else UDim2.new(1, 0, 0, ScaledSize)
-			end)
-		else
-			return nil
-		end
-	end, {
-		p1, p2, p3, p4, XOffset, UseTokensModuleResult
-	})
-	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), p2 (copy), p3 (copy), UseTokensModuleResult (copy)
-		if p1 and p2 ~= nil and p3 ~= nil then
-			local NewSize = UseTokensModuleResult.Size.Size_200 * 2 + UseTokensModuleResult.Stroke.Standard
-			
-			return p2:map(function(p5): UDim2
-				-- upvalues: NewSize (copy)
-				return UDim2.new(1, 0, 0, NewSize * p5)
-			end)
-		else
-			return nil
-		end
-	end, { p1, p2, p3, UseTokensModuleResult })
+	local v1 = p4 == nil or p4
 	
-	if p1 then
-		return UseMemoResult, UseMemoResult1, UseMemoResult2, UseTokensModuleResult.Size.Size_1000
-	else
-		return UseMemoResult, UseMemoResult1, UseMemoResult2, nil
-	end
+	return {
+		dividerRevealSize = ReactModule.useMemo(function()
+			-- upvalues: p1 (copy), p2 (copy), v1 (copy), UseTokensModuleResult (copy)
+			if p1 == nil or p2 == nil then
+				return nil
+			else
+				local NewSize = if v1 then UseTokensModuleResult.Size.Size_200 * 2 + UseTokensModuleResult.Stroke.Standard else UseTokensModuleResult.Stroke.Standard
+				
+				return p1:map(function(p5): UDim2
+					-- upvalues: NewSize (copy)
+					return UDim2.new(1, 0, 0, NewSize * p5)
+				end)
+			end
+		end, { p1, v1, p2, UseTokensModuleResult }),
+		incomingTransparency = ReactModule.useMemo(function()
+			-- upvalues: p1 (copy)
+			return if p1 == nil then nil else p1:map(function(p5: number): number
+				return 1 - p5
+			end)
+		end, { p1 }),
+		sectionPadding = ReactModule.useMemo(function()
+			-- upvalues: p1 (copy), Enabled (copy), UseTokensModuleResult (copy)
+			if p1 == nil then
+				return nil
+			else
+				local Small = if Enabled == true then UseTokensModuleResult.Padding.Small else UseTokensModuleResult.Padding.XXSmall
+				local Small1 = if Enabled == true then 0 else UseTokensModuleResult.Padding.Small
+				
+				return {
+					bottom = p1:map(function(Alpha: number): UDim
+						-- upvalues: Small (copy), Small1 (copy)
+						return UDim.new(0, (math.lerp(Small, Small1, Alpha)))
+					end)
+				}
+			end
+		end, { Enabled, p1, UseTokensModuleResult }),
+		titleMinHeight = UseTokensModuleResult.Size.Size_1000,
+		titleSize = ReactModule.useMemo(function()
+			-- upvalues: p1 (copy), p2 (copy), UseTokensModuleResult (copy), p3 (copy), XOffset (copy)
+			if p1 == nil or p2 == nil then
+				return nil
+			else
+				local Size1000 = UseTokensModuleResult.Size.Size_1000
+				
+				return p1:map(function(p5: number): UDim2
+					-- upvalues: Size1000 (copy), p3 (upval), XOffset (upval)
+					local ScaledSize = Size1000 * (1 - p5)
+					
+					return if p3 and XOffset ~= nil then UDim2.fromOffset(XOffset, ScaledSize) else UDim2.new(1, 0, 0, ScaledSize)
+				end)
+			end
+		end, {
+			p1,
+			p2,
+			p3,
+			XOffset,
+			UseTokensModuleResult
+		})
+	}
 end

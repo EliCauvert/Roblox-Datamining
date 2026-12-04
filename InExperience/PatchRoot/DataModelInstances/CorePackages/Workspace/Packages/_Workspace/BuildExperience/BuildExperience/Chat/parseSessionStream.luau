@@ -2,6 +2,7 @@
 local CreatorAgentChatModule = require(BuildExperience.Parent.DataHydration.CreatorAgentChat)
 local ChatTypesModule = require(script.Parent.chatTypes)
 local FFlagBuildAdUpsellModule = require(BuildExperience.Flags.FFlagBuildAdUpsell)
+local FFlagBuildChatKeepSentImagePreviewsModule = require(BuildExperience.Flags.FFlagBuildChatKeepSentImagePreviews)
 local FFlagBuildExperienceThoughtStatus = CreatorAgentChatModule.FFlagBuildExperienceThoughtStatus
 local PublishToolUtils = CreatorAgentChatModule.PublishToolUtils
 local TurnStateReducer = CreatorAgentChatModule.TurnStateReducer
@@ -293,6 +294,16 @@ local function buildUserMessageItem(UserMessageItem, SessionId)
 	}
 end
 
+local function withSentImages(Images, SentImagesByUri)
+	local Buffer = table.create(#Images)
+	
+	for _, image in Images do
+		local SentImagesByUriEntry = if image.uri == nil then nil else SentImagesByUri[image.uri]
+		table.insert(Buffer, if SentImagesByUriEntry == nil then image else SentImagesByUriEntry)
+	end
+	return Buffer
+end
+
 local _ = function(p4, p5)
 	return if p5 == nil or p4.eventMetaBySequenceId == nil then nil else p4.eventMetaBySequenceId[p5]
 end
@@ -331,7 +342,7 @@ local function buildTurnFeedbackIds(p5, TurnFeedbackIds)
 end
 
 return function(Tbl, p5)
-	-- upvalues: parseChatItems (copy), buildUserMessageItem (copy), TurnStateReducer (copy), PublishToolUtils (copy), SubagentTasks (copy), FFlagBuildAdUpsellModule (copy), buildTurnFeedbackIds (copy), ChatTypesModule (copy)
+	-- upvalues: parseChatItems (copy), buildUserMessageItem (copy), FFlagBuildChatKeepSentImagePreviewsModule (copy), withSentImages (copy), TurnStateReducer (copy), PublishToolUtils (copy), SubagentTasks (copy), FFlagBuildAdUpsellModule (copy), buildTurnFeedbackIds (copy), ChatTypesModule (copy)
 	local SessionId = p5.sessionId
 	local Copy = table.clone(Tbl)
 	table.sort(Copy, function(A, B): boolean
@@ -363,6 +374,12 @@ return function(Tbl, p5)
 	for _, value1 in ParseChatItemsResult do
 		if value1.kind == "user_message" then
 			table.insert(List, (buildUserMessageItem(value1, SessionId)))
+			
+			if FFlagBuildChatKeepSentImagePreviewsModule and p5.sentImagesByUri ~= nil then
+				local Entry = List[#List]
+				Entry.images = withSentImages(Entry.images, p5.sentImagesByUri)
+				continue
+			end
 			continue
 		end
 		local TurnState = value1.turnState

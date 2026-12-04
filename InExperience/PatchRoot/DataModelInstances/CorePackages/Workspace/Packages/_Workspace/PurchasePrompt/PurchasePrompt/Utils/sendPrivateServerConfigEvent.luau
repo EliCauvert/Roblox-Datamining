@@ -7,7 +7,6 @@ return function(p1)
 	-- upvalues: Default (copy), VIPServerPostPurchaseTelemetryModule (copy)
 	Default:logRobloxTelemetryEvent(VIPServerPostPurchaseTelemetryModule.PrivateServerConfigEvent, {
 		Default.StandardizedFields.addOsInfo,
-		Default.StandardizedFields.addSessionId,
-		"addSessionInfo"
+		Enum.TelemetryStandardizedField.AddSessionInfo
 	}, p1)
 end

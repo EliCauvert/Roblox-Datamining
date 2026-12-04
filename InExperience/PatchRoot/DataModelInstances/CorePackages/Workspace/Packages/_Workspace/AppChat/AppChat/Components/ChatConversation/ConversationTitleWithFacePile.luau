@@ -13,14 +13,12 @@ local ConversationModule = require(AppChat.Models.Conversation)
 local ConversationChannelsModule = require(AppChat.Models.ConversationChannels)
 local GetOtherParticipantsModule = require(AppChat.Conversations.getOtherParticipants)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
-local DataHydrationModule = require(Parent.DataHydration)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
-local FFlagUserTileUnfilteredChatIndicator = require(Parent.SharedFlags).FFlagUserTileUnfilteredChatIndicator
-local GetResult = if FFlagUserTileUnfilteredChatIndicator then DataHydrationModule.TrustedConnections.TrustedConnectionsStore.get() else nil
+local GetResult = require(Parent.DataHydration).TrustedConnections.TrustedConnectionsStore.get()
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), ReactModule (copy), ChatConversationTelemetryEventsModule (copy), UseGetConversationFromIdModule (copy), UseLocalUserIdFunction (copy), ConversationModule (copy), GetOtherParticipantsModule (copy), UseGetUserFromIdModule (copy), FFlagUserTileUnfilteredChatIndicator (copy), SignalsModule (copy), GetResult (copy), SignalsReactModule (copy), FoundationModule (copy), ConversationFacePileModule (copy), ConversationChannelsModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), ReactModule (copy), ChatConversationTelemetryEventsModule (copy), UseGetConversationFromIdModule (copy), UseLocalUserIdFunction (copy), ConversationModule (copy), GetOtherParticipantsModule (copy), UseGetUserFromIdModule (copy), SignalsModule (copy), GetResult (copy), SignalsReactModule (copy), FoundationModule (copy), ConversationFacePileModule (copy), ConversationChannelsModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseTelemetryModuleResult = UseTelemetryModule(ChatConversationTelemetryLayerModule.Context)
 	local UseResult = ReactModule.useCallback(function()
@@ -35,17 +33,17 @@ return function(p1)
 	local IsConversationTypeMatch: boolean = UseGetConversationFromIdModuleResult and UseGetConversationFromIdModuleResult.conversationType == ConversationModule.Type.ONE_TO_ONE_CONVERSATION
 	local OtherParticipantsModuleEntry = if IsConversationTypeMatch then GetOtherParticipantsModule(UseGetConversationFromIdModuleResult, UseLocalUserIdResult)[1] else nil
 	local UseGetUserFromIdModuleResult = UseGetUserFromIdModule(OtherParticipantsModuleEntry)
-	local UseSignalStateResult = if FFlagUserTileUnfilteredChatIndicator then SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), OtherParticipantsModuleEntry (copy), GetResult (upval)
 		return SignalsModule.createComputed(function(p2)
 			-- upvalues: OtherParticipantsModuleEntry (upval), GetResult (upval)
 			return if OtherParticipantsModuleEntry == nil or OtherParticipantsModuleEntry == "" then nil else GetResult.getIsTrustedConnection(OtherParticipantsModuleEntry).data(p2)
 		end)
-	end, { OtherParticipantsModuleEntry }))) else nil
+	end, { OtherParticipantsModuleEntry })))
 	
 	if UseGetUserFromIdModuleResult then
 		TitleText = UseGetConversationFromIdModuleResult.title
-		SubtitleText = if FFlagUserTileUnfilteredChatIndicator and UseSignalStateResult then "" else `@{UseGetUserFromIdModuleResult.name}`
+		SubtitleText = if UseSignalStateResult then "" else `@{UseGetUserFromIdModuleResult.name}`
 	end
 	return ReactModule.createElement(FoundationModule.View, { Size = UDim2.new(1, 0, 1, 0) }, {
 		TitleContainer = ReactModule.createElement(FoundationModule.View, {
@@ -60,7 +58,7 @@ return function(p1)
 				onActivated = UseResult,
 				subtitleText = SubtitleText,
 				trustedConnectionIndicatorEnabled = if IsConversationTypeMatch then true else false,
-				shouldShowUnfilteredChatIndicator = FFlagUserTileUnfilteredChatIndicator and UseGetConversationFromIdModuleResult ~= nil and UseGetConversationFromIdModuleResult.moderationType == ConversationChannelsModule.ModerationType.TrustedComms or nil
+				shouldShowUnfilteredChatIndicator = UseGetConversationFromIdModuleResult ~= nil and UseGetConversationFromIdModuleResult.moderationType == ConversationChannelsModule.ModerationType.TrustedComms or nil
 			})
 		})
 	})

@@ -15,7 +15,6 @@ local FFlagShowUnibarOnVirtualCursor = SharedFlagsModule.FFlagShowUnibarOnVirtua
 local FFlagConsoleChatUseChromeFocusUtils = SharedFlagsModule.FFlagConsoleChatUseChromeFocusUtils
 local FFlagExperienceMenuGamepadExposureEnabled = SharedFlagsModule.FFlagExperienceMenuGamepadExposureEnabled
 local PTFBackButtonAlwaysAsButtonBEngineFeature = game:GetEngineFeature("PTFBackButtonAlwaysAsButtonB")
-local FFlagAddNewPlayerListMobileFocusNav = require(CorePackages.Workspace.Packages.PlayerList).Flags.FFlagAddNewPlayerListMobileFocusNav
 local Parent = script.Parent.Parent.Parent
 local TopBar = Parent.TopBar
 local FFlagAddTopBarScrimModule = require(TopBar.Flags.FFlagAddTopBarScrim)
@@ -76,7 +75,7 @@ local Module = {}
 Module.__index = Module
 
 function Module.new()
-	-- upvalues: GuiService (copy), ServiceModule (copy), FFlagUseObservableDefaultForChromeFocusedModule (copy), ObservableValue (copy), EnabledResult (copy), FFlagEnableConsoleExpControls (copy), UserInputService (copy), ConstantsModule1 (copy), SettingsShowSignal (copy), PlayerListManagerModule (copy), FFlagAddNewPlayerListMobileFocusNav (copy), IsSpatialFunction (copy), FFlagEnableUISelector (copy), GetUiSelectorSignalStore (copy), FFlagShowUnibarOnVirtualCursor (copy), GamepadService (copy), MenuIconSelectedSignal (copy), FFlagAddTopBarScrimModule (copy), SignalsModule (copy), Module (copy)
+	-- upvalues: GuiService (copy), ServiceModule (copy), FFlagUseObservableDefaultForChromeFocusedModule (copy), ObservableValue (copy), EnabledResult (copy), FFlagEnableConsoleExpControls (copy), UserInputService (copy), ConstantsModule1 (copy), SettingsShowSignal (copy), PlayerListManagerModule (copy), IsSpatialFunction (copy), FFlagEnableUISelector (copy), GetUiSelectorSignalStore (copy), FFlagShowUnibarOnVirtualCursor (copy), GamepadService (copy), MenuIconSelectedSignal (copy), FFlagAddTopBarScrimModule (copy), SignalsModule (copy), Module (copy)
 	local config = {
 		_loggedExperienceMenuGamepadExposure = false,
 		_devSetCoreGuiNavEnabled = GuiService.CoreGuiNavigationEnabled,
@@ -131,8 +130,8 @@ function Module.new()
 			config._tiltMenuOpen:set(p2)
 		end)
 		PlayerListManagerModule:GetVisibilityChangedEvent().Event:Connect(function()
-			-- upvalues: FFlagAddNewPlayerListMobileFocusNav (upval), PlayerListManagerModule (upval), config (copy)
-			config._playerListModalOpen:set((not FFlagAddNewPlayerListMobileFocusNav or PlayerListManagerModule:GetIsModal()) and PlayerListManagerModule:GetVisibility())
+			-- upvalues: PlayerListManagerModule (upval), config (copy)
+			config._playerListModalOpen:set(PlayerListManagerModule:GetIsModal() and PlayerListManagerModule:GetVisibility())
 		end)
 		
 		if not IsSpatialFunction() then
@@ -185,7 +184,7 @@ function Module:connectToTopbar()
 		if PTFBackButtonAlwaysAsButtonBEngineFeature then
 			ContextActionService:BindCoreAction("ToggleUISelector", self:_bindSelf(self._toggleUiSelector), false, Enum.KeyCode.ButtonB)
 		end
-		local function v55()
+		local function v54()
 			-- upvalues: self (copy), GuiService (upval), FFlagAddTopBarScrimModule (upval), ServiceModule (upval), ConstantsModule (upval)
 			local IsTopBarFocused = self:_isTopBarFocused()
 			GuiService:SetMenuIsOpen(IsTopBarFocused, "TopbarMenu")
@@ -203,8 +202,8 @@ function Module:connectToTopbar()
 			end
 		end
 		
-		table.insert(self._connections, self._chromeFocused:connect(v55))
-		table.insert(self._connections, MenuIconSelectedSignal:connect(v55))
+		table.insert(self._connections, self._chromeFocused:connect(v54))
+		table.insert(self._connections, MenuIconSelectedSignal:connect(v54))
 	end
 end
 
@@ -263,7 +262,7 @@ function Module:_removeDismissFocusConnections()
 end
 
 function Module:_toggleTopbar(p2, UserInputState, p3)
-	-- upvalues: EnabledResult (copy), FFlagEnableConsoleExpControls (copy), PTFBackButtonAlwaysAsButtonBEngineFeature (copy), FFlagEnableUISelector (copy), UserInputService (copy), ServiceModule (copy), IsSideSheetEnabledModule (copy), FFlagSideSheetFocusNav (copy), GetSideSheetVisibilityFunction (copy), FocusNavigationStore (copy), LogGamepadOpenExperienceControlsMenuFunction (copy), FFlagAddNewPlayerListMobileFocusNav (copy), PlayerListManagerModule (copy)
+	-- upvalues: EnabledResult (copy), FFlagEnableConsoleExpControls (copy), PTFBackButtonAlwaysAsButtonBEngineFeature (copy), FFlagEnableUISelector (copy), UserInputService (copy), ServiceModule (copy), IsSideSheetEnabledModule (copy), FFlagSideSheetFocusNav (copy), GetSideSheetVisibilityFunction (copy), FocusNavigationStore (copy), LogGamepadOpenExperienceControlsMenuFunction (copy), PlayerListManagerModule (copy)
 	if not EnabledResult or self:_focusToastNotification(UserInputState) or (FFlagEnableConsoleExpControls or UserInputState ~= Enum.UserInputState.End) and (not FFlagEnableConsoleExpControls or UserInputState ~= Enum.UserInputState.Begin) then
 		return Enum.ContextActionResult.Pass
 	end
@@ -289,7 +288,7 @@ function Module:_toggleTopbar(p2, UserInputState, p3)
 	else
 		self:_toggleUnibarMenu()
 	end
-	if FFlagAddNewPlayerListMobileFocusNav and PlayerListManagerModule:GetIsModal() and PlayerListManagerModule:GetVisibility() then
+	if PlayerListManagerModule:GetIsModal() and PlayerListManagerModule:GetVisibility() then
 		PlayerListManagerModule:SetVisibility(false)
 	end
 	return Enum.ContextActionResult.Sink

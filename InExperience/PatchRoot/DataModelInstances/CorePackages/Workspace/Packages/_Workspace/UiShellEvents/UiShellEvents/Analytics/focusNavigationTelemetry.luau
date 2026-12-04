@@ -65,7 +65,10 @@ local function logToAllBackends(Config, Config1, Config2, CustomFields, CustomFi
 	TelemetryService:LogCounter(Config2, { customFields = CustomFields1 }, 1)
 end
 
-local StandardizedFields = { "addSessionId", "addOSInfo", "addSessionInfo" }
+local StandardizedFields = {
+	Enum.TelemetryStandardizedField.AddOsInfo,
+	Enum.TelemetryStandardizedField.AddSessionInfo
+}
 
 return {
 	logKeyboardFocusModeEntered = function()

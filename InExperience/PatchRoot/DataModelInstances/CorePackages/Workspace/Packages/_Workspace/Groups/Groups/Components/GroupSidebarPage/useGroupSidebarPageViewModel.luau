@@ -23,7 +23,6 @@ local GroupDestinationsModule = require(Groups.Navigation.groupDestinations)
 local GetGroupTabUrlModule = require(Groups.Common.getGroupTabUrl)
 local GetGroupSduiPageConfigModule = require(Groups.Common.getGroupSduiPageConfig)
 local GetGroupSduiPageConfigFunction = GetGroupSduiPageConfigModule.getGroupSduiPageConfig
-local RegisterOverviewPaneActionsModule = require(Groups.Common.registerOverviewPaneActions)
 local GetSidebarEntryIdentifierModule = require(Groups.Common.getSidebarEntryIdentifier)
 local SidebarChangeCountsModule = require(Groups.Common.sidebarChangeCounts)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -33,20 +32,11 @@ local GroupsRoutesModule = require(Groups.Navigation.GroupsRoutes)
 local GetSidebarWidthModule = require(script.Parent.getSidebarWidth)
 local _ = require(Groups.Stores.createGroupSidebarState)
 
-local function _(p1, p2)
-	-- upvalues: SduiSharedUtilitiesModule (copy)
-	local SduiApiStore = SduiSharedUtilitiesModule.getSduiApiStore()
-	local OverviewPaneInputData = SduiApiStore.getInputData(p1, "overviewPane", p2)
-	
-	return if SduiApiStore.getRootConfig(p1, p2, `{p1}_overviewPane`) and OverviewPaneInputData then OverviewPaneInputData.group_id else nil
-end
-
-local function requestFor(Tbl, UseContextResult, UseMemoResult, SelectedGroupIdResult)
+local function requestFor(Tbl, UseContextResult, SelectedGroupIdResult)
 	-- upvalues: GetGroupSduiPageConfigModule (copy), SduiSharedUtilitiesModule (copy), GetSidebarEntryIdentifierModule (copy)
 	local SelectedGroupIdResult1 = if GetGroupSduiPageConfigModule.isValidGroupId(SelectedGroupIdResult) then SelectedGroupIdResult else nil
 	local GroupId = if Tbl.groupId and UseContextResult.isVisiting(Tbl.groupId, false) then Tbl.groupId else SelectedGroupIdResult1
 	local InputData = SduiSharedUtilitiesModule.getSduiApiStore().getInputData(Tbl.configKey, GetSidebarEntryIdentifierModule(Tbl.configKey, false), false)
-	local Current = nil
 	
 	if InputData and GroupId then
 		local InitiallyExpandedGroupId = InputData.initially_expanded_group_id
@@ -55,21 +45,6 @@ local function requestFor(Tbl, UseContextResult, UseMemoResult, SelectedGroupIdR
 			UseContextResult.setExpanded(`group:{InitiallyExpandedGroupId}`, true)
 		end
 	end
-	repeat
-		if InputData and SelectedGroupIdResult1 then
-			local ConfigKey = Tbl.configKey
-			local SduiApiStore = SduiSharedUtilitiesModule.getSduiApiStore()
-			local OverviewPaneInputData = SduiApiStore.getInputData(ConfigKey, "overviewPane", false)
-			
-			if (if SduiApiStore.getRootConfig(ConfigKey, false, `{ConfigKey}_overviewPane`) and OverviewPaneInputData then OverviewPaneInputData.group_id else nil) ~= SelectedGroupIdResult1 or UseMemoResult.current == SelectedGroupIdResult1 then
-				Current = SelectedGroupIdResult1
-				break
-			end
-		end
-		Current = nil
-	until true
-	UseMemoResult.current = Current
-	
 	if GroupId == nil or GroupId == Tbl.groupId then
 		return Tbl
 	else
@@ -88,7 +63,7 @@ local Signal = SignalsModule.createSignal(0)
 local _ = require(script.Parent.GroupSidebarPageView)
 
 return function()
-	-- upvalues: UseGroupsWrapperContextModule (copy), NavigationModule (copy), ReactModule (copy), GroupSidebarContextModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UseGroupSidebarAnalyticsModule (copy), UseIsCompactTouchModule (copy), SignalsReactModule (copy), Computed (copy), FFlagEnableGroupOverviewPane (copy), GetGroupSduiPageConfigFunction (copy), SduiSharedUtilitiesModule (copy), SignalsModule (copy), GetSidebarEntryIdentifierModule (copy), requestFor (copy), SidebarChangeCountsModule (copy), RegisterOverviewPaneActionsModule (copy), FFlagDataHydrationStaleTime (copy), ConstantsModule (copy), UseGroupSidebarPageAnalyticsModule (copy), FFlagEnableGroupHeader (copy), GetGroupPostsUrlModule (copy), GroupDestinationsModule (copy), FFlagEnableGroupSidebarSdui (copy), GetGroupTabUrlModule (copy), GroupsRoutesModule (copy), ReactUtilsModule (copy), GroupSidebarActionsModule (copy), Signal (copy), UseOnChangeModule (copy), GetGroupSduiPageConfigModule (copy)
+	-- upvalues: UseGroupsWrapperContextModule (copy), NavigationModule (copy), ReactModule (copy), GroupSidebarContextModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UseGroupSidebarAnalyticsModule (copy), UseIsCompactTouchModule (copy), SignalsReactModule (copy), Computed (copy), FFlagEnableGroupOverviewPane (copy), GetGroupSduiPageConfigFunction (copy), SduiSharedUtilitiesModule (copy), SignalsModule (copy), GetSidebarEntryIdentifierModule (copy), requestFor (copy), SidebarChangeCountsModule (copy), FFlagDataHydrationStaleTime (copy), ConstantsModule (copy), UseGroupSidebarPageAnalyticsModule (copy), FFlagEnableGroupHeader (copy), GetGroupPostsUrlModule (copy), GroupDestinationsModule (copy), FFlagEnableGroupSidebarSdui (copy), GetGroupTabUrlModule (copy), GroupsRoutesModule (copy), ReactUtilsModule (copy), GroupSidebarActionsModule (copy), Signal (copy), UseOnChangeModule (copy), GetGroupSduiPageConfigModule (copy)
 	local UseGroupsWrapperContextModuleResult = UseGroupsWrapperContextModule()
 	local UseNavigationResult = NavigationModule.useNavigation()
 	local UseRouteNameResult = NavigationModule.useRouteName()
@@ -132,17 +107,6 @@ return function()
 		end)
 	end, { UseMemoResult })))
 	local SelectedGroupId = UseSignalStateResult2 and UseSignalStateResult2.selected_group_id
-	local UseSignalStateResult3 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), UseMemoResult (copy), SduiSharedUtilitiesModule (upval)
-		return SignalsModule.createComputed(function(p1)
-			-- upvalues: UseMemoResult (upval), SduiSharedUtilitiesModule (upval)
-			local ConfigKey = UseMemoResult.configKey
-			local SduiApiStore = SduiSharedUtilitiesModule.getSduiApiStore()
-			local OverviewPaneInputData = SduiApiStore.getInputData(ConfigKey, "overviewPane", p1)
-			
-			return if SduiApiStore.getRootConfig(ConfigKey, p1, `{ConfigKey}_overviewPane`) and OverviewPaneInputData then OverviewPaneInputData.group_id else nil
-		end)
-	end, { UseMemoResult })))
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult2 (copy)
 		local GroupIds = {}
@@ -174,19 +138,12 @@ return function()
 		-- upvalues: UseContextResult (copy), UseMemoResult2 (copy)
 		UseContextResult.setVisitingGroups(UseMemoResult2)
 	end, { UseContextResult, UseMemoResult2 })
-	local UseMemoResult3 = ReactModule.useMemo(function()
-		return { current = nil }
-	end, { UseMemoResult })
 	local UseRefResult = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: SduiSharedUtilitiesModule (upval), UseMemoResult (copy), GetSidebarEntryIdentifierModule (upval), UseContextResult (copy), UseGroupsWrapperContextModuleResult (copy), requestFor (upval), UseMemoResult3 (copy), SidebarChangeCountsModule (upval), NoUseIsCompactTouchModuleResult (copy), RegisterOverviewPaneActionsModule (upval), UseMemoResult1 (copy), FFlagDataHydrationStaleTime (upval), ConstantsModule (upval), UseRefResult (copy)
+		-- upvalues: SduiSharedUtilitiesModule (upval), UseMemoResult (copy), GetSidebarEntryIdentifierModule (upval), UseContextResult (copy), UseGroupsWrapperContextModuleResult (copy), requestFor (upval), SidebarChangeCountsModule (upval), UseMemoResult1 (copy), FFlagDataHydrationStaleTime (upval), ConstantsModule (upval), UseRefResult (copy)
 		local InputData = SduiSharedUtilitiesModule.getSduiApiStore().getInputData(UseMemoResult.configKey, GetSidebarEntryIdentifierModule(UseMemoResult.configKey, false), false)
-		local RequestForResult = requestFor(UseMemoResult, UseContextResult, UseMemoResult3, UseContextResult.selectedGroupId(false) or (if UseGroupsWrapperContextModuleResult.expandedBranch then UseGroupsWrapperContextModuleResult.groupId else InputData and InputData.selected_group_id))
+		local RequestForResult = requestFor(UseMemoResult, UseContextResult, UseContextResult.selectedGroupId(false) or (if UseGroupsWrapperContextModuleResult.expandedBranch then UseGroupsWrapperContextModuleResult.groupId else InputData and InputData.selected_group_id))
 		local IsOutdated = SidebarChangeCountsModule.isOutdated(UseMemoResult.configKey)
-		
-		if NoUseIsCompactTouchModuleResult then
-			RegisterOverviewPaneActionsModule()
-		end
 		local Flag = false
 		SidebarChangeCountsModule.fetchCounted(RequestForResult, UseMemoResult1, IsOutdated or not FFlagDataHydrationStaleTime, if FFlagDataHydrationStaleTime then ConstantsModule.SIDEBAR_STALE_TIME_SEC else nil):finally(function()
 			-- upvalues: Flag (ref), IsOutdated (copy), UseContextResult (upval)
@@ -198,9 +155,11 @@ return function()
 		end)
 		UseRefResult.current = if Flag then nil else InputData
 	end, {
-		UseMemoResult, UseMemoResult1, UseContextResult, UseMemoResult3,
+		UseMemoResult,
+		UseMemoResult1,
+		UseContextResult,
 		UseGroupsWrapperContextModuleResult.expandedBranch,
-		UseGroupsWrapperContextModuleResult.groupId, NoUseIsCompactTouchModuleResult
+		UseGroupsWrapperContextModuleResult.groupId
 	})
 	local GroupId = if UseGroupsWrapperContextModuleResult.expandedBranch then UseGroupsWrapperContextModuleResult.groupId else SelectedGroupId
 	ReactModule.useEffect(function()
@@ -300,8 +259,8 @@ return function()
 	end, { UseMemoResult.configKey, UseEventResult1 })
 	local UseRefResult2 = ReactModule.useRef(nil)
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: requestFor (upval), UseMemoResult (copy), UseContextResult (copy), UseMemoResult3 (copy), SidebarChangeCountsModule (upval), UseRefResult2 (copy)
-		local Refresh, Refresh2 = SidebarChangeCountsModule.fetchRefresh((requestFor(UseMemoResult, UseContextResult, UseMemoResult3, UseContextResult.selectedGroupId(false))))
+		-- upvalues: requestFor (upval), UseMemoResult (copy), UseContextResult (copy), SidebarChangeCountsModule (upval), UseRefResult2 (copy)
+		local Refresh, Refresh2 = SidebarChangeCountsModule.fetchRefresh((requestFor(UseMemoResult, UseContextResult, UseContextResult.selectedGroupId(false))))
 		Refresh:finally(function()
 			-- upvalues: UseContextResult (upval), Refresh2 (copy), UseRefResult2 (upval), SidebarChangeCountsModule (upval), UseMemoResult (upval)
 			UseContextResult.refreshSections()
@@ -317,7 +276,7 @@ return function()
 				end)
 			end
 		end)
-	end, { UseMemoResult, UseContextResult, UseMemoResult3 })
+	end, { UseMemoResult, UseContextResult })
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult2 (copy), UseResult1 (copy)
 		UseRefResult2.current = UseResult1
@@ -329,11 +288,10 @@ return function()
 	end, { UseResult1 })
 	UseOnChangeModule(SignalsReactModule.useSignalState(UseGroupsWrapperContextModuleResult.getReturnCount or Signal), UseResult1)
 	UseOnChangeModule(SignalsReactModule.useSignalState(SidebarChangeCountsModule.readMembershipChangeCount), UseResult1)
-	local UseSignalStateResult4 = if UseMemoResult3.current == nil or UseMemoResult3.current ~= UseSignalStateResult1 then UseSignalStateResult3 else nil
-	local UseSignalStateResult5 = if isListed(UseSignalStateResult1) then UseSignalStateResult1 else SelectedGroupId
+	local UseSignalStateResult3 = if isListed(UseSignalStateResult1) then UseSignalStateResult1 else SelectedGroupId
 	
-	if FFlagEnableGroupHeader and UseSignalStateResult5 == nil and UseSignalStateResult2 and GetGroupSduiPageConfigModule.isValidGroupId(UseGroupsWrapperContextModuleResult.groupId) and not UseGroupsWrapperContextModuleResult.expandedBranch and not UseSignalStateResult1 then
-		UseSignalStateResult5 = UseGroupsWrapperContextModuleResult.groupId
+	if FFlagEnableGroupHeader and UseSignalStateResult3 == nil and UseSignalStateResult2 and GetGroupSduiPageConfigModule.isValidGroupId(UseGroupsWrapperContextModuleResult.groupId) and not UseGroupsWrapperContextModuleResult.expandedBranch and not UseSignalStateResult1 then
+		UseSignalStateResult3 = UseGroupsWrapperContextModuleResult.groupId
 	end
 	return {
 		configKey = UseMemoResult.configKey,
@@ -342,9 +300,8 @@ return function()
 		showOverview = NoUseIsCompactTouchModuleResult,
 		isCompactTouch = UseIsCompactTouchModuleResult,
 		sidebarWidth = UseSignalStateResult,
-		selectedId = UseSignalStateResult5,
-		isOverviewEmbedded = UseSignalStateResult5 ~= nil and UseSignalStateResult5 == UseSignalStateResult4,
-		enterFrom = if FFlagEnableGroupHeader then if UseRefResult1.current or UseSignalStateResult5 ~= UseGroupsWrapperContextModuleResult.groupId or not UseGroupsWrapperContextModuleResult.groupOverviewPaneSource then "communitySidebar" else UseGroupsWrapperContextModuleResult.groupOverviewPaneSource else nil,
+		selectedId = UseSignalStateResult3,
+		enterFrom = if FFlagEnableGroupHeader then if UseRefResult1.current or UseSignalStateResult3 ~= UseGroupsWrapperContextModuleResult.groupId or not UseGroupsWrapperContextModuleResult.groupOverviewPaneSource then "communitySidebar" else UseGroupsWrapperContextModuleResult.groupOverviewPaneSource else nil,
 		refresh = UseResult1,
 		onClose = UseResult,
 		title = UseLocalizationResult.title,

@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("BuildChatPasteAsAttachment", false)
+﻿return game:DefineFastFlag("BuildChatPasteAsAttachment2", false)

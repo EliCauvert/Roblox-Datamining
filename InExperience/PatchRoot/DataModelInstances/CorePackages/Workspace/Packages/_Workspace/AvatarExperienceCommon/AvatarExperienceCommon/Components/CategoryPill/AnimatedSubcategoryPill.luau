@@ -4,10 +4,10 @@ local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local ReactOtterModule = require(Parent.ReactOtter)
 local AnimationConstantsModule = require(AvatarExperienceCommon.AnimationConstants)
-local FFlagAXDisableHiddenCatalogCategoryPills = require(Parent.AvatarExperienceFlags).FFlagAXDisableHiddenCatalogCategoryPills
+local FFlagAXCategoryPillPositionAnimation = require(Parent.AvatarExperienceFlags).FFlagAXCategoryPillPositionAnimation
 
 return function(p1)
-	-- upvalues: ReactOtterModule (copy), ReactModule (copy), AnimationConstantsModule (copy), FFlagAXDisableHiddenCatalogCategoryPills (copy), FoundationModule (copy)
+	-- upvalues: ReactOtterModule (copy), ReactModule (copy), AnimationConstantsModule (copy), FFlagAXCategoryPillPositionAnimation (copy), FoundationModule (copy)
 	local Subcategory = p1.subcategory
 	local PillIndex = p1.pillIndex
 	local RenderCategoryPillFunction = p1.renderCategoryPill
@@ -36,6 +36,6 @@ return function(p1)
 		end),
 		LayoutOrder = PillIndex
 	}, {
-		Pill = RenderCategoryPillFunction(Subcategory, PillIndex, if FFlagAXDisableHiddenCatalogCategoryPills then not IsFadingOut else nil)
+		Pill = RenderCategoryPillFunction(Subcategory, PillIndex, if FFlagAXCategoryPillPositionAnimation then not IsFadingOut else nil)
 	})
 end

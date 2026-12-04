@@ -47,6 +47,7 @@ return function(p1)
 				LayoutOrder = 1,
 				isCircular = true,
 				icon = p1.closeIcon or IconName.ChevronLargeLeft,
+				isDisabled = p1.isCloseDisabled,
 				onActivated = p1.onClose,
 				size = InputSize.Large,
 				testId = `{TestId}-close`,

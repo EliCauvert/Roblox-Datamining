@@ -6,7 +6,9 @@ local AvatarExperienceInspectAndBuyModule = require(Parent.AvatarExperienceInspe
 local GetPriceStatusInShopFunction = AvatarExperienceInspectAndBuyModule.Utils.getPriceStatusInShop
 local PriceStatus = AvatarExperienceInspectAndBuyModule.Enums.PriceStatus
 local _ = require(ProfilePlatform.Common.Types)
+local EnumsModule = require(ProfilePlatform.Common.Enums)
 local SalesLocationType = require(Parent.AvatarExperienceCommon).Enums.SalesLocationType
+local _ = require(ProfilePlatform.Analytics.sendProfilePurchaseEvents)
 local config = {
 	[61] = true,
 	[60] = true,
@@ -227,13 +229,71 @@ return {
 		-- upvalues: GetPriceStatusInShopFunction (copy), PriceStatus (copy)
 		return (if GetPriceStatusInShopFunction(p14) == PriceStatus.PurchaseFromResale then p14.collectibleItemDetails and p14.collectibleItemDetails.lowestResalePrice else p14.priceInRobux) or 0
 	end,
+	buildPurchaseRequest = function(List, p14)
+		-- upvalues: GetPriceStatusInShopFunction (copy), PriceStatus (copy), EnumsModule (copy)
+		local config = {
+			totalPrice = 0,
+			count = 0,
+			lineItems = {},
+			purchasedWearIds = {},
+			purchasedItemIds = {},
+			purchasedBundleIds = {},
+			purchasedItems = if p14 then {} else nil
+		}
+		local t = {}
+		
+		for _, value in List do
+			local Id = value.id
+			
+			if Id then
+				local HasCollectibleProductId = nil
+				if value.isOwned then
+					HasCollectibleProductId = false
+				else
+					local PriceStatusInShop = GetPriceStatusInShopFunction(value)
+					HasCollectibleProductId = (PriceStatusInShop == PriceStatus.Free or (PriceStatusInShop == PriceStatus.PurchaseFromRoblox or PriceStatusInShop == PriceStatus.PurchaseFromResale)) and value.collectibleProductId ~= nil
+				end
+				if HasCollectibleProductId then
+					local LowestResalePrice = (if GetPriceStatusInShopFunction(value) == PriceStatus.PurchaseFromResale then value.collectibleItemDetails and value.collectibleItemDetails.lowestResalePrice else value.priceInRobux) or 0
+					table.insert(config.lineItems, {
+						collectibleProductId = GetPriceStatusInShopFunction(value) == PriceStatus.PurchaseFromResale and value.collectibleItemDetails and value.collectibleItemDetails.collectibleLowestAvailableResaleProductId or value.collectibleProductId,
+						agreedPriceRobux = LowestResalePrice
+					})
+					config.totalPrice += LowestResalePrice
+					config.count += 1
+					table.insert(config.purchasedItemIds, Id)
+					
+					if config.purchasedItems then
+						table.insert(config.purchasedItems, {
+							itemId = Id,
+							itemType = value.itemType,
+							itemSubType = tonumber(value.itemSubType),
+							priceInRobux = LowestResalePrice
+						})
+					end
+					if value.itemType == EnumsModule.ItemTypes.Bundle then
+						table.insert(config.purchasedBundleIds, Id)
+					end
+					local Number: number? = tonumber(Id)
+					local BundleAssetIds = if #value.bundleAssetIds > 0 then value.bundleAssetIds elseif Number then { Number } else {}
+					for _, bundleAssetId in BundleAssetIds do
+						if not t[bundleAssetId] then
+							t[bundleAssetId] = true
+							table.insert(config.purchasedWearIds, bundleAssetId)
+						end
+					end
+				end
+			end
+		end
+		return config
+	end,
 	sortDisplayItems = function(List)
 		-- upvalues: GetPriceStatusInShopFunction (copy), PriceStatus (copy)
 		table.sort(List, function(A, B): boolean
 			-- upvalues: GetPriceStatusInShopFunction (upval), PriceStatus (upval)
-			local function _(p14): number
+			local function _(p15): number
 				-- upvalues: GetPriceStatusInShopFunction (upval), PriceStatus (upval)
-				local PriceStatusInShop = GetPriceStatusInShopFunction(p14)
+				local PriceStatusInShop = GetPriceStatusInShopFunction(p15)
 				local IsPriceStatusInShopMatch: boolean = PriceStatusInShop == PriceStatus.Free or (PriceStatusInShop == PriceStatus.PurchaseFromRoblox or PriceStatusInShop == PriceStatus.PurchaseFromResale)
 				
 				return if IsPriceStatusInShopMatch then 0 elseif PriceStatusInShop == PriceStatus.Owned or PriceStatusInShop == PriceStatus.QuantityLimitReached then 1 else 2
@@ -250,9 +310,9 @@ return {
 		
 		return List
 	end,
-	getPriceStatus = function(p14)
+	getPriceStatus = function(p15)
 		-- upvalues: GetPriceStatusInShopFunction (copy)
-		return GetPriceStatusInShopFunction(p14)
+		return GetPriceStatusInShopFunction(p15)
 	end,
 	PriceStatusEnum = PriceStatus
 }

@@ -21,7 +21,6 @@ local FriendsListContextModule = require(Parent.FriendsListContext)
 local UseFriendsListOrderedByPresenceFunction = require(Parent2.FriendsCommon).Hooks.useFriendsListOrderedByPresence
 local GenerateDummyFriendsModule = require(Parent1.utils.generateDummyFriends)
 local FFlagFilterOutDeletedAccountsGameInvitesModule = require(Parent1.Flags.FFlagFilterOutDeletedAccountsGameInvites)
-local FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt = require(Parent2.SharedFlags).FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt
 local FFlagGameInviteHidePresenceOnLegacyList = require(Parent2.SharedFlags).FFlagGameInviteHidePresenceOnLegacyList
 local UserModel = UserLibModule.Models.UserModel
 local config = {
@@ -36,7 +35,7 @@ config.ThumbnailRequest = {
 }
 
 return function(p1)
-	-- upvalues: SortInvitesByScoreIXPModule (copy), NetworkImpl (copy), Players (copy), UseDispatchFunction (copy), ReactModule (copy), GenerateDummyFriendsModule (copy), UseFriendsListOrderedByPresenceFunction (copy), UserProfilesModule (copy), PreloadUsersThumbnailFunction (copy), config (copy), UserModel (copy), PresenceType (copy), FFlagGameInviteHidePresenceOnLegacyList (copy), FFlagFilterOutDeletedAccountsGameInvitesModule (copy), ConstantsModule (copy), SortFriendsByCorrectedPresenceAndRank (copy), CryoModule (copy), GetFriendsSearchModule (copy), FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt (copy), FriendsListContextModule (copy)
+	-- upvalues: SortInvitesByScoreIXPModule (copy), NetworkImpl (copy), Players (copy), UseDispatchFunction (copy), ReactModule (copy), GenerateDummyFriendsModule (copy), UseFriendsListOrderedByPresenceFunction (copy), UserProfilesModule (copy), PreloadUsersThumbnailFunction (copy), config (copy), UserModel (copy), PresenceType (copy), FFlagGameInviteHidePresenceOnLegacyList (copy), FFlagFilterOutDeletedAccountsGameInvitesModule (copy), ConstantsModule (copy), SortFriendsByCorrectedPresenceAndRank (copy), CryoModule (copy), GetFriendsSearchModule (copy), FriendsListContextModule (copy)
 	local UseSortInvitesByScoreExperimentResult = if SortInvitesByScoreIXPModule.FFlagEnableSortInvitesByScoreExperiment then SortInvitesByScoreIXPModule.useSortInvitesByScoreExperiment() else nil
 	local NetworkImplOverride = nil
 	NetworkImplOverride = if p1.networkImplOverride then p1.networkImplOverride else NetworkImpl
@@ -56,7 +55,7 @@ return function(p1)
 		query = UserProfilesModule.Queries.userProfilesCombinedNameAndUsernameByUserIds
 	})
 	
-	local function v38(Ids, p2)
+	local function v37(Ids, p2)
 		-- upvalues: UseDispatchResult (copy), PreloadUsersThumbnailFunction (upval), config (upval), UseUserProfilesFetchResult (copy), p1 (copy), UserModel (upval), UseFriendsListOrderedByPresenceResult (copy), PresenceType (upval), FFlagGameInviteHidePresenceOnLegacyList (upval), FFlagFilterOutDeletedAccountsGameInvitesModule (upval), ConstantsModule (upval), UseSortInvitesByScoreExperimentResult (copy), SortInvitesByScoreIXPModule (upval), SortFriendsByCorrectedPresenceAndRank (upval), UseStateResult2_2 (copy), UseStateResult2_1 (copy), UseMemoResult (ref), CryoModule (upval)
 		UseDispatchResult(PreloadUsersThumbnailFunction(Ids, config.ThumbnailRequest.InviteToGame, nil))
 		UseUserProfilesFetchResult:fetchMore({ variables = { userIds = Ids } }):andThen(function(Result)
@@ -123,7 +122,7 @@ return function(p1)
 	end
 	
 	UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseStateResult (copy), GetFriendsSearchModule (upval), NetworkImplOverride (ref), Text (copy), UseSortInvitesByScoreExperimentResult (copy), SortInvitesByScoreIXPModule (upval), CryoModule (upval), v38 (copy), UseFriendsListOrderedByPresenceResult (copy), UseMemoResult (ref), FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt (upval), UseStateResult2_2 (copy), UseStateResult2_1 (copy)
+		-- upvalues: UseStateResult (copy), GetFriendsSearchModule (upval), NetworkImplOverride (ref), Text (copy), UseSortInvitesByScoreExperimentResult (copy), SortInvitesByScoreIXPModule (upval), CryoModule (upval), v37 (copy), UseFriendsListOrderedByPresenceResult (copy), UseMemoResult (ref), UseStateResult2_2 (copy), UseStateResult2_1 (copy)
 		if UseStateResult == "" then
 			if UseFriendsListOrderedByPresenceResult.onlineFriends and UseFriendsListOrderedByPresenceResult.offlineFriends then
 				local Ids = {}
@@ -137,8 +136,8 @@ return function(p1)
 						end
 					end
 				end
-				if not FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt or #Ids ~= 0 then
-					return (v38(Ids, T))
+				if #Ids ~= 0 then
+					return (v37(Ids, T))
 				elseif UseFriendsListOrderedByPresenceResult.isLoading then
 					return {}
 				else
@@ -150,10 +149,10 @@ return function(p1)
 			end
 		else
 			GetFriendsSearchModule(NetworkImplOverride, Text, UseStateResult, 20):andThen(function(Result)
-				-- upvalues: UseSortInvitesByScoreExperimentResult (upval), SortInvitesByScoreIXPModule (upval), CryoModule (upval), v38 (upval)
+				-- upvalues: UseSortInvitesByScoreExperimentResult (upval), SortInvitesByScoreIXPModule (upval), CryoModule (upval), v37 (upval)
 				local T = if UseSortInvitesByScoreExperimentResult or SortInvitesByScoreIXPModule.FFlagSortInvitesByScoreEnabledForAll then {} else nil
 				
-				return (v38(CryoModule.List.map(Result.responseBody.PageItems, function(p3, p4): string
+				return (v37(CryoModule.List.map(Result.responseBody.PageItems, function(p3, p4): string
 					-- upvalues: UseSortInvitesByScoreExperimentResult (upval), SortInvitesByScoreIXPModule (upval), T (copy)
 					if UseSortInvitesByScoreExperimentResult or SortInvitesByScoreIXPModule.FFlagSortInvitesByScoreEnabledForAll then
 						T[p3.id] = p4
@@ -169,7 +168,7 @@ return function(p1)
 		UseFriendsListOrderedByPresenceResult.onlineFriends,
 		UseFriendsListOrderedByPresenceResult.offlineFriends,
 		UseStateResult,
-		if FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt then UseFriendsListOrderedByPresenceResult.isLoading else nil
+		UseFriendsListOrderedByPresenceResult.isLoading
 	})
 	
 	return ReactModule.createElement(FriendsListContextModule.Provider, {
@@ -177,7 +176,7 @@ return function(p1)
 			isFriendsListFetchFailed = false,
 			friends = UseStateResult3,
 			hasFriends = not CryoModule.isEmpty(UseFriendsListOrderedByPresenceResult.onlineFriends) or not CryoModule.isEmpty(UseFriendsListOrderedByPresenceResult.offlineFriends),
-			isFetchingFriends = UseUserProfilesFetchResult.loading or (p1.isLoadingCustomParams or (UseStateResult1 or FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt and UseFriendsListOrderedByPresenceResult.isLoading)),
+			isFetchingFriends = UseUserProfilesFetchResult.loading or (p1.isLoadingCustomParams or (UseStateResult1 or UseFriendsListOrderedByPresenceResult.isLoading)),
 			friendsNames = {
 				loading = UseUserProfilesFetchResult and UseUserProfilesFetchResult.loading
 			},

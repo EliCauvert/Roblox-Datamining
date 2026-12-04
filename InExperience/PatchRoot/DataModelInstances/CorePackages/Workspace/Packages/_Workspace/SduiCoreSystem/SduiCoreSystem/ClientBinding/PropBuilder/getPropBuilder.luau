@@ -203,6 +203,7 @@ config.GenericShareLinkData = BuildTablePropModule
 config.ShareLinkFetchData = BuildTablePropModule
 config.ExperienceShareLinkPayload = BuildTablePropModule
 config.EventShareLinkPayload = BuildTablePropModule
+config.LandingPageShareLinkPayload = BuildTablePropModule
 config.MediaGallerySchema_MediaItemArrayProp = BuildRepeatedPropModule
 config.ArrayOfSystemBannerActionsProp = if FFlagSduiSystemBannerComponent then BuildRepeatedPropModule else nil
 config.SystemBannerActionProp = if FFlagSduiSystemBannerComponent then BuildTablePropModule else nil

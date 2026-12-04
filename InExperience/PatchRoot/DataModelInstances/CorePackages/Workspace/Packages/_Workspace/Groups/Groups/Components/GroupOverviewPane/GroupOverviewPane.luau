@@ -2,10 +2,12 @@
 local Parent = Groups.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local CompositionTags = require(Parent.AppComposition).CompositionTags
+local FoundationModule = require(Parent.Foundation)
 local NavigationModule = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local FFlagEnableGroupHeader = require(Parent.SharedFlags).FFlagEnableGroupHeader
+local FFlagEnableGroupSidebarSdui = require(Parent.SharedFlags).FFlagEnableGroupSidebarSdui
 local ConstantsModule = require(Groups.Common.constants)
 local FFlagGroupSduiPublishContainerWidth = require(Parent.SharedFlags).FFlagGroupSduiPublishContainerWidth
 local GroupPageContentLoadingModule = if FFlagEnableGroupHeader then require(Groups.Components.GroupPageFrame.GroupPageContentLoading) else nil
@@ -15,12 +17,16 @@ local UseGroupsWrapperContextModule = require(Groups.Contexts.useGroupsWrapperCo
 local GetGroupSduiPageConfigModule = require(Groups.Common.getGroupSduiPageConfig)
 local FetchGroupSduiPageModule = require(Groups.Common.fetchGroupSduiPage)
 local RegisterOverviewPaneActionsModule = require(Groups.Common.registerOverviewPaneActions)
-local RefreshSduiPageModule = if FFlagEnableGroupHeader then require(Groups.Common.refreshSduiPage) else nil
-local FetchSduiPageOnMountModule = if FFlagEnableGroupHeader then require(Groups.Common.fetchSduiPageOnMount) else nil
-local SidebarChangeCountsModule = if FFlagEnableGroupHeader then require(Groups.Common.sidebarChangeCounts) else nil
+local SidebarChangeCountsModule = require(Groups.Common.sidebarChangeCounts)
+local FFlagEnableGroupSidebarSdui1 = require(Parent.SharedFlags).FFlagEnableGroupOverviewPane and FFlagEnableGroupSidebarSdui
+local RefreshSduiPageModule = if FFlagEnableGroupSidebarSdui1 then require(Groups.Common.refreshSduiPage) else nil
+local FetchSduiPageOnMountModule = if FFlagEnableGroupSidebarSdui1 then require(Groups.Common.fetchSduiPageOnMount) else nil
 local DataStatus = require(Parent.DataHydration).DataHydrationTypes.DataStatus
 local SignalsModule = require(Parent.Signals)
-local View = require(Parent.Foundation).View
+local SignalsReactModule = require(Parent.SignalsReact)
+local UseOnChangeModule = require(Groups.Hooks.useOnChange)
+local Signal = if FFlagEnableGroupSidebarSdui1 then SignalsModule.createSignal(0) else nil
+local View = FoundationModule.View
 local SduiPageEntryPoint = SduiSharedUtilitiesModule.SduiPageEntryPoint
 local SduiPageNavigationHeader = SduiSharedUtilitiesModule.SduiPageNavigationHeader
 local SduiPageAnalytics = SduiSharedUtilitiesModule.SduiPageAnalytics
@@ -72,7 +78,7 @@ local function ContainerWidthFrame(p1)
 end
 
 local function GroupOverviewPaneContent(p1)
-	-- upvalues: NavigationModule (copy), UsePageScopeRefFunction (copy), ReactModule (copy), createPageTimer (copy), RegisterOverviewPaneActionsModule (copy), FFlagEnableGroupHeader (copy), FetchSduiPageOnMountModule (copy), ConstantsModule (copy), FetchGroupSduiPageModule (copy), SidebarChangeCountsModule (copy), SduiSharedUtilitiesModule (copy), SignalsModule (copy), DataStatus (copy), RefreshSduiPageModule (copy), useFinishPageTimerWhenEmpty (copy), GroupPageFrameContextModule (copy), GroupPageFrameSelectionScrollModule (copy), SduiPageEntryPoint (copy), AppPage (copy), GroupPageContentLoadingModule (copy), View (copy), FFlagGroupSduiPublishContainerWidth (copy), ContainerWidthFrame (copy)
+	-- upvalues: NavigationModule (copy), UsePageScopeRefFunction (copy), ReactModule (copy), createPageTimer (copy), FFlagEnableGroupSidebarSdui1 (copy), UseGroupsWrapperContextModule (copy), Signal (copy), RegisterOverviewPaneActionsModule (copy), FetchSduiPageOnMountModule (copy), ConstantsModule (copy), FetchGroupSduiPageModule (copy), SidebarChangeCountsModule (copy), FFlagEnableGroupHeader (copy), SduiSharedUtilitiesModule (copy), SignalsModule (copy), DataStatus (copy), RefreshSduiPageModule (copy), SignalsReactModule (copy), UseOnChangeModule (copy), useFinishPageTimerWhenEmpty (copy), GroupPageFrameContextModule (copy), GroupPageFrameSelectionScrollModule (copy), SduiPageEntryPoint (copy), AppPage (copy), GroupPageContentLoadingModule (copy), View (copy), FFlagGroupSduiPublishContainerWidth (copy), ContainerWidthFrame (copy)
 	local Config = p1.config
 	local UseRouteNameResult = NavigationModule.useRouteName()
 	UsePageScopeRefFunction(Config.configKey)
@@ -82,31 +88,39 @@ local function GroupOverviewPaneContent(p1)
 	end, { Config })
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseStateResult1 = UseStateResult or UseMemoResult
+	local GetWebViewReturnCount = if FFlagEnableGroupSidebarSdui1 then UseGroupsWrapperContextModule().getWebViewReturnCount or Signal else nil
 	ReactModule.useEffect(function()
-		-- upvalues: RegisterOverviewPaneActionsModule (upval), FFlagEnableGroupHeader (upval), FetchSduiPageOnMountModule (upval), Config (copy), UseMemoResult (copy), ConstantsModule (upval), FetchGroupSduiPageModule (upval)
+		-- upvalues: RegisterOverviewPaneActionsModule (upval), FFlagEnableGroupSidebarSdui1 (upval), FetchSduiPageOnMountModule (upval), Config (copy), UseMemoResult (copy), ConstantsModule (upval), GetWebViewReturnCount (copy), FetchGroupSduiPageModule (upval)
 		RegisterOverviewPaneActionsModule()
 		
-		if FFlagEnableGroupHeader then
-			FetchSduiPageOnMountModule(Config, UseMemoResult, ConstantsModule.OVERVIEW_STALE_TIME_SEC)
+		if FFlagEnableGroupSidebarSdui1 then
+			FetchSduiPageOnMountModule(Config, UseMemoResult, ConstantsModule.OVERVIEW_STALE_TIME_SEC, GetWebViewReturnCount)
 			
 			return
 		else
 			FetchGroupSduiPageModule(Config, UseMemoResult, nil, ConstantsModule.OVERVIEW_STALE_TIME_SEC)
 		end
-	end, { Config, UseMemoResult })
+	end, {
+		Config,
+		UseMemoResult,
+		if FFlagEnableGroupSidebarSdui1 then GetWebViewReturnCount else nil
+	})
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: createPageTimer (upval), Config (copy), UseStateResult2 (copy), FFlagEnableGroupHeader (upval), SidebarChangeCountsModule (upval), FetchGroupSduiPageModule (upval)
+		-- upvalues: createPageTimer (upval), Config (copy), UseStateResult2 (copy), FFlagEnableGroupSidebarSdui1 (upval), SidebarChangeCountsModule (upval), GetWebViewReturnCount (copy), FetchGroupSduiPageModule (upval)
 		local Refresh = createPageTimer(Config, "refresh")
 		UseStateResult2(Refresh)
 		
-		if FFlagEnableGroupHeader then
-			SidebarChangeCountsModule.fetchCounted(Config, Refresh, true)
+		if FFlagEnableGroupSidebarSdui1 then
+			SidebarChangeCountsModule.fetchCounted(Config, Refresh, true, nil, GetWebViewReturnCount)
 			
 			return
 		else
 			FetchGroupSduiPageModule(Config, Refresh, true)
 		end
-	end, { Config })
+	end, {
+		Config,
+		if FFlagEnableGroupSidebarSdui1 then GetWebViewReturnCount else nil
+	})
 	local v1 = false
 	
 	if FFlagEnableGroupHeader then
@@ -128,14 +142,20 @@ local function GroupOverviewPaneContent(p1)
 				UseStateResult2_1(StatusResult == DataStatus.Failed and IsNotTable)
 			end)
 		end, { Config })
+	end
+	if FFlagEnableGroupSidebarSdui1 then
 		local UseResult1 = ReactModule.useCallback(function()
-			-- upvalues: RefreshSduiPageModule (upval), Config (copy)
-			return RefreshSduiPageModule(Config)
-		end, { Config })
+			-- upvalues: RefreshSduiPageModule (upval), Config (copy), GetWebViewReturnCount (copy)
+			return RefreshSduiPageModule(Config, false, nil, nil, GetWebViewReturnCount)
+		end, { Config, GetWebViewReturnCount })
 		ReactModule.useEffect(function()
 			-- upvalues: SidebarChangeCountsModule (upval), Config (copy), UseResult1 (copy)
 			return SidebarChangeCountsModule.answerMembershipChanges(Config.configKey, UseResult1)
 		end, { Config, UseResult1 })
+		UseOnChangeModule(SignalsReactModule.useSignalState(GetWebViewReturnCount), (ReactModule.useCallback(function()
+			-- upvalues: RefreshSduiPageModule (upval), Config (copy), GetWebViewReturnCount (copy)
+			RefreshSduiPageModule(Config, true, nil, nil, GetWebViewReturnCount)
+		end, { Config, GetWebViewReturnCount })))
 	end
 	useFinishPageTimerWhenEmpty(Config.configKey, UseStateResult1)
 	local UseMemoResult1 = ReactModule.useMemo(function()

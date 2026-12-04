@@ -1,5 +1,4 @@
 ﻿local TelemetryService = game:GetService("TelemetryService")
-local StandardFieldEnumModule = require(script.Parent.StandardFieldEnum)
 local HelpPageThrottleHundredthsPercent = game:DefineFastInt("HelpPageThrottleHundredthsPercent", 0)
 local HelpPageTelemetryModule = {}
 HelpPageTelemetryModule.__index = HelpPageTelemetryModule
@@ -19,10 +18,10 @@ HelpPageTelemetryModule.telemetryConfigs = {
 			lastUpdated = { 2026, 11, 17 }
 		},
 		standardizedFields = {
-			StandardFieldEnumModule.addUniverseId,
-			StandardFieldEnumModule.addPlaySessionId,
-			StandardFieldEnumModule.addPlaceId,
-			StandardFieldEnumModule.addSessionInfo
+			Enum.TelemetryStandardizedField.AddUniverseId,
+			Enum.TelemetryStandardizedField.AddPlaySessionId,
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddSessionInfo
 		}
 	}
 }

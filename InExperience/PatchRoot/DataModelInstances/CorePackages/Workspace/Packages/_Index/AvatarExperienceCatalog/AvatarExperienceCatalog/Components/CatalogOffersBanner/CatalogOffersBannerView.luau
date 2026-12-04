@@ -11,10 +11,9 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local InputSize = FoundationModule.Enums.InputSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagAXUpdateOffersEndsUIWithBadge = AvatarExperienceFlagsModule.FFlagAXUpdateOffersEndsUIWithBadge
-local FFlagAXRemoveOfferBannerIcon = AvatarExperienceFlagsModule.FFlagAXRemoveOfferBannerIcon
 
 return function(p1)
-	-- upvalues: FFlagAXUpdateOffersEndsUIWithBadge (copy), UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), FFlagAXRemoveOfferBannerIcon (copy), GetFoundationIconNameModule (copy), IconVariant (copy), IconSize (copy), OfferExpiryBadge (copy), IconName (copy), ButtonVariant (copy), InputSize (copy)
+	-- upvalues: FFlagAXUpdateOffersEndsUIWithBadge (copy), UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), GetFoundationIconNameModule (copy), IconVariant (copy), IconSize (copy), OfferExpiryBadge (copy), IconName (copy), ButtonVariant (copy), InputSize (copy)
 	local UseTokensResult = if FFlagAXUpdateOffersEndsUIWithBadge then UseTokensFunction() else nil
 	
 	return ReactModule.createElement(FoundationModule.View, {
@@ -42,14 +41,14 @@ return function(p1)
 					[ReactModule.Event.Activated] = p1.onOfferBannerActivated
 				}, {
 					TapInner = ReactModule.createElement(FoundationModule.View, { tag = "row items-center gap-medium size-full-0 auto-y" }, {
-						Icon = if FFlagAXRemoveOfferBannerIcon and not GetFoundationIconNameModule(p1.iconName) then nil else ReactModule.createElement(FoundationModule.Icon, {
+						Icon = if GetFoundationIconNameModule(p1.iconName) then ReactModule.createElement(FoundationModule.Icon, {
 							LayoutOrder = 1,
 							name = GetFoundationIconNameModule(p1.iconName),
 							variant = IconVariant.Filled,
 							size = IconSize.Large,
 							style = if FFlagAXUpdateOffersEndsUIWithBadge then UseTokensResult.Color.System.Contrast else p1.iconEmphasisStyle,
 							AnchorPoint = Vector2.new(0.5, 0.5)
-						}),
+						}) else nil,
 						Title = ReactModule.createElement(FoundationModule.Text, {
 							RichText = true,
 							tag = "align-y-center grow auto-xy text-title-medium text-wrap text-align-x-left",
@@ -67,14 +66,14 @@ return function(p1)
 				tag = "row items-center grow gap-medium auto-y",
 				LayoutOrder = 1
 			}, {
-				Icon = if FFlagAXRemoveOfferBannerIcon and not GetFoundationIconNameModule(p1.iconName) then nil else ReactModule.createElement(FoundationModule.Icon, {
+				Icon = if GetFoundationIconNameModule(p1.iconName) then ReactModule.createElement(FoundationModule.Icon, {
 					LayoutOrder = 1,
 					name = GetFoundationIconNameModule(p1.iconName),
 					variant = IconVariant.Regular,
 					size = IconSize.Large,
 					style = if FFlagAXUpdateOffersEndsUIWithBadge then UseTokensResult.Color.System.Contrast else p1.iconEmphasisStyle,
 					AnchorPoint = Vector2.new(0.5, 0.5)
-				}),
+				}) else nil,
 				Title = ReactModule.createElement(FoundationModule.Text, {
 					RichText = true,
 					tag = "align-y-center grow auto-xy text-title-medium text-wrap text-align-x-left",

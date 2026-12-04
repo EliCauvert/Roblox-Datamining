@@ -15,6 +15,7 @@ local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagAXCategoryMenuVisualFixes = AvatarExperienceFlagsModule.FFlagAXCategoryMenuVisualFixes
 local FFlagAXScrollHighlightedTabIntoView = AvatarExperienceFlagsModule.FFlagAXScrollHighlightedTabIntoView
 local FFlagAXTabGroupScrollOnlyWhenClipped = AvatarExperienceFlagsModule.FFlagAXTabGroupScrollOnlyWhenClipped
+local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 local BackgroundStyle = { Transparency = 1 }
 local TabGroupTabModule = require(script.Parent.TabGroupTab)
 local Layout = {
@@ -34,7 +35,7 @@ local function getActiveTabSize(XOffset): UDim2
 end
 
 return ReactModule.forwardRef(function(Frame: Frame, Ref)
-	-- upvalues: UseTokensFunction (copy), UseAnimatedBindingFunction (copy), ReactModule (copy), FFlagAXTabGroupScrollOnlyWhenClipped (copy), FFlagAXCategoryMenuVisualFixes (copy), MakeOtterSpringValueModule (copy), config (copy), ReactOtterModule (copy), GetRevealScrollOffsetModule (copy), FFlagAXScrollHighlightedTabIntoView (copy), GetCenterScrollOffsetModule (copy), GamepadService (copy), TabGroupTabModule (copy), getActiveTabPosition (copy), getActiveTabSize (copy), View (copy), BackgroundStyle1 (copy), Layout (copy), ScrollingFrameWithIndicatorsModule (copy), BackgroundStyle (copy)
+	-- upvalues: UseTokensFunction (copy), UseAnimatedBindingFunction (copy), ReactModule (copy), FFlagAXTabGroupScrollOnlyWhenClipped (copy), FFlagAXCategoryMenuVisualFixes (copy), MakeOtterSpringValueModule (copy), config (copy), ReactOtterModule (copy), GetRevealScrollOffsetModule (copy), FFlagAXScrollHighlightedTabIntoView (copy), GetCenterScrollOffsetModule (copy), GamepadService (copy), TabGroupTabModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), getActiveTabPosition (copy), getActiveTabSize (copy), View (copy), BackgroundStyle1 (copy), Layout (copy), ScrollingFrameWithIndicatorsModule (copy), BackgroundStyle (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = UseAnimatedBindingFunction(0)
 	local UseAnimatedBindingResult1, UseAnimatedBindingResult2_1 = UseAnimatedBindingFunction(0)
@@ -261,7 +262,8 @@ return ReactModule.forwardRef(function(Frame: Frame, Ref)
 			padding = Frame.tabPadding,
 			textStyle = Frame.tabTextStyle,
 			activeTextStyle = Frame.tabActiveTextStyle,
-			LayoutOrder = LayoutOrder
+			LayoutOrder = LayoutOrder,
+			testId = if FFlagLuaAppAddTestIdsForArrow then item.testId else nil
 		})
 	end
 	local Element = ReactModule.createElement(View, {

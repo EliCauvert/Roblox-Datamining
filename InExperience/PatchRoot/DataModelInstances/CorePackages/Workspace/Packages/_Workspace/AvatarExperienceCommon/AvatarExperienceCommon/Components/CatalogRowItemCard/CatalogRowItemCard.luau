@@ -20,7 +20,6 @@ local CatalogItemCardBadgeMapsModule = require(script.Parent.Parent.CatalogItemC
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagAXDurablesForMIS = AvatarExperienceFlagsModule.FFlagAXDurablesForMIS
 local FFlagAXDurables2Option = AvatarExperienceFlagsModule.FFlagAXDurables2Option
-local FFlagAXMISOffersChip = AvatarExperienceFlagsModule.FFlagAXMISOffersChip
 local FFlagAXIaBPlusExclusiveUpsell = AvatarExperienceFlagsModule.FFlagAXIaBPlusExclusiveUpsell
 local FFlagAXMarketplaceItemCardIndicatorStack = AvatarExperienceFlagsModule.FFlagAXMarketplaceItemCardIndicatorStack
 local FFlagAXMarketplaceLicensingItemCards = AvatarExperienceFlagsModule.FFlagAXMarketplaceLicensingItemCards
@@ -44,7 +43,7 @@ local function buildItemStatusContent(ItemStatus, Icon)
 end
 
 return (ReactModule.forwardRef(function(Frame: Frame, Ref)
-	-- upvalues: UseTokensFunction (copy), ItemInfoIconMap (copy), ItemTypeToContentMap (copy), FFlagAXMarketplaceItemCardIndicatorStack (copy), ItemStatusIconTypeToIconMap (copy), FFlagAXMarketplaceLicensingItemCards (copy), ReactModule (copy), LicensingBadgeModule (copy), FoundationModule (copy), buildItemStatusContent (copy), ShouldRenderIndicatorStackModule (copy), IndicatorStackModule (copy), ItemCardHeader (copy), ItemCardHeaderCornersOverlay (copy), ItemCardBadge (copy), ItemCardStatus (copy), ItemCardIcon (copy), FFlagAXRemoveDynamicHeadBadge (copy), CatalogRowItemCardFooterModule (copy), FFlagAXDurables2Option (copy), FFlagAXDurablesForMIS (copy), FFlagAXEnableTimedOptionsForCatalogRowCard (copy), FFlagAXGifting (copy), FFlagAXIaBPlusExclusiveUpsell (copy), FFlagAXMISOffersChip (copy)
+	-- upvalues: UseTokensFunction (copy), ItemInfoIconMap (copy), ItemTypeToContentMap (copy), FFlagAXMarketplaceItemCardIndicatorStack (copy), ItemStatusIconTypeToIconMap (copy), FFlagAXMarketplaceLicensingItemCards (copy), ReactModule (copy), LicensingBadgeModule (copy), FoundationModule (copy), buildItemStatusContent (copy), ShouldRenderIndicatorStackModule (copy), IndicatorStackModule (copy), ItemCardHeader (copy), ItemCardHeaderCornersOverlay (copy), ItemCardBadge (copy), ItemCardStatus (copy), ItemCardIcon (copy), FFlagAXRemoveDynamicHeadBadge (copy), CatalogRowItemCardFooterModule (copy), FFlagAXDurables2Option (copy), FFlagAXDurablesForMIS (copy), FFlagAXEnableTimedOptionsForCatalogRowCard (copy), FFlagAXGifting (copy), FFlagAXIaBPlusExclusiveUpsell (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ItemInfoIcon = if Frame.itemInfo then ItemInfoIconMap[Frame.itemInfo] else nil
 	local ItemTypeToContent = if Frame.itemType then ItemTypeToContentMap[Frame.itemType] else nil
@@ -128,8 +127,8 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 			hideTimedOptionSelections = if FFlagAXDurables2Option then Frame.hideTimedOptionSelections else nil,
 			Size = Frame.footerSize,
 			AutomaticSize = if Frame.footerAutomaticSize then Frame.footerAutomaticSize else Enum.AutomaticSize.Y,
-			offersLocalized = if FFlagAXMISOffersChip then Frame.offersLocalized else nil,
-			offerApplied = if FFlagAXMISOffersChip then Frame.offerApplied else nil,
+			offersLocalized = Frame.offersLocalized,
+			offerApplied = Frame.offerApplied,
 			showOfferPillTooltip = if FFlagAXDurables2Option then Frame.showOfferPillTooltip else nil
 		})
 	})

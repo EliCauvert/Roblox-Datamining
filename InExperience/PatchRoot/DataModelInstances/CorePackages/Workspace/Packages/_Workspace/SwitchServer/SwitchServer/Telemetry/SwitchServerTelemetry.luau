@@ -25,10 +25,10 @@ function SwitchServerTelemetryModule.sendSwitchServerButtonActions(CustomFields)
 	-- upvalues: TelemetryService (copy), config (copy)
 	TelemetryService:LogEvent(config.SwitchServerButtonActions, {
 		standardizedFields = {
-			"addPlaceId",
-			"addUniverseId",
-			"addPlaySessionId",
-			"addSessionInfo"
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddUniverseId,
+			Enum.TelemetryStandardizedField.AddPlaySessionId,
+			Enum.TelemetryStandardizedField.AddSessionInfo
 		},
 		customFields = CustomFields
 	})
@@ -38,10 +38,10 @@ function SwitchServerTelemetryModule.sendSwitchServerConfirmationActions(CustomF
 	-- upvalues: TelemetryService (copy), config (copy)
 	TelemetryService:LogEvent(config.SwitchServerConfirmationActions, {
 		standardizedFields = {
-			"addPlaceId",
-			"addUniverseId",
-			"addPlaySessionId",
-			"addSessionInfo"
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddUniverseId,
+			Enum.TelemetryStandardizedField.AddPlaySessionId,
+			Enum.TelemetryStandardizedField.AddSessionInfo
 		},
 		customFields = CustomFields
 	})

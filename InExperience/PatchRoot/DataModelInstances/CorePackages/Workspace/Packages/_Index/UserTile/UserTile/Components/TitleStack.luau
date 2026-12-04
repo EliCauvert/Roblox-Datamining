@@ -10,7 +10,6 @@ local ConstantsModule = require(UserTile.Constants)
 local LayoutModeModule = require(script.Parent.Parent.Enums.LayoutMode)
 local TextKeysModule = require(UserTile.TextKeys)
 local InsigniaGroupModule = require(UserTile.Components.InsigniaGroup.InsigniaGroup)
-local GetInsigniaItemsModule = require(UserTile.Insignia.getInsigniaItems)
 local View = FoundationModule.View
 local Text = FoundationModule.Text
 local Image = FoundationModule.Image
@@ -25,23 +24,16 @@ local FFlagUserTileShowShimmerWhenLoadingModule = require(UserTile.Flags.FFlagUs
 local FFlagUserTileShowBadges = require(Parent.SharedFlags).FFlagUserTileShowBadges
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagHidePremiumIconography = require(Parent.SharedFlags).FFlagHidePremiumIconography
-local FFlagUserTileAddContextualInfoIcon = require(Parent.SharedFlags).FFlagUserTileAddContextualInfoIcon
 local FFlagUserTileTitleStackAddExtraInfo = require(Parent.SharedFlags).FFlagUserTileTitleStackAddExtraInfo
-local FFlagUserTileUnfilteredChatIndicator = require(Parent.SharedFlags).FFlagUserTileUnfilteredChatIndicator
 local FFlagUnifyVerifiedBadgeComponent = require(Parent.SharedFlags).FFlagUnifyVerifiedBadgeComponent
 local FFlagSocialCarouselInGameTitleMarquee = require(Parent.SharedFlags).FFlagSocialCarouselInGameTitleMarquee
 local FFlagProfilePlatformUniformIdentityBadgeSize = require(Parent.SharedFlags).FFlagProfilePlatformUniformIdentityBadgeSize
 local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
-local config = {
-	[IconSize.XSmall] = "gap-xxsmall",
-	[IconSize.Small] = "gap-xxsmall",
-	[IconSize.Medium] = "gap-xsmall"
-}
-local config1 = { layoutOrder = 2 }
+local config = { layoutOrder = 2 }
 
 return function(p1)
-	-- upvalues: Llama (copy), config1 (copy), UseTokensFunction (copy), LayoutModeModule (copy), ReactModule (copy), Image (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagUserTileTitleStackAddExtraInfo (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), ConstantsModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagUserTileUnfilteredChatIndicator (copy), FFlagTrustedFriendStarEnabled (copy), IconSize (copy), config (copy), View (copy), Skeleton (copy), Radius (copy), FFlagProfilePlatformNewProfileHeader (copy), Text (copy), FFlagUserTileShowBadges (copy), FFlagUnifyVerifiedBadgeComponent (copy), VerifiedBadgeModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), InsigniaGroupModule (copy), GetInsigniaItemsModule (copy), StateLayerAffordance (copy), FFlagUserTileAddContextualInfoIcon (copy), Icon (copy)
-	local JoinResult = Llama.Dictionary.join(config1, p1 or {})
+	-- upvalues: Llama (copy), config (copy), UseTokensFunction (copy), LayoutModeModule (copy), ReactModule (copy), Image (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagUserTileTitleStackAddExtraInfo (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), ConstantsModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagTrustedFriendStarEnabled (copy), IconSize (copy), View (copy), Skeleton (copy), Radius (copy), FFlagProfilePlatformNewProfileHeader (copy), Text (copy), FFlagUserTileShowBadges (copy), FFlagUnifyVerifiedBadgeComponent (copy), VerifiedBadgeModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), InsigniaGroupModule (copy), StateLayerAffordance (copy), Icon (copy)
+	local JoinResult = Llama.Dictionary.join(config, p1 or {})
 	local UseTokensResult = UseTokensFunction()
 	local AlignXCenter: string = if JoinResult.layoutMode == LayoutModeModule.compact then "align-x-center" else "align-x-left"
 	local Element = if JoinResult.titleIcon then ReactModule.createElement(Image, {
@@ -57,20 +49,20 @@ return function(p1)
 	local FontSizeDelta2 = (JoinResult.contextualInfoStyle or UseTokensResult.Typography.BodySmall).FontSize - UseTokensResult.Padding.XSmall * 2
 	local FontSizeDelta3 = if FFlagUserTileTitleStackAddExtraInfo then (JoinResult.extraInfoStyle or UseTokensResult.Typography.BodySmall).FontSize - UseTokensResult.Padding.XSmall * 2 else 0
 	local IsLayoutModeMatch1 = if FFlagUserTileShowShimmerWhenLoadingModule then JoinResult.layoutMode == LayoutModeModule.compact else nil
-	local XScale2 = nil
 	local XScale1 = nil
+	local XScale2 = nil
 	local XScale = nil
 	local XScale3 = nil
 	
 	if FFlagUserTileShowShimmerWhenLoadingModule then
 		if IsLayoutModeMatch1 then
-			XScale2 = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_COMPACT
-			XScale1 = ConstantsModule.SUBTITLE_SHIMMER_WIDTH_SCALE_COMPACT
+			XScale1 = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_COMPACT
+			XScale2 = ConstantsModule.SUBTITLE_SHIMMER_WIDTH_SCALE_COMPACT
 			XScale = ConstantsModule.CONTEXTUAL_INFO_SHIMMER_WIDTH_SCALE_COMPACT
 			XScale3 = ConstantsModule.EXTRA_INFO_SHIMMER_WIDTH_SCALE_COMPACT
 		else
-			XScale2 = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_WIDE
-			XScale1 = ConstantsModule.SUBTITLE_SHIMMER_WIDTH_SCALE_WIDE
+			XScale1 = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_WIDE
+			XScale2 = ConstantsModule.SUBTITLE_SHIMMER_WIDTH_SCALE_WIDE
 			XScale = ConstantsModule.CONTEXTUAL_INFO_SHIMMER_WIDTH_SCALE_WIDE
 			XScale3 = ConstantsModule.EXTRA_INFO_SHIMMER_WIDTH_SCALE_WIDE
 		end
@@ -83,13 +75,12 @@ return function(p1)
 		trustedLabel = TextKeysModule.trustedLabel,
 		unfilteredChatLabel = TextKeysModule.unfilteredChatLabel
 	})
-	local IsShouldShowUnfilteredChatIndicator: boolean = FFlagUserTileUnfilteredChatIndicator and JoinResult.shouldShowUnfilteredChatIndicator == true
-	local IsTrustedConnection = (JoinResult.trustedConnectionIndicatorEnabled and JoinResult.isTrustedConnection) == true
+	local IsShouldShowUnfilteredChatIndicator = JoinResult.shouldShowUnfilteredChatIndicator == true
+	local IsTrusted = (JoinResult.trustedConnectionIndicatorEnabled and JoinResult.isTrustedConnection) == true
 	local IsShowInsignia: boolean = FFlagTrustedFriendStarEnabled and JoinResult.showInsignia == true
 	local NoFFlagTrustedFriendStarEnabled: boolean = not FFlagTrustedFriendStarEnabled or JoinResult.showTrustedLabel ~= false
-	local NoFFlagTrustedFriendStarEnabled1: boolean = IsTrustedConnection and NoFFlagTrustedFriendStarEnabled
-	local XSmall: string = if JoinResult.badgeSize == IconSize.XSmall then "XSmall" elseif JoinResult.badgeSize == nil or JoinResult.badgeSize == IconSize.Small then "Small" else "Medium"
-	local Entry = if IsShowInsignia then config[XSmall] else "gap-xsmall"
+	local NoFFlagTrustedFriendStarEnabled1: boolean = IsTrusted and NoFFlagTrustedFriendStarEnabled
+	local Small = if IsShowInsignia then if JoinResult.badgeSize == IconSize.XSmall then "Small" elseif JoinResult.badgeSize == nil or JoinResult.badgeSize == IconSize.Small then "Medium" else "Large" else nil
 	local IsNotSubtitleMatch: boolean = Subtitle ~= nil and Subtitle ~= ""
 	
 	return ReactModule.createElement(View, {
@@ -101,7 +92,7 @@ return function(p1)
 			tag = `size-full-0 auto-y padding-xsmall {AlignXCenter1}`
 		}, {
 			TitleSkeleton = ReactModule.createElement(Skeleton, {
-				Size = UDim2.new(XScale2, 0, 0, FontSizeDelta),
+				Size = UDim2.new(XScale1, 0, 0, FontSizeDelta),
 				radius = Radius.Small
 			})
 		}) else ReactModule.createElement(View, {
@@ -112,7 +103,8 @@ return function(p1)
 			TitleText = if FFlagProfilePlatformNewProfileHeader then JoinResult.title and ReactModule.createElement(View, {
 				LayoutOrder = 2,
 				tag = {
-					[`row align-y-center content-emphasis {Entry}`] = true,
+					["row align-y-center content-emphasis"] = true,
+					["gap-xsmall"] = not IsShowInsignia,
 					["auto-xy text-align-x-center"] = JoinResult.layoutMode == LayoutModeModule.compact,
 					["auto-y size-full-0 text-align-x-left"] = JoinResult.layoutMode == LayoutModeModule.wide
 				}
@@ -174,15 +166,12 @@ return function(p1)
 					})
 				}) else nil,
 				InsigniaGroup = if IsShowInsignia then ReactModule.createElement(InsigniaGroupModule, {
-					layoutOrder = 2,
-					items = GetInsigniaItemsModule({
-						isTrustedConnection = IsTrustedConnection,
-						isVerified = JoinResult.isVerified,
-						isRobloxSubscriber = IsIsRobloxSubscriber,
-						isRobloxAdmin = JoinResult.isRobloxAdmin
-					}),
-					size = XSmall,
-					onActivated = JoinResult.onInsigniaActivated
+					LayoutOrder = 2,
+					size = Small,
+					isTrusted = IsTrusted,
+					isVerified = JoinResult.isVerified,
+					isPlus = IsIsRobloxSubscriber,
+					isBuilder = JoinResult.isRobloxAdmin
 				}) else nil
 			}) else JoinResult.title and ReactModule.createElement(Text, {
 				LayoutOrder = 2,
@@ -202,7 +191,7 @@ return function(p1)
 			tag = `size-full-0 auto-y padding-xsmall {AlignXCenter1}`
 		}, {
 			SubtitleSkeleton = ReactModule.createElement(Skeleton, {
-				Size = UDim2.new(XScale1, 0, 0, FontSizeDelta1),
+				Size = UDim2.new(XScale2, 0, 0, FontSizeDelta1),
 				radius = Radius.Small
 			})
 		}) elseif IsLayoutModeMatch or IsShouldShowUnfilteredChatIndicator then ReactModule.createElement(View, {
@@ -239,7 +228,7 @@ return function(p1)
 					["text-align-x-left"] = JoinResult.layoutMode == LayoutModeModule.wide
 				},
 				fontStyle = JoinResult.subtitleStyle or UseTokensResult.Typography.BodyMedium,
-				Text = (if FFlagUserTileUnfilteredChatIndicator and not IsNotSubtitleMatch then "" else " • ") .. UseLocalizationResult.trustedLabel,
+				Text = (if IsNotSubtitleMatch then " • " else "") .. UseLocalizationResult.trustedLabel,
 				TextTruncate = CustomTextTruncation
 			}) else nil,
 			UnfilteredChatLabel = if IsShouldShowUnfilteredChatIndicator then ReactModule.createElement(Text, {
@@ -263,7 +252,7 @@ return function(p1)
 				Size = UDim2.new(XScale, 0, 0, FontSizeDelta2),
 				radius = Radius.Small
 			})
-		}) else JoinResult.contextualInfo and (if FFlagUserTileAddContextualInfoIcon and JoinResult.contextualInfoIcon then ReactModule.createElement(View, {
+		}) else JoinResult.contextualInfo and (if JoinResult.contextualInfoIcon then ReactModule.createElement(View, {
 			LayoutOrder = 3,
 			tag = {
 				["row align-y-center gap-xsmall size-full-0 auto-y"] = true,

@@ -2,6 +2,7 @@
 local Parent = AppChat.Parent
 local PopulateUserWithStateModule = require(AppChat.Users.populateUserWithState)
 local _ = require(AppChat.types)
+local UseProfileNameModule = require(AppChat.Hooks.useProfileName)
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -13,6 +14,7 @@ local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelec
 local UseStateFunction = ReactModule.useState
 local RemoveUserDialogLayoutModule = require(script.Parent.RemoveUserDialogLayout)
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
+local FFlagAppChatShowRemovedGroupMemberNameModule = require(AppChat.Flags.FFlagAppChatShowRemovedGroupMemberName)
 local config = {
 	participantId = nil,
 	titleKey = "Feature.Chat.Action.RemoveUser",
@@ -26,7 +28,7 @@ local config = {
 }
 
 function RemoveUserDialogContainer(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseStateFunction (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), AppChatNetworkingModule (copy), UseSelectorFunction (copy), PopulateUserWithStateModule (copy), UseLocalizationFunction (copy), ReactModule (copy), RemoveUserDialogLayoutModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseStateFunction (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), AppChatNetworkingModule (copy), FFlagAppChatShowRemovedGroupMemberNameModule (copy), UseProfileNameModule (copy), UseSelectorFunction (copy), PopulateUserWithStateModule (copy), UseLocalizationFunction (copy), ReactModule (copy), RemoveUserDialogLayoutModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStateResult, UseStateResult2 = UseStateFunction(true)
 	local UseStateResult1, UseStateResult2_1 = UseStateFunction(false)
@@ -36,11 +38,13 @@ function RemoveUserDialogContainer(p1)
 		-- upvalues: UseDispatchResult (copy), AppChatNetworkingModule (upval)
 		return UseDispatchResult(AppChatNetworkingModule.rodux.RemoveUserFromConversation.API(p3, p2))
 	end, { UseDispatchResult })
+	local CombinedName = if FFlagAppChatShowRemovedGroupMemberNameModule then UseProfileNameModule(JoinResult.participantId).combinedName else nil
+	local Config = if CombinedName == nil then nil else { names = { combinedName = CombinedName } }
 	local UseSelectorResult = UseSelectorFunction(function(p2)
-		-- upvalues: JoinResult (copy), PopulateUserWithStateModule (upval)
+		-- upvalues: JoinResult (copy), PopulateUserWithStateModule (upval), Config (copy)
 		return {
 			conversationTitle = (p2.ChatAppReducer.Conversations[JoinResult.conversationId] or { title = nil }).title,
-			targetUser = PopulateUserWithStateModule(p2, p2.Users[JoinResult.participantId])
+			targetUser = PopulateUserWithStateModule(p2, p2.Users[JoinResult.participantId], Config)
 		}
 	end)
 	
@@ -49,7 +53,7 @@ function RemoveUserDialogContainer(p1)
 		failureButtonText = "Feature.Chat.Action.Confirm",
 		titleText = JoinResult.titleKey,
 		bodyText = {
-			JoinResult.messageKey,
+			if FFlagAppChatShowRemovedGroupMemberNameModule and UseSelectorResult.targetUser.displayName == "" then "Feature.Squads.Description.RemoveFromChat" else JoinResult.messageKey,
 			USERNAME = UseSelectorResult.targetUser.displayName
 		},
 		cancelText = JoinResult.cancelTitleKey,

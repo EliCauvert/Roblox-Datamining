@@ -23,14 +23,41 @@ local TelemetryBackends = {
 	Counter = "RobloxTelemetryCounter",
 	Stats = "RobloxTelemetryStat"
 }
+local config = {
+	[Enum.TelemetryStandardizedField.AddPlaceId] = "addPlaceId",
+	[Enum.TelemetryStandardizedField.AddUniverseId] = "addUniverseId",
+	[Enum.TelemetryStandardizedField.AddPlaceInstanceId] = "addPlaceInstanceId",
+	[Enum.TelemetryStandardizedField.AddOsInfo] = "addOSInfo",
+	[Enum.TelemetryStandardizedField.AddPlaySessionId] = "addPlaySessionId",
+	[Enum.TelemetryStandardizedField.AddSessionInfo] = "addSessionInfo"
+}
+
+local function toWireNames(List)
+	-- upvalues: config (copy)
+	if List == nil then
+		return nil
+	end
+	local List1 = {}
+	
+	for _, value in List do
+		local Entry = if type(value) == "string" then value else config[value]
+		
+		if Entry then
+			table.insert(List1, Entry)
+		end
+	end
+	return List1
+end
+
 local LoggingProtocolModule = {
 	TelemetryBackends = TelemetryBackends,
 	StandardizedFields = {
-		addPlaceId = "addPlaceId",
-		addUniverseId = "addUniverseId",
-		addPlaceInstanceId = "addPlaceInstanceId",
-		addSessionId = "addSessionId",
-		addOsInfo = "addOSInfo"
+		addPlaceId = Enum.TelemetryStandardizedField.AddPlaceId,
+		addUniverseId = Enum.TelemetryStandardizedField.AddUniverseId,
+		addPlaceInstanceId = Enum.TelemetryStandardizedField.AddPlaceInstanceId,
+		addOsInfo = Enum.TelemetryStandardizedField.AddOsInfo,
+		addPlaySessionId = Enum.TelemetryStandardizedField.AddPlaySessionId,
+		addSessionInfo = Enum.TelemetryStandardizedField.AddSessionInfo
 	},
 	LOG_EVENT_WITH_TIMESTAMP_DESCRIPTOR = {
 		fid = MessageBus.getMessageId(getDomainName(), "logEventWithTimestamp"),
@@ -137,12 +164,13 @@ function LoggingProtocolModule:logRobloxTelemetryStat(Config, StatValue, CustomF
 	})
 end
 
-function LoggingProtocolModule:logRobloxTelemetryEvent(Config, StandardizedFields, CustomFields, EventContext)
+function LoggingProtocolModule:logRobloxTelemetryEvent(Config, p1, CustomFields, EventContext)
+	-- upvalues: toWireNames (copy)
 	self.messageBus.call(self.LOG_EVENT_FROM_LUA_DESCRIPTOR, {
 		eventType = "RobloxTelemetry",
 		config = Config,
 		data = {
-			standardizedFields = StandardizedFields,
+			standardizedFields = toWireNames(p1),
 			customFields = CustomFields,
 			eventContext = EventContext
 		}

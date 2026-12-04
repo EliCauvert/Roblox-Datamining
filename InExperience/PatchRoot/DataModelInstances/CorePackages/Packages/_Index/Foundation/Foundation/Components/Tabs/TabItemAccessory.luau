@@ -1,6 +1,7 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
+local AccessoryTypeModule = require(Foundation.Enums.AccessoryType)
 local BadgeModule = require(Foundation.Components.Badge)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local IconModule = require(Foundation.Components.Icon)
@@ -18,6 +19,7 @@ local Uiblox = BuilderIconsModule.Migration.uiblox
 
 return {
 	resolve = function(IconName, IconName1, IconName2, p1)
+		-- upvalues: AccessoryTypeModule (copy)
 		local Config = if IconName2 == nil then if typeof(IconName) == "string" then { iconName = IconName } else IconName elseif typeof(IconName2) == "string" then { iconName = IconName2 } else {
 			iconName = IconName2.name,
 			iconVariant = IconName2.variant
@@ -25,7 +27,7 @@ return {
 		
 		if p1 ~= nil then
 			return Config, {
-				type = "StatusIndicator",
+				type = AccessoryTypeModule.StatusIndicator,
 				variant = p1.variant,
 				shape = p1.shape,
 				value = p1.value,
@@ -38,10 +40,10 @@ return {
 		end
 	end,
 	TabItemAccessory = function(Frame: Frame)
-		-- upvalues: ReactModule (copy), BadgeModule (copy), StatusIndicatorModule (copy), IsBuilderOrMigratedIconFunction (copy), IconModule (copy), IsMigratedFunction (copy), Uiblox (copy), GetIconScaleModule (copy), ImageModule (copy)
+		-- upvalues: AccessoryTypeModule (copy), ReactModule (copy), BadgeModule (copy), StatusIndicatorModule (copy), IsBuilderOrMigratedIconFunction (copy), IconModule (copy), IsMigratedFunction (copy), Uiblox (copy), GetIconScaleModule (copy), ImageModule (copy)
 		local Accessory = Frame.accessory
 		
-		if Accessory.type == "Badge" then
+		if Accessory.type == AccessoryTypeModule.Badge then
 			return ReactModule.createElement(BadgeModule, {
 				text = Accessory.text,
 				icon = Accessory.icon,
@@ -49,7 +51,7 @@ return {
 				LayoutOrder = Frame.LayoutOrder,
 				testId = Frame.testId
 			})
-		elseif Accessory.type == "StatusIndicator" then
+		elseif Accessory.type == AccessoryTypeModule.StatusIndicator then
 			return ReactModule.createElement(StatusIndicatorModule, if Accessory.value then {
 				value = Accessory.value,
 				variant = Accessory.variant,

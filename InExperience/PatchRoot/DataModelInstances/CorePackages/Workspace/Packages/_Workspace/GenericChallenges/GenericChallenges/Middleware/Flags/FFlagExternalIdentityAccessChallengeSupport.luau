@@ -1,0 +1,1 @@
+﻿return require(script:FindFirstAncestor("GenericChallenges").Parent.SharedFlags).FFlagExternalIdentityAccessChallengeSupport

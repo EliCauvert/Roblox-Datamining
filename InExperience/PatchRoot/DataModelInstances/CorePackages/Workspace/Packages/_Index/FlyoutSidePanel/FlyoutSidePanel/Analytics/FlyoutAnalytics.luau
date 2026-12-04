@@ -69,14 +69,16 @@ local function logEventHelper(p1, p2, p3)
 	-- upvalues: FlyoutRemoveAddSessionInfo (copy), FlyoutContentSettingsModule (copy), Default (copy)
 	local IntegrationId = p3.integrationId
 	Default:logRobloxTelemetryEvent(p1, if FlyoutRemoveAddSessionInfo then {
-		"addPlaceId",
-		"addUniverseId",
-		"addPlaceInstanceId",
-		"addSessionId",
-		"addOsInfo"
+		Enum.TelemetryStandardizedField.AddPlaceId,
+		Enum.TelemetryStandardizedField.AddUniverseId,
+		Enum.TelemetryStandardizedField.AddPlaceInstanceId,
+		Enum.TelemetryStandardizedField.AddOsInfo
 	} else {
-		"addPlaceId", "addUniverseId", "addPlaceInstanceId", "addSessionId",
-		"addSessionInfo", "addOsInfo"
+		Enum.TelemetryStandardizedField.AddPlaceId,
+		Enum.TelemetryStandardizedField.AddUniverseId,
+		Enum.TelemetryStandardizedField.AddPlaceInstanceId,
+		Enum.TelemetryStandardizedField.AddSessionInfo,
+		Enum.TelemetryStandardizedField.AddOsInfo
 	}, {
 		integration_id = if IntegrationId and FlyoutContentSettingsModule.EventNameMappings[IntegrationId] then FlyoutContentSettingsModule.EventNameMappings[IntegrationId] else IntegrationId or "",
 		source = p3.source,

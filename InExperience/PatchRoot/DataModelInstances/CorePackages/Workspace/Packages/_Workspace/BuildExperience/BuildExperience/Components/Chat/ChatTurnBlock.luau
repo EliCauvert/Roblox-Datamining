@@ -66,6 +66,7 @@ local t1 = {}
 local config = {
 	onAnswerSelectedByToolCallId = {},
 	onAnswerConfirmedByToolCallId = {},
+	onAnswerBackByToolCallId = if FFlagBuildExperienceAnswerFormModule then {} else nil,
 	onPlanAcceptedByToolCallId = {},
 	onDevProductApprovedByToolCallId = {},
 	onDevProductRejectedByToolCallId = {}

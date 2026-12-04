@@ -657,10 +657,9 @@ return function(p1)
 		end
 		if ShouldSendHighFrequencyTelemetryModule(ExpChatMessageResponseUserSamplePermyriad) then
 			Analytics:TelemetryLogEvent(config, { messageStatus = TextChatMessage.Status.Name }, {
-				"addOsInfo",
-				"addSessionId",
-				"addUniverseId",
-				"addPlaceId"
+				Enum.TelemetryStandardizedField.AddOsInfo,
+				Enum.TelemetryStandardizedField.AddUniverseId,
+				Enum.TelemetryStandardizedField.AddPlaceId
 			})
 		end
 	end
@@ -808,10 +807,9 @@ return function(p1)
 			end
 			if ShouldSendHighFrequencyTelemetryModule(ExpChatMessageResponseUserSamplePermyriad) then
 				Analytics:TelemetryLogEvent(config, { messageStatus = TextChatMessage.Status.Name }, {
-					"addOsInfo",
-					"addSessionId",
-					"addUniverseId",
-					"addPlaceId"
+					Enum.TelemetryStandardizedField.AddOsInfo,
+					Enum.TelemetryStandardizedField.AddUniverseId,
+					Enum.TelemetryStandardizedField.AddPlaceId
 				})
 			end
 		end)

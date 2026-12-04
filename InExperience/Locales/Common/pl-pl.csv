@@ -202,7 +202,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Obramowanie głowy
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,"{irrelevant_percent}% zmodyfikowanych wierzchołków zewnętrznego obramowania nie obejmuje akcesorium. Dostosuj obramowanie, aby lepiej dopasować je do kształtu akcesorium."
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"Obramowanie {cage_name} zawiera nieprawidłowe wartości UV. Nieprawidłowe wartości UV: {incorrect_uv_count} (bez odwołania: {unreferenced_vertex_count}, niezgodne z szablonem: {non_template_uv_count}, zduplikowane mapowania: {duplicate_mapping_count}), niedopasowane wierzchołki z szablonu: {unmatched_template_count}."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,Część {partName} ma {degenerate_triangle_percent}% zdegenerowanych trójkątów.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Głowa dynamiczna ma problemy z jakością mimiki. Zamknięte lewe oko na ekranie (czerwone kropki po lewej stronie głowy we wtyczce wizualizacji): {left_eye_close}, zamknięte prawe oko na ekranie (niebieskie kropki po prawej stronie głowy we wtyczce wizualizacji): {right_eye_close}, otwarte usta (zielone kropki we wtyczce wizualizacji): {mouth_open}, radość: {is_happy}, smutek: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Nieoczekiwana konfiguracja stawów. Łączna liczba stawów: {joint_number}, stawy lewej ręki: {left_hand_joint_number}, stawy prawej ręki: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,Część {partName} zawiera małe odłączone wyspy siatki ({num_small_volume_islands}) w ogólnej liczbie {num_disconnected_components} komponentów. Usuń unoszące się elementy geometryczne.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"Część {partName} ma geometrię typu non-manifold. Sprawdź, czy nie ma powierzchni niepłaskich, powierzchni, które przecinają się same ze sobą lub krawędzi współdzielonych przez więcej niż dwie powierzchnie."
@@ -568,7 +567,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,", aby zagrać"
 CommonUI.Features.Label.CreateGames,Tworzenie
 CommonUI.Features.Label.DevSubs,Subskrypcje
 CommonUI.Features.Label.Friends,Znajomi
-CommonUI.Features.Label.Game,Projekty
 CommonUI.Features.Label.Games,Gry
 CommonUI.Features.Label.GiftCards,Kup karty podarunkowe
 CommonUI.Features.Label.Groups,Społeczności
@@ -622,8 +620,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,"W najbliższej przyszłości Roblox przestanie być kompatybilny z systemem operacyjnym iOS 13. Aby móc dalej grać, zaktualizuj system urządzenia do wersji iOS 14 lub nowszej."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,"W najbliższej przyszłości platforma Roblox przestanie być kompatybilna z systemem operacyjnym iOS {currentOsVersion}. Aby móc dalej grać, zaktualizuj system urządzenia do wersji iOS {minimumOsVersion} lub nowszej."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,"Od 5 czerwca 2026 roku Roblox przestanie być kompatybilny z systemem operacyjnym iOS 13. Aby móc dalej grać, zaktualizuj system urządzenia do wersji iOS 14 lub nowszej."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"Od {date} platforma Roblox przestanie być kompatybilna z systemem operacyjnym iOS {currentOsVersion}. Aby móc dalej grać, zaktualizuj system urządzenia do wersji iOS {minimumOsVersion} lub nowszej."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,"Roblox nie jest już kompatybilny z systemem operacyjnym iOS 13. Aby móc dalej grać, zaktualizuj system urządzenia do wersji iOS 14 lub nowszej."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,"Platforma Roblox nie jest już kompatybilna z systemem operacyjnym iOS {currentOsVersion}. Aby móc dalej grać, zaktualizuj system urządzenia do wersji iOS {minimumOsVersion} lub nowszej."
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,Zainstaluj i zagraj w nowo wydaną wersję Robloxa na PlayStation®5. Roblox na PlayStation®4 będzie niedostępny dla graczy na PlayStation®5 od {date}.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox jest teraz dostępny na PlayStation®5
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,"Wersja Robloxa na PlayStation®4 nie jest już obsługiwana na PlayStation®5. Aby móc grać dalej, pobierz nową aplikację Roblox na PlayStation®5."
@@ -639,6 +640,7 @@ CommonUI.UserAgreements.Popup.Agreement.TransferPersonalInformationPolicy,Przesy
 CommonUI.UserAgreements.Popup.DefaultAgreementTitle,Zaktualizowana umowa
 CommonUI.UserAgreements.Popup.TitleOnWebview,
 CoreScripts.Ads.Action.Close,
+CoreScripts.Ads.Action.GoAdFree,Przejdź na wersję bez reklam
 CoreScripts.Ads.Action.Watch,Oglądaj
 CoreScripts.Ads.ImmersiveBrandedAds.WhyThisAd,Ta niespersonalizowana reklama jest widoczna dla użytkowników w ramach tego projektu. {AdvertiserName} jest reklamodawcą i zapłacił(a) za tę reklamę.
 CoreScripts.Ads.Label.IllegalContentReportingLink,Zgłoś treści niezgodne z prawem lub szkodliwe dla dzieci
@@ -648,6 +650,7 @@ CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Platforma Roblox nie wykorzy
 CoreScripts.Ads.Label.InappropriateAd,Nieodpowiednia reklama
 CoreScripts.Ads.Label.InterstitialAdDisclosure,"Wyświetlono Ci tę reklamę na podstawie niespersonalizowanych czynników, takich jak informacje o urządzeniu, lokalizacja i wiek, które są wykorzystywane, aby prezentować Ci odpowiednie treści. Aby zmienić preferencje dotyczące reklam, przejdź na stronę „Prywatność i poziom treści dla dorosłych” w ustawieniach konta."
 CoreScripts.Ads.Label.InterstitialAdPaidForBy,Sponsoring został opłacony przez: {PayerName}.
+CoreScripts.Ads.Label.InterstitialEndCardAutoJoin,Automatyczne dołączenie do gry za {RBX_NUMBER} s
 CoreScripts.Ads.Label.InterstitialLeaveWarning,Może to spowodować rozłączenie z bieżącym projektem i uniemożliwić Ci późniejsze ponowne dołączenie do tego samego serwera ze znajomymi.
 CoreScripts.Ads.Label.ReportAd,Zgłoś reklamę
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,To jest reklama testowa. W Twoim projekcie będą wyświetlane prawdziwe reklamy.
@@ -2176,6 +2179,7 @@ Feature.Build.Action.DontAskAgain,Nie pytaj ponownie
 Feature.Build.Action.DontShowAgain,
 Feature.Build.Action.EarnRobux,Zarabiaj Robuxy
 Feature.Build.Action.Edit,Edytuj
+Feature.Build.Action.Files,Pliki
 Feature.Build.Action.HideAutosaved,Ukryj automatycznie zapisane
 Feature.Build.Action.KeepBuilding,Tak trzymaj
 Feature.Build.Action.ManageLimit,Zarządzaj limitem
@@ -2186,6 +2190,7 @@ Feature.Build.Action.NotifyMe,Powiadom mnie
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Otwórz ustawienia
 Feature.Build.Action.Options,Opcje
+Feature.Build.Action.Photos,Zdjęcia
 Feature.Build.Action.Play,Zagraj
 Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
@@ -3142,7 +3147,6 @@ Feature.Catalog.LabelCollectibles,Przedmioty kolekcjonerskie
 Feature.Catalog.LabelContentDeleted,Zawartość usunięta
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Bez odsprzedawców
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Ostatni dzień
 Feature.Catalog.LabelPastWeek,Ostatni tydzień
@@ -3168,7 +3172,7 @@ Feature.Catalog.Message.HoldingPolicyL1,W przypadku przedmiotu kupionego w ramac
 Feature.Catalog.Message.HoldingPolicyL2,"Po pierwotnym zakupie obowiązuje {purchaseDays}-dniowy okres przechowywania. Przedmiot można odsprzedać dopiero po zakończeniu tego okresu, a po odsprzedaży okres przechowywania wynosi maksymalnie {resaleDays} dni. Tylko użytkownicy z członkostwem Premium mogą odsprzedawać przedmioty."
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,Typ przedmiotu określa zasady jego wyceny
+Feature.Catalog.Message.PriceCouldBeDifferent,Kategoria przedmiotu określa zasady jego wyceny
 Feature.Catalog.Message.ReportCatalogItemPhrase,Możesz przesłać zgłoszenie do zespołu moderatorów. Przyjrzymy się temu przedmiotowi i podejmiemy odpowiednie działanie.
 Feature.Catalog.Message.ResaleFeePolicy,"Dochody z wszystkich transakcji na rynku, w tym z odsprzedaży, są dzielone pomiędzy platformę Roblox a użytkowników biorących udział w transakcji. W przypadku odsprzedaży oznacza to, że po zaakceptowaniu ceny przez użytkownika, {yourSharePercent}% zapłaconej przez niego ceny w Robuxach trafia do ciebie jako odsprzedawcy. Pozostałe {robloxFeePercent}% trafia do platformy Roblox oraz innych użytkowników, w tym do twórcy przedmiotu."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -4174,7 +4178,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Nie ma jeszcze komentarzy
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Jest więcej momentów do obejrzenia
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,Zdjęcia
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment usunięty
 Feature.Moments.Label.PostFeedbackModeratedBadge,Poddano moderacji
 Feature.Moments.Label.PostFeedbackPostingBadge,Publikuję...
@@ -4185,6 +4189,7 @@ Feature.Moments.Label.PostRemovedBody,Opublikowany przez Ciebie moment jest niez
 Feature.Moments.Label.PostedOnDate,Opublikowano {date}
 Feature.Moments.Label.PublishingRodeoBody,Nie powinno to zająć zbyt długo.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,Polecane momenty
 Feature.Moments.Label.ReportReason.BreaksRules,Ten post narusza zasady
 Feature.Moments.Label.ReportReason.IntellectualProperty,Ten post narusza moją własność intelektualną
 Feature.Moments.Label.ReportSubmittedBody,Dziękujemy za opinię.
@@ -4447,6 +4452,8 @@ Feature.Profile.Label.DisplayNameFailed,Nie można zapisać nazwy wyświetlanej.
 Feature.Profile.Label.DisplayNameModalCaption,Nazwę wyświetlaną można zmienić tylko raz na 7 dni.
 Feature.Profile.Label.DisplayNameTooShort,Nazwa wyświetlana powinna zawierać co najmniej 3 znaki.
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Administrator Robloxa
+Feature.Profile.Label.InsigniaVerified,Zweryfikowano
 Feature.Profile.Label.IsMakingGameIn,tworzy grę na karcie
 Feature.Profile.Label.IsMakingGameInBuild,tworzy grę na karcie Buduj
 Feature.Profile.Label.NoBioYet,Nie ma jeszcze bio

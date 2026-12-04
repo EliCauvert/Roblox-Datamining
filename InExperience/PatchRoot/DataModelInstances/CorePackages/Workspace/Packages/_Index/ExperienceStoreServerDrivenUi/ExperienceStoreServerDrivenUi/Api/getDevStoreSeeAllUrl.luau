@@ -11,7 +11,10 @@ return function(UniverseId)
 	-- upvalues: NewUrlBuilder (copy), FFlagLuaAppDevStoreSeeAllAdvertiseOpenGameItemDetails (copy), SduiCapabilities (copy), UrlBuilder (copy)
 	local UrlBuilder1 = NewUrlBuilder({ universeId = UniverseId })
 	local t = {}
-	local List = { "CAPABILITY_SUPPORTS_FOUNDATION_BADGE_OVERMEDIA_LIGHT" }
+	local List = {
+		"CAPABILITY_SUPPORTS_FOUNDATION_BADGE_OVERMEDIA_LIGHT",
+		"CAPABILITY_SUPPORTS_EXPERIENCE_STORE_PURCHASE_SURFACE"
+	}
 	
 	if FFlagLuaAppDevStoreSeeAllAdvertiseOpenGameItemDetails then
 		table.insert(List, "CAPABILITY_SUPPORTS_OPEN_GAME_ITEM_DETAILS_ACTION")

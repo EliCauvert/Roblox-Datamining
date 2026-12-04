@@ -15,22 +15,19 @@ local UserProfilesEnableRetries = game:DefineFastFlag("UserProfilesEnableRetries
 local FFlagUserProfilesLogCancelledRequestsModule = require(UserProfiles.Flags.FFlagUserProfilesLogCancelledRequests)
 local FFlagUserProfilesLogErrorCodesModule = require(UserProfiles.Flags.FFlagUserProfilesLogErrorCodes)
 local UserProfileDefaultRetryCount = game:DefineFastInt("UserProfileDefaultRetryCount", 2)
-local UserProfilesFilterInvalidUserIds = game:DefineFastFlag("UserProfilesFilterInvalidUserIds", false)
 
 return function(p1)
-	-- upvalues: UserProfilesFilterInvalidUserIds (copy), ReactModule (copy), CryoModule (copy), UseQueryFunction (copy), UserProfilesEnableRetries (copy), UseApolloAutoRetryFunction (copy), UserProfileDefaultRetryCount (copy), FFlagUserProfilesLogCancelledRequestsModule (copy), SetupFireDiagModule (copy), UserProfilesAnalyticsModule (copy), UseEffectOnMountFunction (copy), EventNamesModule (copy), UseEffectOnceFunction (copy), FFlagUserProfilesLogErrorCodesModule (copy), GetDeepValueFunction (copy)
-	local UseMemoResult = if UserProfilesFilterInvalidUserIds then ReactModule.useMemo(function()
+	-- upvalues: ReactModule (copy), CryoModule (copy), UseQueryFunction (copy), UserProfilesEnableRetries (copy), UseApolloAutoRetryFunction (copy), UserProfileDefaultRetryCount (copy), FFlagUserProfilesLogCancelledRequestsModule (copy), SetupFireDiagModule (copy), UserProfilesAnalyticsModule (copy), UseEffectOnMountFunction (copy), EventNamesModule (copy), UseEffectOnceFunction (copy), FFlagUserProfilesLogErrorCodesModule (copy), GetDeepValueFunction (copy)
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CryoModule (upval), p1 (copy)
 		return CryoModule.List.filter(p1.userIds, function(p2): boolean
 			return tonumber(p2) ~= nil
 		end)
-	end, { p1.userIds }) else nil
+	end, { p1.userIds })
 	local UseQueryResult = UseQueryFunction(p1.query, {
 		errorPolicy = "all",
-		skip = (if UserProfilesFilterInvalidUserIds then #UseMemoResult == 0 else #p1.userIds == 0) or p1.skip,
-		variables = {
-			userIds = if UserProfilesFilterInvalidUserIds then UseMemoResult else p1.userIds
-		}
+		skip = #UseMemoResult == 0 or p1.skip,
+		variables = { userIds = UseMemoResult }
 	})
 	local UseApolloAutoRetryResult = if UserProfilesEnableRetries then UseApolloAutoRetryFunction(UseQueryResult, {
 		retryCount = if p1.overrideRetryCount then p1.overrideRetryCount else UserProfileDefaultRetryCount

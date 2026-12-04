@@ -15,6 +15,8 @@ local FFlagProfileTradeItemsImpressionLoggingModule = require(ProfilePlatform.Fl
 local FFlagProfilePlatformEnableEditAppearanceMenuModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableEditAppearanceMenu)
 local FFlagProfilePlatformEditBackgroundMenuItemModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEditBackgroundMenuItem)
 local FFlagSocialEnableProfileInspectAndBuyAnalytics = require(Parent.SharedFlags).FFlagSocialEnableProfileInspectAndBuyAnalytics
+local FFlagProfileInspectAvatarSpin = require(Parent.SharedFlags).FFlagProfileInspectAvatarSpin
+local FFlagProfileInspectAvatarShopChip = require(Parent.SharedFlags).FFlagProfileInspectAvatarShopChip
 
 local function ButtonSurface(p1)
 	return p1
@@ -586,7 +588,10 @@ return {
 		context = Contexts.PlayerProfile,
 		eventType = EventTypes.ButtonClick,
 		additionalInfo = { btn = AnalyticsConstantsModule.Btns.InspectAvatar },
-		formatRulesForAdditionalInfo = { profileSessionId = ButtonSurface }
+		formatRulesForAdditionalInfo = {
+			profileSessionId = ButtonSurface,
+			source = if FFlagProfileInspectAvatarShopChip then ButtonSurface else nil
+		}
 	} else nil,
 	[EventNamesModule.InspectAvatarBuyClicked] = if FFlagSocialEnableProfileInspectAndBuyAnalytics then {
 		context = Contexts.PlayerProfile,
@@ -597,7 +602,8 @@ return {
 		formatRulesForAdditionalInfo = {
 			profileSessionId = ButtonSurface,
 			itemIds = ButtonSurface,
-			totalPrice = ButtonSurface
+			totalPrice = ButtonSurface,
+			source = if FFlagProfileInspectAvatarSpin then ButtonSurface else nil
 		}
 	} else nil,
 	[EventNamesModule.InspectAvatarPurchaseConfirmed] = if FFlagSocialEnableProfileInspectAndBuyAnalytics then {
@@ -605,6 +611,36 @@ return {
 		eventType = EventTypes.ButtonClick,
 		additionalInfo = {
 			btn = AnalyticsConstantsModule.Btns.InspectAvatarConfirmBuy
+		},
+		formatRulesForAdditionalInfo = {
+			profileSessionId = ButtonSurface,
+			source = if FFlagProfileInspectAvatarSpin then ButtonSurface else nil
+		}
+	} else nil,
+	[EventNamesModule.InspectAvatarSpinStarted] = if FFlagSocialEnableProfileInspectAndBuyAnalytics and FFlagProfileInspectAvatarSpin then {
+		context = Contexts.PlayerProfile,
+		eventType = EventTypes.ButtonClick,
+		additionalInfo = { btn = AnalyticsConstantsModule.Btns.InspectAvatarSpin },
+		formatRulesForAdditionalInfo = { profileSessionId = ButtonSurface }
+	} else nil,
+	[EventNamesModule.InspectAvatarCalloutsShown] = if FFlagSocialEnableProfileInspectAndBuyAnalytics and FFlagProfileInspectAvatarSpin then {
+		context = Contexts.PlayerProfile,
+		eventType = EventTypes.UserSeen,
+		additionalInfo = {
+			btn = AnalyticsConstantsModule.Btns.InspectAvatarCallouts
+		},
+		formatRulesForAdditionalInfo = {
+			profileSessionId = ButtonSurface,
+			itemIds = ButtonSurface,
+			prices = ButtonSurface,
+			count = ButtonSurface
+		}
+	} else nil,
+	[EventNamesModule.InspectAvatarShopChipShown] = if FFlagSocialEnableProfileInspectAndBuyAnalytics and FFlagProfileInspectAvatarShopChip then {
+		context = Contexts.PlayerProfile,
+		eventType = EventTypes.UserSeen,
+		additionalInfo = {
+			btn = AnalyticsConstantsModule.Btns.InspectAvatarShopChip
 		},
 		formatRulesForAdditionalInfo = { profileSessionId = ButtonSurface }
 	} else nil,

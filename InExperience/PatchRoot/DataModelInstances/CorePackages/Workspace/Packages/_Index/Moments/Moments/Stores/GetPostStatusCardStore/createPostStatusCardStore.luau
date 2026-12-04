@@ -1,9 +1,10 @@
 ﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local _ = require(Parent.MomentsTypes)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
 
 return function()
-	-- upvalues: SignalsModule (copy)
+	-- upvalues: SignalsModule (copy), SharedFlagsModule (copy)
 	local Signal, Signal2 = SignalsModule.createSignal({})
 	local t = {}
 	local t1 = {}
@@ -12,12 +13,27 @@ return function()
 	local t4 = {}
 	local t5 = {}
 	local t6 = {}
+	local v1 = nil
+	
+	local function _(Key)
+		-- upvalues: v1 (ref)
+		if v1 ~= nil then
+			v1[Key] = nil
+		end
+	end
 	
 	local function add(p1)
-		-- upvalues: t4 (ref), t5 (ref), t (ref), t1 (ref), Signal (copy), Signal2 (copy)
+		-- upvalues: t4 (ref), SharedFlagsModule (upval), v1 (ref), t5 (ref), t (ref), t1 (ref), Signal (copy), Signal2 (copy)
 		if t4[p1.id] then return end
 		t4[p1.id] = true
 		
+		if SharedFlagsModule.FFlagMomentsPostFeedbackM2 then
+			local Id = p1.id
+			
+			if v1 ~= nil then
+				v1[Id] = nil
+			end
+		end
 		if p1.cardType == "Live" then
 			t5[p1.id] = true
 		end
@@ -53,6 +69,16 @@ return function()
 			-- upvalues: t (ref)
 			return t[p1] == true
 		end,
+		setCardFields = function(p1)
+			-- upvalues: v1 (ref)
+			local V13 = v1 or {}
+			V13[p1.id] = p1
+			v1 = V13
+		end,
+		getCardFields = function(p1)
+			-- upvalues: v1 (ref)
+			return if v1 == nil then nil else v1[p1]
+		end,
 		markToastHiddenFor = function(Key)
 			-- upvalues: t2 (ref)
 			t2[Key] = true
@@ -70,9 +96,12 @@ return function()
 			return t3[p1] == true
 		end,
 		stopAwaitingLiveCard = function(Key, p1)
-			-- upvalues: t1 (ref), t (ref), t2 (ref), add (copy)
+			-- upvalues: t1 (ref), SharedFlagsModule (upval), v1 (ref), t (ref), t2 (ref), add (copy)
 			t1[Key] = nil
 			
+			if SharedFlagsModule.FFlagMomentsPostFeedbackM2 and v1 ~= nil then
+				v1[Key] = nil
+			end
 			if not t[Key] then return end
 			t[Key] = nil
 			
@@ -95,6 +124,10 @@ return function()
 			-- upvalues: t5 (ref)
 			return t5[p1] == true
 		end,
+		hasHadCard = function(p1): boolean
+			-- upvalues: t4 (ref)
+			return t4[p1] == true
+		end,
 		markShown = function(Key): boolean
 			-- upvalues: t6 (ref)
 			if t6[Key] then
@@ -106,7 +139,7 @@ return function()
 			end
 		end,
 		reset = function()
-			-- upvalues: t (ref), t1 (ref), t2 (ref), t3 (ref), t4 (ref), t5 (ref), t6 (ref), Signal2 (copy)
+			-- upvalues: t (ref), t1 (ref), t2 (ref), t3 (ref), t4 (ref), t5 (ref), t6 (ref), v1 (ref), Signal2 (copy)
 			t = {}
 			t1 = {}
 			t2 = {}
@@ -114,6 +147,7 @@ return function()
 			t4 = {}
 			t5 = {}
 			t6 = {}
+			v1 = nil
 			Signal2({})
 		end
 	}

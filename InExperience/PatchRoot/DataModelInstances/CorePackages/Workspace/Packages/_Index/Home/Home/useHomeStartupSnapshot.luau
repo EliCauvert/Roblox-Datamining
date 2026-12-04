@@ -55,7 +55,10 @@ local function logSnapshot(Stage, Ancestor, p1)
 			selection = if SelectedCoreObject == nil then "none" elseif Ancestor and SelectedCoreObject:IsDescendantOf(Ancestor) then "home" else "outside",
 			selectables = getSelectableBucket(Ancestor)
 		},
-		standardizedFields = { "addSessionInfo", "addOSInfo" }
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddSessionInfo,
+			Enum.TelemetryStandardizedField.AddOsInfo
+		}
 	})
 end
 

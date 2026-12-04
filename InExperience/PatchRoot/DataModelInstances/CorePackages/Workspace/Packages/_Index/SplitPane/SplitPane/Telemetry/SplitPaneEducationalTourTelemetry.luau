@@ -44,7 +44,7 @@ local config5 = {
 	backends = { LoggingProtocolModule.TelemetryBackends.Counter },
 	lastUpdated = { 2026, 10, 13 }
 }
-local StandardizedFields = { "addSessionId", "addOSInfo" }
+local StandardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 local Config = nil
 
 local function _(): number

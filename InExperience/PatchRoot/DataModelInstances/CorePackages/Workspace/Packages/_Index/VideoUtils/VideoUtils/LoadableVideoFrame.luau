@@ -19,9 +19,10 @@ local FFlagLuaAppHomePageFirstImageLoadObserver = require(Parent.SharedFlags).FF
 local FFlagLuaAppHomeMomentVideoFallback = require(Parent.SharedFlags).FFlagLuaAppHomeMomentVideoFallback
 local FFlagLuaAppVideoLoadFailureFallback = require(Parent.SharedFlags).FFlagLuaAppVideoLoadFailureFallback
 local FFlagLuaAppVideoPlayerTrimAndMusic = require(Parent.SharedFlags).FFlagLuaAppVideoPlayerTrimAndMusic
+local FFlagPromptsVideoSheetSupport = require(Parent.SharedFlags).FFlagPromptsVideoSheetSupport
 
 local function LoadableVideoFrame(Image, p1)
-	-- upvalues: ReactModule (copy), FFlagLuaAppVideoLoadFailureFallback (copy), FFlagLuaAppEdpMediaGalleryAutoAdvance (copy), FFlagLuaAppEdpMediaGalleryFullScreen (copy), FFlagLuaAppEdpConsoleMediaGalleryVideo (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), FFlagLuaAppHomeMomentVideoFallback (copy), GetAuthorizedVideoUriModule (copy), ContentProvider (copy), ArgCheckModule (copy), FFlagLuaAppVideoPlayerTrimAndMusic (copy), GetVideoEditsModule (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), EditedVideoFrameModule (copy), VideoFrameWrapperModule (copy), LoadableImage (copy), Skeleton (copy), Radius (copy)
+	-- upvalues: ReactModule (copy), FFlagLuaAppVideoLoadFailureFallback (copy), FFlagLuaAppEdpMediaGalleryAutoAdvance (copy), FFlagLuaAppEdpMediaGalleryFullScreen (copy), FFlagLuaAppEdpConsoleMediaGalleryVideo (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), FFlagLuaAppHomeMomentVideoFallback (copy), GetAuthorizedVideoUriModule (copy), ContentProvider (copy), ArgCheckModule (copy), FFlagLuaAppVideoPlayerTrimAndMusic (copy), GetVideoEditsModule (copy), FFlagPromptsVideoSheetSupport (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), EditedVideoFrameModule (copy), VideoFrameWrapperModule (copy), LoadableImage (copy), Skeleton (copy), Radius (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local v1 = nil
 	local Callback = nil
@@ -93,12 +94,15 @@ local function LoadableVideoFrame(Image, p1)
 			UseRefResult1
 		})
 	end
-	local UseResult = if FFlagLuaAppEdpMediaGalleryAutoAdvance then ReactModule.useCallback(function()
-		-- upvalues: Image (copy)
-		if Image.onVideoEnded then
+	local UseResult = if FFlagLuaAppEdpMediaGalleryAutoAdvance or FFlagPromptsVideoSheetSupport then ReactModule.useCallback(function()
+		-- upvalues: FFlagLuaAppEdpMediaGalleryAutoAdvance (upval), Image (copy), FFlagPromptsVideoSheetSupport (upval)
+		if FFlagLuaAppEdpMediaGalleryAutoAdvance and Image.onVideoEnded then
 			Image.onVideoEnded()
 		end
-	end, { Image.onVideoEnded }) else nil
+		if FFlagPromptsVideoSheetSupport and Image.onExclusiveVideoEnded then
+			Image.onExclusiveVideoEnded()
+		end
+	end, { Image.onVideoEnded, Image.onExclusiveVideoEnded }) else nil
 	
 	return ReactModule.createElement("Frame", {
 		[ReactModule.Tag] = if FFlagLuaAppHomePageFirstImageLoadObserver then "observed-image" else nil,
@@ -109,7 +113,7 @@ local function LoadableVideoFrame(Image, p1)
 	}, {
 		VideoFrame = ReactModule.createElement(if FFlagLuaAppVideoPlayerTrimAndMusic and Image.edits then EditedVideoFrameModule else VideoFrameWrapperModule, {
 			zIndex = 4,
-			videoFrameRef = if FFlagLuaAppEdpMediaGalleryAutoAdvance or (FFlagLuaAppEdpMediaGalleryFullScreen or FFlagLuaAppEdpConsoleMediaGalleryVideo or FFlagLuaAppEnableNxMRoduxApportioning) then p1 else UseRefResult2,
+			videoFrameRef = if FFlagLuaAppEdpMediaGalleryAutoAdvance or (FFlagLuaAppEdpMediaGalleryFullScreen or (FFlagLuaAppEdpConsoleMediaGalleryVideo or FFlagLuaAppEnableNxMRoduxApportioning)) then p1 else UseRefResult2,
 			video = if FFlagLuaAppVideoLoadFailureFallback then Video elseif FFlagLuaAppHomeMomentVideoFallback then GetAuthorizedVideoUriModule(Image.video, Image.accessContext) else Image.video,
 			isPlaying = Image.shouldStartPlayback and (not FFlagLuaAppVideoLoadFailureFallback or not v1),
 			looped = Image.looped,
@@ -169,7 +173,7 @@ local function LoadableVideoFrame(Image, p1)
 					Image.onVideoLooped()
 				end
 			end, { Image.onVideoLooped }),
-			onEnded = if FFlagLuaAppEdpMediaGalleryAutoAdvance then UseResult else nil,
+			onEnded = if FFlagLuaAppEdpMediaGalleryAutoAdvance or FFlagPromptsVideoSheetSupport then UseResult else nil,
 			cornerRadius = Image.cornerRadius
 		}),
 		VideoThumbnail = if Image.thumbnailComponentOverride then ReactModule.createElement("Frame", {

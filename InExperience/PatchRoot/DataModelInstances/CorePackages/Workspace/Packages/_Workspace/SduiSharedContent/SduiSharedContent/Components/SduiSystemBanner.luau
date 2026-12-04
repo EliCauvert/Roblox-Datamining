@@ -2,17 +2,11 @@
 local ReactModule = require(Parent.React)
 local ViewportVisibilityImpressionsDetector = require(Parent.Impressions).ViewportVisibilityImpressionsDetector
 local SystemBanner = require(Parent.Foundation).SystemBanner
-local FFlagAppChatConversationTrustedFriendUpsellBanner = require(Parent.SharedFlags).FFlagAppChatConversationTrustedFriendUpsellBanner
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagAppChatConversationTrustedFriendUpsellBanner (copy), ReactModule (copy), SystemBanner (copy), ViewportVisibilityImpressionsDetector (copy)
-	local UseRefResult = nil
-	local HasOnView: boolean? = nil
-	
-	if FFlagAppChatConversationTrustedFriendUpsellBanner then
-		UseRefResult = ReactModule.useRef(nil)
-		HasOnView = p1.onView ~= nil
-	end
+	-- upvalues: ReactModule (copy), SystemBanner (copy), ViewportVisibilityImpressionsDetector (copy)
+	local UseRefResult = ReactModule.useRef(nil)
+	local HasOnView = p1.onView ~= nil
 	local Element = ReactModule.createElement(SystemBanner, {
 		severity = p1.severity,
 		variant = p1.variant,

@@ -382,6 +382,14 @@ return function(p9, p10)
 									if value.publishedMoment ~= nil then
 										return value.publishedMoment
 									end
+									if SharedFlagsModule.FFlagMomentsPostFeedbackM2 and value.status == "Moderated" then
+										if MomentsUpload == nil then
+											MomentsUpload = require(Parent.Loggers).Logger:new("Moments.Upload")
+										end
+										MomentsUpload:debug("event=published_post_unresolved resolverId={} reason=moderated attempt={}", tostring(Count1), (tostring(Count3)))
+										
+										return nil
+									end
 									Flag = true
 									break
 								end

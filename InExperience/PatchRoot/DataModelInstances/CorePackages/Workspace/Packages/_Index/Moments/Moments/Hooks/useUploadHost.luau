@@ -31,6 +31,7 @@ local FFlagMomentsOptimisticProfilePending = SharedFlagsModule.FFlagMomentsOptim
 local FFlagMomentsRefreshProfileOnPostStatus = SharedFlagsModule.FFlagMomentsRefreshProfileOnPostStatus
 local FFlagMomentsResolvePublishedPostFeedItem = SharedFlagsModule.FFlagMomentsResolvePublishedPostFeedItem
 local FFlagMomentsHidePostStatusToast = SharedFlagsModule.FFlagMomentsHidePostStatusToast
+local FFlagMomentsPostFeedbackM2 = SharedFlagsModule.FFlagMomentsPostFeedbackM2
 game:DefineFastInt("MomentsPendingMomentTtlSeconds", 300)
 local GetUploadStoreModule = require(Moments.Stores.GetUploadStore)
 local GetPostStatusCardStoreModule = require(Moments.Stores.GetPostStatusCardStore)
@@ -144,7 +145,7 @@ local function setPublishedPostOnUploadStore(p2, p3, p4, Callback: (any) -> (), 
 end
 
 local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, ResolvedTimeLength, CreationSessionId, p2, p3)
-	-- upvalues: FFlagMomentsResolvePublishedPostFeedItem (copy), GetFFlagMomentsUseUploadPostAsyncFunction (copy), CreatePublishedPostResolverModule (copy), GetToastStoreModule (copy), GetPostStatusCardStoreModule (copy), isPendingMomentModerated (copy), FFlagMomentsRefreshProfileOnPostStatus (copy), FFlagMomentsOptimisticProfilePending (copy), PostLifecycleSubscriptionModule (copy), GetLocalUserIdModule (copy), makeUploadedMomentItem (copy), HttpService (copy), MomentStatus (copy), FFlagMomentsPostFeedbackIxpEnabledModule (copy), LogMomentsLayerExposureFunction (copy), FStringMomentsPostFeedbackIxpLayerModule (copy), FFlagMomentsPostFeedback (copy), MomentsGetMomentsUserStoreModule (copy), MomentsUpload (copy), FFlagMomentsHidePostStatusToast (copy), setPublishedPostOnUploadStore (copy), FFlagMomentsHydratePublishedFeedItemModule (copy), SetPublishedMomentOnUploadStoreModule (copy), FFlagMomentsRefreshOwnMomentsAfterPublish (copy), RefreshOwnMomentsAfterPublishModule (copy)
+	-- upvalues: FFlagMomentsResolvePublishedPostFeedItem (copy), GetFFlagMomentsUseUploadPostAsyncFunction (copy), CreatePublishedPostResolverModule (copy), GetToastStoreModule (copy), GetPostStatusCardStoreModule (copy), isPendingMomentModerated (copy), FFlagMomentsPostFeedbackM2 (copy), FFlagMomentsRefreshProfileOnPostStatus (copy), FFlagMomentsOptimisticProfilePending (copy), PostLifecycleSubscriptionModule (copy), GetLocalUserIdModule (copy), makeUploadedMomentItem (copy), HttpService (copy), MomentStatus (copy), FFlagMomentsPostFeedbackIxpEnabledModule (copy), LogMomentsLayerExposureFunction (copy), FStringMomentsPostFeedbackIxpLayerModule (copy), FFlagMomentsPostFeedback (copy), MomentsGetMomentsUserStoreModule (copy), MomentsUpload (copy), FFlagMomentsHidePostStatusToast (copy), setPublishedPostOnUploadStore (copy), FFlagMomentsHydratePublishedFeedItemModule (copy), SetPublishedMomentOnUploadStoreModule (copy), FFlagMomentsRefreshOwnMomentsAfterPublish (copy), RefreshOwnMomentsAfterPublishModule (copy)
 	local PublishedPostResolverModule = if FFlagMomentsResolvePublishedPostFeedItem and GetFFlagMomentsUseUploadPostAsyncFunction() then CreatePublishedPostResolverModule({
 		captureType = Sound.CaptureType,
 		description = Description,
@@ -200,7 +201,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 	end
 	
 	local function stopAwaitingLiveCard()
-		-- upvalues: MomentId (ref), v1 (ref), isPendingMomentModerated (upval), GetPostStatusCardStoreModule (upval), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), PostingSnackbarId (ref), GetToastStoreModule (upval)
+		-- upvalues: MomentId (ref), v1 (ref), isPendingMomentModerated (upval), GetPostStatusCardStoreModule (upval), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), FFlagMomentsPostFeedbackM2 (upval), PostingSnackbarId (ref), GetToastStoreModule (upval)
 		if MomentId == nil then return end
 		local IsPendingMomentModerated = v1 ~= nil and isPendingMomentModerated(v1, MomentId)
 		local PostStatusCardStoreModule = GetPostStatusCardStoreModule(false)
@@ -215,7 +216,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 			startedAtClock = StartedAtClock
 		})
 		
-		if PostStatusCardStoreModule.hasHadLiveCard(MomentId) and PostingSnackbarId ~= nil then
+		if (PostStatusCardStoreModule.hasHadLiveCard(MomentId) or FFlagMomentsPostFeedbackM2 and PostStatusCardStoreModule.hasHadCard(MomentId)) and PostingSnackbarId ~= nil then
 			GetToastStoreModule(false).dismissToast(PostingSnackbarId)
 			PostingSnackbarId = nil
 		end
@@ -223,7 +224,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 	
 	return {
 		setUploading = if FFlagMomentsRefreshProfileOnPostStatus or PublishedPostResolverModule ~= nil then function()
-			-- upvalues: FFlagMomentsRefreshProfileOnPostStatus (upval), FFlagMomentsOptimisticProfilePending (upval), PublishedPostResolverModule (copy), PostLifecycleSubscriptionModule (upval), UploadStore (copy), MomentId (ref), GetLocalUserIdModule (upval), Sound (copy), Edits (copy), Description (copy), ResolvedTimeLength (copy), makeUploadedMomentItem (upval), HttpService (upval), MomentStatus (upval), v1 (ref), FFlagMomentsPostFeedbackIxpEnabledModule (upval), p3 (copy), LogMomentsLayerExposureFunction (upval), FStringMomentsPostFeedbackIxpLayerModule (upval), FFlagMomentsPostFeedback (upval), MomentsGetMomentsUserStoreModule (upval), MomentsUpload (upval), LocalContent (ref), StartedAtClock (ref), FFlagMomentsHidePostStatusToast (upval), p2 (copy), GetPostStatusCardStoreModule (upval)
+			-- upvalues: FFlagMomentsRefreshProfileOnPostStatus (upval), FFlagMomentsOptimisticProfilePending (upval), PublishedPostResolverModule (copy), PostLifecycleSubscriptionModule (upval), UploadStore (copy), MomentId (ref), GetLocalUserIdModule (upval), Sound (copy), Edits (copy), Description (copy), ResolvedTimeLength (copy), makeUploadedMomentItem (upval), HttpService (upval), MomentStatus (upval), v1 (ref), FFlagMomentsPostFeedbackIxpEnabledModule (upval), p3 (copy), LogMomentsLayerExposureFunction (upval), FStringMomentsPostFeedbackIxpLayerModule (upval), FFlagMomentsPostFeedback (upval), MomentsGetMomentsUserStoreModule (upval), MomentsUpload (upval), LocalContent (ref), StartedAtClock (ref), FFlagMomentsHidePostStatusToast (upval), FFlagMomentsPostFeedbackM2 (upval), p2 (copy), GetPostStatusCardStoreModule (upval)
 			if FFlagMomentsRefreshProfileOnPostStatus or FFlagMomentsOptimisticProfilePending and PublishedPostResolverModule ~= nil then
 				PostLifecycleSubscriptionModule.subscribe()
 			end
@@ -258,14 +259,14 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 						LocalContent = UploadedMomentItem.localContent
 						StartedAtClock = ClockTime or os.clock()
 					end
-					if FFlagMomentsHidePostStatusToast and p2 then
+					if (FFlagMomentsHidePostStatusToast or FFlagMomentsPostFeedbackM2) and p2 then
 						GetPostStatusCardStoreModule(false).markUploading(UploadedMomentItem.momentId)
 					end
 				end
 			end
 		end else UploadStore.setUploading,
 		setFailed = if FFlagMomentsOptimisticProfilePending and PublishedPostResolverModule ~= nil then function(p4)
-			-- upvalues: v1 (ref), MomentId (ref), MomentsGetMomentsUserStoreModule (upval), FFlagMomentsPostFeedback (upval), p2 (copy), GetPostStatusCardStoreModule (upval), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), PostingSnackbarId (ref), GetToastStoreModule (upval), FFlagMomentsHidePostStatusToast (upval), PublishedPostResolverModule (copy), UploadStore (copy)
+			-- upvalues: v1 (ref), MomentId (ref), MomentsGetMomentsUserStoreModule (upval), FFlagMomentsPostFeedback (upval), p2 (copy), GetPostStatusCardStoreModule (upval), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), PostingSnackbarId (ref), GetToastStoreModule (upval), FFlagMomentsHidePostStatusToast (upval), FFlagMomentsPostFeedbackM2 (upval), PublishedPostResolverModule (copy), UploadStore (copy)
 			if v1 ~= nil and MomentId ~= nil then
 				MomentsGetMomentsUserStoreModule(false).removePendingUserMoment(v1, MomentId)
 			end
@@ -286,7 +287,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 					PostingSnackbarId = nil
 				end
 			end
-			if FFlagMomentsHidePostStatusToast and p2 and MomentId ~= nil then
+			if (FFlagMomentsHidePostStatusToast or FFlagMomentsPostFeedbackM2) and (p2 and MomentId ~= nil) then
 				GetPostStatusCardStoreModule(false).stopAwaitingLiveCard(MomentId, nil)
 			end
 			if PublishedPostResolverModule.isCurrent() then
@@ -294,17 +295,30 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 			end
 		end else UploadStore.setFailed,
 		setSuccess = function(AssetId)
-			-- upvalues: FFlagMomentsHidePostStatusToast (upval), p2 (copy), MomentId (ref), GetPostStatusCardStoreModule (upval), UploadStore (copy), FFlagMomentsOptimisticProfilePending (upval), v1 (ref), FFlagMomentsPostFeedback (upval), isPendingMomentModerated (upval), MomentsUpload (upval), stopAwaitingLiveCard (copy), MomentsGetMomentsUserStoreModule (upval), PublishedPostResolverModule (copy), setPublishedPostOnUploadStore (upval), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), PostingSnackbarId (ref), GetToastStoreModule (upval), FFlagMomentsHydratePublishedFeedItemModule (upval), SetPublishedMomentOnUploadStoreModule (upval), makeUploadedMomentItem (upval), Edits (copy), Description (copy), ResolvedTimeLength (copy), FFlagMomentsRefreshOwnMomentsAfterPublish (upval), RefreshOwnMomentsAfterPublishModule (upval)
+			-- upvalues: FFlagMomentsHidePostStatusToast (upval), FFlagMomentsPostFeedbackM2 (upval), p2 (copy), MomentId (ref), GetPostStatusCardStoreModule (upval), UploadStore (copy), FFlagMomentsOptimisticProfilePending (upval), v1 (ref), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), FFlagMomentsPostFeedback (upval), isPendingMomentModerated (upval), MomentsUpload (upval), stopAwaitingLiveCard (copy), MomentsGetMomentsUserStoreModule (upval), PublishedPostResolverModule (copy), setPublishedPostOnUploadStore (upval), PostingSnackbarId (ref), GetToastStoreModule (upval), FFlagMomentsHydratePublishedFeedItemModule (upval), SetPublishedMomentOnUploadStoreModule (upval), makeUploadedMomentItem (upval), Edits (copy), Description (copy), ResolvedTimeLength (copy), FFlagMomentsRefreshOwnMomentsAfterPublish (upval), RefreshOwnMomentsAfterPublishModule (upval)
 			if type(AssetId) == "number" then
 				if FFlagMomentsOptimisticProfilePending and v1 ~= nil and MomentId ~= nil then
 					local v2 = v1
 					local Id = MomentId
 					
-					if FFlagMomentsHidePostStatusToast and p2 then
+					if (FFlagMomentsHidePostStatusToast or FFlagMomentsPostFeedbackM2) and p2 then
 						GetPostStatusCardStoreModule(false).awaitLiveCard(Id)
+						
+						if FFlagMomentsPostFeedbackM2 then
+							GetPostStatusCardStoreModule(false).setCardFields({
+								cardType = "Live",
+								publishedMoment = nil,
+								id = Id,
+								localContent = LocalContent,
+								captureType = Sound.CaptureType,
+								creationSessionId = CreationSessionId,
+								localId = if Sound.LocalId == nil then nil else tostring(Sound.LocalId),
+								startedAtClock = StartedAtClock
+							})
+						end
 					end
 					task.delay(game:GetFastInt("MomentsPendingMomentTtlSeconds"), function()
-						-- upvalues: FFlagMomentsPostFeedback (upval), isPendingMomentModerated (upval), v2 (copy), Id (copy), MomentsUpload (upval), FFlagMomentsHidePostStatusToast (upval), p2 (upval), stopAwaitingLiveCard (upval), MomentsGetMomentsUserStoreModule (upval)
+						-- upvalues: FFlagMomentsPostFeedback (upval), isPendingMomentModerated (upval), v2 (copy), Id (copy), MomentsUpload (upval), FFlagMomentsHidePostStatusToast (upval), FFlagMomentsPostFeedbackM2 (upval), p2 (upval), stopAwaitingLiveCard (upval), MomentsGetMomentsUserStoreModule (upval)
 						if FFlagMomentsPostFeedback and isPendingMomentModerated(v2, Id) then
 							MomentsUpload:debug("event=pending_moment_ttl_skipped momentId={} reason=moderated", Id)
 							
@@ -313,7 +327,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 						if FFlagMomentsPostFeedback then
 							MomentsUpload:debug("event=pending_moment_ttl_expired momentId={}", Id)
 						end
-						if FFlagMomentsHidePostStatusToast and p2 then
+						if (FFlagMomentsHidePostStatusToast or FFlagMomentsPostFeedbackM2) and p2 then
 							stopAwaitingLiveCard()
 						end
 						local MomentsGetMomentsUserStoreModuleResult = MomentsGetMomentsUserStoreModule(false)
@@ -340,7 +354,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 							GetToastStoreModule(false).dismissToast(PostingSnackbarId)
 							PostingSnackbarId = nil
 						end
-					end else nil, if FFlagMomentsHidePostStatusToast and p2 then stopAwaitingLiveCard else nil)
+					end else nil, if (FFlagMomentsHidePostStatusToast or FFlagMomentsPostFeedbackM2) and p2 then stopAwaitingLiveCard else nil)
 					
 					return
 				end
@@ -356,12 +370,21 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 				end
 				return
 			else
-				if FFlagMomentsHidePostStatusToast and p2 and MomentId ~= nil then
+				if (FFlagMomentsHidePostStatusToast or FFlagMomentsPostFeedbackM2) and (p2 and MomentId ~= nil) then
 					GetPostStatusCardStoreModule(false).stopAwaitingLiveCard(MomentId, nil)
 				end
 				UploadStore.setSuccess(AssetId)
 			end
 		end,
+		setCorrelationId = if FFlagMomentsPostFeedbackM2 then function(p4)
+			-- upvalues: v1 (ref), MomentId (ref), MomentsGetMomentsUserStoreModule (upval), MomentsUpload (upval)
+			if v1 ~= nil and MomentId ~= nil then
+				MomentsGetMomentsUserStoreModule(false).setPendingUserMomentCorrelationId(v1, MomentId, p4)
+				MomentsUpload:debug("event=pending_moment_correlated momentId={} correlationId={}", MomentId, p4)
+				
+				return
+			end
+		end else nil,
 		hasPendingRecord = function(): boolean
 			-- upvalues: MomentId (ref)
 			return MomentId ~= nil
@@ -494,7 +517,7 @@ return function(p2)
 			end else nil,
 			isTextFiltered = MomentsCreationModule.isTextFiltered,
 			createMoment = if IsStudioModule1 then function(_, _, p3, _, _)
-				print(`[moments-creation] dev publish (not uploaded): "{p44}"`)
+				print(`[moments-creation] dev publish (not uploaded): "{p45}"`)
 			end else function(Sound, Edits, Description, CreationSessionId, ResolvedTimeLength, CommentsEnabled)
 				-- upvalues: makeUploadStore (upval), UploadStoreModule (copy), FFlagMomentsPostFeedback (upval), IsPostFeedback (upval), FFlagMomentsPostFeedbackIxpEnabledModule (upval), IsLogsPostFeedbackExposure (upval), PublishMomentWithUploadFunction (upval), UseLocalizationResult (upval), PostingSnackbar (upval), ToastStoreModule (copy), MakePostFeedbackEventFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval)
 				local UploadStore = makeUploadStore(UploadStoreModule, Sound, Edits, Description, ResolvedTimeLength, CreationSessionId, if FFlagMomentsPostFeedback then IsPostFeedback else nil, if FFlagMomentsPostFeedbackIxpEnabledModule then IsLogsPostFeedbackExposure else nil)

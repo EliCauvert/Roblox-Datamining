@@ -13,20 +13,17 @@ local IconVariant = FoundationModule.Enums.IconVariant
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local InputSize = FoundationModule.Enums.InputSize
 local FFlagAXPartialPageModalBackgroundShim = require(Parent.AvatarExperienceFlags).FFlagAXPartialPageModalBackgroundShim
-local AXUpdateOffersModalHero = game:DefineFastFlag("AXUpdateOffersModalHero", false)
 local _UDim2 = UDim2.new(0.5, -82, 0.5, 12)
 local _UDim2_1 = UDim2.new(0.5, 92, 0.5, -19)
-local v1: number = if AXUpdateOffersModalHero then 230 else 540
 
 local function selectScreenSize(p1)
 	return p1.ScreenSize
 end
 
 local function _(Vector): number
-	-- upvalues: v1 (copy)
 	local IsXBelow = Vector.X < 540
 	
-	return (math.clamp(math.floor(Vector.Y * (if IsXBelow then 0.35 else 0.5)), 180, if IsXBelow then 280 else v1))
+	return (math.clamp(math.floor(Vector.Y * (if IsXBelow then 0.35 else 0.5)), 180, if IsXBelow then 280 else 230))
 end
 
 local function RichTextBlock(p1)
@@ -66,7 +63,7 @@ local function HeroFrame(p1)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), UseSelectorFunction (copy), selectScreenSize (copy), v1 (copy), ReactModule (copy), FoundationModule (copy), RichTextBlock (copy), AXPartialPageModal (copy), FFlagAXPartialPageModalBackgroundShim (copy), ButtonVariant (copy), InputSize (copy), AXUpdateOffersModalHero (copy), GetFoundationIconNameModule (copy), IconVariant (copy), HeroFrame (copy), _UDim2 (copy), IconName (copy), _UDim2_1 (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), UseSelectorFunction (copy), selectScreenSize (copy), ReactModule (copy), FoundationModule (copy), RichTextBlock (copy), AXPartialPageModal (copy), FFlagAXPartialPageModalBackgroundShim (copy), ButtonVariant (copy), InputSize (copy), HeroFrame (copy), _UDim2 (copy), IconName (copy), _UDim2_1 (copy), GetFoundationIconNameModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({ viewTermsButtonText = "Feature.Catalog.Action.ViewTerms" })
 	local Modal = p1.modal
@@ -76,7 +73,7 @@ return function(p1)
 	local Text = if IsNotTermsBodyMatch then Modal.offerBodyLinkText .. " " else Modal.offerBodyLinkText
 	local UseSelectorResult = UseSelectorFunction(selectScreenSize)
 	local IsXBelow = UseSelectorResult.X < 540
-	local ClampedValue = math.clamp(math.floor(UseSelectorResult.Y * (if IsXBelow then 0.35 else 0.5)), 180, if IsXBelow then 280 else v1)
+	local ClampedValue = math.clamp(math.floor(UseSelectorResult.Y * (if IsXBelow then 0.35 else 0.5)), 180, if IsXBelow then 280 else 230)
 	local Element = ReactModule.createElement(FoundationModule.View, {
 		tag = "row wrap align-x-left align-y-top gap-xsmall size-full-0 auto-y"
 	}, {
@@ -114,59 +111,19 @@ return function(p1)
 			}
 		}, {
 			ViewFrame = ReactModule.createElement(FoundationModule.View, {
-				tag = {
-					["col align-x-left align-y-top size-full-0 auto-y"] = true,
-					["padding-bottom-xxlarge"] = AXUpdateOffersModalHero,
-					["padding-y-xxlarge"] = not AXUpdateOffersModalHero
-				}
+				tag = "col align-x-left align-y-top size-full-0 auto-y padding-bottom-xxlarge"
 			}, {
-				Contents = ReactModule.createElement(FoundationModule.View, {
-					tag = {
-						["col align-x-left gap-medium size-full-0 auto-y"] = true,
-						["padding-y-xlarge"] = not AXUpdateOffersModalHero
-					}
-				}, {
+				Contents = ReactModule.createElement(FoundationModule.View, { tag = "col align-x-left gap-medium size-full-0 auto-y" }, {
 					HeroIcon = ReactModule.createElement(FoundationModule.View, {
+						tag = "row align-x-center align-y-center auto-y padding-bottom-xxlarge",
 						LayoutOrder = 0,
-						tag = {
-							["row align-x-center align-y-center auto-y"] = true,
-							["padding-bottom-xxlarge"] = AXUpdateOffersModalHero
-						},
 						Size = UDim2.new(1, 0, 0, 136)
 					}, {
 						HeroIconSlot = ReactModule.createElement(FoundationModule.View, {
 							BackgroundTransparency = 1,
 							Size = UDim2.fromOffset(136, 136)
 						}, {
-							TiltedSquare = if AXUpdateOffersModalHero then nil else ReactModule.createElement(FoundationModule.View, {
-								BackgroundTransparency = 1,
-								Rotation = -15,
-								Size = UDim2.fromOffset(108, 108),
-								AnchorPoint = Vector2.new(0.5, 0.5),
-								Position = UDim2.fromScale(0.5, 0.5),
-								cornerRadius = UDim.new(0, UseTokensResult.Radius.Small),
-								stroke = {
-									Transparency = 0.84,
-									Color = UseTokensResult.Color.Content.Emphasis.Color3,
-									Thickness = UseTokensResult.Stroke.Standard
-								}
-							}, {
-								IconCounterRotate = ReactModule.createElement(FoundationModule.View, {
-									tag = "size-full",
-									BackgroundTransparency = 1,
-									Rotation = 15
-								}, {
-									Icon = ReactModule.createElement(FoundationModule.Icon, {
-										size = 64,
-										name = GetFoundationIconNameModule(Modal.modalHeroIcon),
-										variant = IconVariant.Regular,
-										style = UseTokensResult.Color.Content.Emphasis,
-										AnchorPoint = Vector2.new(0.5, 0.5),
-										Position = UDim2.fromScale(0.5, 0.5)
-									})
-								})
-							}),
-							HeroFrameLeft = if AXUpdateOffersModalHero then ReactModule.createElement(HeroFrame, {
+							HeroFrameLeft = ReactModule.createElement(HeroFrame, {
 								framePx = 74,
 								rotation = 15,
 								zIndex = 1,
@@ -174,8 +131,8 @@ return function(p1)
 								position = _UDim2,
 								iconName = IconName.Shirt,
 								iconSize = UseTokensResult.Size.Size_1200
-							}) else nil,
-							HeroFrameRight = if AXUpdateOffersModalHero then ReactModule.createElement(HeroFrame, {
+							}),
+							HeroFrameRight = ReactModule.createElement(HeroFrame, {
 								framePx = 84,
 								rotation = 15,
 								zIndex = 1,
@@ -183,8 +140,8 @@ return function(p1)
 								position = _UDim2_1,
 								iconName = IconName.Shoe,
 								iconSize = UseTokensResult.Size.Size_1200
-							}) else nil,
-							HeroFrame = if AXUpdateOffersModalHero then ReactModule.createElement(HeroFrame, {
+							}),
+							HeroFrame = ReactModule.createElement(HeroFrame, {
 								rotation = -15,
 								zIndex = 2,
 								testId = "CatalogOffersModalHeroFrame",
@@ -192,7 +149,7 @@ return function(p1)
 								position = UDim2.fromScale(0.5, 0.5),
 								iconName = GetFoundationIconNameModule(Modal.modalHeroIcon),
 								iconSize = UseTokensResult.Size.Size_1600
-							}) else nil
+							})
 						})
 					}),
 					ModalTitle = ReactModule.createElement(FoundationModule.Text, {
@@ -223,11 +180,7 @@ return function(p1)
 			}
 		}, {
 			ViewFrame = ReactModule.createElement(FoundationModule.View, {
-				tag = {
-					["col align-x-left gap-medium size-full-0 auto-y"] = true,
-					["padding-bottom-large"] = AXUpdateOffersModalHero,
-					["padding-y-large"] = not AXUpdateOffersModalHero
-				}
+				tag = "col align-x-left gap-medium size-full-0 auto-y padding-bottom-large"
 			}, {
 				TermsTitle = if Modal.termsModalTitle then ReactModule.createElement(FoundationModule.Text, {
 					tag = "size-full-0 auto-xy text-heading-small text-wrap text-align-x-left",

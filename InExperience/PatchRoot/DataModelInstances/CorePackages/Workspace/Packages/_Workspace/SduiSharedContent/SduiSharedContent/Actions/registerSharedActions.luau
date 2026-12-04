@@ -5,14 +5,13 @@ local SduiActionType = SduiCoreSystemModule.SduiActionType
 local GetSduiActionHandlerRegistryFunction = SduiCoreSystemModule.getSduiActionHandlerRegistry
 local FFlagSduiDismissPromptAction = require(Parent.SharedFlags).FFlagSduiDismissPromptAction
 local FFlagLuaAppSduiMovePromptsActions = require(Parent.SharedFlags).FFlagLuaAppSduiMovePromptsActions
-local FFlagSduiShowToastAction = require(Parent.SharedFlags).FFlagSduiShowToastAction
 local FFlagSduiActionSequence = require(Parent.SharedFlags).FFlagSduiActionSequence
 local FFlagSduiNavigate = require(Parent.SharedFlags).FFlagSduiNavigate
 local FFlagSduiSetPageScopeFieldActionModule = require(SduiSharedContent.Flags.FFlagSduiSetPageScopeFieldAction)
 local FFlagSduiReactionsComponent = require(Parent.SharedFlags).FFlagSduiReactionsComponent
 
 return function()
-	-- upvalues: SduiActionType (copy), SduiSharedContent (copy), FFlagSduiDismissPromptAction (copy), FFlagLuaAppSduiMovePromptsActions (copy), FFlagSduiShowToastAction (copy), FFlagSduiActionSequence (copy), FFlagSduiNavigate (copy), FFlagSduiSetPageScopeFieldActionModule (copy), FFlagSduiReactionsComponent (copy), GetSduiActionHandlerRegistryFunction (copy)
+	-- upvalues: SduiActionType (copy), SduiSharedContent (copy), FFlagSduiDismissPromptAction (copy), FFlagLuaAppSduiMovePromptsActions (copy), FFlagSduiActionSequence (copy), FFlagSduiNavigate (copy), FFlagSduiSetPageScopeFieldActionModule (copy), FFlagSduiReactionsComponent (copy), GetSduiActionHandlerRegistryFunction (copy)
 	GetSduiActionHandlerRegistryFunction().registerActionHandlerConfigs({
 		[SduiActionType.CustomAnalyticsEvent] = {
 			skipUnifiedLogging = true,
@@ -56,13 +55,13 @@ return function()
 				return require(SduiSharedContent.Actions.SduiDismissPromptAction)
 			end
 		} else nil,
-		[SduiActionType.ShowToast] = if FFlagSduiShowToastAction then {
+		[SduiActionType.ShowToast] = {
 			skipUnifiedLogging = false,
 			lazyHandler = function()
 				-- upvalues: SduiSharedContent (upval)
 				return require(SduiSharedContent.Actions.SduiShowToastAction)
 			end
-		} else nil,
+		},
 		[SduiActionType.ActionSequence] = if FFlagSduiActionSequence then {
 			skipUnifiedLogging = true,
 			lazyHandler = function()

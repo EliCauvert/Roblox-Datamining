@@ -185,7 +185,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,Cage ของศ�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,จุดยอดของ Outer Cage ที่ปรับแก้แล้วจำนวน {irrelevant_percent}% ไม่ได้ครอบคลุมไอเท็มเสริม โปรดปรับ Cage ให้พอดีกับรูปทรงของไอเท็มเสริมมากขึ้น
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} มีค่า UV ที่ไม่ถูกต้อง โดยมีค่า UV ที่ไม่ถูกต้อง {incorrect_uv_count} รายการ (ไม่มีการอ้างอิง {unreferenced_vertex_count} รายการ, ไม่ตรงกับแม่แบบ {non_template_uv_count} รายการ, แมปซ้ำ {duplicate_mapping_count} รายการ) และมีจุดยอดของแม่แบบที่ไม่ตรงกัน {unmatched_template_count} รายการ"
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} มีสามเหลี่ยมเสื่อมสภาพ {degenerate_triangle_percent}%
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"ศีรษะแบบเคลื่อนไหวมีปัญหาด้านคุณภาพการแสดงสีหน้า การปิดตาซ้ายบนหน้าจอ (จุดสีแดงที่ด้านซ้ายของศีรษะในปลั๊กอินการแสดงภาพ): {left_eye_close}, การปิดตาขวาบนหน้าจอ (จุดสีน้ำเงินที่ด้านขวาของศีรษะในปลั๊กอินการแสดงภาพ): {right_eye_close}, อ้าปาก (จุดสีเขียวในปลั๊กอินการแสดงภาพ): {mouth_open}, ดีใจ: {is_happy}, เศร้า: {is_sad}"
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"การกำหนดค่าข้อต่อผิดปกติ จำนวนข้อต่อทั้งหมด:{joint_number}, ข้อต่อมือซ้าย: {left_hand_joint_number}, ข้อต่อมือขวา: {right_hand_joint_number}"
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} มีเมชขนาดเล็กที่ไม่เชื่อมต่อกัน {num_small_volume_islands} ส่วนจากองค์ประกอบทั้งหมด {num_disconnected_components} ส่วน โปรดลบรูปทรงที่ลอยอยู่ออก
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,{partName} มีรูปเรขาคณิตที่ไม่ใช่แมนิโฟลด์ โปรดตรวจสอบผิวหน้าที่ไม่อยู่ในระนาบเดียวกัน พื้นผิวที่ตัดกันเอง หรือขอบที่มีผิวหน้าใช้ร่วมกันมากกว่า 2 ด้าน
@@ -551,7 +550,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,เพื่อเล่น
 CommonUI.Features.Label.CreateGames,สร้างสรรค์
 CommonUI.Features.Label.DevSubs,การสมัครสมาชิก
 CommonUI.Features.Label.Friends,เพื่อน
-CommonUI.Features.Label.Game,ประสบการณ์
 CommonUI.Features.Label.Games,เกม
 CommonUI.Features.Label.GiftCards,ซื้อบัตรของขวัญ
 CommonUI.Features.Label.Groups,ชุมชน
@@ -605,8 +603,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,ในเร็วๆ นี้ Roblox จะไม่รองรับ iOS 13 อีกต่อไป โปรดอัปเกรดอุปกรณ์ของคุณเป็น iOS 14 ขึ้นไปเพื่อเล่นต่อ
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,ในเร็วๆ นี้ Roblox จะไม่รองรับ iOS {currentOsVersion} อีกต่อไป โปรดอัปเกรดอุปกรณ์ของคุณเป็น iOS {minimumOsVersion} ขึ้นไปเพื่อเล่นต่อ
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,ตั้งแต่วันที่ 5 มิถุนายน 2026 เป็นต้นไป Roblox จะไม่รองรับ iOS 13 อีกต่อไป โปรดอัปเกรดอุปกรณ์ของคุณเป็น iOS 14 ขึ้นไปเพื่อเล่นต่อ
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,ตั้งแต่วันที่ {date} Roblox จะไม่รองรับ iOS {currentOsVersion} อีกต่อไป โปรดอัปเกรดอุปกรณ์ของคุณเป็น iOS {minimumOsVersion} ขึ้นไปเพื่อเล่นต่อ
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox ไม่รองรับ iOS 13 อีกต่อไป โปรดอัปเกรดอุปกรณ์ของคุณเป็น iOS 14 ขึ้นไปเพื่อเล่นต่อ
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox ไม่รองรับ iOS {currentOsVersion} อีกต่อไป โปรดอัปเกรดอุปกรณ์ของคุณเป็น iOS {minimumOsVersion} ขึ้นไปเพื่อเล่นต่อ
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,โปรดติดตั้งและเล่น Roblox ที่เพิ่งเปิดตัวบน PlayStation®5 ส่วน หากเล่นบน PlayStation®5 แล้ว จะกลับไปเล่น Roblox สำหรับ PlayStation®4 ไม่ได้อีกตั้งแต่วันที่ {date}
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox พร้อมให้บริการบน PlayStation®5 แล้ว
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,Roblox เวอร์ชัน PlayStation®4 ไม่ได้รับการรองรับบน PlayStation®5 อีกต่อไป หากต้องการเล่นต่อ โปรดดาวน์โหลดแอป Roblox ใหม่สำหรับ PlayStation®5
@@ -622,6 +623,7 @@ CommonUI.UserAgreements.Popup.Agreement.TransferPersonalInformationPolicy,ถ่
 CommonUI.UserAgreements.Popup.DefaultAgreementTitle,การอัปเดตข้อตกลง
 CommonUI.UserAgreements.Popup.TitleOnWebview,
 CoreScripts.Ads.Action.Close,
+CoreScripts.Ads.Action.GoAdFree,ดูแบบไม่มีโฆษณา
 CoreScripts.Ads.Action.Watch,รับชม
 CoreScripts.Ads.ImmersiveBrandedAds.WhyThisAd,ผู้ใช้ในประสบการณ์นี้จะมองเห็นโฆษณาที่ไม่ได้รับการปรับแต่งเฉพาะบุคคล โดยผู้โฆษณาและผู้ชำระเงินสำหรับโฆษณานี้คือ {AdvertiserName}
 CoreScripts.Ads.Label.IllegalContentReportingLink,รายงานเนื้อหาผิดกฎหมายหรือเนื้อหาที่เป็นอันตรายต่อเด็ก
@@ -631,6 +633,7 @@ CoreScripts.Ads.Label.InExperienceDisclosureStatic,Roblox ไม่ได้ใ�
 CoreScripts.Ads.Label.InappropriateAd,การโฆษณาที่ไม่เหมาะสม
 CoreScripts.Ads.Label.InterstitialAdDisclosure,"โฆษณาที่คุณเห็นนี้อ้างอิงจากปัจจัยที่ไม่ใช่ข้อมูลส่วนบุคคล ซึ่งอาจรวมถึงข้อมูลอุปกรณ์ ตำแหน่งที่ตั้ง และอายุ เพื่อแสดงเนื้อหาที่เหมาะสมแก่คุณ หากต้องการเปลี่ยนการตั้งค่าโฆษณา โปรดไปที่หน้า ""ความเป็นส่วนตัวและระดับความเหมาะสมของเนื้อหา"" ในส่วนการตั้งค่าในบัญชีของคุณ"
 CoreScripts.Ads.Label.InterstitialAdPaidForBy,โดยมี {PayerName} เป็นผู้ชำระค่าสนับสนุน
+CoreScripts.Ads.Label.InterstitialEndCardAutoJoin,เข้าร่วมเกมอัตโนมัติในอีก {RBX_NUMBER} วินาที
 CoreScripts.Ads.Label.InterstitialLeaveWarning,การดำเนินการนี้อาจตัดการเชื่อมต่อกับประสบการณ์ปัจจุบันของคุณ และทำให้คุณไม่สามารถเข้าร่วมเซิร์ฟเวอร์เดิมกับเพื่อนได้อีกในภายหลัง
 CoreScripts.Ads.Label.ReportAd,รายงานเกี่ยวกับโฆษณา
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,นี่เป็นโฆษณาตัวอย่าง โฆษณาจริงจะปรากฏในประสบการณ์ของคุณ
@@ -1112,7 +1115,7 @@ CoreScripts.InGameMenu.Report.Category.Description.Experience,ประสบก
 CoreScripts.InGameMenu.Report.Category.Description.Other,ผู้ใช้คนนี้ติดตามฉันไปทุกที่ สวมเสื้อที่มีเนื้อหาไม่เหมาะสม ฯลฯ
 CoreScripts.InGameMenu.Report.Category.Description.Text,ผู้ใช้คนนี้ได้พิมพ์คำที่ไม่เหมาะสมในการแชทด้วยข้อความ
 CoreScripts.InGameMenu.Report.Category.Description.Voice,ผู้ใช้คนนี้ได้ตะโกนเสียงดังมากๆ
-CoreScripts.InGameMenu.Report.Category.Header.Experience,
+CoreScripts.InGameMenu.Report.Category.Header.Experience,ประสบการณ์
 CoreScripts.InGameMenu.Report.Category.Header.Other,
 CoreScripts.InGameMenu.Report.Category.Header.Text,ข้อความในแชท
 CoreScripts.InGameMenu.Report.Category.Header.Voice,การแชทด้วยเสียง
@@ -2159,6 +2162,7 @@ Feature.Build.Action.DontAskAgain,ไม่ต้องถามอีก
 Feature.Build.Action.DontShowAgain,ไม่ต้องแสดงอีก
 Feature.Build.Action.EarnRobux,รับ Robux
 Feature.Build.Action.Edit,แก้ไข
+Feature.Build.Action.Files,ไฟล์
 Feature.Build.Action.HideAutosaved,ซ่อนรายการที่บันทึกอัตโนมัติ
 Feature.Build.Action.KeepBuilding,ทำต่อ
 Feature.Build.Action.ManageLimit,จัดการวงเงิน
@@ -2169,6 +2173,7 @@ Feature.Build.Action.NotifyMe,แจ้งเตือนฉัน
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,เปิดการตั้งค่า
 Feature.Build.Action.Options,ตัวเลือก
+Feature.Build.Action.Photos,รูปภาพ
 Feature.Build.Action.Play,เล่น
 Feature.Build.Action.Playtest,ทดลองเล่น
 Feature.Build.Action.Preview,
@@ -3125,7 +3130,6 @@ Feature.Catalog.LabelCollectibles,ของสะสม
 Feature.Catalog.LabelContentDeleted,เนื้อหาถูกลบแล้ว
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,ไม่มีผู้ขายต่อ
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,วันที่ผ่านมา
 Feature.Catalog.LabelPastWeek,
@@ -3151,7 +3155,7 @@ Feature.Catalog.Message.HoldingPolicyL1,การซื้อจากการ�
 Feature.Catalog.Message.HoldingPolicyL2,หลังจากทำการซื้อแล้ว ไอเท็มที่ซื้อโดยตรงจากครีเอเตอร์จะเข้าสู่ช่วงพักเป็นเวลาไม่เกิน {purchaseDays} วัน ซึ่งไอเท็มดังกล่าวจะสามารถนำไปขายต่อได้หลังจากช่วงพักสิ้นสุดลง ส่วนการขายต่อจะมีช่วงพักเป็นเวลาไม่เกิน {resaleDays} วัน โดยสมาชิก Premium เท่านั้นที่สามารถทำการขายต่อไอเท็มได้
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,ประเภทไอเท็มจะเป็นตัวกำหนดกฎการตั้งราคา
+Feature.Catalog.Message.PriceCouldBeDifferent,กฎการตั้งราคาจะขึ้นอยู่กับหมวดหมู่ไอเท็ม
 Feature.Catalog.Message.ReportCatalogItemPhrase,คุณสามารถส่งรายงานไปยังทีมกลั่นกรองของเราได้ เราจะตรวจสอบไอเท็มและดำเนินการตามความเหมาะสม
 Feature.Catalog.Message.ResaleFeePolicy,รายได้จากการทำธุรกรรมในมาร์เก็ตเพลสทั้งหมด รวมทั้งการขายต่อ จะถูกแชร์ระหว่าง Roblox และผู้ใช้ที่เกี่ยวข้องกับธุรกรรมดังกล่าว สำหรับการขายต่อ หมายความว่าเมื่อผู้ใช้ยอมรับราคาของคุณ {yourSharePercent}% ของ Robux ที่ได้จากการชำระเงินจะเป็นของคุณในฐานะผู้ขายต่อ อีก {robloxFeePercent}% ที่เหลือจะเป็นของ Roblox และผู้ใช้คนอื่นๆ รวมถึงครีเอเตอร์ของไอเท็มด้วย
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -4157,7 +4161,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,ยังไม่มีความคิดเห็น
 Feature.Moments.Label.NonInfiniteScrollEndTitle,ยังมีโมเมนต์ให้ดูอีกเพียบ
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,รูปภาพ
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,ลบโมเมนต์แล้ว
 Feature.Moments.Label.PostFeedbackModeratedBadge,ถูกกลั่นกรอง
 Feature.Moments.Label.PostFeedbackPostingBadge,กำลังโพสต์...
@@ -4168,6 +4172,7 @@ Feature.Moments.Label.PostRemovedBody,โมเมนต์ที่คุณโ
 Feature.Moments.Label.PostedOnDate,โพสต์เมื่อ {date}
 Feature.Moments.Label.PublishingRodeoBody,การดำเนินการนี้น่าจะใช้เวลาไม่นาน
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,โมเมนต์แนะนำ
 Feature.Moments.Label.ReportReason.BreaksRules,โพสต์นี้ละเมิดกฎ
 Feature.Moments.Label.ReportReason.IntellectualProperty,โพสต์นี้ละเมิดทรัพย์สินทางปัญญาของฉัน
 Feature.Moments.Label.ReportSubmittedBody,ขอบคุณสำหรับข้อเสนอแนะของคุณ
@@ -4430,6 +4435,8 @@ Feature.Profile.Label.DisplayNameFailed,ไม่สามารถบันท�
 Feature.Profile.Label.DisplayNameModalCaption,คุณสามารถเปลี่ยนชื่อที่แสดงของคุณได้เพียงหนึ่งครั้งในทุกๆ 7 วัน
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,แอดมิน Roblox
+Feature.Profile.Label.InsigniaVerified,ตรวจสอบยืนยันแล้ว
 Feature.Profile.Label.IsMakingGameIn,กำลังสร้างเกมใน
 Feature.Profile.Label.IsMakingGameInBuild,กำลังสร้างเกมใน Build
 Feature.Profile.Label.NoBioYet,ยังไม่ได้ลงประวัติ

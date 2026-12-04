@@ -2,6 +2,7 @@
 local ConstantsModule = require(WhatsNew.Constants)
 local EnumsModule = require(WhatsNew.Enums)
 local _ = require(WhatsNew.Types)
+local FFlagWhatsNewSkipTextLengthValidationModule = require(WhatsNew.Flags.FFlagWhatsNewSkipTextLengthValidation)
 local ScopeActionsModule = require(script.Parent.ScopeActions)
 
 local function _(List, p1, p2)
@@ -24,14 +25,21 @@ local _ = function(p1, WhatsNew)
 end
 
 local function validateConstants(p1, List)
-	-- upvalues: ConstantsModule (copy)
+	-- upvalues: FFlagWhatsNewSkipTextLengthValidationModule (copy), ConstantsModule (copy)
 	local Constants = p1.constants
-	
-	for i, value in {
-		textMaxLength = Constants.textMaxLength,
+	local config = {
 		maxTourTips = Constants.maxTourTips,
 		maxOptOutCount = Constants.maxOptOutCount
-	} do
+	}
+	
+	if not FFlagWhatsNewSkipTextLengthValidationModule then
+		local TextMaxLength = Constants.textMaxLength
+		
+		if TextMaxLength ~= nil then
+			config.textMaxLength = TextMaxLength
+		end
+	end
+	for i, value in config do
 		if typeof(value) ~= "number" or value <= 0 then
 			table.insert(List, `{ConstantsModule.ErrorCodes.INVALID_CONSTANTS}:{`{i}`}`)
 		end
@@ -95,14 +103,20 @@ local function validateEntrySchedule(p3, WhatsNew, List)
 end
 
 local function validateEntryScopes(p3, List)
-	-- upvalues: ConstantsModule (copy), validateEntrySchedule (copy), EnumsModule (copy)
+	-- upvalues: ConstantsModule (copy), FFlagWhatsNewSkipTextLengthValidationModule (copy), validateEntrySchedule (copy), EnumsModule (copy)
 	local function validateEntries(WhatsNew, WhatsNew1)
-		-- upvalues: p3 (copy), List (copy), ConstantsModule (upval), validateEntrySchedule (upval)
+		-- upvalues: p3 (copy), List (copy), ConstantsModule (upval), FFlagWhatsNewSkipTextLengthValidationModule (upval), validateEntrySchedule (upval)
 		for _, value in WhatsNew do
 			if p3.scopeTours[value.scopeId] == nil then
 				table.insert(List, `{ConstantsModule.ErrorCodes.UNKNOWN_SCOPE}:{`{value.id} ({WhatsNew1})`}`)
 			end
-			if p3.constants.textMaxLength < #value.text then
+			local FFlagWhatsNewSkipTextLengthValidationModule1: boolean = FFlagWhatsNewSkipTextLengthValidationModule
+			
+			if not FFlagWhatsNewSkipTextLengthValidationModule1 then
+				local TextMaxLength = p3.constants.textMaxLength
+				FFlagWhatsNewSkipTextLengthValidationModule1 = TextMaxLength == nil or TextMaxLength >= #value.text
+			end
+			if not FFlagWhatsNewSkipTextLengthValidationModule1 then
 				table.insert(List, `{ConstantsModule.ErrorCodes.TEXT_TOO_LONG}:{`{value.id} ({WhatsNew1})`}`)
 			end
 			local Title = value.title

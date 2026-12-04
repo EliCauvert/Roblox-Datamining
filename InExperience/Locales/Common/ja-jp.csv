@@ -202,7 +202,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,頭のケージが�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,修正されたアウターケージの頂点の{irrelevant_percent}%がアクセサリを覆っていません。アクセサリの形状に合うようにケージを調整してください。
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,{cage_name}のUV値が正しくありません。不適切なUVが{incorrect_uv_count}個（未参照{unreferenced_vertex_count}個、テンプレート非対応{non_template_uv_count}個、重複マッピング{duplicate_mapping_count}個）あり、テンプレートの頂点と不一致のものが{unmatched_template_count}個あります。
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName}には、退化した三角形が{degenerate_triangle_percent}%含まれています。
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,「動く頭」には、表情の質に関する問題があります。画面上の左目（視覚化プラグインでは頭部の左側にある赤い点）の閉じ具合：{left_eye_close}、画面上の右目（視覚化プラグインでは頭部の右側にある青い点）の閉じ具合：{right_eye_close}、口の開き具合（視覚化プラグインでは緑色の点）：{mouth_open}、喜びの表情：{is_happy}、悲しみの表情：{is_sad}。
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,予期しないジョイント構成です。ジョイント総数：{joint_number}、左手のジョイント：{left_hand_joint_number}、右手のジョイント：{right_hand_joint_number}。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName}には、合計{num_disconnected_components}個のコンポーネントのうち、{num_small_volume_islands}個の小さく分離したメッシュアイランドがあります。浮遊ジオメトリを削除してください。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,{partName}には、非多様体ジオメトリが含まれています。平面でない面、自己交差するサーフェス、または3つ以上の面で共有されているエッジがないか確認してください。
@@ -568,7 +567,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,プレイ
 CommonUI.Features.Label.CreateGames,制作
 CommonUI.Features.Label.DevSubs,サブスクリプション
 CommonUI.Features.Label.Friends,友達
-CommonUI.Features.Label.Game,バーチャル空間
 CommonUI.Features.Label.Games,ゲーム
 CommonUI.Features.Label.GiftCards,ギフトカードを購入
 CommonUI.Features.Label.Groups,コミュニティ
@@ -622,8 +620,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,まもなくRobloxは、iOS 13への対応を終了します。プレイし続けるには、デバイスをiOS 14以降にアップグレードしてください。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,RobloxはまもなくiOS{currentOsVersion}のサポートを終了します。引き続きプレイするには、デバイスをiOS{minimumOsVersion}以降にアップグレードしてください。
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,2026年6月5日をもって、RobloxはiOS 13への対応を終了します。プレイし続けるには、デバイスをiOS 14以降にアップグレードしてください。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,{date}以降、RobloxはiOS{currentOsVersion}のサポートを終了します。引き続きプレイするには、デバイスをiOS{minimumOsVersion}以降にアップグレードしてください。
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Robloxは、iOS 13への対応を終了しました。プレイし続けるには、デバイスをiOS 14以降にアップグレードしてください。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,RobloxはiOS{currentOsVersion}のサポートを終了しました。引き続きプレイするには、デバイスをiOS{minimumOsVersion}以降にアップグレードしてください。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,新しくリリースされたPlayStation®5用のRobloxをインストールしてプレイしてください。{date}をもって、PlayStation®5のプレイヤーは、PlayStation®4用のRobloxを利用できなくなります。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,RobloxがPlayStation®5で利用可能になりました
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,PlayStation®4バージョンのRobloxは、PlayStation®5ではサポートされなくなりました。プレイを続けるには、PlayStation®5用の新しいRobloxアプリをダウンロードしてください。
@@ -639,6 +640,7 @@ CommonUI.UserAgreements.Popup.Agreement.TransferPersonalInformationPolicy,個人
 CommonUI.UserAgreements.Popup.DefaultAgreementTitle,更新済み規約
 CommonUI.UserAgreements.Popup.TitleOnWebview,
 CoreScripts.Ads.Action.Close,
+CoreScripts.Ads.Action.GoAdFree,広告を非表示
 CoreScripts.Ads.Action.Watch,視聴する
 CoreScripts.Ads.ImmersiveBrandedAds.WhyThisAd,このパーソナライズされていない広告は、このバーチャル空間内のユーザーに表示されます。広告主である{AdvertiserName}が、この広告の費用を負担しています。
 CoreScripts.Ads.Label.IllegalContentReportingLink,違法なコンテンツや子どもに有害なコンテンツを報告
@@ -648,6 +650,7 @@ CoreScripts.Ads.Label.InExperienceDisclosureStatic,Robloxは、みなさんの�
 CoreScripts.Ads.Label.InappropriateAd,不適切な広告
 CoreScripts.Ads.Label.InterstitialAdDisclosure,この広告は、適切なコンテンツを提供するため、デバイス情報、位置情報、年齢などの個人を特定しない情報に基づいて表示されています。広告設定を変更するには、アカウントの設定にある「プライバシーとコンテンツ成熟度」ページに移動してください。
 CoreScripts.Ads.Label.InterstitialAdPaidForBy,このスポンサー費用は{PayerName}さんが負担しています。
+CoreScripts.Ads.Label.InterstitialEndCardAutoJoin,{RBX_NUMBER}秒後にゲームに自動参加
 CoreScripts.Ads.Label.InterstitialLeaveWarning,これにより、入室中のバーチャル空間から切断され、後で友達と同じサーバーに再び一緒に参加できなくなる可能性があります。
 CoreScripts.Ads.Label.ReportAd,広告の規約違反を報告
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,これはテスト広告です。実際の広告はあなたのバーチャル空間内で表示されます。
@@ -1129,7 +1132,7 @@ CoreScripts.InGameMenu.Report.Category.Description.Experience,このバーチャ
 CoreScripts.InGameMenu.Report.Category.Description.Other,「この人は悪い内容がついたシャツを着て、つきまとってきます」など。
 CoreScripts.InGameMenu.Report.Category.Description.Text,この人はテキストチャットで意地悪な言葉を入力してきました。
 CoreScripts.InGameMenu.Report.Category.Description.Voice,この人は絶叫していました。
-CoreScripts.InGameMenu.Report.Category.Header.Experience,
+CoreScripts.InGameMenu.Report.Category.Header.Experience,バーチャル空間
 CoreScripts.InGameMenu.Report.Category.Header.Other,
 CoreScripts.InGameMenu.Report.Category.Header.Text,テキストチャット
 CoreScripts.InGameMenu.Report.Category.Header.Voice,ボイスチャット
@@ -2176,6 +2179,7 @@ Feature.Build.Action.DontAskAgain,今後表示しない
 Feature.Build.Action.DontShowAgain,
 Feature.Build.Action.EarnRobux,Robuxを獲得
 Feature.Build.Action.Edit,編集
+Feature.Build.Action.Files,ファイル
 Feature.Build.Action.HideAutosaved,自動保存済みバージョンを非表示
 Feature.Build.Action.KeepBuilding,続行
 Feature.Build.Action.ManageLimit,限度額を管理
@@ -2186,6 +2190,7 @@ Feature.Build.Action.NotifyMe,通知する
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,設定を開く
 Feature.Build.Action.Options,オプション
+Feature.Build.Action.Photos,写真
 Feature.Build.Action.Play,
 Feature.Build.Action.Playtest,プレイテスト
 Feature.Build.Action.Preview,
@@ -3142,7 +3147,6 @@ Feature.Catalog.LabelCollectibles,コレクタブル
 Feature.Catalog.LabelContentDeleted,コンテンツ削除済
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,再販者なし
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,昨日
 Feature.Catalog.LabelPastWeek,
@@ -3168,7 +3172,7 @@ Feature.Catalog.Message.HoldingPolicyL1,再販売からの購入には、最長{
 Feature.Catalog.Message.HoldingPolicyL2,購入後、最初の販売は最長で{purchaseDays} 日間保留状態になります。アイテムは保留期間終了後しか再販売できず、再販売には最長 {resaleDays} 日間保留状態になります。アイテムの再販売は、プレミアム会員のユーザーしかできません。
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,アイテムの種類によって、アイテムの価格設定ルールが決まります
+Feature.Catalog.Message.PriceCouldBeDifferent,アイテムのカテゴリによって、アイテムの価格設定ルールが決まります
 Feature.Catalog.Message.ReportCatalogItemPhrase,当社の内容審査チームに規約違反報告を送信できます。アイテムを調査してから、適切な対処をします。
 Feature.Catalog.Message.ResaleFeePolicy,再販売を含むマーケットプレイスでのすべての注文からの収入は、その注文に関わったユーザーの方々とRobloxで共有されます。再販売については、ユーザーがあなたの価格を承認した際、購入者が支払うRobuxの {yourSharePercent}% が再販売者であるあなたに支払われます。残りの {robloxFeePercent}% は、Robloxとアイテムのクリエーターを含むその他のユーザーの方々に支払われます。
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -4174,7 +4178,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,コメントはまだありません
 Feature.Moments.Label.NonInfiniteScrollEndTitle,他にも視聴可能なモーメントがあります
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,写真
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,モーメントが削除されました
 Feature.Moments.Label.PostFeedbackModeratedBadge,内容審査により却下
 Feature.Moments.Label.PostFeedbackPostingBadge,投稿中...
@@ -4185,6 +4189,7 @@ Feature.Moments.Label.PostRemovedBody,投稿したモーメントは、コミュ
 Feature.Moments.Label.PostedOnDate,投稿日：{date}
 Feature.Moments.Label.PublishingRodeoBody,あまり時間はかかりません。
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,おすすめのモーメント
 Feature.Moments.Label.ReportReason.BreaksRules,この投稿にはルール違反があります
 Feature.Moments.Label.ReportReason.IntellectualProperty,この投稿は私の知的財産を侵害しています
 Feature.Moments.Label.ReportSubmittedBody,
@@ -4446,6 +4451,8 @@ Feature.Profile.Label.DisplayNameFailed,表示名は保存できません。も�
 Feature.Profile.Label.DisplayNameModalCaption,表示名は7日に1回しか変更できません。
 Feature.Profile.Label.DisplayNameTooShort,表示名は少なくとも3文字以上にしてください。
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox管理者
+Feature.Profile.Label.InsigniaVerified,認証済み
 Feature.Profile.Label.IsMakingGameIn,さんがでゲームを制作中です
 Feature.Profile.Label.IsMakingGameInBuild,さんがビルドでゲームを制作中です
 Feature.Profile.Label.NoBioYet,説明文がありません

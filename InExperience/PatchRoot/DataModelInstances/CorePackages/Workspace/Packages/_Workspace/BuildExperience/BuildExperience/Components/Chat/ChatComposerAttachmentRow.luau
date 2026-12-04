@@ -3,21 +3,25 @@ local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(BuildExperience.Chat.chatTypes)
+local FFlagBuildChatPreviewImagesModule = require(BuildExperience.Flags.FFlagBuildChatPreviewImages)
 local CaptureTileModule = require(script.Parent.ChatAttachmentTile.CaptureTile)
+local UseAttachmentPreviewModule = require(script.Parent.useAttachmentPreview)
 local ScrollView = FoundationModule.ScrollView
 local View = FoundationModule.View
 local Visibility = FoundationModule.Enums.Visibility
 
 return function(p1)
-	-- upvalues: ReactModule (copy), CaptureTileModule (copy), ScrollView (copy), Visibility (copy), View (copy)
+	-- upvalues: FFlagBuildChatPreviewImagesModule (copy), UseAttachmentPreviewModule (copy), ReactModule (copy), CaptureTileModule (copy), ScrollView (copy), Visibility (copy), View (copy)
 	local TestId = p1.testId or "ChatComposerAttachmentRow"
 	local OnRetryImageFunction = p1.onRetryImage
+	local UseAttachmentPreviewModuleResult = if FFlagBuildChatPreviewImagesModule then UseAttachmentPreviewModule(TestId) else nil
 	local Elements = {}
 	
 	for LayoutOrder, image in p1.images do
 		Elements[`Image-{LayoutOrder}`] = ReactModule.createElement(CaptureTileModule, {
 			LayoutOrder = LayoutOrder,
 			image = image,
+			onActivated = if FFlagBuildChatPreviewImagesModule then UseAttachmentPreviewModuleResult.getOpenImagePreview(image) else nil,
 			onRetry = if OnRetryImageFunction == nil then nil else function()
 				-- upvalues: OnRetryImageFunction (copy), LayoutOrder (copy)
 				OnRetryImageFunction(LayoutOrder)
@@ -46,6 +50,7 @@ return function(p1)
 		}, {
 			ResourceList = if p1.resourceList == nil then nil else ReactModule.createElement(View, { LayoutOrder = 1, tag = "auto-xy" }, p1.resourceList),
 			Images = if #p1.images > 0 then ReactModule.createElement(View, { LayoutOrder = 2, tag = "row gap-small auto-xy" }, Elements) else nil
-		})
+		}),
+		ImagePreview = if FFlagBuildChatPreviewImagesModule then UseAttachmentPreviewModuleResult.sheet else nil
 	})
 end

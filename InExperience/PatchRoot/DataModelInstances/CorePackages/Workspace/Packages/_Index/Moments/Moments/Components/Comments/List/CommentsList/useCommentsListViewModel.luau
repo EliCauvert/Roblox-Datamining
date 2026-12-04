@@ -13,6 +13,7 @@ local FFlagMomentsCommentTranslationShownByDefaultModule = require(Moments.Flags
 local FFlagMomentsCommentsRevealAfterMeasureModule = require(Moments.Flags.FFlagMomentsCommentsRevealAfterMeasure)
 local FFlagMomentsCommentsScrollToPostedCommentModule = require(Moments.Flags.FFlagMomentsCommentsScrollToPostedComment)
 local FFlagMomentsCommentsAttachSheetScrollerModule = require(Moments.Flags.FFlagMomentsCommentsAttachSheetScroller)
+local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
 local EventNames = require(Parent.MomentsCommon).Analytics.EventNames
 local MomentsGetMomentsCommentsStoreModule = require(Parent.DataHydration.MomentsGetMomentsCommentsStore)
 local MomentsGetMomentsReactionsStoreModule = require(Parent.DataHydration.MomentsGetMomentsReactionsStore)
@@ -33,6 +34,7 @@ local _ = require(script.Parent.CommentsListRowContext)
 local _ = require(script.Parent.CommentsListView)
 local CreateExpandedCommentsStoreModule = require(script.Parent.createExpandedCommentsStore)
 local CreateToggledTranslationsStoreModule = require(script.Parent.createToggledTranslationsStore)
+local GetImpressionCommentsModule = if FFlagMomentsCommentLevelEventsModule then require(script.Parent.getImpressionComments) else nil
 local UseCommentsListRevealModule = require(script.Parent.useCommentsListReveal)
 local Players = game:GetService("Players")
 local LoadStatus = CommentCollectionTypesModule.LoadStatus
@@ -47,7 +49,7 @@ local function _(Title)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), Players (copy), GetCommentCollectionStoreModule (copy), ReactModule (copy), SignalsReactModule (copy), CreateExpandedCommentsStoreModule (copy), FFlagMomentsCommentTranslationModule (copy), CreateToggledTranslationsStoreModule (copy), SignalsModule (copy), BuildCommentRowsModule (copy), MomentsGetMomentsCommentsStoreModule (copy), FFlagMomentsCommentTranslationShownByDefaultModule (copy), MomentsGetMomentsReactionsStoreModule (copy), MomentsResolveEmoteIdModule (copy), ReactionTypeModule (copy), UseCommentCapabilitiesModule (copy), FoundationModule (copy), ViewRecyclerModule (copy), LoadStatus (copy), CommentsListItemsModule (copy), FFlagMomentsCommentsRevealAfterMeasureModule (copy), FFlagMomentsCommentsAttachSheetScrollerModule (copy), UseCommentsListRevealModule (copy), GetCommentsListCoordinatorModule (copy), FFlagMomentsComments (copy), GetCommentsSheetStoreModule (copy), EventNames (copy), UseMomentsHostFunction (copy), FFlagMomentsCommentActionsRealtimeModule (copy), GetToastStoreModule (copy), FFlagMomentsCommentsScrollToPostedCommentModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), Players (copy), GetCommentCollectionStoreModule (copy), ReactModule (copy), SignalsReactModule (copy), CreateExpandedCommentsStoreModule (copy), FFlagMomentsCommentTranslationModule (copy), CreateToggledTranslationsStoreModule (copy), SignalsModule (copy), BuildCommentRowsModule (copy), MomentsGetMomentsCommentsStoreModule (copy), FFlagMomentsCommentTranslationShownByDefaultModule (copy), MomentsGetMomentsReactionsStoreModule (copy), MomentsResolveEmoteIdModule (copy), ReactionTypeModule (copy), UseCommentCapabilitiesModule (copy), FoundationModule (copy), ViewRecyclerModule (copy), LoadStatus (copy), CommentsListItemsModule (copy), FFlagMomentsCommentLevelEventsModule (copy), FFlagMomentsCommentsRevealAfterMeasureModule (copy), FFlagMomentsCommentsAttachSheetScrollerModule (copy), UseCommentsListRevealModule (copy), GetCommentsSheetStoreModule (copy), GetImpressionCommentsModule (copy), GetCommentsListCoordinatorModule (copy), FFlagMomentsComments (copy), EventNames (copy), UseMomentsHostFunction (copy), FFlagMomentsCommentActionsRealtimeModule (copy), GetToastStoreModule (copy), FFlagMomentsCommentsScrollToPostedCommentModule (copy)
 	local DeleteFailed = UseLocalizationFunction(config).deleteFailed
 	local LocalPlayer = Players.LocalPlayer
 	local Name = if LocalPlayer == nil then "" else LocalPlayer.Name
@@ -152,12 +154,28 @@ return function(p1)
 			getItemKey = CommentsListItemsModule.getItemKey
 		}
 	end, { UseMemoResult1 })
-	local v1 = nil
+	local OnRevealed = p1.onRevealed
+	local v1 = true
+	
+	if FFlagMomentsCommentLevelEventsModule and FFlagMomentsCommentsRevealAfterMeasureModule then
+		local UseStateResult2_1
+		v1, UseStateResult2_1 = ReactModule.useState(false)
+		local OnRevealedFunction = p1.onRevealed
+		OnRevealed = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult2_1 (copy), OnRevealedFunction (copy)
+			UseStateResult2_1(true)
+			
+			if OnRevealedFunction ~= nil then
+				OnRevealedFunction()
+			end
+		end, { OnRevealedFunction or false })
+	end
+	local v2 = nil
 	local OnVisibleItemsPresented = nil
 	
 	if FFlagMomentsCommentsRevealAfterMeasureModule and FFlagMomentsCommentsAttachSheetScrollerModule then
-		local UseRefResult = ReactModule.useRef(p1.onRevealed)
-		UseRefResult.current = p1.onRevealed
+		local UseRefResult = ReactModule.useRef(OnRevealed)
+		UseRefResult.current = OnRevealed
 		local UseResult = ReactModule.useCallback(function()
 			-- upvalues: UseRefResult (copy)
 			local CurrentFunction: () -> () = UseRefResult.current
@@ -177,10 +195,101 @@ return function(p1)
 			end
 		end, { UseResult })
 	elseif FFlagMomentsCommentsRevealAfterMeasureModule then
-		v1 = UseCommentsListRevealModule(UseStateResult2, UseMemoResult1, p1.onRevealed)
+		v2 = UseCommentsListRevealModule(UseStateResult2, UseMemoResult1, OnRevealed)
+	end
+	local OnVisibleRangeChanged = if v2 == nil then nil else v2.onVisibleRangeChanged
+	local UseRefResult1 = ReactModule.useRef(nil)
+	local UseResult1 = nil
+	local Callback = nil
+	
+	if FFlagMomentsCommentLevelEventsModule then
+		local RecommendationSession = GetCommentsSheetStoreModule(false).getRecommendationSession(p1.feedItemId, p1.sessionId)
+		local UseRefResult2 = ReactModule.useRef(nil)
+		local UseRefResult3 = ReactModule.useRef(0)
+		local UseRefResult4 = ReactModule.useRef(nil)
+		local ActionsFrame = p1.actionsFrame
+		local UseResult2 = ReactModule.useCallback(function()
+			-- upvalues: UseRefResult2 (copy), RecommendationSession (copy), ActionsFrame (copy), v1 (ref), UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2 (copy), UseRefResult4 (copy), GetImpressionCommentsModule (upval), UseMemoResult1 (copy), MomentsGetMomentsCommentsStoreModuleResult (copy)
+			local Current = UseRefResult2.current
+			
+			if RecommendationSession == nil or Current == nil or ActionsFrame == nil or not v1 then return end
+			local LastIndex = Current.lastIndex
+			local Current1 = UseRefResult1.current
+			
+			if Current1 ~= nil then
+				local NewCurrent = UseRefResult3.current + math.clamp(ActionsFrame.AbsolutePosition.Y - Current1.AbsolutePosition.Y, 0, Current1.AbsoluteWindowSize.Y)
+				while Current.firstIndex <= LastIndex and NewCurrent <= UseStateResult2.getItemLayout(LastIndex).startOffset do
+					LastIndex -= 1
+				end
+			end
+			local Current2 = UseRefResult4.current
+			
+			if Current2 == nil or Current2.firstIndex ~= Current.firstIndex or Current2.lastIndex ~= LastIndex then
+				local Current3 = { firstIndex = Current.firstIndex, lastIndex = LastIndex }
+				UseRefResult4.current = Current3
+				RecommendationSession.setVisibleComments(GetImpressionCommentsModule({
+					items = UseMemoResult1,
+					visibleRange = Current3,
+					resolveComment = function(p2)
+						-- upvalues: MomentsGetMomentsCommentsStoreModuleResult (upval)
+						return MomentsGetMomentsCommentsStoreModuleResult.getCachedComment(p2).data(false)
+					end
+				}))
+				
+				return
+			end
+		end, {
+			RecommendationSession or false, UseMemoResult1, UseStateResult2,
+			ActionsFrame or false, v1, MomentsGetMomentsCommentsStoreModuleResult
+		})
+		ReactModule.useEffect(function()
+			-- upvalues: UseRefResult4 (copy), UseResult2 (copy), UseRefResult1 (copy), ActionsFrame (copy)
+			UseRefResult4.current = nil
+			UseResult2()
+			local List = {}
+			local Current = UseRefResult1.current
+			
+			if Current ~= nil then
+				table.insert(List, Current:GetPropertyChangedSignal("AbsolutePosition"):Connect(UseResult2))
+				table.insert(List, Current:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(UseResult2))
+			end
+			if ActionsFrame ~= nil then
+				table.insert(List, ActionsFrame:GetPropertyChangedSignal("AbsolutePosition"):Connect(UseResult2))
+			end
+			return function()
+				-- upvalues: List (copy)
+				for _, Connection in List do
+					Connection:Disconnect()
+				end
+			end
+		end, { UseResult2, p1.scrollingFrame or false })
+		ReactModule.useEffect(function()
+			-- upvalues: RecommendationSession (copy)
+			return function()
+				-- upvalues: RecommendationSession (upval)
+				if RecommendationSession ~= nil then
+					RecommendationSession.setVisibleComments({})
+				end
+			end
+		end, { RecommendationSession or false })
+		Callback = UseResult2
+		UseResult1 = ReactModule.useCallback(function(Current)
+			-- upvalues: UseRefResult3 (copy), UseResult2 (copy)
+			UseRefResult3.current = Current
+			UseResult2()
+		end, { UseResult2 })
+		OnVisibleRangeChanged = ReactModule.useCallback(function(Current)
+			-- upvalues: UseRefResult2 (copy), UseResult2 (copy), OnVisibleRangeChanged (copy)
+			UseRefResult2.current = Current
+			UseResult2()
+			
+			if OnVisibleRangeChanged ~= nil then
+				OnVisibleRangeChanged(Current)
+			end
+		end, { UseResult2, OnVisibleRangeChanged or false })
 	end
 	local CommentsListCoordinatorModule = GetCommentsListCoordinatorModule(false)
-	local UseResult1 = ReactModule.useCallback(function()
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: CommentsListCoordinatorModule (copy), p1 (copy)
 		return CommentsListCoordinatorModule.loadMore(p1.feedItemId, p1.sessionId)
 	end, {
@@ -188,29 +297,33 @@ return function(p1)
 		p1.feedItemId,
 		p1.sessionId
 	})
-	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseResult1 (copy)
-		UseResult1()
-	end, { UseResult1 })
-	local UseRefResult1 = ReactModule.useRef(0)
-	local UseRefResult2 = ReactModule.useRef(0)
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult1 (copy), UseRefResult2 (copy), UseResult1 (copy)
-		if UseRefResult1.current > 0 and UseRefResult2.current > 0 and UseRefResult2.current <= UseRefResult1.current then
-			UseResult1()
+	local UseResult4 = ReactModule.useCallback(function()
+		-- upvalues: UseResult3 (copy)
+		UseResult3()
+	end, { UseResult3 })
+	local UseRefResult5 = ReactModule.useRef(0)
+	local UseRefResult6 = ReactModule.useRef(0)
+	local UseResult5 = ReactModule.useCallback(function()
+		-- upvalues: UseRefResult5 (copy), UseRefResult6 (copy), UseResult3 (copy)
+		if UseRefResult5.current > 0 and UseRefResult6.current > 0 and UseRefResult6.current <= UseRefResult5.current then
+			UseResult3()
 		end
-	end, { UseResult1 })
-	local UseResult4 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseRefResult1 (copy), UseResult3 (copy)
-		UseRefResult1.current = p2.Y
-		UseResult3()
 	end, { UseResult3 })
-	local UseResult5 = ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult2 (copy), UseResult3 (copy)
-		UseRefResult2.current = Current
-		UseResult3()
-	end, { UseResult3 })
-	local UseResult6 = ReactModule.useCallback(function()
+	local UseResult6 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseRefResult5 (copy), UseResult5 (copy)
+		UseRefResult5.current = p2.Y
+		UseResult5()
+	end, { UseResult5 })
+	local UseResult7 = ReactModule.useCallback(function(Current)
+		-- upvalues: UseRefResult6 (copy), UseResult5 (copy), Callback (ref)
+		UseRefResult6.current = Current
+		UseResult5()
+		
+		if Callback ~= nil then
+			Callback()
+		end
+	end, { UseResult5, Callback or false })
+	local UseResult8 = ReactModule.useCallback(function()
 		-- upvalues: CommentsListCoordinatorModule (copy), p1 (copy)
 		CommentsListCoordinatorModule.retryLoadMore(p1.feedItemId, p1.sessionId)
 	end, {
@@ -218,7 +331,7 @@ return function(p1)
 		p1.feedItemId,
 		p1.sessionId
 	})
-	local UseResult7 = ReactModule.useCallback(function()
+	local UseResult9 = ReactModule.useCallback(function()
 		-- upvalues: CommentsListCoordinatorModule (copy), p1 (copy)
 		CommentsListCoordinatorModule.retryPendingSubmission(p1.feedItemId, p1.sessionId)
 	end, {
@@ -226,7 +339,7 @@ return function(p1)
 		p1.feedItemId,
 		p1.sessionId
 	})
-	local UseResult8 = ReactModule.useCallback(function()
+	local UseResult10 = ReactModule.useCallback(function()
 		-- upvalues: CommentsListCoordinatorModule (copy), p1 (copy)
 		CommentsListCoordinatorModule.editPendingSubmission(p1.feedItemId, p1.sessionId)
 	end, {
@@ -235,7 +348,7 @@ return function(p1)
 		p1.sessionId
 	})
 	local AnalyticsSession = if FFlagMomentsComments then GetCommentsSheetStoreModule(false).getAnalyticsSession(p1.feedItemId, p1.sessionId) else nil
-	local UseResult9 = ReactModule.useCallback(function(CommentId, p2, p3, p4)
+	local UseResult11 = ReactModule.useCallback(function(CommentId, p2, p3, p4)
 		-- upvalues: FFlagMomentsComments (upval), AnalyticsSession (copy), EventNames (upval), CommentsListCoordinatorModule (copy), p1 (copy)
 		if FFlagMomentsComments and AnalyticsSession ~= nil then
 			AnalyticsSession.logEvent(EventNames.MomentCommentReactButtonClicked, {
@@ -249,11 +362,11 @@ return function(p1)
 		p1.feedItemId,
 		AnalyticsSession
 	})
-	local UseResult10 = ReactModule.useCallback(function(p2, p3, p4)
+	local UseResult12 = ReactModule.useCallback(function(p2, p3, p4)
 		-- upvalues: CommentsListCoordinatorModule (copy), p1 (copy)
 		return CommentsListCoordinatorModule.ensureReactionPresent(p1.feedItemId, p2, p3, p4)
 	end, { CommentsListCoordinatorModule, p1.feedItemId })
-	local UseResult11 = if FFlagMomentsCommentTranslationModule then ReactModule.useCallback(function(CommentId)
+	local UseResult13 = if FFlagMomentsCommentTranslationModule then ReactModule.useCallback(function(CommentId)
 		-- upvalues: UseStateResult1 (copy), AnalyticsSession (copy), EventNames (upval), FFlagMomentsCommentTranslationShownByDefaultModule (upval)
 		local IsNotToggledCommentId = UseStateResult1.getToggledCommentIds(false)[CommentId] ~= true
 		UseStateResult1.toggle(CommentId)
@@ -327,7 +440,7 @@ return function(p1)
 		p1.feedItemId,
 		AnalyticsSession
 	})
-	local UseResult12 = ReactModule.useCallback(function(CommentId)
+	local UseResult14 = ReactModule.useCallback(function(CommentId)
 		-- upvalues: FFlagMomentsComments (upval), AnalyticsSession (copy), EventNames (upval), DeleteFailed (copy), GetToastStoreModule (upval), CommentsListCoordinatorModule (copy), p1 (copy)
 		return CommentsListCoordinatorModule.deleteComment(p1.feedItemId, CommentId, function()
 			-- upvalues: DeleteFailed (upval), GetToastStoreModule (upval)
@@ -342,20 +455,19 @@ return function(p1)
 		AnalyticsSession,
 		DeleteFailed
 	})
-	local UseRefResult3 = ReactModule.useRef(nil)
 	local ListRef = nil
 	
 	if FFlagMomentsCommentsScrollToPostedCommentModule then
-		local UseRefResult4 = ReactModule.useRef(nil)
-		ListRef = UseRefResult4
+		local UseRefResult7 = ReactModule.useRef(nil)
+		ListRef = UseRefResult7
 		local PendingSubmission = UseSignalStateResult.pendingSubmission
 		local ClientRequestId = if PendingSubmission == nil then nil else PendingSubmission.clientRequestId
-		local UseRefResult5 = ReactModule.useRef(ClientRequestId)
+		local UseRefResult8 = ReactModule.useRef(ClientRequestId)
 		ReactModule.useEffect(function()
-			-- upvalues: ClientRequestId (copy), UseRefResult5 (copy), UseRefResult4 (copy)
-			if ClientRequestId == nil or ClientRequestId == UseRefResult5.current then return end
-			UseRefResult5.current = ClientRequestId
-			local Current = UseRefResult4.current
+			-- upvalues: ClientRequestId (copy), UseRefResult8 (copy), UseRefResult7 (copy)
+			if ClientRequestId == nil or ClientRequestId == UseRefResult8.current then return end
+			UseRefResult8.current = ClientRequestId
+			local Current = UseRefResult7.current
 			
 			if Current ~= nil then
 				Current.scrollToOffset(0)
@@ -371,7 +483,7 @@ return function(p1)
 		layout = UseStateResult2,
 		rowBleed = Small,
 		row = ReactModule.useMemo(function()
-			-- upvalues: Name (copy), p1 (copy), UseSignalStateResult4 (copy), CreatorEnabled (copy), ViewerCanWrite (copy), Shift300 (copy), UseRefResult3 (copy), UseResult9 (copy), UseResult10 (copy), UseMemoResult3 (copy), UseMemoResult4 (copy), UseResult12 (copy), UseStateResult (copy), UseResult11 (ref), UseResult7 (copy), UseResult8 (copy), UseResult6 (copy)
+			-- upvalues: Name (copy), p1 (copy), UseSignalStateResult4 (copy), CreatorEnabled (copy), ViewerCanWrite (copy), Shift300 (copy), UseRefResult1 (copy), UseResult11 (copy), UseResult12 (copy), UseMemoResult3 (copy), UseMemoResult4 (copy), UseResult14 (copy), UseStateResult (copy), UseResult13 (ref), UseResult9 (copy), UseResult10 (copy), UseResult8 (copy)
 			return {
 				viewerUsername = Name,
 				feedItemId = p1.feedItemId,
@@ -379,31 +491,33 @@ return function(p1)
 				creatorEnabled = CreatorEnabled,
 				viewerCanWrite = ViewerCanWrite,
 				avatarBackgroundStyle = Shift300,
-				scrollingFrameRef = UseRefResult3,
-				onToggleReaction = UseResult9,
-				onAddReaction = UseResult10,
+				scrollingFrameRef = UseRefResult1,
+				onToggleReaction = UseResult11,
+				onAddReaction = UseResult12,
 				onReportComment = UseMemoResult3,
 				onBlockCommentAuthor = UseMemoResult4,
-				onDeleteComment = UseResult12,
+				onDeleteComment = UseResult14,
 				onToggleCommentExpanded = UseStateResult.toggle,
-				onToggleCommentTranslation = UseResult11,
-				onRetryPendingSubmission = UseResult7,
-				onEditPendingSubmission = UseResult8,
-				onRetryLoadMore = UseResult6
+				onToggleCommentTranslation = UseResult13,
+				onRetryPendingSubmission = UseResult9,
+				onEditPendingSubmission = UseResult10,
+				onRetryLoadMore = UseResult8
 			}
 		end, {
 			Name, p1.feedItemId, UseSignalStateResult4, CreatorEnabled, ViewerCanWrite,
-			Shift300, UseResult9, UseResult10, UseMemoResult3, UseMemoResult4, UseResult12,
-			UseStateResult, UseResult11 or false, UseResult7, UseResult8, UseResult6
+			Shift300, UseResult11, UseResult12, UseMemoResult3, UseMemoResult4,
+			UseResult14, UseStateResult, UseResult13 or false, UseResult9, UseResult10,
+			UseResult8
 		}),
 		scrollingFrame = if FFlagMomentsCommentsAttachSheetScrollerModule then p1.scrollingFrame else nil,
-		listScrollingFrameRef = UseRefResult3,
+		listScrollingFrameRef = UseRefResult1,
 		listRef = ListRef,
 		isScrollingEnabled = if FFlagMomentsCommentsAttachSheetScrollerModule then nil else SignalsReactModule.useSignalBinding(GetCommentsSheetStoreModule(false).getIsListScrollingEnabled),
-		onEndReached = if UseSignalStateResult.hasMore then UseResult2 else nil,
-		onViewportChanged = UseResult4,
-		onContentLengthChanged = UseResult5,
-		onVisibleRangeChanged = if v1 == nil then nil else v1.onVisibleRangeChanged,
+		onEndReached = if UseSignalStateResult.hasMore then UseResult4 else nil,
+		onViewportChanged = UseResult6,
+		onContentLengthChanged = UseResult7,
+		onVisibleRangeChanged = OnVisibleRangeChanged,
+		onScrollOffsetChanged = UseResult1,
 		onVisibleItemsPresented = OnVisibleItemsPresented
 	}
 end

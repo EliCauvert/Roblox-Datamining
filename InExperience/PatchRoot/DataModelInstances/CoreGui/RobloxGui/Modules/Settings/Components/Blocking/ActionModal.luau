@@ -5,7 +5,6 @@ local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local WithFoundationOrUIBloxStyleFunction = require(CorePackages.Workspace.Packages.CoreGuiCommon).withFoundationOrUIBloxStyle
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local InteractiveAlert = UIBloxModule.App.Dialog.Alert.InteractiveAlert
-local FFlagAddNewPlayerListMobileFocusNav = require(CorePackages.Workspace.Packages.PlayerList).Flags.FFlagAddNewPlayerListMobileFocusNav
 local ActionModal = RoactModule.PureComponent:extend("ActionModal")
 ActionModal.defaultProps = { screenSize = Vector2.new(1000, 1000) }
 ActionModal.validateProps = TModule.interface({
@@ -21,7 +20,7 @@ ActionModal.validateProps = TModule.interface({
 })
 
 function ActionModal.render(p1)
-	-- upvalues: WithFoundationOrUIBloxStyleFunction (copy), RoactModule (copy), InteractiveAlert (copy), FFlagAddNewPlayerListMobileFocusNav (copy), ButtonType (copy)
+	-- upvalues: WithFoundationOrUIBloxStyleFunction (copy), RoactModule (copy), InteractiveAlert (copy), ButtonType (copy)
 	return WithFoundationOrUIBloxStyleFunction(function(p2)
 		return {
 			Theme = {
@@ -32,7 +31,7 @@ function ActionModal.render(p1)
 			}
 		}
 	end, function(p2)
-		-- upvalues: RoactModule (upval), p1 (copy), InteractiveAlert (upval), FFlagAddNewPlayerListMobileFocusNav (upval), ButtonType (upval)
+		-- upvalues: RoactModule (upval), p1 (copy), InteractiveAlert (upval), ButtonType (upval)
 		return RoactModule.createElement("ImageButton", {
 			Size = UDim2.new(1, 0, 1, 0),
 			BackgroundTransparency = p2.Theme.Overlay.Transparency,
@@ -45,10 +44,10 @@ function ActionModal.render(p1)
 		}, {
 			AlertModal = RoactModule.createElement(InteractiveAlert, {
 				richText = true,
+				isRoactGamepadEnabled = false,
 				screenSize = p1.props.screenSize,
 				title = p1.props.title,
 				bodyText = p1.props.body,
-				isRoactGamepadEnabled = not FFlagAddNewPlayerListMobileFocusNav and nil,
 				buttonStackInfo = {
 					buttons = {
 						{

@@ -3,7 +3,6 @@ local Parent = ProfilePlatform.Parent
 local _ = require(ProfilePlatform.Types.Component)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local GetSupportedActionsForProfileTypeModule = require(ProfilePlatform.Hooks.getSupportedActionsForProfileType)
-local FFlagAddSocialLinksToCommunityProfile = require(Parent.SharedFlags).FFlagAddSocialLinksToCommunityProfile
 local FFlagAddCommunityLockedToCommunityProfile = require(Parent.SharedFlags).FFlagAddCommunityLockedToCommunityProfile
 local FFlagAddEventsToCommunityProfileModule = require(ProfilePlatform.Flags.FFlagAddEventsToCommunityProfile)
 local FFlagHideLeaveFromOpenCommunityOwnerModule = require(ProfilePlatform.Flags.FFlagHideLeaveFromOpenCommunityOwner)
@@ -11,7 +10,7 @@ local FFlagGroupAnnouncementsSdui = require(Parent.SharedFlags).FFlagGroupAnnoun
 local FFlagGroupForumsDiscoverySdui = require(Parent.SharedFlags).FFlagGroupForumsDiscoverySdui
 
 return function()
-	-- upvalues: EnumsModule (copy), GetSupportedActionsForProfileTypeModule (copy), FFlagAddSocialLinksToCommunityProfile (copy), FFlagAddCommunityLockedToCommunityProfile (copy), FFlagHideLeaveFromOpenCommunityOwnerModule (copy), FFlagAddEventsToCommunityProfileModule (copy), FFlagGroupAnnouncementsSdui (copy), FFlagGroupForumsDiscoverySdui (copy)
+	-- upvalues: EnumsModule (copy), GetSupportedActionsForProfileTypeModule (copy), FFlagAddCommunityLockedToCommunityProfile (copy), FFlagHideLeaveFromOpenCommunityOwnerModule (copy), FFlagAddEventsToCommunityProfileModule (copy), FFlagGroupAnnouncementsSdui (copy), FFlagGroupForumsDiscoverySdui (copy)
 	local List = {
 		{
 			component = EnumsModule.Components.CommunityProfileHeader
@@ -27,10 +26,8 @@ return function()
 		{ component = EnumsModule.Components.ViewFullProfile },
 		{ component = EnumsModule.Components.CoverPhoto }
 	}
+	table.insert(List, { component = EnumsModule.Components.SocialLinks })
 	
-	if FFlagAddSocialLinksToCommunityProfile then
-		table.insert(List, { component = EnumsModule.Components.SocialLinks })
-	end
 	if FFlagAddCommunityLockedToCommunityProfile then
 		table.insert(List, { component = EnumsModule.Components.CommunityLocked })
 	end

@@ -185,7 +185,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,头部笼架未紧�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,修改后的外部笼架顶点中有 {irrelevant_percent}% 未覆盖配饰。请调整笼架，使其更贴合配饰形状。
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,“{cage_name}”的 UV 值不正确。其中有 {incorrect_uv_count} 个错误 UV（{unreferenced_vertex_count} 个未引用，{non_template_uv_count} 个非模板，{duplicate_mapping_count} 个重复映射），{unmatched_template_count} 个未匹配的模板顶点。
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,“{partName}”有 {degenerate_triangle_percent}% 的退化三角形。
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,动态头部存在表情质量问题。屏幕上的左眼（可视化插件中头部左侧的红点）闭合：{left_eye_close}；屏幕上的右眼（可视化插件中头部右侧的蓝点）闭合：{right_eye_close}；嘴部张开（可视化插件中的绿点）：{mouth_open}；高兴：{is_happy}；悲伤：{is_sad}。
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,接头配置异常。接头总数：{joint_number}；左手接头：{left_hand_joint_number}；右手接头：{right_hand_joint_number}。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,在总计 {num_disconnected_components} 个组件中，“{partName}”有 {num_small_volume_islands} 个小的不相连网格孤岛。请移除浮动几何体。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,“{partName}”包含非流形几何体。请检查是否存在非平面面、自相交表面或由两个以上面共用的边。
@@ -551,7 +550,6 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,以开始游戏
 CommonUI.Features.Label.CreateGames,创作
 CommonUI.Features.Label.DevSubs,订阅
 CommonUI.Features.Label.Friends,
-CommonUI.Features.Label.Game,作品
 CommonUI.Features.Label.Games,游戏
 CommonUI.Features.Label.GiftCards,购买礼品卡
 CommonUI.Features.Label.Groups,社区
@@ -605,8 +603,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,Roblox 不久后将不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,Roblox 不久后将不再支持 iOS {currentOsVersion}。请将你的设备升级至 iOS {minimumOsVersion} 或更高版本，以继续在 Roblox 上游玩。
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,从 2026 年 6 月 5 日起，Roblox 将不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,从 {date}开始，Roblox 将不再支持 iOS {currentOsVersion}。请将你的设备升级至 iOS {minimumOsVersion} 或更高版本，以继续在 Roblox 上游玩。
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox 不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox 已不再支持 iOS {currentOsVersion}。请将你的设备升级至 iOS {minimumOsVersion} 或更高版本，以继续在 Roblox 上游玩。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,请安装并玩新发布的 PlayStation®5 版 Roblox。自 {date}起，PlayStation®5 版玩家将无法再玩 PlayStation®4 版 Roblox。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox 现已在 PlayStation®5 上推出
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,PlayStation®5 不再支持 PlayStation®4 版 Roblox。若要继续游玩，请下载新的 PlayStation®5 版 Roblox App。
@@ -622,6 +623,7 @@ CommonUI.UserAgreements.Popup.Agreement.TransferPersonalInformationPolicy,个人
 CommonUI.UserAgreements.Popup.DefaultAgreementTitle,更新协议
 CommonUI.UserAgreements.Popup.TitleOnWebview,
 CoreScripts.Ads.Action.Close,
+CoreScripts.Ads.Action.GoAdFree,无广告体验
 CoreScripts.Ads.Action.Watch,观看
 CoreScripts.Ads.ImmersiveBrandedAds.WhyThisAd,此体验中的用户可以看到这则非个性化广告。此广告由广告主“{AdvertiserName}”付费。
 CoreScripts.Ads.Label.IllegalContentReportingLink,举报非法内容或对儿童有害的内容
@@ -631,6 +633,7 @@ CoreScripts.Ads.Label.InExperienceDisclosureStatic,Roblox 不会使用行为信�
 CoreScripts.Ads.Label.InappropriateAd,不当广告
 CoreScripts.Ads.Label.InterstitialAdDisclosure,你看到的这个广告基于非个性化因素（可能包括设备信息、地理位置和年龄）推送，旨在向你展示适当的内容。如需修改广告偏好设置，请访问帐户设置下的“隐私和内容成熟度”页面。
 CoreScripts.Ads.Label.InterstitialAdPaidForBy,此赞助内容由{PayerName}付费。
+CoreScripts.Ads.Label.InterstitialEndCardAutoJoin,游戏将在 {RBX_NUMBER} 秒后自动加入
 CoreScripts.Ads.Label.InterstitialLeaveWarning,你可能会断开与当前体验的连接，也无法重新加入好友所在的服务器。
 CoreScripts.Ads.Label.ReportAd,举报广告
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,这是测试广告。真实广告将在你的体验中显示。
@@ -1336,7 +1339,7 @@ CoreScripts.TopBar.ControlMessageSound,声音追踪
 CoreScripts.TopBar.DynamicAvatarMissingErrorBody,“虚拟形象”>“自定义”>“头部与身体”
 CoreScripts.TopBar.DynamicAvatarMissingErrorHeader,装备动态头部来眨眼！
 CoreScripts.TopBar.Emotes,动作
-CoreScripts.TopBar.GameNamePlaceHolder,
+CoreScripts.TopBar.GameNamePlaceHolder,作品
 CoreScripts.TopBar.HideChat,隐藏聊天窗口
 CoreScripts.TopBar.Inventory,
 CoreScripts.TopBar.JoinVoice,获取语音聊天
@@ -2157,6 +2160,7 @@ Feature.Build.Action.DontAskAgain,不再询问
 Feature.Build.Action.DontShowAgain,不再显示
 Feature.Build.Action.EarnRobux,赚取 Robux
 Feature.Build.Action.Edit,编辑
+Feature.Build.Action.Files,文件
 Feature.Build.Action.HideAutosaved,隐藏自动保存版本
 Feature.Build.Action.KeepBuilding,
 Feature.Build.Action.ManageLimit,管理限额
@@ -2167,6 +2171,7 @@ Feature.Build.Action.NotifyMe,通知我
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,打开设置
 Feature.Build.Action.Options,选项
+Feature.Build.Action.Photos,照片
 Feature.Build.Action.Play,游玩
 Feature.Build.Action.Playtest,游戏测试
 Feature.Build.Action.Preview,
@@ -2918,7 +2923,7 @@ Feature.Catalog.Label.BuyItems,
 Feature.Catalog.Label.BuyPrice,购买价格：
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,类别
-Feature.Catalog.Label.CategoryType,类型
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,角色
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,查看并移除你正在此处尝试的道具
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,这将移除你虚拟形象上所有未拥有的道具。
@@ -3123,7 +3128,6 @@ Feature.Catalog.LabelCollectibles,收藏品
 Feature.Catalog.LabelContentDeleted,已删除内容
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,无人转售
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,昨天
 Feature.Catalog.LabelPastWeek,上星期
@@ -3149,7 +3153,7 @@ Feature.Catalog.Message.HoldingPolicyL1,从转售中购买将最多存放 {days}
 Feature.Catalog.Message.HoldingPolicyL2,购买后，原始销售将会进入最多 {purchaseDays} 天的存放期。道具只能在存放期结束后进行转售，转售将会进入最多 {resaleDays} 天的存放期。只有 Premium 用户可以转售道具。
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,道具类型决定了道具的定价规则
+Feature.Catalog.Message.PriceCouldBeDifferent,道具类别决定了道具的定价规则
 Feature.Catalog.Message.ReportCatalogItemPhrase,您可以向我们的管理员团队提交举报。我们将会对该物品进行审核，采取适当措施。
 Feature.Catalog.Message.ResaleFeePolicy,所有商城交易的收入（包括转卖）将有 Roblox 和与交易相关的用户共享。以转卖为例，当用户接受你的价格时，你（转卖者）将会获得他人已付的 Robux 金额的 {yourSharePercent}%。Roblox 和其他用户（包括道具创作者）将获得剩余的 {robloxFeePercent}%。
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -4152,7 +4156,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,暂无评论
 Feature.Moments.Label.NonInfiniteScrollEndTitle,还有更多精彩瞬间可供观看
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,照片
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,精彩瞬间已删除
 Feature.Moments.Label.PostFeedbackModeratedBadge,未通过审核
 Feature.Moments.Label.PostFeedbackPostingBadge,正在发布…
@@ -4163,6 +4167,7 @@ Feature.Moments.Label.PostRemovedBody,你发布的精彩瞬间违反了社区准
 Feature.Moments.Label.PostedOnDate,发布于 {date}
 Feature.Moments.Label.PublishingRodeoBody,此过程不会花太长时间。
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,推荐的精彩瞬间
 Feature.Moments.Label.ReportReason.BreaksRules,此帖子违反了规定
 Feature.Moments.Label.ReportReason.IntellectualProperty,此帖侵犯了我的知识产权
 Feature.Moments.Label.ReportSubmittedBody,感谢你的反馈。
@@ -4424,6 +4429,8 @@ Feature.Profile.Label.DisplayNameFailed,无法保存昵称，请重试。
 Feature.Profile.Label.DisplayNameModalCaption,你的昵称每 7 天只能更改一次。
 Feature.Profile.Label.DisplayNameTooShort,昵称应至少包含 3 个字符。
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 管理员
+Feature.Profile.Label.InsigniaVerified,已验证
 Feature.Profile.Label.IsMakingGameIn,正在使用以下工具制作游戏：
 Feature.Profile.Label.IsMakingGameInBuild,正在 Build 中制作游戏
 Feature.Profile.Label.NoBioYet,暂无个人简介

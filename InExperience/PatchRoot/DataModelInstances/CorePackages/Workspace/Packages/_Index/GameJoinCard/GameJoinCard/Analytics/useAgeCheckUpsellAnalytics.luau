@@ -1,7 +1,6 @@
 ﻿local Parent = script:FindFirstAncestor("GameJoinCard").Parent
 local ReactModule = require(Parent.React)
 local DependencyArrayFunction = require(Parent.RoactUtils).Hooks.dependencyArray
-local FFlagGameJoinCardAnalyticsCardId = require(Parent.SharedFlags).FFlagGameJoinCardAnalyticsCardId
 local GameJoinCardButtonAction = require(script.Parent.AnalyticsConstants).GameJoinCardButtonAction
 local UseGameJoinCardAnalyticsModule = require(script.Parent.useGameJoinCardAnalytics)
 
@@ -16,7 +15,7 @@ return {
 		end, { UniverseId })
 	end,
 	useAgeCheckPressLogger = function(p1)
-		-- upvalues: ReactModule (copy), UseGameJoinCardAnalyticsModule (copy), GameJoinCardButtonAction (copy), FFlagGameJoinCardAnalyticsCardId (copy), DependencyArrayFunction (copy)
+		-- upvalues: ReactModule (copy), UseGameJoinCardAnalyticsModule (copy), GameJoinCardButtonAction (copy), DependencyArrayFunction (copy)
 		local UserId = p1.userId
 		local AbsolutePosition = p1.absolutePosition
 		local JoinGameCardId = p1.joinGameCardId
@@ -24,14 +23,14 @@ return {
 		local UniverseId = if p1.universeId == "" then nil else p1.universeId
 		
 		return ReactModule.useCallback(function()
-			-- upvalues: UseGameJoinCardAnalyticsModule (upval), GameJoinCardButtonAction (upval), UserId (copy), UniverseId (copy), AbsolutePosition (copy), FFlagGameJoinCardAnalyticsCardId (upval), JoinGameCardId (copy), JoinAgeCheckUpsellFlowFunction (copy)
+			-- upvalues: UseGameJoinCardAnalyticsModule (upval), GameJoinCardButtonAction (upval), UserId (copy), UniverseId (copy), AbsolutePosition (copy), JoinGameCardId (copy), JoinAgeCheckUpsellFlowFunction (copy)
 			UseGameJoinCardAnalyticsModule.logGameJoinCardButtonEvent(GameJoinCardButtonAction.AgeCheckUnlock, {
 				friendId = UserId,
 				universeId = UniverseId,
 				absolutePosition = AbsolutePosition,
-				joinGameCardId = if FFlagGameJoinCardAnalyticsCardId then JoinGameCardId else nil
+				joinGameCardId = JoinGameCardId
 			})
 			JoinAgeCheckUpsellFlowFunction()
-		end, if FFlagGameJoinCardAnalyticsCardId then DependencyArrayFunction(UserId, UniverseId, AbsolutePosition, JoinGameCardId, JoinAgeCheckUpsellFlowFunction) else DependencyArrayFunction(UserId, UniverseId, AbsolutePosition, JoinAgeCheckUpsellFlowFunction))
+		end, DependencyArrayFunction(UserId, UniverseId, AbsolutePosition, JoinGameCardId, JoinAgeCheckUpsellFlowFunction))
 	end
 }

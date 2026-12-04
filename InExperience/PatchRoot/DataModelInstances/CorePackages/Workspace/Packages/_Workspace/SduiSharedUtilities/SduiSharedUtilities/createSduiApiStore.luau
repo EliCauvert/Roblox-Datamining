@@ -32,7 +32,6 @@ local FFlagSduiAlwaysCacheWithIdentifier = require(Parent.SharedFlags).FFlagSdui
 local FFlagSduiDismissPromptAction = require(Parent.SharedFlags).FFlagSduiDismissPromptAction
 local FFlagPromptsEdpOpenReplaceOnFetch = require(Parent.SharedFlags).FFlagPromptsEdpOpenReplaceOnFetch
 local FFlagSduiApiStoreUpdateInputData = require(Parent.SharedFlags).FFlagSduiApiStoreUpdateInputData
-local FFlagAppChatConversationTrustedFriendUpsellBanner = require(Parent.SharedFlags).FFlagAppChatConversationTrustedFriendUpsellBanner
 local FFlagSduiRequestCountersModule = require(SduiSharedUtilities.Flags.FFlagSduiRequestCounters)
 local FFlagSduiFreshInputDataSignalOnRebuild = require(Parent.SharedFlags).FFlagSduiFreshInputDataSignalOnRebuild
 local FFlagLuaAppEnableSduiHomePage = require(Parent.SharedFlags).FFlagLuaAppEnableSduiHomePage
@@ -80,7 +79,7 @@ local function getSduiRequestEndpointForCounters(Text: string): string
 end
 
 return function(p1)
-	-- upvalues: CreateDataCacheFunction (copy), FFlagDataHydrationAccountReset (copy), FFlagLuaAppEnableSduiHomePage (copy), FFlagSduiReleaseSearchResultsPageState (copy), SignalsModule (copy), PromiseModule (copy), FFlagSduiRequestCountersModule (copy), getSduiRequestEndpointForCounters (copy), SduiResponseType (copy), MakeProtobufJsonResponseDecoderFunction (copy), MakeProtoResponseDecoderFunction (copy), FFlagSduiStreamingRefreshReplacesInputData (copy), HandleSduiApiResponseModule (copy), SduiProtobufResponseHelpersModule (copy), FFlagSduiFreshInputDataSignalOnRebuild (copy), FFlagSduiAllowNoConfigsBuilt (copy), SduiLogger (copy), SduiErrors (copy), SduiParseHelpers (copy), SduiRequestStatus (copy), CreateSduiStreamingResponseHandlerModule (copy), FFlagHomePageRefetchOnDataHydrationAccountReset (copy), SduiPageAnalyticsModule (copy), FFlagLuaAppSduiSearchAutocomplete (copy), AccumulateSduiCacheSubEntriesModule (copy), FFlagLuaAppEnableSduiApiStoreInFlightFix (copy), FFlagPromptsEdpOpenReplaceOnFetch (copy), CryoModule (copy), SduiApiStorePostConfigModule (copy), SduiRetryPolicyModule (copy), SduiPageRequestPriority (copy), SendSduiHttpRequestModule (copy), CreateDataResolverFunction (copy), SduiRequestConcurrencyPolicy (copy), GetLocalPlayerUserIdFunction (copy), ResolveSduiCacheEntryModule (copy), FFlagSduiAlwaysCacheWithIdentifier (copy), FFlagAppChatConversationTrustedFriendUpsellBanner (copy), FFlagSduiDismissPromptAction (copy), FFlagSduiApiStoreUpdateInputData (copy)
+	-- upvalues: CreateDataCacheFunction (copy), FFlagDataHydrationAccountReset (copy), FFlagLuaAppEnableSduiHomePage (copy), FFlagSduiReleaseSearchResultsPageState (copy), SignalsModule (copy), PromiseModule (copy), FFlagSduiRequestCountersModule (copy), getSduiRequestEndpointForCounters (copy), SduiResponseType (copy), MakeProtobufJsonResponseDecoderFunction (copy), MakeProtoResponseDecoderFunction (copy), FFlagSduiStreamingRefreshReplacesInputData (copy), HandleSduiApiResponseModule (copy), SduiProtobufResponseHelpersModule (copy), FFlagSduiFreshInputDataSignalOnRebuild (copy), FFlagSduiAllowNoConfigsBuilt (copy), SduiLogger (copy), SduiErrors (copy), SduiParseHelpers (copy), SduiRequestStatus (copy), CreateSduiStreamingResponseHandlerModule (copy), FFlagHomePageRefetchOnDataHydrationAccountReset (copy), SduiPageAnalyticsModule (copy), FFlagLuaAppSduiSearchAutocomplete (copy), AccumulateSduiCacheSubEntriesModule (copy), FFlagLuaAppEnableSduiApiStoreInFlightFix (copy), FFlagPromptsEdpOpenReplaceOnFetch (copy), CryoModule (copy), SduiApiStorePostConfigModule (copy), SduiRetryPolicyModule (copy), SduiPageRequestPriority (copy), SendSduiHttpRequestModule (copy), CreateDataResolverFunction (copy), SduiRequestConcurrencyPolicy (copy), GetLocalPlayerUserIdFunction (copy), ResolveSduiCacheEntryModule (copy), FFlagSduiAlwaysCacheWithIdentifier (copy), FFlagSduiDismissPromptAction (copy), FFlagSduiApiStoreUpdateInputData (copy)
 	local DataCache = CreateDataCacheFunction(nil, nil, if FFlagDataHydrationAccountReset then { observeLocalUser = false } else nil)
 	local RequestConfigs = {}
 	local T = if FFlagLuaAppEnableSduiHomePage then {} else nil
@@ -338,7 +337,7 @@ return function(p1)
 			return HandleSduiApiResponseModuleResult, HandleSduiApiResponseModuleResult2
 		end
 		
-		local function v115(p3)
+		local function v113(p3)
 			-- upvalues: RequestConfig (copy), CachedItem (copy), SduiLogger (upval), SduiErrors (upval), SduiParseHelpers (upval), SeedFromDecodedResponse (upval), ConfigKey (copy), LoadTimer (copy), SduiRequestStatus (upval)
 			local RecoverFromError = RequestConfig.recoverFromError
 			
@@ -446,35 +445,35 @@ return function(p1)
 		}) else nil
 		
 		local function createRequestPromise(Callback1)
-			-- upvalues: PromiseModule (upval), FFlagSduiRequestCountersModule (upval), SduiPageAnalyticsModule (upval), RequestConfig (copy), SduiRequestEndpointForCounters (copy), v115 (copy), FFlagLuaAppEnableSduiHomePage (upval), CompleteActiveRequest (ref), completeActiveRequest (upval), ConfigKey (copy), FFlagHomePageRefetchOnDataHydrationAccountReset (upval), v1 (upval), FFlagSduiReleaseSearchResultsPageState (upval), v3 (ref), LoadTimer (copy), v2 (copy), t (upval), SduiRequestStatus (upval), FFlagLuaAppSduiSearchAutocomplete (upval), Callback (copy), FFlagLuaAppEnableSduiApiStoreInFlightFix (upval), t1 (upval), SduiStreamingResponseHandlerModule (copy), v4 (ref), SduiParseHelpers (upval), SduiLogger (upval), SduiErrors (upval), processSduiResponse (copy), Url (copy), CachedItem (copy), FFlagPromptsEdpOpenReplaceOnFetch (upval), CryoModule (upval)
+			-- upvalues: PromiseModule (upval), FFlagSduiRequestCountersModule (upval), SduiPageAnalyticsModule (upval), RequestConfig (copy), SduiRequestEndpointForCounters (copy), v113 (copy), FFlagLuaAppEnableSduiHomePage (upval), CompleteActiveRequest (ref), completeActiveRequest (upval), ConfigKey (copy), FFlagHomePageRefetchOnDataHydrationAccountReset (upval), v1 (upval), FFlagSduiReleaseSearchResultsPageState (upval), v3 (ref), LoadTimer (copy), v2 (copy), t (upval), SduiRequestStatus (upval), FFlagLuaAppSduiSearchAutocomplete (upval), Callback (copy), FFlagLuaAppEnableSduiApiStoreInFlightFix (upval), t1 (upval), SduiStreamingResponseHandlerModule (copy), v4 (ref), SduiParseHelpers (upval), SduiLogger (upval), SduiErrors (upval), processSduiResponse (copy), Url (copy), CachedItem (copy), FFlagPromptsEdpOpenReplaceOnFetch (upval), CryoModule (upval)
 			return PromiseModule.new(function(Callback8: (any) -> any, Callback5: (any) -> any, Callback2: (any) -> ())
-				-- upvalues: FFlagSduiRequestCountersModule (upval), SduiPageAnalyticsModule (upval), RequestConfig (upval), SduiRequestEndpointForCounters (upval), v115 (upval), FFlagLuaAppEnableSduiHomePage (upval), CompleteActiveRequest (upval), completeActiveRequest (upval), ConfigKey (upval), Callback1 (copy), FFlagHomePageRefetchOnDataHydrationAccountReset (upval), v1 (upval), FFlagSduiReleaseSearchResultsPageState (upval), v3 (upval), LoadTimer (upval), v2 (upval), t (upval), SduiRequestStatus (upval), FFlagLuaAppSduiSearchAutocomplete (upval), Callback (upval), FFlagLuaAppEnableSduiApiStoreInFlightFix (upval), t1 (upval), SduiStreamingResponseHandlerModule (upval), v4 (upval), SduiParseHelpers (upval), SduiLogger (upval), SduiErrors (upval), processSduiResponse (upval), Url (upval), CachedItem (upval), FFlagPromptsEdpOpenReplaceOnFetch (upval), CryoModule (upval)
+				-- upvalues: FFlagSduiRequestCountersModule (upval), SduiPageAnalyticsModule (upval), RequestConfig (upval), SduiRequestEndpointForCounters (upval), v113 (upval), FFlagLuaAppEnableSduiHomePage (upval), CompleteActiveRequest (upval), completeActiveRequest (upval), ConfigKey (upval), Callback1 (copy), FFlagHomePageRefetchOnDataHydrationAccountReset (upval), v1 (upval), FFlagSduiReleaseSearchResultsPageState (upval), v3 (upval), LoadTimer (upval), v2 (upval), t (upval), SduiRequestStatus (upval), FFlagLuaAppSduiSearchAutocomplete (upval), Callback (upval), FFlagLuaAppEnableSduiApiStoreInFlightFix (upval), t1 (upval), SduiStreamingResponseHandlerModule (upval), v4 (upval), SduiParseHelpers (upval), SduiLogger (upval), SduiErrors (upval), processSduiResponse (upval), Url (upval), CachedItem (upval), FFlagPromptsEdpOpenReplaceOnFetch (upval), CryoModule (upval)
 				local Callback7 = Callback8
 				local Callback6 = Callback8
 				local StatusCode = nil
 				local HttpError = nil
 				
 				if FFlagSduiRequestCountersModule then
-					local Callback3 = Callback8
-					local Callback4 = Callback5
+					local Callback4 = Callback8
+					local Callback3 = Callback5
 					
 					Callback8 = function(JoinResults)
-						-- upvalues: SduiPageAnalyticsModule (upval), RequestConfig (upval), SduiRequestEndpointForCounters (upval), StatusCode (ref), HttpError (ref), Callback3 (copy)
+						-- upvalues: SduiPageAnalyticsModule (upval), RequestConfig (upval), SduiRequestEndpointForCounters (upval), StatusCode (ref), HttpError (ref), Callback4 (copy)
 						SduiPageAnalyticsModule.sendRequestOutcomeCounter(RequestConfig.surfaceKey, SduiRequestEndpointForCounters, "success", StatusCode, HttpError)
 						
-						return Callback3(JoinResults)
+						return Callback4(JoinResults)
 					end
 					
 					Callback5 = function(p3)
-						-- upvalues: SduiPageAnalyticsModule (upval), RequestConfig (upval), SduiRequestEndpointForCounters (upval), StatusCode (ref), HttpError (ref), Callback4 (copy)
+						-- upvalues: SduiPageAnalyticsModule (upval), RequestConfig (upval), SduiRequestEndpointForCounters (upval), StatusCode (ref), HttpError (ref), Callback3 (copy)
 						SduiPageAnalyticsModule.sendRequestOutcomeCounter(RequestConfig.surfaceKey, SduiRequestEndpointForCounters, "failure", StatusCode, HttpError)
 						
-						return Callback4(p3)
+						return Callback3(p3)
 					end
 				end
-				local function v140(p3, p4)
-					-- upvalues: v115 (upval), FFlagSduiRequestCountersModule (upval), SduiPageAnalyticsModule (upval), RequestConfig (upval), SduiRequestEndpointForCounters (upval), StatusCode (ref), HttpError (ref), Callback6 (copy), FFlagLuaAppEnableSduiHomePage (upval), CompleteActiveRequest (upval), completeActiveRequest (upval), ConfigKey (upval), Callback5 (ref)
-					local v5 = v115(p3)
+				local function v138(p3, p4)
+					-- upvalues: v113 (upval), FFlagSduiRequestCountersModule (upval), SduiPageAnalyticsModule (upval), RequestConfig (upval), SduiRequestEndpointForCounters (upval), StatusCode (ref), HttpError (ref), Callback6 (copy), FFlagLuaAppEnableSduiHomePage (upval), CompleteActiveRequest (upval), completeActiveRequest (upval), ConfigKey (upval), Callback5 (ref)
+					local v5 = v113(p3)
 					
 					if v5 == nil then
 						(if FFlagLuaAppEnableSduiHomePage then CompleteActiveRequest else completeActiveRequest)(ConfigKey, false, p3)
@@ -490,7 +489,7 @@ return function(p1)
 				end
 				
 				local CallbackResult = Callback1(function(p3, p4)
-					-- upvalues: FFlagHomePageRefetchOnDataHydrationAccountReset (upval), v1 (upval), RequestConfig (upval), SduiPageAnalyticsModule (upval), Callback7 (copy), FFlagSduiReleaseSearchResultsPageState (upval), v3 (upval), LoadTimer (upval), FFlagLuaAppEnableSduiHomePage (upval), v2 (upval), t (upval), ConfigKey (upval), FFlagSduiRequestCountersModule (upval), StatusCode (ref), HttpError (ref), SduiRequestStatus (upval), FFlagLuaAppSduiSearchAutocomplete (upval), Callback (upval), FFlagLuaAppEnableSduiApiStoreInFlightFix (upval), t1 (upval), Callback8 (ref), v140 (copy), SduiStreamingResponseHandlerModule (upval), CompleteActiveRequest (upval), completeActiveRequest (upval), v4 (upval), SduiParseHelpers (upval), SduiLogger (upval), SduiErrors (upval), processSduiResponse (upval), Url (upval), CachedItem (upval), FFlagPromptsEdpOpenReplaceOnFetch (upval), CryoModule (upval)
+					-- upvalues: FFlagHomePageRefetchOnDataHydrationAccountReset (upval), v1 (upval), RequestConfig (upval), SduiPageAnalyticsModule (upval), Callback7 (copy), FFlagSduiReleaseSearchResultsPageState (upval), v3 (upval), LoadTimer (upval), FFlagLuaAppEnableSduiHomePage (upval), v2 (upval), t (upval), ConfigKey (upval), FFlagSduiRequestCountersModule (upval), StatusCode (ref), HttpError (ref), SduiRequestStatus (upval), FFlagLuaAppSduiSearchAutocomplete (upval), Callback (upval), FFlagLuaAppEnableSduiApiStoreInFlightFix (upval), t1 (upval), Callback8 (ref), v138 (copy), SduiStreamingResponseHandlerModule (upval), CompleteActiveRequest (upval), completeActiveRequest (upval), v4 (upval), SduiParseHelpers (upval), SduiLogger (upval), SduiErrors (upval), processSduiResponse (upval), Url (upval), CachedItem (upval), FFlagPromptsEdpOpenReplaceOnFetch (upval), CryoModule (upval)
 					if FFlagHomePageRefetchOnDataHydrationAccountReset then
 						local Flag = nil
 						if v1.isCurrentRequest(RequestConfig.accountPlayerId, RequestConfig.accountGeneration) then
@@ -533,7 +532,7 @@ return function(p1)
 							LoadTimer.updateRequestStatus(SduiRequestStatus.FailedToLoad)
 							
 							if not FFlagLuaAppEnableSduiHomePage and not FFlagLuaAppSduiSearchAutocomplete or (if Callback == nil then RequestConfig.isResponseCurrent == nil or RequestConfig.isResponseCurrent() else Callback() and (RequestConfig.isResponseCurrent == nil or RequestConfig.isResponseCurrent())) then
-								return v140(p4)
+								return v138(p4)
 							end
 							if (FFlagLuaAppEnableSduiApiStoreInFlightFix or FFlagLuaAppSduiSearchAutocomplete) and not v2 then
 								local Entry = t1[ConfigKey]
@@ -575,7 +574,7 @@ return function(p1)
 										}, RequestConfig.surfaceKey)
 										LoadTimer.updateRequestStatus(SduiRequestStatus.FailedToLoad)
 										
-										return v140(FinalizeResult.value)
+										return v138(FinalizeResult.value)
 									end
 								else
 									local Success, Result, Result3 = pcall(processSduiResponse, p4)
@@ -586,7 +585,7 @@ return function(p1)
 											name = RequestConfig.surfaceKey
 										}, RequestConfig.surfaceKey)
 										
-										return v140(Result, CachedItem)
+										return v138(Result, CachedItem)
 									end
 									local JoinResults = {}
 									
@@ -621,7 +620,7 @@ return function(p1)
 						end
 					else
 						if not FFlagLuaAppEnableSduiHomePage and not FFlagLuaAppSduiSearchAutocomplete or (if Callback == nil then RequestConfig.isResponseCurrent == nil or RequestConfig.isResponseCurrent() else Callback() and (RequestConfig.isResponseCurrent == nil or RequestConfig.isResponseCurrent())) then
-							return v140(p4)
+							return v138(p4)
 						end
 						if (FFlagLuaAppEnableSduiApiStoreInFlightFix or FFlagLuaAppSduiSearchAutocomplete) and not v2 then
 							local Entry = t1[ConfigKey]
@@ -826,7 +825,7 @@ return function(p1)
 	end
 	
 	SeedFromDecodedResponse = function(p6)
-		-- upvalues: RequestConfigs (ref), SduiResponseType (upval), v1 (ref), HandleSduiApiResponseModule (upval), SduiProtobufResponseHelpersModule (upval), FFlagSduiReleaseSearchResultsPageState (upval), T1 (ref), t2 (ref), SignalsModule (upval), getInputDataSignals (copy), FFlagSduiFreshInputDataSignalOnRebuild (upval), setInputDataSignals (copy), FFlagSduiAllowNoConfigsBuilt (upval), SduiLogger (upval), SduiErrors (upval), SduiParseHelpers (upval), FFlagAppChatConversationTrustedFriendUpsellBanner (upval), DataCache (copy), AccumulateSduiCacheSubEntriesModule (upval)
+		-- upvalues: RequestConfigs (ref), SduiResponseType (upval), v1 (ref), HandleSduiApiResponseModule (upval), SduiProtobufResponseHelpersModule (upval), FFlagSduiReleaseSearchResultsPageState (upval), T1 (ref), t2 (ref), SignalsModule (upval), getInputDataSignals (copy), FFlagSduiFreshInputDataSignalOnRebuild (upval), setInputDataSignals (copy), FFlagSduiAllowNoConfigsBuilt (upval), SduiLogger (upval), SduiErrors (upval), SduiParseHelpers (upval), DataCache (copy), AccumulateSduiCacheSubEntriesModule (upval)
 		local ConfigKey = p6.configKey
 		local LoadTimer = p6.loadTimer
 		
@@ -903,7 +902,7 @@ return function(p1)
 			}, p6.surfaceKey)
 			error(Result)
 		end
-		if FFlagAppChatConversationTrustedFriendUpsellBanner and p6.replace then
+		if p6.replace then
 			DataCache.replaceItems({ [ConfigKey] = Result })
 			
 			return
@@ -944,15 +943,6 @@ return function(p1)
 		return List
 	end
 	
-	local function clearConfigEntries(p7)
-		-- upvalues: DataCache (copy)
-		if typeof(p7) == "string" and p7 ~= "" then
-			DataCache.replaceItems({ [p7] = {} })
-			
-			return
-		end
-	end
-	
 	local function releaseConfigKey(Key)
 		-- upvalues: T1 (ref), t2 (ref), t4 (copy), RequestConfigs (ref), t (ref), t1 (ref), v1 (ref)
 		if Key == "" then return end
@@ -988,7 +978,14 @@ return function(p1)
 		fetchIfNeeded = fetchIfNeeded,
 		releaseConfigKey = if FFlagSduiReleaseSearchResultsPageState then releaseConfigKey else nil,
 		isInFlight = isInFlight,
-		clearConfigEntries = if FFlagAppChatConversationTrustedFriendUpsellBanner then clearConfigEntries else nil,
+		clearConfigEntries = function(p7)
+			-- upvalues: DataCache (copy)
+			if typeof(p7) == "string" and p7 ~= "" then
+				DataCache.replaceItems({ [p7] = {} })
+				
+				return
+			end
+		end,
 		dismissEntry = if FFlagSduiDismissPromptAction then dismissEntry else nil,
 		seedFromDecodedResponse = SeedFromDecodedResponse,
 		getData = v1.getCachedItem,

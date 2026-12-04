@@ -22,7 +22,7 @@ local function logMotionJitter(p1, Surface, p2)
 	
 	if p2 == "settled" then
 		TelemetryService:LogStat(config, {
-			standardizedFields = { "addOSInfo" },
+			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo },
 			customFields = { surface = Surface }
 		}, p1.jitterPx * 100 / p1.travelPx)
 		

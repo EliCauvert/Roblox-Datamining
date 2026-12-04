@@ -1,9 +1,18 @@
-﻿local _ = require(script.Parent.types)
+﻿local Parent = script.Parent
+local _ = require(Parent.types)
+local FFlagLuaAppInterstitialAdViewableFrameCapModule = require(Parent.Flags.FFlagLuaAppInterstitialAdViewableFrameCap)
+local FFlagLuaAppInterstitialAdPlusUpsellModule = require(Parent.Flags.FFlagLuaAppInterstitialAdPlusUpsell)
+local LuaAppInterstitialAdPlusUpsellChipSeconds = game:DefineFastInt("LuaAppInterstitialAdPlusUpsellChipSeconds", 5)
+local FFlagLuaAppInterstitialAdEndCardModule = require(Parent.Flags.FFlagLuaAppInterstitialAdEndCard)
+local FFlagLuaAppInterstitialAdPlayerR1Module = require(Parent.Flags.FFlagLuaAppInterstitialAdPlayerR1)
+local LuaAppInterstitialAdEndCardAutoJoinSeconds = game:DefineFastInt("LuaAppInterstitialAdEndCardAutoJoinSeconds", 5)
+local LuaAppInterstitialAdBackButtonSeconds = game:DefineFastInt("LuaAppInterstitialAdBackButtonSeconds", 3)
 local Frozen = table.freeze({
 	Completed = "Completed",
 	Skipped = "Skipped",
 	Failed = "Failed",
-	Cancelled = "Cancelled"
+	Cancelled = "Cancelled",
+	Subscribed = if FFlagLuaAppInterstitialAdPlusUpsellModule then "Subscribed" else nil
 })
 local Frozen1 = table.freeze({
 	LoadFailed = 401,
@@ -11,7 +20,12 @@ local Frozen1 = table.freeze({
 	RenderTimeout = 405,
 	PlaybackFailed = 400
 })
-local config = { WhyThisAd = true, ReportAd = true, Browser = true }
+local config = {
+	WhyThisAd = true,
+	ReportAd = true,
+	Browser = true,
+	PlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then true else nil
+}
 local Video_progresses = { 25, 50, 75 }
 local AdSessionModule = {}
 AdSessionModule.__index = AdSessionModule
@@ -22,11 +36,16 @@ AdSessionModule.MaxFrameSeconds = 1
 AdSessionModule.JoiningServerSeconds = 3
 AdSessionModule.JoiningServerAfterResumeSeconds = 3
 AdSessionModule.ViewableSeconds = 2
+AdSessionModule.MaxViewableFrameSeconds = 0.2
 AdSessionModule.EnterFadeSeconds = 0.6
+AdSessionModule.BackButtonSeconds = LuaAppInterstitialAdBackButtonSeconds
+AdSessionModule.PlusUpsellChipSeconds = LuaAppInterstitialAdPlusUpsellChipSeconds
+AdSessionModule.EndCardSeconds = LuaAppInterstitialAdEndCardAutoJoinSeconds
+AdSessionModule.EndCardBrowserReopenSeconds = 1
 AdSessionModule.MaxCarriedAdvanceSeconds = 0.1
 
 function AdSessionModule.new(Config)
-	-- upvalues: AdSessionModule (copy)
+	-- upvalues: AdSessionModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy)
 	return (setmetatable({
 		config = Config,
 		phase = "Loading",
@@ -63,7 +82,12 @@ function AdSessionModule.new(Config)
 		audibleInViewSeconds = 0,
 		fullScreenSeconds = 0,
 		enterFade = nil,
-		readySent = false
+		readySent = false,
+		offersPlusUpsell = not FFlagLuaAppInterstitialAdPlusUpsellModule and nil,
+		endCardSeconds = if FFlagLuaAppInterstitialAdEndCardModule then 0 else nil,
+		showedEndCard = not FFlagLuaAppInterstitialAdEndCardModule and nil,
+		browserOpenedAt = nil,
+		endCardShownSeconds = if FFlagLuaAppInterstitialAdEndCardModule then 0 else nil
 	}, AdSessionModule))
 end
 
@@ -125,8 +149,23 @@ local _ = function(p3)
 	p3.joiningServerUntil = p3.watchedSeconds + AdSessionModule.JoiningServerAfterResumeSeconds
 end
 
+local function unload(p3, Unload_reason)
+	-- upvalues: measure (copy)
+	local Rounded = math.round((if p3.length > 0 then math.min(p3.playSeconds, p3.length) else p3.playSeconds) * 1000)
+	
+	return (measure(p3, {
+		name = "ImmersiveAdUnload",
+		fields = {
+			is_viewability_measurable = true,
+			unload_reason = Unload_reason,
+			video_cumulative_playtime_ms = Rounded,
+			cumulative_50_percent_in_view_duration_ms = Rounded
+		}
+	}))
+end
+
 local function finish(p3, Failed, Unload_reason, List)
-	-- upvalues: Frozen (copy), measure (copy)
+	-- upvalues: Frozen (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), unload (copy), measure (copy)
 	if p3.result ~= nil then
 		return {}
 	end
@@ -137,6 +176,9 @@ local function finish(p3, Failed, Unload_reason, List)
 	if p3.overlay == "Browser" then
 		table.insert(List1, { kind = "CloseBrowser" })
 	end
+	if FFlagLuaAppInterstitialAdPlusUpsellModule and p3.overlay == "PlusUpsell" then
+		table.insert(List1, { kind = "ClosePlusUpsell" })
+	end
 	p3.overlay = nil
 	p3.userPaused = false
 	
@@ -145,7 +187,11 @@ local function finish(p3, Failed, Unload_reason, List)
 			table.insert(List1, value)
 		end
 	end
-	if p3.loaded then
+	if FFlagLuaAppInterstitialAdEndCardModule then
+		if p3.loaded and Unload_reason ~= nil then
+			table.insert(List1, (unload(p3, Unload_reason)))
+		end
+	elseif p3.loaded then
 		local Rounded = math.round((if p3.length > 0 then math.min(p3.playSeconds, p3.length) else p3.playSeconds) * 1000)
 		table.insert(List1, (measure(p3, {
 			name = "ImmersiveAdUnload",
@@ -164,6 +210,16 @@ local function finish(p3, Failed, Unload_reason, List)
 	})
 	
 	return List1
+end
+
+local function closeEndCard(p4, Completed, End_card_close_reason)
+	-- upvalues: finish (copy), measure (copy)
+	return (finish(p4, Completed, nil, {
+		(measure(p4, {
+			name = "ImmersiveAdEndCardClose",
+			fields = { end_card_close_reason = End_card_close_reason }
+		}))
+	}))
 end
 
 local function errorEvent(p4, Error_stage, PlaybackFailed, Error_message)
@@ -224,8 +280,8 @@ local function reportProgress(p4, List)
 	end
 end
 
-local function advancePlaying(p5, p6, Smallest, Smallest1, IsPositionBelow, List)
-	-- upvalues: config (copy), reportProgress (copy), AdSessionModule (copy), measure (copy)
+local function advancePlaying(p5, p6, Smallest, Smallest1: number, IsPositionBelow, List)
+	-- upvalues: config (copy), reportProgress (copy), FFlagLuaAppInterstitialAdViewableFrameCapModule (copy), AdSessionModule (copy), measure (copy)
 	p5.watchedSeconds = math.max(p5.watchedSeconds, p6.position)
 	local Inverted = not p5:isHeld()
 	local Inverted1 = not (p5.backgrounded or p5.overlay ~= nil and config[p5.overlay] == true)
@@ -248,7 +304,11 @@ local function advancePlaying(p5, p6, Smallest, Smallest1, IsPositionBelow, List
 	reportProgress(p5, List)
 	
 	if Inverted and Inverted1 and IsPositionBelow then
-		p5.viewableRun += Smallest1
+		if FFlagLuaAppInterstitialAdViewableFrameCapModule then
+			p5.viewableRun += math.min(Smallest1, AdSessionModule.MaxViewableFrameSeconds)
+		else
+			p5.viewableRun += Smallest1
+		end
 	else
 		p5.viewableRun = 0
 	end
@@ -268,7 +328,7 @@ local function advancePlaying(p5, p6, Smallest, Smallest1, IsPositionBelow, List
 end
 
 function AdSessionModule:advance(p5)
-	-- upvalues: AdSessionModule (copy), config (copy), measure (copy), errorEvent (copy), Frozen1 (copy), finish (copy), Frozen (copy), advancePlaying (copy)
+	-- upvalues: AdSessionModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), config (copy), closeEndCard (copy), Frozen (copy), measure (copy), errorEvent (copy), Frozen1 (copy), finish (copy), advancePlaying (copy)
 	local List = {}
 	
 	if self.phase == "Entering" then
@@ -282,6 +342,23 @@ function AdSessionModule:advance(p5)
 			table.insert(List, { kind = "ReadyToEnter" })
 		end
 		return List
+	elseif FFlagLuaAppInterstitialAdEndCardModule and self.phase == "EndCard" then
+		self.clock += p5.dt
+		local Smallest = math.min(p5.dt, AdSessionModule.MaxFrameSeconds)
+		
+		if self.returnedAtMs ~= nil then
+			Smallest = math.min(Smallest, math.max(0, p5.nowMs - self.returnedAtMs) / 1000)
+			self.returnedAtMs = nil
+		end
+		self.endCardShownSeconds += Smallest
+		local EndCardSeconds = self.endCardSeconds
+		local IsMenu: boolean = FFlagLuaAppInterstitialAdPlayerR1Module and self.overlay == "Menu"
+		
+		if not self.backgrounded and (self.overlay == nil or config[self.overlay] ~= true) and not IsMenu then
+			EndCardSeconds += Smallest
+			self.endCardSeconds = EndCardSeconds
+		end
+		return if AdSessionModule.EndCardSeconds > 0 and AdSessionModule.EndCardSeconds <= EndCardSeconds then closeEndCard(self, Frozen.Completed, "completed_auto_close") else List
 	else
 		if not self:isActive() then
 			return List
@@ -305,7 +382,7 @@ function AdSessionModule:advance(p5)
 			self.backgroundSeconds += Smallest
 		end
 		if self.phase == "Loading" then
-			if self.loaded and p5.position > 0 and not self:isHeld() then
+			if self.loaded and (p5.position > 0 and not self:isHeld()) then
 				self.phase = "Playing"
 				self.shown = true
 				table.insert(List, (measure(self, {
@@ -356,8 +433,10 @@ function AdSessionModule:advance(p5)
 end
 
 function AdSessionModule:setVisible(Backgrounded, BackgroundedAtMs)
-	-- upvalues: AdSessionModule (copy), config (copy)
-	if Backgrounded ~= self.backgrounded or not self:isActive() then
+	-- upvalues: FFlagLuaAppInterstitialAdEndCardModule (copy), AdSessionModule (copy), config (copy)
+	local IsActive = if FFlagLuaAppInterstitialAdEndCardModule then self:isActive() or self.phase == "EndCard" else self:isActive()
+	
+	if Backgrounded ~= self.backgrounded or not IsActive then
 		return {}
 	end
 	if Backgrounded then
@@ -381,7 +460,7 @@ function AdSessionModule:setVisible(Backgrounded, BackgroundedAtMs)
 end
 
 function AdSessionModule:videoEnded()
-	-- upvalues: reportProgress (copy), completion (copy), finish (copy), Frozen (copy)
+	-- upvalues: reportProgress (copy), completion (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), unload (copy), finish (copy), Frozen (copy)
 	if self.phase == "Loading" and self.loaded then
 		self.endedBeforeShown = true
 		
@@ -401,7 +480,17 @@ function AdSessionModule:videoEnded()
 		self.completeSent = true
 		table.insert(List, (completion(self)))
 	end
-	return (finish(self, Frozen.Completed, "completed_auto_close", List))
+	if FFlagLuaAppInterstitialAdEndCardModule then
+		self.phase = "EndCard"
+		self.showedEndCard = true
+		self.overlay = nil
+		self.userPaused = false
+		table.insert(List, (unload(self, "completed_auto_close")))
+		
+		return List
+	else
+		return (finish(self, Frozen.Completed, "completed_auto_close", List))
+	end
 end
 
 function AdSessionModule.videoFailed(p6)
@@ -467,46 +556,94 @@ function AdSessionModule:toggleMute()
 	end
 end
 
+local _ = function(p6): boolean
+	-- upvalues: AdSessionModule (copy)
+	return p6.overlay == "Browser" and AdSessionModule.EndCardBrowserReopenSeconds <= p6.clock - (p6.browserOpenedAt or p6.clock)
+end
+
 function AdSessionModule:canOpenOverlay(Overlay): boolean
-	if not self:isActive() or self.overlay == Overlay or self.overlay ~= nil and self.overlay ~= "Menu" then
+	-- upvalues: FFlagLuaAppInterstitialAdPlusUpsellModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), AdSessionModule (copy)
+	if FFlagLuaAppInterstitialAdPlusUpsellModule and Overlay == "PlusUpsell" and self.offersPlusUpsell ~= true then
 		return false
 	end
-	local v1 = true
-	
-	if Overlay == "Browser" then
-		local ClickThroughUrl: string = self.config.clickThroughUrl
-		v1 = ClickThroughUrl ~= nil and (string.match(ClickThroughUrl, "^https://") ~= nil and (string.find(ClickThroughUrl, "[<>]") == nil and #ClickThroughUrl <= 4096))
+	if FFlagLuaAppInterstitialAdEndCardModule and self.phase == "EndCard" then
+		if FFlagLuaAppInterstitialAdPlayerR1Module and Overlay ~= "Browser" then
+			return self.overlay == nil or (self.overlay == "Browser" and self.clock - (self.browserOpenedAt or self.clock) >= AdSessionModule.EndCardBrowserReopenSeconds or self.overlay == "Menu" and Overlay ~= "Menu")
+		end
+		local IsClockAbove = false
+		
+		if Overlay == "Browser" then
+			local NoOverlay = self.overlay == nil
+			
+			if not NoOverlay then
+				IsClockAbove = self.overlay == "Browser" and self.clock - (self.browserOpenedAt or self.clock) >= AdSessionModule.EndCardBrowserReopenSeconds
+				NoOverlay = IsClockAbove
+			end
+			if NoOverlay then
+				local ClickThroughUrl: string = self.config.clickThroughUrl
+				IsClockAbove = ClickThroughUrl ~= nil and (string.match(ClickThroughUrl, "^https://") ~= nil and (string.find(ClickThroughUrl, "[<>]") == nil and #ClickThroughUrl <= 4096))
+			end
+		end
+		return IsClockAbove
+	else
+		if not self:isActive() or self.overlay == Overlay or self.overlay ~= nil and self.overlay ~= "Menu" then
+			return false
+		end
+		local v1 = true
+		
+		if Overlay == "Browser" then
+			local ClickThroughUrl: string = self.config.clickThroughUrl
+			v1 = ClickThroughUrl ~= nil and (string.match(ClickThroughUrl, "^https://") ~= nil and (string.find(ClickThroughUrl, "[<>]") == nil and #ClickThroughUrl <= 4096))
+		end
+		return v1
 	end
-	return v1
 end
 
 function AdSessionModule:openOverlay(Overlay)
-	-- upvalues: config (copy), measure (copy)
+	-- upvalues: FFlagLuaAppInterstitialAdPlayerR1Module (copy), config (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), measure (copy)
 	if not self:canOpenOverlay(Overlay) then
 		return {}
 	end
-	if config[Overlay] then
-		if not self.backgrounded then
-			self.backgroundCount += 1
-		end
-		self.viewableRun = 0
-	end
-	self.overlay = Overlay
+	local IsNotBrowser: boolean = self.overlay == "Browser" and Overlay ~= "Browser"
 	
-	return if self.shown then if Overlay == "Browser" then {
-		(measure(self, {
-			name = "ImmersiveAdClickCTA",
-			fields = {
-				click_element = "cta_button",
-				is_end_card_visible = false
-			}
-		}))
-	} elseif Overlay == "WhyThisAd" then {
-		(measure(self, {
-			name = "ImmersiveAdClickCTA",
-			fields = { click_element = "ad_info", is_end_card_visible = false }
-		}))
-	} else {} else {}
+	if FFlagLuaAppInterstitialAdPlayerR1Module and self.phase == "EndCard" and IsNotBrowser then
+		local CloseOverlayResult = self:closeOverlay()
+		table.insert(CloseOverlayResult, { kind = "CloseBrowser" })
+		
+		for _, value in self:openOverlay(Overlay) do
+			table.insert(CloseOverlayResult, value)
+		end
+		return CloseOverlayResult
+	else
+		if config[Overlay] then
+			if not self.backgrounded then
+				self.backgroundCount += 1
+			end
+			self.viewableRun = 0
+		end
+		if FFlagLuaAppInterstitialAdEndCardModule and self.phase == "EndCard" and Overlay == "Browser" then
+			self.browserOpenedAt = self.clock
+		end
+		self.overlay = Overlay
+		
+		return if self.shown then if Overlay == "Browser" then {
+			(measure(self, {
+				name = "ImmersiveAdClickCTA",
+				fields = {
+					click_element = "cta_button",
+					is_end_card_visible = if FFlagLuaAppInterstitialAdEndCardModule then self.phase == "EndCard" else false
+				}
+			}))
+		} elseif Overlay == "WhyThisAd" then {
+			(measure(self, {
+				name = "ImmersiveAdClickCTA",
+				fields = {
+					click_element = "ad_info",
+					is_end_card_visible = if FFlagLuaAppInterstitialAdPlayerR1Module then self.phase == "EndCard" else false
+				}
+			}))
+		} else {} else {}
+	end
 end
 
 function AdSessionModule:closeOverlay()
@@ -538,9 +675,23 @@ function AdSessionModule:skip()
 end
 
 function AdSessionModule:back(p6)
-	-- upvalues: finish (copy), Frozen (copy)
-	if not self:isActive() then
+	-- upvalues: FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), closeEndCard (copy), Frozen (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), finish (copy)
+	if FFlagLuaAppInterstitialAdEndCardModule and self.phase == "EndCard" then
+		if p6 == "Device" and self.overlay == "Browser" then
+			local CloseOverlayResult = self:closeOverlay()
+			table.insert(CloseOverlayResult, { kind = "CloseBrowser" })
+			
+			return CloseOverlayResult
+		else
+			return if FFlagLuaAppInterstitialAdPlayerR1Module and p6 == "Device" and self.overlay ~= nil then self:closeOverlay() else closeEndCard(self, Frozen.Cancelled, if p6 == "Button" then "close_button" else "system_back")
+		end
+	elseif not self:isActive() then
 		return {}
+	elseif FFlagLuaAppInterstitialAdPlusUpsellModule and p6 == "Device" and self.overlay == "PlusUpsell" then
+		local CloseOverlayResult = self:closeOverlay()
+		table.insert(CloseOverlayResult, { kind = "ClosePlusUpsell" })
+		
+		return CloseOverlayResult
 	elseif p6 ~= "Device" or self.overlay == nil then
 		local IsNotBrowser: boolean = self.overlay ~= nil and self.overlay ~= "Browser"
 		
@@ -555,13 +706,29 @@ function AdSessionModule:back(p6)
 	end
 end
 
+function AdSessionModule:setOffersPlusUpsell(OffersPlusUpsell)
+	self.offersPlusUpsell = OffersPlusUpsell
+	
+	return {}
+end
+
+function AdSessionModule.subscribedToPlus(p6)
+	-- upvalues: finish (copy), Frozen (copy)
+	return if p6:isActive() then finish(p6, Frozen.Subscribed, "plus_subscribed") else {}
+end
+
+function AdSessionModule.playFromEndCard(p6)
+	-- upvalues: closeEndCard (copy), Frozen (copy)
+	return if p6.phase == "EndCard" then closeEndCard(p6, Frozen.Completed, "join_experience") else {}
+end
+
 local _ = function(p6): boolean
 	-- upvalues: Frozen (copy)
 	return if p6.phase == "Finished" or p6.phase == "Entering" then p6.result ~= Frozen.Cancelled else p6.phase == "Playing" and (not p6:isHeld() and (not p6:canSkip() and p6.watchedSeconds < p6.joiningServerUntil))
 end
 
 function AdSessionModule:view()
-	-- upvalues: Frozen (copy)
+	-- upvalues: Frozen (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy)
 	local ClickThroughUrl: string = self.config.clickThroughUrl
 	
 	return {
@@ -575,12 +742,21 @@ function AdSessionModule:view()
 		canSkip = self:canSkip(),
 		secondsUntilSkip = math.max(0, (math.ceil((self.config.skipAfterSeconds or 0) - self.watchedSeconds))),
 		showsJoiningServer = if self.phase == "Finished" or self.phase == "Entering" then self.result ~= Frozen.Cancelled else self.phase == "Playing" and (not self:isHeld() and (not self:canSkip() and self.watchedSeconds < self.joiningServerUntil)),
-		toggleCount = self.toggleCount
+		toggleCount = self.toggleCount,
+		showsPlusUpsellChip = if FFlagLuaAppInterstitialAdPlusUpsellModule then self.offersPlusUpsell == true and self.phase == "Playing" and self.watchedSeconds < AdSessionModule.PlusUpsellChipSeconds else nil,
+		offersPlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then self.offersPlusUpsell == true and self:isActive() else nil,
+		showsEndCard = if FFlagLuaAppInterstitialAdEndCardModule then self.phase == "EndCard" or self.phase == "Entering" and self.showedEndCard == true else nil,
+		endCardSecondsLeft = if FFlagLuaAppInterstitialAdEndCardModule and self.phase == "EndCard" and AdSessionModule.EndCardSeconds > 0 then math.max(0, (math.ceil(AdSessionModule.EndCardSeconds - self.endCardSeconds))) else nil,
+		showsBackButton = if FFlagLuaAppInterstitialAdPlayerR1Module then self:isActive() and (self.userPaused or self.watchedSeconds < AdSessionModule.BackButtonSeconds) else nil
 	}
 end
 
 function AdSessionModule.progress(p6): number
 	return (if p6.length <= 0 then 0 else math.clamp(p6.position / p6.length * 100, 0, 100)) / 100
+end
+
+function AdSessionModule:endCardTime()
+	return self.endCardShownSeconds or 0
 end
 
 function AdSessionModule.enterFadeProgress(p6)

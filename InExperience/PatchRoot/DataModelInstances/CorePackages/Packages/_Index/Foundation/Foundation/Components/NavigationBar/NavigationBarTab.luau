@@ -6,6 +6,7 @@ local AvatarIconModule = require(Foundation.Components.AvatarIcon)
 local AvatarIconSizeModule = require(Foundation.Enums.AvatarIconSize)
 local IconModule = require(Foundation.Components.Icon)
 local IconSizeModule = require(Foundation.Enums.IconSize)
+local _ = require(Foundation.Enums.Orientation)
 local StateLayerAffordanceModule = require(Foundation.Enums.StateLayerAffordance)
 local StatusIndicatorModule = require(Foundation.Components.StatusIndicator)
 local StatusIndicatorSizeModule = require(Foundation.Enums.StatusIndicatorSize)
@@ -13,16 +14,18 @@ local StatusIndicatorVariantModule = require(Foundation.Enums.StatusIndicatorVar
 local TextModule = require(Foundation.Components.Text)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
+local UseNavigationBarVariantsModule = require(script.Parent.useNavigationBarVariants)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 
 return ReactModule.memo(ReactModule.forwardRef(function(Frame, Ref)
-	-- upvalues: UseTokensModule (copy), ReactModule (copy), ViewModule (copy), AvatarIconModule (copy), AvatarIconSizeModule (copy), IconModule (copy), BuilderIconsModule (copy), IconSizeModule (copy), StateLayerAffordanceModule (copy), StatusIndicatorModule (copy), StatusIndicatorVariantModule (copy), StatusIndicatorSizeModule (copy), TextModule (copy)
+	-- upvalues: UseTokensModule (copy), UseNavigationBarVariantsModule (copy), ReactModule (copy), ViewModule (copy), AvatarIconModule (copy), AvatarIconSizeModule (copy), IconModule (copy), BuilderIconsModule (copy), IconSizeModule (copy), StateLayerAffordanceModule (copy), StatusIndicatorModule (copy), StatusIndicatorVariantModule (copy), StatusIndicatorSizeModule (copy), TextModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
+	local UseNavigationBarVariantsModuleResult = UseNavigationBarVariantsModule(UseTokensModuleResult, Frame.orientation, not Frame.isCapsule, Frame.hasLabel)
 	local Item = Frame.item
 	
 	return ReactModule.createElement(ViewModule, {
-		tag = "fill auto-y",
 		LayoutOrder = Frame.LayoutOrder,
+		tag = UseNavigationBarVariantsModuleResult.tab.tag,
 		onActivated = function()
 			-- upvalues: Frame (copy), Item (copy)
 			Frame.onActivated(Item.id)
@@ -32,20 +35,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(Frame, Ref)
 		testId = Frame.testId
 	}, {
 		Content = ReactModule.createElement(ViewModule, {
-			tag = {
-				["col align-x-center"] = true,
-				["gap-xxsmall size-full-0 auto-y"] = not Frame.isCapsule,
-				["align-y-center"] = Frame.isCapsule,
-				["gap-xsmall size-full-1400"] = Frame.isCapsule and Frame.hasLabel,
-				["size-full-1200"] = Frame.isCapsule and not Frame.hasLabel
-			},
-			padding = if Frame.isCapsule then nil else {
-				top = UDim.new(0, UseTokensModuleResult.Padding.XXSmall + UseTokensModuleResult.Padding.Small),
-				bottom = UDim.new(0, UseTokensModuleResult.Padding.XXSmall + UseTokensModuleResult.Padding.Small)
-			},
+			tag = UseNavigationBarVariantsModuleResult.tabContent.tag,
+			padding = UseNavigationBarVariantsModuleResult.tabContent.padding,
 			testId = `{Frame.testId}--content`
 		}, {
-			Media = ReactModule.createElement(ViewModule, { LayoutOrder = 1, tag = "size-600" }, {
+			Media = ReactModule.createElement(ViewModule, {
+				LayoutOrder = 1,
+				tag = UseNavigationBarVariantsModuleResult.media.tag
+			}, {
 				Icon = if typeof(Item.icon) == "table" and Item.icon.type == "Avatar" then ReactModule.createElement(ViewModule, {
 					tag = {
 						["auto-xy radius-circle"] = true,
@@ -88,8 +85,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(Frame, Ref)
 			}),
 			Label = if Frame.hasLabel then ReactModule.createElement(TextModule, {
 				LayoutOrder = 2,
-				tag = "size-full-0 auto-y text-caption-small text-align-x-center text-truncate-end content-emphasis",
 				Text = Item.text,
+				tag = UseNavigationBarVariantsModuleResult.label.tag,
 				testId = `{Frame.testId}--label`
 			}) else nil
 		})

@@ -3,9 +3,11 @@ local Parent = AvatarWorkshop.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
+local FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopDisableExperienceAvatarClassification)
 local _ = require(AvatarWorkshop.PreBuildFilters.PreBuildFilterTypes)
 local CreateAvatarSettingsFilterModule = require(AvatarWorkshop.PreBuildFilters.AvatarSettings.createAvatarSettingsFilter)
 local CreateExperienceAvatarSupportFilterModule = require(AvatarWorkshop.PreBuildFilters.ExperienceAvatarSupport.createExperienceAvatarSupportFilter)
+local _ = require(AvatarWorkshop.Stores.Creators.createExperienceAvatarSupportStore)
 local GetExperienceAvatarSupportStoreModule = require(AvatarWorkshop.Stores.Getters.getExperienceAvatarSupportStore)
 local GetInExperienceAvatarSettingsModule = require(AvatarWorkshop.Utils.ExperienceAvatarSettings.getInExperienceAvatarSettings)
 local _ = require(AvatarWorkshop.Components.AvatarPreview.useAvatarPreviewViewModel)
@@ -18,42 +20,49 @@ local function readInExperienceAvatarSettings()
 end
 
 return function(Frame: Frame)
-	-- upvalues: ReactModule (copy), readInExperienceAvatarSettings (copy), UseSignalStateFunction (copy), GetExperienceAvatarSupportStoreModule (copy), CreateExperienceAvatarSupportFilterModule (copy), CreateAvatarSettingsFilterModule (copy), DataStatus (copy)
+	-- upvalues: ReactModule (copy), readInExperienceAvatarSettings (copy), UseSignalStateFunction (copy), GetExperienceAvatarSupportStoreModule (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (copy), CreateExperienceAvatarSupportFilterModule (copy), CreateAvatarSettingsFilterModule (copy), DataStatus (copy)
 	local UseStateResult = ReactModule.useState(readInExperienceAvatarSettings)
 	local UseSignalStateResult = UseSignalStateFunction(GetExperienceAvatarSupportStoreModule)
 	local Support = UseSignalStateResult.getSupport()
 	local UseSignalStateResult1 = UseSignalStateFunction(Support.status)
 	local UseSignalStateResult2 = UseSignalStateFunction(Support.data)
-	local ForcedRigType = if UseSignalStateResult2 then UseSignalStateResult2.forcedRigType else nil
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: UseSignalStateResult2 (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (upval)
+		return if UseSignalStateResult2 and FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule then {
+			supportType = UseSignalStateResult2.supportType,
+			forcedRigType = UseSignalStateResult2.forcedRigType
+		} else UseSignalStateResult2
+	end, { UseSignalStateResult2 })
 	ReactModule.useEffect(function()
 		-- upvalues: UseSignalStateResult (copy)
 		UseSignalStateResult.fetch()
 	end, { UseSignalStateResult })
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: CreateExperienceAvatarSupportFilterModule (upval), ForcedRigType (copy)
-		return CreateExperienceAvatarSupportFilterModule(ForcedRigType)
-	end, { ForcedRigType })
 	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: CreateExperienceAvatarSupportFilterModule (upval), UseMemoResult (copy)
+		return CreateExperienceAvatarSupportFilterModule(UseMemoResult)
+	end, { UseMemoResult })
+	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: CreateAvatarSettingsFilterModule (upval), UseStateResult (copy)
 		return CreateAvatarSettingsFilterModule(UseStateResult)
 	end, { UseStateResult })
 	local PreBuildFilters = Frame.preBuildFilters
-	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: PreBuildFilters (copy), UseMemoResult (copy), UseMemoResult1 (copy)
+	local UseMemoResult3 = ReactModule.useMemo(function()
+		-- upvalues: PreBuildFilters (copy), UseMemoResult1 (copy), UseMemoResult2 (copy)
 		local Copy = if PreBuildFilters then table.clone(PreBuildFilters) else {}
-		table.insert(Copy, UseMemoResult)
 		table.insert(Copy, UseMemoResult1)
+		table.insert(Copy, UseMemoResult2)
 		
 		return Copy
-	end, { PreBuildFilters, UseMemoResult, UseMemoResult1 })
+	end, { PreBuildFilters, UseMemoResult1, UseMemoResult2 })
 	local IsUseSignalStateResultMatch: boolean = UseSignalStateResult1 == DataStatus.Ready or UseSignalStateResult1 == DataStatus.Failed
 	
 	return {
 		previewProps = if IsUseSignalStateResultMatch then {
 			avatarState = Frame.avatarState,
-			preBuildFilters = UseMemoResult2,
+			preBuildFilters = UseMemoResult3,
 			LayoutOrder = Frame.LayoutOrder
 		} else nil,
-		LayoutOrder = Frame.LayoutOrder
+		LayoutOrder = Frame.LayoutOrder,
+		currentRigType = Frame.avatarState.rigType
 	}
 end

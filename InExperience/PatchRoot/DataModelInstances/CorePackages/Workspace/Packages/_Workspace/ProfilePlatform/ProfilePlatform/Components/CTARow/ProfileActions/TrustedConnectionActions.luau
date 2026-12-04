@@ -12,7 +12,6 @@ local _ = require(ProfilePlatform.Components.CTARow.Types)
 local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
 local ProfileTypes = EnumsModule.ProfileTypes
 local FFlagProfilePlatformAddTC = SharedFlagsModule.FFlagProfilePlatformAddTC
-local FFlagFixTFLinksVRGatingModule = require(ProfilePlatform.Flags.FFlagFixTFLinksVRGating)
 local FFlagProfileTFCardUseQrScanContext = SharedFlagsModule.FFlagProfileTFCardUseQrScanContext
 local GetResult = DataHydrationModule.TrustedConnections.TrustedConnectionsStore.get()
 
@@ -65,7 +64,7 @@ return {
 			}
 		}
 	end else nil,
-	[EnumsModule.ProfileActions.AddTrustedConnectionViaLink] = if FFlagFixTFLinksVRGatingModule then if FFlagProfilePlatformAddTC then function(p1)
+	[EnumsModule.ProfileActions.AddTrustedConnectionViaLink] = if FFlagProfilePlatformAddTC then function(p1)
 		-- upvalues: EnumsModule (copy), ProfileTypes (copy), EventNamesModule (copy), Sources (copy), RefreshProfilePlatformActionInfoModule (copy), FFlagProfileTFCardUseQrScanContext (copy), AppPage (copy)
 		return {
 			text = p1.localized[EnumsModule.ProfileActions.AddTrustedConnection],
@@ -93,32 +92,7 @@ return {
 				end
 			}
 		}
-	end else nil else function(p1)
-		-- upvalues: EnumsModule (copy), ProfileTypes (copy), EventNamesModule (copy), Sources (copy), AppPage (copy), RefreshProfilePlatformActionInfoModule (copy)
-		return {
-			text = p1.localized[EnumsModule.ProfileActions.AddTrustedConnection],
-			onActivated = {
-				[ProfileTypes.User] = function()
-					-- upvalues: p1 (copy), EventNamesModule (upval), Sources (upval), AppPage (upval), RefreshProfilePlatformActionInfoModule (upval)
-					p1.analytics.fireAnalyticsEvent(EventNamesModule.ContextualMenuButtonAddTrustedConnection, {
-						buttonSurface = p1.buttonSurface,
-						modalVariantOverride = Sources.ShareLinkSender
-					})
-					p1.navigation.push(AppPage.TrustedContactsModal, {
-						props = {
-							userId = p1.profileId,
-							source = Sources.ProfilePlatform,
-							modalVariantOverride = Sources.ShareLinkSender,
-							onRequestSent = function()
-								-- upvalues: p1 (upval), RefreshProfilePlatformActionInfoModule (upval)
-								return p1.dispatch(RefreshProfilePlatformActionInfoModule(p1.profileId, p1.actionsComponentRequest))
-							end
-						}
-					})
-				end
-			}
-		}
-	end,
+	end else nil,
 	[EnumsModule.ProfileActions.AddIncomingTrustedConnection] = if FFlagProfilePlatformAddTC then function(p1)
 		-- upvalues: EnumsModule (copy), ProfileTypes (copy), EventNamesModule (copy), AppPage (copy), RefreshProfilePlatformActionInfoModule (copy)
 		return {

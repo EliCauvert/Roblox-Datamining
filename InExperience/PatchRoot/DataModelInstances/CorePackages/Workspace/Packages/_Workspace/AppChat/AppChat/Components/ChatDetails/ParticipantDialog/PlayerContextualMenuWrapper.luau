@@ -3,27 +3,22 @@ local Parent = AppChat.Parent
 local Component = require(Parent.PlayerContextualMenu).Component
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
-local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local ResponsiveModule = require(Parent.Responsive)
 local MemoFunction = ReactModule.memo
 local ConvertUserPresenceTypeToStringFunction = require(Parent.SocialCommon).Utils.convertUserPresenceTypeToString
 local Images = UIBloxModule.App.ImageSet.Images
 local Interactable = UIBloxModule.Core.Control.Interactable
-local UseEffectFunction = ReactModule.useEffect
 local UseIsInExperienceModule = require(AppChat.Hooks.useIsInExperience)
 local NewResult = require(AppChat.Logger):new(script.Name)
-local NetworkingFriendsModule = require(AppChat.Http.NetworkingFriends)
 local _ = require(AppChat.types)
 local UseGetFriendshipStatusFunction = require(Parent.FriendsHydrationReact).useGetFriendshipStatus
 local FFlagAppChatPresenceStoreMigrationModule = require(AppChat.Flags.FFlagAppChatPresenceStoreMigration)
-local FFlagAppChatMigrateFriendshipStatusesModule = require(AppChat.Flags.FFlagAppChatMigrateFriendshipStatuses)
 local FFlagSkipBlockModal = require(Parent.SharedFlags).FFlagSkipBlockModal
 local UseGetPresenceByUserId = if FFlagAppChatPresenceStoreMigrationModule then require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId else nil
 
 function PlayerContextualMenuWrapper(p1)
-	-- upvalues: UseDispatchFunction (copy), ResponsiveModule (copy), FFlagAppChatPresenceStoreMigrationModule (copy), UseGetPresenceByUserId (copy), UseSelectorFunction (copy), ConvertUserPresenceTypeToStringFunction (copy), FFlagAppChatMigrateFriendshipStatusesModule (copy), UseGetFriendshipStatusFunction (copy), UseEffectFunction (copy), NetworkingFriendsModule (copy), UseIsInExperienceModule (copy), ReactModule (copy), Interactable (copy), Component (copy), NewResult (copy), FFlagSkipBlockModal (copy), Images (copy)
-	local UseDispatchResult = UseDispatchFunction()
+	-- upvalues: ResponsiveModule (copy), FFlagAppChatPresenceStoreMigrationModule (copy), UseGetPresenceByUserId (copy), UseSelectorFunction (copy), ConvertUserPresenceTypeToStringFunction (copy), UseGetFriendshipStatusFunction (copy), UseIsInExperienceModule (copy), ReactModule (copy), Interactable (copy), Component (copy), NewResult (copy), FFlagSkipBlockModal (copy), Images (copy)
 	local UseBreakpointXOrSmallerResult = ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small)
 	local Config = nil
 	
@@ -48,18 +43,6 @@ function PlayerContextualMenuWrapper(p1)
 			status = ConvertUserPresenceTypeToStringFunction(UseSelectorResultEntry.userPresenceType)
 		} else nil
 	end
-	local UseGetFriendshipStatusResult = nil
-	if FFlagAppChatMigrateFriendshipStatusesModule then
-		UseGetFriendshipStatusResult = UseGetFriendshipStatusFunction(p1.participantId)
-	else
-		UseGetFriendshipStatusResult = UseSelectorFunction(function(p2)
-			return p2.ChatAppReducer.Friends.friendshipStatus
-		end)[p1.participantId]
-		UseEffectFunction(function()
-			-- upvalues: UseDispatchResult (copy), NetworkingFriendsModule (upval), p1 (copy)
-			UseDispatchResult(NetworkingFriendsModule.GetExtendedFriendshipStatus.API({ targetUserId = p1.participantId }))
-		end, { p1.participantId })
-	end
 	return ReactModule.createElement(Interactable, {
 		Size = UDim2.new(1, 0, 1, 0),
 		BackgroundTransparency = 1,
@@ -71,7 +54,7 @@ function PlayerContextualMenuWrapper(p1)
 			enableExperienceCTAs = not UseIsInExperienceModule(),
 			subjectPresence = Config,
 			subjectUserId = p1.participantId,
-			robloxFriendshipStatus = UseGetFriendshipStatusResult,
+			robloxFriendshipStatus = UseGetFriendshipStatusFunction(p1.participantId),
 			closeCentralOverlayThunk = function() end,
 			onReportActivated = p1.openReportUser and function()
 				-- upvalues: NewResult (upval), p1 (copy)

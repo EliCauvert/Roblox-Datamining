@@ -1,7 +1,10 @@
 ﻿local Parent = script:FindFirstAncestor("AppChat").Parent
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local CryoModule = require(Parent.Cryo)
-local StandardizedFields = { "addSessionInfo", "addOSInfo" }
+local StandardizedFields = {
+	Enum.TelemetryStandardizedField.AddSessionInfo,
+	Enum.TelemetryStandardizedField.AddOsInfo
+}
 
 local function _(_, p1)
 	return {

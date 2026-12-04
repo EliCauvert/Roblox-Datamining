@@ -20,7 +20,10 @@ return function(CustomFields)
 		DiscoveryEventErrorLogger.reportError("InExperienceDetailsPromptOpenedInvalidInterface", StrictInterfaceResultResult2)
 	end
 	TelemetryService:LogEvent(config, {
-		standardizedFields = { "addUniverseId", "addOSInfo" },
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddUniverseId,
+			Enum.TelemetryStandardizedField.AddOsInfo
+		},
 		customFields = CustomFields
 	})
 end

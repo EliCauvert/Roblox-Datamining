@@ -1,6 +1,9 @@
 ﻿local TelemetryService = game:GetService("TelemetryService")
 local _ = require(script:FindFirstAncestor("GameCollections").Parent.DiscoveryTypes)
-local StandardizedFields = { "addOSInfo", "addSessionInfo", "addSessionId" }
+local StandardizedFields = {
+	Enum.TelemetryStandardizedField.AddOsInfo,
+	Enum.TelemetryStandardizedField.AddSessionInfo
+}
 local config = {
 	eventName = "TileSkipped",
 	description = "This is fired when a tile render gets skipped.",

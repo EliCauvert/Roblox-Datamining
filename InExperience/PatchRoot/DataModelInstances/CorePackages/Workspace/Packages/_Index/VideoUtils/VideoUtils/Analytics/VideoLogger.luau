@@ -55,8 +55,8 @@ return {
 		end
 		TelemetryService:LogEvent(CryoModule.Dictionary.join(config, { eventContext = EventContext }), {
 			standardizedFields = {
-				"addSessionInfo",
-				LoggingProtocolModule.StandardizedFields.addOsInfo
+				Enum.TelemetryStandardizedField.AddSessionInfo,
+				Enum.TelemetryStandardizedField.AddOsInfo
 			},
 			customFields = CryoModule.Dictionary.join(p1, {
 				videoEngagementEventType = VideoEngagementEvents.VIDEO_ACTION,

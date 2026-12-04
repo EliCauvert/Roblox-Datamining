@@ -1,14 +1,16 @@
-﻿local Parent = script:FindFirstAncestor("Groups").Parent
+﻿local Groups = script:FindFirstAncestor("Groups")
+local Parent = Groups.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local UseCloseWithBackButtonFunction = require(Parent.AppBlox).useCloseWithBackButton
 local CompositionTags = require(Parent.AppComposition).CompositionTags
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
+local ConstantsModule = require(Groups.Common.constants)
 local GroupHeaderSkeletonModule = require(script.Parent.GroupHeaderSkeleton)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), UseCloseWithBackButtonFunction (copy), FoundationModule (copy), SduiSharedUtilitiesModule (copy), CompositionTags (copy), AppPage (copy), GroupHeaderSkeletonModule (copy)
+	-- upvalues: ReactModule (copy), UseCloseWithBackButtonFunction (copy), FoundationModule (copy), SduiSharedUtilitiesModule (copy), CompositionTags (copy), AppPage (copy), GroupHeaderSkeletonModule (copy), ConstantsModule (copy)
 	local OnCloseActivatedFunction = p1.onCloseActivated
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: OnCloseActivatedFunction (copy)
@@ -16,6 +18,7 @@ return ReactModule.memo(function(p1)
 			OnCloseActivatedFunction()
 		end
 	end, { OnCloseActivatedFunction })
+	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		testId = "GroupPageFrame",
@@ -36,6 +39,7 @@ return ReactModule.memo(function(p1)
 				scrollingFrameRef = p1.scrollingFrameRef,
 				layout = {
 					FillDirection = Enum.FillDirection.Vertical,
+					HorizontalAlignment = Enum.HorizontalAlignment.Center,
 					SortOrder = Enum.SortOrder.LayoutOrder
 				},
 				scroll = {
@@ -58,8 +62,16 @@ return ReactModule.memo(function(p1)
 					LayoutOrder = 2,
 					tag = "size-full-0 auto-y",
 					testId = "GroupPageFrame.Content",
-					padding = Vector2.new(FoundationModule.Hooks.useTokens().Size.Size_800, 0)
-				}, p1.children)
+					padding = Vector2.new(UseTokensResult.Size.Size_800, 0),
+					sizeConstraint = {
+						MaxSize = Vector2.new(ConstantsModule.COMMUNITY_CONTENT_MAX_WIDTH + 2 * UseTokensResult.Size.Size_800, 1e999)
+					}
+				}, {
+					Clip = ReactModule.createElement(FoundationModule.View, {
+						tag = "size-full-0 auto-y clip",
+						testId = "GroupPageFrame.Content.Clip"
+					}, p1.children)
+				})
 			}),
 			Snackbar = if p1.snackbar then ReactModule.createElement(FoundationModule.View, {
 				tag = "position-top-center anchor-top-center auto-xy padding-top-large",

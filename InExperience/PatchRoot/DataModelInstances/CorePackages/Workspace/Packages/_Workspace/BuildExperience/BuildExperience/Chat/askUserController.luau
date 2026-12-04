@@ -150,6 +150,7 @@ return function(p4, p5, p6, Callback)
 	local AnswerFlow = nil
 	local OnAnswerSelectedImpl = nil
 	local OnAnswerConfirmedImpl = nil
+	local OnAnswerBackImpl = nil
 	
 	local function setAnswerFlow(Value)
 		-- upvalues: FFlagBuildExperienceAnswerFormModule (upval), AnswerFlow (ref)
@@ -166,7 +167,7 @@ return function(p4, p5, p6, Callback)
 	end
 	
 	local function setCurrentAnswerStackPrompt(p7)
-		-- upvalues: AnswerFlow (ref), p6 (copy), buildOptimisticAskUserTool (upval), OnAnswerSelectedImpl (ref), OnAnswerConfirmedImpl (ref)
+		-- upvalues: AnswerFlow (ref), p6 (copy), buildOptimisticAskUserTool (upval), OnAnswerSelectedImpl (ref), OnAnswerConfirmedImpl (ref), FFlagBuildExperienceAnswerFormModule (upval), OnAnswerBackImpl (ref)
 		local AnswerFlow1 = AnswerFlow
 		
 		if p7 == nil then
@@ -177,7 +178,7 @@ return function(p4, p5, p6, Callback)
 			return
 		elseif AnswerFlow1 ~= nil then
 			p6.setAskUserTool((buildOptimisticAskUserTool(AnswerFlow1)))
-			p6.setAnswerAction(AnswerFlow1.toolCallId, OnAnswerSelectedImpl, OnAnswerConfirmedImpl)
+			p6.setAnswerAction(AnswerFlow1.toolCallId, OnAnswerSelectedImpl, OnAnswerConfirmedImpl, if FFlagBuildExperienceAnswerFormModule then OnAnswerBackImpl else nil)
 		end
 	end
 	
@@ -220,7 +221,7 @@ return function(p4, p5, p6, Callback)
 	local ToolCallId = nil
 	local v3 = false
 	
-	local function v43(p7): boolean
+	local function v44(p7): boolean
 		-- upvalues: StudioAskUserTool (upval), getSubmittedToolCallIds (copy), v3 (ref), Debug (upval), SessionId (ref), ToolCallId (ref), setCurrentAnswerStackPrompt (copy), setAnswerFlow (copy), GetToolCallOrderFunction (upval), FFlagBuildExperienceAnswerFormModule (upval), SignalsModule (upval)
 		local QuestionsInTurnState, QuestionsInTurnState2, _, QuestionsInTurnState4, QuestionsInTurnState5 = StudioAskUserTool.findQuestionsInTurnState(p7, getSubmittedToolCallIds())
 		
@@ -404,6 +405,22 @@ return function(p4, p5, p6, Callback)
 		end
 	end
 	
+	OnAnswerBackImpl = function()
+		-- upvalues: AnswerFlow (ref), p6 (copy), buildOptimisticAskUserTool (upval), Debug (upval)
+		local OptimisticAskUserTool = AnswerFlow
+		
+		if OptimisticAskUserTool ~= nil and not OptimisticAskUserTool.submitted and OptimisticAskUserTool.currentIndex > 1 then
+			OptimisticAskUserTool.currentIndex -= 1
+			p6.setAskUserTool((buildOptimisticAskUserTool(OptimisticAskUserTool)))
+			Debug.log("info", "ask_user went back to previous question", {
+				toolCallId = OptimisticAskUserTool.toolCallId,
+				questionIndex = OptimisticAskUserTool.currentIndex
+			})
+			
+			return
+		end
+	end
+	
 	local function commitCurrentSelectionAndAdvance(AnswerFlow)
 		-- upvalues: p6 (copy), buildOptimisticAskUserTool (upval), FFlagBuildExperienceAnswerFormModule (upval), submitAskUserResponses (copy)
 		local Flag = nil
@@ -464,13 +481,38 @@ return function(p4, p5, p6, Callback)
 	end
 	
 	OnAnswerConfirmedImpl = function()
-		-- upvalues: AnswerFlow (ref), Debug (upval), commitCurrentSelectionAndAdvance (copy)
+		-- upvalues: AnswerFlow (ref), FFlagBuildExperienceAnswerFormModule (upval), Debug (upval), commitCurrentSelectionAndAdvance (copy)
 		local OptimisticAskUserTool = AnswerFlow
 		
 		if OptimisticAskUserTool == nil or OptimisticAskUserTool.submitted then return end
 		local Question = OptimisticAskUserTool.questions[OptimisticAskUserTool.currentIndex]
 		
-		if Question == nil or Question.responseType ~= "multi_select" then return end
+		if FFlagBuildExperienceAnswerFormModule then
+			local Selection = OptimisticAskUserTool.selections[OptimisticAskUserTool.currentIndex]
+			local CountOptions = 0
+			
+			if Selection ~= nil then
+				if Selection.options == nil then
+					if Selection.option ~= nil then
+						CountOptions = 1
+					end
+				else
+					CountOptions = #Selection.options
+				end
+			end
+			if Question ~= nil and CountOptions ~= 0 then
+				Debug.log("info", "ask_user selection confirmed", {
+					toolCallId = OptimisticAskUserTool.toolCallId,
+					questionId = Question.id,
+					questionIndex = OptimisticAskUserTool.currentIndex,
+					selectedCount = CountOptions
+				})
+				commitCurrentSelectionAndAdvance(OptimisticAskUserTool)
+				
+				return
+			end
+			return
+		elseif Question == nil or Question.responseType ~= "multi_select" then return end
 		local Selection = OptimisticAskUserTool.selections[OptimisticAskUserTool.currentIndex]
 		local Options = if Selection == nil then nil else Selection.options
 		
@@ -534,8 +576,8 @@ return function(p4, p5, p6, Callback)
 	
 	return {
 		syncAnswerStack = function(p9): boolean
-			-- upvalues: v43 (copy), Flag (ref)
-			if v43(p9) then
+			-- upvalues: v44 (copy), Flag (ref)
+			if v44(p9) then
 				Flag = true
 				
 				return true

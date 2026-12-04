@@ -30,7 +30,10 @@ return function(EncryptedTrackingData, TileType, ClickoutUrl)
 		DiscoveryEventErrorLogger.reportError("AdClickoutInvalidInterface", StrictInterfaceResultResult2)
 	end
 	TelemetryService:LogEvent(config, {
-		standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddSessionInfo,
+			Enum.TelemetryStandardizedField.AddOsInfo
+		},
 		customFields = CustomFields,
 		legacyOverrideTargetForEventIngest = GetPlatformTargetFunction()
 	})

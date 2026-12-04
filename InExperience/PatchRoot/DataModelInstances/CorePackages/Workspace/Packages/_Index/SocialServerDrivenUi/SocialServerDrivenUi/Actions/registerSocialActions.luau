@@ -6,11 +6,10 @@ local GetSduiActionHandlerRegistryFunction = SduiCoreSystemModule.getSduiActionH
 local FFlagLuaAppSduiVerificationUpsellActions = require(Parent.SharedFlags).FFlagLuaAppSduiVerificationUpsellActions
 local FFlagEditProfileFramesEnabled = require(Parent.SharedFlags).FFlagEditProfileFramesEnabled
 local FFlagAddSDUIEditProfileFramesAction = require(Parent.SharedFlags).FFlagAddSDUIEditProfileFramesAction
-local FFlagAppChatConversationTrustedFriendUpsellBanner = require(Parent.SharedFlags).FFlagAppChatConversationTrustedFriendUpsellBanner
 local FFlagLuaAppExperienceLeaderboardSeeAllEnabled = require(Parent.SharedFlags).FFlagLuaAppExperienceLeaderboardSeeAllEnabled
 
 return function()
-	-- upvalues: SduiActionType (copy), FFlagLuaAppSduiVerificationUpsellActions (copy), SocialServerDrivenUi (copy), FFlagEditProfileFramesEnabled (copy), FFlagAddSDUIEditProfileFramesAction (copy), FFlagAppChatConversationTrustedFriendUpsellBanner (copy), FFlagLuaAppExperienceLeaderboardSeeAllEnabled (copy), GetSduiActionHandlerRegistryFunction (copy)
+	-- upvalues: SduiActionType (copy), FFlagLuaAppSduiVerificationUpsellActions (copy), SocialServerDrivenUi (copy), FFlagEditProfileFramesEnabled (copy), FFlagAddSDUIEditProfileFramesAction (copy), FFlagLuaAppExperienceLeaderboardSeeAllEnabled (copy), GetSduiActionHandlerRegistryFunction (copy)
 	GetSduiActionHandlerRegistryFunction().registerActionHandlerConfigs({
 		[SduiActionType.OpenFacialAgeEstimation] = if FFlagLuaAppSduiVerificationUpsellActions then nil else {
 			lazyHandler = function()
@@ -49,19 +48,19 @@ return function()
 				return require(SocialServerDrivenUi.Actions.SduiOpenProfileFramesEditorAction)
 			end
 		} else nil,
-		[SduiActionType.OpenTrustedFriendsUpsellModal] = if FFlagAppChatConversationTrustedFriendUpsellBanner then {
+		[SduiActionType.OpenTrustedFriendsUpsellModal] = {
 			lazyHandler = function()
 				-- upvalues: SocialServerDrivenUi (upval)
 				return require(SocialServerDrivenUi.Actions.SduiOpenTrustedFriendsUpsellModalAction)
 			end
-		} else nil,
-		[SduiActionType.RecordPartyChatConversationUpsellAcknowledgement] = if FFlagAppChatConversationTrustedFriendUpsellBanner then {
+		},
+		[SduiActionType.RecordPartyChatConversationUpsellAcknowledgement] = {
 			skipUnifiedLogging = true,
 			lazyHandler = function()
 				-- upvalues: SocialServerDrivenUi (upval)
 				return require(SocialServerDrivenUi.Actions.SduiRecordPartyChatConversationUpsellAcknowledgementAction)
 			end
-		} else nil,
+		},
 		[SduiActionType.OpenExperienceLeaderboardSeeAll] = if FFlagLuaAppExperienceLeaderboardSeeAllEnabled then {
 			lazyHandler = function()
 				-- upvalues: SocialServerDrivenUi (upval)

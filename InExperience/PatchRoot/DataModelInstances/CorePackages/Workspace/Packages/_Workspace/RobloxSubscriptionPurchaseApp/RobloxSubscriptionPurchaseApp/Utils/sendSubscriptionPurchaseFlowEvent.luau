@@ -6,8 +6,7 @@ function sendSubscriptionPurchaseFlowEvent(p1)
 	-- upvalues: Default (copy), SubscriptionPurchaseFlowTelemetryModule (copy)
 	Default:logRobloxTelemetryEvent(SubscriptionPurchaseFlowTelemetryModule.SubscriptionPurchaseFlowEvent, {
 		Default.StandardizedFields.addOsInfo,
-		Default.StandardizedFields.addSessionId,
-		"addSessionInfo"
+		Enum.TelemetryStandardizedField.AddSessionInfo
 	}, p1)
 end
 

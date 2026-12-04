@@ -4,6 +4,7 @@ local FoundationModule = require(Parent.Foundation)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiComponentType = SduiCoreSystemModule.SduiComponentType
 local SduiParsers = SduiCoreSystemModule.SduiParsers
+local TModule = require(Parent.t)
 local ParseBooleanProp = SduiParsers.parseBooleanProp_
 local ParseCallbackProp = SduiParsers.parseCallbackProp_
 local ParseColorTokenProp = SduiParsers.parseColorTokenProp_
@@ -20,11 +21,13 @@ local FFlagSduiFoundationRatingModule = require(SduiFoundation.Flags.FFlagSduiFo
 local FFlagSduiFoundationStatusBadgeModule = require(SduiFoundation.Flags.FFlagSduiFoundationStatusBadge)
 local FFlagSduiFoundationStatusIndicatorModule = require(SduiFoundation.Flags.FFlagSduiFoundationStatusIndicator)
 local FFlagMigrateSduiButton = require(Parent.SharedFlags).FFlagMigrateSduiButton
+local FFlagMigrateSduiChip = require(Parent.SharedFlags).FFlagMigrateSduiChip
 local FFlagMigrateSduiIcon = require(Parent.SharedFlags).FFlagMigrateSduiIcon
 local FFlagMigrateSduiSkeleton = require(Parent.SharedFlags).FFlagMigrateSduiSkeleton
+local FFlagSduiChipAccessoryProps = require(Parent.SharedFlags).FFlagSduiChipAccessoryProps
 
 return function()
-	-- upvalues: SduiComponentType (copy), FFlagMigrateSduiButton (copy), SduiFoundation (copy), ParseVector2Prop (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseIconProp (copy), ParseNumberProp (copy), ParseBooleanProp (copy), ParseIntegerProp (copy), ParseCallbackProp (copy), ParseUDim2Prop (copy), ParseStringProp (copy), ParseUDimProp (copy), FFlagSduiFoundationFloatingBannerModule (copy), FFlagMigrateSduiIcon (copy), ParseColorTokenProp (copy), FFlagSduiFoundationRatingModule (copy), FFlagMigrateSduiSkeleton (copy), FFlagSduiFoundationStatusBadgeModule (copy), FFlagSduiFoundationStatusIndicatorModule (copy)
+	-- upvalues: SduiComponentType (copy), FFlagMigrateSduiButton (copy), SduiFoundation (copy), ParseVector2Prop (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseIconProp (copy), ParseNumberProp (copy), ParseBooleanProp (copy), ParseIntegerProp (copy), ParseCallbackProp (copy), ParseUDim2Prop (copy), ParseStringProp (copy), ParseUDimProp (copy), FFlagMigrateSduiChip (copy), FFlagSduiChipAccessoryProps (copy), TModule (copy), FFlagSduiFoundationFloatingBannerModule (copy), FFlagMigrateSduiIcon (copy), ParseColorTokenProp (copy), FFlagSduiFoundationRatingModule (copy), FFlagMigrateSduiSkeleton (copy), FFlagSduiFoundationStatusBadgeModule (copy), FFlagSduiFoundationStatusIndicatorModule (copy)
 	return {
 		[SduiComponentType.Button] = if FFlagMigrateSduiButton then {
 			getLazyComponent = function()
@@ -52,6 +55,33 @@ return function()
 				width = ParseUDimProp,
 				zIndex = ParseNumberProp
 			}
+		} else nil,
+		[SduiComponentType.Chip] = if FFlagMigrateSduiChip then {
+			getLazyComponent = function()
+				-- upvalues: SduiFoundation (upval)
+				return require(SduiFoundation.Components.SduiChip)
+			end,
+			propParsers = {
+				anchorPoint = ParseVector2Prop,
+				layoutOrder = ParseIntegerProp,
+				position = ParseUDim2Prop,
+				text = ParseStringProp,
+				leadingIconName = ParseStringProp,
+				leadingIconVariant = GetLuaTableEnumParserFunction(FoundationModule.Enums.IconVariant, "string"),
+				leadingIsCircular = ParseBooleanProp,
+				leadingOnActivated = ParseCallbackProp,
+				trailingIconName = ParseStringProp,
+				trailingIconVariant = GetLuaTableEnumParserFunction(FoundationModule.Enums.IconVariant, "string"),
+				trailingIsCircular = ParseBooleanProp,
+				trailingOnActivated = ParseCallbackProp,
+				onActivated = ParseCallbackProp,
+				isChecked = ParseBooleanProp,
+				size = GetLuaTableEnumParserFunction(FoundationModule.Enums.ChipSize, "string")
+			},
+			propInterface = if FFlagSduiChipAccessoryProps then {
+				leading = TModule.optional(TModule.table),
+				trailing = TModule.optional(TModule.table)
+			} else nil
 		} else nil,
 		[SduiComponentType.FloatingBanner] = if FFlagSduiFoundationFloatingBannerModule then {
 			getLazyComponent = function()
