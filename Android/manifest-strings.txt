@@ -1,3 +1,4 @@
+*/*
 /.*/bundles/..*
 /.*/catalog/..*
 /.*/communities/..*
@@ -15,7 +16,7 @@
 :isolate
 :personaIsolate
 16
-2.748.1527
+2.749.1425
 9.0.0
 action
 activity
@@ -42,7 +43,11 @@ android.hardware.type.pc
 android.intent.action.BOOT_COMPLETED
 android.intent.action.DIAL
 android.intent.action.INSERT
+android.intent.action.LOCALE_CHANGED
 android.intent.action.MAIN
+android.intent.action.OPEN_DOCUMENT
+android.intent.action.TIME_SET
+android.intent.action.TIMEZONE_CHANGED
 android.intent.action.VIEW
 android.intent.category.BROWSABLE
 android.intent.category.DEFAULT
@@ -115,7 +120,7 @@ application
 authorities
 autoVerify
 backend:com.google.android.datatransport.cct.CctBackendFactory
-base,personasdk
+base,personasdk,webrtcsdk
 ca-app-pub-6934957019599250~2990093015
 category
 cct
@@ -157,6 +162,8 @@ com.google.android.gms.games.version
 com.google.android.gms.measurement.AppMeasurementJobService
 com.google.android.gms.measurement.AppMeasurementReceiver
 com.google.android.gms.measurement.AppMeasurementService
+com.google.android.gms.metadata.MODULE_DEPENDENCIES
+com.google.android.gms.metadata.ModuleDependencies
 com.google.android.gms.permission.AD_ID
 com.google.android.gms.version
 com.google.android.libraries.ads.mobile.sdk.common.AdActivity
@@ -195,10 +202,6 @@ com.roblox.client.fileprovider
 com.roblox.client.firebaseinitprovider
 com.roblox.client.gmasdk.isolate.init
 com.roblox.client.gmasdk.isolate.sandbox.GmaWebViewInitializerProvider
-com.roblox.client.gmasdk.isolate.sandbox.LocalNativeAdActivity
-com.roblox.client.gmasdk.isolate.sandbox.LocalNativeAdService
-com.roblox.client.gmasdk.isolate.sandbox.RemoteNativeAdActivity
-com.roblox.client.gmasdk.isolate.sandbox.RemoteNativeAdService
 com.roblox.client.gmasdk.rewarded.LocalRewardedAdActivity
 com.roblox.client.gmasdk.rewarded.LocalRewardedAdService
 com.roblox.client.gmasdk.rewarded.RemoteRewardedAdActivity
@@ -233,6 +236,7 @@ com.roblox.client.startup.LauncherAliasClassic
 com.roblox.client.startup.LauncherAliasHalloween2026
 com.roblox.client.startup.LauncherAliasMain
 com.roblox.client.startup.MainGameActivity
+com.roblox.client.widgets.friends.FriendsWidgetProvider
 com.roblox.client.widgets.RecentlyPlayedWidgetProvider
 com.samsung.android.mapsagent
 com.samsung.android.mapsagent.permission.READ_APP_INFO
@@ -285,6 +289,7 @@ path
 pathPattern
 pathPrefix
 permission
+photopicker_activity:0:required
 platformBuildVersionCode
 platformBuildVersionName
 priority
