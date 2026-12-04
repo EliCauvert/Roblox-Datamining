@@ -65,7 +65,6 @@ https://images.rbxcdn.com/6c53bf648f0604857c99c44757717012-reaction_wow.png
 https://images.rbxcdn.com/6cf9b4254babdbf7.svg
 https://images.rbxcdn.com/6f4e625484c082ec.png
 https://images.rbxcdn.com/6fabac38f281825a35c31430bc72bd15-banner.png
-https://images.rbxcdn.com/7042dcc868d4d1cc.webp
 https://images.rbxcdn.com/763c889eba6cd87b24f5e60df77bb406-guilded_spotlight.png
 https://images.rbxcdn.com/778174c9f89a8b03.png
 https://images.rbxcdn.com/7848b1fcc93c818196e84dbe20054111-premium_xmas_large.svg
@@ -94,6 +93,7 @@ https://images.rbxcdn.com/a157d1faf0499409.webp
 https://images.rbxcdn.com/a3f93b5017745e3f.png
 https://images.rbxcdn.com/a45a2c4db559f443613c4b3ee06cbe7d-glint_vfx.png
 https://images.rbxcdn.com/a52871834c02d5fc.svg
+https://images.rbxcdn.com/a6da136297107110.webp
 https://images.rbxcdn.com/a96eeb8619c461a2.jpg
 https://images.rbxcdn.com/acf70d53171c9eef23d5173c027b8cb1-economy_medium_light.svg
 https://images.rbxcdn.com/ad04db0ff2f6536c.jpg

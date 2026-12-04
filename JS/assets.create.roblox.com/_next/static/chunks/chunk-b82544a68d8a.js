@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "38201952-9f9e-4c9a-9e4c-0c9b78e772c2")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "8c92173e-45ea-348d-50ee-664c1e3b209c")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 678863, 434925, e => {
@@ -970,6 +970,17 @@
                     }, a)
                 },
                 breadcrumbType: D.f.AnalyticsVideoService
+            },
+            "badge-service": {
+                displayName: e => {
+                    let {
+                        translate: a
+                    } = e;
+                    return R({
+                        key: S.md.title.key
+                    }, a)
+                },
+                breadcrumbType: D.f.AnalyticsBadgeService
             },
             "generative-ai": {
                 displayName: e => {
@@ -2303,5 +2314,5 @@
     }], 634877)
 }]);
 
-//# debugId=38201952-9f9e-4c9a-9e4c-0c9b78e772c2
-//# sourceMappingURL=0b45fxydf0de_.js.map
+//# debugId=8c92173e-45ea-348d-50ee-664c1e3b209c
+//# sourceMappingURL=1fqk--0qj7sb2.js.map

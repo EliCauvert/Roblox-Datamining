@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "8ad7b0e7-e9a8-9628-5c69-caef63ec3918")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "262bbf18-6ecf-50e0-4756-0051c13cc6e1")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 649499, e => {
@@ -186,210 +186,209 @@
             pathPattern: /\/analytics\/text-to-speech/,
             title: (0, t.Q)("Heading.TextToSpeech", a.f.Navigation)
         },
-        b = {
+        P = {
             path: "/analytics/video-service",
             pathPattern: /\/analytics\/video-service/,
             title: (0, t.Q)("Heading.VideoService", a.f.Navigation)
         },
-        P = {
+        b = {
+            path: "/analytics/badge-service",
+            pathPattern: /\/analytics\/badge-service/,
+            title: (0, t.Q)("Heading.BadgeService", a.f.Navigation)
+        },
+        w = {
             path: "/monetization/creator-rewards",
             pathPattern: /\/monetization\/creator-rewards/,
             title: (0, t.Q)("Heading.CreatorRewards", a.f.Navigation),
             group: n
         },
-        w = {
+        x = {
             path: "/monetization/roblox-plus",
             pathPattern: /\/monetization\/roblox-plus/,
             title: (0, t.Q)("Heading.RobloxPlusDeveloperProgram", a.f.Navigation),
             group: n
         },
-        x = {
+        C = {
             path: "/analytics/performance",
             pathPattern: /\/analytics\/performance/,
             title: (0, t.Q)("Heading.Performance", a.f.Navigation)
         },
-        C = {
+        A = {
             path: "/analytics/crashes",
             pathPattern: /\/analytics\/crashes/,
             title: (0, t.Q)("Heading.Crashes", a.f.Analytics)
         },
-        A = {
+        k = {
             path: "/analytics/errors",
             pathPattern: /\/analytics\/errors/,
             title: (0, t.Q)("Heading.ErrorReport", a.f.Navigation)
         },
-        k = {
+        I = {
             path: "/analytics/audience",
             pathPattern: /\/analytics\/audience/,
             title: (0, t.Q)("Heading.Demographics", a.f.Navigation)
         },
-        I = {
+        N = {
             path: "/analytics/economy",
             pathPattern: /\/analytics\/economy/,
             title: (0, t.Q)("Heading.Economy", a.f.Navigation)
         },
-        N = {
+        S = {
             path: "/analytics/funnels",
             pathPattern: /\/analytics\/funnels/,
             title: (0, t.Q)("Heading.Funnels", a.f.Navigation)
         },
-        S = {
+        G = {
             path: "/analytics/explore",
             pathPattern: /\/analytics\/explore/,
             title: (0, t.Q)("Heading.Explore", a.f.Navigation)
         },
-        G = {
+        H = {
             path: "/analytics/dashboards",
             pathPattern: /\/analytics\/dashboards/,
             title: (0, t.Q)("Heading.CustomDashboards", a.f.Navigation)
         },
-        H = {
+        E = {
             path: "/analytics/retention",
             pathPattern: /\/analytics\/retention/,
             title: (0, t.Q)("Heading.Retention", a.f.Navigation)
         },
-        E = {
+        Q = {
             path: "/analytics/engagement",
             pathPattern: /\/analytics\/engagement/,
             title: (0, t.Q)("Heading.Engagement", a.f.Navigation)
         },
-        Q = {
+        M = {
             path: "/analytics/acquisition",
             pathPattern: /\/analytics\/acquisition/,
             title: (0, t.Q)("Heading.Acquisition", a.f.Navigation),
             group: i
         },
-        M = {
+        R = {
             path: "/analytics/acquisition?tab=homeRecommendations",
             pathPattern: /\/analytics\/acquisition\?tab=homeRecommendations/,
             title: (0, t.Q)("Heading.Acquisition", a.f.Navigation),
             group: i
         },
-        R = {
+        F = {
             path: "/analytics/custom",
             pathPattern: /\/analytics\/custom/,
             title: (0, t.Q)("Heading.CustomEvents", a.f.Navigation)
         },
-        F = {
+        j = {
             path: "/analytics/journeys",
             pathPattern: /\/analytics\/journeys/,
             title: (0, t.Q)("Heading.Journeys", a.f.Navigation)
         },
-        j = {
+        T = {
             path: "/analytics/journeys/create",
             pathPattern: /\/analytics\/journeys\/create/,
             title: (0, t.Q)("Heading.JourneyEventsConfigCreate", a.f.Navigation)
         },
-        T = {
+        U = {
             path: "/analytics/journeys/edit",
             pathPattern: /\/analytics\/journeys\/edit/,
             title: (0, t.Q)("Heading.JourneyEventsConfigCreate", a.f.Navigation)
         },
-        U = {
+        D = {
             path: "/analytics/journeys/view",
             pathPattern: /\/analytics\/journeys\/view/,
             title: (0, t.Q)("Heading.Journeys", a.f.Navigation)
         },
-        D = {
+        q = {
             path: "/feedback",
             pathPattern: /\/feedback/,
             title: (0, t.Q)("Heading.Feedback", a.f.PlayerFeedback)
         },
-        q = {
+        O = {
             path: "/configs/history",
             pathPattern: /\/configs\/history/,
             title: (0, t.Q)("Heading.ConfigsHistory", a.f.Navigation),
             titleOverrideForIAM2: (0, t.Q)("Heading.ConfigHistory", a.f.Navigation)
         },
-        O = {
+        z = {
             path: "/configs",
             pathPattern: /\/configs(?!\/)/,
             title: (0, t.Q)("Heading.Configs", a.f.Navigation)
         },
-        z = {
+        B = {
             path: "/configs/config-create",
             pathPattern: /\/configs\/config-create/,
             title: (0, t.Q)("Heading.ConfigCreate", a.f.Navigation)
         },
-        B = {
+        L = {
             path: "/alerts",
             pathPattern: /\/alerts(?!\/)/,
             title: (0, t.Q)("Heading.Alerts", a.f.Navigation)
         },
-        L = {
+        _ = {
             path: "/alerts/create",
             pathPattern: /\/alerts\/create/,
             title: (0, t.Q)("Heading.CreateAlert", a.f.ExperienceAlerts)
         },
-        _ = {
+        V = {
             path: "/alerts",
             pathPattern: /\/alerts\/\d+\/configure$/,
             title: (0, t.Q)("Heading.ConfigureAlert", a.f.Navigation)
         },
-        V = {
+        X = {
             path: "/matchmaking",
             pathPattern: /\/matchmaking/,
             title: (0, t.Q)("Heading.CustomMatchmaking", a.f.Matchmaking)
         },
-        X = {
+        K = {
             path: "/monetization/commerce",
             pathPattern: /\/monetization\/commerce/,
             title: (0, t.Q)("Heading.Commerce", a.f.Navigation),
             group: n
         },
-        K = {
+        J = {
             path: "/analytics/assistant",
             pathPattern: /\/analytics\/assistant/,
             title: (0, t.Q)("Heading.Assistant", a.f.Analytics)
         },
-        J = {
+        W = {
             path: "/analytics/agent",
             pathPattern: /\/analytics\/agent/,
             title: (0, t.Q)("Heading.Assistant", a.f.Analytics)
         },
-        W = {
+        Y = {
             path: "/analytics/ai-chat",
             pathPattern: /\/analytics\/ai-chat/,
             title: (0, t.Q)("Heading.Assistant", a.f.Analytics)
         },
-        Y = {
+        $ = {
             path: "/experiments/experiment-create",
             pathPattern: /\/experiments\/experiment-create/,
             title: (0, t.Q)("Heading.ExperimentsCreate", a.f.Navigation),
             titleOverrideForIAM2: (0, t.o)("Heading.Experimentation"),
             group: r
         },
-        $ = {
+        Z = {
             path: "/recommendation-service",
             pathPattern: /\/recommendation-service/,
             title: (0, t.Q)("Heading.RecommendationService", a.f.Navigation)
         },
-        Z = {
+        ee = {
             path: "/safety/overview",
             pathPattern: /\/safety\/overview/,
             title: (0, t.Q)("Heading.SafetyOverview", a.f.Analytics),
             titleOverrideForIAM2: (0, t.Q)("Heading.Safety", a.f.Navigation)
         },
-        ee = {
+        et = {
             path: "/overview",
             pathPattern: /\/overview(?![/\w])/,
             title: (0, t.Q)("Heading.Overview", a.f.Navigation)
         },
-        et = {
+        ea = {
             path: "/thumbnails",
             pathPattern: /\/places\/\d+\/thumbnails$/,
             title: (0, t.Q)("Heading.Thumbnails", a.f.Navigation)
         },
-        ea = {
+        en = {
             path: "/notifications",
             pathPattern: /\/notifications/,
             title: (0, t.Q)("Heading.Notifications", a.f.Navigation)
-        },
-        en = {
-            path: "/experience-subscriptions",
-            pathPattern: /\/experience-subscriptions/,
-            title: (0, t.Q)("Heading.Subscriptions", a.f.Navigation),
-            group: n
         },
         ei = {
             path: "/analytics/generative-ai",
@@ -403,8 +402,8 @@
             titleOverrideForIAM2: (0, t.Q)("Heading.AvatarCreationTokens", a.f.Navigation),
             group: n
         },
-        es = [M, Q, E, H, n, s, o, c, l, u, d, p, h, g, f, m, v, y, b, ei, P, w, x, C, A, k, I, N, F, j, T, U, S, G, R, K, J, W, D, q, O, z, V, X, Z, ee, i, r, Y, $, et, ea, en, L, _, B, er];
-    e.s(["Q3", 0, J, "l9", 0, W, "g1", 0, _, "PS", 0, L, "rf", 0, B, "ib", 0, i, "xG", 0, K, "gX", 0, k, "kg", 0, er, "is", 0, w, "DH", 0, X, "nu", 0, q, "m2", 0, O, "aQ", 0, C, "c3", 0, ee, "dX", 0, G, "Np", 0, R, "jc", 0, g, "P_", 0, E, "Pu", 0, A, "th", 0, P, "pr", 0, en, "bw", 0, Y, "Ap", 0, r, "Iv", 0, S, "Iw", 0, D, "p_", 0, ei, "jY", 0, f, "Kh", 0, u, "j$", 0, c, "uv", 0, s, "fX", 0, o, "Em", 0, V, "Bt", 0, p, "Vs", 0, m, "du", 0, n, "rJ", 0, ea, "Xe", 0, x, "IQ", 0, h, "pj", 0, $, "vH", 0, I, "Ya", 0, N, "kL", 0, j, "e_", 0, T, "rS", 0, F, "ko", 0, U, "bm", 0, H, "jd", 0, Z, "k7", 0, v, "t", 0, d, "Cu", 0, y, "FO", 0, Q, "N$", 0, M, "D2", 0, b, "xL", 0, function(e) {
+        es = [R, M, Q, E, n, s, o, c, l, u, d, p, h, g, f, m, v, y, P, b, ei, w, x, C, A, k, I, N, S, j, T, U, D, G, H, F, J, W, Y, q, O, z, B, X, K, ee, et, i, r, $, Z, ea, en, _, V, L, er];
+    e.s(["Q3", 0, W, "l9", 0, Y, "g1", 0, V, "PS", 0, _, "rf", 0, L, "ib", 0, i, "xG", 0, J, "gX", 0, I, "kg", 0, er, "md", 0, b, "is", 0, x, "DH", 0, K, "nu", 0, O, "m2", 0, z, "aQ", 0, A, "c3", 0, et, "dX", 0, H, "Np", 0, F, "jc", 0, g, "P_", 0, Q, "Pu", 0, k, "th", 0, w, "bw", 0, $, "Ap", 0, r, "Iv", 0, G, "Iw", 0, q, "p_", 0, ei, "jY", 0, f, "Kh", 0, u, "j$", 0, c, "uv", 0, s, "fX", 0, o, "Em", 0, X, "Bt", 0, p, "Vs", 0, m, "du", 0, n, "rJ", 0, en, "Xe", 0, C, "IQ", 0, h, "pj", 0, Z, "vH", 0, N, "Ya", 0, S, "kL", 0, T, "e_", 0, U, "rS", 0, j, "ko", 0, D, "bm", 0, E, "jd", 0, ee, "k7", 0, v, "t", 0, d, "Cu", 0, y, "FO", 0, M, "N$", 0, R, "D2", 0, P, "xL", 0, function(e) {
         return es.find(t => t.pathPattern.test(e))
     }])
 }, 894854, e => {
@@ -800,7 +799,7 @@
                 credentials: "include",
                 enableMrRouter: !0
             })), v.set(e, t)), t
-        }, b = async e => {
+        }, P = async e => {
             let t = y(e);
             try {
                 await t.userSettingsApiSetGlobalPrivacyControl()
@@ -810,7 +809,7 @@
                     cause: t
                 })
             }
-        }, P = async e => {
+        }, b = async e => {
             let t = y(e);
             try {
                 return await t.userSettingsApiGet({
@@ -951,13 +950,13 @@
                 user: g
             } = (0, G.f)(), f = !!g, m = null != (n = null == c ? void 0 : c.isAdsSellShareDataEnabled) && n, v = null != (i = null == c ? void 0 : c.canUserManageAdsSettings) && i, y = (0, a.useCallback)(e => {
                 window.location.pathname.includes("/my/account") && (e.preventDefault(), window.location.href = p)
-            }, [p]), b = (0, a.useCallback)(e => (0, t.jsx)(k.f, {
+            }, [p]), P = (0, a.useCallback)(e => (0, t.jsx)(k.f, {
                 href: "https://en.help.roblox.com/hc/articles/28943243301780",
                 target: "_blank",
                 rel: "noreferrer",
                 className: h,
                 children: e
-            }), [h]), P = (0, a.useCallback)(e => (0, t.jsx)(k.f, {
+            }), [h]), b = (0, a.useCallback)(e => (0, t.jsx)(k.f, {
                 href: p,
                 className: h,
                 onClick: y,
@@ -995,24 +994,24 @@
                                 let e = [{
                                         opening: "aTagStart",
                                         closing: "aTagEnd",
-                                        content: b
+                                        content: P
                                     }],
                                     t = {
                                         lineBreak: w
                                     };
                                 return o.isGpcDetected ? m ? u(R, e, t) : u(Q, e, t) : u(F, e, t)
                             }
-                            if (!o.isGpcDetected) return v ? x("Body.GpcMissingSettingEligible", P) : u(F, [{
+                            if (!o.isGpcDetected) return v ? x("Body.GpcMissingSettingEligible", b) : u(F, [{
                                 opening: "aTagStart",
                                 closing: "aTagEnd",
-                                content: b
+                                content: P
                             }], {
                                 lineBreak: w
                             });
-                            if (m) return v ? x("Body.GpcDetectedSettingEnabledEligible", P) : u(R, [{
+                            if (m) return v ? x("Body.GpcDetectedSettingEnabledEligible", b) : u(R, [{
                                 opening: "aTagStart",
                                 closing: "aTagEnd",
-                                content: b
+                                content: P
                             }], {
                                 lineBreak: w
                             });
@@ -1020,7 +1019,7 @@
                                 tags: [{
                                     opening: "aTagWithHref",
                                     closing: "aTagEnd",
-                                    content: P
+                                    content: b
                                 }],
                                 args: {
                                     lineBreak: w
@@ -1029,15 +1028,15 @@
                                 tags: [{
                                     opening: "aTagStart",
                                     closing: "aTagEnd",
-                                    content: b
+                                    content: P
                                 }],
                                 args: {
                                     lineBreak: w
                                 }
                             };
-                            if ("signal-with-changes" === o.scenario) return v ? x(M, P) : u(Q, e.tags, e.args);
+                            if ("signal-with-changes" === o.scenario) return v ? x(M, b) : u(Q, e.tags, e.args);
                             let t = v ? M : Q;
-                            return v ? x(t, P) : u(t, e.tags, e.args)
+                            return v ? x(t, b) : u(t, e.tags, e.args)
                         })()
                     })]
                 }), (0, t.jsx)(r.c, {
@@ -1137,7 +1136,7 @@
                             {
                                 isGpcDetected: l
                             } = c;
-                        o && l && await b(n);
+                        o && l && await P(n);
                         let u = !1;
                         if (o) try {
                             let {
@@ -1149,7 +1148,7 @@
                         }
                         let d = !1;
                         if (o) try {
-                            let e = await P(n);
+                            let e = await b(n);
                             d = "Enabled" === e.allowSellShareData
                         } catch (e) {
                             console.error("Failed to get user settings:", e)
@@ -1212,7 +1211,7 @@
                     color: "secondary",
                     component: "span",
                     children: [q, (0, t.jsx)("img", {
-                        src: "".concat("https://assets.create.roblox.com/7e7c15cb49553a0fd421914055dd1b5b0f3b0b44/assets", "/navigation/privacy_icon.png"),
+                        src: "".concat("https://assets.create.roblox.com/b7ed490f5a5f70d82868fe2ed90ad0a0dbfe5f4e/assets", "/navigation/privacy_icon.png"),
                         alt: "",
                         style: {
                             marginLeft: "8px",
@@ -1283,5 +1282,5 @@
     e.s(["Y", 0, e => e.includes("/observability/server-management"), "E", 0, n])
 }]);
 
-//# debugId=8ad7b0e7-e9a8-9628-5c69-caef63ec3918
-//# sourceMappingURL=3d4vezg6ad3a3.js.map
+//# debugId=262bbf18-6ecf-50e0-4756-0051c13cc6e1
+//# sourceMappingURL=2toguv2dp5nzf.js.map

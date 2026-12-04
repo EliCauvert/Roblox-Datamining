@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "4608445e-9c98-8530-daf2-f577d3eb1601")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "9b8e897e-b0f4-c724-f7e0-903403196c76")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 603134, e => {
@@ -13,11 +13,12 @@
         n = e.i(432464),
         r = e.i(910030),
         i = e.i(391855),
-        l = e.i(981498);
-    let s = (0, a.default)(() => e.A(599449).then(e => ((0, l.trackAppShellCounter)("ChatLoad", {
+        l = e.i(778579),
+        s = e.i(981498);
+    let o = (0, a.default)(() => e.A(599449).then(e => (e.setChatEventSender(l.sendEventWithTarget), (0, s.trackAppShellCounter)("ChatLoad", {
             outcome: "loaded"
         }), e), e => {
-            throw (0, l.trackAppShellCounter)("ChatLoad", {
+            throw (0, s.trackAppShellCounter)("ChatLoad", {
                 outcome: "failed"
             }), e
         }), {
@@ -27,7 +28,7 @@
             ssr: !1,
             loading: () => null
         }),
-        o = new r.QueryClient({
+        c = new r.QueryClient({
             defaultOptions: {
                 queries: {
                     retry: !1,
@@ -43,13 +44,13 @@
         } = e;
         return (0, t.jsx)(n.ErrorBoundary, {
             onError: () => {
-                (0, l.trackAppShellCounter)("ChatLoad", {
+                (0, s.trackAppShellCounter)("ChatLoad", {
                     outcome: "crashed"
                 })
             },
             children: (0, t.jsx)(i.QueryClientProvider, {
-                client: o,
-                children: (0, t.jsx)(s, {
+                client: c,
+                children: (0, t.jsx)(o, {
                     showPlayButton: a
                 })
             })
@@ -1436,7 +1437,7 @@
         eJ = e.i(723941),
         ez = e.i(476752),
         eM = e.i(851460),
-        eO = ((r = {}).GameDetails = "game_details", r.Profile = "profile", r.Home = "home", r.Games = "games", r.Avatar = "avatar", r.Catalog = "catalog", r.Friends = "friends", r.ItemDetails = "item_details", r.Navigation = "navigation", r.PlaceId = "placeId", r.UserId = "userId", r.ShareLinks = "share_links", r.Chat = "chat", r.GiftCards = "gift_cards", r.NotificationSettings = "notification_settings", r.AccountInfo = "account_info", r.PrivacySettings = "privacy_settings", r.AppPermissionsSettings = "app_permissions_settings", r.ScreentimeSubsettings = "screentime_subsettings", r.BlockedExperiencesSubsettings = "blocked_experiences_subsettings", r.BlockedUsersSubsettings = "blocked_users_subsettings", r.ExperienceChatSubsettings = "experience_chat_subsettings", r.PartySubsettings = "party_subsettings", r.VoiceSubsettings = "voice_subsettings", r.CommunicationSettings = "communication_settings", r.CommunicationSubsettings = "communication_subsettings", r.TradingInventorySubsettings = "trading_inventory_subsettings", r.PrivateServerSubsettings = "private_server_subsettings", r.FriendsContactsSubsettings = "friends_contacts_subsettings", r.VisibilitySubsettings = "visibility_subsettings", r.ParentalControls = "parental_controls", r.SpendingSettings = "spending_settings", r.RobuxSettings = "robux_settings", r.Group = "group", r.ExternalWebUrl = "external_web_link", r.SecurityAlert = "security_alert", r.Fae = "fae", r.Messages = "messages", r.BuyRobux = "buy_robux", r.CurrencyTransfer = "currency_transfer", r.ProfileCard = "profile_card", r.AmpWizard = "amp_wizard", r.SupportCenter = "support_center", r.PlusUpsell = "plus_upsell", r.PlusReferralDashboard = "plus_referral_dashboard", r.PlusOnboarding = "plus_onboarding", r.PlusSubscribe = "plus_subscribe", r.PlusWebview = "plus_webview", r.AcceptGift = "accept_gift", r.Moments = "moments", r);
+        eO = ((r = {}).GameDetails = "game_details", r.Profile = "profile", r.Home = "home", r.Games = "games", r.Avatar = "avatar", r.Catalog = "catalog", r.Friends = "friends", r.ItemDetails = "item_details", r.Navigation = "navigation", r.PlaceId = "placeId", r.UserId = "userId", r.ShareLinks = "share_links", r.Chat = "chat", r.GiftCards = "gift_cards", r.NotificationSettings = "notification_settings", r.AccountInfo = "account_info", r.PrivacySettings = "privacy_settings", r.AppPermissionsSettings = "app_permissions_settings", r.ScreentimeSubsettings = "screentime_subsettings", r.BlockedExperiencesSubsettings = "blocked_experiences_subsettings", r.BlockedUsersSubsettings = "blocked_users_subsettings", r.ExperienceChatSubsettings = "experience_chat_subsettings", r.PartySubsettings = "party_subsettings", r.VoiceSubsettings = "voice_subsettings", r.CommunicationSettings = "communication_settings", r.CommunicationSubsettings = "communication_subsettings", r.TradingInventorySubsettings = "trading_inventory_subsettings", r.PrivateServerSubsettings = "private_server_subsettings", r.FriendsContactsSubsettings = "friends_contacts_subsettings", r.VisibilitySubsettings = "visibility_subsettings", r.ParentalControls = "parental_controls", r.SpendingSettings = "spending_settings", r.RobuxSettings = "robux_settings", r.Group = "group", r.ExternalWebUrl = "external_web_link", r.SecurityAlert = "security_alert", r.Fae = "fae", r.Messages = "messages", r.BuyRobux = "buy_robux", r.CurrencyTransfer = "currency_transfer", r.ProfileCard = "profile_card", r.AmpWizard = "amp_wizard", r.SupportCenter = "support_center", r.PlusUpsell = "plus_upsell", r.PlusReferralDashboard = "plus_referral_dashboard", r.PlusOnboarding = "plus_onboarding", r.PlusSubscribe = "plus_subscribe", r.PlusWebview = "plus_webview", r.AcceptGift = "accept_gift", r.Moments = "moments", r.Campaign = "campaign", r);
     (i = {}).Asset = "Asset", i.Bundle = "Bundle", i.Look = "Look";
     let eH = {
             Asset: "/catalog",
@@ -2032,7 +2033,7 @@
                         if (n?.isDesktop && e.startDeepLinkFlow(t.url)) return Promise.resolve(!0);
                         a = t.url
                     }
-                } else if (i === eO.Moments) {
+                } else if (i === eO.Moments || i === eO.Campaign) {
                     let n = e.getDeviceMeta();
                     if (n?.isDesktop && e.startDeepLinkFlow(t.url)) return Promise.resolve(!0);
                     a = t.url
@@ -3478,5 +3479,5 @@
     }], 180158)
 }]);
 
-//# debugId=4608445e-9c98-8530-daf2-f577d3eb1601
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0al077tctfu56.js.map
+//# debugId=9b8e897e-b0f4-c724-f7e0-903403196c76
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0.m2xrezpp-hn.js.map

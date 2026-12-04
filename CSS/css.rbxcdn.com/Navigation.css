@@ -774,6 +774,10 @@ button.download-link-underline {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M8.83591 16.9463C8.35579 16.3571 8.3904 15.4885 8.93942 14.9394L18.9394 4.93942L19.0537 4.83591C19.6428 4.35579 20.5115 4.3904 21.0605 4.93942C21.6095 5.48845 21.6441 6.35711 21.164 6.94626L21.0605 7.06052L12.1211 16L21.0605 24.9394C21.6463 25.5252 21.6463 26.4747 21.0605 27.0605C20.4747 27.6463 19.5252 27.6463 18.9394 27.0605L8.93942 17.0605L8.83591 16.9463Z' fill='black'/%3E%3C/svg%3E")
 }
 
+.icon-regular-chevron-small-down {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M15.2929 20.7071C15.6834 21.0976 16.3166 21.0976 16.7071 20.7071L22.7071 14.7071C23.0976 14.3166 23.0976 13.6834 22.7071 13.2929C22.3166 12.9024 21.6834 12.9024 21.2929 13.2929L16 18.5858L10.7071 13.2929C10.3166 12.9024 9.68342 12.9024 9.29289 13.2929C8.90237 13.6834 8.90237 14.3166 9.29289 14.7071L15.2929 20.7071Z' fill='black'/%3E%3C/svg%3E")
+}
+
 .icon-regular-circle-i {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M17 21H19.5V23H12.5V21H15V14H13V12H17V21Z' fill='black'/%3E %3Cpath d='M17 10H15V8H17V10Z' fill='black'/%3E %3Cpath d='M16 2C23.732 2 30 8.26801 30 16C30 23.732 23.732 30 16 30C8.26801 30 2 23.732 2 16C2 8.26801 8.26801 2 16 2ZM16 4C9.37258 4 4 9.37258 4 16C4 22.6274 9.37258 28 16 28C22.6274 28 28 22.6274 28 16C28 9.37258 22.6274 4 16 4Z' fill='black'/%3E%3C/svg%3E")
 }
@@ -5632,31 +5636,6 @@ body .alert-system-feedback .alert.on {
 @media (min-width:1141px) {
     .large\:visible {
         visibility: visible
-    }
-
-    .large\:flex-row {
-        -ms-flex-direction: row;
-        flex-direction: row
-    }
-
-    .large\:justify-end {
-        -ms-flex-pack: end;
-        justify-content: flex-end
-    }
-
-    .large\:fill {
-        -ms-flex: auto;
-        flex: auto
-    }
-
-    .large\:basis-auto {
-        -ms-flex-preferred-size: auto;
-        flex-basis: auto
-    }
-
-    .large\:padding-x-small {
-        padding-left: var(--padding-small);
-        padding-right: var(--padding-small)
     }
 
     .large\:\[transform\:unset\] {

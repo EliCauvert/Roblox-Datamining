@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "06a2060b-2c6d-592c-9590-e828ec3ded78")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "a75dad7f-0a31-95ee-ddab-12f32fe7ceee")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 920474, e => {
@@ -33,11 +33,11 @@
     }, "C", 0, s])
 }, 582977, 581395, e => {
     "use strict";
-    var n, t, i, a = e.i(62877),
-        r = e.i(156071),
-        o = e.i(415858),
-        s = function(e, n) {
-            return (s = Object.setPrototypeOf || ({
+    var n, t, i = e.i(62877),
+        a = e.i(156071),
+        r = e.i(415858),
+        o = function(e, n) {
+            return (o = Object.setPrototypeOf || ({
                 __proto__: []
             }) instanceof Array && function(e, n) {
                 e.__proto__ = n
@@ -46,16 +46,16 @@
             })(e, n)
         };
 
-    function d(e, n) {
+    function s(e, n) {
         if ("function" != typeof n && null !== n) throw TypeError("Class extends value " + String(n) + " is not a constructor or null");
 
         function t() {
             this.constructor = e
         }
-        s(e, n), e.prototype = null === n ? Object.create(n) : (t.prototype = n.prototype, new t)
+        o(e, n), e.prototype = null === n ? Object.create(n) : (t.prototype = n.prototype, new t)
     }
 
-    function u(e, n, t, i) {
+    function d(e, n, t, i) {
         return new(t || (t = Promise))(function(a, r) {
             function o(e) {
                 try {
@@ -83,7 +83,7 @@
         })
     }
 
-    function l(e, n) {
+    function u(e, n) {
         var t, i, a, r = {
                 label: 0,
                 sent: function() {
@@ -155,7 +155,7 @@
         }
     }
 
-    function c(e) {
+    function l(e) {
         var n;
         return null == (n = e) ? n : {
             userId: n.userId,
@@ -163,57 +163,57 @@
         }
     }
 
-    function g(e) {
+    function c(e) {
         if (void 0 !== e) return null === e ? null : {
             userId: e.userId,
             percentage: e.percentage
         }
     }
 
-    function I(e, n) {
+    function g(e, n) {
         return null == e ? e : {
-            payouts: e.payouts.map(c)
+            payouts: e.payouts.map(l)
         }
     }
 
-    function v(e) {
+    function I(e) {
         var n;
         return null == (n = e) ? n : {
-            id: (0, o.u)(n, "id") ? n.id : void 0,
-            organizationId: (0, o.u)(n, "organizationId") ? n.organizationId : void 0,
-            recipientUserId: (0, o.u)(n, "recipientUserId") ? n.recipientUserId : void 0,
-            senderUserId: (0, o.u)(n, "senderUserId") ? n.senderUserId : void 0,
-            invitationStatusType: (0, o.u)(n, "invitationStatusType") ? n.invitationStatusType : void 0,
-            updatedTime: (0, o.u)(n, "updatedTime") ? new Date(n.updatedTime) : void 0
+            id: (0, r.u)(n, "id") ? n.id : void 0,
+            organizationId: (0, r.u)(n, "organizationId") ? n.organizationId : void 0,
+            recipientUserId: (0, r.u)(n, "recipientUserId") ? n.recipientUserId : void 0,
+            senderUserId: (0, r.u)(n, "senderUserId") ? n.senderUserId : void 0,
+            invitationStatusType: (0, r.u)(n, "invitationStatusType") ? n.invitationStatusType : void 0,
+            updatedTime: (0, r.u)(n, "updatedTime") ? new Date(n.updatedTime) : void 0
         }
     }
     "function" == typeof SuppressedError && SuppressedError;
 
-    function p(e, n) {
+    function v(e, n) {
         return null == e ? e : {
-            invitations: e.invitations.map(v),
-            pageToken: (0, o.u)(e, "pageToken") ? e.pageToken : void 0
+            invitations: e.invitations.map(I),
+            pageToken: (0, r.u)(e, "pageToken") ? e.pageToken : void 0
         }
     }
 
-    function h(e) {
+    function p(e) {
         var n, t;
         return null == (n = e) ? n : {
             recipientUserId: n.recipientUserId,
             status: n.status,
-            oneTimePayout: (0, o.u)(n, "oneTimePayout") ? null == (t = n.oneTimePayout) ? t : {
+            oneTimePayout: (0, r.u)(n, "oneTimePayout") ? null == (t = n.oneTimePayout) ? t : {
                 amount: t.amount,
                 createdAt: new Date(t.createdAt)
             } : void 0
         }
     }
 
-    function z(e, n) {
+    function h(e, n) {
         return null == e ? e : {
-            payouts: e.payouts.map(h)
+            payouts: e.payouts.map(p)
         }
     }
-    var w = {
+    var z = {
         Invalid: "Invalid",
         Blue: "Blue",
         LightBlue: "LightBlue",
@@ -234,55 +234,55 @@
         Standard: "Standard"
     };
 
-    function m(e) {
+    function w(e) {
         var n;
         return null == (n = e) ? n : {
             id: n.id,
             organizationId: n.organizationId,
             name: n.name,
             color: n.color,
-            updatedTime: (0, o.u)(n, "updatedTime") ? null === n.updatedTime ? null : new Date(n.updatedTime) : void 0
+            updatedTime: (0, r.u)(n, "updatedTime") ? null === n.updatedTime ? null : new Date(n.updatedTime) : void 0
         }
     }
 
-    function R(e, n) {
+    function m(e, n) {
         return null == e ? e : {
-            roles: e.roles.map(m),
-            pageToken: (0, o.u)(e, "pageToken") ? e.pageToken : void 0
+            roles: e.roles.map(w),
+            pageToken: (0, r.u)(e, "pageToken") ? e.pageToken : void 0
         }
     }
 
-    function f(e) {
+    function R(e) {
         var n;
         return null == (n = e) ? n : {
-            userId: (0, o.u)(n, "userId") ? n.userId : void 0,
-            roles: (0, o.u)(n, "roles") ? null === n.roles ? null : n.roles.map(m) : void 0
+            userId: (0, r.u)(n, "userId") ? n.userId : void 0,
+            roles: (0, r.u)(n, "roles") ? null === n.roles ? null : n.roles.map(w) : void 0
         }
     }
 
-    function P(e, n) {
+    function f(e, n) {
         return null == e ? e : {
-            users: e.users.map(f),
-            pageToken: (0, o.u)(e, "pageToken") ? e.pageToken : void 0
+            users: e.users.map(R),
+            pageToken: (0, r.u)(e, "pageToken") ? e.pageToken : void 0
         }
     }
 
-    function O(e) {
+    function P(e) {
         if (void 0 !== e) return null === e ? null : {
             name: e.name,
             color: e.color
         }
     }
 
-    function S(e) {
+    function O(e) {
         var n;
         return null == (n = e) ? n : {
-            universeId: (0, o.u)(n, "UniverseId") ? n.UniverseId : void 0,
-            percentage: (0, o.u)(n, "Percentage") ? n.Percentage : void 0
+            universeId: (0, r.u)(n, "UniverseId") ? n.UniverseId : void 0,
+            percentage: (0, r.u)(n, "Percentage") ? n.Percentage : void 0
         }
     }
 
-    function U(e) {
+    function S(e) {
         var n;
         return null == (n = e) ? n : {
             isGranted: n.isGranted,
@@ -290,55 +290,55 @@
         }
     }
 
-    function y(e, n) {
+    function U(e, n) {
         return null == e ? e : {
-            permissions: (0, o.A)(e.permissions, U)
+            permissions: (0, r.A)(e.permissions, S)
         }
     }
 
-    function q(e) {
+    function y(e) {
         var n;
         return null == (n = e) ? n : {
-            id: (0, o.u)(n, "id") ? n.id : void 0,
-            name: (0, o.u)(n, "name") ? n.name : void 0
+            id: (0, r.u)(n, "id") ? n.id : void 0,
+            name: (0, r.u)(n, "name") ? n.name : void 0
         }
     }
 
-    function G(e, n) {
+    function q(e, n) {
         return null == e ? e : {
             id: e.id,
             groupId: e.groupId
         }
     }
 
-    function C(e) {
+    function G(e) {
         if (void 0 !== e) return null === e ? null : {
             isGranted: e.isGranted
         }
     }
 
-    function b(e, n) {
+    function C(e, n) {
         return null == e ? e : {
             success: e.success
         }
     }
 
-    function T(e) {
+    function b(e) {
         if (void 0 !== e) return null === e ? null : {
-            permissions: (0, o.A)(e.permissions, C)
+            permissions: (0, r.A)(e.permissions, G)
         }
     }
-    var A = function(e) {
+    var T = function(e) {
             function n() {
                 return null !== e && e.apply(this, arguments) || this
             }
-            return d(n, e), n.prototype.v1OrganizationsOrganizationIdPayoutsLatestGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+            return s(n, e), n.prototype.v1OrganizationsOrganizationIdPayoutsLatestGetRaw = function(e, n) {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsLatestGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsLatestGet.");
                                 return t = {}, e.userIds && (t.userIds = e.userIds), i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/payouts/latest".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))),
                                     schemaPath: "/v1/organizations/{organizationId}/payouts/latest",
@@ -347,15 +347,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return z(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return h(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdPayoutsLatestGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdPayoutsLatestGetRaw(e, n)];
@@ -367,12 +367,12 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdPayoutsSuggestedGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsSuggestedGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsSuggestedGet.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/payouts/suggested".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))),
                                     schemaPath: "/v1/organizations/{organizationId}/payouts/suggested",
@@ -381,15 +381,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return z(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return h(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdPayoutsSuggestedGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdPayoutsSuggestedGetRaw(e, n)];
@@ -401,13 +401,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdPayoutsUniverseIdGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsUniverseIdGet.");
-                                if (null === e.universeId || void 0 === e.universeId) throw new o.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsUniverseIdGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsUniverseIdGet.");
+                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsUniverseIdGet.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/payouts/{universeId}".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
                                     schemaPath: "/v1/organizations/{organizationId}/payouts/{universeId}",
@@ -416,15 +416,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return I(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return g(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdPayoutsUniverseIdGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdPayoutsUniverseIdGetRaw(e, n)];
@@ -436,14 +436,14 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdPayoutsUniverseIdPatchRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsUniverseIdPatch.");
-                                if (null === e.universeId || void 0 === e.universeId) throw new o.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsUniverseIdPatch.");
-                                if (null === e.updateUniverseRecurringPayoutsRequestModel || void 0 === e.updateUniverseRecurringPayoutsRequestModel) throw new o.w("updateUniverseRecurringPayoutsRequestModel", "Required parameter requestParameters.updateUniverseRecurringPayoutsRequestModel was null or undefined when calling v1OrganizationsOrganizationIdPayoutsUniverseIdPatch.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsUniverseIdPatch.");
+                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsUniverseIdPatch.");
+                                if (null === e.updateUniverseRecurringPayoutsRequestModel || void 0 === e.updateUniverseRecurringPayoutsRequestModel) throw new r.w("updateUniverseRecurringPayoutsRequestModel", "Required parameter requestParameters.updateUniverseRecurringPayoutsRequestModel was null or undefined when calling v1OrganizationsOrganizationIdPayoutsUniverseIdPatch.");
                                 return t = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/organizations/{organizationId}/payouts/{universeId}".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
                                     schemaPath: "/v1/organizations/{organizationId}/payouts/{universeId}",
@@ -452,20 +452,20 @@
                                     query: t,
                                     body: function(e) {
                                         if (void 0 !== e) return null === e ? null : {
-                                            payouts: e.payouts.map(g)
+                                            payouts: e.payouts.map(c)
                                         }
                                     }(e.updateUniverseRecurringPayoutsRequestModel)
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return I(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return g(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdPayoutsUniverseIdPatch = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdPayoutsUniverseIdPatchRaw(e, n)];
@@ -477,12 +477,12 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdPayoutsUniversesGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsUniversesGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdPayoutsUniversesGet.");
                                 return t = {}, void 0 !== e.limit && (t.limit = e.limit), void 0 !== e.cursor && (t.cursor = e.cursor), void 0 !== e.previous && (t.previous = e.previous), i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/payouts/universes".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))),
                                     schemaPath: "/v1/organizations/{organizationId}/payouts/universes",
@@ -491,14 +491,14 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
+                                return a = o.sent(), [2, new r.H(a, function(e) {
                                     var n;
                                     return null == e ? e : {
-                                        data: (0, o.u)(e, "data") ? null == (n = e.data) ? n : {
-                                            records: (0, o.u)(n, "Records") ? null === n.Records ? null : n.Records.map(S) : void 0,
-                                            nextCursor: (0, o.u)(n, "NextCursor") ? n.NextCursor : void 0,
-                                            previousCursor: (0, o.u)(n, "PreviousCursor") ? n.PreviousCursor : void 0,
-                                            hasMore: (0, o.u)(n, "HasMore") ? n.HasMore : void 0
+                                        data: (0, r.u)(e, "data") ? null == (n = e.data) ? n : {
+                                            records: (0, r.u)(n, "Records") ? null === n.Records ? null : n.Records.map(O) : void 0,
+                                            nextCursor: (0, r.u)(n, "NextCursor") ? n.NextCursor : void 0,
+                                            previousCursor: (0, r.u)(n, "PreviousCursor") ? n.PreviousCursor : void 0,
+                                            hasMore: (0, r.u)(n, "HasMore") ? n.HasMore : void 0
                                         } : void 0
                                     }
                                 })]
@@ -506,8 +506,8 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdPayoutsUniversesGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdPayoutsUniversesGetRaw(e, n)];
@@ -519,15 +519,15 @@
                     })
                 })
             }, n
-        }(o._),
-        M = (function(e) {
+        }(r._),
+        A = (function(e) {
             function n() {
                 return null !== e && e.apply(this, arguments) || this
             }
-            d(n, e), n.prototype.v2GroupsPermissionsCreateassetsGetRaw = function(e) {
-                return u(this, void 0, void 0, function() {
+            s(n, e), n.prototype.v2GroupsPermissionsCreateassetsGetRaw = function(e) {
+                return d(this, void 0, void 0, function() {
                     var n, t, i;
-                    return l(this, function(a) {
+                    return u(this, function(a) {
                         switch (a.label) {
                             case 0:
                                 return n = {}, t = {}, [4, this.request({
@@ -538,17 +538,17 @@
                                     query: n
                                 }, e)];
                             case 1:
-                                return i = a.sent(), [2, new o.H(i, function(e) {
+                                return i = a.sent(), [2, new r.H(i, function(e) {
                                     return null == e ? e : {
-                                        data: (0, o.u)(e, "data") ? null === e.data ? null : e.data.map(q) : void 0
+                                        data: (0, r.u)(e, "data") ? null === e.data ? null : e.data.map(y) : void 0
                                     }
                                 })]
                         }
                     })
                 })
             }, n.prototype.v2GroupsPermissionsCreateassetsGet = function(e) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(n) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(n) {
                         switch (n.label) {
                             case 0:
                                 return [4, this.v2GroupsPermissionsCreateassetsGetRaw(e)];
@@ -560,17 +560,17 @@
                     })
                 })
             }
-        }(o._), function(e) {
+        }(r._), function(e) {
             function n() {
                 return null !== e && e.apply(this, arguments) || this
             }
-            return d(n, e), n.prototype.v1OrganizationsOrganizationIdInvitationsGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+            return s(n, e), n.prototype.v1OrganizationsOrganizationIdInvitationsGetRaw = function(e, n) {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsGet.");
                                 return t = {}, void 0 !== e.maxPageSize && (t.MaxPageSize = e.maxPageSize), void 0 !== e.pageToken && (t.PageToken = e.pageToken), i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/invitations".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))),
                                     schemaPath: "/v1/organizations/{organizationId}/invitations",
@@ -579,15 +579,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return p(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return v(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdInvitationsGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdInvitationsGetRaw(e, n)];
@@ -599,13 +599,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdInvitationsInvitationIdDeleteRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdDelete.");
-                                if (null === e.invitationId || void 0 === e.invitationId) throw new o.w("invitationId", "Required parameter requestParameters.invitationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdDelete.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdDelete.");
+                                if (null === e.invitationId || void 0 === e.invitationId) throw new r.w("invitationId", "Required parameter requestParameters.invitationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdDelete.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/invitations/{invitationId}".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("invitationId", "}"), encodeURIComponent(String(e.invitationId))),
                                     schemaPath: "/v1/organizations/{organizationId}/invitations/{invitationId}",
@@ -614,15 +614,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return b(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return C(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdInvitationsInvitationIdDelete = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdInvitationsInvitationIdDeleteRaw(e, n)];
@@ -634,13 +634,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdInvitationsInvitationIdGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.invitationId || void 0 === e.invitationId) throw new o.w("invitationId", "Required parameter requestParameters.invitationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdGet.");
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdGet.");
+                                if (null === e.invitationId || void 0 === e.invitationId) throw new r.w("invitationId", "Required parameter requestParameters.invitationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdGet.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/invitations/{invitationId}".replace("{".concat("invitationId", "}"), encodeURIComponent(String(e.invitationId))).replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))),
                                     schemaPath: "/v1/organizations/{organizationId}/invitations/{invitationId}",
@@ -649,15 +649,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return v(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return I(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdInvitationsInvitationIdGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdInvitationsInvitationIdGetRaw(e, n)];
@@ -669,14 +669,14 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdInvitationsInvitationIdPatchRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.invitationId || void 0 === e.invitationId) throw new o.w("invitationId", "Required parameter requestParameters.invitationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdPatch.");
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdPatch.");
-                                if (null === e.updateInvitationRequestModel || void 0 === e.updateInvitationRequestModel) throw new o.w("updateInvitationRequestModel", "Required parameter requestParameters.updateInvitationRequestModel was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdPatch.");
+                                if (null === e.invitationId || void 0 === e.invitationId) throw new r.w("invitationId", "Required parameter requestParameters.invitationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdPatch.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdPatch.");
+                                if (null === e.updateInvitationRequestModel || void 0 === e.updateInvitationRequestModel) throw new r.w("updateInvitationRequestModel", "Required parameter requestParameters.updateInvitationRequestModel was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdPatch.");
                                 return t = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/organizations/{organizationId}/invitations/{invitationId}".replace("{".concat("invitationId", "}"), encodeURIComponent(String(e.invitationId))).replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))),
                                     schemaPath: "/v1/organizations/{organizationId}/invitations/{invitationId}",
@@ -690,15 +690,15 @@
                                     }(e.updateInvitationRequestModel)
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return b(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return C(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdInvitationsInvitationIdPatch = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdInvitationsInvitationIdPatchRaw(e, n)];
@@ -710,13 +710,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdInvitationsInvitationIdRoleIdsGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.invitationId || void 0 === e.invitationId) throw new o.w("invitationId", "Required parameter requestParameters.invitationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdRoleIdsGet.");
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdRoleIdsGet.");
+                                if (null === e.invitationId || void 0 === e.invitationId) throw new r.w("invitationId", "Required parameter requestParameters.invitationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdRoleIdsGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsInvitationIdRoleIdsGet.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/invitations/{invitationId}/roleIds".replace("{".concat("invitationId", "}"), encodeURIComponent(String(e.invitationId))).replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))),
                                     schemaPath: "/v1/organizations/{organizationId}/invitations/{invitationId}/roleIds",
@@ -725,7 +725,7 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
+                                return a = o.sent(), [2, new r.H(a, function(e) {
                                     return null == e ? e : {
                                         roleIds: e.roleIds
                                     }
@@ -734,8 +734,8 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdInvitationsInvitationIdRoleIdsGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdInvitationsInvitationIdRoleIdsGetRaw(e, n)];
@@ -747,13 +747,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdInvitationsPostRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsPost.");
-                                if (null === e.createInvitationRequestModel || void 0 === e.createInvitationRequestModel) throw new o.w("createInvitationRequestModel", "Required parameter requestParameters.createInvitationRequestModel was null or undefined when calling v1OrganizationsOrganizationIdInvitationsPost.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdInvitationsPost.");
+                                if (null === e.createInvitationRequestModel || void 0 === e.createInvitationRequestModel) throw new r.w("createInvitationRequestModel", "Required parameter requestParameters.createInvitationRequestModel was null or undefined when calling v1OrganizationsOrganizationIdInvitationsPost.");
                                 return t = {}, void 0 !== e.isSecure && (t.isSecure = e.isSecure), (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/organizations/{organizationId}/invitations".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))),
                                     schemaPath: "/v1/organizations/{organizationId}/invitations",
@@ -768,15 +768,15 @@
                                     }(e.createInvitationRequestModel)
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return v(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return I(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdInvitationsPost = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdInvitationsPostRaw(e, n)];
@@ -788,18 +788,18 @@
                     })
                 })
             }, n
-        }(o._)),
-        D = function(e) {
+        }(r._)),
+        M = function(e) {
             function n() {
                 return null !== e && e.apply(this, arguments) || this
             }
-            return d(n, e), n.prototype.v1OrganizationsGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+            return s(n, e), n.prototype.v1OrganizationsGetRaw = function(e, n) {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.groupId || void 0 === e.groupId) throw new o.w("groupId", "Required parameter requestParameters.groupId was null or undefined when calling v1OrganizationsGet.");
+                                if (null === e.groupId || void 0 === e.groupId) throw new r.w("groupId", "Required parameter requestParameters.groupId was null or undefined when calling v1OrganizationsGet.");
                                 return t = {}, void 0 !== e.groupId && (t.groupId = e.groupId), i = {}, [4, this.request({
                                     path: "/v1/organizations",
                                     schemaPath: "/v1/organizations",
@@ -808,15 +808,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return G(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return q(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsGetRaw(e, n)];
@@ -828,12 +828,12 @@
                     })
                 })
             }, n.prototype.v1OrganizationsPostRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.createOrganizationRequestModel || void 0 === e.createOrganizationRequestModel) throw new o.w("createOrganizationRequestModel", "Required parameter requestParameters.createOrganizationRequestModel was null or undefined when calling v1OrganizationsPost.");
+                                if (null === e.createOrganizationRequestModel || void 0 === e.createOrganizationRequestModel) throw new r.w("createOrganizationRequestModel", "Required parameter requestParameters.createOrganizationRequestModel was null or undefined when calling v1OrganizationsPost.");
                                 return t = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/organizations",
                                     schemaPath: "/v1/organizations",
@@ -847,15 +847,15 @@
                                     }(e.createOrganizationRequestModel)
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return G(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return q(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsPost = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsPostRaw(e, n)];
@@ -867,18 +867,18 @@
                     })
                 })
             }, n
-        }(o._),
-        E = function(e) {
+        }(r._),
+        D = function(e) {
             function n() {
                 return null !== e && e.apply(this, arguments) || this
             }
-            return d(n, e), n.prototype.v1OrganizationsOrganizationIdRolesGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+            return s(n, e), n.prototype.v1OrganizationsOrganizationIdRolesGetRaw = function(e, n) {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesGet.");
                                 return t = {}, void 0 !== e.maxPageSize && (t.MaxPageSize = e.maxPageSize), void 0 !== e.pageToken && (t.PageToken = e.pageToken), i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/roles".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))),
                                     schemaPath: "/v1/organizations/{organizationId}/roles",
@@ -887,15 +887,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return R(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return m(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdRolesGetRaw(e, n)];
@@ -907,31 +907,31 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesPostRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesPost.");
-                                if (null === e.createOrUpdateRoleRequestModel || void 0 === e.createOrUpdateRoleRequestModel) throw new o.w("createOrUpdateRoleRequestModel", "Required parameter requestParameters.createOrUpdateRoleRequestModel was null or undefined when calling v1OrganizationsOrganizationIdRolesPost.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesPost.");
+                                if (null === e.createOrUpdateRoleRequestModel || void 0 === e.createOrUpdateRoleRequestModel) throw new r.w("createOrUpdateRoleRequestModel", "Required parameter requestParameters.createOrUpdateRoleRequestModel was null or undefined when calling v1OrganizationsOrganizationIdRolesPost.");
                                 return t = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/organizations/{organizationId}/roles".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))),
                                     schemaPath: "/v1/organizations/{organizationId}/roles",
                                     method: "POST",
                                     headers: i,
                                     query: t,
-                                    body: O(e.createOrUpdateRoleRequestModel)
+                                    body: P(e.createOrUpdateRoleRequestModel)
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return m(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return w(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesPost = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdRolesPostRaw(e, n)];
@@ -943,13 +943,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesRoleIdDeleteRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdDelete.");
-                                if (null === e.roleId || void 0 === e.roleId) throw new o.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdDelete.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdDelete.");
+                                if (null === e.roleId || void 0 === e.roleId) throw new r.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdDelete.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/roles/{roleId}".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("roleId", "}"), encodeURIComponent(String(e.roleId))),
                                     schemaPath: "/v1/organizations/{organizationId}/roles/{roleId}",
@@ -958,15 +958,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return b(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return C(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesRoleIdDelete = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdRolesRoleIdDeleteRaw(e, n)];
@@ -978,13 +978,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesRoleIdInvitationsGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdInvitationsGet.");
-                                if (null === e.roleId || void 0 === e.roleId) throw new o.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdInvitationsGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdInvitationsGet.");
+                                if (null === e.roleId || void 0 === e.roleId) throw new r.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdInvitationsGet.");
                                 return t = {}, void 0 !== e.maxPageSize && (t.MaxPageSize = e.maxPageSize), void 0 !== e.pageToken && (t.PageToken = e.pageToken), i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/roles/{roleId}/invitations".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("roleId", "}"), encodeURIComponent(String(e.roleId))),
                                     schemaPath: "/v1/organizations/{organizationId}/roles/{roleId}/invitations",
@@ -993,15 +993,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return p(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return v(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesRoleIdInvitationsGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdRolesRoleIdInvitationsGetRaw(e, n)];
@@ -1013,13 +1013,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesRoleIdMetadataGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdMetadataGet.");
-                                if (null === e.roleId || void 0 === e.roleId) throw new o.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdMetadataGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdMetadataGet.");
+                                if (null === e.roleId || void 0 === e.roleId) throw new r.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdMetadataGet.");
                                 return t = {}, void 0 !== e.isDefault && (t.isDefault = e.isDefault), i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/roles/{roleId}/metadata".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("roleId", "}"), encodeURIComponent(String(e.roleId))),
                                     schemaPath: "/v1/organizations/{organizationId}/roles/{roleId}/metadata",
@@ -1028,15 +1028,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return m(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return w(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesRoleIdMetadataGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdRolesRoleIdMetadataGetRaw(e, n)];
@@ -1048,32 +1048,32 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesRoleIdMetadataPatchRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdMetadataPatch.");
-                                if (null === e.roleId || void 0 === e.roleId) throw new o.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdMetadataPatch.");
-                                if (null === e.createOrUpdateRoleRequestModel || void 0 === e.createOrUpdateRoleRequestModel) throw new o.w("createOrUpdateRoleRequestModel", "Required parameter requestParameters.createOrUpdateRoleRequestModel was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdMetadataPatch.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdMetadataPatch.");
+                                if (null === e.roleId || void 0 === e.roleId) throw new r.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdMetadataPatch.");
+                                if (null === e.createOrUpdateRoleRequestModel || void 0 === e.createOrUpdateRoleRequestModel) throw new r.w("createOrUpdateRoleRequestModel", "Required parameter requestParameters.createOrUpdateRoleRequestModel was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdMetadataPatch.");
                                 return t = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/organizations/{organizationId}/roles/{roleId}/metadata".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("roleId", "}"), encodeURIComponent(String(e.roleId))),
                                     schemaPath: "/v1/organizations/{organizationId}/roles/{roleId}/metadata",
                                     method: "PATCH",
                                     headers: i,
                                     query: t,
-                                    body: O(e.createOrUpdateRoleRequestModel)
+                                    body: P(e.createOrUpdateRoleRequestModel)
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return m(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return w(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesRoleIdMetadataPatch = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdRolesRoleIdMetadataPatchRaw(e, n)];
@@ -1085,13 +1085,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesRoleIdPositionPatchRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdPositionPatch.");
-                                if (null === e.roleId || void 0 === e.roleId) throw new o.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdPositionPatch.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdPositionPatch.");
+                                if (null === e.roleId || void 0 === e.roleId) throw new r.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdPositionPatch.");
                                 return t = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/organizations/{organizationId}/roles/{roleId}/position".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("roleId", "}"), encodeURIComponent(String(e.roleId))),
                                     schemaPath: "/v1/organizations/{organizationId}/roles/{roleId}/position",
@@ -1106,15 +1106,15 @@
                                     }(e.updateRolePositionRequestModel)
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return b(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return C(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesRoleIdPositionPatch = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdRolesRoleIdPositionPatchRaw(e, n)];
@@ -1126,13 +1126,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesRoleIdUsersGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdUsersGet.");
-                                if (null === e.roleId || void 0 === e.roleId) throw new o.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdUsersGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdUsersGet.");
+                                if (null === e.roleId || void 0 === e.roleId) throw new r.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdRolesRoleIdUsersGet.");
                                 return t = {}, void 0 !== e.maxPageSize && (t.MaxPageSize = e.maxPageSize), void 0 !== e.pageToken && (t.PageToken = e.pageToken), void 0 !== e.isDefault && (t.isDefault = e.isDefault), i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/roles/{roleId}/users".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("roleId", "}"), encodeURIComponent(String(e.roleId))),
                                     schemaPath: "/v1/organizations/{organizationId}/roles/{roleId}/users",
@@ -1141,15 +1141,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return P(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return f(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdRolesRoleIdUsersGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdRolesRoleIdUsersGetRaw(e, n)];
@@ -1161,13 +1161,13 @@
                     })
                 })
             }, n.prototype.v2OrganizationsOrganizationIdRolesRoleIdPermissionsGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v2OrganizationsOrganizationIdRolesRoleIdPermissionsGet.");
-                                if (null === e.roleId || void 0 === e.roleId) throw new o.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v2OrganizationsOrganizationIdRolesRoleIdPermissionsGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v2OrganizationsOrganizationIdRolesRoleIdPermissionsGet.");
+                                if (null === e.roleId || void 0 === e.roleId) throw new r.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v2OrganizationsOrganizationIdRolesRoleIdPermissionsGet.");
                                 return t = {}, void 0 !== e.isDefault && (t.isDefault = e.isDefault), i = {}, [4, this.request({
                                     path: "/v2/organizations/{organizationId}/roles/{roleId}/permissions".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("roleId", "}"), encodeURIComponent(String(e.roleId))),
                                     schemaPath: "/v2/organizations/{organizationId}/roles/{roleId}/permissions",
@@ -1176,15 +1176,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return y(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return U(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v2OrganizationsOrganizationIdRolesRoleIdPermissionsGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v2OrganizationsOrganizationIdRolesRoleIdPermissionsGetRaw(e, n)];
@@ -1196,30 +1196,30 @@
                     })
                 })
             }, n.prototype.v2OrganizationsOrganizationIdRolesRoleIdPermissionsPostRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v2OrganizationsOrganizationIdRolesRoleIdPermissionsPost.");
-                                if (null === e.roleId || void 0 === e.roleId) throw new o.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v2OrganizationsOrganizationIdRolesRoleIdPermissionsPost.");
-                                if (null === e.updatePermissionsRequestModel || void 0 === e.updatePermissionsRequestModel) throw new o.w("updatePermissionsRequestModel", "Required parameter requestParameters.updatePermissionsRequestModel was null or undefined when calling v2OrganizationsOrganizationIdRolesRoleIdPermissionsPost.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v2OrganizationsOrganizationIdRolesRoleIdPermissionsPost.");
+                                if (null === e.roleId || void 0 === e.roleId) throw new r.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v2OrganizationsOrganizationIdRolesRoleIdPermissionsPost.");
+                                if (null === e.updatePermissionsRequestModel || void 0 === e.updatePermissionsRequestModel) throw new r.w("updatePermissionsRequestModel", "Required parameter requestParameters.updatePermissionsRequestModel was null or undefined when calling v2OrganizationsOrganizationIdRolesRoleIdPermissionsPost.");
                                 return t = {}, void 0 !== e.isDefault && (t.isDefault = e.isDefault), void 0 !== e.isSecure && (t.isSecure = e.isSecure), (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v2/organizations/{organizationId}/roles/{roleId}/permissions".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("roleId", "}"), encodeURIComponent(String(e.roleId))),
                                     schemaPath: "/v2/organizations/{organizationId}/roles/{roleId}/permissions",
                                     method: "POST",
                                     headers: i,
                                     query: t,
-                                    body: T(e.updatePermissionsRequestModel)
+                                    body: b(e.updatePermissionsRequestModel)
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.V(a)]
+                                return a = o.sent(), [2, new r.V(a)]
                         }
                     })
                 })
             }, n.prototype.v2OrganizationsOrganizationIdRolesRoleIdPermissionsPost = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v2OrganizationsOrganizationIdRolesRoleIdPermissionsPostRaw(e, n)];
@@ -1229,20 +1229,20 @@
                     })
                 })
             }, n
-        }(o._),
-        x = function(e) {
+        }(r._),
+        E = function(e) {
             function n() {
                 return null !== e && e.apply(this, arguments) || this
             }
-            return d(n, e), n.prototype.v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+            return s(n, e), n.prototype.v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdGetRaw = function(e, n) {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdGet.");
-                                if (null === e.roleId || void 0 === e.roleId) throw new o.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdGet.");
-                                if (null === e.universeId || void 0 === e.universeId) throw new o.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdGet.");
+                                if (null === e.roleId || void 0 === e.roleId) throw new r.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdGet.");
+                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdGet.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v2/universes/{universeId}/permissions/organizations/{organizationId}/roles/{roleId}".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("roleId", "}"), encodeURIComponent(String(e.roleId))).replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
                                     schemaPath: "/v2/universes/{universeId}/permissions/organizations/{organizationId}/roles/{roleId}",
@@ -1251,15 +1251,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return y(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return U(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdGetRaw(e, n)];
@@ -1271,31 +1271,31 @@
                     })
                 })
             }, n.prototype.v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdPostRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdPost.");
-                                if (null === e.roleId || void 0 === e.roleId) throw new o.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdPost.");
-                                if (null === e.universeId || void 0 === e.universeId) throw new o.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdPost.");
-                                if (null === e.updatePermissionsRequestModel || void 0 === e.updatePermissionsRequestModel) throw new o.w("updatePermissionsRequestModel", "Required parameter requestParameters.updatePermissionsRequestModel was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdPost.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdPost.");
+                                if (null === e.roleId || void 0 === e.roleId) throw new r.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdPost.");
+                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdPost.");
+                                if (null === e.updatePermissionsRequestModel || void 0 === e.updatePermissionsRequestModel) throw new r.w("updatePermissionsRequestModel", "Required parameter requestParameters.updatePermissionsRequestModel was null or undefined when calling v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdPost.");
                                 return t = {}, void 0 !== e.isSecure && (t.isSecure = e.isSecure), (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v2/universes/{universeId}/permissions/organizations/{organizationId}/roles/{roleId}".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("roleId", "}"), encodeURIComponent(String(e.roleId))).replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
                                     schemaPath: "/v2/universes/{universeId}/permissions/organizations/{organizationId}/roles/{roleId}",
                                     method: "POST",
                                     headers: i,
                                     query: t,
-                                    body: T(e.updatePermissionsRequestModel)
+                                    body: b(e.updatePermissionsRequestModel)
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.V(a)]
+                                return a = o.sent(), [2, new r.V(a)]
                         }
                     })
                 })
             }, n.prototype.v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdPost = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v2UniversesUniverseIdPermissionsOrganizationsOrganizationIdRolesRoleIdPostRaw(e, n)];
@@ -1305,12 +1305,12 @@
                     })
                 })
             }, n.prototype.v2UniversesUniverseIdPermissionsResolvedGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.universeId || void 0 === e.universeId) throw new o.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v2UniversesUniverseIdPermissionsResolvedGet.");
+                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v2UniversesUniverseIdPermissionsResolvedGet.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v2/universes/{universeId}/permissions/resolved".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
                                     schemaPath: "/v2/universes/{universeId}/permissions/resolved",
@@ -1319,7 +1319,7 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
+                                return a = o.sent(), [2, new r.H(a, function(e) {
                                     return null == e ? e : {
                                         deleteDataStore: e.deleteDataStore,
                                         deleteDataStoreEntry: e.deleteDataStoreEntry,
@@ -1340,8 +1340,8 @@
                     })
                 })
             }, n.prototype.v2UniversesUniverseIdPermissionsResolvedGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v2UniversesUniverseIdPermissionsResolvedGetRaw(e, n)];
@@ -1353,18 +1353,18 @@
                     })
                 })
             }, n
-        }(o._),
-        L = function(e) {
+        }(r._),
+        x = function(e) {
             function n() {
                 return null !== e && e.apply(this, arguments) || this
             }
-            return d(n, e), n.prototype.v1OrganizationsOrganizationIdUsersGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+            return s(n, e), n.prototype.v1OrganizationsOrganizationIdUsersGetRaw = function(e, n) {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersGet.");
                                 return t = {}, void 0 !== e.maxPageSize && (t.MaxPageSize = e.maxPageSize), void 0 !== e.pageToken && (t.PageToken = e.pageToken), i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/users".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))),
                                     schemaPath: "/v1/organizations/{organizationId}/users",
@@ -1373,15 +1373,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return P(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return f(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdUsersGetRaw(e, n)];
@@ -1393,13 +1393,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdDeleteRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdDelete.");
-                                if (null === e.userId || void 0 === e.userId) throw new o.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdDelete.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdDelete.");
+                                if (null === e.userId || void 0 === e.userId) throw new r.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdDelete.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/users/{userId}".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
                                     schemaPath: "/v1/organizations/{organizationId}/users/{userId}",
@@ -1408,15 +1408,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return b(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return C(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdDelete = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdUsersUserIdDeleteRaw(e, n)];
@@ -1428,13 +1428,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdInvitationsGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdInvitationsGet.");
-                                if (null === e.userId || void 0 === e.userId) throw new o.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdInvitationsGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdInvitationsGet.");
+                                if (null === e.userId || void 0 === e.userId) throw new r.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdInvitationsGet.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/users/{userId}/invitations".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
                                     schemaPath: "/v1/organizations/{organizationId}/users/{userId}/invitations",
@@ -1443,15 +1443,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return v(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return I(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdInvitationsGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdUsersUserIdInvitationsGetRaw(e, n)];
@@ -1463,13 +1463,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdPermissionsGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdPermissionsGet.");
-                                if (null === e.userId || void 0 === e.userId) throw new o.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdPermissionsGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdPermissionsGet.");
+                                if (null === e.userId || void 0 === e.userId) throw new r.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdPermissionsGet.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/users/{userId}/permissions".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
                                     schemaPath: "/v1/organizations/{organizationId}/users/{userId}/permissions",
@@ -1478,7 +1478,7 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
+                                return a = o.sent(), [2, new r.H(a, function(e) {
                                     return null == e ? e : {
                                         isOwner: e.isOwner,
                                         canConfigureOrganization: e.canConfigureOrganization,
@@ -1510,8 +1510,8 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdPermissionsGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdUsersUserIdPermissionsGetRaw(e, n)];
@@ -1523,13 +1523,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdPostRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdPost.");
-                                if (null === e.userId || void 0 === e.userId) throw new o.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdPost.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdPost.");
+                                if (null === e.userId || void 0 === e.userId) throw new r.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdPost.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/users/{userId}".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
                                     schemaPath: "/v1/organizations/{organizationId}/users/{userId}",
@@ -1538,15 +1538,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return b(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return C(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdPost = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdUsersUserIdPostRaw(e, n)];
@@ -1558,13 +1558,13 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdRolesGetRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesGet.");
-                                if (null === e.userId || void 0 === e.userId) throw new o.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesGet.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesGet.");
+                                if (null === e.userId || void 0 === e.userId) throw new r.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesGet.");
                                 return t = {}, void 0 !== e.maxPageSize && (t.MaxPageSize = e.maxPageSize), void 0 !== e.pageToken && (t.PageToken = e.pageToken), i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/users/{userId}/roles".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
                                     schemaPath: "/v1/organizations/{organizationId}/users/{userId}/roles",
@@ -1573,15 +1573,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return R(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return m(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdRolesGet = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdUsersUserIdRolesGetRaw(e, n)];
@@ -1593,14 +1593,14 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdDeleteRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdDelete.");
-                                if (null === e.roleId || void 0 === e.roleId) throw new o.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdDelete.");
-                                if (null === e.userId || void 0 === e.userId) throw new o.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdDelete.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdDelete.");
+                                if (null === e.roleId || void 0 === e.roleId) throw new r.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdDelete.");
+                                if (null === e.userId || void 0 === e.userId) throw new r.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdDelete.");
                                 return t = {}, i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/users/{userId}/roles/{roleId}".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("roleId", "}"), encodeURIComponent(String(e.roleId))).replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
                                     schemaPath: "/v1/organizations/{organizationId}/users/{userId}/roles/{roleId}",
@@ -1609,15 +1609,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return b(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return C(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdDelete = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdDeleteRaw(e, n)];
@@ -1629,14 +1629,14 @@
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdPostRaw = function(e, n) {
-                return u(this, void 0, void 0, function() {
+                return d(this, void 0, void 0, function() {
                     var t, i, a;
-                    return l(this, function(r) {
-                        switch (r.label) {
+                    return u(this, function(o) {
+                        switch (o.label) {
                             case 0:
-                                if (null === e.organizationId || void 0 === e.organizationId) throw new o.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdPost.");
-                                if (null === e.roleId || void 0 === e.roleId) throw new o.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdPost.");
-                                if (null === e.userId || void 0 === e.userId) throw new o.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdPost.");
+                                if (null === e.organizationId || void 0 === e.organizationId) throw new r.w("organizationId", "Required parameter requestParameters.organizationId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdPost.");
+                                if (null === e.roleId || void 0 === e.roleId) throw new r.w("roleId", "Required parameter requestParameters.roleId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdPost.");
+                                if (null === e.userId || void 0 === e.userId) throw new r.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdPost.");
                                 return t = {}, void 0 !== e.isSecure && (t.isSecure = e.isSecure), i = {}, [4, this.request({
                                     path: "/v1/organizations/{organizationId}/users/{userId}/roles/{roleId}".replace("{".concat("organizationId", "}"), encodeURIComponent(String(e.organizationId))).replace("{".concat("roleId", "}"), encodeURIComponent(String(e.roleId))).replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
                                     schemaPath: "/v1/organizations/{organizationId}/users/{userId}/roles/{roleId}",
@@ -1645,15 +1645,15 @@
                                     query: t
                                 }, n)];
                             case 1:
-                                return a = r.sent(), [2, new o.H(a, function(e) {
-                                    return b(e)
+                                return a = o.sent(), [2, new r.H(a, function(e) {
+                                    return C(e)
                                 })]
                         }
                     })
                 })
             }, n.prototype.v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdPost = function(e, n) {
-                return u(this, void 0, void 0, function() {
-                    return l(this, function(t) {
+                return d(this, void 0, void 0, function() {
+                    return u(this, function(t) {
                         switch (t.label) {
                             case 0:
                                 return [4, this.v1OrganizationsOrganizationIdUsersUserIdRolesRoleIdPostRaw(e, n)];
@@ -1665,16 +1665,16 @@
                     })
                 })
             }, n
-        }(o._);
-    e.s(["B", 0, A, "R", 0, M, "P", 0, {
+        }(r._);
+    e.s(["B", 0, T, "R", 0, A, "P", 0, {
         Invalid: "Invalid",
         Open: "Open",
         Accepted: "Accepted",
         Declined: "Declined",
         Deleted: "Deleted"
-    }, "f", 0, D, "U", 0, E, "_", 0, w, "G", 0, x, "V", 0, L], 581395);
-    var k = e.i(920474);
-    let H = new Map([
+    }, "f", 0, M, "U", 0, D, "_", 0, z, "G", 0, E, "V", 0, x], 581395);
+    var L = e.i(920474);
+    let k = new Map([
             ["Facebook", /^\s*((http|https):\/\/)?(www\.)?facebook\.com\/(?:(?:\w)*#!\/)?(?:pages\/)?(?:[?\w-]*\/)?(?:profile\.php\?id=(?=\d.*))?([\w-]*)\s*$/],
             ["Twitter", /^\s*(((http|https):\/\/)?(www\.)?(twitter\.com|x\.com)\/|@)([a-zA-Z0-9_]{1,15})\s*$/],
             ["YouTube", /^((http|https):\/\/)?(www\.)?youtube\.com\/(?!logout(\/|$))[@a-zA-Z0-9\-/_]+$/],
@@ -1684,59 +1684,58 @@
             ["RobloxGroup", /^\s*(?:https?):\/\/(?:[a-z0-9-]{2,}\.)*(?:roblox(labs)?\.com\/)(?:[Gg]roups\/[Gg]roup\.aspx\?gid=|[Mm]y\/[Gg]roups\.aspx\?gid=|groups\/|communities\/)([\d]+)\s*$/],
             ["Amazon", /^((https?):\/\/)?(www\.)?amazon\.com\/stores\/page\/[\w\-/]+(\?[\w\-/]+(=[\w\-/]*)?(&[\w\-/]+(=[\w\-/]*)?)*)?$/]
         ]),
+        H = new Map([
+            [i.M.NUMBER_0, "Facebook"],
+            [i.M.NUMBER_1, "Twitter"],
+            [i.M.NUMBER_2, "YouTube"],
+            [i.M.NUMBER_3, "Twitch"],
+            [i.M.NUMBER_4, "GooglePlus"],
+            [i.M.NUMBER_5, "Discord"],
+            [i.M.NUMBER_6, "RobloxGroup"],
+            [i.M.NUMBER_7, "Amazon"]
+        ]),
         F = new Map([
-            [a.M.NUMBER_0, "Facebook"],
-            [a.M.NUMBER_1, "Twitter"],
-            [a.M.NUMBER_2, "YouTube"],
-            [a.M.NUMBER_3, "Twitch"],
-            [a.M.NUMBER_4, "GooglePlus"],
-            [a.M.NUMBER_5, "Discord"],
-            [a.M.NUMBER_6, "RobloxGroup"],
-            [a.M.NUMBER_7, "Amazon"]
+            [z.Invalid, "A1A2A5"],
+            [z.Blue, "00A2FF"],
+            [z.LightBlue, "55C1FF"],
+            [z.Green, "00B864"],
+            [z.LightGreen, "26FF9C"],
+            [z.Purple, "9E78EC"],
+            [z.LightPurple, "B69AF1"],
+            [z.Yellow, "D8A009"],
+            [z.LightYellow, "F7C744"],
+            [z.Orange, "EF7A36"],
+            [z.LightOrange, "F29057"],
+            [z.Red, "F2453D"],
+            [z.LightRed, "F4645D"],
+            [z.Pink, "E245CD"],
+            [z.LightPink, "EC83DE"],
+            [z.Teal, "00D0D0"],
+            [z.LightTeal, "36FFFF"],
+            [z.Standard, "FFFFFF"]
         ]),
-        B = new Map([
-            [w.Invalid, "A1A2A5"],
-            [w.Blue, "00A2FF"],
-            [w.LightBlue, "55C1FF"],
-            [w.Green, "00B864"],
-            [w.LightGreen, "26FF9C"],
-            [w.Purple, "9E78EC"],
-            [w.LightPurple, "B69AF1"],
-            [w.Yellow, "D8A009"],
-            [w.LightYellow, "F7C744"],
-            [w.Orange, "EF7A36"],
-            [w.LightOrange, "F29057"],
-            [w.Red, "F2453D"],
-            [w.LightRed, "F4645D"],
-            [w.Pink, "E245CD"],
-            [w.LightPink, "EC83DE"],
-            [w.Teal, "00D0D0"],
-            [w.LightTeal, "36FFFF"],
-            [w.Standard, "FFFFFF"]
-        ]),
-        N = [w.Blue, w.Green, w.Purple, w.Yellow, w.Orange, w.Red, w.Pink, w.Teal];
-    var _ = ((n = _ || {}).Creator = "Creator", n.Content = "Content", n.Membership = "Membership", n.Monetization = "Monetization", n.GroupSettings = "GroupSettings", n.Roles = "Roles", n.GroupMembers = "GroupMembers", n),
-        j = ((t = j || {}).CreateOrDeleteRoles = "CreateOrDeleteRoles", t.ConfigureRolesPermissions = "ConfigureRolesPermissions", t.ConfigureRolesSettings = "ConfigureRolesSettings", t.CreateExperience = "CreateExperience", t.UploadAsset = "UploadAsset", t.Invitation = "Invitation", t.ManageMembers = "ManageMembers", t.RoleAssignment = "RoleAssignment", t.SendOneTimePayout = "SendOneTimePayout", t.ConfigureRecurringPayouts = "ConfigureRecurringPayouts", t.GroupInformationUpdate = "GroupInformationUpdate", t.TransferOwnership = "TransferOwnership", t.SpendGroupFunds = "SpendGroupFunds", t.AdCreated = "AdCreated", t.AssetModerated = "AssetModerated", t),
-        V = ((i = V || {}).Members = "Members", i.Invited = "Invited", i);
-    let W = {
-            CreateOrDeleteRoles: [k.H.RoleCreated, k.H.RoleDeleted],
-            ConfigureRolesPermissions: [k.H.RolePermissionsUpdated, k.H.ExperiencePermissionsUpdated, r.D.UpdateRoleSetPermissions],
-            ConfigureRolesSettings: [k.H.RoleNameUpdated, r.D.UpdateRolesetData, r.D.UpdateRoleSetPosition],
-            Invitation: [k.H.MemberInvited, k.H.InviteRevoked],
-            ManageMembers: [r.D.JoinGroup, r.D.LeaveGroup, r.D.RemoveMember],
-            RoleAssignment: [k.H.RoleAssigned, k.H.RoleUnassigned],
-            SendOneTimePayout: [k.H.OneTimePayoutSent],
-            GroupInformationUpdate: [r.D.Rename, r.D.UpdateGroupIcon],
-            TransferOwnership: [r.D.ChangeOwner],
-            CreateExperience: [k.H.ExperienceCreated],
-            UploadAsset: [r.D.CreateGroupAsset],
-            ConfigureRecurringPayouts: [k.H.PayoutsConfigured],
-            AssetModerated: [k.H.AssetModerated, k.H.PlaceModerated],
-            SpendGroupFunds: [r.D.SpendGroupFunds],
-            AdCreated: [r.D.BuyAd]
+        B = [z.Blue, z.Green, z.Purple, z.Yellow, z.Orange, z.Red, z.Pink, z.Teal];
+    var N = ((n = N || {}).Creator = "Creator", n.Content = "Content", n.Membership = "Membership", n.Monetization = "Monetization", n.GroupSettings = "GroupSettings", n.Roles = "Roles", n.GroupMembers = "GroupMembers", n),
+        _ = ((t = _ || {}).CreateOrDeleteRoles = "CreateOrDeleteRoles", t.ConfigureRolesPermissions = "ConfigureRolesPermissions", t.ConfigureRolesSettings = "ConfigureRolesSettings", t.CreateExperience = "CreateExperience", t.UploadAsset = "UploadAsset", t.Invitation = "Invitation", t.ManageMembers = "ManageMembers", t.RoleAssignment = "RoleAssignment", t.SendOneTimePayout = "SendOneTimePayout", t.ConfigureRecurringPayouts = "ConfigureRecurringPayouts", t.GroupInformationUpdate = "GroupInformationUpdate", t.TransferOwnership = "TransferOwnership", t.SpendGroupFunds = "SpendGroupFunds", t.AdCreated = "AdCreated", t.AssetModerated = "AssetModerated", t);
+    let j = {
+            CreateOrDeleteRoles: [L.H.RoleCreated, L.H.RoleDeleted],
+            ConfigureRolesPermissions: [L.H.RolePermissionsUpdated, L.H.ExperiencePermissionsUpdated, a.D.UpdateRoleSetPermissions],
+            ConfigureRolesSettings: [L.H.RoleNameUpdated, a.D.UpdateRolesetData, a.D.UpdateRoleSetPosition],
+            Invitation: [L.H.MemberInvited, L.H.InviteRevoked],
+            ManageMembers: [a.D.JoinGroup, a.D.LeaveGroup, a.D.RemoveMember],
+            RoleAssignment: [L.H.RoleAssigned, L.H.RoleUnassigned],
+            SendOneTimePayout: [L.H.OneTimePayoutSent],
+            GroupInformationUpdate: [a.D.Rename, a.D.UpdateGroupIcon],
+            TransferOwnership: [a.D.ChangeOwner],
+            CreateExperience: [L.H.ExperienceCreated],
+            UploadAsset: [a.D.CreateGroupAsset],
+            ConfigureRecurringPayouts: [L.H.PayoutsConfigured],
+            AssetModerated: [L.H.AssetModerated, L.H.PlaceModerated],
+            SpendGroupFunds: [a.D.SpendGroupFunds],
+            AdCreated: [a.D.BuyAd]
         },
-        Y = new Set([k.H.ExperiencePermissionsUpdated, k.H.ExperienceCreated, k.H.PayoutsConfigured, k.H.PlaceModerated]);
-    e.s(["f", 0, 20, "H", 0, "12884901889", "R", 0, W, "g", 0, {
+        V = new Set([L.H.ExperiencePermissionsUpdated, L.H.ExperienceCreated, L.H.PayoutsConfigured, L.H.PlaceModerated]);
+    e.s(["f", 0, 20, "H", 0, "12884901889", "R", 0, j, "g", 0, {
         Creator: [],
         Content: [],
         Membership: ["Roles", "GroupMembers"],
@@ -1744,7 +1743,7 @@
         GroupSettings: [],
         Roles: [],
         GroupMembers: []
-    }, "O", () => _, "j", 0, {
+    }, "O", () => N, "j", 0, {
         Creator: [],
         Content: ["UploadAsset", "CreateExperience", "AssetModerated"],
         Membership: [],
@@ -1775,10 +1774,10 @@
         SpendGroupFunds: "Label.FilterOptionSpendGroupFunds",
         AdCreated: "Label.FilterOptionAdCreated",
         AssetModerated: "Label.FilterOptionAssetModerated"
-    }, "B", () => V, "S", 0, 100, "v", 0, H, "J", 0, F, "L", 0, "invitationGroupId", "Z", 0, 100, "r", 0, B, "k", 0, 3, "u", 0, N, "P", 0, 2592e6, "p", 0, function(e) {
+    }, "S", 0, 100, "v", 0, k, "J", 0, H, "L", 0, "invitationGroupId", "Z", 0, 100, "r", 0, F, "k", 0, 3, "u", 0, B, "P", 0, 2592e6, "p", 0, function(e) {
         return new Date(e.getFullYear(), e.getMonth(), e.getDate(), 23, 59, 59, 999)
-    }, "s", 0, Y], 582977)
+    }, "s", 0, V], 582977)
 }]);
 
-//# debugId=06a2060b-2c6d-592c-9590-e828ec3ded78
-//# sourceMappingURL=2kdu8vegc116o.js.map
+//# debugId=a75dad7f-0a31-95ee-ddab-12f32fe7ceee
+//# sourceMappingURL=1aouup1-uu635.js.map

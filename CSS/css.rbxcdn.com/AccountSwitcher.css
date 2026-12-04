@@ -5,6 +5,15 @@
     right: 0
 }
 
+.gap-\[var\(--size-150\)\] {
+    gap: var(--size-150)
+}
+
+.\!size-1000 {
+    width: var(--size-1000) !important;
+    height: var(--size-1000) !important
+}
+
 .size-\[var\(--icon-size-large\)\] {
     width: var(--icon-size-large);
     height: var(--icon-size-large)
@@ -35,12 +44,54 @@
     height: var(--icon-size-xxlarge)
 }
 
+.width-\[fit-content\] {
+    width: -webkit-fit-content;
+    width: -moz-fit-content;
+    width: fit-content
+}
+
+.content-\[var\(--dark-mode-content-emphasis\)\] {
+    color: var(--dark-mode-content-emphasis)
+}
+
+.content-\[var\(--light-mode-content-emphasis\)\] {
+    color: var(--light-mode-content-emphasis)
+}
+
+.bg-\[rgb\(from_var\(--color-system-alert\)_r_g_b_\/_0\.2\)\] {
+    background-color: rgb(from var(--color-system-alert)r g b/.2)
+}
+
+.bg-\[rgb\(from_var\(--color-system-success\)_r_g_b_\/_0\.2\)\] {
+    background-color: rgb(from var(--color-system-success)r g b/.2)
+}
+
+.bg-\[rgb\(from_var\(--color-system-warning\)_r_g_b_\/_0\.2\)\] {
+    background-color: rgb(from var(--color-system-warning)r g b/.2)
+}
+
+.bg-\[var\(--light-mode-over-media-0\)\] {
+    background-color: var(--light-mode-over-media-0)
+}
+
 .opacity-\[0\.5\] {
     opacity: .5
 }
 
-.icon-regular-circle-check {
-    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M28 16C28 9.37258 22.6274 4 16 4C9.37258 4 4 9.37258 4 16C4 22.6274 9.37258 28 16 28C22.6274 28 28 22.6274 28 16ZM30 16C30 23.732 23.732 30 16 30C8.26801 30 2 23.732 2 16C2 8.26801 8.26801 2 16 2C23.732 2 30 8.26801 30 16ZM21.7071 12.2929C22.0976 12.6834 22.0976 13.3166 21.7071 13.7071L14.7071 20.7071C14.3166 21.0976 13.6834 21.0976 13.2929 20.7071L10.2929 17.7071C9.90237 17.3166 9.90237 16.6834 10.2929 16.2929C10.6834 15.9024 11.3166 15.9024 11.7071 16.2929L14 18.5858L20.2929 12.2929C20.6834 11.9024 21.3166 11.9024 21.7071 12.2929Z' fill='black'/%3E%3C/svg%3E")
+.icon-filled-chevron-large-left {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M8.83591 16.9463C8.35579 16.3571 8.3904 15.4885 8.93942 14.9394L18.9394 4.93942L19.0537 4.83591C19.6428 4.35579 20.5115 4.3904 21.0605 4.93942C21.6095 5.48845 21.6441 6.35711 21.164 6.94626L21.0605 7.06052L12.1211 16L21.0605 24.9394C21.6463 25.5252 21.6463 26.4747 21.0605 27.0605C20.4747 27.6463 19.5252 27.6463 18.9394 27.0605L8.93942 17.0605L8.83591 16.9463Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-filled-circle-check {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M16 30C23.732 30 30 23.732 30 16C30 8.26801 23.732 2 16 2C8.26801 2 2 8.26801 2 16C2 23.732 8.26801 30 16 30ZM21.7071 12.2929C22.0976 12.6834 22.0976 13.3166 21.7071 13.7071L14.7071 20.7071C14.3166 21.0976 13.6834 21.0976 13.2929 20.7071L10.2929 17.7071C9.90237 17.3166 9.90237 16.6834 10.2929 16.2929C10.6834 15.9024 11.3166 15.9024 11.7071 16.2929L14 18.5858L20.2929 12.2929C20.6834 11.9024 21.3166 11.9024 21.7071 12.2929Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-filled-flag {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M3.74028 2.03439C4.27357 1.89081 4.82229 2.20674 4.96586 2.74003L5.26959 3.86815L9.76813 2.46235C11.9142 1.79171 14.2499 2.15409 16.0918 3.44346C17.4087 4.36525 19.075 4.63354 20.6147 4.17165L25.7122 2.64239C27.3212 2.15968 28.7725 3.75559 28.1395 5.31164L26.1669 10.1609L29.6324 13.8864C30.6441 14.9739 30.1592 16.7458 28.7347 17.1666L22.2907 19.0706C20.0985 19.7183 17.7307 19.3319 15.858 18.0211C14.551 17.1062 12.9115 16.803 11.3637 17.1899L9.01435 17.7773L11.9659 28.74C12.1094 29.2733 11.7935 29.822 11.2602 29.9656C10.7269 30.1092 10.1782 29.7933 10.0346 29.26L3.03463 3.25998C2.89105 2.72668 3.20698 2.17797 3.74028 2.03439Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-regular-moon {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M26.4981 21.0056C25.6771 21.1651 24.8303 21.2484 23.966 21.2484C16.6679 21.2484 10.7516 15.3321 10.7516 8.03399C10.7516 7.16971 10.8349 6.32294 10.9944 5.50186C11.0133 5.40432 11.0109 5.2861 10.98 5.16524C10.0618 5.67748 9.19661 6.32457 8.41288 7.10831C3.86238 11.6588 3.86238 19.0366 8.41288 23.5871C12.9634 28.1376 20.3412 28.1376 24.8917 23.5871C25.6754 22.8034 26.3225 21.9382 26.8348 21.02C26.7139 20.9891 26.5957 20.9867 26.4981 21.0056ZM26.1168 19.0423C27.7758 18.7201 29.5861 20.0453 28.8181 21.5507C28.1838 22.7943 27.3464 23.9609 26.3059 25.0013C20.9744 30.3329 12.3302 30.3329 6.99866 25.0013C1.66711 19.6698 1.66711 11.0256 6.99866 5.69409C8.03912 4.65364 9.20573 3.81622 10.4493 3.18186C11.9547 2.41387 13.2799 4.22418 12.9577 5.88322C12.8225 6.5793 12.7516 7.29838 12.7516 8.03399C12.7516 14.2275 17.7725 19.2484 23.966 19.2484C24.7016 19.2484 25.4207 19.1775 26.1168 19.0423Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-regular-x {
@@ -303,48 +354,6 @@ fieldset[disabled] .dark-theme .account-switcher-list .account-selection-list-it
     background-color: transparent
 }
 
-.account-switcher-list .account-selection-list-item .account-switcher-foundation-row {
-    text-align: left;
-    background: 0 0;
-    border: 0
-}
-
-.account-switcher-list .account-selection-list-item .account-switcher-foundation-row[type=button] {
-    font: inherit;
-    color: inherit
-}
-
-.account-switcher-list .account-selection-list-item .account-switcher-foundation-row[type=button]:hover {
-    color: inherit
-}
-
-.account-switcher-list .account-selection-list-item .account-switcher-foundation-row[type=button]:focus {
-    color: inherit
-}
-
-.account-switcher-list .account-selection-list-item .account-switcher-foundation-row[type=button]:active {
-    color: inherit
-}
-
-.account-switcher-list .account-selection-list-item .account-switcher-foundation-row .account-switcher-foundation-check {
-    -ms-flex-negative: 0;
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    margin: 0
-}
-
-.account-switcher-list.account-switcher-foundation-list {
-    background-color: var(--color-surface-100);
-    margin-top: 0;
-    padding-bottom: 12px
-}
-
-.account-switcher-list.account-switcher-foundation-list .account-selection:not(:hover):not(:focus):not(:active),
-.account-switcher-list.account-switcher-foundation-list .active-account {
-    background-color: var(--color-surface-100)
-}
-
 .light-theme .login-revamp-account-switcher .account-switcher-container .account-switcher-list,
 .dark-theme .login-revamp-account-switcher .account-switcher-container .account-switcher-list,
 .login-revamp-account-switcher .account-switcher-container .account-switcher-list .account-selection:not(:hover):not(:focus):not(:active) {
@@ -398,70 +407,6 @@ fieldset[disabled] .dark-theme .account-switcher-list .account-selection-list-it
 
 .account-switcher-modal .modal-dialog .modal-content .modal-body .account-switcher-button-container {
     margin: 12px 0
-}
-
-div.account-switcher-modal.account-switcher-foundation-dialog {
-    background-color: var(--color-surface-100);
-    color: var(--color-content-emphasis);
-    border-radius: 8px;
-    width: 400px;
-    min-width: 0;
-    max-width: calc(100vw - 24px);
-    padding: 0;
-    overflow: hidden
-}
-
-@media (max-width:319px) {
-    div.account-switcher-modal.account-switcher-foundation-dialog {
-        width: 100%;
-        max-width: 100%
-    }
-}
-
-div.account-switcher-modal.account-switcher-foundation-dialog .account-switcher-foundation-header {
-    border-bottom: var(--stroke-standard)solid var(--color-stroke-muted);
-    -ms-flex-align: center;
-    align-items: center;
-    min-height: 72px;
-    padding: 0 12px;
-    display: -ms-flexbox;
-    display: flex
-}
-
-div.account-switcher-modal.account-switcher-foundation-dialog .account-switcher-foundation-close,
-div.account-switcher-modal.account-switcher-foundation-dialog .account-switcher-foundation-header-spacer {
-    -ms-flex: 0 0 48px;
-    flex: 0 0 48px
-}
-
-div.account-switcher-modal.account-switcher-foundation-dialog .account-switcher-foundation-title {
-    text-align: center;
-    -ms-flex: auto;
-    flex: auto;
-    margin: 0;
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 1.4
-}
-
-div.account-switcher-modal.account-switcher-foundation-dialog .account-switcher-foundation-body {
-    background-color: var(--color-surface-100);
-    padding: 0 12px
-}
-
-div.account-switcher-modal.account-switcher-foundation-dialog .account-switcher-foundation-body .account-switcher-foundation-section {
-    background-color: var(--color-surface-100);
-    padding: 0
-}
-
-div.account-switcher-modal.account-switcher-foundation-dialog .account-switcher-foundation-body .account-switcher-help-text {
-    text-align: center;
-    margin: 12px;
-    font-size: 15px
-}
-
-div.account-switcher-modal.account-switcher-foundation-dialog .account-switcher-foundation-body .modal-section {
-    padding: 0
 }
 
 .login-revamp-account-switcher .account-switcher-container {

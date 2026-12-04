@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "31012484-4e68-15cb-9964-bf2be29cbf94")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "0c8e786c-6ebb-4166-0064-3fab0857322f")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 357355, r => {
@@ -1253,7 +1253,7 @@
     }(0, t._)(a, "empty", a.fromUnique(n(""))), r.s(["UrlSearchParams", 0, a, "possiblyMaliciousParameters", 0, i])
 }, 682259, r => {
     "use strict";
-    r.s(["arrayIncludes", 0, (r, t) => r.includes(t), "isStringEnum", 0, (r, t) => Object.values(r).includes(t), "recordGet", 0, (r, t) => Object.hasOwn(r, t) ? r[t] : void 0])
+    r.s(["arrayIncludes", 0, (r, t) => r.includes(t), "isStringEnum", 0, (r, t) => Object.values(r).includes(t), "noop", 0, () => {}, "recordGet", 0, (r, t) => Object.hasOwn(r, t) ? r[t] : void 0])
 }, 246382, r => {
     "use strict";
     var t = r.i(868275),
@@ -1452,5 +1452,5 @@
     u(e.defaultRootDomain), i("create", e.defaultRootDomain), n.Url.parse("https://corp.roblox.com").getOrThrow(), r.s(["baseUrlsForDomain", 0, u], 815079), r.s(["getPageBaseUrls", 0, () => u((0, e.resolveDomain)(t.document?.documentElement.dataset.domain))], 519003)
 }]);
 
-//# debugId=31012484-4e68-15cb-9964-bf2be29cbf94
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/16~2jy6g0-70-.js.map
+//# debugId=0c8e786c-6ebb-4166-0064-3fab0857322f
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0ra2lhi3.4o35.js.map

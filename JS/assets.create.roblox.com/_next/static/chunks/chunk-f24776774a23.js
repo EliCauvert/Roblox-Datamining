@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "67808593-dfdb-68e5-df20-45cd32944a23")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "d29f4b93-81c9-b58f-c884-38382f5eecd4")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 570098, (t, e, r) => {
@@ -899,12 +899,18 @@
     t.s(["a", 0, n, "M", 0, r, "K", 0, o])
 }, 481186, t => {
     "use strict";
-    let e = (0, t.i(366157).f)({
-        namespace: "extended-services",
-        name: "isQueueServiceAnalyticsEnabled",
-        defaultValue: !1
-    });
-    t.s(["f", 0, e])
+    var e = t.i(366157);
+    let r = (0, e.f)({
+            namespace: "extended-services",
+            name: "isQueueServiceAnalyticsEnabled",
+            defaultValue: !1
+        }),
+        n = (0, e.f)({
+            namespace: "extended-services",
+            name: "isBadgeServiceAnalyticsEnabled",
+            defaultValue: !1
+        });
+    t.s(["T", 0, n, "H", 0, r])
 }, 82899, t => {
     "use strict";
     let e = (0, t.i(366157).f)({
@@ -1134,7 +1140,7 @@
     t.s(["f", 0, i])
 }, 761084, t => {
     "use strict";
-    let e = "".concat("https://assets.create.roblox.com/7e7c15cb49553a0fd421914055dd1b5b0f3b0b44/assets", "/common"),
+    let e = "".concat("https://assets.create.roblox.com/b7ed490f5a5f70d82868fe2ed90ad0a0dbfe5f4e/assets", "/common"),
         r = "".concat(e, "/error.png"),
         n = "".concat(e, "/maintenance_page.jpg");
     t.s(["v", 0, e, "z", 0, "376", "o", 0, r, "V", 0, n])
@@ -1189,5 +1195,5 @@
     t.s(["f", () => e.u])
 }]);
 
-//# debugId=67808593-dfdb-68e5-df20-45cd32944a23
-//# sourceMappingURL=22zwwie7wk4dm.js.map
+//# debugId=d29f4b93-81c9-b58f-c884-38382f5eecd4
+//# sourceMappingURL=1j2a4pv5exf6g.js.map

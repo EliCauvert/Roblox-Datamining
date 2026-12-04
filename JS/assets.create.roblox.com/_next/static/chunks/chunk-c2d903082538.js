@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "845ed354-6629-e1d0-5a2f-7cf92206f170")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "7beef93c-0311-feea-4983-7958d78b8309")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 605050, 396875, e => {
@@ -239,7 +239,7 @@
         }
     }
 
-    function m(e, n) {
+    function g(e, n) {
         return null == e ? e : {
             status: e.status,
             amount: (0, t.u)(e, "amount") ? e.amount : void 0,
@@ -251,7 +251,7 @@
             forceGroupFunds: e.forceGroupFunds
         }
     }
-    var g = function(e) {
+    var m = function(e) {
         function n() {
             return null !== e && e.apply(this, arguments) || this
         }
@@ -562,8 +562,8 @@
                                         contentMaturity: i.contentMaturity,
                                         isUnrated: i.isUnrated
                                     },
-                                    refundablePublishingFee: m(e.refundablePublishingFee),
-                                    expeditedPublishingFee: m(e.expeditedPublishingFee),
+                                    refundablePublishingFee: g(e.refundablePublishingFee),
+                                    expeditedPublishingFee: g(e.expeditedPublishingFee),
                                     highlyEngagedPlayers: null == (r = e.highlyEngagedPlayers) ? r : {
                                         status: r.status,
                                         engagedPlayersCount: r.engagedPlayersCount,
@@ -1144,7 +1144,18 @@
         ExpeditedUpsell: "expeditedUpsell",
         AllowlistSelfEnrollment: "allowlistSelfEnrollment",
         PublishingFeeUpsell: "publishingFeeUpsell"
-    }, "$", 0, g, "_", 0, {
+    }, "F", 0, {
+        Playtest: "Playtest",
+        AllAges: "AllAges",
+        Ages5Plus: "Ages5Plus",
+        Ages9Plus: "Ages9Plus",
+        Ages13Plus: "Ages13Plus",
+        Ages16Plus: "Ages16Plus",
+        Ages17Plus: "Ages17Plus",
+        Ages18Plus: "Ages18Plus",
+        NeedsAttention: "NeedsAttention",
+        Unplayable: "Unplayable"
+    }, "$", 0, m, "_", 0, {
         AgeEstimationVerified: "AgeEstimationVerified",
         IdVerified: "IdVerified",
         HasRobloxPremium: "HasRobloxPremium",
@@ -1195,9 +1206,9 @@
         PersonalUse: "PersonalUse",
         Private: "Private"
     }], 396875);
-    let P = new g((0, e.i(272593).f)("core-content", "bedev2"));
+    let P = new m((0, e.i(272593).f)("core-content", "bedev2"));
     e.s(["f", 0, P], 605050)
 }]);
 
-//# debugId=845ed354-6629-e1d0-5a2f-7cf92206f170
-//# sourceMappingURL=0ojb_v0-i3e0z.js.map
+//# debugId=7beef93c-0311-feea-4983-7958d78b8309
+//# sourceMappingURL=1ot4fvmtj5oyt.js.map

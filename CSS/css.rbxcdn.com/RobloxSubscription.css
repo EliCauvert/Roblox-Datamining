@@ -106,6 +106,11 @@
     right: 0
 }
 
+.bottom-\[0\] {
+    bottom: 0
+}
+
+.right-\[0\],
 .right-\[0px\] {
     right: 0
 }
@@ -136,12 +141,20 @@
     margin-right: -16px
 }
 
+.margin-top-\[-16px\] {
+    margin-top: -16px
+}
+
 .margin-top-\[240px\] {
     margin-top: 240px
 }
 
 .margin-top-\[48px\] {
     margin-top: 48px
+}
+
+.gap-\[48px\] {
+    gap: 48px
 }
 
 .gap-\[var\(--size-150\)\] {
@@ -257,8 +270,16 @@
     height: 210px
 }
 
+.height-\[218px\] {
+    height: 218px
+}
+
 .height-\[40px\] {
     height: 40px
+}
+
+.height-\[422px\] {
+    height: 422px
 }
 
 .max-height-\[2lh\] {
@@ -283,6 +304,10 @@
 
 .max-width-\[480px\] {
     max-width: 480px
+}
+
+.max-width-\[850px\] {
+    max-width: 850px
 }
 
 .max-width-\[calc\(var\(--size-100\)\*50\)\] {
@@ -399,8 +424,16 @@
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M24.0607 9.93934C23.4749 9.35355 22.5251 9.35355 21.9393 9.93934L13 18.8787L10.0607 15.9393C9.47487 15.3536 8.52513 15.3536 7.93934 15.9393C7.35355 16.5251 7.35355 17.4749 7.93934 18.0607L11.9393 22.0607C12.5251 22.6464 13.4749 22.6464 14.0607 22.0607L24.0607 12.0607C24.6464 11.4749 24.6464 10.5251 24.0607 9.93934Z' fill='black'/%3E%3C/svg%3E")
 }
 
+.icon-regular-chevron-large-left {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M9.29289 16.7071C8.90237 16.3166 8.90237 15.6834 9.29289 15.2929L19.2929 5.29289C19.6834 4.90237 20.3166 4.90237 20.7071 5.29289C21.0976 5.68342 21.0976 6.31658 20.7071 6.70711L11.4142 16L20.7071 25.2929C21.0976 25.6834 21.0976 26.3166 20.7071 26.7071C20.3166 27.0976 19.6834 27.0976 19.2929 26.7071L9.29289 16.7071Z' fill='black'/%3E%3C/svg%3E")
+}
+
 .icon-filled-chevron-large-left {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M8.83591 16.9463C8.35579 16.3571 8.3904 15.4885 8.93942 14.9394L18.9394 4.93942L19.0537 4.83591C19.6428 4.35579 20.5115 4.3904 21.0605 4.93942C21.6095 5.48845 21.6441 6.35711 21.164 6.94626L21.0605 7.06052L12.1211 16L21.0605 24.9394C21.6463 25.5252 21.6463 26.4747 21.0605 27.0605C20.4747 27.6463 19.5252 27.6463 18.9394 27.0605L8.93942 17.0605L8.83591 16.9463Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-regular-chevron-large-right {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M22.7071 16.7071C23.0976 16.3166 23.0976 15.6834 22.7071 15.2929L12.7071 5.29289C12.3166 4.90237 11.6834 4.90237 11.2929 5.29289C10.9024 5.68342 10.9024 6.31658 11.2929 6.70711L20.5858 16L11.2929 25.2929C10.9024 25.6834 10.9024 26.3166 11.2929 26.7071C11.6834 27.0976 12.3166 27.0976 12.7071 26.7071L22.7071 16.7071Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-filled-chevron-large-right {
@@ -495,6 +528,10 @@
     -webkit-line-clamp: 3
 }
 
+.\[background-image\:linear-gradient\(180deg\,transparent_0\%\,var\(--color-surface-0\)_62\%\)\] {
+    background-image: linear-gradient(180deg, transparent 0%, var(--color-surface-0)62%)
+}
+
 .\[background-image\:linear-gradient\(var\(--color-shift-200\)\,var\(--color-shift-200\)\)\] {
     background-image: linear-gradient(var(--color-shift-200), var(--color-shift-200))
 }
@@ -515,8 +552,17 @@
     color: var(--color-extended-gray-600)
 }
 
+.\[container-type\:inline-size\] {
+    container-type: inline-size
+}
+
 .\[display\:-webkit-box\] {
     display: -webkit-box
+}
+
+.\[filter\:brightness\(0\)\] {
+    -webkit-filter: brightness(0);
+    filter: brightness(0)
 }
 
 .\[font-size\:var\(--font-size-350\)\] {
@@ -543,28 +589,82 @@
     height: 0
 }
 
+.\[inset\:0_0_auto\] {
+    top: 0;
+    bottom: auto;
+    left: 0;
+    right: 0
+}
+
+.\[inset\:auto_0_0\] {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0
+}
+
+.\[left\:0\] {
+    left: 0
+}
+
 .\[list-style\:none\] {
     list-style: none
+}
+
+.\[object-fit\:contain\] {
+    object-fit: contain
 }
 
 .\[overflow-wrap\:anywhere\] {
     overflow-wrap: anywhere
 }
 
+.\[overflow-x\:auto\] {
+    overflow-x: auto
+}
+
 .\[overflow\:clip\] {
     overflow: clip
+}
+
+.\[right\:0\] {
+    right: 0
 }
 
 .\[scroll-padding-inline\:var\(--padding-xxlarge\)\] {
     scroll-padding-inline: var(--padding-xxlarge)
 }
 
+.\[scroll-snap-align\:start\] {
+    scroll-snap-align: start
+}
+
+.\[scroll-snap-type\:x_mandatory\] {
+    scroll-snap-type: x mandatory
+}
+
+.\[scrollbar-width\:none\] {
+    scrollbar-width: none
+}
+
 .\[text-align\:inherit\] {
     text-align: inherit
 }
 
+.\[text-decoration\:none\] {
+    text-decoration: none
+}
+
 .\[transform\:rotate\(-15deg\)\] {
     transform: rotate(-15deg)
+}
+
+.\[transform\:translate\(-50\%\,-50\%\)\] {
+    transform: translate(-50%, -50%)
+}
+
+.\[transform\:translate\(50\%\,-50\%\)\] {
+    transform: translate(50%, -50%)
 }
 
 .\[width\:0\] {
@@ -573,6 +673,10 @@
 
 .\[z-index\:1\] {
     z-index: 1
+}
+
+.\[z-index\:5\] {
+    z-index: 5
 }
 
 #content {
@@ -702,6 +806,10 @@
     opacity: .8
 }
 
+.hover\:\[text-decoration\:none\]:hover {
+    text-decoration: none
+}
+
 .focus-visible\:outline-focus:focus-visible {
     outline: var(--stroke-thicker)solid var(--color-selection-start);
     outline-offset: var(--stroke-thicker)
@@ -758,6 +866,21 @@
 
     .medium\:hidden {
         display: none
+    }
+
+    .medium\:flex-row {
+        -ms-flex-direction: row;
+        flex-direction: row
+    }
+
+    .medium\:justify-between {
+        -ms-flex-pack: justify;
+        justify-content: space-between
+    }
+
+    .medium\:items-center {
+        -ms-flex-align: center;
+        align-items: center
     }
 
     .medium\:gap-y-xxlarge {
@@ -1019,6 +1142,10 @@
     display: none
 }
 
+.\[\&\:\:-webkit-scrollbar\]\:hidden::-webkit-scrollbar {
+    display: none
+}
+
 .\[\&\:\:after\]\:absolute:after {
     position: absolute
 }
@@ -1046,6 +1173,11 @@
     .motion-reduce\:\[\&\:\:after\]\:\[content\:none\]:after {
         content: none
     }
+}
+
+.\[\&\>\*\]\:grow>* {
+    -ms-flex: 1 0 auto;
+    flex: 1 0 auto
 }
 
 .\[\&\>\[role\=separator\]\]\:\[display\:none\]>[role=separator] {
