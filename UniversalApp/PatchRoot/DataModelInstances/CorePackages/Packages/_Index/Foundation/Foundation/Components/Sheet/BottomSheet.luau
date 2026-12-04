@@ -13,7 +13,6 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local ElevationOwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
 local ElevationLayerModule = require(Foundation.Enums.ElevationLayer)
-local ConstantsModule = require(Foundation.Constants)
 local FlagsModule = require(Foundation.Utility.Flags)
 local SheetContextModule = require(script.Parent.SheetContext)
 local TypesModule = require(script.Parent.Types)
@@ -22,12 +21,9 @@ local ChildrenHasFullBleedModule = require(script.Parent.childrenHasFullBleed)
 local UseHardwareInsetsModule = require(script.Parent.useHardwareInsets)
 local UseScreenHeightModule = require(script.Parent.useScreenHeight)
 local BackdropModule = require(Foundation.Components.Backdrop)
-local ImageModule = require(Foundation.Components.Image)
 local ViewModule = require(Foundation.Components.View)
 local UsePreferencesModule = require(Foundation.Providers.Preferences.usePreferences)
 local config = { defaultSnapPointIndex = 1, testId = "--foundation-sheet" }
-local SHADOWIMAGE = ConstantsModule.SHADOW_IMAGE
-local SHADOWSIZE = ConstantsModule.SHADOW_SIZE
 
 local function _(p1, p2, p3, p4: number)
 	local v1 = p1 - p3
@@ -39,7 +35,7 @@ local function _(p1, p2, p3, p4: number)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseScreenHeightModule (copy), ReactModule (copy), UseHardwareInsetsModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), FlagsModule (copy), ReactUtilsModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), ReactRobloxModule (copy), TypesModule (copy), DashModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), BackdropModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseScreenHeightModule (copy), ReactModule (copy), UseHardwareInsetsModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), FlagsModule (copy), ReactUtilsModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), ReactRobloxModule (copy), TypesModule (copy), DashModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), BackdropModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseOverlayModuleResult = UseOverlayModule()
 	local UseTokensModuleResult = UseTokensModule()
@@ -530,22 +526,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 				Content = ReactModule.createElement(SheetContextModule.Provider, { value = UseMemoResult11 }, ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children))
 			})
 		}),
-		Shadow = if FlagsModule.FoundationBottomSheetOverlayShadow then ReactModule.createElement(ViewModule, {
+		Shadow = ReactModule.createElement(ViewModule, {
 			tag = "shadow-overlay-300 radius-large",
 			ZIndex = 2,
 			Size = UDim2.new(1, 0, 0, Smallest2 + 200),
 			Position = UDim2.new(0, 0, 1, -Smallest2),
 			testId = `{WithDefaultsModuleResult.testId}--shadow`
-		}) else ReactModule.createElement(ImageModule, {
-			ZIndex = 2,
-			Image = SHADOWIMAGE,
-			Size = UDim2.new(1, SHADOWSIZE * 2, 0, Smallest2 + 200 + SHADOWSIZE * 2),
-			Position = UDim2.new(-SHADOWSIZE, 0, 1, -Smallest2 - SHADOWSIZE),
-			slice = {
-				scale = 2,
-				center = Rect.new(SHADOWSIZE, SHADOWSIZE, SHADOWSIZE + 1, SHADOWSIZE + 1)
-			},
-			imageStyle = UseTokensModuleResult.Color.Extended.Black.Black_10
 		}),
 		Backdrop = if FlagsModule.FoundationBottomSheetInternalBackdrop then ReactModule.createElement(BackdropModule, {
 			ZIndex = 1,

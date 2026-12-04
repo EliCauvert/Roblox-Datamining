@@ -707,7 +707,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,頭のケージが�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,修正されたアウターケージの頂点の{irrelevant_percent}%がアクセサリを覆っていません。アクセサリの形状に合うようにケージを調整してください。
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,{cage_name}のUV値が正しくありません。不適切なUVが{incorrect_uv_count}個（未参照{unreferenced_vertex_count}個、テンプレート非対応{non_template_uv_count}個、重複マッピング{duplicate_mapping_count}個）あり、テンプレートの頂点と不一致のものが{unmatched_template_count}個あります。
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName}には、退化した三角形が{degenerate_triangle_percent}%含まれています。
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,「動く頭」には、表情の質に関する問題があります。画面上の左目（視覚化プラグインでは頭部の左側にある赤い点）の閉じ具合：{left_eye_close}、画面上の右目（視覚化プラグインでは頭部の右側にある青い点）の閉じ具合：{right_eye_close}、口の開き具合（視覚化プラグインでは緑色の点）：{mouth_open}、喜びの表情：{is_happy}、悲しみの表情：{is_sad}。
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,予期しないジョイント構成です。ジョイント総数：{joint_number}、左手のジョイント：{left_hand_joint_number}、右手のジョイント：{right_hand_joint_number}。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName}には、合計{num_disconnected_components}個のコンポーネントのうち、{num_small_volume_islands}個の小さく分離したメッシュアイランドがあります。浮遊ジオメトリを削除してください。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,{partName}には、非多様体ジオメトリが含まれています。平面でない面、自己交差するサーフェス、または3つ以上の面で共有されているエッジがないか確認してください。
@@ -994,6 +993,7 @@ CommonUI.Controls.Action.Confirm,確認
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,
+CommonUI.Controls.Action.No,いいえ
 CommonUI.Controls.Action.OK,
 CommonUI.Controls.Action.Refresh,リフレッシュ
 CommonUI.Controls.Action.ResetAll,すべてリセット
@@ -1177,8 +1177,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,まもなくRobloxは、iOS 13への対応を終了します。プレイし続けるには、デバイスをiOS 14以降にアップグレードしてください。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,RobloxはまもなくiOS{currentOsVersion}のサポートを終了します。引き続きプレイするには、デバイスをiOS{minimumOsVersion}以降にアップグレードしてください。
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,2026年6月5日をもって、RobloxはiOS 13への対応を終了します。プレイし続けるには、デバイスをiOS 14以降にアップグレードしてください。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,{date}以降、RobloxはiOS{currentOsVersion}のサポートを終了します。引き続きプレイするには、デバイスをiOS{minimumOsVersion}以降にアップグレードしてください。
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Robloxは、iOS 13への対応を終了しました。プレイし続けるには、デバイスをiOS 14以降にアップグレードしてください。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,RobloxはiOS{currentOsVersion}のサポートを終了しました。引き続きプレイするには、デバイスをiOS{minimumOsVersion}以降にアップグレードしてください。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,新しくリリースされたPlayStation®5用のRobloxをインストールしてプレイしてください。{date}をもって、PlayStation®5のプレイヤーは、PlayStation®4用のRobloxを利用できなくなります。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,RobloxがPlayStation®5で利用可能になりました
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,PlayStation®4バージョンのRobloxは、PlayStation®5ではサポートされなくなりました。プレイを続けるには、PlayStation®5用の新しいRobloxアプリをダウンロードしてください。
@@ -2468,6 +2471,7 @@ Feature.Build.Action.DontAskAgain,今後表示しない
 Feature.Build.Action.DontShowAgain,
 Feature.Build.Action.EarnRobux,Robuxを獲得
 Feature.Build.Action.Edit,編集
+Feature.Build.Action.Files,ファイル
 Feature.Build.Action.HideAutosaved,自動保存済みバージョンを非表示
 Feature.Build.Action.KeepBuilding,続行
 Feature.Build.Action.ManageLimit,限度額を管理
@@ -2478,6 +2482,7 @@ Feature.Build.Action.NotifyMe,通知する
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,設定を開く
 Feature.Build.Action.Options,オプション
+Feature.Build.Action.Photos,写真
 Feature.Build.Action.Play,
 Feature.Build.Action.Playtest,プレイテスト
 Feature.Build.Action.Preview,
@@ -3375,7 +3380,6 @@ Feature.Catalog.LabelCollectibles,コレクタブル
 Feature.Catalog.LabelContentDeleted,コンテンツ削除済
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,再販者なし
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,昨日
 Feature.Catalog.LabelPastWeek,
@@ -3401,7 +3405,7 @@ Feature.Catalog.Message.HoldingPolicyL1,再販売からの購入には、最長{
 Feature.Catalog.Message.HoldingPolicyL2,購入後、最初の販売は最長で{purchaseDays} 日間保留状態になります。アイテムは保留期間終了後しか再販売できず、再販売には最長 {resaleDays} 日間保留状態になります。アイテムの再販売は、プレミアム会員のユーザーしかできません。
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,アイテムの種類によって、アイテムの価格設定ルールが決まります
+Feature.Catalog.Message.PriceCouldBeDifferent,アイテムのカテゴリによって、アイテムの価格設定ルールが決まります
 Feature.Catalog.Message.ReportCatalogItemPhrase,当社の内容審査チームに規約違反報告を送信できます。アイテムを調査してから、適切な対処をします。
 Feature.Catalog.Message.ResaleFeePolicy,再販売を含むマーケットプレイスでのすべての注文からの収入は、その注文に関わったユーザーの方々とRobloxで共有されます。再販売については、ユーザーがあなたの価格を承認した際、購入者が支払うRobuxの {yourSharePercent}% が再販売者であるあなたに支払われます。残りの {robloxFeePercent}% は、Robloxとアイテムのクリエーターを含むその他のユーザーの方々に支払われます。
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -3865,7 +3869,6 @@ Feature.Friends.Action.FriendRequestSent,友達リクエストが送信されま
 Feature.Friends.Action.GetStarted,
 Feature.Friends.Action.GoToAddFriends,「友達を追加」へ
 Feature.Friends.Action.InviteFriends,連絡先の人たちをRobloxに友達として招待。
-Feature.Friends.Action.InviteProviderFriends,{provider} の友達を招待する
 Feature.Friends.Action.PendingRequest,承認待ちのリクエスト
 Feature.Friends.Action.ShareQR,QRコードをシェア
 Feature.Friends.Action.ShowMore,
@@ -4095,7 +4098,7 @@ Feature.GameDetails.Label.Maturity,成熟度
 Feature.GameDetails.Label.MaxPlayers,サーバーのサイズ
 Feature.GameDetails.Label.Microphone,マイク
 Feature.GameDetails.Label.NineAndOver,9歳以上
-Feature.GameDetails.Label.No,いいえ
+Feature.GameDetails.Label.No,
 Feature.GameDetails.Label.None,
 Feature.GameDetails.Label.NotSupported,未対応
 Feature.GameDetails.Label.PassesAndGear,パスとギア
@@ -4215,6 +4218,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,
 Feature.Groups.Heading.SocialLinksNew,SNSリンク
 Feature.Groups.Heading.SocialMedia,ソーシャルメディア
 Feature.Groups.Heading.VerificationRequired,アカウント認証が必要です
+Feature.Groups.Label.AllRoles,すべてのメンバー
 Feature.Groups.Label.ByOwnerWithFormat,所有者: {ownerName}
 Feature.Groups.Label.ChangeOwner,所有者を変更
 Feature.Groups.Label.Follower,
@@ -4230,6 +4234,7 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
 Feature.Groups.Label.Owned,所有中
+Feature.Groups.Label.Owner,所有者
 Feature.Groups.Label.PreviousNames,古いコミュニティ名
 Feature.Groups.Label.Replies,
 Feature.Groups.Label.Reply,
@@ -4290,7 +4295,6 @@ Feature.Groups.Title.Join,{groupName}に参加
 Feature.Groups.Title.RequestedToJoin,すでに{groupName}への参加をリクエストしています
 Feature.Groups.Title.UnableToJoin,{groupName}に参加できません
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,ここを押して {provider} の友達を追加！
 Feature.Home.Button.Join,一緒に参加
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4602,7 +4606,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,コメントはまだありません
 Feature.Moments.Label.NonInfiniteScrollEndTitle,他にも視聴可能なモーメントがあります
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,写真
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,モーメントが削除されました
 Feature.Moments.Label.PostFeedbackModeratedBadge,内容審査により却下
 Feature.Moments.Label.PostFeedbackPostingBadge,投稿中...
@@ -4613,6 +4617,7 @@ Feature.Moments.Label.PostRemovedBody,投稿したモーメントは、コミュ
 Feature.Moments.Label.PostedOnDate,投稿日：{date}
 Feature.Moments.Label.PublishingRodeoBody,あまり時間はかかりません。
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,おすすめのモーメント
 Feature.Moments.Label.ReportReason.BreaksRules,この投稿にはルール違反があります
 Feature.Moments.Label.ReportReason.IntellectualProperty,この投稿は私の知的財産を侵害しています
 Feature.Moments.Label.ReportSubmittedBody,ご意見・ご感想をお寄せくださりありがとうございます。
@@ -4724,6 +4729,29 @@ Feature.NotApproved.Description.Mistake.V3,当社の判断に誤りがあると�
 Feature.NotApproved.Description.PluralViolation,{type} のうちの1つ
 Feature.NotApproved.Description.ReactivationNotice,[続行]を選択してルールを確認してください。その後すぐにプレイできるようになります。
 Feature.NotApproved.Description.ReviewProcess,テクノロジーと人の手の両方であなたのアクティビティを審査します。
+Feature.NotApproved.Description.RuleExpl.Asset.Dating,以下を含む、恋愛的または性的なアセットは許可されていません。
+Feature.NotApproved.Description.RuleExpl.Asset.OffPlatform,以下のような、ユーザーをRobloxから外部へ誘導するコンテンツは許可されていません。
+Feature.NotApproved.Description.RuleExpl.Asset.PII,以下のような、個人情報を共有したり、個人情報を求めたりするコンテンツは許可されていません。
+Feature.NotApproved.Description.RuleExpl.Asset.SSHAndIllegalRegAct,以下のような、有害または違法なものを表示または推奨するアセットは許可されていません。
+Feature.NotApproved.Description.RuleExpl.Asset.ViolentContent,以下を含む、過度またはリアルな暴力表現を含むアセットは許可されていません。
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.Dating,"ヌードまたは半裸
+露出が過度な衣装やアクセサリ
+性的な暗示を含むアバターの体"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.OffPlatform,"他のウェブサイトへのリンク
+QRコードまたはバーコード
+テレビの砂嵐パターンなど、バーコードのように見えるもの"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.PII,"実名、住所、電話番号、メールアドレス
+他のアプリやプラットフォームのユーザー名
+パスワード
+人物の写真"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct,"薬物、アルコール、たばこ、または電子タバコ
+ダイエット薬やステロイド
+武器や爆発物を作るための手順や方法
+現代のリアルな銃火器（バーチャル空間内アイテムを除く）
+現地で禁止されている場合の、プレイ不可能なギャンブルの描写"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.ViolentContent,"怪我、流血、または流血描写を現実的に描いたもの
+生々しい暴力、流血描写、または死
+人、動物、または架空の生き物に対する虐待または拷問"
 Feature.NotApproved.Description.RuleExplanation.Bullets.Bullying.Kids,"思いやりを持って、いじめはやめましょう。
 誰かを傷つけると脅すのはやめましょう。
 他の人の個人情報を守りましょう。"
@@ -5100,6 +5128,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,タトゥー
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,重複コンテンツ
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,誤分類
 Feature.NotApproved.Label.Sublabel.UGCSpam,
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,安全でないチャットの言動
 Feature.NotApproved.Label.Suspension,使用停止
 Feature.NotApproved.Label.Violation,違反
 Feature.NotApproved.Label.WhatHappened,どうなっているの？
@@ -5278,6 +5307,8 @@ Feature.Profile.Label.DisplayNameFailed,表示名は保存できません。も�
 Feature.Profile.Label.DisplayNameModalCaption,表示名は7日に1回しか変更できません。
 Feature.Profile.Label.DisplayNameTooShort,表示名は少なくとも3文字以上にしてください。
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox管理者
+Feature.Profile.Label.InsigniaVerified,認証済み
 Feature.Profile.Label.IsMakingGameIn,さんがでゲームを制作中です
 Feature.Profile.Label.IsMakingGameInBuild,さんがビルドでゲームを制作中です
 Feature.Profile.Label.NoBioYet,説明文がありません
@@ -5649,7 +5680,6 @@ Feature.SocialShare.Label.InviterNotHereError,ここには招待者がいませ�
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,また後でお試しください。
 Feature.SocialShare.ShareWithPeopleYouKnow,知り合いと共有する
-Feature.SocialTab.Label.AddFriendHint,ここを押して友達を追加
 Feature.SocialTab.Label.AddFriendHintBody,友達とロブロックスを楽しみましょう！
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,コミュニティを作って活用

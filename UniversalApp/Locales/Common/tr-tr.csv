@@ -707,7 +707,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Kafa kafesi, kafa 
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,Değiştirilen dış kafes köşelerinin yüzde {irrelevant_percent} kadarı aksesuarı kapsamıyor. Lütfen kafesi aksesuarın şekline daha iyi uyacak şekilde ayarla.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name}, yanlış UV değerleri içeriyor. {incorrect_uv_count} yanlış UV ({unreferenced_vertex_count} referanssız, {non_template_uv_count} şablon dışı, {duplicate_mapping_count} yinelenen eşleme), {unmatched_template_count} eşleşmeyen şablon köşesi."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} için bozuk üçgen oranı yüzde {degenerate_triangle_percent}.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Dinamik kafada ifade kalitesi sorunları var. Ekranda sol göz (Görselleştirme Eklentisinde kafanın sol tarafındaki kırmızı noktalar) kapalı: {left_eye_close}, ekranda sağ göz (Görselleştirme Eklentisinde kafanın sağ tarafındaki mavi noktalar) kapalı: {right_eye_close}, ağız açık (Görselleştirme Eklentisindeki yeşil noktalar): {mouth_open}, mutlu: {is_happy}, üzgün: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Beklenmeyen eklem yapılandırması. Toplam eklem sayısı: {joint_number}, sol el eklemleri: {left_hand_joint_number}, sağ el eklemleri: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,"{partName}, toplam {num_disconnected_components} bileşen içinde {num_small_volume_islands} küçük bağlantısız mesh adasına sahip. Lütfen serbest geometriyi kaldır."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} çok katlı olmayan geometri içeriyor. Lütfen düzlemsel olmayan yüzleri, kendi kendini kesen yüzeyleri veya ikiden fazla yüz tarafından paylaşılan kenarları kontrol et."
@@ -994,6 +993,7 @@ CommonUI.Controls.Action.Confirm,
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,
+CommonUI.Controls.Action.No,Hayır
 CommonUI.Controls.Action.OK,
 CommonUI.Controls.Action.Refresh,Yenile
 CommonUI.Controls.Action.ResetAll,Tümünü sıfırla
@@ -1177,8 +1177,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,Yakın gelecekte Roblox artık iOS 13 sürümünü desteklemeyecek. Oynamaya devam etmek için lütfen cihazını iOS 14 veya üzeri bir sürüme güncelle.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,Yakın gelecekte Roblox artık iOS {currentOsVersion} sürümünü desteklemeyecek. Oynamaya devam etmek için lütfen cihazını iOS {minimumOsVersion} veya üzeri bir sürüme yükselt.
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,5 Haziran 2026'dan itibaren Roblox artık iOS 13 sürümünü desteklemeyecek. Oynamaya devam etmek için lütfen cihazını iOS 14 veya üzeri bir sürüme yükselt.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"Roblox, {date} tarihinden itibaren artık iOS {currentOsVersion} sürümünü desteklemeyecek. Oynamaya devam etmek için lütfen cihazını iOS {minimumOsVersion} veya üzeri bir sürüme yükselt."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox artık iOS 13 sürümünü desteklemiyor. Oynamaya devam etmek için lütfen cihazını iOS 14 veya üzeri bir sürüme güncelle.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox artık iOS {currentOsVersion} sürümünü desteklemiyor. Oynamaya devam etmek için lütfen cihazını iOS {minimumOsVersion} veya üzeri bir sürüme yükselt.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,"Lütfen yeni çıkan Roblox for PlayStation®5'i kur ve oyna. Roblox for PlayStation®4, {date} itibarıyla PlayStation®5'teki oyuncular tarafından kullanılamayacak."
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox artık PlayStation®5'te de kullanılabilir
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,Roblox'un PlayStation®4 sürümü artık PlayStation®5'te desteklenmiyor. Oynamaya devam etmek istiyorsan lütfen PlayStation®5 için yeni Roblox uygulamasını indir.
@@ -2424,6 +2427,7 @@ Feature.Build.Action.DontAskAgain,Bir daha sorma
 Feature.Build.Action.DontShowAgain,Tekrar gösterme
 Feature.Build.Action.EarnRobux,Robux kazan
 Feature.Build.Action.Edit,Düzenle
+Feature.Build.Action.Files,Dosyalar
 Feature.Build.Action.HideAutosaved,Otomatik kaydedilenleri gizle
 Feature.Build.Action.KeepBuilding,
 Feature.Build.Action.ManageLimit,Sınırı yönet
@@ -2434,6 +2438,7 @@ Feature.Build.Action.NotifyMe,Bana haber ver
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Ayarları aç
 Feature.Build.Action.Options,Seçenekler
+Feature.Build.Action.Photos,Fotoğraflar
 Feature.Build.Action.Play,Oyna
 Feature.Build.Action.Playtest,Oynanış testi
 Feature.Build.Action.Preview,
@@ -3126,7 +3131,7 @@ Feature.Catalog.Label.BuyItems,Öğe satın al
 Feature.Catalog.Label.BuyPrice,Şu Fiyata Satın Al:
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,Kategori
-Feature.Catalog.Label.CategoryType,Tip
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,Karakterler
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,Denediğin öğeleri burada görüntüle ve kaldır
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,"Bu işlem, avatarında giydiğin ve sahibi olmadığın tüm öğeleri kaldırır."
@@ -3233,7 +3238,7 @@ Feature.Catalog.Label.NA,
 Feature.Catalog.Label.NeckAccessories,Boyun Aksesuarları
 Feature.Catalog.Label.New,
 Feature.Catalog.Label.NewCollectibles,Yeni Toplanabilir Parçalar!
-Feature.Catalog.Label.No,Hayır
+Feature.Catalog.Label.No,
 Feature.Catalog.Label.NoLongerAvailable,Bu öğe artık mevcut değil
 Feature.Catalog.Label.NoSellersWarning,"Üzgünüz, bu öğeyi satan kimse yok"
 Feature.Catalog.Label.None,Hiçbiri
@@ -3331,7 +3336,6 @@ Feature.Catalog.LabelCollectibles,Toplanabilir Parçalar
 Feature.Catalog.LabelContentDeleted,İçerik Silindi
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Satıcı Yok
-Feature.Catalog.LabelOffSale,Satışa Kapalı
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Geçmiş Gün
 Feature.Catalog.LabelPastWeek,Geçen Hafta
@@ -3357,7 +3361,7 @@ Feature.Catalog.Message.HoldingPolicyL1,"Yeniden satışlar {days} güne kadar b
 Feature.Catalog.Message.HoldingPolicyL2,"Satın alım sonrasında orijinal satışlar {purchaseDays} güne kadar askıya alınır. Öğe ancak bu bekletme süresi sona erdikten sonra yeniden satılabilir. Yeniden satışlar {resaleDays} güne kadar bekletilir. Yalnızca premium kullanıcılar, öğeleri bekletme süresine takılmadan yeniden satabilir."
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,"Öğe tipi, bir öğenin fiyatlandırma kurallarını belirler"
+Feature.Catalog.Message.PriceCouldBeDifferent,"Öğe kategorisi, bir öğeyi fiyatlandırma kurallarını belirler"
 Feature.Catalog.Message.ReportCatalogItemPhrase,Denetim ekibimize bir bildirim gönderebilirsin. Öğeyi inceleyip gerekli işlemi yapacağız.
 Feature.Catalog.Message.ResaleFeePolicy,"Yeniden satışlar da dâhil olmak üzere tüm Pazar yeri işlemlerinden elde edilen gelir, Roblox ile bu işleme katılan kullanıcılar arasında paylaşılır. Bu, yeniden satışlar söz konusu olduğunda bir kullanıcı senin fiyatını kabul ettiğinde ödediği Robux'un %{yourSharePercent} kadarının satıcı olarak sana geleceği anlamına gelir. Geriye kalan %{robloxFeePercent}, Roblox'a ve öğeyi oluşturan kişi dâhil diğer kullanıcılara gidecek."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -3821,7 +3825,6 @@ Feature.Friends.Action.FriendRequestSent,Arkadaşlık İsteği Gönderildi
 Feature.Friends.Action.GetStarted,
 Feature.Friends.Action.GoToAddFriends,Arkadaş Ekle Sayfasına Git
 Feature.Friends.Action.InviteFriends,Rehberindeki kişileri Roblox'ta arkadaş olmaya davet et.
-Feature.Friends.Action.InviteProviderFriends,{provider} Arkadaşını Davet Et
 Feature.Friends.Action.PendingRequest,Bekleyen istek
 Feature.Friends.Action.ShareQR,QR Kodunu Paylaş
 Feature.Friends.Action.ShowMore,
@@ -4171,6 +4174,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,Ana Topluluktan kaldır
 Feature.Groups.Heading.SocialLinksNew,Sosyal bağlantılar
 Feature.Groups.Heading.SocialMedia,Sosyal Medya
 Feature.Groups.Heading.VerificationRequired,Hesap doğrulaması gerekli
+Feature.Groups.Label.AllRoles,Tüm üyeler
 Feature.Groups.Label.ByOwnerWithFormat,Oluşturan: {ownerName}
 Feature.Groups.Label.ChangeOwner,Grubu Devret
 Feature.Groups.Label.Follower,takipçi
@@ -4186,6 +4190,7 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,üye
 Feature.Groups.Label.MemberLowerCasePlural,üyeler
 Feature.Groups.Label.Owned,
+Feature.Groups.Label.Owner,Sahip
 Feature.Groups.Label.PreviousNames,Önceki adlar
 Feature.Groups.Label.Replies,yanıt
 Feature.Groups.Label.Reply,
@@ -4246,7 +4251,6 @@ Feature.Groups.Title.Join,{groupName} grubuna katıl
 Feature.Groups.Title.RequestedToJoin,{groupName} grubuna zaten katılma isteğinde bulundun
 Feature.Groups.Title.UnableToJoin,{groupName} grubuna katılamadın
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,{provider} Arkadaşlarını Eklemek için Buraya Dokun!
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4558,7 +4562,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Henüz yorum yok
 Feature.Moments.Label.NonInfiniteScrollEndTitle,İzlenecek daha fazla An var
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,Fotoğraflar
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,An silindi
 Feature.Moments.Label.PostFeedbackModeratedBadge,Denetimlendi
 Feature.Moments.Label.PostFeedbackPostingBadge,Paylaşılıyor...
@@ -4569,6 +4573,7 @@ Feature.Moments.Label.PostRemovedBody,"Paylaştığın An, Topluluk Standartlar�
 Feature.Moments.Label.PostedOnDate,{date} tarihinde paylaşıldı
 Feature.Moments.Label.PublishingRodeoBody,Bu işlem pek uzun sürmez.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,Tavsiye Edilen Anlar
 Feature.Moments.Label.ReportReason.BreaksRules,Bu paylaşım kurallara aykırı
 Feature.Moments.Label.ReportReason.IntellectualProperty,Bu paylaşım fikrî mülkiyetimi ihlal ediyor
 Feature.Moments.Label.ReportSubmittedBody,Geri bildirimin için teşekkürler.
@@ -4680,6 +4685,29 @@ Feature.NotApproved.Description.Mistake.V3,Bir hata yaptığımızı düşünüy
 Feature.NotApproved.Description.PluralViolation,Sana ait {type} arasından biri
 Feature.NotApproved.Description.ReactivationNotice,"Kurallarımızı gözden geçirmek için ""Devam et""i seç. Ardından hemen oyuna başlayabilirsin."
 Feature.NotApproved.Description.ReviewProcess,"Etkinliğini, hem teknolojiyi hem de insanları kullanarak inceliyoruz."
+Feature.NotApproved.Description.RuleExpl.Asset.Dating,Aşağıdakiler de dâhil olmak üzere romantik veya cinsel içerikli varlıklara izin vermiyoruz:
+Feature.NotApproved.Description.RuleExpl.Asset.OffPlatform,İnsanları Roblox'tan uzaklaştıran şunlar gibi içeriklere izin vermiyoruz:
+Feature.NotApproved.Description.RuleExpl.Asset.PII,Şunlar gibi kişisel bilgileri paylaşan veya isteyen içeriklere izin vermiyoruz:
+Feature.NotApproved.Description.RuleExpl.Asset.SSHAndIllegalRegAct,Aşağıdakiler gibi zararlı veya yasa dışı şeyleri gösteren ya da teşvik eden varlıklara izin vermiyoruz:
+Feature.NotApproved.Description.RuleExpl.Asset.ViolentContent,Aşağıdakiler de dâhil olmak üzere aşırı veya gerçekçi şiddet içeren varlıklara izin vermiyoruz:
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.Dating,"Çıplaklık veya kısmi çıplaklık
+Fazla açık kıyafetler veya aksesuarlar
+Cinsel çağrışım yapan avatar vücutları"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.OffPlatform,"Diğer web sitelerine bağlantılar
+QR kodları veya barkodlar
+TV karıncalanma desenleri gibi barkoda benzeyen şeyler"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.PII,"Gerçek adlar, adresler, telefon numaraları veya e-postalar
+Diğer uygulamalardaki veya platformlardaki kullanıcı adları
+Şifreler
+İnsanların fotoğrafları"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct,"Uyuşturucu, alkol, tütün veya elektronik sigara
+Diyet hapları veya steroidler
+Silah veya patlayıcı yapma talimatları
+Gerçekçi modern ateşli silahlar (oyun içi öğeler hariç)
+Yerel olarak yasaklandığında oynanamayan kumar görüntüleri"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.ViolentContent,"Yaralanma, kan veya kanlı görüntülerin gerçekçi tasvirleri
+Açık şiddet, kanlı görüntüler veya ölüm
+İnsanlara, hayvanlara veya fantastik yaratıklara yönelik istismar ya da işkence"
 Feature.NotApproved.Description.RuleExplanation.Bullets.Bullying.Kids,"Nazik ol; insanlara sataşma. 
 Kimseye zarar verme tehdidinde bulunma. 
 İnsanların özel bilgilerini koru."
@@ -5057,6 +5085,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,Dövmeler
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,Kopya İçerik
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,Yanlış Kategorilendirme
 Feature.NotApproved.Label.Sublabel.UGCSpam,Spam İçerik
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,Güvenli Olmayan Sohbet Davranışı
 Feature.NotApproved.Label.Suspension,Askıya alınma
 Feature.NotApproved.Label.Violation,İhlal
 Feature.NotApproved.Label.WhatHappened,Ne oldu?
@@ -5236,6 +5265,8 @@ Feature.Profile.Label.DisplayNameFailed,Görünen ad kaydedilemiyor. Tekrar dene
 Feature.Profile.Label.DisplayNameModalCaption,Görünen adın yalnızca 7 günde bir kez değiştirilebilir.
 Feature.Profile.Label.DisplayNameTooShort,Görünen ad en az 3 karakterden oluşmalı.
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox Yöneticisi
+Feature.Profile.Label.InsigniaVerified,Doğrulandı
 Feature.Profile.Label.IsMakingGameIn,şurada bir oyun oluşturuyor:
 Feature.Profile.Label.IsMakingGameInBuild,İnşa Et'te bir oyun oluşturuyor
 Feature.Profile.Label.NoBioYet,Henüz biyografi yok
@@ -5607,7 +5638,6 @@ Feature.SocialShare.Label.InviterNotHereError,Davet Eden Burada Değil
 Feature.SocialShare.Response.Error,Bir şeyler yanlış gitti.
 Feature.SocialShare.Response.Error.Subtext,Daha sonra tekrar dene.
 Feature.SocialShare.ShareWithPeopleYouKnow,Tanıdığın kişilerle paylaş
-Feature.SocialTab.Label.AddFriendHint,Arkadaş Eklemek için Buraya Dokun
 Feature.SocialTab.Label.AddFriendHintBody,Roblox'u eğlenceli kılan şey arkadaşlardır!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Topluluklar oluştur ve keşfet

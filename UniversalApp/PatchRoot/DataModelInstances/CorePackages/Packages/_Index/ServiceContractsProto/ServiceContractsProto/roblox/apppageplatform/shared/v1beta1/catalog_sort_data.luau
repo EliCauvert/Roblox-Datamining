@@ -42,23 +42,23 @@ function Module.decode(Buf)
 	local v1 = 0
 	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v17 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, v18 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v17 = ProtoModule.readVarInt(Buf, v1)
+			_, v18 = ProtoModule.readVarInt(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, v18 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, v18 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.type = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v17 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, v18 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.encrypted_ad_tracking_data = buffer.tostring(Buffer3)
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
@@ -66,10 +66,10 @@ function Module.decode(Buf)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v17 = ProtoModule.readFixed32(Buf, v1)
+			_, v18 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v17 = ProtoModule.readFixed64(Buf, v1)
+			_, v18 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -148,15 +148,15 @@ function Module1.decode(Buf)
 	local v2 = 0
 	while v2 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v35 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, v36 = ProtoModule.readTag(Buf, v2)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v35 = ProtoModule.readVarInt(Buf, v2)
+			_, v36 = ProtoModule.readVarInt(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v35 = ProtoModule.readBuffer(Buf, v2)
+				Buffer1, v36 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.content_type = buffer.tostring(Buffer1)
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
@@ -164,10 +164,10 @@ function Module1.decode(Buf)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v35 = ProtoModule.readFixed32(Buf, v2)
+			_, v36 = ProtoModule.readFixed32(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v35 = ProtoModule.readFixed64(Buf, v2)
+			_, v36 = ProtoModule.readFixed64(Buf, v2)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -242,19 +242,19 @@ function Module2.decode(Buf)
 	local v3 = 0
 	while v3 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v54 = ProtoModule.readTag(Buf, v3)
+		Tag, Tag2, v55 = ProtoModule.readTag(Buf, v3)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v54 = ProtoModule.readVarInt(Buf, v3)
+			_, v55 = ProtoModule.readVarInt(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v54 = ProtoModule.readBuffer(Buf, v3)
+				Buffer1, v55 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.thumbnail_aspect_ratio = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v54 = ProtoModule.readBuffer(Buf, v3)
+				Buffer2, v55 = ProtoModule.readBuffer(Buf, v3)
 				table.insert(NewModule.background_layers, BackgroundLayerModule.BackgroundLayer.decode(Buffer2))
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
@@ -262,10 +262,10 @@ function Module2.decode(Buf)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v54 = ProtoModule.readFixed32(Buf, v3)
+			_, v55 = ProtoModule.readFixed32(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v54 = ProtoModule.readFixed64(Buf, v3)
+			_, v55 = ProtoModule.readFixed64(Buf, v3)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -341,7 +341,8 @@ function Module3.new(p1)
 		description = if p1 == nil or p1.description == nil then "" else p1.description,
 		card_style = if p1 == nil or p1.card_style == nil then nil else p1.card_style,
 		card_footers = if p1 == nil or p1.card_footers == nil then {} else p1.card_footers,
-		tag_id = if p1 == nil or p1.tag_id == nil then "" else p1.tag_id
+		tag_id = if p1 == nil or p1.tag_id == nil then "" else p1.tag_id,
+		preview_columns_by_screen_size = if p1 == nil or p1.preview_columns_by_screen_size == nil then {} else p1.preview_columns_by_screen_size
 	}, Module3))
 end
 
@@ -374,32 +375,42 @@ function Module3:encode()
 		end
 	end
 	if self.preview_columns ~= nil and self.preview_columns ~= 0 then
-		local WriteTagResult7, WriteTagResult2_6 = ProtoModule.writeTag(Buf, Count, 6, ProtoModule.wireTypes.varint)
-		Buf, Count = ProtoModule.writeVarInt(WriteTagResult7, WriteTagResult2_6, self.preview_columns)
+		local WriteTagResult6, WriteTagResult2_5 = ProtoModule.writeTag(Buf, Count, 6, ProtoModule.wireTypes.varint)
+		Buf, Count = ProtoModule.writeVarInt(WriteTagResult6, WriteTagResult2_5, self.preview_columns)
 	end
 	if self.title ~= nil and self.title ~= "" then
-		local WriteTagResult8, WriteTagResult2_7 = ProtoModule.writeTag(Buf, Count, 7, ProtoModule.wireTypes.lengthDelimited)
-		Buf, Count = ProtoModule.writeString(WriteTagResult8, WriteTagResult2_7, self.title)
+		local WriteTagResult7, WriteTagResult2_6 = ProtoModule.writeTag(Buf, Count, 7, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult7, WriteTagResult2_6, self.title)
 	end
 	if self.description ~= nil and self.description ~= "" then
-		local WriteTagResult9, WriteTagResult2_8 = ProtoModule.writeTag(Buf, Count, 8, ProtoModule.wireTypes.lengthDelimited)
-		Buf, Count = ProtoModule.writeString(WriteTagResult9, WriteTagResult2_8, self.description)
+		local WriteTagResult8, WriteTagResult2_7 = ProtoModule.writeTag(Buf, Count, 8, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult8, WriteTagResult2_7, self.description)
 	end
 	if self.card_style ~= nil then
 		local EncodeResult = self.card_style:encode()
-		local WriteTagResult10, WriteTagResult2_9 = ProtoModule.writeTag(Buf, Count, 9, ProtoModule.wireTypes.lengthDelimited)
-		Buf, Count = ProtoModule.writeBuffer(WriteTagResult10, WriteTagResult2_9, EncodeResult, buffer.len(EncodeResult))
+		local WriteTagResult9, WriteTagResult2_8 = ProtoModule.writeTag(Buf, Count, 9, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeBuffer(WriteTagResult9, WriteTagResult2_8, EncodeResult, buffer.len(EncodeResult))
 	end
 	if self.card_footers ~= nil and #self.card_footers > 0 then
 		for _, cardFooter in self.card_footers do
 			local EncodeResult = cardFooter:encode()
-			local WriteTagResult6, WriteTagResult2_5 = ProtoModule.writeTag(Buf, Count, 10, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeBuffer(WriteTagResult6, WriteTagResult2_5, EncodeResult, buffer.len(EncodeResult))
+			local WriteTagResult10, WriteTagResult2_9 = ProtoModule.writeTag(Buf, Count, 10, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeBuffer(WriteTagResult10, WriteTagResult2_9, EncodeResult, buffer.len(EncodeResult))
 		end
 	end
 	if self.tag_id ~= nil and self.tag_id ~= "" then
 		local WriteTagResult11, WriteTagResult2_10 = ProtoModule.writeTag(Buf, Count, 11, ProtoModule.wireTypes.lengthDelimited)
 		Buf, Count = ProtoModule.writeString(WriteTagResult11, WriteTagResult2_10, self.tag_id)
+	end
+	if self.preview_columns_by_screen_size ~= nil and next(self.preview_columns_by_screen_size) ~= nil then
+		for i, value1 in self.preview_columns_by_screen_size do
+			local WriteTagResult12, WriteTagResult2_11 = ProtoModule.writeTag(buffer.create(0), 0, 1, ProtoModule.wireTypes.lengthDelimited)
+			local WriteStringResult, WriteStringResult2 = ProtoModule.writeString(WriteTagResult12, WriteTagResult2_11, i)
+			local WriteTagResult13, WriteTagResult2_12 = ProtoModule.writeTag(WriteStringResult, WriteStringResult2, 2, ProtoModule.wireTypes.varint)
+			local WriteVarIntResult, WriteVarIntResult2 = ProtoModule.writeVarInt(WriteTagResult13, WriteTagResult2_12, value1)
+			local WriteTagResult14, WriteTagResult2_13 = ProtoModule.writeTag(Buf, Count, 12, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeBuffer(WriteTagResult14, WriteTagResult2_13, WriteVarIntResult, WriteVarIntResult2)
+		end
 	end
 	local Buf1 = buffer.create(Count)
 	buffer.copy(Buf1, 0, Buf, 0, Count)
@@ -413,62 +424,67 @@ function Module3.decode(Buf)
 	local v4 = 0
 	while v4 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v97 = ProtoModule.readTag(Buf, v4)
+		Tag, Tag2, v108 = ProtoModule.readTag(Buf, v4)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 3 then
-				NewModule.hydration_priority, v97 = ProtoModule.readVarIntI32(Buf, v4)
+				NewModule.hydration_priority, v108 = ProtoModule.readVarIntI32(Buf, v4)
 			elseif Tag == 4 then
-				NewModule.hydration_count, v97 = ProtoModule.readVarIntI32(Buf, v4)
+				NewModule.hydration_count, v108 = ProtoModule.readVarIntI32(Buf, v4)
 			elseif Tag == 6 then
-				NewModule.preview_columns, v97 = ProtoModule.readVarIntI64(Buf, v4)
+				NewModule.preview_columns, v108 = ProtoModule.readVarIntI64(Buf, v4)
 			else
 				local _
-				_, v97 = ProtoModule.readVarInt(Buf, v4)
+				_, v108 = ProtoModule.readVarInt(Buf, v4)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v97 = ProtoModule.readBuffer(Buf, v4)
+				Buffer1, v108 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v97 = ProtoModule.readBuffer(Buf, v4)
+				Buffer2, v108 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.type = buffer.tostring(Buffer2)
 			elseif Tag == 5 then
 				local Buffer3
-				Buffer3, v97 = ProtoModule.readBuffer(Buf, v4)
+				Buffer3, v108 = ProtoModule.readBuffer(Buf, v4)
 				table.insert(NewModule.content, config.CatalogSortContentData.decode(Buffer3))
 			elseif Tag == 7 then
-				local Buffer4
-				Buffer4, v97 = ProtoModule.readBuffer(Buf, v4)
-				NewModule.title = buffer.tostring(Buffer4)
-			elseif Tag == 8 then
 				local Buffer5
-				Buffer5, v97 = ProtoModule.readBuffer(Buf, v4)
-				NewModule.description = buffer.tostring(Buffer5)
-			elseif Tag == 9 then
+				Buffer5, v108 = ProtoModule.readBuffer(Buf, v4)
+				NewModule.title = buffer.tostring(Buffer5)
+			elseif Tag == 8 then
 				local Buffer6
-				Buffer6, v97 = ProtoModule.readBuffer(Buf, v4)
-				NewModule.card_style = config.CatalogSortCardStyle.decode(Buffer6)
-			elseif Tag == 10 then
+				Buffer6, v108 = ProtoModule.readBuffer(Buf, v4)
+				NewModule.description = buffer.tostring(Buffer6)
+			elseif Tag == 9 then
 				local Buffer7
-				Buffer7, v97 = ProtoModule.readBuffer(Buf, v4)
-				table.insert(NewModule.card_footers, config.CatalogSortCardItemFooter.decode(Buffer7))
-			elseif Tag == 11 then
+				Buffer7, v108 = ProtoModule.readBuffer(Buf, v4)
+				NewModule.card_style = config.CatalogSortCardStyle.decode(Buffer7)
+			elseif Tag == 10 then
 				local Buffer8
-				Buffer8, v97 = ProtoModule.readBuffer(Buf, v4)
-				NewModule.tag_id = buffer.tostring(Buffer8)
+				Buffer8, v108 = ProtoModule.readBuffer(Buf, v4)
+				table.insert(NewModule.card_footers, config.CatalogSortCardItemFooter.decode(Buffer8))
+			elseif Tag == 11 then
+				local Buffer9
+				Buffer9, v108 = ProtoModule.readBuffer(Buf, v4)
+				NewModule.tag_id = buffer.tostring(Buffer9)
+			elseif Tag == 12 then
+				local Buffer4
+				Buffer4, v108 = ProtoModule.readBuffer(Buf, v4)
+				local DecodeResult = config.CatalogSortData_PreviewColumnsByScreenSizeEntry.decode(Buffer4)
+				NewModule.preview_columns_by_screen_size[DecodeResult.key or ""] = DecodeResult.value or 0
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
 				v4 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v97 = ProtoModule.readFixed32(Buf, v4)
+			_, v108 = ProtoModule.readFixed32(Buf, v4)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v97 = ProtoModule.readFixed64(Buf, v4)
+			_, v108 = ProtoModule.readFixed64(Buf, v4)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -521,6 +537,14 @@ function Module3:jsonEncode()
 	end
 	if self.tag_id ~= nil and self.tag_id ~= "" then
 		t.tagId = self.tag_id
+	end
+	if self.preview_columns_by_screen_size ~= nil and next(self.preview_columns_by_screen_size) ~= nil then
+		local PreviewColumnsByScreenSize = {}
+		
+		for i, value1 in self.preview_columns_by_screen_size do
+			PreviewColumnsByScreenSize[i] = value1
+		end
+		t.previewColumnsByScreenSize = PreviewColumnsByScreenSize
 	end
 	return t
 end
@@ -595,6 +619,22 @@ function Module3:jsonDecode()
 	if self.tagId ~= nil then
 		NewModule.tag_id = self.tagId
 	end
+	if self.preview_columns_by_screen_size ~= nil then
+		local Preview_columns_by_screen_size = {}
+		
+		for i, value1 in self.preview_columns_by_screen_size do
+			Preview_columns_by_screen_size[i] = value1
+		end
+		NewModule.preview_columns_by_screen_size = Preview_columns_by_screen_size
+	end
+	if self.previewColumnsByScreenSize ~= nil then
+		local Preview_columns_by_screen_size = {}
+		
+		for i1, value2 in self.previewColumnsByScreenSize do
+			Preview_columns_by_screen_size[i1] = value2
+		end
+		NewModule.preview_columns_by_screen_size = Preview_columns_by_screen_size
+	end
 	return NewModule
 end
 
@@ -604,6 +644,104 @@ Module3.descriptor = {
 }
 config.CatalogSortData = Module3
 TypeRegistryModule.default:register(config.CatalogSortData)
+local Module4 = {}
+Module4.__index = Module4
+
+function Module4.new(p1)
+	-- upvalues: Module4 (copy)
+	return (setmetatable({
+		key = if p1 == nil or p1.key == nil then "" else p1.key,
+		value = if p1 == nil or p1.value == nil then 0 else p1.value
+	}, Module4))
+end
+
+function Module4:encode()
+	-- upvalues: ProtoModule (copy)
+	local Buf = buffer.create(0)
+	local Count = 0
+	
+	if self.key ~= nil and self.key ~= "" then
+		local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult, WriteTagResult2, self.key)
+	end
+	if self.value ~= nil and self.value ~= 0 then
+		local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.varint)
+		Buf, Count = ProtoModule.writeVarInt(WriteTagResult1, WriteTagResult2_1, self.value)
+	end
+	local Buf1 = buffer.create(Count)
+	buffer.copy(Buf1, 0, Buf, 0, Count)
+	
+	return Buf1
+end
+
+function Module4.decode(Buf)
+	-- upvalues: Module4 (copy), ProtoModule (copy)
+	local NewModule = Module4.new()
+	local v5 = 0
+	while v5 < buffer.len(Buf) do
+		local Tag, Tag2
+		Tag, Tag2, v143 = ProtoModule.readTag(Buf, v5)
+		
+		if Tag2 == ProtoModule.wireTypes.varint then
+			if Tag == 2 then
+				NewModule.value, v143 = ProtoModule.readVarIntI32(Buf, v5)
+			else
+				local _
+				_, v143 = ProtoModule.readVarInt(Buf, v5)
+			end
+		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
+			if Tag == 1 then
+				local Buffer1
+				Buffer1, v143 = ProtoModule.readBuffer(Buf, v5)
+				NewModule.key = buffer.tostring(Buffer1)
+			else
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v5)
+				v5 = VarInt2 + VarInt
+			end
+		elseif Tag2 == ProtoModule.wireTypes.i32 then
+			local _
+			_, v143 = ProtoModule.readFixed32(Buf, v5)
+		elseif Tag2 == ProtoModule.wireTypes.i64 then
+			local _
+			_, v143 = ProtoModule.readFixed64(Buf, v5)
+		else
+			error("Unsupported wire type: " .. Tag2)
+		end
+	end
+	return NewModule
+end
+
+function Module4:jsonEncode()
+	local t = {}
+	
+	if self.key ~= nil and self.key ~= "" then
+		t.key = self.key
+	end
+	if self.value ~= nil and self.value ~= 0 then
+		t.value = self.value
+	end
+	return t
+end
+
+function Module4:jsonDecode()
+	-- upvalues: Module4 (copy)
+	local NewModule = Module4.new()
+	
+	if self.key ~= nil then
+		NewModule.key = self.key
+	end
+	if self.value ~= nil then
+		NewModule.value = self.value
+	end
+	return NewModule
+end
+
+Module4.descriptor = {
+	name = "CatalogSortData_PreviewColumnsByScreenSizeEntry",
+	fullName = "roblox.apppageplatform.shared.v1beta1.PreviewColumnsByScreenSizeEntry"
+}
+config.CatalogSortData_PreviewColumnsByScreenSizeEntry = Module4
+TypeRegistryModule.default:register(config.CatalogSortData_PreviewColumnsByScreenSizeEntry)
 
 return {
 	CatalogSortContentData = config.CatalogSortContentData,

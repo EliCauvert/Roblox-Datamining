@@ -46,7 +46,7 @@ end
 
 function PopoverManager:openAtAsync(Tbl, p4, p5, p6, Enabled, p7)
 	-- upvalues: FlagsModule (copy), StudioUriModule (copy)
-	local AcquirePanelAsyncResult = self:_acquirePanelAsync(p4, if p5 == nil then 0 else p5, p6, if FlagsModule.FoundationPopoverPluginFocusable then Enabled == true else false)
+	local AcquirePanelAsyncResult = self:_acquirePanelAsync(p4, if p5 == nil then 0 else p5, p6, Enabled == true)
 	AcquirePanelAsyncResult.panel.Enabled = false
 	self._panels:SetAttachmentAsync(AcquirePanelAsyncResult.uri, {
 		TargetWidgetUri = Tbl.targetWidgetUri,
@@ -163,7 +163,7 @@ function PopoverManager:openAtAsync(Tbl, p4, p5, p6, Enabled, p7)
 	end
 end
 
-function PopoverManager:_createPanelAsync(Id, Depth: number, IsFocusable)
+function PopoverManager:_createPanelAsync(Id, Depth: number, Focusable)
 	-- upvalues: FlagsModule (copy), StudioUriModule (copy)
 	local QWidgetPluginGui = self._plugin:CreateQWidgetPluginGui(Id, {
 		Tooltip = true,
@@ -171,7 +171,7 @@ function PopoverManager:_createPanelAsync(Id, Depth: number, IsFocusable)
 		Resizable = true,
 		Id = Id,
 		InitialEnabled = not FlagsModule.FoundationPopoverPluginPoolReclaim,
-		Focusable = if FlagsModule.FoundationPopoverPluginFocusable then IsFocusable else nil,
+		Focusable = Focusable,
 		Title = Id,
 		ZIndex = Depth + 200
 	})
@@ -291,22 +291,17 @@ function PopoverManager:_reclaimAbandonedPopovers()
 end
 
 function PopoverManager:_tryAcquireFromPool(OnClose, p5, ParentPopoverId, IsFocusable)
-	-- upvalues: FlagsModule (copy)
 	local PoolEntry = self._pool[p5]
 	local Removed = nil
 	
-	if FlagsModule.FoundationPopoverPluginFocusable then
-		if PoolEntry then
-			for i = #PoolEntry, 1, -1 do
-				if PoolEntry[i].isFocusable ~= IsFocusable then
-					continue
-				end
-				Removed = table.remove(PoolEntry, i)
-				break
+	if PoolEntry then
+		for i = #PoolEntry, 1, -1 do
+			if PoolEntry[i].isFocusable ~= IsFocusable then
+				continue
 			end
+			Removed = table.remove(PoolEntry, i)
+			break
 		end
-	else
-		Removed = if PoolEntry then table.remove(PoolEntry) else nil
 	end
 	if Removed then
 		self:_activatePopover(Removed, OnClose, ParentPopoverId)

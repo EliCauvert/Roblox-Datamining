@@ -707,7 +707,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Cage kepala tidak 
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,{irrelevant_percent}% dari verteks cage luar yang dimodifikasi tidak mencakup aksesori. Sesuaikan cage agar lebih sesuai dengan bentuk aksesori.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} memiliki nilai UV yang salah. Terdapat {incorrect_uv_count} UV yang salah ({unreferenced_vertex_count} verteks tanpa referensi, {non_template_uv_count} UV yang bukan dari templat, {duplicate_mapping_count} pemetaan duplikat), {unmatched_template_count} verteks templat yang tidak sesuai."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} memiliki {degenerate_triangle_percent}% segitiga degenerasi.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Kepala dinamis memiliki masalah dengan kualitas ekspresinya. Mata kiri di layar (titik-titik merah di sisi kiri kepala di Plugin Visualisasi) tertutup: {left_eye_close}, mata kanan di layar (titik-titik biru di sisi kanan kepala di Plugin Visualisasi) tertutup: {right_eye_close}, mulut terbuka (titik-titik hijau di Plugin Visualisasi): {mouth_open}, senang: {is_happy}, sedih: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Konfigurasi sendi tidak terduga. Total sendi: {joint_number}, sendi tangan kiri: {left_hand_joint_number}, sendi tangan kanan: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} memiliki {num_small_volume_islands} mesh island kecil yang terputus dari {num_disconnected_components} total komponen. Hapus geometri yang mengambang.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} memiliki geometri non-manifold. Periksa apakah ada permukaan non-planar, permukaan yang saling berpotongan, atau tepi yang digunakan bersama oleh lebih dari 2 permukaan."
@@ -994,6 +993,7 @@ CommonUI.Controls.Action.Confirm,
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,
+CommonUI.Controls.Action.No,Tidak
 CommonUI.Controls.Action.OK,
 CommonUI.Controls.Action.Refresh,Refresh
 CommonUI.Controls.Action.ResetAll,Reset semua
@@ -2468,6 +2468,7 @@ Feature.Build.Action.DontAskAgain,Jangan tanya lagi
 Feature.Build.Action.DontShowAgain,Jangan tampilkan lagi
 Feature.Build.Action.EarnRobux,Dapatkan Robux
 Feature.Build.Action.Edit,Edit
+Feature.Build.Action.Files,File
 Feature.Build.Action.HideAutosaved,Sembunyikan yang disimpan otomatis
 Feature.Build.Action.KeepBuilding,
 Feature.Build.Action.ManageLimit,Kelola batas
@@ -2478,6 +2479,7 @@ Feature.Build.Action.NotifyMe,Beri saya notifikasi
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Buka pengaturan
 Feature.Build.Action.Options,Opsi
+Feature.Build.Action.Photos,Foto
 Feature.Build.Action.Play,Mainkan
 Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
@@ -3277,7 +3279,7 @@ Feature.Catalog.Label.NA,
 Feature.Catalog.Label.NeckAccessories,Aksesori Leher
 Feature.Catalog.Label.New,
 Feature.Catalog.Label.NewCollectibles,Koleksi Baru!
-Feature.Catalog.Label.No,Tidak
+Feature.Catalog.Label.No,
 Feature.Catalog.Label.NoLongerAvailable,Item ini sudah tidak tersedia
 Feature.Catalog.Label.NoSellersWarning,"Maaf, tidak ada yang menjual item ini"
 Feature.Catalog.Label.None,Tidak ada
@@ -3375,7 +3377,6 @@ Feature.Catalog.LabelCollectibles,Item Koleksi
 Feature.Catalog.LabelContentDeleted,Konten Dihapus
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Tidak Ada Reseller
-Feature.Catalog.LabelOffSale,Tidak Dijual
 Feature.Catalog.LabelPants,Celana
 Feature.Catalog.LabelPastDay,Hari Sebelumnya
 Feature.Catalog.LabelPastWeek,Minggu Lalu
@@ -3401,7 +3402,7 @@ Feature.Catalog.Message.HoldingPolicyL1,Pembelian dari penjualan kembali akan di
 Feature.Catalog.Message.HoldingPolicyL2,"Setelah pembelian, item orisinal akan ditahan hingga {purchaseDays} hari. Item tersebut hanya dapat dijual kembali setelah periode penahanan ini berakhir dan penjualan kembali akan memiliki masa penahanan hingga {resaleDays} hari. Hanya pengguna premium yang dapat menjual kembali item."
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,Tipe item menentukan aturan harga item
+Feature.Catalog.Message.PriceCouldBeDifferent,Kategori item menentukan aturan harga item
 Feature.Catalog.Message.ReportCatalogItemPhrase,Kamu dapat mengirim laporan kepada tim moderasi kami. Kami akan me-review item tersebut dan mengambil tindakan yang sesuai.
 Feature.Catalog.Message.ResaleFeePolicy,"Pendapatan dari semua transaksi Marketplace, termasuk penjualan kembali, dibagi antara Roblox dan pengguna yang terlibat di dalam transaksi. Untuk penjualan kembali, ini berarti ketika pengguna menyetujui harga yang ditetapkan, {yourSharePercent}% dari Robux yang mereka bayar akan diberikan kepada kamu sebagai penjual. {robloxFeePercent}% akan diberikan kepada Roblox dan pengguna lain, termasuk kreator item."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -3863,7 +3864,6 @@ Feature.Friends.Action.FriendRequestSent,Permintaan Pertemanan Terkirim
 Feature.Friends.Action.GetStarted,Mulai
 Feature.Friends.Action.GoToAddFriends,Buka Tambahkan Teman
 Feature.Friends.Action.InviteFriends,Undang kontak untuk berteman di Roblox.
-Feature.Friends.Action.InviteProviderFriends,Undang Teman {provider}
 Feature.Friends.Action.PendingRequest,Permintaan pending
 Feature.Friends.Action.ShareQR,Bagikan QR
 Feature.Friends.Action.ShowMore,
@@ -4213,6 +4213,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,Hapus Komunitas Utama
 Feature.Groups.Heading.SocialLinksNew,Link media sosial
 Feature.Groups.Heading.SocialMedia,Media Sosial
 Feature.Groups.Heading.VerificationRequired,Verifikasi Akun Diperlukan
+Feature.Groups.Label.AllRoles,Semua anggota
 Feature.Groups.Label.ByOwnerWithFormat,Milik {ownerName}
 Feature.Groups.Label.ChangeOwner,Transfer Grup
 Feature.Groups.Label.Follower,pengikut
@@ -4228,6 +4229,7 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,anggota
 Feature.Groups.Label.MemberLowerCasePlural,
 Feature.Groups.Label.Owned,
+Feature.Groups.Label.Owner,Pemilik
 Feature.Groups.Label.PreviousNames,Nama sebelumnya
 Feature.Groups.Label.Replies,balasan
 Feature.Groups.Label.Reply,balas
@@ -4288,7 +4290,6 @@ Feature.Groups.Title.Join,Bergabung ke {groupName}
 Feature.Groups.Title.RequestedToJoin,Kamu sudah meminta untuk bergabung ke {groupName}
 Feature.Groups.Title.UnableToJoin,Tidak dapat bergabung ke {groupName}
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,Tekan di Sini untuk Menambah Teman {provider}
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4600,7 +4601,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Belum ada komentar
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Ada lebih banyak Moment untuk ditonton
 Feature.Moments.Label.Overview,Ikhtisar
-Feature.Moments.Label.Photos,Foto
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment dihapus
 Feature.Moments.Label.PostFeedbackModeratedBadge,Dimoderasi
 Feature.Moments.Label.PostFeedbackPostingBadge,Memosting...
@@ -4611,6 +4612,7 @@ Feature.Moments.Label.PostRemovedBody,Moment yang kamu posting bertentangan deng
 Feature.Moments.Label.PostedOnDate,Diposting pada {date}
 Feature.Moments.Label.PublishingRodeoBody,Ini tidak butuh waktu lama.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,Moment yang Direkomendasikan
 Feature.Moments.Label.ReportReason.BreaksRules,Postingan ini melanggar aturan
 Feature.Moments.Label.ReportReason.IntellectualProperty,Postingan ini melanggar hak kekayaan intelektual saya
 Feature.Moments.Label.ReportSubmittedBody,Terima kasih atas masukanmu.
@@ -4722,6 +4724,29 @@ Feature.NotApproved.Description.Mistake.V3,"Jika menurutmu kami telah membuat ke
 Feature.NotApproved.Description.PluralViolation,Salah satu {type} milikmu
 Feature.NotApproved.Description.ReactivationNotice,"Pilih ‘Lanjutkan’ untuk me-review aturan kami, kemudian kamu dapat langsung bermain."
 Feature.NotApproved.Description.ReviewProcess,Kami me-review aktivitasmu menggunakan teknologi dan secara manual.
+Feature.NotApproved.Description.RuleExpl.Asset.Dating,"Kami tidak mengizinkan aset yang bernuansa romantis atau seksual, termasuk:"
+Feature.NotApproved.Description.RuleExpl.Asset.OffPlatform,"Kami tidak mengizinkan konten yang mengarahkan orang keluar dari Roblox, seperti:"
+Feature.NotApproved.Description.RuleExpl.Asset.PII,"Kami tidak mengizinkan konten yang membagikan atau meminta informasi pribadi, seperti:"
+Feature.NotApproved.Description.RuleExpl.Asset.SSHAndIllegalRegAct,"Kami tidak mengizinkan aset yang menampilkan atau mempromosikan hal-hal yang berbahaya atau ilegal, seperti:"
+Feature.NotApproved.Description.RuleExpl.Asset.ViolentContent,"Kami tidak mengizinkan aset yang menampilkan kekerasan ekstrem atau realistis, termasuk:"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.Dating,"Ketelanjangan penuh atau sebagian
+Pakaian atau aksesori yang terlalu terbuka
+Tubuh avatar yang berkesan seksual"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.OffPlatform,"Link ke situs web lain
+Kode QR atau barcode
+Hal-hal yang tampak seperti barcode, pola statis TV"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.PII,"Nama asli, alamat, nomor ponsel, atau email
+Nama pengguna di aplikasi atau platform lain
+Password
+Foto orang"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct,"Narkoba, alkohol, tembakau, atau vape
+Pil diet atau steroid
+Petunjuk untuk membuat senjata atau bahan peledak
+Senjata api modern yang realistis (selain item dalam game)
+Gambar perjudian yang tidak dapat dimainkan dan dilarang oleh hukum setempat"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.ViolentContent,"Menggambarkan cedera, darah, atau adegan berdarah dari dunia nyata
+Adegan kekerasan, berdarah, atau kematian
+Pelecehan atau penyiksaan terhadap manusia, hewan, atau makhluk fantasi"
 Feature.NotApproved.Description.RuleExplanation.Bullets.Bullying.Kids,"Bersikap baik, jangan mengganggu orang. 
 Jangan mengancam untuk menyakiti siapa pun. 
 Lindungi informasi pribadi orang lain."
@@ -5649,7 +5674,6 @@ Feature.SocialShare.Label.InviterNotHereError,Pengundang Tidak di Sini
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Coba lagi nanti.
 Feature.SocialShare.ShareWithPeopleYouKnow,Bagikan kepada orang yang kamu kenal
-Feature.SocialTab.Label.AddFriendHint,Tekan di Sini untuk Menambah Teman
 Feature.SocialTab.Label.AddFriendHintBody,Teman bikin Roblox jadi seru!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Buat dan jelajahi komunitas

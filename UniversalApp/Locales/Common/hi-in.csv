@@ -690,7 +690,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"हेड के�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,"बाहरी केज के बदले गए वर्टिसेज़ का {irrelevant_percent}% हिस्सा ऐक्सेसरीज़ को कवर नहीं करता है. कृपया केज को एडजस्ट करें, ताकि वह ऐक्सेसरी के आकार के मुताबिक बेहतर ढंग से फ़िट हो सके."
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} में गलत UV वैल्यू हैं. {incorrect_uv_count} गलत UV ({unreferenced_vertex_count} रेफ़रेंस नहीं दिए गए, {non_template_uv_count} नॉन-टेम्पलेट, {duplicate_mapping_count} डुप्लिकेट मैपिंग), {unmatched_template_count} अनमैच टेम्पलेट वर्टिसेज़."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} में {degenerate_triangle_percent}% डिजेनरेट ट्रायंगल हैं.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"डायनैमिक हेड में एक्सप्रेशन क्वॉलिटी से जुड़ी समस्याएँ हैं. स्क्रीन पर मौजूद बाईं आँख (विज़ुअलाइज़ेशन प्लग-इन में सिर की बाईं ओर लाल डॉट्स) बंद है : {left_eye_close}, स्क्रीन पर मौजूद दाईं आँख (विज़ुअलाइज़ेशन प्लग-इन में सिर की दाईं ओर नीले डॉट्स) बंद है : {right_eye_close}, मुँह खुला (विज़ुअलाइज़ेशन प्लग-इन में हरे डॉट्स) है : {mouth_open}, खुश : {is_happy}, उदास : {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"इस जॉइंट कॉन्फ़िगरेशन की उम्मीद नहीं थी. कुल जॉइंट : {joint_number}, बाएँ हाथ के जॉइंट : {left_hand_joint_number}, दाएँ हाथ के जॉइंट : {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} में कुल {num_disconnected_components} कॉम्पोनेंट में से {num_small_volume_islands} छोटे डिस्कनेक्ट हुए मेश आइलैंड मौजूद हैं. कृपया फ़्लोटिंग ज्योमेट्री हटा दें.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} में नॉन-मैनिफ़ोल्ड ज्योमेट्री है. कृपया देखें कि कहीं नॉन-प्लेनर फ़ेस, आपस में कटती हुई सर्फ़ेस या दो से ज़्यादा फ़ेस द्वारा शेयर किए जाने वाले एज तो नहीं हैं."
@@ -976,6 +975,7 @@ CommonUI.Controls.Action.Confirm,कंफ़र्म करें
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,
+CommonUI.Controls.Action.No,नहीं
 CommonUI.Controls.Action.OK,
 CommonUI.Controls.Action.Refresh,रीफ़्रेश करें
 CommonUI.Controls.Action.ResetAll,सभी को रीसेट करें
@@ -1159,8 +1159,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,"आने वाले समय में Roblox, iOS 13 पर काम नहीं करेगा. खेलना जारी रखने के लिए, डिवाइस को iOS 14 या इसके बाद के वर्ज़न पर अपग्रेड करें."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,"आने वाले समय में Roblox, iOS {currentOsVersion} पर काम नहीं करेगा. खेलना जारी रखने के लिए, कृपया अपने डिवाइस को iOS {minimumOsVersion} या इसके बाद के वर्ज़न पर अपडेट करें."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,"5 जून, 2026 से Roblox, iOS 13 पर काम नहीं करेगा. खेलना जारी रखने के लिए, कृपया अपने डिवाइस को iOS 14 या उसके बाद के वर्ज़न पर अपग्रेड करें."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"{date} से Roblox, iOS {currentOsVersion} पर काम नहीं करेगा. खेलना जारी रखने के लिए, कृपया अपने डिवाइस को iOS {minimumOsVersion} या इसके बाद के वर्ज़न पर अपग्रेड करें."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,"Roblox iOS 13 को सपोर्ट नहीं करता है. खेलना जारी रखने के लिए, डिवाइस को iOS 14 या उससे आगे के वर्ज़न पर अपग्रेड करें."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,"Roblox अब iOS {currentOsVersion} पर काम नहीं करता है. खेलना जारी रखने के लिए, कृपया अपने डिवाइस को iOS {minimumOsVersion} या इसके बाद के वर्ज़न पर अपग्रेड करें."
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,"कृपया PlayStation®5 के लिए नए रिलीज़ किए गए Roblox को इंस्टॉल करें और खेलें. PlayStation®5 पर खेलने वाले प्लेयर्स के लिए, {date} से PlayStation®4 पर Roblox उपलब्ध नहीं रहेगा."
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox अब PlayStation®5 पर उपलब्ध है
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,"Roblox का PlayStation®4 वर्ज़न अब PlayStation®5 पर काम नहीं करता. खेलना जारी रखने के लिए, कृपया PlayStation®5 के लिए नया Roblox ऐप डाउनलोड करें."
@@ -2448,6 +2451,7 @@ Feature.Build.Action.DontAskAgain,दोबारा न पूछें
 Feature.Build.Action.DontShowAgain,फिर से न दिखाएँ
 Feature.Build.Action.EarnRobux,Robux कमाएँ
 Feature.Build.Action.Edit,एडिट करें
+Feature.Build.Action.Files,फ़ाइलें
 Feature.Build.Action.HideAutosaved,ऑटो-सेव किए गए छिपाएँ
 Feature.Build.Action.KeepBuilding,इसी तरह आगे बढ़ते रहें
 Feature.Build.Action.ManageLimit,लिमिट मैनेज करें
@@ -2458,6 +2462,7 @@ Feature.Build.Action.NotifyMe,मुझे नोटिफ़ाई करें
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,सेटिंग्स खोलें
 Feature.Build.Action.Options,विकल्प
+Feature.Build.Action.Photos,फ़ोटो
 Feature.Build.Action.Play,खेलें
 Feature.Build.Action.Playtest,प्लेटेस्ट
 Feature.Build.Action.Preview,
@@ -3150,7 +3155,7 @@ Feature.Catalog.Label.BuyItems,
 Feature.Catalog.Label.BuyPrice,खरीदारी वाली कीमत :
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,कैटगरी
-Feature.Catalog.Label.CategoryType,टाइप
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,कैरेक्टर
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,अपने आज़माए जा रहे आइटम यहाँ देखें और हटाएँ
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,"ऐसा करने से वे सभी अनओन्ड आइटम हटा दिए जाएँगे, जिन्हें आपने अपने अवतार में पहन रखा है."
@@ -3257,7 +3262,7 @@ Feature.Catalog.Label.NA,
 Feature.Catalog.Label.NeckAccessories,गरदन की ऐक्सेसरीज़
 Feature.Catalog.Label.New,
 Feature.Catalog.Label.NewCollectibles,नए कलेक्टिबल्स!
-Feature.Catalog.Label.No,नहीं
+Feature.Catalog.Label.No,
 Feature.Catalog.Label.NoLongerAvailable,यह आइटम अब उपलब्ध नहीं है
 Feature.Catalog.Label.NoSellersWarning,"माफ़ करें, यह आइटम कोई नहीं बेच रहा"
 Feature.Catalog.Label.None,कोई भी नहीं
@@ -3355,7 +3360,6 @@ Feature.Catalog.LabelCollectibles,कलेक्टिबल्स
 Feature.Catalog.LabelContentDeleted,कॉन्टेंट डिलीट किया गया
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,कोई रीसेलर नहीं
-Feature.Catalog.LabelOffSale,ऑफ़सेल
 Feature.Catalog.LabelPants,पैंट्स
 Feature.Catalog.LabelPastDay,पिछला दिन
 Feature.Catalog.LabelPastWeek,पिछला हफ़्ता
@@ -3381,7 +3385,7 @@ Feature.Catalog.Message.HoldingPolicyL1,रीसेल में की गई 
 Feature.Catalog.Message.HoldingPolicyL2,"खरीदारी करने के बाद, ओरिजनल बिक्री {purchaseDays} दिनों तक होल्ड में रहती है. होल्डिंग की यह अवधि खत्म होने के बाद ही आइटम को फिर से बेचा जा सकता है और फिर यह आइटम {resaleDays} दिनों तक रीसेल में होल्ड पर रहता है. सिर्फ़ Premium यूज़र्स ही आइटम को रीसेल कर सकते हैं."
 Feature.Catalog.Message.MustWearClothing,अवतार के लिए कम-से-कम ड्रेस या ऐक्सेसरी आइटम पहनना ज़रूरी है
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,आइटम टाइप के मुताबिक उसकी कीमत तय करने के नियम निर्धारित होते हैं
+Feature.Catalog.Message.PriceCouldBeDifferent,आइटम की कैटगरी के मुताबिक उसकी कीमत तय की जाती है
 Feature.Catalog.Message.ReportCatalogItemPhrase,आप हमारी मॉडरेशन टीम को रिपोर्ट भेज सकते हैं. हम आइटम रिव्यू करके सही ऐक्शन लेंगे.
 Feature.Catalog.Message.ResaleFeePolicy,"मार्केटप्लेस के सभी लेन-देन से होने वाली आय, जिसमें रीसेल भी शामिल है, उसे Roblox और लेन-देन में शामिल यूज़र्स के बीच शेयर किया जाता है. रीसेल के लिए इसका मतलब है कि जब कोई यूज़र आपकी तय की गई कीमत को स्वीकार करता है, तो उनके पेमेंट किए गए Robux का {yourSharePercent}% हिस्सा रीसेलर के तौर पर आपको मिलेगा. बाकी का {robloxFeePercent}% Roblox और आइटम क्रिएटर के साथ ही अन्य यूज़र्स को मिलेगा."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -3845,7 +3849,6 @@ Feature.Friends.Action.FriendRequestSent,फ़्रेंड रिक्व�
 Feature.Friends.Action.GetStarted,
 Feature.Friends.Action.GoToAddFriends,'फ़्रेंड्स जोड़ें' पर जाएँ
 Feature.Friends.Action.InviteFriends,"Roblox पर फ़्रेंड्स बनने के लिए, कॉन्टैक्ट्स को इनवाइट करें."
-Feature.Friends.Action.InviteProviderFriends,{provider} फ़्रेंड्स को इनवाइट करें
 Feature.Friends.Action.PendingRequest,पेंडिंग रिक्वेस्ट
 Feature.Friends.Action.ShareQR,QR शेयर करें
 Feature.Friends.Action.ShowMore,
@@ -4195,6 +4198,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,प्राइमरी कम्य�
 Feature.Groups.Heading.SocialLinksNew,सोशल लिंक्स
 Feature.Groups.Heading.SocialMedia,सोशल मीडिया
 Feature.Groups.Heading.VerificationRequired,अकाउंट वेरिफ़िकेशन ज़रूरी है
+Feature.Groups.Label.AllRoles,सभी मेंबर्स
 Feature.Groups.Label.ByOwnerWithFormat,{ownerName} ने क्रिएट किया
 Feature.Groups.Label.ChangeOwner,ग्रुप ट्रांसफ़र करें
 Feature.Groups.Label.Follower,
@@ -4210,6 +4214,7 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
 Feature.Groups.Label.Owned,मालिकाना हक
+Feature.Groups.Label.Owner,
 Feature.Groups.Label.PreviousNames,पिछले नाम
 Feature.Groups.Label.Replies,
 Feature.Groups.Label.Reply,
@@ -4270,7 +4275,6 @@ Feature.Groups.Title.Join,{groupName} जॉइन करें
 Feature.Groups.Title.RequestedToJoin,आपने पहले ही {groupName} जॉइन करने की रिक्वेस्ट भेज दी है
 Feature.Groups.Title.UnableToJoin,{groupName} जॉइन नहीं किया जा सका
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,{provider} के फ़्रेंड्स जोड़ने के लिए यहाँ दबाएँ!
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4582,7 +4586,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,अभी तक कोई कमेंट नहीं है
 Feature.Moments.Label.NonInfiniteScrollEndTitle,देखने के लिए और भी कई Moments हैं
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,फ़ोटो
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment डिलीट किया गया
 Feature.Moments.Label.PostFeedbackModeratedBadge,मॉडरेट किया गया
 Feature.Moments.Label.PostFeedbackPostingBadge,पोस्ट किया जा रहा है…
@@ -4593,6 +4597,7 @@ Feature.Moments.Label.PostRemovedBody,आपका पोस्ट किया 
 Feature.Moments.Label.PostedOnDate,{date} को पोस्ट किया गया
 Feature.Moments.Label.PublishingRodeoBody,इसमें ज़्यादा समय नहीं लगना चाहिए.
 Feature.Moments.Label.Reactions,प्रतिक्रियाएँ
+Feature.Moments.Label.RecommendedMoments,सुझाए गए Moments
 Feature.Moments.Label.ReportReason.BreaksRules,इस पोस्ट से नियमों का उल्लंघन हुआ है
 Feature.Moments.Label.ReportReason.IntellectualProperty,इस पोस्ट से मेरी बौद्धिक संपदा का उल्लंघन हुआ है
 Feature.Moments.Label.ReportSubmittedBody,फ़ीडबैक देने के लिए धन्यवाद!
@@ -4704,6 +4709,29 @@ Feature.NotApproved.Description.Mistake.V3,"अगर आपको लगता 
 Feature.NotApproved.Description.PluralViolation,आपके {type} में से एक
 Feature.NotApproved.Description.ReactivationNotice,हमारे नियमों को देखने के लिए 'जारी रखें' चुनें और उसके बाद खेलना शुरू करें.
 Feature.NotApproved.Description.ReviewProcess,"हम टेक्नोलॉजी और लोगों की मदद से, आपकी ऐक्टिविटी रिव्यू करते हैं."
+Feature.NotApproved.Description.RuleExpl.Asset.Dating,"हम उन ऐसेट्स की अनुमति नहीं देते, जो रोमैंटिक या सेक्शुअल हों. इनमें ये शामिल हैं :"
+Feature.NotApproved.Description.RuleExpl.Asset.OffPlatform,"हम ऐसे कॉन्टेंट की अनुमति नहीं देते, जो लोगों को Roblox से दूर ले जाता है, जैसे :"
+Feature.NotApproved.Description.RuleExpl.Asset.PII,"हम ऐसे कॉन्टेंट की अनुमति नहीं देते, जो व्यक्तिगत जानकारी शेयर करता हो या उसकी माँग करता हो, जैसे कि:"
+Feature.NotApproved.Description.RuleExpl.Asset.SSHAndIllegalRegAct,"हम ऐसे ऐसेट्स की अनुमति नहीं देते, जो हानिकारक या गैर-कानूनी चीज़ों को दिखाते या बढ़ावा देते हों, जैसे कि :"
+Feature.NotApproved.Description.RuleExpl.Asset.ViolentContent,"हम ऐसे ऐसेट्स की अनुमति नहीं देते, जिनमें बहुत ज़्यादा या रियल जैसी हिंसा दिखाई जाती है, जिनमें ये शामिल हैं:"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.Dating,"नग्नता या आंशिक नग्नता
+ऐसे कपड़े या ऐक्सेसरीज़ जो शरीर को बहुत ज़्यादा दिखाते हैं
+अवतार के ऐसे शरीर जो अश्लील लगते हैं"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.OffPlatform,"अन्य वेबसाइटों के लिंक
+QR कोड या बारकोड
+ऐसी चीज़ें जो बारकोड जैसी दिखती हैं, जैसे कि टीवी पर आने वाले स्टैटिक पैटर्न"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.PII,"असली नाम, पते, फ़ोन नंबर या ईमेल
+अन्य ऐप या प्लैटफ़ॉर्म के यूज़रनेम
+पासवर्ड्स
+लोगों की फ़ोटो"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct,"ड्रग्स, शराब, तंबाकू या वेपिंग
+वज़न घटाने की गोलियाँ या स्टेरॉयड्स
+हथियार या विस्फ़ोटक बनाने के निर्देश
+रियल जैसी दिखने वाली आधुनिक बंदूकें (इन-गेम आइटम के अलावा)
+जहाँ स्थानीय कानून इसकी अनुमति नहीं देते, वहाँ जुए से जुड़े ऐसे दृश्य जिनमें खेला नहीं जा सकता"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.ViolentContent,"चोट, खून या खून-खराबे को वास्तविक दुनिया की तरह दिखाना
+भयानक हिंसा, खून-खराबा या मौत
+लोगों, जानवरों या काल्पनिक जीवों के साथ दुर्व्यवहार या अत्याचार"
 Feature.NotApproved.Description.RuleExplanation.Bullets.Bullying.Kids,"संवेदनशील बनें — लोगों को परेशान न करें. 
 किसी को चोट पहुँचाने की धमकी न दें. 
 लोगों की निजी जानकारी को सुरक्षित रखें."
@@ -5081,6 +5109,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,टैटू
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,डुप्लिकेट कॉन्टेंट
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,गलत कैटगरी में डालना
 Feature.NotApproved.Label.Sublabel.UGCSpam,
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,चैट में असुरक्षित व्यवहार
 Feature.NotApproved.Label.Suspension,सस्पेंशन
 Feature.NotApproved.Label.Violation,उल्लंघन
 Feature.NotApproved.Label.WhatHappened,क्या हुआ
@@ -5260,6 +5289,8 @@ Feature.Profile.Label.DisplayNameFailed,डिसप्ले नाम से�
 Feature.Profile.Label.DisplayNameModalCaption,आपका डिसप्ले नाम हर 7 दिन में सिर्फ़ एक बार बदला जा सकता है
 Feature.Profile.Label.DisplayNameTooShort,डिसप्ले नाम में कम से कम 3 कैरेक्टर होने चाहिए.
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox ऐडमिन
+Feature.Profile.Label.InsigniaVerified,वेरिफ़ाई किया गया
 Feature.Profile.Label.IsMakingGameIn,द्वारा इसमें गेम बनाया जा रहा है
 Feature.Profile.Label.IsMakingGameInBuild,द्वारा 'बिल्ड' में एक गेम बनाया जा रहा है
 Feature.Profile.Label.NoBioYet,अभी तक कोई बायो नहीं दिया गया है
@@ -5630,7 +5661,6 @@ Feature.SocialShare.Label.InviterNotHereError,इनवाइट करने �
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,बाद में कोशिश करें.
 Feature.SocialShare.ShareWithPeopleYouKnow,"ऐसे लोगों से शेयर करें, जिनसे आप परिचित हैं"
-Feature.SocialTab.Label.AddFriendHint,फ़्रेंड्स जोड़ने के लिए यहाँ दबाएँ
 Feature.SocialTab.Label.AddFriendHintBody,फ़्रेंड्स Roblox को मज़ेदार बनाते हैं!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,कम्यूनिटी बनाएँ और एक्सप्लोर करें

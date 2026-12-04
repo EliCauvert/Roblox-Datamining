@@ -18,10 +18,9 @@ local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local IsMigratedFunction = IconMigrationUtilsModule.isMigrated
 local IsBuilderOrMigratedIconFunction = IconMigrationUtilsModule.isBuilderOrMigratedIcon
-local FlagsModule = require(Foundation.Utility.Flags)
 local UseScaledValueModule = require(Foundation.Utility.useScaledValue)
 local BadgeVariantModule = require(Foundation.Enums.BadgeVariant)
-local IconSizeModule = require(Foundation.Enums.IconSize)
+local _ = require(Foundation.Enums.IconSize)
 local IconPositionModule = require(Foundation.Enums.IconPosition)
 local config = {
 	testId = "--foundation-badge",
@@ -31,12 +30,12 @@ local config = {
 }
 local config1 = {
 	[BadgeVariantModule.Primary] = BadgeVariantModule.Contrast,
-	[BadgeVariantModule.Secondary] = if FlagsModule.FoundationBadgeBetaUpdate then BadgeVariantModule.Standard else BadgeVariantModule.Neutral,
-	[BadgeVariantModule.Neutral] = if FlagsModule.FoundationBadgeBetaUpdate then BadgeVariantModule.Standard else nil
+	[BadgeVariantModule.Secondary] = BadgeVariantModule.Standard,
+	[BadgeVariantModule.Neutral] = BadgeVariantModule.Standard
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), config1 (copy), UseScaledValueModule (copy), UseTokensModule (copy), ReactModule (copy), IconPositionModule (copy), UseBadgeVariantsModule (copy), FlagsModule (copy), IconSizeModule (copy), UseIconSizeModule (copy), IsBuilderOrMigratedIconFunction (copy), IconModule (copy), IsMigratedFunction (copy), Uiblox (copy), IconVariant (copy), GetIconScaleModule (copy), ViewModule (copy), ImageModule (copy), WithCommonPropsModule (copy), TextModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), config1 (copy), UseScaledValueModule (copy), UseTokensModule (copy), ReactModule (copy), IconPositionModule (copy), UseBadgeVariantsModule (copy), UseIconSizeModule (copy), IsBuilderOrMigratedIconFunction (copy), IconModule (copy), IsMigratedFunction (copy), Uiblox (copy), IconVariant (copy), GetIconScaleModule (copy), ViewModule (copy), ImageModule (copy), WithCommonPropsModule (copy), TextModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local Entry = config1[WithDefaultsModuleResult.variant] or WithDefaultsModuleResult.variant
 	local UseScaledValueModuleResult = UseScaledValueModule(200)
@@ -48,9 +47,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		} else WithDefaultsModuleResult.icon
 	end, { WithDefaultsModuleResult.icon })
 	local v1: boolean = WithDefaultsModuleResult.text ~= nil and #WithDefaultsModuleResult.text > 0
-	local NoV29 = not v1
-	local UseBadgeVariantsModuleResult = UseBadgeVariantsModule(UseTokensModule(), Entry, WithDefaultsModuleResult.shape, if FlagsModule.FoundationBadgeBetaUpdate then WithDefaultsModuleResult.size else nil, if FlagsModule.FoundationBadgeBetaUpdate and UseMemoResult then UseMemoResult.position else nil, if FlagsModule.FoundationBadgeBetaUpdate then nil else NoV29)
-	local Size = if FlagsModule.FoundationBadgeBetaUpdate then UseBadgeVariantsModuleResult.icon.size else IconSizeModule.XSmall
+	local UseBadgeVariantsModuleResult = UseBadgeVariantsModule(UseTokensModule(), Entry, WithDefaultsModuleResult.shape, WithDefaultsModuleResult.size, if UseMemoResult then UseMemoResult.position else nil)
+	local Size = UseBadgeVariantsModuleResult.icon.size
 	local UseIconSizeModuleResult = UseIconSizeModule(Size, true)
 	local Element = nil
 	
@@ -60,9 +58,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		if IsBuilderOrMigratedIconFunction(UseMemoResult.name) then
 			Element = ReactModule.createElement(IconModule, {
 				name = if IsMigratedFunction(UseMemoResult.name) then Uiblox[UseMemoResult.name].name else UseMemoResult.name,
-				variant = if IsMigratedFunction(UseMemoResult.name) then Uiblox[UseMemoResult.name].variant elseif FlagsModule.FoundationBadgeBetaUpdate then UseMemoResult.variant or IconVariant.Filled else UseMemoResult.variant,
+				variant = if IsMigratedFunction(UseMemoResult.name) then Uiblox[UseMemoResult.name].variant else UseMemoResult.variant or IconVariant.Filled,
 				size = Size,
-				style = if FlagsModule.FoundationBadgeBetaUpdate then UseBadgeVariantsModuleResult.icon.style else UseBadgeVariantsModuleResult.content.style,
+				style = UseBadgeVariantsModuleResult.icon.style,
 				LayoutOrder = LayoutOrder,
 				testId = `{WithDefaultsModuleResult.testId}--icon`
 			})
@@ -73,7 +71,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				Element = ReactModule.createElement(ViewModule, { Size = UseIconSizeModuleResult }, ReactModule.createElement(ImageModule, {
 					Image = UseMemoResult.name,
 					Size = UDim2.fromOffset(IconScaleModule.X, IconScaleModule.Y),
-					imageStyle = if FlagsModule.FoundationBadgeBetaUpdate then UseBadgeVariantsModuleResult.icon.style else UseBadgeVariantsModuleResult.content.style,
+					imageStyle = UseBadgeVariantsModuleResult.icon.style,
 					scale = IconScaleModule2,
 					AnchorPoint = Vector2.new(0.5, 0.5),
 					Position = UDim2.fromScale(0.5, 0.5),
@@ -97,7 +95,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			textStyle = UseBadgeVariantsModuleResult.content.style,
 			tag = UseBadgeVariantsModuleResult.text.tag,
 			testId = `{WithDefaultsModuleResult.testId}--text`,
-			sizeConstraint = if FlagsModule.FoundationBadgeBetaUpdate then { MaxSize = Vector2.new(UseScaledValueModuleResult, 1e999) } else nil
+			sizeConstraint = { MaxSize = Vector2.new(UseScaledValueModuleResult, 1e999) }
 		}) else nil
 	})
 end))

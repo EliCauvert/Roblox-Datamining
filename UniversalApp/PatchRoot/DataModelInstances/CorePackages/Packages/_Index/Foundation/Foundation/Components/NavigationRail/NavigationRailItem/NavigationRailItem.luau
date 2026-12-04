@@ -11,6 +11,7 @@ local SectionHeaderModule = require(script.Parent.SectionHeader)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local GetIndicatorRingModule = require(script.Parent.getIndicatorRing)
+local UseSettledRailCollapseModule = require(script.Parent.Parent.useSettledRailCollapse)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
@@ -23,7 +24,7 @@ local config = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), NavigationRailItemContextModule (copy), ControlStateModule (copy), NavigationRailItemIconModule (copy), IconSizeModule (copy), GetIndicatorRingModule (copy), ViewModule (copy), WithCommonPropsModule (copy), SectionHeaderModule (copy), MorphingRowModule (copy), NavigationRailTooltipModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), NavigationRailItemContextModule (copy), ControlStateModule (copy), UseSettledRailCollapseModule (copy), NavigationRailItemIconModule (copy), IconSizeModule (copy), GetIndicatorRingModule (copy), ViewModule (copy), WithCommonPropsModule (copy), SectionHeaderModule (copy), MorphingRowModule (copy), NavigationRailTooltipModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseContextResult = ReactModule.useContext(NavigationRailItemContextModule)
@@ -34,19 +35,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		return UseRefResult.current
 	end, {})
 	local NoIsCollapsed: boolean = UseContextResult.heldWidth ~= nil and not WithDefaultsModuleResult.isCollapsed
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: WithDefaultsModuleResult (copy), UseTokensModuleResult (copy), ReactModule (upval)
-		return ReactModule.createBinding(if WithDefaultsModuleResult.isCollapsed then UseTokensModuleResult.Size.Size_1800 else UseTokensModuleResult.Size.Size_100 * 64)
-	end, {
-		WithDefaultsModuleResult.isCollapsed,
-		UseTokensModuleResult
-	})
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: ReactModule (upval), WithDefaultsModuleResult (copy)
-		return ReactModule.createBinding(if WithDefaultsModuleResult.isCollapsed then 1 else 0)
-	end, { WithDefaultsModuleResult.isCollapsed })
-	local RailWidth = UseContextResult.railWidth or UseMemoResult
-	local CollapseProgress = UseContextResult.collapseProgress or UseMemoResult1
+	local UseSettledRailCollapseModuleResult = UseSettledRailCollapseModule(WithDefaultsModuleResult.isCollapsed)
+	local RailWidth = UseContextResult.railWidth or UseSettledRailCollapseModuleResult.railWidth
+	local CollapseProgress = UseContextResult.collapseProgress or UseSettledRailCollapseModuleResult.collapseProgress
 	local HasOnActivated: boolean = WithDefaultsModuleResult.onActivated ~= nil or WithDefaultsModuleResult.onRailActivated ~= nil
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: WithDefaultsModuleResult (copy)
@@ -79,7 +70,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, { tag = "col size-full-0 auto-y" }), {
 		SectionHeader = ReactModule.createElement(SectionHeaderModule, {
-			hasSectionPadding = true,
+			LayoutOrder = 1,
 			hasDivider = WithDefaultsModuleResult.hasDivider,
 			sectionTitle = WithDefaultsModuleResult.sectionTitle,
 			isCompact = WithDefaultsModuleResult.isCollapsed,
@@ -92,6 +83,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			railWidth = RailWidth
 		}),
 		Row = ReactModule.createElement(MorphingRowModule, {
+			LayoutOrder = 2,
 			railWidth = RailWidth,
 			collapseProgress = CollapseProgress,
 			showCaption = WithDefaultsModuleResult.collapsedLabels,

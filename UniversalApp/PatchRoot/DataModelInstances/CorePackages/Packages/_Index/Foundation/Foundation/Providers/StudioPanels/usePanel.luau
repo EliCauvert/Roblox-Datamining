@@ -14,7 +14,7 @@ return function(p1)
 		position = p1.position,
 		depth = p1.depth,
 		parentPopoverId = p1.parentPopoverId,
-		isFocusable = if FlagsModule.FoundationPopoverPluginFocusable then p1.isFocusable else nil,
+		isFocusable = p1.isFocusable,
 		initialSize = if FlagsModule.FoundationPopoverPluginPoolReclaim then p1.initialSize else nil
 	})
 	local UseRefResult1 = ReactModule.useRef(p1.onClose)
@@ -39,7 +39,7 @@ return function(p1)
 				local Current = UseRefToStateResult.current
 				local SpawnedThread = task.spawn(function()
 					-- upvalues: UseRefResult2 (upval), Current (copy), UseResult (upval), FlagsModule (upval), UseStateResult2_1 (upval), UseRefResult (upval), UseRefResult3 (upval)
-					local Success, Result, Result3 = pcall(UseRefResult2.current, Current.anchorUri, Current.position, UseResult, Current.depth, Current.parentPopoverId, if FlagsModule.FoundationPopoverPluginFocusable then Current.isFocusable else nil, if FlagsModule.FoundationPopoverPluginPoolReclaim then Current.initialSize else nil)
+					local Success, Result, Result3 = pcall(UseRefResult2.current, Current.anchorUri, Current.position, UseResult, Current.depth, Current.parentPopoverId, Current.isFocusable, if FlagsModule.FoundationPopoverPluginPoolReclaim then Current.initialSize else nil)
 					
 					if Success then
 						UseRefResult.current = Result3
@@ -86,7 +86,7 @@ return function(p1)
 		local UseAsyncResult = ReactUtilsModule.useAsync(function()
 			-- upvalues: p1 (copy), UseStateResult4 (copy), UseRefResult2 (copy), UseRefToStateResult (copy), UseResult1 (copy), FlagsModule (upval), UseRefResult (copy)
 			if p1.isOpen and not UseStateResult4 then
-				local CurrentResult, CurrentResult2 = UseRefResult2.current(UseRefToStateResult.current.anchorUri, UseRefToStateResult.current.position, UseResult1, UseRefToStateResult.current.depth, UseRefToStateResult.current.parentPopoverId, if FlagsModule.FoundationPopoverPluginFocusable then UseRefToStateResult.current.isFocusable else nil, if FlagsModule.FoundationPopoverPluginPoolReclaim then UseRefToStateResult.current.initialSize else nil)
+				local CurrentResult, CurrentResult2 = UseRefResult2.current(UseRefToStateResult.current.anchorUri, UseRefToStateResult.current.position, UseResult1, UseRefToStateResult.current.depth, UseRefToStateResult.current.parentPopoverId, UseRefToStateResult.current.isFocusable, if FlagsModule.FoundationPopoverPluginPoolReclaim then UseRefToStateResult.current.initialSize else nil)
 				UseRefResult.current = CurrentResult2
 				
 				return CurrentResult

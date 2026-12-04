@@ -690,7 +690,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,头部笼架未紧�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,修改后的外部笼架顶点中有 {irrelevant_percent}% 未覆盖配饰。请调整笼架，使其更贴合配饰形状。
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,“{cage_name}”的 UV 值不正确。其中有 {incorrect_uv_count} 个错误 UV（{unreferenced_vertex_count} 个未引用，{non_template_uv_count} 个非模板，{duplicate_mapping_count} 个重复映射），{unmatched_template_count} 个未匹配的模板顶点。
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,“{partName}”有 {degenerate_triangle_percent}% 的退化三角形。
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,动态头部存在表情质量问题。屏幕上的左眼（可视化插件中头部左侧的红点）闭合：{left_eye_close}；屏幕上的右眼（可视化插件中头部右侧的蓝点）闭合：{right_eye_close}；嘴部张开（可视化插件中的绿点）：{mouth_open}；高兴：{is_happy}；悲伤：{is_sad}。
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,接头配置异常。接头总数：{joint_number}；左手接头：{left_hand_joint_number}；右手接头：{right_hand_joint_number}。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,在总计 {num_disconnected_components} 个组件中，“{partName}”有 {num_small_volume_islands} 个小的不相连网格孤岛。请移除浮动几何体。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,“{partName}”包含非流形几何体。请检查是否存在非平面面、自相交表面或由两个以上面共用的边。
@@ -977,6 +976,7 @@ CommonUI.Controls.Action.Confirm,
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,
+CommonUI.Controls.Action.No,否
 CommonUI.Controls.Action.OK,好
 CommonUI.Controls.Action.Refresh,刷新
 CommonUI.Controls.Action.ResetAll,全部重置
@@ -1160,8 +1160,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,Roblox 不久后将不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,Roblox 不久后将不再支持 iOS {currentOsVersion}。请将你的设备升级至 iOS {minimumOsVersion} 或更高版本，以继续在 Roblox 上游玩。
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,从 2026 年 6 月 5 日起，Roblox 将不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,从 {date}开始，Roblox 将不再支持 iOS {currentOsVersion}。请将你的设备升级至 iOS {minimumOsVersion} 或更高版本，以继续在 Roblox 上游玩。
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox 不再支持 iOS 13。请将你的设备升级至 iOS 14 或更高版本，以继续在 Roblox 上游玩。
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox 已不再支持 iOS {currentOsVersion}。请将你的设备升级至 iOS {minimumOsVersion} 或更高版本，以继续在 Roblox 上游玩。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,请安装并玩新发布的 PlayStation®5 版 Roblox。自 {date}起，PlayStation®5 版玩家将无法再玩 PlayStation®4 版 Roblox。
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox 现已在 PlayStation®5 上推出
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,PlayStation®5 不再支持 PlayStation®4 版 Roblox。若要继续游玩，请下载新的 PlayStation®5 版 Roblox App。
@@ -2449,6 +2452,7 @@ Feature.Build.Action.DontAskAgain,不再询问
 Feature.Build.Action.DontShowAgain,不再显示
 Feature.Build.Action.EarnRobux,赚取 Robux
 Feature.Build.Action.Edit,编辑
+Feature.Build.Action.Files,文件
 Feature.Build.Action.HideAutosaved,隐藏自动保存版本
 Feature.Build.Action.KeepBuilding,
 Feature.Build.Action.ManageLimit,管理限额
@@ -2459,6 +2463,7 @@ Feature.Build.Action.NotifyMe,通知我
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,打开设置
 Feature.Build.Action.Options,选项
+Feature.Build.Action.Photos,照片
 Feature.Build.Action.Play,游玩
 Feature.Build.Action.Playtest,游戏测试
 Feature.Build.Action.Preview,
@@ -3151,7 +3156,7 @@ Feature.Catalog.Label.BuyItems,
 Feature.Catalog.Label.BuyPrice,购买价格：
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,类别
-Feature.Catalog.Label.CategoryType,类型
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,角色
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,查看并移除你正在此处尝试的道具
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,这将移除你虚拟形象上所有未拥有的道具。
@@ -3258,7 +3263,7 @@ Feature.Catalog.Label.NA,
 Feature.Catalog.Label.NeckAccessories,颈部配饰
 Feature.Catalog.Label.New,新增
 Feature.Catalog.Label.NewCollectibles,新收藏！
-Feature.Catalog.Label.No,否
+Feature.Catalog.Label.No,
 Feature.Catalog.Label.NoLongerAvailable,此物品已不可用
 Feature.Catalog.Label.NoSellersWarning,抱歉，无人出售此道具
 Feature.Catalog.Label.None,无
@@ -3356,7 +3361,6 @@ Feature.Catalog.LabelCollectibles,收藏品
 Feature.Catalog.LabelContentDeleted,已删除内容
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,无人转售
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,昨天
 Feature.Catalog.LabelPastWeek,上星期
@@ -3382,7 +3386,7 @@ Feature.Catalog.Message.HoldingPolicyL1,从转售中购买将最多存放 {days}
 Feature.Catalog.Message.HoldingPolicyL2,购买后，原始销售将会进入最多 {purchaseDays} 天的存放期。道具只能在存放期结束后进行转售，转售将会进入最多 {resaleDays} 天的存放期。只有 Premium 用户可以转售道具。
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,道具类型决定了道具的定价规则
+Feature.Catalog.Message.PriceCouldBeDifferent,道具类别决定了道具的定价规则
 Feature.Catalog.Message.ReportCatalogItemPhrase,您可以向我们的管理员团队提交举报。我们将会对该物品进行审核，采取适当措施。
 Feature.Catalog.Message.ResaleFeePolicy,所有商城交易的收入（包括转卖）将有 Roblox 和与交易相关的用户共享。以转卖为例，当用户接受你的价格时，你（转卖者）将会获得他人已付的 Robux 金额的 {yourSharePercent}%。Roblox 和其他用户（包括道具创作者）将获得剩余的 {robloxFeePercent}%。
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -3844,7 +3848,6 @@ Feature.Friends.Action.FriendRequestSent,已发送好友邀请
 Feature.Friends.Action.GetStarted,
 Feature.Friends.Action.GoToAddFriends,前往添加好友
 Feature.Friends.Action.InviteFriends,邀请联系人成为 Roblox 好友。
-Feature.Friends.Action.InviteProviderFriends,邀请{provider}好友
 Feature.Friends.Action.PendingRequest,请求待处理
 Feature.Friends.Action.ShareQR,分享二维码
 Feature.Friends.Action.ShowMore,
@@ -4194,6 +4197,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,移除主要社区
 Feature.Groups.Heading.SocialLinksNew,社交链接
 Feature.Groups.Heading.SocialMedia,社交媒体
 Feature.Groups.Heading.VerificationRequired,需要帐户验证
+Feature.Groups.Label.AllRoles,所有成员
 Feature.Groups.Label.ByOwnerWithFormat,所有者：{ownerName}
 Feature.Groups.Label.ChangeOwner,变更群主
 Feature.Groups.Label.Follower,
@@ -4209,6 +4213,7 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
 Feature.Groups.Label.Owned,
+Feature.Groups.Label.Owner,群主
 Feature.Groups.Label.PreviousNames,先前名称
 Feature.Groups.Label.Replies,
 Feature.Groups.Label.Reply,
@@ -4268,7 +4273,6 @@ Feature.Groups.Title.Join,加入“{groupName}”
 Feature.Groups.Title.RequestedToJoin,你已请求加入“{groupName}”
 Feature.Groups.Title.UnableToJoin,无法加入“{groupName}”
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,按下此处添加{provider}好友！
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4580,7 +4584,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,暂无评论
 Feature.Moments.Label.NonInfiniteScrollEndTitle,还有更多精彩瞬间可供观看
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,照片
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,精彩瞬间已删除
 Feature.Moments.Label.PostFeedbackModeratedBadge,未通过审核
 Feature.Moments.Label.PostFeedbackPostingBadge,正在发布…
@@ -4591,6 +4595,7 @@ Feature.Moments.Label.PostRemovedBody,你发布的精彩瞬间违反了社区准
 Feature.Moments.Label.PostedOnDate,发布于 {date}
 Feature.Moments.Label.PublishingRodeoBody,此过程不会花太长时间。
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,推荐的精彩瞬间
 Feature.Moments.Label.ReportReason.BreaksRules,此帖子违反了规定
 Feature.Moments.Label.ReportReason.IntellectualProperty,此帖侵犯了我的知识产权
 Feature.Moments.Label.ReportSubmittedBody,感谢你的反馈。
@@ -4702,6 +4707,30 @@ Feature.NotApproved.Description.Mistake.V3,如果你认为我们判断有误，�
 Feature.NotApproved.Description.PluralViolation,{type}其中一项
 Feature.NotApproved.Description.ReactivationNotice,选择“继续”以查看我们的规则，然后立即开始游玩。
 Feature.NotApproved.Description.ReviewProcess,我们会结合技术手段与人工审核来检查你的活动。
+Feature.NotApproved.Description.RuleExpl.Asset.Dating,我们不允许使用带有色情或暧昧意味的素材，包括：
+Feature.NotApproved.Description.RuleExpl.Asset.OffPlatform,我们不允许发布将用户导向 Roblox 平台外的内容，例如：
+Feature.NotApproved.Description.RuleExpl.Asset.PII,"我们不允许发布分享或索要个人信息的
+内容，例如："
+Feature.NotApproved.Description.RuleExpl.Asset.SSHAndIllegalRegAct,我们不允许展示或宣扬有害或非法内容的素材，例如：
+Feature.NotApproved.Description.RuleExpl.Asset.ViolentContent,我们不允许展示极端暴力或逼真暴力的素材，包括：
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.Dating,"裸露或部分裸露
+过于暴露的服装或配饰
+带有性暗示的虚拟形象身体"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.OffPlatform,"其他网站的链接
+二维码或条形码
+类似条形码的图案，例如电视雪花图案"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.PII,"真实姓名、地址、电话号码或电子邮箱
+其他 App 或平台的用户名
+密码
+真人照片"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct,"毒品、酒精、烟草或电子烟
+减肥药或类固醇
+武器或爆炸物的制作说明
+逼真的现代枪械（游戏内道具除外）
+无法游玩的赌博画面（如果当地禁止）"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.ViolentContent,"对伤害、流血或血腥场面的真实描绘
+露骨的暴力、血腥或死亡画面
+对人、动物或虚构生物的虐待或折磨"
 Feature.NotApproved.Description.RuleExplanation.Bullets.Bullying.Kids,"保持友善，不要为难他人。
 不要威胁伤害任何人。
 保护他人的私人信息。"
@@ -5079,6 +5108,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,纹身
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,重复内容
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,错误分类
 Feature.NotApproved.Label.Sublabel.UGCSpam,
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,不安全的聊天行为
 Feature.NotApproved.Label.Suspension,封禁
 Feature.NotApproved.Label.Violation,违规行为
 Feature.NotApproved.Label.WhatHappened,这是怎么回事
@@ -5257,6 +5287,8 @@ Feature.Profile.Label.DisplayNameFailed,无法保存昵称，请重试。
 Feature.Profile.Label.DisplayNameModalCaption,你的昵称每 7 天只能更改一次。
 Feature.Profile.Label.DisplayNameTooShort,昵称应至少包含 3 个字符。
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 管理员
+Feature.Profile.Label.InsigniaVerified,已验证
 Feature.Profile.Label.IsMakingGameIn,正在使用以下工具制作游戏：
 Feature.Profile.Label.IsMakingGameInBuild,正在 Build 中制作游戏
 Feature.Profile.Label.NoBioYet,暂无个人简介
@@ -5628,7 +5660,6 @@ Feature.SocialShare.Label.InviterNotHereError,邀请者不在这里
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,请稍后重试。
 Feature.SocialShare.ShareWithPeopleYouKnow,分享给你认识的人
-Feature.SocialTab.Label.AddFriendHint,按此添加好友
 Feature.SocialTab.Label.AddFriendHintBody,好友可让 Roblox 更加有趣！
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,创建和探索社区
@@ -5640,7 +5671,7 @@ Feature.SongDetails.Body.DescriptionTitle,关于
 Feature.SongDetails.Label.DateUploaded,上传日期
 Feature.SongDetails.Label.ExperiencesFeaturing,使用的体验
 Feature.SongDetails.Label.ExperiencesFeaturingTrack,使用“{trackName}”的体验
-Feature.SongDetails.Label.Genre,
+Feature.SongDetails.Label.Genre,类型
 Feature.SongDetails.Label.InappropriateAudio,不当音频
 Feature.SongDetails.Label.InappropriateThumbnail,不当缩略图
 Feature.SongDetails.Label.Length,时长

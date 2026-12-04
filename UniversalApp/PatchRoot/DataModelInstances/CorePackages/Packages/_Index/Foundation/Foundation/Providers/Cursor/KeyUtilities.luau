@@ -4,6 +4,13 @@ local CursorTypeModule = require(Foundation.Enums.CursorType)
 local _ = require(Foundation.Providers.Style.Tokens)
 local _ = require(Foundation.Components.Types)
 
+local function _(p1)
+	-- upvalues: CursorTypeModule (copy)
+	local Text = tostring(p1)
+	
+	return CursorTypeModule[string.gsub(Text, if Text:find("Kind") then "CursorKind%." else "CursorType%.", "")]
+end
+
 return {
 	encodeKey = function(p1, p2, p3, p4, p5): string
 		-- upvalues: ColorNamespaceModule (copy)
@@ -27,12 +34,6 @@ return {
 		local Parts = if typeof(Text) == "string" then string.split(Text, " ") else Text
 		
 		return Parts[1], Parts[2]
-	end,
-	migrateCursorType = function(p1)
-		-- upvalues: CursorTypeModule (copy)
-		local Text = tostring(p1)
-		
-		return CursorTypeModule[string.gsub(Text, if Text:find("Kind") then "CursorKind%." else "CursorType%.", "")]
 	end,
 	mapCursorToKey = function(Text, p1): string
 		-- upvalues: ColorNamespaceModule (copy), CursorTypeModule (copy)

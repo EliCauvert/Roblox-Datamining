@@ -708,7 +708,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"헤드 케이지�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,수정된 외부 케이지 버텍스의 {irrelevant_percent}%가 장신구를 포함하지 않습니다. 장신구 모양에 더 잘 맞도록 케이지를 조정하세요.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name}에 잘못된 UV 값이 있습니다. 잘못된 UV {incorrect_uv_count}개(미참조 {unreferenced_vertex_count}개, 템플릿 외 {non_template_uv_count}개, 중복 매핑 {duplicate_mapping_count}개), 일치하지 않는 템플릿 버텍스 {unmatched_template_count}개가 있습니다."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName}에는 퇴화 삼각형이 {degenerate_triangle_percent}% 존재합니다.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"다이내믹 헤드에 표정 품질 문제가 있습니다. 화면의 왼쪽 눈(시각화 플러그인에서 머리 왼쪽의 빨간색 점) 감기: {left_eye_close}, 화면의 오른쪽 눈(시각화 플러그인에서 머리 오른쪽의 파란색 점) 감기: {right_eye_close}, 입 벌리기(시각화 플러그인에서 녹색 점): {mouth_open}, 행복: {is_happy}, 슬픔: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"예상치 못한 조인트 구성입니다. 총 조인트 수: {joint_number}, 왼손 조인트 수: {left_hand_joint_number}, 오른손 조인트 수: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName}에 총 {num_disconnected_components}개의 구성 요소 중 {num_small_volume_islands}개의 소형 메시 분리 영역이 존재합니다. 플로팅 지오메트리를 제거하세요.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName}에 비다양체 지오메트리가 있습니다. 비평면 면, 자기 교차면 또는 두 개 이상의 면이 공유하는 모서리가 있는지 확인하세요."
@@ -995,6 +994,7 @@ CommonUI.Controls.Action.Confirm,
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,
+CommonUI.Controls.Action.No,아니요
 CommonUI.Controls.Action.OK,
 CommonUI.Controls.Action.Refresh,새로 고침
 CommonUI.Controls.Action.ResetAll,모두 재설정
@@ -1178,8 +1178,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,곧 Roblox에서 iOS 13 지원하지 않게 됩니다. 계속 플레이하려면 기기를 iOS 14 이상으로 업그레이드하세요.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,조만간 Roblox에서 iOS {currentOsVersion} 지원을 중단합니다. 계속 플레이하려면 기기를 iOS {minimumOsVersion} 이상으로 업그레이드하세요.
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,2026년 6월 5일부터 Roblox는 더 이상 iOS 13을 지원하지 않습니다. 계속 플레이하려면 기기를 iOS 14 이상으로 업그레이드하세요.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,{date}부터 Roblox에서 iOS {currentOsVersion} 지원을 중단합니다. 계속 플레이하려면 기기를 iOS {minimumOsVersion} 이상으로 업그레이드하세요.
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox는 더 이상 iOS 13을 지원하지 않습니다. 계속 플레이하려면 기기를 iOS 14 이상으로 업그레이드하세요.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox에서는 더 이상 iOS {currentOsVersion} 버전을 지원하지 않습니다. 계속 플레이하려면 기기를 iOS {minimumOsVersion} 이상으로 업그레이드하세요.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,새롭게 출시된 PlayStation®5용 Roblox를 설치하고 플레이하세요. {date}부터 PlayStation®5에서는 PlayStation®4용 Roblox를 플레이할 수 없습니다.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,이제 PlayStation®5에서 Roblox를 이용할 수 있습니다
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,PlayStation®4 버전의 Roblox는 더 이상 PlayStation®5에서 지원되지 않습니다. 계속 플레이하려면 PlayStation®5용 새 Roblox 앱을 다운로드하세요.
@@ -2469,6 +2472,7 @@ Feature.Build.Action.DontAskAgain,다시 묻지 않음
 Feature.Build.Action.DontShowAgain,다시 표시하지 않음
 Feature.Build.Action.EarnRobux,Robux 획득
 Feature.Build.Action.Edit,편집
+Feature.Build.Action.Files,파일
 Feature.Build.Action.HideAutosaved,자동 저장된 버전 숨기기
 Feature.Build.Action.KeepBuilding,
 Feature.Build.Action.ManageLimit,한도 관리
@@ -2479,6 +2483,7 @@ Feature.Build.Action.NotifyMe,알림 받기
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,설정 열기
 Feature.Build.Action.Options,옵션
+Feature.Build.Action.Photos,사진
 Feature.Build.Action.Play,
 Feature.Build.Action.Playtest,플레이테스트
 Feature.Build.Action.Preview,
@@ -3171,7 +3176,7 @@ Feature.Catalog.Label.BuyItems,
 Feature.Catalog.Label.BuyPrice,구매 가격:
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,카테고리
-Feature.Catalog.Label.CategoryType,종류
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,캐릭터
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,"여기서 착용해 본 아이템을 확인하고 제거하세요
 "
@@ -3279,7 +3284,7 @@ Feature.Catalog.Label.NA,
 Feature.Catalog.Label.NeckAccessories,목 장신구
 Feature.Catalog.Label.New,
 Feature.Catalog.Label.NewCollectibles,새로운 컬렉터블 아이템!
-Feature.Catalog.Label.No,아니요
+Feature.Catalog.Label.No,
 Feature.Catalog.Label.NoLongerAvailable,이 아이템은 더 이상 판매하지 않습니다
 Feature.Catalog.Label.NoSellersWarning,"앗, 이 아이템을 파는 사람이 없어요"
 Feature.Catalog.Label.None,
@@ -3377,7 +3382,6 @@ Feature.Catalog.LabelCollectibles,컬렉터블 아이템
 Feature.Catalog.LabelContentDeleted,삭제된 콘텐츠
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,재판매자 없음
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,어제
 Feature.Catalog.LabelPastWeek,
@@ -3867,7 +3871,6 @@ Feature.Friends.Action.FriendRequestSent,친구 요청이 전송됨
 Feature.Friends.Action.GetStarted,
 Feature.Friends.Action.GoToAddFriends,친구 추가로 이동
 Feature.Friends.Action.InviteFriends,연락처 목록에 있는 사람을 Roblox 친구로 초대하세요.
-Feature.Friends.Action.InviteProviderFriends,{provider} 친구 초대
 Feature.Friends.Action.PendingRequest,
 Feature.Friends.Action.ShareQR,QR 코드 공유
 Feature.Friends.Action.ShowMore,
@@ -4217,6 +4220,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,기본 커뮤니티 제거
 Feature.Groups.Heading.SocialLinksNew,소셜 링크
 Feature.Groups.Heading.SocialMedia,소셜 미디어
 Feature.Groups.Heading.VerificationRequired,계정 인증 필요
+Feature.Groups.Label.AllRoles,전체 멤버
 Feature.Groups.Label.ByOwnerWithFormat,소유자: {ownerName}
 Feature.Groups.Label.ChangeOwner,그룹 이전
 Feature.Groups.Label.Follower,
@@ -4232,6 +4236,7 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
 Feature.Groups.Label.Owned,
+Feature.Groups.Label.Owner,소유자
 Feature.Groups.Label.PreviousNames,이전 이름
 Feature.Groups.Label.Replies,
 Feature.Groups.Label.Reply,
@@ -4292,7 +4297,6 @@ Feature.Groups.Title.Join,{groupName}에 참가
 Feature.Groups.Title.RequestedToJoin,이미 {groupName}에 가입을 요청했습니다
 Feature.Groups.Title.UnableToJoin,{groupName}에 참여할 수 없음
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,{provider} 친구를 추가하려면 여기를 누르세요!
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4605,7 +4609,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,코멘트 아직 없음
 Feature.Moments.Label.NonInfiniteScrollEndTitle,시청할 모멘트가 더 있습니다
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,사진
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,모멘트 삭제됨
 Feature.Moments.Label.PostFeedbackModeratedBadge,규제 조치됨
 Feature.Moments.Label.PostFeedbackPostingBadge,게시 중...
@@ -4616,6 +4620,7 @@ Feature.Moments.Label.PostRemovedBody,게시하신 모멘트는 당사 커뮤니
 Feature.Moments.Label.PostedOnDate,{date}에 게시됨
 Feature.Moments.Label.PublishingRodeoBody,오래 걸리지 않을 겁니다.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,추천 모멘트
 Feature.Moments.Label.ReportReason.BreaksRules,이 게시물이 규칙을 위반하였습니다
 Feature.Moments.Label.ReportReason.IntellectualProperty,이 게시물은 나의 지식 재산권을 침해합니다
 Feature.Moments.Label.ReportSubmittedBody,피드백을 제공해 주셔서 감사합니다!
@@ -4727,6 +4732,29 @@ Feature.NotApproved.Description.Mistake.V3,판단에 실수가 있었다고 생�
 Feature.NotApproved.Description.PluralViolation,내 {type} 중 하나
 Feature.NotApproved.Description.ReactivationNotice,'계속'을 선택하여 규칙을 검토하고 바로 플레이를 즐기세요.
 Feature.NotApproved.Description.ReviewProcess,회원님의 활동에는 기술 및 인적 검토가 모두 적용됩니다.
+Feature.NotApproved.Description.RuleExpl.Asset.Dating,당사는 다음과 같은 로맨틱하거나 성적인 애셋을 허용하지 않습니다.
+Feature.NotApproved.Description.RuleExpl.Asset.OffPlatform,당사는 사용자를 Roblox에서 다른 곳으로 유도하는 다음과 같은 콘텐츠를 허용하지 않습니다.
+Feature.NotApproved.Description.RuleExpl.Asset.PII,당사는 다음과 같은 개인정보를 공유하거나 요청하는 콘텐츠를 허용하지 않습니다.
+Feature.NotApproved.Description.RuleExpl.Asset.SSHAndIllegalRegAct,당사는 다음과 같은 유해하거나 불법적인 것을 묘사하거나 조장하는 애셋을 허용하지 않습니다.
+Feature.NotApproved.Description.RuleExpl.Asset.ViolentContent,당사는 다음과 같은 극단적이거나 현실적인 폭력 장면을 묘사하는 애셋을 허용하지 않습니다.
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.Dating,"노출 또는 부분 노출
+노출이 심한 복장 또는 장신구
+성적 암시가 있는 아바타 신체"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.OffPlatform,"다른 웹사이트로 연결되는 링크
+QR 코드 또는 바코드
+TV 노이즈 패턴과 같이 바코드처럼 보이는 것"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.PII,"실명, 주소, 전화번호 또는 이메일
+다른 앱이나 플랫폼의 사용자 이름
+비밀번호
+인물 사진"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct,"약물, 술, 담배 또는 전자담배
+다이어트 약 또는 스테로이드
+무기 또는 폭발물 제조 방법
+현실적인 현대식 총기(게임 내 아이템 제외)
+현지에서 금지되는 경우 플레이할 수 없는 도박 이미지"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.ViolentContent,"부상, 유혈 또는 고어를 현실적으로 묘사하는 행위
+노골적인 폭력, 고어 또는 죽음
+사람, 동물 또는 판타지 생명체에 대한 학대 또는 고문"
 Feature.NotApproved.Description.RuleExplanation.Bullets.Bullying.Kids,"항상 친절한 태도로 다른 사람을 괴롭히지 마세요. 
 다른 사람을 해치겠다고 위협하지 마세요. 
 다른 사람의 개인정보를 보호하세요."
@@ -5104,6 +5132,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,문신
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,콘텐츠 복제
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,오분류
 Feature.NotApproved.Label.Sublabel.UGCSpam,
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,안전하지 않은 채팅 행위
 Feature.NotApproved.Label.Suspension,이용 정지
 Feature.NotApproved.Label.Violation,규정 위반
 Feature.NotApproved.Label.WhatHappened,어떻게 된 건가요
@@ -5283,6 +5312,8 @@ Feature.Profile.Label.DisplayNameFailed,표시 이름을 저장할 수 없습니
 Feature.Profile.Label.DisplayNameModalCaption,표시 이름은 7일에 한 번만 변경할 수 있습니다.
 Feature.Profile.Label.DisplayNameTooShort,표시 이름의 길이는 최소 3자 이상이어야 합니다.
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 관리자
+Feature.Profile.Label.InsigniaVerified,인증 완료
 Feature.Profile.Label.IsMakingGameIn,님이 다음에서 게임을 만들고 있습니다:
 Feature.Profile.Label.IsMakingGameInBuild,위 사용자가 빌드에서 게임을 만드는 중입니다.
 Feature.Profile.Label.NoBioYet,아직 소개가 없습니다
@@ -5556,7 +5587,7 @@ Feature.Schools.Label.DidntGetCode,
 Feature.Schools.Label.MoreToUnlockSchool,학교를 개설하려면 {count}명이 더 필요합니다
 Feature.Schools.Label.ResendInSeconds,{time}초 후 재전송
 Feature.Schools.Label.SchoolLaunches,학교 개설됨
-Feature.Schools.Label.SchoolVerified,인증 완료
+Feature.Schools.Label.SchoolVerified,
 Feature.Schools.Label.Search,
 Feature.Schools.Label.SuggestedEmail,{email}을(를) 입력하려 하셨습니까?
 Feature.Schools.Label.UnlockAlumniGroup,동문 그룹 보류 중
@@ -5654,7 +5685,6 @@ Feature.SocialShare.Label.InviterNotHereError,초대자가 여기에 없습니�
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,나중에 다시 시도하세요.
 Feature.SocialShare.ShareWithPeopleYouKnow,아는 사람들과 공유하기
-Feature.SocialTab.Label.AddFriendHint,친구를 추가하려면 여기를 누르세요
 Feature.SocialTab.Label.AddFriendHintBody,친구와 함께하면 Roblox가 더 재미있어요!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,새 커뮤니티를 만들거나 다른 곳을 둘러볼 수 있어요

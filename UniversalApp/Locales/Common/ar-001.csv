@@ -689,7 +689,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,لا يتبع قف�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,ما نسبته {irrelevant_percent}% من رؤوس القفص الخارجي المعدلة لا تغطي الإكسسوار. يُرجى ضبط القفص ليتناسب بشكل أفضل مع شكل الإكسسوار.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,يحتوي {cage_name} على قيم إحداثيات UV غير صحيحة. توجد {incorrect_uv_count} من إحداثيات UV غير صحيحة ({unreferenced_vertex_count} بدون مرجع، و{non_template_uv_count} لا تتبع القالب، و{duplicate_mapping_count} من التعيينات المكررة)، بالإضافة إلى {unmatched_template_count} من رؤوس القوالب غير المطابقة.
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,يحتوي الجزء {partName} على نسبة {degenerate_triangle_percent}% من المثلثات الملتوية.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,توجد بالرأس الديناميكي مشاكل في جودة التعبير. إغلاق العين اليسرى على الشاشة (النقاط الحمراء على الجانب الأيسر من الرأس في مكون التصور الإضافي): {left_eye_close}، إغلاق العين اليمنى على الشاشة (النقاط الزرقاء على الجانب الأيمن من الرأس في مكون التصور الإضافي): {right_eye_close}، فتح الفم (النقاط الخضراء في مكون التصور الإضافي): {mouth_open}، سعيد: {is_happy}، حزين: {is_sad}.
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,تهيئة مفاصل غير متوقعة. إجمالي المفاصل: {joint_number}، مفاصل اليد اليسرى: {left_hand_joint_number}، مفاصل اليد اليمنى: {right_hand_joint_number}.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,يحتوي الجزء {partName} على {num_small_volume_islands} من الجزر الصغيرة المنفصلة من أصل mesh من إجمالي {num_disconnected_components} من المكونات. يرجى إزالة الأشكال الهندسية العائمة.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,يحتوي الجزء {partName} على أشكال هندسية غير متشعبة. يُرجى التحقق من وجود أوجه غير مستوية أو أسطح تتقاطع مع نفسها أو حواف مشتركة بين أكثر من وجهين.
@@ -976,6 +975,7 @@ CommonUI.Controls.Action.Confirm,
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,
+CommonUI.Controls.Action.No,لا
 CommonUI.Controls.Action.OK,
 CommonUI.Controls.Action.Refresh,تحديث
 CommonUI.Controls.Action.ResetAll,إعادة تعيين الكل
@@ -1159,8 +1159,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,متطلبات نظام الجوال
 CommonUI.Messages.SystemMessage.DeprecationTitle,إجراء مطلوب: حدّث جهازك
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,في المستقبل القريب، لن تدعم منصّة Roblox نظام iOS 13. يُرجى ترقية جهازك إلى iOS 14 أو أعلى لمواصلة اللعب.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,في المستقبل القريب، لن تدعم منصّة Roblox نظام iOS {currentOsVersion}. يُرجى ترقية جهازك إلى iOS {minimumOsVersion} أو أعلى لمواصلة اللعب.
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,ابتداءً من 5 يونيو 2026، لن تدعم منصّة Roblox نظام iOS 13. يُرجى ترقية جهازك إلى iOS 14 أو أعلى لمواصلة اللعب.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,ابتداءً من {date}، لن تدعم منصّة Roblox نظام iOS {currentOsVersion}. يُرجى ترقية جهازك إلى iOS {minimumOsVersion} أو أعلى لمواصلة اللعب.
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,لم تعد منصّة Roblox تدعم نظام iOS 13. يُرجى ترقية جهازك إلى iOS 14 أو أعلى لمواصلة اللعب.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,لم تعد منصّة Roblox تدعم نظام iOS {currentOsVersion}. يُرجى ترقية جهازك إلى iOS {minimumOsVersion} أو أعلى لمواصلة اللعب.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,يُرجى تثبيت الإصدار الجديد من منصّة Roblox وتشغيله على PlayStation®5. لن يكون إصدار منصّة Roblox على PlayStation®4 متاحًا للاعبين على PlayStation®5 اعتبارًا من {date}.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,منصّة Roblox متاحة الآن على PlayStation®5
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,لم يعد إصدار PlayStation®4 من Roblox مدعومًا على جهاز PlayStation®5. لمواصلة اللعب، يرجى تنزيل تطبيق Roblox الجديد المخصص لجهاز PlayStation®5.
@@ -2235,6 +2238,11 @@ Feature.Avatar.Message.LCSortUnequipBody,هل تريد عدم تجهيز هذا 
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,لا توجد عناصر مكياج ذات طبقات مُجهّزة. جهّز عنصرًا للتحرير.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,لم تطبق أي تعديلات. هل أنت متأكد من أنك تريد المغادرة؟
 Feature.Avatar.Message.LeavingComposerWithoutSave,في حالة الخروج، لن يتم حفظ التغييرات التي أجريتها.
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,يمكنك تحديد Emote واحدة وخلفية واحدة فقط.
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,عنصر أو أكثر في أفاتارك غير متاح للعامة.
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,يتطلب استخدام الخلفية التي حددتها الاشتراك في Roblox Plus.
+Feature.Avatar.Message.LookApiUnownedBackground,لا تملك الخلفية التي حددتها.
+Feature.Avatar.Message.LookApiUnownedEmote,لا تملك Emote التي حددتها.
 Feature.Avatar.Message.LooksAvatarSaved,يمكنك دائمًا تحرير اسم الأفاتار في التخصيص
 Feature.Avatar.Message.LooksCharacterSaved,يمكنك دائمًا تعديل اسم الشخصية في التخصيص
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,خطأ في الشبكة. الرجاء المحاولة لاحقًا
@@ -2415,6 +2423,7 @@ Feature.Build.Action.NotifyMe,قم بإشعاري
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,فتح الإعدادات
 Feature.Build.Action.Options,الخيارات
+Feature.Build.Action.Photos,
 Feature.Build.Action.Play,
 Feature.Build.Action.Playtest,اختبار اللعب
 Feature.Build.Action.Preview,
@@ -2664,6 +2673,8 @@ Feature.Build.Label.DeveloperProducts,منتجات المطوّر
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,نتائج سهلة القراءة
 Feature.Build.Label.Error,
+Feature.Build.Label.FileSizeKb,{number} كيلوبايت
+Feature.Build.Label.FileSizeMb,{number} ميغابايت
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,مجانًا
 Feature.Build.Label.FreeBuildUsage,استخدام ميزة Build المجاني
@@ -2863,6 +2874,10 @@ Feature.Build.Message.ExpandAudience,يمكنك توسيع نطاق أهلية �
 Feature.Build.Message.ExperiencesLoadFailed,تعذَّر تحميل التجارب
 Feature.Build.Message.FailedTitle,تعذَّرت عملية {TITLE}
 Feature.Build.Message.FailedWithTitle,تعذّر: {TITLE}
+Feature.Build.Message.FilePickerGenericError,حدث خطأ ما. حاول مرة أخرى.
+Feature.Build.Message.FileTypesNotSupported,لا يمكن إضافة بعض الملفات. جرّب نوع ملف مختلفًا.
+Feature.Build.Message.FilesExceedSizeLimit,حجم ملف أو أكثر يتجاوز الحد المسموح به ({size}).
+Feature.Build.Message.FilesTruncated,أضفنا {count} من الملفات. أضف الباقي في رسالتك التالية.
 Feature.Build.Message.FinishedTitle,انتهت عملية {TITLE}
 Feature.Build.Message.FriendsLoadFailed,تعذَّر تحميل الأصدقاء. حاول مرة أخرى.
 Feature.Build.Message.GameNotCreated,لم يتم إنشاء لعبتك. حاوِل مرة أخرى.
@@ -2870,7 +2885,9 @@ Feature.Build.Message.GamePublishFailed,تعذَّر نشر لعبتك. حاول
 Feature.Build.Message.GameShared,تمت مشاركة اللعبة
 Feature.Build.Message.GameSharedWith,تمت مشاركة اللعبة مع {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,مرحبًا، {DISPLAY_NAME}
+Feature.Build.Message.ImageModRejected,بعض الصور تخالف قواعدنا ولا يمكن إضافتها.
 Feature.Build.Message.ImageUploadFailed,تعذَّر رفع صورك. حاول مرة أخرى.
+Feature.Build.Message.ImagesTruncated,أضفنا {count} من الصور. أضف الباقي في رسالتك التالية.
 Feature.Build.Message.InvalidMessage,حدث خطأ ما في رسالتك. يُرجى تعديلها والمحاولة مرة أخرى.
 Feature.Build.Message.InvitesLoadFailed,تعذَّر تحميل الدعوات
 Feature.Build.Message.LimitBelowSpend,لقد أنفقت بالفعل {ALREADY_SPENT} من عملات Robux اليوم. عيّن حدًا لا يقل عن هذا المبلغ.
@@ -3214,7 +3231,7 @@ Feature.Catalog.Label.NA,
 Feature.Catalog.Label.NeckAccessories,أكسسوارات للرقبة
 Feature.Catalog.Label.New,
 Feature.Catalog.Label.NewCollectibles,عناصر محصّلة جديدة!
-Feature.Catalog.Label.No,لا
+Feature.Catalog.Label.No,
 Feature.Catalog.Label.NoLongerAvailable,هذا العنصر لم يعد متوفرًا
 Feature.Catalog.Label.NoSellersWarning,عذرًا، لم يعرض أحد هذا العنصر للبيع
 Feature.Catalog.Label.None,
@@ -3312,7 +3329,6 @@ Feature.Catalog.LabelCollectibles,عناصر محصّلة
 Feature.Catalog.LabelContentDeleted,محتوى محذوف
 Feature.Catalog.LabelFree,مجاني
 Feature.Catalog.LabelNoResellers,لا يوجد بائعين
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,البارحة
 Feature.Catalog.LabelPastWeek,
@@ -3802,7 +3818,6 @@ Feature.Friends.Action.FriendRequestSent,تم إرسال طلب صداقة
 Feature.Friends.Action.GetStarted,ابدأ
 Feature.Friends.Action.GoToAddFriends,انتقل إلى إضافة أصدقاء
 Feature.Friends.Action.InviteFriends,دعوة جهات الاتصال لتكون أصدقاء معك على Roblox.
-Feature.Friends.Action.InviteProviderFriends,دعوة {provider} (صديق)
 Feature.Friends.Action.PendingRequest,طلب معلق
 Feature.Friends.Action.ShareQR,مشاركة كود QR
 Feature.Friends.Action.ShowMore,
@@ -4152,6 +4167,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,إزالة المجتمع الأساس
 Feature.Groups.Heading.SocialLinksNew,روابط التواصل الاجتماعي
 Feature.Groups.Heading.SocialMedia,وسائل التواصل الاجتماعي
 Feature.Groups.Heading.VerificationRequired,التحقُّق من الحساب مطلوب
+Feature.Groups.Label.AllRoles,جميع الأعضاء
 Feature.Groups.Label.ByOwnerWithFormat,بواسطة {ownerName}
 Feature.Groups.Label.ChangeOwner,نقل ملكية المجموعة
 Feature.Groups.Label.Follower,المتابعون
@@ -4167,6 +4183,7 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
 Feature.Groups.Label.Owned,ملكك
+Feature.Groups.Label.Owner,المالك
 Feature.Groups.Label.PreviousNames,الأسماء السابقة
 Feature.Groups.Label.Replies,الردود
 Feature.Groups.Label.Reply,
@@ -4227,7 +4244,6 @@ Feature.Groups.Title.Join,انضم إلى مجموعة {groupName}
 Feature.Groups.Title.RequestedToJoin,لقد طلبت بالفعل الانضمام إلى مجموعة {groupName}
 Feature.Groups.Title.UnableToJoin,يتعذّر الانضمام إلى مجموعة {groupName}
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,اضغط هنا لإضافة {provider} أصدقاء!
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4550,6 +4566,7 @@ Feature.Moments.Label.PostRemovedBody,تنتهك اللحظة التي نشرت�
 Feature.Moments.Label.PostedOnDate,تم النشر في {date}
 Feature.Moments.Label.PublishingRodeoBody,لن يستغرق الأمر وقتًا طويلاً.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,لحظات مقترحة
 Feature.Moments.Label.ReportReason.BreaksRules,هذا المنشور يخالف القواعد
 Feature.Moments.Label.ReportReason.IntellectualProperty,هذا المنشور ينتهك ملكيتي الفكرية
 Feature.Moments.Label.ReportSubmittedBody,شكرًا لك على ملاحظاتك.
@@ -4661,6 +4678,29 @@ Feature.NotApproved.Description.Mistake.V3,إذا كنت تعتقد أننا ا�
 Feature.NotApproved.Description.PluralViolation,أحد {type} المرتبطة بك
 Feature.NotApproved.Description.ReactivationNotice,"حدد ""متابعة"" لمراجعة قواعدنا ويمكنك اللعب مباشرة بعد ذلك."
 Feature.NotApproved.Description.ReviewProcess,نراجع نشاطك باستخدام التقنية والأشخاص معًا.
+Feature.NotApproved.Description.RuleExpl.Asset.Dating,لا نسمح بالأصول ذات الطابع الرومانسي أو الجنسي، بما في ذلك:
+Feature.NotApproved.Description.RuleExpl.Asset.OffPlatform,لا نسمح بالمحتوى الذي يوجه الأشخاص خارج منصّة Roblox، مثل:
+Feature.NotApproved.Description.RuleExpl.Asset.PII,لا نسمح بالمحتوى الذي يشارك التفاصيل الشخصية أو يطلبها، مثل:
+Feature.NotApproved.Description.RuleExpl.Asset.SSHAndIllegalRegAct,لا نسمح بالأصول التي تعرض أشياء ضارة أو غير قانونية أو تروج لها، مثل:
+Feature.NotApproved.Description.RuleExpl.Asset.ViolentContent,لا نسمح بالأصول التي تُظهر عنفًا شديدًا أو واقعيًا، بما في ذلك:
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.Dating,"العري أو العري الجزئي
+الثياب أو الإكسسوارات المكشوفة بشكلٍ مبالغ فيه
+أجساد الأفاتار ذات الإيحاءات الجنسية"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.OffPlatform,"الروابط المؤدية إلى مواقع إلكترونية أخرى
+أكواد الاستجابة السريعة (QR) أو الباركود
+الأشياء التي تشبه الباركود، مثل أنماط التشويش على شاشة التلفزيون"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.PII,"الأسماء الحقيقية، أو العناوين، أو أرقام الهواتف، أو عناوين البريد الإلكتروني
+أسماء المستخدمين في التطبيقات أو المنصات الأخرى
+كلمات المرور
+صور الأشخاص"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct,"المخدرات أو الكحول أو التبغ أو السجائر الإلكترونية
+حبوب إنقاص الوزن أو المنشطات
+تعليمات صنع الأسلحة أو المتفجرات
+الأسلحة النارية الحديثة الواقعية (بخلاف العناصر الموجودة داخل اللعبة)
+صور المقامرة غير القابلة للتشغيل عندما تكون محظورة محليًا"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.ViolentContent,"التصوير الواقعي للإصابات أو الدماء أو المشاهد الدموية
+مشاهد العنف الصريحة أو المشاهد الدموية أو الموت
+إساءة معاملة الأشخاص أو الحيوانات أو المخلوقات الخيالية أو تعذيبهم"
 Feature.NotApproved.Description.RuleExplanation.Bullets.Bullying.Kids,"كن لطيفًا — لا تضايق الأشخاص. 
 لا يُسمح بإيذاء أي شخص. 
 احمِ المعلومات الخاصة بالأشخاص."
@@ -5038,6 +5078,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,الوشوم
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,محتوى مكرّر
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,تصنيف خاطئ
 Feature.NotApproved.Label.Sublabel.UGCSpam,رسائل غير مرغوب فيها
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,سلوك غير آمن في الدردشة
 Feature.NotApproved.Label.Suspension,تعليق
 Feature.NotApproved.Label.Violation,انتهاك
 Feature.NotApproved.Label.WhatHappened,ماذا حدث؟
@@ -5217,6 +5258,8 @@ Feature.Profile.Label.DisplayNameFailed,لا يمكن حفظ اسم العرض. 
 Feature.Profile.Label.DisplayNameModalCaption,يمكنك تغيير اسم العرض مرة واحدة فقط كل 7 أيام.
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,مشرف Roblox
+Feature.Profile.Label.InsigniaVerified,تم التحقُّق
 Feature.Profile.Label.IsMakingGameIn,يُصمّم لعبة في
 Feature.Profile.Label.IsMakingGameInBuild,يُصمّم لعبة في ميزة Build
 Feature.Profile.Label.NoBioYet,لم تتم إضافة سيرة ذاتية حتى الآن
@@ -5587,7 +5630,6 @@ Feature.SocialShare.Label.InviterNotHereError,المدعو لم يعد متوف�
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,حاول مرة أخرى لاحقًا.
 Feature.SocialShare.ShareWithPeopleYouKnow,المشاركة مع الناس الذين تعرفهم
-Feature.SocialTab.Label.AddFriendHint,اضغط هنا لإضافة أصدقاء
 Feature.SocialTab.Label.AddFriendHintBody,Roblox ممتع أكثر مع الأصدقاء!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,إنشاء المجتمعات واستكشافها
@@ -6187,7 +6229,7 @@ Notifications.DesktopPushNotificationPrompts.Heading.EnablePrompt,ابقَ عل�
 Notifications.DesktopPushNotificationPrompts.Heading.SystemTrayPrompt,منصة Roblox على بُعد نقرة واحدة دائمًا
 Notifications.DesktopPushNotificationPrompts.Label.GetNotifications,تلقي الإشعارات
 Notifications.Moments.Body.MomentPostFailed,حدث خطأ ما، حاول مرة أخرى لاحقًا
-Notifications.Moments.Body.MomentPostModerated,اللحظة التي نشرتها تخالف معايير المجتمع لدينا.
+Notifications.Moments.Body.MomentPostModerated,انتهكت اللحظة التي نشرتها قواعد مجتمعنا
 Notifications.Moments.Body.MomentPostSuccess,يمكن للآخرين الآن مشاهدتها والتفاعل معها
 Notifications.Moments.Title.MomentPostFailed,لم يتم نشر اللحظة
 Notifications.Moments.Title.MomentPostModerated,

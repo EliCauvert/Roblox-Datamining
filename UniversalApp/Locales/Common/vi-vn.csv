@@ -707,7 +707,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Khung bao của đ
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,{irrelevant_percent}% các đỉnh của khung bao ngoài đã sửa đổi không bao phủ được phụ kiện. Vui lòng điều chỉnh khung bao để vừa vặn hơn với hình dáng phụ kiện.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} có các giá trị UV không chính xác. Có {incorrect_uv_count} UV không chính xác ({unreferenced_vertex_count} chưa được tham chiếu, {non_template_uv_count} không phải mẫu, {duplicate_mapping_count} ánh xạ trùng lặp), {unmatched_template_count} điểm đỉnh mẫu không khớp."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} có {degenerate_triangle_percent}% tam giác suy biến.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Đầu hiệu ứng động có vấn đề về chất lượng biểu cảm. Mắt trái trên màn hình (các chấm đỏ ở phía bên trái của đầu trong Plugin trực quan hóa) đang nhắm: {left_eye_close}, mắt phải trên màn hình (các chấm xanh dương ở phía bên phải của đầu trong Plugin trực quan hóa) đang nhắm: {right_eye_close}, miệng mở (các chấm xanh lá trong Plugin trực quan hóa): {mouth_open}, vui: {is_happy}, buồn: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Cấu hình khớp không hợp lệ. Tổng số khớp: {joint_number}, khớp tay trái: {left_hand_joint_number}, khớp tay phải: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} có {num_small_volume_islands} đảo lưới nhỏ không liên kết với nhau trong tổng số {num_disconnected_components} thành phần. Vui lòng xóa bớt các hình khối trôi nổi.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} có cấu trúc hình học không đa tạp. Vui lòng kiểm tra các mặt không đồng phẳng, các bề mặt tự cắt nhau hoặc các cạnh dùng chung cho nhiều hơn hai mặt."
@@ -994,6 +993,7 @@ CommonUI.Controls.Action.Confirm,
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,Tiếp
+CommonUI.Controls.Action.No,Không
 CommonUI.Controls.Action.OK,
 CommonUI.Controls.Action.Refresh,Làm mới
 CommonUI.Controls.Action.ResetAll,Trả tất cả về mặc định
@@ -1177,8 +1177,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,"Sắp tới, Roblox sẽ ngừng hỗ trợ iOS 13. Vui lòng nâng cấp thiết bị của bạn lên iOS 14 trở lên để tiếp tục chơi."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,"Trong thời gian tới, Roblox sẽ ngừng hỗ trợ iOS {currentOsVersion}. Vui lòng nâng cấp thiết bị lên iOS {minimumOsVersion} trở lên để tiếp tục chơi."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,"Kể từ ngày 5 tháng 6 năm 2026, Roblox sẽ ngừng hỗ trợ iOS 13. Vui lòng nâng cấp thiết bị của bạn lên iOS 14 trở lên để tiếp tục chơi."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"Kể từ ngày {date}, Roblox sẽ ngừng hỗ trợ iOS {currentOsVersion}. Vui lòng nâng cấp thiết bị lên phiên bản iOS {minimumOsVersion} hoặc cao hơn để tiếp tục chơi."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox đã ngừng hỗ trợ iOS 13. Vui lòng nâng cấp thiết bị của bạn lên iOS 14 trở lên để tiếp tục chơi.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox đã ngừng hỗ trợ iOS {currentOsVersion}. Vui lòng nâng cấp thiết bị lên iOS {minimumOsVersion} trở lên để tiếp tục chơi.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,Vui lòng cài đặt và chơi phiên bản Roblox mới phát hành dành cho PlayStation®5. Phiên bản Roblox dành cho PlayStation®4 sẽ không còn hoạt động đối với người chơi trên PlayStation®5 kể từ ngày {date}.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox hiện đã có trên PlayStation®5
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,"Phiên bản Roblox dành cho PlayStation®4 không còn được hỗ trợ trên PlayStation®5. Để tiếp tục chơi, vui lòng tải xuống ứng dụng Roblox mới dành cho PlayStation®5."
@@ -2468,6 +2471,7 @@ Feature.Build.Action.DontAskAgain,Không hỏi lại
 Feature.Build.Action.DontShowAgain,Không hiển thị lại
 Feature.Build.Action.EarnRobux,Kiếm Robux
 Feature.Build.Action.Edit,Chỉnh sửa
+Feature.Build.Action.Files,Tệp
 Feature.Build.Action.HideAutosaved,Ẩn phiên bản lưu tự động
 Feature.Build.Action.KeepBuilding,
 Feature.Build.Action.ManageLimit,Quản lý hạn mức
@@ -2478,6 +2482,7 @@ Feature.Build.Action.NotifyMe,Thông báo cho tôi
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Mở phần cài đặt
 Feature.Build.Action.Options,Tùy chọn
+Feature.Build.Action.Photos,Ảnh
 Feature.Build.Action.Play,Chơi
 Feature.Build.Action.Playtest,Chơi thử
 Feature.Build.Action.Preview,Xem trước
@@ -3170,7 +3175,7 @@ Feature.Catalog.Label.BuyItems,Mua vật phẩm
 Feature.Catalog.Label.BuyPrice,Giá Mua:
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,Thể Loại
-Feature.Catalog.Label.CategoryType,Loại
+Feature.Catalog.Label.CategoryType,Danh mục
 Feature.Catalog.Label.Characters,Nhân Vật
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,Xem và xóa các vật phẩm bạn đang thử tại đây
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,Thao tác này sẽ gỡ mọi vật phẩm không thuộc sở hữu của bạn mà bạn đang mang trên avatar.
@@ -3277,7 +3282,7 @@ Feature.Catalog.Label.NA,
 Feature.Catalog.Label.NeckAccessories,Phụ Kiện Cổ
 Feature.Catalog.Label.New,
 Feature.Catalog.Label.NewCollectibles,Đồ Sưu Tập Mới!
-Feature.Catalog.Label.No,Không
+Feature.Catalog.Label.No,
 Feature.Catalog.Label.NoLongerAvailable,Vật phẩm này không còn bán
 Feature.Catalog.Label.NoSellersWarning,"Rất tiếc, hiện không có ai bán vật phẩm này"
 Feature.Catalog.Label.None,Không Có
@@ -3375,7 +3380,6 @@ Feature.Catalog.LabelCollectibles,Đồ Sưu Tập
 Feature.Catalog.LabelContentDeleted,Nội Dung Đã Bị Xóa
 Feature.Catalog.LabelFree,Miễn Phí
 Feature.Catalog.LabelNoResellers,Không Có Người Bán Lại
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Hôm Qua
 Feature.Catalog.LabelPastWeek,Tuần Qua
@@ -3401,7 +3405,7 @@ Feature.Catalog.Message.HoldingPolicyL1,Các giao dịch từ việc bán lại 
 Feature.Catalog.Message.HoldingPolicyL2,"Sau khi mua, các giao dịch gốc sẽ vào trạng thái nắm giữ tối đa {purchaseDays} ngày. Vật phẩm chỉ có thể bán lại sau khi thời gian nắm giữ này kết thúc và giao dịch bán lại sẽ vào trạng thái nắm giữ tối đa {resaleDays} ngày. Chỉ có người chơi Premium mới có thể bán lại vật phẩm."
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,Loại vật phẩm là yếu tố để xác định quy tắc định giá áp dụng cho vật phẩm
+Feature.Catalog.Message.PriceCouldBeDifferent,Danh mục vật phẩm quyết định quy tắc định giá của vật phẩm đó
 Feature.Catalog.Message.ReportCatalogItemPhrase,Bạn có thể gửi báo cáo cho đội ngũ kiểm duyệt của chúng tôi. Chúng tôi sẽ xem lại vật phẩm và thực hiện hành động thích hợp.
 Feature.Catalog.Message.ResaleFeePolicy,"Doanh thu từ tất cả các giao dịch trên Chợ, bao gồm cả bán lại, được chia sẻ giữa Roblox và những người chơi tham gia giao dịch. Đối với việc bán lại, điều này có nghĩa là khi người chơi chấp nhận mức giá của bạn, {yourSharePercent}% số tiền Robux họ trả sẽ thuộc về bạn với tư cách là người bán lại. {robloxFeePercent}% còn lại sẽ thuộc về Roblox và những người chơi khác bao gồm cả người tạo ra vật phẩm."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -3865,7 +3869,6 @@ Feature.Friends.Action.FriendRequestSent,Đã Gửi Yêu Cầu Kết Bạn
 Feature.Friends.Action.GetStarted,Bắt Đầu
 Feature.Friends.Action.GoToAddFriends,Đi Đến Thêm Bạn Bè
 Feature.Friends.Action.InviteFriends,Mời các liên hệ làm bạn bè trên Roblox.
-Feature.Friends.Action.InviteProviderFriends,Mời Bạn Bè {provider}
 Feature.Friends.Action.PendingRequest,Yêu cầu chờ xử lý
 Feature.Friends.Action.ShareQR,Chia sẻ QR
 Feature.Friends.Action.ShowMore,
@@ -4215,6 +4218,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,Xóa Bỏ Cộng Đồng Chính
 Feature.Groups.Heading.SocialLinksNew,Liên kết mạng xã hội
 Feature.Groups.Heading.SocialMedia,Mạng xã hội
 Feature.Groups.Heading.VerificationRequired,Yêu cầu xác minh tài khoản
+Feature.Groups.Label.AllRoles,Tất cả thành viên
 Feature.Groups.Label.ByOwnerWithFormat,Người sở hữu: {ownerName}
 Feature.Groups.Label.ChangeOwner,Chuyển giao nhóm
 Feature.Groups.Label.Follower,người theo dõi
@@ -4230,6 +4234,7 @@ Feature.Groups.Label.MemberCapitalPlural,Thành viên
 Feature.Groups.Label.MemberLowerCase,thành viên
 Feature.Groups.Label.MemberLowerCasePlural,
 Feature.Groups.Label.Owned,Hiện có
+Feature.Groups.Label.Owner,Chủ Sở Hữu
 Feature.Groups.Label.PreviousNames,Tên cũ
 Feature.Groups.Label.Replies,lượt trả lời
 Feature.Groups.Label.Reply,
@@ -4290,7 +4295,6 @@ Feature.Groups.Title.Join,Tham gia {groupName}
 Feature.Groups.Title.RequestedToJoin,Bạn đã yêu cầu tham gia {groupName} rồi
 Feature.Groups.Title.UnableToJoin,Không thể tham gia {groupName}
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,Nhấn Vào Đây Để Thêm Bạn Bè {provider}!
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4602,7 +4606,7 @@ Feature.Moments.Label.Music,Âm nhạc
 Feature.Moments.Label.NoCommentsYet,Chưa có bình luận nào
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Còn nhiều Khoảnh khắc khác để xem
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,Ảnh
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Khoảnh khắc đã bị xóa
 Feature.Moments.Label.PostFeedbackModeratedBadge,Đã kiểm duyệt
 Feature.Moments.Label.PostFeedbackPostingBadge,Đang đăng...
@@ -4613,6 +4617,7 @@ Feature.Moments.Label.PostRemovedBody,Khoảnh khắc bạn đăng vi phạm Ti�
 Feature.Moments.Label.PostedOnDate,Đăng vào {date}
 Feature.Moments.Label.PublishingRodeoBody,Quá trình này sẽ không mất quá nhiều thời gian.
 Feature.Moments.Label.Reactions,Lượt bày tỏ cảm xúc
+Feature.Moments.Label.RecommendedMoments,Khoảnh khắc được đề xuất
 Feature.Moments.Label.ReportReason.BreaksRules,Bài đăng này vi phạm quy tắc
 Feature.Moments.Label.ReportReason.IntellectualProperty,Bài đăng này vi phạm quyền sở hữu trí tuệ của tôi
 Feature.Moments.Label.ReportSubmittedBody,Cảm ơn bạn đã gửi ý kiến đóng góp.
@@ -4724,6 +4729,29 @@ Feature.NotApproved.Description.Mistake.V3,"Nếu cho rằng chúng tôi có nh�
 Feature.NotApproved.Description.PluralViolation,Một trong những {type} của bạn
 Feature.NotApproved.Description.ReactivationNotice,"Chọn ""Tiếp tục"" để xem lại các quy tắc của chúng tôi. Sau đó, bạn có thể chơi ngay."
 Feature.NotApproved.Description.ReviewProcess,Chúng tôi sử dụng cả công nghệ và con người để xem xét hoạt động của bạn.
+Feature.NotApproved.Description.RuleExpl.Asset.Dating,"Chúng tôi không cho phép các tài sản có tính chất lãng mạn hoặc khiêu gợi, bao gồm:"
+Feature.NotApproved.Description.RuleExpl.Asset.OffPlatform,"Chúng tôi không cho phép nội dung chuyển hướng người dùng ra khỏi Roblox, chẳng hạn như:"
+Feature.NotApproved.Description.RuleExpl.Asset.PII,"Chúng tôi không cho phép nội dung chia sẻ hoặc yêu cầu thông tin cá nhân, chẳng hạn như:"
+Feature.NotApproved.Description.RuleExpl.Asset.SSHAndIllegalRegAct,"Chúng tôi không cho phép các tài sản thể hiện hoặc cổ xúy những nội dung độc hại hoặc phi pháp, chẳng hạn như:"
+Feature.NotApproved.Description.RuleExpl.Asset.ViolentContent,"Chúng tôi không cho phép tài sản hiển thị hình ảnh bạo lực thái quá hoặc giống thật, bao gồm:"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.Dating,"Khỏa thân toàn phần hoặc bán khỏa thân
+Trang phục hoặc phụ kiện quá hở hang
+Phần thân của avatar mang tính khiêu gợi"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.OffPlatform,"Đường liên kết dẫn đến trang web khác
+Mã QR hoặc mã vạch
+Những hình ảnh trông giống mã vạch, chẳng hạn như hình ảnh nhiễu sóng trên TV"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.PII,"Tên thật, địa chỉ, số điện thoại hoặc email
+Tên người dùng trên các ứng dụng hoặc nền tảng khác
+Mật khẩu
+Ảnh chụp người thật"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct,"Ma túy, rượu bia, thuốc lá hoặc thuốc lá điện tử
+Thuốc giảm cân hoặc steroid
+Hướng dẫn chế tạo vũ khí hoặc chất nổ
+Súng ống hiện đại chân thực (không phải vật phẩm trong trò chơi)
+Hình ảnh cờ bạc không tương tác được, nếu bị luật pháp địa phương nghiêm cấm"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.ViolentContent,"Miêu tả chân thực cảnh chấn thương, máu me hoặc man rợ
+Cảnh bạo lực ghê rợn, máu me hoặc chết chóc
+Ngược đãi hoặc tra tấn con người, động vật hay sinh vật hư cấu"
 Feature.NotApproved.Description.RuleExplanation.Bullets.Bullying.Kids,"Cư xử tử tế – không chọc phá người khác. 
 Không đe dọa làm hại bất kỳ ai. 
 Bảo vệ thông tin riêng tư của mọi người."
@@ -5101,6 +5129,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,Hình xăm
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,Nội dung trùng lặp
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,Phân loại sai
 Feature.NotApproved.Label.Sublabel.UGCSpam,
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,Hành vi trò chuyện không an toàn
 Feature.NotApproved.Label.Suspension,Đình chỉ
 Feature.NotApproved.Label.Violation,Vi Phạm
 Feature.NotApproved.Label.WhatHappened,Lý do dẫn đến sự việc
@@ -5280,6 +5309,8 @@ Feature.Profile.Label.DisplayNameFailed,Không thể lưu tên hiển thị. Vui
 Feature.Profile.Label.DisplayNameModalCaption,Bạn chỉ có thể đổi tên hiển thị một lần trong mỗi 7 ngày.
 Feature.Profile.Label.DisplayNameTooShort,Tên hiển thị phải có ít nhất 3 ký tự.
 Feature.Profile.Label.EditBackground,Chỉnh sửa nền
+Feature.Profile.Label.InsigniaRobloxAdmin,Quản trị viên Roblox
+Feature.Profile.Label.InsigniaVerified,Đã xác minh
 Feature.Profile.Label.IsMakingGameIn,đang tạo trò chơi trong mục
 Feature.Profile.Label.IsMakingGameInBuild,đang sáng tạo trò chơi bằng Tạo dựng
 Feature.Profile.Label.NoBioYet,Chưa có tiểu sử
@@ -5651,7 +5682,6 @@ Feature.SocialShare.Label.InviterNotHereError,Người Mời Không Có Ở Đâ
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Hãy thử lại sau.
 Feature.SocialShare.ShareWithPeopleYouKnow,Chia sẻ với những người bạn biết
-Feature.SocialTab.Label.AddFriendHint,Nhấn Vào Đây Để Thêm Bạn Bè
 Feature.SocialTab.Label.AddFriendHintBody,Có bạn thì chơi Roblox mới vui!
 Feature.SocialTab.Label.Connect,Kết Nối
 Feature.SocialTab.Label.CreateAndExploreGroups,Tạo và khám phá các cộng đồng

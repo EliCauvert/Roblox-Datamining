@@ -5,6 +5,8 @@ local OtterModule = require(Parent.Otter)
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local UseAnimatedBindingFunction = require(Parent.ReactOtter).useAnimatedBinding
+local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local CloseAffordanceVariantModule = require(Foundation.Enums.CloseAffordanceVariant)
 local FlagsModule = require(Foundation.Utility.Flags)
 local StateLayerAffordanceModule = require(Foundation.Enums.StateLayerAffordance)
@@ -22,6 +24,7 @@ local SheetContextModule = require(script.Parent.SheetContext)
 local TypesModule = require(script.Parent.Types)
 local SheetTypeModule = require(script.Parent.SheetType)
 local ChildrenHasFullBleedModule = require(script.Parent.childrenHasFullBleed)
+local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
 local BackdropModule = require(Foundation.Components.Backdrop)
 local CloseAffordanceModule = require(Foundation.Components.CloseAffordance)
 local ImageModule = require(Foundation.Components.Image)
@@ -34,7 +37,7 @@ local SHADOWIMAGE = ConstantsModule.SHADOW_IMAGE
 local SHADOWSIZE = ConstantsModule.SHADOW_SIZE
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseScaledValueModule (copy), DIALOGSIZES (copy), ReactModule (copy), UseAnimatedBindingFunction (copy), FlagsModule (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), DashModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), ReactRobloxModule (copy), BackdropModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), UseScaledValueModule (copy), DIALOGSIZES (copy), ReactModule (copy), UseAnimatedBindingFunction (copy), FlagsModule (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), DashModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), TypesModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy), ReactRobloxModule (copy), BackdropModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseOverlayModuleResult = UseOverlayModule()
 	local UseTokensModuleResult = UseTokensModule()
@@ -208,7 +211,19 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				MapResult, ChildrenHasFullBleedModuleResult
 			})
 		}, ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children))),
-		CloseAffordance = ReactModule.createElement(CloseAffordanceModule, {
+		CloseAffordance = if FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
+			onActivated = UseResult1,
+			action = ActionAffordanceActionModule.Dismiss,
+			ref = UseRefResult1,
+			NextSelectionDown = UseStateResult1,
+			variant = if ChildrenHasFullBleedModuleResult then ActionAffordanceVariantModule.OverMedia else ActionAffordanceVariantModule.Utility,
+			Position = UDim2.new(1, -UseTokensModuleResult.Margin.Small, 0, UseTokensModuleResult.Margin.Small),
+			AnchorPoint = Vector2.new(1, 0),
+			Visible = UseBindingResult3:map(function(p2): boolean
+				return not p2
+			end),
+			testId = `{WithDefaultsModuleResult.testId}--close-affordance`
+		}) else ReactModule.createElement(CloseAffordanceModule, {
 			onActivated = UseResult1,
 			ref = UseRefResult1,
 			NextSelectionDown = UseStateResult1,

@@ -707,7 +707,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Der Kopf-Cage folg
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,"{irrelevant_percent} % der geänderten Eckpunkte des äußeren Cages decken das Accessoire nicht ab. Bitte passe den Cage an, damit er besser an die Form des Accessoires angepasst ist."
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} hat falsche UV-Werte. {incorrect_uv_count} falsche UVs ({unreferenced_vertex_count} nicht referenziert, {non_template_uv_count} nicht zur Vorlage gehörend, {duplicate_mapping_count} doppelte Zuordnungen), {unmatched_template_count} nicht übereinstimmende Vorlagen-Eckpunkte."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} hat {degenerate_triangle_percent} % degenerierte Dreiecke.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Der dynamische Kopf weist Probleme mit der Qualität des Gesichtsausdrucks auf. Linkes Auge auf dem Bildschirm (rote Punkte auf der linken Seite des Kopfes im Visualisierungs-Plug-in) geschlossen: {left_eye_close}, rechtes Auge auf dem Bildschirm (blaue Punkte auf der rechten Seite des Kopfes im Visualisierungs-Plug-in) geschlossen: {right_eye_close}, Mund geöffnet (grüne Punkte im Visualisierungs-Plug-in): {mouth_open}, fröhlich: {is_happy}, traurig: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Unerwartete Gelenkkonfiguration. Gelenke insgesamt: {joint_number}, Gelenke in der linken Hand: {left_hand_joint_number}, Gelenke in der rechten Hand: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,"{partName} enthält {num_small_volume_islands} kleine, nicht verbundene Mesh-Inseln von insgesamt {num_disconnected_components} Komponenten. Bitte entferne die schwebende Geometrie."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} hat eine nicht-mannigfaltige Geometrie. Bitte überprüfe, ob nicht-ebene Flächen, sich selbst schneidende Flächen oder Kanten vorhanden sind, die von mehr als zwei Flächen gemeinsam genutzt werden."
@@ -994,6 +993,7 @@ CommonUI.Controls.Action.Confirm,
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,
+CommonUI.Controls.Action.No,Nein
 CommonUI.Controls.Action.OK,
 CommonUI.Controls.Action.Refresh,Aktualisieren
 CommonUI.Controls.Action.ResetAll,Alle zurücksetzen
@@ -1177,8 +1177,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,"Demnächst wird Roblox iOS 13 nicht mehr unterstützen. Bitte aktualisiere dein Gerät auf iOS 14 oder höher, um weiter spielen zu können."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,"Demnächst wird Roblox iOS {currentOsVersion} nicht mehr unterstützen. Bitte aktualisiere dein Gerät auf iOS {minimumOsVersion} oder höher, um weiter spielen zu können."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,"Ab dem 5. Juni 2026 wird Roblox iOS 13 nicht mehr unterstützen. Bitte aktualisiere dein Gerät auf iOS 14 oder höher, um weiter spielen zu können."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"Ab dem {date} wird Roblox iOS {currentOsVersion} nicht mehr unterstützen. Bitte aktualisiere dein Gerät auf iOS {minimumOsVersion} oder höher, um weiter spielen zu können."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,"Roblox unterstützt iOS 13 nicht mehr. Bitte aktualisiere dein Gerät auf iOS 14 oder höher, um weiter spielen zu können."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,"Roblox unterstützt iOS {currentOsVersion} nicht mehr. Bitte aktualisiere dein Gerät auf iOS {minimumOsVersion} oder höher, um weiter spielen zu können."
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,Bitte installiere und spiele die neu veröffentlichte Version von Roblox für die PlayStation®5. Roblox für PlayStation®4 ist ab {date} für Spieler auf PlayStation®5 nicht mehr verfügbar.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox ist jetzt für PlayStation®5 verfügbar
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,"Die PlayStation®4-Version von Roblox wird auf PlayStation®5 nicht mehr unterstützt. Um weiterzuspielen, lade bitte die neue Roblox-App für PlayStation®5 herunter."
@@ -2458,6 +2461,7 @@ Feature.Build.Action.DontAskAgain,Nicht erneut fragen
 Feature.Build.Action.DontShowAgain,Nicht erneut anzeigen
 Feature.Build.Action.EarnRobux,Robux verdienen
 Feature.Build.Action.Edit,Bearbeiten
+Feature.Build.Action.Files,Dateien
 Feature.Build.Action.HideAutosaved,Automatisch gespeicherte Elemente verbergen
 Feature.Build.Action.KeepBuilding,Weitermachen
 Feature.Build.Action.ManageLimit,Limit verwalten
@@ -2468,6 +2472,7 @@ Feature.Build.Action.NotifyMe,Benachrichtigen
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Einstellungen öffnen
 Feature.Build.Action.Options,Optionen
+Feature.Build.Action.Photos,Fotos
 Feature.Build.Action.Play,Spielen
 Feature.Build.Action.Playtest,Spiel testen
 Feature.Build.Action.Preview,
@@ -3267,7 +3272,7 @@ Feature.Catalog.Label.NA,
 Feature.Catalog.Label.NeckAccessories,Hals-Accessoires
 Feature.Catalog.Label.New,
 Feature.Catalog.Label.NewCollectibles,Neue Sammlerstücke!
-Feature.Catalog.Label.No,Nein
+Feature.Catalog.Label.No,
 Feature.Catalog.Label.NoLongerAvailable,Dieser Artikel ist nicht mehr verfügbar
 Feature.Catalog.Label.NoSellersWarning,"Sorry, dieser Artikel wird von niemandem verkauft"
 Feature.Catalog.Label.None,Keine
@@ -3365,7 +3370,6 @@ Feature.Catalog.LabelCollectibles,Sammlerobjekte
 Feature.Catalog.LabelContentDeleted,Inhalt gelöscht
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Keine Wiederverkäufer
-Feature.Catalog.LabelOffSale,Nicht käuflich
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Vorheriger Tag
 Feature.Catalog.LabelPastWeek,
@@ -3391,7 +3395,7 @@ Feature.Catalog.Message.HoldingPolicyL1,Käufe aus Weiterverkäufen werden für 
 Feature.Catalog.Message.HoldingPolicyL2,Nach dem Kauf werden Original-Verkäufe für bis zu {purchaseDays} Tage gehalten. Der Artikel kann erst nach dieser Haltedauer weiterverkauft werden und Weiterverkäufe werden für bis zu {resaleDays} Tage gehalten. Nur Premium-Benutzer können Artikel weiterverkaufen.
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,Der Artikeltyp bestimmt die Preisregeln eines Artikels
+Feature.Catalog.Message.PriceCouldBeDifferent,Die Artikelkategorie bestimmt die Preisregeln eines Artikels
 Feature.Catalog.Message.ReportCatalogItemPhrase,Du kannst unserem Moderationsteam einen Bericht schicken. Wir werden den Artikel überprüfen und bei Bedarf entsprechende Schritte einleiten.
 Feature.Catalog.Message.ResaleFeePolicy,"Der Umsatz aus allen Marktplatz-Transaktionen, einschließlich des Weiterverkaufs, wird zwischen Roblox und den an der Transaktion beteiligten Benutzern aufgeteilt. Für Weiterverkäufe bedeutet dies, dass, wenn jemand deinen Preis akzeptiert, {yourSharePercent}% der von dieser Person bezahlten Robux an dich als Wiederverkäufer gehen. Die anderen {robloxFeePercent}% gehen an Roblox und andere Benutzer, einschließlich des Creators des Artikels."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -3855,7 +3859,6 @@ Feature.Friends.Action.FriendRequestSent,Freundschaftsanfrage gesendet
 Feature.Friends.Action.GetStarted,
 Feature.Friends.Action.GoToAddFriends,"Zu ""Freunden hinzufügen"" gehen"
 Feature.Friends.Action.InviteFriends,"Lade Kontakte ein, sich mit dir auf Roblox zu befreunden."
-Feature.Friends.Action.InviteProviderFriends,{provider}-Freunde einladen
 Feature.Friends.Action.PendingRequest,Ausstehende Anfrage
 Feature.Friends.Action.ShareQR,QR-Code teilen
 Feature.Friends.Action.ShowMore,
@@ -4205,6 +4208,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,Hauptcommunity entfernen
 Feature.Groups.Heading.SocialLinksNew,Links zu sozialen Netzwerken
 Feature.Groups.Heading.SocialMedia,Soziale Medien
 Feature.Groups.Heading.VerificationRequired,Kontoverifizierung erforderlich
+Feature.Groups.Label.AllRoles,Alle Mitglieder
 Feature.Groups.Label.ByOwnerWithFormat,Von {ownerName}
 Feature.Groups.Label.ChangeOwner,Gruppe übertragen
 Feature.Groups.Label.Follower,
@@ -4220,6 +4224,7 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
 Feature.Groups.Label.Owned,
+Feature.Groups.Label.Owner,Besitzer
 Feature.Groups.Label.PreviousNames,Vorherige Namen
 Feature.Groups.Label.Replies,
 Feature.Groups.Label.Reply,Antwort
@@ -4280,7 +4285,6 @@ Feature.Groups.Title.Join,{groupName} beitreten
 Feature.Groups.Title.RequestedToJoin,"Du hast bereits angefragt, {groupName} beizutreten"
 Feature.Groups.Title.UnableToJoin,Beitritt zu {groupName} nicht möglich
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,"Drücke hier, um {provider}-Freunde hinzuzufügen!"
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4592,7 +4596,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Noch keine Kommentare
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Es gibt noch mehr Moments zum Ansehen
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,Fotos
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment gelöscht
 Feature.Moments.Label.PostFeedbackModeratedBadge,Moderiert
 Feature.Moments.Label.PostFeedbackPostingBadge,Wird gepostet …
@@ -4603,6 +4607,7 @@ Feature.Moments.Label.PostRemovedBody,"Der Moment, den du gepostet hast, verstö
 Feature.Moments.Label.PostedOnDate,Gepostet am {date}
 Feature.Moments.Label.PublishingRodeoBody,Dies sollte nicht allzu lange dauern.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,Empfohlene Moments
 Feature.Moments.Label.ReportReason.BreaksRules,Dieser Post verstößt gegen die Regeln
 Feature.Moments.Label.ReportReason.IntellectualProperty,Dieser Post verletzt mein geistiges Eigentum
 Feature.Moments.Label.ReportSubmittedBody,Vielen Dank für dein Feedback.
@@ -4714,6 +4719,29 @@ Feature.NotApproved.Description.Mistake.V3,"Wenn du der Meinung bist, dass wir e
 Feature.NotApproved.Description.PluralViolation,"Einer deiner Artikel vom Typ ""{type}"""
 Feature.NotApproved.Description.ReactivationNotice,"Wähle ""Weiter"" aus, um unsere Regeln zu lesen. Danach kannst du sofort spielen."
 Feature.NotApproved.Description.ReviewProcess,Wir überprüfen deine Aktivitäten sowohl mit technologischen Mitteln als auch manuell.
+Feature.NotApproved.Description.RuleExpl.Asset.Dating,"Wir erlauben keine Objekte, die romantische oder sexuelle Inhalte darstellen, wie zum Beispiel:"
+Feature.NotApproved.Description.RuleExpl.Asset.OffPlatform,"Wir erlauben keine Inhalte, durch die Nutzer Roblox verlassen, zum Beispiel:"
+Feature.NotApproved.Description.RuleExpl.Asset.PII,"Wir erlauben keine Inhalte, in denen personenbezogene Daten preisgegeben oder erfragt werden, wie zum Beispiel:"
+Feature.NotApproved.Description.RuleExpl.Asset.SSHAndIllegalRegAct,"Wir erlauben keine Objekte, die schädliche oder illegale Dinge darstellen oder bewerben, wie zum Beispiel:"
+Feature.NotApproved.Description.RuleExpl.Asset.ViolentContent,"Wir erlauben keine Objekte, die extreme oder realistische Gewalt darstellen, wie zum Beispiel:"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.Dating,"Vollständige oder teilweise Nacktheit
+Kleidung oder Accessoires, die zu freizügig sind
+sexuell anzügliche Avatar-Körper"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.OffPlatform,"Links zu anderen Websites
+QR-Codes oder Barcodes
+Elemente, die wie ein Barcode aussehen, z. B. Bildrauschen"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.PII,"echte Namen, Adressen, Telefonnummern oder E-Mail-Adressen
+Benutzernamen für andere Apps oder Plattformen
+Passwörter
+Fotos von Personen"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct,"Drogen, Alkohol, Tabakprodukte oder E-Zigaretten
+Abnehmtabletten oder Steroide
+Anweisungen zur Herstellung von Waffen oder Sprengstoffen
+realistische moderne Schusswaffen (außer In-Game-Artikel)
+unspielbare Glücksspielinhalte, wenn dies gemäß den örtlichen Vorschriften verboten ist"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.ViolentContent,"realitätsnahe Darstellungen von Verletzungen, Blut oder Brutalität
+explizite Gewalt, Grausamkeit oder Tod
+Misshandlung oder Folter von Menschen, Tieren oder Fantasiewesen"
 Feature.NotApproved.Description.RuleExplanation.Bullets.Bullying.Kids,"Sei freundlich und ärgere andere nicht.
 Drohe niemandem mit Gewalt.
 Schütze die persönlichen Daten anderer."
@@ -5091,6 +5119,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,Tattoos
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,Doppelte Inhalte
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,Fehlkategorisierung
 Feature.NotApproved.Label.Sublabel.UGCSpam,
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,Unsicheres Verhalten im Chat
 Feature.NotApproved.Label.Suspension,Dauer der Sperrung
 Feature.NotApproved.Label.Violation,Verstoß
 Feature.NotApproved.Label.WhatHappened,Was ist passiert?
@@ -5268,6 +5297,8 @@ Feature.Profile.Label.DisplayNameFailed,Anzeigename kann nicht gespeichert werde
 Feature.Profile.Label.DisplayNameModalCaption,Dein Anzeigename kann nur alle 7 Tage geändert werden.
 Feature.Profile.Label.DisplayNameTooShort,Anzeigename muss mindestens 3 Zeichen lang sein.
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox-Admin
+Feature.Profile.Label.InsigniaVerified,Verifiziert
 Feature.Profile.Label.IsMakingGameIn,erstellt ein Spiel in
 Feature.Profile.Label.IsMakingGameInBuild,erstellt ein Spiel in Build
 Feature.Profile.Label.NoBioYet,Noch keine Bio
@@ -5636,7 +5667,6 @@ Feature.SocialShare.Label.InviterNotHereError,Einlader nicht hier
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Versuche es später erneut.
 Feature.SocialShare.ShareWithPeopleYouKnow,"Mit Leuten teilen, die du kennst"
-Feature.SocialTab.Label.AddFriendHint,"Drücke hier, um Freunde hinzuzufügen"
 Feature.SocialTab.Label.AddFriendHintBody,Mit Freunden macht Roblox extra Spaß!
 Feature.SocialTab.Label.Connect,Verbinden
 Feature.SocialTab.Label.CreateAndExploreGroups,Erstelle und entdecke Communitys

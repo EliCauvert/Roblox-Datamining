@@ -3,35 +3,17 @@ local CardDensityModule = require(Foundation.Enums.CardDensity)
 local CardHeaderSizeModule = require(Foundation.Enums.CardHeaderSize)
 local CardHeightModule = require(Foundation.Enums.CardHeight)
 local CardVariantModule = require(Foundation.Enums.CardVariant)
-local IconSizeModule = require(Foundation.Enums.IconSize)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
 local _ = require(Foundation.Providers.Style.Tokens)
 local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext)
 
-local function variantsFactory(p1)
-	-- upvalues: CardDensityModule (copy), CardHeaderSizeModule (copy), IconSizeModule (copy), CardVariantModule (copy), CardHeightModule (copy)
-	local ScaledFontSize = p1.Typography.BodySmall.FontSize * p1.Typography.BodySmall.LineHeight
-	local ScaledFontSize1 = p1.Typography.BodyMedium.FontSize * p1.Typography.BodyMedium.LineHeight
-	
+local function variantsFactory(_)
+	-- upvalues: CardDensityModule (copy), CardHeaderSizeModule (copy), CardVariantModule (copy), CardHeightModule (copy)
 	return {
 		common = {
 			container = { tag = "clip" },
 			content = { tag = "col auto-y" },
 			children = { tag = "col gap-large size-full-0 auto-y" },
-			header = { tag = "row gap-small size-full-0 auto-y" },
-			headerText = { tag = "col fill auto-y" },
-			eyebrow = {
-				tag = "size-full-0 auto-y text-wrap text-align-x-left content-default"
-			},
-			titleRow = {
-				tag = "row align-y-center size-full-0 auto-y padding-y-xxsmall"
-			},
-			title = {
-				tag = "shrink auto-xy text-wrap text-align-x-left content-emphasis"
-			},
-			description = {
-				tag = "size-full-0 auto-y padding-bottom-xxsmall text-wrap text-align-x-left content-default"
-			},
 			actions = { tag = "row gap-small auto-xy" }
 		},
 		densities = {
@@ -58,46 +40,11 @@ local function variantsFactory(p1)
 			}
 		},
 		headerSizes = {
-			[CardHeaderSizeModule.XXSmall] = {
-				content = { tag = "gap-medium" },
-				eyebrow = { tag = "text-body-small" },
-				description = { tag = "text-body-small", lineHeight = ScaledFontSize },
-				title = { tag = "text-title-medium" },
-				titleRow = { tag = "gap-xsmall" },
-				icon = { size = IconSizeModule.Medium }
-			},
-			[CardHeaderSizeModule.XSmall] = {
-				content = { tag = "gap-medium" },
-				eyebrow = { tag = "text-body-small" },
-				description = { tag = "text-body-small", lineHeight = ScaledFontSize },
-				title = { tag = "text-title-large" },
-				titleRow = { tag = "gap-xsmall" },
-				icon = { size = IconSizeModule.Medium }
-			},
-			[CardHeaderSizeModule.Small] = {
-				content = { tag = "gap-medium" },
-				eyebrow = { tag = "text-body-medium" },
-				description = { tag = "text-body-medium", lineHeight = ScaledFontSize1 },
-				title = { tag = "text-heading-small" },
-				titleRow = { gap = p1.Size.Size_150 },
-				icon = { size = IconSizeModule.Large }
-			},
-			[CardHeaderSizeModule.Medium] = {
-				content = { tag = "gap-large" },
-				eyebrow = { tag = "text-body-medium" },
-				description = { tag = "text-body-medium", lineHeight = ScaledFontSize1 },
-				title = { tag = "text-heading-medium" },
-				titleRow = { tag = "gap-small" },
-				icon = { size = IconSizeModule.Large }
-			},
-			[CardHeaderSizeModule.Large] = {
-				content = { tag = "gap-large" },
-				eyebrow = { tag = "text-body-medium" },
-				description = { tag = "text-body-medium", lineHeight = ScaledFontSize1 },
-				title = { tag = "text-heading-large" },
-				titleRow = { tag = "gap-small" },
-				icon = { size = IconSizeModule.Large }
-			}
+			[CardHeaderSizeModule.XXSmall] = { content = { tag = "gap-medium" } },
+			[CardHeaderSizeModule.XSmall] = { content = { tag = "gap-medium" } },
+			[CardHeaderSizeModule.Small] = { content = { tag = "gap-medium" } },
+			[CardHeaderSizeModule.Medium] = { content = { tag = "gap-large" } },
+			[CardHeaderSizeModule.Large] = { content = { tag = "gap-large" } }
 		},
 		variants = {
 			[CardVariantModule.Standard] = { container = { tag = "stroke-standard stroke-default" } },
@@ -119,10 +66,6 @@ local function variantsFactory(p1)
 				body = { tag = "col" },
 				content = { tag = "size-full-0" }
 			}
-		},
-		singleLine = {
-			[true] = { header = { tag = "align-y-center" } },
-			[false] = { header = { tag = "align-y-top" } }
 		}
 	}
 end
@@ -131,12 +74,12 @@ return function(p1, p2, p3, p4, p5, p6, p7, p8)
 	-- upvalues: VariantsContextModule (copy), variantsFactory (copy), ComposeStyleVariantModule (copy)
 	local Card = VariantsContextModule.useVariants("Card", variantsFactory, p1)
 	local Density = Card.densities[p3]
-	local ComposeStyleVariantModuleResult = ComposeStyleVariantModule(Card.common, Density, Card.headerSizes[p4], Card.variants[p2], Card.heights[p5], Card.endMedia[p6], Card.singleLine[p7])
+	local ComposeStyleVariantModuleResult = ComposeStyleVariantModule(Card.common, Density, Card.headerSizes[p4], Card.variants[p2], Card.heights[p5], Card.endMedia[p6])
 	
 	if not p8 then
 		ComposeStyleVariantModuleResult = ComposeStyleVariantModule(ComposeStyleVariantModuleResult, { actions = Density.actionsPadding })
 	end
-	ComposeStyleVariantModuleResult.media = if p6 then Density.mediaEnd else Density.mediaBottom
+	ComposeStyleVariantModuleResult.media = if p6 then Density.mediaEnd elseif p7 then { tag = `size-full {Density.container.tag}` } else Density.mediaBottom
 	
 	return ComposeStyleVariantModuleResult
 end

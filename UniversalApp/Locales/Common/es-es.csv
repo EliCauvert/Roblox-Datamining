@@ -707,7 +707,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"La jaula de cabeza
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,El {irrelevant_percent}% de los vértices de la caja exterior modificada no cubren el accesorio. Ajusta la caja para que se adapte mejor a la forma del accesorio.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"La jaula {cage_name} tiene valores UV incorrectos. {incorrect_uv_count} UV incorrectos ({unreferenced_vertex_count} sin referencia, {non_template_uv_count} no pertenecen a la plantilla, {duplicate_mapping_count} asignaciones duplicadas), {unmatched_template_count} vértices de la plantilla que no coinciden."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} tiene un {degenerate_triangle_percent}% de triángulos degenerados.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"La cabeza dinámica tiene problemas de calidad de expresión. Ojo izquierdo en la pantalla (puntos rojos en el lado izquierdo de la cabeza en el complemento de visualización) cerrado: {left_eye_close}, ojo derecho en la pantalla (puntos azules en el lado derecho de la cabeza en el complemento de visualización) cerrado: {right_eye_close}, boca abierta (puntos verdes en el complemento de visualización): {mouth_open}, feliz: {is_happy}, triste: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Configuración de articulaciones inesperada. Total de articulaciones: {joint_number}, articulaciones de la mano izquierda: {left_hand_joint_number}, articulaciones de la mano derecha: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} tiene {num_small_volume_islands} pequeñas islas de malla desconectadas de un total de {num_disconnected_components} componentes. Elimina la geometría flotante.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} tiene una geometría no múltiple. Verifica si hay caras no planas, superficies que se cruzan consigo mismas o aristas compartidas por más de dos caras."
@@ -995,6 +994,7 @@ CommonUI.Controls.Action.Confirm,
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,
+CommonUI.Controls.Action.No,No
 CommonUI.Controls.Action.OK,
 CommonUI.Controls.Action.Refresh,Actualizar
 CommonUI.Controls.Action.ResetAll,Restablecer todo
@@ -2469,6 +2469,7 @@ Feature.Build.Action.DontAskAgain,No volver a preguntar
 Feature.Build.Action.DontShowAgain,No volver a mostrar
 Feature.Build.Action.EarnRobux,Gana Robux
 Feature.Build.Action.Edit,Editar
+Feature.Build.Action.Files,Archivos
 Feature.Build.Action.HideAutosaved,Ocultar guardado automático
 Feature.Build.Action.KeepBuilding,Sigue adelante
 Feature.Build.Action.ManageLimit,Administrar límite
@@ -3171,7 +3172,7 @@ Feature.Catalog.Label.BuyItems,Comprar objetos
 Feature.Catalog.Label.BuyPrice,Precio de compra:
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,Categoría
-Feature.Catalog.Label.CategoryType,Tipo
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,Personajes
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,Ver y eliminar objetos que estás probando aquí
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,Esto eliminará todos los objetos que no posees y que llevas en tu avatar.
@@ -3278,7 +3279,7 @@ Feature.Catalog.Label.NA,
 Feature.Catalog.Label.NeckAccessories,Accesorios para el cuello
 Feature.Catalog.Label.New,
 Feature.Catalog.Label.NewCollectibles,¡Nuevos coleccionables!
-Feature.Catalog.Label.No,No
+Feature.Catalog.Label.No,
 Feature.Catalog.Label.NoLongerAvailable,Este objeto ya no está disponible
 Feature.Catalog.Label.NoSellersWarning,"Lo sentimos, nadie está vendiendo este objeto"
 Feature.Catalog.Label.None,Ninguno
@@ -3376,7 +3377,6 @@ Feature.Catalog.LabelCollectibles,Coleccionables
 Feature.Catalog.LabelContentDeleted,Contenido eliminado
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Sin reventa
-Feature.Catalog.LabelOffSale,Fuera de oferta
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Día anterior
 Feature.Catalog.LabelPastWeek,Semana pasada
@@ -3402,7 +3402,7 @@ Feature.Catalog.Message.HoldingPolicyL1,Las compras procedentes de las reventas 
 Feature.Catalog.Message.HoldingPolicyL2,"Después de la compra, las ventas originales se retienen hasta {purchaseDays} día(s). El objeto solo puede revenderse después de que finalice este periodo de retención y las reventas se retienen hasta {resaleDays} día(s). Solo los usuarios Premium pueden revender objetos."
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,El tipo de artículo determina las reglas de precios de un artículo
+Feature.Catalog.Message.PriceCouldBeDifferent,La categoría de artículo determina las reglas de precios de un artículo
 Feature.Catalog.Message.ReportCatalogItemPhrase,Puedes enviar un informe a nuestro equipo de moderación. Revisaremos su contenido y tomaremos las medidas necesarias.
 Feature.Catalog.Message.ResaleFeePolicy,"Las ganancias de todas las transacciones en Mercado, incluyendo las reventas, se comparten entre Roblox y los usuarios involucrados en la transacción. En caso de una reventa, cuando un usuario acepte un precio, el {yourSharePercent}% de Robux que se pague irá a ti como revendedor. El otro {robloxFeePercent}% irá a Roblox y a otros usuarios, como el creador del objeto."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -3866,7 +3866,6 @@ Feature.Friends.Action.FriendRequestSent,Solicitud de amistad enviada
 Feature.Friends.Action.GetStarted,Primeros pasos
 Feature.Friends.Action.GoToAddFriends,Ir a Añadir amigos
 Feature.Friends.Action.InviteFriends,Invita a contactos a hacer amistad en Roblox.
-Feature.Friends.Action.InviteProviderFriends,Invitar a amigos de {provider}
 Feature.Friends.Action.PendingRequest,
 Feature.Friends.Action.ShareQR,Compartir código QR
 Feature.Friends.Action.ShowMore,
@@ -4216,6 +4215,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,Eliminar comunidad principal
 Feature.Groups.Heading.SocialLinksNew,Enlaces de redes sociales
 Feature.Groups.Heading.SocialMedia,
 Feature.Groups.Heading.VerificationRequired,Verificación de cuenta obligatoria
+Feature.Groups.Label.AllRoles,Todos los miembros
 Feature.Groups.Label.ByOwnerWithFormat,De {ownerName}
 Feature.Groups.Label.ChangeOwner,Cambiar propietario
 Feature.Groups.Label.Follower,seguidor
@@ -4231,6 +4231,7 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,miembro
 Feature.Groups.Label.MemberLowerCasePlural,miembros
 Feature.Groups.Label.Owned,En posesión
+Feature.Groups.Label.Owner,Propietario
 Feature.Groups.Label.PreviousNames,Nombres anteriores
 Feature.Groups.Label.Replies,respuestas
 Feature.Groups.Label.Reply,responder
@@ -4291,7 +4292,6 @@ Feature.Groups.Title.Join,Únete a {groupName}
 Feature.Groups.Title.RequestedToJoin,Ya solicitaste unirte a {groupName}
 Feature.Groups.Title.UnableToJoin,No puedes unirte a {groupName}
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,Toca aquí para añadir a amigos de {provider}.
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4725,6 +4725,29 @@ Feature.NotApproved.Description.Mistake.V3,"Si crees que cometimos un error, pue
 Feature.NotApproved.Description.PluralViolation,Uno de tus {type}
 Feature.NotApproved.Description.ReactivationNotice,Selecciona “Continuar” para revisar nuestras reglas y podrás jugar de inmediato.
 Feature.NotApproved.Description.ReviewProcess,Revisamos tu actividad utilizando tanto la tecnología como las personas.
+Feature.NotApproved.Description.RuleExpl.Asset.Dating,"No permitimos recursos que sean románticos o sexuales, lo que incluye:"
+Feature.NotApproved.Description.RuleExpl.Asset.OffPlatform,"No permitimos contenido que aleje a las personas de Roblox, como:"
+Feature.NotApproved.Description.RuleExpl.Asset.PII,"No permitimos contenido que comparta o solicite datos personales, como:"
+Feature.NotApproved.Description.RuleExpl.Asset.SSHAndIllegalRegAct,"No permitimos recursos que muestren o promuevan cosas dañinas o ilegales, como:"
+Feature.NotApproved.Description.RuleExpl.Asset.ViolentContent,"No permitimos recursos que muestren violencia extrema o realista, lo que incluye:"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.Dating,"Desnudos totales o parciales
+Ropa o accesorios demasiado reveladores
+Cuerpos de avatares sexualmente sugestivos"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.OffPlatform,"Enlaces a otros sitios web
+Códigos QR o códigos de barras
+Cosas que parecen un código de barras, como los patrones de interferencia de la televisión"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.PII,"Nombres reales, direcciones, números de teléfono o correos electrónicos
+Nombres de usuario en otras apps o plataformas
+Contraseñas
+Fotos de personas"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct,"Drogas, alcohol, tabaco o vapeo
+Pastillas para bajar de peso o esteroides
+Instrucciones para fabricar armas o explosivos
+Armas de fuego modernas realistas (que no sean objetos del juego)
+Imágenes de juegos de azar no jugables cuando estén prohibidos a nivel local"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.ViolentContent,"Representaciones del mundo real de lesiones, sangre o gore
+Violencia gráfica, gore o muerte
+Abuso o tortura de personas, animales o criaturas de fantasía"
 Feature.NotApproved.Description.RuleExplanation.Bullets.Bullying.Kids,"Sé amable: no molestes a otras personas. 
 No amenaces con lastimar a nadie. 
 Protege la información privada de las personas."
@@ -5652,7 +5675,6 @@ Feature.SocialShare.Label.InviterNotHereError,La persona que te invitó no está
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Inténtalo de nuevo más tarde.
 Feature.SocialShare.ShareWithPeopleYouKnow,Comparte con gente que conoces
-Feature.SocialTab.Label.AddFriendHint,Toca aquí para añadir amigos
 Feature.SocialTab.Label.AddFriendHintBody,¡Roblox es más divertido con amigos!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Crear y explorar comunidades

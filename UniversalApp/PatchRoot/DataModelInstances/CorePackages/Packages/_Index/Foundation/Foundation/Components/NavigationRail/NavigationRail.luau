@@ -3,6 +3,7 @@ local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 local DividerModule = require(Foundation.Components.Divider)
+local NavigationRailBreakModule = require(script.Parent.NavigationRailBreak)
 local NavigationRailItemContextModule = require(script.Parent.NavigationRailItem.NavigationRailItemContext)
 local NavigationRailItemModule = require(script.Parent.NavigationRailItem)
 local OrientationModule = require(Foundation.Enums.Orientation)
@@ -24,26 +25,36 @@ local config = {
 }
 
 local function renderItems(p1)
-	-- upvalues: ReactModule (copy), NavigationRailItemModule (copy)
+	-- upvalues: ReactModule (copy), NavigationRailBreakModule (copy), NavigationRailItemModule (copy)
 	local Elements = {}
 	
 	for LayoutOrder, item in p1.items do
-		Elements[tostring(item.id)] = ReactModule.createElement(NavigationRailItemModule, {
-			text = item.text,
-			icon = item.icon,
-			selectedIcon = item.selectedIcon,
-			indicator = item.indicator,
-			hasDivider = item.hasDivider,
-			sectionTitle = item.sectionTitle,
-			isActive = item.id == p1.activeItemId,
-			isCollapsed = p1.isCollapsed,
-			collapsedLabels = p1.collapsedLabels,
-			id = item.id,
-			onActivated = item.onActivated,
-			onRailActivated = p1.onActivated,
-			LayoutOrder = LayoutOrder,
-			testId = item.testId or `{p1.testId}--item-{item.id}`
-		})
+		if item.text == nil then
+			Elements[tostring(item.id)] = ReactModule.createElement(NavigationRailBreakModule, {
+				hasDivider = item.hasDivider,
+				sectionTitle = item.sectionTitle,
+				isCollapsed = p1.isCollapsed,
+				LayoutOrder = LayoutOrder,
+				testId = item.testId or `{p1.testId}--break-{item.id}`
+			})
+		else
+			Elements[tostring(item.id)] = ReactModule.createElement(NavigationRailItemModule, {
+				text = item.text,
+				icon = item.icon,
+				selectedIcon = item.selectedIcon,
+				indicator = item.indicator,
+				hasDivider = item.hasDivider,
+				sectionTitle = item.sectionTitle,
+				isActive = item.id == p1.activeItemId,
+				isCollapsed = p1.isCollapsed,
+				collapsedLabels = p1.collapsedLabels,
+				id = item.id,
+				onActivated = item.onActivated,
+				onRailActivated = p1.onActivated,
+				LayoutOrder = LayoutOrder,
+				testId = item.testId or `{p1.testId}--item-{item.id}`
+			})
+		end
 	end
 	return Elements
 end
@@ -121,7 +132,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p2, Ref)
 	local FooterItems = WithDefaultsModuleResult.footerItems
 	local Element = if FooterItems == nil or #FooterItems <= 0 then nil else ReactModule.createElement(ViewModule, {
 		LayoutOrder = 2,
-		tag = if WithDefaultsModuleResult.collapsedLabels then UseNavigationRailVariantsModuleResult.labeledList.tag else UseNavigationRailVariantsModuleResult.footerItems.tag,
+		tag = if WithDefaultsModuleResult.collapsedLabels then UseNavigationRailVariantsModuleResult.labeledFooterItems.tag else UseNavigationRailVariantsModuleResult.footerItems.tag,
 		testId = `{WithDefaultsModuleResult.testId}--footer-items`
 	}, (renderItems({
 		items = FooterItems,

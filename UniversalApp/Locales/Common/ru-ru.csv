@@ -446,6 +446,7 @@ CommonUI.Controls.Action.Confirm,Подтверждаю
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,
+CommonUI.Controls.Action.No,Нет
 CommonUI.Controls.Action.OK,
 CommonUI.Controls.Action.Refresh,Обновить
 CommonUI.Controls.Action.Search,Поиск
@@ -1476,7 +1477,7 @@ Feature.Catalog.Label.NA,
 Feature.Catalog.Label.NeckAccessories,Аксессуары для шеи
 Feature.Catalog.Label.New,Новое
 Feature.Catalog.Label.NewCollectibles,Коллекционные предметы!
-Feature.Catalog.Label.No,Нет
+Feature.Catalog.Label.No,
 Feature.Catalog.Label.NoLongerAvailable,Этот предмет больше нельзя купить
 Feature.Catalog.Label.NoSellersWarning,"К сожалению, никто не продаёт этот предмет."
 Feature.Catalog.Label.None,
@@ -1548,7 +1549,6 @@ Feature.Catalog.LabelCollectibles,Коллекционное
 Feature.Catalog.LabelContentDeleted,Содержимое удалено
 Feature.Catalog.LabelFree,Бесплатно
 Feature.Catalog.LabelNoResellers,Без посредников
-Feature.Catalog.LabelOffSale,Нет продаётся
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Вчера
 Feature.Catalog.LabelPastWeek,Прошлая неделя
@@ -1867,7 +1867,6 @@ Feature.Friends.Action.FriendRequestSent,Запрос дружбы отправ�
 Feature.Friends.Action.GetStarted,Начало работы
 Feature.Friends.Action.GoToAddFriends,Перейти в «Добавить друзей»
 Feature.Friends.Action.InviteFriends,Пригласи своих контактов стать друзьями в Roblox.
-Feature.Friends.Action.InviteProviderFriends,Пригласить друзей из: {provider}
 Feature.Friends.Action.PendingRequest,Запрос в обработке
 Feature.Friends.Action.ShowMore,
 Feature.Friends.Action.Unblock,Разблокировать
@@ -2115,6 +2114,7 @@ Feature.Groups.Label.GroupClosed,Сообщество закрыто
 Feature.Groups.Label.GroupLocked,Это сообщество было заблокировано
 Feature.Groups.Label.Member,Участник
 Feature.Groups.Label.Owned,Владелец
+Feature.Groups.Label.Owner,
 Feature.Groups.Label.PreviousNames,Предыдущие имена
 Feature.Groups.Label.Replies,ответы
 Feature.Groups.Label.Reply,ответ
@@ -2158,7 +2158,6 @@ Feature.Groups.Modal.ContentTextMedium,"Подтверди свой аккаун
     - Подтвердить возраст
 3. Звершить процесс проверки"
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,"Нажмите здесь, чтобы добавить друзей из {provider}!"
 Feature.Home.Button.Join,
 Feature.Home.Experiment.Reminders.BodyPositiveVariant,"Не забывай, что Roblox должен оставаться безопасной развлекательной площадкой для всех. Играй честно и относись к другим игрокам с уважением."
 Feature.Home.Experiment.Reminders.BodyShared,Недавно твой аккаунт нарушил правила Roblox: {policy_violation}.
@@ -2759,7 +2758,6 @@ Feature.SocialShare.Label.InviterNotHereError,"Тот, кто тебя приг�
 Feature.SocialShare.Response.Error,Что-то пошло не так.
 Feature.SocialShare.Response.Error.Subtext,Повтори попытку позже.
 Feature.SocialShare.ShareWithPeopleYouKnow,"Поделиться с людьми, которых ты знаешь"
-Feature.SocialTab.Label.AddFriendHint,"Нажми здесь, чтобы добавить друзей"
 Feature.SocialTab.Label.AddFriendHintBody,С друзьями в Roblox ещё веселее!
 Feature.SocialTab.Label.Connect,Общение
 Feature.SocialTab.Label.CreateAndExploreGroups,Создавай и исследуй сообщества

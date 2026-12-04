@@ -690,7 +690,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,Cage ของศ�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,จุดยอดของ Outer Cage ที่ปรับแก้แล้วจำนวน {irrelevant_percent}% ไม่ได้ครอบคลุมไอเท็มเสริม โปรดปรับ Cage ให้พอดีกับรูปทรงของไอเท็มเสริมมากขึ้น
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} มีค่า UV ที่ไม่ถูกต้อง โดยมีค่า UV ที่ไม่ถูกต้อง {incorrect_uv_count} รายการ (ไม่มีการอ้างอิง {unreferenced_vertex_count} รายการ, ไม่ตรงกับแม่แบบ {non_template_uv_count} รายการ, แมปซ้ำ {duplicate_mapping_count} รายการ) และมีจุดยอดของแม่แบบที่ไม่ตรงกัน {unmatched_template_count} รายการ"
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} มีสามเหลี่ยมเสื่อมสภาพ {degenerate_triangle_percent}%
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"ศีรษะแบบเคลื่อนไหวมีปัญหาด้านคุณภาพการแสดงสีหน้า การปิดตาซ้ายบนหน้าจอ (จุดสีแดงที่ด้านซ้ายของศีรษะในปลั๊กอินการแสดงภาพ): {left_eye_close}, การปิดตาขวาบนหน้าจอ (จุดสีน้ำเงินที่ด้านขวาของศีรษะในปลั๊กอินการแสดงภาพ): {right_eye_close}, อ้าปาก (จุดสีเขียวในปลั๊กอินการแสดงภาพ): {mouth_open}, ดีใจ: {is_happy}, เศร้า: {is_sad}"
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"การกำหนดค่าข้อต่อผิดปกติ จำนวนข้อต่อทั้งหมด:{joint_number}, ข้อต่อมือซ้าย: {left_hand_joint_number}, ข้อต่อมือขวา: {right_hand_joint_number}"
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} มีเมชขนาดเล็กที่ไม่เชื่อมต่อกัน {num_small_volume_islands} ส่วนจากองค์ประกอบทั้งหมด {num_disconnected_components} ส่วน โปรดลบรูปทรงที่ลอยอยู่ออก
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,{partName} มีรูปเรขาคณิตที่ไม่ใช่แมนิโฟลด์ โปรดตรวจสอบผิวหน้าที่ไม่อยู่ในระนาบเดียวกัน พื้นผิวที่ตัดกันเอง หรือขอบที่มีผิวหน้าใช้ร่วมกันมากกว่า 2 ด้าน
@@ -977,6 +976,7 @@ CommonUI.Controls.Action.Confirm,
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,
+CommonUI.Controls.Action.No,ไม่
 CommonUI.Controls.Action.OK,
 CommonUI.Controls.Action.Refresh,รีเฟรช
 CommonUI.Controls.Action.ResetAll,รีเซ็ตทั้งหมด
@@ -1160,8 +1160,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,ในเร็วๆ นี้ Roblox จะไม่รองรับ iOS 13 อีกต่อไป โปรดอัปเกรดอุปกรณ์ของคุณเป็น iOS 14 ขึ้นไปเพื่อเล่นต่อ
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,ในเร็วๆ นี้ Roblox จะไม่รองรับ iOS {currentOsVersion} อีกต่อไป โปรดอัปเกรดอุปกรณ์ของคุณเป็น iOS {minimumOsVersion} ขึ้นไปเพื่อเล่นต่อ
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,ตั้งแต่วันที่ 5 มิถุนายน 2026 เป็นต้นไป Roblox จะไม่รองรับ iOS 13 อีกต่อไป โปรดอัปเกรดอุปกรณ์ของคุณเป็น iOS 14 ขึ้นไปเพื่อเล่นต่อ
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,ตั้งแต่วันที่ {date} Roblox จะไม่รองรับ iOS {currentOsVersion} อีกต่อไป โปรดอัปเกรดอุปกรณ์ของคุณเป็น iOS {minimumOsVersion} ขึ้นไปเพื่อเล่นต่อ
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox ไม่รองรับ iOS 13 อีกต่อไป โปรดอัปเกรดอุปกรณ์ของคุณเป็น iOS 14 ขึ้นไปเพื่อเล่นต่อ
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox ไม่รองรับ iOS {currentOsVersion} อีกต่อไป โปรดอัปเกรดอุปกรณ์ของคุณเป็น iOS {minimumOsVersion} ขึ้นไปเพื่อเล่นต่อ
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,โปรดติดตั้งและเล่น Roblox ที่เพิ่งเปิดตัวบน PlayStation®5 ส่วน หากเล่นบน PlayStation®5 แล้ว จะกลับไปเล่น Roblox สำหรับ PlayStation®4 ไม่ได้อีกตั้งแต่วันที่ {date}
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox พร้อมให้บริการบน PlayStation®5 แล้ว
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,Roblox เวอร์ชัน PlayStation®4 ไม่ได้รับการรองรับบน PlayStation®5 อีกต่อไป หากต้องการเล่นต่อ โปรดดาวน์โหลดแอป Roblox ใหม่สำหรับ PlayStation®5
@@ -2451,6 +2454,7 @@ Feature.Build.Action.DontAskAgain,ไม่ต้องถามอีก
 Feature.Build.Action.DontShowAgain,ไม่ต้องแสดงอีก
 Feature.Build.Action.EarnRobux,รับ Robux
 Feature.Build.Action.Edit,แก้ไข
+Feature.Build.Action.Files,ไฟล์
 Feature.Build.Action.HideAutosaved,ซ่อนรายการที่บันทึกอัตโนมัติ
 Feature.Build.Action.KeepBuilding,ทำต่อ
 Feature.Build.Action.ManageLimit,จัดการวงเงิน
@@ -2461,6 +2465,7 @@ Feature.Build.Action.NotifyMe,แจ้งเตือนฉัน
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,เปิดการตั้งค่า
 Feature.Build.Action.Options,ตัวเลือก
+Feature.Build.Action.Photos,รูปภาพ
 Feature.Build.Action.Play,เล่น
 Feature.Build.Action.Playtest,ทดลองเล่น
 Feature.Build.Action.Preview,
@@ -3358,7 +3363,6 @@ Feature.Catalog.LabelCollectibles,ของสะสม
 Feature.Catalog.LabelContentDeleted,เนื้อหาถูกลบแล้ว
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,ไม่มีผู้ขายต่อ
-Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,วันที่ผ่านมา
 Feature.Catalog.LabelPastWeek,
@@ -3384,7 +3388,7 @@ Feature.Catalog.Message.HoldingPolicyL1,การซื้อจากการ�
 Feature.Catalog.Message.HoldingPolicyL2,หลังจากทำการซื้อแล้ว ไอเท็มที่ซื้อโดยตรงจากครีเอเตอร์จะเข้าสู่ช่วงพักเป็นเวลาไม่เกิน {purchaseDays} วัน ซึ่งไอเท็มดังกล่าวจะสามารถนำไปขายต่อได้หลังจากช่วงพักสิ้นสุดลง ส่วนการขายต่อจะมีช่วงพักเป็นเวลาไม่เกิน {resaleDays} วัน โดยสมาชิก Premium เท่านั้นที่สามารถทำการขายต่อไอเท็มได้
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,ประเภทไอเท็มจะเป็นตัวกำหนดกฎการตั้งราคา
+Feature.Catalog.Message.PriceCouldBeDifferent,กฎการตั้งราคาจะขึ้นอยู่กับหมวดหมู่ไอเท็ม
 Feature.Catalog.Message.ReportCatalogItemPhrase,คุณสามารถส่งรายงานไปยังทีมกลั่นกรองของเราได้ เราจะตรวจสอบไอเท็มและดำเนินการตามความเหมาะสม
 Feature.Catalog.Message.ResaleFeePolicy,รายได้จากการทำธุรกรรมในมาร์เก็ตเพลสทั้งหมด รวมทั้งการขายต่อ จะถูกแชร์ระหว่าง Roblox และผู้ใช้ที่เกี่ยวข้องกับธุรกรรมดังกล่าว สำหรับการขายต่อ หมายความว่าเมื่อผู้ใช้ยอมรับราคาของคุณ {yourSharePercent}% ของ Robux ที่ได้จากการชำระเงินจะเป็นของคุณในฐานะผู้ขายต่อ อีก {robloxFeePercent}% ที่เหลือจะเป็นของ Roblox และผู้ใช้คนอื่นๆ รวมถึงครีเอเตอร์ของไอเท็มด้วย
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -3848,7 +3852,6 @@ Feature.Friends.Action.FriendRequestSent,ส่งคำขอเป็นเพ
 Feature.Friends.Action.GetStarted,
 Feature.Friends.Action.GoToAddFriends,ไปที่เพิ่มเพื่อน
 Feature.Friends.Action.InviteFriends,เชิญคนในรายชื่อผู้ติดต่อเป็นเพื่อนบน Roblox
-Feature.Friends.Action.InviteProviderFriends,เชิญเพื่อนจาก: {provider}
 Feature.Friends.Action.PendingRequest,คำขอที่รอดำเนินการ
 Feature.Friends.Action.ShareQR,แชร์ QR
 Feature.Friends.Action.ShowMore,
@@ -4198,6 +4201,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,
 Feature.Groups.Heading.SocialLinksNew,ลิงก์โซเชียล
 Feature.Groups.Heading.SocialMedia,โซเชียลมีเดีย
 Feature.Groups.Heading.VerificationRequired,ต้องตรวจสอบยืนยันบัญชี
+Feature.Groups.Label.AllRoles,สมาชิกทุกคน
 Feature.Groups.Label.ByOwnerWithFormat,โดย {ownerName}
 Feature.Groups.Label.ChangeOwner,โอนกลุ่ม
 Feature.Groups.Label.Follower,
@@ -4213,6 +4217,7 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
 Feature.Groups.Label.Owned,
+Feature.Groups.Label.Owner,เจ้าของ
 Feature.Groups.Label.PreviousNames,ชื่อเดิม
 Feature.Groups.Label.Replies,การตอบกลับ
 Feature.Groups.Label.Reply,
@@ -4273,7 +4278,6 @@ Feature.Groups.Title.Join,เข้าร่วม {groupName}
 Feature.Groups.Title.RequestedToJoin,คุณได้ส่งคำขอเข้าร่วม {groupName} แล้ว
 Feature.Groups.Title.UnableToJoin,ไม่สามารถเข้าร่วม {groupName} ได้
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,กดที่นี่เพื่อเพิ่มเพื่อนจาก {provider}!
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4585,7 +4589,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,ยังไม่มีความคิดเห็น
 Feature.Moments.Label.NonInfiniteScrollEndTitle,ยังมีโมเมนต์ให้ดูอีกเพียบ
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,รูปภาพ
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,ลบโมเมนต์แล้ว
 Feature.Moments.Label.PostFeedbackModeratedBadge,ถูกกลั่นกรอง
 Feature.Moments.Label.PostFeedbackPostingBadge,กำลังโพสต์...
@@ -4596,6 +4600,7 @@ Feature.Moments.Label.PostRemovedBody,โมเมนต์ที่คุณโ
 Feature.Moments.Label.PostedOnDate,โพสต์เมื่อ {date}
 Feature.Moments.Label.PublishingRodeoBody,การดำเนินการนี้น่าจะใช้เวลาไม่นาน
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,โมเมนต์แนะนำ
 Feature.Moments.Label.ReportReason.BreaksRules,โพสต์นี้ละเมิดกฎ
 Feature.Moments.Label.ReportReason.IntellectualProperty,โพสต์นี้ละเมิดทรัพย์สินทางปัญญาของฉัน
 Feature.Moments.Label.ReportSubmittedBody,ขอบคุณสำหรับข้อเสนอแนะของคุณ
@@ -4707,6 +4712,29 @@ Feature.NotApproved.Description.Mistake.V3,หากคุณคิดว่า�
 Feature.NotApproved.Description.PluralViolation,{type}หนึ่งของคุณ
 Feature.NotApproved.Description.ReactivationNotice,เลือก ‘ดำเนินการต่อ’ เพื่ออ่านกฎของเรา แล้วกลับไปเล่นได้เลย
 Feature.NotApproved.Description.ReviewProcess,เราตรวจสอบกิจกรรมของคุณโดยใช้ทั้งเทคโนโลยีและบุคลากร
+Feature.NotApproved.Description.RuleExpl.Asset.Dating,เราไม่อนุญาตให้ใช้ทรัพยากรที่มีลักษณะเชิงชู้สาวหรือเรื่องทางเพศ รวมถึง:
+Feature.NotApproved.Description.RuleExpl.Asset.OffPlatform,เราไม่อนุญาตให้มีเนื้อหาที่ชักชวนให้ผู้ใช้ออกจาก Roblox เช่น:
+Feature.NotApproved.Description.RuleExpl.Asset.PII,เราไม่อนุญาตให้มีเนื้อหาที่แชร์หรือขอข้อมูลส่วนตัว เช่น:
+Feature.NotApproved.Description.RuleExpl.Asset.SSHAndIllegalRegAct,เราไม่อนุญาตให้ใช้ทรัพยากรที่แสดงหรือส่งเสริมสิ่งที่เป็นอันตรายหรือผิดกฎหมาย เช่น:
+Feature.NotApproved.Description.RuleExpl.Asset.ViolentContent,เราไม่อนุญาตให้ใช้ทรัพยากรที่แสดงให้เห็นถึงความรุนแรงสมจริงอย่างมาก รวมถึง:
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.Dating,"ภาพเปลือยหรือภาพเปลือยบางส่วน
+เสื้อผ้าหรือไอเท็มเสริมที่โป๊เกินไป
+ร่างกายของอวาตาร์ที่มีการชี้นำทางเพศ"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.OffPlatform,"ลิงก์ไปยังเว็บไซต์อื่นๆ
+รหัส QR หรือบาร์โค้ด
+สิ่งที่ดูเหมือนบาร์โค้ด เช่น ลวดลายสัญญาณรบกวนบนจอทีวี"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.PII,"ชื่อจริง ที่อยู่ หมายเลขโทรศัพท์ หรืออีเมล
+ชื่อผู้ใช้ในแอปหรือแพลตฟอร์มอื่น
+รหัสผ่าน
+รูปถ่ายของบุคคล"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct,"ยาเสพติด เครื่องดื่มแอลกอฮอล์ ผลิตภัณฑ์ยาสูบ หรือบุหรี่ไฟฟ้า
+ยาลดน้ำหนักหรือสเตียรอยด์
+วิธีทำอาวุธหรือวัตถุระเบิด
+อาวุธปืนสมัยใหม่ที่สมจริง (นอกเหนือจากไอเท็มในเกม)
+ภาพการพนันที่ไม่สามารถเล่นได้เมื่อมีการห้ามไว้ในท้องถิ่น"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.ViolentContent,"การแสดงภาพบาดเจ็บ เลือด หรือการนองเลือดในโลกความจริง
+กราฟิกที่มีความรุนแรง การนองเลือด หรือการเสียชีวิต
+การทารุณกรรมหรือทรมานมนุษย์ สัตว์ หรือสิ่งมีชีวิตในจินตนาการ"
 Feature.NotApproved.Description.RuleExplanation.Bullets.Bullying.Kids,"มีน้ำใจต่อกัน อย่ารังแกผู้อื่น 
 อย่าขู่ทำร้ายใคร 
 ปกป้องข้อมูลส่วนตัวของผู้อื่น"
@@ -5084,6 +5112,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,รอยสัก
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,เนื้อหาซ้ำซ้อน
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,การจัดหมวดหมู่ผิด
 Feature.NotApproved.Label.Sublabel.UGCSpam,
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,พฤติกรรมการแชทที่ไม่ปลอดภัย
 Feature.NotApproved.Label.Suspension,การระงับ
 Feature.NotApproved.Label.Violation,การละเมิด
 Feature.NotApproved.Label.WhatHappened,เกิดอะไรขึ้น
@@ -5263,6 +5292,8 @@ Feature.Profile.Label.DisplayNameFailed,ไม่สามารถบันท�
 Feature.Profile.Label.DisplayNameModalCaption,คุณสามารถเปลี่ยนชื่อที่แสดงของคุณได้เพียงหนึ่งครั้งในทุกๆ 7 วัน
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,แอดมิน Roblox
+Feature.Profile.Label.InsigniaVerified,ตรวจสอบยืนยันแล้ว
 Feature.Profile.Label.IsMakingGameIn,กำลังสร้างเกมใน
 Feature.Profile.Label.IsMakingGameInBuild,กำลังสร้างเกมใน Build
 Feature.Profile.Label.NoBioYet,ยังไม่ได้ลงประวัติ
@@ -5634,7 +5665,6 @@ Feature.SocialShare.Label.InviterNotHereError,ผู้เชิญไม่อ�
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,
 Feature.SocialShare.ShareWithPeopleYouKnow,แชร์กับคนที่คุณรู้จัก
-Feature.SocialTab.Label.AddFriendHint,กดที่นี่เพื่อเพิ่มเพื่อน
 Feature.SocialTab.Label.AddFriendHintBody,เพื่อนทำให้ Roblox สนุกยิ่งขึ้น!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,สร้างและสำรวจชุมชน

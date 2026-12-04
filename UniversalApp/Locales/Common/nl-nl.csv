@@ -690,7 +690,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"De hoofdkooi volgt
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,"{irrelevant_percent}% van de gewijzigde hoekpunten van de buitenste kooi bedekken het accessoire niet. Pas de kooi aan, zodat deze beter past bij de vorm van het accessoire."
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"De {cage_name} heeft onjuiste UV-waarden. {incorrect_uv_count} onjuiste UV's ({unreferenced_vertex_count} zonder referentie, {non_template_uv_count} niet-sjabloon, {duplicate_mapping_count} dubbele toewijzingen), {unmatched_template_count} niet-overeenkomende sjabloonvertices."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} heeft {degenerate_triangle_percent}% onjuiste driehoeken.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Het dynamische hoofd heeft problemen met de kwaliteit van de uitdrukkingen. Linkeroog op het scherm (rode stippen aan de linkerkant van het hoofd in de Visualisatie-plugin) gesloten: {left_eye_close}, rechteroog op het scherm (blauwe stippen aan de rechterkant van het hoofd in de Visualisatie-plugin) gesloten: {right_eye_close}, mond open (groene stippen in de Visualisatie-plugin): {mouth_open}, blij: {is_happy}, verdrietig: {is_sad}."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Onverwachte gewricht-configuratie. Totaal aantal gewrichten: {joint_number}, gewrichten linkerhand: {left_hand_joint_number}, gewrichten rechterhand: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} heeft {num_small_volume_islands} kleine niet-verbonden mesheilanden van de {num_disconnected_components} componenten in totaal. Verwijder de zwevende geometrie.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} heeft een niet-manifoldgeometrie. Controleer op niet-vlakke vlakken, zelfsnijdende oppervlakken of randen die door meer dan twee vlakken worden gedeeld."
@@ -978,6 +977,7 @@ CommonUI.Controls.Action.Confirm,
 CommonUI.Controls.Action.Continue,
 CommonUI.Controls.Action.Done,
 CommonUI.Controls.Action.Next,
+CommonUI.Controls.Action.No,Nee
 CommonUI.Controls.Action.OK,
 CommonUI.Controls.Action.Refresh,Vernieuwen
 CommonUI.Controls.Action.ResetAll,Alles resetten
@@ -1161,8 +1161,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,In de nabije toekomst zal Roblox iOS 13 niet meer ondersteunen. Upgrade je apparaat naar iOS 14 of hoger om door te gaan met spelen.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,In de nabije toekomst zal Roblox iOS {currentOsVersion} niet meer ondersteunen. Upgrade je apparaat naar iOS {minimumOsVersion} of hoger om door te gaan met spelen.
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,Vanaf 5 juni 2026 zal Roblox iOS 13 niet meer ondersteunen. Upgrade je apparaat naar iOS 14 of hoger om door te gaan met spelen.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,Vanaf {date} zal Roblox iOS {currentOsVersion} niet meer ondersteunen. Upgrade je apparaat naar iOS {minimumOsVersion} of hoger om door te gaan met spelen.
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox ondersteunt iOS 13 niet meer. Upgrade je apparaat naar iOS 14 of hoger om door te gaan met spelen.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox ondersteunt iOS {currentOsVersion} niet meer. Upgrade je apparaat naar iOS {minimumOsVersion} of hoger om door te gaan met spelen.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,Installeer en speel de nieuw uitgebrachte Roblox voor PlayStation®5. Roblox voor PlayStation®4 is vanaf {date} niet meer beschikbaar voor spelers op PlayStation®5.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox is nu beschikbaar voor PlayStation®5
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,De PlayStation®4-versie van Roblox wordt niet langer ondersteund op PlayStation®5. Download de nieuwe Roblox-app voor PlayStation®5 om door te gaan met spelen.
@@ -2450,6 +2453,7 @@ Feature.Build.Action.DontAskAgain,Niet meer vragen
 Feature.Build.Action.DontShowAgain,Niet meer weergeven
 Feature.Build.Action.EarnRobux,Robux verdienen
 Feature.Build.Action.Edit,Bewerken
+Feature.Build.Action.Files,Bestanden
 Feature.Build.Action.HideAutosaved,Automatisch opgeslagen verbergen
 Feature.Build.Action.KeepBuilding,Ga zo door
 Feature.Build.Action.ManageLimit,Limiet beheren
@@ -2460,6 +2464,7 @@ Feature.Build.Action.NotifyMe,Stuur me een melding
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Instellingen openen
 Feature.Build.Action.Options,Opties
+Feature.Build.Action.Photos,Foto's
 Feature.Build.Action.Play,Spelen
 Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
@@ -3152,7 +3157,7 @@ Feature.Catalog.Label.BuyItems,Items kopen
 Feature.Catalog.Label.BuyPrice,Aankoopprijs:
 Feature.Catalog.Label.BuyRobux,
 Feature.Catalog.Label.Category,Categorie
-Feature.Catalog.Label.CategoryType,Type
+Feature.Catalog.Label.CategoryType,
 Feature.Catalog.Label.Characters,Personages
 Feature.Catalog.Label.Checkout.CheckoutButtonFtuxTooltip,Bekijk en verwijder hier items die je probeert
 Feature.Catalog.Label.Checkout.ClearAllItemsOnAvatarBody,"Hierdoor worden alle items verwijderd die je op je avatar draagt, maar die je niet bezit."
@@ -3259,7 +3264,7 @@ Feature.Catalog.Label.NA,
 Feature.Catalog.Label.NeckAccessories,Accessoires voor nek
 Feature.Catalog.Label.New,
 Feature.Catalog.Label.NewCollectibles,Nieuwe verzamelitems!
-Feature.Catalog.Label.No,Nee
+Feature.Catalog.Label.No,
 Feature.Catalog.Label.NoLongerAvailable,Dit item is niet meer beschikbaar
 Feature.Catalog.Label.NoSellersWarning,"Sorry, niemand verkoopt dit artikel"
 Feature.Catalog.Label.None,Geen
@@ -3357,7 +3362,6 @@ Feature.Catalog.LabelCollectibles,Verzamelitems
 Feature.Catalog.LabelContentDeleted,Content verwijderd
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Geen wederverkopers
-Feature.Catalog.LabelOffSale,Niet in de verkoop
 Feature.Catalog.LabelPants,Broek
 Feature.Catalog.LabelPastDay,Afgelopen dag
 Feature.Catalog.LabelPastWeek,Afgelopen week
@@ -3383,7 +3387,7 @@ Feature.Catalog.Message.HoldingPolicyL1,Aankopen uit doorverkoop worden maximaal
 Feature.Catalog.Message.HoldingPolicyL2,Na aankoop worden de oorspronkelijke verkopen maximaal {purchaseDays} dagen in de wacht gezet. Het item kan alleen worden doorverkocht nadat deze wachtperiode is verstreken en doorverkopen worden maximaal {resaleDays} dagen in de wacht gezet. Alleen Premium-gebruikers kunnen items doorverkopen.
 Feature.Catalog.Message.MustWearClothing,
 Feature.Catalog.Message.ParticleEffectsWarning,
-Feature.Catalog.Message.PriceCouldBeDifferent,Het itemtype bepaalt de prijsregels van een item
+Feature.Catalog.Message.PriceCouldBeDifferent,De itemcategorie bepaalt de prijsregels van een item
 Feature.Catalog.Message.ReportCatalogItemPhrase,Je kunt een melding sturen naar ons moderatieteam. We zullen het item beoordelen en passende actie ondernemen.
 Feature.Catalog.Message.ResaleFeePolicy,"De inkomsten uit alle transacties op Marketplace, inclusief doorverkoop, worden verdeeld tussen Roblox en de gebruikers die bij de transactie betrokken zijn. Voor doorverkoop betekent dit dat wanneer een gebruiker je prijs accepteert, {yourSharePercent}% van de Robux die ze betalen naar jou gaat als wederverkoper. De overige {robloxFeePercent}% gaat naar Roblox en andere gebruikers, waaronder de maker van het item."
 Feature.Catalog.Message.SuccessfullyPosted,
@@ -3847,7 +3851,6 @@ Feature.Friends.Action.FriendRequestSent,Vriendschapsverzoek verzonden
 Feature.Friends.Action.GetStarted,
 Feature.Friends.Action.GoToAddFriends,Ga naar Vrienden toevoegen
 Feature.Friends.Action.InviteFriends,Nodig contactpersonen uit om vrienden te zijn op Roblox.
-Feature.Friends.Action.InviteProviderFriends, {provider}-vrienden uitnodigen
 Feature.Friends.Action.PendingRequest,
 Feature.Friends.Action.ShareQR,QR delen
 Feature.Friends.Action.ShowMore,
@@ -4197,6 +4200,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,Primaire community verwijderen
 Feature.Groups.Heading.SocialLinksNew,Sociale links
 Feature.Groups.Heading.SocialMedia,Sociale media
 Feature.Groups.Heading.VerificationRequired,Accountverificatie vereist
+Feature.Groups.Label.AllRoles,Alle leden
 Feature.Groups.Label.ByOwnerWithFormat,Door {ownerName}
 Feature.Groups.Label.ChangeOwner,Groep overdragen
 Feature.Groups.Label.Follower,volger
@@ -4212,6 +4216,7 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,lid
 Feature.Groups.Label.MemberLowerCasePlural,leden
 Feature.Groups.Label.Owned,
+Feature.Groups.Label.Owner,Eigenaar
 Feature.Groups.Label.PreviousNames,Vorige namen
 Feature.Groups.Label.Replies,antwoorden
 Feature.Groups.Label.Reply,
@@ -4272,7 +4277,6 @@ Feature.Groups.Title.Join,Lid worden van {groupName}
 Feature.Groups.Title.RequestedToJoin,Je hebt al een verzoek ingediend om lid te worden van {groupName}
 Feature.Groups.Title.UnableToJoin,Lid worden van {groupName} is niet mogelijk
 Feature.Home.ActionSeeAll,
-Feature.Home.AddProviderFriendHintTitle,Druk hier om {provider} vrienden toe te voegen!
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4584,7 +4588,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Nog geen reacties
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Er zijn meer momenten om te bekijken
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,Foto's
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment verwijderd
 Feature.Moments.Label.PostFeedbackModeratedBadge,Gemodereerd
 Feature.Moments.Label.PostFeedbackPostingBadge,Bezig met posten...
@@ -4595,6 +4599,7 @@ Feature.Moments.Label.PostRemovedBody,"Het moment dat je hebt gepost, is in stri
 Feature.Moments.Label.PostedOnDate,Gepost op {date}
 Feature.Moments.Label.PublishingRodeoBody,Dit zou niet lang moeten duren.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,Aanbevolen momenten
 Feature.Moments.Label.ReportReason.BreaksRules,Deze post overtreedt de regels
 Feature.Moments.Label.ReportReason.IntellectualProperty,Deze post maakt inbreuk op mijn intellectuele-eigendomsrechten
 Feature.Moments.Label.ReportSubmittedBody,Bedankt voor je feedback.
@@ -4706,6 +4711,29 @@ Feature.NotApproved.Description.Mistake.V3,"Als je denkt dat we een fout hebben 
 Feature.NotApproved.Description.PluralViolation,Een van je {type}
 Feature.NotApproved.Description.ReactivationNotice,Selecteer 'Doorgaan' om onze regels te bekijken en je kunt daarna weer verder met spelen.
 Feature.NotApproved.Description.ReviewProcess,We beoordelen je activiteit met behulp van zowel technologie als mensen.
+Feature.NotApproved.Description.RuleExpl.Asset.Dating,"We staan geen assets toe die romantisch of seksueel zijn, waaronder:"
+Feature.NotApproved.Description.RuleExpl.Asset.OffPlatform,"We staan geen content toe die mensen van Roblox wegstuurt, zoals:"
+Feature.NotApproved.Description.RuleExpl.Asset.PII,"We staan geen content toe die persoonlijke gegevens deelt of erom vraagt, zoals:"
+Feature.NotApproved.Description.RuleExpl.Asset.SSHAndIllegalRegAct,"We staan geen assets toe die schadelijke of illegale dingen tonen of promoten, zoals:"
+Feature.NotApproved.Description.RuleExpl.Asset.ViolentContent,"We staan geen assets toe die extreem of realistisch geweld tonen, waaronder:"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.Dating,"(Gedeeltelijke) naaktheid
+Kleding of accessoires die te veel bloot laten zien
+Avatar-lichamen die seksueel suggestief zijn"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.OffPlatform,"Links naar andere websites
+QR-codes of barcodes
+Dingen die op een barcode lijken, zoals ruispatronen op tv"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.PII,"Echte namen, adressen, telefoonnummers of e-mailadressen
+Gebruikersnamen op andere apps of platforms
+Wachtwoorden
+Foto's van mensen"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct,"Drugs, alcohol, tabak of e-sigaretten (vapes)
+Dieetpillen of steroïden
+Instructies voor het maken van wapens of explosieven
+Realistische moderne vuurwapens (behalve in-game-items)
+Afbeeldingen van niet-speelbare kansspelen wanneer deze lokaal verboden zijn"
+Feature.NotApproved.Description.RuleExpl.Blt.Asset.ViolentContent,"Echte afbeeldingen van verwondingen, bloed of bloedvergieten
+Grafisch geweld, bloedvergieten of de dood
+Mishandeling of marteling van mensen, dieren of fantasiewezens"
 Feature.NotApproved.Description.RuleExplanation.Bullets.Bullying.Kids,"Wees aardig, plaag mensen niet. 
 Dreig niet om iemand pijn te doen. 
 Bescherm de persoonlijke gegevens van mensen."
@@ -5083,6 +5111,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,Tatoeages
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,Gedupliceerde content
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,Verkeerde categorisering
 Feature.NotApproved.Label.Sublabel.UGCSpam,
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,Onveilig chatgedrag
 Feature.NotApproved.Label.Suspension,Schorsing
 Feature.NotApproved.Label.Violation,Overtreding
 Feature.NotApproved.Label.WhatHappened,Wat er is gebeurd
@@ -5262,6 +5291,8 @@ Feature.Profile.Label.DisplayNameFailed,De schermnaam kan niet worden opgeslagen
 Feature.Profile.Label.DisplayNameModalCaption,Je schermnaam kan slechts één keer per zeven dagen worden gewijzigd.
 Feature.Profile.Label.DisplayNameTooShort,Schermnaam moet ten minste 3 tekens bevatten.
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox-beheerder
+Feature.Profile.Label.InsigniaVerified,Geverifieerd
 Feature.Profile.Label.IsMakingGameIn,is een game aan het maken in
 Feature.Profile.Label.IsMakingGameInBuild,is een game aan het maken in Bouwen
 Feature.Profile.Label.NoBioYet,Nog geen biografie
@@ -5633,7 +5664,6 @@ Feature.SocialShare.Label.InviterNotHereError,Organisator niet aanwezig
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Probeer het later nog een keer.
 Feature.SocialShare.ShareWithPeopleYouKnow,Delen met personen die je kent
-Feature.SocialTab.Label.AddFriendHint,Druk hier om vrienden toe te voegen
 Feature.SocialTab.Label.AddFriendHintBody,Vrienden maken Roblox leuk!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Creëer en ontdek community's

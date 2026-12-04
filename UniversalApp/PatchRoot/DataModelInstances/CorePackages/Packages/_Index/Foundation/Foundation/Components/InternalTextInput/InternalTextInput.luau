@@ -9,7 +9,6 @@ local ScrollViewModule = require(Components.ScrollView)
 local _ = require(Components.Types)
 local ViewModule = require(Components.View)
 local ConstantsModule = require(Foundation.Constants)
-local FlagsModule = require(Foundation.Utility.Flags)
 local BlendTransparenciesModule = require(Foundation.Utility.blendTransparencies)
 local GetBindableValueModule = require(Foundation.Utility.getBindableValue)
 local GetDisabledStyleModule = require(Foundation.Utility.getDisabledStyle)
@@ -75,7 +74,7 @@ local MemoResult = ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 end))
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), GetBindableValueModule (copy), UseTextInputVariantsModule (copy), UseStyleTagsModule (copy), UsePreferredInputModule (copy), GetDisabledStyleModule (copy), InputFocusBehaviorModule (copy), GetMultiLineTextHeightModule (copy), TruncateTextToCursorModule (copy), UseBindableModule (copy), ReactUtilsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), RadiusModule (copy), FlagsModule (copy), StateLayerAffordanceModule (copy), ScrollViewModule (copy), MemoResult (copy), MapBindableModule (copy), IconModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), GetBindableValueModule (copy), UseTextInputVariantsModule (copy), UseStyleTagsModule (copy), UsePreferredInputModule (copy), GetDisabledStyleModule (copy), InputFocusBehaviorModule (copy), GetMultiLineTextHeightModule (copy), TruncateTextToCursorModule (copy), UseBindableModule (copy), ReactUtilsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), RadiusModule (copy), StateLayerAffordanceModule (copy), ScrollViewModule (copy), MemoResult (copy), MapBindableModule (copy), IconModule (copy)
 	if p1.Selectable == nil then
 		p1.Selectable = true
 	end
@@ -466,9 +465,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		},
 		onActivated = if WithDefaultsModuleResult.isDisabled then nil else UseResult4,
 		isDisabled = WithDefaultsModuleResult.isDisabled,
-		backgroundStyle = if FlagsModule.FoundationFixColorOnScrubbableNumberInput and WithDefaultsModuleResult.backgroundGradient then GetDisabledStyleModule({ Transparency = 0.001, Color3 = Color3.new(1, 1, 1) }, WithDefaultsModuleResult.isDisabled) elseif Container.bgStyle then GetDisabledStyleModule({
+		backgroundStyle = if WithDefaultsModuleResult.backgroundGradient then GetDisabledStyleModule({ Transparency = 0.001, Color3 = Color3.new(1, 1, 1) }, WithDefaultsModuleResult.isDisabled) elseif Container.bgStyle then GetDisabledStyleModule({
 			Color3 = Container.bgStyle.Color3,
-			Transparency = if FlagsModule.FoundationFixColorOnScrubbableNumberInput or not WithDefaultsModuleResult.backgroundGradient then Container.bgStyle.Transparency else 0
+			Transparency = Container.bgStyle.Transparency
 		}, WithDefaultsModuleResult.isDisabled) else nil,
 		stateLayer = { affordance = StateLayerAffordanceModule.None },
 		tag = Container.tag,
