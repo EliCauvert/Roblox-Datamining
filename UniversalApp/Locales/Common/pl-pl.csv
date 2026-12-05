@@ -2302,6 +2302,11 @@ Feature.Avatar.Message.LCSortUnequipBody,Czy chcesz zdjąć przedmiot?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,"Nie założono żadnych elementów warstwowego makijażu. Załóż element, aby go edytować."
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Nie zastosowano modyfikacji. Czy na pewno chcesz wyjść?
 Feature.Avatar.Message.LeavingComposerWithoutSave,"Wprowadzone zmiany nie zostaną zapisane, jeśli stąd wyjdziesz."
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Możesz wybrać tylko jedną emotkę i jedno tło.
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Co najmniej jeden przedmiot w Twoim awatarze nie jest publicznie dostępny.
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,"Aby skorzystać z wybranego tła, wymagana jest subskrypcja Roblox Plus."
+Feature.Avatar.Message.LookApiUnownedBackground,Nie masz wybranego tła.
+Feature.Avatar.Message.LookApiUnownedEmote,Nie masz wybranej emotki.
 Feature.Avatar.Message.LooksAvatarSaved,Możesz w dowolnym momencie edytować nazwę awatara na stronie personalizacji
 Feature.Avatar.Message.LooksCharacterSaved,Możesz w dowolnym momencie edytować nazwę postaci na stronie personalizacji
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,Błąd sieci. Spróbuj ponownie później
@@ -2732,6 +2737,8 @@ Feature.Build.Label.DeveloperProducts,Produkty deweloperskie
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,Łatwe do odczytania wyniki
 Feature.Build.Label.Error,
+Feature.Build.Label.FileSizeKb,{number} KB
+Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Darmowe
 Feature.Build.Label.FreeBuildUsage,Bezpłatne użycia funkcji Buduj
@@ -2931,6 +2938,10 @@ Feature.Build.Message.ExpandAudience,Zwiększ liczbę kwalifikujących się odbi
 Feature.Build.Message.ExperiencesLoadFailed,Nie udało się wczytać projektów
 Feature.Build.Message.FailedTitle,{TITLE} – niepowodzenie
 Feature.Build.Message.FailedWithTitle,Niepowodzenie: {TITLE}
+Feature.Build.Message.FilePickerGenericError,
+Feature.Build.Message.FileTypesNotSupported,Niektórych plików nie można dodać. Spróbuj użyć innego typu pliku.
+Feature.Build.Message.FilesExceedSizeLimit,"Co najmniej jeden plik przekracza limit, który wynosi {size}."
+Feature.Build.Message.FilesTruncated,Dodaliśmy pliki ({count}). Pozostałe dodaj w kolejnej wiadomości.
 Feature.Build.Message.FinishedTitle,{TITLE} – ukończono
 Feature.Build.Message.FriendsLoadFailed,Nie udało się wczytać znajomych. Spróbuj ponownie.
 Feature.Build.Message.GameNotCreated,Twoja gra nie została utworzona. Spróbuj ponownie.
@@ -2938,7 +2949,9 @@ Feature.Build.Message.GamePublishFailed,Nie udało się opublikować Twojej gry.
 Feature.Build.Message.GameShared,Gra udostępniona
 Feature.Build.Message.GameSharedWith,Gra udostępniona: {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"Cześć, {DISPLAY_NAME}"
+Feature.Build.Message.ImageModRejected,Niektóre obrazy są niezgodne z naszymi zasadami i nie można ich dodać.
 Feature.Build.Message.ImageUploadFailed,Nie udało się przesłać Twoich obrazów. Spróbuj ponownie.
+Feature.Build.Message.ImagesTruncated,Dodaliśmy zdjęcia ({count}). Pozostałe dodaj w kolejnej wiadomości.
 Feature.Build.Message.InvalidMessage,Coś poszło nie tak z Twoją wiadomością. Edytuj ją i spróbuj ponownie.
 Feature.Build.Message.InvitesLoadFailed,Nie udało się wczytać zaproszeń
 Feature.Build.Message.LimitBelowSpend,Dzisiaj wydano już tyle Robuxów: {ALREADY_SPENT}. Ustaw limit wynoszący co najmniej tyle.
@@ -4608,7 +4621,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,Jest więcej momentów do obejrz
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment usunięty
-Feature.Moments.Label.PostFeedbackModeratedBadge,Poddano moderacji
+Feature.Moments.Label.PostFeedbackModeratedBadge,
 Feature.Moments.Label.PostFeedbackPostingBadge,Publikuję...
 Feature.Moments.Label.PostFeedbackPostingBody,Może to chwilę potrwać
 Feature.Moments.Label.PostFeedbackPostingSnackbar,"Publikujemy Twój moment – nie zamykaj aplikacji, a my Cię powiadomimy"
@@ -5654,7 +5667,7 @@ Feature.SettingsHub.Description.QRCodeCameraPermissionIOS,"Aby zeskanować kod Q
 Feature.SettingsHub.Label.FriendsListLoadErrorMessage,Nie można wczytać. Spróbuj ponownie później.
 Feature.SettingsHub.Label.InviteSearchNoResults,
 Feature.SettingsHub.Label.Invited,Zaproszono
-Feature.SettingsHub.Label.Moderated,
+Feature.SettingsHub.Label.Moderated,Poddano moderacji
 Feature.SettingsHub.Label.NoFriendsPageMessage,"Dodaj znajomych, aby wspólnie odkrywać świat."
 Feature.SettingsHub.Label.NoFriendsScreen,"Poznaj znajomych, aby móc zaprosić ich do dołączenia do ciebie!"
 Feature.SettingsHub.Label.ReportComment,"Opisz własnymi słowami, co poszło nie tak."
@@ -5897,6 +5910,7 @@ Feature.UniversalShareSheet.Response.SharedMessage,Wiadomość została wysłana
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Wiadomości zostały wysłane
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} i jeszcze {N} osobom
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Response.RefreshFailed,Nie udało się odświeżyć
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Osiągnięto limit darmowych serwerów prywatnych dla tej gry.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Osiągnięto limit aktywnych darmowych serwerów prywatnych. Najpierw dezaktywuj niektóre z innych serwerów.
 Feature.VerificationUpsell.Action.AddPhone,
@@ -6281,7 +6295,7 @@ Notifications.DesktopPushNotificationPrompts.Heading.EnablePrompt,Utrzymuj konta
 Notifications.DesktopPushNotificationPrompts.Heading.SystemTrayPrompt,Roblox jest zawsze na wyciągnięcie ręki
 Notifications.DesktopPushNotificationPrompts.Label.GetNotifications,Otrzymuj powiadomienia
 Notifications.Moments.Body.MomentPostFailed,
-Notifications.Moments.Body.MomentPostModerated,
+Notifications.Moments.Body.MomentPostModerated,Opublikowany przez Ciebie moment narusza zasady naszej społeczności
 Notifications.Moments.Body.MomentPostSuccess,Inne osoby mogą go teraz oglądać i na niego reagować
 Notifications.Moments.Title.MomentPostFailed,Moment nie został opublikowany
 Notifications.Moments.Title.MomentPostModerated,

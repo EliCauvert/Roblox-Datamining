@@ -1178,8 +1178,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,"En un futuro próximo, Roblox no será compatible con iOS 13. Actualiza tu dispositivo a iOS 14 o superior para seguir jugando."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,"En un futuro próximo, Roblox no será compatible con iOS {currentOsVersion}. Actualiza tu dispositivo a iOS {minimumOsVersion} o superior para seguir jugando."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,"A partir del 5 de junio de 2026, Roblox no será compatible con iOS 13. Actualiza tu dispositivo a iOS 14 o superior para seguir jugando."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"A partir del {date}, Roblox ya no será compatible con iOS {currentOsVersion}. Actualiza tu dispositivo a iOS {minimumOsVersion} o superior para seguir jugando."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox ya no es compatible con iOS 13. Actualiza tu dispositivo a iOS 14 o superior para seguir jugando.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox ya no es compatible con iOS {currentOsVersion}. Actualiza tu dispositivo a iOS {minimumOsVersion} o superior para seguir jugando.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,Instala y juega el nuevo Roblox para PlayStation®5. Roblox para PlayStation®4 no estará disponible para los jugadores de PlayStation®5 a partir del {date}.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox ya está disponible para PlayStation®5
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,"La versión de Roblox para PlayStation®4 ya no es compatible con PlayStation®5. Para seguir jugando, descarga la nueva aplicación Roblox para PlayStation®5."
@@ -2480,6 +2483,7 @@ Feature.Build.Action.NotifyMe,Notificarme
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Abrir Configuración
 Feature.Build.Action.Options,Opciones
+Feature.Build.Action.Photos,Fotos
 Feature.Build.Action.Play,Jugar
 Feature.Build.Action.Playtest,Prueba de juego
 Feature.Build.Action.Preview,
@@ -4603,7 +4607,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Aún no hay comentarios
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Hay más Momentos para ver
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,Fotos
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Momento eliminado
 Feature.Moments.Label.PostFeedbackModeratedBadge,Moderado
 Feature.Moments.Label.PostFeedbackPostingBadge,Publicando…
@@ -4614,6 +4618,7 @@ Feature.Moments.Label.PostRemovedBody,El Momento que publicaste va en contra de 
 Feature.Moments.Label.PostedOnDate,Publicado el {date}
 Feature.Moments.Label.PublishingRodeoBody,Esto no tomará mucho tiempo.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,Momentos recomendados
 Feature.Moments.Label.ReportReason.BreaksRules,Esta publicación infringe las reglas
 Feature.Moments.Label.ReportReason.IntellectualProperty,Esta publicación infringe mi propiedad intelectual
 Feature.Moments.Label.ReportSubmittedBody,Gracias por tu opinión.
@@ -5125,6 +5130,7 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,Tatuajes
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,Contenido duplicado
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,Categorización incorrecta
 Feature.NotApproved.Label.Sublabel.UGCSpam,
+Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,Comportamiento inseguro en el chat
 Feature.NotApproved.Label.Suspension,Suspensión
 Feature.NotApproved.Label.Violation,Infracción
 Feature.NotApproved.Label.WhatHappened,¿Qué pasó?
@@ -5304,6 +5310,8 @@ Feature.Profile.Label.DisplayNameFailed,El nombre de visualización no se puede 
 Feature.Profile.Label.DisplayNameModalCaption,El nombre de visualización solo se puede cambiar una vez cada 7 días.
 Feature.Profile.Label.DisplayNameTooShort,El nombre de visualización debe tener al menos 3 caracteres.
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Administrador de Roblox
+Feature.Profile.Label.InsigniaVerified,Verificado
 Feature.Profile.Label.IsMakingGameIn,está creando un juego en
 Feature.Profile.Label.IsMakingGameInBuild,está creando un juego en Build
 Feature.Profile.Label.NoBioYet,Aún no hay biografía
@@ -5890,6 +5898,7 @@ Feature.UniversalShareSheet.Response.SharedMessage,El mensaje se envió
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Los mensajes se enviaron
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} más
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Response.RefreshFailed,No se pudo actualizar
 Feature.VIPServer.Message.TooManyFreeServersOnGame,No puedes tener más servidores privados gratuitos en este juego.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,"No puedes tener más servidores privados gratuitos. Primero, tendrás que desactivar algunos."
 Feature.VerificationUpsell.Action.AddPhone,

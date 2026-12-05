@@ -2258,6 +2258,11 @@ Feature.Avatar.Message.LCSortUnequipBody,Bu öğeyi donanmayı bırakmak ister m
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Donanılan Hiç Katmanlı Makyaj Öğesi Yok. Düzenlemek için Öğeyi Donan.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Ayarlaman henüz uygulanmadı. Ayrılmak istediğine emin misin?
 Feature.Avatar.Message.LeavingComposerWithoutSave,Ayrılırsan yaptığın değişiklikler kaydedilmeyecek.
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Yalnızca bir ifade ve bir arka plan seçebilirsin.
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Avatarındaki bir veya daha fazla öğe herkese açık değil.
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,Seçilen arka planın kullanılabilmesi için Roblox Plus gerekir.
+Feature.Avatar.Message.LookApiUnownedBackground,Seçilen arka plan sana ait değil.
+Feature.Avatar.Message.LookApiUnownedEmote,Seçilen ifade sana ait değil.
 Feature.Avatar.Message.LooksAvatarSaved,"Avatar adını, özelleştirmede her zaman düzenleyebilirsin"
 Feature.Avatar.Message.LooksCharacterSaved,"Karakter adını, özelleştirmede her zaman düzenleyebilirsin"
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,"Ağ hatası, lütfen daha sonra tekrar dene"
@@ -2688,6 +2693,8 @@ Feature.Build.Label.DeveloperProducts,Geliştirici ürünleri
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,Okuması kolay sonuçlar
 Feature.Build.Label.Error,Sorun
+Feature.Build.Label.FileSizeKb,{number} KB
+Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Ücretsiz
 Feature.Build.Label.FreeBuildUsage,Ücretsiz İnşa Et kullanım hakkı
@@ -2887,6 +2894,10 @@ Feature.Build.Message.ExpandAudience,Yaratıcı Merkezi'nde gerekli şartları k
 Feature.Build.Message.ExperiencesLoadFailed,Deneyimler yüklenemedi
 Feature.Build.Message.FailedTitle,{TITLE} sonuçsuz kaldı
 Feature.Build.Message.FailedWithTitle,
+Feature.Build.Message.FilePickerGenericError,Bir şeyler ters gitti. Tekrar dene.
+Feature.Build.Message.FileTypesNotSupported,Bazı dosyalar eklenemiyor. Farklı bir dosya türü dene.
+Feature.Build.Message.FilesExceedSizeLimit,Bir veya daha fazla dosya {size} sınırını aşıyor.
+Feature.Build.Message.FilesTruncated,{count} dosya ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.FinishedTitle,{TITLE} tamamlandı
 Feature.Build.Message.FriendsLoadFailed,Arkadaşlar yüklenemedi. Tekrar dene.
 Feature.Build.Message.GameNotCreated,Oyunun oluşturulmadı. Tekrar dene.
@@ -2894,7 +2905,9 @@ Feature.Build.Message.GamePublishFailed,Oyunun yayınlanamadı. Tekrar dene.
 Feature.Build.Message.GameShared,Oyun paylaşıldı
 Feature.Build.Message.GameSharedWith,Oyun {DISPLAY_NAME} ile paylaşıldı
 Feature.Build.Message.HiDisplayName,Merhaba {DISPLAY_NAME}
+Feature.Build.Message.ImageModRejected,Bazı görseller kurallarımıza aykırı ve eklenemiyor.
 Feature.Build.Message.ImageUploadFailed,Görsellerin yüklenemedi. Tekrar dene.
+Feature.Build.Message.ImagesTruncated,{count} görsel ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.InvalidMessage,Mesajınla ilgili bir şeyler yanlış gitti. Düzenle ve tekrar dene.
 Feature.Build.Message.InvitesLoadFailed,Davetler yüklenemedi
 Feature.Build.Message.LimitBelowSpend,Bugün zaten {ALREADY_SPENT} Robux harcadın. En az bu kadar olan bir sınır belirle.
@@ -4564,7 +4577,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,İzlenecek daha fazla An var
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,An silindi
-Feature.Moments.Label.PostFeedbackModeratedBadge,Denetimlendi
+Feature.Moments.Label.PostFeedbackModeratedBadge,Kaldırıldı
 Feature.Moments.Label.PostFeedbackPostingBadge,Paylaşılıyor...
 Feature.Moments.Label.PostFeedbackPostingBody,Bu işlem biraz zaman alabilir
 Feature.Moments.Label.PostFeedbackPostingSnackbar,Anın paylaşılıyor. Bildirim gönderdiğimizde almak için uygulamayı açık tut.
@@ -5853,6 +5866,7 @@ Feature.UniversalShareSheet.Response.SharedMessage,Mesaj gönderildi
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Mesajlar gönderildi
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE}: {N} kişiyle daha
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Response.RefreshFailed,Yenilenemedi
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Bu oyunda daha fazla ücretsiz özel sunucuya sahip olamazsın.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Daha fazla etkin ücretsiz özel sunucuya sahip olamazsın. Lütfen önce diğer birkaç sunucuyu devre dışı bırak.
 Feature.VerificationUpsell.Action.AddPhone,
@@ -6237,7 +6251,7 @@ Notifications.DesktopPushNotificationPrompts.Heading.EnablePrompt,Arka planda ba
 Notifications.DesktopPushNotificationPrompts.Heading.SystemTrayPrompt,Roblox her zaman bir tık uzağında
 Notifications.DesktopPushNotificationPrompts.Label.GetNotifications,Bildirimleri al
 Notifications.Moments.Body.MomentPostFailed,
-Notifications.Moments.Body.MomentPostModerated,
+Notifications.Moments.Body.MomentPostModerated,"Paylaştığın An, topluluğumuzun kurallarını ihlal etti"
 Notifications.Moments.Body.MomentPostSuccess,Artık başkaları izleyebilir ve tepki verebilir
 Notifications.Moments.Title.MomentPostFailed,An paylaşılmadı
 Notifications.Moments.Title.MomentPostModerated,

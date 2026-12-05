@@ -2302,6 +2302,11 @@ Feature.Avatar.Message.LCSortUnequipBody,Veux-tu déséquiper cet article ?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Aucun item de maquillage superposé n'est équipé. Équipe un item pour le modifier.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Tu n'as pas appliqué tes ajustements. Es-tu sûr de vouloir quitter ?
 Feature.Avatar.Message.LeavingComposerWithoutSave,Les modifications que tu as apportées ne seront pas enregistrées si tu quittes.
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Tu ne peux sélectionner qu'une seule emote et un seul arrière-plan.
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Un ou plusieurs items de ton avatar ne sont pas accessibles au public.
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,Tu dois avoir Roblox Plus pour utiliser l'arrière-plan sélectionné.
+Feature.Avatar.Message.LookApiUnownedBackground,Tu ne possèdes pas l'arrière-plan sélectionné.
+Feature.Avatar.Message.LookApiUnownedEmote,Tu ne possèdes pas l'emote sélectionnée.
 Feature.Avatar.Message.LooksAvatarSaved,Vous pouvez modifier le nom de votre avatar quand vous voulez dans la personnalisation.
 Feature.Avatar.Message.LooksCharacterSaved,Tu peux toujours modifier le nom de ton personnage dans la personnalisation
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,"Erreur de réseau, réessayer plus tard"
@@ -2732,6 +2737,8 @@ Feature.Build.Label.DeveloperProducts,Produits développeur
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,Résultats faciles à lire
 Feature.Build.Label.Error,
+Feature.Build.Label.FileSizeKb,{number} Ko
+Feature.Build.Label.FileSizeMb,{number} Mo
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Gratuit
 Feature.Build.Label.FreeBuildUsage,Utilisation gratuite de Construire
@@ -2931,6 +2938,10 @@ Feature.Build.Message.ExpandAudience,Augmente ton éligibilité auprès du publi
 Feature.Build.Message.ExperiencesLoadFailed,Impossible de charger les expériences
 Feature.Build.Message.FailedTitle,Échec de l'action : {TITLE}
 Feature.Build.Message.FailedWithTitle,Échec de l'action {TITLE}
+Feature.Build.Message.FilePickerGenericError,
+Feature.Build.Message.FileTypesNotSupported,Impossible d'ajouter certains fichiers. Essaie avec un autre format.
+Feature.Build.Message.FilesExceedSizeLimit,Un ou plusieurs fichiers dépassent la limite de taille de {size}.
+Feature.Build.Message.FilesTruncated,Nous avons ajouté {count} fichiers. Ajoute le reste dans ton prochain message.
 Feature.Build.Message.FinishedTitle,Fin de l'action : {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Impossible de charger les amis. Réessaye.
 Feature.Build.Message.GameNotCreated,Ton jeu n'a pas été créé. Réessaie.
@@ -2938,7 +2949,9 @@ Feature.Build.Message.GamePublishFailed,Tes modifications n'ont pas pu être pub
 Feature.Build.Message.GameShared,Jeu partagé
 Feature.Build.Message.GameSharedWith,Jeu partagé avec {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"Bonjour {DISPLAY_NAME}, "
+Feature.Build.Message.ImageModRejected,Certaines images ne respectent pas nos règles et ne peuvent pas être ajoutées.
 Feature.Build.Message.ImageUploadFailed,Impossible d'importer tes images. Réessaye.
+Feature.Build.Message.ImagesTruncated,Nous avons ajouté {count} images. Ajoute le reste dans ton prochain message.
 Feature.Build.Message.InvalidMessage,Une erreur s'est produite avec ton message. Modifie-le et réessaye.
 Feature.Build.Message.InvitesLoadFailed,Impossible de charger les invitations
 Feature.Build.Message.LimitBelowSpend,Tu as déjà dépensé {ALREADY_SPENT} Robux aujourd'hui. Définis une limite qui soit au moins égale à ce montant.
@@ -4608,7 +4621,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,Il y a d'autres Moments à regar
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment supprimé
-Feature.Moments.Label.PostFeedbackModeratedBadge,Modérée
+Feature.Moments.Label.PostFeedbackModeratedBadge,
 Feature.Moments.Label.PostFeedbackPostingBadge,Publication…
 Feature.Moments.Label.PostFeedbackPostingBody,Cette opération peut prendre une minute
 Feature.Moments.Label.PostFeedbackPostingSnackbar,La publication de ton Moment est en cours. Garde l'application ouverte pour recevoir une notification une fois l'opération terminée.
@@ -5897,6 +5910,7 @@ Feature.UniversalShareSheet.Response.SharedMessage,Le message a bien été envoy
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Les messages ont bien été envoyés
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} autres
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Response.RefreshFailed,Actualisation impossible
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Tu ne peux pas avoir davantage de serveurs privés gratuits pour ce jeu.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Tu ne peux pas avoir plus de serveurs privés gratuits actifs. Essaie de désactiver d'autres serveurs d'abord.
 Feature.VerificationUpsell.Action.AddPhone,
@@ -6281,7 +6295,7 @@ Notifications.DesktopPushNotificationPrompts.Heading.EnablePrompt,Maintenir la c
 Notifications.DesktopPushNotificationPrompts.Heading.SystemTrayPrompt,Pour ouvrir Roblox en un clic
 Notifications.DesktopPushNotificationPrompts.Label.GetNotifications,Recevoir des notifications
 Notifications.Moments.Body.MomentPostFailed,
-Notifications.Moments.Body.MomentPostModerated,Le Moment que tu as publié va à l'encontre des Normes de la communauté.
+Notifications.Moments.Body.MomentPostModerated,Le Moment que tu as publié a enfreint les règles de notre communauté.
 Notifications.Moments.Body.MomentPostSuccess,D'autres personnes peuvent maintenant le regarder et y réagir
 Notifications.Moments.Title.MomentPostFailed,Le Moment n'a pas été publié
 Notifications.Moments.Title.MomentPostModerated,
