@@ -10,7 +10,6 @@ local SduiRequestFriendshipActionModule = require(SocialServerDrivenUi.Actions.S
 local GetCurrentUserIdModule = require(SocialServerDrivenUi.Common.getCurrentUserId)
 local FriendsStore = require(Parent.DataHydration).Friends.FriendsStore
 local FriendsStoreChallengeNetworkModule = require(SocialServerDrivenUi.Networking.friendsStoreChallengeNetwork)
-local FFlagEnableFriendsStoreChallengeInterceptor = require(Parent.SharedFlags).FFlagEnableFriendsStoreChallengeInterceptor
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local Enums = require(Parent.FriendsNetworking).Enums
 local SduiActionType = require(Parent.SduiCoreSystem).SduiActionType
@@ -22,13 +21,13 @@ local Small = Enums1.InputSize.Small
 local RawValueResult = Enums.FriendshipOriginSourceType.PlayerSearch.rawValue()
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseDispatchFunction (copy), SignalsReactModule (copy), FriendsStore (copy), ReactModule (copy), SduiRequestFriendshipActionModule (copy), SduiActionType (copy), RawValueResult (copy), FFlagEnableFriendsStoreChallengeInterceptor (copy), FriendsStoreChallengeNetworkModule (copy), SetCurrentToastMessageFunction (copy), FFlagSduiSearchPeoplePlayerTileTelemetry (copy), FirePlayerFriendAddTelemetryModule (copy), FFlagSduiFriendRequestButtonHideForSelfModule (copy), GetCurrentUserIdModule (copy), IconButton (copy), Enums1 (copy), Small (copy)
+	-- upvalues: UseDispatchFunction (copy), SignalsReactModule (copy), FriendsStore (copy), ReactModule (copy), SduiRequestFriendshipActionModule (copy), SduiActionType (copy), RawValueResult (copy), FriendsStoreChallengeNetworkModule (copy), SetCurrentToastMessageFunction (copy), FFlagSduiSearchPeoplePlayerTileTelemetry (copy), FirePlayerFriendAddTelemetryModule (copy), FFlagSduiFriendRequestButtonHideForSelfModule (copy), GetCurrentUserIdModule (copy), IconButton (copy), Enums1 (copy), Small (copy)
 	local UserId = p1.userId
 	local UseDispatchResult = UseDispatchFunction()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(FriendsStore.get().GetFriendshipStatus(UserId or "").data)
 	local IsUseSignalStateResultMatch: boolean = UseSignalStateResult == Enum.FriendStatus.FriendRequestSent or UseSignalStateResult == Enum.FriendStatus.FriendRequestReceived
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: IsUseSignalStateResultMatch (copy), UserId (copy), p1 (copy), SduiRequestFriendshipActionModule (upval), SduiActionType (upval), RawValueResult (upval), FriendsStore (upval), FFlagEnableFriendsStoreChallengeInterceptor (upval), FriendsStoreChallengeNetworkModule (upval), UseDispatchResult (copy), SetCurrentToastMessageFunction (upval), FFlagSduiSearchPeoplePlayerTileTelemetry (upval), FirePlayerFriendAddTelemetryModule (upval)
+		-- upvalues: IsUseSignalStateResultMatch (copy), UserId (copy), p1 (copy), SduiRequestFriendshipActionModule (upval), SduiActionType (upval), RawValueResult (upval), FriendsStore (upval), FriendsStoreChallengeNetworkModule (upval), UseDispatchResult (copy), SetCurrentToastMessageFunction (upval), FFlagSduiSearchPeoplePlayerTileTelemetry (upval), FirePlayerFriendAddTelemetryModule (upval)
 		if IsUseSignalStateResultMatch or UserId == nil then return end
 		if p1.sduiContext then
 			SduiRequestFriendshipActionModule({
@@ -38,7 +37,7 @@ return ReactModule.memo(function(p1)
 			
 			return
 		end
-		FriendsStore.get().RequestFriendship(UserId, if typeof(p1.source) == "string" and p1.source ~= "" then p1.source else RawValueResult, nil, if FFlagEnableFriendsStoreChallengeInterceptor then FriendsStoreChallengeNetworkModule else nil):andThen(function()
+		FriendsStore.get().RequestFriendship(UserId, if typeof(p1.source) == "string" and p1.source ~= "" then p1.source else RawValueResult, nil, FriendsStoreChallengeNetworkModule):andThen(function()
 			-- upvalues: UseDispatchResult (upval), SetCurrentToastMessageFunction (upval)
 			UseDispatchResult(SetCurrentToastMessageFunction({
 				toastMessage = "Feature.Friends.Action.FriendRequestSent",

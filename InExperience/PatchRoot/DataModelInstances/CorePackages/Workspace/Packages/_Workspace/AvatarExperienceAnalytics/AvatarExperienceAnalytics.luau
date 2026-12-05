@@ -85,7 +85,8 @@ return {
 		mapAnalyticsMetadataFields = require(script.Utils.mapAnalyticsMetadataFields),
 		mapMarketplaceSurfaceToUnifiedLoggingSurface = require(script.Utils.mapMarketplaceSurfaceToUnifiedLoggingSurface),
 		getItemSelectionAction = require(script.Utils.getItemSelectionAction),
-		getCatalogItemUnifiedLoggingFields = require(script.Utils.getCatalogItemUnifiedLoggingFields)
+		getCatalogItemUnifiedLoggingFields = require(script.Utils.getCatalogItemUnifiedLoggingFields),
+		ViewRecyclerImpressionsUtils = require(script.Utils.ViewRecyclerImpressionsUtils)
 	},
 	Constants = require(script.Constants),
 	ImpressionsReporter = {

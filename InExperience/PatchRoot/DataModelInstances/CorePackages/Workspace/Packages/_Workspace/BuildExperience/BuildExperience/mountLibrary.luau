@@ -29,6 +29,7 @@ local _ = require(BuildExperience.Components.Library.LibraryCategories)
 local CreateBuildLibraryStoreModule = require(BuildExperience.Stores.BuildLibrary.createBuildLibraryStore)
 local UseLibraryStringsModule = require(BuildExperience.Components.Library.useLibraryStrings)
 local GetLibraryStoreModule = require(BuildExperience.Stores.GetLibraryStore)
+local _ = require(BuildExperience.Stores.GetLibraryStore.createLibraryStore)
 local GetPlayButtonStoreModule = require(BuildExperience.Stores.GetPlayButtonStore)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local CreateViewerWorldPickerModule = require(BuildExperience.createViewerWorldPicker)
@@ -43,6 +44,9 @@ local _ = require(BuildExperience.Chat.chatTypes)
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
 local FFlagBuildExperienceWorldJoystick = require(Parent.SharedFlags).FFlagBuildExperienceWorldJoystick
 local FFlagBuildExperienceEventContextTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceEventContextTelemetry)
+local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
+local _ = require(BuildExperience.Components.Chat.createComposerDictationTelemetry)
+local UseDictationTelemetryGranularityModule = require(BuildExperience.Components.Chat.useDictationTelemetryGranularity)
 local Tbl = {}
 local v1 = nil
 
@@ -142,8 +146,21 @@ local _ = function(p2)
 	return if Success and typeof(Result) == "Instance" and Result:IsA("Workspace") then Result else nil
 end
 
+local _ = function(p2, p3, p4)
+	-- upvalues: FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy)
+	return if FFlagBuildExperienceComposerDictationModule then UseDictationTelemetryGranularityModule(p2.GameId, p2.PlaceId, (if p3 == nil then nil else p3.currentSessionId) or p4) else nil
+end
+
+local _ = function(p2, GetDictationTelemetryGranularity)
+	-- upvalues: FFlagBuildExperienceComposerDictationModule (copy)
+	if FFlagBuildExperienceComposerDictationModule then
+		p2.dictationSurface = "library_detail"
+		p2.getDictationTelemetryGranularity = GetDictationTelemetryGranularity
+	end
+end
+
 local function ConnectedLibrary(p2)
-	-- upvalues: GetLibraryStoreModule (copy), ReactModule (copy), Tbl (copy), UseLibraryStringsModule (copy), SignalsReactModule (copy), UseLibraryWorldCutoutViewModelModule (copy), SendBuildExperienceEventModule (copy), RoactNavigationModule (copy), SignalsModule (copy), GetPlayButtonStoreModule (copy), FFlagBuildExperienceLibrary (copy), GetDefaultWorldFocusModule (copy), RunService (copy), LibraryTypesModule (copy), outlineModel (copy), requestModelsFocus (copy), CreateViewerWorldPickerModule (copy), HttpService (copy), Default (copy), DeepLinkSource (copy), LeaveExperienceModule (copy), GetAndroidBackSignalModule (copy), BindLibraryBackInputModule (copy), GetLibraryMatchesModule (copy), limitSelectAll (copy), LibraryNavigatorModule (copy), FocusNavigationUtilsModule (copy), LibraryExperienceViewModule (copy), LibraryLeavingOverlayModule (copy), FoundationModule (copy)
+	-- upvalues: GetLibraryStoreModule (copy), ReactModule (copy), Tbl (copy), UseLibraryStringsModule (copy), SignalsReactModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), UseLibraryWorldCutoutViewModelModule (copy), SendBuildExperienceEventModule (copy), RoactNavigationModule (copy), SignalsModule (copy), GetPlayButtonStoreModule (copy), FFlagBuildExperienceLibrary (copy), GetDefaultWorldFocusModule (copy), RunService (copy), LibraryTypesModule (copy), outlineModel (copy), requestModelsFocus (copy), CreateViewerWorldPickerModule (copy), HttpService (copy), Default (copy), DeepLinkSource (copy), LeaveExperienceModule (copy), GetAndroidBackSignalModule (copy), BindLibraryBackInputModule (copy), GetLibraryMatchesModule (copy), limitSelectAll (copy), LibraryNavigatorModule (copy), FocusNavigationUtilsModule (copy), LibraryExperienceViewModule (copy), LibraryLeavingOverlayModule (copy), FoundationModule (copy)
 	local LibraryStoreModule = GetLibraryStoreModule()
 	local UseRefResult = ReactModule.useRef(os.clock())
 	local UseRefResult1 = ReactModule.useRef(false)
@@ -190,6 +207,9 @@ local function ConnectedLibrary(p2)
 	local UseLibraryStringsModuleResult = UseLibraryStringsModule()
 	local UseIsOpenResult = LibraryStoreModule.useIsOpen()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(LibraryStoreModule.getChatComposerState)
+	local DataModel = p2.dataModel
+	local SessionId = p2.sessionId
+	local UseDictationTelemetryGranularityModuleResult = if FFlagBuildExperienceComposerDictationModule then UseDictationTelemetryGranularityModule(DataModel.GameId, DataModel.PlaceId, (if UseSignalStateResult == nil then nil else UseSignalStateResult.currentSessionId) or SessionId) else nil
 	local OnAddResource = if UseSignalStateResult == nil then nil else UseSignalStateResult.onAddResource
 	local OnRemoveResourceByPath = if UseSignalStateResult == nil then nil else UseSignalStateResult.onRemoveResourceByPath
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -1012,11 +1032,11 @@ local function ConnectedLibrary(p2)
 		UseRefResult10.current = true
 		UseStateResult2_3(true)
 		UseResult9(p5)
-		local P40 = p4 or p2.sessionId
+		local P45 = p4 or p2.sessionId
 		local NavigationName: string = `roblox://navigation/build?universeid={p2.dataModel.GameId}`
 		
-		if P40 ~= nil then
-			NavigationName ..= `&sessionid={HttpService:UrlEncode(P40)}`
+		if P45 ~= nil then
+			NavigationName ..= `&sessionid={HttpService:UrlEncode(P45)}`
 		end
 		if Default:isInternalDlicEnabled() then
 			local InternalDlic = Default:createInternalDlic(NavigationName, DeepLinkSource.LuaInternal)
@@ -1079,6 +1099,10 @@ local function ConnectedLibrary(p2)
 	local Copy = if UseSignalStateResult == nil then nil else table.clone(UseSignalStateResult)
 	
 	if Copy ~= nil and UseSignalStateResult ~= nil then
+		if FFlagBuildExperienceComposerDictationModule then
+			Copy.dictationSurface = "library_detail"
+			Copy.getDictationTelemetryGranularity = UseDictationTelemetryGranularityModuleResult
+		end
 		local OnSendFunction = UseSignalStateResult.onSend
 		
 		function Copy.onSend()
@@ -1149,7 +1173,7 @@ local function ConnectedLibrary(p2)
 	})
 	local LimitSelectAllResult, LimitSelectAllResult2 = limitSelectAll(UseMemoResult3, UseLibraryStringsModuleResult)
 	
-	local function v150()
+	local function v159()
 		-- upvalues: SendBuildExperienceEventModule (upval), UseResult (copy), UseStateResult (copy), Params1 (copy), UseStateResult6 (copy), LimitSelectAllResult (copy), UseMemoResult3 (copy), UseResult10 (copy)
 		SendBuildExperienceEventModule("LIBRARY_ASSET_CLICK", UseResult(), {
 			action = "select_all",
@@ -1204,7 +1228,7 @@ local function ConnectedLibrary(p2)
 			onQueryChanged = if ItemId == nil then UseResult3 else nil,
 			onSearchReset = if ItemId == nil then UseResult4 else nil,
 			selectAllLabel = LimitSelectAllResult2,
-			onSelectAll = if #UseMemoResult3 > 0 then v150 else nil,
+			onSelectAll = if #UseMemoResult3 > 0 then v159 else nil,
 			assetLabel = Title,
 			worldLabel = UseLibraryStringsModuleResult.world,
 			onShowLibrary = OnShowLibrary,

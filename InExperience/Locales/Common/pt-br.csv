@@ -1991,6 +1991,11 @@ Feature.Avatar.Message.LCSortUnequipBody,Gostaria de remover o item?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Nenhum item de maquiagem em camadas equipado. Equipe um item para editar.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Você não aplicou seus ajustes. Tem certeza de que deseja sair?
 Feature.Avatar.Message.LeavingComposerWithoutSave,As alterações feitas não serão salvas se você sair.
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Você só pode selecionar uma expressão e um plano de fundo.
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Um ou mais itens do seu avatar não estão disponíveis publicamente.
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,O fundo selecionado requer o Roblox Plus para ser usado.
+Feature.Avatar.Message.LookApiUnownedBackground,Você não possui o plano de fundo selecionado.
+Feature.Avatar.Message.LookApiUnownedEmote,Você não possui o emote selecionado.
 Feature.Avatar.Message.LooksAvatarSaved,Você sempre pode editar o nome do seu avatar em personalização
 Feature.Avatar.Message.LooksCharacterSaved,Você sempre pode editar o nome do seu personagem em personalização
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,"Erro de rede, tente novamente mais tarde"
@@ -2131,13 +2136,19 @@ Feature.AvatarSwitcher.Message.Unsupported,Esta experiência usa um avatar perso
 Feature.AvatarWorkshop.Action.EditAvatar,Editar avatar
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,Deseja adicionar este avatar aos seus avatares?
+Feature.AvatarWorkshop.Description.PinAvatarToGame,Você usará este avatar toda vez que entrar em {gameName}. Seu avatar de perfil não será alterado.
 Feature.AvatarWorkshop.Heading.AddAvatar,Adicionar avatar?
 Feature.AvatarWorkshop.Heading.Customize,Personalizar
+Feature.AvatarWorkshop.Heading.PinAvatarToGame,Fixar avatar em {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,Seus avatares
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
+Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} fixado em {gameName}
+Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} desafixado de {gameName}
 Feature.AvatarWorkshop.Message.LoadItemsError,Algo deu errado ao carregar seus itens.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,Não foi possível carregar mais itens.
 Feature.AvatarWorkshop.Message.NoItemsOwned,Você ainda não possui nenhum item aqui.
+Feature.AvatarWorkshop.Message.PinAvatarError,Ocorreu um erro desconhecido. O avatar não foi fixado.
+Feature.AvatarWorkshop.Message.UnpinAvatarError,Ocorreu um erro desconhecido. O avatar não foi desafixado.
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,Abra seu navegador externo e tire uma selfie rápida para confirmar que você é humano.
@@ -2440,6 +2451,8 @@ Feature.Build.Label.DeveloperProducts,Produtos do desenvolvedor
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,Resultados fáceis de ler
 Feature.Build.Label.Error,
+Feature.Build.Label.FileSizeKb,{number} KB
+Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Grátis
 Feature.Build.Label.FreeBuildUsage,Limite de uso gratuito da função Criar
@@ -2639,6 +2652,10 @@ Feature.Build.Message.ExpandAudience,Aumente a elegibilidade do seu público no 
 Feature.Build.Message.ExperiencesLoadFailed,Não foi possível carregar as experiências
 Feature.Build.Message.FailedTitle,Houve um erro em {TITLE}
 Feature.Build.Message.FailedWithTitle,Erro: {TITLE}
+Feature.Build.Message.FilePickerGenericError,
+Feature.Build.Message.FileTypesNotSupported,Alguns arquivos não podem ser adicionados. Tente um tipo de arquivo diferente.
+Feature.Build.Message.FilesExceedSizeLimit,Um ou mais arquivos excedem o limite de {size}.
+Feature.Build.Message.FilesTruncated,Adicionamos {count} arquivos. Adicione o restante na sua próxima mensagem.
 Feature.Build.Message.FinishedTitle,{TITLE} concluído
 Feature.Build.Message.FriendsLoadFailed,Não foi possível carregar suas amizades. Tente novamente.
 Feature.Build.Message.GameNotCreated,Seu jogo não foi criado. Tente novamente.
@@ -2646,7 +2663,9 @@ Feature.Build.Message.GamePublishFailed,Não foi possível publicar seu jogo. Te
 Feature.Build.Message.GameShared,Jogo compartilhado
 Feature.Build.Message.GameSharedWith,Jogo compartilhado com {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"Olá, {DISPLAY_NAME}!"
+Feature.Build.Message.ImageModRejected,Algumas imagens vão contra as nossas regras e não podem ser adicionadas.
 Feature.Build.Message.ImageUploadFailed,Não foi possível enviar suas imagens. Tente novamente.
+Feature.Build.Message.ImagesTruncated,Adicionamos {count} imagens. Adicione o restante na sua próxima mensagem.
 Feature.Build.Message.InvalidMessage,Algo deu errado com sua mensagem. Escreva outra e tente novamente.
 Feature.Build.Message.InvitesLoadFailed,Não foi possível carregar os convites
 Feature.Build.Message.LimitBelowSpend,Você já gastou {ALREADY_SPENT} Robux hoje. Defina um limite que seja pelo menos esse valor.
@@ -3924,6 +3943,19 @@ Feature.Home.HeadingFriends,Amizades ({friendCount})
 Feature.Home.Label.HappeningNow,Acontecendo agora
 Feature.Home.PeopleList.ChatWith,Conversar com {username}
 Feature.Home.Robux,
+Feature.InAppBugReporting.Message.AppVersion,Versão: {value}
+Feature.InAppBugReporting.Message.CommentEmptyError,Os detalhes não podem ficar em branco
+Feature.InAppBugReporting.Message.CommentLabel,Descrição do ticket
+Feature.InAppBugReporting.Message.CommentPlaceholder,Forneça detalhes para ajudar a reproduzir o problema.
+Feature.InAppBugReporting.Message.CommentTooShortError,Detalhes devem ter pelo menos {minLength} caracteres de comprimento
+Feature.InAppBugReporting.Message.DeviceName,Dispositivo: {value}
+Feature.InAppBugReporting.Message.MinCharacterCount,{currentCount}/{minCount} mínimo de caracteres
+Feature.InAppBugReporting.Message.Screen,Tela: {value}
+Feature.InAppBugReporting.Message.ScreenshotAnnotation,Captura de tela anexada
+Feature.InAppBugReporting.Message.SystemVersion,Sistema operacional: {value}
+Feature.InAppBugReporting.Message.Title,
+Feature.InAppBugReporting.Message.ToastFailure,Falha no envio do feedback
+Feature.InAppBugReporting.Message.ToastSuccess,Feedback enviado com sucesso
 Feature.InExperienceIntervention.Action.LetUsKnow,Nos informe
 Feature.InExperienceIntervention.Action.Understand,Eu entendo
 Feature.InExperienceIntervention.Description.BeRespectful,"No futuro, siga as regras e trate os outros com respeito."
@@ -4180,7 +4212,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,Há mais Momentos para assistir
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Momento excluído
-Feature.Moments.Label.PostFeedbackModeratedBadge,Moderado
+Feature.Moments.Label.PostFeedbackModeratedBadge,Removido
 Feature.Moments.Label.PostFeedbackPostingBadge,Publicando...
 Feature.Moments.Label.PostFeedbackPostingBody,Isso pode levar um minuto
 Feature.Moments.Label.PostFeedbackPostingSnackbar,"Publicando seu Momento. Mantenha o aplicativo aberto, que vamos enviar uma notificação para você."
@@ -4743,7 +4775,7 @@ Feature.SettingsHub.Label.LoadingFriendsListFailed,"Ocorreu um erro, tente novam
 Feature.SettingsHub.Label.LogoutButton,
 Feature.SettingsHub.Label.LogoutConfirmation,
 Feature.SettingsHub.Label.MethodOfAbuse,Tipo de abuso?
-Feature.SettingsHub.Label.Moderated,
+Feature.SettingsHub.Label.Moderated,Moderado
 Feature.SettingsHub.Label.ModeratedInviteError,O convite da experiência foi moderado e não foi enviado.
 Feature.SettingsHub.Label.Mute,
 Feature.SettingsHub.Label.NoFriendsPageMessage,Adicione amizades para que vocês possam explorar juntos.
@@ -5638,7 +5670,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,Adicionou {exper
 InstantApps.Shortcuts.Label.TryAgain,
 InstantApps.Shortcuts.Label.ViewShortcut,Ver atalho
 Notifications.Moments.Body.MomentPostFailed,
-Notifications.Moments.Body.MomentPostModerated,
+Notifications.Moments.Body.MomentPostModerated,O Momento que você publicou infringiu as regras da nossa comunidade
 Notifications.Moments.Body.MomentPostSuccess,Agora outras pessoas podem assistir e reagir a ele
 Notifications.Moments.Title.MomentPostFailed,O Momento não foi publicado
 Notifications.Moments.Title.MomentPostModerated,

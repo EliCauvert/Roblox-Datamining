@@ -36,6 +36,8 @@ local GetFFlagEnableAppChatInExperienceFunction = require(CorePackages.Workspace
 local GetFFlagChromeCentralizedConfigurationFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagChromeCentralizedConfiguration
 local GetFFlagEnableCrossExpVoiceFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagEnableCrossExpVoice
 local FStringReactSchedulingContext = require(CorePackages.Workspace.Packages.SharedFlags).FStringReactSchedulingContext
+local FFlagInAppBugReporterReportMenuEntry = require(CorePackages.Workspace.Packages.SharedFlags).FFlagInAppBugReporterReportMenuEntry
+local GetFFlagEnableInAppBugReportingFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagEnableInAppBugReporting
 local FFlagFriendsCallingClientGateDEV = require(CorePackages.Workspace.Packages.SharedFlags).FFlagFriendsCallingClientGate_DEV
 local LuaAppEnableToastNotificationsCoreScripts4 = game:DefineFastFlag("LuaAppEnableToastNotificationsCoreScripts4", false)
 local DisableLuobuWarningToast = game:DefineFastFlag("DisableLuobuWarningToast", false)
@@ -156,17 +158,17 @@ if FFlagLuaAppEnableInExperienceDataModelStreamStarter then
 end
 if game:GetEngineFeature("ProtocolLaunchPrivateChannelUpdateCheckEngineFeature") then
 	local ChannelUpdatePrompt = Modules.ChannelUpdatePrompt
-	local Success1, Result1 = pcall(require, ChannelUpdatePrompt)
-	local Result2 = nil
+	local Success, Result = pcall(require, ChannelUpdatePrompt)
+	local v1 = nil
 	
-	if Success1 then
-		Result2 = Result1
+	if Success then
+		v1 = Result
 	else
-		warn("Failure to Start CoreScript module " .. ChannelUpdatePrompt.Name .. ".\n" .. Result1)
-		Result2 = nil
+		warn("Failure to Start CoreScript module " .. ChannelUpdatePrompt.Name .. ".\n" .. Result)
+		v1 = nil
 	end
-	if Result2 then
-		Result2.init()
+	if v1 then
+		v1.init()
 	end
 end
 if not IsViewer and GetFFlagChromeCentralizedConfigurationFunction() then
@@ -178,10 +180,10 @@ if not IsViewer then
 	coroutine.wrap(safeRequire)(Modules.TopBar)
 end
 if FFlagUseUIOverlayForCloudPlay and not IsViewer then
-	local v1 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.InExperienceCloudPlay)
+	local v2 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.InExperienceCloudPlay)
 	
-	if v1 then
-		v1.mountCloudPlayUIOverlay()
+	if v2 then
+		v2.mountCloudPlayUIOverlay()
 	end
 end
 local IsSideSheetEnabledModule = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
@@ -193,16 +195,16 @@ if require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableWhatsNew then
 	coroutine.wrap(safeRequire)(Modules.InGameWhatsNew)
 end
 if require(CorePackages.Workspace.Packages.SharedFlags).FFlagAppNavMyStatsTab then
-	local v2 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.BuildExperiencePlaytestLaunch.BuildModeLaunch)
-	local v3 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.BuildExperience)
-	local HasBuildMode = v3 and (v2 and v2:hasBuildMode())
+	local v3 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.BuildExperiencePlaytestLaunch.BuildModeLaunch)
+	local v4 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.BuildExperience)
+	local HasBuildMode = v4 and (v3 and v3:hasBuildMode())
 	
-	if v3 then
-		v3.mountCreatorAgentResumeToastReceiver(HasBuildMode == true)
+	if v4 then
+		v4.mountCreatorAgentResumeToastReceiver(HasBuildMode == true)
 	end
-	if v3 and HasBuildMode and not IsViewer then
+	if v4 and HasBuildMode and not IsViewer then
 		game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.Chat, false)
-		v3.mountChatSheet(if require(CorePackages.Workspace.Packages.SharedFlags).FFlagBuildExperienceInGameCaptureToChat then {
+		v4.mountChatSheet(if require(CorePackages.Workspace.Packages.SharedFlags).FFlagBuildExperienceInGameCaptureToChat then {
 			takeCapture = function(p1)
 				-- upvalues: RobloxGui (copy)
 				require(RobloxGui.Modules.Captures.CapturesApp).takeCapture(p1)
@@ -211,10 +213,10 @@ if require(CorePackages.Workspace.Packages.SharedFlags).FFlagAppNavMyStatsTab th
 	end
 end
 if FFlagTopBarRefactor then
-	local v4 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.InExperienceOverlay)
+	local v5 = coroutine.wrap(safeRequire)(CorePackages.Workspace.Packages.InExperienceOverlay)
 	
-	if v4 then
-		v4.createOverlay()
+	if v5 then
+		v5.createOverlay()
 	end
 end
 if game:GetEngineFeature("LuobuModerationStatus") then
@@ -268,27 +270,27 @@ coroutine.wrap(safeRequire)(RobloxGui.Modules.PlayerList.PlayerListManager)
 
 if FFlagEdpGameLeavePromptsPassIsCoplaySession then
 	local CoplaySessionReporter = RobloxGui.Modules.PlayerList.CoplaySessionReporter
-	local Success2, Result3 = pcall(require, CoplaySessionReporter)
-	local v5 = nil
+	local Success1, Result1 = pcall(require, CoplaySessionReporter)
+	local Result3 = nil
 	
-	if Success2 then
-		v5 = Result3
+	if Success1 then
+		Result3 = Result1
 	else
-		warn("Failure to Start CoreScript module " .. CoplaySessionReporter.Name .. ".\n" .. Result3)
-		v5 = nil
+		warn("Failure to Start CoreScript module " .. CoplaySessionReporter.Name .. ".\n" .. Result1)
+		Result3 = nil
 	end
-	if v5 then
+	if Result3 then
 		task.spawn(function()
-			-- upvalues: v5 (copy)
-			v5.getDefault().start()
+			-- upvalues: Result3 (copy)
+			Result3.getDefault().start()
 		end)
 	end
 end
-local Success3, Result4 = pcall(function()
+local Success2, Result2 = pcall(function()
 	return UserSettings():IsUserFeatureEnabled("UserRoactBubbleChatBeta")
 end)
 
-if game:GetEngineFeature("EnableBubbleChatFromChatService") or Success3 and Result4 then
+if game:GetEngineFeature("EnableBubbleChatFromChatService") or Success2 and Result2 then
 	ScriptContext:AddCoreScriptLocal("CoreScripts/PlayerBillboards", RobloxGui)
 end
 coroutine.wrap(function()
@@ -316,6 +318,9 @@ coroutine.wrap(safeRequire)(Modules.ExperienceEvents.ExperienceEventsApp)
 if PlayerFeedbackEnabledEngineFeature then
 	coroutine.wrap(safeRequire)(Modules.PlayerFeedback)
 end
+if FFlagInAppBugReporterReportMenuEntry and GetFFlagEnableInAppBugReportingFunction() then
+	coroutine.wrap(safeRequire)(Modules.Settings.InExpBugReportPolicyWatcher)
+end
 coroutine.wrap(safeRequire)(Modules.Groups.GroupsApp)
 coroutine.wrap(safeRequire)(Modules.AvatarGeneration.SelfieConsent)
 
@@ -327,17 +332,17 @@ ScriptContext:AddCoreScriptLocal("CoreScripts/FriendPlayerPrompt", RobloxGui)
 
 if EnablePromptAgeCheckListener then
 	local PromptAgeCheckHandler = Modules.PromptAgeCheckHandler
-	local Success, Result = pcall(require, PromptAgeCheckHandler)
-	local Result5 = nil
+	local Success3, Result4 = pcall(require, PromptAgeCheckHandler)
+	local v6 = nil
 	
-	if Success then
-		Result5 = Result
+	if Success3 then
+		v6 = Result4
 	else
-		warn("Failure to Start CoreScript module " .. PromptAgeCheckHandler.Name .. ".\n" .. Result)
-		Result5 = nil
+		warn("Failure to Start CoreScript module " .. PromptAgeCheckHandler.Name .. ".\n" .. Result4)
+		v6 = nil
 	end
-	if Result5 then
-		Result5.init()
+	if v6 then
+		v6.init()
 	end
 end
 ScriptContext:AddCoreScriptLocal("CoreScripts/AvatarContextMenu", RobloxGui)
@@ -510,16 +515,16 @@ end)()
 
 if game:GetEngineFeature("EnableLuaAdPlayer") then
 	local AdPlayer = CorePackages.Workspace.Packages.AdPlayer
-	local Success4, Result6 = pcall(require, AdPlayer)
-	local Result7 = nil
+	local Success4, Result5 = pcall(require, AdPlayer)
+	local v7 = nil
 	
 	if Success4 then
-		Result7 = Result6
+		v7 = Result5
 	else
-		warn("Failure to Start CoreScript module " .. AdPlayer.Name .. ".\n" .. Result6)
-		Result7 = nil
+		warn("Failure to Start CoreScript module " .. AdPlayer.Name .. ".\n" .. Result5)
+		v7 = nil
 	end
-	Result7.init()
+	v7.init()
 end
 if game:GetEngineFeature("EnableVoiceAttention") then
 	ScriptContext:AddCoreScriptLocal("CoreScripts/VoiceAttention", script.Parent)

@@ -8,7 +8,6 @@ local Url = require(CorePackages.Workspace.Packages.Http).Url
 local _ = require(CorePackages.Packages.LuauPolyfill)
 local _ = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy)
 local Formatted = string.format("https://develop.%s", Url.DOMAIN)
-local AXEnableIaBRbxClientFeature = game:DefineFastFlag("AXEnableIaBRbxClientFeature", false)
 local InspectAndBuyFeature = game:DefineFastString("InspectAndBuyFeature", "InspectAndBuy")
 
 local function _(Options, p1, p2, p3)
@@ -39,11 +38,10 @@ local function _(Options, p1, p2, p3)
 end
 
 local function createYieldingPromise(Options, p1)
-	-- upvalues: AXEnableIaBRbxClientFeature (copy), InspectAndBuyFeature (copy), PromiseModule (copy), HttpService (copy)
-	if AXEnableIaBRbxClientFeature then
-		Options.Headers = Options.Headers or {}
-		Options.Headers["rbx-client-feature"] = InspectAndBuyFeature
-	end
+	-- upvalues: InspectAndBuyFeature (copy), PromiseModule (copy), HttpService (copy)
+	Options.Headers = Options.Headers or {}
+	Options.Headers["rbx-client-feature"] = InspectAndBuyFeature
+	
 	return PromiseModule.new(function(Callback1, Callback)
 		-- upvalues: Options (copy), p1 (copy), HttpService (upval)
 		coroutine.wrap(function()

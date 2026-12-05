@@ -7,14 +7,13 @@ local EnumsModule = require(UserList.Common.Enums)
 local TextKeysModule = require(UserList.Common.TextKeys)
 local FriendingActionsModule = require(UserList.Cta.friendingActions)
 local FriendsStoreChallengeNetworkModule = require(UserList.Networking.friendsStoreChallengeNetwork)
-local FFlagEnableFriendsStoreChallengeInterceptor = require(Parent.SharedFlags).FFlagEnableFriendsStoreChallengeInterceptor
 local Requests = DataHydrationModule.Friends.Requests
 local FriendsStore = DataHydrationModule.Friends.FriendsStore
 local ButtonTypes = EnumsModule.ButtonTypes
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), FriendingActionsModule (copy), ButtonTypes (copy), Requests (copy), FFlagEnableFriendsStoreChallengeInterceptor (copy), FriendsStoreChallengeNetworkModule (copy), FriendsStore (copy)
+	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), FriendingActionsModule (copy), ButtonTypes (copy), Requests (copy), FriendsStoreChallengeNetworkModule (copy), FriendsStore (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		friendRequestSent = TextKeysModule.FriendRequestSent,
 		friendAdded = TextKeysModule.FriendAdded,
@@ -34,7 +33,7 @@ return function(p1)
 	local FriendshipOriginSourceType = p1.friendshipOriginSourceType
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: ShowToastFunction (copy), FriendingActionsModule (upval), UseLocalizationResult (copy), ButtonTypes (upval), Requests (upval), FriendshipOriginSourceType (copy), FFlagEnableFriendsStoreChallengeInterceptor (upval), FriendsStoreChallengeNetworkModule (upval), FriendsStore (upval)
+		-- upvalues: ShowToastFunction (copy), FriendingActionsModule (upval), UseLocalizationResult (copy), ButtonTypes (upval), Requests (upval), FriendshipOriginSourceType (copy), FriendsStoreChallengeNetworkModule (upval), FriendsStore (upval)
 		local function handleResult(Promise, FriendAdded, AcceptOrDeclineError, Callback)
 			-- upvalues: ShowToastFunction (upval), FriendingActionsModule (upval), UseLocalizationResult (upval)
 			return Promise:andThen(function()
@@ -54,8 +53,8 @@ return function(p1)
 		
 		return {
 			[ButtonTypes.Add] = function(p2, p3)
-				-- upvalues: Requests (upval), FriendshipOriginSourceType (upval), FFlagEnableFriendsStoreChallengeInterceptor (upval), FriendsStoreChallengeNetworkModule (upval), handleResult (copy), UseLocalizationResult (upval)
-				return handleResult(Requests.RequestFriendshipFromUserId(p2, FriendshipOriginSourceType, if FFlagEnableFriendsStoreChallengeInterceptor then FriendsStoreChallengeNetworkModule else nil), UseLocalizationResult.friendRequestSent, UseLocalizationResult.defaultFriendingError, p3)
+				-- upvalues: Requests (upval), FriendshipOriginSourceType (upval), FriendsStoreChallengeNetworkModule (upval), handleResult (copy), UseLocalizationResult (upval)
+				return handleResult(Requests.RequestFriendshipFromUserId(p2, FriendshipOriginSourceType, FriendsStoreChallengeNetworkModule), UseLocalizationResult.friendRequestSent, UseLocalizationResult.defaultFriendingError, p3)
 			end,
 			[ButtonTypes.Accept] = function(p2, p3)
 				-- upvalues: FriendsStore (upval), handleResult (copy), UseLocalizationResult (upval)

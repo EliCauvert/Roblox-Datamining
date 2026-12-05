@@ -5,16 +5,18 @@ local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
+local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
+local SuggestedContentRatingCardContainerModule = if FFlagBuildExperienceSuggestedContentRatingModule then require(BuildExperience.Components.SuggestedContentRatingCard.SuggestedContentRatingCardContainer) else nil
 local BuildMaturityBannerModule = require(BuildExperience.Components.GameConfigurations.BuildMaturityBanner.BuildMaturityBanner)
 local GameConfigurationListModule = require(BuildExperience.Components.GameConfigurations.GameConfigurationList.GameConfigurationList)
 local View = FoundationModule.View
 local IconName = FoundationModule.Enums.IconName
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildCheckGamePermissionsModule (copy), IconName (copy), ReactModule (copy), View (copy), GameConfigurationListModule (copy), BuildMaturityBannerModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), LocalizationStringsModule (copy), FFlagBuildCheckGamePermissionsModule (copy), IconName (copy), ReactModule (copy), View (copy), GameConfigurationListModule (copy), SuggestedContentRatingCardContainerModule (copy), BuildMaturityBannerModule (copy)
 	local TestId = p1.testId or "game-configuration-content"
 	local UseLocalizationResult = UseLocalizationFunction({
-		contentBody = LocalizationStringsModule.PUBLISH_CONTENT_BODY,
+		contentBody = if FFlagBuildExperienceSuggestedContentRatingModule then LocalizationStringsModule.PUBLISH_SUGGESTED_RATING_CONTENT_BODY else LocalizationStringsModule.PUBLISH_CONTENT_BODY,
 		contentMaturity = LocalizationStringsModule.PUBLISH_CONTENT_MATURITY,
 		contentTitle = LocalizationStringsModule.PUBLISH_CONTENT_TITLE,
 		gameDetails = LocalizationStringsModule.GAME_CONFIGURATION_GAME_DETAILS,
@@ -107,6 +109,10 @@ return function(p1)
 				title = ContentTitle,
 				body = ContentBody,
 				rows = Rows1,
+				beforeRows = if FFlagBuildExperienceSuggestedContentRatingModule and p1.suggestedRatingUniverseId ~= nil and not IsEditDisabled then ReactModule.createElement(SuggestedContentRatingCardContainerModule, {
+					layoutOrder = 2,
+					universeId = p1.suggestedRatingUniverseId
+				}) else nil,
 				onRowActivated = p1.onRowActivated,
 				testId = `{TestId}-content`
 			}),

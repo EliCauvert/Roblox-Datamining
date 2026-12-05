@@ -1,11 +1,28 @@
-﻿local CreateSignalFunction = require(script:FindFirstAncestor("Moments").Parent.Signals).createSignal
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
+local FFlagMomentsStatsDeepLink = require(Parent.SharedFlags).FFlagMomentsStatsDeepLink
+local CreateSignalFunction = require(Parent.Signals).createSignal
 
 return function()
-	-- upvalues: CreateSignalFunction (copy)
+	-- upvalues: CreateSignalFunction (copy), FFlagMomentsStatsDeepLink (copy)
 	local Signal, Signal2 = CreateSignalFunction(nil)
 	local Signal1, Signal2_1 = CreateSignalFunction(nil)
 	local Signal3, Signal2_2 = CreateSignalFunction(nil)
 	
+	local function GetPendingStatsFeedItemId(_)
+		return nil
+	end
+	
+	local function SetPendingStatsFeedItemId(_) end
+	
+	if FFlagMomentsStatsDeepLink then
+		local Signal2_3
+		GetPendingStatsFeedItemId, Signal2_3 = CreateSignalFunction(nil)
+		
+		SetPendingStatsFeedItemId = function(p1)
+			-- upvalues: Signal2_3 (copy)
+			Signal2_3(p1)
+		end
+	end
 	return {
 		getDeepLinkedMomentId = Signal,
 		getDeepLinkedMomentTargetIdType = Signal1,
@@ -56,6 +73,18 @@ return function()
 				Signal2_2(nil)
 				
 				return { commentId = SignalResult.commentId }
+			end
+		end,
+		getPendingStatsFeedItemId = GetPendingStatsFeedItemId,
+		setPendingStatsFeedItemId = SetPendingStatsFeedItemId,
+		takeStatsTarget = function(p1): boolean
+			-- upvalues: GetPendingStatsFeedItemId (ref), SetPendingStatsFeedItemId (ref)
+			if GetPendingStatsFeedItemId(false) == p1 then
+				SetPendingStatsFeedItemId(nil)
+				
+				return true
+			else
+				return false
 			end
 		end
 	}

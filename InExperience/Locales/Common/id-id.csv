@@ -620,8 +620,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,"Tidak lama lagi, Roblox tidak akan lagi mendukung iOS 13. Upgrade perangkatmu ke iOS 14 atau yang lebih baru untuk terus bermain di Roblox."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,"Tidak lama lagi, Roblox tidak akan mendukung iOS {currentOsVersion} lagi. Upgrade perangkatmu ke iOS {minimumOsVersion} atau yang lebih baru untuk terus bermain."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,"Mulai 5 Juni 2026, Roblox tidak akan lagi mendukung iOS 13. Upgrade perangkatmu ke iOS 14 atau yang lebih baru untuk terus bermain di Roblox."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"Mulai {date}, Roblox tidak akan mendukung iOS {currentOsVersion} lagi. Upgrade perangkatmu ke iOS {minimumOsVersion} atau yang lebih baru untuk terus bermain."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox tidak lagi mendukung iOS 13. Upgrade perangkatmu ke iOS 14 atau yang lebih baru untuk terus bermain di Roblox.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox tidak mendukung iOS {currentOsVersion} lagi. Upgrade perangkatmu ke iOS {minimumOsVersion} atau yang lebih baru untuk terus bermain.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,Instal dan mainkan Roblox untuk PlayStation®5 yang baru dirilis. Roblox untuk PlayStation®4 tidak akan tersedia untuk pemain di PlayStation®5 mulai {date}.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox kini tersedia untuk PlayStation®5
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,"Roblox versi PlayStation®4 tidak lagi didukung di PlayStation®5. Untuk terus bermain, download aplikasi Roblox baru untuk PlayStation®5."
@@ -637,6 +640,7 @@ CommonUI.UserAgreements.Popup.Agreement.TransferPersonalInformationPolicy,Transf
 CommonUI.UserAgreements.Popup.DefaultAgreementTitle,Persetujuan Terbaru
 CommonUI.UserAgreements.Popup.TitleOnWebview,
 CoreScripts.Ads.Action.Close,
+CoreScripts.Ads.Action.GoAdFree,Beralih ke bebas iklan
 CoreScripts.Ads.Action.Watch,Tonton
 CoreScripts.Ads.ImmersiveBrandedAds.WhyThisAd,Iklan yang tidak dipersonalisasi ini bisa dilihat oleh pengguna dalam pengalaman virtual ini. {AdvertiserName} adalah Pengiklan dan telah membayar iklan ini.
 CoreScripts.Ads.Label.IllegalContentReportingLink,Laporkan konten ilegal atau konten yang berbahaya bagi anak-anak
@@ -646,6 +650,7 @@ CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox tidak menggunakan inf
 CoreScripts.Ads.Label.InappropriateAd,Iklan Tidak Pantas
 CoreScripts.Ads.Label.InterstitialAdDisclosure,"Kamu melihat iklan ini berdasarkan faktor yang tidak dipersonalisasi yang mungkin mencakup info perangkat, lokasi, dan usia untuk menayangkan konten yang sesuai untukmu. Untuk mengubah Preferensi Iklanmu, buka halaman ""Privasi & Kedewasaan Konten"" di pengaturan akun."
 CoreScripts.Ads.Label.InterstitialAdPaidForBy,Sponsor ini dibayar oleh {PayerName}.
+CoreScripts.Ads.Label.InterstitialEndCardAutoJoin,Gabung otomatis ke game dalam {RBX_NUMBER} detik
 CoreScripts.Ads.Label.InterstitialLeaveWarning,Tindakan ini mungkin akan memutus koneksimu dari pengalaman virtual saat ini dan mencegahmu bergabung kembali ke server yang sama dengan temanmu nanti.
 CoreScripts.Ads.Label.ReportAd,Laporkan Iklan
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,Ini adalah tes iklan. Iklan sebenarnya akan ditampilkan di pengalaman virtualmu.
@@ -1986,6 +1991,11 @@ Feature.Avatar.Message.LCSortUnequipBody,Kamu ingin melepaskan item?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Tidak Ada Item Makeup Berlapis yang Dipakai. Pakai Item untuk Mengedit.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Penyesuaian belum diterapkan. Kamu yakin ingin keluar?
 Feature.Avatar.Message.LeavingComposerWithoutSave,Perubahan yang kamu buat tidak akan disimpan jika kamu keluar.
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Kamu hanya bisa memilih 1 emote dan 1 latar belakang.
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Satu atau beberapa item di avatarmu tidak tersedia untuk umum.
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,Latar belakang yang dipilih memerlukan Roblox Plus untuk dapat digunakan.
+Feature.Avatar.Message.LookApiUnownedBackground,Kamu tidak memiliki latar belakang yang dipilih.
+Feature.Avatar.Message.LookApiUnownedEmote,Kamu tidak memiliki emote yang dipilih.
 Feature.Avatar.Message.LooksAvatarSaved,Kamu bisa mengedit nama avatarmu kapan saja di kustomisasi
 Feature.Avatar.Message.LooksCharacterSaved,Kamu selalu dapat mengedit nama karaktermu di kustomisasi
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,Eror jaringan. Coba lagi nanti.
@@ -2126,13 +2136,19 @@ Feature.AvatarSwitcher.Message.Unsupported,Pengalaman virtual ini menggunakan av
 Feature.AvatarWorkshop.Action.EditAvatar,Edit avatar
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,Tambahkan avatar ini ke avatarmu?
+Feature.AvatarWorkshop.Description.PinAvatarToGame,Kamu akan menggunakan avatar ini setiap kali bergabung ke {gameName}. Avatar profilmu tidak akan berubah.
 Feature.AvatarWorkshop.Heading.AddAvatar,Tambahkan avatar?
 Feature.AvatarWorkshop.Heading.Customize,Sesuaikan
+Feature.AvatarWorkshop.Heading.PinAvatarToGame,Sematkan avatar ke {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,Avatarmu
 Feature.AvatarWorkshop.Label.DefaultAvatarName,Avatar saya
+Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} disematkan ke {gameName}
+Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} dilepas dari {gameName}
 Feature.AvatarWorkshop.Message.LoadItemsError,Terjadi kesalahan saat me-load item-mu.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,Tidak dapat me-load item lainnya.
 Feature.AvatarWorkshop.Message.NoItemsOwned,Kamu belum memiliki item apa pun di sini.
+Feature.AvatarWorkshop.Message.PinAvatarError,Terjadi kesalahan yang tidak diketahui. Avatar tidak disematkan.
+Feature.AvatarWorkshop.Message.UnpinAvatarError,Terjadi kesalahan yang tidak diketahui. Avatar tidak dilepas.
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,Buka browser eksternal dan ambil swafoto cepat untuk mengonfirmasi bahwa kamu adalah manusia.
@@ -2435,6 +2451,8 @@ Feature.Build.Label.DeveloperProducts,Produk developer
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,Hasil yang mudah dibaca
 Feature.Build.Label.Error,Kesalahan
+Feature.Build.Label.FileSizeKb,{number} KB
+Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Gratis
 Feature.Build.Label.FreeBuildUsage,Penggunaan Build gratis
@@ -2634,6 +2652,10 @@ Feature.Build.Message.ExpandAudience,Perluas kelayakan audiensmu di Pusat Kreato
 Feature.Build.Message.ExperiencesLoadFailed,Tidak dapat me-load pengalaman virtual
 Feature.Build.Message.FailedTitle,{TITLE} Gagal
 Feature.Build.Message.FailedWithTitle,Gagal: {TITLE}
+Feature.Build.Message.FilePickerGenericError,
+Feature.Build.Message.FileTypesNotSupported,Beberapa file tidak dapat ditambahkan. Coba tipe file lain.
+Feature.Build.Message.FilesExceedSizeLimit,Satu atau beberapa file melebihi batas {size}.
+Feature.Build.Message.FilesTruncated,Kami menambahkan {count} file. Tambahkan sisanya di pesanmu berikutnya.
 Feature.Build.Message.FinishedTitle,{TITLE} Selesai
 Feature.Build.Message.FriendsLoadFailed,Tidak dapat me-load teman. Coba lagi.
 Feature.Build.Message.GameNotCreated,Game-mu gagal dibuat. Coba lagi.
@@ -2641,7 +2663,9 @@ Feature.Build.Message.GamePublishFailed,Game-mu tidak dapat dipublikasikan. Coba
 Feature.Build.Message.GameShared,Game telah dibagikan
 Feature.Build.Message.GameSharedWith,Game dibagikan kepada {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"Hai, {DISPLAY_NAME}"
+Feature.Build.Message.ImageModRejected,Beberapa gambar bertentangan dengan aturan kami dan tidak dapat ditambahkan.
 Feature.Build.Message.ImageUploadFailed,Gambar-mu tidak dapat di-upload. Coba lagi.
+Feature.Build.Message.ImagesTruncated,Kami menambahkan {count} gambar. Tambahkan sisanya di pesanmu berikutnya.
 Feature.Build.Message.InvalidMessage,"Terjadi kesalahan pada pesanmu. Edit pesan, lalu coba lagi."
 Feature.Build.Message.InvitesLoadFailed,Tidak dapat me-load undangan
 Feature.Build.Message.LimitBelowSpend,Kamu sudah menghabiskan {ALREADY_SPENT} Robux hari ini. Tetapkan batas setidaknya sebesar jumlah tersebut.
@@ -3917,6 +3941,19 @@ Feature.Home.HeadingFriends,Teman ({friendCount})
 Feature.Home.Label.HappeningNow,Berlangsung sekarang
 Feature.Home.PeopleList.ChatWith,Chat dengan {username}
 Feature.Home.Robux,
+Feature.InAppBugReporting.Message.AppVersion,Build: {value}
+Feature.InAppBugReporting.Message.CommentEmptyError,Detail tidak boleh kosong
+Feature.InAppBugReporting.Message.CommentLabel,Deskripsi Tiket
+Feature.InAppBugReporting.Message.CommentPlaceholder,Berikan detail untuk membantu mereproduksi masalah.
+Feature.InAppBugReporting.Message.CommentTooShortError,Panjang detail minimal {minLength} karakter
+Feature.InAppBugReporting.Message.DeviceName,Perangkat: {value}
+Feature.InAppBugReporting.Message.MinCharacterCount,{currentCount}/{minCount} karakter minimum
+Feature.InAppBugReporting.Message.Screen,Layar: {value}
+Feature.InAppBugReporting.Message.ScreenshotAnnotation,Screenshot Terlampir
+Feature.InAppBugReporting.Message.SystemVersion,OS: {value}
+Feature.InAppBugReporting.Message.Title,
+Feature.InAppBugReporting.Message.ToastFailure,Pengiriman masukan gagal
+Feature.InAppBugReporting.Message.ToastSuccess,Masukan berhasil dikirim
 Feature.InExperienceIntervention.Action.LetUsKnow,Beri tahu kami
 Feature.InExperienceIntervention.Action.Understand,Saya mengerti
 Feature.InExperienceIntervention.Description.BeRespectful,"Di masa mendatang, ikuti peraturan dan hormati pengguna lain."
@@ -4173,7 +4210,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,Ada lebih banyak Moment untuk di
 Feature.Moments.Label.Overview,Ikhtisar
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment dihapus
-Feature.Moments.Label.PostFeedbackModeratedBadge,Dimoderasi
+Feature.Moments.Label.PostFeedbackModeratedBadge,
 Feature.Moments.Label.PostFeedbackPostingBadge,Memosting...
 Feature.Moments.Label.PostFeedbackPostingBody,Ini mungkin membutuhkan waktu satu menit
 Feature.Moments.Label.PostFeedbackPostingSnackbar,"Moment-mu sedang diposting. Tetap buka aplikasi, dan kami akan memberitahumu"
@@ -4445,6 +4482,8 @@ Feature.Profile.Label.DisplayNameFailed,Nama display tidak dapat disimpan. Coba 
 Feature.Profile.Label.DisplayNameModalCaption,Nama display kamu hanya dapat diubah satu kali dalam 7 hari.
 Feature.Profile.Label.DisplayNameTooShort,Nama display harus terdiri dari minimum 3 karakter.
 Feature.Profile.Label.EditBackground,Edit Latar Belakang
+Feature.Profile.Label.InsigniaRobloxAdmin,Admin Roblox
+Feature.Profile.Label.InsigniaVerified,Terverifikasi
 Feature.Profile.Label.IsMakingGameIn,sedang membuat game di
 Feature.Profile.Label.IsMakingGameInBuild,sedang membuat game di Build
 Feature.Profile.Label.NoBioYet,Belum ada bio
@@ -4735,7 +4774,7 @@ Feature.SettingsHub.Label.LoadingFriendsListFailed,
 Feature.SettingsHub.Label.LogoutButton,Log out
 Feature.SettingsHub.Label.LogoutConfirmation,Kamu yakin ingin log out?
 Feature.SettingsHub.Label.MethodOfAbuse,Tipe Penyalahgunaan?
-Feature.SettingsHub.Label.Moderated,
+Feature.SettingsHub.Label.Moderated,Dimoderasi
 Feature.SettingsHub.Label.ModeratedInviteError,Undangan pengalaman virtual dimoderasi dan tidak terkirim.
 Feature.SettingsHub.Label.Mute,
 Feature.SettingsHub.Label.NoFriendsPageMessage,Tambahkan teman agar kamu dapat menjelajah bersama.
@@ -5630,7 +5669,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,Berhasil menamba
 InstantApps.Shortcuts.Label.TryAgain,
 InstantApps.Shortcuts.Label.ViewShortcut,Lihat Pintasan
 Notifications.Moments.Body.MomentPostFailed,"Terjadi kesalahan, coba lagi nanti"
-Notifications.Moments.Body.MomentPostModerated,
+Notifications.Moments.Body.MomentPostModerated,Moment yang kamu posting melanggar peraturan komunitas kami
 Notifications.Moments.Body.MomentPostSuccess,Sekarang orang lain bisa menontonnya dan memberi reaksi
 Notifications.Moments.Title.MomentPostFailed,Moment tidak diposting
 Notifications.Moments.Title.MomentPostModerated,

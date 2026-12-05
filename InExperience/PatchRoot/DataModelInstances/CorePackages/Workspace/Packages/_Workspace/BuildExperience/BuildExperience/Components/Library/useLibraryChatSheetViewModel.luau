@@ -5,6 +5,8 @@ local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local UseChatPlaytestFooterModule = require(BuildExperience.Chat.useChatPlaytestFooter)
 local UseChatSessionCoreModule = require(BuildExperience.Chat.useChatSessionCore)
+local UseDictationTelemetryGranularityModule = require(BuildExperience.Components.Chat.useDictationTelemetryGranularity)
+local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local _ = require(BuildExperience.Components.ChatSheet.ChatSheetView)
 local _ = require(BuildExperience.Components.ChatSheet.useChatSheetViewModel)
 local GetAssistantBuildStoreModule = require(BuildExperience.Stores.GetAssistantBuildStore)
@@ -24,7 +26,7 @@ local UseChatSheetFundingRecoveryModule = require(BuildExperience.Components.Cha
 local function noop() end
 
 return function(p1)
-	-- upvalues: noop (copy), SignalsReactModule (copy), GetAssistantBuildStoreModule (copy), GetCreatorAgentResumeStoreModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseChatSessionCoreModule (copy), GetLibraryStoreModule (copy), UseChatPlaytestFooterModule (copy), FFlagBuildExperienceModelPickerModule (copy), UseBuildModelSelectionModule (copy), UseLibraryChatComposerModule (copy), ReactModule (copy), ChatTypesModule (copy), UseChatSheetFundingRecoveryModule (copy), FoundationModule (copy), FFlagBuildExperienceAnswerFormModule (copy)
+	-- upvalues: noop (copy), SignalsReactModule (copy), GetAssistantBuildStoreModule (copy), GetCreatorAgentResumeStoreModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseChatSessionCoreModule (copy), GetLibraryStoreModule (copy), UseChatPlaytestFooterModule (copy), FFlagBuildExperienceModelPickerModule (copy), UseBuildModelSelectionModule (copy), UseLibraryChatComposerModule (copy), ReactModule (copy), ChatTypesModule (copy), UseChatSheetFundingRecoveryModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), FoundationModule (copy), FFlagBuildExperienceAnswerFormModule (copy)
 	local OnClose = p1.onClose or noop
 	local NoIsOpen = p1.isOpen == nil or p1.isOpen
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetAssistantBuildStoreModule().getIsDisabled)
@@ -84,6 +86,8 @@ return function(p1)
 	local SendMessageFunction = UseChatSessionCoreModuleResult.sendMessage
 	
 	return {
+		dictationSurface = if FFlagBuildExperienceComposerDictationModule then "library_sheet" else nil,
+		getDictationTelemetryGranularity = if FFlagBuildExperienceComposerDictationModule then UseDictationTelemetryGranularityModule(UniverseId, p1.placeId or CurrentExperienceProjectModule.placeId, UseChatSessionCoreModuleResult.currentSessionId or p1.sessionId) else nil,
 		isOpen = NoIsOpen,
 		creatorCreditRecovery = if FFlagBuildExperienceModelPickerModule then UseChatSheetFundingRecoveryModule(UseChatSessionCoreModuleResult, UseBuildModelSelectionModuleResult, UniverseId, p1.placeId or CurrentExperienceProjectModule.placeId, p1.sessionId, NoIsOpen) else nil,
 		onClose = OnClose,

@@ -1974,6 +1974,11 @@ Feature.Avatar.Message.LCSortUnequipBody,คุณต้องการถอด
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,ไม่ได้ใส่ไอเท็มแต่งหน้าซ้อนชั้น โปรดใส่ไอเท็มเพื่อเริ่มแก้ไข
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,คุณยังไม่ได้ใช้การปรับแต่งของคุณ คุณแน่ใจหรือไม่ว่าคุณต้องการออก?
 Feature.Avatar.Message.LeavingComposerWithoutSave,การเปลี่ยนแปลงที่คุณดำเนินการจะไม่ได้รับการบันทึกหากคุณออกจากหน้านี้
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,คุณเลือกได้เพียงท่าทางเดียวและพื้นหลังเดียว
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,มีไอเท็มในอวาตาร์ของคุณอย่างน้อยหนึ่งรายการที่ไม่ได้เผยแพร่สู่สาธารณะ
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,ต้องเป็นสมาชิก Roblox Plus จึงจะใช้พื้นหลังที่เลือกได้
+Feature.Avatar.Message.LookApiUnownedBackground,คุณไม่ได้เป็นเจ้าของพื้นหลังที่เลือก
+Feature.Avatar.Message.LookApiUnownedEmote,คุณไม่ได้เป็นเจ้าของท่าทางที่เลือก
 Feature.Avatar.Message.LooksAvatarSaved,คุณสามารถแก้ไขชื่ออวาตาร์ได้เสมอในการปรับแต่ง
 Feature.Avatar.Message.LooksCharacterSaved,คุณสามารถแก้ไขชื่อตัวละครของคุณได้เสมอในการปรับแต่ง
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,เกิดข้อผิดพลาดกับเครือข่าย โปรดลองอีกครั้งในภายหลัง
@@ -2114,13 +2119,19 @@ Feature.AvatarSwitcher.Message.Unsupported,ประสบการณ์นี�
 Feature.AvatarWorkshop.Action.EditAvatar,แก้ไขอวาตาร์
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,เพิ่มอวาตาร์นี้ไปยังอวาตาร์ของคุณไหม?
+Feature.AvatarWorkshop.Description.PinAvatarToGame,คุณจะใช้อวาตาร์นี้ทุกครั้งที่เข้าร่วม {gameName} ส่วนอวาตาร์ของโปรไฟล์คุณจะไม่เปลี่ยนแปลง
 Feature.AvatarWorkshop.Heading.AddAvatar,เพิ่มอวาตาร์ไหม?
 Feature.AvatarWorkshop.Heading.Customize,ปรับแต่ง
+Feature.AvatarWorkshop.Heading.PinAvatarToGame,ปักหมุดอวาตาร์ไว้ที่ {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,อวาตาร์ของคุณ
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
+Feature.AvatarWorkshop.Message.AvatarPinned,ปักหมุด {avatarName} ไว้ที่ {gameName} แล้ว
+Feature.AvatarWorkshop.Message.AvatarUnpinned,เลิกปักหมุด {avatarName} จาก {gameName} แล้ว
 Feature.AvatarWorkshop.Message.LoadItemsError,มีบางอย่างผิดปกติขณะโหลดไอเท็มของคุณ
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,ไม่สามารถโหลดไอเท็มเพิ่มเติมได้
 Feature.AvatarWorkshop.Message.NoItemsOwned,คุณยังไม่ได้เป็นเจ้าของไอเท็มไหนในหมวดนี้เลย
+Feature.AvatarWorkshop.Message.PinAvatarError,เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ ยังปักหมุดอวาตาร์ไม่ได้
+Feature.AvatarWorkshop.Message.UnpinAvatarError,เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ ยังเลิกปักหมุดอวาตาร์ไม่ได้
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,เปิดเบราว์เซอร์ภายนอกและถ่ายเซลฟี่แบบง่ายๆ เพื่อยืนยันว่าคุณเป็นมนุษย์
@@ -2423,6 +2434,8 @@ Feature.Build.Label.DeveloperProducts,
 Feature.Build.Label.Done,เสร็จ
 Feature.Build.Label.EasyPerformanceReport,ดูผลโฆษณาได้ง่าย
 Feature.Build.Label.Error,
+Feature.Build.Label.FileSizeKb,{number} KB
+Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,ฟรี
 Feature.Build.Label.FreeBuildUsage,โควต้าการใช้งาน Build ฟรี
@@ -2622,6 +2635,10 @@ Feature.Build.Message.ExpandAudience,ขยายคุณสมบัติข�
 Feature.Build.Message.ExperiencesLoadFailed,ไม่สามารถโหลดประสบการณ์ได้
 Feature.Build.Message.FailedTitle,{TITLE}ไม่สำเร็จ
 Feature.Build.Message.FailedWithTitle,ไม่สำเร็จ: {TITLE}
+Feature.Build.Message.FilePickerGenericError,เกิดข้อผิดพลาดบางอย่าง โปรดลองอีกครั้ง
+Feature.Build.Message.FileTypesNotSupported,ไม่สามารถเพิ่มบางไฟล์ได้ โปรดลองใช้ไฟล์ประเภทอื่น
+Feature.Build.Message.FilesExceedSizeLimit,มีอย่างน้อยหนึ่งไฟล์ที่มีขนาดเกินขีดจำกัด {size}
+Feature.Build.Message.FilesTruncated,เราเพิ่มไว้แล้ว {count} ไฟล์ โปรดเพิ่มไฟล์ที่เหลือในข้อความถัดไป
 Feature.Build.Message.FinishedTitle,{TITLE}เสร็จแล้ว
 Feature.Build.Message.FriendsLoadFailed,ไม่สามารถโหลดเพื่อนได้ โปรดลองอีกครั้ง
 Feature.Build.Message.GameNotCreated,สร้างเกมของคุณไม่สำเร็จ โปรดลองอีกครั้ง
@@ -2629,7 +2646,9 @@ Feature.Build.Message.GamePublishFailed,ไม่สามารถเผยแ�
 Feature.Build.Message.GameShared,แชร์เกมแล้ว
 Feature.Build.Message.GameSharedWith,แชร์เกมกับ {DISPLAY_NAME} แล้ว
 Feature.Build.Message.HiDisplayName,สวัสดี {DISPLAY_NAME}
+Feature.Build.Message.ImageModRejected,มีบางภาพขัดต่อกฎของเรา จึงไม่สามารถเพิ่มได้
 Feature.Build.Message.ImageUploadFailed,ไม่สามารถอัปโหลดภาพของคุณได้ โปรดลองอีกครั้ง
+Feature.Build.Message.ImagesTruncated,เราเพิ่มไว้แล้ว {count} ภาพ โปรดเพิ่มรูปที่เหลือในข้อความถัดไป
 Feature.Build.Message.InvalidMessage,มีปัญหาบางอย่างเกิดขึ้นกับข้อความของคุณ โปรดแก้ไขแล้วลองอีกครั้ง
 Feature.Build.Message.InvitesLoadFailed,ไม่สามารถโหลดคำเชิญได้
 Feature.Build.Message.LimitBelowSpend,วันนี้คุณใช้ไปแล้ว {ALREADY_SPENT} Robux ตั้งวงเงินให้มีมูลค่าไม่น้อยกว่าจำนวนดังกล่าว
@@ -3907,6 +3926,19 @@ Feature.Home.HeadingFriends,เพื่อน ({friendCount} คน)
 Feature.Home.Label.HappeningNow,จัดกิจกรรมอยู่ในตอนนี้
 Feature.Home.PeopleList.ChatWith,แชทกับ {username}
 Feature.Home.Robux,
+Feature.InAppBugReporting.Message.AppVersion,Build: {value}
+Feature.InAppBugReporting.Message.CommentEmptyError,จำเป็นต้องกรอกรายละเอียด
+Feature.InAppBugReporting.Message.CommentLabel,คำอธิบายตั๋ว
+Feature.InAppBugReporting.Message.CommentPlaceholder,โปรดระบุรายละเอียดที่จะสามารถทำให้เกิดปัญหาอีกครั้งได้
+Feature.InAppBugReporting.Message.CommentTooShortError,รายละเอียดต้องมีความยาวอย่างน้อย {minLength} อักขระ
+Feature.InAppBugReporting.Message.DeviceName,อุปกรณ์: {value}
+Feature.InAppBugReporting.Message.MinCharacterCount,{currentCount}/{minCount} อักขระขั้นต่ำ
+Feature.InAppBugReporting.Message.Screen,หน้า: {value}
+Feature.InAppBugReporting.Message.ScreenshotAnnotation,แนบภาพหน้าจอแล้ว
+Feature.InAppBugReporting.Message.SystemVersion,OS: {value}
+Feature.InAppBugReporting.Message.Title,
+Feature.InAppBugReporting.Message.ToastFailure,ส่งข้อเสนอแนะไม่สำเร็จ
+Feature.InAppBugReporting.Message.ToastSuccess,ส่งข้อเสนอแนะสำเร็จเรียบร้อยแล้ว
 Feature.InExperienceIntervention.Action.LetUsKnow,โปรดแจ้งให้เราทราบ
 Feature.InExperienceIntervention.Action.Understand,ฉันเข้าใจ
 Feature.InExperienceIntervention.Description.BeRespectful,โปรดปฏิบัติตามกฎและให้ความเคารพในครั้งต่อไป
@@ -4163,7 +4195,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,ยังมีโมเมน�
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,ลบโมเมนต์แล้ว
-Feature.Moments.Label.PostFeedbackModeratedBadge,ถูกกลั่นกรอง
+Feature.Moments.Label.PostFeedbackModeratedBadge,
 Feature.Moments.Label.PostFeedbackPostingBadge,กำลังโพสต์...
 Feature.Moments.Label.PostFeedbackPostingBody,อาจใช้เวลาสักครู่
 Feature.Moments.Label.PostFeedbackPostingSnackbar,กำลังโพสต์โมเมนต์ของคุณ โปรดเปิดแอปไว้ แล้วเราจะแจ้งให้คุณทราบ
@@ -5622,7 +5654,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,เพิ่ม 
 InstantApps.Shortcuts.Label.TryAgain,
 InstantApps.Shortcuts.Label.ViewShortcut,ดูทางลัด
 Notifications.Moments.Body.MomentPostFailed,
-Notifications.Moments.Body.MomentPostModerated,
+Notifications.Moments.Body.MomentPostModerated,โมเมนต์ที่คุณโพสต์ละเมิดกฎของชุมชน
 Notifications.Moments.Body.MomentPostSuccess,คนอื่นๆ ดูและแสดงความรู้สึกต่อโมเมนต์นี้ได้แล้ว
 Notifications.Moments.Title.MomentPostFailed,
 Notifications.Moments.Title.MomentPostModerated,

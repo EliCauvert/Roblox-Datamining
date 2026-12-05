@@ -621,8 +621,11 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,"En un futuro próximo, Roblox no será compatible con iOS 13. Actualiza tu dispositivo a iOS 14 o superior para seguir jugando."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,"En un futuro próximo, Roblox no será compatible con iOS {currentOsVersion}. Actualiza tu dispositivo a iOS {minimumOsVersion} o superior para seguir jugando."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,"A partir del 5 de junio de 2026, Roblox no será compatible con iOS 13. Actualiza tu dispositivo a iOS 14 o superior para seguir jugando."
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"A partir del {date}, Roblox ya no será compatible con iOS {currentOsVersion}. Actualiza tu dispositivo a iOS {minimumOsVersion} o superior para seguir jugando."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox ya no es compatible con iOS 13. Actualiza tu dispositivo a iOS 14 o superior para seguir jugando.
+CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox ya no es compatible con iOS {currentOsVersion}. Actualiza tu dispositivo a iOS {minimumOsVersion} o superior para seguir jugando.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,Instala y juega el nuevo Roblox para PlayStation®5. Roblox para PlayStation®4 no estará disponible para los jugadores de PlayStation®5 a partir del {date}.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox ya está disponible para PlayStation®5
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,"La versión de Roblox para PlayStation®4 ya no es compatible con PlayStation®5. Para seguir jugando, descarga la nueva aplicación Roblox para PlayStation®5."
@@ -638,6 +641,7 @@ CommonUI.UserAgreements.Popup.Agreement.TransferPersonalInformationPolicy,Transf
 CommonUI.UserAgreements.Popup.DefaultAgreementTitle,Acuerdo actualizado
 CommonUI.UserAgreements.Popup.TitleOnWebview,
 CoreScripts.Ads.Action.Close,
+CoreScripts.Ads.Action.GoAdFree,Pásate a la versión sin anuncios
 CoreScripts.Ads.Action.Watch,
 CoreScripts.Ads.ImmersiveBrandedAds.WhyThisAd,Este anuncio no personalizado es visible para los usuarios de esta experiencia. {AdvertiserName} es el anunciante y pagó por este anuncio.
 CoreScripts.Ads.Label.IllegalContentReportingLink,Reportar contenido ilegal o contenido dañino para niños
@@ -647,6 +651,7 @@ CoreScripts.Ads.Label.InExperienceDisclosureStatic,"Roblox no utilizó informaci
 CoreScripts.Ads.Label.InappropriateAd,Anuncio inapropiado
 CoreScripts.Ads.Label.InterstitialAdDisclosure,"Estás viendo este anuncio basado en factores no personalizados que pueden incluir la información del dispositivo, ubicación y edad, para ofrecerte contenido apropiado. Para cambiar tus Preferencias de anuncios, visita la página Privacidad y madurez de contenido en la configuración de tu cuenta."
 CoreScripts.Ads.Label.InterstitialAdPaidForBy,Este patrocinio fue pagado por {PayerName}.
+CoreScripts.Ads.Label.InterstitialEndCardAutoJoin,Unión automática al juego en {RBX_NUMBER} s
 CoreScripts.Ads.Label.InterstitialLeaveWarning,Esta acción puede desconectarte de la experiencia actual e impedir que te reconectes al mismo servidor con tus amigos más tarde.
 CoreScripts.Ads.Label.ReportAd,Reportar anuncio
 CoreScripts.Ads.Label.RewardedVideoEligibleDisclaimer,Este es un anuncio de prueba. Los anuncios reales se mostrarán en tu experiencia.
@@ -2127,13 +2132,19 @@ Feature.AvatarSwitcher.Message.Unsupported,Esta experiencia utiliza un avatar pe
 Feature.AvatarWorkshop.Action.EditAvatar,Editar avatar
 Feature.AvatarWorkshop.Action.TryAgain,Inténtalo de nuevo
 Feature.AvatarWorkshop.Description.AddAvatar,¿Quieres añadir este avatar a tu colección?
+Feature.AvatarWorkshop.Description.PinAvatarToGame,Usarás este avatar cada vez que te unas a {gameName}. El avatar de tu perfil no cambiará.
 Feature.AvatarWorkshop.Heading.AddAvatar,¿Añadir un avatar?
 Feature.AvatarWorkshop.Heading.Customize,Personalizar
+Feature.AvatarWorkshop.Heading.PinAvatarToGame,Anclar avatar a {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,Tus avatares
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
+Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} anclado a {gameName}
+Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} desanclado de {gameName}
 Feature.AvatarWorkshop.Message.LoadItemsError,Algo salió mal al cargar tus artículos.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,No se pudieron cargar más objetos.
 Feature.AvatarWorkshop.Message.NoItemsOwned,Aún no tienes ningún artículo aquí.
+Feature.AvatarWorkshop.Message.PinAvatarError,Se produjo un error desconocido. El avatar no se ancló.
+Feature.AvatarWorkshop.Message.UnpinAvatarError,Se produjo un error desconocido. El avatar no se desancló.
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,Abre tu navegador externo y tómate una selfie rápida para confirmar que eres humano.
@@ -2186,6 +2197,7 @@ Feature.Build.Action.NotifyMe,Notificarme
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Abrir Configuración
 Feature.Build.Action.Options,Opciones
+Feature.Build.Action.Photos,Fotos
 Feature.Build.Action.Play,Jugar
 Feature.Build.Action.Playtest,Prueba de juego
 Feature.Build.Action.Preview,
@@ -3919,6 +3931,19 @@ Feature.Home.HeadingFriends,Amigos ({friendCount})
 Feature.Home.Label.HappeningNow,
 Feature.Home.PeopleList.ChatWith,Chatea con {username}
 Feature.Home.Robux,
+Feature.InAppBugReporting.Message.AppVersion,Versión: {value}
+Feature.InAppBugReporting.Message.CommentEmptyError,Los detalles no pueden estar vacíos
+Feature.InAppBugReporting.Message.CommentLabel,Descripción del ticket
+Feature.InAppBugReporting.Message.CommentPlaceholder,Danos detalles para ayudar a reproducir el problema.
+Feature.InAppBugReporting.Message.CommentTooShortError,Los detalles deben tener al menos {minLength} caracteres
+Feature.InAppBugReporting.Message.DeviceName,Dispositivo: {value}
+Feature.InAppBugReporting.Message.MinCharacterCount,Mínimo {currentCount}/{minCount} caracteres
+Feature.InAppBugReporting.Message.Screen,Pantalla: {value}
+Feature.InAppBugReporting.Message.ScreenshotAnnotation,Captura de pantalla adjunta
+Feature.InAppBugReporting.Message.SystemVersion,OS: {value}
+Feature.InAppBugReporting.Message.Title,
+Feature.InAppBugReporting.Message.ToastFailure,Error al enviar el comentario
+Feature.InAppBugReporting.Message.ToastSuccess,Comentarios enviados correctamente
 Feature.InExperienceIntervention.Action.LetUsKnow,Déjanos saber
 Feature.InExperienceIntervention.Action.Understand,Entiendo
 Feature.InExperienceIntervention.Description.BeRespectful,"En el futuro, sigue las normas y respeta a los demás."
@@ -4173,7 +4198,7 @@ Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Aún no hay comentarios
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Hay más Momentos para ver
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,Fotos
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Momento eliminado
 Feature.Moments.Label.PostFeedbackModeratedBadge,Moderado
 Feature.Moments.Label.PostFeedbackPostingBadge,Publicando…
@@ -4184,6 +4209,7 @@ Feature.Moments.Label.PostRemovedBody,El Momento que publicaste va en contra de 
 Feature.Moments.Label.PostedOnDate,Publicado el {date}
 Feature.Moments.Label.PublishingRodeoBody,Esto no tomará mucho tiempo.
 Feature.Moments.Label.Reactions,
+Feature.Moments.Label.RecommendedMoments,Momentos recomendados
 Feature.Moments.Label.ReportReason.BreaksRules,Esta publicación infringe las reglas
 Feature.Moments.Label.ReportReason.IntellectualProperty,Esta publicación infringe mi propiedad intelectual
 Feature.Moments.Label.ReportSubmittedBody,Gracias por tu opinión.
@@ -4446,6 +4472,8 @@ Feature.Profile.Label.DisplayNameFailed,El nombre de visualización no se puede 
 Feature.Profile.Label.DisplayNameModalCaption,El nombre de visualización solo se puede cambiar una vez cada 7 días.
 Feature.Profile.Label.DisplayNameTooShort,El nombre de visualización debe tener al menos 3 caracteres.
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaRobloxAdmin,Administrador de Roblox
+Feature.Profile.Label.InsigniaVerified,Verificado
 Feature.Profile.Label.IsMakingGameIn,está creando un juego en
 Feature.Profile.Label.IsMakingGameInBuild,está creando un juego en Build
 Feature.Profile.Label.NoBioYet,Aún no hay biografía

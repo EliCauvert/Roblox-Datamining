@@ -2028,6 +2028,19 @@ Feature.Home.HeadingFriends,Друзья ({friendCount})
 Feature.Home.Label.HappeningNow,Происходит сейчас
 Feature.Home.PeopleList.ChatWith,Написать {username}
 Feature.Home.Robux,Robux
+Feature.InAppBugReporting.Message.AppVersion,Номер: {value}
+Feature.InAppBugReporting.Message.CommentEmptyError,Поле не может быть пустым
+Feature.InAppBugReporting.Message.CommentLabel,
+Feature.InAppBugReporting.Message.CommentPlaceholder,"Предоставь подробности, чтобы помочь воспроизвести проблему."
+Feature.InAppBugReporting.Message.CommentTooShortError,Требуется минимум {minLength} зн.
+Feature.InAppBugReporting.Message.DeviceName,Устройство: {value}
+Feature.InAppBugReporting.Message.MinCharacterCount,Минимальное количество символов: {currentCount}/{minCount}
+Feature.InAppBugReporting.Message.Screen,Экран: {value}
+Feature.InAppBugReporting.Message.ScreenshotAnnotation,Скриншот прикреплён
+Feature.InAppBugReporting.Message.SystemVersion,ОС: {value}
+Feature.InAppBugReporting.Message.Title,
+Feature.InAppBugReporting.Message.ToastFailure,Не удалось отправить отзыв
+Feature.InAppBugReporting.Message.ToastSuccess,Отзыв успешно отправлен
 Feature.InExperienceIntervention.Action.LetUsKnow,Расскажи нам
 Feature.InExperienceIntervention.Action.Understand,
 Feature.InExperienceIntervention.Description.BeRespectful,"В будущем, пожалуйста, следуй правилам и относись с уважением к другим пользователям."

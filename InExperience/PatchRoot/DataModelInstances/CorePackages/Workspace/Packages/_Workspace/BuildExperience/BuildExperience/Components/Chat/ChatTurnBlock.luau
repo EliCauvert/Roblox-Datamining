@@ -404,7 +404,7 @@ local function renderNamedSteps(List, OnNamedStep)
 end
 
 local function useStepListState(List, WasDone)
-	-- upvalues: ReactModule (copy), useReactiveValue (copy), t1 (copy), StepSentencesModule (copy), UseStepRowsModule (copy)
+	-- upvalues: ReactModule (copy), UseStepRowsModule (copy), useReactiveValue (copy), t1 (copy), StepSentencesModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local IsOpen = if UseStateResult == nil or UseStateResult.wasDone ~= WasDone then nil else UseStateResult.isOpen
 	local UseResult = ReactModule.useCallback(function(IsOpen)
@@ -482,53 +482,42 @@ local function useStepListState(List, WasDone)
 			end
 		end)
 	end, {})
-	local HeaderSegment = nil
-	local Count = 0
-	local AgentMessagesBeforeHeader = 0
+	local HeaderStretch = UseStepRowsModule.getHeaderStretch(List, UseStateResult4)
+	local HeaderSegment = HeaderStretch.headerSegment
+	local AgentMessagesBeforeHeader = HeaderStretch.agentMessagesBeforeHeader
+	local OtherStep = HeaderStretch.otherStep
 	local v1 = false
-	local OtherStep = nil
-	local v2 = nil
 	local StartIndexByKey = {}
 	local Key = nil
 	local AutoOpenRowId: string? = nil
 	local Total = 0
 	
 	for _, value in List do
-		if value.kind == "agent_message" then
-			Count += 1
-		elseif value.kind == "activity_summary" then
-			HeaderSegment = value
-			AgentMessagesBeforeHeader = Count
+		if value.kind == "activity_summary" then
 			v1 = v1 or value.summaryKind == "completed"
-			OtherStep = v2
-			local UseStateResultEntry = UseStateResult4[value.key]
-			
-			if UseStateResultEntry ~= nil and (UseStateResultEntry.isRunning or v2 == nil or not v2.isRunning) then
-				v2 = UseStateResultEntry
-			end
 			StartIndexByKey[value.key] = Total
-			local UseStateResultEntry1 = UseStateResult6[value.key]
+			local UseStateResultEntry = UseStateResult6[value.key]
 			
-			if UseStateResultEntry1 ~= nil then
-				AutoOpenRowId = `{value.key}:{UseStateResultEntry1}`
+			if UseStateResultEntry ~= nil then
+				AutoOpenRowId = `{value.key}:{UseStateResultEntry}`
 			end
-			local UseStateResultEntry2 = UseStateResult3[value.key] or 0
+			local UseStateResultEntry1 = UseStateResult3[value.key] or 0
 			
-			if UseStateResultEntry2 > 0 then
-				Total += UseStateResultEntry2
+			if UseStateResultEntry1 > 0 then
+				Total += UseStateResultEntry1
 				Key = value.key
 			end
 		end
 	end
 	local UseReactiveValueResult = useReactiveValue(if HeaderSegment == nil then t1 else HeaderSegment.activityItems)
-	local V134 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
+	local V135 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: V134 (copy), UseStateResult2_1 (copy)
-		if V134 then
+		-- upvalues: V135 (copy), UseStateResult2_1 (copy)
+		if V135 then
 			UseStateResult2_1(true)
 		end
 		return nil
-	end, { V134 })
+	end, { V135 })
 	local UseReactiveValueResult1 = useReactiveValue(HeaderSegment ~= nil and (HeaderSegment.isLoading or false))
 	local LoadingRowId: string? = nil
 	
@@ -862,13 +851,13 @@ return ReactModule.memo(function(Frame: Frame)
 		OnPlaytestFunction,
 		UseReactiveValueResult
 	})
-	local v3: string? = nil
+	local v2: string? = nil
 	
 	if FFlagBuildExperienceTurnWorkTelemetryModule1 and TurnState ~= nil then
 		if TurnState.status == "failed" or TurnState.stopReason == "error" then
-			v3 = "failed"
+			v2 = "failed"
 		elseif TurnState.status == "cancelled" or TurnState.stopReason == "cancelled" then
-			v3 = "stopped"
+			v2 = "stopped"
 		end
 	end
 	local UseTurnWorkTelemetryModuleResult = if FFlagBuildExperienceTurnWorkTelemetryModule1 then UseTurnWorkTelemetryModule(IsDone, TurnState ~= nil and not IsDone, {
@@ -877,7 +866,7 @@ return ReactModule.memo(function(Frame: Frame)
 		conversationId = UseReactiveValueResult.sessionId,
 		messageId = UseReactiveValueResult.sequenceId,
 		turnId = UseReactiveValueResult.turnId
-	}, v3) else nil
+	}, v2) else nil
 	
 	if FFlagBuildExperienceTurnWorkTelemetryModule1 then
 		local Flag = false

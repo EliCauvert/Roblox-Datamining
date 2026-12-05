@@ -1,0 +1,1 @@
+﻿return game:DefineFastFlag("BugReportOmitUserName", false)

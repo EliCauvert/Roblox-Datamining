@@ -11,36 +11,56 @@ local UseReactiveValueFunction = require(script.Parent.activityLabelHelpers).use
 local LocalizeStepLabelFunction = UseStepRowsModule.localizeStepLabel
 local UseStepRowsFunction = UseStepRowsModule.useStepRows
 local t = {}
+local config = {
+	assigningTasks = LocalizationStringsModule.CHAT_ASSIGNING_TASKS,
+	assistantLoading = LocalizationStringsModule.CHAT_ASSISTANT_LOADING,
+	questionComposerAnswer = LocalizationStringsModule.CHAT_QUESTION_COMPOSER_ANSWER,
+	questionMultiple = LocalizationStringsModule.CHAT_QUESTION_MULTIPLE,
+	questionSingle = LocalizationStringsModule.CHAT_QUESTION_SINGLE,
+	tool = LocalizationStringsModule.CHAT_TOOL
+}
+
+local function getActivitySummaryLabel(p1, LabelSource, p2, p3, p4, p5, UseContextResult)
+	-- upvalues: UseStepRowsModule (copy), LocalizationStringsModule (copy), LocalizeStepLabelFunction (copy)
+	local HeaderStep = UseStepRowsModule.getHeaderStep(p1, p2, UseStepRowsModule.getNamedStep(p1.key, p3), p4)
+	
+	if HeaderStep == nil then
+		return LocalizeStepLabelFunction(LabelSource, p1.summaryToolActivity, {
+			[LocalizationStringsModule.CHAT_ASSIGNING_TASKS] = p5.assigningTasks,
+			[LocalizationStringsModule.CHAT_ASSISTANT_LOADING] = p5.assistantLoading,
+			[LocalizationStringsModule.CHAT_QUESTION_COMPOSER_ANSWER] = p5.questionComposerAnswer,
+			[LocalizationStringsModule.CHAT_QUESTION_MULTIPLE] = p5.questionMultiple,
+			[LocalizationStringsModule.CHAT_QUESTION_SINGLE] = p5.questionSingle
+		}, p5.tool, UseContextResult), nil
+	else
+		return HeaderStep.title, HeaderStep
+	end
+end
 
 return {
+	LABEL_STRINGS = config,
+	getActivitySummaryLabel = getActivitySummaryLabel,
 	useActivitySummaryLabel = function(p1, p2)
-		-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperiencePromptStallMessageModule (copy), ReactModule (copy), LocalizationRoactContext (copy), UseReactiveValueFunction (copy), t (copy), UseStepRowsFunction (copy), UseStepRowsModule (copy), LocalizeStepLabelFunction (copy)
+		-- upvalues: UseLocalizationFunction (copy), config (copy), LocalizationStringsModule (copy), FFlagBuildExperiencePromptStallMessageModule (copy), ReactModule (copy), LocalizationRoactContext (copy), UseReactiveValueFunction (copy), t (copy), UseStepRowsFunction (copy), getActivitySummaryLabel (copy)
 		local UseLocalizationResult = UseLocalizationFunction({
-			assigningTasks = LocalizationStringsModule.CHAT_ASSIGNING_TASKS,
-			assistantLoading = LocalizationStringsModule.CHAT_ASSISTANT_LOADING,
+			assigningTasks = config.assigningTasks,
+			assistantLoading = config.assistantLoading,
 			assistantStillWorking = LocalizationStringsModule.CHAT_ASSISTANT_STILL_WORKING,
 			assistantTakingLonger = if FFlagBuildExperiencePromptStallMessageModule then LocalizationStringsModule.CHAT_ASSISTANT_TAKING_LONGER else nil,
-			questionComposerAnswer = LocalizationStringsModule.CHAT_QUESTION_COMPOSER_ANSWER,
-			questionMultiple = LocalizationStringsModule.CHAT_QUESTION_MULTIPLE,
-			questionSingle = LocalizationStringsModule.CHAT_QUESTION_SINGLE,
-			tool = LocalizationStringsModule.CHAT_TOOL
+			questionComposerAnswer = config.questionComposerAnswer,
+			questionMultiple = config.questionMultiple,
+			questionSingle = config.questionSingle,
+			tool = config.tool
 		})
 		local UseContextResult = ReactModule.useContext(LocalizationRoactContext)
 		local UseReactiveValueResult = UseReactiveValueFunction(p1.label or "")
 		local UseReactiveValueResult1 = UseReactiveValueFunction(p1.activityItems or t)
-		local config = {
-			[LocalizationStringsModule.CHAT_ASSIGNING_TASKS] = UseLocalizationResult.assigningTasks,
-			[LocalizationStringsModule.CHAT_ASSISTANT_LOADING] = UseLocalizationResult.assistantLoading,
-			[LocalizationStringsModule.CHAT_QUESTION_COMPOSER_ANSWER] = UseLocalizationResult.questionComposerAnswer,
-			[LocalizationStringsModule.CHAT_QUESTION_MULTIPLE] = UseLocalizationResult.questionMultiple,
-			[LocalizationStringsModule.CHAT_QUESTION_SINGLE] = UseLocalizationResult.questionSingle
-		}
-		local HeaderStep = UseStepRowsModule.getHeaderStep(p1, UseReactiveValueFunction(p1.isLoading or false), UseStepRowsModule.getNamedStep(p1.key, (UseStepRowsFunction(p1))), p2)
+		local ActivitySummaryLabel, ActivitySummaryLabel2 = getActivitySummaryLabel(p1, UseReactiveValueResult, UseReactiveValueFunction(p1.isLoading or false), UseStepRowsFunction(p1), p2, UseLocalizationResult, UseContextResult)
 		
 		return {
-			label = if HeaderStep == nil then LocalizeStepLabelFunction(UseReactiveValueResult, p1.summaryToolActivity, config, UseLocalizationResult.tool, UseContextResult) else HeaderStep.title,
-			stepId = if HeaderStep == nil then nil else `{HeaderStep.segmentKey}:{HeaderStep.key}`,
-			isStepRunning = HeaderStep ~= nil and HeaderStep.isRunning,
+			label = ActivitySummaryLabel,
+			stepId = if ActivitySummaryLabel2 == nil then nil else `{ActivitySummaryLabel2.segmentKey}:{ActivitySummaryLabel2.key}`,
+			isStepRunning = ActivitySummaryLabel2 ~= nil and ActivitySummaryLabel2.isRunning,
 			labelSource = UseReactiveValueResult,
 			activityItems = UseReactiveValueResult1,
 			takingLongerText = UseLocalizationResult.assistantTakingLonger,

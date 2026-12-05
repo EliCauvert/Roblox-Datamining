@@ -229,6 +229,26 @@ local _ = function(p1)
 	return config13[p1] or "unknown"
 end
 
+local config14 = {
+	opened = "opened",
+	submitted = "submitted",
+	result_pressed = "result_pressed",
+	recommendation_pressed = "recommendation_pressed",
+	closed = "closed"
+}
+
+local _ = function(p1)
+	-- upvalues: config14 (copy)
+	return config14[p1] or "unknown"
+end
+
+local config15 = { ready = "ready", empty = "empty", failed = "failed" }
+
+local _ = function(p1)
+	-- upvalues: config15 (copy)
+	return config15[p1] or "unknown"
+end
+
 local _ = function(p1, Callback)
 	local config = { status = p1.status, feedType = p1.feedType }
 	
@@ -823,6 +843,53 @@ return {
 				format = function(p1)
 					-- upvalues: config13 (copy)
 					return { kind = config13[p1.kind] or "unknown" }
+				end
+			}
+		}
+	}),
+	[RealtimeEventNamesModule.MomentsSearchAction] = Telemetry.new({
+		description = "Counts Moments search UI funnel actions in real time by bounded action (opened, submitted, result_pressed, recommendation_pressed, closed). Counted at the same points as the product search UI events.",
+		throttlingThousandths = 10000,
+		name = RealtimeEventNamesModule.MomentsSearchAction,
+		lastUpdated = { 2026, 12, 4 },
+		backendsList = {
+			{
+				incrementValue = 1,
+				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
+				format = function(p1)
+					-- upvalues: config14 (copy)
+					return { action = config14[p1.action] or "unknown" }
+				end
+			}
+		}
+	}),
+	[RealtimeEventNamesModule.MomentsSearchResults] = Telemetry.new({
+		description = "Counts Moments search first-page request outcomes in real time by bounded status (ready, empty, failed). Counted at the same points as SearchResultsReady and SearchResultsFailed.",
+		throttlingThousandths = 10000,
+		name = RealtimeEventNamesModule.MomentsSearchResults,
+		lastUpdated = { 2026, 12, 4 },
+		backendsList = {
+			{
+				incrementValue = 1,
+				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
+				format = function(p1)
+					-- upvalues: config15 (copy)
+					return { status = config15[p1.status] or "unknown" }
+				end
+			}
+		}
+	}),
+	[RealtimeEventNamesModule.MomentsSearchLatency] = Telemetry.new({
+		description = "Moments search first-page request latency in ms, as a stat (p50/p95/p99), by bounded status (ready, empty, failed).",
+		throttlingThousandths = 10000,
+		name = RealtimeEventNamesModule.MomentsSearchLatency,
+		lastUpdated = { 2026, 12, 4 },
+		backendsList = {
+			{
+				type = SupportedTelemetryBackends.RobloxTelemetryStat,
+				format = function(p1)
+					-- upvalues: config15 (copy)
+					return { status = config15[p1.status] or "unknown" }
 				end
 			}
 		}

@@ -10,6 +10,7 @@ local FFlagDictationTranscriptionFinished = SharedFlagsModule.FFlagDictationTran
 local DictationModeModule = require(script.Parent.DictationMode)
 local DictationTriggerTypesModule = require(script.Parent.DictationTriggerTypes)
 local FFlagDictationSharedMicModule = require(DictationCore.Flags.FFlagDictationSharedMic)
+local FFlagDictationSendUsageTypeModule = require(DictationCore.Flags.FFlagDictationSendUsageType)
 local FFlagDictationExplicitFinishModule = require(DictationCore.Flags.FFlagDictationExplicitFinish)
 local GetMicStoreModule = require(DictationCore.Stores.GetMicStore)
 local UseDictationAudioPipelineModule = require(script.Parent.useDictationAudioPipeline)
@@ -32,6 +33,11 @@ local function formatTime(p1: number): string
 end
 
 local function _(p1)
+	-- upvalues: FFlagDictationSendUsageTypeModule (copy)
+	return if FFlagDictationSendUsageTypeModule and p1 ~= nil then p1.usageType else nil
+end
+
+local _ = function(p1)
 	if p1.current then
 		pcall(task.cancel, p1.current)
 		p1.current = nil
@@ -55,7 +61,7 @@ end
 return {
 	MAX_RECORDING_SECONDS = 10,
 	useDictation = function(Current)
-		-- upvalues: ReactModule (copy), CreateSignalFunction (copy), DictationStateModule (copy), GetMicStoreModule (copy), UseDictationAudioPipelineModule (copy), ReactOtterModule (copy), UseSignalBindingFunction (copy), config (copy), FFlagDictationTranscriptionFinished (copy), FFlagDictationSharedMicModule (copy), DictationTriggerTypesModule (copy), FFlagDictationExplicitFinishModule (copy), Delay (copy), DictationErrorReasonModule (copy), DictationModeModule (copy), config1 (copy), RequestMicPermissionFunction (copy), PermissionStatus (copy), formatTime (copy)
+		-- upvalues: ReactModule (copy), CreateSignalFunction (copy), DictationStateModule (copy), GetMicStoreModule (copy), UseDictationAudioPipelineModule (copy), ReactOtterModule (copy), UseSignalBindingFunction (copy), config (copy), FFlagDictationTranscriptionFinished (copy), FFlagDictationSharedMicModule (copy), DictationTriggerTypesModule (copy), FFlagDictationExplicitFinishModule (copy), Delay (copy), DictationErrorReasonModule (copy), DictationModeModule (copy), FFlagDictationSendUsageTypeModule (copy), config1 (copy), RequestMicPermissionFunction (copy), PermissionStatus (copy), formatTime (copy)
 		local UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: CreateSignalFunction (upval), DictationStateModule (upval)
 			local Signal, Signal2 = CreateSignalFunction(DictationStateModule.Idle)
@@ -226,10 +232,10 @@ return {
 		local UseRefResult8 = ReactModule.useRef(nil)
 		local UseResult1 = ReactModule.useCallback(function(p3)
 			-- upvalues: DictationTriggerTypesModule (upval), GetFunction (copy), FFlagDictationExplicitFinishModule (upval), UseRefResult6 (copy), UseDictationAudioPipelineModuleResult (copy), DictationStateModule (upval), UseRefResult5 (copy), UseRefResult4 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), transitionTo (copy), UseRefResult7 (copy), UseRefResult (copy), config (upval), UseRefResult2 (copy), Delay (upval), FFlagDictationTranscriptionFinished (upval), UseRefResult3 (copy), handleError (copy), DictationErrorReasonModule (upval)
-			local P20 = p3 or DictationTriggerTypesModule.UserManual
+			local P21 = p3 or DictationTriggerTypesModule.UserManual
 			local GetResult = GetFunction(false)
 			
-			if FFlagDictationExplicitFinishModule and P20 == DictationTriggerTypesModule.SafetyIntervention then
+			if FFlagDictationExplicitFinishModule and P21 == DictationTriggerTypesModule.SafetyIntervention then
 				UseRefResult6.current += 1
 				UseDictationAudioPipelineModuleResult.discardPending()
 				
@@ -250,13 +256,13 @@ return {
 				local Current1 = UseRefResult.current
 				
 				if Current1 ~= nil and Current1.onRecordingStop ~= nil and Current ~= nil and Current.startedAt ~= nil then
-					Current1.onRecordingStop(Current.mode, P20, os.clock() - Current.startedAt, nil)
+					Current1.onRecordingStop(Current.mode, P21, os.clock() - Current.startedAt, nil)
 				end
 				UseRefResult7.current = nil
 				
 				return
 			else
-				local IsPMatch: boolean = FFlagDictationExplicitFinishModule and (GetResult == DictationStateModule.Listening and P20 == DictationTriggerTypesModule.UserManual)
+				local IsPMatch: boolean = FFlagDictationExplicitFinishModule and (GetResult == DictationStateModule.Listening and P21 == DictationTriggerTypesModule.UserManual)
 				
 				if GetResult == DictationStateModule.Listening and not IsPMatch then
 					local Current = UseRefResult.current;
@@ -277,7 +283,7 @@ return {
 					local Current21 = UseRefResult.current
 					
 					if Current21 ~= nil and Current21.onRecordingStop ~= nil and Current2 ~= nil and Current2.startedAt ~= nil then
-						Current21.onRecordingStop(Current2.mode, P20, os.clock() - Current2.startedAt, nil)
+						Current21.onRecordingStop(Current2.mode, P21, os.clock() - Current2.startedAt, nil)
 					end
 					UseRefResult7.current = nil
 					
@@ -307,7 +313,7 @@ return {
 							local Current4 = UseRefResult.current
 							
 							if Current4 ~= nil and Current4.onRecordingStop ~= nil and Current ~= nil and Current.startedAt ~= nil then
-								Current4.onRecordingStop(Current.mode, P20, os.clock() - Current.startedAt, nil)
+								Current4.onRecordingStop(Current.mode, P21, os.clock() - Current.startedAt, nil)
 							end
 							UseRefResult7.current = nil
 							
@@ -323,7 +329,7 @@ return {
 								local Current9 = UseRefResult.current
 								
 								if Current9 ~= nil and Current9.onRecordingStop ~= nil and Current8 ~= nil and Current8.startedAt ~= nil then
-									Current9.onRecordingStop(Current8.mode, P20, os.clock() - Current8.startedAt, nil)
+									Current9.onRecordingStop(Current8.mode, P21, os.clock() - Current8.startedAt, nil)
 								end
 								UseRefResult5.current = task.delay(Delay, function()
 									-- upvalues: handleError (upval), DictationErrorReasonModule (upval)
@@ -336,7 +342,7 @@ return {
 								local Current6 = UseRefResult.current
 								
 								if Current6 ~= nil and Current6.onRecordingStop ~= nil and Current ~= nil and Current.startedAt ~= nil then
-									Current6.onRecordingStop(Current.mode, P20, os.clock() - Current.startedAt, nil)
+									Current6.onRecordingStop(Current.mode, P21, os.clock() - Current.startedAt, nil)
 								end
 								handleError(DictationErrorReasonModule.TranscriptionFailed, "transcription finished without text: " .. Current5, Current5)
 								
@@ -362,7 +368,7 @@ return {
 						local Current31 = UseRefResult.current
 						
 						if Current31 ~= nil and Current31.onRecordingStop ~= nil and Current3 ~= nil and Current3.startedAt ~= nil then
-							Current31.onRecordingStop(Current3.mode, P20, os.clock() - Current3.startedAt, nil)
+							Current31.onRecordingStop(Current3.mode, P21, os.clock() - Current3.startedAt, nil)
 						end
 						UseRefResult7.current = nil
 					end
@@ -392,7 +398,7 @@ return {
 			getDictationState = GetFunction,
 			getIsMicInUseElsewhere = UseResult,
 			startDictation = ReactModule.useCallback(function(Mode)
-				-- upvalues: GetFunction (copy), DictationStateModule (upval), FFlagDictationSharedMicModule (upval), MicStoreModule (copy), UseMemoResult1 (copy), UseResult2 (copy), UseRefResult7 (copy), UseRefResult6 (copy), UseRefResult2 (copy), FFlagDictationTranscriptionFinished (upval), UseRefResult3 (copy), UseDictationAudioPipelineModuleResult (copy), UseRefResult (copy), config (upval), DictationTriggerTypesModule (upval), UseRefResult5 (copy), UseRefResult4 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), transitionTo (copy), DictationModeModule (upval), handleError (copy), DictationErrorReasonModule (upval), UseBindingResult2 (copy), config1 (upval), UseRefResult8 (copy), FFlagDictationExplicitFinishModule (upval), RequestMicPermissionFunction (upval), PermissionStatus (upval)
+				-- upvalues: GetFunction (copy), DictationStateModule (upval), FFlagDictationSharedMicModule (upval), MicStoreModule (copy), UseMemoResult1 (copy), UseResult2 (copy), UseRefResult7 (copy), UseRefResult6 (copy), UseRefResult2 (copy), FFlagDictationTranscriptionFinished (upval), UseRefResult3 (copy), UseDictationAudioPipelineModuleResult (copy), UseRefResult (copy), config (upval), DictationTriggerTypesModule (upval), UseRefResult5 (copy), UseRefResult4 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), transitionTo (copy), DictationModeModule (upval), handleError (copy), DictationErrorReasonModule (upval), FFlagDictationSendUsageTypeModule (upval), UseBindingResult2 (copy), config1 (upval), UseRefResult8 (copy), FFlagDictationExplicitFinishModule (upval), RequestMicPermissionFunction (upval), PermissionStatus (upval)
 				if GetFunction(false) ~= DictationStateModule.Idle then return end
 				if FFlagDictationSharedMicModule or MicStoreModule.hold(UseMemoResult1, UseResult2) then
 					UseRefResult7.current = { mode = Mode }
@@ -400,7 +406,7 @@ return {
 					local Current = UseRefResult6.current
 					
 					local function doStartStandard()
-						-- upvalues: UseRefResult2 (upval), FFlagDictationTranscriptionFinished (upval), UseRefResult7 (upval), UseRefResult3 (upval), UseDictationAudioPipelineModuleResult (upval), UseRefResult (upval), config (upval), GetFunction (upval), DictationStateModule (upval), DictationTriggerTypesModule (upval), UseRefResult5 (upval), UseRefResult4 (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), transitionTo (upval), DictationModeModule (upval), handleError (upval), DictationErrorReasonModule (upval), UseBindingResult2 (upval), config1 (upval), UseRefResult8 (upval)
+						-- upvalues: UseRefResult2 (upval), FFlagDictationTranscriptionFinished (upval), UseRefResult7 (upval), UseRefResult3 (upval), UseDictationAudioPipelineModuleResult (upval), UseRefResult (upval), config (upval), GetFunction (upval), DictationStateModule (upval), DictationTriggerTypesModule (upval), UseRefResult5 (upval), UseRefResult4 (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), transitionTo (upval), DictationModeModule (upval), handleError (upval), DictationErrorReasonModule (upval), FFlagDictationSendUsageTypeModule (upval), UseBindingResult2 (upval), config1 (upval), UseRefResult8 (upval)
 						UseRefResult2.current = false
 						local Current = if FFlagDictationTranscriptionFinished then UseRefResult7.current else nil
 						
@@ -408,7 +414,8 @@ return {
 							UseRefResult3.current = nil
 						end
 						local Success, Result = pcall(function()
-							-- upvalues: UseDictationAudioPipelineModuleResult (upval), UseRefResult (upval), config (upval), GetFunction (upval), DictationStateModule (upval), DictationTriggerTypesModule (upval), UseRefResult7 (upval), UseRefResult5 (upval), UseRefResult4 (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), transitionTo (upval), DictationModeModule (upval), UseRefResult2 (upval), FFlagDictationTranscriptionFinished (upval), UseRefResult3 (upval), Current (copy), handleError (upval), DictationErrorReasonModule (upval)
+							-- upvalues: UseDictationAudioPipelineModuleResult (upval), UseRefResult (upval), config (upval), GetFunction (upval), DictationStateModule (upval), DictationTriggerTypesModule (upval), UseRefResult7 (upval), UseRefResult5 (upval), UseRefResult4 (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), transitionTo (upval), DictationModeModule (upval), UseRefResult2 (upval), FFlagDictationTranscriptionFinished (upval), UseRefResult3 (upval), Current (copy), handleError (upval), DictationErrorReasonModule (upval), FFlagDictationSendUsageTypeModule (upval)
+							local Current1 = UseRefResult.current
 							UseDictationAudioPipelineModuleResult.start({
 								onTranscription = function(p3)
 									-- upvalues: UseRefResult (upval), config (upval), GetFunction (upval), DictationStateModule (upval), DictationTriggerTypesModule (upval), UseRefResult7 (upval), UseDictationAudioPipelineModuleResult (upval), UseRefResult5 (upval), UseRefResult4 (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), transitionTo (upval), DictationModeModule (upval)
@@ -417,12 +424,12 @@ return {
 									
 									if GetFunction(false) == DictationStateModule.Recording then
 										local AutoPause = DictationTriggerTypesModule.AutoPause
-										local CountP22 = #p3
+										local CountP23 = #p3
 										local Current1 = UseRefResult7.current
 										local Current11 = UseRefResult.current
 										
 										if Current11 ~= nil and Current11.onRecordingStop ~= nil and Current1 ~= nil and Current1.startedAt ~= nil then
-											Current11.onRecordingStop(Current1.mode, AutoPause, os.clock() - Current1.startedAt, CountP22)
+											Current11.onRecordingStop(Current1.mode, AutoPause, os.clock() - Current1.startedAt, CountP23)
 										end
 									end
 									UseDictationAudioPipelineModuleResult.stop(nil)
@@ -471,7 +478,8 @@ return {
 									handleError(DictationErrorReasonModule.TranscriptionFailed, p3)
 								end
 							}, {
-								containerName = UseRefResult.current and UseRefResult.current.containerName
+								containerName = UseRefResult.current and UseRefResult.current.containerName,
+								usageType = if FFlagDictationSendUsageTypeModule and Current1 ~= nil then Current1.usageType else nil
 							})
 						end)
 						
@@ -522,14 +530,15 @@ return {
 					end
 					
 					local function doStartContinuous()
-						-- upvalues: UseRefResult7 (upval), FFlagDictationExplicitFinishModule (upval), UseRefResult2 (upval), UseDictationAudioPipelineModuleResult (upval), UseRefResult (upval), config (upval), DictationModeModule (upval), handleError (upval), DictationErrorReasonModule (upval), transitionTo (upval), DictationStateModule (upval), DictationTriggerTypesModule (upval)
+						-- upvalues: UseRefResult7 (upval), FFlagDictationExplicitFinishModule (upval), UseRefResult2 (upval), UseDictationAudioPipelineModuleResult (upval), UseRefResult (upval), config (upval), DictationModeModule (upval), handleError (upval), DictationErrorReasonModule (upval), FFlagDictationSendUsageTypeModule (upval), transitionTo (upval), DictationStateModule (upval), DictationTriggerTypesModule (upval)
 						local Current = UseRefResult7.current
 						
 						if FFlagDictationExplicitFinishModule then
 							UseRefResult2.current = false
 						end
 						local Success, Result = pcall(function()
-							-- upvalues: UseDictationAudioPipelineModuleResult (upval), UseRefResult (upval), config (upval), DictationModeModule (upval), FFlagDictationExplicitFinishModule (upval), UseRefResult7 (upval), Current (copy), UseRefResult2 (upval), handleError (upval), DictationErrorReasonModule (upval)
+							-- upvalues: UseDictationAudioPipelineModuleResult (upval), UseRefResult (upval), config (upval), DictationModeModule (upval), FFlagDictationExplicitFinishModule (upval), UseRefResult7 (upval), Current (copy), UseRefResult2 (upval), handleError (upval), DictationErrorReasonModule (upval), FFlagDictationSendUsageTypeModule (upval)
+							local Current1 = UseRefResult.current
 							UseDictationAudioPipelineModuleResult.start({
 								onTranscription = function(p3)
 									-- upvalues: UseRefResult (upval), config (upval), DictationModeModule (upval)
@@ -563,7 +572,8 @@ return {
 								end
 							}, {
 								continuous = true,
-								containerName = UseRefResult.current and UseRefResult.current.containerName
+								containerName = UseRefResult.current and UseRefResult.current.containerName,
+								usageType = if FFlagDictationSendUsageTypeModule and Current1 ~= nil then Current1.usageType else nil
 							})
 						end)
 						

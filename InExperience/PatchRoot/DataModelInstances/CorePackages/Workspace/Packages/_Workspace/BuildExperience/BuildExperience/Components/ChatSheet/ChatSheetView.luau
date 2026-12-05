@@ -20,6 +20,7 @@ local BuyMoreRobuxCardModule = require(BuildExperience.Components.Chat.BuyMoreRo
 local _ = require(script.Parent.useChatSheetFundingRecovery)
 local BuildPillMenuPageHostModule = require(BuildExperience.Components.BuildPillMenu.BuildPillMenuPageHost)
 local ChatActionsModule = require(BuildExperience.Components.Chat.ChatActions)
+local _ = require(BuildExperience.Components.Chat.createComposerDictationTelemetry)
 local ChatCardEmphasisProviderModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.ChatCardEmphasisProvider)
 local ChatMessageListModule = require(BuildExperience.Components.Chat.ChatMessageList)
 local ChatPermissionsContextModule = require(BuildExperience.Chat.ChatPermissionsContext)
@@ -205,6 +206,8 @@ return function(p1)
 		canSendWhileResponding = p1.canSendWhileResponding,
 		allowsTypingWhileResponding = p1.allowsComposerTypingWhileResponding,
 		isReadOnly = p1.isChatReadOnly,
+		dictationSurface = p1.dictationSurface,
+		getDictationTelemetryGranularity = p1.getDictationTelemetryGranularity,
 		onSelectionActivated = if FFlagBuildExperienceInGameShellComposer then p1.onComposerSelectionActivated else nil,
 		onCaptureActivated = if FFlagBuildExperienceInGameShellComposer then p1.onComposerCaptureActivated else nil,
 		onSend = p1.onSend,

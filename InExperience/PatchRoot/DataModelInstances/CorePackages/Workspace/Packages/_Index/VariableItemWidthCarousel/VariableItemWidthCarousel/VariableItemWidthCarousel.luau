@@ -13,6 +13,7 @@ local UseIsSpatialFunction = ResponsiveModule.useIsSpatial
 local UseVariableItemWidthScrollHandlersModule = require(VariableItemWidthCarousel1.useVariableItemWidthScrollHandlers)
 local FFlagSduiOptionSelectorHeaderComponent = require(Parent.SharedFlags).FFlagSduiOptionSelectorHeaderComponent
 local FFlagSduiComponentsUseFoundationTokens = require(Parent.SharedFlags).FFlagSduiComponentsUseFoundationTokens
+local FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint = require(Parent.SharedFlags).FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint
 
 local function _(Pointer, Directional, p1, p2)
 	-- upvalues: ResponsiveModule (copy)
@@ -20,7 +21,7 @@ local function _(Pointer, Directional, p1, p2)
 end
 
 function VariableItemWidthCarousel(Frame, Ref)
-	-- upvalues: FFlagSduiComponentsUseFoundationTokens (copy), UseTokensFunction (copy), UseDesignTokensFunction (copy), UseLastInputFunction (copy), UsePreferredInputFunction (copy), UseIsSpatialFunction (copy), ResponsiveModule (copy), ReactModule (copy), UseVariableItemWidthScrollHandlersModule (copy), FFlagSduiOptionSelectorHeaderComponent (copy), CollectionHeader (copy), CarouselScrollButtons (copy)
+	-- upvalues: FFlagSduiComponentsUseFoundationTokens (copy), UseTokensFunction (copy), UseDesignTokensFunction (copy), UseLastInputFunction (copy), UsePreferredInputFunction (copy), UseIsSpatialFunction (copy), ResponsiveModule (copy), ReactModule (copy), UseVariableItemWidthScrollHandlersModule (copy), FFlagSduiOptionSelectorHeaderComponent (copy), CollectionHeader (copy), FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint (copy), CarouselScrollButtons (copy)
 	local UseTokensResult = if FFlagSduiComponentsUseFoundationTokens then UseTokensFunction() else UseDesignTokensFunction()
 	local UseLastInputResult = UseLastInputFunction()
 	local UsePreferredInputResult = UsePreferredInputFunction()
@@ -74,7 +75,8 @@ function VariableItemWidthCarousel(Frame, Ref)
 			tooltipSupportsTenFootUi = Frame.tooltipSupportsTenFootUi,
 			hideButton = #Items < 1 or (Frame.hideHeaderButton or not IsNotTitleMatch),
 			onActivate = Frame.onActivateHeader,
-			buttonText = Frame.headerButtonText
+			buttonText = Frame.headerButtonText,
+			menuItems = if FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint then Frame.headerMenuItems else nil
 		}) else nil,
 		ContentFrame = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,

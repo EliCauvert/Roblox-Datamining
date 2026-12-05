@@ -5,8 +5,8 @@ local StarterGui = game:GetService("StarterGui")
 local RobloxGui = CoreGui.RobloxGui
 local FFlagEnableUIManagerPackgify = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableUIManagerPackgify
 local IsInExperienceUIVREnabled = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
-local PanelType = nil
 local UIManager = nil
+local PanelType = nil
 local SpatialUIType = nil
 
 if IsInExperienceUIVREnabled or FFlagEnableUIManagerPackgify then
@@ -88,8 +88,9 @@ StarterGui.CoreGuiChangedSignal:Connect(function(CoreGuiType, Enabled)
 end)
 local IChatSettings = require(RobloxGui.Modules.InGameChat.BubbleChat.Types).IChatSettings
 local CreateDefaultTextChannels = if GetFFlagExpChatAlwaysRunTCSFunction() then TextChatService.CreateDefaultTextChannels else TextChatService.ChatVersion == Enum.ChatVersion.TextChatService and TextChatService.CreateDefaultTextChannels
+local ExpChatTextChannelWindowWithoutPlatformIntegratedChat = game:DefineFastFlag("ExpChatTextChannelWindowWithoutPlatformIntegratedChat", false)
 
-if game:GetEngineFeature("TextChatServiceProtectedChatEnabled") and game:DefineFastFlag("ExpChatTextChannelWindow", false) and TextChatService:IsProtectedChatEnabled() then
+if game:GetEngineFeature("TextChatServiceProtectedChatEnabled") and game:DefineFastFlag("ExpChatTextChannelWindow", false) and (ExpChatTextChannelWindowWithoutPlatformIntegratedChat or TextChatService:IsProtectedChatEnabled()) then
 	require(CorePackages.Workspace.Packages.TextChannelWindow).start()
 end
 ExpChatModule.mountClientApp({

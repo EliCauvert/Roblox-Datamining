@@ -201,6 +201,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Der Kopf-Cage folg
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,"{irrelevant_percent} % der geänderten Eckpunkte des äußeren Cages decken das Accessoire nicht ab. Bitte passe den Cage an, damit er besser an die Form des Accessoires angepasst ist."
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} hat falsche UV-Werte. {incorrect_uv_count} falsche UVs ({unreferenced_vertex_count} nicht referenziert, {non_template_uv_count} nicht zur Vorlage gehörend, {duplicate_mapping_count} doppelte Zuordnungen), {unmatched_template_count} nicht übereinstimmende Vorlagen-Eckpunkte."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} hat {degenerate_triangle_percent} % degenerierte Dreiecke.
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Der dynamische Kopf weist Probleme mit der Qualität des Gesichtsausdrucks auf. Linkes Auge auf dem Bildschirm (rote Punkte auf der linken Seite des Kopfes im Visualisierungs-Plug-in) geschlossen: {left_eye_close}, rechtes Auge auf dem Bildschirm (blaue Punkte auf der rechten Seite des Kopfes im Visualisierungs-Plug-in) geschlossen: {right_eye_close}, Mund geöffnet (grüne Punkte im Visualisierungs-Plug-in): {mouth_open}, fröhlich: {is_happy}, traurig: {is_sad}. Höher ist besser, und bei einer Punktzahl von {threshold} oder weniger schlägt der Upload fehl. Das geschlossene Auge hat den Wert 1,00, wenn das Auge vollständig geschlossen ist, und 0, wenn es sich nicht bewegt. Ein negativer Wert bedeutet, dass sich der Gesichtsausdruck in die falsche Richtung oder zu weit bewegt hat, z. B. hat sich das Auge weiter geöffnet oder das Oberlid ist weit über das Unterlid hinausgegangen. Ein Wert von -1,00 kann auch bedeuten, dass sich der obere und der untere Punkt dieses Auges oder des Mundes in der neutralen Pose auf gleicher Höhe befinden, sodass keine Öffnung gemessen werden kann."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Unerwartete Gelenkkonfiguration. Gelenke insgesamt: {joint_number}, Gelenke in der linken Hand: {left_hand_joint_number}, Gelenke in der rechten Hand: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,"{partName} enthält {num_small_volume_islands} kleine, nicht verbundene Mesh-Inseln von insgesamt {num_disconnected_components} Komponenten. Bitte entferne die schwebende Geometrie."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} hat eine nicht-mannigfaltige Geometrie. Bitte überprüfe, ob nicht-ebene Flächen, sich selbst schneidende Flächen oder Kanten vorhanden sind, die von mehr als zwei Flächen gemeinsam genutzt werden."
@@ -209,7 +210,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,"{mesh_outside_oute
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,"Die Validierungsdaten für {measureName} konnten nicht berechnet werden, da die Eingabedaten unvollständig oder ungültig waren. Dies blockiert deinen Upload nicht."
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,Die Textur {textureName} hat eine geringe Komplexität. Der Textur fehlen möglicherweise ausreichende Details oder Variationen.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,"Die Textur {textureName} hat eine niedrige Auflösung von {texture_width} x {texture_height}. Erwäge, eine Textur mit höherer Auflösung zu verwenden."
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,Die Flächen von {partName} überschneiden sich zu {intersecting_tri_face_percent} %. Damit wird der zulässige Wert von {threshold} % überschritten.
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"Die Flächen von {partName} überschneiden sich zu {intersecting_tri_face_percent} %. Damit wird der zulässige Wert von {threshold} % überschritten. Das Visualisierungs-Plug-in hebt diese Flächen rot hervor. Verschiebe ihre Eckpunkte so, dass die Oberfläche nicht mehr durch sich selbst verläuft. In einem Cage ist dies in der Regel eine Stelle, an der sich der Cage über sich selbst faltet."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} hat {uv_outside_bound_vert_percent} % UV-Eckpunkte außerhalb der Grenzen [0,1]."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName} hat {similar_vertex_percent} % ähnliche Eckpunkte, was den zulässigen Wert von {threshold} % überschreitet."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,"Der Accessoire-Anhang ""{AttachmentName}"" in ""{PartName}"" muss in der Nähe der Oberfläche des Meshes platziert werden. Die aktuelle Position [{CurrentPosition}] liegt außerhalb des gültigen Bereichs. Bewege den Accessoire-Anhang näher an [{ClosestValidPosition}]."
@@ -343,11 +344,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,"{lowerPart} kann sich n
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,Die Eigenschaft InternalOverrideFACSData auf FaceControls muss beim Hochladen leer sein.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,Dem Basisgesicht fehlen die erforderlichen Augenmerkmale. Füge dem Basisgesicht Augen hinzu und versuche es erneut.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,Dem Basisgesicht fehlt ein erforderlicher Mund. Füge dem Basisgesicht einen Mund hinzu und versuche es erneut.
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,"Der fröhliche Gesichtsausdruck kann nicht erkannt werden. Passe den Cage des Mundes oder das FACS für den fröhlichen Gesichtsausdruck an, damit sich das projizierte Mund-Mesh wie erwartet verformt."
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,"Der fröhliche Gesichtsausdruck kann nicht erkannt werden. Passe den Mund-Cage (grüne Punkte im Visualisierungs-Plug-in) oder das FACS für den Ausdruck “fröhlich” an, damit sich das projizierte Mund-Mesh wie erwartet verformt."
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,Das linke Auge auf dem Bildschirm (rote Punkte auf der linken Seite des Kopfes im Visualisierungs-Plug-in) schließt nicht ausreichend. Überprüfe die FACS-Steuerungen für das rechte Auge und den entsprechenden Cage.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"Der Ausdruck ""Mund geöffnet"" kann nicht erkannt werden. Passe den Cage des Mundes oder das FACS für den geöffneten Mund an, damit sich das projizierte Mund-Mesh wie erwartet verformt."
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"Der Ausdruck “Mund geöffnet” kann nicht erkannt werden. Passe den Mund-Cage (grüne Punkte im Visualisierungs-Plug-in) oder das FACS für den geöffneten Mund an, damit sich das projizierte Mund-Mesh wie erwartet verformt."
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,Das rechte Auge auf dem Bildschirm (blaue Punkte auf der rechten Seite des Kopfes im Visualisierungs-Plug-in) schließt nicht ausreichend. Überprüfe die FACS-Steuerungen für das linke Auge und den entsprechenden Cage.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"Der traurige Gesichtsausdruck kann nicht erkannt werden. Passe den Cage des Mundes oder das FACS für den traurigen Gesichtsausdruck an, damit sich das projizierte Mund-Mesh wie erwartet verformt."
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"Der traurige Gesichtsausdruck kann nicht erkannt werden. Passe den Mund-Cage (grüne Punkte im Visualisierungs-Plug-in) oder das FACS für den Ausdruck “traurig” an, damit sich das projizierte Mund-Mesh wie erwartet verformt."
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,"Wir haben festgestellt, dass FACS deinen Kopf auf {modPercent} % vergrößert hat. Die Änderung des Kopfes verstößt jedoch gegen die Marktplatzrichtlinien für Gesichtsanimationen."
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"Dynamische Köpfe dürfen höchstens {maxFacsJointCount} FACS-Gelenke haben, aber dieser Kopf hat {actualJointCount}. Bitte reduziere die Anzahl der FACS-Gelenke und versuche es erneut."
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,"Wir haben festgestellt, dass FACS deinen Kopf auf {modPercent} % verkleinert hat. Die Änderung des Kopfes verstößt jedoch gegen die Marktplatzrichtlinien für Gesichtsanimationen."
@@ -403,13 +404,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,Die in “{fullName}�
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,In der ColorMap für {instanceName} wurden innerhalb eines eingeschränkten UV-Bereichs von [{minBound}] und [{maxBound}] für den Objekttyp {assetTypeName} undurchsichtige Pixel gefunden.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,Der undurchsichtige Bereich der ColorMap für {instanceName} liegt nicht innerhalb des zulässigen UV-Bereichs von [{minBound}] und [{maxBound}] für den Objekttyp {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,Die folgenden Instanzen haben ein ungültiges Material: {InstanceNameList}. Nur diese Materialien sind erlaubt: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,Der Körper-Cage überschneidet sich mit dem Körper-Mesh. {negtiveSDFPercent} % der Eckpunkte des Körper-Cages befinden sich innerhalb des Körper-Mesh.
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"Der Körper-Cage überschneidet sich mit dem Körper-Mesh. {negtiveSDFPercent} % der Eckpunkte des Körper-Cages befinden sich innerhalb des Körper-Mesh. Verschiebe diese Cage-Eckpunkte nach außen, bis sie knapp außerhalb des Meshes liegen, auch über hinzugefügte Details wie Muskeln."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"Der Kopf-Cage ist zu weit vom Körper-Mesh entfernt. Der maximale Abstand zwischen Körper-Cage und Mesh beträgt {max_sdf}, was über dem zulässigen Grenzwert von {max_sdf_threshold} liegt."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,Der Kopf-Cage überschneidet sich mit dem Kopf-Mesh. {negtiveSDFPercent} % der Eckpunkte des Kopf-Cages befinden sich innerhalb des Kopf-Mesh.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,"Der Kopf-Cage ist zu weit vom Kopf-Mesh entfernt. Der maximale Abstand zwischen Kopf-Cage und Mesh beträgt {max_sdf}, was über dem zulässigen Grenzwert von {max_sdf_threshold} liegt"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,Der äußere Cage überschneidet sich mit dem Render-Mesh. {negtiveSDFPercent} % der Eckpunkte des äußeren Cages liegen innerhalb des Render-Mesh.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"Der äußere Cage ist zu weit vom Render-Mesh entfernt. Der maximale Abstand zwischen äußerem Cage und Mesh beträgt {max_sdf}, was über dem zulässigen Grenzwert von {max_sdf_threshold} liegt."
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,"{outer_cage_face_irrelevant_percent} % der geänderten Eckpunkte des äußeren Cages decken das Accessoire nicht ab. Achte darauf, den äußeren Cage nur dort zu verschieben, wo es erforderlich ist."
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,"{outer_cage_face_irrelevant_percent} % der geänderten Eckpunkte des äußeren Cages decken das Accessoire nicht ab. Achte darauf, den äußeren Cage nur dort zu verschieben, wo es erforderlich ist. Um dies zu beheben, verschiebe die Eckpunkte des äußeren Cages, die weit vom Accessoire entfernt sind, wieder genau an die Positionen des inneren Cages. In der Regel musst du das Accessoire selbst nicht ändern. Das Visualisierungs-Plug-in hebt die Cage-Flächen, die das Accessoire nicht abdecken, rot hervor."
 Common.UGCValidation.ErrorLabel.MeasureCageUV,"Es gibt {incorrect_uv_count} UV-Werte im Cage {cage_name}, die falsch sind oder nicht zur Vorlage gehören. Bitte korrigiere die Cage-UV."
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,"{mesh_outside_outer_cage_percent} % der Eckpunkte des Mesh des Accessoires liegen außerhalb seines äußeren Cages. Nimm Anpassungen vor, damit ein größerer Teil des Accessoires zwischen den Cages liegt."
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName} ist größer ist als die maximal zulässige Begrenzungsgröße. Die maximale Größe für den Typ {assetTypeName} beträgt [{maxSizeX}, {maxSizeY}, {maxSizeZ}]."
@@ -439,7 +440,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName} zeigt ent
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,"{ClassName} ""{InstancePath}"" hat ungültige Eigenschaften: {ProblematicProperties}. Ein angezeigtes Byte-Limit wurde überschritten (ein Limit von 0 bedeutet, dass die Eigenschaft leer sein muss). Eine andere Eigenschaft enthält NaN/Inf-Werte oder überschreitet ihr Standardgrößenlimit."
 Common.UGCValidation.ErrorLabel.PropertyNotFound,Die Eigenschaft “{PropertyName}” wurde in “{InstancePath}” nicht gefunden.
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,Die Eigenschaft “{PropertyName}” auf “{InstancePath}” ist ungültig. Erwartet wurde {ComparisonMethod} {ExpectedValue}.
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Der gerenderten Animation fehlen ein oder mehrere erforderliche Gesichtsausdrücke (Auge geschlossen, Mund geöffnet, fröhlich, traurig)."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Der gerenderten Animation fehlen ein oder mehrere erforderliche Gesichtsausdrücke (Auge geschlossen, Mund geöffnet, fröhlich, traurig). Im Visualisierungs-Plug-in markieren rote und blaue Punkte das linke und das rechte Auge auf dem Bildschirm, und grüne Punkte markieren den Mund."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,"Der Rig-Anhang ""{AttachmentName}"" in ""{PartName}"" muss in der Nähe der Gelenkbegrenzung platziert werden, wo dieses Körperteil mit einem benachbarten Teil verbunden ist. Die aktuelle Position [{CurrentPosition}] ist zu weit von der Verbindungsebene entfernt. Bewege den Rig-Anhang ihn näher an [{ClosestValidPosition}]."
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,"Die Textur “{FieldName}” für die SurfaceAppearance “{FullName}” konnte nicht geladen werden. Stelle sicher, dass die Textur vorhanden ist, und versuche es erneut."
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,Die SurfaceAppearance ({FullName}) hat einen ungültigen AlphaMode. Erwartet wurde Enum.AlphaMode.Overlay.
@@ -657,6 +658,7 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,"Du bist kurz davor, dir dei
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,"Dies ist eine Testanzeige. Es werden keine echten Anzeigen geschaltet, da deine Experience die Voraussetzungen nicht erfüllt."
 CoreScripts.Ads.Label.SkipAd,Werbung überspringen
 CoreScripts.Ads.Label.SkipIn,In {RBX_NUMBER} überspringen
+CoreScripts.Ads.Label.SkipToGameIn,In {RBX_NUMBER} Sek. zum Spiel springen
 CoreScripts.Ads.Label.SponsoredAds,Gesponsert
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Gesponserte Experiences werden von den Creators bezahlt. Für Nutzer in der EU können sie dir basierend auf allgemeinen Informationen über deinen Gerätetyp, Standort und demografische Daten angezeigt werden. Außerhalb der EU kann Werbung auch auf zusätzlichen Informationen basieren."
 CoreScripts.Ads.Label.Teleporting,Teleportiere ...
@@ -1916,6 +1918,14 @@ Feature.Avatar.Message.LCSortUnequipBody,Möchtest du den Artikel ablegen?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,"Keine Make-up-Artikel angelegt. Lege Artikel an, um sie zu bearbeiten."
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Du hast deine Anpassungen noch nicht angewendet. Möchtest du wirklich gehen?
 Feature.Avatar.Message.LeavingComposerWithoutSave,"Die Änderungen, die du vorgenommen hast, werden nicht gespeichert, wenn du die Seite verlässt."
+Feature.Avatar.Message.LookApiAvatarHashModerated,Dieses Outfit wurde moderiert.
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Du kannst nur ein Emote und einen Hintergrund auswählen.
+Feature.Avatar.Message.LookApiInvalidOutfit,Dieses Outfit kann nicht auf Moments hochgeladen werden.
+Feature.Avatar.Message.LookApiInvalidOwnership,Du besitzt nicht alle Artikel in diesem Outfit.
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Einer oder mehrere Artikel in deinem Avatar sind nicht öffentlich verfügbar.
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,Für die Verwendung des ausgewählten Hintergrunds brauchst du Roblox Plus.
+Feature.Avatar.Message.LookApiUnownedBackground,Du besitzt den ausgewählten Hintergrund nicht.
+Feature.Avatar.Message.LookApiUnownedEmote,Du besitzt das ausgewählte Emote nicht.
 Feature.Avatar.Message.LooksAvatarSaved,"Du kannst den Namen deines Avatars jederzeit unter ""Anpassung"" bearbeiten"
 Feature.Avatar.Message.LooksCharacterSaved,Du kannst den Namen deines Charakters jederzeit unter Anpassung bearbeiten
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,"Netzwerkfehler, bitte versuche es später erneut"
@@ -2056,13 +2066,22 @@ Feature.AvatarSwitcher.Message.Unsupported,Diese Experience verwendet einen benu
 Feature.AvatarWorkshop.Action.EditAvatar,Avatar bearbeiten
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,Diesen Avatar zu deinen Avataren hinzufügen?
+Feature.AvatarWorkshop.Description.PinAvatarToGame,"Du verwendest diesen Avatar jedes Mal, wenn du {gameName} beitrittst. Dein Profilavatar bleibt unverändert."
 Feature.AvatarWorkshop.Heading.AddAvatar,Avatar hinzufügen?
 Feature.AvatarWorkshop.Heading.Customize,Anpassen
+Feature.AvatarWorkshop.Heading.PinAvatarToGame,Avatar an {gameName} anheften
 Feature.AvatarWorkshop.Heading.YourAvatars,Deine Avatare
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
+Feature.AvatarWorkshop.Message.AvatarAdded,{avatarName} hinzugefügt
+Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,Dein Avatar kann im Spiel anders aussehen.
+Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} an {gameName} angeheftet
+Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} nicht mehr an {gameName} angeheftet
+Feature.AvatarWorkshop.Message.CannotShowAvatarParts,Dieses Spiel kann Teile dieses Avatars nicht anzeigen.
 Feature.AvatarWorkshop.Message.LoadItemsError,Beim Laden deiner Artikel ist etwas schiefgelaufen.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,Es konnten keine weiteren Artikel geladen werden.
 Feature.AvatarWorkshop.Message.NoItemsOwned,Du besitzt hier noch keine Artikel.
+Feature.AvatarWorkshop.Message.PinAvatarError,Ein unbekannter Fehler ist aufgetreten. Der Avatar wurde nicht angeheftet.
+Feature.AvatarWorkshop.Message.UnpinAvatarError,Ein unbekannter Fehler ist aufgetreten. Der Avatar wurde nicht losgelöst.
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,"Öffne deinen externen Browser und mach ein schnelles Selfie, um zu bestätigen, dass du ein Mensch bist."
@@ -2216,6 +2235,7 @@ Feature.Build.Content.NewGame,Neues Spiel
 Feature.Build.CreateDeveloperProductDraft,"Hilf mir, ein Entwicklerprodukt für mein Spiel zu erstellen."
 Feature.Build.CreatePassDraft,"Hilf mir, einen Pass für mein Spiel zu erstellen."
 Feature.Build.CreateSubscriptionDraft,"Hilf mir, ein Abonnement für mein Spiel zu erstellen."
+Feature.Build.Description.AcceptSuggestedRating,"Akzeptiere sie, um die Einstufung deines Spiels zu aktualisieren. Wenn du das nicht tust, bleibt die Einstufung “Inhalte können variieren”."
 Feature.Build.Description.ActivateDeveloperProduct,Mache das Entwicklerprodukt {PRODUCT_ID} zum Kauf verfügbar.
 Feature.Build.Description.ActivateGamePass,Stelle den Spielpass {PRODUCT_ID} zum Kauf bereit.
 Feature.Build.Description.ActivateSubscription,Stelle das Abonnement {PRODUCT_ID} zum Kauf bereit.
@@ -2287,6 +2307,7 @@ Feature.Build.Description.ShareLatest,"Beschreibe, was sich alles in der neueste
 Feature.Build.Description.ShopButton,Zeige eine Shop-Schaltfläche in deinem Spiel an.
 Feature.Build.Description.ShortAdCampaign,"Du erfährst sofort, was Leute von deinem Spiel halten."
 Feature.Build.Description.StopBuild,"Build arbeitet noch. Wenn du jetzt aufhörst, musst du deine Anfrage erneut senden."
+Feature.Build.Description.SuggestedRatingContent,"Wenn du dein Spiel veröffentlichst, schlagen wir eine Einstufung vor, falls dein Spiel eine benötigt. Du kannst die Fragen zur Einstufung auch selbst beantworten."
 Feature.Build.Description.UpdateDeveloperProduct,Entwicklerprodukt {PRODUCT_ID} aktualisieren.
 Feature.Build.Description.UpdateGamePass,Aktualisiere den Spielpass {PRODUCT_ID}.
 Feature.Build.Description.UpdateSubscription,Aktualisiere das Abonnement {PRODUCT_ID}.
@@ -2365,6 +2386,8 @@ Feature.Build.Label.DeveloperProducts,Entwicklerprodukte
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,Leicht verständliche Ergebnisse
 Feature.Build.Label.Error,
+Feature.Build.Label.FileSizeKb,{number} kB
+Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Gratis
 Feature.Build.Label.FreeBuildUsage,Kostenloses Build-Kontingent
@@ -2377,6 +2400,7 @@ Feature.Build.Label.GroupGames,Gruppenspiele
 Feature.Build.Label.Groups,Gruppen
 Feature.Build.Label.Hi,Hallo
 Feature.Build.Label.IconThumbnails,Symbol und Vorschaubilder
+Feature.Build.Label.ImageNumber,Bild {number}
 Feature.Build.Label.Images2D,2D-Bilder
 Feature.Build.Label.InProgress,In Arbeit
 Feature.Build.Label.InputNeeded,Eingabe erforderlich
@@ -2539,11 +2563,13 @@ Feature.Build.Message.AccountRequirements,Dein Konto erfüllt nicht die Anforder
 Feature.Build.Message.AccountTooNew,"Dein Konto ist zu neu, um etwas zu veröffentlichen. Bitte versuche es erneut, wenn es 2 Tage alt ist."
 Feature.Build.Message.AdCampaignCreateFailed,Deine Kampagne konnte nicht erstellt werden. Versuche es erneut.
 Feature.Build.Message.AdPerformanceLoadFailed,Deine Werbeergebnisse konnten nicht geladen werden. Komm später nochmal vorbei.
+Feature.Build.Message.AdsDataDelayed,Daten können mit einer Verzögerung von bis zu 48 Stunden angezeigt werden.
 Feature.Build.Message.AdsStatsEmpty,"Schalte eine Werbung, damit mehr Leute dein Spiel finden können."
 Feature.Build.Message.AdsStatsEmptyFree,"Schalte eine kostenlose Werbung, damit mehr Leute dein Spiel finden können."
 Feature.Build.Message.AllFriendsAdded,Du hast alle deine Freunde als Vorabtester eingeladen.
 Feature.Build.Message.AnswerBuildQuestion,Beantworte unten die Frage von Build.
 Feature.Build.Message.AssetDetailsUnavailable,Details konnten nicht geladen werden.
+Feature.Build.Message.AttachmentsLoadFailed,Einige Dateien wurden nicht geladen.
 Feature.Build.Message.AudienceIneligible,Nicht für diese Zielgruppe zulässig
 Feature.Build.Message.BuildAccountBlocked,Build ist derzeit für dein Konto nicht verfügbar.
 Feature.Build.Message.BuildBusy,Build ist ausgelastet. Warte eine Minute und versuche es dann erneut.
@@ -2564,6 +2590,10 @@ Feature.Build.Message.ExpandAudience,Erweitere deine Zielgruppen-Berechtigung im
 Feature.Build.Message.ExperiencesLoadFailed,Experiences konnten nicht geladen werden
 Feature.Build.Message.FailedTitle,{TITLE} fehlgeschlagen
 Feature.Build.Message.FailedWithTitle,Fehlgeschlagen: {TITLE}
+Feature.Build.Message.FilePickerGenericError,Etwas ist schiefgelaufen. Versuche es erneut.
+Feature.Build.Message.FileTypesNotSupported,Einige Dateien können nicht hinzugefügt werden. Versuche es mit einem anderen Dateityp.
+Feature.Build.Message.FilesExceedSizeLimit,Eine oder mehrere Dateien überschreiten das Limit von {size}.
+Feature.Build.Message.FilesTruncated,Wir haben {count} Dateien hinzugefügt. Füge die restlichen in deiner nächsten Nachricht hinzu.
 Feature.Build.Message.FinishedTitle,{TITLE} abgeschlossen
 Feature.Build.Message.FriendsLoadFailed,Freunde konnten nicht geladen werden. Bitte versuche es erneut.
 Feature.Build.Message.GameNotCreated,Dein Spiel wurde nicht erstellt. Bitte versuche es erneut.
@@ -2571,13 +2601,19 @@ Feature.Build.Message.GamePublishFailed,Dein Spiel konnten nicht veröffentlicht
 Feature.Build.Message.GameShared,Spiel wurde geteilt
 Feature.Build.Message.GameSharedWith,Spiel wurde mit {DISPLAY_NAME} geteilt
 Feature.Build.Message.HiDisplayName,"Hallo {DISPLAY_NAME},"
+Feature.Build.Message.ImageModRejected,Einige Bilder verstoßen gegen unsere Regeln und können nicht hinzugefügt werden.
 Feature.Build.Message.ImageUploadFailed,Deine Bilder konnten nicht hochgeladen werden. Bitte versuche es erneut.
+Feature.Build.Message.ImageUploadFailedClickRetry,"Einige Bilder konnten nicht hochgeladen werden. Klicke, um es erneut zu versuchen."
+Feature.Build.Message.ImageUploadFailedTapRetry,"Einige Bilder konnten nicht hochgeladen werden. Tippe, um es erneut zu versuchen."
+Feature.Build.Message.ImagesTruncated,Wir haben {count} Bilder hinzugefügt. Füge die restlichen in deiner nächsten Nachricht hinzu.
 Feature.Build.Message.InvalidMessage,Bei deiner Nachricht ist etwas schiefgelaufen. Bearbeite sie und versuche es erneut.
 Feature.Build.Message.InvitesLoadFailed,Einladungen konnten nicht geladen werden
 Feature.Build.Message.LimitBelowSpend,"Du hast heute bereits {ALREADY_SPENT} Robux ausgegeben. Lege ein Limit fest, das mindestens genauso hoch ist."
 Feature.Build.Message.LinkCopied,Link in Zwischenablage kopiert
 Feature.Build.Message.LoadingVersions,Versionsverlauf wird geladen …
-Feature.Build.Message.MakeGamesByChatting,Hast du eine Spielidee? Bald kannst du sie einfach durch Chatten verwirklichen.
+Feature.Build.Message.MakeGamesByChatting,Vielleicht erstellst du dein nächstes Lieblingsspiel einfach selbst.
+Feature.Build.Message.MaxFiles,"Du kannst bis zu {limit} Dateien hinzufügen. Entferne eine, um weitere hinzuzufügen."
+Feature.Build.Message.MaxImages,"Du kannst bis zu {limit} Bilder hinzufügen. Entferne eins, um weitere hinzuzufügen."
 Feature.Build.Message.NoAssetsFound,Hier sind noch keine Objekte vorhanden.
 Feature.Build.Message.NoCapturesAvailable,Noch keine Aufnahmen
 Feature.Build.Message.NoDescriptionProvided,Keine Beschreibung vorhanden.
@@ -2595,6 +2631,7 @@ Feature.Build.Message.PublishExpandAudience,"Veröffentliche, um deine Zielgrupp
 Feature.Build.Message.PublishNotReverted,Deine Veröffentlichung wurde nicht rückgängig gemacht. Bitte versuche es erneut.
 Feature.Build.Message.PublishPromotionUpsell,"Herzlichen Glückwunsch – dein Spiel wurde veröffentlicht! Du hast {promotionCount} kostenlose Werbungen, damit mehr Leute es finden können."
 Feature.Build.Message.PublishPromotionUpsellSingular,"Herzlichen Glückwunsch – dein Spiel wurde veröffentlicht! Du hast 1 kostenlose Werbung, damit mehr Leute es finden können."
+Feature.Build.Message.PublishedSuggestedRatingComing,"Spiel veröffentlicht. Wir werden dir in Kürze eine Einstufung vorschlagen, die du überprüfen kannst."
 Feature.Build.Message.QuestionnaireNeeded,"Dieses Spiel wurde außerhalb von Build bearbeitet. Fülle den Inhaltsfragebogen aus, um es zu veröffentlichen."
 Feature.Build.Message.ReadyToPlay,"Dein Spiel ist bereit, auf Roblox gespielt zu werden!"
 Feature.Build.Message.ResetHours,Wird in {HOURS} Stunden zurückgesetzt
@@ -2609,6 +2646,9 @@ Feature.Build.Message.ShareLinkFailed,Der Freigabelink konnte nicht erstellt wer
 Feature.Build.Message.SignedOut,Du bist abgemeldet. Melde dich an und versuche es erneut.
 Feature.Build.Message.StepForMinutesSeconds,{TITLE} für {MINUTES} Min. {REM_SECONDS} Sek.
 Feature.Build.Message.StepForSeconds,{TITLE} für {SECONDS} Sek.
+Feature.Build.Message.SuggestedRatingFailed,Wir konnten die Einstufung deines Spiels nicht aktualisieren. Bitte versuche es erneut.
+Feature.Build.Message.SuggestedRatingNotAllowed,"Du bist nicht berechtigt, die Einstufung dieses Spiels zu ändern."
+Feature.Build.Message.SuggestedRatingOutOfDate,Die vorgeschlagene Einstufung ist veraltet. Überprüfe dein Spiel auf die aktuellste Einstufung.
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS} Aufgaben abgeschlossen
 Feature.Build.Message.ThinkingSeconds,Denkt {SECONDS} Sek. nach
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,"Werde ein vertrauter Freund dieses Creators, um sein Spiel zu spielen."
@@ -2684,6 +2724,7 @@ Feature.Build.Title.PushNotifications,Push-Benachrichtigungen
 Feature.Build.Title.RevertLastChange,Letzte Änderung rückgängig machen?
 Feature.Build.Title.StopBuild,Diese Anfrage abbrechen?
 Feature.Build.Title.Subscription,Abonnement
+Feature.Build.Title.SuggestedRating,Vorgeschlagene Einstufung: {displayName}
 Feature.Build.Title.Tasks,Aufgaben
 Feature.Build.Title.TurnActivity,Aktivität
 Feature.Build.Title.UseYourAdCredits,Nutze deine Werbe-Credits
@@ -3072,6 +3113,7 @@ Feature.Catalog.LabelCollectibles,Sammlerobjekte
 Feature.Catalog.LabelContentDeleted,Inhalt gelöscht
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Keine Wiederverkäufer
+Feature.Catalog.LabelOffSale,Nicht käuflich
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Vorheriger Tag
 Feature.Catalog.LabelPastWeek,
@@ -3849,6 +3891,19 @@ Feature.Home.HeadingFriends,Freunde ({friendCount})
 Feature.Home.Label.HappeningNow,Läuft jetzt
 Feature.Home.PeopleList.ChatWith,Chatte mit {username}
 Feature.Home.Robux,
+Feature.InAppBugReporting.Message.AppVersion,Build: {value}
+Feature.InAppBugReporting.Message.CommentEmptyError,Angaben dürfen nicht leer sein
+Feature.InAppBugReporting.Message.CommentLabel,Ticketbeschreibung
+Feature.InAppBugReporting.Message.CommentPlaceholder,"Stelle weitere Einzelheiten bereit, die dabei helfen, das Problem zu reproduzieren."
+Feature.InAppBugReporting.Message.CommentTooShortError,Die Detailangaben müssen mindestens {minLength} Zeichen lang sein
+Feature.InAppBugReporting.Message.DeviceName,Gerät: {value}
+Feature.InAppBugReporting.Message.MinCharacterCount,{currentCount} von mindestens {minCount} Zeichen
+Feature.InAppBugReporting.Message.Screen,Bildschirm: {value}
+Feature.InAppBugReporting.Message.ScreenshotAnnotation,Screenshot als Anhang
+Feature.InAppBugReporting.Message.SystemVersion,Betriebssystem: {value}
+Feature.InAppBugReporting.Message.Title,
+Feature.InAppBugReporting.Message.ToastFailure,Feedback-Einreichung fehlgeschlagen
+Feature.InAppBugReporting.Message.ToastSuccess,Feedback erfolgreich abgeschickt
 Feature.InExperienceIntervention.Action.LetUsKnow,Lass es uns wissen.
 Feature.InExperienceIntervention.Action.Understand,Ich habe verstanden
 Feature.InExperienceIntervention.Description.BeRespectful,Bitte halte dich in Zukunft an die Regeln und verhalte dich respektvoll.
@@ -4105,7 +4160,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,Es gibt noch mehr Moments zum An
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment gelöscht
-Feature.Moments.Label.PostFeedbackModeratedBadge,Moderiert
+Feature.Moments.Label.PostFeedbackModeratedBadge,Entfernt
 Feature.Moments.Label.PostFeedbackPostingBadge,Wird gepostet …
 Feature.Moments.Label.PostFeedbackPostingBody,Dies kann einen Moment dauern
 Feature.Moments.Label.PostFeedbackPostingSnackbar,Dein Moment wird gepostet. Lass die App geöffnet. Wir werden dich dann benachrichtigen.
@@ -4666,7 +4721,7 @@ Feature.SettingsHub.Label.LoadingFriendsListFailed,
 Feature.SettingsHub.Label.LogoutButton,Abmelden
 Feature.SettingsHub.Label.LogoutConfirmation,Möchtest du dich wirklich abmelden?
 Feature.SettingsHub.Label.MethodOfAbuse,Art des Verstoßes?
-Feature.SettingsHub.Label.Moderated,
+Feature.SettingsHub.Label.Moderated,Moderiert
 Feature.SettingsHub.Label.ModeratedInviteError,Experience-Einladung wurde moderiert und nicht gesendet.
 Feature.SettingsHub.Label.Mute,
 Feature.SettingsHub.Label.NoFriendsPageMessage,"Füge Freunde hinzu, damit ihr gemeinsam erkunden könnt."
@@ -5561,7 +5616,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,{experience_name
 InstantApps.Shortcuts.Label.TryAgain,
 InstantApps.Shortcuts.Label.ViewShortcut,Verknüpfung anzeigen
 Notifications.Moments.Body.MomentPostFailed,
-Notifications.Moments.Body.MomentPostModerated,
+Notifications.Moments.Body.MomentPostModerated,"Der Moment, den du gepostet hast, hat gegen unsere Community-Regeln verstoßen"
 Notifications.Moments.Body.MomentPostSuccess,Andere können ihn jetzt ansehen und darauf reagieren.
 Notifications.Moments.Title.MomentPostFailed,Der Moment wurde nicht gepostet
 Notifications.Moments.Title.MomentPostModerated,
