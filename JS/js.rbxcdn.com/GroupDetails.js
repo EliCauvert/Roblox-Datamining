@@ -7667,7 +7667,7 @@
                     return function(e, t, r, n) {
                         void 0 === t && (t = 1e3), void 0 === r && (r = U.withoutPlus), void 0 === n && (n = 1);
                         var a = u.abbreviateNumber.getTruncValue(e, t, r, n),
-                            o = a.indexOf(".0");
+                            o = e < t ? -1 : a.indexOf(".0");
                         return -1 !== o && (a = a.substring(0, o) + a.substring(o + 2)), a
                     }(null !== (e = r.memberCount) && void 0 !== e ? e : 0, 1e4, U.withPlus, 1)
                 }), [r.memberCount]),
@@ -7823,7 +7823,7 @@
         GroupAffiliatesService: G
     })
 }();
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/77bf06a8e5eb4999b3f9439603272e3a-groupAffiliates.bundle.min.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/d2c454fc9eb073bdd0bda2b8d161c936-groupAffiliates.bundle.min.js.map
 
 /*! For license information please see groupDetails.bundle.min.js.LICENSE.txt */
 ! function() {
@@ -8163,7 +8163,7 @@
                         return u = void 0, b && n ? h(e) : (n = o = void 0, a)
                     }
 
-                    function S() {
+                    function P() {
                         var e = d(),
                             r = v(e);
                         if (n = arguments, o = this, c = e, r) {
@@ -8174,11 +8174,11 @@
                         }
                         return void 0 === u && (u = setTimeout(w, t)), a
                     }
-                    return t = m(t) || 0, g(r) && (l = !!r.leading, i = (p = "maxWait" in r) ? f(m(r.maxWait) || 0, t) : i, b = "trailing" in r ? !!r.trailing : b), S.cancel = function() {
+                    return t = m(t) || 0, g(r) && (l = !!r.leading, i = (p = "maxWait" in r) ? f(m(r.maxWait) || 0, t) : i, b = "trailing" in r ? !!r.trailing : b), P.cancel = function() {
                         void 0 !== u && clearTimeout(u), s = 0, n = c = o = u = void 0
-                    }, S.flush = function() {
+                    }, P.flush = function() {
                         return void 0 === u ? a : A(d())
-                    }, S
+                    }, P
                 }
             },
             68550: function(e, t, r) {
@@ -8218,18 +8218,18 @@
 
                     function A() {
                         var e = g();
-                        if (w(e)) return S(e);
+                        if (w(e)) return P(e);
                         c = setTimeout(A, function(e) {
                             var r = t - (e - s);
                             return f ? d(r, a - (e - l)) : r
                         }(e))
                     }
 
-                    function S(e) {
+                    function P(e) {
                         return c = void 0, m && o ? v(e) : (o = i = void 0, u)
                     }
 
-                    function P() {
+                    function S() {
                         var e = g(),
                             r = w(e);
                         if (o = arguments, i = this, s = e, r) {
@@ -8240,11 +8240,11 @@
                         }
                         return void 0 === c && (c = setTimeout(A, t)), u
                     }
-                    return t = h(t) || 0, b(r) && (p = !!r.leading, a = (f = "maxWait" in r) ? y(h(r.maxWait) || 0, t) : a, m = "trailing" in r ? !!r.trailing : m), P.cancel = function() {
+                    return t = h(t) || 0, b(r) && (p = !!r.leading, a = (f = "maxWait" in r) ? y(h(r.maxWait) || 0, t) : a, m = "trailing" in r ? !!r.trailing : m), S.cancel = function() {
                         void 0 !== c && clearTimeout(c), l = 0, o = s = i = c = void 0
-                    }, P.flush = function() {
-                        return void 0 === c ? u : S(g())
-                    }, P
+                    }, S.flush = function() {
+                        return void 0 === c ? u : P(g())
+                    }, S
                 }
 
                 function b(e) {
@@ -8536,21 +8536,21 @@
                             return this.activeObservations_.length > 0
                         }, e
                     }(),
-                    S = "undefined" != typeof WeakMap ? new WeakMap : new n,
-                    P = function e(t) {
+                    P = "undefined" != typeof WeakMap ? new WeakMap : new n,
+                    S = function e(t) {
                         if (!(this instanceof e)) throw new TypeError("Cannot call a class as a function.");
                         if (!arguments.length) throw new TypeError("1 argument required, but only 0 present.");
                         var r = s.getInstance(),
                             n = new A(t, r, this);
-                        S.set(this, n)
+                        P.set(this, n)
                     };
                 ["observe", "unobserve", "disconnect"].forEach((function(e) {
-                    P.prototype[e] = function() {
+                    S.prototype[e] = function() {
                         var t;
-                        return (t = S.get(this))[e].apply(t, arguments)
+                        return (t = P.get(this))[e].apply(t, arguments)
                     }
                 }));
-                var x = void 0 !== i.ResizeObserver ? i.ResizeObserver : P;
+                var x = void 0 !== i.ResizeObserver ? i.ResizeObserver : S;
                 t.A = x
             },
             56852: function(e, t, r) {
@@ -8758,6 +8758,26 @@
                     };
                 t.Ay = a
             },
+            26794: function(e, t, r) {
+                "use strict";
+                r.d(t, {
+                    f: function() {
+                        return n
+                    }
+                });
+                var n = function(e) {
+                    return e.replace(/%3Fview(?:%3D|=)app$/i, "?view=app")
+                };
+                t.A = function(e) {
+                    if ("string" != typeof e) return !1;
+                    var t = n(e),
+                        r = t.indexOf("#");
+                    if (-1 === r) return !1;
+                    var o = t.slice(r),
+                        i = o.indexOf("?");
+                    return -1 !== i && "app" === new URLSearchParams(o.slice(i + 1)).get("view")
+                }
+            },
             34979: function(e, t, r) {
                 "use strict";
                 r.d(t, {
@@ -8830,8 +8850,8 @@
                     v = h.isPromise,
                     w = h.isRegExp,
                     A = r(80183)(),
-                    S = r(91911)(),
-                    P = r(45356)("RegExp.prototype.test");
+                    P = r(91911)(),
+                    S = r(45356)("RegExp.prototype.test");
                 new Map;
 
                 function x() {
@@ -8839,7 +8859,7 @@
                     c = e.isDeepEqual, s = e.isDeepStrictEqual
                 }
                 var E = !1,
-                    G = e.exports = C,
+                    G = e.exports = j,
                     O = {};
 
                 function I(e) {
@@ -8847,7 +8867,7 @@
                     throw new m(e)
                 }
 
-                function j(e, t, r, n) {
+                function C(e, t, r, n) {
                     if (!r) {
                         var o = !1;
                         if (0 === t) o = !0, n = "No value argument passed to `assert.ok()`";
@@ -8863,9 +8883,9 @@
                     }
                 }
 
-                function C() {
+                function j() {
                     for (var e = arguments.length, t = new Array(e), r = 0; r < e; r++) t[r] = arguments[r];
-                    j.apply(void 0, [C, t.length].concat(t))
+                    C.apply(void 0, [j, t.length].concat(t))
                 }
                 G.fail = function e(t, r, i, a, u) {
                     var c, s = arguments.length;
@@ -8885,7 +8905,7 @@
                     void 0 !== i && (l.message = i);
                     var p = new m(l);
                     throw c && (p.message = c, p.generatedMessage = !0), p
-                }, G.AssertionError = m, G.ok = C, G.equal = function e(t, r, n) {
+                }, G.AssertionError = m, G.ok = j, G.equal = function e(t, r, n) {
                     if (arguments.length < 2) throw new g("actual", "expected");
                     t != r && I({
                         actual: t,
@@ -8942,7 +8962,7 @@
                     })
                 }, G.strictEqual = function e(t, r, n) {
                     if (arguments.length < 2) throw new g("actual", "expected");
-                    S(t, r) || I({
+                    P(t, r) || I({
                         actual: t,
                         expected: r,
                         message: n,
@@ -8951,7 +8971,7 @@
                     })
                 }, G.notStrictEqual = function e(t, r, n) {
                     if (arguments.length < 2) throw new g("actual", "expected");
-                    S(t, r) && I({
+                    P(t, r) && I({
                         actual: t,
                         expected: r,
                         message: n,
@@ -8964,13 +8984,13 @@
                     ! function(e, t) {
                         if (!(e instanceof t)) throw new TypeError("Cannot call a class as a function")
                     }(this, e), r.forEach((function(e) {
-                        e in t && (void 0 !== n && "string" == typeof n[e] && w(t[e]) && P(t[e], n[e]) ? o[e] = n[e] : o[e] = t[e])
+                        e in t && (void 0 !== n && "string" == typeof n[e] && w(t[e]) && S(t[e], n[e]) ? o[e] = n[e] : o[e] = t[e])
                     }))
                 }));
 
                 function R(e, t, r, n) {
                     if ("function" != typeof t) {
-                        if (w(t)) return P(t, e);
+                        if (w(t)) return S(t, e);
                         if (2 === arguments.length) throw new f("expected", ["Function", "RegExp"], t);
                         if ("object" !== i(e) || null === e) {
                             var o = new m({
@@ -8986,7 +9006,7 @@
                         if (t instanceof Error) a.push("name", "message");
                         else if (0 === a.length) throw new y("error", t, "may not be an empty object");
                         return void 0 === c && x(), a.forEach((function(o) {
-                            "string" == typeof e[o] && w(t[o]) && P(t[o], e[o]) || function(e, t, r, n, o, i) {
+                            "string" == typeof e[o] && w(t[o]) && S(t[o], e[o]) || function(e, t, r, n, o, i) {
                                 if (!(r in e) || !s(e[r], t[r])) {
                                     if (!n) {
                                         var a = new F(e, o),
@@ -9089,7 +9109,7 @@
                 function T(e, t, r, n, o) {
                     if (!w(t)) throw new f("regexp", "RegExp", t);
                     var a = "match" === o;
-                    if ("string" != typeof e || P(t, e) !== a) {
+                    if ("string" != typeof e || S(t, e) !== a) {
                         if (r instanceof Error) throw r;
                         var u = !r;
                         r = r || ("string" != typeof e ? 'The "string" argument must be of type string. Received type ' + "".concat(i(e), " (").concat(b(e), ")") : (a ? "The input did not match the regular expression " : "The input was expected to not match the regular expression ") + "".concat(b(t), ". Input:\n\n").concat(b(e), "\n"));
@@ -9106,7 +9126,7 @@
 
                 function N() {
                     for (var e = arguments.length, t = new Array(e), r = 0; r < e; r++) t[r] = arguments[r];
-                    j.apply(void 0, [N, t.length].concat(t))
+                    C.apply(void 0, [N, t.length].concat(t))
                 }
                 G.throws = function e(t) {
                     for (var r = arguments.length, n = new Array(r > 1 ? r - 1 : 0), o = 1; o < r; o++) n[o - 1] = arguments[o];
@@ -9301,8 +9321,8 @@
                 }
                 var w = "",
                     A = "",
-                    S = "",
                     P = "",
+                    S = "",
                     x = {
                         deepStrictEqual: "Expected values to be strictly deep-equal:",
                         strictEqual: "Expected values to be strictly equal:",
@@ -9373,26 +9393,26 @@
                     if (0 === h) {
                         var E = s.split("\n");
                         if (E.length > 30)
-                            for (E[26] = "".concat(w, "...").concat(P); E.length > 27;) E.pop();
+                            for (E[26] = "".concat(w, "...").concat(S); E.length > 27;) E.pop();
                         return "".concat(x.notIdentical, "\n\n").concat(E.join("\n"), "\n")
                     }
-                    f > 3 && (u = "\n".concat(w, "...").concat(P).concat(u), c = !0), "" !== o && (u = "\n  ".concat(o).concat(u), o = "");
+                    f > 3 && (u = "\n".concat(w, "...").concat(S).concat(u), c = !0), "" !== o && (u = "\n  ".concat(o).concat(u), o = "");
                     var O = 0,
-                        I = x[r] + "\n".concat(A, "+ actual").concat(P, " ").concat(S, "- expected").concat(P),
-                        j = " ".concat(w, "...").concat(P, " Lines skipped");
+                        I = x[r] + "\n".concat(A, "+ actual").concat(S, " ").concat(P, "- expected").concat(S),
+                        C = " ".concat(w, "...").concat(S, " Lines skipped");
                     for (f = 0; f < h; f++) {
-                        var C = f - a;
-                        if (l.length < f + 1) C > 1 && f > 2 && (C > 4 ? (i += "\n".concat(w, "...").concat(P), c = !0) : C > 3 && (i += "\n  ".concat(p[f - 2]), O++), i += "\n  ".concat(p[f - 1]), O++), a = f, o += "\n".concat(S, "-").concat(P, " ").concat(p[f]), O++;
-                        else if (p.length < f + 1) C > 1 && f > 2 && (C > 4 ? (i += "\n".concat(w, "...").concat(P), c = !0) : C > 3 && (i += "\n  ".concat(l[f - 2]), O++), i += "\n  ".concat(l[f - 1]), O++), a = f, i += "\n".concat(A, "+").concat(P, " ").concat(l[f]), O++;
+                        var j = f - a;
+                        if (l.length < f + 1) j > 1 && f > 2 && (j > 4 ? (i += "\n".concat(w, "...").concat(S), c = !0) : j > 3 && (i += "\n  ".concat(p[f - 2]), O++), i += "\n  ".concat(p[f - 1]), O++), a = f, o += "\n".concat(P, "-").concat(S, " ").concat(p[f]), O++;
+                        else if (p.length < f + 1) j > 1 && f > 2 && (j > 4 ? (i += "\n".concat(w, "...").concat(S), c = !0) : j > 3 && (i += "\n  ".concat(l[f - 2]), O++), i += "\n  ".concat(l[f - 1]), O++), a = f, i += "\n".concat(A, "+").concat(S, " ").concat(l[f]), O++;
                         else {
                             var F = p[f],
                                 R = l[f],
                                 k = R !== F && (!v(R, ",") || R.slice(0, -1) !== F);
-                            k && v(F, ",") && F.slice(0, -1) === R && (k = !1, R += ","), k ? (C > 1 && f > 2 && (C > 4 ? (i += "\n".concat(w, "...").concat(P), c = !0) : C > 3 && (i += "\n  ".concat(l[f - 2]), O++), i += "\n  ".concat(l[f - 1]), O++), a = f, i += "\n".concat(A, "+").concat(P, " ").concat(R), o += "\n".concat(S, "-").concat(P, " ").concat(F), O += 2) : (i += o, o = "", 1 !== C && 0 !== f || (i += "\n  ".concat(R), O++))
+                            k && v(F, ",") && F.slice(0, -1) === R && (k = !1, R += ","), k ? (j > 1 && f > 2 && (j > 4 ? (i += "\n".concat(w, "...").concat(S), c = !0) : j > 3 && (i += "\n  ".concat(l[f - 2]), O++), i += "\n  ".concat(l[f - 1]), O++), a = f, i += "\n".concat(A, "+").concat(S, " ").concat(R), o += "\n".concat(P, "-").concat(S, " ").concat(F), O += 2) : (i += o, o = "", 1 !== j && 0 !== f || (i += "\n  ".concat(R), O++))
                         }
-                        if (O > 20 && f < h - 2) return "".concat(I).concat(j, "\n").concat(i, "\n").concat(w, "...").concat(P).concat(o, "\n") + "".concat(w, "...").concat(P)
+                        if (O > 20 && f < h - 2) return "".concat(I).concat(C, "\n").concat(i, "\n").concat(w, "...").concat(S).concat(o, "\n") + "".concat(w, "...").concat(S)
                     }
-                    return "".concat(I).concat(c ? j : "", "\n").concat(i).concat(o).concat(u).concat(y)
+                    return "".concat(I).concat(c ? C : "", "\n").concat(i).concat(o).concat(u).concat(y)
                 }
                 var I = function(e, t) {
                     ! function(e, t) {
@@ -9428,12 +9448,12 @@
                             u = e.expected,
                             c = Error.stackTraceLimit;
                         if (Error.stackTraceLimit = 0, null != r) t = f.call(this, String(r));
-                        else if (n.stderr && n.stderr.isTTY && (n.stderr && n.stderr.getColorDepth && 1 !== n.stderr.getColorDepth() ? (w = "[34m", A = "[32m", P = "[39m", S = "[31m") : (w = "", A = "", P = "", S = "")), "object" === m(a) && null !== a && "object" === m(u) && null !== u && "stack" in a && a instanceof Error && "stack" in u && u instanceof Error && (a = E(a), u = E(u)), "deepStrictEqual" === o || "strictEqual" === o) t = f.call(this, O(a, u, o));
+                        else if (n.stderr && n.stderr.isTTY && (n.stderr && n.stderr.getColorDepth && 1 !== n.stderr.getColorDepth() ? (w = "[34m", A = "[32m", S = "[39m", P = "[31m") : (w = "", A = "", S = "", P = "")), "object" === m(a) && null !== a && "object" === m(u) && null !== u && "stack" in a && a instanceof Error && "stack" in u && u instanceof Error && (a = E(a), u = E(u)), "deepStrictEqual" === o || "strictEqual" === o) t = f.call(this, O(a, u, o));
                         else if ("notDeepStrictEqual" === o || "notStrictEqual" === o) {
                             var p = x[o],
                                 y = G(a).split("\n");
                             if ("notStrictEqual" === o && "object" === m(a) && null !== a && (p = x.notStrictEqualObject), y.length > 30)
-                                for (y[26] = "".concat(w, "...").concat(P); y.length > 27;) y.pop();
+                                for (y[26] = "".concat(w, "...").concat(S); y.length > 27;) y.pop();
                             t = 1 === y.length ? f.call(this, "".concat(p, " ").concat(y[0])) : f.call(this, "".concat(p, "\n\n").concat(y.join("\n"), "\n"))
                         } else {
                             var d = G(a),
@@ -9702,15 +9722,15 @@
                     v = m.isDate,
                     w = m.isMap,
                     A = m.isRegExp,
-                    S = m.isSet,
-                    P = m.isNativeError,
+                    P = m.isSet,
+                    S = m.isNativeError,
                     x = m.isBoxedPrimitive,
                     E = m.isNumberObject,
                     G = m.isStringObject,
                     O = m.isBooleanObject,
                     I = m.isBigIntObject,
-                    j = m.isSymbolObject,
-                    C = m.isFloat32Array,
+                    C = m.isSymbolObject,
+                    j = m.isFloat32Array,
                     F = m.isFloat64Array;
 
                 function R(e) {
@@ -9753,16 +9773,16 @@
                             d = k(t);
                         return y.length === d.length && B(e, t, r, n, 1, y)
                     }
-                    if ("[object Object]" === f && (!w(e) && w(t) || !S(e) && S(t))) return !1;
+                    if ("[object Object]" === f && (!w(e) && w(t) || !P(e) && P(t))) return !1;
                     if (v(e)) {
                         if (!v(t) || Date.prototype.getTime.call(e) !== Date.prototype.getTime.call(t)) return !1
                     } else if (A(e)) {
                         if (!A(t) || (c = e, l = t, !(a ? c.source === l.source && c.flags === l.flags : RegExp.prototype.toString.call(c) === RegExp.prototype.toString.call(l)))) return !1
-                    } else if (P(e) || e instanceof Error) {
+                    } else if (S(e) || e instanceof Error) {
                         if (e.message !== t.message || e.name !== t.name) return !1
                     } else {
                         if (h(e)) {
-                            if (r || !C(e) && !F(e)) {
+                            if (r || !j(e) && !F(e)) {
                                 if (! function(e, t) {
                                         return e.byteLength === t.byteLength && 0 === U(new Uint8Array(e.buffer, e.byteOffset, e.byteLength), new Uint8Array(t.buffer, t.byteOffset, t.byteLength))
                                     }(e, t)) return !1
@@ -9776,12 +9796,12 @@
                                 R = k(t);
                             return m.length === R.length && B(e, t, r, n, 0, m)
                         }
-                        if (S(e)) return !(!S(t) || e.size !== t.size) && B(e, t, r, n, 2);
+                        if (P(e)) return !(!P(t) || e.size !== t.size) && B(e, t, r, n, 2);
                         if (w(e)) return !(!w(t) || e.size !== t.size) && B(e, t, r, n, 3);
                         if (b(e)) {
                             if (u = t, (o = e).byteLength !== u.byteLength || 0 !== U(new Uint8Array(o), new Uint8Array(u))) return !1
                         } else if (x(e) && ! function(e, t) {
-                                return E(e) ? E(t) && s(Number.prototype.valueOf.call(e), Number.prototype.valueOf.call(t)) : G(e) ? G(t) && String.prototype.valueOf.call(e) === String.prototype.valueOf.call(t) : O(e) ? O(t) && Boolean.prototype.valueOf.call(e) === Boolean.prototype.valueOf.call(t) : I(e) ? I(t) && BigInt.prototype.valueOf.call(e) === BigInt.prototype.valueOf.call(t) : j(t) && Symbol.prototype.valueOf.call(e) === Symbol.prototype.valueOf.call(t)
+                                return E(e) ? E(t) && s(Number.prototype.valueOf.call(e), Number.prototype.valueOf.call(t)) : G(e) ? G(t) && String.prototype.valueOf.call(e) === String.prototype.valueOf.call(t) : O(e) ? O(t) && Boolean.prototype.valueOf.call(e) === Boolean.prototype.valueOf.call(t) : I(e) ? I(t) && BigInt.prototype.valueOf.call(e) === BigInt.prototype.valueOf.call(t) : C(t) && Symbol.prototype.valueOf.call(e) === Symbol.prototype.valueOf.call(t)
                             }(e, t)) return !1
                     }
                     return B(e, t, r, n, 0)
@@ -9834,7 +9854,7 @@
                         o.position++
                     }
                     o.val1.set(e, o.position), o.val2.set(t, o.position);
-                    var S = function(e, t, r, o, a, s) {
+                    var P = function(e, t, r, o, a, s) {
                         var l = 0;
                         if (2 === s) {
                             if (! function(e, t, r, n) {
@@ -9905,7 +9925,7 @@
                         }
                         return !0
                     }(e, t, r, s, o, a);
-                    return o.val1.delete(e), o.val2.delete(t), S
+                    return o.val1.delete(e), o.val2.delete(t), P
                 }
 
                 function T(e, t, r, n) {
@@ -10168,10 +10188,10 @@
                 if (h) try {
                     null.error
                 } catch (e) {
-                    var S = h(h(e));
-                    A["%Error.prototype%"] = S
+                    var P = h(h(e));
+                    A["%Error.prototype%"] = P
                 }
-                var P = function e(t) {
+                var S = function e(t) {
                         var r;
                         if ("%AsyncFunction%" === t) r = f("async function () {}");
                         else if ("%GeneratorFunction%" === t) r = f("function* () {}");
@@ -10243,8 +10263,8 @@
                     G = r(78554),
                     O = E.call(Function.call, Array.prototype.concat),
                     I = E.call(Function.apply, Array.prototype.splice),
-                    j = E.call(Function.call, String.prototype.replace),
-                    C = E.call(Function.call, String.prototype.slice),
+                    C = E.call(Function.call, String.prototype.replace),
+                    j = E.call(Function.call, String.prototype.slice),
                     F = E.call(Function.call, RegExp.prototype.exec),
                     R = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g,
                     k = /\\(\\)?/g,
@@ -10252,7 +10272,7 @@
                         var r, n = e;
                         if (G(x, n) && (n = "%" + (r = x[n])[0] + "%"), G(A, n)) {
                             var o = A[n];
-                            if (o === v && (o = P(n)), void 0 === o && !t) throw new s("intrinsic " + e + " exists, but is not available. Please file an issue!");
+                            if (o === v && (o = S(n)), void 0 === o && !t) throw new s("intrinsic " + e + " exists, but is not available. Please file an issue!");
                             return {
                                 alias: r,
                                 name: n,
@@ -10266,13 +10286,13 @@
                     if (arguments.length > 1 && "boolean" != typeof t) throw new s('"allowMissing" argument must be a boolean');
                     if (null === F(/^%?[^%]*%?$/, e)) throw new c("`%` may not be present anywhere but at the beginning and end of the intrinsic name");
                     var r = function(e) {
-                            var t = C(e, 0, 1),
-                                r = C(e, -1);
+                            var t = j(e, 0, 1),
+                                r = j(e, -1);
                             if ("%" === t && "%" !== r) throw new c("invalid intrinsic syntax, expected closing `%`");
                             if ("%" === r && "%" !== t) throw new c("invalid intrinsic syntax, expected opening `%`");
                             var n = [];
-                            return j(e, R, (function(e, t, r, o) {
-                                n[n.length] = r ? j(o, k, "$1") : t || e
+                            return C(e, R, (function(e, t, r, o) {
+                                n[n.length] = r ? C(o, k, "$1") : t || e
                             })), n
                         }(e),
                         n = r.length > 0 ? r[0] : "",
@@ -10284,8 +10304,8 @@
                     l && (n = l[0], I(r, O([0, 1], l)));
                     for (var p = 1, f = !0; p < r.length; p += 1) {
                         var d = r[p],
-                            g = C(d, 0, 1),
-                            m = C(d, -1);
+                            g = j(d, 0, 1),
+                            m = j(d, -1);
                         if (('"' === g || "'" === g || "`" === g || '"' === m || "'" === m || "`" === m) && g !== m) throw new c("property names with quotes must have matching quotes");
                         if ("constructor" !== d && f || (u = !0), G(A, i = "%" + (n += "." + d) + "%")) a = A[i];
                         else if (null != a) {
@@ -11309,7 +11329,7 @@
                     } else if (e.length > 0) {
                         this.model = t || "rgb", n = l[this.model].channels;
                         var i = Array.prototype.slice.call(e, 0, n);
-                        this.color = P(i, n), this.valpha = "number" == typeof e[n] ? e[n] : 1
+                        this.color = S(i, n), this.valpha = "number" == typeof e[n] ? e[n] : 1
                     } else if ("number" == typeof e) this.model = "rgb", this.color = [e >> 16 & 255, e >> 8 & 255, 255 & e], this.valpha = 1;
                     else {
                         this.valpha = 1;
@@ -11321,7 +11341,7 @@
                         var y = l[this.model].labels,
                             d = [];
                         for (r = 0; r < y.length; r++) d.push(e[y[r]]);
-                        this.color = P(d)
+                        this.color = S(d)
                     }
                     if (m[this.model])
                         for (n = l[this.model].channels, r = 0; r < n; r++) {
@@ -11374,28 +11394,28 @@
                     alpha: function(e) {
                         return void 0 !== e ? new b([].concat(a(this.color), [Math.max(0, Math.min(1, e))]), this.model) : this.valpha
                     },
-                    red: A("rgb", 0, S(255)),
-                    green: A("rgb", 1, S(255)),
-                    blue: A("rgb", 2, S(255)),
+                    red: A("rgb", 0, P(255)),
+                    green: A("rgb", 1, P(255)),
+                    blue: A("rgb", 2, P(255)),
                     hue: A(["hsl", "hsv", "hsl", "hwb", "hcg"], 0, (function(e) {
                         return (e % 360 + 360) % 360
                     })),
-                    saturationl: A("hsl", 1, S(100)),
-                    lightness: A("hsl", 2, S(100)),
-                    saturationv: A("hsv", 1, S(100)),
-                    value: A("hsv", 2, S(100)),
-                    chroma: A("hcg", 1, S(100)),
-                    gray: A("hcg", 2, S(100)),
-                    white: A("hwb", 1, S(100)),
-                    wblack: A("hwb", 2, S(100)),
-                    cyan: A("cmyk", 0, S(100)),
-                    magenta: A("cmyk", 1, S(100)),
-                    yellow: A("cmyk", 2, S(100)),
-                    black: A("cmyk", 3, S(100)),
-                    x: A("xyz", 0, S(95.047)),
-                    y: A("xyz", 1, S(100)),
-                    z: A("xyz", 2, S(108.833)),
-                    l: A("lab", 0, S(100)),
+                    saturationl: A("hsl", 1, P(100)),
+                    lightness: A("hsl", 2, P(100)),
+                    saturationv: A("hsv", 1, P(100)),
+                    value: A("hsv", 2, P(100)),
+                    chroma: A("hcg", 1, P(100)),
+                    gray: A("hcg", 2, P(100)),
+                    white: A("hwb", 1, P(100)),
+                    wblack: A("hwb", 2, P(100)),
+                    cyan: A("cmyk", 0, P(100)),
+                    magenta: A("cmyk", 1, P(100)),
+                    yellow: A("cmyk", 2, P(100)),
+                    black: A("cmyk", 3, P(100)),
+                    x: A("xyz", 0, P(95.047)),
+                    y: A("xyz", 1, P(100)),
+                    z: A("xyz", 2, P(108.833)),
+                    l: A("lab", 0, P(100)),
                     a: A("lab", 1),
                     b: A("lab", 2),
                     keyword: function(e) {
@@ -11515,7 +11535,7 @@
                         }, b[e] = function() {
                             for (var r = arguments.length, n = new Array(r), o = 0; o < r; o++) n[o] = arguments[o];
                             var i = n[0];
-                            return "number" == typeof i && (i = P(n, t)), new b(i, e)
+                            return "number" == typeof i && (i = S(n, t)), new b(i, e)
                         }
                     }, v = 0, w = Object.keys(l); v < w.length; v++) h();
 
@@ -11538,13 +11558,13 @@
                         }
                 }
 
-                function S(e) {
+                function P(e) {
                     return function(t) {
                         return Math.max(0, Math.min(e, t))
                     }
                 }
 
-                function P(e, t) {
+                function S(e, t) {
                     for (var r = 0; r < t; r++) "number" != typeof e[r] && (e[r] = 0);
                     return e
                 }
@@ -11987,16 +12007,17 @@
                 "use strict";
                 r.r(t), r.d(t, {
                     default: function() {
-                        return d
+                        return g
                     }
                 });
                 var n = r(87577),
                     o = RobloxBadges,
                     i = r(74445),
                     a = n.EnvironmentUrls.groupsApi,
-                    u = ("".concat(a, "/v1/groups"), r(76125));
+                    u = ("".concat(a, "/v1/groups"), r(26794)),
+                    c = r(76125);
 
-                function c(e, t, r, n, o, i, a) {
+                function s(e, t, r, n, o, i, a) {
                     try {
                         var u = e[i](a),
                             c = u.value
@@ -12006,7 +12027,7 @@
                     u.done ? t(c) : Promise.resolve(c).then(n, o)
                 }
 
-                function s(e) {
+                function l(e) {
                     return function() {
                         var t = this,
                             r = arguments;
@@ -12014,18 +12035,18 @@
                             var i = e.apply(t, r);
 
                             function a(e) {
-                                c(i, n, o, a, u, "next", e)
+                                s(i, n, o, a, u, "next", e)
                             }
 
                             function u(e) {
-                                c(i, n, o, a, u, "throw", e)
+                                s(i, n, o, a, u, "throw", e)
                             }
                             a(void 0)
                         }))
                     }
                 }
 
-                function l(e, t) {
+                function p(e, t) {
                     var r = Object.keys(e);
                     if (Object.getOwnPropertySymbols) {
                         var n = Object.getOwnPropertySymbols(e);
@@ -12036,19 +12057,19 @@
                     return r
                 }
 
-                function p(e) {
+                function f(e) {
                     for (var t = 1; t < arguments.length; t++) {
                         var r = null != arguments[t] ? arguments[t] : {};
-                        t % 2 ? l(Object(r), !0).forEach((function(t) {
-                            f(e, t, r[t])
-                        })) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(r)) : l(Object(r)).forEach((function(t) {
+                        t % 2 ? p(Object(r), !0).forEach((function(t) {
+                            y(e, t, r[t])
+                        })) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(r)) : p(Object(r)).forEach((function(t) {
                             Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(r, t))
                         }))
                     }
                     return e
                 }
 
-                function f(e, t, r) {
+                function y(e, t, r) {
                     return t in e ? Object.defineProperty(e, t, {
                         value: r,
                         enumerable: !0,
@@ -12057,27 +12078,27 @@
                     }) : e[t] = r, e
                 }
 
-                function y(e, t, r, a, u, c, l, f, y, d, g, m, b, h, v, w, A, S, P, x, E, G, O) {
-                    var I = p(p({}, y.tabs.forums), {}, {
+                function d(e, t, r, a, c, s, p, y, d, g, m, b, h, v, w, A, P, S, x, E, G, O, I) {
+                    var C = f(f({}, d.tabs.forums), {}, {
                             state: "posts"
                         }),
                         j = function() {
                             var t, r;
                             return e.isAnnouncementArchiveEnabled && !(null !== (t = e.policies) && void 0 !== t && t.isGracefulDegradationEnabled) && (null === (r = e.policies) || void 0 === r ? void 0 : r.displayGroupAnnouncements) && e.canViewAnnouncements()
                         },
-                        C = function() {
+                        F = function() {
                             return j() || e.canViewForums()
                         },
-                        F = function() {
+                        R = function() {
                             return e.isGroupForumsLoaded && e.isAnnouncementArchiveConfigurationLoaded && e.isGroupPermissionsLoaded
                         };
 
-                    function R() {
+                    function k() {
                         var t = [e.loadGroup(e.library.currentGroup.id), e.loadGroupsList(!0), e.loadGroupMembership(e.library.currentGroup.id), e.refreshProfileHeader(e.library.currentGroup.id)];
-                        return h.all(t)
+                        return v.all(t)
                     }
 
-                    function k(e) {
+                    function U(e) {
                         window.dispatchEvent(new CustomEvent("roblox.group.membershipChanged", {
                             detail: {
                                 groupId: e
@@ -12085,80 +12106,80 @@
                         }))
                     }
 
-                    function U() {
+                    function M() {
                         angular.element(document.querySelector("body")).click()
                     }
-                    var M = !1,
-                        D = function(e) {
+                    var D = !1,
+                        B = function(e) {
                             var t;
-                            return null !== (t = y.stateToTab[null == e ? void 0 : e.name]) && void 0 !== t ? t : null == e ? void 0 : e.name
+                            return null !== (t = d.stateToTab[null == e ? void 0 : e.name]) && void 0 !== t ? t : null == e ? void 0 : e.name
                         },
-                        B = function(t) {
+                        T = function(t) {
                             var r;
-                            return !(!e.policiesLoaded || D(t) !== y.tabs.forums.key || null === (r = e.policies) || void 0 === r || !r.isGracefulDegradationEnabled) && (O.go(y.tabs.about.state, {
+                            return !(!e.policiesLoaded || B(t) !== d.tabs.forums.key || null === (r = e.policies) || void 0 === r || !r.isGracefulDegradationEnabled) && (I.go(d.tabs.about.state, {
                                 success: !0
                             }, {
                                 reload: !0
                             }), !0)
                         },
-                        T = function(t) {
+                        N = function(t) {
                             var r, n, o;
-                            if (!M && D(null != t ? t : O.current) === y.tabs.about.key) {
+                            if (!D && B(null != t ? t : I.current) === d.tabs.about.key) {
                                 var a = null === (r = e.profilePlatform) || void 0 === r ? void 0 : r.componentOrdering,
                                     u = null === (n = e.library) || void 0 === n || null === (o = n.currentGroup) || void 0 === o ? void 0 : o.areGroupGamesVisible;
                                 if (Array.isArray(a) && "boolean" == typeof u) {
-                                    M = !0;
+                                    D = !0;
                                     var c = a.includes(i.uA.ExperienceServers) && u;
-                                    P.exposeAboutTabExperiment(c)
+                                    x.exposeAboutTabExperiment(c)
                                 }
                             }
                         };
                     e.showModal = function(e, t, r) {
-                        return u.open({
+                        return c.open({
                             titleText: e,
                             bodyText: t,
                             actionButtonShow: !0,
                             actionButtonId: r,
-                            neutralButtonText: w.get(y.translations.no)
+                            neutralButtonText: A.get(d.translations.no)
                         })
                     }, e.showLeaveGroupOrChangeOwnerModal = function(t, n) {
-                        if (U(), e.isCurrentUserOwner()) {
+                        if (M(), e.isCurrentUserOwner()) {
                             var o = e.library.currentGroup.group,
                                 i = {
                                     animation: !1,
-                                    templateUrl: d.modals.changeOwnerUpsell.templateUrl,
-                                    controller: d.modals.changeOwnerUpsell.controller,
+                                    templateUrl: g.modals.changeOwnerUpsell.templateUrl,
+                                    controller: g.modals.changeOwnerUpsell.controller,
                                     resolve: {
                                         modalData: {
-                                            changeOwnerUrl: l.changeOwnerCreatorHubUrl(o.id),
+                                            changeOwnerUrl: p.changeOwnerCreatorHubUrl(o.id),
                                             onLeaveGroup: function() {
                                                 e.showLeaveGroupModal(t, n)
                                             }
                                         }
                                     }
                                 };
-                            v.open(i)
+                            w.open(i)
                         } else e.hasSocialModules ? e.showLeaveGroupModal(t, n) : e.leaveGroup(t, n).then((function() {
-                            R().then((function() {
-                                k(e.library.currentGroup.id)
+                            k().then((function() {
+                                U(e.library.currentGroup.id)
                             }), (function() {}))
                         })).catch((function() {
-                            m.warning(w.get(y.translations.unfollowGroupError)), r.debug("--leaveGroup-error---")
+                            b.warning(A.get(d.translations.unfollowGroupError)), r.debug("--leaveGroup-error---")
                         }))
                     }, e.showLeaveGroupModal = function(t, r) {
-                        U();
+                        M();
                         var n = {
                             animation: !1,
-                            templateUrl: d.modals.leaveGroup.templateUrl,
-                            controller: d.modals.leaveGroup.controller,
+                            templateUrl: g.modals.leaveGroup.templateUrl,
+                            controller: g.modals.leaveGroup.controller,
                             resolve: {
                                 modalData: {
                                     groupId: t,
                                     userId: r,
                                     isOwner: e.isCurrentUserOwner() && !e.isDeactivatedGroup(),
                                     refreshGroupData: function() {
-                                        R().then((function() {
-                                            k(e.library.currentGroup.id)
+                                        k().then((function() {
+                                            U(e.library.currentGroup.id)
                                         }), (function() {}))
                                     },
                                     leaveGroup: function() {
@@ -12167,20 +12188,20 @@
                                 }
                             }
                         };
-                        v.open(n)
+                        w.open(n)
                     }, e.leaveGroup = function(e, t) {
                         return S.leaveGroup(e, t)
                     }, e.showChangeOwnerModal = function() {
-                        U(), window.location.href = l.changeOwnerCreatorHubUrl(e.library.currentGroup.id)
+                        M(), window.location.href = p.changeOwnerCreatorHubUrl(e.library.currentGroup.id)
                     }, e.showReportAbuseModal = function(t) {
-                        U();
-                        var r = p({}, y.reportAbuseName);
+                        M();
+                        var r = f({}, d.reportAbuseName);
                         e.canViewAndReportAnnouncement() || delete r.announcements, 0 === e.library.currentGroup.roles.length && delete r.role;
                         var n = function(n) {
                             var o = {
                                 animation: !1,
-                                templateUrl: d.modals.reportAbuse.templateUrl,
-                                controller: d.modals.reportAbuse.controller,
+                                templateUrl: g.modals.reportAbuse.templateUrl,
+                                controller: g.modals.reportAbuse.controller,
                                 resolve: {
                                     modalData: {
                                         groupId: t,
@@ -12190,9 +12211,9 @@
                                     }
                                 }
                             };
-                            v.open(o)
+                            w.open(o)
                         };
-                        l.getAbuseReportRevampPolicyInfo().then((function(e) {
+                        p.getAbuseReportRevampPolicyInfo().then((function(e) {
                             n(e)
                         })).catch((function() {
                             n({
@@ -12204,24 +12225,24 @@
                         }))
                     }, e.cancelJoinRequest = function(e, t) {
                         S.cancelGroupJoinRequest(e, t).then((function() {
-                            R()
+                            k()
                         }), (function() {
-                            m.warning(w.get(y.translations.defaultError)), r.debug("--cancelJoinRequest-error---")
+                            b.warning(A.get(d.translations.defaultError)), r.debug("--cancelJoinRequest-error---")
                         }))
                     }, e.makePrimary = function(t) {
-                        U(), e.showModal(w.get(y.translations.makePrimaryGroup), w.get(y.translations.makePrimaryGroupWarning), y.makePrimaryActionButtonId).result.then((function() {
+                        M(), e.showModal(A.get(d.translations.makePrimaryGroup), A.get(d.translations.makePrimaryGroupWarning), d.makePrimaryActionButtonId).result.then((function() {
                             S.makePrimaryGroup(t).then((function() {
-                                R()
+                                k()
                             }), (function() {
-                                m.warning(w.get(y.translations.makePrimaryError)), r.debug("--makePrimary-error---")
+                                b.warning(A.get(d.translations.makePrimaryError)), r.debug("--makePrimary-error---")
                             }))
                         }))
                     }, e.removePrimary = function() {
-                        U(), e.showModal(w.get(y.translations.removePrimaryGroup), w.get(y.translations.removePrimaryGroupWarning), y.removePrimaryActionButtonId).result.then((function() {
+                        M(), e.showModal(A.get(d.translations.removePrimaryGroup), A.get(d.translations.removePrimaryGroupWarning), d.removePrimaryActionButtonId).result.then((function() {
                             S.removePrimaryGroup().then((function() {
-                                R()
+                                k()
                             }), (function() {
-                                m.warning(w.get(y.translations.removePrimaryError)), r.debug("--removePrimary-error---")
+                                b.warning(A.get(d.translations.removePrimaryError)), r.debug("--removePrimary-error---")
                             }))
                         }))
                     }, e.triggerProofOfWorkChallenge = function(t) {
@@ -12235,14 +12256,14 @@
                                 })
                             },
                             onChallengeInvalidated: function() {
-                                m.warning(w.get(y.translations.joinGroupEr$scope.ror)), r.debug("--proof-of-work-challenge-invalidated---")
+                                b.warning(A.get(d.translations.joinGroupEr$scope.ror)), r.debug("--proof-of-work-challenge-invalidated---")
                             },
                             onModalChallengeAbandoned: function() {}
                         }).catch((function() {
-                            m.warning(w.get(y.translations.joinGroupError)), r.debug("--proof-of-work-challenge-error---")
+                            b.warning(A.get(d.translations.joinGroupError)), r.debug("--proof-of-work-challenge-error---")
                         }))
                     }, e.joinGroupCaptchaFailed = function() {
-                        m.warning(w.get(y.translations.joinGroupError))
+                        b.warning(A.get(d.translations.joinGroupError))
                     }, e.joinGroupCaptchaPassed = function(t) {
                         e.joinGroup(!0, t)
                     }, e.triggerCaptcha = function() {
@@ -12250,24 +12271,24 @@
                     }, e.isCaptchaActive = function() {
                         return t.captcha.activated
                     }, e.joinGroup = function(t, n, o) {
-                        return e.isCaptchaActive() && !t ? h((function(e, t) {
+                        return e.isCaptchaActive() && !t ? v((function(e, t) {
                             return t(new Error("captcha active"))
-                        })) : (x.logGroupPageClickEvent({
+                        })) : (E.logGroupPageClickEvent({
                             clickTargetType: "joinGroup",
-                            context: G.EventContext.GroupHomepage,
+                            context: O.EventContext.GroupHomepage,
                             groupId: e.library.currentGroup.id,
-                            enterFrom: x.getCommunitySessionEnterFrom()
-                        }), h((function(t, i) {
-                            S.joinGroup(e.library.currentGroup.id, n, o || y.challengeData.defaultProofOfWorkData).then((function() {
-                                R().then((function() {
-                                    if (e.showJoinGroupButtonUI() === y.joinStatus.joinPending) m.success(w.get(y.translations.joinGroupPendingSuccess));
+                            enterFrom: E.getCommunitySessionEnterFrom()
+                        }), v((function(t, i) {
+                            S.joinGroup(e.library.currentGroup.id, n, o || d.challengeData.defaultProofOfWorkData).then((function() {
+                                k().then((function() {
+                                    if (e.showJoinGroupButtonUI() === d.joinStatus.joinPending) b.success(A.get(d.translations.joinGroupPendingSuccess));
                                     else {
-                                        var r = e.hasSocialModules ? w.get(y.translations.joinGroupSuccess) : w.get(y.translations.followGroupSuccess, {
+                                        var r = e.hasSocialModules ? A.get(d.translations.joinGroupSuccess) : A.get(d.translations.followGroupSuccess, {
                                             name: e.library.currentGroup.group.name
                                         });
-                                        m.success(r)
+                                        b.success(r)
                                     }
-                                    k(e.library.currentGroup.id), t()
+                                    U(e.library.currentGroup.id), t()
                                 }), (function(e) {
                                     i(e)
                                 }))
@@ -12275,7 +12296,7 @@
                                 if (t && t.errors && t.errors[0]) {
                                     var n = t.errors[0];
                                     switch (n.code) {
-                                        case A.errorCodes.membership.proofOfWork:
+                                        case P.errorCodes.membership.proofOfWork:
                                             var o = {
                                                 sessionId: ""
                                             };
@@ -12288,9 +12309,9 @@
                                                     o.sessionId = a
                                                 }
                                                 e.triggerProofOfWorkChallenge(o)
-                                            } else m.warning(w.get(y.translations.joinGroupError)), r.debug("--proof-of-work-challenge-error-session-id-missing---");
+                                            } else b.warning(A.get(d.translations.joinGroupError)), r.debug("--proof-of-work-challenge-error-session-id-missing---");
                                             break;
-                                        case A.errorCodes.membership.captcha:
+                                        case P.errorCodes.membership.captcha:
                                             if (e.captchaInputParams = {
                                                     dataExchange: "",
                                                     unifiedCaptchaId: ""
@@ -12305,46 +12326,46 @@
                                             }
                                             e.triggerCaptcha();
                                             break;
-                                        case A.errorCodes.membership.operationUnavailable:
-                                            m.warning(w.get(A.translations.groupMembershipsUnavailableError));
+                                        case P.errorCodes.membership.operationUnavailable:
+                                            b.warning(A.get(P.translations.groupMembershipsUnavailableError));
                                             break;
                                         default:
-                                            m.warning(w.get(y.translations.joinGroupError)), r.debug("--joinGroup-error---")
+                                            b.warning(A.get(d.translations.joinGroupError)), r.debug("--joinGroup-error---")
                                     }
                                 }
                                 i(t)
                             }))
                         })))
                     }, e.claimOwnership = function(e) {
-                        U(), S.claimOwnership(e).then((function() {
-                            m.success(w.get(y.translations.claimOwnershipSuccess)), R()
+                        M(), S.claimOwnership(e).then((function() {
+                            b.success(A.get(d.translations.claimOwnershipSuccess)), k()
                         }), (function() {
-                            m.warning(w.get(y.translations.claimOwnershipError)), r.debug("--claimOwnership-error---")
+                            b.warning(A.get(d.translations.claimOwnershipError)), r.debug("--claimOwnership-error---")
                         }))
                     }, e.isCurrentUserOwner = function() {
                         return e.doesGroupHaveOwner() && e.library.currentUser.id === e.library.currentGroup.group.owner.userId
                     }, e.$on("$stateChangeSuccess", (function(t, r) {
-                        var n = D(r);
-                        if (!B(r)) {
-                            if (e.policiesLoaded && O.includes(y.tabs.forums.state))
-                                if (!e.canViewForums()) return void O.go(y.tabs.about.state, {
+                        var n = B(r);
+                        if (!T(r)) {
+                            if (e.policiesLoaded && I.includes(d.tabs.forums.state))
+                                if (!e.canViewForums()) return void I.go(d.tabs.about.state, {
                                     success: !0
                                 }, {
                                     reload: !0
                                 });
-                            e.layout.activeTab = y.tabs[n], T(r)
+                            e.layout.activeTab = d.tabs[n], N(r), e.isProfilePlatformHeaderOnly && n === d.tabs.about.key && e.loadProfilePlatform(e.library.currentGroup.id, n)
                         }
                     }));
                     e.$watch((function() {
-                        if (F() && (O.includes(I.state) && !C() || O.includes("announcements") && !j())) return e.canViewForums() ? y.tabs.forums.state : y.tabs.about.state
+                        if (R() && (I.includes(C.state) && !F() || I.includes("announcements") && !j())) return e.canViewForums() ? d.tabs.forums.state : d.tabs.about.state
                     }), (function(e) {
-                        e && O.go(e, {
+                        e && I.go(e, {
                             success: !0
                         }, {
                             reload: !0
                         })
                     })), e.loadGroup = function(t) {
-                        return e.layout.isLoadingGroup = !0, f.getGroup(t).then((function(t) {
+                        return e.layout.isLoadingGroup = !0, y.getGroup(t).then((function(t) {
                             t && (e.library.currentGroup.group = t)
                         }), (function() {
                             e.layout.loadGroupError = !0, r.debug("--loadGroup-error---")
@@ -12352,27 +12373,27 @@
                             e.layout.isLoadingGroup = !1
                         }))
                     }, e.loadGroupForums = function(t) {
-                        return f.getGroupForums(t).then((function(t) {
+                        return y.getGroupForums(t).then((function(t) {
                             e.library.currentGroup.forumsEnabled = t.data.length > 0
                         })).finally((function() {
-                            e.isGroupForumsLoaded = !0, O.includes(y.tabs.forums.state) && !e.library.currentGroup.forumsEnabled && O.go(y.tabs.about.state, {
+                            e.isGroupForumsLoaded = !0, I.includes(d.tabs.forums.state) && !e.library.currentGroup.forumsEnabled && I.go(d.tabs.about.state, {
                                 success: !0
                             }, {
                                 reload: !0
                             })
                         }))
                     }, e.loadGroupEvents = function(t) {
-                        return f.getGroupEvents(t).then((function(t) {
+                        return y.getGroupEvents(t).then((function(t) {
                             var r;
                             e.library.currentGroup.eventsEnabled = (null == t || null === (r = t.data) || void 0 === r ? void 0 : r.length) > 0
                         }))
                     }, e.loadGroupStore = function(t) {
-                        return f.getGroupStore(t).then((function(t) {
+                        return y.getGroupStore(t).then((function(t) {
                             var r;
                             e.library.currentGroup.storeEnabled = (null == t || null === (r = t.data) || void 0 === r ? void 0 : r.length) > 0
                         }))
                     }, e.loadGroupAffiliates = function(t) {
-                        return f.getGroupAffiliates(t).then((function(t) {
+                        return y.getGroupAffiliates(t).then((function(t) {
                             e.library.currentGroup.affiliatesEnabled = (null == t ? void 0 : t.totalGroupCount) > 0
                         }))
                     }, e.isLockedGroup = function() {
@@ -12383,7 +12404,7 @@
                     }, e.isGroupRestrictedByPolicy = function() {
                         return e.library && e.library.currentGroup && e.library.currentGroup.group && e.library.currentGroup.group.isRestrictedByPolicy
                     }, e.loadGroupsList = function(t) {
-                        e.isAuthenticatedUser && (e.library.groupsList.isLoadingGroups = !e.library.groupsList.groups, e.library.groupsList.groups && !t || c.getGroups(e.library.currentUser.id).then((function(t) {
+                        e.isAuthenticatedUser && (e.library.groupsList.isLoadingGroups = !e.library.groupsList.groups, e.library.groupsList.groups && !t || s.getGroups(e.library.currentUser.id).then((function(t) {
                             e.library.currentUser.groupCount = t.length, e.library.groupsList.groups = t
                         }), (function() {
                             e.library.groupsList.groups = [], e.library.groupsList.loadFailure = !0, r.debug("--loadGroupsList-error---")
@@ -12392,9 +12413,9 @@
                         })))
                     };
                     e.loadGroupMembership = function(t) {
-                        return e.layout.isLoadingGroupMembership = !0, h((function(n, o) {
+                        return e.layout.isLoadingGroupMembership = !0, v((function(n, o) {
                             S.getGroupMembership(t).then((function(t) {
-                                t && (t.userRole && (e.library.currentGroup.role = t.userRole.role), e.library.currentGroup.isPendingJoin = t.isPendingJoin, e.library.currentGroup.isPrimary = t.isPrimary, t.permissions && (e.library.currentGroup.permissions = t.permissions), t.channelPermissions && (e.library.currentGroup.channelPermissions = t.channelPermissions), e.library.currentGroup.canConfigureGroup = t.canConfigure, e.library.currentGroup.canViewMemberList = t.canViewMemberList, e.library.currentGroup.areGroupFundsVisible = t.areGroupFundsVisible, e.library.currentGroup.areEnemiesAllowed = t.areEnemiesAllowed, e.library.currentGroup.areGroupGamesVisible = t.areGroupGamesVisible, e.library.currentGroup.isBannedFromGroup = t.isBannedFromGroup), T(), n(t)
+                                t && (t.userRole && (e.library.currentGroup.role = t.userRole.role), e.library.currentGroup.isPendingJoin = t.isPendingJoin, e.library.currentGroup.isPrimary = t.isPrimary, t.permissions && (e.library.currentGroup.permissions = t.permissions), t.channelPermissions && (e.library.currentGroup.channelPermissions = t.channelPermissions), e.library.currentGroup.canConfigureGroup = t.canConfigure, e.library.currentGroup.canViewMemberList = t.canViewMemberList, e.library.currentGroup.areGroupFundsVisible = t.areGroupFundsVisible, e.library.currentGroup.areEnemiesAllowed = t.areEnemiesAllowed, e.library.currentGroup.areGroupGamesVisible = t.areGroupGamesVisible, e.library.currentGroup.isBannedFromGroup = t.isBannedFromGroup), N(), n(t)
                             }), (function(t) {
                                 r.debug("--loadGroupMembership-error---"), e.layout.loadGroupMembershipError = !0, o(t)
                             })).finally((function() {
@@ -12403,7 +12424,7 @@
                         }))
                     }, e.loadGroupRoles = function(t) {
                         var n;
-                        null !== (n = e.policies) && void 0 !== n && n.isGracefulDegradationEnabled || f.getGroupRoles(t).then((function(t) {
+                        null !== (n = e.policies) && void 0 !== n && n.isGracefulDegradationEnabled || y.getGroupRoles(t).then((function(t) {
                             var r = t.roles;
                             if (r && r.length > 1) {
                                 var n = r.filter((function(e) {
@@ -12417,8 +12438,8 @@
                     }, e.getCurrencyIfNeeded = function() {
                         e.library.currentGroup.areGroupFundsVisible && e.loadGroupCurrency()
                     }, e.loadGroupMetadata = function(t) {
-                        return h((function(t, o) {
-                            f.getGroupMetadata().then((function(r) {
+                        return v((function(t, o) {
+                            y.getGroupMetadata().then((function(r) {
                                 r && (e.library.metadata = r), e.library.metadata.isPhone = n.DeviceMeta && (0, n.DeviceMeta)().isPhone, e.library.metadata.isApp = n.DeviceMeta && (0, n.DeviceMeta)().isInApp, t(r)
                             }), (function(t) {
                                 r.debug("--loadGroupMetadata-error---"), e.layout.loadGroupMetadataError = !0, o(t)
@@ -12427,7 +12448,7 @@
                             }))
                         }))
                     }, e.loadGroupCurrency = function() {
-                        f.getGroupCurrency(e.library.currentGroup.id).then((function(t) {
+                        y.getGroupCurrency(e.library.currentGroup.id).then((function(t) {
                             e.currencyInRobux = t
                         }), (function() {
                             r.debug("--loadGroupCurrency-error---")
@@ -12443,7 +12464,7 @@
                     }, e.isGroupPrimary = function() {
                         return e.library.currentGroup.isPrimary
                     }, e.showJoinGroupButtonUI = function() {
-                        return e.isInGroup() ? y.joinStatus.inGroup : e.library.currentUser.groupCount >= e.library.metadata.groupLimit ? y.joinStatus.maxGroups : e.library.currentGroup.isPendingJoin ? y.joinStatus.joinPending : e.doesGroupHaveOwner() || e.library.currentGroup.group.publicEntryAllowed ? y.joinStatus.allowed : y.joinStatus.groupClosed
+                        return e.isInGroup() ? d.joinStatus.inGroup : e.library.currentUser.groupCount >= e.library.metadata.groupLimit ? d.joinStatus.maxGroups : e.library.currentGroup.isPendingJoin ? d.joinStatus.joinPending : e.doesGroupHaveOwner() || e.library.currentGroup.group.publicEntryAllowed ? d.joinStatus.allowed : d.joinStatus.groupClosed
                     }, e.canViewEvents = function() {
                         var t;
                         return (null === (t = e.policies) || void 0 === t || !t.isGracefulDegradationEnabled) && (!!e.policies.displayGroupEvents && (!!e.isCurrentUserOwner() || !(e.isHidingEmptyCommunityTabsEnabled && !e.library.currentGroup.eventsEnabled)))
@@ -12460,10 +12481,12 @@
                     }, e.canJoinGroup = function() {
                         return !e.isCaptchaActive() && e.canViewGroupDetails() && e.library.currentGroup.roles && e.library.currentGroup.roles.length > 0
                     }, e.canViewCommunityTabs = function() {
-                        return !!F() && (!!j() || !(e.isHidingEmptyCommunityTabsEnabled && e.groupDetailsNumTabs() <= 1))
+                        return !!R() && (!!j() || !(e.isHidingEmptyCommunityTabsEnabled && e.groupDetailsNumTabs() <= 1))
+                    }, e.showCommunityTabs = function() {
+                        return !e.isAppView && e.canViewGroupDetails() && e.canViewCommunityTabs()
                     }, e.groupDetailsTabs = function() {
-                        var t = p({}, y.tabs);
-                        return e.canViewEvents() || delete t.events, C() ? t.forums = I : delete t.forums, e.canViewStore() || delete t.store, e.canViewAffiliates() || delete t.affiliates, void 0 !== e.availableProfilePlatformTabs && Object.keys(t).forEach((function(r) {
+                        var t = f({}, d.tabs);
+                        return e.canViewEvents() || delete t.events, F() ? t.forums = C : delete t.forums, e.canViewStore() || delete t.store, e.canViewAffiliates() || delete t.affiliates, void 0 !== e.availableProfilePlatformTabs && Object.keys(t).forEach((function(r) {
                             "forums" === r && j() || e.availableProfilePlatformTabs.has(r) || delete t[r]
                         })), t
                     }, e.isBannedFromGroup = function() {
@@ -12493,26 +12516,26 @@
                     }, e.canCreateGroup = function() {
                         return !e.library.groupsList.groups || e.library.groupsList.groups.length < e.library.metadata.groupLimit
                     }, e.showGroupsList = function() {
-                        return e.isAuthenticatedUser && !e.library.metadata.isPhone && e.layout.isMetadataLoaded && e.isCommunitiesLayoutVisible
+                        return !e.isAppView && e.isAuthenticatedUser && !e.library.metadata.isPhone && e.layout.isMetadataLoaded && e.isCommunitiesLayoutVisible
                     }, e.profilePageUrl = function(e) {
-                        return l.profilePageUrl(e)
+                        return p.profilePageUrl(e)
                     }, e.configureGroupUrl = function(e) {
-                        return l.configureGroupUrl(e)
+                        return p.configureGroupUrl(e)
                     }, e.changeOwnerCreatorHubUrl = function(e) {
-                        return l.changeOwnerCreatorHubUrl(e)
+                        return p.changeOwnerCreatorHubUrl(e)
                     }, e.verifyGroupOrigin = function() {
                         var t = e.library.currentGroup.id;
-                        f.getGroupPolicyInfo([t]).then((function(t) {
+                        y.getGroupPolicyInfo([t]).then((function(t) {
                             var r = t && t.groups && t.groups[0] && !0 === t.groups[0].canViewGroup;
                             e.library.currentGroup.group.isRestrictedByPolicy = !r
                         }), (function() {
                             r.debug("--checkGroupOrigin-error---"), e.library.currentGroup.group.isRestrictedByPolicy = !0
                         }))
-                    }, e.loadHidingEmptyCommunityTabsExperiment = s(regeneratorRuntime.mark((function t() {
+                    }, e.loadHidingEmptyCommunityTabsExperiment = l(regeneratorRuntime.mark((function t() {
                         return regeneratorRuntime.wrap((function(t) {
                             for (;;) switch (t.prev = t.next) {
                                 case 0:
-                                    P.isHidingEmptyCommunityTabsExperimentEnabled().then((function(t) {
+                                    x.isHidingEmptyCommunityTabsExperimentEnabled().then((function(t) {
                                         e.isHidingEmptyCommunityTabsEnabled = t
                                     }));
                                 case 1:
@@ -12520,11 +12543,11 @@
                                     return t.stop()
                             }
                         }), t)
-                    }))), e.loadGroupExperienceServersExperiment = s(regeneratorRuntime.mark((function t() {
+                    }))), e.loadGroupExperienceServersExperiment = l(regeneratorRuntime.mark((function t() {
                         return regeneratorRuntime.wrap((function(t) {
                             for (;;) switch (t.prev = t.next) {
                                 case 0:
-                                    P.isGroupExperienceServersExperimentEnabled().then((function(t) {
+                                    x.isGroupExperienceServersExperimentEnabled().then((function(t) {
                                         e.isGroupExperienceServersExperimentEnabled = t
                                     }));
                                 case 1:
@@ -12533,23 +12556,23 @@
                             }
                         }), t)
                     }))), e.loadGroupProductFeatures = function(t) {
-                        f.getGroupProductFeatures(t).then((function(t) {
+                        y.getGroupProductFeatures(t).then((function(t) {
                             e.isReactAffiliatesEnabled = !0 === (null == t ? void 0 : t.ReactGroupAffiliates), e.reactAffiliatesFlagLoaded = !0, e.isAnnouncementArchiveEnabled = !0 === (null == t ? void 0 : t.AnnouncementArchive) && !0 === (null == t ? void 0 : t.AnnouncementsUsingCommsPlat), e.isAnnouncementArchiveConfigurationLoaded = !0
                         }), (function() {
                             e.isReactAffiliatesEnabled = !1, e.reactAffiliatesFlagLoaded = !0, e.isAnnouncementArchiveEnabled = !1, e.isAnnouncementArchiveConfigurationLoaded = !0
                         }))
                     }, e.loadGroupDetailPolicies = function(t) {
-                        e.loadGroupProductFeatures(t), e.library.metadata.isGroupDetailsPolicyEnabled ? f.getGroupDetailRules(e.library.currentUser.id).then((function(r) {
+                        e.loadGroupProductFeatures(t), e.library.metadata.isGroupDetailsPolicyEnabled ? y.getGroupDetailRules(e.library.currentUser.id).then((function(r) {
                             e.policies = r, e.policiesLoaded = !0, e.loadProfilePlatform(t), e.policies.checkGroupOrigin && e.verifyGroupOrigin();
-                            var n = B(O.current);
-                            !e.policies.isGracefulDegradationEnabled && e.policies.displayGroupForums ? e.loadGroupForums(t) : (e.isGroupForumsLoaded = !0, !n && O.includes(y.tabs.forums.state) && O.go(y.tabs.about.state, {
+                            var n = T(I.current);
+                            !e.policies.isGracefulDegradationEnabled && e.policies.displayGroupForums ? e.loadGroupForums(t) : (e.isGroupForumsLoaded = !0, !n && I.includes(d.tabs.forums.state) && I.go(d.tabs.about.state, {
                                 success: !0
                             }, {
                                 reload: !0
-                            })), e.loadGroupEvents(t), e.loadGroupStore(t), e.loadGroupAffiliates(t)
+                            })), e.loadGroupEvents(t), e.isAppView || (e.loadGroupStore(t), e.loadGroupAffiliates(t))
                         }), (function() {
                             r.debug("--loadGroupDetailPolicies-error---"), e.isGroupForumsLoaded = !0, e.loadProfilePlatform(t)
-                        })) : (Object.keys(y.policies).forEach((function(t) {
+                        })) : (Object.keys(d.policies).forEach((function(t) {
                             e.policies[t] = !0
                         })), e.isGroupForumsLoaded = !0, e.loadProfilePlatform(t))
                     }, e.initGroupDetails = function(t) {
@@ -12578,7 +12601,7 @@
                             r.debug("--error waiting for membershipPromise and metadataPromise---")
                         })).then((function() {
                             return function(t) {
-                                return e.isAuthenticatedUser || e.library.currentGroup.permissions ? h.resolve() : f.getGroupRolePermissions(t, "guest").then((function(t) {
+                                return e.isAuthenticatedUser || e.library.currentGroup.permissions ? v.resolve() : y.getGroupRolePermissions(t, "guest").then((function(t) {
                                     e.library.currentGroup.permissions = t.permissions
                                 }))
                             }(t)
@@ -12593,42 +12616,50 @@
                     }, e.doesCurrentGroupOwnerHaveVerifiedBadge = function() {
                         var t, r, n, o;
                         return null == e || null === (t = e.library) || void 0 === t || null === (r = t.currentGroup) || void 0 === r || null === (n = r.group) || void 0 === n || null === (o = n.owner) || void 0 === o ? void 0 : o.hasVerifiedBadge
-                    }, e.fetchAndExposeExperiment = s(regeneratorRuntime.mark((function e() {
+                    }, e.fetchAndExposeExperiment = l(regeneratorRuntime.mark((function e() {
                         return regeneratorRuntime.wrap((function(e) {
                             for (;;) switch (e.prev = e.next) {
                                 case 0:
-                                    return e.next = 2, P.getLandingPageExperiment();
+                                    return e.next = 2, x.getLandingPageExperiment();
                                 case 2:
-                                    P.exposeLandingPageExperiment();
+                                    x.exposeLandingPageExperiment();
                                 case 3:
                                 case "end":
                                     return e.stop()
                             }
                         }), e)
                     }))), e.logPageExposure = function() {
-                        x.logGroupPageExposureEvent({
-                            exposureType: G.ExposureType.GroupHomepage,
+                        E.logGroupPageExposureEvent({
+                            exposureType: O.ExposureType.GroupHomepage,
                             groupId: e.library.currentGroup.id,
-                            context: G.EventContext.GroupHomepage
+                            context: O.EventContext.GroupHomepage
                         })
-                    }, e.loadProfilePlatform = function(t) {
-                        var r;
-                        e.hasSocialModules = !0, h.when(E.initializeProfilePlatform(t, null === (r = e.policies) || void 0 === r ? void 0 : r.isGracefulDegradationEnabled)).then((function(t) {
-                            var r, n, o, i;
-                            e.profilePlatform = t;
-                            var a = null == t || null === (r = t.components) || void 0 === r || null === (n = r.CommunityProfileHeader) || void 0 === n ? void 0 : n.hasSocialModules;
-                            void 0 !== a && (e.hasSocialModules = a);
-                            var u = null == t || null === (o = t.components) || void 0 === o || null === (i = o.CommunityTabs) || void 0 === i ? void 0 : i.tabs;
-                            void 0 !== u && (e.availableProfilePlatformTabs = new Set(u.map((function(e) {
-                                return e.toLowerCase()
-                            })))), T()
+                    };
+                    var L = 0;
+                    e.isProfilePlatformHeaderOnly = !1, e.loadProfilePlatform = function(t) {
+                        var r, n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : B(I.current),
+                            o = !0 === e.isAppView,
+                            a = o && !!n && n !== d.tabs.about.key;
+                        o && (L += 1);
+                        var u = L;
+                        e.isProfilePlatformHeaderOnly = a, e.hasSocialModules = !0, v.when(G.initializeProfilePlatform(t, null === (r = e.policies) || void 0 === r ? void 0 : r.isGracefulDegradationEnabled, a)).then((function(t) {
+                            var r, n, i, a;
+                            if (!o || u === L) {
+                                e.profilePlatform = t;
+                                var c = null == t || null === (r = t.components) || void 0 === r || null === (n = r.CommunityProfileHeader) || void 0 === n ? void 0 : n.hasSocialModules;
+                                void 0 !== c && (e.hasSocialModules = c);
+                                var s = null == t || null === (i = t.components) || void 0 === i || null === (a = i.CommunityTabs) || void 0 === a ? void 0 : a.tabs;
+                                void 0 !== s && (e.availableProfilePlatformTabs = new Set(s.map((function(e) {
+                                    return e.toLowerCase()
+                                })))), N()
+                            }
                         })).catch((function() {
-                            e.profilePlatform = {
+                            o && u !== L || (e.profilePlatform = {
                                 componentOrdering: [i.uA.CommunityProfileHeader, i.uA.About, i.uA.Announcements, i.uA.Events, i.uA.Experiences, i.uA.ForumsDiscovery, i.uA.Members, i.uA.SocialLinks]
-                            }, T()
+                            }, N())
                         }))
                     }, e.refreshProfileHeader = function(t) {
-                        E.refreshProfilePlatform(t, [{
+                        G.refreshProfilePlatform(t, [{
                             component: i.uA.CommunityProfileHeader
                         }, {
                             component: i.uA.Actions
@@ -12636,7 +12667,7 @@
                             e.mergeAndUpdateProfilePlatformData(t)
                         }))
                     }, e.refreshAnnouncements = function() {
-                        return E.refreshProfilePlatform(e.library.currentGroup.id, [{
+                        return G.refreshProfilePlatform(e.library.currentGroup.id, [{
                             component: i.uA.Announcements
                         }]).then((function(e) {
                             var t, r;
@@ -12646,27 +12677,28 @@
                         var r;
                         if (e.profilePlatform) {
                             var n = null !== (r = t.componentOrdering) && void 0 !== r ? r : e.profilePlatform.componentOrdering,
-                                o = p(p({}, e.profilePlatform.components), t.components);
+                                o = f(f({}, e.profilePlatform.components), t.components);
                             e.profilePlatform = {
                                 profileType: t.profileType,
                                 profileId: t.profileId,
                                 componentOrdering: n,
                                 components: o
-                            }, T()
+                            }, N()
                         } else e.profilePlatform = t
                     }, e.updateCommunitiesLayoutVisibility = function() {
                         e.isCommunitiesLayoutVisible = window.location.pathname.includes("/communities/")
                     }, e.init = function() {
-                        g.redirectToCommunitiesIfNecessary();
-                        var t = g.parseGroupId(a.absUrl());
-                        e.thumbnailTypes = b.thumbnailTypes, e.relationshipTypes = A.relationshipTypes, e.groupDetailsConstants = y, e.policies = e.groupDetailsConstants.policies, e.policiesLoaded = !1, e.isGroupForumsLoaded = !1, e.isReactAffiliatesEnabled = !1, e.reactAffiliatesFlagLoaded = !1, e.isAnnouncementArchiveConfigurationLoaded = !1, e.isGroupPermissionsLoaded = !1, e.isAuthenticatedUser = n.CurrentUser.isAuthenticated, e.groupAnnouncement = {}, e.layout = {
+                        m.redirectToCommunitiesIfNecessary();
+                        var t = a.absUrl(),
+                            r = m.parseGroupId(t);
+                        e.isAppView = (0, u.A)(t), e.thumbnailTypes = h.thumbnailTypes, e.relationshipTypes = P.relationshipTypes, e.groupDetailsConstants = d, e.policies = e.groupDetailsConstants.policies, e.policiesLoaded = !1, e.isGroupForumsLoaded = !1, e.isReactAffiliatesEnabled = !1, e.reactAffiliatesFlagLoaded = !1, e.isAnnouncementArchiveConfigurationLoaded = !1, e.isGroupPermissionsLoaded = !1, e.isAuthenticatedUser = n.CurrentUser.isAuthenticated, e.groupAnnouncement = {}, e.layout = {
                             activeTab: "about"
                         }, e.library = {}, e.library.currentUser = {
                             id: parseInt(n.CurrentUser.userId),
                             groupCount: null,
                             maxGroups: 0
                         }, e.library.currentGroup = {
-                            id: t
+                            id: r
                         }, e.library.groupsList = {
                             isLoadingGroups: !1
                         }, e.library.metadata = {
@@ -12674,13 +12706,13 @@
                             groupPostMaxLength: 0,
                             isLoaded: !1
                         };
-                        var r = e.loadGroupMetadata(t),
-                            o = e.fetchAndExposeExperiment();
-                        h.all([r, o]).then((function() {
-                            e.updateGroup(t), e.logPageExposure()
+                        var o = e.loadGroupMetadata(r),
+                            i = e.fetchAndExposeExperiment();
+                        v.all([o, i]).then((function() {
+                            e.updateGroup(r), e.logPageExposure()
                         })).finally((function() {
-                            e.loadGroupDetailPolicies(t)
-                        })), e.loadGroupsList(), e.loadHidingEmptyCommunityTabsExperiment(), e.loadGroupExperienceServersExperiment(), e.updateCommunitiesLayoutVisibility(), O.current.name && O.go(O.current.name, {
+                            e.loadGroupDetailPolicies(r)
+                        })), e.loadGroupsList(), e.loadHidingEmptyCommunityTabsExperiment(), e.loadGroupExperienceServersExperiment(), e.updateCommunitiesLayoutVisibility(), I.current.name && I.go(I.current.name, {
                             success: !0
                         }, {
                             reload: !0
@@ -12689,8 +12721,8 @@
                         return !0 === e.library.currentGroup.forumsEnabled
                     }
                 }
-                y.$inject = ["$scope", "$rootScope", "$log", "$location", "modalService", "groupsListService", "groupDetailsService", "groupsService", "groupDetailsConstants", "groupResources", "groupUtilityService", "systemFeedbackService", "thumbnailConstants", "$q", "$uibModal", "languageResource", "groupsConstants", "groupMembershipService", "groupExperimentsService", "groupEventLoggingService", "profilePlatformService", "eventConstants", "$state"], u.A.controller("groupController", y);
-                var d = y
+                d.$inject = ["$scope", "$rootScope", "$log", "$location", "modalService", "groupsListService", "groupDetailsService", "groupsService", "groupDetailsConstants", "groupResources", "groupUtilityService", "systemFeedbackService", "thumbnailConstants", "$q", "$uibModal", "languageResource", "groupsConstants", "groupMembershipService", "groupExperimentsService", "groupEventLoggingService", "profilePlatformService", "eventConstants", "$state"], c.A.controller("groupController", d);
+                var g = d
             },
             71481: function(e, t, r) {
                 "use strict";
@@ -13811,13 +13843,26 @@
             46910: function(e, t, r) {
                 "use strict";
                 r.r(t);
-                var n = r(74445);
+                var n = r(74445),
+                    o = r(76125),
+                    i = [{
+                        component: n.uA.CommunityProfileHeader
+                    }, {
+                        component: n.uA.CoverPhoto
+                    }, {
+                        component: n.uA.Actions
+                    }, {
+                        component: n.uA.About
+                    }, {
+                        component: n.uA.CommunityLocked
+                    }];
 
-                function o() {
+                function a() {
                     return {
                         initializeProfilePlatform: function(e) {
                             var t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-                                r = [{
+                                r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
+                                o = [{
                                     component: n.uA.CommunityProfileHeader
                                 }, {
                                     component: n.uA.CoverPhoto
@@ -13844,7 +13889,7 @@
                                 }, {
                                     component: n.uA.CommunityLocked
                                 }],
-                                o = [{
+                                a = [{
                                     component: n.uA.CommunityProfileHeader
                                 }, {
                                     component: n.uA.CoverPhoto
@@ -13861,12 +13906,12 @@
                                 }, {
                                     component: n.uA.CommunityLocked
                                 }],
-                                i = t ? o : r;
-                            return (0, n.Xk)({
+                                u = t ? a : o;
+                            return r && (u = i), (0, n.Xk)({
                                 profileId: e,
                                 profileType: n.E6.Community,
-                                components: i,
-                                includeComponentOrdering: !0
+                                components: u,
+                                includeComponentOrdering: !r
                             })
                         },
                         refreshProfilePlatform: function(e, t) {
@@ -13879,7 +13924,7 @@
                         }
                     }
                 }
-                r(76125).A.factory("profilePlatformService", o), t.default = o
+                o.A.factory("profilePlatformService", a), t.default = a
             },
             28498: function(e, t, r) {
                 "use strict";
@@ -14187,10 +14232,10 @@
                 if (h) try {
                     null.error
                 } catch (e) {
-                    var S = h(h(e));
-                    A["%Error.prototype%"] = S
+                    var P = h(h(e));
+                    A["%Error.prototype%"] = P
                 }
-                var P = function e(t) {
+                var S = function e(t) {
                         var r;
                         if ("%AsyncFunction%" === t) r = f("async function () {}");
                         else if ("%GeneratorFunction%" === t) r = f("function* () {}");
@@ -14262,8 +14307,8 @@
                     G = r(78554),
                     O = E.call(Function.call, Array.prototype.concat),
                     I = E.call(Function.apply, Array.prototype.splice),
-                    j = E.call(Function.call, String.prototype.replace),
-                    C = E.call(Function.call, String.prototype.slice),
+                    C = E.call(Function.call, String.prototype.replace),
+                    j = E.call(Function.call, String.prototype.slice),
                     F = E.call(Function.call, RegExp.prototype.exec),
                     R = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g,
                     k = /\\(\\)?/g,
@@ -14271,7 +14316,7 @@
                         var r, n = e;
                         if (G(x, n) && (n = "%" + (r = x[n])[0] + "%"), G(A, n)) {
                             var o = A[n];
-                            if (o === v && (o = P(n)), void 0 === o && !t) throw new s("intrinsic " + e + " exists, but is not available. Please file an issue!");
+                            if (o === v && (o = S(n)), void 0 === o && !t) throw new s("intrinsic " + e + " exists, but is not available. Please file an issue!");
                             return {
                                 alias: r,
                                 name: n,
@@ -14285,13 +14330,13 @@
                     if (arguments.length > 1 && "boolean" != typeof t) throw new s('"allowMissing" argument must be a boolean');
                     if (null === F(/^%?[^%]*%?$/, e)) throw new c("`%` may not be present anywhere but at the beginning and end of the intrinsic name");
                     var r = function(e) {
-                            var t = C(e, 0, 1),
-                                r = C(e, -1);
+                            var t = j(e, 0, 1),
+                                r = j(e, -1);
                             if ("%" === t && "%" !== r) throw new c("invalid intrinsic syntax, expected closing `%`");
                             if ("%" === r && "%" !== t) throw new c("invalid intrinsic syntax, expected opening `%`");
                             var n = [];
-                            return j(e, R, (function(e, t, r, o) {
-                                n[n.length] = r ? j(o, k, "$1") : t || e
+                            return C(e, R, (function(e, t, r, o) {
+                                n[n.length] = r ? C(o, k, "$1") : t || e
                             })), n
                         }(e),
                         n = r.length > 0 ? r[0] : "",
@@ -14303,8 +14348,8 @@
                     l && (n = l[0], I(r, O([0, 1], l)));
                     for (var p = 1, f = !0; p < r.length; p += 1) {
                         var d = r[p],
-                            g = C(d, 0, 1),
-                            m = C(d, -1);
+                            g = j(d, 0, 1),
+                            m = j(d, -1);
                         if (('"' === g || "'" === g || "`" === g || '"' === m || "'" === m || "`" === m) && g !== m) throw new c("property names with quotes must have matching quotes");
                         if ("constructor" !== d && f || (u = !0), G(A, i = "%" + (n += "." + d) + "%")) a = A[i];
                         else if (null != a) {
@@ -14585,15 +14630,15 @@
                     v = r(79138),
                     w = r(92571),
                     A = v.call(Function.call, Array.prototype.concat),
-                    S = v.call(Function.apply, Array.prototype.splice),
-                    P = v.call(Function.call, String.prototype.replace),
+                    P = v.call(Function.apply, Array.prototype.splice),
+                    S = v.call(Function.call, String.prototype.replace),
                     x = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g,
                     E = /\\(\\)?/g;
                 e.exports = function(e, t) {
                     if ("string" != typeof e || 0 === e.length) throw new a("intrinsic name must be a non-empty string");
                     if (arguments.length > 1 && "boolean" != typeof t) throw new a('"allowMissing" argument must be a boolean');
-                    var r, n = (r = [], P(e, x, (function(e, t, n, o) {
-                            r[r.length] = n ? P(o, E, "$1") : t || e
+                    var r, n = (r = [], S(e, x, (function(e, t, n, o) {
+                            r[r.length] = n ? S(o, E, "$1") : t || e
                         })), r),
                         i = n.length > 0 ? n[0] : "",
                         u = function(e, t) {
@@ -14613,7 +14658,7 @@
                         l = u.value,
                         p = !1,
                         f = u.alias;
-                    f && (i = f[0], S(n, A([0, 1], f)));
+                    f && (i = f[0], P(n, A([0, 1], f)));
                     for (var y = 1, d = !0; y < n.length; y += 1) {
                         var g = n[y];
                         if ("constructor" !== g && d || (p = !0), w(b, s = "%" + (i += "." + g) + "%")) l = b[s];
@@ -14790,10 +14835,10 @@
                 if (h) try {
                     null.error
                 } catch (e) {
-                    var S = h(h(e));
-                    A["%Error.prototype%"] = S
+                    var P = h(h(e));
+                    A["%Error.prototype%"] = P
                 }
-                var P = function e(t) {
+                var S = function e(t) {
                         var r;
                         if ("%AsyncFunction%" === t) r = f("async function () {}");
                         else if ("%GeneratorFunction%" === t) r = f("function* () {}");
@@ -14865,8 +14910,8 @@
                     G = r(78554),
                     O = E.call(Function.call, Array.prototype.concat),
                     I = E.call(Function.apply, Array.prototype.splice),
-                    j = E.call(Function.call, String.prototype.replace),
-                    C = E.call(Function.call, String.prototype.slice),
+                    C = E.call(Function.call, String.prototype.replace),
+                    j = E.call(Function.call, String.prototype.slice),
                     F = E.call(Function.call, RegExp.prototype.exec),
                     R = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g,
                     k = /\\(\\)?/g,
@@ -14874,7 +14919,7 @@
                         var r, n = e;
                         if (G(x, n) && (n = "%" + (r = x[n])[0] + "%"), G(A, n)) {
                             var o = A[n];
-                            if (o === v && (o = P(n)), void 0 === o && !t) throw new s("intrinsic " + e + " exists, but is not available. Please file an issue!");
+                            if (o === v && (o = S(n)), void 0 === o && !t) throw new s("intrinsic " + e + " exists, but is not available. Please file an issue!");
                             return {
                                 alias: r,
                                 name: n,
@@ -14888,13 +14933,13 @@
                     if (arguments.length > 1 && "boolean" != typeof t) throw new s('"allowMissing" argument must be a boolean');
                     if (null === F(/^%?[^%]*%?$/, e)) throw new c("`%` may not be present anywhere but at the beginning and end of the intrinsic name");
                     var r = function(e) {
-                            var t = C(e, 0, 1),
-                                r = C(e, -1);
+                            var t = j(e, 0, 1),
+                                r = j(e, -1);
                             if ("%" === t && "%" !== r) throw new c("invalid intrinsic syntax, expected closing `%`");
                             if ("%" === r && "%" !== t) throw new c("invalid intrinsic syntax, expected opening `%`");
                             var n = [];
-                            return j(e, R, (function(e, t, r, o) {
-                                n[n.length] = r ? j(o, k, "$1") : t || e
+                            return C(e, R, (function(e, t, r, o) {
+                                n[n.length] = r ? C(o, k, "$1") : t || e
                             })), n
                         }(e),
                         n = r.length > 0 ? r[0] : "",
@@ -14906,8 +14951,8 @@
                     l && (n = l[0], I(r, O([0, 1], l)));
                     for (var p = 1, f = !0; p < r.length; p += 1) {
                         var d = r[p],
-                            g = C(d, 0, 1),
-                            m = C(d, -1);
+                            g = j(d, 0, 1),
+                            m = j(d, -1);
                         if (('"' === g || "'" === g || "`" === g || '"' === m || "'" === m || "`" === m) && g !== m) throw new c("property names with quotes must have matching quotes");
                         if ("constructor" !== d && f || (u = !0), G(A, i = "%" + (n += "." + d) + "%")) a = A[i];
                         else if (null != a) {
@@ -15148,7 +15193,7 @@
                 e.exports = '<div ng-if="canViewGroupDetails()" class="tab-content rbx-tab-content col-xs-12"> <community-tiers-disclosure-banner group-id="library.currentGroup.id" is-group-member="isInGroup()" is-community-page="isCommunitiesLayoutVisible"></community-tiers-disclosure-banner> <ng-container ng-repeat="component in profilePlatform.componentOrdering" ng-switch="component"> <div ng-switch-when="Videos" id="group-videos" ng-if="profilePlatform.components.Videos.assetIds.length > 0"> <group-react-videos group-id="library.currentGroup.id" videos-data="profilePlatform.components.Videos"> </group-react-videos> </div> <group-announcements ng-switch-when="Announcements" id="group-announcements" is-owner="isCurrentUserOwner()" community-info="linkedCommunityInfo" group="library.currentGroup.group" join-group="joinGroup" can-create-announcements="canCreateAnnouncements()" can-view-announcements="canViewAnnouncements()" on-announcement-loaded="onAnnouncementLoaded" allowed-to-join-group="showJoinGroupButtonUI() == groupDetailsConstants.joinStatus.allowed" policies="policies" metadata="library.metadata" ng-if="showReactAnnouncement()" announcements-data="profilePlatform.components.Announcements" refresh-announcements="refreshAnnouncements"></group-announcements> <group-events ng-switch-when="Events" only-show-featured-event="true" group="library.currentGroup.group" can-set-featured-event="isCurrentUserOwner()" ng-if="canViewEvents()"></group-events> <group-public-servers ng-switch-when="ExperienceServers" ng-if="isGroupExperienceServersExperimentEnabled && library.currentGroup.areGroupGamesVisible" group-id="library.currentGroup.id"></group-public-servers> <group-games ng-switch-when="Experiences" ng-if="library.currentGroup.areGroupGamesVisible" group-id="library.currentGroup.id"></group-games> <group-forums-discovery ng-switch-when="ForumsDiscovery" group-id="library.currentGroup.id" is-enabled="canViewForums()" permissions="library.currentGroup.permissions" channels-permissions="library.currentGroup.channelPermissions" is-group-member="isInGroup()" is-owner="isCurrentUserOwner()"></group-forums-discovery> </ng-container> <group-payouts ng-if="isAuthenticatedUser" group-id="library.currentGroup.id" policies="policies"></group-payouts> <div class="clearfix"></div> </div> '
             },
             45775: function(e) {
-                e.exports = '<div ng-cloak ng-controller="groupController" ng-class="{\'group-details-container-desktop-and-tablet\': !library.metadata.isPhone,\'no-list\': !isAuthenticatedUser || !isCommunitiesLayoutVisible, \'new-list\': showGroupsList(),\'group-details-container-mobile\': library.metadata.isPhone}" class="section" group-page-scroll-tracker> <system-feedback></system-feedback> <div ng-if="!isDeactivatedGroup() && profilePlatform.components.CoverPhoto && profilePlatform.components.CoverPhoto.coverPhotoId"> <group-react-cover-photo group-id="library.currentGroup.id" cover-photo-data="profilePlatform.components.CoverPhoto"> </group-react-cover-photo> </div> <div class="groups-list-sidebar" ng-if="showGroupsList()"> <group-react-groups-list groups-list="library.groupsList.groups" current-group="library.currentGroup" show-member-counts="true" can-create-group="canCreateGroup()" is-sidebar="true" is-loading-groups="library.groupsList.isLoadingGroups" load-failure="library.groupsList.loadFailure"> </group-react-groups-list> </div> <div class="group-details col-xs-12" ng-if="layout.isMetadataLoaded"> <div ng-if="isDeactivatedGroup()" class="section-content"> <div id="deactivated-group-message"> <p ng-bind="(\'Label.GroupDeactivated\' | translate) || \'This community has been deactivated\'"></p> </div> <button ng-if="isInGroup()" type="submit" id="leave-deactivated-group" class="btn-secondary-md group-button" ng-click="showLeaveGroupModal(library.currentGroup.id, library.currentUser.id)" ng-bind="\'Action.LeaveGroup\' | translate"></button> </div> <div ng-if="!isDeactivatedGroup() && isLockedGroup()" class="section-content"> <p ng-bind="\'Label.GroupLocked\' | translate"></p> <button ng-if="isInGroup() && !isCurrentUserOwner()" type="submit" id="leave-locked-group" class="btn-secondary-md group-button" ng-click="showLeaveGroupModal(library.currentGroup.id, library.currentUser.id)" ng-bind="\'Action.LeaveGroup\' | translate"></button> </div> <div ng-if="!isDeactivatedGroup() && isGroupRestrictedByPolicy()" class="section-content-off" ng-bind="\'Message.GroupRestricted\' | translate"></div> <div ng-if="!isDeactivatedGroup() && layout.loadGroupMetadataError" class="section-content-off" ng-bind="\'Message.LoadGroupMetadataError\' | translate"></div> <div ng-if="!isDeactivatedGroup() && !isLockedGroup() && !isGroupRestrictedByPolicy() && !layout.loadGroupMetadataError"> <div ng-if="profilePlatform.components.CoverPhoto && profilePlatform.components.CoverPhoto.coverPhotoId" class="profile-header-with-cover"> <div class="group-profile-header-over-cover"> <group-react-profile-header group-id="library.currentGroup.id" is-community-profile="isCommunitiesLayoutVisible" community-profile-header-data="profilePlatform.components.CommunityProfileHeader" roles-data="library.currentGroup.roles" user-role="library.currentGroup.role" permissions="library.currentGroup.permissions" policies="policies" can-view-members="canViewMembers()" is-group-verification-required-to-join="policies.isGroupVerificationRequiredToJoin" actions-data="profilePlatform.components.Actions" about-data="profilePlatform.components.About" join-group="joinGroup()" cancel-join-request="cancelJoinRequest(library.currentGroup.id, library.currentUser.id)" show-leave-group-or-change-owner-modal="showLeaveGroupOrChangeOwnerModal(library.currentGroup.id, library.currentUser.id)" make-primary="makePrimary(library.currentGroup.id)" remove-primary="removePrimary()" show-report-abuse-modal="showReportAbuseModal(library.currentGroup.id)" show-change-owner-modal="showChangeOwnerModal()" claim-ownership="claimOwnership(library.currentGroup.id)"> </group-react-profile-header> </div> </div> <div ng-if="!profilePlatform.components.CoverPhoto || !profilePlatform.components.CoverPhoto.coverPhotoId"> <group-react-profile-header group-id="library.currentGroup.id" is-community-profile="isCommunitiesLayoutVisible" community-profile-header-data="profilePlatform.components.CommunityProfileHeader" roles-data="library.currentGroup.roles" user-role="library.currentGroup.role" permissions="library.currentGroup.permissions" policies="policies" can-view-members="canViewMembers()" is-group-verification-required-to-join="policies.isGroupVerificationRequiredToJoin" actions-data="profilePlatform.components.Actions" about-data="profilePlatform.components.About" join-group="joinGroup()" cancel-join-request="cancelJoinRequest(library.currentGroup.id, library.currentUser.id)" show-leave-group-or-change-owner-modal="showLeaveGroupOrChangeOwnerModal(library.currentGroup.id, library.currentUser.id)" make-primary="makePrimary(library.currentGroup.id)" remove-primary="removePrimary()" show-report-abuse-modal="showReportAbuseModal(library.currentGroup.id)" show-change-owner-modal="showChangeOwnerModal()" claim-ownership="claimOwnership(library.currentGroup.id)"> </group-react-profile-header> </div> <div class="rbx-tabs-horizontal" ng-if="canViewGroupDetails() && canViewCommunityTabs()"> <ul id="horizontal-tabs" class="nav nav-tabs group-foundation-tabs" role="tablist"> <li ng-repeat="tab in groupDetailsTabs()" active-tab="layout.activeTab" tab="tab" num-tabs="groupDetailsNumTabs()" group-tab></li> </ul> </div> <div ng-if="layout.activeTab.key === groupDetailsConstants.tabs.about.key" group-about></div> <div ng-if="layout.activeTab.key === groupDetailsConstants.tabs.forums.key" class="tab-content rbx-tab-content section col-xs-12"> <group-posts group="library.currentGroup.group" permissions="library.currentGroup.permissions" channels-permissions="library.currentGroup.channelPermissions" user-id="library.currentUser.id" is-group-member="isInGroup()" forums-enabled="library.currentGroup.forumsEnabled" are-forums-loaded="isGroupForumsLoaded" policies="policies"></group-posts> </div> <group-store ng-if="layout.activeTab.key === groupDetailsConstants.tabs.store.key" group-id="library.currentGroup.id" group-name="library.currentGroup.group.name" permissions="library.currentGroup.permissions" metadata="library.metadata"></group-store> <div ng-if="layout.activeTab.key === groupDetailsConstants.tabs.affiliates.key && isReactAffiliatesEnabled" class="tab-content rbx-tab-content section col-xs-12" group-react-affiliates group-id="library.currentGroup.id" are-enemies-allowed="library.currentGroup.areEnemiesAllowed"></div> <div ng-if="layout.activeTab.key === groupDetailsConstants.tabs.affiliates.key && reactAffiliatesFlagLoaded && !isReactAffiliatesEnabled" class="tab-content rbx-tab-content section col-xs-12"> <group-affiliates group-id="library.currentGroup.id" section-title="\'Heading.Allies\'" no-affiliates-message="\'Label.NoAllies\'" relationship-type="relationshipTypes.allies"> </group-affiliates> <group-affiliates ng-if="library.currentGroup.areEnemiesAllowed" group-id="library.currentGroup.id" section-title="\'Heading.Enemies\'" no-affiliates-message="\'Label.NoEnemies\'" relationship-type="relationshipTypes.enemies"></group-affiliates> </div> <div ng-if="layout.activeTab.key === groupDetailsConstants.tabs.events.key" class="tab-content rbx-tab-content section col-xs-12"> <group-events ng-if="canViewEvents()" group="library.currentGroup.group" can-set-featured-event="isCurrentUserOwner()"></group-events> </div> </div> </div> <span id="2sv-popup-container"></span> <div id="pow-popup-container"></div> </div> '
+                e.exports = '<div ng-cloak ng-controller="groupController" ng-class="{\'group-details-container-desktop-and-tablet\': !library.metadata.isPhone,\'no-list\': !isAuthenticatedUser || !isCommunitiesLayoutVisible || isAppView, \'new-list\': showGroupsList(),\'group-details-container-mobile\': library.metadata.isPhone}" class="section" group-page-scroll-tracker> <system-feedback></system-feedback> <div ng-if="!isDeactivatedGroup() && profilePlatform.components.CoverPhoto && profilePlatform.components.CoverPhoto.coverPhotoId"> <group-react-cover-photo group-id="library.currentGroup.id" cover-photo-data="profilePlatform.components.CoverPhoto"> </group-react-cover-photo> </div> <div class="groups-list-sidebar" ng-if="showGroupsList()"> <group-react-groups-list groups-list="library.groupsList.groups" current-group="library.currentGroup" show-member-counts="true" can-create-group="canCreateGroup()" is-sidebar="true" is-loading-groups="library.groupsList.isLoadingGroups" load-failure="library.groupsList.loadFailure"> </group-react-groups-list> </div> <div class="group-details col-xs-12" ng-if="layout.isMetadataLoaded"> <div ng-if="isDeactivatedGroup()" class="section-content"> <div id="deactivated-group-message"> <p ng-bind="(\'Label.GroupDeactivated\' | translate) || \'This community has been deactivated\'"></p> </div> <button ng-if="isInGroup()" type="submit" id="leave-deactivated-group" class="btn-secondary-md group-button" ng-click="showLeaveGroupModal(library.currentGroup.id, library.currentUser.id)" ng-bind="\'Action.LeaveGroup\' | translate"></button> </div> <div ng-if="!isDeactivatedGroup() && isLockedGroup()" class="section-content"> <p ng-bind="\'Label.GroupLocked\' | translate"></p> <button ng-if="isInGroup() && !isCurrentUserOwner()" type="submit" id="leave-locked-group" class="btn-secondary-md group-button" ng-click="showLeaveGroupModal(library.currentGroup.id, library.currentUser.id)" ng-bind="\'Action.LeaveGroup\' | translate"></button> </div> <div ng-if="!isDeactivatedGroup() && isGroupRestrictedByPolicy()" class="section-content-off" ng-bind="\'Message.GroupRestricted\' | translate"></div> <div ng-if="!isDeactivatedGroup() && layout.loadGroupMetadataError" class="section-content-off" ng-bind="\'Message.LoadGroupMetadataError\' | translate"></div> <div ng-if="!isDeactivatedGroup() && !isLockedGroup() && !isGroupRestrictedByPolicy() && !layout.loadGroupMetadataError"> <div ng-if="profilePlatform.components.CoverPhoto && profilePlatform.components.CoverPhoto.coverPhotoId" class="profile-header-with-cover"> <div class="group-profile-header-over-cover"> <group-react-profile-header group-id="library.currentGroup.id" is-community-profile="isCommunitiesLayoutVisible" community-profile-header-data="profilePlatform.components.CommunityProfileHeader" roles-data="library.currentGroup.roles" user-role="library.currentGroup.role" permissions="library.currentGroup.permissions" policies="policies" can-view-members="canViewMembers()" is-group-verification-required-to-join="policies.isGroupVerificationRequiredToJoin" actions-data="profilePlatform.components.Actions" about-data="profilePlatform.components.About" join-group="joinGroup()" cancel-join-request="cancelJoinRequest(library.currentGroup.id, library.currentUser.id)" show-leave-group-or-change-owner-modal="showLeaveGroupOrChangeOwnerModal(library.currentGroup.id, library.currentUser.id)" make-primary="makePrimary(library.currentGroup.id)" remove-primary="removePrimary()" show-report-abuse-modal="showReportAbuseModal(library.currentGroup.id)" show-change-owner-modal="showChangeOwnerModal()" claim-ownership="claimOwnership(library.currentGroup.id)"> </group-react-profile-header> </div> </div> <div ng-if="!profilePlatform.components.CoverPhoto || !profilePlatform.components.CoverPhoto.coverPhotoId"> <group-react-profile-header group-id="library.currentGroup.id" is-community-profile="isCommunitiesLayoutVisible" community-profile-header-data="profilePlatform.components.CommunityProfileHeader" roles-data="library.currentGroup.roles" user-role="library.currentGroup.role" permissions="library.currentGroup.permissions" policies="policies" can-view-members="canViewMembers()" is-group-verification-required-to-join="policies.isGroupVerificationRequiredToJoin" actions-data="profilePlatform.components.Actions" about-data="profilePlatform.components.About" join-group="joinGroup()" cancel-join-request="cancelJoinRequest(library.currentGroup.id, library.currentUser.id)" show-leave-group-or-change-owner-modal="showLeaveGroupOrChangeOwnerModal(library.currentGroup.id, library.currentUser.id)" make-primary="makePrimary(library.currentGroup.id)" remove-primary="removePrimary()" show-report-abuse-modal="showReportAbuseModal(library.currentGroup.id)" show-change-owner-modal="showChangeOwnerModal()" claim-ownership="claimOwnership(library.currentGroup.id)"> </group-react-profile-header> </div> <div class="rbx-tabs-horizontal" ng-if="showCommunityTabs()"> <ul id="horizontal-tabs" class="nav nav-tabs group-foundation-tabs" role="tablist"> <li ng-repeat="tab in groupDetailsTabs()" active-tab="layout.activeTab" tab="tab" num-tabs="groupDetailsNumTabs()" group-tab></li> </ul> </div> <div ng-if="layout.activeTab.key === groupDetailsConstants.tabs.about.key" group-about></div> <div ng-if="layout.activeTab.key === groupDetailsConstants.tabs.forums.key" class="tab-content rbx-tab-content section col-xs-12"> <group-posts group="library.currentGroup.group" permissions="library.currentGroup.permissions" channels-permissions="library.currentGroup.channelPermissions" user-id="library.currentUser.id" is-group-member="isInGroup()" forums-enabled="library.currentGroup.forumsEnabled" are-forums-loaded="isGroupForumsLoaded" policies="policies"></group-posts> </div> <group-store ng-if="layout.activeTab.key === groupDetailsConstants.tabs.store.key" group-id="library.currentGroup.id" group-name="library.currentGroup.group.name" permissions="library.currentGroup.permissions" metadata="library.metadata"></group-store> <div ng-if="layout.activeTab.key === groupDetailsConstants.tabs.affiliates.key && isReactAffiliatesEnabled" class="tab-content rbx-tab-content section col-xs-12" group-react-affiliates group-id="library.currentGroup.id" are-enemies-allowed="library.currentGroup.areEnemiesAllowed"></div> <div ng-if="layout.activeTab.key === groupDetailsConstants.tabs.affiliates.key && reactAffiliatesFlagLoaded && !isReactAffiliatesEnabled" class="tab-content rbx-tab-content section col-xs-12"> <group-affiliates group-id="library.currentGroup.id" section-title="\'Heading.Allies\'" no-affiliates-message="\'Label.NoAllies\'" relationship-type="relationshipTypes.allies"> </group-affiliates> <group-affiliates ng-if="library.currentGroup.areEnemiesAllowed" group-id="library.currentGroup.id" section-title="\'Heading.Enemies\'" no-affiliates-message="\'Label.NoEnemies\'" relationship-type="relationshipTypes.enemies"></group-affiliates> </div> <div ng-if="layout.activeTab.key === groupDetailsConstants.tabs.events.key" class="tab-content rbx-tab-content section col-xs-12"> <group-events ng-if="canViewEvents()" group="library.currentGroup.group" can-set-featured-event="isCurrentUserOwner()"></group-events> </div> </div> </div> <span id="2sv-popup-container"></span> <div id="pow-popup-container"></div> </div> '
             },
             33616: function(e) {
                 e.exports = '<div> <ul class="dropdown-menu" role="menu"> <li ng-if="isInGroup() && canConfigureGroup()" id="configure-group"> <a ng-href="{{ configureGroupUrl(library.currentGroup.id) }}" ng-bind="\'Action.ConfigureGroup\' | translate"></a> </li> <li ng-if="isInGroup() && !doesGroupHaveOwner()" id="claim-ownership"> <button ng-click="claimOwnership(library.currentGroup.id)" ng-bind="\'Action.ClaimOwnership\' | translate"></button> </li> <li ng-if="isInGroup() && isGroupPrimary()" id="remove-primary"> <button ng-click="removePrimary()" ng-bind="\'Action.RemovePrimary\' | translate"></button> </li> <li ng-if="isInGroup() && !isGroupPrimary()" id="make-primary"> <button ng-click="makePrimary(library.currentGroup.id)" ng-bind="\'Action.MakePrimary\' | translate"></button> </li> <li ng-if="isInGroup()" id="leave-group"> <button ng-click="showLeaveGroupOrChangeOwnerModal(library.currentGroup.id, library.currentUser.id)" ng-bind="\'Action.LeaveGroup\' | translate"></button> </li> <li ng-if="isInGroup() && isCurrentUserOwner()" id="change-ownership"> <a class="change-owner-menu-link" ng-href="{{ changeOwnerCreatorHubUrl(library.currentGroup.id) }}" aria-label="{{ \'Label.ChangeOwner\' | translate }}"> <span ng-bind="\'Label.ChangeOwner\' | translate"></span> <span class="icon-nav-external-link-sm change-owner-link-icon" aria-hidden="true"></span> </a> </li> <li id="report-abuse"> <button ng-click="showReportAbuseModal(library.currentGroup.id)" ng-bind="\'Action.ReportAbuse\' | translate"></button> </li> </ul> </div>'
@@ -15379,10 +15424,10 @@
                 if (h) try {
                     null.error
                 } catch (e) {
-                    var S = h(h(e));
-                    A["%Error.prototype%"] = S
+                    var P = h(h(e));
+                    A["%Error.prototype%"] = P
                 }
-                var P = function e(t) {
+                var S = function e(t) {
                         var r;
                         if ("%AsyncFunction%" === t) r = f("async function () {}");
                         else if ("%GeneratorFunction%" === t) r = f("function* () {}");
@@ -15454,8 +15499,8 @@
                     G = r(78554),
                     O = E.call(Function.call, Array.prototype.concat),
                     I = E.call(Function.apply, Array.prototype.splice),
-                    j = E.call(Function.call, String.prototype.replace),
-                    C = E.call(Function.call, String.prototype.slice),
+                    C = E.call(Function.call, String.prototype.replace),
+                    j = E.call(Function.call, String.prototype.slice),
                     F = E.call(Function.call, RegExp.prototype.exec),
                     R = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g,
                     k = /\\(\\)?/g,
@@ -15463,7 +15508,7 @@
                         var r, n = e;
                         if (G(x, n) && (n = "%" + (r = x[n])[0] + "%"), G(A, n)) {
                             var o = A[n];
-                            if (o === v && (o = P(n)), void 0 === o && !t) throw new s("intrinsic " + e + " exists, but is not available. Please file an issue!");
+                            if (o === v && (o = S(n)), void 0 === o && !t) throw new s("intrinsic " + e + " exists, but is not available. Please file an issue!");
                             return {
                                 alias: r,
                                 name: n,
@@ -15477,13 +15522,13 @@
                     if (arguments.length > 1 && "boolean" != typeof t) throw new s('"allowMissing" argument must be a boolean');
                     if (null === F(/^%?[^%]*%?$/, e)) throw new c("`%` may not be present anywhere but at the beginning and end of the intrinsic name");
                     var r = function(e) {
-                            var t = C(e, 0, 1),
-                                r = C(e, -1);
+                            var t = j(e, 0, 1),
+                                r = j(e, -1);
                             if ("%" === t && "%" !== r) throw new c("invalid intrinsic syntax, expected closing `%`");
                             if ("%" === r && "%" !== t) throw new c("invalid intrinsic syntax, expected opening `%`");
                             var n = [];
-                            return j(e, R, (function(e, t, r, o) {
-                                n[n.length] = r ? j(o, k, "$1") : t || e
+                            return C(e, R, (function(e, t, r, o) {
+                                n[n.length] = r ? C(o, k, "$1") : t || e
                             })), n
                         }(e),
                         n = r.length > 0 ? r[0] : "",
@@ -15495,8 +15540,8 @@
                     l && (n = l[0], I(r, O([0, 1], l)));
                     for (var p = 1, f = !0; p < r.length; p += 1) {
                         var d = r[p],
-                            g = C(d, 0, 1),
-                            m = C(d, -1);
+                            g = j(d, 0, 1),
+                            m = j(d, -1);
                         if (('"' === g || "'" === g || "`" === g || '"' === m || "'" === m || "`" === m) && g !== m) throw new c("property names with quotes must have matching quotes");
                         if ("constructor" !== d && f || (u = !0), G(A, i = "%" + (n += "." + d) + "%")) a = A[i];
                         else if (null != a) {
@@ -16053,10 +16098,10 @@
                 if (h) try {
                     null.error
                 } catch (e) {
-                    var S = h(h(e));
-                    A["%Error.prototype%"] = S
+                    var P = h(h(e));
+                    A["%Error.prototype%"] = P
                 }
-                var P = function e(t) {
+                var S = function e(t) {
                         var r;
                         if ("%AsyncFunction%" === t) r = f("async function () {}");
                         else if ("%GeneratorFunction%" === t) r = f("function* () {}");
@@ -16128,8 +16173,8 @@
                     G = r(78554),
                     O = E.call(Function.call, Array.prototype.concat),
                     I = E.call(Function.apply, Array.prototype.splice),
-                    j = E.call(Function.call, String.prototype.replace),
-                    C = E.call(Function.call, String.prototype.slice),
+                    C = E.call(Function.call, String.prototype.replace),
+                    j = E.call(Function.call, String.prototype.slice),
                     F = E.call(Function.call, RegExp.prototype.exec),
                     R = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g,
                     k = /\\(\\)?/g,
@@ -16137,7 +16182,7 @@
                         var r, n = e;
                         if (G(x, n) && (n = "%" + (r = x[n])[0] + "%"), G(A, n)) {
                             var o = A[n];
-                            if (o === v && (o = P(n)), void 0 === o && !t) throw new s("intrinsic " + e + " exists, but is not available. Please file an issue!");
+                            if (o === v && (o = S(n)), void 0 === o && !t) throw new s("intrinsic " + e + " exists, but is not available. Please file an issue!");
                             return {
                                 alias: r,
                                 name: n,
@@ -16151,13 +16196,13 @@
                     if (arguments.length > 1 && "boolean" != typeof t) throw new s('"allowMissing" argument must be a boolean');
                     if (null === F(/^%?[^%]*%?$/, e)) throw new c("`%` may not be present anywhere but at the beginning and end of the intrinsic name");
                     var r = function(e) {
-                            var t = C(e, 0, 1),
-                                r = C(e, -1);
+                            var t = j(e, 0, 1),
+                                r = j(e, -1);
                             if ("%" === t && "%" !== r) throw new c("invalid intrinsic syntax, expected closing `%`");
                             if ("%" === r && "%" !== t) throw new c("invalid intrinsic syntax, expected opening `%`");
                             var n = [];
-                            return j(e, R, (function(e, t, r, o) {
-                                n[n.length] = r ? j(o, k, "$1") : t || e
+                            return C(e, R, (function(e, t, r, o) {
+                                n[n.length] = r ? C(o, k, "$1") : t || e
                             })), n
                         }(e),
                         n = r.length > 0 ? r[0] : "",
@@ -16169,8 +16214,8 @@
                     l && (n = l[0], I(r, O([0, 1], l)));
                     for (var p = 1, f = !0; p < r.length; p += 1) {
                         var d = r[p],
-                            g = C(d, 0, 1),
-                            m = C(d, -1);
+                            g = j(d, 0, 1),
+                            m = j(d, -1);
                         if (('"' === g || "'" === g || "`" === g || '"' === m || "'" === m || "`" === m) && g !== m) throw new c("property names with quotes must have matching quotes");
                         if ("constructor" !== d && f || (u = !0), G(A, i = "%" + (n += "." + d) + "%")) a = A[i];
                         else if (null != a) {
@@ -16273,16 +16318,16 @@
                     return "[object ArrayBuffer]" === l(e)
                 }
 
-                function S(e) {
+                function P(e) {
                     return "undefined" != typeof ArrayBuffer && (A.working ? A(e) : e instanceof ArrayBuffer)
                 }
 
-                function P(e) {
+                function S(e) {
                     return "[object DataView]" === l(e)
                 }
 
                 function x(e) {
-                    return "undefined" != typeof DataView && (P.working ? P(e) : e instanceof DataView)
+                    return "undefined" != typeof DataView && (S.working ? S(e) : e instanceof DataView)
                 }
                 t.isArgumentsObject = n, t.isGeneratorFunction = o, t.isTypedArray = a, t.isPromise = function(e) {
                     return "undefined" != typeof Promise && e instanceof Promise || null !== e && "object" == typeof e && "function" == typeof e.then && "function" == typeof e.catch
@@ -16318,7 +16363,7 @@
                     return "undefined" != typeof WeakMap && (v.working ? v(e) : e instanceof WeakMap)
                 }, w.working = "undefined" != typeof WeakSet && w(new WeakSet), t.isWeakSet = function(e) {
                     return w(e)
-                }, A.working = "undefined" != typeof ArrayBuffer && A(new ArrayBuffer), t.isArrayBuffer = S, P.working = "undefined" != typeof ArrayBuffer && "undefined" != typeof DataView && P(new DataView(new ArrayBuffer(1), 0, 1)), t.isDataView = x;
+                }, A.working = "undefined" != typeof ArrayBuffer && A(new ArrayBuffer), t.isArrayBuffer = P, S.working = "undefined" != typeof ArrayBuffer && "undefined" != typeof DataView && S(new DataView(new ArrayBuffer(1), 0, 1)), t.isDataView = x;
                 var E = "undefined" != typeof SharedArrayBuffer ? SharedArrayBuffer : void 0;
 
                 function G(e) {
@@ -16333,11 +16378,11 @@
                     return m(e, p)
                 }
 
-                function j(e) {
+                function C(e) {
                     return m(e, f)
                 }
 
-                function C(e) {
+                function j(e) {
                     return m(e, y)
                 }
 
@@ -16358,10 +16403,10 @@
                     return "[object Generator]" === l(e)
                 }, t.isWebAssemblyCompiledModule = function(e) {
                     return "[object WebAssembly.Module]" === l(e)
-                }, t.isNumberObject = I, t.isStringObject = j, t.isBooleanObject = C, t.isBigIntObject = F, t.isSymbolObject = R, t.isBoxedPrimitive = function(e) {
-                    return I(e) || j(e) || C(e) || F(e) || R(e)
+                }, t.isNumberObject = I, t.isStringObject = C, t.isBooleanObject = j, t.isBigIntObject = F, t.isSymbolObject = R, t.isBoxedPrimitive = function(e) {
+                    return I(e) || C(e) || j(e) || F(e) || R(e)
                 }, t.isAnyArrayBuffer = function(e) {
-                    return "undefined" != typeof Uint8Array && (S(e) || O(e))
+                    return "undefined" != typeof Uint8Array && (P(e) || O(e))
                 }, ["isProxy", "isExternal", "isModuleNamespaceObject"].forEach((function(e) {
                     Object.defineProperty(t, e, {
                         enumerable: !1,
@@ -16402,7 +16447,7 @@
                                 default:
                                     return e
                             }
-                        })), u = n[r]; r < o; u = n[++r]) h(u) || !P(u) ? i += " " + u : i += " " + l(u);
+                        })), u = n[r]; r < o; u = n[++r]) h(u) || !S(u) ? i += " " + u : i += " " + l(u);
                     return i
                 }, t.deprecate = function(e, r) {
                     if (void 0 !== n && !0 === n.noDeprecation) return e;
@@ -16471,7 +16516,7 @@
                             var c = r.name ? ": " + r.name : "";
                             return e.stylize("[Function" + c + "]", "special")
                         }
-                        if (S(r)) return e.stylize(RegExp.prototype.toString.call(r), "regexp");
+                        if (P(r)) return e.stylize(RegExp.prototype.toString.call(r), "regexp");
                         if (x(r)) return e.stylize(Date.prototype.toString.call(r), "date");
                         if (E(r)) return d(r)
                     }
@@ -16479,8 +16524,8 @@
                         p = !1,
                         f = ["{", "}"];
                     (m(r) && (p = !0, f = ["[", "]"]), G(r)) && (l = " [Function" + (r.name ? ": " + r.name : "") + "]");
-                    return S(r) && (l = " " + RegExp.prototype.toString.call(r)), x(r) && (l = " " + Date.prototype.toUTCString.call(r)), E(r) && (l = " " + d(r)), 0 !== a.length || p && 0 != r.length ? n < 0 ? S(r) ? e.stylize(RegExp.prototype.toString.call(r), "regexp") : e.stylize("[Object]", "special") : (e.seen.push(r), s = p ? function(e, t, r, n, o) {
-                        for (var i = [], a = 0, u = t.length; a < u; ++a) C(t, String(a)) ? i.push(g(e, t, r, n, String(a), !0)) : i.push("");
+                    return P(r) && (l = " " + RegExp.prototype.toString.call(r)), x(r) && (l = " " + Date.prototype.toUTCString.call(r)), E(r) && (l = " " + d(r)), 0 !== a.length || p && 0 != r.length ? n < 0 ? P(r) ? e.stylize(RegExp.prototype.toString.call(r), "regexp") : e.stylize("[Object]", "special") : (e.seen.push(r), s = p ? function(e, t, r, n, o) {
+                        for (var i = [], a = 0, u = t.length; a < u; ++a) j(t, String(a)) ? i.push(g(e, t, r, n, String(a), !0)) : i.push("");
                         return o.forEach((function(o) {
                             o.match(/^\d+$/) || i.push(g(e, t, r, n, o, !0))
                         })), i
@@ -16503,7 +16548,7 @@
                     var a, u, c;
                     if ((c = Object.getOwnPropertyDescriptor(t, o) || {
                             value: t[o]
-                        }).get ? u = c.set ? e.stylize("[Getter/Setter]", "special") : e.stylize("[Getter]", "special") : c.set && (u = e.stylize("[Setter]", "special")), C(n, o) || (a = "[" + o + "]"), u || (e.seen.indexOf(c.value) < 0 ? (u = h(r) ? y(e, c.value, null) : y(e, c.value, r - 1)).indexOf("\n") > -1 && (u = i ? u.split("\n").map((function(e) {
+                        }).get ? u = c.set ? e.stylize("[Getter/Setter]", "special") : e.stylize("[Getter]", "special") : c.set && (u = e.stylize("[Setter]", "special")), j(n, o) || (a = "[" + o + "]"), u || (e.seen.indexOf(c.value) < 0 ? (u = h(r) ? y(e, c.value, null) : y(e, c.value, r - 1)).indexOf("\n") > -1 && (u = i ? u.split("\n").map((function(e) {
                             return "  " + e
                         })).join("\n").slice(2) : "\n" + u.split("\n").map((function(e) {
                             return "   " + e
@@ -16538,20 +16583,20 @@
                     return void 0 === e
                 }
 
-                function S(e) {
-                    return P(e) && "[object RegExp]" === O(e)
+                function P(e) {
+                    return S(e) && "[object RegExp]" === O(e)
                 }
 
-                function P(e) {
+                function S(e) {
                     return "object" == typeof e && null !== e
                 }
 
                 function x(e) {
-                    return P(e) && "[object Date]" === O(e)
+                    return S(e) && "[object Date]" === O(e)
                 }
 
                 function E(e) {
-                    return P(e) && ("[object Error]" === O(e) || e instanceof Error)
+                    return S(e) && ("[object Error]" === O(e) || e instanceof Error)
                 }
 
                 function G(e) {
@@ -16602,19 +16647,19 @@
                     return null == e
                 }, t.isNumber = v, t.isString = w, t.isSymbol = function(e) {
                     return "symbol" == typeof e
-                }, t.isUndefined = A, t.isRegExp = S, t.types.isRegExp = S, t.isObject = P, t.isDate = x, t.types.isDate = x, t.isError = E, t.types.isNativeError = E, t.isFunction = G, t.isPrimitive = function(e) {
+                }, t.isUndefined = A, t.isRegExp = P, t.types.isRegExp = P, t.isObject = S, t.isDate = x, t.types.isDate = x, t.isError = E, t.types.isNativeError = E, t.isFunction = G, t.isPrimitive = function(e) {
                     return null === e || "boolean" == typeof e || "number" == typeof e || "string" == typeof e || "symbol" == typeof e || void 0 === e
                 }, t.isBuffer = r(95272);
-                var j = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+                var C = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-                function C(e, t) {
+                function j(e, t) {
                     return Object.prototype.hasOwnProperty.call(e, t)
                 }
                 t.log = function() {
                     var e, r;
-                    o.log("%s - %s", (e = new Date, r = [I(e.getHours()), I(e.getMinutes()), I(e.getSeconds())].join(":"), [e.getDate(), j[e.getMonth()], r].join(" ")), t.format.apply(t, arguments))
+                    o.log("%s - %s", (e = new Date, r = [I(e.getHours()), I(e.getMinutes()), I(e.getSeconds())].join(":"), [e.getDate(), C[e.getMonth()], r].join(" ")), t.format.apply(t, arguments))
                 }, t.inherits = r(35615), t._extend = function(e, t) {
-                    if (!t || !P(t)) return e;
+                    if (!t || !S(t)) return e;
                     for (var r = Object.keys(t), n = r.length; n--;) e[r[n]] = t[r[n]];
                     return e
                 };
@@ -16924,10 +16969,10 @@
                 if (h) try {
                     null.error
                 } catch (e) {
-                    var S = h(h(e));
-                    A["%Error.prototype%"] = S
+                    var P = h(h(e));
+                    A["%Error.prototype%"] = P
                 }
-                var P = function e(t) {
+                var S = function e(t) {
                         var r;
                         if ("%AsyncFunction%" === t) r = f("async function () {}");
                         else if ("%GeneratorFunction%" === t) r = f("function* () {}");
@@ -16999,8 +17044,8 @@
                     G = r(78554),
                     O = E.call(Function.call, Array.prototype.concat),
                     I = E.call(Function.apply, Array.prototype.splice),
-                    j = E.call(Function.call, String.prototype.replace),
-                    C = E.call(Function.call, String.prototype.slice),
+                    C = E.call(Function.call, String.prototype.replace),
+                    j = E.call(Function.call, String.prototype.slice),
                     F = E.call(Function.call, RegExp.prototype.exec),
                     R = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g,
                     k = /\\(\\)?/g,
@@ -17008,7 +17053,7 @@
                         var r, n = e;
                         if (G(x, n) && (n = "%" + (r = x[n])[0] + "%"), G(A, n)) {
                             var o = A[n];
-                            if (o === v && (o = P(n)), void 0 === o && !t) throw new s("intrinsic " + e + " exists, but is not available. Please file an issue!");
+                            if (o === v && (o = S(n)), void 0 === o && !t) throw new s("intrinsic " + e + " exists, but is not available. Please file an issue!");
                             return {
                                 alias: r,
                                 name: n,
@@ -17022,13 +17067,13 @@
                     if (arguments.length > 1 && "boolean" != typeof t) throw new s('"allowMissing" argument must be a boolean');
                     if (null === F(/^%?[^%]*%?$/, e)) throw new c("`%` may not be present anywhere but at the beginning and end of the intrinsic name");
                     var r = function(e) {
-                            var t = C(e, 0, 1),
-                                r = C(e, -1);
+                            var t = j(e, 0, 1),
+                                r = j(e, -1);
                             if ("%" === t && "%" !== r) throw new c("invalid intrinsic syntax, expected closing `%`");
                             if ("%" === r && "%" !== t) throw new c("invalid intrinsic syntax, expected opening `%`");
                             var n = [];
-                            return j(e, R, (function(e, t, r, o) {
-                                n[n.length] = r ? j(o, k, "$1") : t || e
+                            return C(e, R, (function(e, t, r, o) {
+                                n[n.length] = r ? C(o, k, "$1") : t || e
                             })), n
                         }(e),
                         n = r.length > 0 ? r[0] : "",
@@ -17040,8 +17085,8 @@
                     l && (n = l[0], I(r, O([0, 1], l)));
                     for (var p = 1, f = !0; p < r.length; p += 1) {
                         var d = r[p],
-                            g = C(d, 0, 1),
-                            m = C(d, -1);
+                            g = j(d, 0, 1),
+                            m = j(d, -1);
                         if (('"' === g || "'" === g || "`" === g || '"' === m || "'" === m || "`" === m) && g !== m) throw new c("property names with quotes must have matching quotes");
                         if ("constructor" !== d && f || (u = !0), G(A, i = "%" + (n += "." + d) + "%")) a = A[i];
                         else if (null != a) {
@@ -17170,7 +17215,7 @@
                     }
                 });
                 r(19919), r(41594);
-                var n, o, i, a, u, c, s, l, p, f, y, d, g, m, b, h, v, w, A, S, P = r(20459),
+                var n, o, i, a, u, c, s, l, p, f, y, d, g, m, b, h, v, w, A, P, S = r(20459),
                     x = (r(4452), r(90883)),
                     E = (r(14777), r(68550), r(47895));
                 r(28601), r(58074);
@@ -17215,7 +17260,7 @@
                     return n
                 }
 
-                function j(e, t) {
+                function C(e, t) {
                     var r = Object.keys(e);
                     if (Object.getOwnPropertySymbols) {
                         var n = Object.getOwnPropertySymbols(e);
@@ -17226,12 +17271,12 @@
                     return r
                 }
 
-                function C(e) {
+                function j(e) {
                     for (var t = 1; t < arguments.length; t++) {
                         var r = null != arguments[t] ? arguments[t] : {};
-                        t % 2 ? j(Object(r), !0).forEach((function(t) {
+                        t % 2 ? C(Object(r), !0).forEach((function(t) {
                             F(e, t, r[t])
-                        })) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(r)) : j(Object(r)).forEach((function(t) {
+                        })) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(r)) : C(Object(r)).forEach((function(t) {
                             Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(r, t))
                         }))
                     }
@@ -17314,7 +17359,7 @@
                     e.UserProfileHeader = "UserProfileHeader", e.About = "About", e.SocialLinks = "SocialLinks", e.CurrentlyPlaying = "CurrentlyPlaying", e.CurrentlyWearing = "CurrentlyWearing", e.ViewFullProfile = "ViewFullProfile", e.Actions = "Actions", e.QuickLinks = "QuickLinks", e.FavoriteExperiences = "FavoriteExperiences", e.Inventory = "Inventory", e.Store = "Store", e.ContactProfileHeader = "ContactProfileHeader", e.ContactDescription = "ContactDescription", e.CommunityProfileHeader = "CommunityProfileHeader", e.CommunityTabs = "CommunityTabs", e.Experiences = "Experiences", e.ExperienceServers = "ExperienceServers", e.Announcements = "Announcements", e.ForumsDiscovery = "ForumsDiscovery", e.Events = "Events", e.Members = "Members", e.Shout = "Shout", e.Videos = "Videos", e.CoverPhoto = "CoverPhoto", e.ProfileBackground = "ProfileBackground", e.Friends = "Friends", e.Collections = "Collections", e.Communities = "Communities", e.RobloxBadges = "RobloxBadges", e.PlayerBadges = "PlayerBadges", e.CommunityLocked = "CommunityLocked", e.TrustedFriendModal = "TrustedFriendModal"
                 }(m || (m = {}));
                 var U = null !== (v = null === (h = null === (b = null === window || void 0 === window ? void 0 : window.Roblox) || void 0 === b ? void 0 : b.EnvironmentUrls) || void 0 === h ? void 0 : h.apiGatewayUrl) && void 0 !== v ? v : "https://apis.roblox.com",
-                    M = (S = null === (A = null === (w = null === window || void 0 === window ? void 0 : window.Roblox) || void 0 === w ? void 0 : w.EnvironmentUrls) || void 0 === A ? void 0 : A.friendsApi, "".concat(U, "/profile-platform-api/v1/profiles/get")),
+                    M = (P = null === (A = null === (w = null === window || void 0 === window ? void 0 : window.Roblox) || void 0 === w ? void 0 : w.EnvironmentUrls) || void 0 === A ? void 0 : A.friendsApi, "".concat(U, "/profile-platform-api/v1/profiles/get")),
                     D = ("".concat(U, "/profile-platform-api/v1/profiles/batch/get"), function() {
                         var e = k(regeneratorRuntime.mark((function e(t) {
                             var r, n, o;
@@ -17338,7 +17383,7 @@
                             return e.apply(this, arguments)
                         }
                     }());
-                (0, P.makeStyles)()((function(e, t) {
+                (0, S.makeStyles)()((function(e, t) {
                     var r = t.color,
                         n = t.width,
                         o = t.iconOverrideStyles;
@@ -17351,7 +17396,7 @@
                             width: "".concat(n, "px"),
                             height: "".concat(n, "px")
                         },
-                        iconOverride: C({}, o)
+                        iconOverride: j({}, o)
                     }
                 }));
                 var B, T = "0.3s",
@@ -17371,7 +17416,7 @@
                         whiteSpace: "nowrap",
                         wordWrap: "break-word"
                     };
-                (0, P.makeStyles)()((function() {
+                (0, S.makeStyles)()((function() {
                     return {
                         linkContainerOverride: {
                             color: "inherit",
@@ -17381,7 +17426,7 @@
                             },
                             cursor: "pointer"
                         },
-                        buttonContainerOverride: C({}, L)
+                        buttonContainerOverride: j({}, L)
                     }
                 })),
                 function(e) {
@@ -17392,7 +17437,7 @@
                         value: "true"
                     },
                     _ = function(e, t, r) {
-                        return F({}, "&[".concat(e.key, "='").concat(e.value, "']"), C({
+                        return F({}, "&[".concat(e.key, "='").concat(e.value, "']"), j({
                             color: t
                         }, r && {
                             font: r.Font,
@@ -17403,14 +17448,14 @@
                             lineHeight: r.LineHeight
                         }))
                     };
-                (0, P.makeStyles)()((function(e, t) {
+                (0, S.makeStyles)()((function(e, t) {
                     var r = t.gap,
                         n = t.textColor,
                         o = t.fontStyle,
                         i = t.containerOverrideStyles,
                         a = t.textOverrideStyles;
                     return {
-                        textIconRow: C({
+                        textIconRow: j({
                             display: "inline-flex",
                             alignItems: "center",
                             gap: "".concat(r, "px"),
@@ -17421,8 +17466,8 @@
                             appearance: "none",
                             width: "100%"
                         }, i),
-                        textIconRowText: C(C({}, W), _(V, n, o)),
-                        textOverride: C({
+                        textIconRowText: j(j({}, W), _(V, n, o)),
+                        textOverride: j({
                             flexShrink: 1,
                             minWidth: 0
                         }, a),
@@ -17430,7 +17475,7 @@
                             flexShrink: 0
                         }
                     }
-                })), (0, P.makeStyles)({
+                })), (0, S.makeStyles)({
                     name: "AttributionTextContent"
                 })((function(e, t) {
                     var r = t.subtitleMaxLines,
@@ -17445,7 +17490,7 @@
                             gap: "".concat(i, "px"),
                             maxWidth: "100%"
                         },
-                        attributionSubtitle: C({
+                        attributionSubtitle: j({
                             fontSize: "14px",
                             fontStyle: "normal",
                             fontWeight: 400,
@@ -17456,7 +17501,7 @@
                             WebkitBoxOrient: "vertical"
                         }, _(V, o, n))
                     }
-                })), (0, P.makeStyles)()((function(e, t) {
+                })), (0, S.makeStyles)()((function(e, t) {
                     var r = t.height;
                     return {
                         attributionRowContainer: {
@@ -17511,7 +17556,7 @@
                     minItemCount: 1,
                     maxItemCount: 1,
                     fractionalItemAmount: .1
-                }), (0, P.makeStyles)()((function(e, t) {
+                }), (0, S.makeStyles)()((function(e, t) {
                     var r, n, o = t.itemWidth,
                         i = t.columnGap,
                         a = t.sideMargin,
@@ -17531,7 +17576,7 @@
                         },
                         carouselContainer: (n = {
                             position: "relative"
-                        }, F(n, "& .".concat(l), C(C(C({
+                        }, F(n, "& .".concat(l), j(j(j({
                             position: "absolute",
                             top: "calc(50% - (40px / 2))",
                             width: "40px",
@@ -17580,7 +17625,7 @@
                         }
                     }
                 }));
-                (0, P.makeStyles)()((function(e, t) {
+                (0, S.makeStyles)()((function(e, t) {
                     var r = t.itemWidth,
                         n = t.columnGap,
                         o = t.sideMargin,
@@ -17611,7 +17656,7 @@
                     };
                     return t
                 };
-                (0, P.makeStyles)()((function(e, t) {
+                (0, S.makeStyles)()((function(e, t) {
                     var r = t.iconWidth,
                         n = t.avatarContainerBackgroundColor,
                         o = t.avatarImageBackgroundColor,
@@ -17623,7 +17668,7 @@
                             display: "flex",
                             alignItems: "center"
                         },
-                        avatarContainer: C(C({
+                        avatarContainer: j(j({
                             marginRight: "-".concat((r + 4) / 2, "px")
                         }, Q(a)), {}, {
                             "&:last-child": {
@@ -17648,14 +17693,14 @@
                             }
                         })
                     }
-                })), (0, P.makeStyles)({
+                })), (0, S.makeStyles)({
                     name: "Gradient"
                 })((function(e, t) {
                     var r = t.linearGradient,
                         n = t.height,
                         o = t.width;
                     return {
-                        gradient: C({
+                        gradient: j({
                             position: "absolute",
                             bottom: 0,
                             left: 0
@@ -17665,7 +17710,7 @@
                             background: r
                         })
                     }
-                })), (0, P.makeStyles)({
+                })), (0, S.makeStyles)({
                     name: "ImageWithGradient"
                 })((function(e, t) {
                     var r = t.imageContainerHeight,
@@ -17690,8 +17735,8 @@
                         }
                     }
                 }));
-                var J = "2px 2px 4px rgba(0, 0, 0, 0.15)";
-                (0, P.makeStyles)()((function(e, t) {
+                var H = "2px 2px 4px rgba(0, 0, 0, 0.15)";
+                (0, S.makeStyles)()((function(e, t) {
                     var r = t.hasTitleImage,
                         n = t.forceSmallView,
                         o = t.forceMediumView,
@@ -17701,7 +17746,7 @@
                         c = t.titleImageHeightPercentCompact,
                         s = t.titleImageAspectRatio;
                     return {
-                        heroUnitContentContainer: C(C({
+                        heroUnitContentContainer: j(j({
                             minHeight: "".concat(a, "px"),
                             height: "".concat(336, "px"),
                             width: "100%",
@@ -17731,10 +17776,10 @@
                             flexDirection: "column",
                             width: "100%"
                         },
-                        heroUnitTitle: C(C(C(C({
+                        heroUnitTitle: j(j(j(j({
                             color: "white",
                             position: "relative",
-                            textShadow: "".concat(J),
+                            textShadow: "".concat(H),
                             fontFamily: "Builder Sans",
                             fontSize: "40px",
                             fontWeight: 700,
@@ -17756,9 +17801,9 @@
                                 fontSize: "28px"
                             }
                         }),
-                        heroUnitSubtitle: C(C({
+                        heroUnitSubtitle: j(j({
                             color: "white",
-                            textShadow: "".concat(J),
+                            textShadow: "".concat(H),
                             marginTop: "2px",
                             position: "relative",
                             fontFamily: "Builder Sans",
@@ -17772,7 +17817,7 @@
                                 display: "none"
                             }
                         }),
-                        heroUnitTitleImageContainer: C(C({
+                        heroUnitTitleImageContainer: j(j({
                             height: "calc(var(--hero-unit-content-height) * ".concat(u, ")"),
                             width: "calc(var(--hero-unit-content-height) *".concat(u, " * ").concat(s, ")")
                         }, i && {
@@ -17785,7 +17830,7 @@
                             }
                         })
                     }
-                })), (0, P.makeStyles)()((function(e, t) {
+                })), (0, S.makeStyles)()((function(e, t) {
                     var r = t.forceViewportWidth,
                         n = t.maxForegroundHeightPercentString,
                         o = t.forceSmallOrMediumView,
@@ -17793,7 +17838,7 @@
                         a = t.foregroundScaleFactor,
                         u = t.foregroundAspectRatio;
                     return {
-                        heroUnitContainer: C({
+                        heroUnitContainer: j({
                             width: "100%",
                             position: "relative",
                             display: "flex",
@@ -17809,7 +17854,7 @@
                         }, r ? {
                             maxWidth: "".concat(r, "px")
                         } : {}),
-                        heroUnitForegroundContainer: C(C({
+                        heroUnitForegroundContainer: j(j({
                             height: n,
                             aspectRatio: "".concat(u),
                             maxHeight: "calc(var(--hero-unit-container-width) / ".concat(u, ")"),
@@ -17834,7 +17879,7 @@
                                 height: "calc(".concat(i, " + ((").concat(a, " * (100vw - 600px)) / 540))")
                             }
                         }),
-                        heroUnitTopSpacer: C(C({
+                        heroUnitTopSpacer: j(j({
                             height: "".concat(24, "px")
                         }, o ? {
                             height: "".concat(16, "px")
@@ -17844,10 +17889,10 @@
                             }
                         })
                     }
-                })), (0, P.makeStyles)()((function(e, t) {
+                })), (0, S.makeStyles)()((function(e, t) {
                     var r = t.verticalGap;
                     return {
-                        sectionHeader: C({
+                        sectionHeader: j({
                             position: "relative",
                             display: "flex",
                             justifyContent: "space-between",
@@ -17864,7 +17909,7 @@
                         }
                     }
                 }));
-                var H = {
+                var J = {
                         topLeftSlot: {
                             anchorPoint: {
                                 x: 0,
@@ -17982,21 +18027,21 @@
                         pointerEvents: "none",
                         position: "absolute"
                     };
-                (0, P.makeStyles)()((function(e, t) {
+                (0, S.makeStyles)()((function(e, t) {
                     var r = t.padding,
                         n = t.containerOverrideStyles,
-                        o = Object.keys(H).reduce((function(e, t) {
+                        o = Object.keys(J).reduce((function(e, t) {
                             var n, o = t;
-                            return e[o] = C(C(C({}, Z), {
-                                left: "".concat(100 * (n = H[o]).position.xScale, "%"),
+                            return e[o] = j(j(j({}, Z), {
+                                left: "".concat(100 * (n = J[o]).position.xScale, "%"),
                                 top: "".concat(100 * n.position.yScale, "%"),
                                 transform: "translate(-".concat(100 * n.anchorPoint.x, "%, -").concat(100 * n.anchorPoint.y, "%)")
                             }), {}, {
                                 padding: "".concat(r, "px")
                             }), e
                         }), {});
-                    return C({
-                        overlayContainer: C({
+                    return j({
+                        overlayContainer: j({
                             position: "relative",
                             boxSizing: "border-box",
                             width: "100%",
@@ -18027,7 +18072,7 @@
                             o = document.createElement("style");
                         o.type = "text/css", "top" === r && n.firstChild ? n.insertBefore(o, n.firstChild) : n.appendChild(o), o.styleSheet ? o.styleSheet.cssText = e : o.appendChild(document.createTextNode(e))
                     }
-                }(0, P.makeStyles)()((function(e, t) {
+                }(0, S.makeStyles)()((function(e, t) {
                     var r = t.textColor,
                         n = t.fontStyle,
                         o = t.backgroundColor,
@@ -18036,11 +18081,11 @@
                         u = t.horizontalPadding,
                         c = t.containerOverrideStyles;
                     return {
-                        pillText: C(C({
+                        pillText: j(j({
                             backgroundColor: "transparent",
                             padding: "".concat(a, "px ").concat(u, "px")
                         }, _(V, r, n)), W),
-                        pillContainer: C({
+                        pillContainer: j({
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -18048,7 +18093,7 @@
                             backgroundColor: X(o, i)
                         }, c)
                     }
-                })), (0, P.makeStyles)()((function(e, t) {
+                })), (0, S.makeStyles)()((function(e, t) {
                     var r = t.titleHeight,
                         n = t.titleLines,
                         o = t.titleColor,
@@ -18056,7 +18101,7 @@
                         a = t.isContained,
                         u = t.containmentPadding;
                     return {
-                        tileBottomContentContainer: C({
+                        tileBottomContentContainer: j({
                             width: "100%",
                             display: "flex",
                             flexDirection: "row",
@@ -18082,13 +18127,13 @@
                         tileTitleContainer: {
                             height: r
                         },
-                        tileTitleText: C(C({
+                        tileTitleText: j(j({
                             width: "100%",
                             height: "100%",
                             overflow: "hidden"
-                        }, 1 === n && C({}, W)), _(V, o, i))
+                        }, 1 === n && j({}, W)), _(V, o, i))
                     }
-                })), (0, P.makeStyles)()((function(e, t) {
+                })), (0, S.makeStyles)()((function(e, t) {
                     var r = t.imageAspectRatio,
                         n = t.isContained,
                         o = t.containmentBackgroundColor,
@@ -18096,13 +18141,13 @@
                         a = t.cornerRadius,
                         u = t.placeholderImageBackgroundColor;
                     return {
-                        tileContainer: C({
+                        tileContainer: j({
                             width: "100%",
                             height: "100%",
                             display: "flex",
                             flexDirection: "column",
                             gap: "4px"
-                        }, n && C({
+                        }, n && j({
                             borderBottomLeftRadius: "".concat(a, "px"),
                             borderBottomRightRadius: "".concat(a, "px")
                         }, o && {
@@ -18113,7 +18158,7 @@
                             height: "auto",
                             aspectRatio: "".concat(r),
                             position: "relative",
-                            "&::before": C(C({
+                            "&::before": j(j({
                                 content: '""',
                                 position: "absolute",
                                 top: 0,
@@ -18130,7 +18175,7 @@
                             }, i && {
                                 backgroundColor: "rgba(255, 255, 255, 0.1)"
                             }),
-                            "& img": C({
+                            "& img": j({
                                 width: "100%",
                                 height: "100%",
                                 objectFit: "cover",
@@ -18141,7 +18186,7 @@
                                 borderBottomRightRadius: "0px"
                             })
                         },
-                        placeholderImage: C({
+                        placeholderImage: j({
                             width: "100%",
                             height: "100%",
                             aspectRatio: "".concat(r),
@@ -18152,14 +18197,14 @@
                             borderBottomRightRadius: "0px"
                         })
                     }
-                })), (0, P.makeStyles)()((function(e, t) {
+                })), (0, S.makeStyles)()((function(e, t) {
                     var r = t.textHeight,
                         n = t.textColor,
                         o = t.textIconGap,
                         i = t.sectionGap,
                         a = t.fontStyle;
                     return {
-                        tileFooterContainer: C({
+                        tileFooterContainer: j({
                             display: "flex",
                             alignItems: "center",
                             gap: "".concat(i, "px"),
@@ -18185,7 +18230,7 @@
                             alignItems: "center",
                             gap: "".concat(o, "px")
                         },
-                        textClassName: C(C({
+                        textClassName: j(j({
                             width: "100%",
                             height: "100%"
                         }, W), _(V, n, a)),
@@ -18195,7 +18240,7 @@
                             alignItems: "center"
                         }
                     }
-                })), (0, P.makeStyles)({
+                })), (0, S.makeStyles)({
                     name: "VerticalFeed"
                 })((function(e, t) {
                     var r = t.maxWidth,
@@ -18217,7 +18262,7 @@
                             maxWidth: r ? "".concat(r, "px") : "100%"
                         }
                     }
-                })), (0, P.makeStyles)({
+                })), (0, S.makeStyles)({
                     name: "DetailsPageHeader"
                 })((function(e, t) {
                     var r = t.backgroundMaxWidth,
@@ -18249,12 +18294,12 @@
                             maxWidth: n ? "".concat(n, "px") : "100%"
                         }
                     }
-                })), (0, P.makeStyles)({
+                })), (0, S.makeStyles)({
                     name: "Page"
                 })((function(e, t) {
                     var r = t.backgroundColor;
                     return {
-                        pageContainer: C({
+                        pageContainer: j({
                             display: "flex",
                             flexDirection: "column",
                             minHeight: "100vh",
@@ -18320,16 +18365,19 @@
             var e = r(10127),
                 t = r.n(e),
                 n = r(77525),
-                o = r(76125);
+                o = r(76125),
+                i = r(26794);
             (0, n.importFilesUnderPath)(r(78677)), (0, n.importFilesUnderPath)(r(31658)), (0, n.importFilesUnderPath)(r(4450)), (0, n.importFilesUnderPath)(r(6087)), (0, n.importFilesUnderPath)(r(11592)), (0, n.importFilesUnderPath)(r(4349));
-            var i = r(23658),
-                a = (0, n.templateCacheGenerator)(t(), "groupDetailsHtmlTemplateApp", i);
-            t().element((function() {
-                t().bootstrap("#group-container:not([ng-modules])", [o.A.name, a.name])
+            var a = r(23658),
+                u = (0, n.templateCacheGenerator)(t(), "groupDetailsHtmlTemplateApp", a),
+                c = window.location.hash,
+                s = (0, i.f)(c);
+            s !== c && window.history.replaceState(window.history.state, "", "".concat(window.location.pathname).concat(window.location.search).concat(s)), t().element((function() {
+                t().bootstrap("#group-container:not([ng-modules])", [o.A.name, u.name])
             }))
         }()
 }();
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/b087cde4ecb4c8e83664600f73d5189c-groupDetails.bundle.min.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/9aac0d607d51aeffccd9681ef32872b6-groupDetails.bundle.min.js.map
 
 /*! For license information please see groupProfileHeader.bundle.min.js.LICENSE.txt */
 ! function() {
@@ -41812,7 +41860,7 @@
                             return void 0 === v ? "" : function(e, t, n, r) {
                                 void 0 === t && (t = 1e3), void 0 === n && (n = td.withoutPlus), void 0 === r && (r = 1);
                                 var o = Mf.abbreviateNumber.getTruncValue(e, t, n, r),
-                                    i = o.indexOf(".0");
+                                    i = e < t ? -1 : o.indexOf(".0");
                                 return -1 !== i && (o = o.substring(0, i) + o.substring(i + 2)), o
                             }(v, 1e4, td.withPlus, 1)
                         }), [v]),
@@ -43208,7 +43256,7 @@
             })
         }()
 }();
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/68b44e6f86e59251b13540e0a398635a-groupProfileHeader.bundle.min.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/6bfea5fa742604b69744a442be2202d3-groupProfileHeader.bundle.min.js.map
 
 /*! For license information please see groupExperiences.bundle.min.js.LICENSE.txt */
 ! function() {
@@ -62726,7 +62774,7 @@
                             return void 0 === y ? "" : function(t, e, r, o) {
                                 void 0 === e && (e = 1e3), void 0 === r && (r = R.withoutPlus), void 0 === o && (o = 1);
                                 var n = A.abbreviateNumber.getTruncValue(t, e, r, o),
-                                    i = n.indexOf(".0");
+                                    i = t < e ? -1 : n.indexOf(".0");
                                 return -1 !== i && (n = n.substring(0, i) + n.substring(i + 2)), n
                             }(y, 1e3, R.withoutPlus, 1)
                         }), [y]),
@@ -62963,7 +63011,7 @@
             })
         }()
 }();
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/d6a6509575617729ca805a5f3010aafc-groupsList.bundle.min.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/881820a7385599ffb29499b63638175a-groupsList.bundle.min.js.map
 
 ! function() {
     "use strict";

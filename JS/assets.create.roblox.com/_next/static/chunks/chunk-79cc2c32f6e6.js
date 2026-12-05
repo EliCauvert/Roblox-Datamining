@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "06cf1bff-8508-85bd-142d-5601c3806468")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "82390b0b-0fbb-f364-1c8a-535a13e8919e")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 39873, e => {
@@ -509,8 +509,8 @@
         },
         L = (e, a) => "/dashboard/creations/experiences/".concat(e).concat(a ? "/observability" : "", "/server-management"),
         T = /^\.{1,2}$/,
-        R = /^(?:%2E){1,2}$/i,
-        w = e => T.test(e) ? e.replaceAll(".", "%252E") : encodeURIComponent(e),
+        w = /^(?:%2E){1,2}$/i,
+        R = e => T.test(e) ? e.replaceAll(".", "%252E") : encodeURIComponent(e),
         F = {
             getUrl: (e, a, t) => P({
                 groupId: e || void 0,
@@ -678,7 +678,7 @@
             },
             getObservabilityDataCapturesUrl: e => "/dashboard/creations/experiences/".concat(e, "/observability/data-captures"),
             getObservabilityDataCaptureCreateUrl: e => "/dashboard/creations/experiences/".concat(e, "/observability/data-captures/create"),
-            getObservabilityDataCaptureEditUrl: (e, a) => "/dashboard/creations/experiences/".concat(e, "/observability/data-captures/").concat(w(a), "/edit"),
+            getObservabilityDataCaptureEditUrl: (e, a) => "/dashboard/creations/experiences/".concat(e, "/observability/data-captures/").concat(R(a), "/edit"),
             getPlayerSupportUrl: (e, a) => "/dashboard/creations/experiences/".concat(e, "/player-support").concat(a ? "/".concat(a) : ""),
             getComputeFunctionsUrl: (e, a) => "/dashboard/creations/experiences/".concat(e, "/compute-functions").concat(null != a ? "?assetId=".concat(a) : ""),
             getCreateComputeFunctionUrl: e => "/dashboard/creations/experiences/".concat(e, "/compute-functions/create-compute-function"),
@@ -692,7 +692,7 @@
             if ("" !== k[e]) return "".concat(z, "/").concat(k[e], "?keyword=").concat(encodeURIComponent(a));
             throw Error("Unsupported search asset type ".concat(e))
         }
-    }, "dashboard", 0, F, "decodeDataCaptureKeyPathSegment", 0, e => R.test(e) ? e.replaceAll(/%2E/gi, ".") : e, "developerForum", 0, {
+    }, "dashboard", 0, F, "decodeDataCaptureKeyPathSegment", 0, e => w.test(e) ? e.replaceAll(/%2E/gi, ".") : e, "developerForum", 0, {
         getBaseUrl: () => "https://devforum.roblox.com",
         getPublicSfxAnnouncementPath: () => "/t/public-sound-effects-upload-are-now-available-for-creators/2980704"
     }, "docs", 0, {
@@ -717,6 +717,7 @@
         getPersonalizedShopsMonetizationUrl: () => "".concat(E, "/production/monetization/shop"),
         getImmersiveAdsMonetizationUrl: () => "".concat(E, "/production/monetization/immersive-ads"),
         getRewardedVideoUrl: () => "".concat(E, "/production/promotion/rewarded-video-ads"),
+        getRewardedVideoHudsPreviewUrl: () => "".concat(E, "/production/promotion/rewarded-video-huds-preview"),
         getKidsAndSelectPublishingUrl: () => "".concat(E, "/production/publishing/kids-and-select"),
         getExperienceDetailsPageRewardedAdsUrl: () => "".concat(E, "/production/monetization/immersive-ads"),
         getCreatorStorePublishingUrl: () => "".concat(E, "/production/creator-store#distribute-and-sell-assets"),
@@ -789,7 +790,7 @@
         getExperimentationTargetedValuesUrl: () => "".concat(E, "/production/experiments#how-roblox-resolves-targeted-values"),
         getReleaseNotesUrl: e => "".concat(E, "/release-notes/release-notes-").concat(e),
         getProductIntelligenceApisUrl: () => "".concat(E, "/production/monetization/developer-products#personalize-your-in-experience-store")
-    }, "encodeDataCaptureKeyPathSegment", 0, w, "getDataCollectionSettingsUrl", 0, function(e, a) {
+    }, "encodeDataCaptureKeyPathSegment", 0, R, "getDataCollectionSettingsUrl", 0, function(e, a) {
         let t = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "",
             r = new URLSearchParams({
                 ...e ? {
@@ -815,5 +816,5 @@
     }, "I", 0, (e, a) => e.includes(a), "s", 0, (e, a) => Object.values(e).includes(a)])
 }]);
 
-//# debugId=06cf1bff-8508-85bd-142d-5601c3806468
-//# sourceMappingURL=35vfidcfk-7kp.js.map
+//# debugId=82390b0b-0fbb-f364-1c8a-535a13e8919e
+//# sourceMappingURL=1ndy5-vht5lyx.js.map

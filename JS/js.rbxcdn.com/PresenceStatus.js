@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "d1874a4ba39db3ec53b67feae6486d7a2d8fc69d"
+            id: "8f4b8d862d54ef275efb16215e6fb0c897a0b63d"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "5533c47d-cc35-46b9-97a9-acde6dfcbe5b", e._sentryDebugIdIdentifier = "sentry-dbid-5533c47d-cc35-46b9-97a9-acde6dfcbe5b")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "3727eb51-8fce-4df7-a047-28e255eb70a2", e._sentryDebugIdIdentifier = "sentry-dbid-3727eb51-8fce-4df7-a047-28e255eb70a2")
     } catch (e) {}
 }(),
 function() {
@@ -206,9 +206,9 @@ function() {
         return e.join(" ")
     }
     C.exports ? (x.default = x, C.exports = x) : window.classNames = x;
-    var U = (H = C.exports) && H.__esModule && Object.prototype.hasOwnProperty.call(H, "default") ? H.default : H,
-        F = function(e, t) {
-            return (F = Object.setPrototypeOf || T({
+    var F = (H = C.exports) && H.__esModule && Object.prototype.hasOwnProperty.call(H, "default") ? H.default : H,
+        U = function(e, t) {
+            return (U = Object.setPrototypeOf || T({
                 __proto__: []
             }, Array) && function(e, t) {
                 e.__proto__ = t
@@ -223,7 +223,7 @@ function() {
         function n() {
             this.constructor = e
         }
-        F(e, t), e.prototype = null === t ? Object.create(t) : (n.prototype = t.prototype, new n)
+        U(e, t), e.prototype = null === t ? Object.create(t) : (n.prototype = t.prototype, new n)
     }
     var k = function() {
         return (k = Object.assign || function(e) {
@@ -989,7 +989,7 @@ function() {
                 })
             }, t
         }(q),
-        eU = Object.freeze({
+        eF = Object.freeze({
             __proto__: null,
             PresenceApi: ex,
             RobloxPresenceApiModelsRequestLastOnlineRequestFromJSON: ea,
@@ -1020,7 +1020,7 @@ function() {
             RobloxPresenceApiModelsResponseUserPresencesResponseFromJSONTyped: eA,
             RobloxPresenceApiModelsResponseUserPresencesResponseToJSON: eN
         }),
-        eF = Object.freeze({
+        eU = Object.freeze({
             __proto__: null,
             PresenceApi: ex,
             RobloxPresenceApiModelsRequestLastOnlineRequestFromJSON: ea,
@@ -1050,9 +1050,9 @@ function() {
             RobloxPresenceApiModelsResponseUserPresencesResponseFromJSON: eI,
             RobloxPresenceApiModelsResponseUserPresencesResponseFromJSONTyped: eA,
             RobloxPresenceApiModelsResponseUserPresencesResponseToJSON: eN,
-            v1: eU
+            v1: eF
         }),
-        eD = eF.v1.RobloxPresenceApiModelsResponseUserPresenceUserPresenceTypeEnum,
+        eD = eU.v1.RobloxPresenceApiModelsResponseUserPresenceUserPresenceTypeEnum,
         ek = {
             presenceStatusToClassName: ((eM = {})[M.Offline] = "", eM[M.Online] = "online", eM[M.Game] = "game", eM[M.Studio] = "studio", eM[M.Invisible] = "invisible-mode", eM),
             presenceStatusResponseToPresenceStatus: ((eC = {})[eD.NUMBER_0] = M.Offline, eC[eD.NUMBER_1] = M.Online, eC[eD.NUMBER_2] = M.Game, eC[eD.NUMBER_3] = M.Studio, eC[eD.NUMBER_4] = M.Invisible, eC)
@@ -1925,13 +1925,13 @@ function() {
     var tm, tb, tT, tw, tg, tP, tE, tR, tO, tS, tI, tA, tN, t_, tM, tC, tL = Object.freeze({
             __proto__: null
         }),
-        tx = new eF.v1.PresenceApi(new ei({
+        tx = new eU.v1.PresenceApi(new ei({
             basePath: null != (tM = null == (t_ = null == (tN = window.Roblox) ? void 0 : tN.EnvironmentUrls) ? void 0 : t_.presenceApi) ? tM : "https://presence.roblox.com",
             credentials: "include"
         }));
     (o = tC || (tC = {})).WebFriends = "webFriends", o.WebGroups = "webGroups", o.WebNavigation = "webNavigation", o.WebPlayerSearch = "webPlayerSearch", o.WebProfile = "webProfile";
-    var tU = tC,
-        tF = "PresenceData",
+    var tF = tC,
+        tU = "PresenceData",
         tD = function(e) {
             var t, n, r;
             return {
@@ -1948,7 +1948,7 @@ function() {
         };
 
     function tk() {
-        var e, t = null == (e = window.localStorage) ? void 0 : e.getItem(tF),
+        var e, t = null == (e = window.localStorage) ? void 0 : e.getItem(tU),
             n = Object.entries(t ? JSON.parse(t) : {}),
             r = new Map;
         return n.forEach(function(e) {
@@ -1980,9 +1980,9 @@ function() {
             Date.now() - e.lastUpdated > 18e5 && r.delete(t)
         });
         try {
-            null == (t = window.localStorage) || t.setItem(tF, JSON.stringify(Object.fromEntries(r)))
+            null == (t = window.localStorage) || t.setItem(tU, JSON.stringify(Object.fromEntries(r)))
         } catch (e) {
-            null == (n = window.localStorage) || n.removeItem(tF)
+            null == (n = window.localStorage) || n.removeItem(tU)
         }
     }
     var tj = {
@@ -2018,7 +2018,7 @@ function() {
                                                     return (t = (null != (n = r.sent().userPresences) ? n : []).map(tD)).forEach(function(e) {
                                                         var t, n, r, o, i, a;
                                                         Number.parseInt(null != (r = null == (n = null == (t = window.Roblox) ? void 0 : t.CurrentUser) ? void 0 : n.userId) ? r : "-1", 10) === e.userId && e.userPresenceType === M.Invisible && (null == (i = null == (o = window.Roblox) ? void 0 : o.EventStream) || i.SendEventWithTarget("invisibleModeFeedback", "invisibleModeFeedback", {
-                                                            surface: (a = window.location.href).includes("/profile") ? tU.WebProfile : a.includes("/search/users") ? tU.WebPlayerSearch : a.includes("/users/friends") ? tU.WebFriends : a.includes("/groups") ? tU.WebGroups : tU.WebNavigation
+                                                            surface: (a = window.location.href).includes("/profile") ? tF.WebProfile : a.includes("/search/users") ? tF.WebPlayerSearch : a.includes("/users/friends") ? tF.WebFriends : a.includes("/groups") ? tF.WebGroups : tF.WebNavigation
                                                         }, 1))
                                                     }), [2, t];
                                                 case 2:
@@ -3104,17 +3104,17 @@ function() {
             type: "unknown"
         })
     }
-    var nU = t6("ZodMiniArray", function(e, t) {
+    var nF = t6("ZodMiniArray", function(e, t) {
             nR.init(e, t), n_.init(e, t)
         }),
-        nF = t6("ZodMiniObject", function(e, t) {
+        nU = t6("ZodMiniObject", function(e, t) {
             nS.init(e, t), n_.init(e, t), nr(e, "shape", function() {
                 return t.shape
             })
         });
 
     function nD(e, t) {
-        return new nF(R({
+        return new nU(R({
             type: "object",
             shape: e,
             catchall: nx()
@@ -3144,13 +3144,13 @@ function() {
             })
         }),
         nJ = (s = {
-            userPresences: new nU(R({
+            userPresences: new nF(R({
                 type: "array",
                 element: nD({
                     userId: nC()
                 })
             }, na(void 0)))
-        }, new nF(R({
+        }, new nU(R({
             type: "object",
             shape: null != s ? s : {}
         }, na(void 0)))),
@@ -3479,76 +3479,82 @@ function() {
         rp = !1,
         rf = !1;
 
-    function rv(e, t) {
-        var n, r, o = e.map(function(e) {
-                return {
-                    name: e.name,
-                    value: e.value,
-                    timestampMs: e.timestampMs,
-                    attributes: e.attributes
-                }
-            }),
-            i = BigInt(Date.now());
-        !0 === t || rf || "u" > typeof document && "hidden" === document.visibilityState ? (n = rs(ru(o.map(ra), [], i)).buffer, fetch("".concat(nY()).concat("/v1/events/single"), {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-protobuf"
-            },
-            body: n,
-            credentials: "include",
-            keepalive: !0
-        }).catch(nZ)) : (r = rs(ru(o.map(ra), [], i)), tZ(function() {
-            var e, t, n, o, i, a, u, s, l, c, d, p, f;
-            return t$(this, function(v) {
-                switch (v.label) {
-                    case 0:
-                        if ("u" < typeof CompressionStream) return [2, {
-                            body: r.buffer,
-                            compressed: !1
-                        }];
-                        return (t = (e = new CompressionStream("gzip")).writable.getWriter()).write(r).catch(nZ), t.close().catch(nZ), n = [], [4, (o = e.readable.getReader()).read()];
-                    case 1:
-                        i = v.sent(), v.label = 2;
-                    case 2:
-                        if (i.done) return [3, 4];
-                        return n.push(i.value), [4, o.read()];
-                    case 3:
-                        return i = v.sent(), [3, 2];
-                    case 4:
-                        a = new Uint8Array(n.reduce(function(e, t) {
-                            return e + t.length
-                        }, 0)), u = 0, s = !0, l = !1, c = void 0;
-                        try {
-                            for (d = n[Symbol.iterator](); !(s = (p = d.next()).done); s = !0) f = p.value, a.set(f, u), u += f.length
-                        } catch (e) {
-                            l = !0, c = e
-                        } finally {
-                            try {
-                                s || null == d.return || d.return()
-                            } finally {
-                                if (l) throw c
-                            }
+    function rv(e, t, n) {
+        try {
+            ! function(e, t) {
+                var n, r, o = e.map(function(e) {
+                        return {
+                            name: e.name,
+                            value: e.value,
+                            timestampMs: e.timestampMs,
+                            attributes: e.attributes
                         }
-                        return [2, {
-                            body: a.buffer,
-                            compressed: !0
-                        }]
-                }
-            })
-        })()).then(function(e) {
-            var t = e.body,
-                n = e.compressed,
-                r = {
-                    "Content-Type": "application/x-protobuf"
-                };
-            return n && (r["Content-Encoding"] = "gzip"), fetch("".concat(nY()).concat("/v1/events/single"), {
-                method: "POST",
-                headers: r,
-                body: t,
-                credentials: "include",
-                keepalive: !0
-            })
-        }).catch(nZ)
+                    }),
+                    i = BigInt(Date.now());
+                !0 === t || rf || "u" > typeof document && "hidden" === document.visibilityState ? (n = rs(ru(o.map(ra), [], i)).buffer, fetch("".concat(nY()).concat("/v1/events/single"), {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-protobuf"
+                    },
+                    body: n,
+                    credentials: "include",
+                    keepalive: !0
+                }).catch(nZ)) : (r = rs(ru(o.map(ra), [], i)), tZ(function() {
+                    var e, t, n, o, i, a, u, s, l, c, d, p, f;
+                    return t$(this, function(v) {
+                        switch (v.label) {
+                            case 0:
+                                if ("u" < typeof CompressionStream) return [2, {
+                                    body: r.buffer,
+                                    compressed: !1
+                                }];
+                                return (t = (e = new CompressionStream("gzip")).writable.getWriter()).write(r).catch(nZ), t.close().catch(nZ), n = [], [4, (o = e.readable.getReader()).read()];
+                            case 1:
+                                i = v.sent(), v.label = 2;
+                            case 2:
+                                if (i.done) return [3, 4];
+                                return n.push(i.value), [4, o.read()];
+                            case 3:
+                                return i = v.sent(), [3, 2];
+                            case 4:
+                                a = new Uint8Array(n.reduce(function(e, t) {
+                                    return e + t.length
+                                }, 0)), u = 0, s = !0, l = !1, c = void 0;
+                                try {
+                                    for (d = n[Symbol.iterator](); !(s = (p = d.next()).done); s = !0) f = p.value, a.set(f, u), u += f.length
+                                } catch (e) {
+                                    l = !0, c = e
+                                } finally {
+                                    try {
+                                        s || null == d.return || d.return()
+                                    } finally {
+                                        if (l) throw c
+                                    }
+                                }
+                                return [2, {
+                                    body: a.buffer,
+                                    compressed: !0
+                                }]
+                        }
+                    })
+                })()).then(function(e) {
+                    var t = e.body,
+                        n = e.compressed,
+                        r = {
+                            "Content-Type": "application/x-protobuf"
+                        };
+                    return n && (r["Content-Encoding"] = "gzip"), fetch("".concat(nY()).concat("/v1/events/single"), {
+                        method: "POST",
+                        headers: r,
+                        body: t,
+                        credentials: "include",
+                        keepalive: !0
+                    })
+                }).catch(nZ)
+            }(e, n)
+        } catch (e) {
+            t(e)
+        }
     }
 
     function rh() {
@@ -3557,8 +3563,11 @@ function() {
             n = void 0;
         try {
             for (var r, o = rd[Symbol.iterator](); !(e = (r = o.next()).done); e = !0) {
-                var i = r.value.splice(0);
-                0 !== i.length && rv(i, !0)
+                var i = r.value,
+                    a = i.items,
+                    u = i.onFlushError,
+                    s = a.splice(0);
+                0 !== s.length && rv(s, u, !0)
             }
         } catch (e) {
             t = !0, n = e
@@ -3672,14 +3681,24 @@ function() {
                     name: e
                 }),
                 function() {};
-            var i = [];
-            return rd.push(i), rp || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
+            if ("function" != typeof BigInt) return function() {};
+
+            function i(t) {
+                o("@rbx/web-telemetry: failed to send counters: ".concat(String(t)), {
+                    name: e
+                })
+            }
+            var a = [];
+            return rd.push({
+                    items: a,
+                    onFlushError: i
+                }), rp || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
                     "hidden" === document.visibilityState && rh()
                 }), "u" > typeof window && window.addEventListener("beforeunload", function() {
                     rf = !0, rh()
                 }), rp = !0),
-                function(a, u, s) {
-                    var l = "".concat(e, "_").concat(a);
+                function(u, s, l) {
+                    var c = "".concat(e, "_").concat(u);
                     if (! function(e, t) {
                             if (!rc(e)) return !1;
                             if (t) {
@@ -3702,23 +3721,23 @@ function() {
                                 }
                             }
                             return !0
-                        }(l, u)) return void o("@rbx/web-telemetry: invalid event name or attribute key", {
-                        name: a,
-                        attributes: u
+                        }(c, s)) return void o("@rbx/web-telemetry: invalid event name or attribute key", {
+                        name: u,
+                        attributes: s
                     });
-                    var c = null != s ? s : 1;
-                    if (!Number.isFinite(c)) return void o("@rbx/web-telemetry: value must be a finite number", {
-                        name: a,
-                        attributes: u
+                    var d = null != l ? l : 1;
+                    if (!Number.isFinite(d)) return void o("@rbx/web-telemetry: value must be a finite number", {
+                        name: u,
+                        attributes: s
                     });
-                    var d = u && Object.keys(u).length > 0 ? u : void 0;
-                    i.push({
-                        name: l,
-                        attributes: d,
-                        value: c,
+                    var p = s && Object.keys(s).length > 0 ? s : void 0;
+                    a.push({
+                        name: c,
+                        attributes: p,
+                        value: d,
                         timestampMs: BigInt(Date.now())
-                    }), i.length >= n ? (void 0 !== t && (clearTimeout(t), t = void 0), rv(i.splice(0, n))) : void 0 === t && (t = setTimeout(function() {
-                        for (t = void 0; i.length > 0;) rv(i.splice(0, n))
+                    }), a.length >= n ? (void 0 !== t && (clearTimeout(t), t = void 0), rv(a.splice(0, n), i)) : void 0 === t && (t = setTimeout(function() {
+                        for (t = void 0; a.length > 0;) rv(a.splice(0, n), i)
                     }, r))
                 }
         }(rR.featureName), "dotnet", {
@@ -3744,7 +3763,7 @@ function() {
             return s !== M.Offline ? A().createElement("span", {
                 "data-testid": "presence-icon",
                 title: l,
-                className: U(i, c, "icon-".concat(c))
+                className: F(i, c, "icon-".concat(c))
             }) : null
         },
         PresenceStatusLabel: function(e) {
@@ -3760,7 +3779,7 @@ function() {
                     var s = i ? i(u.rootPlaceId) : "".concat(null == (n = null == (t = window.Roblox) ? void 0 : t.EnvironmentUrls) ? void 0 : n.websiteUrl, "/games/").concat(u.rootPlaceId);
                     return A().createElement("a", {
                         href: s,
-                        className: U(null != a ? a : [])
+                        className: F(null != a ? a : [])
                     }, u.lastLocation)
                 }
                 return o("Label.Online")
@@ -3786,4 +3805,4 @@ function() {
         }
     })
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "PresenceStatus");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/presenceStatus-da4a97a5b66df16d.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/presenceStatus-56bce5a6863e9a71.js.map

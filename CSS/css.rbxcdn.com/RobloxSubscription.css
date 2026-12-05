@@ -270,8 +270,8 @@
     height: 210px
 }
 
-.height-\[218px\] {
-    height: 218px
+.height-\[300px\] {
+    height: 300px
 }
 
 .height-\[40px\] {
@@ -310,6 +310,10 @@
     max-width: 850px
 }
 
+.max-width-\[calc\(100\%\+8px\)\] {
+    max-width: calc(100% + 8px)
+}
+
 .max-width-\[calc\(var\(--size-100\)\*50\)\] {
     max-width: calc(var(--size-100)*50)
 }
@@ -332,6 +336,10 @@
 
 .min-height-\[calc\(var\(--size-2700\)\*2\)\] {
     min-height: calc(var(--size-2700)*2)
+}
+
+.min-width-\[88px\] {
+    min-width: 88px
 }
 
 .min-width-\[96px\] {
@@ -366,6 +374,10 @@
 
 .padding-top-\[16px\] {
     padding-top: 16px
+}
+
+.padding-top-\[300px\] {
+    padding-top: 300px
 }
 
 .content-\[var\(--dark-mode-content-emphasis\)\] {
@@ -520,12 +532,21 @@
     --fui-future-alpha-color-system-progress: var(--color-content-emphasis)
 }
 
+.\[-webkit-backdrop-filter\:blur\(50px\)\] {
+    -webkit-backdrop-filter: blur(50px)
+}
+
 .\[-webkit-box-orient\:vertical\] {
     -webkit-box-orient: vertical
 }
 
 .\[-webkit-line-clamp\:3\] {
     -webkit-line-clamp: 3
+}
+
+.\[backdrop-filter\:blur\(50px\)\] {
+    -webkit-backdrop-filter: blur(50px);
+    backdrop-filter: blur(50px)
 }
 
 .\[background-image\:linear-gradient\(180deg\,transparent_0\%\,var\(--color-surface-0\)_62\%\)\] {
@@ -560,9 +581,9 @@
     display: -webkit-box
 }
 
-.\[filter\:brightness\(0\)\] {
-    -webkit-filter: brightness(0);
-    filter: brightness(0)
+.\[filter\:blur\(40px\)\] {
+    -webkit-filter: blur(40px);
+    filter: blur(40px)
 }
 
 .\[font-size\:var\(--font-size-350\)\] {
@@ -589,6 +610,13 @@
     height: 0
 }
 
+.\[inset\:0\] {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0
+}
+
 .\[inset\:0_0_auto\] {
     top: 0;
     bottom: auto;
@@ -596,9 +624,9 @@
     right: 0
 }
 
-.\[inset\:auto_0_0\] {
+.\[inset\:auto_0_-86px\] {
     top: auto;
-    bottom: 0;
+    bottom: -86px;
     left: 0;
     right: 0
 }
@@ -611,8 +639,26 @@
     list-style: none
 }
 
+.\[mask-image\:linear-gradient\(180deg\,transparent_0\%\,black_55\%\)\] {
+    -webkit-mask-image: linear-gradient(transparent 0%, #000 55%);
+    mask-image: linear-gradient(transparent 0%, #000 55%)
+}
+
+.\[mask-image\:linear-gradient\(180deg\,transparent_40\%\,black_72\%\)\] {
+    -webkit-mask-image: linear-gradient(transparent 40%, #000 72%);
+    mask-image: linear-gradient(transparent 40%, #000 72%)
+}
+
 .\[object-fit\:contain\] {
     object-fit: contain
+}
+
+.\[object-fit\:cover\] {
+    object-fit: cover
+}
+
+.\[object-position\:center\] {
+    object-position: center
 }
 
 .\[overflow-wrap\:anywhere\] {
@@ -959,6 +1005,11 @@
         letter-spacing: var(--typography-heading-medium-letter-spacing)
     }
 
+    .medium\:\[flex-wrap\:wrap\] {
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap
+    }
+
     .medium\:\[grid-template-columns\:repeat\(2\,minmax\(0\,1fr\)\)\] {
         grid-template-columns: repeat(2, minmax(0, 1fr))
     }
@@ -1182,6 +1233,10 @@
 
 .\[\&\>\[role\=separator\]\]\:\[display\:none\]>[role=separator] {
     display: none
+}
+
+.\[\&_div\:has\(\>\.foundation-web-badge\)\]\:\[min-width\:0\] div:has(>.foundation-web-badge) {
+    min-width: 0
 }
 
 .\[\&_div\]\:max-width-full div {

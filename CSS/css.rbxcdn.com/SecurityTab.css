@@ -83,88 +83,88 @@
     left: 0
 }
 
-:where(.challenge-text-base) {
+:where(.account-security-text-base) {
     font-size: 16px;
     font-weight: var(--font-weight-400);
     line-height: normal
 }
 
-:where(.challenge-text-base) p {
+:where(.account-security-text-base) p {
     font-size: 16px;
     font-weight: var(--font-weight-400);
     margin: 0;
     line-height: 1.5em
 }
 
-:where(.challenge-text-base) :where(h2, h4) {
+:where(.account-security-text-base) :where(h2, h4) {
     margin: 0;
     padding: 5px 0;
     line-height: 1.4em
 }
 
-:where(.challenge-text-base) h4 {
+:where(.account-security-text-base) h4 {
     font-size: 20px;
     font-weight: var(--font-weight-700)
 }
 
 @media (max-width:767px) {
-    :where(.challenge-text-base) {
+    :where(.account-security-text-base) {
         font-size: 12px
     }
 
-    :where(.challenge-dialog) p {
+    :where(.account-security-dialog) p {
         font-size: 12px
     }
 
-    .challenge-text-base :-webkit-any(p, div).text-caption-small {
+    .account-security-text-base :-webkit-any(p, div).text-caption-small {
         font-size: 8px;
         line-height: 12px
     }
 
-    .challenge-text-base :-moz-any(p, div).text-caption-small {
+    .account-security-text-base :-moz-any(p, div).text-caption-small {
         font-size: 8px;
         line-height: 12px
     }
 
-    .challenge-text-base :is(p, div).text-caption-small {
+    .account-security-text-base :is(p, div).text-caption-small {
         font-size: 8px;
         line-height: 12px
     }
 
-    .challenge-text-base span.text-title-large {
+    .account-security-text-base span.text-title-large {
         font-size: 14px;
         line-height: 1.5em
     }
 
-    .challenge-text-base p.text-title-large {
+    .account-security-text-base p.text-title-large {
         font-weight: var(--font-weight-400);
         font-size: 12px;
         line-height: 18px
     }
 
-    .challenge-text-base .challenge-checkbox .foundation-web-checkbox {
+    .account-security-text-base .challenge-checkbox .foundation-web-checkbox {
         -ms-flex-align: center;
         align-items: center;
         gap: 6px
     }
 
-    .challenge-text-base .challenge-checkbox .foundation-web-checkbox>div {
+    .account-security-text-base .challenge-checkbox .foundation-web-checkbox>div {
         padding-top: 0;
         padding-bottom: 0
     }
 
-    .challenge-text-base .challenge-checkbox .size-600 {
+    .account-security-text-base .challenge-checkbox .size-600 {
         width: 16px;
         height: 16px
     }
 
-    .challenge-text-base .challenge-checkbox .text-body-large {
+    .account-security-text-base .challenge-checkbox .text-body-large {
         padding-top: 0;
         font-size: 12px;
         line-height: 18px
     }
 
-    :where(.challenge-text-base) h4 {
+    :where(.account-security-text-base) h4 {
         font-size: 16px
     }
 }
@@ -187,52 +187,52 @@
 }
 
 :root {
-    --image-challenge-shield-light: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MyIgZmlsbD0ibm9uZSIgdmlld0JveD0iMCAwIDcyIDczIj48cGF0aCBmaWxsPSIjMjAyMjI3IiBkPSJNMzQuNTc1IDUuNjg5YTQuNSA0LjUgMCAwIDEgMi44NDcgMGwyMi41IDcuNUE0LjUwNSA0LjUwNSAwIDAgMSA2MyAxNy40NjVsLS4wMDcgMi40MzZjLS4xMSAyNC43Ny0xLjcyOCAzNy4yMjctMjUuMjU1IDQ3LjU3bC0uMjA4LjA4NWMtLjk3OS4zNy0yLjA3OC4zNy0zLjA1NyAwbC0uMjA4LS4wODVDMTAuNzM2IDU3LjEyOCA5LjExOSA0NC42NyA5LjAwOCAxOS45TDkgMTcuNDY1YTQuNTEgNC41MSAwIDAgMSAyLjczOC00LjE1bC4zMzgtLjEyNnptMS44OTggMi44NDVhMS41IDEuNSAwIDAgMC0uOTQ5IDBsLTIyLjQ5OSA3LjVhMS41MSAxLjUxIDAgMCAwLTEuMDI0IDEuNDI3Yy4wMTggMTMuMzQ4LjMwNSAyMi41MzkgMy4zMDcgMjkuNzUgMi44NzcgNi45MTEgOC40NCAxMi4zNiAyMC4xNjMgMTcuNTE0LjMyOS4xNDQuNzMuMTQ0IDEuMDYgMEM0OC4yNTEgNTkuNTcgNTMuODE0IDU0LjEyMiA1Ni42OTEgNDcuMjEgNTkuNjk0IDQwIDU5Ljk4MSAzMC44MSA2MCAxNy40NjFjMC0uNjQ2LS40MTYtMS4yMjQtMS4wMjQtMS40Mjd6Ii8+PHBhdGggZmlsbD0iIzIwMjIyNyIgZD0iTTM2LjM4IDE4LjQ3NGE3LjI3IDcuMjcgMCAwIDEgNi44OTUgNy4yNnYyLjQyM0g0NS43bC4xODcuMDA1YTMuNjM1IDMuNjM1IDAgMCAxIDMuNDQ4IDMuNjN2MTQuMjUybC0uMDA3LjE3Yy0uMDYuODUtLjU3IDEuNjAxLTEuMzggMS44OTFsLS40LjEzOWMtMi4xMjMuNzE1LTYuMDc4IDEuNzItMTEuNTQgMS43MmwtMS4wNzItLjAxMmMtNC45MS0uMTItOC40ODctMS4wNC0xMC40NjgtMS43MDhsLS40LS4xMzljLS44NjUtLjMwOS0xLjM4Ny0xLjE0NC0xLjM4Ny0yLjA2MVYzMS43OTJhMy42MzUgMy42MzUgMCAwIDEgMy40NDctMy42M2wuMTg4LS4wMDVoMi40MjJ2LTIuNDIzYTcuMjcgNy4yNyAwIDAgMSA3LjI3LTcuMjd6TTI2LjMxNSAzMS4xNTdhLjYzNS42MzUgMCAwIDAtLjYzNC42MzR2MTMuNjljMS45MjYuNjI0IDUuNDU4IDEuNDgzIDEwLjMyNyAxLjQ4M3M4LjQtLjg1OSAxMC4zMjctMS40ODJ2LTEzLjY5YS42MzUuNjM1IDAgMCAwLS42MzUtLjYzNXptOS42OTMgMy45OGExLjUgMS41IDAgMCAxIDEuNSAxLjV2NC44NDZhMS41IDEuNSAwIDAgMS0zIDB2LTQuODQ2YTEuNSAxLjUgMCAwIDEgMS41LTEuNW0wLTEzLjY3M2E0LjI3IDQuMjcgMCAwIDAtNC4yNyA0LjI3djIuNDJoOC41Mzh2LTIuNDJhNC4yNyA0LjI3IDAgMCAwLTQuMjY4LTQuMjciLz48L3N2Zz4=);
-    --image-challenge-shield-dark: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MyIgZmlsbD0ibm9uZSIgdmlld0JveD0iMCAwIDcyIDczIj48cGF0aCBmaWxsPSIjZjdmN2Y4IiBkPSJNMzQuNTc1IDUuNjg5YTQuNSA0LjUgMCAwIDEgMi44NDcgMGwyMi41IDcuNUE0LjUwNSA0LjUwNSAwIDAgMSA2MyAxNy40NjVsLS4wMDcgMi40MzZjLS4xMSAyNC43NzEtMS43MjggMzcuMjI3LTI1LjI1NSA0Ny41N2wtLjIwOC4wODVjLS45NzkuMzctMi4wNzguMzctMy4wNTcgMGwtLjIwOC0uMDg1Yy0yMy41MjgtMTAuMzQzLTI1LjE0NS0yMi44LTI1LjI1Ni00Ny41N0w5IDE3LjQ2NWE0LjUxIDQuNTEgMCAwIDEgMi43MzgtNC4xNWwuMzM4LS4xMjZ6bTEuODk4IDIuODQ2YTEuNSAxLjUgMCAwIDAtLjk0OSAwbC0yMi40OTkgNy41YTEuNTEgMS41MSAwIDAgMC0xLjAyNCAxLjQyNmMuMDE4IDEzLjM0OS4zMDUgMjIuNTM5IDMuMzA3IDI5Ljc1IDIuODc3IDYuOTExIDguNDQgMTIuMzYgMjAuMTYzIDE3LjUxNC4zMjkuMTQ1LjczLjE0NSAxLjA2IDAgMTEuNzIxLTUuMTUzIDE3LjI4NC0xMC42MDMgMjAuMTYxLTE3LjUxNEM1OS42OTQgNDAgNTkuOTgxIDMwLjgxIDYwIDE3LjQ2MWMwLS42NDYtLjQxNi0xLjIyMy0xLjAyNC0xLjQyNnoiLz48cGF0aCBmaWxsPSIjZjdmN2Y4IiBkPSJNMzYuMzggMTguNDc0YTcuMjcgNy4yNyAwIDAgMSA2Ljg5NSA3LjI2djIuNDIzSDQ1LjdsLjE4Ny4wMDVhMy42MzUgMy42MzUgMCAwIDEgMy40NDggMy42M3YxNC4yNTJsLS4wMDcuMTdjLS4wNi44NS0uNTcgMS42MDEtMS4zOCAxLjg5MWwtLjQuMTM5Yy0yLjEyMy43MTUtNi4wNzggMS43Mi0xMS41NCAxLjcybC0xLjA3Mi0uMDEyYy00LjkxLS4xMi04LjQ4Ny0xLjA0LTEwLjQ2OC0xLjcwOGwtLjQtLjEzOWMtLjg2NS0uMzA5LTEuMzg3LTEuMTQ0LTEuMzg3LTIuMDYxVjMxLjc5MmEzLjYzNSAzLjYzNSAwIDAgMSAzLjQ0Ny0zLjYzbC4xODgtLjAwNWgyLjQyMnYtMi40MjNhNy4yNyA3LjI3IDAgMCAxIDcuMjctNy4yN3pNMjYuMzE1IDMxLjE1N2EuNjM1LjYzNSAwIDAgMC0uNjM0LjYzNHYxMy42OWMxLjkyNi42MjQgNS40NTggMS40ODMgMTAuMzI3IDEuNDgzczguNC0uODU5IDEwLjMyNy0xLjQ4MnYtMTMuNjlhLjYzNS42MzUgMCAwIDAtLjYzNS0uNjM1em05LjY5MyAzLjk4YTEuNSAxLjUgMCAwIDEgMS41IDEuNXY0Ljg0NmExLjUgMS41IDAgMCAxLTMgMHYtNC44NDZhMS41IDEuNSAwIDAgMSAxLjUtMS41bTAtMTMuNjczYTQuMjcgNC4yNyAwIDAgMC00LjI3IDQuMjd2Mi40Mmg4LjUzOHYtMi40MmE0LjI3IDQuMjcgMCAwIDAtNC4yNjgtNC4yNyIvPjwvc3ZnPg==);
-    --image-challenge-shield: var(--lightningcss-light, var(--image-challenge-shield-light))var(--lightningcss-dark, var(--image-challenge-shield-dark));
-    --color-challenge-button-link-light: var(--color-extended-gray-1200);
-    --color-challenge-button-link-dark: var(--color-extended-gray-100);
-    --color-challenge-button-link: var(--lightningcss-light, var(--color-challenge-button-link-light))var(--lightningcss-dark, var(--color-challenge-button-link-dark))
+    --image-account-security-shield-light: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MyIgZmlsbD0ibm9uZSIgdmlld0JveD0iMCAwIDcyIDczIj48cGF0aCBmaWxsPSIjMjAyMjI3IiBkPSJNMzQuNTc1IDUuNjg5YTQuNSA0LjUgMCAwIDEgMi44NDcgMGwyMi41IDcuNUE0LjUwNSA0LjUwNSAwIDAgMSA2MyAxNy40NjVsLS4wMDcgMi40MzZjLS4xMSAyNC43Ny0xLjcyOCAzNy4yMjctMjUuMjU1IDQ3LjU3bC0uMjA4LjA4NWMtLjk3OS4zNy0yLjA3OC4zNy0zLjA1NyAwbC0uMjA4LS4wODVDMTAuNzM2IDU3LjEyOCA5LjExOSA0NC42NyA5LjAwOCAxOS45TDkgMTcuNDY1YTQuNTEgNC41MSAwIDAgMSAyLjczOC00LjE1bC4zMzgtLjEyNnptMS44OTggMi44NDVhMS41IDEuNSAwIDAgMC0uOTQ5IDBsLTIyLjQ5OSA3LjVhMS41MSAxLjUxIDAgMCAwLTEuMDI0IDEuNDI3Yy4wMTggMTMuMzQ4LjMwNSAyMi41MzkgMy4zMDcgMjkuNzUgMi44NzcgNi45MTEgOC40NCAxMi4zNiAyMC4xNjMgMTcuNTE0LjMyOS4xNDQuNzMuMTQ0IDEuMDYgMEM0OC4yNTEgNTkuNTcgNTMuODE0IDU0LjEyMiA1Ni42OTEgNDcuMjEgNTkuNjk0IDQwIDU5Ljk4MSAzMC44MSA2MCAxNy40NjFjMC0uNjQ2LS40MTYtMS4yMjQtMS4wMjQtMS40Mjd6Ii8+PHBhdGggZmlsbD0iIzIwMjIyNyIgZD0iTTM2LjM4IDE4LjQ3NGE3LjI3IDcuMjcgMCAwIDEgNi44OTUgNy4yNnYyLjQyM0g0NS43bC4xODcuMDA1YTMuNjM1IDMuNjM1IDAgMCAxIDMuNDQ4IDMuNjN2MTQuMjUybC0uMDA3LjE3Yy0uMDYuODUtLjU3IDEuNjAxLTEuMzggMS44OTFsLS40LjEzOWMtMi4xMjMuNzE1LTYuMDc4IDEuNzItMTEuNTQgMS43MmwtMS4wNzItLjAxMmMtNC45MS0uMTItOC40ODctMS4wNC0xMC40NjgtMS43MDhsLS40LS4xMzljLS44NjUtLjMwOS0xLjM4Ny0xLjE0NC0xLjM4Ny0yLjA2MVYzMS43OTJhMy42MzUgMy42MzUgMCAwIDEgMy40NDctMy42M2wuMTg4LS4wMDVoMi40MjJ2LTIuNDIzYTcuMjcgNy4yNyAwIDAgMSA3LjI3LTcuMjd6TTI2LjMxNSAzMS4xNTdhLjYzNS42MzUgMCAwIDAtLjYzNC42MzR2MTMuNjljMS45MjYuNjI0IDUuNDU4IDEuNDgzIDEwLjMyNyAxLjQ4M3M4LjQtLjg1OSAxMC4zMjctMS40ODJ2LTEzLjY5YS42MzUuNjM1IDAgMCAwLS42MzUtLjYzNXptOS42OTMgMy45OGExLjUgMS41IDAgMCAxIDEuNSAxLjV2NC44NDZhMS41IDEuNSAwIDAgMS0zIDB2LTQuODQ2YTEuNSAxLjUgMCAwIDEgMS41LTEuNW0wLTEzLjY3M2E0LjI3IDQuMjcgMCAwIDAtNC4yNyA0LjI3djIuNDJoOC41Mzh2LTIuNDJhNC4yNyA0LjI3IDAgMCAwLTQuMjY4LTQuMjciLz48L3N2Zz4=);
+    --image-account-security-shield-dark: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MyIgZmlsbD0ibm9uZSIgdmlld0JveD0iMCAwIDcyIDczIj48cGF0aCBmaWxsPSIjZjdmN2Y4IiBkPSJNMzQuNTc1IDUuNjg5YTQuNSA0LjUgMCAwIDEgMi44NDcgMGwyMi41IDcuNUE0LjUwNSA0LjUwNSAwIDAgMSA2MyAxNy40NjVsLS4wMDcgMi40MzZjLS4xMSAyNC43NzEtMS43MjggMzcuMjI3LTI1LjI1NSA0Ny41N2wtLjIwOC4wODVjLS45NzkuMzctMi4wNzguMzctMy4wNTcgMGwtLjIwOC0uMDg1Yy0yMy41MjgtMTAuMzQzLTI1LjE0NS0yMi44LTI1LjI1Ni00Ny41N0w5IDE3LjQ2NWE0LjUxIDQuNTEgMCAwIDEgMi43MzgtNC4xNWwuMzM4LS4xMjZ6bTEuODk4IDIuODQ2YTEuNSAxLjUgMCAwIDAtLjk0OSAwbC0yMi40OTkgNy41YTEuNTEgMS41MSAwIDAgMC0xLjAyNCAxLjQyNmMuMDE4IDEzLjM0OS4zMDUgMjIuNTM5IDMuMzA3IDI5Ljc1IDIuODc3IDYuOTExIDguNDQgMTIuMzYgMjAuMTYzIDE3LjUxNC4zMjkuMTQ1LjczLjE0NSAxLjA2IDAgMTEuNzIxLTUuMTUzIDE3LjI4NC0xMC42MDMgMjAuMTYxLTE3LjUxNEM1OS42OTQgNDAgNTkuOTgxIDMwLjgxIDYwIDE3LjQ2MWMwLS42NDYtLjQxNi0xLjIyMy0xLjAyNC0xLjQyNnoiLz48cGF0aCBmaWxsPSIjZjdmN2Y4IiBkPSJNMzYuMzggMTguNDc0YTcuMjcgNy4yNyAwIDAgMSA2Ljg5NSA3LjI2djIuNDIzSDQ1LjdsLjE4Ny4wMDVhMy42MzUgMy42MzUgMCAwIDEgMy40NDggMy42M3YxNC4yNTJsLS4wMDcuMTdjLS4wNi44NS0uNTcgMS42MDEtMS4zOCAxLjg5MWwtLjQuMTM5Yy0yLjEyMy43MTUtNi4wNzggMS43Mi0xMS41NCAxLjcybC0xLjA3Mi0uMDEyYy00LjkxLS4xMi04LjQ4Ny0xLjA0LTEwLjQ2OC0xLjcwOGwtLjQtLjEzOWMtLjg2NS0uMzA5LTEuMzg3LTEuMTQ0LTEuMzg3LTIuMDYxVjMxLjc5MmEzLjYzNSAzLjYzNSAwIDAgMSAzLjQ0Ny0zLjYzbC4xODgtLjAwNWgyLjQyMnYtMi40MjNhNy4yNyA3LjI3IDAgMCAxIDcuMjctNy4yN3pNMjYuMzE1IDMxLjE1N2EuNjM1LjYzNSAwIDAgMC0uNjM0LjYzNHYxMy42OWMxLjkyNi42MjQgNS40NTggMS40ODMgMTAuMzI3IDEuNDgzczguNC0uODU5IDEwLjMyNy0xLjQ4MnYtMTMuNjlhLjYzNS42MzUgMCAwIDAtLjYzNS0uNjM1em05LjY5MyAzLjk4YTEuNSAxLjUgMCAwIDEgMS41IDEuNXY0Ljg0NmExLjUgMS41IDAgMCAxLTMgMHYtNC44NDZhMS41IDEuNSAwIDAgMSAxLjUtMS41bTAtMTMuNjczYTQuMjcgNC4yNyAwIDAgMC00LjI3IDQuMjd2Mi40Mmg4LjUzOHYtMi40MmE0LjI3IDQuMjcgMCAwIDAtNC4yNjgtNC4yNyIvPjwvc3ZnPg==);
+    --image-account-security-shield: var(--lightningcss-light, var(--image-account-security-shield-light))var(--lightningcss-dark, var(--image-account-security-shield-dark));
+    --color-account-security-button-link-light: var(--color-extended-gray-1200);
+    --color-account-security-button-link-dark: var(--color-extended-gray-100);
+    --color-account-security-button-link: var(--lightningcss-light, var(--color-account-security-button-link-light))var(--lightningcss-dark, var(--color-account-security-button-link-dark))
 }
 
 .color-mode-light,
 .color-mode-dark,
 .color-mode-system {
-    --image-challenge-shield: var(--lightningcss-light, var(--image-challenge-shield-light))var(--lightningcss-dark, var(--image-challenge-shield-dark));
-    --color-challenge-button-link: var(--lightningcss-light, var(--color-challenge-button-link-light))var(--lightningcss-dark, var(--color-challenge-button-link-dark))
+    --image-account-security-shield: var(--lightningcss-light, var(--image-account-security-shield-light))var(--lightningcss-dark, var(--image-account-security-shield-dark));
+    --color-account-security-button-link: var(--lightningcss-light, var(--color-account-security-button-link-light))var(--lightningcss-dark, var(--color-account-security-button-link-dark))
 }
 
-.challenge-dialog p {
+.account-security-dialog p {
     text-align: center;
     max-width: 543px;
     margin: auto
 }
 
-.challenge-dialog p.form-control-label {
+.account-security-dialog p.form-control-label {
     text-align: left
 }
 
-.challenge-dialog .modal-margin-bottom-sm {
+.account-security-dialog .modal-margin-bottom-sm {
     margin-bottom: 6px
 }
 
-.challenge-dialog .modal-margin-bottom {
+.account-security-dialog .modal-margin-bottom {
     margin-bottom: 12px
 }
 
-.challenge-dialog .modal-margin-bottom-large {
+.account-security-dialog .modal-margin-bottom-large {
     margin-bottom: 18px
 }
 
-.challenge-dialog .modal-margin-bottom-xlarge {
+.account-security-dialog .modal-margin-bottom-xlarge {
     margin-bottom: 24px
 }
 
-.challenge-dialog .modal-text-danger {
+.account-security-dialog .modal-text-danger {
     color: var(--color-extended-red-700)
 }
 
-.challenge-dialog .modal-lock-icon {
+.account-security-dialog .modal-lock-icon {
     background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHBhdGggZmlsbD0iI2JkYmViZSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTUxLjk5IDMzLjU4N2MyLjQyMS43NTQgNC4wMSAzLjAzMSA0LjAxIDUuNTY3djY0LjYyMWMwIDI3Ljg0OC00MCA1Mi41MjMtNjAgNjEuMjI1LTIwLTguNzAyLTYwLTMzLjM3Ny02MC02MS4yMjVWMzkuMzUxYzAtMi41MjYgMS41NzctNC43OTggMy45ODYtNS41NkM1Ni44OSAyOC40NDIgNzYuMDI4IDI3IDk2LjMgMjdjMjAuMDI0IDAgMzguOTQgMS4zNjkgNTUuNjkgNi41ODdtLTU2LjA4NCA0LjE4MmMxNy40ODYgMCAzMy45ODcuNTIyIDQ4LjcwMSA0Ljk4M3Y2MS40MDNjMCA4Ljk4NS02LjY5OCAxOS4zMjgtMTguNjQ0IDI5LjYxMi05Ljc5NiA4LjQzMy0yMS40MjQgMTUuNjQxLTMwLjM1NiAyMC4wMDItOC45MzMtNC4zNjEtMjAuNTYtMTEuNTY5LTMwLjM1Ny0yMC4wMDItMTEuOTQ1LTEwLjI4NC0xOC42NDMtMjAuNjI3LTE4LjY0My0yOS42MTJ2LTYxLjIyYzE0Ljg2NC00LjU3NSAzMS41NzUtNS4xNjYgNDkuMjk5LTUuMTY2IiBjbGlwLXJ1bGU9ImV2ZW5vZGQiLz48cGF0aCBmaWxsPSIjNzY3ODc5IiBkPSJtMTUxLjk5IDMzLjU4Ny0uMjk3Ljk1NHpNOTYgMTY1bC0uMzk5LjkxN2ExIDEgMCAwIDAgLjc5OCAwek0zOS45ODYgMzMuNzkxbC4zMDIuOTU0em0xMDQuNjIxIDguOTZoMWExIDEgMCAwIDAtLjcxLS45NTZ6bS0xOC42NDQgOTEuMDE2LjY1My43NTh6bS0zMC4zNTYgMjAuMDAyLS40MzkuODk5Yy4yNzcuMTM1LjYuMTM1Ljg3OCAwek02NS4yNSAxMzMuNzY3bC42NTMtLjc1OHpNNDYuNjA3IDQyLjkzNGwtLjI5NC0uOTU2YTEgMSAwIDAgMC0uNzA2Ljk1NnpNMTU3IDM5LjE1NGMwLTIuOTUtMS44NTEtNS42My00LjcxMi02LjUyMmwtLjU5NSAxLjkxYzEuOTguNjE2IDMuMzA3IDIuNDkgMy4zMDcgNC42MTJ6bTAgNjQuNjIxVjM5LjE1NGgtMnY2NC42MjF6bS02MC42MDEgNjIuMTQyYzEwLjA3MS00LjM4MiAyNS4xNjItMTIuNzc2IDM3Ljc1My0yMy41OTFDMTQ2LjY5NyAxMzEuNTQ5IDE1NyAxMTguMTYyIDE1NyAxMDMuNzc1aC0yYzAgMTMuNDYyLTkuNjk3IDI2LjMzNi0yMi4xNTIgMzcuMDM0LTEyLjQwOCAxMC42NTktMjcuMzE4IDE4Ljk1NC0zNy4yNDcgMjMuMjc0ek0zNSAxMDMuNzc1YzAgMTQuMzg3IDEwLjMwMyAyNy43NzQgMjIuODQ4IDM4LjU1MSAxMi41OTEgMTAuODE1IDI3LjY4MiAxOS4yMDkgMzcuNzUzIDIzLjU5MWwuNzk4LTEuODM0Yy05LjkyOS00LjMyLTI0LjgzOC0xMi42MTUtMzcuMjQ3LTIzLjI3NEM0Ni42OTcgMTMwLjExMSAzNyAxMTcuMjM3IDM3IDEwMy43NzV6bTAtNjQuNDI0djY0LjQyNGgyVjM5LjM1MXptNC42ODUtNi41MTNjLTIuODQ4LjktNC42ODUgMy41NzUtNC42ODUgNi41MTNoMmMwLTIuMTE1IDEuMzE3LTMuOTgzIDMuMjg4LTQuNjA2ek05Ni4zIDI2Yy0yMC4zMDYgMC0zOS41NjUgMS40NDItNTYuNjE1IDYuODM4bC42MDMgMS45MDdDNTcuMDQ1IDI5LjQ0MiA3Ni4wNiAyOCA5Ni4zIDI4em01NS45ODggNi42MzJDMTM1LjM5MiAyNy4zNjkgMTE2LjM1NSAyNiA5Ni4zIDI2djJjMTkuOTkyIDAgMzguNzg4IDEuMzY5IDU1LjM5MyA2LjU0MXptLTcuMzkxIDkuMTYzYy0xNC44NzItNC41MDktMzEuNTEtNS4wMjYtNDguOTkxLTUuMDI2djJjMTcuNDkxIDAgMzMuODU1LjUyNyA0OC40MTEgNC45NHptLjcxIDYyLjM2VjQyLjc1MmgtMnY2MS40MDN6bS0xOC45OTEgMzAuMzdjMTEuOTk0LTEwLjMyNiAxOC45OTEtMjAuOTI2IDE4Ljk5MS0zMC4zN2gtMmMwIDguNTI1LTYuMzk5IDE4LjYxMi0xOC4yOTYgMjguODU0em0tMzAuNTcgMjAuMTQzYzktNC4zOTUgMjAuNzAxLTExLjY0OCAzMC41Ny0yMC4xNDNsLTEuMzA1LTEuNTE2Yy05LjcyNCA4LjM3MS0yMS4yNzggMTUuNTMzLTMwLjE0MyAxOS44NjJ6bS0zMS40NDgtMjAuMTQzYzkuODY5IDguNDk1IDIxLjU3IDE1Ljc0OCAzMC41NyAyMC4xNDNsLjg3OC0xLjc5N2MtOC44NjUtNC4zMjktMjAuNDItMTEuNDkxLTMwLjE0My0xOS44NjJ6bS0xOC45OTEtMzAuMzdjMCA5LjQ0NCA2Ljk5NyAyMC4wNDQgMTguOTkxIDMwLjM3bDEuMzA1LTEuNTE2Yy0xMS44OTctMTAuMjQyLTE4LjI5Ni0yMC4zMjktMTguMjk2LTI4Ljg1NHptMC02MS4yMnY2MS4yMmgydi02MS4yMnptNTAuMjk5LTYuMTY2Yy0xNy43MjMgMC0zNC41Ny41ODYtNDkuNTkzIDUuMjFsLjU4OCAxLjkxMWMxNC43MDUtNC41MjUgMzEuMjc5LTUuMTIgNDkuMDA1LTUuMTJ6Ii8+PHBhdGggZmlsbD0iIzc2Nzg3OSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTU2IDEwMy43NzVjMCAyNy44NDgtNDAgNTIuNTIzLTYwIDYxLjIyNXYtMTIuMDIxYzguODk4LTQuMzU0IDIwLjM3My0xMS40NjUgMzAuMDYtMTkuNzVhOTcgOTcgMCAwIDAgNC4yMzYtMy44MzZjOS4yOTYtOC45NDQgMTQuNDMtMTcuNzk4IDE0LjQzLTI1LjYxOHYtNjEuMDZDMTMwLjAwNCAzOC4yOCAxMTMuNDk1IDM3Ljc3IDk2IDM3Ljc2OVYyN2guM2MyMC4wMjQgMCAzOC45NCAxLjM2OSA1NS42OSA2LjU4NyAyLjQyMS43NTQgNC4wMSAzLjAzMSA0LjAxIDUuNTY3eiIgY2xpcC1ydWxlPSJldmVub2RkIi8+PHBhdGggZmlsbD0iI2JkYmViZSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNODkgNjljMC00LjAwMiAyLjA4Ni03IDUtN2g0YzIuOTE0IDAgNSAyLjk5OCA1IDd2MTVIODl6bTE5IDE1VjY5YzAtNi43ODYtNC4zODMtMTItMTAuMDQ0LTEyaC0zLjkxMkM4OC4zODQgNTcgODQgNjIuMjE0IDg0IDY5djE1Yy01LjQgMC0xMCA0LjQ4Ni0xMCA5LjkyM3YyMi4xNTRjMCAyLjcxNyAyLjE5IDQuOTIzIDQuODg5IDQuOTIzaDM0LjIyMmMyLjY5OSAwIDQuODg5LTIuMjA2IDQuODg5LTQuOTIzVjkzLjkyM2MwLTUuNDM3LTQuNi05LjkyMy0xMC05LjkyMyIgY2xpcC1ydWxlPSJldmVub2RkIi8+PHBhdGggZmlsbD0iIzc2Nzg3OSIgZD0iTTEwMyA4NHYxaDF2LTF6bS0xNCAwaC0xdjFoMXptMTkgMGgtMXYxaDF6bS0yNCAwdjFoMXYtMXptNi0xNWMwLTEuODM4LjQ4LTMuMzc1IDEuMjIzLTQuNDIzQzkxLjk1NyA2My41NDIgOTIuOTIzIDYzIDk0IDYzdi0yYy0xLjgzOCAwLTMuMzcuOTU2LTQuNDA5IDIuNDJDODguNTYzIDY0Ljg3MyA4OCA2Ni44MzYgODggNjl6bTQtNmg0di0yaC00em00IDBjMS4wNzYgMCAyLjA0My41NDIgMi43NzcgMS41NzdDMTAxLjUyIDY1LjYyNSAxMDIgNjcuMTYyIDEwMiA2OWgyYzAtMi4xNjUtLjU2My00LjEyOC0xLjU5Mi01LjU4QzEwMS4zNyA2MS45NTcgOTkuODM4IDYxIDk4IDYxem00IDZ2MTVoMlY2OXptMSAxNEg4OXYyaDE0em0tMTMgMVY2OWgtMnYxNXptMTkgMFY2OWgtMnYxNXptMC0xNWMwLTcuMTY2LTQuNjczLTEzLTExLjA0NC0xM3YyYzQuOTUgMCA5LjA0NCA0LjU5MyA5LjA0NCAxMXpNOTcuOTU2IDU2aC0zLjkxMnYyaDMuOTEyem0tMy45MTIgMEM4Ny42NzMgNTYgODMgNjEuODM0IDgzIDY5aDJjMC02LjQwNyA0LjA5NC0xMSA5LjA0NC0xMXpNODMgNjl2MTVoMlY2OXptMSAxNGMtNS45NCAwLTExIDQuOTItMTEgMTAuOTIzaDJDNzUgODkuMDUgNzkuMTQgODUgODQgODV6TTczIDkzLjkyM3YyMi4xNTRoMlY5My45MjN6bTAgMjIuMTU0YzAgMy4yNjMgMi42MzEgNS45MjMgNS44ODkgNS45MjN2LTJjLTIuMTQgMC0zLjg4OS0xLjc1MS0zLjg4OS0zLjkyM3pNNzguODg5IDEyMmgzNC4yMjJ2LTJINzguODg5em0zNC4yMjIgMGMzLjI1OCAwIDUuODg5LTIuNjYgNS44ODktNS45MjNoLTJjMCAyLjE3Mi0xLjc0OSAzLjkyMy0zLjg4OSAzLjkyM3ptNS44ODktNS45MjNWOTMuOTIzaC0ydjIyLjE1NHptMC0yMi4xNTRDMTE5IDg3LjkyMSAxMTMuOTQgODMgMTA4IDgzdjJjNC44NiAwIDkgNC4wNSA5IDguOTIzeiIvPjwvc3ZnPg==);
     background-position: 50%;
     background-repeat: no-repeat;
@@ -242,8 +242,8 @@
     margin-bottom: 24px
 }
 
-.challenge-dialog .modal-protection-shield-icon {
-    background-image: var(--image-challenge-shield);
+.account-security-dialog .modal-protection-shield-icon {
+    background-image: var(--image-account-security-shield);
     background-position: 50%;
     background-repeat: no-repeat;
     background-size: auto 100px;
@@ -252,8 +252,8 @@
     margin-bottom: 24px
 }
 
-.challenge-dialog .modal-body-button-link {
-    color: var(--color-challenge-button-link);
+.account-security-dialog .modal-body-button-link {
+    color: var(--color-account-security-button-link);
     background: 0 0;
     border: none;
     margin-left: auto;
@@ -263,52 +263,52 @@
     display: block
 }
 
-.challenge-dialog .modal-action-button {
+.account-security-dialog .modal-action-button {
     width: 100%;
     display: block
 }
 
-.challenge-dialog .challenge-action-button {
+.account-security-dialog .challenge-action-button {
     width: 100%;
     display: -ms-flexbox;
     display: flex
 }
 
 @media (min-width:543px) {
-    .challenge-dialog.foundation-web-dialog-content[data-size] {
+    .account-security-dialog.foundation-web-dialog-content[data-size] {
         width: 519px;
         max-width: 519px
     }
 }
 
 @media (max-width:542px) {
-    .challenge-dialog.foundation-web-dialog-content[data-size] {
+    .account-security-dialog.foundation-web-dialog-content[data-size] {
         width: calc(100% - 24px);
         max-width: calc(100% - 24px)
     }
 }
 
-.challenge-dialog .challenge-dialog-title {
+.account-security-dialog .account-security-dialog-title {
     font-weight: var(--font-weight-400);
     line-height: 24px
 }
 
 @media (max-width:543px) {
-    .challenge-dialog .challenge-dialog-title {
+    .account-security-dialog .account-security-dialog-title {
         font-size: 3.5vw
     }
 }
 
-.challenge-dialog>.padding-x-xlarge:not([data-testid=challenge-dialog-header]) {
+.account-security-dialog>.padding-x-xlarge:not([data-testid=account-security-dialog-header]) {
     padding-left: 18px;
     padding-right: 18px
 }
 
-.challenge-dialog .challenge-dialog-divider {
+.account-security-dialog .account-security-dialog-divider {
     margin-bottom: 18px
 }
 
-.challenge-dialog .challenge-dialog-footer {
+.account-security-dialog .account-security-dialog-footer {
     margin-top: 18px
 }
 
@@ -343,7 +343,7 @@
     }
 }
 
-.challenge-dialog.challenge-rostile-dialog.foundation-web-dialog-content[data-size] {
+.account-security-dialog.challenge-rostile-dialog.foundation-web-dialog-content[data-size] {
     width: -webkit-max-content;
     width: -moz-max-content;
     width: max-content;
@@ -355,7 +355,7 @@
     max-width: max-content
 }
 
-.challenge-dialog.challenge-rostile-dialog [data-testid=challenge-dialog-header] {
+.account-security-dialog.challenge-rostile-dialog [data-testid=account-security-dialog-header] {
     gap: 0
 }
 
@@ -364,14 +364,14 @@
     margin-right: auto
 }
 
-.challenge-dialog.challenge-rostile-dialog .challenge-dialog-title {
+.account-security-dialog.challenge-rostile-dialog .account-security-dialog-title {
     white-space: normal;
     width: 288px;
     font-size: 20px
 }
 
 @media (max-width:543px) {
-    .challenge-dialog.challenge-rostile-dialog .challenge-dialog-title {
+    .account-security-dialog.challenge-rostile-dialog .account-security-dialog-title {
         width: 192px;
         font-size: 16px
     }
@@ -572,7 +572,7 @@
 }
 
 .inline-challenge .inline-challenge-content .inline-challenge-body .inline-challenge-protection-shield-icon {
-    background-image: var(--image-challenge-shield);
+    background-image: var(--image-account-security-shield);
     background-position: 50%;
     background-repeat: no-repeat;
     background-size: auto 100px;
@@ -582,7 +582,7 @@
 }
 
 .inline-challenge .inline-challenge-content .inline-challenge-body .inline-challenge-body-button-link {
-    color: var(--color-challenge-button-link);
+    color: var(--color-account-security-button-link);
     background: 0 0;
     border: none;
     margin-left: auto;
@@ -674,7 +674,7 @@
     src: url(https://css.rbxcdn.com/5dd0242f1370b7ed.woff)format("woff"), url(https://css.rbxcdn.com/5dd0242f1370b7ed.woff2)format("woff2")
 }
 
-.challenge-input-concealed input {
+.account-security-input-concealed input {
     font-family: text-security-disc !important
 }
 
@@ -694,10 +694,6 @@
 .iv-qr-logo-backdrop {
     rx: var(--radius-small);
     ry: var(--radius-small)
-}
-
-.\!relative {
-    position: relative !important
 }
 
 .inset-\[0\] {
@@ -959,26 +955,7 @@
     font-family: text-security-disc !important
 }
 
-.input-field.recovery-input {
-    height: 48px
-}
-
-.input-field.recovery-input .input-row {
-    background-color: transparent;
-    -ms-flex-direction: row;
-    flex-direction: row;
-    -ms-flex-pack: start;
-    justify-content: flex-start;
-    -ms-flex-align: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    display: -ms-flexbox;
-    display: flex;
-    position: relative
-}
-
-.input-field.recovery-input .input-row .phone-prefix-section {
+.variable-input-control .phone-prefix-section {
     opacity: 0;
     -ms-flex-align: center;
     align-items: center;
@@ -986,10 +963,16 @@
     height: 100%;
     transition: max-width .2s ease-out, opacity .2s;
     display: -ms-flexbox;
-    display: flex
+    display: flex;
+    overflow: hidden
 }
 
-.input-field.recovery-input .input-row .phone-prefix-section .phone-prefix-wrapper {
+.variable-input-control .phone-prefix-section.visible {
+    opacity: 1;
+    max-width: 100px
+}
+
+.variable-input-control .phone-prefix-section .phone-prefix-wrapper {
     width: -webkit-fit-content;
     width: -moz-fit-content;
     -ms-flex-align: center;
@@ -1001,16 +984,15 @@
     position: relative
 }
 
-.input-field.recovery-input .input-row .phone-prefix-section .phone-prefix-wrapper .select-preview {
+.variable-input-control .phone-prefix-section .phone-prefix-wrapper .select-preview {
     text-align: right;
     pointer-events: none;
-    opacity: 1;
     white-space: nowrap;
     padding-right: 12px;
     display: inline-block
 }
 
-.input-field.recovery-input .input-row .phone-prefix-section .phone-prefix-wrapper .phone-prefix-dropdown {
+.variable-input-control .phone-prefix-section .phone-prefix-wrapper .phone-prefix-dropdown {
     z-index: 1;
     opacity: 0;
     cursor: pointer;
@@ -1022,39 +1004,15 @@
     left: 0
 }
 
-.input-field.recovery-input .input-row .phone-prefix-section .phone-divider {
+.variable-input-control .phone-prefix-section .phone-divider {
     border-left: 1px solid #707070;
     width: 0;
-    height: 80%;
+    height: 60%;
     padding-right: 12px
 }
 
-.input-field.recovery-input .input-row .phone-prefix-section.visible {
-    opacity: 1;
-    max-width: 100px
-}
-
-.input-field.recovery-input .input-row .identifier-input {
-    background: 0 0;
-    border: none;
-    -ms-flex-positive: 1;
-    flex-grow: 1;
-    height: 100%;
-    transition: width .2s;
-    position: relative;
-    overflow: scroll
-}
-
-.input-field.recovery-input .input-row .identifier-input::-webkit-input-placeholder {
-    font: var(--typography-body-large-font)
-}
-
-.input-field.recovery-input .input-row .identifier-input::placeholder {
-    font: var(--typography-body-large-font)
-}
-
-.input-field.recovery-input .input-row .identifier-input::placeholder {
-    font: var(--typography-body-large-font)
+.variable-input-control-concealed input {
+    font-family: text-security-disc !important
 }
 
 .form-control-label.error-text {

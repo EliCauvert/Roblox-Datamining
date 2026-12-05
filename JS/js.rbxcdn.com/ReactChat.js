@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "a483e872cdfb110b78c916c62f0ce78ff5c3887b"
+            id: "4500a000e0f39f65a788745b3baf013c76b4916d"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "70ec8e8f-062f-4fd6-8511-6ba6b6cce5b9", e._sentryDebugIdIdentifier = "sentry-dbid-70ec8e8f-062f-4fd6-8511-6ba6b6cce5b9")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "269fd20d-c707-491f-a0a2-7281e4c374ee", e._sentryDebugIdIdentifier = "sentry-dbid-269fd20d-c707-491f-a0a2-7281e4c374ee")
     } catch (e) {}
 }(),
 function() {
@@ -4195,76 +4195,82 @@ function() {
                 nW = !1,
                 nq = !1;
 
-            function nK(e, t) {
-                var n, r, i = e.map(function(e) {
-                        return {
-                            name: e.name,
-                            value: e.value,
-                            timestampMs: e.timestampMs,
-                            attributes: e.attributes
-                        }
-                    }),
-                    a = BigInt(Date.now());
-                !0 === t || nq || "u" > typeof document && "hidden" === document.visibilityState ? (n = nz(nF(i.map(nB), [], a)).buffer, fetch("".concat(ny()).concat("/v1/events/single"), {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-protobuf"
-                    },
-                    body: n,
-                    credentials: "include",
-                    keepalive: !0
-                }).catch(nb)) : (r = nz(nF(i.map(nB), [], a)), nh(function() {
-                    var e, t, n, i, a, o, l, s, u, c, d, f, p;
-                    return nm(this, function(h) {
-                        switch (h.label) {
-                            case 0:
-                                if ("u" < typeof CompressionStream) return [2, {
-                                    body: r.buffer,
-                                    compressed: !1
-                                }];
-                                return (t = (e = new CompressionStream("gzip")).writable.getWriter()).write(r).catch(nb), t.close().catch(nb), n = [], [4, (i = e.readable.getReader()).read()];
-                            case 1:
-                                a = h.sent(), h.label = 2;
-                            case 2:
-                                if (a.done) return [3, 4];
-                                return n.push(a.value), [4, i.read()];
-                            case 3:
-                                return a = h.sent(), [3, 2];
-                            case 4:
-                                o = new Uint8Array(n.reduce(function(e, t) {
-                                    return e + t.length
-                                }, 0)), l = 0, s = !0, u = !1, c = void 0;
-                                try {
-                                    for (d = n[Symbol.iterator](); !(s = (f = d.next()).done); s = !0) p = f.value, o.set(p, l), l += p.length
-                                } catch (e) {
-                                    u = !0, c = e
-                                } finally {
-                                    try {
-                                        s || null == d.return || d.return()
-                                    } finally {
-                                        if (u) throw c
-                                    }
+            function nK(e, t, n) {
+                try {
+                    ! function(e, t) {
+                        var n, r, i = e.map(function(e) {
+                                return {
+                                    name: e.name,
+                                    value: e.value,
+                                    timestampMs: e.timestampMs,
+                                    attributes: e.attributes
                                 }
-                                return [2, {
-                                    body: o.buffer,
-                                    compressed: !0
-                                }]
-                        }
-                    })
-                })()).then(function(e) {
-                    var t = e.body,
-                        n = e.compressed,
-                        r = {
-                            "Content-Type": "application/x-protobuf"
-                        };
-                    return n && (r["Content-Encoding"] = "gzip"), fetch("".concat(ny()).concat("/v1/events/single"), {
-                        method: "POST",
-                        headers: r,
-                        body: t,
-                        credentials: "include",
-                        keepalive: !0
-                    })
-                }).catch(nb)
+                            }),
+                            a = BigInt(Date.now());
+                        !0 === t || nq || "u" > typeof document && "hidden" === document.visibilityState ? (n = nz(nF(i.map(nB), [], a)).buffer, fetch("".concat(ny()).concat("/v1/events/single"), {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/x-protobuf"
+                            },
+                            body: n,
+                            credentials: "include",
+                            keepalive: !0
+                        }).catch(nb)) : (r = nz(nF(i.map(nB), [], a)), nh(function() {
+                            var e, t, n, i, a, o, l, s, u, c, d, f, p;
+                            return nm(this, function(h) {
+                                switch (h.label) {
+                                    case 0:
+                                        if ("u" < typeof CompressionStream) return [2, {
+                                            body: r.buffer,
+                                            compressed: !1
+                                        }];
+                                        return (t = (e = new CompressionStream("gzip")).writable.getWriter()).write(r).catch(nb), t.close().catch(nb), n = [], [4, (i = e.readable.getReader()).read()];
+                                    case 1:
+                                        a = h.sent(), h.label = 2;
+                                    case 2:
+                                        if (a.done) return [3, 4];
+                                        return n.push(a.value), [4, i.read()];
+                                    case 3:
+                                        return a = h.sent(), [3, 2];
+                                    case 4:
+                                        o = new Uint8Array(n.reduce(function(e, t) {
+                                            return e + t.length
+                                        }, 0)), l = 0, s = !0, u = !1, c = void 0;
+                                        try {
+                                            for (d = n[Symbol.iterator](); !(s = (f = d.next()).done); s = !0) p = f.value, o.set(p, l), l += p.length
+                                        } catch (e) {
+                                            u = !0, c = e
+                                        } finally {
+                                            try {
+                                                s || null == d.return || d.return()
+                                            } finally {
+                                                if (u) throw c
+                                            }
+                                        }
+                                        return [2, {
+                                            body: o.buffer,
+                                            compressed: !0
+                                        }]
+                                }
+                            })
+                        })()).then(function(e) {
+                            var t = e.body,
+                                n = e.compressed,
+                                r = {
+                                    "Content-Type": "application/x-protobuf"
+                                };
+                            return n && (r["Content-Encoding"] = "gzip"), fetch("".concat(ny()).concat("/v1/events/single"), {
+                                method: "POST",
+                                headers: r,
+                                body: t,
+                                credentials: "include",
+                                keepalive: !0
+                            })
+                        }).catch(nb)
+                    }(e, n)
+                } catch (e) {
+                    t(e)
+                }
             }
 
             function nX() {
@@ -4273,8 +4279,11 @@ function() {
                     n = void 0;
                 try {
                     for (var r, i = nG[Symbol.iterator](); !(e = (r = i.next()).done); e = !0) {
-                        var a = r.value.splice(0);
-                        0 !== a.length && nK(a, !0)
+                        var a = r.value,
+                            o = a.items,
+                            l = a.onFlushError,
+                            s = o.splice(0);
+                        0 !== s.length && nK(s, l, !0)
                     }
                 } catch (e) {
                     t = !0, n = e
@@ -4292,20 +4301,34 @@ function() {
                     o = null != (r = null == t ? void 0 : t.batchIntervalMs) ? r : 250;
 
                 function l(e, n) {
-                    (null == t ? void 0 : t.onError) ? t.onError(e, n): console.error(e, n)
+                    if (null == t ? void 0 : t.onError) try {
+                        t.onError(e, n)
+                    } catch (t) {
+                        console.error(e, n, t)
+                    } else console.error(e, n)
                 }
                 if (!nV(e)) return l('@rbx/web-telemetry: invalid featureName "'.concat(e, '"'), {
                         name: e
                     }),
                     function() {};
-                var s = [];
-                return nG.push(s), nW || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
+                if ("function" != typeof BigInt) return function() {};
+
+                function s(t) {
+                    l("@rbx/web-telemetry: failed to send counters: ".concat(String(t)), {
+                        name: e
+                    })
+                }
+                var u = [];
+                return nG.push({
+                        items: u,
+                        onFlushError: s
+                    }), nW || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
                         "hidden" === document.visibilityState && nX()
                     }), "u" > typeof window && window.addEventListener("beforeunload", function() {
                         nq = !0, nX()
                     }), nW = !0),
                     function(t, n, r) {
-                        var u = "".concat(e, "_").concat(t);
+                        var c = "".concat(e, "_").concat(t);
                         if (! function(e, t) {
                                 if (!nV(e)) return !1;
                                 if (t) {
@@ -4328,23 +4351,23 @@ function() {
                                     }
                                 }
                                 return !0
-                            }(u, n)) return void l("@rbx/web-telemetry: invalid event name or attribute key", {
+                            }(c, n)) return void l("@rbx/web-telemetry: invalid event name or attribute key", {
                             name: t,
                             attributes: n
                         });
-                        var c = null != r ? r : 1;
-                        if (!Number.isFinite(c)) return void l("@rbx/web-telemetry: value must be a finite number", {
+                        var d = null != r ? r : 1;
+                        if (!Number.isFinite(d)) return void l("@rbx/web-telemetry: value must be a finite number", {
                             name: t,
                             attributes: n
                         });
-                        var d = n && Object.keys(n).length > 0 ? n : void 0;
-                        s.push({
-                            name: u,
-                            attributes: d,
-                            value: c,
+                        var f = n && Object.keys(n).length > 0 ? n : void 0;
+                        u.push({
+                            name: c,
+                            attributes: f,
+                            value: d,
                             timestampMs: BigInt(Date.now())
-                        }), s.length >= a ? (void 0 !== i && (clearTimeout(i), i = void 0), nK(s.splice(0, a))) : void 0 === i && (i = setTimeout(function() {
-                            for (i = void 0; s.length > 0;) nK(s.splice(0, a))
+                        }), u.length >= a ? (void 0 !== i && (clearTimeout(i), i = void 0), nK(u.splice(0, a), s)) : void 0 === i && (i = setTimeout(function() {
+                            for (i = void 0; u.length > 0;) nK(u.splice(0, a), s)
                         }, o))
                     }
             }
@@ -17271,7 +17294,7 @@ function() {
                     return (0, eL.jsxs)("div", {
                         className: "flex min-height-0 grow-1 flex-col",
                         children: [(0, eL.jsxs)("div", {
-                            className: "react-chat-top-radius flex width-full shrink-0 items-center gap-small bg-surface-100 padding-x-small padding-y-small",
+                            className: "react-chat-pane-header react-chat-top-radius flex width-full shrink-0 items-center gap-small bg-surface-100 padding-x-small padding-y-small",
                             children: [(0, eL.jsx)(o2, {
                                 ariaLabel: o("Action.Back"),
                                 icon: "icon-regular-chevron-large-left",
@@ -17461,7 +17484,7 @@ function() {
                     }, []), (0, eL.jsxs)("div", {
                         className: "flex min-height-0 grow-1 flex-col",
                         children: [(0, eL.jsxs)("div", {
-                            className: "react-chat-top-radius flex width-full shrink-0 items-center gap-small bg-surface-100 padding-x-small padding-y-small",
+                            className: "react-chat-pane-header react-chat-top-radius flex width-full shrink-0 items-center gap-small bg-surface-100 padding-x-small padding-y-small",
                             children: [(0, eL.jsx)(o2, {
                                 ariaLabel: a("Action.Back"),
                                 icon: "icon-regular-chevron-large-left",
@@ -17594,7 +17617,7 @@ function() {
                     }) : (0, eL.jsxs)("div", {
                         className: "flex min-height-0 grow-1 flex-col",
                         children: [(0, eL.jsxs)("div", {
-                            className: "react-chat-top-radius flex width-full shrink-0 items-center gap-small bg-surface-100 padding-x-small padding-y-small",
+                            className: "react-chat-pane-header react-chat-top-radius flex width-full shrink-0 items-center gap-small bg-surface-100 padding-x-small padding-y-small",
                             children: [(0, eL.jsx)(o2, {
                                 ariaLabel: u("Action.Back"),
                                 icon: "icon-regular-chevron-large-left",
@@ -17866,7 +17889,7 @@ function() {
                     return (0, eL.jsxs)("div", {
                         className: "flex min-height-0 grow-1 flex-col",
                         children: [(0, eL.jsxs)("div", {
-                            className: "react-chat-top-radius flex width-full shrink-0 items-center gap-small bg-surface-100 padding-x-small padding-y-small",
+                            className: "react-chat-pane-header react-chat-top-radius flex width-full shrink-0 items-center gap-small bg-surface-100 padding-x-small padding-y-small",
                             children: [(0, eL.jsx)(o2, {
                                 ariaLabel: i("Action.Back"),
                                 icon: "icon-regular-chevron-large-left",
@@ -18048,7 +18071,7 @@ function() {
                     return (0, eL.jsxs)("div", {
                         className: "flex min-height-0 grow-1 flex-col",
                         children: [(0, eL.jsxs)("div", {
-                            className: "react-chat-top-radius flex width-full shrink-0 items-center gap-small bg-surface-100 padding-x-small padding-y-small",
+                            className: "react-chat-pane-header react-chat-top-radius flex width-full shrink-0 items-center gap-small bg-surface-100 padding-x-small padding-y-small",
                             children: [(0, eL.jsx)(o2, {
                                 ariaLabel: u("Action.Back"),
                                 icon: "icon-regular-chevron-large-left",
@@ -18246,7 +18269,7 @@ function() {
                     return (0, eL.jsxs)("div", {
                         className: "flex min-height-0 grow-1 flex-col",
                         children: [(0, eL.jsxs)("div", {
-                            className: "react-chat-top-radius flex width-full shrink-0 items-center gap-small bg-surface-100 padding-x-small padding-y-small",
+                            className: "react-chat-pane-header react-chat-top-radius flex width-full shrink-0 items-center gap-small bg-surface-100 padding-x-small padding-y-small",
                             children: [(0, eL.jsx)(o2, {
                                 ariaLabel: s("Action.Back"),
                                 icon: "icon-regular-chevron-large-left",
@@ -18437,7 +18460,7 @@ function() {
                             i(t.layoutId)
                         };
                     return (0, eL.jsxs)("div", eX(eH({
-                        className: oK()("react-chat-dialog-header react-chat-top-radius flex width-full shrink-0 items-center gap-small overflow-hidden bg-surface-100 padding-x-small padding-y-small", {
+                        className: oK()("react-chat-dialog-header react-chat-pane-header react-chat-top-radius flex width-full shrink-0 items-center gap-small overflow-hidden bg-surface-100 padding-x-small padding-y-small", {
                             "cursor-pointer": r
                         })
                     }, f), {
@@ -18519,7 +18542,7 @@ function() {
                                 onClick: function(e) {
                                     e.stopPropagation(), o()
                                 }
-                            }), !a && (0, eL.jsx)(o2, {
+                            }), !a && n && (0, eL.jsx)(o2, {
                                 ariaLabel: l("Action.Close"),
                                 icon: "icon-regular-x",
                                 size: "Small",
@@ -19447,7 +19470,7 @@ function() {
                         children: "Default" === t.currentScreen ? (0, eL.jsxs)(eK().Fragment, {
                             children: [(0, eL.jsx)(vw, {
                                 conversation: t,
-                                onClose: n,
+                                onClose: b ? void 0 : n,
                                 onToggleCollapsed: b ? void 0 : i,
                                 onOpenDetails: function(e) {
                                     u(e, "Details")
@@ -19579,7 +19602,15 @@ function() {
                             label: String(a)
                         }) : null,
                         m = !r || !i,
-                        v = !r || i;
+                        v = !r || i,
+                        g = (0, eL.jsx)(o2, {
+                            ariaLabel: p("Label.MinimizeChat", void 0, "Minimize chat"),
+                            icon: "icon-regular-chevron-large-down",
+                            size: "Small",
+                            variant: "Utility",
+                            isCircular: !0,
+                            onClick: c
+                        });
                     return (0, eL.jsxs)("div", {
                         className: "flex flex-col items-end",
                         children: [t && l, (0, eL.jsxs)("section", {
@@ -19607,26 +19638,23 @@ function() {
                                         variant: "Utility",
                                         isCircular: !0,
                                         onClick: f
-                                    }), !r && (0, eL.jsx)(o2, {
+                                    }), r && g]
+                                }), !t && m && s]
+                            }), (0, eL.jsxs)("div", {
+                                className: "react-chat-window-conversation-pane flex min-width-0 grow-1 flex-col",
+                                "data-testid": "react-chat-window-conversation-pane",
+                                hidden: !v,
+                                children: [!r && (0, eL.jsxs)("div", {
+                                    className: "react-chat-window-controls absolute flex items-center gap-xsmall",
+                                    children: [(0, eL.jsx)(o2, {
                                         ariaLabel: n ? p("Label.ShrinkChat", void 0, "Shrink chat") : p("Label.ExpandChat", void 0, "Expand chat"),
-                                        icon: n ? "icon-regular-frame-collapsed" : "icon-regular-frame-expanded",
+                                        icon: n ? "icon-regular-two-arrows-to-center" : "icon-regular-two-arrows-from-center",
                                         size: "Small",
                                         variant: "Utility",
                                         isCircular: !0,
                                         onClick: d
-                                    }), (0, eL.jsx)(o2, {
-                                        ariaLabel: p("Label.MinimizeChat", void 0, "Minimize chat"),
-                                        icon: "icon-regular-chevron-large-down",
-                                        size: "Small",
-                                        variant: "Utility",
-                                        isCircular: !0,
-                                        onClick: c
-                                    })]
-                                }), !t && m && s]
-                            }), (0, eL.jsx)("div", {
-                                className: "react-chat-window-conversation-pane flex min-width-0 grow-1 flex-col",
-                                hidden: !v,
-                                children: u
+                                    }), g]
+                                }), u]
                             })]
                         })]
                     })
@@ -19690,7 +19718,7 @@ function() {
                         className: oK()("react-chat-dialog-shell flex flex-col overflow-hidden bg-surface-100 content-default", void 0 !== r && r ? "min-width-0 grow-1 height-full" : "react-chat-top-radius width-[260px] height-[360px] pointer-events-auto stroke-standard stroke-muted shadow-transient-high clip"),
                         "aria-label": l(v3),
                         children: [(0, eL.jsxs)("div", {
-                            className: "react-chat-top-radius flex width-full shrink-0 items-center justify-between gap-small bg-surface-100 padding-x-small padding-y-small",
+                            className: "react-chat-pane-header react-chat-top-radius flex width-full shrink-0 items-center justify-between gap-small bg-surface-100 padding-x-small padding-y-small",
                             children: [(0, eL.jsx)("span", {
                                 className: "min-width-none text-title-medium content-emphasis text-truncate-end",
                                 children: l(v3)
@@ -22577,7 +22605,7 @@ function() {
                         }, n)), "", {
                             credentials: "include",
                             keepalive: !0,
-                            signal: AbortSignal.timeout(3e4)
+                            signal: "u" > typeof AbortSignal && "function" == typeof AbortSignal.timeout ? AbortSignal.timeout(3e4) : void 0
                         })
                     } catch (e) {}
                 },
@@ -26086,4 +26114,4 @@ function() {
             })
         }()
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "ReactChat");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/reactChat-199ccc448e488506.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/reactChat-31ee3ce84cb96920.js.map

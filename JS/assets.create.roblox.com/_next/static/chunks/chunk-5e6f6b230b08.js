@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "d8b4a782-9b3b-5e3b-dcfe-88fb4801002e")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "a482a69c-8776-0bf5-b38c-8376495e588a")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 210984, (e, t, o) => {
@@ -584,8 +584,8 @@
         i = e.i(899196),
         l = e.i(764665),
         a = e.i(576205),
-        c = e.i(341260),
-        p = e.i(643766),
+        c = e.i(643766),
+        p = e.i(341260),
         u = e.i(761243);
     let d = {
             maxItems: 10,
@@ -676,26 +676,30 @@
                 if (o.success) return e.push(o.data), e;
                 let s = function(e) {
                     var t;
-                    if (!e || "object" != typeof e || e.metadata) return null;
+                    if (!e || "object" != typeof e) return null;
+                    let o = {
+                        ...e
+                    };
+                    if (o.metadata) return null;
                     let {
-                        title: o
-                    } = e, s = null != (t = e.path) ? t : e.id;
-                    if ("string" != typeof o || !o || "string" != typeof s || !s) return null;
-                    let r = "string" == typeof e.id && e.id ? e.id : s,
-                        n = Date.now();
-                    "number" == typeof e.accessedAt ? n = e.accessedAt : "string" == typeof e.accessedAt && (n = new Date(e.accessedAt).getTime() || Date.now());
+                        title: s
+                    } = o, r = null != (t = o.path) ? t : o.id;
+                    if ("string" != typeof s || !s || "string" != typeof r || !r) return null;
+                    let n = "string" == typeof o.id && o.id ? o.id : r,
+                        i = Date.now();
+                    "number" == typeof o.accessedAt ? i = o.accessedAt : "string" == typeof o.accessedAt && (i = new Date(o.accessedAt).getTime() || Date.now());
                     let {
-                        id: i,
-                        accessedAt: l,
-                        ...a
-                    } = e;
+                        id: l,
+                        accessedAt: a,
+                        ...c
+                    } = o;
                     return {
-                        id: r,
-                        accessedAt: n,
+                        id: n,
+                        accessedAt: i,
                         metadata: {
-                            title: o,
-                            path: s,
-                            ...a
+                            title: s,
+                            path: r,
+                            ...c
                         }
                     }
                 }(t);
@@ -789,7 +793,7 @@
 
     function E() {
         for (var e = arguments.length, t = Array(e), o = 0; o < e; o++) t[o] = arguments[o];
-        let s = t.filter(Boolean);
+        let s = t.flatMap(e => e ? [e] : []);
         return s.length > 0 ? s.join(" / ") : void 0
     }
 
@@ -917,7 +921,7 @@
             (0, t._)(this, "observer", null), (0, t._)(this, "debounceTimer", null), (0, t._)(this, "maxTimer", null), (0, t._)(this, "postSettleObserver", null), (0, t._)(this, "postSettleTimer", null)
         }
     }
-    let _ = (0, p.createContext)({
+    let _ = (0, c.createContext)({
         trackPageVisit: async () => {
             throw Error("trackPageVisit is not implemented")
         },
@@ -936,7 +940,7 @@
     function j() {
         return C(window.location)
     }
-    let M = p.default.memo(e => {
+    let M = c.default.memo(e => {
         var t, o;
         let {
             hubOnly: s = !1,
@@ -945,7 +949,7 @@
             ogTitle: i,
             description: l,
             seoDescription: a,
-            ogDescription: c,
+            ogDescription: p,
             author: d,
             seoAuthor: m,
             siteName: h = f.CreatorHub,
@@ -964,95 +968,95 @@
             breadcrumbItems: k,
             isTitleCode: O,
             children: z
-        } = e, R = e => s ? void 0 : e, _ = R(null != n ? n : r), j = R(null != (t = null != i ? i : n) ? t : r), M = R(null != a ? a : l), D = R(null != (o = null != c ? c : a) ? o : l), L = R(null != m ? m : d), V = null != I ? I : k && k.length > 0 ? E(...k.map(e => e.name)) : void 0;
-        return p.default.createElement(u.default, null, _ && p.default.createElement("title", null, _), j && p.default.createElement("meta", {
+        } = e, R = e => s ? void 0 : e, _ = R(null != n ? n : r), j = R(null != (t = null != i ? i : n) ? t : r), M = R(null != a ? a : l), D = R(null != (o = null != p ? p : a) ? o : l), L = R(null != m ? m : d), V = null != I ? I : k && k.length > 0 ? E(...k.map(e => e.name)) : void 0;
+        return c.default.createElement(u.default, null, _ && c.default.createElement("title", null, _), j && c.default.createElement("meta", {
             property: "og:title",
             content: j,
             key: "og:title"
-        }), r && p.default.createElement("meta", {
+        }), r && c.default.createElement("meta", {
             name: "".concat(v, "title"),
             content: r,
             key: "".concat(v, "title")
-        }), D && p.default.createElement("meta", {
+        }), D && c.default.createElement("meta", {
             property: "og:description",
             content: D,
             key: "og:description"
-        }), M && p.default.createElement("meta", {
+        }), M && c.default.createElement("meta", {
             name: "description",
             content: M,
             key: "description"
-        }), l && p.default.createElement("meta", {
+        }), l && c.default.createElement("meta", {
             name: "".concat(v, "description"),
             content: l,
             key: "".concat(v, "description")
-        }), L && p.default.createElement("meta", {
+        }), L && c.default.createElement("meta", {
             property: "article:author",
             content: L,
             key: "article:author"
-        }), d && p.default.createElement("meta", {
+        }), d && c.default.createElement("meta", {
             name: "".concat(v, "author"),
             content: d,
             key: "".concat(v, "author")
-        }), !s && p.default.createElement("meta", {
+        }), !s && c.default.createElement("meta", {
             property: "og:site_name",
             content: h,
             key: "og:site_name"
-        }), p.default.createElement("meta", {
+        }), c.default.createElement("meta", {
             name: "".concat(v, "site_name"),
             content: h,
             key: "".concat(v, "site_name")
-        }), !s && b && p.default.createElement("meta", {
+        }), !s && b && c.default.createElement("meta", {
             name: "keywords",
             content: b,
             key: "keywords"
-        }), !s && g && p.default.createElement("meta", {
+        }), !s && g && c.default.createElement("meta", {
             name: "robots",
             content: g,
             key: "robots"
-        }), !s && x && p.default.createElement("meta", {
+        }), !s && x && c.default.createElement("meta", {
             property: "og:image",
             content: x,
             key: "og:image"
-        }), !s && y && p.default.createElement("meta", {
+        }), !s && y && c.default.createElement("meta", {
             property: "og:url",
             content: y,
             key: "og:url"
-        }), !s && w && p.default.createElement("meta", {
+        }), !s && w && c.default.createElement("meta", {
             property: "og:type",
             content: w,
             key: "og:type"
-        }), !s && S && p.default.createElement("link", {
+        }), !s && S && c.default.createElement("link", {
             rel: "canonical",
             href: S
-        }), T && p.default.createElement("meta", {
+        }), T && c.default.createElement("meta", {
             name: "".concat(v, "type"),
             content: T,
             key: "".concat(v, "type")
-        }), A && p.default.createElement("meta", {
+        }), A && c.default.createElement("meta", {
             name: "".concat(v, "entity-name"),
             content: A,
             key: "".concat(v, "entity-name")
-        }), P && p.default.createElement("meta", {
+        }), P && c.default.createElement("meta", {
             name: "".concat(v, "entity-id"),
             content: P,
             key: "".concat(v, "entity-id")
-        }), C && p.default.createElement("meta", {
+        }), C && c.default.createElement("meta", {
             name: "".concat(v, "user-id"),
             content: C,
             key: "".concat(v, "user-id")
-        }), U && p.default.createElement("meta", {
+        }), U && c.default.createElement("meta", {
             name: "".concat(v, "label"),
             content: U,
             key: "".concat(v, "label")
-        }), V && p.default.createElement("meta", {
+        }), V && c.default.createElement("meta", {
             name: "".concat(v, "breadcrumb"),
             content: V,
             key: "".concat(v, "breadcrumb")
-        }), O && p.default.createElement("meta", {
+        }), O && c.default.createElement("meta", {
             name: "".concat(v, "is-title-code"),
             content: "true",
             key: "".concat(v, "is-title-code")
-        }), !s && k && k.length > 0 && p.default.createElement("script", {
+        }), !s && k && k.length > 0 && c.default.createElement("script", {
             type: "application/ld+json",
             key: "breadcrumb-jsonld",
             dangerouslySetInnerHTML: {
@@ -1075,11 +1079,11 @@
             userId: o,
             getMetadataForPath: s,
             eventLogger: r
-        } = e, n = (0, c.useRouter)(), i = (0, p.useRef)(new z), l = (0, p.useRef)(new R);
-        (0, p.useEffect)(() => {
+        } = e, n = (0, p.useRouter)(), i = (0, c.useRef)(new z), l = (0, c.useRef)(new R);
+        (0, c.useEffect)(() => {
             P.setActiveUser(o)
         }, [o]);
-        let a = (0, p.useCallback)(e => {
+        let a = (0, c.useCallback)(e => {
                 let {
                     id: t,
                     originalUrl: o
@@ -1099,7 +1103,7 @@
                     accessedAt: Date.now()
                 })
             }, []),
-            u = (0, p.useCallback)(async (e, t) => {
+            u = (0, c.useCallback)(async (e, t) => {
                 let {
                     id: o,
                     originalUrl: r
@@ -1125,10 +1129,10 @@
                     })
                 } catch (e) {}
             }, [s]),
-            m = (0, p.useCallback)(async e => P.getRecentlyVisited(e), []),
-            h = (0, p.useCallback)(async e => P.removeFromRecentlyVisited(e), []),
-            b = (0, p.useCallback)(async () => P.clearHistory(), []);
-        (0, p.useEffect)(() => {
+            m = (0, c.useCallback)(async e => P.getRecentlyVisited(e), []),
+            h = (0, c.useCallback)(async e => P.removeFromRecentlyVisited(e), []),
+            b = (0, c.useCallback)(async () => P.clearHistory(), []);
+        (0, c.useEffect)(() => {
             let e = l.current,
                 t = i.current,
                 o = () => {
@@ -1144,14 +1148,14 @@
                 n.events.off("routeChangeComplete", s), e.cleanup()
             }
         }, [n.events, a]);
-        let v = (0, p.useMemo)(() => ({
+        let v = (0, c.useMemo)(() => ({
             trackPageVisit: u,
             getRecentlyVisited: m,
             removeFromHistory: h,
             clearHistory: b,
             eventLogger: r
         }), [u, m, h, b, r]);
-        return p.default.createElement(_.Provider, {
+        return c.default.createElement(_.Provider, {
             value: v
         }, t)
     }, "i", 0, M, "X", 0, f, "$", 0, " / ", "A", 0, E, "t", 0, function() {
@@ -1840,5 +1844,5 @@
     }])
 }]);
 
-//# debugId=d8b4a782-9b3b-5e3b-dcfe-88fb4801002e
-//# sourceMappingURL=2qh40sc51k26r.js.map
+//# debugId=a482a69c-8776-0bf5-b38c-8376495e588a
+//# sourceMappingURL=44cywrj810hm4.js.map

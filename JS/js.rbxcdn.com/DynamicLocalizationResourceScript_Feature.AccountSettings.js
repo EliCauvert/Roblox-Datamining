@@ -2051,6 +2051,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
     "Description.MonthlySpendLimitNotificationUpgradeUpsell": "Create a parent account to receive notifications about your child’s spending.",
     "Description.UpdateChildSettingParentFacingNoValue": "Update {settingName} on your child’s account",
     "ScopeType.ExtendedServices": "your Extended Services billing",
-    "ScopeType.UniverseLocalization": "your experience localization"
+    "ScopeType.UniverseLocalization": "your experience localization",
+    "ScopeType.Badge": "your badges"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.AccountSettings");

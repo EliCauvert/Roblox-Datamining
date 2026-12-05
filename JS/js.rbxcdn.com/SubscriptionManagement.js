@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "d72135f2e7030e7c0e15abc026fa127222573d16"
+            id: "8f4b8d862d54ef275efb16215e6fb0c897a0b63d"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "cc800ac5-e0ae-40e3-9a02-ce2cd5b9819c", e._sentryDebugIdIdentifier = "sentry-dbid-cc800ac5-e0ae-40e3-9a02-ce2cd5b9819c")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "7bf285a3-6a2f-4549-916d-a8592f35b438", e._sentryDebugIdIdentifier = "sentry-dbid-7bf285a3-6a2f-4549-916d-a8592f35b438")
     } catch (e) {}
 }(),
 function() {
@@ -1174,7 +1174,7 @@ function() {
                     }
                     return es(t, e), t
                 }(el(Error)),
-                eE = ((t7 = eE || {}).MISSING_MESSAGE = "MISSING_MESSAGE", t7.MISSING_FORMAT = "MISSING_FORMAT", t7.ENVIRONMENT_FALLBACK = "ENVIRONMENT_FALLBACK", t7.INSUFFICIENT_PATH = "INSUFFICIENT_PATH", t7.INVALID_MESSAGE = "INVALID_MESSAGE", t7.INVALID_KEY = "INVALID_KEY", t7.FORMATTING_ERROR = "FORMATTING_ERROR", t7);
+                eE = ((t8 = eE || {}).MISSING_MESSAGE = "MISSING_MESSAGE", t8.MISSING_FORMAT = "MISSING_FORMAT", t8.ENVIRONMENT_FALLBACK = "ENVIRONMENT_FALLBACK", t8.INSUFFICIENT_PATH = "INSUFFICIENT_PATH", t8.INVALID_MESSAGE = "INVALID_MESSAGE", t8.INVALID_KEY = "INVALID_KEY", t8.FORMATTING_ERROR = "FORMATTING_ERROR", t8);
 
             function eP() {
                 return {
@@ -1312,7 +1312,7 @@ function() {
                 var t = eL(e);
                 return t || {}
             }
-            var eU = ((t8 = {})[t8.EXPECT_ARGUMENT_CLOSING_BRACE = 1] = "EXPECT_ARGUMENT_CLOSING_BRACE", t8[t8.EMPTY_ARGUMENT = 2] = "EMPTY_ARGUMENT", t8[t8.MALFORMED_ARGUMENT = 3] = "MALFORMED_ARGUMENT", t8[t8.EXPECT_ARGUMENT_TYPE = 4] = "EXPECT_ARGUMENT_TYPE", t8[t8.INVALID_ARGUMENT_TYPE = 5] = "INVALID_ARGUMENT_TYPE", t8[t8.EXPECT_ARGUMENT_STYLE = 6] = "EXPECT_ARGUMENT_STYLE", t8[t8.INVALID_NUMBER_SKELETON = 7] = "INVALID_NUMBER_SKELETON", t8[t8.INVALID_DATE_TIME_SKELETON = 8] = "INVALID_DATE_TIME_SKELETON", t8[t8.EXPECT_NUMBER_SKELETON = 9] = "EXPECT_NUMBER_SKELETON", t8[t8.EXPECT_DATE_TIME_SKELETON = 10] = "EXPECT_DATE_TIME_SKELETON", t8[t8.UNCLOSED_QUOTE_IN_ARGUMENT_STYLE = 11] = "UNCLOSED_QUOTE_IN_ARGUMENT_STYLE", t8[t8.EXPECT_SELECT_ARGUMENT_OPTIONS = 12] = "EXPECT_SELECT_ARGUMENT_OPTIONS", t8[t8.EXPECT_PLURAL_ARGUMENT_OFFSET_VALUE = 13] = "EXPECT_PLURAL_ARGUMENT_OFFSET_VALUE", t8[t8.INVALID_PLURAL_ARGUMENT_OFFSET_VALUE = 14] = "INVALID_PLURAL_ARGUMENT_OFFSET_VALUE", t8[t8.EXPECT_SELECT_ARGUMENT_SELECTOR = 15] = "EXPECT_SELECT_ARGUMENT_SELECTOR", t8[t8.EXPECT_PLURAL_ARGUMENT_SELECTOR = 16] = "EXPECT_PLURAL_ARGUMENT_SELECTOR", t8[t8.EXPECT_SELECT_ARGUMENT_SELECTOR_FRAGMENT = 17] = "EXPECT_SELECT_ARGUMENT_SELECTOR_FRAGMENT", t8[t8.EXPECT_PLURAL_ARGUMENT_SELECTOR_FRAGMENT = 18] = "EXPECT_PLURAL_ARGUMENT_SELECTOR_FRAGMENT", t8[t8.INVALID_PLURAL_ARGUMENT_SELECTOR = 19] = "INVALID_PLURAL_ARGUMENT_SELECTOR", t8[t8.DUPLICATE_PLURAL_ARGUMENT_SELECTOR = 20] = "DUPLICATE_PLURAL_ARGUMENT_SELECTOR", t8[t8.DUPLICATE_SELECT_ARGUMENT_SELECTOR = 21] = "DUPLICATE_SELECT_ARGUMENT_SELECTOR", t8[t8.MISSING_OTHER_CLAUSE = 22] = "MISSING_OTHER_CLAUSE", t8[t8.INVALID_TAG = 23] = "INVALID_TAG", t8[t8.INVALID_TAG_NAME = 25] = "INVALID_TAG_NAME", t8[t8.UNMATCHED_CLOSING_TAG = 26] = "UNMATCHED_CLOSING_TAG", t8[t8.UNCLOSED_TAG = 27] = "UNCLOSED_TAG", t8);
+            var eU = ((t7 = {})[t7.EXPECT_ARGUMENT_CLOSING_BRACE = 1] = "EXPECT_ARGUMENT_CLOSING_BRACE", t7[t7.EMPTY_ARGUMENT = 2] = "EMPTY_ARGUMENT", t7[t7.MALFORMED_ARGUMENT = 3] = "MALFORMED_ARGUMENT", t7[t7.EXPECT_ARGUMENT_TYPE = 4] = "EXPECT_ARGUMENT_TYPE", t7[t7.INVALID_ARGUMENT_TYPE = 5] = "INVALID_ARGUMENT_TYPE", t7[t7.EXPECT_ARGUMENT_STYLE = 6] = "EXPECT_ARGUMENT_STYLE", t7[t7.INVALID_NUMBER_SKELETON = 7] = "INVALID_NUMBER_SKELETON", t7[t7.INVALID_DATE_TIME_SKELETON = 8] = "INVALID_DATE_TIME_SKELETON", t7[t7.EXPECT_NUMBER_SKELETON = 9] = "EXPECT_NUMBER_SKELETON", t7[t7.EXPECT_DATE_TIME_SKELETON = 10] = "EXPECT_DATE_TIME_SKELETON", t7[t7.UNCLOSED_QUOTE_IN_ARGUMENT_STYLE = 11] = "UNCLOSED_QUOTE_IN_ARGUMENT_STYLE", t7[t7.EXPECT_SELECT_ARGUMENT_OPTIONS = 12] = "EXPECT_SELECT_ARGUMENT_OPTIONS", t7[t7.EXPECT_PLURAL_ARGUMENT_OFFSET_VALUE = 13] = "EXPECT_PLURAL_ARGUMENT_OFFSET_VALUE", t7[t7.INVALID_PLURAL_ARGUMENT_OFFSET_VALUE = 14] = "INVALID_PLURAL_ARGUMENT_OFFSET_VALUE", t7[t7.EXPECT_SELECT_ARGUMENT_SELECTOR = 15] = "EXPECT_SELECT_ARGUMENT_SELECTOR", t7[t7.EXPECT_PLURAL_ARGUMENT_SELECTOR = 16] = "EXPECT_PLURAL_ARGUMENT_SELECTOR", t7[t7.EXPECT_SELECT_ARGUMENT_SELECTOR_FRAGMENT = 17] = "EXPECT_SELECT_ARGUMENT_SELECTOR_FRAGMENT", t7[t7.EXPECT_PLURAL_ARGUMENT_SELECTOR_FRAGMENT = 18] = "EXPECT_PLURAL_ARGUMENT_SELECTOR_FRAGMENT", t7[t7.INVALID_PLURAL_ARGUMENT_SELECTOR = 19] = "INVALID_PLURAL_ARGUMENT_SELECTOR", t7[t7.DUPLICATE_PLURAL_ARGUMENT_SELECTOR = 20] = "DUPLICATE_PLURAL_ARGUMENT_SELECTOR", t7[t7.DUPLICATE_SELECT_ARGUMENT_SELECTOR = 21] = "DUPLICATE_SELECT_ARGUMENT_SELECTOR", t7[t7.MISSING_OTHER_CLAUSE = 22] = "MISSING_OTHER_CLAUSE", t7[t7.INVALID_TAG = 23] = "INVALID_TAG", t7[t7.INVALID_TAG_NAME = 25] = "INVALID_TAG_NAME", t7[t7.UNMATCHED_CLOSING_TAG = 26] = "UNMATCHED_CLOSING_TAG", t7[t7.UNCLOSED_TAG = 27] = "UNCLOSED_TAG", t7);
 
             function eB(e) {
                 return !!(e && (void 0 === e ? "undefined" : (0, et._)(e)) === "object" && 0 === e.type)
@@ -2831,7 +2831,7 @@ function() {
                 }
             }, t9);
 
-            function e7() {
+            function e8() {
                 for (var e, t, n, r, i, a = arguments.length, o = Array(a), s = 0; s < a; s++) o[s] = arguments[s];
                 var u = Z(o, 4),
                     c = (u[0], u[1]),
@@ -2900,13 +2900,13 @@ function() {
                 return (0, B.isValidElement)(y) || Array.isArray(y) || "string" == typeof y ? y : String(y)
             }
 
-            function e8() {
+            function e7() {
                 for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
                 return t.filter(Boolean).join(".")
             }
 
             function e9(e) {
-                return e8(e.namespace, e.key)
+                return e7(e.namespace, e.key)
             }
 
             function te(e) {
@@ -2914,7 +2914,7 @@ function() {
             }
 
             function tt(e, t, n, r) {
-                var i = e8(r, n);
+                var i = e7(r, n);
                 if (!t) throw Error(i);
                 var a = t;
                 return n.split(".").forEach(function(t) {
@@ -2923,7 +2923,7 @@ function() {
                     a = n
                 }), a
             }
-            e7.raw = !0;
+            e8.raw = !0;
             var tn = {
                     second: 1,
                     seconds: 1,
@@ -3768,7 +3768,7 @@ function() {
                     }
                 };
             n(773);
-            var t7, t8, t9, ne, nt = function(e) {
+            var t8, t7, t9, ne, nt = function(e) {
                     return e.replace(/#.*$/, "").replace(/\?.*$/, "").replace(/\/\d+/, "/number")
                 },
                 nn = function(e, t) {
@@ -4722,8 +4722,8 @@ function() {
                     endTimestampMs: t.endTimestampMs
                 }
             }
-            var n7 = "Week",
-                n8 = "Month",
+            var n8 = "Week",
+                n7 = "Month",
                 n9 = "Year";
 
             function re(e, t) {
@@ -6102,76 +6102,82 @@ function() {
                 r$ = !1,
                 r0 = !1;
 
-            function r1(e, t) {
-                var n, r, i = e.map(function(e) {
-                        return {
-                            name: e.name,
-                            value: e.value,
-                            timestampMs: e.timestampMs,
-                            attributes: e.attributes
-                        }
-                    }),
-                    a = BigInt(Date.now());
-                !0 === t || r0 || "u" > typeof document && "hidden" === document.visibilityState ? (n = rX(rW(i.map(rK), [], a)).buffer, fetch("".concat(rC()).concat("/v1/events/single"), {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-protobuf"
-                    },
-                    body: n,
-                    credentials: "include",
-                    keepalive: !0
-                }).catch(rN)) : (r = rX(rW(i.map(rK), [], a)), tj(function() {
-                    var e, t, n, i, a, o, s, u, c, l, d, p, f;
-                    return tU(this, function(h) {
-                        switch (h.label) {
-                            case 0:
-                                if ("u" < typeof CompressionStream) return [2, {
-                                    body: r.buffer,
-                                    compressed: !1
-                                }];
-                                return (t = (e = new CompressionStream("gzip")).writable.getWriter()).write(r).catch(rN), t.close().catch(rN), n = [], [4, (i = e.readable.getReader()).read()];
-                            case 1:
-                                a = h.sent(), h.label = 2;
-                            case 2:
-                                if (a.done) return [3, 4];
-                                return n.push(a.value), [4, i.read()];
-                            case 3:
-                                return a = h.sent(), [3, 2];
-                            case 4:
-                                o = new Uint8Array(n.reduce(function(e, t) {
-                                    return e + t.length
-                                }, 0)), s = 0, u = !0, c = !1, l = void 0;
-                                try {
-                                    for (d = n[Symbol.iterator](); !(u = (p = d.next()).done); u = !0) f = p.value, o.set(f, s), s += f.length
-                                } catch (e) {
-                                    c = !0, l = e
-                                } finally {
-                                    try {
-                                        u || null == d.return || d.return()
-                                    } finally {
-                                        if (c) throw l
-                                    }
+            function r1(e, t, n) {
+                try {
+                    ! function(e, t) {
+                        var n, r, i = e.map(function(e) {
+                                return {
+                                    name: e.name,
+                                    value: e.value,
+                                    timestampMs: e.timestampMs,
+                                    attributes: e.attributes
                                 }
-                                return [2, {
-                                    body: o.buffer,
-                                    compressed: !0
-                                }]
-                        }
-                    })
-                })()).then(function(e) {
-                    var t = e.body,
-                        n = e.compressed,
-                        r = {
-                            "Content-Type": "application/x-protobuf"
-                        };
-                    return n && (r["Content-Encoding"] = "gzip"), fetch("".concat(rC()).concat("/v1/events/single"), {
-                        method: "POST",
-                        headers: r,
-                        body: t,
-                        credentials: "include",
-                        keepalive: !0
-                    })
-                }).catch(rN)
+                            }),
+                            a = BigInt(Date.now());
+                        !0 === t || r0 || "u" > typeof document && "hidden" === document.visibilityState ? (n = rX(rW(i.map(rK), [], a)).buffer, fetch("".concat(rC()).concat("/v1/events/single"), {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/x-protobuf"
+                            },
+                            body: n,
+                            credentials: "include",
+                            keepalive: !0
+                        }).catch(rN)) : (r = rX(rW(i.map(rK), [], a)), tj(function() {
+                            var e, t, n, i, a, o, s, u, c, l, d, p, f;
+                            return tU(this, function(h) {
+                                switch (h.label) {
+                                    case 0:
+                                        if ("u" < typeof CompressionStream) return [2, {
+                                            body: r.buffer,
+                                            compressed: !1
+                                        }];
+                                        return (t = (e = new CompressionStream("gzip")).writable.getWriter()).write(r).catch(rN), t.close().catch(rN), n = [], [4, (i = e.readable.getReader()).read()];
+                                    case 1:
+                                        a = h.sent(), h.label = 2;
+                                    case 2:
+                                        if (a.done) return [3, 4];
+                                        return n.push(a.value), [4, i.read()];
+                                    case 3:
+                                        return a = h.sent(), [3, 2];
+                                    case 4:
+                                        o = new Uint8Array(n.reduce(function(e, t) {
+                                            return e + t.length
+                                        }, 0)), s = 0, u = !0, c = !1, l = void 0;
+                                        try {
+                                            for (d = n[Symbol.iterator](); !(u = (p = d.next()).done); u = !0) f = p.value, o.set(f, s), s += f.length
+                                        } catch (e) {
+                                            c = !0, l = e
+                                        } finally {
+                                            try {
+                                                u || null == d.return || d.return()
+                                            } finally {
+                                                if (c) throw l
+                                            }
+                                        }
+                                        return [2, {
+                                            body: o.buffer,
+                                            compressed: !0
+                                        }]
+                                }
+                            })
+                        })()).then(function(e) {
+                            var t = e.body,
+                                n = e.compressed,
+                                r = {
+                                    "Content-Type": "application/x-protobuf"
+                                };
+                            return n && (r["Content-Encoding"] = "gzip"), fetch("".concat(rC()).concat("/v1/events/single"), {
+                                method: "POST",
+                                headers: r,
+                                body: t,
+                                credentials: "include",
+                                keepalive: !0
+                            })
+                        }).catch(rN)
+                    }(e, n)
+                } catch (e) {
+                    t(e)
+                }
             }
 
             function r2() {
@@ -6180,8 +6186,11 @@ function() {
                     n = void 0;
                 try {
                     for (var r, i = rJ[Symbol.iterator](); !(e = (r = i.next()).done); e = !0) {
-                        var a = r.value.splice(0);
-                        0 !== a.length && r1(a, !0)
+                        var a = r.value,
+                            o = a.items,
+                            s = a.onFlushError,
+                            u = o.splice(0);
+                        0 !== u.length && r1(u, s, !0)
                     }
                 } catch (e) {
                     t = !0, n = e
@@ -6199,20 +6208,34 @@ function() {
                     o = null != (r = null == t ? void 0 : t.batchIntervalMs) ? r : 250;
 
                 function s(e, n) {
-                    (null == t ? void 0 : t.onError) ? t.onError(e, n): console.error(e, n)
+                    if (null == t ? void 0 : t.onError) try {
+                        t.onError(e, n)
+                    } catch (t) {
+                        console.error(e, n, t)
+                    } else console.error(e, n)
                 }
                 if (!rZ(e)) return s('@rbx/web-telemetry: invalid featureName "'.concat(e, '"'), {
                         name: e
                     }),
                     function() {};
-                var u = [];
-                return rJ.push(u), r$ || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
+                if ("function" != typeof BigInt) return function() {};
+
+                function u(t) {
+                    s("@rbx/web-telemetry: failed to send counters: ".concat(String(t)), {
+                        name: e
+                    })
+                }
+                var c = [];
+                return rJ.push({
+                        items: c,
+                        onFlushError: u
+                    }), r$ || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
                         "hidden" === document.visibilityState && r2()
                     }), "u" > typeof window && window.addEventListener("beforeunload", function() {
                         r0 = !0, r2()
                     }), r$ = !0),
                     function(t, n, r) {
-                        var c = "".concat(e, "_").concat(t);
+                        var l = "".concat(e, "_").concat(t);
                         if (! function(e, t) {
                                 if (!rZ(e)) return !1;
                                 if (t) {
@@ -6235,23 +6258,23 @@ function() {
                                     }
                                 }
                                 return !0
-                            }(c, n)) return void s("@rbx/web-telemetry: invalid event name or attribute key", {
+                            }(l, n)) return void s("@rbx/web-telemetry: invalid event name or attribute key", {
                             name: t,
                             attributes: n
                         });
-                        var l = null != r ? r : 1;
-                        if (!Number.isFinite(l)) return void s("@rbx/web-telemetry: value must be a finite number", {
+                        var d = null != r ? r : 1;
+                        if (!Number.isFinite(d)) return void s("@rbx/web-telemetry: value must be a finite number", {
                             name: t,
                             attributes: n
                         });
-                        var d = n && Object.keys(n).length > 0 ? n : void 0;
-                        u.push({
-                            name: c,
-                            attributes: d,
-                            value: l,
+                        var p = n && Object.keys(n).length > 0 ? n : void 0;
+                        c.push({
+                            name: l,
+                            attributes: p,
+                            value: d,
                             timestampMs: BigInt(Date.now())
-                        }), u.length >= a ? (void 0 !== i && (clearTimeout(i), i = void 0), r1(u.splice(0, a))) : void 0 === i && (i = setTimeout(function() {
-                            for (i = void 0; u.length > 0;) r1(u.splice(0, a))
+                        }), c.length >= a ? (void 0 !== i && (clearTimeout(i), i = void 0), r1(c.splice(0, a), u)) : void 0 === i && (i = setTimeout(function() {
+                            for (i = void 0; c.length > 0;) r1(c.splice(0, a), u)
                         }, o))
                     }
             }
@@ -6348,11 +6371,11 @@ function() {
                         })
                     })()
                 },
-                r7 = new rd(new nY({
+                r8 = new rd(new nY({
                     basePath: "".concat(G.EnvironmentUrls.apiGatewayUrl, "/subscriptions"),
                     credentials: "include"
                 })),
-                r8 = function(e) {
+                r7 = function(e) {
                     return tj(function() {
                         var t, n;
                         return tU(this, function(r) {
@@ -6362,7 +6385,7 @@ function() {
                                         productType: e
                                     }), r.label = 1;
                                 case 1:
-                                    return r.trys.push([1, 3, , 4]), [4, r7.subscriptionsV2ListSubscriptions({
+                                    return r.trys.push([1, 3, , 4]), [4, r8.subscriptionsV2ListSubscriptions({
                                         productType: e,
                                         expirationTimestampMsStart: Date.now(),
                                         resultsPerPage: 100
@@ -6622,21 +6645,21 @@ function() {
                         }
                     }), T)
                 });
-            z(N = {}, n2.toLowerCase(), n2), z(N, "robloxplus", n2), z(N, n1.toLowerCase(), n1), z(I = {}, n7, "Weekly"), z(I, n8, "Monthly"), z(I, n9, "Yearly"), z(k = {}, n7, "Label.DurationTitleWeekly"), z(k, n8, "Label.DurationTitle"), z(k, n9, "Label.DurationTitleYearly");
-            var iD = (z(D = {}, n7, {
+            z(N = {}, n2.toLowerCase(), n2), z(N, "robloxplus", n2), z(N, n1.toLowerCase(), n1), z(I = {}, n8, "Weekly"), z(I, n7, "Monthly"), z(I, n9, "Yearly"), z(k = {}, n8, "Label.DurationTitleWeekly"), z(k, n7, "Label.DurationTitle"), z(k, n9, "Label.DurationTitleYearly");
+            var iD = (z(D = {}, n8, {
                 singular: "Label.SubscriptionPeriodWeek",
                 plural: "Label.SubscriptionPeriodWeeks"
-            }), z(D, n8, {
+            }), z(D, n7, {
                 singular: "Label.SubscriptionPeriodMonth",
                 plural: "Label.SubscriptionPeriodMonths"
             }), z(D, n9, {
                 singular: "Label.SubscriptionPeriodYear",
                 plural: "Label.SubscriptionPeriodYears"
             }), D);
-            z(A = {}, n7, {
+            z(A = {}, n8, {
                 singular: "label.week",
                 plural: "label.weeks"
-            }), z(A, n8, {
+            }), z(A, n7, {
                 singular: "Label.month",
                 plural: "Label.months"
             }), z(A, n9, {
@@ -7059,7 +7082,7 @@ function() {
                         })
                     })
                 },
-                i7 = function(e) {
+                i8 = function(e) {
                     var t = e.privateServer,
                         n = e.isPriceLoading,
                         r = e.onClick,
@@ -7119,7 +7142,7 @@ function() {
                         })]
                     })
                 },
-                i8 = function(e) {
+                i7 = function(e) {
                     var t = e.premiumSubscription,
                         n = e.subscriptionList,
                         r = e.emptyText,
@@ -7135,7 +7158,7 @@ function() {
                             var e = function(e) {
                                     if (e.type === rf.PRIVATE_SERVER) {
                                         var t = e.privateServer;
-                                        return t ? (0, U.jsx)(i7, {
+                                        return t ? (0, U.jsx)(i8, {
                                             privateServer: t,
                                             isPriceLoading: l,
                                             onClick: u ? function() {
@@ -7274,7 +7297,7 @@ function() {
                                 }
                             }
                         }, [t])),
-                        u = (null == a || null == (n = a.freeTrialOffer) ? void 0 : n.periodType) === n7 ? 60 + 7 * a.freeTrialOffer.duration : 60,
+                        u = (null == a || null == (n = a.freeTrialOffer) ? void 0 : n.periodType) === n8 ? 60 + 7 * a.freeTrialOffer.duration : 60,
                         c = (0, B.useMemo)(function() {
                             var e;
                             return null == (e = r.virtualTransactionDiscounts) ? void 0 : e.find(function(e) {
@@ -8117,19 +8140,19 @@ function() {
                     right: 0,
                     gap: 0
                 },
-                a7 = function(e) {
+                a8 = function(e) {
                     return parseInt(e || "", 10) || 0
                 },
-                a8 = function(e) {
+                a7 = function(e) {
                     var t = window.getComputedStyle(document.body),
                         n = t["padding" === e ? "paddingLeft" : "marginLeft"],
                         r = t["padding" === e ? "paddingTop" : "marginTop"],
                         i = t["padding" === e ? "paddingRight" : "marginRight"];
-                    return [a7(n), a7(r), a7(i)]
+                    return [a8(n), a8(r), a8(i)]
                 },
                 a9 = function(e) {
                     if (void 0 === e && (e = "margin"), "u" < typeof window) return a6;
-                    var t = a8(e),
+                    var t = a7(e),
                         n = document.documentElement.clientWidth,
                         r = window.innerWidth;
                     return {
@@ -8764,10 +8787,10 @@ function() {
                         n && r && (document.getElementById(n) || console.warn(i))
                     }, [i, t, n]), null
                 },
-                o7 = Symbol("radix.slottable");
+                o8 = Symbol("radix.slottable");
 
-            function o8(e) {
-                return B.isValidElement(e) && "function" == typeof e.type && "__radixId" in e.type && e.type.__radixId === o7
+            function o7(e) {
+                return B.isValidElement(e) && "function" == typeof e.type && "__radixId" in e.type && e.type.__radixId === o8
             }
             var o9 = ["a", "button", "div", "form", "h2", "h3", "img", "input", "label", "li", "nav", "ol", "p", "select", "span", "svg", "ul"].reduce(function(e, t) {
                     var n, r, i, a, o, s = (n = i = "Primitive.".concat(t), (r = B.forwardRef(function(e, t) {
@@ -8795,7 +8818,7 @@ function() {
                             var n = e.children,
                                 r = eC(e, ["children"]),
                                 i = B.Children.toArray(n),
-                                o = i.find(o8);
+                                o = i.find(o7);
                             if (o) {
                                 var s = o.props.children,
                                     u = i.map(function(e) {
@@ -9168,8 +9191,8 @@ function() {
                                         m = h
                                     }
                                     try {
-                                        var g, y = e8(u, e);
-                                        return e7(y, m, i ? (g = {}, Object.keys(i).forEach(function(e) {
+                                        var g, y = e7(u, e);
+                                        return e8(y, m, i ? (g = {}, Object.keys(i).forEach(function(e) {
                                             var t, n = 0,
                                                 r = i[e];
                                             t = "function" == typeof r ? function(t) {
@@ -10342,8 +10365,8 @@ function() {
                     }
                 },
                 s6 = /[yYQqMLwIdDecihHKkms]o|(\w)\1*|''|'(''|[^'])+('|$)|./g,
-                s7 = /P+p+|P+|p+|''|'(''|[^'])+('|$)|./g,
-                s8 = /^'([^]*?)'?$/,
+                s8 = /P+p+|P+|p+|''|'(''|[^'])+('|$)|./g,
+                s7 = /^'([^]*?)'?$/,
                 s9 = /''/g,
                 ue = /[a-zA-Z]/;
 
@@ -10371,14 +10394,14 @@ function() {
                         locale: P,
                         _originalDate: T
                     };
-                return E.match(s7).map(function(e) {
+                return E.match(s8).map(function(e) {
                     var t = e[0];
                     return "p" === t || "P" === t ? (0, sY[t])(e, P.formatLong) : e
                 }).join("").match(s6).map(function(r) {
                     if ("''" === r) return "'";
                     var i, a, o = r[0];
                     if ("'" === o) {
-                        return (a = (i = r).match(s8)) ? a[1].replace(s9, "'") : i
+                        return (a = (i = r).match(s7)) ? a[1].replace(s9, "'") : i
                     }
                     var s = sG[o];
                     if (s) return !(null != n && n.useAdditionalWeekYearTokens) && sZ(r) && sJ(r, t, String(e)), !(null != n && n.useAdditionalDayOfYearTokens) && sQ(r) && sJ(r, t, String(e)), s(N, r, P.localize, I);
@@ -11073,7 +11096,7 @@ function() {
                         })]
                     })
                 },
-                u7 = function(e) {
+                u8 = function(e) {
                     var t = e.className,
                         n = e.subscription,
                         r = e.onResubscribe,
@@ -11267,7 +11290,7 @@ function() {
                         })]
                     })
                 },
-                u8 = {
+                u7 = {
                     Large: "size-1200",
                     Medium: "size-1000",
                     Small: "size-800",
@@ -11372,7 +11395,7 @@ function() {
                         E = eC(i, ["className", "icon", "ariaLabel", "isDisabled", "isCircular", "isSelected", "size", "variant", "iconColor", "asChild", "children"]),
                         P = Z(a, 1)[0];
                     n = l ? cn[v] : void 0 !== p && p ? cr[v] : ct[v];
-                    var S = il("foundation-web-icon-button", l ? iv : [ih, "cursor-pointer"], "relative flex items-center justify-center padding-none stroke-none select-none", u8[h], ce[h][void 0 !== d && d ? "circular" : "square"], n, o),
+                    var S = il("foundation-web-icon-button", l ? iv : [ih, "cursor-pointer"], "relative flex items-center justify-center padding-none stroke-none select-none", u7[h], ce[h][void 0 !== d && d ? "circular" : "square"], n, o),
                         x = H().createElement(H().Fragment, null, H().createElement(im, null), H().createElement("span", {
                             className: il("icon", s, u9[h], l ? ca[g][v] : ci[g][v])
                         }));
@@ -12606,7 +12629,7 @@ function() {
                                 })]
                             }), (0, U.jsx)("div", {
                                 className: "margin-top-[16px] height-fit justify-self-start empty:hidden [grid-column:1/3]",
-                                children: iF(n.renewal, n.expiration) ? !T && (0, U.jsx)(u7, {
+                                children: iF(n.renewal, n.expiration) ? !T && (0, U.jsx)(u8, {
                                     subscription: n,
                                     onResubscribe: function() {
                                         return o ? o(r, !1, n.subscriptionTargetKey) : void 0
@@ -12927,7 +12950,7 @@ function() {
                 })(e, t)
             }
 
-            function c7(e, t) {
+            function c8(e, t) {
                 if ("function" != typeof t && null !== t) throw TypeError("Super expression must either be null or a function");
                 e.prototype = Object.create(t && t.prototype, {
                     constructor: {
@@ -12940,8 +12963,8 @@ function() {
                 }), t && c6(e, t)
             }
 
-            function c8(e) {
-                return (c8 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function(e) {
+            function c7(e) {
+                return (c7 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function(e) {
                     return e.__proto__ || Object.getPrototypeOf(e)
                 })(e)
             }
@@ -12958,8 +12981,8 @@ function() {
             function le(e) {
                 var t = c9();
                 return function() {
-                    var n, r = c8(e);
-                    n = t ? Reflect.construct(r, arguments, c8(this).constructor) : r.apply(this, arguments);
+                    var n, r = c7(e);
+                    n = t ? Reflect.construct(r, arguments, c7(this).constructor) : r.apply(this, arguments);
                     if (n && ("object" == sx(n) || "function" == typeof n)) return n;
                     if (void 0 !== n) throw TypeError("Derived constructors may only return object or undefined");
                     return c5(this)
@@ -13020,7 +13043,7 @@ function() {
                     }]), e
                 }(),
                 ls = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n(e, r, i, a, o) {
@@ -13040,7 +13063,7 @@ function() {
                     }]), n
                 }(lo),
                 lu = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13079,7 +13102,7 @@ function() {
                     }]), e
                 }(),
                 ll = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13232,7 +13255,7 @@ function() {
                 return e % 400 == 0 || e % 4 == 0 && e % 100 != 0
             }
             var lG = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13280,7 +13303,7 @@ function() {
                     }]), n
                 }(lc),
                 lq = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13328,7 +13351,7 @@ function() {
                     }]), n
                 }(lc),
                 lz = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13351,7 +13374,7 @@ function() {
                     }]), n
                 }(lc),
                 lY = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13373,7 +13396,7 @@ function() {
                     }]), n
                 }(lc),
                 lK = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13432,7 +13455,7 @@ function() {
                     }]), n
                 }(lc),
                 lW = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13491,7 +13514,7 @@ function() {
                     }]), n
                 }(lc),
                 lX = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13554,7 +13577,7 @@ function() {
                     }]), n
                 }(lc),
                 lQ = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13617,7 +13640,7 @@ function() {
                     }]), n
                 }(lc),
                 lZ = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13659,7 +13682,7 @@ function() {
                     }]), n
                 }(lc),
                 lJ = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13703,7 +13726,7 @@ function() {
                 l$ = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
                 l0 = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
                 l1 = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13741,7 +13764,7 @@ function() {
                     }]), n
                 }(lc),
                 l2 = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13788,7 +13811,7 @@ function() {
                 return p.setUTCDate(p.getUTCDate() + h), p
             }
             var l3 = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13856,7 +13879,7 @@ function() {
                     }]), n
                 }(lc),
                 l5 = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -13933,7 +13956,7 @@ function() {
                     }]), n
                 }(lc),
                 l6 = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14009,8 +14032,8 @@ function() {
                         }
                     }]), n
                 }(lc),
-                l7 = function(e) {
-                    c7(n, e);
+                l8 = function(e) {
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14092,8 +14115,8 @@ function() {
                         }
                     }]), n
                 }(lc),
-                l8 = function(e) {
-                    c7(n, e);
+                l7 = function(e) {
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14142,7 +14165,7 @@ function() {
                     }]), n
                 }(lc),
                 l9 = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14191,7 +14214,7 @@ function() {
                     }]), n
                 }(lc),
                 de = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14240,7 +14263,7 @@ function() {
                     }]), n
                 }(lc),
                 dt = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14277,7 +14300,7 @@ function() {
                     }]), n
                 }(lc),
                 dn = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14313,7 +14336,7 @@ function() {
                     }]), n
                 }(lc),
                 dr = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14349,7 +14372,7 @@ function() {
                     }]), n
                 }(lc),
                 di = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14385,7 +14408,7 @@ function() {
                     }]), n
                 }(lc),
                 da = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14421,7 +14444,7 @@ function() {
                     }]), n
                 }(lc),
                 ds = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14457,7 +14480,7 @@ function() {
                     }]), n
                 }(lc),
                 du = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14481,7 +14504,7 @@ function() {
                     }]), n
                 }(lc),
                 dc = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14514,7 +14537,7 @@ function() {
                     }]), n
                 }(lc),
                 dl = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14547,7 +14570,7 @@ function() {
                     }]), n
                 }(lc),
                 dd = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14571,7 +14594,7 @@ function() {
                     }]), n
                 }(lc),
                 dp = function(e) {
-                    c7(n, e);
+                    c8(n, e);
                     var t = le(n);
 
                     function n() {
@@ -14611,8 +14634,8 @@ function() {
                     E: new l3,
                     e: new l5,
                     c: new l6,
-                    i: new l7,
-                    a: new l8,
+                    i: new l8,
+                    a: new l7,
                     b: new l9,
                     B: new de,
                     h: new dt,
@@ -15996,7 +16019,7 @@ function() {
                                 devSubs: l,
                                 v1RobloxOwnedSubs: d
                             }
-                        }), Promise.all([r8(n2), r8(n1), r8(n4)]).then(function(e) {
+                        }), Promise.all([r7(n2), r7(n1), r7(n4)]).then(function(e) {
                             var t, n, r, i, a, o = Z(e, 3),
                                 s = o[0],
                                 u = o[1],
@@ -16013,14 +16036,14 @@ function() {
                                 return tU(this, function(n) {
                                     switch (n.label) {
                                         case 0:
-                                            return n.trys.push([0, 2, , 3]), [4, r7.subscriptionsV2ListAvailableSubscriptionProducts({
+                                            return n.trys.push([0, 2, , 3]), [4, r8.subscriptionsV2ListAvailableSubscriptionProducts({
                                                 productType: n2,
                                                 includePurchased: !0,
                                                 grantType: "FaeFreeTrial"
                                             })];
                                         case 1:
                                             return [2, null != (e = null == (t = n.sent().products.find(function(e) {
-                                                return e.periodType === n7
+                                                return e.periodType === n8
                                             })) ? void 0 : t.productKey.id) ? e : null];
                                         case 2:
                                             return n.sent(), [2, null];
@@ -16125,7 +16148,7 @@ function() {
                                                                         return e.filter(function(e) {
                                                                             return e.subscriptionTargetKey.startsWith("EXP")
                                                                         })
-                                                                    }), Promise.all([r8(n2), r8(n1), r8("RobuxSubscription")])])];
+                                                                    }), Promise.all([r7(n2), r7(n1), r7("RobuxSubscription")])])];
                                                                 case 1:
                                                                     return t = (e = Z.apply(void 0, [s.sent(), 2]))[0], r = (n = Z(e[1], 3))[0], i = n[1], o = n[2], a(ec(ec(t).concat(ec(r.map(ia)))).concat(ec(i.map(ia)), ec(o.map(ia)))), [4, eC.invalidateQueries({
                                                                         queryKey: dL()
@@ -16155,7 +16178,7 @@ function() {
                                                 case 2:
                                                     t = !0, o.label = 3;
                                                 case 3:
-                                                    return o.trys.push([3, 7, 8, 9]), [4, r8(n2)];
+                                                    return o.trys.push([3, 7, 8, 9]), [4, r7(n2)];
                                                 case 4:
                                                     if (!(i = o.sent().map(ia).find(function(e) {
                                                             return e.subscriptionTargetKey === ep
@@ -16288,7 +16311,7 @@ function() {
                                 children: x("Heading.Subscriptions.Active", {
                                     activeNumber: s.length + +!!t
                                 })
-                            }), (0, U.jsx)(i8, {
+                            }), (0, U.jsx)(i7, {
                                 premiumSubscription: ez ? null : t,
                                 subscriptionList: s,
                                 emptyText: x("Description.Subscriptions.NoActive"),
@@ -16413,4 +16436,4 @@ function() {
             })
         }()
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "SubscriptionManagement");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/subscriptionManagement-38711f4615de60c9.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/subscriptionManagement-431e6a10e5812fc5.js.map

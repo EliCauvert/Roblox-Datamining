@@ -11,7 +11,16 @@
 .thumbnail-2d-container.thumbnail-2d-loading {
     width: 100%;
     height: 100%;
-    display: block
+    display: block;
+    position: relative
+}
+
+.thumbnail-2d-loading>.thumbnail-2d-skeleton {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0
 }
 
 .thumbnail-2d-container img {
