@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "4255a8f3-3062-dd89-a483-e106acac3b46")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "50ae50da-c306-4bd8-7d0b-81d7e04a4c53")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 649499, e => {
@@ -186,12 +186,12 @@
             pathPattern: /\/analytics\/text-to-speech/,
             title: (0, t.Q)("Heading.TextToSpeech", a.f.Navigation)
         },
-        b = {
+        P = {
             path: "/analytics/video-service",
             pathPattern: /\/analytics\/video-service/,
             title: (0, t.Q)("Heading.VideoService", a.f.Navigation)
         },
-        P = {
+        b = {
             path: "/analytics/badge-service",
             pathPattern: /\/analytics\/badge-service/,
             title: (0, t.Q)("Heading.BadgeService", a.f.Navigation)
@@ -402,8 +402,8 @@
             titleOverrideForIAM2: (0, t.Q)("Heading.AvatarCreationTokens", a.f.Navigation),
             group: n
         },
-        es = [R, M, Q, E, n, s, o, c, l, u, d, p, h, g, f, m, v, y, b, P, ei, w, x, C, A, k, I, N, S, j, T, U, D, G, H, F, J, W, Y, q, O, z, B, X, K, ee, et, i, r, $, Z, ea, en, _, V, L, er];
-    e.s(["Q3", 0, W, "l9", 0, Y, "g1", 0, V, "PS", 0, _, "rf", 0, L, "ib", 0, i, "xG", 0, J, "gX", 0, I, "kg", 0, er, "md", 0, P, "is", 0, x, "DH", 0, K, "nu", 0, O, "m2", 0, z, "aQ", 0, A, "c3", 0, et, "dX", 0, H, "Np", 0, F, "jc", 0, g, "P_", 0, Q, "Pu", 0, k, "th", 0, w, "bw", 0, $, "Ap", 0, r, "Iv", 0, G, "Iw", 0, q, "p_", 0, ei, "jY", 0, f, "Kh", 0, u, "j$", 0, c, "uv", 0, s, "fX", 0, o, "Em", 0, X, "Bt", 0, p, "Vs", 0, m, "du", 0, n, "rJ", 0, en, "Xe", 0, C, "IQ", 0, h, "pj", 0, Z, "vH", 0, N, "Ya", 0, S, "kL", 0, T, "e_", 0, U, "rS", 0, j, "ko", 0, D, "bm", 0, E, "jd", 0, ee, "k7", 0, v, "t", 0, d, "Cu", 0, y, "FO", 0, M, "N$", 0, R, "D2", 0, b, "xL", 0, function(e) {
+        es = [R, M, Q, E, n, s, o, c, l, u, d, p, h, g, f, m, v, y, P, b, ei, w, x, C, A, k, I, N, S, j, T, U, D, G, H, F, J, W, Y, q, O, z, B, X, K, ee, et, i, r, $, Z, ea, en, _, V, L, er];
+    e.s(["Q3", 0, W, "l9", 0, Y, "g1", 0, V, "PS", 0, _, "rf", 0, L, "ib", 0, i, "xG", 0, J, "gX", 0, I, "kg", 0, er, "md", 0, b, "is", 0, x, "DH", 0, K, "nu", 0, O, "m2", 0, z, "aQ", 0, A, "c3", 0, et, "dX", 0, H, "Np", 0, F, "jc", 0, g, "P_", 0, Q, "Pu", 0, k, "th", 0, w, "bw", 0, $, "Ap", 0, r, "Iv", 0, G, "Iw", 0, q, "p_", 0, ei, "jY", 0, f, "Kh", 0, u, "j$", 0, c, "uv", 0, s, "fX", 0, o, "Em", 0, X, "Bt", 0, p, "Vs", 0, m, "du", 0, n, "rJ", 0, en, "Xe", 0, C, "IQ", 0, h, "pj", 0, Z, "vH", 0, N, "Ya", 0, S, "kL", 0, T, "e_", 0, U, "rS", 0, j, "ko", 0, D, "bm", 0, E, "jd", 0, ee, "k7", 0, v, "t", 0, d, "Cu", 0, y, "FO", 0, M, "N$", 0, R, "D2", 0, P, "xL", 0, function(e) {
         return es.find(t => t.pathPattern.test(e))
     }])
 }, 894854, e => {
@@ -799,7 +799,7 @@
                 credentials: "include",
                 enableMrRouter: !0
             })), v.set(e, t)), t
-        }, b = async e => {
+        }, P = async e => {
             let t = y(e);
             try {
                 await t.userSettingsApiSetGlobalPrivacyControl()
@@ -809,7 +809,7 @@
                     cause: t
                 })
             }
-        }, P = async e => {
+        }, b = async e => {
             let t = y(e);
             try {
                 return await t.userSettingsApiGet({
@@ -950,13 +950,13 @@
                 user: g
             } = (0, G.f)(), f = !!g, m = null != (n = null == c ? void 0 : c.isAdsSellShareDataEnabled) && n, v = null != (i = null == c ? void 0 : c.canUserManageAdsSettings) && i, y = (0, a.useCallback)(e => {
                 window.location.pathname.includes("/my/account") && (e.preventDefault(), window.location.href = p)
-            }, [p]), b = (0, a.useCallback)(e => (0, t.jsx)(k.f, {
+            }, [p]), P = (0, a.useCallback)(e => (0, t.jsx)(k.f, {
                 href: "https://en.help.roblox.com/hc/articles/28943243301780",
                 target: "_blank",
                 rel: "noreferrer",
                 className: h,
                 children: e
-            }), [h]), P = (0, a.useCallback)(e => (0, t.jsx)(k.f, {
+            }), [h]), b = (0, a.useCallback)(e => (0, t.jsx)(k.f, {
                 href: p,
                 className: h,
                 onClick: y,
@@ -994,24 +994,24 @@
                                 let e = [{
                                         opening: "aTagStart",
                                         closing: "aTagEnd",
-                                        content: b
+                                        content: P
                                     }],
                                     t = {
                                         lineBreak: w
                                     };
                                 return o.isGpcDetected ? m ? u(R, e, t) : u(Q, e, t) : u(F, e, t)
                             }
-                            if (!o.isGpcDetected) return v ? x("Body.GpcMissingSettingEligible", P) : u(F, [{
+                            if (!o.isGpcDetected) return v ? x("Body.GpcMissingSettingEligible", b) : u(F, [{
                                 opening: "aTagStart",
                                 closing: "aTagEnd",
-                                content: b
+                                content: P
                             }], {
                                 lineBreak: w
                             });
-                            if (m) return v ? x("Body.GpcDetectedSettingEnabledEligible", P) : u(R, [{
+                            if (m) return v ? x("Body.GpcDetectedSettingEnabledEligible", b) : u(R, [{
                                 opening: "aTagStart",
                                 closing: "aTagEnd",
-                                content: b
+                                content: P
                             }], {
                                 lineBreak: w
                             });
@@ -1019,7 +1019,7 @@
                                 tags: [{
                                     opening: "aTagWithHref",
                                     closing: "aTagEnd",
-                                    content: P
+                                    content: b
                                 }],
                                 args: {
                                     lineBreak: w
@@ -1028,15 +1028,15 @@
                                 tags: [{
                                     opening: "aTagStart",
                                     closing: "aTagEnd",
-                                    content: b
+                                    content: P
                                 }],
                                 args: {
                                     lineBreak: w
                                 }
                             };
-                            if ("signal-with-changes" === o.scenario) return v ? x(M, P) : u(Q, e.tags, e.args);
+                            if ("signal-with-changes" === o.scenario) return v ? x(M, b) : u(Q, e.tags, e.args);
                             let t = v ? M : Q;
-                            return v ? x(t, P) : u(t, e.tags, e.args)
+                            return v ? x(t, b) : u(t, e.tags, e.args)
                         })()
                     })]
                 }), (0, t.jsx)(r.c, {
@@ -1136,7 +1136,7 @@
                             {
                                 isGpcDetected: l
                             } = c;
-                        o && l && await b(n);
+                        o && l && await P(n);
                         let u = !1;
                         if (o) try {
                             let {
@@ -1148,7 +1148,7 @@
                         }
                         let d = !1;
                         if (o) try {
-                            let e = await P(n);
+                            let e = await b(n);
                             d = "Enabled" === e.allowSellShareData
                         } catch (e) {
                             console.error("Failed to get user settings:", e)
@@ -1211,7 +1211,7 @@
                     color: "secondary",
                     component: "span",
                     children: [q, (0, t.jsx)("img", {
-                        src: "".concat("https://assets.create.roblox.com/dcb3a23f9feb4ce9ef8bd851bdd04aede637042c/assets", "/navigation/privacy_icon.png"),
+                        src: "".concat("https://assets.create.roblox.com/29730d3c25e03b8167e735c1928bd6f41fad29b9/assets", "/navigation/privacy_icon.png"),
                         alt: "",
                         style: {
                             marginLeft: "8px",
@@ -1282,5 +1282,5 @@
     e.s(["Y", 0, e => e.includes("/observability/server-management"), "E", 0, n])
 }]);
 
-//# debugId=4255a8f3-3062-dd89-a483-e106acac3b46
-//# sourceMappingURL=1596easz8u2l3.js.map
+//# debugId=50ae50da-c306-4bd8-7d0b-81d7e04a4c53
+//# sourceMappingURL=35ikipiyr0lwa.js.map
