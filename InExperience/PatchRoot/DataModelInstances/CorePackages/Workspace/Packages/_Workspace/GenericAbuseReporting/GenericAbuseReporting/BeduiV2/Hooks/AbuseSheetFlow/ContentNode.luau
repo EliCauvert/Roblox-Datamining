@@ -8,37 +8,20 @@ local ConfirmationNodeModule = require(GenericAbuseReporting.BeduiV2.Components.
 local ListNodeV2Module = require(GenericAbuseReporting.BeduiV2.Components.Nodes.ListNodeV2)
 local ParagraphNodeModule = require(GenericAbuseReporting.BeduiV2.Components.Nodes.ParagraphNode)
 local ReviewNodeModule = require(GenericAbuseReporting.BeduiV2.Components.Nodes.ReviewNode)
-local TabListNodeModule = require(GenericAbuseReporting.BeduiV2.Components.Nodes.TabListNode)
 local TelemetryEventType = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService).TelemetryEventType
 local UseAbuseReportAnalyticsFunction = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).useAbuseReportAnalytics
 local FFlagSupportSubmissionOnAllReportNodes = require(Parent.SharedFlags).FFlagSupportSubmissionOnAllReportNodes
 local FFlagAbuseReportInExpPlayerListV3 = require(Parent.SharedFlags).FFlagAbuseReportInExpPlayerListV3
 local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
-local FFlagAbuseReportListTabsV6Module = require(GenericAbuseReporting.Flags.FFlagAbuseReportListTabsV6)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseAbuseReportAnalyticsFunction (copy), ReactModule (copy), ListNodeV2Module (copy), DashModule (copy), FFlagAbuseReportListTabsV6Module (copy), TabListNodeModule (copy), CommentNodeModule (copy), ConfirmationNodeModule (copy), FFlagSupportSubmissionOnAllReportNodes (copy), ParagraphNodeModule (copy), ReviewNodeModule (copy), GenericAbuseReporting (copy), FFlagAbuseReportInExpPlayerListV3 (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy)
+	-- upvalues: UseAbuseReportAnalyticsFunction (copy), ReactModule (copy), ListNodeV2Module (copy), DashModule (copy), CommentNodeModule (copy), ConfirmationNodeModule (copy), FFlagSupportSubmissionOnAllReportNodes (copy), ParagraphNodeModule (copy), ReviewNodeModule (copy), GenericAbuseReporting (copy), FFlagAbuseReportInExpPlayerListV3 (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy)
 	local SendEventFunction: (any) -> () = UseAbuseReportAnalyticsFunction().sendEvent
 	
 	if p1.node.type == "list" then
 		local StoreEntry = if p1.store then p1.store[p1.node.storeAs] else nil
 		
 		return ReactModule.createElement(ListNodeV2Module, DashModule.join(p1.node, {
-			initialValue = if type(StoreEntry) == "table" then StoreEntry.id else nil,
-			isSubmitting = p1.isSubmitting,
-			onNext = function(_, p2)
-				-- upvalues: p1 (copy)
-				if p1.onNext then
-					p1.onNext({
-						store = if p1.node.storeAs then { [p1.node.storeAs] = p2 } else {}
-					})
-				end
-			end
-		}))
-	elseif FFlagAbuseReportListTabsV6Module and p1.node.type == "tabList" then
-		local StoreEntry = if p1.store then p1.store[p1.node.storeAs] else nil
-		
-		return ReactModule.createElement(TabListNodeModule, DashModule.join(p1.node, {
 			initialValue = if type(StoreEntry) == "table" then StoreEntry.id else nil,
 			isSubmitting = p1.isSubmitting,
 			onNext = function(_, p2)

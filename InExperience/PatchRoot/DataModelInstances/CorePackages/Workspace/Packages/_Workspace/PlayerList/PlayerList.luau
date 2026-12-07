@@ -7,8 +7,10 @@ return {
 	PlayerListVisibilityStore = require(script.Common.PlayerListVisibilityStore),
 	PlayerRelationshipStore = require(script.Common.PlayerRelationshipStore),
 	Flags = {
+		FFlagRemoveNewPlayerListOverlay = require(script.Flags.FFlagRemoveNewPlayerListOverlay),
 		FFlagEnableMobilePlayerListOnConsole = require(script.Flags.FFlagEnableMobilePlayerListOnConsole),
 		FFlagEnableMobilePlayerListOnGamepad = require(script.Flags.FFlagEnableMobilePlayerListOnGamepad),
+		FFlagPlayerListIgnoreDevGamepadBindings = require(script.Flags.FFlagPlayerListIgnoreDevGamepadBindings),
 		FFlagPlayerListFoundationSubscriptionIcon = require(script.Flags.FFlagPlayerListFoundationSubscriptionIcon),
 		FFlagPlayerListFixPlatformLeaderboardSizing = require(script.Flags.FFlagPlayerListFixPlatformLeaderboardSizing),
 		FFlagPlayerListReskin = require(script.Flags.FFlagPlayerListReskin),

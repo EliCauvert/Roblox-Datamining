@@ -62,7 +62,6 @@ return function(p1)
 			toastIcon = IconsActionsEditCopy
 		}))
 	end)
-	local OpenAboutDetailsSheetFunction = p1.openAboutDetailsSheet
 	local HasGroupTransparency: boolean = FFlagProfileInspectAvatarSlideIn and p1.groupTransparency ~= nil
 	
 	return ReactModule.createElement(if HasGroupTransparency then "CanvasGroup" else "Frame", {
@@ -101,14 +100,7 @@ return function(p1)
 			extraInfo = if IsUserIdMatch1 then UseLocalizationResult.viewRecentActivity else nil,
 			onExtraInfoClicked = if IsUserIdMatch1 then UseResult else nil,
 			showInsignia = if IsShowInsignia then true else nil,
-			showTrustedLabel = not IsShowInsignia and nil,
-			onTitleStackActivated = if IsShowInsignia and OpenAboutDetailsSheetFunction then function()
-				-- upvalues: IsUsePreferredInputResultMatch (copy), p1 (copy), UseResult1 (copy), OpenAboutDetailsSheetFunction (copy)
-				if not IsUsePreferredInputResultMatch and p1.username and p1.username ~= "" then
-					UseResult1()
-				end
-				OpenAboutDetailsSheetFunction()
-			end else nil
+			showTrustedLabel = not IsShowInsignia and nil
 		})
 	})
 end

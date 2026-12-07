@@ -12,7 +12,6 @@ local FFlagAXCatalogItemInformationPopover = AvatarExperienceFlagsModule.FFlagAX
 local FFlagAXDeferLookImpressionsForHydration = AvatarExperienceFlagsModule.FFlagAXDeferLookImpressionsForHydration
 local FFlagAXSduiSortSessionImpressionDedup = AvatarExperienceFlagsModule.FFlagAXSduiSortSessionImpressionDedup
 local FFlagAXSduiSeeAllClickLogging = AvatarExperienceFlagsModule.FFlagAXSduiSeeAllClickLogging
-local FFlagAXWidgetTileRemoveUnusedProps = AvatarExperienceFlagsModule.FFlagAXWidgetTileRemoveUnusedProps
 local UseStoreFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useStore
 local WidgetConstantsModule = require(AvatarExperienceCatalog.WidgetConstants)
 local GetFooterVisibilityFromItemFootersModule = require(AvatarExperienceCatalog.Utils.getFooterVisibilityFromItemFooters)
@@ -42,7 +41,7 @@ local function _(p1, p2: number, p3): number
 end
 
 return function(p1, Ref)
-	-- upvalues: UseCatalogPageMonolithDependenciesModule (copy), UseTokensFunction (copy), ReactModule (copy), UseOnRequestImpressionsSignalModule (copy), FFlagAXSduiSeeAllClickLogging (copy), UseCatalogSortSeeAllLoggingModule (copy), UseFirstSeenImpressionFilterModule (copy), FFlagAXSduiSortSessionImpressionDedup (copy), UseSessionSeenImpressionFilterModule (copy), UseDeferLooksWithoutHydrationFilterModule (copy), UseComposedImpressionFilterModule (copy), FFlagAXDeferLookImpressionsForHydration (copy), UseStoreFunction (copy), AXCarouselItemsBasedOnFrameSize (copy), AXCarouselPeakFraction (copy), UseHydrateCatalogSortOnDemandEffectModule (copy), UseLocalizationFunction (copy), FFlagAXCatalogItemInformationPopover (copy), UseOpenInformationPopoverModule (copy), GetFooterVisibilityFromItemFootersModule (copy), UnifiedEventLogEnums (copy), UseAddUnifiedLoggingToCatalogSortEffectModule (copy), ItemTypeEnum (copy), SelectHydratedLookTypeModule (copy), CryoModule (copy), WidgetConstantsModule (copy), FFlagAXWidgetTileRemoveUnusedProps (copy), AXCarouselLoadingBuffer (copy), UseOnCatalogSortImpressionsDetectedCallbackModule (copy), CarouselArrowStyleProps (copy)
+	-- upvalues: UseCatalogPageMonolithDependenciesModule (copy), UseTokensFunction (copy), ReactModule (copy), UseOnRequestImpressionsSignalModule (copy), FFlagAXSduiSeeAllClickLogging (copy), UseCatalogSortSeeAllLoggingModule (copy), UseFirstSeenImpressionFilterModule (copy), FFlagAXSduiSortSessionImpressionDedup (copy), UseSessionSeenImpressionFilterModule (copy), UseDeferLooksWithoutHydrationFilterModule (copy), UseComposedImpressionFilterModule (copy), FFlagAXDeferLookImpressionsForHydration (copy), UseStoreFunction (copy), AXCarouselItemsBasedOnFrameSize (copy), AXCarouselPeakFraction (copy), UseHydrateCatalogSortOnDemandEffectModule (copy), UseLocalizationFunction (copy), FFlagAXCatalogItemInformationPopover (copy), UseOpenInformationPopoverModule (copy), GetFooterVisibilityFromItemFootersModule (copy), UnifiedEventLogEnums (copy), UseAddUnifiedLoggingToCatalogSortEffectModule (copy), ItemTypeEnum (copy), SelectHydratedLookTypeModule (copy), CryoModule (copy), WidgetConstantsModule (copy), AXCarouselLoadingBuffer (copy), UseOnCatalogSortImpressionsDetectedCallbackModule (copy), CarouselArrowStyleProps (copy)
 	local WidgetTileWithImpressionsTagging = UseCatalogPageMonolithDependenciesModule().WidgetTileWithImpressionsTagging
 	local UseTokensResult = UseTokensFunction()
 	local WidgetInfo = p1.widgetInfo
@@ -54,7 +53,7 @@ return function(p1, Ref)
 	local v2 = nil
 	
 	if FFlagAXSduiSeeAllClickLogging then
-		v1, v43 = UseCatalogSortSeeAllLoggingModule(p1.onSeeAll, p1.widgetAnalyticsInfo)
+		v1, v42 = UseCatalogSortSeeAllLoggingModule(p1.onSeeAll, p1.widgetAnalyticsInfo)
 	end
 	local Id = WidgetInfo and WidgetInfo.id or ""
 	local Text = "WIDGET_CAROUSEL" .. "_" .. Id
@@ -180,12 +179,12 @@ return function(p1, Ref)
 			return List
 		end, { Content, Smallest1 }),
 		renderTile = function(p2, Index)
-			-- upvalues: buildPerTileAnalyticsInfo (copy), ReactModule (upval), WidgetTileWithImpressionsTagging (copy), Floored (copy), WidgetInfo (copy), WidgetConstantsModule (upval), FFlagAXWidgetTileRemoveUnusedProps (upval), UseMemoResult (copy), p1 (copy), ItemsPerRow (copy), FooterVisibilityFromItemFootersModule (copy), Text (copy)
+			-- upvalues: buildPerTileAnalyticsInfo (copy), ReactModule (upval), WidgetTileWithImpressionsTagging (copy), Floored (copy), WidgetInfo (copy), WidgetConstantsModule (upval), UseMemoResult (copy), p1 (copy), ItemsPerRow (copy), FooterVisibilityFromItemFootersModule (copy), Text (copy)
 			return ReactModule.createElement(WidgetTileWithImpressionsTagging, {
 				size = UDim2.new(0, Floored, 0, 0),
 				cardStyle = if WidgetInfo and WidgetInfo.template then WidgetInfo.template.cardStyle else nil,
 				contentType = p2.type or WidgetConstantsModule.ContentType.Asset,
-				tileContentType = if FFlagAXWidgetTileRemoveUnusedProps then nil else WidgetInfo and WidgetInfo.type,
+				tileContentType = WidgetInfo and WidgetInfo.type,
 				contentId = p2.id or "",
 				index = Index,
 				refCache = UseMemoResult,

@@ -146,31 +146,22 @@ return {
 			-- upvalues: SubmitChatReportWithoutMessageFunction (upval)
 			return SubmitChatReportWithoutMessageFunction(p5)
 		end, {})
-		local UseResult5 = ReactModule.useCallback(function(_)
-			-- upvalues: p3 (copy), PromiseModule (upval)
-			local OpenInAppBugReportFunction: () -> () = p3.openInAppBugReport
-			
-			if OpenInAppBugReportFunction then
-				OpenInAppBugReportFunction()
-				
-				return PromiseModule.resolve({ responseBody = {} })
-			else
-				return PromiseModule.reject("openInAppBugReport is required for in-app bug reports")
-			end
-		end, { p3.openInAppBugReport })
 		
 		return (ReactModule.useMemo(function()
-			-- upvalues: UseResult (copy), UseResult1 (copy), UseResult2 (copy), UseResult3 (copy), UseResult4 (copy), UseResult5 (copy)
+			-- upvalues: UseResult (copy), UseResult1 (copy), UseResult2 (copy), UseResult3 (copy), UseResult4 (copy)
 			return {
 				voice = UseResult,
 				chat = UseResult1,
 				avatar = UseResult2,
 				place = UseResult3,
-				legacyChat = UseResult4,
-				inAppBugReport = UseResult5
+				legacyChat = UseResult4
 			}
 		end, {
-			UseResult, UseResult1, UseResult2, UseResult3, UseResult4, UseResult5
+			UseResult,
+			UseResult1,
+			UseResult2,
+			UseResult3,
+			UseResult4
 		}))
 	end
 }

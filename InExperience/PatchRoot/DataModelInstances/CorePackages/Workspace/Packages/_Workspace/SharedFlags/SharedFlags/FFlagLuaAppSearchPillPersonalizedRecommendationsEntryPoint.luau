@@ -1,1 +1,0 @@
-﻿return game:DefineFastFlag("LuaAppSearchPillPersonalizedRecommendationsEntryPoint", false) and require(script.Parent.FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint)

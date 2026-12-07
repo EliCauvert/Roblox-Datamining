@@ -15,7 +15,6 @@ local MomentsFeedSurfaceModule = require(Moments.Components.MomentsFeedSurface)
 local MomentsBackHeaderModule = require(Moments.Components.MomentsBackHeader)
 local MomentOverlayInsetContextModule = require(Moments.Components.Feed.Items.Moment.MomentOverlayInsetContext)
 local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
-local FFlagMomentsSearchInterfaceModule = require(Moments.Flags.FFlagMomentsSearchInterface)
 local View = FoundationModule.View
 local Text = FoundationModule.Text
 local ScrollView = FoundationModule.ScrollView
@@ -30,11 +29,10 @@ local EventMap = {
 local function noop() end
 
 return function(p1)
-	-- upvalues: UsePreferencesFunction (copy), FoundationModule (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), View (copy), MomentSearchTileViewModule (copy), MomentSearchExperienceCaptionModule (copy), FFlagMomentsSearchInterfaceModule (copy), MomentsBackHeaderModule (copy), Text (copy), BuilderIconsModule (copy), Enums (copy), MomentSearchRecommendationsSwimlaneModule (copy), ScrollView (copy), MomentSearchDesktopPopoverModule (copy), FocusNavigationUtilsModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), EventMap (copy), noop (copy), MomentOverlayInsetContextModule (copy), MomentsFeedSurfaceModule (copy)
+	-- upvalues: UsePreferencesFunction (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), View (copy), MomentSearchTileViewModule (copy), MomentSearchExperienceCaptionModule (copy), FoundationModule (copy), MomentsBackHeaderModule (copy), Text (copy), BuilderIconsModule (copy), Enums (copy), MomentSearchRecommendationsSwimlaneModule (copy), ScrollView (copy), MomentSearchDesktopPopoverModule (copy), FocusNavigationUtilsModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), EventMap (copy), noop (copy), MomentOverlayInsetContextModule (copy), MomentsFeedSurfaceModule (copy)
 	local IsPopover = p1.presentation == "popover"
 	local OnCancel = p1.onCancel or p1.onBack
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
-	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if IsPopover then 0 else 1)
 	ReactModule.useEffect(function()
@@ -95,9 +93,7 @@ return function(p1)
 	end
 	local IsError = p1.status == "error"
 	local NoHasMore: boolean = p1.status == "ready" and #p1.results == 0 and not p1.hasMore
-	local ShowLoadMore = if FFlagMomentsSearchInterfaceModule and p1.showLoadMore ~= nil then p1.showLoadMore else p1.hasMore
 	local ShowLanding = p1.showLanding
-	local IsPopover1 = IsPopover or FFlagMomentsSearchInterfaceModule
 	local Elements2 = {}
 	
 	if ShowLanding and #p1.recommendations == 0 then
@@ -114,36 +110,29 @@ return function(p1)
 		end
 	end
 	local Element = if p1.selectedSource == nil then nil else ReactModule.createElement(MomentsBackHeaderModule, { onBack = p1.onCloseViewer })
-	local v1: boolean = not FFlagMomentsSearchInterfaceModule and #p1.recommendations > 0
-	local ShowLanding1 = FFlagMomentsSearchInterfaceModule and (IsPopover and ShowLanding)
 	local config1 = {
 		RecommendedTitle = if ShowLanding then ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			testId = "--moments-search-recommended",
 			tag = {
 				["row align-y-center gap-small size-full-0 auto-y"] = true,
-				["padding-y-medium"] = IsPopover1,
-				["padding-medium"] = not IsPopover1
+				["padding-y-medium"] = IsPopover,
+				["padding-medium"] = not IsPopover
 			},
-			onActivated = if v1 then p1.onOpenRecommendations else nil
+			onActivated = if #p1.recommendations > 0 then p1.onOpenRecommendations else nil
 		}, {
 			Title = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
 				tag = "auto-xy text-heading-small content-emphasis",
 				Text = p1.labels.recommended
 			}),
-			Chevron = if v1 then ReactModule.createElement(FoundationModule.Icon, {
+			Chevron = if #p1.recommendations > 0 then ReactModule.createElement(FoundationModule.Icon, {
 				LayoutOrder = 2,
 				name = BuilderIconsModule.Icon.ChevronSmallRight,
 				size = Enums.IconSize.Small
 			}) else nil
 		}) else nil,
-		RecommendedTitleGap = if ShowLanding1 then ReactModule.createElement(View, {
-			LayoutOrder = 2,
-			testId = "--moments-search-recommended-title-gap",
-			Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_50)
-		}) else nil,
-		Recommendations = if ShowLanding then ReactModule.createElement(MomentSearchRecommendationsSwimlaneModule, { LayoutOrder = 3, gap = p1.gap }, if #p1.recommendations > 0 then Elements else Elements2) else nil,
+		Recommendations = if ShowLanding then ReactModule.createElement(MomentSearchRecommendationsSwimlaneModule, { LayoutOrder = 2, gap = p1.gap }, if #p1.recommendations > 0 then Elements else Elements2) else nil,
 		Grid = if p1.status == "idle" then nil else ReactModule.createElement(View, {
 			LayoutOrder = 3,
 			tag = "size-full-0 auto-y",
@@ -165,7 +154,7 @@ return function(p1)
 				onActivated = p1.onRetry
 			}) else nil
 		}) else nil,
-		More = if ShowLoadMore and not IsError then ReactModule.createElement(View, {
+		More = if p1.hasMore and not IsError then ReactModule.createElement(View, {
 			LayoutOrder = 5,
 			tag = "col align-x-center size-full-0 auto-y padding-xlarge",
 			testId = "--moments-search-more-container"
@@ -194,14 +183,14 @@ return function(p1)
 			LayoutOrder = 1,
 			tag = {
 				["row align-y-center gap-small size-full-0 auto-y"] = true,
-				["padding-y-medium"] = IsPopover1,
-				["padding-medium"] = not IsPopover1
+				["padding-y-medium"] = IsPopover,
+				["padding-medium"] = not IsPopover
 			}
 		}, {
 			Back = if IsPopover then nil else ReactModule.createElement(FoundationModule.IconButton, {
 				LayoutOrder = 1,
 				testId = "--moments-search-back",
-				icon = if FFlagMomentsSearchInterfaceModule then BuilderIconsModule.Icon.ArrowLargeLeft else BuilderIconsModule.Icon.ChevronLargeLeft,
+				icon = BuilderIconsModule.Icon.ChevronLargeLeft,
 				onActivated = p1.onBack
 			}),
 			InputGrow = ReactModule.createElement(View, { LayoutOrder = 2, tag = "fill size-0-0 auto-y" }, {

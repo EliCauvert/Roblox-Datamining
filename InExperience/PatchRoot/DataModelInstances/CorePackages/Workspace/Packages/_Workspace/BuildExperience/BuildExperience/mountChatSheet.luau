@@ -29,8 +29,6 @@ local LibraryThemeProviderModule = require(BuildExperience.Components.Library.Li
 local TeamCreateUtilsModule = require(Parent.BuildExperiencePlaytestLaunch.teamCreateUtils)
 local TrackBuildOpenSafetyServiceModule = require(BuildExperience.utils.trackBuildOpenSafetyService)
 local FFlagReportBuildUIVisibilityModule = require(BuildExperience.Flags.FFlagReportBuildUIVisibility)
-local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
-local IsDictationSupportedModule = require(BuildExperience.utils.isDictationSupported)
 local ClientLogsCollectorModule = require(BuildExperience.Chat.clientLogsCollector)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local LocalizationProvider = LocalizationModule.LocalizationProvider
@@ -96,7 +94,7 @@ local function ComposerPreviewShell(p1)
 end
 
 local function ConnectedChatSheet(p1)
-	-- upvalues: GetPlayButtonStoreModule (copy), IsImageAttachmentSupportedModule1 (copy), UseCaptureToChatModule (copy), TeamCreateUtilsModule (copy), BuildModeLaunchModule (copy), FFlagReportBuildUIVisibilityModule (copy), TrackBuildOpenSafetyServiceModule (copy), ReactModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceInGameShell1 (copy), InstanceSelectionProtocolModule (copy), ClientDataModelCollectorModule (copy), LibraryTypesModule (copy), IsDictationSupportedModule (copy), BuildExperience (copy), ChatSheetModule (copy), list (copy), list1 (copy), FFlagBuildExperienceInGameShell (copy), GetAssistantBuildStoreModule (copy), DisplayModule (copy), SignalsReactModule (copy), InGameBuildShellModule (copy), beginInstanceSelection (copy), ComposerPreviewShell (copy)
+	-- upvalues: GetPlayButtonStoreModule (copy), IsImageAttachmentSupportedModule1 (copy), UseCaptureToChatModule (copy), TeamCreateUtilsModule (copy), BuildModeLaunchModule (copy), FFlagReportBuildUIVisibilityModule (copy), TrackBuildOpenSafetyServiceModule (copy), ReactModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceInGameShell1 (copy), InstanceSelectionProtocolModule (copy), ClientDataModelCollectorModule (copy), LibraryTypesModule (copy), BuildExperience (copy), ChatSheetModule (copy), list (copy), list1 (copy), FFlagBuildExperienceInGameShell (copy), GetAssistantBuildStoreModule (copy), DisplayModule (copy), SignalsReactModule (copy), InGameBuildShellModule (copy), beginInstanceSelection (copy), ComposerPreviewShell (copy)
 	local PlayButtonStoreModule = GetPlayButtonStoreModule()
 	local UseIsActiveResult = PlayButtonStoreModule.useIsActive()
 	local UseCaptureToChatModuleResult = if IsImageAttachmentSupportedModule1 then UseCaptureToChatModule(function()
@@ -116,12 +114,8 @@ local function ConnectedChatSheet(p1)
 		TrackBuildOpenSafetyServiceModule(UseIsActiveResult)
 	end
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: PlayButtonStoreModule (copy), FFlagBuildExperienceComposerDictationModule (upval)
+		-- upvalues: PlayButtonStoreModule (copy)
 		PlayButtonStoreModule.setIsActive(false)
-		
-		if FFlagBuildExperienceComposerDictationModule then
-			PlayButtonStoreModule.setIsDictationRequested(false)
-		end
 	end, { PlayButtonStoreModule })
 	local v1 = false
 	local OnComposerActivated: (() -> ())? = nil
@@ -212,11 +206,6 @@ local function ConnectedChatSheet(p1)
 			end
 		end
 	end
-	local OnComposerDictationActivated = if FFlagBuildExperienceComposerDictationModule and FFlagBuildExperienceInGameShellComposer and not IsViewer and IsDictationSupportedModule() then function()
-		-- upvalues: PlayButtonStoreModule (copy)
-		PlayButtonStoreModule.setIsDictationRequested(true)
-		PlayButtonStoreModule.setIsActive(true)
-	end else nil
 	local Element = ReactModule.createElement(if IsViewer then require(BuildExperience.Components.Library.LibraryChatSheet) else ChatSheetModule, {
 		defaultSnapPointIndex = 1,
 		isOpen = UseIsActiveResult,
@@ -252,7 +241,7 @@ local function ConnectedChatSheet(p1)
 		end, { DisplayStore })
 		
 		local function renderShell(Composer)
-			-- upvalues: ReactModule (upval), InGameBuildShellModule (upval), UseSignalStateResult (copy), IsViewer (copy), PlayButtonStoreModule (copy), OnComposerActivated (ref), FFlagBuildExperienceInGameShellComposer (upval), UseCaptureToChatModuleResult (ref), OnComposerSelectionActivated1 (ref), OnComposerDictationActivated (ref), UseResult1 (copy), FFlagBuildExperienceInGameShell1 (upval), beginInstanceSelection (upval)
+			-- upvalues: ReactModule (upval), InGameBuildShellModule (upval), UseSignalStateResult (copy), IsViewer (copy), PlayButtonStoreModule (copy), OnComposerActivated (ref), FFlagBuildExperienceInGameShellComposer (upval), UseCaptureToChatModuleResult (ref), OnComposerSelectionActivated1 (ref), UseResult1 (copy), FFlagBuildExperienceInGameShell1 (upval), beginInstanceSelection (upval)
 			return ReactModule.createElement(InGameBuildShellModule, {
 				composer = Composer,
 				isVisible = UseSignalStateResult,
@@ -264,7 +253,6 @@ local function ConnectedChatSheet(p1)
 				onComposerActivated = OnComposerActivated,
 				onComposerCaptureActivated = if FFlagBuildExperienceInGameShellComposer and UseCaptureToChatModuleResult ~= nil then UseCaptureToChatModuleResult.onAutoAttachCaptureActivated else nil,
 				onComposerSelectionActivated = OnComposerSelectionActivated1,
-				onComposerDictationActivated = OnComposerDictationActivated,
 				onCaptureActivated = if UseCaptureToChatModuleResult == nil then nil else UseCaptureToChatModuleResult.onCaptureActivated,
 				onInsetsChanged = UseResult1,
 				onSelectionActivated = if FFlagBuildExperienceInGameShell1 and not IsViewer then beginInstanceSelection else nil

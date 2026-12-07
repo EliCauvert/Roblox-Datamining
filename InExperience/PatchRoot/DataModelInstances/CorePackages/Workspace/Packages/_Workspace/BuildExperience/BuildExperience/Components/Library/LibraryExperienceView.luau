@@ -18,7 +18,6 @@ local ReleaseFocusWithinModule = require(BuildExperience.utils.releaseFocusWithi
 local UseTypedQueryBindingModule = require(script.Parent.useTypedQueryBinding)
 local UseHardwareInsetsModule = require(BuildExperience.Components.ChatSheet.useHardwareInsets)
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
-local FFlagBuildExperienceLibraryHeaderTopPaddingModule = require(BuildExperience.Flags.FFlagBuildExperienceLibraryHeaderTopPadding)
 local config = {
 	Top = {
 		UDim2.fromOffset(-10000, -10000),
@@ -33,7 +32,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), UseHardwareInsetsModule (copy), ReactModule (copy), MotionModule (copy), ReleaseFocusWithinModule (copy), UseTypedQueryBindingModule (copy), config (copy), View (copy), FFlagBuildExperienceLibraryHeaderTopPaddingModule (copy), IconButton (copy), FFlagBuildExperienceLibrary (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Text (copy), SearchBarContainerModule (copy), Button (copy), SegmentedControl (copy), LibraryWorldBackdropViewModule (copy)
+	-- upvalues: FoundationModule (copy), UseHardwareInsetsModule (copy), ReactModule (copy), MotionModule (copy), ReleaseFocusWithinModule (copy), UseTypedQueryBindingModule (copy), config (copy), View (copy), IconButton (copy), FFlagBuildExperienceLibrary (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Text (copy), SearchBarContainerModule (copy), Button (copy), SegmentedControl (copy), LibraryWorldBackdropViewModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ReducedMotion = FoundationModule.Hooks.usePreferences().reducedMotion
 	local Bottom = UseHardwareInsetsModule().bottom
@@ -128,7 +127,7 @@ return function(p1)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(nil)
 	
-	local function v44(p2): boolean
+	local function v43(p2): boolean
 		-- upvalues: UseRefResult2 (copy)
 		local Current = UseRefResult2.current
 		
@@ -188,9 +187,7 @@ return function(p1)
 				affordance = FoundationModule.Enums.StateLayerAffordance.None
 			},
 			tag = {
-				["row align-y-center gap-small size-full-0 auto-y padding-x-medium"] = true,
-				["padding-top-medium"] = FFlagBuildExperienceLibraryHeaderTopPaddingModule,
-				["padding-top-xxlarge"] = not FFlagBuildExperienceLibraryHeaderTopPaddingModule,
+				["row align-y-center gap-small size-full-0 auto-y padding-x-medium padding-top-xxlarge"] = true,
 				["padding-bottom-small"] = p1.showModeControl == true,
 				["padding-bottom-medium"] = p1.showModeControl ~= true
 			},
@@ -265,8 +262,8 @@ return function(p1)
 						UseStateResult2_1(nil)
 					end,
 					onFocusLost = function(p2)
-						-- upvalues: UseTypedQueryBindingModuleResult (copy), v44 (copy), UseStateResult2_1 (copy)
-						if UseTypedQueryBindingModuleResult:getValue() == "" and not v44(p2) then
+						-- upvalues: UseTypedQueryBindingModuleResult (copy), v43 (copy), UseStateResult2_1 (copy)
+						if UseTypedQueryBindingModuleResult:getValue() == "" and not v43(p2) then
 							UseStateResult2_1(nil)
 						end
 					end,

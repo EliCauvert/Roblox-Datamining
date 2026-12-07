@@ -1,10 +1,11 @@
 ﻿local DynamicHead = require(script:FindFirstAncestor("AvatarExperienceCommon").Constants).ASSET_TYPE_NAME_TO_ID_STRING.DynamicHead
+local AXDHEquippedAssetsNilCheck = game:DefineFastFlag("AXDHEquippedAssetsNilCheck", false)
 
 return function(p1): boolean
-	-- upvalues: DynamicHead (copy)
+	-- upvalues: AXDHEquippedAssetsNilCheck (copy), DynamicHead (copy)
 	local EquippedAssets = p1.AvatarExperience.AvatarEditor.Character.EquippedAssets
 	
-	if not EquippedAssets then
+	if AXDHEquippedAssetsNilCheck and not EquippedAssets then
 		return false
 	end
 	local EquippedAsset = EquippedAssets[DynamicHead]

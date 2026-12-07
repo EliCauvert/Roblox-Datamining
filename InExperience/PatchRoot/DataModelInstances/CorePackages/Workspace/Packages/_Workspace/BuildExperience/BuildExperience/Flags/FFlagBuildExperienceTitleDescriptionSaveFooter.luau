@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("BuildExperienceTitleDescriptionSaveFooter2", false)
+﻿return game:DefineFastFlag("BuildExperienceTitleDescriptionSaveFooter", false)

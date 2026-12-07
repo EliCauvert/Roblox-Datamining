@@ -404,7 +404,7 @@ local function renderNamedSteps(List, OnNamedStep)
 end
 
 local function useStepListState(List, WasDone)
-	-- upvalues: ReactModule (copy), UseStepRowsModule (copy), useReactiveValue (copy), t1 (copy), StepSentencesModule (copy)
+	-- upvalues: ReactModule (copy), useReactiveValue (copy), t1 (copy), StepSentencesModule (copy), UseStepRowsModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local IsOpen = if UseStateResult == nil or UseStateResult.wasDone ~= WasDone then nil else UseStateResult.isOpen
 	local UseResult = ReactModule.useCallback(function(IsOpen)
@@ -482,42 +482,53 @@ local function useStepListState(List, WasDone)
 			end
 		end)
 	end, {})
-	local HeaderStretch = UseStepRowsModule.getHeaderStretch(List, UseStateResult4)
-	local HeaderSegment = HeaderStretch.headerSegment
-	local AgentMessagesBeforeHeader = HeaderStretch.agentMessagesBeforeHeader
-	local OtherStep = HeaderStretch.otherStep
+	local HeaderSegment = nil
+	local Count = 0
+	local AgentMessagesBeforeHeader = 0
 	local v1 = false
+	local OtherStep = nil
+	local v2 = nil
 	local StartIndexByKey = {}
 	local Key = nil
 	local AutoOpenRowId: string? = nil
 	local Total = 0
 	
 	for _, value in List do
-		if value.kind == "activity_summary" then
+		if value.kind == "agent_message" then
+			Count += 1
+		elseif value.kind == "activity_summary" then
+			HeaderSegment = value
+			AgentMessagesBeforeHeader = Count
 			v1 = v1 or value.summaryKind == "completed"
-			StartIndexByKey[value.key] = Total
-			local UseStateResultEntry = UseStateResult6[value.key]
+			OtherStep = v2
+			local UseStateResultEntry = UseStateResult4[value.key]
 			
-			if UseStateResultEntry ~= nil then
-				AutoOpenRowId = `{value.key}:{UseStateResultEntry}`
+			if UseStateResultEntry ~= nil and (UseStateResultEntry.isRunning or v2 == nil or not v2.isRunning) then
+				v2 = UseStateResultEntry
 			end
-			local UseStateResultEntry1 = UseStateResult3[value.key] or 0
+			StartIndexByKey[value.key] = Total
+			local UseStateResultEntry1 = UseStateResult6[value.key]
 			
-			if UseStateResultEntry1 > 0 then
-				Total += UseStateResultEntry1
+			if UseStateResultEntry1 ~= nil then
+				AutoOpenRowId = `{value.key}:{UseStateResultEntry1}`
+			end
+			local UseStateResultEntry2 = UseStateResult3[value.key] or 0
+			
+			if UseStateResultEntry2 > 0 then
+				Total += UseStateResultEntry2
 				Key = value.key
 			end
 		end
 	end
 	local UseReactiveValueResult = useReactiveValue(if HeaderSegment == nil then t1 else HeaderSegment.activityItems)
-	local V135 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
+	local V134 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: V135 (copy), UseStateResult2_1 (copy)
-		if V135 then
+		-- upvalues: V134 (copy), UseStateResult2_1 (copy)
+		if V134 then
 			UseStateResult2_1(true)
 		end
 		return nil
-	end, { V135 })
+	end, { V134 })
 	local UseReactiveValueResult1 = useReactiveValue(HeaderSegment ~= nil and (HeaderSegment.isLoading or false))
 	local LoadingRowId: string? = nil
 	
@@ -851,13 +862,13 @@ return ReactModule.memo(function(Frame: Frame)
 		OnPlaytestFunction,
 		UseReactiveValueResult
 	})
-	local v2: string? = nil
+	local v3: string? = nil
 	
 	if FFlagBuildExperienceTurnWorkTelemetryModule1 and TurnState ~= nil then
 		if TurnState.status == "failed" or TurnState.stopReason == "error" then
-			v2 = "failed"
+			v3 = "failed"
 		elseif TurnState.status == "cancelled" or TurnState.stopReason == "cancelled" then
-			v2 = "stopped"
+			v3 = "stopped"
 		end
 	end
 	local UseTurnWorkTelemetryModuleResult = if FFlagBuildExperienceTurnWorkTelemetryModule1 then UseTurnWorkTelemetryModule(IsDone, TurnState ~= nil and not IsDone, {
@@ -866,7 +877,7 @@ return ReactModule.memo(function(Frame: Frame)
 		conversationId = UseReactiveValueResult.sessionId,
 		messageId = UseReactiveValueResult.sequenceId,
 		turnId = UseReactiveValueResult.turnId
-	}, v2) else nil
+	}, v3) else nil
 	
 	if FFlagBuildExperienceTurnWorkTelemetryModule1 then
 		local Flag = false

@@ -237,7 +237,7 @@ return function()
 		AudioSpeechToText.DictationEnabled = true
 		
 		if FFlagDictationSendUsageTypeModule then
-			SetDictationUsageTypeModule(AudioSpeechToText, IsContinuous, if p2 == nil then nil else p2.usageType)
+			SetDictationUsageTypeModule(AudioSpeechToText, IsContinuous)
 		end
 		if FFlagDictationExplicitFinishModule then
 			PrepareDictationInputModule(AudioSpeechToText)

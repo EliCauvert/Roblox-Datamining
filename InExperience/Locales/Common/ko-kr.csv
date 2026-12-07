@@ -1990,11 +1990,6 @@ Feature.Avatar.Message.LCSortUnequipBody,아이템을 장착 해제할까요?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,장착된 레이어드 메이크업 아이템이 없습니다. 편집하려면 아이템을 장착하세요.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,조정을 적용하지 않았습니다. 정말로 나가시겠어요?
 Feature.Avatar.Message.LeavingComposerWithoutSave,종료하면 지금까지의 변경 사항이 저장되지 않습니다.
-Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,감정 표현과 배경은 각각 하나만 선택할 수 있습니다.
-Feature.Avatar.Message.LookApiItemNotPubliclyVisible,아바타에 공개적으로 제공되지 않는 아이템이 한 개 이상 있습니다.
-Feature.Avatar.Message.LookApiPlusIneligibleBackground,선택한 배경을 사용하려면 Roblox Plus가 필요합니다.
-Feature.Avatar.Message.LookApiUnownedBackground,선택한 배경을 보유하고 있지 않습니다.
-Feature.Avatar.Message.LookApiUnownedEmote,선택한 감정 표현을 보유하고 있지 않습니다.
 Feature.Avatar.Message.LooksAvatarSaved,언제든 맞춤 설정에서 아바타 이름을 편집할 수 있습니다
 Feature.Avatar.Message.LooksCharacterSaved,맞춤 설정 시 언제든지 캐릭터 이름을 편집할 수 있습니다
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,네트워크 오류. 나중에 다시 시도하세요.
@@ -2135,19 +2130,13 @@ Feature.AvatarSwitcher.Message.Unsupported,이 체험은 커스텀 아바타를 
 Feature.AvatarWorkshop.Action.EditAvatar,아바타 수정
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,이 아바타를 내 아바타에 추가할까요?
-Feature.AvatarWorkshop.Description.PinAvatarToGame,{gameName}에 참가할 때마다 이 아바타를 사용하게 됩니다. 프로필 아바타는 변경되지 않습니다.
 Feature.AvatarWorkshop.Heading.AddAvatar,아바타를 추가할까요?
 Feature.AvatarWorkshop.Heading.Customize,꾸미기
-Feature.AvatarWorkshop.Heading.PinAvatarToGame,아바타를 {gameName}에 고정
 Feature.AvatarWorkshop.Heading.YourAvatars,
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
-Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName}이(가) {gameName}에 고정됨
-Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName}이(가) {gameName}에서 고정 해제됨
 Feature.AvatarWorkshop.Message.LoadItemsError,아이템을 불러오던 중 문제가 발생했습니다.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,아이템을 더 불러올 수 없습니다.
 Feature.AvatarWorkshop.Message.NoItemsOwned,아직 여기에 보유한 아이템이 없습니다.
-Feature.AvatarWorkshop.Message.PinAvatarError,알 수 없는 오류가 발생했습니다. 아바타가 고정되지 않았습니다.
-Feature.AvatarWorkshop.Message.UnpinAvatarError,알 수 없는 오류가 발생했습니다. 아바타가 고정 해제되지 않았습니다.
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,인간 여부를 확인하려면 외부 브라우저를 열고 잠시 셀카를 찍으세요.
@@ -2450,8 +2439,6 @@ Feature.Build.Label.DeveloperProducts,
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,한눈에 파악하기 쉬운 결과
 Feature.Build.Label.Error,
-Feature.Build.Label.FileSizeKb,{number}KB
-Feature.Build.Label.FileSizeMb,{number}MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,무료
 Feature.Build.Label.FreeBuildUsage,무료 Build 사용량
@@ -2651,10 +2638,6 @@ Feature.Build.Message.ExpandAudience,크리에이터 허브에서 오디언스 �
 Feature.Build.Message.ExperiencesLoadFailed,체험을 불러오지 못함
 Feature.Build.Message.FailedTitle,{TITLE} 실패
 Feature.Build.Message.FailedWithTitle,실패함: {TITLE}
-Feature.Build.Message.FilePickerGenericError,
-Feature.Build.Message.FileTypesNotSupported,일부 파일을 추가할 수 없습니다. 다른 파일 유형을 사용해 보세요.
-Feature.Build.Message.FilesExceedSizeLimit,하나 이상의 파일이 한도({size})를 초과합니다.
-Feature.Build.Message.FilesTruncated,파일 {count}개를 추가했습니다. 다음 메시지에 나머지 파일을 추가하세요.
 Feature.Build.Message.FinishedTitle,{TITLE} 완료
 Feature.Build.Message.FriendsLoadFailed,친구를 불러오지 못했습니다. 다시 시도해 보세요.
 Feature.Build.Message.GameNotCreated,게임이 만들어지지 않았습니다. 다시 시도하세요.
@@ -2662,9 +2645,7 @@ Feature.Build.Message.GamePublishFailed,게임을 게시하지 못했습니다. 
 Feature.Build.Message.GameShared,게임 공유됨
 Feature.Build.Message.GameSharedWith,{DISPLAY_NAME} 님에게 게임 공유됨
 Feature.Build.Message.HiDisplayName,"{DISPLAY_NAME} 님, 안녕하세요"
-Feature.Build.Message.ImageModRejected,일부 이미지가 Roblox 규정을 위반하여 추가할 수 없습니다.
 Feature.Build.Message.ImageUploadFailed,이미지를 업로드하지 못했습니다. 다시 시도해 보세요.
-Feature.Build.Message.ImagesTruncated,이미지 {count}개를 추가했습니다. 다음 메시지에 나머지 이미지를 추가하세요.
 Feature.Build.Message.InvalidMessage,메시지에 문제가 발생했어요. 메시지를 수정하고 다시 시도하세요.
 Feature.Build.Message.InvitesLoadFailed,초대를 불러오지 못함
 Feature.Build.Message.LimitBelowSpend,오늘 이미 {ALREADY_SPENT} Robux를 사용하셨습니다. 해당 금액 이상의 한도를 설정하세요.
@@ -3943,19 +3924,6 @@ Feature.Home.HeadingFriends,친구 ({friendCount}명)
 Feature.Home.Label.HappeningNow,지금 진행 중
 Feature.Home.PeopleList.ChatWith,{username} 님과 채팅
 Feature.Home.Robux,
-Feature.InAppBugReporting.Message.AppVersion,빌드: {value}
-Feature.InAppBugReporting.Message.CommentEmptyError,세부 사항은 반드시 입력해야 합니다
-Feature.InAppBugReporting.Message.CommentLabel,신고 내용 설명
-Feature.InAppBugReporting.Message.CommentPlaceholder,문제를 재현할 수 있도록 세부 사항을 제공해 주세요.
-Feature.InAppBugReporting.Message.CommentTooShortError,세부 정보는 {minLength}자 이상이어야 합니다
-Feature.InAppBugReporting.Message.DeviceName,기기: {value}
-Feature.InAppBugReporting.Message.MinCharacterCount,최소 {currentCount}/{minCount}자
-Feature.InAppBugReporting.Message.Screen,화면: {value}
-Feature.InAppBugReporting.Message.ScreenshotAnnotation,스크린샷이 첨부됨
-Feature.InAppBugReporting.Message.SystemVersion,OS: {value}
-Feature.InAppBugReporting.Message.Title,
-Feature.InAppBugReporting.Message.ToastFailure,피드백을 제출하지 못했습니다
-Feature.InAppBugReporting.Message.ToastSuccess,피드백 제출 완료
 Feature.InExperienceIntervention.Action.LetUsKnow,의견을 전해 주세요
 Feature.InExperienceIntervention.Action.Understand,이해했습니다
 Feature.InExperienceIntervention.Description.BeRespectful,앞으로는 규칙을 준수하고 타인을 존중해 주세요.
@@ -4213,7 +4181,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,시청할 모멘트가 더 있�
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,모멘트 삭제됨
-Feature.Moments.Label.PostFeedbackModeratedBadge,제거됨
+Feature.Moments.Label.PostFeedbackModeratedBadge,규제 조치됨
 Feature.Moments.Label.PostFeedbackPostingBadge,게시 중...
 Feature.Moments.Label.PostFeedbackPostingBody,1분 정도 걸릴 수 있습니다.
 Feature.Moments.Label.PostFeedbackPostingSnackbar,모멘트를 게시하는 중입니다. 앱을 열어 두시면 알려드리겠습니다.
@@ -5672,7 +5640,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,홈 화면에 {e
 InstantApps.Shortcuts.Label.TryAgain,
 InstantApps.Shortcuts.Label.ViewShortcut,바로 가기 보기
 Notifications.Moments.Body.MomentPostFailed,
-Notifications.Moments.Body.MomentPostModerated,게시하신 모멘트가 커뮤니티 규칙을 위반했습니다
+Notifications.Moments.Body.MomentPostModerated,
 Notifications.Moments.Body.MomentPostSuccess,이제 다른 사람들이 모멘트를 보고 반응할 수 있습니다
 Notifications.Moments.Title.MomentPostFailed,모멘트가 게시되지 않았습니다
 Notifications.Moments.Title.MomentPostModerated,모멘트가 삭제되었습니다

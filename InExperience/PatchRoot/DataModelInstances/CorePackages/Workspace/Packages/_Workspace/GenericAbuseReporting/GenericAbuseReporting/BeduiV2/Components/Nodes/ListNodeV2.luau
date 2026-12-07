@@ -105,12 +105,6 @@ return ReactModule.memo(function(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseArTranslationFunction (copy), UseAbuseReportAnalyticsFunction (copy), UseListLoaderFunction (copy), UseLayoutSlotsFunction (copy), FFlagAbuseReportListNodeFullBleedModule (copy), ReactFocusNavigationModule (copy), FocusBehaviorsModule (copy), ScrollToItemModule (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy), FormatErrorDetailForAnalyticsFunction (copy), DashModule (copy), ListNodeLoading (copy), ListNodeError (copy), Empty (copy), EyebrowModule (copy), View (copy), List (copy), FFlagAbuseReportInExpPlayerListV3 (copy), IconName (copy), config (copy), FooterModule (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(p1.initialValue or nil)
-	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), UseStateResult2 (copy)
-		if p1.selectionResetKey ~= nil then
-			UseStateResult2(p1.initialValue)
-		end
-	end, { p1.selectionResetKey, p1.initialValue })
 	local TranslateIntoStringFunction = UseArTranslationFunction().translateIntoString
 	local SendEventFunction = UseAbuseReportAnalyticsFunction().sendEvent
 	local UseRefResult = ReactModule.useRef(nil)
@@ -260,7 +254,6 @@ return ReactModule.memo(function(p1)
 		end
 	end, { Data, p1.onNext, UseStateResult })
 	local Title = UseLayoutSlotsResult.Title
-	local HasListControls = p1.listControls ~= nil
 	
 	return if Loading then ReactModule.createElement(ListNodeLoading, {
 		layout = Layout,
@@ -296,14 +289,9 @@ return ReactModule.memo(function(p1)
 					layoutOrder = 1,
 					input = p1.title,
 					subtitle = p1.subtitle
-				}),
-				NodeHeader = if HasListControls then ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = 2 }, p1.listControls) else nil
+				})
 			}) else nil,
-			NodeHeader = if HasListControls and not FFlagAbuseReportListNodeFullBleedModule then ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = 2 }, p1.listControls) else nil,
-			ItemListContainer = ReactModule.createElement(View, {
-				tag = "size-full-0 auto-y",
-				LayoutOrder = if HasListControls then 3 else 2
-			}, {
+			ItemListContainer = ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = 2 }, {
 				ItemList = ReactModule.createElement(List.Root, {
 					hasDivider = { hasDivider = true, isInset = false },
 					isContained = { isContained = false, hasMargin = true }
@@ -343,13 +331,13 @@ return ReactModule.memo(function(p1)
 					end)
 				})
 			}),
-			Footer = if FFlagAbuseReportListNodeFullBleedModule then p1.footerItems and ReactModule.createElement(ContentInset, { layoutOrder = if HasListControls then 4 else 3 }, ReactModule.createElement(FooterModule, {
+			Footer = if FFlagAbuseReportListNodeFullBleedModule then p1.footerItems and ReactModule.createElement(ContentInset, { layoutOrder = 3 }, ReactModule.createElement(FooterModule, {
 				additionalTag = "padding-top-medium",
 				footerItems = p1.footerItems
 			})) else p1.footerItems and ReactModule.createElement(FooterModule, {
 				additionalTag = "padding-top-medium",
-				footerItems = p1.footerItems,
-				layoutOrder = if HasListControls then 4 else 3
+				layoutOrder = 3,
+				footerItems = p1.footerItems
 			})
 		}),
 		actions = if p1.onNext and not IsChevron and UseStateResult ~= nil then ReactModule.createElement(Button, {

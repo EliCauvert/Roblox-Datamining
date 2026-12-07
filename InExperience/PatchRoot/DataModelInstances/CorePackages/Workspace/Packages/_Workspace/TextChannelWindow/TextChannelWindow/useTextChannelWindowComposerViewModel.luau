@@ -55,6 +55,8 @@ return function(p1)
 		end, { WindowName, NoIsUsePreferredInputResultMatch }),
 		placeholderText = p1.placeholderText,
 		textBoxRef = p1.textBoxRef,
-		fontFace = p1.fontFace
+		fontFace = p1.fontFace,
+		onDraftChanged = p1.onDraftChanged,
+		onFocusChanged = p1.onFocusChanged
 	}
 end

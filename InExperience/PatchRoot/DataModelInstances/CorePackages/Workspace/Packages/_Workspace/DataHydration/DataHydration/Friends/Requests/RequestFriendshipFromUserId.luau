@@ -1,11 +1,13 @@
 ﻿local HttpService = game:GetService("HttpService")
 local DataHydration = script:FindFirstAncestor("DataHydration")
-local Url = require(DataHydration.Parent.Http).Url
+local Parent = DataHydration.Parent
+local Url = require(Parent.Http).Url
 local MyHttpRequestModule = require(DataHydration.Friends.Networking.myHttpRequest)
+local FFlagEnableFriendsStoreChallengeInterceptor = require(Parent.SharedFlags).FFlagEnableFriendsStoreChallengeInterceptor
 
 return function(p1, FriendshipOriginSourceType, p2)
-	-- upvalues: MyHttpRequestModule (copy), Url (copy), HttpService (copy)
-	return (if p2 then p2 else MyHttpRequestModule)(string.format("%s/users/%s/request-friendship", Url.FRIEND_URL, (tostring(p1))), "POST", {
+	-- upvalues: FFlagEnableFriendsStoreChallengeInterceptor (copy), MyHttpRequestModule (copy), Url (copy), HttpService (copy)
+	return (if FFlagEnableFriendsStoreChallengeInterceptor and p2 then p2 else MyHttpRequestModule)(string.format("%s/users/%s/request-friendship", Url.FRIEND_URL, (tostring(p1))), "POST", {
 		postBody = HttpService:JSONEncode({ friendshipOriginSourceType = FriendshipOriginSourceType })
 	}):andThen(function()
 		return nil

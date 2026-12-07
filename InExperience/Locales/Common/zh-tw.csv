@@ -1990,11 +1990,6 @@ Feature.Avatar.Message.LCSortUnequipBody,解除裝備道具？
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,未裝備分層妝容道具，裝備後即可編輯。
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,您尚未套用調整。確定要離開嗎？
 Feature.Avatar.Message.LeavingComposerWithoutSave,若您離開，您所做的變更將不會儲存。
-Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,只能選擇一個動作和一個背景。
-Feature.Avatar.Message.LookApiItemNotPubliclyVisible,你的虛擬人偶中有一或多個未公開的道具。
-Feature.Avatar.Message.LookApiPlusIneligibleBackground,所選的背景需要 Roblox Plus 才能使用。
-Feature.Avatar.Message.LookApiUnownedBackground,所選的背景並非你所擁有。
-Feature.Avatar.Message.LookApiUnownedEmote,所選的動作並非你所擁有。
 Feature.Avatar.Message.LooksAvatarSaved,你可以在自訂項目中隨時編輯虛擬人偶名稱
 Feature.Avatar.Message.LooksCharacterSaved,您可以在自訂中隨時編輯角色名稱
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,網路錯誤，請稍後再試一次
@@ -2135,19 +2130,13 @@ Feature.AvatarSwitcher.Message.Unsupported,此體驗使用自訂虛擬人偶，�
 Feature.AvatarWorkshop.Action.EditAvatar,編輯虛擬人偶
 Feature.AvatarWorkshop.Action.TryAgain,再試一次
 Feature.AvatarWorkshop.Description.AddAvatar,要將此虛擬人偶新增至你的虛擬人偶嗎？
-Feature.AvatarWorkshop.Description.PinAvatarToGame,每次加入時，你都會使用此虛擬人偶 {gameName}。你的個人檔案虛擬人偶不會變更。
 Feature.AvatarWorkshop.Heading.AddAvatar,要新增虛擬人偶嗎？
 Feature.AvatarWorkshop.Heading.Customize,
-Feature.AvatarWorkshop.Heading.PinAvatarToGame,將虛擬人偶置頂至 {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,你的虛擬人偶
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
-Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} 已置頂至 {gameName}
-Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} 已從 {gameName} 取消置頂
 Feature.AvatarWorkshop.Message.LoadItemsError,載入物品時發生錯誤。
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,無法載入更多物品。
 Feature.AvatarWorkshop.Message.NoItemsOwned,你在此處還沒有任何物品。
-Feature.AvatarWorkshop.Message.PinAvatarError,發生未知錯誤，未置頂虛擬人偶。
-Feature.AvatarWorkshop.Message.UnpinAvatarError,發生未知錯誤，未取消置頂虛擬人偶。
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,開啟外部瀏覽器，快速拍攝自拍照，確認你是真人。
@@ -2450,8 +2439,6 @@ Feature.Build.Label.DeveloperProducts,
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,易於閱讀的結果
 Feature.Build.Label.Error,
-Feature.Build.Label.FileSizeKb,{number} KB
-Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,免費
 Feature.Build.Label.FreeBuildUsage,免費組建使用量
@@ -2651,10 +2638,6 @@ Feature.Build.Message.ExpandAudience,在創作者中心擴大你的受眾資格
 Feature.Build.Message.ExperiencesLoadFailed,無法載入體驗
 Feature.Build.Message.FailedTitle,{TITLE}失敗
 Feature.Build.Message.FailedWithTitle,失敗：{TITLE}
-Feature.Build.Message.FilePickerGenericError,
-Feature.Build.Message.FileTypesNotSupported,部分檔案無法新增。請嘗試其他檔案類型。
-Feature.Build.Message.FilesExceedSizeLimit,一或多個檔案超過 {size} 的上限。
-Feature.Build.Message.FilesTruncated,我們已新增 {count} 個檔案。請在下一則訊息中新增其餘檔案。
 Feature.Build.Message.FinishedTitle,{TITLE}完成
 Feature.Build.Message.FriendsLoadFailed,無法載入好友，請再試一次。
 Feature.Build.Message.GameNotCreated,無法建立遊戲，請再試一次。
@@ -2662,9 +2645,7 @@ Feature.Build.Message.GamePublishFailed,無法發佈遊戲，請再試一次。
 Feature.Build.Message.GameShared,已分享遊戲
 Feature.Build.Message.GameSharedWith,遊戲已分享給 {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,{DISPLAY_NAME}，你好：
-Feature.Build.Message.ImageModRejected,部分圖片違反我們的規定，因此無法新增。
 Feature.Build.Message.ImageUploadFailed,無法上傳圖片，請再試一次。
-Feature.Build.Message.ImagesTruncated,我們已新增 {count} 張圖片。請在下一則訊息中新增其餘圖片。
 Feature.Build.Message.InvalidMessage,你的訊息發生錯誤。請編輯後再試一次。
 Feature.Build.Message.InvitesLoadFailed,無法載入邀請
 Feature.Build.Message.LimitBelowSpend,你今日已花費 {ALREADY_SPENT} Robux。請設定一個至少達到該金額的上限。
@@ -3942,19 +3923,6 @@ Feature.Home.HeadingFriends,好友（{friendCount}）
 Feature.Home.Label.HappeningNow,正在進行
 Feature.Home.PeopleList.ChatWith,與 {username} 聊天
 Feature.Home.Robux,
-Feature.InAppBugReporting.Message.AppVersion,版本：{value}
-Feature.InAppBugReporting.Message.CommentEmptyError,詳情不可空白
-Feature.InAppBugReporting.Message.CommentLabel,票證說明
-Feature.InAppBugReporting.Message.CommentPlaceholder,提供詳情來協助重現問題。
-Feature.InAppBugReporting.Message.CommentTooShortError,詳細資料必須至少需要 {minLength} 個字元以上
-Feature.InAppBugReporting.Message.DeviceName,裝置：{value}
-Feature.InAppBugReporting.Message.MinCharacterCount,{currentCount}/{minCount} 最低字元數
-Feature.InAppBugReporting.Message.Screen,畫面：{value}
-Feature.InAppBugReporting.Message.ScreenshotAnnotation,已附加螢幕擷取畫面
-Feature.InAppBugReporting.Message.SystemVersion,作業系統：{value}
-Feature.InAppBugReporting.Message.Title,
-Feature.InAppBugReporting.Message.ToastFailure,回饋提交失敗
-Feature.InAppBugReporting.Message.ToastSuccess,已成功提交回饋
 Feature.InExperienceIntervention.Action.LetUsKnow,若是如此，請告訴我們
 Feature.InExperienceIntervention.Action.Understand,我了解
 Feature.InExperienceIntervention.Description.BeRespectful,日後敬請遵守規則並尊重他人。
@@ -4211,7 +4179,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,還有更多美好時光可供�
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,美好時光已刪除
-Feature.Moments.Label.PostFeedbackModeratedBadge,已移除
+Feature.Moments.Label.PostFeedbackModeratedBadge,已受到審核
 Feature.Moments.Label.PostFeedbackPostingBadge,張貼中…
 Feature.Moments.Label.PostFeedbackPostingBody,這可能需要一點時間
 Feature.Moments.Label.PostFeedbackPostingSnackbar,正在張貼你的「美好時光」，請將 App 保持開啟，我們會通知你
@@ -5670,7 +5638,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,已成功新增 
 InstantApps.Shortcuts.Label.TryAgain,
 InstantApps.Shortcuts.Label.ViewShortcut,檢視捷徑
 Notifications.Moments.Body.MomentPostFailed,發生錯誤，請稍後再試
-Notifications.Moments.Body.MomentPostModerated,你張貼的美好時光違反了我們的社群規範
+Notifications.Moments.Body.MomentPostModerated,
 Notifications.Moments.Body.MomentPostSuccess,其他人現在可以觀看並對其做出回應
 Notifications.Moments.Title.MomentPostFailed,「美好時光」未張貼
 Notifications.Moments.Title.MomentPostModerated,

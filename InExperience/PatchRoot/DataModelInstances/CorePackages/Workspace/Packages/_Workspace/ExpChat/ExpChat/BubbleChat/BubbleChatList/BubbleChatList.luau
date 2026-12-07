@@ -2,7 +2,6 @@
 local Parent = ExpChat.Parent
 local RoactModule = require(Parent.Roact)
 local List = require(Parent.llama).List
-local ExpChatSharedModule = require(Parent.ExpChatShared)
 local ChatBubbleModule = require(ExpChat.BubbleChat.ChatBubble)
 local BorderlessBubbleChatModule = require(ExpChat.BubbleChat.BorderlessBubbleChat)
 local IsBorderlessBubbleChatMessageModule = require(ExpChat.BubbleChat.Helpers.isBorderlessBubbleChatMessage)
@@ -13,8 +12,9 @@ local GlobalFlagsModule = require(ExpChat.GlobalFlags)
 local BubbleChatList = RoactModule.PureComponent:extend("BubbleChatList")
 local GetFFlagChatTranslationUIEnabledBubbleChatModule = require(ExpChat.Flags.getFFlagChatTranslationUIEnabledBubbleChat)
 local GetFFlagExpChatUseUpdatedMessageRenderedModule = require(ExpChat.Flags.getFFlagExpChatUseUpdatedMessageRendered)
-local FFlagExpChatPresetChatEnabled = ExpChatSharedModule.Flags.FFlagExpChatPresetChatEnabled
+local FFlagExpChatPresetChatEnabled = require(Parent.ExpChatShared).Flags.FFlagExpChatPresetChatEnabled
 local IsBorderlessBubbleChatEnabledModule = require(ExpChat.isBorderlessBubbleChatEnabled)
+local ExpChatTypingIndicatorsExperimentation = require(Parent.SocialExperiments).ExpChatTypingIndicatorsExperimentation
 
 function BubbleChatList.getDerivedStateFromProps(p1, p2)
 	-- upvalues: IsBorderlessBubbleChatEnabledModule (copy), List (copy), IsBorderlessBubbleChatMessageModule (copy), GetFFlagChatTranslationUIEnabledBubbleChatModule (copy), FFlagExpChatPresetChatEnabled (copy), GetFFlagExpChatUseUpdatedMessageRenderedModule (copy), GetBubbleChatDisplayTextModule (copy), GetBubbleChatStartTimeMillisModule (copy)
@@ -82,7 +82,7 @@ function BubbleChatList.init(p3, p4)
 end
 
 function BubbleChatList.render(p3)
-	-- upvalues: RoactModule (copy), GlobalFlagsModule (copy), IsBorderlessBubbleChatEnabledModule (copy), ApplyBubbleChatMessagePropertiesTextModule (copy), BorderlessBubbleChatModule (copy), ChatBubbleModule (copy), GetFFlagChatTranslationUIEnabledBubbleChatModule (copy), FFlagExpChatPresetChatEnabled (copy), GetFFlagExpChatUseUpdatedMessageRenderedModule (copy)
+	-- upvalues: RoactModule (copy), ExpChatTypingIndicatorsExperimentation (copy), GlobalFlagsModule (copy), IsBorderlessBubbleChatEnabledModule (copy), ApplyBubbleChatMessagePropertiesTextModule (copy), BorderlessBubbleChatModule (copy), ChatBubbleModule (copy), GetFFlagChatTranslationUIEnabledBubbleChatModule (copy), FFlagExpChatPresetChatEnabled (copy), GetFFlagExpChatUseUpdatedMessageRenderedModule (copy)
 	local ChatSettings = p3.props.chatSettings
 	local Elements = {
 		Layout = RoactModule.createElement("UIListLayout", {
@@ -90,10 +90,20 @@ function BubbleChatList.render(p3)
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
 			VerticalAlignment = Enum.VerticalAlignment.Bottom,
 			Padding = UDim.new(0, ChatSettings.BubblesSpacing)
-		}),
-		CaretPadding = p3.props.chatSettings.TailVisible and (if GlobalFlagsModule.AvatarChatEnabled then p3.props.showCaret and RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 8) }) else RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 8) }))
+		})
 	}
 	
+	if ExpChatTypingIndicatorsExperimentation.isTypingFlagEnabled() then
+		local NoAvatarChatEnabled = p3.props.chatSettings.TailVisible and (not GlobalFlagsModule.AvatarChatEnabled or p3.props.showCaret)
+		local TypingInset = p3.props.typingInset or 0
+		Elements.CaretPadding = if NoAvatarChatEnabled then RoactModule.createElement("UIPadding", {
+			PaddingBottom = UDim.new(0, (if NoAvatarChatEnabled then 8 else 0) + TypingInset)
+		}) else TypingInset > 0 and RoactModule.createElement("UIPadding", {
+			PaddingBottom = UDim.new(0, (if NoAvatarChatEnabled then 8 else 0) + TypingInset)
+		})
+	else
+		Elements.CaretPadding = p3.props.chatSettings.TailVisible and (if GlobalFlagsModule.AvatarChatEnabled then p3.props.showCaret and RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 8) }) else RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 8) }))
+	end
 	for i, bubble in ipairs(p3.state.bubbles) do
 		local IsMostRecent = i == #p3.state.bubbles
 		local RenderFirstInsert = IsMostRecent and p3.props.renderFirstInsert or nil

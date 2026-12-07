@@ -2072,19 +2072,13 @@ Feature.AvatarSwitcher.Message.Unsupported,تستخدم هذه التجربة أ
 Feature.AvatarWorkshop.Action.EditAvatar,تحرير الأفاتار
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,هل تريد إضافة هذا الأفاتار إلى أفاتاراتك؟
-Feature.AvatarWorkshop.Description.PinAvatarToGame,ستستخدم هذا الأفاتار في كل مرة تنضم فيها إلى {gameName}، ولن يتغير أفاتار ملفك الشخصي.
 Feature.AvatarWorkshop.Heading.AddAvatar,إضافة الأفاتار؟
 Feature.AvatarWorkshop.Heading.Customize,
-Feature.AvatarWorkshop.Heading.PinAvatarToGame,تثبيت الأفاتار في {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,أفاتاراتك
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
-Feature.AvatarWorkshop.Message.AvatarPinned,تم تثبيت {avatarName} في {gameName}
-Feature.AvatarWorkshop.Message.AvatarUnpinned,تم إلغاء تثبيت {avatarName} من {gameName}
 Feature.AvatarWorkshop.Message.LoadItemsError,حدث خطأ ما أثناء تحميل عناصرك.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,تعذَّر تحميل المزيد من العناصر.
 Feature.AvatarWorkshop.Message.NoItemsOwned,لا تملك أي عناصر هنا حتى الآن.
-Feature.AvatarWorkshop.Message.PinAvatarError,حدث خطأ غير معروف، ولم يتم تثبيت الأفاتار.
-Feature.AvatarWorkshop.Message.UnpinAvatarError,حدث خطأ غير معروف، ولم يتم إلغاء تثبيت الأفاتار.
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,افتح متصفح الويب الخارجي والتقط صورة سيلفي سريعة لتأكيد أنك لست روبوتًا.
@@ -2568,7 +2562,6 @@ Feature.Build.Message.AdsStatsEmptyFree,اعرض إعلانًا مجانيًا �
 Feature.Build.Message.AllFriendsAdded,لقد دعوت جميع أصدقائك كمختبري لعب مبكرين.
 Feature.Build.Message.AnswerBuildQuestion,أجب عن سؤال ميزة Build أدناه.
 Feature.Build.Message.AssetDetailsUnavailable,تعذّر تحميل التفاصيل
-Feature.Build.Message.AttachmentsLoadFailed,تعذَّر تحميل بعض الملفات.
 Feature.Build.Message.AudienceIneligible,غير مؤهل لهذا الجمهور
 Feature.Build.Message.BuildAccountBlocked,ميزة Build غير متاحة لحسابك في الوقت الحالي.
 Feature.Build.Message.BuildBusy,ميزة Build مشغولة حاليًا. انتظر دقيقة وحاول مرة أخرى.
@@ -2609,8 +2602,6 @@ Feature.Build.Message.LimitBelowSpend,لقد أنفقت بالفعل {ALREADY_SP
 Feature.Build.Message.LinkCopied,تم نسخ الرابط إلى الحافظة.
 Feature.Build.Message.LoadingVersions,جارٍ تحميل سجل الإصدارات...
 Feature.Build.Message.MakeGamesByChatting,لديك فكرة لعبة؟ قريبًا ستتمكن من تحويلها إلى واقع بمجرد الدردشة.
-Feature.Build.Message.MaxFiles,يمكنك إضافة {limit} من الملفات كحد أقصى. أزِل ملفًا لإضافة المزيد.
-Feature.Build.Message.MaxImages,يمكنك إضافة {limit} من الصور كحد أقصى. أزِل صورة لإضافة المزيد.
 Feature.Build.Message.NoAssetsFound,لا توجد أصول هنا حتى الآن.
 Feature.Build.Message.NoCapturesAvailable,لا توجد لقطات حتى الآن
 Feature.Build.Message.NoDescriptionProvided,لم يتم تقديم وصف.
@@ -3882,19 +3873,6 @@ Feature.Home.HeadingFriends,الأصدقاء ({friendCount})
 Feature.Home.Label.HappeningNow,يحدث الآن
 Feature.Home.PeopleList.ChatWith,الدردشة مع {username}
 Feature.Home.Robux,
-Feature.InAppBugReporting.Message.AppVersion,الإصدار: {value}
-Feature.InAppBugReporting.Message.CommentEmptyError,لا يمكن أن تكون التفاصيل فارغة
-Feature.InAppBugReporting.Message.CommentLabel,وصف البطاقة
-Feature.InAppBugReporting.Message.CommentPlaceholder,قدِّم تفاصيل للمساعدة في إعادة ظهور المشكلة.
-Feature.InAppBugReporting.Message.CommentTooShortError,يجب ألا يزيد عدد أحرف التفاصيل عن {minLength} من الأحرف
-Feature.InAppBugReporting.Message.DeviceName,الجهاز: {value}
-Feature.InAppBugReporting.Message.MinCharacterCount,{currentCount}/{minCount} من الحد الأدنى للأحرف
-Feature.InAppBugReporting.Message.Screen,الشاشة: {value}
-Feature.InAppBugReporting.Message.ScreenshotAnnotation,لقطة شاشة مرفقة
-Feature.InAppBugReporting.Message.SystemVersion,نظام التشغيل: {value}
-Feature.InAppBugReporting.Message.Title,
-Feature.InAppBugReporting.Message.ToastFailure,تعذَّر إرسال الملاحظات
-Feature.InAppBugReporting.Message.ToastSuccess,تم إرسال الملاحظات بنجاح
 Feature.InExperienceIntervention.Action.LetUsKnow,أبلِغنا
 Feature.InExperienceIntervention.Action.Understand,حسنًا، فهمت
 Feature.InExperienceIntervention.Description.BeRespectful,يرجى اتباع القواعد والتعامل باحترام في المستقبل.

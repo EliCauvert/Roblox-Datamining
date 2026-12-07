@@ -49,26 +49,25 @@ return function(p1)
 	local FontSizeDelta2 = (JoinResult.contextualInfoStyle or UseTokensResult.Typography.BodySmall).FontSize - UseTokensResult.Padding.XSmall * 2
 	local FontSizeDelta3 = if FFlagUserTileTitleStackAddExtraInfo then (JoinResult.extraInfoStyle or UseTokensResult.Typography.BodySmall).FontSize - UseTokensResult.Padding.XSmall * 2 else 0
 	local IsLayoutModeMatch1 = if FFlagUserTileShowShimmerWhenLoadingModule then JoinResult.layoutMode == LayoutModeModule.compact else nil
-	local XScale = nil
-	local XScale2 = nil
 	local XScale1 = nil
+	local XScale2 = nil
+	local XScale = nil
 	local XScale3 = nil
 	
 	if FFlagUserTileShowShimmerWhenLoadingModule then
 		if IsLayoutModeMatch1 then
-			XScale = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_COMPACT
+			XScale1 = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_COMPACT
 			XScale2 = ConstantsModule.SUBTITLE_SHIMMER_WIDTH_SCALE_COMPACT
-			XScale1 = ConstantsModule.CONTEXTUAL_INFO_SHIMMER_WIDTH_SCALE_COMPACT
+			XScale = ConstantsModule.CONTEXTUAL_INFO_SHIMMER_WIDTH_SCALE_COMPACT
 			XScale3 = ConstantsModule.EXTRA_INFO_SHIMMER_WIDTH_SCALE_COMPACT
 		else
-			XScale = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_WIDE
+			XScale1 = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_WIDE
 			XScale2 = ConstantsModule.SUBTITLE_SHIMMER_WIDTH_SCALE_WIDE
-			XScale1 = ConstantsModule.CONTEXTUAL_INFO_SHIMMER_WIDTH_SCALE_WIDE
+			XScale = ConstantsModule.CONTEXTUAL_INFO_SHIMMER_WIDTH_SCALE_WIDE
 			XScale3 = ConstantsModule.EXTRA_INFO_SHIMMER_WIDTH_SCALE_WIDE
 		end
 	end
 	local AlignXCenter1: string = if FFlagUserTileShowShimmerWhenLoadingModule and JoinResult.layoutMode == LayoutModeModule.compact then "align-x-center" else "align-x-left"
-	local SizeFull: string = if JoinResult.layoutMode == LayoutModeModule.compact then "size-full-0" else "grow"
 	local CustomTextTruncation = JoinResult.customTextTruncation or Enum.TextTruncate.AtEnd
 	local IsIsRobloxSubscriber = if FFlagEnableBlackbirdCheck then JoinResult.isRobloxSubscriber == true else nil
 	local NoIsIsRobloxSubscriber: boolean = not FFlagHidePremiumIconography and (JoinResult.isPremium and not IsIsRobloxSubscriber)
@@ -83,15 +82,17 @@ return function(p1)
 	local NoFFlagTrustedFriendStarEnabled1: boolean = IsTrusted and NoFFlagTrustedFriendStarEnabled
 	local Small = if IsShowInsignia then if JoinResult.badgeSize == IconSize.XSmall then "Small" elseif JoinResult.badgeSize == nil or JoinResult.badgeSize == IconSize.Small then "Medium" else "Large" else nil
 	local IsNotSubtitleMatch: boolean = Subtitle ~= nil and Subtitle ~= ""
-	local OnTitleStackActivated = if FFlagTrustedFriendStarEnabled then JoinResult.onTitleStackActivated else nil
-	local OnSubtitleClicked = if FFlagTrustedFriendStarEnabled and OnTitleStackActivated then nil else JoinResult.onSubtitleClicked
-	local config1 = {
+	
+	return ReactModule.createElement(View, {
+		tag = `{if JoinResult.layoutMode == LayoutModeModule.compact then "size-full-0" else "grow"} auto-y col`,
+		LayoutOrder = JoinResult.layoutOrder
+	}, {
 		Title = if FFlagUserTileShowShimmerWhenLoadingModule and JoinResult.isTitleLoading then ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = `size-full-0 auto-y padding-xsmall {AlignXCenter1}`
 		}, {
 			TitleSkeleton = ReactModule.createElement(Skeleton, {
-				Size = UDim2.new(XScale, 0, 0, FontSizeDelta),
+				Size = UDim2.new(XScale1, 0, 0, FontSizeDelta),
 				radius = Radius.Small
 			})
 		}) else ReactModule.createElement(View, {
@@ -200,11 +201,11 @@ return function(p1)
 				["align-x-center"] = JoinResult.layoutMode == LayoutModeModule.compact,
 				["align-x-left"] = JoinResult.layoutMode == LayoutModeModule.wide
 			},
-			onActivated = if OnSubtitleClicked then function()
-				-- upvalues: OnSubtitleClicked (copy)
-				OnSubtitleClicked()
+			onActivated = if JoinResult.onSubtitleClicked then function()
+				-- upvalues: JoinResult (ref)
+				JoinResult.onSubtitleClicked()
 			end else nil,
-			stateLayer = if OnSubtitleClicked then { affordance = StateLayerAffordance.None } else nil
+			stateLayer = if JoinResult.onSubtitleClicked then { affordance = StateLayerAffordance.None } else nil
 		}, {
 			SubtitleText = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
@@ -248,7 +249,7 @@ return function(p1)
 			tag = `size-full-0 auto-y padding-xsmall {AlignXCenter1}`
 		}, {
 			ContextualInfoSkeleton = ReactModule.createElement(Skeleton, {
-				Size = UDim2.new(XScale1, 0, 0, FontSizeDelta2),
+				Size = UDim2.new(XScale, 0, 0, FontSizeDelta2),
 				radius = Radius.Small
 			})
 		}) else JoinResult.contextualInfo and (if JoinResult.contextualInfoIcon then ReactModule.createElement(View, {
@@ -306,22 +307,5 @@ return function(p1)
 			onActivated = JoinResult.onExtraInfoClicked,
 			stateLayer = if JoinResult.onExtraInfoClicked then { affordance = StateLayerAffordance.None } else nil
 		}) else nil
-	}
-	
-	if FFlagTrustedFriendStarEnabled and OnTitleStackActivated then
-		config1.TitleStackButton = ReactModule.createElement(View, {
-			tag = "size-full-0 auto-y col",
-			LayoutOrder = 1,
-			testId = "--title-stack-button",
-			onActivated = OnTitleStackActivated,
-			selection = { Selectable = true },
-			stateLayer = { affordance = StateLayerAffordance.None }
-		}, { Title = config1.Title, Subtitle = config1.Subtitle })
-		config1.Title = nil
-		config1.Subtitle = nil
-	end
-	return ReactModule.createElement(View, {
-		tag = `{SizeFull} auto-y col`,
-		LayoutOrder = JoinResult.layoutOrder
-	}, config1)
+	})
 end

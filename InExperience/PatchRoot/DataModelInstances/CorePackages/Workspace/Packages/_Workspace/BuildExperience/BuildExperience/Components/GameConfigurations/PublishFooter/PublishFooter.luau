@@ -42,9 +42,6 @@ local FFlagBuildAdUpsellModule = require(BuildExperience.Flags.FFlagBuildAdUpsel
 local FFlagBuildExperiencePlaytestCardPublishCtaModule = require(BuildExperience.Flags.FFlagBuildExperiencePlaytestCardPublishCta)
 local FFlagBuildExperienceActionOutcomeTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceActionOutcomeTelemetry)
 local FFlagBuildExperienceClickEventIdsModule = require(BuildExperience.Flags.FFlagBuildExperienceClickEventIds)
-local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
-local BuildContentRatingModule = if FFlagBuildExperienceSuggestedContentRatingModule then require(Parent.DataHydration.BuildContentRating) else nil
-local UseSuggestedContentRatingToastModule = if FFlagBuildExperienceSuggestedContentRatingModule then require(BuildExperience.Components.SuggestedContentRatingCard.useSuggestedContentRatingToast) else nil
 local GetAdUpsellEventStoreModule = if FFlagBuildAdUpsellModule then require(BuildExperience.Stores.GetAdUpsellEventStore) else nil
 local UseStoreFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useStore
 local GetRootNavigationFunction = NavigationModule.getRootNavigation
@@ -141,7 +138,7 @@ local function PreviewButton(p1)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), UseSharePublishedExperienceFunction (copy), SignalsReactModule (copy), PlaceVersionHistoryModule (copy), UniverseConfigurationModule (copy), ReactModule (copy), GameConfigurationLabelsModule (copy), UniverseActivationModule (copy), ContentMaturityUtilsModule (copy), UseOpenWebViewFunction (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseSuggestedContentRatingToastModule (copy), BuildContentRatingModule (copy), PrivacyType (copy), FFlagBuildExperienceActionOutcomeTelemetryModule (copy), FIntBuildPostPublishSnackbarAutoDismissSecondsModule (copy), FFlagEnableShareSheet (copy), SharePublishedExperienceFunction (copy), ConfigurationActionTelemetryModule (copy), Action (copy), Context (copy), GameConfigurationActionsModule (copy), RefreshPublishEligibilityModule (copy), GetVersionInformationStoreModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceClickEventIdsModule (copy), Stage (copy), GetAdUpsellEventStoreModule (copy), FFlagBuildAdUpsellModule (copy), buildPublicAudiences (copy), ExperienceGuidelinesModule (copy), t (copy), Debug (copy), FailureReason (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), getPublishFailure (copy), FoundationModule (copy), UseClosableFocusRootModule (copy), FocusNavigationUtilsModule (copy), ResponsiveModule (copy), SnackbarDEPRECATED (copy), View (copy), FFlagBuildPublishNavigationSheetModule (copy), Popover (copy), PopoverAlign (copy), PopoverSide (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), PreviewButton (copy), FriendsOnlyShareDialogModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseSharePublishedExperienceFunction (copy), SignalsReactModule (copy), PlaceVersionHistoryModule (copy), UniverseConfigurationModule (copy), ReactModule (copy), GameConfigurationLabelsModule (copy), UniverseActivationModule (copy), ContentMaturityUtilsModule (copy), UseOpenWebViewFunction (copy), PrivacyType (copy), FFlagBuildExperienceActionOutcomeTelemetryModule (copy), FIntBuildPostPublishSnackbarAutoDismissSecondsModule (copy), FFlagEnableShareSheet (copy), SharePublishedExperienceFunction (copy), ConfigurationActionTelemetryModule (copy), Action (copy), Context (copy), GameConfigurationActionsModule (copy), RefreshPublishEligibilityModule (copy), GetVersionInformationStoreModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceClickEventIdsModule (copy), Stage (copy), GetAdUpsellEventStoreModule (copy), FFlagBuildAdUpsellModule (copy), buildPublicAudiences (copy), ExperienceGuidelinesModule (copy), t (copy), Debug (copy), FailureReason (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), getPublishFailure (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), FoundationModule (copy), UseClosableFocusRootModule (copy), FocusNavigationUtilsModule (copy), ResponsiveModule (copy), SnackbarDEPRECATED (copy), View (copy), FFlagBuildPublishNavigationSheetModule (copy), Popover (copy), PopoverAlign (copy), PopoverSide (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), PreviewButton (copy), FriendsOnlyShareDialogModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		accountTooNewError = LocalizationStringsModule.GAME_CONFIGURATION_PUBLISH_ACCOUNT_TOO_NEW_ERROR,
 		creatorHub = LocalizationStringsModule.GAME_CONFIGURATION_CREATOR_HUB,
@@ -151,8 +148,7 @@ return function(p1)
 		publishError = LocalizationStringsModule.GAME_CONFIGURATION_PUBLISH_ERROR,
 		publishSuccess = LocalizationStringsModule.GAME_CONFIGURATION_PUBLISH_SUCCESS,
 		share = LocalizationStringsModule.GAME_CONFIGURATION_SHARE,
-		updateRating = LocalizationStringsModule.GAME_CONFIGURATION_UPDATE_RATING,
-		suggestedRatingComing = if FFlagBuildExperienceSuggestedContentRatingModule then LocalizationStringsModule.PUBLISH_SUGGESTED_RATING_COMING else nil
+		updateRating = LocalizationStringsModule.GAME_CONFIGURATION_UPDATE_RATING
 	})
 	local AccountTooNewError = UseLocalizationResult.accountTooNewError
 	local CreatorHub = UseLocalizationResult.creatorHub
@@ -161,7 +157,6 @@ return function(p1)
 	local PublishAudienceError = UseLocalizationResult.publishAudienceError
 	local PublishError = UseLocalizationResult.publishError
 	local PublishSuccess = UseLocalizationResult.publishSuccess
-	local SuggestedRatingComing = UseLocalizationResult.suggestedRatingComing
 	local Share = UseLocalizationResult.share
 	local UpdateRating = UseLocalizationResult.updateRating
 	local UseSharePublishedExperienceResult = UseSharePublishedExperienceFunction(p1.target.universeId)
@@ -188,19 +183,8 @@ return function(p1)
 	local UseOpenWebViewResult = UseOpenWebViewFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState("")
-	local UseGamePermissionsModuleResult = if FFlagBuildCheckGamePermissionsModule then UseGamePermissionsModule({
-		universeId = p1.target.universeId,
-		isNewGame = p1.target.isNewGameTarget
-	}) else nil
-	local IsUseSignalStateResultEntry = false
-	
-	if FFlagBuildExperienceSuggestedContentRatingModule then
-		UseSuggestedContentRatingToastModule(p1.target.universeId, UseStateResult2_1)
-		IsUseSignalStateResultEntry = SignalsReactModule.useSignalState(BuildContentRatingModule.getBuildContentRatingStore(false).getIsForbidden)[p1.target.universeId] == true
-	end
-	local NoIsUseSignalStateResultEntry: boolean = FFlagBuildExperienceSuggestedContentRatingModule and (if FFlagBuildCheckGamePermissionsModule then UseGamePermissionsModuleResult.canEdit and not IsUseSignalStateResultEntry else not IsUseSignalStateResultEntry)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(nil)
-	local IsNotAudienceMatch: boolean = if UseStateResult1 == PublishSuccess then p1.target.placeId ~= nil and (Audience ~= nil and Audience ~= PrivacyType.Private) else FFlagBuildExperienceSuggestedContentRatingModule and (SuggestedRatingComing ~= nil and (UseStateResult1 == SuggestedRatingComing and (p1.target.placeId ~= nil and (Audience ~= nil and Audience ~= PrivacyType.Private))))
+	local IsNotAudienceMatch: boolean = UseStateResult1 == PublishSuccess and (p1.target.placeId ~= nil and (Audience ~= nil and Audience ~= PrivacyType.Private))
 	local UseMemoResult1 = if FFlagBuildExperienceActionOutcomeTelemetryModule then ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
 		return {
@@ -287,7 +271,7 @@ return function(p1)
 		UseMemoResult1
 	})
 	local UseResult5 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult (copy), p1 (copy), GetVersionInformationStoreModule (upval), SendBuildExperienceEventModule (upval), FFlagBuildExperienceClickEventIdsModule (upval), Context (upval), UseStateResult2 (copy), UseResult (copy), Stage (upval), GetAdUpsellEventStoreModule (upval), UseSignalStateResult2 (copy), FFlagBuildAdUpsellModule (upval), GameConfigurationActionsModule (upval), buildPublicAudiences (upval), UseSignalStateResult4 (ref), ContentMaturityUtilsModule (upval), ExperienceGuidelinesModule (upval), t (upval), Debug (upval), UseSignalStateResult1 (copy), UseSignalStateResult (copy), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), UseMemoResult1 (copy), FailureReason (upval), FFlagBuildExperiencePlaytestCardPublishCtaModule (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), NoIsUseSignalStateResultEntry (copy), BuildContentRatingModule (upval), UseStateResult2_1 (copy), SuggestedRatingComing (copy), PublishSuccess (copy), PublishAudienceError (copy), PublishError (copy), AccountTooNewError (copy), getPublishFailure (upval)
+		-- upvalues: UseStateResult (copy), p1 (copy), GetVersionInformationStoreModule (upval), SendBuildExperienceEventModule (upval), FFlagBuildExperienceClickEventIdsModule (upval), Context (upval), UseStateResult2 (copy), UseResult (copy), Stage (upval), GetAdUpsellEventStoreModule (upval), UseSignalStateResult2 (copy), FFlagBuildAdUpsellModule (upval), GameConfigurationActionsModule (upval), buildPublicAudiences (upval), UseSignalStateResult4 (ref), ContentMaturityUtilsModule (upval), ExperienceGuidelinesModule (upval), t (upval), Debug (upval), UseSignalStateResult1 (copy), UseSignalStateResult (copy), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), UseMemoResult1 (copy), FailureReason (upval), FFlagBuildExperiencePlaytestCardPublishCtaModule (upval), UseStateResult2_1 (copy), PublishSuccess (copy), PublishAudienceError (copy), PublishError (copy), AccountTooNewError (copy), getPublishFailure (upval)
 		if UseStateResult then return end
 		local PlaceId = p1.target.placeId
 		
@@ -436,7 +420,7 @@ return function(p1)
 			end
 		end
 		Promise:andThen(function(Result)
-			-- upvalues: t (upval), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), UseMemoResult1 (upval), FailureReason (upval), SaveAndPublish (ref), FFlagBuildAdUpsellModule (upval), GetAdUpsellEventStoreModule (upval), p1 (upval), Flag (ref), GetVersionInformationStoreModule (upval), PlaceId (copy), UseSignalStateResult (upval), FFlagBuildExperiencePlaytestCardPublishCtaModule (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), NoIsUseSignalStateResultEntry (upval), BuildContentRatingModule (upval), UseStateResult2_1 (upval), SuggestedRatingComing (upval), PublishSuccess (upval)
+			-- upvalues: t (upval), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), UseMemoResult1 (upval), FailureReason (upval), SaveAndPublish (ref), FFlagBuildAdUpsellModule (upval), GetAdUpsellEventStoreModule (upval), p1 (upval), Flag (ref), GetVersionInformationStoreModule (upval), PlaceId (copy), UseSignalStateResult (upval), FFlagBuildExperiencePlaytestCardPublishCtaModule (upval), UseStateResult2_1 (upval), PublishSuccess (upval)
 			if Result ~= t then
 				if typeof(Result) ~= "table" or Result.status ~= "success" or typeof(Result.version) ~= "string" or Result.version == "" then
 					error({
@@ -455,12 +439,7 @@ return function(p1)
 				if FFlagBuildExperiencePlaytestCardPublishCtaModule then
 					UseSignalStateResult.fetchLiveVersion(PlaceId)
 				end
-				local IsContentRatingRequested: boolean = FFlagBuildExperienceSuggestedContentRatingModule and (NoIsUseSignalStateResultEntry and Result.contentRatingRequested == true)
-				
-				if IsContentRatingRequested then
-					BuildContentRatingModule.getBuildContentRatingStore(false).expectRating(p1.target.universeId)
-				end
-				UseStateResult2_1(if IsContentRatingRequested and SuggestedRatingComing ~= nil then SuggestedRatingComing else PublishSuccess)
+				UseStateResult2_1(PublishSuccess)
 				
 				return
 			elseif FFlagBuildExperienceActionOutcomeTelemetryModule then
@@ -471,7 +450,7 @@ return function(p1)
 				})
 			end
 		end):catch(function(Err)
-			-- upvalues: GameConfigurationActionsModule (upval), PublishAudienceError (upval), PublishError (upval), AccountTooNewError (upval), GetVersionInformationStoreModule (upval), PlaceId (copy), UseSignalStateResult (upval), FFlagBuildExperiencePlaytestCardPublishCtaModule (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), NoIsUseSignalStateResultEntry (upval), BuildContentRatingModule (upval), p1 (upval), getPublishFailure (upval), SaveAndPublish (ref), Debug (upval), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), UseMemoResult1 (upval), UseStateResult2_1 (upval)
+			-- upvalues: GameConfigurationActionsModule (upval), PublishAudienceError (upval), PublishError (upval), AccountTooNewError (upval), GetVersionInformationStoreModule (upval), PlaceId (copy), UseSignalStateResult (upval), FFlagBuildExperiencePlaytestCardPublishCtaModule (upval), getPublishFailure (upval), SaveAndPublish (ref), Debug (upval), p1 (upval), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), UseMemoResult1 (upval), UseStateResult2_1 (upval)
 			local IsTable = typeof(Err) == "table"
 			local IsStageMatch: boolean = IsTable and Err.stage == GameConfigurationActionsModule.PublishFailureStage.SetAudience
 			
@@ -488,9 +467,6 @@ return function(p1)
 				
 				if FFlagBuildExperiencePlaytestCardPublishCtaModule then
 					UseSignalStateResult.fetchLiveVersion(PlaceId)
-				end
-				if FFlagBuildExperienceSuggestedContentRatingModule and NoIsUseSignalStateResultEntry and Err.publishResult.contentRatingRequested == true then
-					BuildContentRatingModule.getBuildContentRatingStore(false).expectRating(p1.target.universeId)
 				end
 			end
 			local PublishFailure = getPublishFailure(Err, SaveAndPublish)
@@ -515,10 +491,13 @@ return function(p1)
 		UseSignalStateResult, p1.target.placeId, p1.target.sessionId,
 		p1.target.universeId, UseSignalStateResult4, UseSignalStateResult1,
 		UseSignalStateResult2, AccountTooNewError, PublishAudienceError, PublishError,
-		PublishSuccess, UseMemoResult1, SuggestedRatingComing,
-		NoIsUseSignalStateResultEntry
+		PublishSuccess, UseMemoResult1
 	})
 	local ActionsName: string = `{p1.testId}.actions`
+	local UseGamePermissionsModuleResult = if FFlagBuildCheckGamePermissionsModule then UseGamePermissionsModule({
+		universeId = p1.target.universeId,
+		isNewGame = p1.target.isNewGameTarget
+	}) else nil
 	local NoFFlagBuildCheckGamePermissionsModule = not FFlagBuildCheckGamePermissionsModule or UseGamePermissionsModuleResult.canPublish
 	local UseRefResult = ReactModule.useRef(nil)
 	local IsUsePreferredInputResultMatch = ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Directional

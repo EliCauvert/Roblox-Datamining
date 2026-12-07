@@ -1972,11 +1972,6 @@ Feature.Avatar.Message.LCSortUnequipBody,क्या आपको आइटम 
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,लेयर वाला कोई मेकअप आइटम नहीं लगाया गया है. एडिट करने के लिए आइटम लगाएँ.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,आपने अपने एडजस्टमेंट्स लागू नहीं किए हैं. क्या आपको वाकई इसे छोड़ना है?
 Feature.Avatar.Message.LeavingComposerWithoutSave,"अगर आप अभी पेज छोड़ दें, तो आपने जो बदलाव किए हैं वे सेव नहीं होंगे."
-Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,आपके पास सिर्फ़ एक emote और एक बैकग्राउंड चुनने का विकल्प है.
-Feature.Avatar.Message.LookApiItemNotPubliclyVisible,आपके अवतार में मौजूद एक या एक से ज़्यादा आइटम सभी के लिए उपलब्ध नहीं हैं.
-Feature.Avatar.Message.LookApiPlusIneligibleBackground,"चुने गए बैकग्राउंड का इस्तेमाल करने के लिए, आपके पास Roblox Plus का सब्सक्रिप्शन होना चाहिए."
-Feature.Avatar.Message.LookApiUnownedBackground,चुना गया बैकग्राउंड आपका नहीं है.
-Feature.Avatar.Message.LookApiUnownedEmote,चुना गया emote आपका नहीं है.
 Feature.Avatar.Message.LooksAvatarSaved,कस्टमाइज़ेशन में कभी भी अपने अवतार के नाम में बदलाव किया जा सकता है
 Feature.Avatar.Message.LooksCharacterSaved,कस्टमाइज़ेशन में आप कभी भी अपने कैरेक्टर के नाम में बदलाव कर सकते हैं
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,नेटवर्क में गड़बड़ी हुई है. बाद में कोशिश करें
@@ -2117,19 +2112,13 @@ Feature.AvatarSwitcher.Message.Unsupported,यह एक्सपीरिएं
 Feature.AvatarWorkshop.Action.EditAvatar,अवतार एडिट करें
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,इस अवतार को अपने अवतारों में जोड़ना है?
-Feature.AvatarWorkshop.Description.PinAvatarToGame,"हर बार {gameName} को जॉइन करने पर, आपको यह अवतार इस्तेमाल करना है. आपकी प्रोफ़ाइल का अवतार नहीं बदलेगा."
 Feature.AvatarWorkshop.Heading.AddAvatar,अवतार जोड़ना है?
 Feature.AvatarWorkshop.Heading.Customize,कस्टमाइज़ करें
-Feature.AvatarWorkshop.Heading.PinAvatarToGame,अवतार को {gameName} में पिन करें
 Feature.AvatarWorkshop.Heading.YourAvatars,आपके अवतार
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
-Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} को {gameName} में पिन किया गया
-Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} को {gameName} से अनपिन किया गया
 Feature.AvatarWorkshop.Message.LoadItemsError,आपके आइटम लोड नहीं हो सके.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,और आइटम लोड नहीं किए जा सके.
 Feature.AvatarWorkshop.Message.NoItemsOwned,आपके पास अभी तक यहाँ कोई भी आइटम नहीं है.
-Feature.AvatarWorkshop.Message.PinAvatarError,कोई अज्ञात गड़बड़ी हुई है. अवतार को पिन नहीं किया जा सका.
-Feature.AvatarWorkshop.Message.UnpinAvatarError,कोई अज्ञात गड़बड़ी हुई है. अवतार को अनपिन नहीं किया जा सका.
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,अपना बाहरी ब्राउज़र खोलें और यह कन्फ़र्म करने के लिए क्विक सेल्फ़ी लें कि आप एक इंसान हैं.
@@ -2432,8 +2421,6 @@ Feature.Build.Label.DeveloperProducts,डेवलपर प्रॉडक्�
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,आसानी से पढ़े जाने वाले रिज़ल्ट
 Feature.Build.Label.Error,
-Feature.Build.Label.FileSizeKb,{number} KB
-Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,फ़्री
 Feature.Build.Label.FreeBuildUsage,मुफ़्त बिल्ड का इस्तेमाल
@@ -2633,10 +2620,6 @@ Feature.Build.Message.ExpandAudience,Creator Hub पर अपने कॉन�
 Feature.Build.Message.ExperiencesLoadFailed,एक्सपीरिएंस लोड नहीं हो सके
 Feature.Build.Message.FailedTitle,{TITLE} नहीं हो सका
 Feature.Build.Message.FailedWithTitle,फ़ेल हो गया : {TITLE}
-Feature.Build.Message.FilePickerGenericError,कुछ गड़बड़ी हुई है. दोबारा कोशिश करें.
-Feature.Build.Message.FileTypesNotSupported,कुछ फ़ाइलें नहीं जोड़ी जा सकतीं. किसी दूसरी टाइप की फ़ाइल आज़माएँ.
-Feature.Build.Message.FilesExceedSizeLimit,"एक या एक से ज़्यादा फ़ाइलें, {size} के तय साइज़ से बड़ी हैं."
-Feature.Build.Message.FilesTruncated,हमने {count} फ़ाइलें जोड़ दी हैं. बाकी फ़ाइलें अपने अगले मैसेज में जोड़ें.
 Feature.Build.Message.FinishedTitle,{TITLE} पूरा हो गया
 Feature.Build.Message.FriendsLoadFailed,फ़्रेंड्स लोड नहीं हो सके. फिर से कोशिश करें.
 Feature.Build.Message.GameNotCreated,आपका गेम क्रिएट नहीं हुआ. फिर से कोशिश करें.
@@ -2644,9 +2627,7 @@ Feature.Build.Message.GamePublishFailed,आपका गेम पब्लि�
 Feature.Build.Message.GameShared,गेम शेयर किया गया
 Feature.Build.Message.GameSharedWith,गेम इनके साथ शेयर किया गया {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"हैलो, {DISPLAY_NAME}"
-Feature.Build.Message.ImageModRejected,कुछ इमेज हमारे नियमों के खिलाफ़ हैं और उन्हें जोड़ा नहीं जा सकता.
 Feature.Build.Message.ImageUploadFailed,आपकी इमेज अपलोड नहीं की जा सकीं. फिर से कोशिश करें.
-Feature.Build.Message.ImagesTruncated,हमने {count} इमेज जोड़ दी हैं. बाकी इमेज अपने अगले मैसेज में जोड़ें.
 Feature.Build.Message.InvalidMessage,आपके मैसेज में कुछ गड़बड़ी हुई. इसे एडिट करके फिर से कोशिश करें.
 Feature.Build.Message.InvitesLoadFailed,इनवाइट्स लोड नहीं हो सके
 Feature.Build.Message.LimitBelowSpend,आपने आज पहले ही {ALREADY_SPENT} Robux खर्च कर लिए हैं. कम-से-कम उतने के बराबर लिमिट सेट करें.
@@ -3924,19 +3905,6 @@ Feature.Home.HeadingFriends,फ़्रेंड्स ({friendCount})
 Feature.Home.Label.HappeningNow,अभी चल रहा है
 Feature.Home.PeopleList.ChatWith,{username} के साथ चैट करें
 Feature.Home.Robux,
-Feature.InAppBugReporting.Message.AppVersion,बनाएँ : {value}
-Feature.InAppBugReporting.Message.CommentEmptyError,विवरण का फ़ील्ड खाली नहीं हो सकता
-Feature.InAppBugReporting.Message.CommentLabel,टिकट का विवरण
-Feature.InAppBugReporting.Message.CommentPlaceholder,समस्या को दोबारा देखने में मदद करने के लिए ब्यौरा दें.
-Feature.InAppBugReporting.Message.CommentTooShortError,विवरण में कम से कम {minLength} कैरेक्टर होने चाहिए
-Feature.InAppBugReporting.Message.DeviceName,डिवाइस :- {value}
-Feature.InAppBugReporting.Message.MinCharacterCount,{currentCount}/{minCount} न्यूनतम कैरेक्टर
-Feature.InAppBugReporting.Message.Screen,स्क्रीन : {value}
-Feature.InAppBugReporting.Message.ScreenshotAnnotation,"स्क्रीनशॉट, अटैच किया गया"
-Feature.InAppBugReporting.Message.SystemVersion,OS :- {value}
-Feature.InAppBugReporting.Message.Title,
-Feature.InAppBugReporting.Message.ToastFailure,फ़ीडबैक सबमिट नहीं हो सका
-Feature.InAppBugReporting.Message.ToastSuccess,फ़ीडबैक सबमिट किया गया
 Feature.InExperienceIntervention.Action.LetUsKnow,हमें इसके बारे में बताएँ
 Feature.InExperienceIntervention.Action.Understand,मैं सहमत हूँ
 Feature.InExperienceIntervention.Description.BeRespectful,"भविष्य में, कृपया नियमों का पालन करें और सम्मान से पेश आएँ."
@@ -4193,7 +4161,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,देखने के लिए
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment डिलीट किया गया
-Feature.Moments.Label.PostFeedbackModeratedBadge,हटा दिया गया
+Feature.Moments.Label.PostFeedbackModeratedBadge,मॉडरेट किया गया
 Feature.Moments.Label.PostFeedbackPostingBadge,पोस्ट किया जा रहा है…
 Feature.Moments.Label.PostFeedbackPostingBody,इसमें एक मिनट लग सकता है
 Feature.Moments.Label.PostFeedbackPostingSnackbar,"आपका Moment पोस्ट किया जा रहा है, ऐप को खुला रखें और हम आपको नोटिफ़िकेशन भेजेंगे"
@@ -4756,7 +4724,7 @@ Feature.SettingsHub.Label.LoadingFriendsListFailed,"कोई गड़बड़
 Feature.SettingsHub.Label.LogoutButton,साइन-आउट करें
 Feature.SettingsHub.Label.LogoutConfirmation,क्या आपको वाकई साइन-आउट करना है?
 Feature.SettingsHub.Label.MethodOfAbuse,किस तरह का दुर्व्यवहार?
-Feature.SettingsHub.Label.Moderated,मॉडरेट किया गया
+Feature.SettingsHub.Label.Moderated,
 Feature.SettingsHub.Label.ModeratedInviteError,एक्सपीरिएंस का इनवाइट मॉडरेट किया गया था और भेजा नहीं गया था.
 Feature.SettingsHub.Label.Mute,
 Feature.SettingsHub.Label.NoFriendsPageMessage,"फ़्रेंड्स जोड़ें, ताकि आप एक साथ एक्सप्लोर कर सकें."
@@ -5652,7 +5620,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,{experience_name
 InstantApps.Shortcuts.Label.TryAgain,
 InstantApps.Shortcuts.Label.ViewShortcut,शॉर्टकट देखें
 Notifications.Moments.Body.MomentPostFailed,"कोई गड़बड़ी हुई है, बाद में फिर से कोशिश करें"
-Notifications.Moments.Body.MomentPostModerated,आपके पोस्ट किए गए Moment ने हमारी कम्यूनिटी के नियमों को तोड़ा है
+Notifications.Moments.Body.MomentPostModerated,
 Notifications.Moments.Body.MomentPostSuccess,अब दूसरे लोग इसे देख सकते हैं और इस पर प्रतिक्रिया दे सकते हैं
 Notifications.Moments.Title.MomentPostFailed,Moment पोस्ट नहीं किया गया
 Notifications.Moments.Title.MomentPostModerated,

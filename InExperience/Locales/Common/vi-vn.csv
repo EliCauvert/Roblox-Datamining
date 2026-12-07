@@ -1991,11 +1991,6 @@ Feature.Avatar.Message.LCSortUnequipBody,Bạn có muốn cởi bỏ vật phẩ
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Chưa trang bị Vật phẩm trang điểm theo lớp. Hãy trang bị vật phẩm để chỉnh sửa.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Bạn chưa áp dụng các điều chỉnh. Bạn có chắc chắn muốn rời không?
 Feature.Avatar.Message.LeavingComposerWithoutSave,Những thay đổi mà bạn đã thực hiện sẽ không được lưu nếu bạn rời.
-Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Bạn chỉ được chọn một biểu cảm và một hình nền.
-Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Một hoặc nhiều vật phẩm trong avatar của bạn không đăng bán công khai.
-Feature.Avatar.Message.LookApiPlusIneligibleBackground,Bạn cần đăng ký gói Roblox Plus mới có thể sử dụng hình nền đã chọn.
-Feature.Avatar.Message.LookApiUnownedBackground,Bạn không sở hữu hình nền đã chọn.
-Feature.Avatar.Message.LookApiUnownedEmote,Bạn không sở hữu biểu cảm đã chọn.
 Feature.Avatar.Message.LooksAvatarSaved,Bạn luôn có thể điều chỉnh tên avatar của mình trong phần tùy chỉnh
 Feature.Avatar.Message.LooksCharacterSaved,Bạn luôn có thể điều chỉnh tên nhân vật của mình trong phần tùy chỉnh
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,"Lỗi mạng, vui lòng thử lại sau"
@@ -2136,19 +2131,13 @@ Feature.AvatarSwitcher.Message.Unsupported,Trải nghiệm này sử dụng avat
 Feature.AvatarWorkshop.Action.EditAvatar,Chỉnh sửa avatar
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,Thêm avatar này vào danh sách avatar của bạn?
-Feature.AvatarWorkshop.Description.PinAvatarToGame,Bạn sẽ sử dụng avatar này mỗi khi tham gia {gameName}. Avatar trên hồ sơ của bạn sẽ không thay đổi.
 Feature.AvatarWorkshop.Heading.AddAvatar,Thêm avatar?
 Feature.AvatarWorkshop.Heading.Customize,Tùy chỉnh
-Feature.AvatarWorkshop.Heading.PinAvatarToGame,Ghim avatar vào {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,Avatar của bạn
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
-Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} đã được ghim vào {gameName}
-Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} đã được bỏ ghim khỏi {gameName}
 Feature.AvatarWorkshop.Message.LoadItemsError,Đã xảy ra lỗi khi tải vật phẩm của bạn.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,Không thể tải thêm vật phẩm.
 Feature.AvatarWorkshop.Message.NoItemsOwned,Bạn chưa sở hữu bất kỳ vật phẩm nào ở đây.
-Feature.AvatarWorkshop.Message.PinAvatarError,Đã xảy ra lỗi không xác định. Avatar chưa được ghim.
-Feature.AvatarWorkshop.Message.UnpinAvatarError,Đã xảy ra lỗi không xác định. Avatar chưa được bỏ ghim.
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,Mở trình duyệt bên ngoài và tự chụp ảnh bản thân để xác nhận bạn là người thật.
@@ -2451,8 +2440,6 @@ Feature.Build.Label.DeveloperProducts,Sản phẩm của nhà phát triển
 Feature.Build.Label.Done,Hoàn tất
 Feature.Build.Label.EasyPerformanceReport,Kết quả dễ đọc
 Feature.Build.Label.Error,
-Feature.Build.Label.FileSizeKb,{number} KB
-Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Miễn phí
 Feature.Build.Label.FreeBuildUsage,Lượt sử dụng Build miễn phí
@@ -2652,10 +2639,6 @@ Feature.Build.Message.ExpandAudience,Mở rộng đối tượng người chơi 
 Feature.Build.Message.ExperiencesLoadFailed,Không tải được trải nghiệm
 Feature.Build.Message.FailedTitle,{TITLE} không thành công
 Feature.Build.Message.FailedWithTitle,Không thành công: {TITLE}
-Feature.Build.Message.FilePickerGenericError,
-Feature.Build.Message.FileTypesNotSupported,Không thể thêm một số tệp. Hãy thử dùng loại tệp khác.
-Feature.Build.Message.FilesExceedSizeLimit,Một hoặc nhiều tệp vượt quá giới hạn kích thước {size}.
-Feature.Build.Message.FilesTruncated,Chúng tôi đã thêm {count} tệp. Hãy thêm những tệp còn lại trong tin nhắn tiếp theo của bạn.
 Feature.Build.Message.FinishedTitle,Đã hoàn tất {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Không tải được danh sách bạn bè. Vui lòng thử lại.
 Feature.Build.Message.GameNotCreated,Không tạo được trò chơi của bạn. Vui lòng thử lại.
@@ -2663,9 +2646,7 @@ Feature.Build.Message.GamePublishFailed,Trò chơi của bạn chưa thể đăn
 Feature.Build.Message.GameShared,Đã chia sẻ trò chơi
 Feature.Build.Message.GameSharedWith,Đã chia sẻ trò chơi với {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,Xin chào {DISPLAY_NAME}!
-Feature.Build.Message.ImageModRejected,Một số hình ảnh vi phạm quy tắc của chúng tôi nên không thể thêm vào.
 Feature.Build.Message.ImageUploadFailed,Không tải được hình ảnh của bạn lên. Vui lòng thử lại.
-Feature.Build.Message.ImagesTruncated,Chúng tôi đã thêm {count} hình ảnh. Hãy thêm những hình ảnh còn lại trong tin nhắn tiếp theo của bạn.
 Feature.Build.Message.InvalidMessage,Đã có lỗi xảy ra với tin nhắn của bạn. Hãy chỉnh sửa và thử lại.
 Feature.Build.Message.InvitesLoadFailed,Không tải được lời mời
 Feature.Build.Message.LimitBelowSpend,Hôm nay bạn đã chi tiêu {ALREADY_SPENT} Robux. Hãy cài đặt giới hạn ít nhất bằng mức đó.
@@ -3943,19 +3924,6 @@ Feature.Home.HeadingFriends,Bạn Bè ({friendCount})
 Feature.Home.Label.HappeningNow,Hiện đang diễn ra
 Feature.Home.PeopleList.ChatWith,Trò chuyện với {username}
 Feature.Home.Robux,
-Feature.InAppBugReporting.Message.AppVersion,Bản dựng: {value}
-Feature.InAppBugReporting.Message.CommentEmptyError,Không được để trống thông tin
-Feature.InAppBugReporting.Message.CommentLabel,Mô Tả Phiếu
-Feature.InAppBugReporting.Message.CommentPlaceholder,Cung cấp thông tin để giúp tạo lại sự cố.
-Feature.InAppBugReporting.Message.CommentTooShortError,Thông tin chi tiết phải dài ít nhất {minLength} ký tự
-Feature.InAppBugReporting.Message.DeviceName,Thiết bị: {value}
-Feature.InAppBugReporting.Message.MinCharacterCount,{currentCount}/{minCount} ký tự tối thiểu
-Feature.InAppBugReporting.Message.Screen,Màn hình: {value}
-Feature.InAppBugReporting.Message.ScreenshotAnnotation,Đính Kèm Ảnh Chụp Màn Hình
-Feature.InAppBugReporting.Message.SystemVersion,HĐH: {value}
-Feature.InAppBugReporting.Message.Title,
-Feature.InAppBugReporting.Message.ToastFailure,Gửi phản hồi không thành công
-Feature.InAppBugReporting.Message.ToastSuccess,Đã gửi phản hồi thành công
 Feature.InExperienceIntervention.Action.LetUsKnow,Hãy cho chúng tôi biết
 Feature.InExperienceIntervention.Action.Understand,Tôi hiểu
 Feature.InExperienceIntervention.Description.BeRespectful,"Sau này, vui lòng theo dõi các quy tắc và hành xử tôn trọng."
@@ -4212,7 +4180,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,Còn nhiều Khoảnh khắc kh�
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Khoảnh khắc đã bị xóa
-Feature.Moments.Label.PostFeedbackModeratedBadge,
+Feature.Moments.Label.PostFeedbackModeratedBadge,Đã kiểm duyệt
 Feature.Moments.Label.PostFeedbackPostingBadge,Đang đăng...
 Feature.Moments.Label.PostFeedbackPostingBody,Quá trình này có thể mất chút thời gian
 Feature.Moments.Label.PostFeedbackPostingSnackbar,"Đang đăng Khoảnh khắc của bạn. Hãy giữ ứng dụng ở trạng thái mở, chúng tôi sẽ thông báo cho bạn khi hoàn tất"
@@ -4527,7 +4495,7 @@ Feature.QualtricsSurveyPrompt.Description.Error,
 Feature.QualtricsSurveyPrompt.Description.TakeAQuickSurvey,Hãy tham gia cuộc khảo sát nhanh để giúp cải thiện Roblox.
 Feature.QualtricsSurveyPrompt.Heading.GiveUsFeedback,Góp ý cho chúng tôi
 Feature.QualtricsSurveyPrompt.Response.SurveySubmitted,Cảm ơn bạn đã gửi phản hồi!
-Feature.ReportAbuse.Action.AttachScreenshot,
+Feature.ReportAbuse.Action.AttachScreenshot,Đính Kèm Ảnh Chụp Màn Hình
 Feature.ReportAbuse.Action.BackToExperience,Quay Lại Trải Nghiệm
 Feature.ReportAbuse.Action.BuildAReport,Chế độ văn bản
 Feature.ReportAbuse.Action.Close,
@@ -5671,7 +5639,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,Đã thêm {expe
 InstantApps.Shortcuts.Label.TryAgain,
 InstantApps.Shortcuts.Label.ViewShortcut,Xem lối tắt
 Notifications.Moments.Body.MomentPostFailed,"Đã xảy ra sự cố, vui lòng thử lại sau"
-Notifications.Moments.Body.MomentPostModerated,Khoảnh khắc bạn đăng đã vi phạm quy tắc cộng đồng của chúng tôi
+Notifications.Moments.Body.MomentPostModerated,
 Notifications.Moments.Body.MomentPostSuccess,"Bây giờ, người khác có thể xem và bày tỏ cảm xúc với Khoảnh khắc đó"
 Notifications.Moments.Title.MomentPostFailed,Không thể đăng Khoảnh khắc
 Notifications.Moments.Title.MomentPostModerated,

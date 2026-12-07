@@ -30,7 +30,6 @@ local FFlagMomentsAvatarMomentAutoAddMusicModule = require(MomentsCreation.Flags
 local FIntMomentsAvatarMomentAutoAddMusicTopNModule = require(MomentsCreation.Flags.FIntMomentsAvatarMomentAutoAddMusicTopN)
 local FFlagMomentsCreateAvatarPosts = require(Parent.SharedFlags).FFlagMomentsCreateAvatarPosts
 local FFlagMomentsRenderCreatePostStatus = require(Parent.SharedFlags).FFlagMomentsRenderCreatePostStatus
-local FFlagMomentsAvatarLookPublishErrors = require(Parent.SharedFlags).FFlagMomentsAvatarLookPublishErrors
 local MomentsDraftStorageModule = require(MomentsCreation.Storage.MomentsDraftStorage)
 local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCreationEventFields)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -46,7 +45,7 @@ local CreateComputedFunction = SignalsModule.createComputed
 local CreateSignalFunction = SignalsModule.createSignal
 
 return function(p1)
-	-- upvalues: DefaultCreationToolsModule (copy), CreationToolRegistryModule (copy), SessionManager (copy), FunnelEventNames (copy), MomentsCreation (copy), ConstantsModule (copy), FIntMomentsAvatarMomentAutoAddMusicTopNModule (copy), FFlagMomentsCreateAvatarPosts (copy), CreationFlowStateModule (copy), FFlagMomentsAvatarMomentAutoAddMusicModule (copy), CreateSignalFunction (copy), FFlagMomentsRenderCreatePostStatus (copy), CreateComputedFunction (copy), GetFFlagEnableMomentTextGenerationFunction (copy), IsAvatarMomentModule (copy), MomentTypeModule (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), CreateCapturePreviewControllerModule (copy), CreateTTSAudioManagerModule (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), GetFFlagMomentsCreationSaveDraftFunction (copy), MomentsDraftStorageModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), MomentsCommonModule (copy), CreateEditSessionModule (copy), GetFFlagMomentsTTSStartTimePositioningModule (copy), ClampTtsStartTimeModule (copy), FFlagMomentTextGenerationFilteredSignal (copy), Parent (copy), FFlagMomentsAvatarLookPublishErrors (copy), DialogTypeModule (copy), FFlagMomentsCreationSkipPublishWithoutCaptureModule (copy), FFlagMomentsTTSDraftRestoreModule (copy), FFlagMomentsCommentsCreatorControlModule (copy), FFlagMomentsTTSPublishMetadataEditsModule (copy), FFlagMomentsTTSVoiceSelectorModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), FFlagMomentsTextOverlayOnPhotosModule (copy), MakeDefaultTextOverlayEditModule (copy), GetFFlagMomentsGenerateTextInTextOverlayModule (copy)
+	-- upvalues: DefaultCreationToolsModule (copy), CreationToolRegistryModule (copy), SessionManager (copy), FunnelEventNames (copy), MomentsCreation (copy), ConstantsModule (copy), FIntMomentsAvatarMomentAutoAddMusicTopNModule (copy), FFlagMomentsCreateAvatarPosts (copy), CreationFlowStateModule (copy), FFlagMomentsAvatarMomentAutoAddMusicModule (copy), CreateSignalFunction (copy), FFlagMomentsRenderCreatePostStatus (copy), CreateComputedFunction (copy), GetFFlagEnableMomentTextGenerationFunction (copy), IsAvatarMomentModule (copy), MomentTypeModule (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), CreateCapturePreviewControllerModule (copy), CreateTTSAudioManagerModule (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), GetFFlagMomentsCreationSaveDraftFunction (copy), MomentsDraftStorageModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), MomentsCommonModule (copy), CreateEditSessionModule (copy), GetFFlagMomentsTTSStartTimePositioningModule (copy), ClampTtsStartTimeModule (copy), FFlagMomentTextGenerationFilteredSignal (copy), Parent (copy), DialogTypeModule (copy), FFlagMomentsCreationSkipPublishWithoutCaptureModule (copy), FFlagMomentsTTSDraftRestoreModule (copy), FFlagMomentsCommentsCreatorControlModule (copy), FFlagMomentsTTSPublishMetadataEditsModule (copy), FFlagMomentsTTSVoiceSelectorModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), FFlagMomentsTextOverlayOnPhotosModule (copy), MakeDefaultTextOverlayEditModule (copy), GetFFlagMomentsGenerateTextInTextOverlayModule (copy)
 	local Store = p1.store
 	local Host = p1.host or {}
 	local List = DefaultCreationToolsModule
@@ -365,57 +364,34 @@ return function(p1)
 	end
 	
 	local function settlePublishResult(Promise)
-		-- upvalues: Parent (upval), FFlagMomentsRenderCreatePostStatus (upval), Callback (ref), Host (copy), FFlagMomentsAvatarLookPublishErrors (upval), dismiss (copy)
+		-- upvalues: Parent (upval), FFlagMomentsRenderCreatePostStatus (upval), Callback (ref), Host (copy), dismiss (copy)
 		local PromiseModule = require(Parent.Promise)
 		
 		if FFlagMomentsRenderCreatePostStatus and PromiseModule.is(Promise) then
 			Callback(true)
 			
-			local function _(p5, p6)
-				-- upvalues: Callback (upval), Host (upval), FFlagMomentsAvatarLookPublishErrors (upval), dismiss (upval)
+			local function _(p5)
+				-- upvalues: Callback (upval), Host (upval), dismiss (upval)
 				Callback(false)
 				
 				if Host.onPublishFinished ~= nil then
-					if FFlagMomentsAvatarLookPublishErrors and p6 ~= nil then
-						Host.onPublishFinished(p5, p6)
-					else
-						Host.onPublishFinished(p5)
-					end
+					Host.onPublishFinished(p5)
 				end
 				if p5 then
 					dismiss()
 				end
 			end
 			
-			Promise:andThen(function(Result)
-				-- upvalues: FFlagMomentsAvatarLookPublishErrors (upval), Callback (upval), Host (upval), dismiss (upval)
-				if FFlagMomentsAvatarLookPublishErrors and type(Result) == "table" then
-					local IsDidPublish = Result.didPublish == true
-					local ErrorMessageKey = Result.errorMessageKey
-					Callback(false)
-					
-					if Host.onPublishFinished ~= nil then
-						if FFlagMomentsAvatarLookPublishErrors and ErrorMessageKey ~= nil then
-							Host.onPublishFinished(IsDidPublish, ErrorMessageKey)
-						else
-							Host.onPublishFinished(IsDidPublish)
-						end
-					end
-					if IsDidPublish then
-						dismiss()
-						
-						return
-					end
-				else
-					local Result1 = type(Result) == "boolean" and Result
-					Callback(false)
-					
-					if Host.onPublishFinished ~= nil then
-						Host.onPublishFinished(Result1)
-					end
-					if Result1 then
-						dismiss()
-					end
+			Promise:andThen(function(Enabled)
+				-- upvalues: Callback (upval), Host (upval), dismiss (upval)
+				local IsEnabled = Enabled == true
+				Callback(false)
+				
+				if Host.onPublishFinished ~= nil then
+					Host.onPublishFinished(IsEnabled)
+				end
+				if IsEnabled then
+					dismiss()
 				end
 			end, function()
 				-- upvalues: Callback (upval), Host (upval)

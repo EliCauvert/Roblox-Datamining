@@ -9,8 +9,6 @@ local CreateAvatarMomentLookModule = require(MomentsCreation.Requests.createAvat
 local MakePostMetadataModule = require(MomentsCreation.Utils.makePostMetadata)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local FFlagMomentsAvatarPostEmoteNameModule = require(MomentsCreation.Flags.FFlagMomentsAvatarPostEmoteName)
-local FFlagMomentsAvatarLookPublishErrors = require(Parent.SharedFlags).FFlagMomentsAvatarLookPublishErrors
-local GetAvatarLookPublishErrorMessageKeyModule = require(MomentsCreation.Upload.getAvatarLookPublishErrorMessageKey)
 
 local function fireAvatarMomentFailure(p1, Url, p2)
 	-- upvalues: MakeCreationEventFieldsModule (copy), FireAnalyticsEventModule (copy), EventNames (copy)
@@ -58,44 +56,33 @@ local function postAvatarMoment(p3, OutfitId, Edits, Description, p4, CommentsEn
 end
 
 return function(p3, Edits, Description, p4, CommentsEnabled, p5)
-	-- upvalues: MakeCreationEventFieldsModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), PromiseModule (copy), CreateAvatarMomentLookModule (copy), fireAvatarMomentFailure (copy), FFlagMomentsAvatarLookPublishErrors (copy), GetAvatarLookPublishErrorMessageKeyModule (copy), postAvatarMoment (copy)
+	-- upvalues: MakeCreationEventFieldsModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), PromiseModule (copy), CreateAvatarMomentLookModule (copy), fireAvatarMomentFailure (copy), postAvatarMoment (copy)
 	local Success, Result = pcall(p3.AvatarPost.getLookRequest)
 	
 	if Success then
 		return CreateAvatarMomentLookModule(Result):andThen(function(Result)
-			-- upvalues: fireAvatarMomentFailure (upval), p4 (copy), FFlagMomentsAvatarLookPublishErrors (upval), GetAvatarLookPublishErrorMessageKeyModule (upval), MakeCreationEventFieldsModule (upval), FireAnalyticsEventModule (upval), EventNames (upval), postAvatarMoment (upval), p3 (copy), Edits (copy), Description (copy), CommentsEnabled (copy), p5 (copy)
+			-- upvalues: fireAvatarMomentFailure (upval), p4 (copy), MakeCreationEventFieldsModule (upval), FireAnalyticsEventModule (upval), EventNames (upval), postAvatarMoment (upval), p3 (copy), Edits (copy), Description (copy), CommentsEnabled (copy), p5 (copy)
 			if Result.statusCode < 200 or Result.statusCode >= 300 then
 				warn(`[MomentsCreation] Avatar Look creation failed with HTTP {Result.statusCode}`)
 				fireAvatarMomentFailure("AvatarPostLookCreationFailed", `HTTP {Result.statusCode}`, p4)
 				
-				if FFlagMomentsAvatarLookPublishErrors then
-					local AvatarLookPublishErrorMessageKeyModule = GetAvatarLookPublishErrorMessageKeyModule(Result.errorCode)
-					
-					if AvatarLookPublishErrorMessageKeyModule ~= nil then
-						return {
-							didPublish = false,
-							errorMessageKey = AvatarLookPublishErrorMessageKeyModule
-						}
-					end
-				end
-				return false
-			else
-				if Result.outfitId ~= nil and Result.outfitId > 0 then
-					return (postAvatarMoment(p3, Result.outfitId, Edits, Description, p4, CommentsEnabled, p5))
-				end
-				warn("[MomentsCreation] Avatar Look response is missing a positive outfitId")
-				local config = {
-					status = "GenericFailure",
-					error = "AvatarPostLookCreationFailed: MissingPositiveOutfitId"
-				}
-				
-				for i, value in MakeCreationEventFieldsModule.makeCreationBaseFields(p4) do
-					config[i] = value
-				end
-				FireAnalyticsEventModule(EventNames.UploadCaptureFailed, config)
-				
 				return false
 			end
+			if Result.outfitId ~= nil and Result.outfitId > 0 then
+				return (postAvatarMoment(p3, Result.outfitId, Edits, Description, p4, CommentsEnabled, p5))
+			end
+			warn("[MomentsCreation] Avatar Look response is missing a positive outfitId")
+			local config = {
+				status = "GenericFailure",
+				error = "AvatarPostLookCreationFailed: MissingPositiveOutfitId"
+			}
+			
+			for i, value in MakeCreationEventFieldsModule.makeCreationBaseFields(p4) do
+				config[i] = value
+			end
+			FireAnalyticsEventModule(EventNames.UploadCaptureFailed, config)
+			
+			return false
 		end):catch(function(Err): boolean
 			-- upvalues: p4 (copy), MakeCreationEventFieldsModule (upval), FireAnalyticsEventModule (upval), EventNames (upval)
 			warn(`[MomentsCreation] Avatar Look request failed: {tostring(Err)}`)

@@ -1,1 +1,0 @@
-﻿return game:DefineFastFlag("EnableRadar_DEV", false)

@@ -14,6 +14,9 @@ local InlineItemFrameModule = require(script.Parent.Inline.InlineItemFrame)
 local MessageInlineItemModule = require(script.Parent.Inline.MessageInlineItem)
 local SystemItemModule = require(script.Parent.SystemItem)
 local TimestampItemModule = require(script.Parent.TimestampItem)
+local DebugModule = require(script.Parent.Parent.Typing.Debug)
+local TypingItemModule = require(script.Parent.TypingItem)
+local _ = require(script.Parent.Parent.Typing.TypingTypes)
 local GroupMessagesModule = require(script.Parent.groupMessages)
 local IsScrollInputModule = require(script.Parent.isScrollInput)
 local _ = require(script.Parent.MessageRenderedContext)
@@ -23,6 +26,7 @@ local UseMessageListLayoutModule = require(script.Parent.useMessageListLayout)
 local UsePropSignalModule = require(ChatUIPrimitives.Hooks.usePropSignal)
 local FFlagExpChatMessageListScrollParityModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListScrollParity)
 local FIntExpChatMessageListOverscanRowsModule = require(ChatUIPrimitives.Flags.FIntExpChatMessageListOverscanRows)
+local FFlagExpChatTypingIndicators = require(Parent.SharedFlags).FFlagExpChatTypingIndicators
 local _ = require(script.Parent.Parent.Types)
 local CreateResult = ViewRecyclerModule.ChatPreset.create()
 local EndReachedThreshold = { viewportFraction = 1 }
@@ -67,6 +71,26 @@ local RecyclableView1 = ViewRecyclerModule.createRecyclableView(function()
 		testId = "message-list-end-spacer"
 	})
 end, config)
+local Config = if FFlagExpChatTypingIndicators then {
+	inline = ViewRecyclerModule.createRecyclableView(function(p1)
+		-- upvalues: ReactModule (copy), InlineItemFrameModule (copy), TypingItemModule (copy)
+		return ReactModule.createElement(InlineItemFrameModule, {}, {
+			Item = ReactModule.createElement(TypingItemModule, { itemSignal = p1.itemSignal })
+		})
+	end, config),
+	bubble = ViewRecyclerModule.createRecyclableView(function(p1)
+		-- upvalues: ReactModule (copy), BubbleItemFrameModule (copy), TypingItemModule (copy)
+		return ReactModule.createElement(BubbleItemFrameModule, {}, {
+			Item = ReactModule.createElement(TypingItemModule, { itemSignal = p1.itemSignal })
+		})
+	end, config),
+	discussion = ViewRecyclerModule.createRecyclableView(function(p1)
+		-- upvalues: ReactModule (copy), DiscussionItemFrameModule (copy), TypingItemModule (copy)
+		return ReactModule.createElement(DiscussionItemFrameModule, {}, {
+			Item = ReactModule.createElement(TypingItemModule, { itemSignal = p1.itemSignal })
+		})
+	end, config)
+} else nil
 local config3 = {
 	inline = {
 		message = ViewRecyclerModule.createRecyclableView(function(p1)
@@ -87,7 +111,8 @@ local config3 = {
 				Item = ReactModule.createElement(SystemItemModule, { itemSignal = p1.itemSignal })
 			})
 		end, config),
-		header = RecyclableView
+		header = RecyclableView,
+		typing = if Config then Config.inline else nil
 	},
 	bubble = {
 		message = ViewRecyclerModule.createRecyclableView(function(p1)
@@ -109,7 +134,8 @@ local config3 = {
 			})
 		end, config),
 		header = RecyclableView,
-		endSpacer = RecyclableView1
+		endSpacer = RecyclableView1,
+		typing = if Config then Config.bubble else nil
 	},
 	discussion = {
 		message = ViewRecyclerModule.createRecyclableView(function(p1)
@@ -125,12 +151,13 @@ local config3 = {
 			})
 		end, config),
 		header = RecyclableView,
-		endSpacer = RecyclableView1
+		endSpacer = RecyclableView1,
+		typing = if Config then Config.discussion else nil
 	}
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), SignalsModule (copy), ProjectMessageEnvelopeModule (copy), UsePropSignalModule (copy), GroupMessagesModule (copy), SignalsReactModule (copy), config3 (copy), SizingModule (copy), UseMessageListLayoutModule (copy), IsScrollInputModule (copy), config1 (copy), config2 (copy), getRowKey (copy), FFlagExpChatMessageListScrollParityModule (copy), UseKeepEndOnResizeModule (copy), CreateResult (copy), ViewRecyclerModule (copy), FIntExpChatMessageListOverscanRowsModule (copy), EndReachedThreshold (copy)
+	-- upvalues: ReactModule (copy), SignalsModule (copy), ProjectMessageEnvelopeModule (copy), UsePropSignalModule (copy), GroupMessagesModule (copy), SignalsReactModule (copy), config3 (copy), SizingModule (copy), UseMessageListLayoutModule (copy), IsScrollInputModule (copy), FFlagExpChatTypingIndicators (copy), config1 (copy), config2 (copy), getRowKey (copy), FFlagExpChatMessageListScrollParityModule (copy), UseKeepEndOnResizeModule (copy), CreateResult (copy), ViewRecyclerModule (copy), FIntExpChatMessageListOverscanRowsModule (copy), EndReachedThreshold (copy), DebugModule (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), p1 (copy), ProjectMessageEnvelopeModule (upval)
 		local t = {}
@@ -230,20 +257,47 @@ return function(p1)
 		ScrollBarInset,
 		ScrollBarColor
 	})
+	local v1 = nil
+	
+	if FFlagExpChatTypingIndicators then
+		local TypingStore = p1.typingStore
+		local TypingChannel = if TypingStore then p1.typingChannel else nil
+		local UseMemoResult2 = ReactModule.useMemo(function()
+			-- upvalues: TypingStore (copy), TypingChannel (copy)
+			return if TypingStore == nil or TypingChannel == nil then nil else {
+				kind = "typing",
+				id = "$typing",
+				store = TypingStore,
+				channel = TypingChannel
+			}
+		end, { TypingStore, TypingChannel })
+		v1 = if SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+			-- upvalues: TypingStore (copy), TypingChannel (copy), SignalsModule (upval)
+			local HeldTypersResult = if TypingStore and TypingChannel then TypingStore.heldTypers(TypingChannel) else nil
+			
+			return SignalsModule.createComputed(function(p2): boolean
+				-- upvalues: HeldTypersResult (copy)
+				return HeldTypersResult ~= nil and HeldTypersResult(p2).phase ~= "hidden"
+			end)
+		end, { TypingStore, TypingChannel }))) then UseMemoResult2 else nil
+	end
 	local HasHeader = p1.header ~= nil
 	local IsBubble: boolean = p1.displayMode == "bubble" or p1.displayMode == "discussion"
-	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: UseSignalStateResult (copy), HasHeader (copy), IsBubble (copy), config1 (upval), config2 (upval), getRowKey (upval)
-		local Copy = if HasHeader or IsBubble then table.clone(UseSignalStateResult) else UseSignalStateResult
+	local UseMemoResult3 = ReactModule.useMemo(function()
+		-- upvalues: UseSignalStateResult (copy), HasHeader (copy), IsBubble (copy), v1 (ref), config1 (upval), config2 (upval), getRowKey (upval)
+		local Copy = if HasHeader or IsBubble or v1 then table.clone(UseSignalStateResult) else UseSignalStateResult
 		
 		if HasHeader then
 			table.insert(Copy, 1, config1)
+		end
+		if v1 then
+			table.insert(Copy, v1)
 		end
 		if IsBubble then
 			table.insert(Copy, config2)
 		end
 		return { items = Copy, getItemKey = getRowKey }
-	end, { UseSignalStateResult, HasHeader, IsBubble })
+	end, { UseSignalStateResult, HasHeader, IsBubble, v1 })
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseRefResult1 = ReactModule.useRef(p1.initialScrollPosition)
@@ -253,8 +307,8 @@ return function(p1)
 	end
 	local OnNearOldestMessage = p1.onNearOldestMessage
 	local OnNearNewestMessage = p1.onNearNewestMessage
-	local UseMemoResult3 = ReactModule.useMemo(function()
-		-- upvalues: CreateResult (upval), UseRefResult1 (copy), ViewRecyclerModule (upval), UseRefResult (copy), UseStateResult2 (copy), UseMemoResult1 (copy), UseMemoResult2 (copy), UseMessageListLayoutModuleResult (copy), UseResult (copy), FIntExpChatMessageListOverscanRowsModule (upval), OnNearOldestMessage (copy), EndReachedThreshold (upval), OnNearNewestMessage (copy)
+	local UseMemoResult4 = ReactModule.useMemo(function()
+		-- upvalues: CreateResult (upval), UseRefResult1 (copy), ViewRecyclerModule (upval), UseRefResult (copy), UseStateResult2 (copy), UseMemoResult1 (copy), UseMemoResult3 (copy), UseMessageListLayoutModuleResult (copy), UseResult (copy), FIntExpChatMessageListOverscanRowsModule (upval), OnNearOldestMessage (copy), EndReachedThreshold (upval), OnNearNewestMessage (copy)
 		local Copy = table.clone(CreateResult)
 		
 		if UseRefResult1.current == "start" then
@@ -263,7 +317,7 @@ return function(p1)
 		Copy.listRef = UseRefResult
 		Copy.scrollingFrameRef = UseStateResult2
 		Copy.scrollingFrameProps = UseMemoResult1
-		Copy.data = UseMemoResult2
+		Copy.data = UseMemoResult3
 		Copy.layout = UseMessageListLayoutModuleResult
 		Copy.axis = ViewRecyclerModule.Axis.Y
 		Copy.itemType = UseResult
@@ -279,9 +333,16 @@ return function(p1)
 		end
 		return Copy
 	end, {
-		UseMemoResult2, UseMessageListLayoutModuleResult, UseResult, UseMemoResult1,
+		UseMemoResult3, UseMessageListLayoutModuleResult, UseResult, UseMemoResult1,
 		OnNearOldestMessage, OnNearNewestMessage
 	})
+	local TypingChannel1 = p1.typingChannel
+	ReactModule.useEffect(function()
+		-- upvalues: UseStateResult (copy), TypingChannel1 (copy), DebugModule (upval)
+		if UseStateResult ~= nil and TypingChannel1 ~= nil then
+			DebugModule.registerScroll(TypingChannel1, UseStateResult)
+		end
+	end, { UseStateResult, TypingChannel1 })
 	local UseRefResult2 = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy), UseRefResult2 (copy), UseRefResult1 (copy)
@@ -320,6 +381,6 @@ return function(p1)
 	return {
 		sizing = UseResolvedSizingResult,
 		isMeasured = UseMeasuredResult ~= nil,
-		listProps = UseMemoResult3
+		listProps = UseMemoResult4
 	}
 end

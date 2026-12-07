@@ -29,6 +29,7 @@ local TopStatConnectorModule = require(Connection.TopStatConnector)
 local WithLayoutValuesFunction = require(Connection.LayoutValues).WithLayoutValues
 local FFlagPlayerListFixMobileScrollingModule = require(Parent1.Flags.FFlagPlayerListFixMobileScrolling)
 local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
+local FFlagPlayerListIgnoreDevGamepadBindings = PlayerListModule.Flags.FFlagPlayerListIgnoreDevGamepadBindings
 local FFlagPlayerListRemoveTopStatModule = require(Parent1.Flags.FFlagPlayerListRemoveTopStat)
 local config = { dampingRatio = 1, frequency = 4 }
 
@@ -262,11 +263,11 @@ function PlayerListApp.willUnmount(p1)
 end
 
 function PlayerListApp.didUpdate(p1, p2, _)
-	-- upvalues: GuiService (copy), Constants (copy), UserInputService (copy), OtterModule (copy), config (copy)
+	-- upvalues: FFlagPlayerListIgnoreDevGamepadBindings (copy), GuiService (copy), Constants (copy), UserInputService (copy), OtterModule (copy), config (copy)
 	local IsVisible = p1.props.displayOptions.isVisible
 	local IsDropDownVisible = p1.props.isDropDownVisible
 	
-	if IsVisible ~= p2.displayOptions.isVisible then
+	if FFlagPlayerListIgnoreDevGamepadBindings and IsVisible ~= p2.displayOptions.isVisible then
 		GuiService:SetMenuIsOpen(IsVisible, Constants.PLAYER_LIST_MENU)
 	end
 	if IsVisible then

@@ -1,6 +1,7 @@
 ﻿local UnpackContentModule = require(script.Parent.Parent.ContentKinds.unpackContent)
 local _ = require(script.Parent.projectMessageEnvelope)
 local GetReplyPreviewModule = require(script.Parent.Reply.getReplyPreview)
+local _ = require(script.Parent.Parent.Typing.TypingTypes)
 local IsSystemMessageFunction = require(script.Parent.Parent.ContentKinds.System.SystemContentModel).isSystemMessage
 
 local function _(p1, p2): boolean

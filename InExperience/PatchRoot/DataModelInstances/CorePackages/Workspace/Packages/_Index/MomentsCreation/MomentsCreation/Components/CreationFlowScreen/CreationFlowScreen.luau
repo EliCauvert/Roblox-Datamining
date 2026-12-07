@@ -54,7 +54,6 @@ local FFlagMomentsTextOverlayDragToDeleteRefinementModule = require(MomentsCreat
 local FFlagMomentsCreationGalleryExitAnalytics = MomentsCommonModule.Flags.FFlagMomentsCreationGalleryExitAnalytics
 local FFlagMomentsCreateAvatarPosts = require(Parent.SharedFlags).FFlagMomentsCreateAvatarPosts
 local FFlagMomentsRenderCreatePostStatus = require(Parent.SharedFlags).FFlagMomentsRenderCreatePostStatus
-local FFlagMomentsAvatarLookPublishErrors = require(Parent.SharedFlags).FFlagMomentsAvatarLookPublishErrors
 local LogMomentsLayerExposureFunction = MomentsCommonModule.Utils.logMomentsLayerExposure
 local StepStubModule = require(script.Parent.StepStub)
 local CreationFlowStateModule = require(MomentsCreation.Enums.CreationFlowState)
@@ -554,7 +553,7 @@ local function CreationFlowContent(p1)
 end
 
 return function(p2)
-	-- upvalues: FFlagMomentsRenderCreatePostStatus (copy), ReactModule (copy), FFlagMomentsAvatarLookPublishErrors (copy), IsTextFilteredModule (copy), v1 (copy), PublishMomentModule (copy), FoundationProvider (copy), ColorMode (copy), CreationControllerProvider (copy), FFlagMomentsCreateAvatarPosts (copy), CreationFlowContent (copy)
+	-- upvalues: FFlagMomentsRenderCreatePostStatus (copy), ReactModule (copy), IsTextFilteredModule (copy), v1 (copy), PublishMomentModule (copy), FoundationProvider (copy), ColorMode (copy), CreationControllerProvider (copy), FFlagMomentsCreateAvatarPosts (copy), CreationFlowContent (copy)
 	local OnExit = p2.onExit
 	local Host = p2.host
 	local CaptureSource = p2.captureSource
@@ -566,27 +565,22 @@ return function(p2)
 		UseRefResult.current = p2.onPublishFinished
 	end
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Host (copy), OnExit (copy), FFlagMomentsRenderCreatePostStatus (upval), CanDismissCreationFlow (copy), UseRefResult (ref), FFlagMomentsAvatarLookPublishErrors (upval), CaptureSource (copy), IsTextFilteredModule (upval), v1 (upval), PublishMomentModule (upval)
+		-- upvalues: Host (copy), OnExit (copy), FFlagMomentsRenderCreatePostStatus (upval), CanDismissCreationFlow (copy), UseRefResult (ref), CaptureSource (copy), IsTextFilteredModule (upval), v1 (upval), PublishMomentModule (upval)
 		return if Host == nil then {
 			exitCreationFlow = OnExit,
 			canDismissCreationFlow = if FFlagMomentsRenderCreatePostStatus then CanDismissCreationFlow else nil,
-			onPublishFinished = if FFlagMomentsRenderCreatePostStatus then function(p3, p4)
-				-- upvalues: UseRefResult (upval), FFlagMomentsAvatarLookPublishErrors (upval)
-				local CurrentFunction: (any, any) -> () = UseRefResult.current
+			onPublishFinished = if FFlagMomentsRenderCreatePostStatus then function(p3)
+				-- upvalues: UseRefResult (upval)
+				local CurrentFunction: (any) -> () = UseRefResult.current
 				
 				if CurrentFunction ~= nil then
-					if FFlagMomentsAvatarLookPublishErrors and p4 ~= nil then
-						CurrentFunction(p3, p4)
-						
-						return
-					end
 					CurrentFunction(p3)
 				end
 			end else nil,
 			captureSource = CaptureSource,
 			isTextFiltered = IsTextFilteredModule,
 			createMoment = if v1 then function(_, _, p3)
-				print(`[moments-creation] dev publish (not uploaded): "{p15}"`)
+				print(`[moments-creation] dev publish (not uploaded): "{p14}"`)
 			end else PublishMomentModule
 		} else Host
 	end, {

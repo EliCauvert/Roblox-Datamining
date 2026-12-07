@@ -13,6 +13,7 @@ local GetFFlagExpChatSendWindowScrollEventModule = require(ExpChat.Flags.getFFla
 local FFlagExpChatLimitScrollingV2WindowModule = require(ExpChat.Flags.FFlagExpChatLimitScrollingV2Window)
 local FFlagExpChatScrollbarInsetModule = require(ExpChat.Flags.FFlagExpChatScrollbarInset)
 local FFlagExpChatRenderHistoricalMessagesModule = require(ExpChat.Flags.FFlagExpChatRenderHistoricalMessages)
+local FFlagExpChatTypingIndicators = require(Parent.SharedFlags).FFlagExpChatTypingIndicators
 local ExpChatPerfTracker = require(Parent.ChatUIPrimitives).Telemetry.ExpChatPerfTracker
 local FFlagExpChatPerfTrackerTabName = require(Parent.ChatUIPrimitives).Flags.FFlagExpChatPerfTrackerTabName
 local _ = require(Parent.SocialLuaAnalytics)
@@ -37,7 +38,7 @@ local Callback = DebounceModule(function()
 end, (game:DefineFastInt("ExpChatWindowScrollV3Debounce", 0)))
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), UserInputService (copy), ExpChatPerfTracker (copy), FFlagExpChatPerfTrackerTabName (copy), ExpChatScrollLockThresholdRatio (copy), GetFFlagExpChatSendWindowScrollEventModule (copy), Callback (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), AdvanceHistoryScrollModule (copy), ConfigModule (copy), FFlagExpChatScrollbarInsetModule (copy), FFlagExpChatLimitScrollingV2WindowModule (copy)
+	-- upvalues: UseStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), UserInputService (copy), ExpChatPerfTracker (copy), FFlagExpChatPerfTrackerTabName (copy), ExpChatScrollLockThresholdRatio (copy), GetFFlagExpChatSendWindowScrollEventModule (copy), Callback (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), AdvanceHistoryScrollModule (copy), ConfigModule (copy), FFlagExpChatScrollbarInsetModule (copy), FFlagExpChatLimitScrollingV2WindowModule (copy), FFlagExpChatTypingIndicators (copy)
 	local Theme = UseStyleFunction().Theme
 	local UseRefResult = ReactModule.useRef(nil)
 	local IsScrollToTopOnReset = p1.scrollToTopOnReset == true
@@ -218,7 +219,13 @@ return ReactModule.memo(function(p1)
 			[ReactModule.Change.AbsoluteWindowSize] = UseResult3
 		}, {
 			contentPadding = if _UDim == nil then nil else ReactModule.createElement("UIPadding", { PaddingTop = _UDim }),
-			messages = ReactModule.createElement(ReactModule.Fragment, nil, UseSignalStateResult)
+			messages = ReactModule.createElement(ReactModule.Fragment, nil, UseSignalStateResult),
+			footer = if FFlagExpChatTypingIndicators and p1.footer ~= nil then ReactModule.createElement("Frame", {
+				BackgroundTransparency = 1,
+				LayoutOrder = 2147483647,
+				AutomaticSize = Enum.AutomaticSize.Y,
+				Size = UDim2.fromScale(1, 0)
+			}, p1.footer) else nil
 		})
 	})
 end)

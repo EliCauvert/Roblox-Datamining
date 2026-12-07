@@ -1,13 +1,14 @@
 ﻿local ConstantsModules = {}
+local GetFFlagPeoplePageEnablePersonSignalStoreFunction = require(script:FindFirstAncestor("PeopleService").Flags).GetFFlagPeoplePageEnablePersonSignalStore
 
 local function loadService(Key)
-	-- upvalues: ConstantsModules (ref)
+	-- upvalues: GetFFlagPeoplePageEnablePersonSignalStoreFunction (copy), ConstantsModules (ref)
 	local ConstantsModule = nil
 	
 	if Key == "PeopleUtility" then
 		ConstantsModule = require(script.Parent.PeopleUtility)
 	elseif Key == "PeopleListStore" then
-		ConstantsModule = require(script.Parent.PeopleListStore)
+		ConstantsModule = if GetFFlagPeoplePageEnablePersonSignalStoreFunction() then require(script.Parent.PeopleListStore)() else require(script.Parent.PeopleListStore)
 	elseif Key == "PeopleAnalyticsManager" then
 		ConstantsModule = require(script.Parent.Analytics.PeopleAnalyticsManager)
 	elseif Key == "PerUserVoiceVolumeSessionLifecycle" then

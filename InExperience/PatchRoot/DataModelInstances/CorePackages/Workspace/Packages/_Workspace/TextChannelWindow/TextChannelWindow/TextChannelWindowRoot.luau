@@ -1,6 +1,8 @@
 ﻿local Parent = script.Parent.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
+local TypingModule = require(Parent.ChatUIPrimitives.Typing)
+local UseEventConnectionFunction = require(Parent.ReactUtils).useEventConnection
 local TextChannelWindowAnalyticsModule = require(script.Parent.TextChannelWindowAnalytics)
 local TextChannelWindowPerfTracker = require(Parent.ChatUIPrimitives).Telemetry.TextChannelWindowPerfTracker
 local ChatAppModule = require(script.Parent.ChatApp)
@@ -17,7 +19,11 @@ local UseWelcomeSystemMessageModule = require(script.Parent.useWelcomeSystemMess
 local UseSummarySystemMessageModule = require(script.Parent.useSummarySystemMessage)
 local ThirdPartySummaryEligibilityModule = require(script.Parent.thirdPartySummaryEligibility)
 local ExpChatMessageHistoryExperimentation = require(Parent.SocialExperiments).ExpChatMessageHistoryExperimentation
+local UseTypingChannelModule = require(script.Parent.useTypingChannel)
 local FFlagExpChatTextChannelWindowHistoryReplayModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowHistoryReplay)
+local FFlagExpChatTypingIndicators = require(Parent.SharedFlags).FFlagExpChatTypingIndicators
+local ExpChatTextChannelWindowMinWidth = game:DefineFastInt("ExpChatTextChannelWindowMinWidth", 200)
+local ExpChatTextChannelWindowMinHeight = game:DefineFastInt("ExpChatTextChannelWindowMinHeight", 200)
 local TextChatService = game:GetService("TextChatService")
 local UseLocalUserChatAvailabilityFunction = ChatAvailabilityContextModule.useLocalUserChatAvailability
 local Signal = SignalsModule.createSignal({})
@@ -32,8 +38,31 @@ local _ = function(Mouse)
 	return if Target and Target:IsA("TextChannel") then Target.Name else nil
 end
 
+local _ = function(Frame: Frame): boolean
+	-- upvalues: ExpChatTextChannelWindowMinWidth (copy), ExpChatTextChannelWindowMinHeight (copy)
+	return Frame.IsRendering and (ExpChatTextChannelWindowMinWidth <= Frame.AbsoluteSize.X and ExpChatTextChannelWindowMinHeight <= Frame.AbsoluteSize.Y)
+end
+
+local function useIsWindowShown(Frame: Frame)
+	-- upvalues: ReactModule (copy), ExpChatTextChannelWindowMinWidth (copy), ExpChatTextChannelWindowMinHeight (copy), UseEventConnectionFunction (copy)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(function(): boolean
+		-- upvalues: Frame (copy), ExpChatTextChannelWindowMinWidth (upval), ExpChatTextChannelWindowMinHeight (upval)
+		return Frame.IsRendering and (ExpChatTextChannelWindowMinWidth <= Frame.AbsoluteSize.X and ExpChatTextChannelWindowMinHeight <= Frame.AbsoluteSize.Y)
+	end)
+	
+	local function update()
+		-- upvalues: UseStateResult2 (copy), Frame (copy), ExpChatTextChannelWindowMinWidth (upval), ExpChatTextChannelWindowMinHeight (upval)
+		UseStateResult2(Frame.IsRendering and (ExpChatTextChannelWindowMinWidth <= Frame.AbsoluteSize.X and ExpChatTextChannelWindowMinHeight <= Frame.AbsoluteSize.Y))
+	end
+	
+	UseEventConnectionFunction(Frame:GetPropertyChangedSignal("IsRendering"), update, { Frame })
+	UseEventConnectionFunction(Frame:GetPropertyChangedSignal("AbsoluteSize"), update, { Frame })
+	
+	return UseStateResult
+end
+
 local function TextChannelWindowRoot(p1)
-	-- upvalues: UseTextChannelWindowPropsModule (copy), UseLocalUserInTextChannelModule (copy), UseLocalUserChatAvailabilityFunction (copy), ReactModule (copy), Signal (copy), UseAvailabilitySystemMessageModule (copy), UseWelcomeSystemMessageModule (copy), UseSummarySystemMessageModule (copy), TextChannelWindowPerfTracker (copy), TextChannelWindowAnalyticsModule (copy), TextChatService (copy), SignalsModule (copy), ChatAppModule (copy)
+	-- upvalues: UseTextChannelWindowPropsModule (copy), UseLocalUserInTextChannelModule (copy), UseLocalUserChatAvailabilityFunction (copy), ReactModule (copy), Signal (copy), UseAvailabilitySystemMessageModule (copy), UseWelcomeSystemMessageModule (copy), UseSummarySystemMessageModule (copy), FFlagExpChatTypingIndicators (copy), TypingModule (copy), useIsWindowShown (copy), UseTypingChannelModule (copy), TextChannelWindowPerfTracker (copy), TextChannelWindowAnalyticsModule (copy), TextChatService (copy), SignalsModule (copy), ChatAppModule (copy)
 	local UseTextChannelWindowPropsModuleResult = UseTextChannelWindowPropsModule(p1.textChannelWindow)
 	local Target = UseTextChannelWindowPropsModuleResult.target
 	local UseLocalUserInTextChannelModuleResult = UseLocalUserInTextChannelModule(Target, p1.localUserId)
@@ -47,6 +76,14 @@ local function TextChannelWindowRoot(p1)
 	UseAvailabilitySystemMessageModule(UseLocalUserChatAvailabilityResult, Target)
 	UseWelcomeSystemMessageModule(Target1, p1.localUserId)
 	UseSummarySystemMessageModule(Target1, p1.getIsEligibleForSummary)
+	local TypingStore = if FFlagExpChatTypingIndicators then TypingModule.getTypingStore() else nil
+	local UseIsWindowShownResult = if FFlagExpChatTypingIndicators then useIsWindowShown(p1.textChannelWindow) else false
+	local UseTypingChannelModuleResult = if TypingStore then UseTypingChannelModule({
+		channel = Target1,
+		isRendering = UseIsWindowShownResult,
+		canLocalUserChat = UseLocalUserChatAvailabilityResult.canChat,
+		store = TypingStore
+	}) else nil
 	local Name = p1.textChannelWindow.Name
 	local UseRefResult = ReactModule.useRef(false)
 	local LoadStartTime = p1.loadStartTime
@@ -98,7 +135,9 @@ local function TextChannelWindowRoot(p1)
 		backgroundColor = UseTextChannelWindowPropsModuleResult.backgroundColor,
 		fontFace = UseTextChannelWindowPropsModuleResult.fontOverride,
 		windowName = Name,
-		windowInstance = p1.textChannelWindow
+		windowInstance = p1.textChannelWindow,
+		typingChannel = UseTypingChannelModuleResult,
+		typingStore = TypingStore
 	})
 end
 

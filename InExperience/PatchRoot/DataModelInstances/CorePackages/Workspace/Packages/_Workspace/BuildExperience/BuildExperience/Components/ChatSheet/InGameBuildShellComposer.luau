@@ -1,6 +1,5 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
-local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local FFlagBuildExperienceInGameShellComposerRoundButtonsModule = require(BuildExperience.Flags.FFlagBuildExperienceInGameShellComposerRoundButtons)
@@ -18,7 +17,7 @@ local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local function noop() end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), View (copy), Chip (copy), IconName (copy), ChipSize (copy), ChipVariant (copy), StateLayerAffordance (copy), FFlagBuildExperienceInGameShellComposerRoundButtonsModule (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy), Text (copy), noop (copy), FFlagBuildExperienceComposerDictationModule (copy)
+	-- upvalues: ReactModule (copy), View (copy), Chip (copy), IconName (copy), ChipSize (copy), ChipVariant (copy), StateLayerAffordance (copy), FFlagBuildExperienceInGameShellComposerRoundButtonsModule (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy), Text (copy), noop (copy)
 	local Replaced: string = if p1.draftText == nil then "" else string.gsub(p1.draftText, "%s+", " ")
 	local HasMatch = string.match(Replaced, "%S") ~= nil
 	local TestIdPrefix = p1.testIdPrefix
@@ -85,17 +84,7 @@ return function(p1)
 				size = InputSize.Small,
 				testId = `{TestIdPrefix}-capture`,
 				variant = ButtonVariant.Utility
-			}),
-			Dictation = if FFlagBuildExperienceComposerDictationModule and p1.onDictationActivated ~= nil then ReactModule.createElement(IconButton, {
-				LayoutOrder = 5,
-				icon = IconName.Microphone,
-				isCircular = if FFlagBuildExperienceInGameShellComposerRoundButtonsModule then true else nil,
-				isDisabled = p1.isAttachingDisabled,
-				onActivated = p1.onDictationActivated,
-				size = InputSize.Small,
-				testId = `{TestIdPrefix}-dictation`,
-				variant = ButtonVariant.Utility
-			}) else nil
+			})
 		})
 	})
 end

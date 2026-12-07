@@ -1972,11 +1972,6 @@ Feature.Avatar.Message.LCSortUnequipBody,Vuoi disequipaggiare l'oggetto?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Nessun trucco a strati aggiunto. Equipaggia l'articolo per effettuare la modifica.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Non hai applicato le modifiche. Sei sicuro di voler uscire?
 Feature.Avatar.Message.LeavingComposerWithoutSave,Le modifiche che hai apportato non verranno salvate se esci.
-Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Puoi selezionare solo un'emote e uno sfondo.
-Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Uno o più elementi del tuo avatar non sono disponibili pubblicamente.
-Feature.Avatar.Message.LookApiPlusIneligibleBackground,Per utilizzare lo sfondo selezionato è necessario un abbonamento a Roblox Plus.
-Feature.Avatar.Message.LookApiUnownedBackground,Non possiedi lo sfondo selezionato.
-Feature.Avatar.Message.LookApiUnownedEmote,Non possiedi l'emote selezionata.
 Feature.Avatar.Message.LooksAvatarSaved,Puoi sempre modificare il nome del tuo avatar nella scheda Personalizza
 Feature.Avatar.Message.LooksCharacterSaved,Puoi sempre modificare il nome del tuo personaggio nella personalizzazione
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,"Errore di rete, si prega di riprovare più tardi"
@@ -2117,19 +2112,13 @@ Feature.AvatarSwitcher.Message.Unsupported,Questa esperienza utilizza un avatar 
 Feature.AvatarWorkshop.Action.EditAvatar,Modifica avatar
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,Vuoi aggiungere questo avatar ai tuoi avatar?
-Feature.AvatarWorkshop.Description.PinAvatarToGame,Userai questo avatar ogni volta che ti unirai a {gameName}. L'avatar del tuo profilo non cambierà.
 Feature.AvatarWorkshop.Heading.AddAvatar,Vuoi aggiungere l'avatar?
 Feature.AvatarWorkshop.Heading.Customize,Personalizza
-Feature.AvatarWorkshop.Heading.PinAvatarToGame,Fissa l'avatar su {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,I tuoi avatar
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
-Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} fissato su {gameName}
-Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} non più fissato su {gameName}
 Feature.AvatarWorkshop.Message.LoadItemsError,Si è verificato un problema durante il caricamento dei tuoi articoli.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,Impossibile caricare altri articoli.
 Feature.AvatarWorkshop.Message.NoItemsOwned,Non possiedi ancora nessun articolo qui.
-Feature.AvatarWorkshop.Message.PinAvatarError,Si è verificato un errore sconosciuto. Avatar non fissato.
-Feature.AvatarWorkshop.Message.UnpinAvatarError,Si è verificato un errore sconosciuto. Avatar non rimosso dai fissati.
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,Apri il browser esterno e scatta un rapido selfie per confermare che sei umano.
@@ -2432,8 +2421,6 @@ Feature.Build.Label.DeveloperProducts,Developer Product
 Feature.Build.Label.Done,Fine
 Feature.Build.Label.EasyPerformanceReport,Risultati di facile lettura
 Feature.Build.Label.Error,
-Feature.Build.Label.FileSizeKb,{number} KB
-Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Gratis
 Feature.Build.Label.FreeBuildUsage,Utilizzo gratuito di Build
@@ -2633,10 +2620,6 @@ Feature.Build.Message.ExpandAudience,Espandi l'idoneità del tuo pubblico sull'H
 Feature.Build.Message.ExperiencesLoadFailed,Impossibile caricare le esperienze
 Feature.Build.Message.FailedTitle,Azione non riuscita: {TITLE}
 Feature.Build.Message.FailedWithTitle,Operazione non riuscita: {TITLE}
-Feature.Build.Message.FilePickerGenericError,Qualcosa è andato storto. Riprova.
-Feature.Build.Message.FileTypesNotSupported,Alcuni file non possono essere aggiunti. Prova con un tipo di file diverso.
-Feature.Build.Message.FilesExceedSizeLimit,Uno o più file superano il limite di {size}.
-Feature.Build.Message.FilesTruncated,Abbiamo aggiunto {count} file. Aggiungi gli altri nel tuo prossimo messaggio.
 Feature.Build.Message.FinishedTitle,{TITLE} terminato
 Feature.Build.Message.FriendsLoadFailed,Impossibile caricare gli amici. Riprova.
 Feature.Build.Message.GameNotCreated,Il tuo gioco non è stato creato. Riprova.
@@ -2644,9 +2627,7 @@ Feature.Build.Message.GamePublishFailed,Non è stato possibile pubblicare il gio
 Feature.Build.Message.GameShared,Gioco condiviso
 Feature.Build.Message.GameSharedWith,Gioco condiviso con {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"Ciao, {DISPLAY_NAME}"
-Feature.Build.Message.ImageModRejected,Alcune immagini violano le nostre regole e non possono essere aggiunte.
 Feature.Build.Message.ImageUploadFailed,Non è stato possibile caricare le tue immagini. Riprova.
-Feature.Build.Message.ImagesTruncated,Abbiamo aggiunto {count} immagini. Aggiungi le altre nel tuo prossimo messaggio.
 Feature.Build.Message.InvalidMessage,Qualcosa è andato storto con il tuo messaggio. Modificalo e riprova.
 Feature.Build.Message.InvitesLoadFailed,Impossibile caricare gli inviti
 Feature.Build.Message.LimitBelowSpend,Oggi hai già speso {ALREADY_SPENT} Robux. Imposta un limite pari almeno a tale importo.
@@ -3924,19 +3905,6 @@ Feature.Home.HeadingFriends,Amici ({friendCount})
 Feature.Home.Label.HappeningNow,Sta accadendo ora
 Feature.Home.PeopleList.ChatWith,Chatta con {username}
 Feature.Home.Robux,
-Feature.InAppBugReporting.Message.AppVersion,Versione: {value}
-Feature.InAppBugReporting.Message.CommentEmptyError,I dettagli non possono essere vuoti
-Feature.InAppBugReporting.Message.CommentLabel,Descrizione del ticket
-Feature.InAppBugReporting.Message.CommentPlaceholder,Fornisci maggiori dettagli per aiutare a riprodurre il problema.
-Feature.InAppBugReporting.Message.CommentTooShortError,La descrizione deve contenere almeno {minLength} caratteri
-Feature.InAppBugReporting.Message.DeviceName,Dispositivo: {value}
-Feature.InAppBugReporting.Message.MinCharacterCount,{currentCount}/{minCount} caratteri minimi
-Feature.InAppBugReporting.Message.Screen,Schermata: {value}
-Feature.InAppBugReporting.Message.ScreenshotAnnotation,Screenshot allegato
-Feature.InAppBugReporting.Message.SystemVersion,Sistema operativo: {value}
-Feature.InAppBugReporting.Message.Title,
-Feature.InAppBugReporting.Message.ToastFailure,Impossibile inviare il feedback
-Feature.InAppBugReporting.Message.ToastSuccess,Feedback inviato con successo
 Feature.InExperienceIntervention.Action.LetUsKnow,Facci sapere
 Feature.InExperienceIntervention.Action.Understand,
 Feature.InExperienceIntervention.Description.BeRespectful,"In futuro, attieniti alle regole e mantieni un comportamento rispettoso."
@@ -4193,7 +4161,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,Ci sono altri Momenti da guardar
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Momento eliminato
-Feature.Moments.Label.PostFeedbackModeratedBadge,Rimosso
+Feature.Moments.Label.PostFeedbackModeratedBadge,Moderato
 Feature.Moments.Label.PostFeedbackPostingBadge,Pubblicazione in corso...
 Feature.Moments.Label.PostFeedbackPostingBody,L'operazione potrebbe richiedere un minuto
 Feature.Moments.Label.PostFeedbackPostingSnackbar,Pubblicazione del tuo Momento in corso. Tieni l'app aperta e ti avviseremo.
@@ -4757,7 +4725,7 @@ Feature.SettingsHub.Label.LoadingFriendsListFailed,
 Feature.SettingsHub.Label.LogoutButton,Disconnettiti
 Feature.SettingsHub.Label.LogoutConfirmation,Vuoi davvero disconnetterti?
 Feature.SettingsHub.Label.MethodOfAbuse,Tipo di abuso?
-Feature.SettingsHub.Label.Moderated,Moderato
+Feature.SettingsHub.Label.Moderated,
 Feature.SettingsHub.Label.ModeratedInviteError,L'invito all'esperienza è stato moderato e non inviato.
 Feature.SettingsHub.Label.Mute,
 Feature.SettingsHub.Label.NoFriendsPageMessage,Aggiungi amici in modo da poter esplorare insieme.
@@ -5059,7 +5027,7 @@ Feature.Toast.Message.PurchaseMessage.SuccessV3,Hai sbloccato con successo l'acc
 Feature.Toast.NetworkingError.Forbidden,Permessi insufficienti.
 Feature.Toast.NetworkingError.NotFound,Contenuto non trovato.
 Feature.Toast.NetworkingError.ServiceUnavailable,
-Feature.Toast.NetworkingError.SomethingIsWrong,
+Feature.Toast.NetworkingError.SomethingIsWrong,Qualcosa è andato storto. Riprova.
 Feature.Toast.NetworkingError.Timeout,Tempo scaduto. Riprova.
 Feature.Toast.NetworkingError.TooManyRequests,Il server è occupato. Riprova più tardi.
 Feature.Toast.NetworkingError.UnableToConnect,Impossibile connettersi. Riprova più tardi.
@@ -5652,7 +5620,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,{experience_name
 InstantApps.Shortcuts.Label.TryAgain,
 InstantApps.Shortcuts.Label.ViewShortcut,Visualizza scorciatoia
 Notifications.Moments.Body.MomentPostFailed,"Qualcosa è andato storto, riprova più tardi"
-Notifications.Moments.Body.MomentPostModerated,Il Momento che hai pubblicato ha violato le regole della nostra community
+Notifications.Moments.Body.MomentPostModerated,
 Notifications.Moments.Body.MomentPostSuccess,Ora gli altri possono guardarlo e reagire
 Notifications.Moments.Title.MomentPostFailed,Il Momento non è stato pubblicato
 Notifications.Moments.Title.MomentPostModerated,

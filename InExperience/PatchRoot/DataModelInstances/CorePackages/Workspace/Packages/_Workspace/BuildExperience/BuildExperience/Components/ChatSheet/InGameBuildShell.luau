@@ -12,7 +12,6 @@ local PublishSheetControllerModule = require(BuildExperience.Components.PublishS
 local GetCurrentExperienceProjectModule = require(BuildExperience.utils.getCurrentExperienceProject)
 local UseHardwareInsetsModule = require(script.Parent.useHardwareInsets)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
-local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local FFlagBuildPublishSheetReturnOnBackModule = require(BuildExperience.Flags.FFlagBuildPublishSheetReturnOnBack)
 local FFlagBuildExperienceInExperienceEntryTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceInExperienceEntryTelemetry)
 local GetInExperienceEventIdsModule = require(BuildExperience.Telemetry.getInExperienceEventIds)
@@ -107,7 +106,7 @@ local function createToolbarButtons(p1, UseResult, p2, p3)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildExperienceInExperienceEntryTelemetryModule (copy), SendBuildExperienceEventModule (copy), GetInExperienceEventIdsModule (copy), UseTokensFunction (copy), UsePreferencesFunction (copy), UseOverlayFunction (copy), UseHardwareInsetsModule (copy), DisplayModule (copy), CoreGuiCommonModule (copy), SignalsReactModule (copy), MotionModule (copy), FFlagBuildExperienceInGameShellComposer (copy), View (copy), noop (copy), StateLayerAffordance (copy), createToolbarButtons (copy), Image (copy), InGameBuildShellComposerModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FoundationModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), BuildPillMenuPageHostModule (copy)
+	-- upvalues: ReactModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildExperienceInExperienceEntryTelemetryModule (copy), SendBuildExperienceEventModule (copy), GetInExperienceEventIdsModule (copy), UseTokensFunction (copy), UsePreferencesFunction (copy), UseOverlayFunction (copy), UseHardwareInsetsModule (copy), DisplayModule (copy), CoreGuiCommonModule (copy), SignalsReactModule (copy), MotionModule (copy), FFlagBuildExperienceInGameShellComposer (copy), View (copy), noop (copy), StateLayerAffordance (copy), createToolbarButtons (copy), Image (copy), InGameBuildShellComposerModule (copy), FoundationModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), BuildPillMenuPageHostModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(nil)
@@ -429,8 +428,7 @@ return function(p1)
 				showAttachTools = not p1.isLibraryMode,
 				onActivated = p1.onComposerActivated or p1.onActivated,
 				onCaptureActivated = p1.onComposerCaptureActivated,
-				onSelectionActivated = p1.onComposerSelectionActivated,
-				onDictationActivated = if FFlagBuildExperienceComposerDictationModule then p1.onComposerDictationActivated else nil
+				onSelectionActivated = p1.onComposerSelectionActivated
 			})
 		})
 	})

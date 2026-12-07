@@ -1971,11 +1971,6 @@ Feature.Avatar.Message.LCSortUnequipBody,是否确定要解除装备道具？
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,未装备层叠妆容道具，装备后即可编辑。
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,你尚未应用你的调整。是否确定要离开？
 Feature.Avatar.Message.LeavingComposerWithoutSave,如果你离开，你所做的更改将不会被保存。
-Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,你只能选择一个表情和一个背景。
-Feature.Avatar.Message.LookApiItemNotPubliclyVisible,你的虚拟形象中有道具未公开提供。
-Feature.Avatar.Message.LookApiPlusIneligibleBackground,所选背景需要拥有 Roblox Plus 才能使用。
-Feature.Avatar.Message.LookApiUnownedBackground,你不拥有所选的背景。
-Feature.Avatar.Message.LookApiUnownedEmote,你不拥有所选的表情。
 Feature.Avatar.Message.LooksAvatarSaved,你可以在自定义中编辑虚拟形象名称
 Feature.Avatar.Message.LooksCharacterSaved,你可以随时在自定义选项中编辑你的角色名称
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,网络错误，请稍后重试
@@ -2117,19 +2112,13 @@ Feature.AvatarSwitcher.Message.Unsupported,本体验使用自定义虚拟形象�
 Feature.AvatarWorkshop.Action.EditAvatar,编辑虚拟形象
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,是否将此虚拟形象添加到你的虚拟形象？
-Feature.AvatarWorkshop.Description.PinAvatarToGame,每次加入“{gameName}”时，你都将使用此虚拟形象。你的个人资料头像不会改变。
 Feature.AvatarWorkshop.Heading.AddAvatar,添加虚拟形象？
 Feature.AvatarWorkshop.Heading.Customize,
-Feature.AvatarWorkshop.Heading.PinAvatarToGame,将虚拟形象置顶至“{gameName}”
 Feature.AvatarWorkshop.Heading.YourAvatars,你的虚拟形象
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
-Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} 已置顶至“{gameName}”
-Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} 已从“{gameName}”取消置顶
 Feature.AvatarWorkshop.Message.LoadItemsError,加载你的道具时出现问题。
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,无法加载更多道具。
 Feature.AvatarWorkshop.Message.NoItemsOwned,你在这里还没有任何道具。
-Feature.AvatarWorkshop.Message.PinAvatarError,发生未知错误。虚拟形象未置顶。
-Feature.AvatarWorkshop.Message.UnpinAvatarError,发生未知错误。虚拟形象未取消置顶。
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,请打开外部浏览器，快速自拍一张照片，以确认您是人类。
@@ -2432,8 +2421,6 @@ Feature.Build.Label.DeveloperProducts,
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,易于阅读的结果
 Feature.Build.Label.Error,
-Feature.Build.Label.FileSizeKb,{number} KB
-Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,免费
 Feature.Build.Label.FreeBuildUsage,免费 Build 使用额度
@@ -2633,10 +2620,6 @@ Feature.Build.Message.ExpandAudience,在创作者中心扩大受众适用范围
 Feature.Build.Message.ExperiencesLoadFailed,无法加载体验
 Feature.Build.Message.FailedTitle,{TITLE}失败
 Feature.Build.Message.FailedWithTitle,失败：{TITLE}
-Feature.Build.Message.FilePickerGenericError,
-Feature.Build.Message.FileTypesNotSupported,部分文件无法添加。请改用其他文件类型。
-Feature.Build.Message.FilesExceedSizeLimit,一个或多个文件超出了 {size} 的上限。
-Feature.Build.Message.FilesTruncated,我们添加了 {count} 个文件。请在下一条信息中添加其余文件。
 Feature.Build.Message.FinishedTitle,{TITLE}已完成
 Feature.Build.Message.FriendsLoadFailed,无法加载好友。请重试。
 Feature.Build.Message.GameNotCreated,你的游戏未创建。请重试。
@@ -2644,9 +2627,7 @@ Feature.Build.Message.GamePublishFailed,你的游戏无法发布。请重试。
 Feature.Build.Message.GameShared,游戏已分享
 Feature.Build.Message.GameSharedWith,游戏已分享给{DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,{DISPLAY_NAME}，你好！
-Feature.Build.Message.ImageModRejected,部分图片违反了我们的规则，无法添加。
 Feature.Build.Message.ImageUploadFailed,无法上传你的图片。请重试。
-Feature.Build.Message.ImagesTruncated,我们添加了 {count} 张图片。请在下一条信息中添加其余图片。
 Feature.Build.Message.InvalidMessage,信息出错了。请编辑并重试。
 Feature.Build.Message.InvitesLoadFailed,无法加载邀请
 Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} Robux。设置的限额至少应达到该金额。
@@ -3921,19 +3902,6 @@ Feature.Home.HeadingFriends,好友（{friendCount} 名）
 Feature.Home.Label.HappeningNow,正在进行
 Feature.Home.PeopleList.ChatWith,与“{username}”聊天
 Feature.Home.Robux,
-Feature.InAppBugReporting.Message.AppVersion,版本：{value}
-Feature.InAppBugReporting.Message.CommentEmptyError,细节不能为空
-Feature.InAppBugReporting.Message.CommentLabel,票单说明
-Feature.InAppBugReporting.Message.CommentPlaceholder,请提供详情以帮助重现此问题。
-Feature.InAppBugReporting.Message.CommentTooShortError,详情信息至少为 {minLength} 个字符
-Feature.InAppBugReporting.Message.DeviceName,设备：{value}
-Feature.InAppBugReporting.Message.MinCharacterCount,{currentCount}/{minCount} 最少字符数
-Feature.InAppBugReporting.Message.Screen,屏幕：{value}
-Feature.InAppBugReporting.Message.ScreenshotAnnotation,截图已附上
-Feature.InAppBugReporting.Message.SystemVersion,OS：{value}
-Feature.InAppBugReporting.Message.Title,
-Feature.InAppBugReporting.Message.ToastFailure,提交反馈失败
-Feature.InAppBugReporting.Message.ToastSuccess,反馈已成功提交
 Feature.InExperienceIntervention.Action.LetUsKnow,如果是这种情况，请告知我们
 Feature.InExperienceIntervention.Action.Understand,我了解
 Feature.InExperienceIntervention.Description.BeRespectful,今后，请遵循规则并尊重他人。
@@ -4190,7 +4158,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,还有更多精彩瞬间可供�
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,精彩瞬间已删除
-Feature.Moments.Label.PostFeedbackModeratedBadge,已移除
+Feature.Moments.Label.PostFeedbackModeratedBadge,未通过审核
 Feature.Moments.Label.PostFeedbackPostingBadge,正在发布…
 Feature.Moments.Label.PostFeedbackPostingBody,这可能需要一分钟时间
 Feature.Moments.Label.PostFeedbackPostingSnackbar,正在发布你的精彩瞬间，请保持 App 处于打开状态，我们会通知你
@@ -5648,7 +5616,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,已成功将“{
 InstantApps.Shortcuts.Label.TryAgain,
 InstantApps.Shortcuts.Label.ViewShortcut,查看快捷键
 Notifications.Moments.Body.MomentPostFailed,发生错误，请稍后重试
-Notifications.Moments.Body.MomentPostModerated,你发布的精彩瞬间违反了我们的社区准则
+Notifications.Moments.Body.MomentPostModerated,
 Notifications.Moments.Body.MomentPostSuccess,其他人现在可以观看并做出反应
 Notifications.Moments.Title.MomentPostFailed,精彩瞬间未发布
 Notifications.Moments.Title.MomentPostModerated,

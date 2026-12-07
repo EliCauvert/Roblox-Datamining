@@ -1,20 +1,15 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
-local Parent = AvatarWorkshop.Parent
+﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FFlagAlignSideSheetWindowCloseRight = require(Parent.SharedFlags).FFlagAlignSideSheetWindowCloseRight
-local FFlagAvatarWorkshopFixHeaderTitleCutoffModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopFixHeaderTitleCutoff)
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), FFlagAlignSideSheetWindowCloseRight (copy), ReactModule (copy), FoundationModule (copy), FFlagAvatarWorkshopFixHeaderTitleCutoffModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), FFlagAlignSideSheetWindowCloseRight (copy), ReactModule (copy), FoundationModule (copy)
 	local NoOnBack: boolean = FFlagAlignSideSheetWindowCloseRight and p1.onBack == nil
 	
 	return (ReactModule.createElement(FoundationModule.View, {
-		tag = if FFlagAvatarWorkshopFixHeaderTitleCutoffModule then {
-			["row align-y-center gap-medium size-full-1200 padding-x-medium"] = true,
-			["flex-x-between"] = NoOnBack
-		} elseif NoOnBack then "row align-y-center gap-medium size-full-1200 padding-x-medium flex-between" else "row align-y-center gap-medium size-full-1200 padding-x-medium"
+		tag = if NoOnBack then "row align-y-center gap-medium size-full-1200 padding-x-medium flex-between" else "row align-y-center gap-medium size-full-1200 padding-x-medium"
 	}, {
 		BackButton = if p1.onBack then ReactModule.createElement(FoundationModule.Image, {
 			tag = "size-600 radius-small",

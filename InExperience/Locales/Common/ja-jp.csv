@@ -1991,11 +1991,6 @@ Feature.Avatar.Message.LCSortUnequipBody,アイテムの装備を外しますか
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,レイヤードメイクアイテムが装備されていません。アイテムを装備して編集しましょう。
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,調整を適用していません。終了しますか？
 Feature.Avatar.Message.LeavingComposerWithoutSave,終了すると変更内容は保存されません。
-Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,選択できるリアクションと背景はそれぞれ1つだけです。
-Feature.Avatar.Message.LookApiItemNotPubliclyVisible,アバターアイテムのうち1点以上が公開されていません。
-Feature.Avatar.Message.LookApiPlusIneligibleBackground,選択した背景を使用するには、Roblox Plusが必要です。
-Feature.Avatar.Message.LookApiUnownedBackground,選択した背景を所有していません。
-Feature.Avatar.Message.LookApiUnownedEmote,選択したリアクションを所有していません。
 Feature.Avatar.Message.LooksAvatarSaved,アバター名はカスタマイズ画面でいつでも変更できます
 Feature.Avatar.Message.LooksCharacterSaved,カスタマイズでいつでもキャラクター名を編集できます
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,ネットワークエラーです。後でまたお試しください。
@@ -2136,19 +2131,13 @@ Feature.AvatarSwitcher.Message.Unsupported,このバーチャル空間はカス�
 Feature.AvatarWorkshop.Action.EditAvatar,アバターを編集
 Feature.AvatarWorkshop.Action.TryAgain,もう一度試す
 Feature.AvatarWorkshop.Description.AddAvatar,このアバターをあなたのアバターに追加しますか？
-Feature.AvatarWorkshop.Description.PinAvatarToGame,{gameName}に参加するたびに、このアバターが使用されます。プロフィールアバターは変わりません。
 Feature.AvatarWorkshop.Heading.AddAvatar,アバターを追加しますか？
 Feature.AvatarWorkshop.Heading.Customize,カスタマイズ
-Feature.AvatarWorkshop.Heading.PinAvatarToGame,アバターを{gameName}にピン留め
 Feature.AvatarWorkshop.Heading.YourAvatars,マイアバター
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
-Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName}が{gameName}にピン留めされました
-Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName}のピン留めが{gameName}から外されました
 Feature.AvatarWorkshop.Message.LoadItemsError,アイテムの読み込み中に問題が発生しました。
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,これ以上のアイテムを読み込めませんでした。
 Feature.AvatarWorkshop.Message.NoItemsOwned,ここにはまだ所有するアイテムがありません。
-Feature.AvatarWorkshop.Message.PinAvatarError,不明なエラーが発生しました。アバターはピン留めされていません。
-Feature.AvatarWorkshop.Message.UnpinAvatarError,不明なエラーが発生しました。アバターのピン留めは外されていません。
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,外部ブラウザを開いて、簡単な自撮り写真を撮り、人間であることを確認してください。
@@ -2451,8 +2440,6 @@ Feature.Build.Label.DeveloperProducts,
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,わかりやすい結果
 Feature.Build.Label.Error,
-Feature.Build.Label.FileSizeKb,{number}KB
-Feature.Build.Label.FileSizeMb,{number}MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,無料
 Feature.Build.Label.FreeBuildUsage,無料のビルド使用量
@@ -2652,10 +2639,6 @@ Feature.Build.Message.ExpandAudience,クリエーターハブでオーディエ�
 Feature.Build.Message.ExperiencesLoadFailed,バーチャル空間を読み込めませんでした
 Feature.Build.Message.FailedTitle,{TITLE}に失敗しました
 Feature.Build.Message.FailedWithTitle,{TITLE}を実行できませんでした
-Feature.Build.Message.FilePickerGenericError,
-Feature.Build.Message.FileTypesNotSupported,一部のファイルは追加されません。別のファイル形式をお試しください。
-Feature.Build.Message.FilesExceedSizeLimit,1つ以上のファイルが上限（{size}）を超えています。
-Feature.Build.Message.FilesTruncated,{count}個のファイルを追加しました。残りのファイルは次のメッセージで追加してください。
 Feature.Build.Message.FinishedTitle,{TITLE}が完了しました
 Feature.Build.Message.FriendsLoadFailed,友達を読み込めませんでした。もう一度お試しください。
 Feature.Build.Message.GameNotCreated,ゲームは作成されませんでした。もう一度お試しください。
@@ -2663,9 +2646,7 @@ Feature.Build.Message.GamePublishFailed,ゲームを公開できませんでし�
 Feature.Build.Message.GameShared,ゲームをシェアしました
 Feature.Build.Message.GameSharedWith,{DISPLAY_NAME}さんとゲームをシェアしました
 Feature.Build.Message.HiDisplayName,こんにちは、{DISPLAY_NAME}さん
-Feature.Build.Message.ImageModRejected,一部の画像は当社のルールに違反しているため、追加されません。
 Feature.Build.Message.ImageUploadFailed,画像をアップロードできませんでした。もう一度お試しください。
-Feature.Build.Message.ImagesTruncated,{count}枚の画像を追加しました。残りの画像は次のメッセージで追加してください。
 Feature.Build.Message.InvalidMessage,メッセージに問題が発生しました。編集してから、もう一度お試しください。
 Feature.Build.Message.InvitesLoadFailed,招待を読み込めませんでした
 Feature.Build.Message.LimitBelowSpend,今日すでに{ALREADY_SPENT} Robuxを使用しました。それ以上の限度額を設定してください。
@@ -3943,19 +3924,6 @@ Feature.Home.HeadingFriends,友達（{friendCount} 人）
 Feature.Home.Label.HappeningNow,開催中
 Feature.Home.PeopleList.ChatWith,{username} さんとチャット
 Feature.Home.Robux,
-Feature.InAppBugReporting.Message.AppVersion,ビルド: {value}
-Feature.InAppBugReporting.Message.CommentEmptyError,詳細は空欄にできません。
-Feature.InAppBugReporting.Message.CommentLabel,チケットの詳細
-Feature.InAppBugReporting.Message.CommentPlaceholder,問題の再現に役立つ詳細を入力してください。
-Feature.InAppBugReporting.Message.CommentTooShortError,詳細は少なくとも {minLength} 文字以上でなければなりません
-Feature.InAppBugReporting.Message.DeviceName,デバイス: {value}
-Feature.InAppBugReporting.Message.MinCharacterCount,最低 {currentCount}/{minCount} 文字
-Feature.InAppBugReporting.Message.Screen,画面: {value}
-Feature.InAppBugReporting.Message.ScreenshotAnnotation,添付スクリーンショット
-Feature.InAppBugReporting.Message.SystemVersion,OS: {value}
-Feature.InAppBugReporting.Message.Title,
-Feature.InAppBugReporting.Message.ToastFailure,フィードバックを送信できませんでした
-Feature.InAppBugReporting.Message.ToastSuccess,フィードバックの送信完了
 Feature.InExperienceIntervention.Action.LetUsKnow,お知らせください
 Feature.InExperienceIntervention.Action.Understand,了解しました
 Feature.InExperienceIntervention.Description.BeRespectful,今後はルールを守り、思いやりを持って行動してください。
@@ -4212,7 +4180,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,他にも視聴可能なモー�
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,モーメントが削除されました
-Feature.Moments.Label.PostFeedbackModeratedBadge,
+Feature.Moments.Label.PostFeedbackModeratedBadge,内容審査により却下
 Feature.Moments.Label.PostFeedbackPostingBadge,投稿中...
 Feature.Moments.Label.PostFeedbackPostingBody,これには数分かかる場合があります
 Feature.Moments.Label.PostFeedbackPostingSnackbar,モーメントを投稿中です。アプリを閉じないでください。完了次第お知らせします
@@ -5670,7 +5638,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,{experience_name
 InstantApps.Shortcuts.Label.TryAgain,
 InstantApps.Shortcuts.Label.ViewShortcut,ショートカットを表示
 Notifications.Moments.Body.MomentPostFailed,何らかの問題が発生しました。後でもう一度お試しください
-Notifications.Moments.Body.MomentPostModerated,投稿したモーメントに、当社のコミュニティルール違反がありました
+Notifications.Moments.Body.MomentPostModerated,
 Notifications.Moments.Body.MomentPostSuccess,あなたのモーメントが、視聴およびリアクション可能になりました
 Notifications.Moments.Title.MomentPostFailed,モーメントが投稿されませんでした
 Notifications.Moments.Title.MomentPostModerated,

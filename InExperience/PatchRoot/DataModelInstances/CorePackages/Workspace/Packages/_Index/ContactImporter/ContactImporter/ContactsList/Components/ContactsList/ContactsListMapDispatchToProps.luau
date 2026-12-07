@@ -9,14 +9,15 @@ local Promise = DependenciesModule.Promise
 local Llama = DependenciesModule.llama
 local FFlagMigrateFriendshipStatusesRemainingActions = require(Parent1.SharedFlags).FFlagMigrateFriendshipStatusesRemainingActions
 local FriendsStoreChallengeNetworkModule = require(Parent.Networking.friendsStoreChallengeNetwork)
+local FFlagEnableFriendsStoreChallengeInterceptor = require(Parent1.SharedFlags).FFlagEnableFriendsStoreChallengeInterceptor
 local GetResult = require(Parent1.DataHydration).Friends.FriendsStore.get()
 
 return function(Callback)
-	-- upvalues: FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), FriendsStoreChallengeNetworkModule (copy), NetworkingFriends (copy), NetworkingContacts (copy), Llama (copy), Promise (copy), RoduxContacts (copy)
+	-- upvalues: FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), FFlagEnableFriendsStoreChallengeInterceptor (copy), FriendsStoreChallengeNetworkModule (copy), NetworkingFriends (copy), NetworkingContacts (copy), Llama (copy), Promise (copy), RoduxContacts (copy)
 	return {
 		requestFriendship = function(p1)
-			-- upvalues: FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), FriendsStoreChallengeNetworkModule (upval), Callback (copy), NetworkingFriends (upval)
-			return if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.RequestFriendship(p1.contactId, nil, { isContact = true }, FriendsStoreChallengeNetworkModule) else Callback(NetworkingFriends.RequestFriendshipFromContactId.API(p1))
+			-- upvalues: FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), FFlagEnableFriendsStoreChallengeInterceptor (upval), FriendsStoreChallengeNetworkModule (upval), Callback (copy), NetworkingFriends (upval)
+			return if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.RequestFriendship(p1.contactId, nil, { isContact = true }, if FFlagEnableFriendsStoreChallengeInterceptor then FriendsStoreChallengeNetworkModule else nil) else Callback(NetworkingFriends.RequestFriendshipFromContactId.API(p1))
 		end,
 		findContacts = function()
 			-- upvalues: Callback (copy), NetworkingContacts (upval)

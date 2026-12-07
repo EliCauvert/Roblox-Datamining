@@ -11,13 +11,14 @@ local OpenTypeSupport = UIBloxModule.Utility.OpenTypeSupport
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseLocalUserInfoModule = require(ProfileQRCode.Utils.useLocalUserInfo)
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
+local FFlagProfileQrCodeDeprecateUserReduxModule = require(ProfileQRCode.Flags.FFlagProfileQrCodeDeprecateUserRedux)
 local DisplayQRCode = QRCodeDisplayModule.DisplayQRCode
 local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(Parent.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
 local GetFFlagLuaAppEnableOpenTypeSupportFunction = require(Parent.SharedFlags).GetFFlagLuaAppEnableOpenTypeSupport
 local ComponentAssetsDropshadow568 = Images["component_assets/dropshadow_56_8"]
 
 return function(p1)
-	-- upvalues: UseLocalUserIdFunction (copy), UseLocalUserInfoModule (copy), UseStyleFunction (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), ReactModule (copy), LightTheme (copy), DisplayQRCode (copy), QRCodeDisplayModule (copy), ImageSetLabel (copy), ComponentAssetsDropshadow568 (copy), StyledTextLabel (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), UseLocalUserInfoModule (copy), UseStyleFunction (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), ReactModule (copy), LightTheme (copy), DisplayQRCode (copy), QRCodeDisplayModule (copy), ImageSetLabel (copy), ComponentAssetsDropshadow568 (copy), StyledTextLabel (copy), FFlagProfileQrCodeDeprecateUserReduxModule (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseLocalUserInfoModuleResult = UseLocalUserInfoModule(UseLocalUserIdResult)
 	local UseStyleResult = UseStyleFunction()
@@ -125,7 +126,7 @@ return function(p1)
 			fluidSizing = false,
 			richText = false,
 			size = UDim2.new(1, 0, 0, 0),
-			text = "@" .. UseLocalUserInfoModuleResult.username or "",
+			text = "@" .. (if FFlagProfileQrCodeDeprecateUserReduxModule then UseLocalUserInfoModuleResult.username or "" else UseLocalUserInfoModuleResult.username),
 			fontStyle = UseStyleResult.Font.CaptionBody,
 			automaticSize = Enum.AutomaticSize.Y,
 			colorStyle = LightTheme.TextEmphasis,

@@ -65,7 +65,6 @@ end
 return {
 	CATALOG_RESULTS_HORIZONTAL_MARGIN = 15,
 	WIDGET_COLUMN_PADDING = 10,
-	CATALOG_SCROLLING_FRAME_NAME = "RCTScrollView",
 	COUNTERS = {
 		TimeoutStatusPromptShown = "TimeoutStatusPromptShown",
 		ItemsUnavailablePromptShown = "ItemsUnavailablePromptShown",

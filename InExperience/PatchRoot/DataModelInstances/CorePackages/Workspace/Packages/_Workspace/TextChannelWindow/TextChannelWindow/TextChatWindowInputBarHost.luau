@@ -4,6 +4,8 @@ local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local ChatUIPrimitivesModule = require(Parent.ChatUIPrimitives)
 local ExpressionCatalogResourceModule = require(Parent.ChatUIPrimitives.ExpressionCatalogResource)
+local TypingModule = require(Parent.ChatUIPrimitives.Typing)
+local ExpChatTypingIndicatorsExperimentation = require(Parent.SocialExperiments).ExpChatTypingIndicatorsExperimentation
 local UseLastInputModeFunction = require(Parent.FocusNavigationUtils).useLastInputMode
 local TextChannelWindowAnalyticsModule = require(script.Parent.TextChannelWindowAnalytics)
 local UseInExperienceLocalizationFunction = require(Parent.ChatUIPrimitives).Hooks.useInExperienceLocalization
@@ -23,17 +25,19 @@ local FFlagExpChatTextChannelWindowFocusNavModule = require(script.Parent.Flags.
 local FFlagExpChatTextChannelWindowMessageComposerModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowMessageComposer)
 local FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule = require(script.Parent.Flags.FFlagExpChatTCWRestoreSendSelectionGatedByInputMode)
 local FFlagExpChatTextChannelWindowQuickWordsNonDirectModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowQuickWordsNonDirect)
-local IsDirectChatChannelModule = require(script.Parent.isDirectChatChannel)
+local IsDirectChatChannelModule = require(Parent.ChatUIPrimitives.isDirectChatChannel)
+local FindLocalTextSourceModule = require(script.Parent.findLocalTextSource)
 local GetDebugExpressionCatalogModule = require(script.Parent.TextChannelWindowExpressionTray.getDebugExpressionCatalog)
 local SendExpressionModule = require(script.Parent.TextChannelWindowExpressionTray.sendExpression)
 local UseTextChannelWindowComposerViewModelModule = require(script.Parent.useTextChannelWindowComposerViewModel)
 local Static = if require(script.Parent.Flags.FFlagDebugExpChatTextChannelWindowStaticExpressions) then ExpressionCatalogResourceModule.createStatic(GetDebugExpressionCatalogModule()) else nil
 local ChatInputBarView = ChatUIPrimitivesModule.ChatInputBarView
+local FFlagExpChatTypingIndicators = require(Parent.SharedFlags).FFlagExpChatTypingIndicators
 local MessageComposerModule = require(Parent.ChatUIPrimitives.MessageComposer)
 local UseFocusInputBarFunction = ChatUIPrimitivesModule.Hooks.useFocusInputBar
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), GuiService (copy), UseLastInputModeFunction (copy), UseCanSendToChannelFunction (copy), UseInExperienceLocalizationFunction (copy), ReactModule (copy), MessageWriterContextModule (copy), FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule (copy), GetFFlagExpChatUseChatMuteStoreModule (copy), RunVirtualChatCommandsModule (copy), MessageModule (copy), FFlagExpChatTextChannelWindowExpressionTrayEmojiModule (copy), SendTextToChannelModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), TextChannelWindowAnalyticsModule (copy), LoggerModule (copy), UseFocusInputBarFunction (copy), SendExpressionModule (copy), FFlagExpChatTextChannelWindowQuickWordsNonDirectModule (copy), IsDirectChatChannelModule (copy), FFlagExpChatTextChannelWindowExpressionTrayModule (copy), FFlagExpChatComposerFigmaParity (copy), FFlagExpChatTextChannelWindowFocusNavModule (copy), Static (copy), FFlagExpChatTextChannelWindowMessageComposerModule (copy), UseTextChannelWindowComposerViewModelModule (copy), MessageComposerModule (copy), ChatInputBarView (copy), FFlagExpChatTextChannelWindowThemeByBackgroundModule (copy)
+	-- upvalues: FoundationModule (copy), GuiService (copy), UseLastInputModeFunction (copy), UseCanSendToChannelFunction (copy), UseInExperienceLocalizationFunction (copy), ReactModule (copy), MessageWriterContextModule (copy), FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule (copy), TypingModule (copy), MessageModule (copy), GetFFlagExpChatUseChatMuteStoreModule (copy), RunVirtualChatCommandsModule (copy), FFlagExpChatTextChannelWindowExpressionTrayEmojiModule (copy), SendTextToChannelModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), TextChannelWindowAnalyticsModule (copy), LoggerModule (copy), UseFocusInputBarFunction (copy), FFlagExpChatTypingIndicators (copy), ExpChatTypingIndicatorsExperimentation (copy), FindLocalTextSourceModule (copy), IsDirectChatChannelModule (copy), SendExpressionModule (copy), FFlagExpChatTextChannelWindowQuickWordsNonDirectModule (copy), FFlagExpChatTextChannelWindowExpressionTrayModule (copy), FFlagExpChatComposerFigmaParity (copy), FFlagExpChatTextChannelWindowFocusNavModule (copy), Static (copy), FFlagExpChatTextChannelWindowMessageComposerModule (copy), UseTextChannelWindowComposerViewModelModule (copy), MessageComposerModule (copy), ChatInputBarView (copy), FFlagExpChatTextChannelWindowThemeByBackgroundModule (copy)
 	local TargetChannel = p1.targetChannel
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local GuiService1 = p1.guiService or GuiService
@@ -55,7 +59,7 @@ return ReactModule.memo(function(p1)
 	local UseMessageWriterResult = MessageWriterContextModule.useMessageWriter()
 	local Name = if TargetChannel then TargetChannel.Name else nil
 	local UseResult = ReactModule.useCallback(function(Message)
-		-- upvalues: UseCanSendToChannelResult (copy), TargetChannel (copy), FocusNavEnabled (copy), FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule (upval), UseLastInputModeResult (copy), TextBoxRef (copy), GuiService1 (copy), GetFFlagExpChatUseChatMuteStoreModule (upval), p1 (copy), RunVirtualChatCommandsModule (upval), UseMessageWriterResult (copy), MessageModule (upval), UseInExperienceLocalizationResult (copy), FFlagExpChatTextChannelWindowExpressionTrayEmojiModule (upval), SendTextToChannelModule (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), TextChannelWindowAnalyticsModule (upval), Name (copy), LoggerModule (upval)
+		-- upvalues: UseCanSendToChannelResult (copy), TargetChannel (copy), FocusNavEnabled (copy), FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule (upval), UseLastInputModeResult (copy), TextBoxRef (copy), GuiService1 (copy), TypingModule (upval), UseMessageWriterResult (copy), MessageModule (upval), GetFFlagExpChatUseChatMuteStoreModule (upval), p1 (copy), RunVirtualChatCommandsModule (upval), UseInExperienceLocalizationResult (copy), FFlagExpChatTextChannelWindowExpressionTrayEmojiModule (upval), SendTextToChannelModule (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), TextChannelWindowAnalyticsModule (upval), Name (copy), LoggerModule (upval)
 		if not UseCanSendToChannelResult then return end
 		if TargetChannel and Message ~= "" then
 			if FocusNavEnabled and (not FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule or UseLastInputModeResult == "Focus") then
@@ -65,6 +69,16 @@ return ReactModule.memo(function(p1)
 					GuiService1.SelectedCoreObject = Current
 				end
 			end
+			if TypingModule.Debug.tryCommand(Message, {
+				channel = TargetChannel,
+				getStore = TypingModule.getTypingStore,
+				emit = function(Send)
+					-- upvalues: UseMessageWriterResult (upval), MessageModule (upval)
+					if UseMessageWriterResult then
+						UseMessageWriterResult.write(MessageModule.createSystemMessage(Send))
+					end
+				end
+			}) then return end
 			if GetFFlagExpChatUseChatMuteStoreModule() and p1.localUserId then
 				local RunVirtualChatCommandsModuleResult = RunVirtualChatCommandsModule(Message, p1.localUserId)
 				
@@ -118,18 +132,74 @@ return ReactModule.memo(function(p1)
 	})
 	local NoCanLocalUserChat = p1.canLocalUserChat == nil or p1.canLocalUserChat
 	local UseCanSendToChannelResult1 = NoCanLocalUserChat and (TargetChannel ~= nil and UseCanSendToChannelResult)
+	local UseFocusInputBarResult = UseFocusInputBarFunction(p1.textBoxRef)
+	local v1 = nil
+	local UseResult1 = nil
+	local UseResult2 = nil
+	local UseResult3 = nil
+	
+	if FFlagExpChatTypingIndicators then
+		local IsTypingEnabled = ExpChatTypingIndicatorsExperimentation.isTypingEnabled(NoCanLocalUserChat)
+		local LocalTextSourceModule = if IsTypingEnabled and UseCanSendToChannelResult1 then FindLocalTextSourceModule(TargetChannel, p1.localUserId) else nil
+		local TargetChannel1 = if LocalTextSourceModule and LocalTextSourceModule.CanSend and TargetChannel ~= nil and not IsDirectChatChannelModule(TargetChannel) then TargetChannel else nil
+		TypingModule.Debug.gate("tcwEmitter", {
+			channel = TargetChannel,
+			baseCanChat = NoCanLocalUserChat,
+			canChat = UseCanSendToChannelResult1,
+			isTypingEnabled = IsTypingEnabled,
+			hasLocalSource = LocalTextSourceModule ~= nil,
+			canSend = LocalTextSourceModule ~= nil and LocalTextSourceModule.CanSend,
+			isDestinationEligible = TargetChannel1 ~= nil
+		})
+		local UseTypingEmitterResult = TypingModule.useTypingEmitter({
+			isEnabled = IsTypingEnabled,
+			destination = TargetChannel1,
+			transport = p1.typingTransport,
+			clock = p1.typingClock
+		})
+		v1 = UseTypingEmitterResult
+		UseResult1 = ReactModule.useCallback(function(p2)
+			-- upvalues: UseTypingEmitterResult (copy), UseFocusInputBarResult (copy)
+			if UseTypingEmitterResult then
+				local Current = UseFocusInputBarResult.ref.current
+				
+				if Current and Current:IsFocused() then
+					UseTypingEmitterResult.setFocused(true)
+				end
+				UseTypingEmitterResult.setDraft(p2)
+			end
+		end, { UseTypingEmitterResult, UseFocusInputBarResult.ref })
+		UseResult2 = ReactModule.useCallback(function()
+			-- upvalues: UseTypingEmitterResult (copy)
+			if UseTypingEmitterResult then
+				UseTypingEmitterResult.setFocused(true)
+			end
+		end, { UseTypingEmitterResult })
+		UseResult3 = ReactModule.useCallback(function()
+			-- upvalues: UseTypingEmitterResult (copy)
+			if UseTypingEmitterResult then
+				UseTypingEmitterResult.setFocused(false)
+			end
+		end, { UseTypingEmitterResult })
+		ReactModule.useEffect(function()
+			-- upvalues: UseTypingEmitterResult (copy), UseCanSendToChannelResult1 (copy)
+			if UseTypingEmitterResult and not UseCanSendToChannelResult1 then
+				UseTypingEmitterResult.setDraft("")
+				UseTypingEmitterResult.setFocused(false)
+			end
+		end, { UseTypingEmitterResult, UseCanSendToChannelResult1 })
+	end
 	local ChatUnavailable = if TargetChannel == nil then UseMemoResult.chatUnavailable elseif UseCanSendToChannelResult then UseMemoResult.disabled else UseMemoResult.readOnly
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		return { commands = nil, emojis = true }
 	end, {})
-	local UseFocusInputBarResult = UseFocusInputBarFunction(p1.textBoxRef)
-	local UseResult1 = ReactModule.useCallback(function(p2)
+	local UseResult4 = ReactModule.useCallback(function(p2)
 		-- upvalues: SendExpressionModule (upval), TargetChannel (copy), NoCanLocalUserChat (copy)
 		return SendExpressionModule(p2, TargetChannel, NoCanLocalUserChat)
 	end, { TargetChannel, NoCanLocalUserChat })
 	local IsDirectChatChannelModule1 = FFlagExpChatTextChannelWindowQuickWordsNonDirectModule and (not FFlagExpChatTextChannelWindowExpressionTrayEmojiModule and (TargetChannel ~= nil and IsDirectChatChannelModule(TargetChannel)))
 	local Config = if FFlagExpChatTextChannelWindowExpressionTrayModule and FFlagExpChatComposerFigmaParity then {
-		sendExpression = UseResult1,
+		sendExpression = UseResult4,
 		canLocalUserChat = NoCanLocalUserChat,
 		canSend = UseCanSendToChannelResult and (TargetChannel ~= nil and not IsDirectChatChannelModule1),
 		onKeyboardActivated = UseFocusInputBarResult.focus,
@@ -170,7 +240,9 @@ return ReactModule.memo(function(p1)
 		windowName = p1.windowName,
 		placeholderText = UseMemoResult.placeholder,
 		textBoxRef = UseFocusInputBarResult.ref,
-		fontFace = p1.fontFace
+		fontFace = p1.fontFace,
+		onDraftChanged = if v1 then UseResult1 else nil,
+		onFocusChanged = if v1 then v1.setFocused else nil
 	}))) else ReactModule.createElement(ChatInputBarView, {
 		maximumCharacterLimit = 200,
 		onSend = UseResult,
@@ -184,6 +256,9 @@ return ReactModule.memo(function(p1)
 		textBoxRef = UseFocusInputBarResult.ref,
 		expressionTray = Config,
 		composerLayout = FFlagExpChatComposerFigmaParity,
-		selectionImageObject = if FocusNavEnabled then p1.selectionCursor else nil
+		selectionImageObject = if FocusNavEnabled then p1.selectionCursor else nil,
+		onChange = if v1 then UseResult1 else nil,
+		onFocusGained = if v1 then UseResult2 else nil,
+		onFocusLost = if v1 then UseResult3 else nil
 	})
 end)

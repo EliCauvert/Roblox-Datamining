@@ -21,6 +21,8 @@
 	FIntPerUserVoiceVolumeUnmutedViaSliderThrottleHundredthsPercent = require(script.Analytics.FIntPerUserVoiceVolumeUnmutedViaSliderThrottleHundredthsPercent),
 	GetFFlagNewPeopleButtonOrder = require(script.UI.FFlagNewPeopleButtonOrder),
 	GetFFlagAddPeoplePageCardLayout = require(script.UI.FFlagAddPeoplePageCardLayout),
+	GetFFlagPeoplePageEnablePersonSignalStore = require(script.UI.FFlagPeoplePageEnablePersonSignalStore),
+	GetFFlagPeoplePageLazyRenderCards = require(script.UI.FFlagPeoplePageLazyRenderCards),
 	FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView = require(script.UI.FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView),
 	FFlagPeoplePageFlipVolumePopoverToFitViewport = require(script.UI.FFlagPeoplePageFlipVolumePopoverToFitViewport),
 	FFlagPeoplePageDismissCardMenuOnScrollOutOfView = require(script.UI.FFlagPeoplePageDismissCardMenuOnScrollOutOfView),

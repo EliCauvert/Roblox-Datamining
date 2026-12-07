@@ -28,8 +28,5 @@
 	MomentsPostInsightsRequestLatency = "MomentsPostInsightsRequestLatency",
 	MomentsCommentTranslationToggle = "MomentsCommentTranslationToggle",
 	MomentsTimeLimitShown = "MomentsTimeLimitShown",
-	MomentsEngagementToastShown = "MomentsEngagementToastShown",
-	MomentsSearchAction = "MomentsSearchAction",
-	MomentsSearchResults = "MomentsSearchResults",
-	MomentsSearchLatency = "MomentsSearchLatency"
+	MomentsEngagementToastShown = "MomentsEngagementToastShown"
 }

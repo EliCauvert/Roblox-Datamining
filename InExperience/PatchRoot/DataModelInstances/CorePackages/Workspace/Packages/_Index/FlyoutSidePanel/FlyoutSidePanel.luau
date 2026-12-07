@@ -2,6 +2,8 @@
 local CreateLazyComponentFunction = require(Parent.RoactUtils).Components.createLazyComponent
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagEnableHomeRobloxLogo = SharedFlagsModule.FFlagEnableHomeRobloxLogo
+local FFlagEnableFlyoutNavRailBumperNavigation = SharedFlagsModule.FFlagEnableFlyoutNavRailBumperNavigation
+local FFlagFlyoutUseOpenHook = SharedFlagsModule.FFlagFlyoutUseOpenHook
 local FFlagSendLogOutClickTelemetry = SharedFlagsModule.FFlagSendLogOutClickTelemetry
 local FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled = SharedFlagsModule.FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled
 local FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore = SharedFlagsModule.FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore
@@ -24,7 +26,7 @@ return {
 		logCTAChangeMorePageFlyoutButtonTextExposure = if FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled then require(script.Utils.logCTAChangeMorePageFlyoutButtonTextExposure) else nil
 	},
 	Hooks = {
-		useOpenFlyoutSidePanel = require(script.Hooks.useOpenFlyoutSidePanel),
+		useOpenFlyoutSidePanel = if FFlagEnableFlyoutNavRailBumperNavigation or FFlagFlyoutUseOpenHook then require(script.Hooks.useOpenFlyoutSidePanel) else nil,
 		useFriendRequestsBadgeCount = if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore then require(script.Hooks.useFriendRequestsBadgeCount) else nil
 	},
 	FlyoutScrollAwayControl = require(script.FlyoutScrollAwayControl),

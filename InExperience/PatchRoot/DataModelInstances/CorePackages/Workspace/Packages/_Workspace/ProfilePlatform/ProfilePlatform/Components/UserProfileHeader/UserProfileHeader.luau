@@ -24,7 +24,6 @@ local UseProfileCardWidthFunction = require(Parent.ProfilePlatformCommon).Hooks.
 local UseShouldShowContextualInformationModule = require(ProfilePlatform.Hooks.useShouldShowContextualInformation)
 local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
 local UseShouldResizeAvatarModule = require(ProfilePlatform.Hooks.useShouldResizeAvatar)
-local UseOpenAboutDetailsSheetModule = require(ProfilePlatform.Hooks.useOpenAboutDetailsSheet)
 local FFlagProfilePlatformMeTabMobileProfileHero = SharedFlagsModule.FFlagProfilePlatformMeTabMobileProfileHero
 local PresenceModule = require(ProfilePlatform.Rodux.Presence)
 local ConvertPresenceEnumModule = require(ProfilePlatform.Utils.convertPresenceEnum)
@@ -47,7 +46,7 @@ local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
 local config = { skipFetch = true }
 
 return function(p1)
-	-- upvalues: FFlagProfileInspectAvatarShopChip (copy), FFlagSocialEnableProfileInspectAndBuy (copy), UseLocalUserIdFunction (copy), UseNavigationFunction (copy), ReactModule (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (copy), UseProfileAnalyticsContextModule (copy), UseProfileWrapperContextModule (copy), EventNamesModule (copy), EnumsModule (copy), FFlagProfileInspectAvatarSlideIn (copy), UseInspectAvatarHeroRegistrationModule (copy), UseInspectAvatarChromeFadeModule (copy), FFlagTrustedFriendStarEnabled (copy), UseOpenAboutDetailsSheetModule (copy), FFlagProfilePlatformNewProfileHeader (copy), UseProfileFormFactorModule (copy), UseProfileScrollContextModule (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserIdFunction (copy), config (copy), ConvertPresenceEnumModule (copy), PresenceModule (copy), UseShouldShowContextualInformationModule (copy), FFlagProfilePlatformMeTabMobileProfileHero (copy), UseShouldResizeAvatarModule (copy), ConstantsModule (copy), View (copy), UserProfileAvatarModule (copy), InspectAvatarShopChipModule (copy), FFlagProfileInspectAvatarCWEntryModule (copy), InspectAvatarTooltipModule (copy), AvatarHeadshotComponentModule (copy), ContextualInformationModule (copy), SocialChipCountsRowContainer (copy), FFlagEnableSocialTabsPage (copy), SocialIdentityContainerModule (copy), FFlagMoveInExperienceModeToEditProfile (copy), DisableStreamerModeToggle (copy), UserProfileSettingsToggleModule (copy)
+	-- upvalues: FFlagProfileInspectAvatarShopChip (copy), FFlagSocialEnableProfileInspectAndBuy (copy), UseLocalUserIdFunction (copy), UseNavigationFunction (copy), ReactModule (copy), FFlagSocialEnableProfileInspectAndBuyAnalytics (copy), UseProfileAnalyticsContextModule (copy), UseProfileWrapperContextModule (copy), EventNamesModule (copy), EnumsModule (copy), FFlagProfileInspectAvatarSlideIn (copy), UseInspectAvatarHeroRegistrationModule (copy), UseInspectAvatarChromeFadeModule (copy), FFlagProfilePlatformNewProfileHeader (copy), UseProfileFormFactorModule (copy), UseProfileScrollContextModule (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserIdFunction (copy), config (copy), ConvertPresenceEnumModule (copy), PresenceModule (copy), UseShouldShowContextualInformationModule (copy), FFlagProfilePlatformMeTabMobileProfileHero (copy), UseShouldResizeAvatarModule (copy), ConstantsModule (copy), View (copy), UserProfileAvatarModule (copy), InspectAvatarShopChipModule (copy), FFlagProfileInspectAvatarCWEntryModule (copy), InspectAvatarTooltipModule (copy), AvatarHeadshotComponentModule (copy), FFlagTrustedFriendStarEnabled (copy), ContextualInformationModule (copy), SocialChipCountsRowContainer (copy), FFlagEnableSocialTabsPage (copy), SocialIdentityContainerModule (copy), FFlagMoveInExperienceModeToEditProfile (copy), DisableStreamerModeToggle (copy), UserProfileSettingsToggleModule (copy)
 	local UserThumbnail = p1.userThumbnail
 	local IsPeekView: boolean? = nil
 	local v1 = if FFlagProfileInspectAvatarShopChip then true else nil
@@ -112,7 +111,6 @@ return function(p1)
 		end
 	end, { UseInspectAvatarHeroRegistrationModuleResult, p1.userId }) else nil
 	local UseInspectAvatarChromeFadeModuleResult = if FFlagProfileInspectAvatarSlideIn then UseInspectAvatarChromeFadeModule((tostring(p1.userId))) else nil
-	local UseOpenAboutDetailsSheetModuleResult = if FFlagTrustedFriendStarEnabled then UseOpenAboutDetailsSheetModule() else nil
 	
 	if FFlagProfilePlatformNewProfileHeader then
 		local UseProfileFormFactorModuleResult = UseProfileFormFactorModule()
@@ -213,8 +211,7 @@ return function(p1)
 				isVerified = p1.isVerified,
 				isRobloxAdmin = p1.isRobloxAdmin,
 				platformName = p1.platformName,
-				showInsignia = if FFlagTrustedFriendStarEnabled then true else nil,
-				openAboutDetailsSheet = if FFlagTrustedFriendStarEnabled then UseOpenAboutDetailsSheetModuleResult else nil
+				showInsignia = if FFlagTrustedFriendStarEnabled then true else nil
 			})
 		}),
 		ContextualInformation = if v2 then ReactModule.createElement(ContextualInformationModule, { layoutOrder = 3, size = UDim2.fromScale(1, 0) }) else nil,

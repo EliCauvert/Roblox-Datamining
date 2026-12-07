@@ -58,6 +58,7 @@ local FFlagLuaSupportMicroGamepadPreferredInput = require(CorePackages.Workspace
 local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagEnableMobilePlayerListOnGamepad = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnGamepad
 local IsReskinConsoleMobileRouteFunction = PlayerListModule.Common.isReskinConsoleMobileRoute
+local FFlagPlayerListIgnoreDevGamepadBindings = PlayerListModule.Flags.FFlagPlayerListIgnoreDevGamepadBindings
 local FFlagPlatformLeaderboardPersistStoreOnRemount = require(CorePackages.Workspace.Packages.SharedFlags).FFlagPlatformLeaderboardPersistStoreOnRemount
 local FFlagPlayerListReskin = PlayerListModule.Flags.FFlagPlayerListReskin
 local FFlagPlayerListContrastingTeamText = PlayerListModule.Flags.FFlagPlayerListContrastingTeamText
@@ -309,15 +310,15 @@ function PlayerListController:_updateMounted()
 end
 
 function PlayerListController._trackEnabled(p1)
-	-- upvalues: StarterGui (copy), SetPlayerListEnabledModule (copy), GuiService (copy), Constants1 (copy)
+	-- upvalues: StarterGui (copy), SetPlayerListEnabledModule (copy), FFlagPlayerListIgnoreDevGamepadBindings (copy), GuiService (copy), Constants1 (copy)
 	StarterGui.CoreGuiChangedSignal:Connect(function(CoreGuiType, CoreGuiEnabled)
-		-- upvalues: p1 (copy), SetPlayerListEnabledModule (upval), GuiService (upval), Constants1 (upval)
+		-- upvalues: p1 (copy), SetPlayerListEnabledModule (upval), FFlagPlayerListIgnoreDevGamepadBindings (upval), GuiService (upval), Constants1 (upval)
 		if CoreGuiType == Enum.CoreGuiType.All or CoreGuiType == Enum.CoreGuiType.PlayerList then
 			p1.coreGuiEnabled = CoreGuiEnabled
 			p1:_updateMounted()
 			p1.store:dispatch(SetPlayerListEnabledModule(CoreGuiEnabled))
 			
-			if not CoreGuiEnabled then
+			if FFlagPlayerListIgnoreDevGamepadBindings and not CoreGuiEnabled then
 				GuiService:SetMenuIsOpen(false, Constants1.PLAYER_LIST_MENU)
 			end
 		end

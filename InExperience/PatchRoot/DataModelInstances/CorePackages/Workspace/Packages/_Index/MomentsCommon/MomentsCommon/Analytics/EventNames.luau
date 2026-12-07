@@ -151,12 +151,5 @@
 	DraftSaveFailedEvent = "DraftSaveFailedEvent",
 	MomentsReturnToGallery = "MomentsReturnToGallery",
 	DraftRestoreSucceededEvent = "DraftRestoreSucceededEvent",
-	DraftRestoreFailedEvent = "DraftRestoreFailedEvent",
-	SearchOpened = "SearchOpened",
-	SearchClosed = "SearchClosed",
-	SearchSubmitted = "SearchSubmitted",
-	SearchResultsReady = "SearchResultsReady",
-	SearchResultsFailed = "SearchResultsFailed",
-	SearchResultPressed = "SearchResultPressed",
-	SearchRecommendationPressed = "SearchRecommendationPressed"
+	DraftRestoreFailedEvent = "DraftRestoreFailedEvent"
 }

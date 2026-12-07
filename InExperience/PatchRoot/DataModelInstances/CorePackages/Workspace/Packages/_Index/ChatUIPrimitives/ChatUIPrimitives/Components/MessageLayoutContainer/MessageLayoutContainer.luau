@@ -12,6 +12,7 @@ local BubbleEntryModule = require(script.Parent.BubbleEntry)
 local _ = require(ChatUIPrimitives.Types)
 local FFlagExpChatLatestUsernameWithoutRenderModule = require(ChatUIPrimitives.Flags.FFlagExpChatLatestUsernameWithoutRender)
 local FFlagExpChatTCWMessageRowsSubscriptionModule = require(ChatUIPrimitives.Flags.FFlagExpChatTCWMessageRowsSubscription)
+local FFlagExpChatTypingIndicators = require(Parent.SharedFlags).FFlagExpChatTypingIndicators
 
 local function _(p1, p2, FontFace, SelectableRows, SelectionCursor, IsTranslationSettingEnabled, p3, ReportLatestUsername)
 	-- upvalues: ReactModule (copy)
@@ -35,23 +36,27 @@ local Signal = SignalsModule.createSignal({})
 local config = { left = UDim.new(0, 8), right = UDim.new(0, 8) }
 
 local function MessageRows(p1)
-	-- upvalues: SignalsReactModule (copy), ReactModule (copy)
+	-- upvalues: SignalsReactModule (copy), FFlagExpChatTypingIndicators (copy), ReactModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(p1.getChildComponents)
+	local Footer = if FFlagExpChatTypingIndicators then p1.footer else nil
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, (ReactModule.useMemo(function()
-		-- upvalues: UseSignalStateResult (copy), ReactModule (upval)
+		-- upvalues: UseSignalStateResult (copy), ReactModule (upval), Footer (copy)
 		local Copy = table.clone(UseSignalStateResult)
 		Copy["$layout"] = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			Padding = UDim.new(0, 2)
 		})
 		
+		if Footer then
+			Copy["$footer"] = ReactModule.cloneElement(Footer, { LayoutOrder = 2147483647 })
+		end
 		return Copy
-	end, { UseSignalStateResult })))
+	end, { UseSignalStateResult, Footer })))
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: Signal (copy), ReactModule (copy), SignalsModule (copy), FFlagExpChatLatestUsernameWithoutRenderModule (copy), UseMessagesMapModule (copy), BubbleEntryModule (copy), TextLineEntryModule (copy), UseMessagePoolModule (copy), FFlagExpChatTCWMessageRowsSubscriptionModule (copy), MessageRows (copy), FoundationModule (copy), BottomLockedScrollViewModule (copy), config (copy), SignalsReactModule (copy)
+	-- upvalues: Signal (copy), ReactModule (copy), SignalsModule (copy), FFlagExpChatLatestUsernameWithoutRenderModule (copy), UseMessagesMapModule (copy), BubbleEntryModule (copy), TextLineEntryModule (copy), UseMessagePoolModule (copy), FFlagExpChatTCWMessageRowsSubscriptionModule (copy), FFlagExpChatTypingIndicators (copy), MessageRows (copy), FoundationModule (copy), BottomLockedScrollViewModule (copy), config (copy), SignalsReactModule (copy)
 	local MessagesSignal = p1.messagesSignal or Signal
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), MessagesSignal (copy)
@@ -122,25 +127,7 @@ return ReactModule.memo(function(p1)
 	})
 	
 	if FFlagExpChatTCWMessageRowsSubscriptionModule then
-		return ReactModule.createElement(FoundationModule.View, {
-			tag = "fill padding-y-xsmall",
-			Size = p1.Size or UDim2.fromScale(1, 1)
-		}, {
-			scrollView = ReactModule.createElement(BottomLockedScrollViewModule, {
-				Size = UDim2.fromScale(1, 1),
-				contentPadding = p1.contentPadding or config,
-				children = ReactModule.useMemo(function()
-					-- upvalues: ReactModule (upval), MessageRows (upval), UseMessagePoolModuleResult (copy)
-					return {
-						rows = ReactModule.createElement(MessageRows, { getChildComponents = UseMessagePoolModuleResult })
-					}
-				end, { UseMessagePoolModuleResult }),
-				onScroll = p1.onScroll,
-				selectableRows = p1.selectableRows
-			})
-		})
-	else
-		local UseSignalStateResult = SignalsReactModule.useSignalState(UseMessagePoolModuleResult)
+		local Footer = if FFlagExpChatTypingIndicators then p1.footer else nil
 		
 		return ReactModule.createElement(FoundationModule.View, {
 			tag = "fill padding-y-xsmall",
@@ -150,15 +137,42 @@ return ReactModule.memo(function(p1)
 				Size = UDim2.fromScale(1, 1),
 				contentPadding = p1.contentPadding or config,
 				children = ReactModule.useMemo(function()
-					-- upvalues: UseSignalStateResult (copy), ReactModule (upval)
+					-- upvalues: ReactModule (upval), MessageRows (upval), UseMessagePoolModuleResult (copy), Footer (copy)
+					return {
+						rows = ReactModule.createElement(MessageRows, {
+							getChildComponents = UseMessagePoolModuleResult,
+							footer = Footer
+						})
+					}
+				end, { UseMessagePoolModuleResult, Footer }),
+				onScroll = p1.onScroll,
+				selectableRows = p1.selectableRows
+			})
+		})
+	else
+		local UseSignalStateResult = SignalsReactModule.useSignalState(UseMessagePoolModuleResult)
+		local Footer1 = if FFlagExpChatTypingIndicators then p1.footer else nil
+		
+		return ReactModule.createElement(FoundationModule.View, {
+			tag = "fill padding-y-xsmall",
+			Size = p1.Size or UDim2.fromScale(1, 1)
+		}, {
+			scrollView = ReactModule.createElement(BottomLockedScrollViewModule, {
+				Size = UDim2.fromScale(1, 1),
+				contentPadding = p1.contentPadding or config,
+				children = ReactModule.useMemo(function()
+					-- upvalues: UseSignalStateResult (copy), ReactModule (upval), Footer1 (copy)
 					local Copy = table.clone(UseSignalStateResult)
 					Copy["$layout"] = ReactModule.createElement("UIListLayout", {
 						SortOrder = Enum.SortOrder.LayoutOrder,
 						Padding = UDim.new(0, 2)
 					})
 					
+					if Footer1 then
+						Copy["$footer"] = ReactModule.cloneElement(Footer1, { LayoutOrder = 2147483647 })
+					end
 					return Copy
-				end, { UseSignalStateResult }),
+				end, { UseSignalStateResult, Footer1 }),
 				onScroll = p1.onScroll,
 				selectableRows = p1.selectableRows
 			})

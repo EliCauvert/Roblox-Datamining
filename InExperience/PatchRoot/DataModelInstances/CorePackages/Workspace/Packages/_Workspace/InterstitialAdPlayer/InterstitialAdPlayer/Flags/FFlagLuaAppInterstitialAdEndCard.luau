@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("LuaAppInterstitialAdEndCard2Dev", false)
+﻿return game:DefineFastFlag("LuaAppInterstitialAdEndCard", false)

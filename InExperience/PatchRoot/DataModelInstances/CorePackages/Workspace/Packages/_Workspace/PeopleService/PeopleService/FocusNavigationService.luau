@@ -1,11 +1,12 @@
 ﻿local GuiService = game:GetService("GuiService")
 local Parent = script.Parent
-local PeopleListStoreModule = require(Parent.PeopleListStore)
+local PeopleListStore = nil
+PeopleListStore = if require(Parent.Flags).GetFFlagPeoplePageEnablePersonSignalStore() then require(Parent.ServiceLocator).get("PeopleListStore") else require(Parent.PeopleListStore)
 local PeopleUtilityModule = require(Parent.PeopleUtility)
 local SettingsHubServiceModule = require(Parent.Integration.SettingsHubService)
 
 return ((function()
-	-- upvalues: SettingsHubServiceModule (copy), GuiService (copy), PeopleListStoreModule (copy), PeopleUtilityModule (copy)
+	-- upvalues: SettingsHubServiceModule (copy), GuiService (copy), PeopleListStore (ref), PeopleUtilityModule (copy)
 	local t = {}
 	local Keys = {}
 	local t1 = {}
@@ -231,8 +232,8 @@ return ((function()
 			t3[Key] = nil
 		end,
 		handlePersonRemoved = function(UserId)
-			-- upvalues: PeopleListStoreModule (upval), GuiService (upval), Keys (copy), t1 (copy), t (copy), findButtonForUser (copy)
-			local PeopleResult = PeopleListStoreModule.people(false)
+			-- upvalues: PeopleListStore (upval), GuiService (upval), Keys (copy), t1 (copy), t (copy), findButtonForUser (copy)
+			local PeopleResult = PeopleListStore.people(false)
 			
 			for _, Player in ipairs(PeopleResult) do
 				if Player.UserId == UserId then return end
@@ -290,11 +291,11 @@ return ((function()
 			end
 		end,
 		hasSelectablePlatformButton = function(p3)
-			-- upvalues: PeopleListStoreModule (upval), PeopleUtilityModule (upval)
+			-- upvalues: PeopleListStore (upval), PeopleUtilityModule (upval)
 			if p3 then
-				local Text: string = PeopleListStoreModule.getPlatformName(p3)(false)
-				local IsLengthAbove: boolean = type(Text) == "string" and string.len(Text) > 0
-				local CanShowPlatformProfile = PeopleUtilityModule.canShowPlatformProfile(PeopleListStoreModule.getPlatformProfileId(p3)(false) or "")
+				local Text: string = PeopleListStore.getPlatformName(p3)(false)
+				local IsLengthAbove: boolean = Text and (type(Text) == "string" and string.len(Text) > 0)
+				local CanShowPlatformProfile = PeopleUtilityModule.canShowPlatformProfile(PeopleListStore.getPlatformProfileId(p3)(false) or "")
 				
 				return IsLengthAbove and CanShowPlatformProfile
 			else

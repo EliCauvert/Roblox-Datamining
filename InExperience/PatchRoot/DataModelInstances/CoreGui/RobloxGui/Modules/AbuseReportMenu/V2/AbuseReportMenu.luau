@@ -1,7 +1,6 @@
 ﻿local CorePackages = game:GetService("CorePackages")
 local HttpService = game:GetService("HttpService")
 local LocalizationService = game:GetService("LocalizationService")
-local RunService = game:GetService("RunService")
 local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local CoreScriptsRootProvider = require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon).CoreScriptsRootProvider
 local ReactModule = require(CorePackages.Packages.React)
@@ -22,9 +21,6 @@ local IsAbuseReportMenuOpenCloseSignalEnabledModule = require(AbuseReportMenu.Fl
 local FFlagReportFocusNavCloseButtonModule = require(AbuseReportMenu.Flags.FFlagReportFocusNavCloseButton)
 local FIntAbuseReportTabClearCapturedScreenshotOnCloseFixDelayModule = require(AbuseReportMenu.Flags.FIntAbuseReportTabClearCapturedScreenshotOnCloseFixDelay)
 local SafetyServiceSignalsModule = require(script.Parent.safetyServiceSignals)
-local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
-local FFlagInAppBugReporterReportMenuEntry = SharedFlagsModule.FFlagInAppBugReporterReportMenuEntry
-local GetFFlagEnableInAppBugReportingFunction = SharedFlagsModule.GetFFlagEnableInAppBugReporting
 local InExpChatMessagesLoaderModule = require(script.Parent.inExpChatMessagesLoader)
 local InExpVoiceUsersLoaderModule = require(script.Parent.inExpVoiceUsersLoader)
 local SetTimeoutFunction = require(CorePackages.Packages.LuauPolyfill).setTimeout
@@ -41,7 +37,7 @@ local function AbuseReportMenuContentInner(p1)
 	local v1 = nil
 	
 	if FFlagReportFocusNavCloseButtonModule then
-		NextSelectionUp, v31 = UseSettingsHubCloseButtonModule(p1.getSettingsHubRef, p1.isReportTabVisible)
+		NextSelectionUp, v28 = UseSettingsHubCloseButtonModule(p1.getSettingsHubRef, p1.isReportTabVisible)
 	end
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -67,16 +63,14 @@ local function AbuseReportMenuContentInner(p1)
 				inExpVoiceUsersLoader = InExpVoiceUsersLoaderModule,
 				voiceChatServiceManager = Default,
 				preselectedPlayer = p1.preselectedPlayer,
-				onReportFinish = p1.onReportFinish,
-				isInAppBugReportAvailable = p1.isInAppBugReportAvailable,
-				openInAppBugReport = p1.openInAppBugReport
+				onReportFinish = p1.onReportFinish
 			})
 		})
 	})
 end
 
 local function AbuseReportMenuContent(p1)
-	-- upvalues: ReactModule (copy), UseCaptureScreenshotV2Module (copy), IsAbuseReportMenuOpenCloseSignalEnabledModule (copy), SafetyServiceSignalsModule (copy), SetTimeoutFunction (copy), FIntAbuseReportTabClearCapturedScreenshotOnCloseFixDelayModule (copy), FFlagInAppBugReporterReportMenuEntry (copy), GetFFlagEnableInAppBugReportingFunction (copy), CorePackages (copy), RunService (copy), AbuseReportMenuContentInner (copy), FFlagReportFocusNavCloseButtonModule (copy)
+	-- upvalues: ReactModule (copy), UseCaptureScreenshotV2Module (copy), IsAbuseReportMenuOpenCloseSignalEnabledModule (copy), SafetyServiceSignalsModule (copy), SetTimeoutFunction (copy), FIntAbuseReportTabClearCapturedScreenshotOnCloseFixDelayModule (copy), AbuseReportMenuContentInner (copy), FFlagReportFocusNavCloseButtonModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local UseCaptureScreenshotV2ModuleResult = UseCaptureScreenshotV2Module()
@@ -146,13 +140,6 @@ local function AbuseReportMenuContent(p1)
 		UseCaptureScreenshotV2ModuleResult.isScreenshotTaken,
 		UseCaptureScreenshotV2ModuleResult.isCaptureApplicable
 	})
-	local UseResult = if FFlagInAppBugReporterReportMenuEntry and GetFFlagEnableInAppBugReportingFunction() then ReactModule.useCallback(function()
-		-- upvalues: RunService (upval), CorePackages (upval)
-		RunService.Heartbeat:Once(function()
-			-- upvalues: CorePackages (upval)
-			require(CorePackages.Workspace.Packages.BugReporting).GetInExpBugReportStore(false).open()
-		end)
-	end, {}) else nil
 	
 	return ReactModule.createElement(AbuseReportMenuContentInner, {
 		isReportTabVisible = UseStateResult,
@@ -163,9 +150,7 @@ local function AbuseReportMenuContent(p1)
 		onReportFinish = function()
 			-- upvalues: UseStateResult2_1 (copy)
 			UseStateResult2_1(nil)
-		end,
-		isInAppBugReportAvailable = FFlagInAppBugReporterReportMenuEntry and (GetFFlagEnableInAppBugReportingFunction() and require(CorePackages.Workspace.Packages.BugReporting).isInAppFeedbackAbuseReportEnabled()),
-		openInAppBugReport = if FFlagInAppBugReporterReportMenuEntry and GetFFlagEnableInAppBugReportingFunction() then UseResult else nil
+		end
 	})
 end
 

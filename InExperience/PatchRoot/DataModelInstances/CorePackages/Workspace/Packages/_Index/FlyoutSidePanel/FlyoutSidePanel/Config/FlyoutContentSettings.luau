@@ -14,6 +14,7 @@ local FlyoutMomentsPlaceURI = game:DefineFastString("FlyoutMomentsPlaceURI", "ro
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagEnableBlackbird = SharedFlagsModule.FFlagEnableBlackbird
 local FFlagEnableBlackbirdOnFlyoutMenu = SharedFlagsModule.FFlagEnableBlackbirdOnFlyoutMenu
+local FFlagFlyoutAddAdjustScreenModule = require(script.Parent.Parent.Flags.FFlagFlyoutAddAdjustScreen)
 local FFlagEnableGroupSidebarSdui = SharedFlagsModule.FFlagEnableGroupSidebarSdui
 local FFlagFlyoutSidePanelTradesEntryModule = require(script.Parent.Parent.Flags.FFlagFlyoutSidePanelTradesEntry)
 local FFlagFlyoutFilterWebViewsAndBrowserLinks = SharedFlagsModule.FFlagFlyoutFilterWebViewsAndBrowserLinks
@@ -197,7 +198,7 @@ local ItemInfo = {
 			destinationType = DestinationType.AppPage
 		}
 	},
-	[ItemType.AdjustScreen] = {
+	[ItemType.AdjustScreen] = if FFlagFlyoutAddAdjustScreenModule then {
 		itemType = ItemType.AdjustScreen,
 		textKey = ItemTextKey[ItemType.AdjustScreen],
 		icon = BuilderIconsModule.Icon.SquareDualArrowsToCorner,
@@ -205,7 +206,7 @@ local ItemInfo = {
 			appPage = AppPage.AdjustScreen,
 			destinationType = DestinationType.AppPage
 		}
-	},
+	} else nil,
 	[ItemType.HelpAndSafety] = {
 		itemType = ItemType.HelpAndSafety,
 		textKey = ItemTextKey[ItemType.HelpAndSafety],

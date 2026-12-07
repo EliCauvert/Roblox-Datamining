@@ -3,7 +3,6 @@ local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local FFlagBuildExperienceConfigurationRowTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceConfigurationRowTelemetry)
-local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
 local Icon = FoundationModule.Icon
 local List = FoundationModule.List
 local Text = FoundationModule.Text
@@ -55,7 +54,7 @@ local function GameConfigurationListItem(Frame: Frame)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), GameConfigurationListItem (copy), FFlagBuildExperienceConfigurationRowTelemetryModule (copy), View (copy), Text (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), List (copy), InputSize (copy)
+	-- upvalues: ReactModule (copy), GameConfigurationListItem (copy), FFlagBuildExperienceConfigurationRowTelemetryModule (copy), View (copy), Text (copy), List (copy), InputSize (copy)
 	local TestId = p1.testId or "game-configuration-list"
 	
 	return ReactModule.createElement(View, {
@@ -80,10 +79,9 @@ return function(p1)
 				testId = `{TestId}-body`
 			}) else nil
 		}),
-		BeforeRows = if FFlagBuildExperienceSuggestedContentRatingModule then p1.beforeRows else nil,
 		Rows = ReactModule.createElement(List.Root, {
+			LayoutOrder = 2,
 			isContained = true,
-			LayoutOrder = if FFlagBuildExperienceSuggestedContentRatingModule and p1.beforeRows ~= nil then 3 else 2,
 			hasDivider = { hasDivider = true, isInset = false },
 			size = InputSize.Medium
 		}, (ReactModule.useMemo(function()

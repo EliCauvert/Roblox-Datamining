@@ -37,6 +37,7 @@ local IsStickyTabRestoreEnabledModule = require(ExpChat.isStickyTabRestoreEnable
 local FFlagExpChatUseChannelTabsStore = SharedFlagsModule.FFlagExpChatUseChannelTabsStore
 local FFlagExpChatUseChatConfigStore = SharedFlagsModule.FFlagExpChatUseChatConfigStore
 local FFlagExpChatTabShortcutNav = SharedFlagsModule.FFlagExpChatTabShortcutNav
+local ExpChatTypingIndicatorsExperimentation = require(Parent.SocialExperiments).ExpChatTypingIndicatorsExperimentation
 local Callback = nil
 
 local function _(KeyCode): boolean
@@ -76,11 +77,11 @@ local function shouldReorderTabs(AllChannelTabs, TargetTextChannel): boolean
 end
 
 return function(p1, p2)
-	-- upvalues: Analytics (copy), TextChatService (copy), GetTransparencyStoreModule (copy), ChatInputBarConfigurationEnabledModule (copy), FFlagExpChatUseChannelTabsStore (copy), GetChannelTabsStoreModule (copy), shouldReorderTabs (copy), FFlagExpChatTabShortcutNav (copy), IsStickyTabRestoreEnabledModule (copy), FFlagExpChatGlobalTabDefaultModule (copy), IsGlobalTabFirstModule (copy), TargetTextChannelPropertyChangedFunction (copy), DevTextBoxEnabledChangedModule (copy), GetEnableChatInputBarConfigurationAutocompleteEnabledModule (copy), UserInputService (copy), IsTenFootInterfaceFunction (copy), FFlagExpChatUseChatConfigStore (copy), GetChatConfigurationStoreModule (copy), ChatInputBarSettingsChangedModule (copy), ChatWindowConfigurationEnabledModule (copy), ChatLayoutHorizontalAlignmentChangedModule (copy), ChatLayoutVerticalAlignmentChangedModule (copy), ChatWindowSettingsChangedModule (copy), BubbleChatSettingsChangedModule (copy), SetUpBubbleChatConfigurationChildrenModule (copy), Players (copy), LocalTextChannelParticipantAddedModule (copy), Callback (ref), SyncFriendsTabVisibilityModule (copy), ChannelTabsConfigurationEnabledModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetMessagesStoreModule (copy), GetFFlagExpChatFixChannelTabsMidExperienceToggleModule (copy), ChannelTabsSettingsChangedModule (copy), ConfigurationObjectsLoadedModule (copy)
+	-- upvalues: Analytics (copy), TextChatService (copy), GetTransparencyStoreModule (copy), ChatInputBarConfigurationEnabledModule (copy), FFlagExpChatUseChannelTabsStore (copy), GetChannelTabsStoreModule (copy), shouldReorderTabs (copy), FFlagExpChatTabShortcutNav (copy), IsStickyTabRestoreEnabledModule (copy), FFlagExpChatGlobalTabDefaultModule (copy), IsGlobalTabFirstModule (copy), TargetTextChannelPropertyChangedFunction (copy), DevTextBoxEnabledChangedModule (copy), GetEnableChatInputBarConfigurationAutocompleteEnabledModule (copy), UserInputService (copy), IsTenFootInterfaceFunction (copy), FFlagExpChatUseChatConfigStore (copy), GetChatConfigurationStoreModule (copy), ChatInputBarSettingsChangedModule (copy), ChatWindowConfigurationEnabledModule (copy), ChatLayoutHorizontalAlignmentChangedModule (copy), ChatLayoutVerticalAlignmentChangedModule (copy), ChatWindowSettingsChangedModule (copy), ExpChatTypingIndicatorsExperimentation (copy), BubbleChatSettingsChangedModule (copy), SetUpBubbleChatConfigurationChildrenModule (copy), Players (copy), LocalTextChannelParticipantAddedModule (copy), Callback (ref), SyncFriendsTabVisibilityModule (copy), ChannelTabsConfigurationEnabledModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetMessagesStoreModule (copy), GetFFlagExpChatFixChannelTabsMidExperienceToggleModule (copy), ChannelTabsSettingsChangedModule (copy), ConfigurationObjectsLoadedModule (copy)
 	if p2.analytics then
 		Analytics.with(p2.analytics)
 	end
-	local function v43(p3, p4, KeyCode)
+	local function v44(p3, p4, KeyCode)
 		-- upvalues: Analytics (upval)
 		local Hex = nil
 		
@@ -98,7 +99,7 @@ return function(p1, p2)
 	
 	local Flag = false
 	
-	local function v45()
+	local function v46()
 		-- upvalues: Players (upval), TextChatService (upval), FFlagExpChatUseChannelTabsStore (upval), GetChannelTabsStoreModule (upval), p1 (copy), LocalTextChannelParticipantAddedModule (upval)
 		local LocalPlayer = Players.LocalPlayer
 		
@@ -119,7 +120,7 @@ return function(p1, p2)
 	end
 	
 	local ChatWindowSettings = (function()
-		-- upvalues: TextChatService (upval), p1 (copy), ChatWindowConfigurationEnabledModule (upval), ChatLayoutHorizontalAlignmentChangedModule (upval), ChatLayoutVerticalAlignmentChangedModule (upval), v43 (copy), IsTenFootInterfaceFunction (upval), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), ChatWindowSettingsChangedModule (upval)
+		-- upvalues: TextChatService (upval), p1 (copy), ChatWindowConfigurationEnabledModule (upval), ChatLayoutHorizontalAlignmentChangedModule (upval), ChatLayoutVerticalAlignmentChangedModule (upval), v44 (copy), IsTenFootInterfaceFunction (upval), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), ChatWindowSettingsChangedModule (upval)
 		local ChatWindowConfiguration = TextChatService:FindFirstChildOfClass("ChatWindowConfiguration")
 		local Label = {}
 		
@@ -150,14 +151,14 @@ return function(p1, p2)
 			if ChatWindowConfiguration[value] then
 				local ChatWindowConfigurationEntry = ChatWindowConfiguration[value]
 				Label[value] = ChatWindowConfigurationEntry
-				v43("ChatWindowConfigurationLoaded", value, ChatWindowConfigurationEntry)
+				v44("ChatWindowConfigurationLoaded", value, ChatWindowConfigurationEntry)
 			end
 		end
 		if IsTenFootInterfaceFunction() then
 			Label.TextSize = math.floor(0.5 + Label.TextSize * 1.5)
 		end
 		ChatWindowConfiguration.Changed:Connect(function(Property)
-			-- upvalues: ChatWindowConfiguration (copy), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), p1 (upval), ChatWindowSettingsChangedModule (upval), v43 (upval)
+			-- upvalues: ChatWindowConfiguration (copy), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), p1 (upval), ChatWindowSettingsChangedModule (upval), v44 (upval)
 			local ChatWindowConfigurationEntry = ChatWindowConfiguration[Property]
 			
 			if FFlagExpChatUseChatConfigStore then
@@ -165,13 +166,13 @@ return function(p1, p2)
 			else
 				p1:dispatch(ChatWindowSettingsChangedModule(Property, ChatWindowConfigurationEntry))
 			end
-			v43("ChatWindowConfigurationChanged", Property, ChatWindowConfigurationEntry)
+			v44("ChatWindowConfigurationChanged", Property, ChatWindowConfigurationEntry)
 		end)
 		
 		return Label
 	end)()
 	local BubbleChatSettings = (function()
-		-- upvalues: TextChatService (upval), v43 (copy), IsTenFootInterfaceFunction (upval), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), p1 (copy), BubbleChatSettingsChangedModule (upval), SetUpBubbleChatConfigurationChildrenModule (upval)
+		-- upvalues: TextChatService (upval), v44 (copy), ExpChatTypingIndicatorsExperimentation (upval), IsTenFootInterfaceFunction (upval), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), p1 (copy), BubbleChatSettingsChangedModule (upval), SetUpBubbleChatConfigurationChildrenModule (upval)
 		local BubbleChatConfiguration = TextChatService:FindFirstChildOfClass("BubbleChatConfiguration")
 		local Label = {}
 		
@@ -187,14 +188,25 @@ return function(p1, p2)
 			if BubbleChatConfiguration[value] ~= nil then
 				local BubbleChatConfigurationEntry = BubbleChatConfiguration[value]
 				Label[value] = BubbleChatConfigurationEntry
-				v43("BubbleChatConfigurationLoaded", value, BubbleChatConfigurationEntry)
+				v44("BubbleChatConfigurationLoaded", value, BubbleChatConfigurationEntry)
+			end
+		end
+		if ExpChatTypingIndicatorsExperimentation.isTypingFlagEnabled() and game:GetEngineFeature("EnableBubbleChatShowTypingIndicatorProperty") then
+			local Success, Result = pcall(function()
+				-- upvalues: BubbleChatConfiguration (copy)
+				return BubbleChatConfiguration.ShowTypingIndicator
+			end)
+			
+			if Success then
+				Label.ShowTypingIndicator = Result
+				v44("BubbleChatConfigurationLoaded", "ShowTypingIndicator", Result)
 			end
 		end
 		if IsTenFootInterfaceFunction() then
 			Label.TextSize = math.floor(0.5 + Label.TextSize * 1.5)
 		end
 		BubbleChatConfiguration.Changed:Connect(function(Property)
-			-- upvalues: BubbleChatConfiguration (copy), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), p1 (upval), BubbleChatSettingsChangedModule (upval), v43 (upval)
+			-- upvalues: BubbleChatConfiguration (copy), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), p1 (upval), BubbleChatSettingsChangedModule (upval), v44 (upval)
 			local BubbleChatConfigurationEntry = BubbleChatConfiguration[Property]
 			
 			if FFlagExpChatUseChatConfigStore then
@@ -202,7 +214,7 @@ return function(p1, p2)
 			else
 				p1:dispatch(BubbleChatSettingsChangedModule(Property, BubbleChatConfigurationEntry))
 			end
-			v43("BubbleChatConfigurationChanged", Property, BubbleChatConfigurationEntry)
+			v44("BubbleChatConfigurationChanged", Property, BubbleChatConfigurationEntry)
 		end)
 		local SetUpBubbleChatConfigurationChildrenModuleResult = SetUpBubbleChatConfigurationChildrenModule(p1)
 		
@@ -214,7 +226,7 @@ return function(p1, p2)
 		return Label
 	end)()
 	local ChatInputBarSettings = (function()
-		-- upvalues: TextChatService (upval), GetTransparencyStoreModule (upval), p1 (copy), ChatInputBarConfigurationEnabledModule (upval), FFlagExpChatUseChannelTabsStore (upval), GetChannelTabsStoreModule (upval), shouldReorderTabs (upval), FFlagExpChatTabShortcutNav (upval), IsStickyTabRestoreEnabledModule (upval), Flag (ref), FFlagExpChatGlobalTabDefaultModule (upval), IsGlobalTabFirstModule (upval), TargetTextChannelPropertyChangedFunction (upval), p2 (copy), DevTextBoxEnabledChangedModule (upval), GetEnableChatInputBarConfigurationAutocompleteEnabledModule (upval), UserInputService (upval), v43 (copy), IsTenFootInterfaceFunction (upval), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), ChatInputBarSettingsChangedModule (upval)
+		-- upvalues: TextChatService (upval), GetTransparencyStoreModule (upval), p1 (copy), ChatInputBarConfigurationEnabledModule (upval), FFlagExpChatUseChannelTabsStore (upval), GetChannelTabsStoreModule (upval), shouldReorderTabs (upval), FFlagExpChatTabShortcutNav (upval), IsStickyTabRestoreEnabledModule (upval), Flag (ref), FFlagExpChatGlobalTabDefaultModule (upval), IsGlobalTabFirstModule (upval), TargetTextChannelPropertyChangedFunction (upval), p2 (copy), DevTextBoxEnabledChangedModule (upval), GetEnableChatInputBarConfigurationAutocompleteEnabledModule (upval), UserInputService (upval), v44 (copy), IsTenFootInterfaceFunction (upval), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), ChatInputBarSettingsChangedModule (upval)
 		local ChatInputBarConfiguration = TextChatService:FindFirstChildOfClass("ChatInputBarConfiguration")
 		local Label = {}
 		
@@ -329,14 +341,14 @@ return function(p1, p2)
 					end
 				end
 				Label[value] = ChatInputBarConfigurationEntry
-				v43("ChatInputBarConfigurationLoaded", value, ChatInputBarConfigurationEntry)
+				v44("ChatInputBarConfigurationLoaded", value, ChatInputBarConfigurationEntry)
 			end
 		end
 		if IsTenFootInterfaceFunction() then
 			Label.TextSize = math.floor(0.5 + Label.TextSize * 1.5)
 		end
 		ChatInputBarConfiguration.Changed:Connect(function(Property)
-			-- upvalues: ChatInputBarConfiguration (copy), UserInputService (upval), p1 (upval), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), ChatInputBarSettingsChangedModule (upval), v43 (upval)
+			-- upvalues: ChatInputBarConfiguration (copy), UserInputService (upval), p1 (upval), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), ChatInputBarSettingsChangedModule (upval), v44 (upval)
 			local ChatInputBarConfigurationEntry = ChatInputBarConfiguration[Property]
 			
 			if Property == "KeyboardKeyCode" then
@@ -360,13 +372,13 @@ return function(p1, p2)
 			else
 				p1:dispatch(ChatInputBarSettingsChangedModule(Property, ChatInputBarConfigurationEntry))
 			end
-			v43("ChatInputBarConfigurationChanged", Property, ChatInputBarConfigurationEntry)
+			v44("ChatInputBarConfigurationChanged", Property, ChatInputBarConfigurationEntry)
 		end)
 		
 		return Label
 	end)()
 	local ChannelTabsSettings = (function()
-		-- upvalues: TextChatService (upval), Callback (upval), SyncFriendsTabVisibilityModule (upval), p1 (copy), ChannelTabsConfigurationEnabledModule (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), GetMessagesStoreModule (upval), FFlagExpChatUseChannelTabsStore (upval), GetChannelTabsStoreModule (upval), GetFFlagExpChatFixChannelTabsMidExperienceToggleModule (upval), v45 (copy), v43 (copy), IsTenFootInterfaceFunction (upval), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), ChannelTabsSettingsChangedModule (upval)
+		-- upvalues: TextChatService (upval), Callback (upval), SyncFriendsTabVisibilityModule (upval), p1 (copy), ChannelTabsConfigurationEnabledModule (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), GetMessagesStoreModule (upval), FFlagExpChatUseChannelTabsStore (upval), GetChannelTabsStoreModule (upval), GetFFlagExpChatFixChannelTabsMidExperienceToggleModule (upval), v46 (copy), v44 (copy), IsTenFootInterfaceFunction (upval), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), ChannelTabsSettingsChangedModule (upval)
 		local ChannelTabsConfiguration = TextChatService:FindFirstChildOfClass("ChannelTabsConfiguration")
 		local Label = {}
 		
@@ -391,7 +403,7 @@ return function(p1, p2)
 			GetChannelTabsStoreModule(false).setChannelTabsConfigurationEnabled(ChannelTabsConfiguration.Enabled)
 		end
 		ChannelTabsConfiguration:GetPropertyChangedSignal("Enabled"):Connect(function()
-			-- upvalues: p1 (upval), ChannelTabsConfigurationEnabledModule (upval), ChannelTabsConfiguration (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), GetMessagesStoreModule (upval), FFlagExpChatUseChannelTabsStore (upval), GetChannelTabsStoreModule (upval), GetFFlagExpChatFixChannelTabsMidExperienceToggleModule (upval), v45 (upval)
+			-- upvalues: p1 (upval), ChannelTabsConfigurationEnabledModule (upval), ChannelTabsConfiguration (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), GetMessagesStoreModule (upval), FFlagExpChatUseChannelTabsStore (upval), GetChannelTabsStoreModule (upval), GetFFlagExpChatFixChannelTabsMidExperienceToggleModule (upval), v46 (upval)
 			p1:dispatch(ChannelTabsConfigurationEnabledModule(ChannelTabsConfiguration.Enabled))
 			
 			if GetFFlagTextChatEnableUniverseChatTabsFunction() then
@@ -405,7 +417,7 @@ return function(p1, p2)
 				GetChannelTabsStoreModule(false).setChannelTabsConfigurationEnabled(ChannelTabsConfiguration.Enabled)
 			end
 			if GetFFlagExpChatFixChannelTabsMidExperienceToggleModule() and GetFFlagTextChatEnableUniverseChatTabsFunction() and ChannelTabsConfiguration.Enabled then
-				v45()
+				v46()
 			end
 		end)
 		
@@ -417,14 +429,14 @@ return function(p1, p2)
 			if ChannelTabsConfiguration[value] then
 				local ChannelTabsConfigurationEntry = ChannelTabsConfiguration[value]
 				Label[value] = ChannelTabsConfigurationEntry
-				v43("ChannelTabsConfigurationLoaded", value, ChannelTabsConfigurationEntry)
+				v44("ChannelTabsConfigurationLoaded", value, ChannelTabsConfigurationEntry)
 			end
 		end
 		if IsTenFootInterfaceFunction() then
 			Label.TextSize = math.floor(0.5 + Label.TextSize * 1.5)
 		end
 		ChannelTabsConfiguration.Changed:Connect(function(Property)
-			-- upvalues: ChannelTabsConfiguration (copy), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), p1 (upval), ChannelTabsSettingsChangedModule (upval), v43 (upval)
+			-- upvalues: ChannelTabsConfiguration (copy), FFlagExpChatUseChatConfigStore (upval), GetChatConfigurationStoreModule (upval), p1 (upval), ChannelTabsSettingsChangedModule (upval), v44 (upval)
 			local ChannelTabsConfigurationEntry = ChannelTabsConfiguration[Property]
 			
 			if FFlagExpChatUseChatConfigStore then
@@ -432,7 +444,7 @@ return function(p1, p2)
 			else
 				p1:dispatch(ChannelTabsSettingsChangedModule(Property, ChannelTabsConfigurationEntry))
 			end
-			v43("ChannelTabsConfigurationChanged", Property, ChannelTabsConfigurationEntry)
+			v44("ChannelTabsConfigurationChanged", Property, ChannelTabsConfigurationEntry)
 		end)
 		
 		return Label

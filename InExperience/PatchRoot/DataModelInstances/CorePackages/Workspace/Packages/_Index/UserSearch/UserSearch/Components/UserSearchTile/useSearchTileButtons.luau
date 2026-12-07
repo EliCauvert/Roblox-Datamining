@@ -7,21 +7,29 @@ local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local _ = require(UserSearch.Common.LocalTypes)
 local UseRelationshipSelectorModule = require(script.Parent.useRelationshipSelector)
 local EventNamesModule = require(UserSearch.Analytics.EventNames)
+local FriendsNetworkingModule = require(UserSearch.Networking.FriendsNetworking)
+local Enums = require(Parent.FriendsNetworking).Enums
 local UseJoinUserInExperienceFunction = require(Parent.SocialExperienceJoin).useJoinUserInExperience
 local Contexts = require(Parent.SocialLuaAnalytics).Analytics.Enums.Contexts
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local PresenceHelpersModule = require(UserSearch.Utils.PresenceHelpers)
 local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum
 local FFlagUserSearchAddFocusActionsSupport = require(Parent.SharedFlags).FFlagUserSearchAddFocusActionsSupport
+local FFlagSduiUserSearchTile = require(Parent.SharedFlags).FFlagSduiUserSearchTile
+local FFlagMigrateFriendshipStatusesUserSearchModule = require(UserSearch.Flags.FFlagMigrateFriendshipStatusesUserSearch)
 local FFlagUserSearchJoinPassStorePresenceModule = require(UserSearch.Flags.FFlagUserSearchJoinPassStorePresence)
 local UseIsUserBlockedModule = require(script.Parent.useIsUserBlocked)
 local FriendsStoreChallengeNetworkModule = require(UserSearch.Networking.friendsStoreChallengeNetwork)
+local FFlagEnableFriendsStoreChallengeInterceptor = require(Parent.SharedFlags).FFlagEnableFriendsStoreChallengeInterceptor
 local GetResult = require(Parent.DataHydration).Friends.FriendsStore.get()
-local Enums = require(Parent.DataHydration).Friends.Enums
+local Enums1 = require(Parent.DataHydration).Friends.Enums
+local FFlagMigrateFriendshipStatusesUserSearchModule1 = FFlagMigrateFriendshipStatusesUserSearchModule or FFlagSduiUserSearchTile
 
 return function(p1, Callback)
-	-- upvalues: UseDispatchFunction (copy), UseRelationshipSelectorModule (copy), UseStyleFunction (copy), UseIsUserBlockedModule (copy), UseJoinUserInExperienceFunction (copy), Contexts (copy), FFlagUserSearchJoinPassStorePresenceModule (copy), Images (copy), PresenceHelpersModule (copy), FFlagUserSearchAddFocusActionsSupport (copy), FocusNavigationEventNameEnum (copy), GetResult (copy), SetCurrentToastMessageFunction (copy), EventNamesModule (copy), DashModule (copy), Enums (copy), FriendsStoreChallengeNetworkModule (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), UseDispatchFunction (copy), UseRelationshipSelectorModule (copy), UseStyleFunction (copy), UseIsUserBlockedModule (copy), UseJoinUserInExperienceFunction (copy), Contexts (copy), FFlagUserSearchJoinPassStorePresenceModule (copy), Images (copy), PresenceHelpersModule (copy), FFlagUserSearchAddFocusActionsSupport (copy), FocusNavigationEventNameEnum (copy), FFlagMigrateFriendshipStatusesUserSearchModule1 (copy), GetResult (copy), FriendsNetworkingModule (copy), SetCurrentToastMessageFunction (copy), EventNamesModule (copy), DashModule (copy), Enums1 (copy), FFlagEnableFriendsStoreChallengeInterceptor (copy), FriendsStoreChallengeNetworkModule (copy), Enums (copy)
+	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRelationshipSelectorModuleResult = UseRelationshipSelectorModule(p1.userId)
 	local UseStyleResult = UseStyleFunction()
@@ -54,8 +62,11 @@ return function(p1, Callback)
 			icon = IconsCommonPlusSmall,
 			focusEventName = if FFlagUserSearchAddFocusActionsSupport and p1.shouldAddFocusEventName then FocusNavigationEventNameEnum.HoldToAcceptFriendRequest else nil,
 			onActivated = function()
-				-- upvalues: GetResult (upval), p1 (copy), UseDispatchResult (copy), SetCurrentToastMessageFunction (upval), Callback (copy), EventNamesModule (upval)
-				GetResult.AcceptFriendRequest(p1.userId):andThen(function()
+				-- upvalues: FFlagMigrateFriendshipStatusesUserSearchModule1 (upval), GetResult (upval), p1 (copy), UseDispatchResult (copy), FriendsNetworkingModule (upval), UseLocalUserIdResult (copy), SetCurrentToastMessageFunction (upval), Callback (copy), EventNamesModule (upval)
+				(if FFlagMigrateFriendshipStatusesUserSearchModule1 then GetResult.AcceptFriendRequest(p1.userId) else UseDispatchResult(FriendsNetworkingModule.AcceptFriendRequestFromUserId.API({
+					targetUserId = p1.userId,
+					currentUserId = UseLocalUserIdResult
+				}))):andThen(function()
 					-- upvalues: UseDispatchResult (upval), SetCurrentToastMessageFunction (upval)
 					UseDispatchResult(SetCurrentToastMessageFunction({ toastMessage = "Feature.Friends.Action.FriendAdded" }))
 				end):catch(function()
@@ -84,8 +95,12 @@ return function(p1, Callback)
 			icon = IconsCommonPlusSmall,
 			focusEventName = if FFlagUserSearchAddFocusActionsSupport and p1.shouldAddFocusEventName then FocusNavigationEventNameEnum.HoldToAddFriend else nil,
 			onActivated = function()
-				-- upvalues: GetResult (upval), p1 (copy), Enums (upval), FriendsStoreChallengeNetworkModule (upval), UseDispatchResult (copy), SetCurrentToastMessageFunction (upval), Callback (copy), EventNamesModule (upval)
-				GetResult.RequestFriendship(p1.userId, Enums.FriendshipOriginSourceType.PlayerSearch, nil, FriendsStoreChallengeNetworkModule):andThen(function()
+				-- upvalues: FFlagMigrateFriendshipStatusesUserSearchModule1 (upval), GetResult (upval), p1 (copy), Enums1 (upval), FFlagEnableFriendsStoreChallengeInterceptor (upval), FriendsStoreChallengeNetworkModule (upval), UseDispatchResult (copy), FriendsNetworkingModule (upval), UseLocalUserIdResult (copy), Enums (upval), SetCurrentToastMessageFunction (upval), Callback (copy), EventNamesModule (upval)
+				(if FFlagMigrateFriendshipStatusesUserSearchModule1 then GetResult.RequestFriendship(p1.userId, Enums1.FriendshipOriginSourceType.PlayerSearch, nil, if FFlagEnableFriendsStoreChallengeInterceptor then FriendsStoreChallengeNetworkModule else nil) else UseDispatchResult(FriendsNetworkingModule.RequestFriendshipFromUserId.API({
+					targetUserId = p1.userId,
+					currentUserId = UseLocalUserIdResult,
+					friendshipOriginSourceType = Enums.FriendshipOriginSourceType.PlayerSearch.rawValue()
+				}))):andThen(function()
 					-- upvalues: UseDispatchResult (upval), SetCurrentToastMessageFunction (upval)
 					UseDispatchResult(SetCurrentToastMessageFunction({
 						toastMessage = "Feature.Friends.Action.FriendRequestSent"

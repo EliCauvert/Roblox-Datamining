@@ -2,7 +2,6 @@
 local AmpUpsellModule = require(Parent.AmpUpsell)
 local NavigationRoduxModule = require(Parent.NavigationRodux)
 local ReactModule = require(Parent.React)
-local AppPage = require(Parent.RobloxAppEnums).AppPage
 local RobloxAppNavigationModule = require(Parent.RobloxAppNavigation)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
@@ -12,13 +11,11 @@ local AccessResponseEnum = AmpUpsellModule.AmpEnums.AccessResponseEnum
 local ActionStatusEnum = AmpUpsellModule.AmpEnums.ActionStatusEnum
 local OpenAmpWizardContainerFunction = AmpUpsellModule.OpenAmpWizardContainer
 local NavigateBackFunction = NavigationRoduxModule.Thunks.NavigateBack
-local NavigateSidewaysFunction = NavigationRoduxModule.Thunks.NavigateSideways
 local NavigationCommands = RobloxAppNavigationModule.NavigationCommands
 local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
 local FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature = SharedFlagsModule.FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature
 local FStringCoreContentAmpNameSpace = SharedFlagsModule.FStringCoreContentAmpNameSpace
 local BuildPolicyRefreshTimeoutMs = game:DefineFastInt("BuildPolicyRefreshTimeoutMs", 4000)
-local BuildEligibilityDialogNavigateHome = game:DefineFastFlag("BuildEligibilityDialogNavigateHome", false)
 local Frozen = table.freeze({
 	Prompting = "Prompting",
 	Refreshing = "Refreshing",
@@ -43,7 +40,7 @@ end
 return {
 	Status = Frozen,
 	useBuildPageEligibility = function(p1)
-		-- upvalues: UniversalAppPolicyModule (copy), UseDispatchFunction (copy), UseNavigationFocusFunction (copy), ReactModule (copy), Frozen (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), BuildEligibilityDialogNavigateHome (copy), AppPage (copy), NavigateSidewaysFunction (copy), BuildPolicyRefreshTimeoutMs (copy), AccessResponseEnum (copy), ActionStatusEnum (copy), OpenAmpWizardContainerFunction (copy), FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature (copy), FStringCoreContentAmpNameSpace (copy)
+		-- upvalues: UniversalAppPolicyModule (copy), UseDispatchFunction (copy), UseNavigationFocusFunction (copy), ReactModule (copy), Frozen (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), BuildPolicyRefreshTimeoutMs (copy), AccessResponseEnum (copy), ActionStatusEnum (copy), OpenAmpWizardContainerFunction (copy), FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature (copy), FStringCoreContentAmpNameSpace (copy)
 		local UseAppPolicyResult, UseAppPolicyResult2 = UniversalAppPolicyModule.useAppPolicy(function(p2)
 			-- upvalues: p1 (copy)
 			if p1 then
@@ -74,22 +71,7 @@ return {
 				UseDispatchResult(NavigateBackFunction(true))
 			end
 		end, { UseDispatchResult })
-		local UseResult1 = if BuildEligibilityDialogNavigateHome then ReactModule.useCallback(function()
-			-- upvalues: UseRefResult (copy), UseRefResult2 (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), Frozen (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), AppPage (upval), UseDispatchResult (copy), NavigateSidewaysFunction (upval)
-			UseRefResult.current = false
-			UseRefResult2.current += 1
-			UseStateResult2(false)
-			UseStateResult2_1(Frozen.Leaving)
-			
-			if FFlagSignalsNavP3Dispatch then
-				NavigationCommands.sideways({ routeName = AppPage.Home }, true)
-				
-				return
-			else
-				UseDispatchResult(NavigateSidewaysFunction({ name = AppPage.Home }, true))
-			end
-		end, { UseDispatchResult }) else UseResult
-		local UseResult2 = ReactModule.useCallback(function()
+		local UseResult1 = ReactModule.useCallback(function()
 			-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), Frozen (upval), UseRefResult2 (copy), BuildPolicyRefreshTimeoutMs (upval), UniversalAppPolicyModule (upval)
 			UseStateResult2(false)
 			UseStateResult2_1(Frozen.Refreshing)
@@ -115,10 +97,10 @@ return {
 				end
 			end)
 		end, {})
-		local UseResult3 = ReactModule.useCallback(function(Granted, List)
-			-- upvalues: AccessResponseEnum (upval), UseResult2 (copy), ActionStatusEnum (upval), UseResult (copy), UseStateResult2_1 (copy), Frozen (upval)
+		local UseResult2 = ReactModule.useCallback(function(Granted, List)
+			-- upvalues: AccessResponseEnum (upval), UseResult1 (copy), ActionStatusEnum (upval), UseResult (copy), UseStateResult2_1 (copy), Frozen (upval)
 			if Granted == AccessResponseEnum.Granted then
-				UseResult2()
+				UseResult1()
 				
 				return
 			end
@@ -142,7 +124,7 @@ return {
 			else
 				UseStateResult2_1(Frozen.Error)
 			end
-		end, { UseResult2, UseResult })
+		end, { UseResult1, UseResult })
 		ReactModule.useEffect(function()
 			-- upvalues: UseRefResult1 (copy), UseNavigationFocusResult (copy), UseStateResult1 (copy), Frozen (upval), UseRefResult (copy), UseStateResult2_1 (copy)
 			local Current = UseRefResult1.current
@@ -176,15 +158,15 @@ return {
 			end
 		end, { UseAppPolicyResult, UseAppPolicyResult2, p1 })
 		ReactModule.useEffect(function()
-			-- upvalues: p1 (copy), UseNavigationFocusResult (copy), UseStateResult1 (copy), Frozen (upval), UseAppPolicyResult2 (copy), UseAppPolicyResult (copy), UseRefResult (copy), UseDispatchResult (copy), OpenAmpWizardContainerFunction (upval), FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature (upval), UseResult3 (copy), FStringCoreContentAmpNameSpace (upval)
+			-- upvalues: p1 (copy), UseNavigationFocusResult (copy), UseStateResult1 (copy), Frozen (upval), UseAppPolicyResult2 (copy), UseAppPolicyResult (copy), UseRefResult (copy), UseDispatchResult (copy), OpenAmpWizardContainerFunction (upval), FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature (upval), UseResult2 (copy), FStringCoreContentAmpNameSpace (upval)
 			if p1 and UseNavigationFocusResult and UseStateResult1 == Frozen.Prompting and not UseAppPolicyResult2 and UseAppPolicyResult and not UseRefResult.current then
 				UseRefResult.current = true
-				UseDispatchResult(OpenAmpWizardContainerFunction(FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature, UseResult3, nil, "BuildPage", nil, FStringCoreContentAmpNameSpace))
+				UseDispatchResult(OpenAmpWizardContainerFunction(FStringTriggerAgeCheckUpsellIncludingVPCAmpFeature, UseResult2, nil, "BuildPage", nil, FStringCoreContentAmpNameSpace))
 				
 				return
 			end
 		end, {
-			UseAppPolicyResult, UseAppPolicyResult2, UseDispatchResult, p1, UseResult3,
+			UseAppPolicyResult, UseAppPolicyResult2, UseDispatchResult, p1, UseResult2,
 			UseNavigationFocusResult, UseStateResult1
 		})
 		ReactModule.useEffect(function()
@@ -199,7 +181,7 @@ return {
 		return {
 			canEnterBuild = NoP1,
 			status = if NoP1 or UseAppPolicyResult then UseStateResult1 else Frozen.Ineligible,
-			onDialogDismiss = UseResult1
+			onDialogDismiss = UseResult
 		}
 	end
 }

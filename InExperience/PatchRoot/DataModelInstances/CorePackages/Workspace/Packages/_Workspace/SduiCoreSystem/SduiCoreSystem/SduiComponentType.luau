@@ -89,7 +89,6 @@
 	OptionSelectorRow = "OptionSelectorRow",
 	OptionSelectorFeed = "OptionSelectorFeed",
 	OptionSelectorCollection = "OptionSelectorCollection",
-	ParentalControlsBarChart = "ParentalControlsBarChart",
 	PillTabsCarousel = "PillTabsCarousel",
 	Placeholder = "Placeholder",
 	PlaceholderTile = "PlaceholderTile",

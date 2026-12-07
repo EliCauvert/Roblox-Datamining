@@ -8,11 +8,10 @@ local _ = require(BuildExperience.Stores.GetLibraryStore.createLibraryStore)
 local LibraryTypesModule = require(script.Parent.LibraryTypes)
 local _ = require(BuildExperience.Chat.chatTypes)
 local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
-local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 
 return function(Current, p1, IsReadOnly, ModelPicker)
-	-- upvalues: GetLibraryStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LibraryTypesModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FFlagBuildExperienceComposerDictationModule (copy)
+	-- upvalues: GetLibraryStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LibraryTypesModule (copy), FFlagBuildExperienceAnswerFormModule (copy)
 	local LibraryStoreModule = GetLibraryStoreModule()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(LibraryStoreModule.getChatResourceRequest)
 	local UseRefResult = ReactModule.useRef(0)
@@ -84,7 +83,7 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 		UseResult1, Current.textBoxRef
 	})
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: ModelPicker (copy), AnswerForm (copy), LocalToolActions (copy), SubmitAnswerText (copy), Current (copy), UseResult (copy), UseResult1 (copy), IsComposerSendBlocked (copy), IsReadOnly (copy), FFlagBuildExperienceComposerDictationModule (upval), UseRefResult1 (copy), LibraryStoreModule (copy)
+		-- upvalues: ModelPicker (copy), AnswerForm (copy), LocalToolActions (copy), SubmitAnswerText (copy), Current (copy), UseResult (copy), UseResult1 (copy), IsComposerSendBlocked (copy), IsReadOnly (copy), UseRefResult1 (copy), LibraryStoreModule (copy)
 		local Current1 = {
 			tracksExternalText = true,
 			modelPicker = ModelPicker,
@@ -108,8 +107,7 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 			canStopAssistantResponse = Current.canStopAssistantResponse,
 			canSendWhileResponding = Current.canSendWhileResponding,
 			onSend = Current.sendMessage,
-			onStop = Current.stopAssistantResponse,
-			currentSessionId = if FFlagBuildExperienceComposerDictationModule then Current.currentSessionId else nil
+			onStop = Current.stopAssistantResponse
 		}
 		UseRefResult1.current = Current1
 		LibraryStoreModule.setChatComposerState(Current1)
@@ -122,8 +120,7 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 		IsComposerSendBlocked, IsReadOnly, Current.textBoxRef,
 		Current.isAssistantResponding, Current.canStopAssistantResponse,
 		Current.canSendWhileResponding, Current.sendMessage,
-		Current.stopAssistantResponse,
-		if FFlagBuildExperienceComposerDictationModule then Current.currentSessionId else nil
+		Current.stopAssistantResponse
 	})
 	ReactModule.useEffect(function()
 		-- upvalues: LibraryStoreModule (copy), UseRefResult1 (copy)

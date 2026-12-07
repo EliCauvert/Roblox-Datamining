@@ -7,12 +7,11 @@ local PlaceVersionHistoryModule = require(Parent.DataHydration.PlaceVersionHisto
 local GetVersionInformationStoreModule = require(BuildExperience.Stores.GetVersionInformationStore)
 local ConfigurationActionTelemetryModule = require(BuildExperience.Telemetry.ConfigurationActionTelemetry)
 local FFlagBuildExperienceActionOutcomeTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceActionOutcomeTelemetry)
-local FFlagBuildExperienceTitleDescriptionSaveFooterModule = require(BuildExperience.Flags.FFlagBuildExperienceTitleDescriptionSaveFooter)
 local _ = require(script.Parent.VersionTitleDescriptionPageView)
 local DataStatus = DataHydrationModule.DataStatus
 
 return function(p1)
-	-- upvalues: GetVersionInformationStoreModule (copy), PlaceVersionHistoryModule (copy), ReactModule (copy), SignalsReactModule (copy), DataStatus (copy), FFlagBuildExperienceActionOutcomeTelemetryModule (copy), ConfigurationActionTelemetryModule (copy), FFlagBuildExperienceTitleDescriptionSaveFooterModule (copy)
+	-- upvalues: GetVersionInformationStoreModule (copy), PlaceVersionHistoryModule (copy), ReactModule (copy), SignalsReactModule (copy), DataStatus (copy), FFlagBuildExperienceActionOutcomeTelemetryModule (copy), ConfigurationActionTelemetryModule (copy)
 	local VersionInformationStoreModule = GetVersionInformationStoreModule()
 	local PlaceVersionHistoryStore = PlaceVersionHistoryModule.getPlaceVersionHistoryStore()
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -76,31 +75,20 @@ return function(p1)
 		UseBindingResult,
 		VersionInformationStoreModule
 	})
-	
-	if not FFlagBuildExperienceTitleDescriptionSaveFooterModule then
-		ReactModule.useEffect(function()
-			-- upvalues: UseResult (copy)
-			return UseResult
-		end, { UseResult })
-	end
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: FFlagBuildExperienceTitleDescriptionSaveFooterModule (upval), UseResult (copy), p1 (copy)
-		if not FFlagBuildExperienceTitleDescriptionSaveFooterModule then
-			UseResult()
-		end
-		p1.onBack()
-	end, { p1.onBack, UseResult })
+	ReactModule.useEffect(function()
+		-- upvalues: UseResult (copy)
+		return UseResult
+	end, { UseResult })
 	
 	return {
 		isReady = UseStateResult == p1.placeId,
-		onBack = UseResult1,
-		onDescriptionChanged = UseBindingResult2_1,
-		onFocusLost = UseResult,
-		onSave = if FFlagBuildExperienceTitleDescriptionSaveFooterModule then ReactModule.useCallback(function()
+		onBack = ReactModule.useCallback(function()
 			-- upvalues: UseResult (copy), p1 (copy)
 			UseResult()
 			p1.onBack()
-		end, { p1.onBack, UseResult }) else UseResult1,
+		end, { p1.onBack, UseResult }),
+		onDescriptionChanged = UseBindingResult2_1,
+		onFocusLost = UseResult,
 		onTitleChanged = UseBindingResult2,
 		titleText = UseBindingResult,
 		descriptionText = UseBindingResult1,

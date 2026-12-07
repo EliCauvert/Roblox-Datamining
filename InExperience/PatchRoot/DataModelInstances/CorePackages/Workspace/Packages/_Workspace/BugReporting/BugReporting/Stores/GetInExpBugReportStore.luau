@@ -1,1 +1,0 @@
-﻿return require(script:FindFirstAncestor("BugReporting").Parent.Signals).createComputed((require(script.createInExpBugReportStore)))
