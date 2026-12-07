@@ -2854,7 +2854,6 @@ Feature.Build.Message.AdsStatsEmptyFree,اعرض إعلانًا مجانيًا �
 Feature.Build.Message.AllFriendsAdded,لقد دعوت جميع أصدقائك كمختبري لعب مبكرين.
 Feature.Build.Message.AnswerBuildQuestion,أجب عن سؤال ميزة Build أدناه.
 Feature.Build.Message.AssetDetailsUnavailable,تعذّر تحميل التفاصيل
-Feature.Build.Message.AttachmentsLoadFailed,تعذَّر تحميل بعض الملفات.
 Feature.Build.Message.AudienceIneligible,غير مؤهل لهذا الجمهور
 Feature.Build.Message.BuildAccountBlocked,ميزة Build غير متاحة لحسابك في الوقت الحالي.
 Feature.Build.Message.BuildBusy,ميزة Build مشغولة حاليًا. انتظر دقيقة وحاول مرة أخرى.
@@ -2895,8 +2894,6 @@ Feature.Build.Message.LimitBelowSpend,لقد أنفقت بالفعل {ALREADY_SP
 Feature.Build.Message.LinkCopied,تم نسخ الرابط إلى الحافظة.
 Feature.Build.Message.LoadingVersions,جارٍ تحميل سجل الإصدارات...
 Feature.Build.Message.MakeGamesByChatting,لديك فكرة لعبة؟ قريبًا ستتمكن من تحويلها إلى واقع بمجرد الدردشة.
-Feature.Build.Message.MaxFiles,يمكنك إضافة {limit} من الملفات كحد أقصى. أزِل ملفًا لإضافة المزيد.
-Feature.Build.Message.MaxImages,يمكنك إضافة {limit} من الصور كحد أقصى. أزِل صورة لإضافة المزيد.
 Feature.Build.Message.NoAssetsFound,لا توجد أصول هنا حتى الآن.
 Feature.Build.Message.NoCapturesAvailable,لا توجد لقطات حتى الآن
 Feature.Build.Message.NoDescriptionProvided,لم يتم تقديم وصف.
@@ -5848,7 +5845,6 @@ Feature.UniversalShareSheet.Response.SharedMessage,تم إرسال الرسال�
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,تم إرسال الرسائل
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} من الأشخاص الآخرين
 Feature.UserLibrary.Label.Library,
-Feature.UserLibrary.Response.RefreshFailed,تعذّر التحديث
 Feature.VIPServer.Message.TooManyFreeServersOnGame,لا يمكنك امتلاك المزيد من الخوادم الخاصة المجانية في هذه اللعبة.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,لا يمكنك الحصول على خوادم خاصة نشطة مجانية أكثر مما لديك. يرجى إلغاء تنشيط بعض الخوادم الأخرى أولاً.
 Feature.VerificationUpsell.Action.AddPhone,

@@ -2282,11 +2282,6 @@ Feature.Avatar.Message.LCSortUnequipBody,是否确定要解除装备道具？
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,未装备层叠妆容道具，装备后即可编辑。
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,你尚未应用你的调整。是否确定要离开？
 Feature.Avatar.Message.LeavingComposerWithoutSave,如果你离开，你所做的更改将不会被保存。
-Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,你只能选择一个表情和一个背景。
-Feature.Avatar.Message.LookApiItemNotPubliclyVisible,你的虚拟形象中有道具未公开提供。
-Feature.Avatar.Message.LookApiPlusIneligibleBackground,所选背景需要拥有 Roblox Plus 才能使用。
-Feature.Avatar.Message.LookApiUnownedBackground,你不拥有所选的背景。
-Feature.Avatar.Message.LookApiUnownedEmote,你不拥有所选的表情。
 Feature.Avatar.Message.LooksAvatarSaved,你可以在自定义中编辑虚拟形象名称
 Feature.Avatar.Message.LooksCharacterSaved,你可以随时在自定义选项中编辑你的角色名称
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,网络错误，请稍后重试
@@ -2718,8 +2713,6 @@ Feature.Build.Label.DeveloperProducts,
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,易于阅读的结果
 Feature.Build.Label.Error,
-Feature.Build.Label.FileSizeKb,{number} KB
-Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,免费
 Feature.Build.Label.FreeBuildUsage,免费 Build 使用额度
@@ -2919,10 +2912,6 @@ Feature.Build.Message.ExpandAudience,在创作者中心扩大受众适用范围
 Feature.Build.Message.ExperiencesLoadFailed,无法加载体验
 Feature.Build.Message.FailedTitle,{TITLE}失败
 Feature.Build.Message.FailedWithTitle,失败：{TITLE}
-Feature.Build.Message.FilePickerGenericError,出错了。请重试。
-Feature.Build.Message.FileTypesNotSupported,部分文件无法添加。请改用其他文件类型。
-Feature.Build.Message.FilesExceedSizeLimit,一个或多个文件超出了 {size} 的上限。
-Feature.Build.Message.FilesTruncated,我们添加了 {count} 个文件。请在下一条信息中添加其余文件。
 Feature.Build.Message.FinishedTitle,{TITLE}已完成
 Feature.Build.Message.FriendsLoadFailed,无法加载好友。请重试。
 Feature.Build.Message.GameNotCreated,你的游戏未创建。请重试。
@@ -2930,9 +2919,7 @@ Feature.Build.Message.GamePublishFailed,你的游戏无法发布。请重试。
 Feature.Build.Message.GameShared,游戏已分享
 Feature.Build.Message.GameSharedWith,游戏已分享给{DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,{DISPLAY_NAME}，你好！
-Feature.Build.Message.ImageModRejected,部分图片违反了我们的规则，无法添加。
 Feature.Build.Message.ImageUploadFailed,无法上传你的图片。请重试。
-Feature.Build.Message.ImagesTruncated,我们添加了 {count} 张图片。请在下一条信息中添加其余图片。
 Feature.Build.Message.InvalidMessage,信息出错了。请编辑并重试。
 Feature.Build.Message.InvitesLoadFailed,无法加载邀请
 Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} Robux。设置的限额至少应达到该金额。
@@ -4599,7 +4586,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,还有更多精彩瞬间可供�
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,精彩瞬间已删除
-Feature.Moments.Label.PostFeedbackModeratedBadge,已移除
+Feature.Moments.Label.PostFeedbackModeratedBadge,未通过审核
 Feature.Moments.Label.PostFeedbackPostingBadge,正在发布…
 Feature.Moments.Label.PostFeedbackPostingBody,这可能需要一分钟时间
 Feature.Moments.Label.PostFeedbackPostingSnackbar,正在发布你的精彩瞬间，请保持 App 处于打开状态，我们会通知你
@@ -5888,7 +5875,6 @@ Feature.UniversalShareSheet.Response.SharedMessage,信息已发送
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE}和另外 {N} 人
 Feature.UserLibrary.Label.Library,资源库
-Feature.UserLibrary.Response.RefreshFailed,无法刷新
 Feature.VIPServer.Message.TooManyFreeServersOnGame,你无法为此游戏添加更多免费私人服务器。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,您无法激活更多免费私人服务器。请先关闭一些其他的服务器。
 Feature.VerificationUpsell.Action.AddPhone,添加手机
@@ -6273,7 +6259,7 @@ Notifications.DesktopPushNotificationPrompts.Heading.EnablePrompt,在后台保�
 Notifications.DesktopPushNotificationPrompts.Heading.SystemTrayPrompt,Roblox 始终触手可及
 Notifications.DesktopPushNotificationPrompts.Label.GetNotifications,接收通知
 Notifications.Moments.Body.MomentPostFailed,发生错误，请稍后重试
-Notifications.Moments.Body.MomentPostModerated,你发布的精彩瞬间违反了我们的社区准则
+Notifications.Moments.Body.MomentPostModerated,
 Notifications.Moments.Body.MomentPostSuccess,其他人现在可以观看并做出反应
 Notifications.Moments.Title.MomentPostFailed,精彩瞬间未发布
 Notifications.Moments.Title.MomentPostModerated,

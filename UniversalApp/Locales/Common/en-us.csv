@@ -2599,7 +2599,6 @@ Feature.Build.Content.NewGame,New game
 Feature.Build.CreateDeveloperProductDraft,Help me create a developer product for my game.
 Feature.Build.CreatePassDraft,Help me create a pass for my game.
 Feature.Build.CreateSubscriptionDraft,Help me create a subscription for my game.
-Feature.Build.Description.AcceptSuggestedRating,"Accept it to update your game's rating. If you don't, it'll stay Content may vary."
 Feature.Build.Description.ActivateDeveloperProduct,Make developer product {PRODUCT_ID} available to buy.
 Feature.Build.Description.ActivateGamePass,Make game pass {PRODUCT_ID} available to buy.
 Feature.Build.Description.ActivateSubscription,Make subscription {PRODUCT_ID} available to buy.
@@ -2671,7 +2670,6 @@ Feature.Build.Description.ShareLatest,Share what’s changed in your latest vers
 Feature.Build.Description.ShopButton,Show a shop button in your game
 Feature.Build.Description.ShortAdCampaign,A quick way to see what people think of your game.
 Feature.Build.Description.StopBuild,"Build is still working. If you stop now, you'll need to send your request again."
-Feature.Build.Description.SuggestedRatingContent,"When you publish, we'll suggest a rating if your game needs one. You can also answer the rating questions yourself."
 Feature.Build.Description.UpdateDeveloperProduct,Update developer product {PRODUCT_ID}.
 Feature.Build.Description.UpdateGamePass,Update game pass {PRODUCT_ID}.
 Feature.Build.Description.UpdateSubscription,Update subscription {PRODUCT_ID}.
@@ -2995,7 +2993,6 @@ Feature.Build.Message.PublishExpandAudience,Publish to expand your audience
 Feature.Build.Message.PublishNotReverted,Your publish wasn't reverted. Try again.
 Feature.Build.Message.PublishPromotionUpsell,Congratulations on publishing your game! You have {promotionCount} free ads to help more people find it.
 Feature.Build.Message.PublishPromotionUpsellSingular,Congratulations on publishing your game! You have 1 free ad to help more people find it.
-Feature.Build.Message.PublishedSuggestedRatingComing,Game published. We'll suggest a rating soon for you to review.
 Feature.Build.Message.QuestionnaireNeeded,This game was edited outside of Build. Complete the content questionnaire to publish.
 Feature.Build.Message.ReadyToPlay,Your game is ready to play on Roblox!
 Feature.Build.Message.ResetHours,Resets in {HOURS} hours
@@ -3010,9 +3007,6 @@ Feature.Build.Message.ShareLinkFailed,Couldn't create the share link. Try again.
 Feature.Build.Message.SignedOut,You're signed out. Sign in and try again.
 Feature.Build.Message.StepForMinutesSeconds,{TITLE} for {MINUTES}m{REM_SECONDS}s
 Feature.Build.Message.StepForSeconds,{TITLE} for {SECONDS}s
-Feature.Build.Message.SuggestedRatingFailed,We couldn’t update your game’s rating. Try again.
-Feature.Build.Message.SuggestedRatingNotAllowed,You don’t have permission to change this game’s rating.
-Feature.Build.Message.SuggestedRatingOutOfDate,The suggested rating is out of date. Check your game for the latest rating.
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS} tasks completed
 Feature.Build.Message.ThinkingSeconds,Thinking for {SECONDS}s
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,Become trusted friends with this creator to play their game.
@@ -3088,7 +3082,6 @@ Feature.Build.Title.PushNotifications,Push notifications
 Feature.Build.Title.RevertLastChange,Undo last change?
 Feature.Build.Title.StopBuild,Stop this request?
 Feature.Build.Title.Subscription,Subscription
-Feature.Build.Title.SuggestedRating,Suggested rating: {displayName}
 Feature.Build.Title.Tasks,Tasks
 Feature.Build.Title.TurnActivity,Activity
 Feature.Build.Title.UseYourAdCredits,Use your ad credits
@@ -5943,7 +5936,6 @@ Feature.UniversalShareSheet.Response.SharedMessage,Message was sent
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Messages were sent
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} others
 Feature.UserLibrary.Label.Library,
-Feature.UserLibrary.Response.RefreshFailed,Couldn't refresh
 Feature.VIPServer.Message.TooManyFreeServersOnGame,You cannot have more free private servers on this game.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,You cannot have more active free private servers. Please deactivate some other servers first.
 Feature.VerificationUpsell.Action.AddPhone,

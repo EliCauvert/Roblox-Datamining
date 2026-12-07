@@ -2302,13 +2302,13 @@ Feature.Avatar.Message.LayeredMakeupSortNoEquipped,未装备层叠妆容道具�
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,你尚未应用你的调整。是否确定要离开？
 Feature.Avatar.Message.LeavingComposerWithoutSave,如果你离开，你所做的更改将不会被保存。
 Feature.Avatar.Message.LookApiAvatarHashModerated,
-Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,你只能选择一个表情和一个背景。
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,
 Feature.Avatar.Message.LookApiInvalidOutfit,
 Feature.Avatar.Message.LookApiInvalidOwnership,
-Feature.Avatar.Message.LookApiItemNotPubliclyVisible,你的虚拟形象中有道具未公开提供。
-Feature.Avatar.Message.LookApiPlusIneligibleBackground,所选背景需要拥有 Roblox Plus 才能使用。
-Feature.Avatar.Message.LookApiUnownedBackground,你不拥有所选的背景。
-Feature.Avatar.Message.LookApiUnownedEmote,你不拥有所选的表情。
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,
+Feature.Avatar.Message.LookApiUnownedBackground,
+Feature.Avatar.Message.LookApiUnownedEmote,
 Feature.Avatar.Message.LooksAvatarSaved,你可以在自定义中编辑虚拟形象名称
 Feature.Avatar.Message.LooksCharacterSaved,你可以随时在自定义选项中编辑你的角色名称
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,网络错误，请稍后重试
@@ -2591,7 +2591,6 @@ Feature.Build.Content.NewGame,新游戏
 Feature.Build.CreateDeveloperProductDraft,帮我为我的游戏创建开发者产品。
 Feature.Build.CreatePassDraft,帮我为我的游戏创建通行证。
 Feature.Build.CreateSubscriptionDraft,帮我为我的游戏创建订阅。
-Feature.Build.Description.AcceptSuggestedRating,
 Feature.Build.Description.ActivateDeveloperProduct,使开发者产品 {PRODUCT_ID} 可供购买。
 Feature.Build.Description.ActivateGamePass,使游戏通行证 {PRODUCT_ID} 可供购买。
 Feature.Build.Description.ActivateSubscription,使订阅 {PRODUCT_ID} 可供购买。
@@ -2663,7 +2662,6 @@ Feature.Build.Description.ShareLatest,分享最新版本的变化。
 Feature.Build.Description.ShopButton,在你的游戏中显示购买按钮
 Feature.Build.Description.ShortAdCampaign,快速了解人们对你游戏的看法。
 Feature.Build.Description.StopBuild,Build 仍在运行。如果你现在停止，你需要再次发送请求。
-Feature.Build.Description.SuggestedRatingContent,
 Feature.Build.Description.UpdateDeveloperProduct,更新开发者产品 {PRODUCT_ID}。
 Feature.Build.Description.UpdateGamePass,更新游戏通行证 {PRODUCT_ID}。
 Feature.Build.Description.UpdateSubscription,更新订阅 {PRODUCT_ID}。
@@ -2742,8 +2740,8 @@ Feature.Build.Label.DeveloperProducts,
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,易于阅读的结果
 Feature.Build.Label.Error,
-Feature.Build.Label.FileSizeKb,{number} KB
-Feature.Build.Label.FileSizeMb,{number} MB
+Feature.Build.Label.FileSizeKb,
+Feature.Build.Label.FileSizeMb,
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,免费
 Feature.Build.Label.FreeBuildUsage,免费 Build 使用额度
@@ -2946,10 +2944,10 @@ Feature.Build.Message.ExpandAudience,在创作者中心扩大受众适用范围
 Feature.Build.Message.ExperiencesLoadFailed,无法加载体验
 Feature.Build.Message.FailedTitle,{TITLE}失败
 Feature.Build.Message.FailedWithTitle,失败：{TITLE}
-Feature.Build.Message.FilePickerGenericError,出错了。请重试。
-Feature.Build.Message.FileTypesNotSupported,部分文件无法添加。请改用其他文件类型。
-Feature.Build.Message.FilesExceedSizeLimit,一个或多个文件超出了 {size} 的上限。
-Feature.Build.Message.FilesTruncated,我们添加了 {count} 个文件。请在下一条信息中添加其余文件。
+Feature.Build.Message.FilePickerGenericError,
+Feature.Build.Message.FileTypesNotSupported,
+Feature.Build.Message.FilesExceedSizeLimit,
+Feature.Build.Message.FilesTruncated,
 Feature.Build.Message.FinishedTitle,{TITLE}已完成
 Feature.Build.Message.FriendsLoadFailed,无法加载好友。请重试。
 Feature.Build.Message.GameNotCreated,你的游戏未创建。请重试。
@@ -2957,11 +2955,11 @@ Feature.Build.Message.GamePublishFailed,你的游戏无法发布。请重试。
 Feature.Build.Message.GameShared,游戏已分享
 Feature.Build.Message.GameSharedWith,游戏已分享给{DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,{DISPLAY_NAME}，你好！
-Feature.Build.Message.ImageModRejected,部分图片违反了我们的规则，无法添加。
+Feature.Build.Message.ImageModRejected,
 Feature.Build.Message.ImageUploadFailed,无法上传你的图片。请重试。
 Feature.Build.Message.ImageUploadFailedClickRetry,
 Feature.Build.Message.ImageUploadFailedTapRetry,
-Feature.Build.Message.ImagesTruncated,我们添加了 {count} 张图片。请在下一条信息中添加其余图片。
+Feature.Build.Message.ImagesTruncated,
 Feature.Build.Message.InvalidMessage,信息出错了。请编辑并重试。
 Feature.Build.Message.InvitesLoadFailed,无法加载邀请
 Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} Robux。设置的限额至少应达到该金额。
@@ -2987,7 +2985,6 @@ Feature.Build.Message.PublishExpandAudience,发布并扩大受众范围
 Feature.Build.Message.PublishNotReverted,你的发布未还原。请重试。
 Feature.Build.Message.PublishPromotionUpsell,恭喜你成功发布游戏！你有 {promotionCount} 次免费广告机会，可以帮助更多人找到该游戏。
 Feature.Build.Message.PublishPromotionUpsellSingular,恭喜你成功发布游戏！你有 1 次免费广告机会，可以帮助更多人找到该游戏。
-Feature.Build.Message.PublishedSuggestedRatingComing,
 Feature.Build.Message.QuestionnaireNeeded,此游戏是在 Build 之外编辑的。请填写内容问卷，以便发布游戏。
 Feature.Build.Message.ReadyToPlay,你的游戏已可在 Roblox 上游玩！
 Feature.Build.Message.ResetHours,{HOURS} 小时后重置
@@ -3002,9 +2999,6 @@ Feature.Build.Message.ShareLinkFailed,无法创建分享链接。请重试。
 Feature.Build.Message.SignedOut,你已注销。请登录并重试。
 Feature.Build.Message.StepForMinutesSeconds,{TITLE}（{MINUTES} 分 {REM_SECONDS} 秒）
 Feature.Build.Message.StepForSeconds,{TITLE}（{SECONDS} 秒）
-Feature.Build.Message.SuggestedRatingFailed,
-Feature.Build.Message.SuggestedRatingNotAllowed,
-Feature.Build.Message.SuggestedRatingOutOfDate,
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS} 个任务已完成
 Feature.Build.Message.ThinkingSeconds,正在思考（{SECONDS} 秒）
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,成为此创作者的可信好友，以便游玩他们的游戏。
@@ -3080,7 +3074,6 @@ Feature.Build.Title.PushNotifications,推送通知
 Feature.Build.Title.RevertLastChange,是否撤消上次更改？
 Feature.Build.Title.StopBuild,要停止此请求吗？
 Feature.Build.Title.Subscription,
-Feature.Build.Title.SuggestedRating,
 Feature.Build.Title.Tasks,任务
 Feature.Build.Title.TurnActivity,活动
 Feature.Build.Title.UseYourAdCredits,使用你的广告点数
@@ -4636,7 +4629,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,还有更多精彩瞬间可供�
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,精彩瞬间已删除
-Feature.Moments.Label.PostFeedbackModeratedBadge,已移除
+Feature.Moments.Label.PostFeedbackModeratedBadge,未通过审核
 Feature.Moments.Label.PostFeedbackPostingBadge,正在发布…
 Feature.Moments.Label.PostFeedbackPostingBody,这可能需要一分钟时间
 Feature.Moments.Label.PostFeedbackPostingSnackbar,正在发布你的精彩瞬间，请保持 App 处于打开状态，我们会通知你
@@ -5933,7 +5926,6 @@ Feature.UniversalShareSheet.Response.SharedMessage,信息已发送
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE}和另外 {N} 人
 Feature.UserLibrary.Label.Library,资源库
-Feature.UserLibrary.Response.RefreshFailed,无法刷新
 Feature.VIPServer.Message.TooManyFreeServersOnGame,你无法为此游戏添加更多免费私人服务器。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,您无法激活更多免费私人服务器。请先关闭一些其他的服务器。
 Feature.VerificationUpsell.Action.AddPhone,添加手机
@@ -6318,7 +6310,7 @@ Notifications.DesktopPushNotificationPrompts.Heading.EnablePrompt,在后台保�
 Notifications.DesktopPushNotificationPrompts.Heading.SystemTrayPrompt,Roblox 始终触手可及
 Notifications.DesktopPushNotificationPrompts.Label.GetNotifications,接收通知
 Notifications.Moments.Body.MomentPostFailed,发生错误，请稍后重试
-Notifications.Moments.Body.MomentPostModerated,你发布的精彩瞬间违反了我们的社区准则
+Notifications.Moments.Body.MomentPostModerated,
 Notifications.Moments.Body.MomentPostSuccess,其他人现在可以观看并做出反应
 Notifications.Moments.Title.MomentPostFailed,精彩瞬间未发布
 Notifications.Moments.Title.MomentPostModerated,

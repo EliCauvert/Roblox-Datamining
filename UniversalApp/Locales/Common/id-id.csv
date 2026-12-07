@@ -1177,11 +1177,8 @@ CommonUI.Messages.SystemMessage.AndroidDeprecationTitlePhase3,
 CommonUI.Messages.SystemMessage.DeprecationMobileSystemRequirementsLinkLabel,
 CommonUI.Messages.SystemMessage.DeprecationTitle,
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1,"Tidak lama lagi, Roblox tidak akan lagi mendukung iOS 13. Upgrade perangkatmu ke iOS 14 atau yang lebih baru untuk terus bermain di Roblox."
-CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase1Parameterized,"Tidak lama lagi, Roblox tidak akan mendukung iOS {currentOsVersion} lagi. Upgrade perangkatmu ke iOS {minimumOsVersion} atau yang lebih baru untuk terus bermain."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Fallback,"Mulai 5 Juni 2026, Roblox tidak akan lagi mendukung iOS 13. Upgrade perangkatmu ke iOS 14 atau yang lebih baru untuk terus bermain di Roblox."
-CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase2Parameterized,"Mulai {date}, Roblox tidak akan mendukung iOS {currentOsVersion} lagi. Upgrade perangkatmu ke iOS {minimumOsVersion} atau yang lebih baru untuk terus bermain."
 CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3,Roblox tidak lagi mendukung iOS 13. Upgrade perangkatmu ke iOS 14 atau yang lebih baru untuk terus bermain di Roblox.
-CommonUI.Messages.SystemMessage.IosDeprecationBodyPhase3Parameterized,Roblox tidak mendukung iOS {currentOsVersion} lagi. Upgrade perangkatmu ke iOS {minimumOsVersion} atau yang lebih baru untuk terus bermain.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationBody,Instal dan mainkan Roblox untuk PlayStation®5 yang baru dirilis. Roblox untuk PlayStation®4 tidak akan tersedia untuk pemain di PlayStation®5 mulai {date}.
 CommonUI.Messages.SystemMessage.PS4onPS5DeprecationTitle,Roblox kini tersedia untuk PlayStation®5
 CommonUI.Messages.SystemMessage.PS4onPS5HardDeprecationBody,"Roblox versi PlayStation®4 tidak lagi didukung di PlayStation®5. Untuk terus bermain, download aplikasi Roblox baru untuk PlayStation®5."
@@ -2302,11 +2299,6 @@ Feature.Avatar.Message.LCSortUnequipBody,Kamu ingin melepaskan item?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Tidak Ada Item Makeup Berlapis yang Dipakai. Pakai Item untuk Mengedit.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Penyesuaian belum diterapkan. Kamu yakin ingin keluar?
 Feature.Avatar.Message.LeavingComposerWithoutSave,Perubahan yang kamu buat tidak akan disimpan jika kamu keluar.
-Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Kamu hanya bisa memilih 1 emote dan 1 latar belakang.
-Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Satu atau beberapa item di avatarmu tidak tersedia untuk umum.
-Feature.Avatar.Message.LookApiPlusIneligibleBackground,Latar belakang yang dipilih memerlukan Roblox Plus untuk dapat digunakan.
-Feature.Avatar.Message.LookApiUnownedBackground,Kamu tidak memiliki latar belakang yang dipilih.
-Feature.Avatar.Message.LookApiUnownedEmote,Kamu tidak memiliki emote yang dipilih.
 Feature.Avatar.Message.LooksAvatarSaved,Kamu bisa mengedit nama avatarmu kapan saja di kustomisasi
 Feature.Avatar.Message.LooksCharacterSaved,Kamu selalu dapat mengedit nama karaktermu di kustomisasi
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,Eror jaringan. Coba lagi nanti.
@@ -2737,8 +2729,6 @@ Feature.Build.Label.DeveloperProducts,Produk developer
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,Hasil yang mudah dibaca
 Feature.Build.Label.Error,Kesalahan
-Feature.Build.Label.FileSizeKb,{number} KB
-Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Gratis
 Feature.Build.Label.FreeBuildUsage,Penggunaan Build gratis
@@ -2938,10 +2928,6 @@ Feature.Build.Message.ExpandAudience,Perluas kelayakan audiensmu di Pusat Kreato
 Feature.Build.Message.ExperiencesLoadFailed,Tidak dapat me-load pengalaman virtual
 Feature.Build.Message.FailedTitle,{TITLE} Gagal
 Feature.Build.Message.FailedWithTitle,Gagal: {TITLE}
-Feature.Build.Message.FilePickerGenericError,
-Feature.Build.Message.FileTypesNotSupported,Beberapa file tidak dapat ditambahkan. Coba tipe file lain.
-Feature.Build.Message.FilesExceedSizeLimit,Satu atau beberapa file melebihi batas {size}.
-Feature.Build.Message.FilesTruncated,Kami menambahkan {count} file. Tambahkan sisanya di pesanmu berikutnya.
 Feature.Build.Message.FinishedTitle,{TITLE} Selesai
 Feature.Build.Message.FriendsLoadFailed,Tidak dapat me-load teman. Coba lagi.
 Feature.Build.Message.GameNotCreated,Game-mu gagal dibuat. Coba lagi.
@@ -2949,9 +2935,7 @@ Feature.Build.Message.GamePublishFailed,Game-mu tidak dapat dipublikasikan. Coba
 Feature.Build.Message.GameShared,Game telah dibagikan
 Feature.Build.Message.GameSharedWith,Game dibagikan kepada {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"Hai, {DISPLAY_NAME}"
-Feature.Build.Message.ImageModRejected,Beberapa gambar bertentangan dengan aturan kami dan tidak dapat ditambahkan.
 Feature.Build.Message.ImageUploadFailed,Gambar-mu tidak dapat di-upload. Coba lagi.
-Feature.Build.Message.ImagesTruncated,Kami menambahkan {count} gambar. Tambahkan sisanya di pesanmu berikutnya.
 Feature.Build.Message.InvalidMessage,"Terjadi kesalahan pada pesanmu. Edit pesan, lalu coba lagi."
 Feature.Build.Message.InvitesLoadFailed,Tidak dapat me-load undangan
 Feature.Build.Message.LimitBelowSpend,Kamu sudah menghabiskan {ALREADY_SPENT} Robux hari ini. Tetapkan batas setidaknya sebesar jumlah tersebut.
@@ -4619,7 +4603,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,Ada lebih banyak Moment untuk di
 Feature.Moments.Label.Overview,Ikhtisar
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment dihapus
-Feature.Moments.Label.PostFeedbackModeratedBadge,
+Feature.Moments.Label.PostFeedbackModeratedBadge,Dimoderasi
 Feature.Moments.Label.PostFeedbackPostingBadge,Memosting...
 Feature.Moments.Label.PostFeedbackPostingBody,Ini mungkin membutuhkan waktu satu menit
 Feature.Moments.Label.PostFeedbackPostingSnackbar,"Moment-mu sedang diposting. Tetap buka aplikasi, dan kami akan memberitahumu"
@@ -5140,7 +5124,6 @@ Feature.NotApproved.Label.Sublabel.UGCBundleTattoos,Tato
 Feature.NotApproved.Label.Sublabel.UGCDuplicate,Konten Duplikat
 Feature.NotApproved.Label.Sublabel.UGCMiscategorization,Kesalahan kategorisasi
 Feature.NotApproved.Label.Sublabel.UGCSpam,
-Feature.NotApproved.Label.Sublabel.UnsafeChatBehavior,Perilaku Chat yang Tidak Aman
 Feature.NotApproved.Label.Suspension,Penangguhan
 Feature.NotApproved.Label.Violation,Pelanggaran
 Feature.NotApproved.Label.WhatHappened,Apa yang terjadi
@@ -5320,8 +5303,6 @@ Feature.Profile.Label.DisplayNameFailed,Nama display tidak dapat disimpan. Coba 
 Feature.Profile.Label.DisplayNameModalCaption,Nama display kamu hanya dapat diubah satu kali dalam 7 hari.
 Feature.Profile.Label.DisplayNameTooShort,Nama display harus terdiri dari minimum 3 karakter.
 Feature.Profile.Label.EditBackground,Edit Latar Belakang
-Feature.Profile.Label.InsigniaRobloxAdmin,Admin Roblox
-Feature.Profile.Label.InsigniaVerified,Terverifikasi
 Feature.Profile.Label.IsMakingGameIn,sedang membuat game di
 Feature.Profile.Label.IsMakingGameInBuild,sedang membuat game di Build
 Feature.Profile.Label.NoBioYet,Belum ada bio
@@ -5665,7 +5646,7 @@ Feature.SettingsHub.Description.QRCodeCameraPermissionIOS,"Untuk memindai kode Q
 Feature.SettingsHub.Label.FriendsListLoadErrorMessage,Gagal me-load teman. Coba lagi nanti.
 Feature.SettingsHub.Label.InviteSearchNoResults,
 Feature.SettingsHub.Label.Invited,Diundang
-Feature.SettingsHub.Label.Moderated,Dimoderasi
+Feature.SettingsHub.Label.Moderated,
 Feature.SettingsHub.Label.NoFriendsPageMessage,Tambahkan teman agar kamu dapat menjelajah bersama.
 Feature.SettingsHub.Label.NoFriendsScreen,Bertemanlah agar kamu dapat mengundang mereka untuk bergabung dengan kamu.
 Feature.SettingsHub.Label.ReportComment,Beri penjelasan untuk membantu kami memahami masalahnya.
@@ -5908,7 +5889,6 @@ Feature.UniversalShareSheet.Response.SharedMessage,Pesan terkirim
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Beberapa pesan terkirim
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} lainnya
 Feature.UserLibrary.Label.Library,
-Feature.UserLibrary.Response.RefreshFailed,Tidak dapat me-refresh
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Jumlah server privat gratis di game ini sudah mencapai maksimum.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Jumlah server privat gratis sudah mencapai maksimum. Nonaktifkan beberapa server lainnya terlebih dahulu.
 Feature.VerificationUpsell.Action.AddPhone,
@@ -6293,7 +6273,7 @@ Notifications.DesktopPushNotificationPrompts.Heading.EnablePrompt,Tetap terhubun
 Notifications.DesktopPushNotificationPrompts.Heading.SystemTrayPrompt,Roblox selalu bisa diakses hanya dengan satu klik
 Notifications.DesktopPushNotificationPrompts.Label.GetNotifications,Dapatkan notifikasi
 Notifications.Moments.Body.MomentPostFailed,"Terjadi kesalahan, coba lagi nanti"
-Notifications.Moments.Body.MomentPostModerated,Moment yang kamu posting melanggar peraturan komunitas kami
+Notifications.Moments.Body.MomentPostModerated,
 Notifications.Moments.Body.MomentPostSuccess,Sekarang orang lain bisa menontonnya dan memberi reaksi
 Notifications.Moments.Title.MomentPostFailed,Moment tidak diposting
 Notifications.Moments.Title.MomentPostModerated,

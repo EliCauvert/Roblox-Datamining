@@ -2301,11 +2301,6 @@ Feature.Avatar.Message.LCSortUnequipBody,解除裝備道具？
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,未裝備分層妝容道具，裝備後即可編輯。
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,您尚未套用調整。確定要離開嗎？
 Feature.Avatar.Message.LeavingComposerWithoutSave,若您離開，您所做的變更將不會儲存。
-Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,只能選擇一個動作和一個背景。
-Feature.Avatar.Message.LookApiItemNotPubliclyVisible,你的虛擬人偶中有一或多個未公開的道具。
-Feature.Avatar.Message.LookApiPlusIneligibleBackground,所選的背景需要 Roblox Plus 才能使用。
-Feature.Avatar.Message.LookApiUnownedBackground,所選的背景並非你所擁有。
-Feature.Avatar.Message.LookApiUnownedEmote,所選的動作並非你所擁有。
 Feature.Avatar.Message.LooksAvatarSaved,你可以在自訂項目中隨時編輯虛擬人偶名稱
 Feature.Avatar.Message.LooksCharacterSaved,您可以在自訂中隨時編輯角色名稱
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,網路錯誤，請稍後再試一次
@@ -2736,8 +2731,6 @@ Feature.Build.Label.DeveloperProducts,
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,易於閱讀的結果
 Feature.Build.Label.Error,
-Feature.Build.Label.FileSizeKb,{number} KB
-Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,免費
 Feature.Build.Label.FreeBuildUsage,免費組建使用量
@@ -2937,10 +2930,6 @@ Feature.Build.Message.ExpandAudience,在創作者中心擴大你的受眾資格
 Feature.Build.Message.ExperiencesLoadFailed,無法載入體驗
 Feature.Build.Message.FailedTitle,{TITLE}失敗
 Feature.Build.Message.FailedWithTitle,失敗：{TITLE}
-Feature.Build.Message.FilePickerGenericError,
-Feature.Build.Message.FileTypesNotSupported,部分檔案無法新增。請嘗試其他檔案類型。
-Feature.Build.Message.FilesExceedSizeLimit,一或多個檔案超過 {size} 的上限。
-Feature.Build.Message.FilesTruncated,我們已新增 {count} 個檔案。請在下一則訊息中新增其餘檔案。
 Feature.Build.Message.FinishedTitle,{TITLE}完成
 Feature.Build.Message.FriendsLoadFailed,無法載入好友，請再試一次。
 Feature.Build.Message.GameNotCreated,無法建立遊戲，請再試一次。
@@ -2948,9 +2937,7 @@ Feature.Build.Message.GamePublishFailed,無法發佈遊戲，請再試一次。
 Feature.Build.Message.GameShared,已分享遊戲
 Feature.Build.Message.GameSharedWith,遊戲已分享給 {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,{DISPLAY_NAME}，你好：
-Feature.Build.Message.ImageModRejected,部分圖片違反我們的規定，因此無法新增。
 Feature.Build.Message.ImageUploadFailed,無法上傳圖片，請再試一次。
-Feature.Build.Message.ImagesTruncated,我們已新增 {count} 張圖片。請在下一則訊息中新增其餘圖片。
 Feature.Build.Message.InvalidMessage,你的訊息發生錯誤。請編輯後再試一次。
 Feature.Build.Message.InvitesLoadFailed,無法載入邀請
 Feature.Build.Message.LimitBelowSpend,你今日已花費 {ALREADY_SPENT} Robux。請設定一個至少達到該金額的上限。
@@ -4620,7 +4607,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,還有更多美好時光可供�
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,美好時光已刪除
-Feature.Moments.Label.PostFeedbackModeratedBadge,已移除
+Feature.Moments.Label.PostFeedbackModeratedBadge,已受到審核
 Feature.Moments.Label.PostFeedbackPostingBadge,張貼中…
 Feature.Moments.Label.PostFeedbackPostingBody,這可能需要一點時間
 Feature.Moments.Label.PostFeedbackPostingSnackbar,正在張貼你的「美好時光」，請將 App 保持開啟，我們會通知你
@@ -5909,7 +5896,6 @@ Feature.UniversalShareSheet.Response.SharedMessage,訊息已傳送
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} 和另外 {N} 人
 Feature.UserLibrary.Label.Library,收藏庫
-Feature.UserLibrary.Response.RefreshFailed,無法重新整理
 Feature.VIPServer.Message.TooManyFreeServersOnGame,無法在此遊戲擁有更多免費私人伺服器。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,無法啟用更多免費私人伺服器，請先停用其他伺服器。
 Feature.VerificationUpsell.Action.AddPhone,
@@ -6294,7 +6280,7 @@ Notifications.DesktopPushNotificationPrompts.Heading.EnablePrompt,在背景中�
 Notifications.DesktopPushNotificationPrompts.Heading.SystemTrayPrompt,一鍵使用 Roblox
 Notifications.DesktopPushNotificationPrompts.Label.GetNotifications,接收通知
 Notifications.Moments.Body.MomentPostFailed,發生錯誤，請稍後再試
-Notifications.Moments.Body.MomentPostModerated,你張貼的美好時光違反了我們的社群規範
+Notifications.Moments.Body.MomentPostModerated,
 Notifications.Moments.Body.MomentPostSuccess,其他人現在可以觀看並對其做出回應
 Notifications.Moments.Title.MomentPostFailed,「美好時光」未張貼
 Notifications.Moments.Title.MomentPostModerated,

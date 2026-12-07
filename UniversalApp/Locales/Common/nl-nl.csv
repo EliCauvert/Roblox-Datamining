@@ -2284,11 +2284,6 @@ Feature.Avatar.Message.LCSortUnequipBody,Wil je het item niet meer gebruiken?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Geen gelaagde make-upitems gebruikt. Gebruik een item om te bewerken.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Je hebt je aanpassingen niet toegepast. Weet je zeker dat je wilt afsluiten?
 Feature.Avatar.Message.LeavingComposerWithoutSave,"De wijzigingen die je hebt aangebracht, worden niet opgeslagen als je stopt."
-Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Je kunt slechts één emote en één achtergrond selecteren.
-Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Een of meer items in je avatar zijn niet openbaar beschikbaar.
-Feature.Avatar.Message.LookApiPlusIneligibleBackground,Voor de geselecteerde achtergrond is Roblox Plus vereist.
-Feature.Avatar.Message.LookApiUnownedBackground,Je bent niet de eigenaar van de geselecteerde achtergrond.
-Feature.Avatar.Message.LookApiUnownedEmote,Je bent niet de eigenaar van de geselecteerde emote.
 Feature.Avatar.Message.LooksAvatarSaved,Je kunt de naam van je avatar altijd bewerken in Aanpassen
 Feature.Avatar.Message.LooksCharacterSaved,Je kunt de naam van je personage altijd bewerken in Aanpassen
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,Netwerkfout. Probeer het later opnieuw
@@ -2719,8 +2714,6 @@ Feature.Build.Label.DeveloperProducts,Ontwikkelaarsproducten
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,Eenvoudig te lezen resultaten
 Feature.Build.Label.Error,
-Feature.Build.Label.FileSizeKb,{number} KB
-Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Gratis
 Feature.Build.Label.FreeBuildUsage,Gratis Build-tegoed
@@ -2920,10 +2913,6 @@ Feature.Build.Message.ExpandAudience,Breid je geschiktheid voor doelgroepen uit 
 Feature.Build.Message.ExperiencesLoadFailed,Kan ervaringen niet laden
 Feature.Build.Message.FailedTitle,{TITLE} mislukt
 Feature.Build.Message.FailedWithTitle,Mislukt: {TITLE}
-Feature.Build.Message.FilePickerGenericError,
-Feature.Build.Message.FileTypesNotSupported,Sommige bestanden kunnen niet worden toegevoegd. Probeer een ander bestandstype.
-Feature.Build.Message.FilesExceedSizeLimit,Een of meer bestanden overschrijden de limiet van {size}.
-Feature.Build.Message.FilesTruncated,We hebben {count} bestanden toegevoegd. Voeg de rest toe in je volgende bericht.
 Feature.Build.Message.FinishedTitle,{TITLE} voltooid
 Feature.Build.Message.FriendsLoadFailed,Kan je vrienden niet laden. Probeer het nog een keer.
 Feature.Build.Message.GameNotCreated,Je spel is niet gemaakt. Probeer het nog een keer.
@@ -2931,9 +2920,7 @@ Feature.Build.Message.GamePublishFailed,Je spel kon niet worden gepubliceerd. Pr
 Feature.Build.Message.GameShared,Spel gedeeld
 Feature.Build.Message.GameSharedWith,Spel gedeeld met {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"Hallo, {DISPLAY_NAME}"
-Feature.Build.Message.ImageModRejected,Sommige afbeeldingen zijn in strijd met onze regels en kunnen niet worden toegevoegd.
 Feature.Build.Message.ImageUploadFailed,Je afbeeldingen konden niet worden geüpload. Probeer het nog een keer.
-Feature.Build.Message.ImagesTruncated,We hebben {count} afbeeldingen toegevoegd. Voeg de rest toe in je volgende bericht.
 Feature.Build.Message.InvalidMessage,Er is iets misgegaan met je bericht. Bewerk het en probeer het nog een keer.
 Feature.Build.Message.InvitesLoadFailed,Kan uitnodigingen niet laden
 Feature.Build.Message.LimitBelowSpend,Je hebt vandaag al {ALREADY_SPENT} Robux uitgegeven. Stel een limiet in die ten minste even hoog is.
@@ -4603,7 +4590,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,Er zijn meer momenten om te beki
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment verwijderd
-Feature.Moments.Label.PostFeedbackModeratedBadge,
+Feature.Moments.Label.PostFeedbackModeratedBadge,Gemodereerd
 Feature.Moments.Label.PostFeedbackPostingBadge,Bezig met posten...
 Feature.Moments.Label.PostFeedbackPostingBody,Dit kan een minuut duren
 Feature.Moments.Label.PostFeedbackPostingSnackbar,"Je moment wordt gepost. Houd de app open, we houden je op de hoogte."
@@ -5649,7 +5636,7 @@ Feature.SettingsHub.Description.QRCodeCameraPermissionIOS,Geef Roblox toegang to
 Feature.SettingsHub.Label.FriendsListLoadErrorMessage,Kan vrienden niet laden. Probeer het later opnieuw.
 Feature.SettingsHub.Label.InviteSearchNoResults,
 Feature.SettingsHub.Label.Invited,Uitgenodigd
-Feature.SettingsHub.Label.Moderated,Gemodereerd
+Feature.SettingsHub.Label.Moderated,
 Feature.SettingsHub.Label.NoFriendsPageMessage,"Voeg vrienden toe, zodat jullie samen kunnen verkennen."
 Feature.SettingsHub.Label.NoFriendsScreen,"Maak vrienden, zodat je ze kunt uitnodigen om met je mee te doen!"
 Feature.SettingsHub.Label.ReportComment,Help ons in je eigen woorden te begrijpen wat er mis is gegaan.
@@ -5892,7 +5879,6 @@ Feature.UniversalShareSheet.Response.SharedMessage,Bericht is verzonden
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Berichten zijn verzonden
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} anderen
 Feature.UserLibrary.Label.Library,
-Feature.UserLibrary.Response.RefreshFailed,Kon niet vernieuwen
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Je kunt niet nog meer gratis privéservers hebben voor deze game.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Je kunt niet meer actieve gratis privéservers hebben. Deactiveer eerst een aantal andere servers.
 Feature.VerificationUpsell.Action.AddPhone,
@@ -6277,7 +6263,7 @@ Notifications.DesktopPushNotificationPrompts.Heading.EnablePrompt,Verbonden blij
 Notifications.DesktopPushNotificationPrompts.Heading.SystemTrayPrompt,Roblox is altijd maar één klik verwijderd
 Notifications.DesktopPushNotificationPrompts.Label.GetNotifications,Meldingen ontvangen
 Notifications.Moments.Body.MomentPostFailed,
-Notifications.Moments.Body.MomentPostModerated,"Het moment dat je hebt gepost, heeft de regels van onze community overtreden"
+Notifications.Moments.Body.MomentPostModerated,
 Notifications.Moments.Body.MomentPostSuccess,Anderen kunnen het nu bekijken en erop reageren
 Notifications.Moments.Title.MomentPostFailed,Moment is niet gepost
 Notifications.Moments.Title.MomentPostModerated,
