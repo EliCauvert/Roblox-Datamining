@@ -1,6 +1,6 @@
-# com.roblox.client 2.749.1425 - sha1, size, path of every file in the base APK
+# com.roblox.client 2.749.1427 - sha1, size, path of every file in the base APK
 5c8db91259046a01739ee8cb7df4ad481c9f219f          58  age-signals.properties
-608bfb783c759e31b83888efda83cae6dafa92c8       59812  AndroidManifest.xml
+6de6a06bdfd8207b1b10ceb5310f31d5fc9eaa01       59792  AndroidManifest.xml
 77864ff11b465b5f9376f818734ed5cfed83d721        5609  assets/android/fonts/font-mappings.json
 2510af97b31154979e0e9269c915c3c0b7e375c2     1584287  assets/android/shared_compression_dictionaries/a2efd5754a08f408724fb4ddddc139a9ece835ccb7fd620517255ab955187eee.dict
 36635a43d969f12183c3a515720feeaf4ee4396f        8915  assets/android/terrain/materials.json
@@ -458,7 +458,7 @@ baccf2d66434d822c0e09f3deb97d8ab9fac3932         370  assets/content/textures/ui
 8c225cb8145cb0dbc263ad8e0827e32c8cc2e64b        1533  assets/content/textures/ui/VoiceChat/SpeakerDark/Unmuted40@3x.png
 e1e1e4f7ddfcd72c14fa06d840b3d4126eee583a        1486  assets/content/textures/ui/VoiceChat/SpeakerDark/Unmuted60@3x.png
 6a7cd5de9b04ddc15a0d240b7d0be1db21fa10c8        1446  assets/content/textures/ui/VoiceChat/SpeakerDark/Unmuted80@3x.png
-4163d834adace1d48db3a3dd00e14cf37327044a       16611  assets/dexopt/baseline.prof
+3aec03026d92d5af2933f457b85796ba722b510b       16611  assets/dexopt/baseline.prof
 30006f949a6e27e576c5e3871985006211a1c3da        2388  assets/dexopt/baseline.profm
 b7e5e0735829d5353f853e02311677edace4d995         475  assets/ExtraContent/LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json
 7d9b56adb100b38616bc2e27be9ac1161eedfd07      233540  assets/ExtraContent/LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/Font/BuilderIcons-Filled.ttf
@@ -522,12 +522,12 @@ fbc32d91dbf6f0be4bba49d349f9ab69cd016463        7594  assets/ExtraContent/LuaPac
 0ae7f9a31274c7845144250b48b552d1b053e35f      140977  assets/ExtraContent/LuaPackages/Packages/_Index/FoundationImages/FoundationImages/SpriteSheets/img_set_3x_9.png
 58daf2b09d3b482ad0cfb3f7f127c34af3c539c0       62028  assets/ExtraContent/models/AccessoryAdjustment/Ring.rbxm
 91341f298cfa7cddacc00b92ff78a3b89bbf1e0d        5220  assets/ExtraContent/models/AvatarContextMenu/AvatarContextArrow.rbxm
-a5b50b8766c7f101cf7af1d62f7735124477b813      371826  assets/ExtraContent/models/CrossExpVoiceDataModelPatch/CrossExpVoiceDataModelPatch.rbxm
-6307b08365f0b9751652700ca0a6ead831472490    15713897  assets/ExtraContent/models/InExperience/InExperience.rbxm
-e4076ec31ea860738eabbe43a023844a6d644ff2         128  assets/ExtraContent/models/InExperience/InExperience_checksum
+4c19b9f0f9b27c22ec7fbab7d4ef198e11c3edc1      371836  assets/ExtraContent/models/CrossExpVoiceDataModelPatch/CrossExpVoiceDataModelPatch.rbxm
+a7d08b05459770cd19ece7e9374ff0ff61c32887    15714060  assets/ExtraContent/models/InExperience/InExperience.rbxm
+bfee1b303fe2663b04672b5b3a07b2d95443607f         128  assets/ExtraContent/models/InExperience/InExperience_checksum
 984b16bb3950c2c4c37493121b6fe214f59a8db4        2619  assets/ExtraContent/models/Licenses/Licenses.rbxm
-6b2c3fde71805ea84428d683b66ed2a345d55891    14242730  assets/ExtraContent/models/UniversalApp/UniversalApp.rbxm
-855adc52d49c96c89b14ad7d7e7d4328c9d27660         128  assets/ExtraContent/models/UniversalApp/UniversalApp_checksum
+3bb2581b554106ea4349bff5d272ff250bbc28b6    14242634  assets/ExtraContent/models/UniversalApp/UniversalApp.rbxm
+3d8e3d0e852d889326d0caa24c6d8b866b82200d         128  assets/ExtraContent/models/UniversalApp/UniversalApp_checksum
 10166de4bcfc62bebb7f535ff8ea12fce894539b       54159  assets/ExtraContent/places/AbuseReportingTest.rbxl
 8d95af46041f6237b928438ac4cce5fd510e9735      129262  assets/ExtraContent/places/Maquettes.rbxl
 54041f3e1fef6e93bd3babc28a2fdb07141d4709      147973  assets/ExtraContent/places/Mobile.rbxl
@@ -609,7 +609,7 @@ f77d3814bd7742960845509e1bae747832191bef    20919623  assets/shaders/shaders_vul
 15b627024229acd2ed2f1b181c16353ae92c5e6c          84  barcode-scanning-common.properties
 fd74119d014b6760af3f1dcd870658d09a335cd9          50  billing.properties
 7cef6d86e540aa9b7ceba2941fef06f24a702bd9     9045340  classes.dex
-51a8f77f404d2b5272574e77fd4d45975374a76e     6234192  classes2.dex
+c3996c8e55dfbead609c6e01b9a20911e7cef677     6234192  classes2.dex
 c3ef95d10533ef6cfd43e932fe7bc90bbc5dc71a     6778756  classes3.dex
 daf2a6bab797f95ca1b9ec27528a578da42e5787        2982  client_analytics.proto
 b1ba0e64a338a4f6254b5f65d175384dcab17745       24470  com/withpersona/sdk2/commonmark/internal/util/entities.txt
@@ -639,8 +639,7 @@ eb56004bb7c9db2ed8fec6ed92fcce6457445867         626  kotlin-tooling-metadata.js
 095e1695040c0c196424b358474c4a8198ca3ac9        7112  lib/arm64-v8a/libdatastore_shared_counter.so
 6c821e3c738a29f775b94b3b5e5432a43d4126e7       32544  lib/arm64-v8a/libimage_processing_util_jni.so
 5cb3f67133b648bce38f6dd926100ca15d25e9bc      394112  lib/arm64-v8a/librenderscript-toolkit.so
-d7a82657b57cd1d06e2067d72b86f75ccda00fad   104220616  lib/arm64-v8a/libroblox.so
-1787cab2505347da7bfbe4ddef33d04dc172d0fb    11069184  lib/arm64-v8a/librobloxwebrtc.so
+8d1e6a520b3b6c2e9d8bc1e79b91f97fa6c00b0f   109901824  lib/arm64-v8a/libroblox.so
 568b660b03845e6055cd30f38c4de2e6293333ca        4896  lib/arm64-v8a/libsurface_util_jni.so
 4fd117d5afeed2a6b2eabaaf104693560bfeae6b        5104  lib/arm64-v8a/libtrampoline.so
 94da02c5c947d60c707fa1cefb6b973387a55935      603960  lib/arm64-v8a/libzstd-jni-1.5.7-6.so
@@ -648,8 +647,7 @@ a48b96fc4b999cdcacd4edff9447921c4b83f893     4306848  lib/armeabi-v7a/libbacktra
 ca604b32d2f5c5492ce25c2425854108b90dde76        4416  lib/armeabi-v7a/libdatastore_shared_counter.so
 0d424320758819f532b2b4c1d9a37a8f70c232e0       24448  lib/armeabi-v7a/libimage_processing_util_jni.so
 059fb1808e48144f14a0a5ebaecd807f3ae3bae6      247064  lib/armeabi-v7a/librenderscript-toolkit.so
-210bf0ebe214a372445e3869ef587f24db6fe24b    69688872  lib/armeabi-v7a/libroblox.so
-6daf5dea1bac2a27a982e1f36604ac79b8cf9a35     8267296  lib/armeabi-v7a/librobloxwebrtc.so
+1b19e0e6819630fccaa291e66501021090802b23    73496772  lib/armeabi-v7a/libroblox.so
 d2a813a74e98066ad52b917cd916a9fe655e52ac        3460  lib/armeabi-v7a/libsurface_util_jni.so
 2968cabcec626b37e55f048938a150151f508838        3664  lib/armeabi-v7a/libtrampoline.so
 72ddfa32085845740db38813f55c9b9526d12054      478512  lib/armeabi-v7a/libzstd-jni-1.5.7-6.so
@@ -657,8 +655,7 @@ c253f4a04024965359d6d03e646384c5f7da090a     5896832  lib/x86_64/libbacktrace-na
 6e8d46c22391ca5c17c5f0d9f6de4ed8ca3c5be6        6224  lib/x86_64/libdatastore_shared_counter.so
 0520b75db7d17e5408b9b82a473d394311f4ab27       49496  lib/x86_64/libimage_processing_util_jni.so
 d06eea03b027ffef6a79321d7697cd09bf863ace      384952  lib/x86_64/librenderscript-toolkit.so
-d9a44dcc00bba93565a42d04d40c5577731ff720   113312840  lib/x86_64/libroblox.so
-00d9cc4f6cd84d0dfd19d5190feeb4957f04cc47    12579952  lib/x86_64/librobloxwebrtc.so
+51068fb66a4713a57f70af66e39ad8e71459edde   119325568  lib/x86_64/libroblox.so
 dac9e14f078108df45d72b23980d0218bcfffec2        4912  lib/x86_64/libsurface_util_jni.so
 06eecb58169b06fe1b2cd20e73a986f2273776b3        4920  lib/x86_64/libtrampoline.so
 3d342b8c502d67dc7896aa1e411d3993f51f6473      726088  lib/x86_64/libzstd-jni-1.5.7-6.so

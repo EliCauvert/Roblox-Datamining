@@ -16,7 +16,7 @@
 :isolate
 :personaIsolate
 16
-2.749.1425
+2.749.1427
 9.0.0
 action
 activity
@@ -120,7 +120,7 @@ application
 authorities
 autoVerify
 backend:com.google.android.datatransport.cct.CctBackendFactory
-base,personasdk,webrtcsdk
+base,personasdk
 ca-app-pub-6934957019599250~2990093015
 category
 cct
