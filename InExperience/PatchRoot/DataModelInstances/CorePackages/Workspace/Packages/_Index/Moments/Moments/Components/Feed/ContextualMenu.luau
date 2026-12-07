@@ -50,6 +50,8 @@ local MomentsReportButtonAnalytics = game:DefineFastFlag("MomentsReportButtonAna
 local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
 local FFlagMomentsPersonalizedRecommendationsEntryPointModule = require(Moments.Flags.FFlagMomentsPersonalizedRecommendationsEntryPoint)
 local FFlagMomentsCreatorAnalyticsModule = require(Moments.Flags.FFlagMomentsCreatorAnalytics)
+local FFlagMomentsStatsDeepLink = SharedFlagsModule.FFlagMomentsStatsDeepLink
+local UseStatsDeepLinkPostInsightsModule = require(Moments.Components.PostInsights.useStatsDeepLinkPostInsights)
 local FFlagMomentsRecommendationContentTypeModule = require(Moments.Flags.FFlagMomentsRecommendationContentType)
 local GetPostInsightsPageStoreModule = require(Moments.Components.PostInsights.getPostInsightsPageStore)
 local PostInsightsStringsModule = require(Moments.Components.PostInsights.postInsightsStrings)
@@ -140,7 +142,7 @@ local function useContextualMenuFocusNavigation(IsFocusable, IsDisabled, Callbac
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), FFlagMomentsCreatorAnalyticsModule (copy), PostInsightsStringsModule (copy), FFlagMomentsPersonalizedRecommendationsEntryPointModule (copy), Frozen (copy), UseFeedFunction (copy), SignalsReactModule (copy), GetMomentsCapabilitiesFunction (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsServeEDPVideos (copy), UseMomentsHostFunction (copy), UseToggleStateFunction (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), useContextualMenuFocusNavigation (copy), ReactModule (copy), FFlagMomentsOverflowButtonAnalyticsModule (copy), MakeFeedActionFieldsModule (copy), LocalPlayer (copy), FireAnalyticsEventFunction (copy), EventNames (copy), UseMomentsSessionFunction (copy), GetMomentsPreferencesStoreModule (copy), GetModeratedItemsStoreModule (copy), GetToastStoreModule (copy), CheckDebugAccessModule (copy), ReportMomentModule (copy), MakeRecommendationAttributionModule (copy), FFlagMomentsRecommendationContentTypeModule (copy), SignalActionTypeModule (copy), MomentsReportButtonAnalytics (copy), ReportMomentsEngagementFunction (copy), GetPostFeedItemIdModule (copy), ReportModalCovering (copy), GetFFlagMomentsCoachmarkPersistenceFunction (copy), DismissPostInsightsCoachmarkModule (copy), GetPostInsightsPageStoreModule (copy), Parent (copy), AccountSettingsCoveringModule (copy), RecommendationSource (copy), FoundationModule (copy), FFlagMomentsOptimisticProfilePending (copy), Menu (copy), MomentsUseSmallOverflowMenu (copy), IconButton (copy), ThreeDotsVertical (copy), PostInsightsCoachmarkModule (copy), ReportMomentDialogModule (copy), IpReportConfirmationDialogModule (copy), Moments (copy), View (copy), SpeakerSlash (copy), Speaker (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), FFlagMomentsCreatorAnalyticsModule (copy), PostInsightsStringsModule (copy), FFlagMomentsPersonalizedRecommendationsEntryPointModule (copy), Frozen (copy), UseFeedFunction (copy), SignalsReactModule (copy), GetMomentsCapabilitiesFunction (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsServeEDPVideos (copy), UseMomentsHostFunction (copy), UseToggleStateFunction (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), useContextualMenuFocusNavigation (copy), ReactModule (copy), FFlagMomentsOverflowButtonAnalyticsModule (copy), MakeFeedActionFieldsModule (copy), LocalPlayer (copy), FireAnalyticsEventFunction (copy), EventNames (copy), UseMomentsSessionFunction (copy), GetMomentsPreferencesStoreModule (copy), GetModeratedItemsStoreModule (copy), GetToastStoreModule (copy), CheckDebugAccessModule (copy), ReportMomentModule (copy), MakeRecommendationAttributionModule (copy), FFlagMomentsRecommendationContentTypeModule (copy), SignalActionTypeModule (copy), MomentsReportButtonAnalytics (copy), ReportMomentsEngagementFunction (copy), GetPostFeedItemIdModule (copy), ReportModalCovering (copy), GetFFlagMomentsCoachmarkPersistenceFunction (copy), DismissPostInsightsCoachmarkModule (copy), GetPostInsightsPageStoreModule (copy), FFlagMomentsStatsDeepLink (copy), UseStatsDeepLinkPostInsightsModule (copy), RecommendationSource (copy), Parent (copy), AccountSettingsCoveringModule (copy), FoundationModule (copy), FFlagMomentsOptimisticProfilePending (copy), Menu (copy), MomentsUseSmallOverflowMenu (copy), IconButton (copy), ThreeDotsVertical (copy), PostInsightsCoachmarkModule (copy), ReportMomentDialogModule (copy), IpReportConfirmationDialogModule (copy), Moments (copy), View (copy), SpeakerSlash (copy), Speaker (copy)
 	local UseLocalizationResult = UseLocalizationFunction(config)
 	local Analytics = if FFlagMomentsCreatorAnalyticsModule then UseLocalizationFunction(PostInsightsStringsModule.MENU_KEYS).analytics else ""
 	local Label = if FFlagMomentsPersonalizedRecommendationsEntryPointModule then UseLocalizationFunction(Frozen).label else ""
@@ -264,7 +266,7 @@ return function(p1)
 		local v5 = nil
 		
 		if not p4 then
-			v3, v4, v124 = pcall(function()
+			v3, v4, v126 = pcall(function()
 				-- upvalues: ReportMomentModule (upval), p1 (upval), p2 (copy)
 				return ReportMomentModule(p1.moment.recommendationMetadata.feedItemId, p2):await()
 			end)
@@ -382,6 +384,10 @@ return function(p1)
 			GetPostInsightsPageStoreModule(false).open({ moment = p1.moment, momentStore = p1.momentStore })
 		end
 	end, { p1.moment, p1.momentStore or false, CloseMenuFunction }) else nil
+	
+	if FFlagMomentsStatsDeepLink then
+		UseStatsDeepLinkPostInsightsModule(p1.moment, p1.momentStore, FFlagMomentsCreatorAnalyticsModule and (p1.momentStore ~= nil and (p1.moment.creatorId == (if LocalPlayer then LocalPlayer.UserId else nil) and (UseFeedResult.recommendationSource == RecommendationSource.Profile and UseFeedResult.isPlaybackActive))))
+	end
 	local UseResult12 = if FFlagMomentsPersonalizedRecommendationsEntryPointModule then ReactModule.useCallback(function()
 		-- upvalues: CloseMenuFunction (ref), p1 (copy), MakeFeedActionFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval), Parent (upval), AccountSettingsCoveringModule (upval)
 		CloseMenuFunction()
@@ -527,8 +533,8 @@ return function(p1)
 		onClose = UseResult8,
 		onSubmitReport = UseResult6
 	})
-	local Element2 = if UseStateResult1 then ReactModule.createElement(IpReportConfirmationDialogModule, { reportCode = ReportCode, onClose = UseResult9 }) else nil
-	local Element3 = if FFlagMomentsServeEDPVideos and v1 then ReactModule.createElement(require(Moments.Components.Feed.EdpVideoIpReportDialog), { onCancel = Callback, onContinue = UseResult1 }) else nil
+	local Element11 = if UseStateResult1 then ReactModule.createElement(IpReportConfirmationDialogModule, { reportCode = ReportCode, onClose = UseResult9 }) else nil
+	local Element2 = if FFlagMomentsServeEDPVideos and v1 then ReactModule.createElement(require(Moments.Components.Feed.EdpVideoIpReportDialog), { onCancel = Callback, onContinue = UseResult1 }) else nil
 	
 	return if p1.isFeedMuteEnabled then ReactModule.createElement(View, {
 		tag = "col align-x-right auto-xy",
@@ -548,15 +554,15 @@ return function(p1)
 			ContextMenuPopover = Element
 		}),
 		ReportDialog = Element1,
-		IpConfirmationDialog = Element2,
-		EdpVideoIpReportDialog = if FFlagMomentsServeEDPVideos then Element3 else nil
+		IpConfirmationDialog = Element11,
+		EdpVideoIpReportDialog = if FFlagMomentsServeEDPVideos then Element2 else nil
 	}) else ReactModule.createElement(View, {
 		tag = "col align-x-center auto-xy",
 		LayoutOrder = p1.layoutOrder
 	}, {
 		ContextMenuPopover = Element,
 		ReportDialog = Element1,
-		IpConfirmationDialog = Element2,
-		EdpVideoIpReportDialog = if FFlagMomentsServeEDPVideos then Element3 else nil
+		IpConfirmationDialog = Element11,
+		EdpVideoIpReportDialog = if FFlagMomentsServeEDPVideos then Element2 else nil
 	})
 end

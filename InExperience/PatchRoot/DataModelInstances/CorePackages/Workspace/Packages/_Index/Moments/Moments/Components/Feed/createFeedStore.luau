@@ -6,10 +6,12 @@ local SignalsExperimentalModule = require(Parent.SignalsExperimental)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagMomentsOptimisticProfilePending = SharedFlagsModule.FFlagMomentsOptimisticProfilePending
 local FFlagMomentsDeferAvatarPostsHydration = SharedFlagsModule.FFlagMomentsDeferAvatarPostsHydration
+local FFlagMomentsStatsDeepLink = SharedFlagsModule.FFlagMomentsStatsDeepLink
 local CreatePendingFeedOverlayModule = require(script.Parent.createPendingFeedOverlay)
 local GetDeletedMomentsStoreModule = require(Moments.Stores.GetDeletedMomentsStore)
 local FFlagMomentsParentTimeLimit = MomentsCommonModule.Flags.FFlagMomentsParentTimeLimit
 local Analytics = MomentsCommonModule.Analytics
+local RecommendationSource = MomentsCommonModule.Analytics.RecommendationSource
 local MomentsSurfaceLoadManager = MomentsCommonModule.Performance.MomentsSurfaceLoadManager
 local _ = require(script.Parent.FeedTypes)
 local CreatePagerStoreModule = require(Moments.Components.VerticalPager.createPagerStore)
@@ -29,19 +31,20 @@ local function _(p1): boolean
 end
 
 return function(p1, Callback, p2, p3, p4)
-	-- upvalues: CreatePagerStoreModule (copy), FFlagMomentsOptimisticProfilePending (copy), CreatePendingFeedOverlayModule (copy), CreateSignalFunction (copy), Analytics (copy), FFlagMomentsParentTimeLimit (copy), config1 (copy), config2 (copy), SignalsExperimentalModule (copy), FFlagMomentsFixTappedMomentIndexModule (copy), config (copy), MomentsSurfaceLoadManager (copy), Parent (copy), FFlagMomentsModeratedMomentPageModule (copy), isTerminalPage (copy), SignalsModule (copy), GetDeletedMomentsStoreModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy)
+	-- upvalues: CreatePagerStoreModule (copy), FFlagMomentsOptimisticProfilePending (copy), CreatePendingFeedOverlayModule (copy), CreateSignalFunction (copy), Analytics (copy), FFlagMomentsParentTimeLimit (copy), config1 (copy), config2 (copy), SignalsExperimentalModule (copy), FFlagMomentsStatsDeepLink (copy), FFlagMomentsFixTappedMomentIndexModule (copy), config (copy), MomentsSurfaceLoadManager (copy), Parent (copy), RecommendationSource (copy), FFlagMomentsModeratedMomentPageModule (copy), isTerminalPage (copy), SignalsModule (copy), GetDeletedMomentsStoreModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy)
 	local IsEndsWithCaughtUp = p1.endsWithCaughtUp == true
 	local PagerStoreModule = CreatePagerStoreModule()
 	local PendingFeedOverlayModule = if FFlagMomentsOptimisticProfilePending and p1.getPendingItems ~= nil then CreatePendingFeedOverlayModule() else nil
 	local Callback1 = nil
 	local Flag = false
+	local InitialMomentId = nil
 	local Signal, Signal2 = CreateSignalFunction(nil)
 	local Loading, Loading2 = CreateSignalFunction("Loading")
 	local Status = "Loading"
 	local Signal1, Signal2_1 = CreateSignalFunction(nil)
 	local Signal3, Signal2_2 = CreateSignalFunction(true)
 	local Signal4, Signal2_3 = CreateSignalFunction(false)
-	local RecommendationSource = p1.recommendationSource or "Unknown"
+	local RecommendationSource1 = p1.recommendationSource or "Unknown"
 	local NextCursor = nil
 	local Flag1 = false
 	local Flag2 = false
@@ -69,7 +72,7 @@ return function(p1, Callback, p2, p3, p4)
 	end
 	
 	local function dedupeAndTrack(Items)
-		-- upvalues: Callback (copy), t (ref), Analytics (upval), RecommendationSource (copy)
+		-- upvalues: Callback (copy), t (ref), Analytics (upval), RecommendationSource1 (copy)
 		if Callback == nil then
 			return Items
 		end
@@ -79,13 +82,13 @@ return function(p1, Callback, p2, p3, p4)
 			local Success, Result = pcall(Callback, item)
 			
 			if not Success then
-				Analytics.reportMomentsFeedItemFiltered("malformed", RecommendationSource)
+				Analytics.reportMomentsFeedItemFiltered("malformed", RecommendationSource1)
 				continue
 			end
 			if Result == nil or Result == "" then
 				table.insert(List, item)
 			elseif t[Result] then
-				Analytics.reportMomentsFeedItemFiltered("duplicate", RecommendationSource)
+				Analytics.reportMomentsFeedItemFiltered("duplicate", RecommendationSource1)
 			else
 				t[Result] = true
 				table.insert(List, item)
@@ -289,10 +292,14 @@ return function(p1, Callback, p2, p3, p4)
 	end
 	
 	local function isInitialMoment(p5): boolean
-		-- upvalues: p1 (copy), PendingFeedOverlayModule (copy)
-		local InitialMomentId = p1.initialMomentId
-		
-		return InitialMomentId ~= nil and (p5.kind == "moment" or p5.kind == "avatarMoment") and (p5.moment.momentId == InitialMomentId or PendingFeedOverlayModule ~= nil and PendingFeedOverlayModule.identity(p5) == InitialMomentId)
+		-- upvalues: FFlagMomentsStatsDeepLink (upval), InitialMomentId (ref), p1 (copy), PendingFeedOverlayModule (copy)
+		if FFlagMomentsStatsDeepLink and InitialMomentId ~= nil and (p5.kind == "moment" or p5.kind == "avatarMoment") and p5.moment.momentId == InitialMomentId then
+			return true
+		else
+			local InitialMomentId1 = p1.initialMomentId
+			
+			return InitialMomentId1 ~= nil and (p5.kind == "moment" or p5.kind == "avatarMoment") and (p5.moment.momentId == InitialMomentId1 or PendingFeedOverlayModule ~= nil and PendingFeedOverlayModule.identity(p5) == InitialMomentId1)
+		end
 	end
 	
 	local _ = function(p5)
@@ -310,7 +317,7 @@ return function(p1, Callback, p2, p3, p4)
 	end
 	
 	local function runFetch(IsCountMatch, p5)
-		-- upvalues: Flag2 (ref), Signal3 (copy), FFlagMomentsParentTimeLimit (upval), Flag3 (ref), Count (ref), Flag1 (ref), Signal2_3 (copy), Analytics (upval), RecommendationSource (copy), Signal2_1 (copy), commitItems (copy), config (upval), PendingFeedOverlayModule (copy), findMomentIndex (copy), p1 (copy), Signal2 (copy), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (ref), PagerStoreModule (copy), Status (ref), Loading2 (copy), v2 (ref), p3 (copy), Signal2_4 (copy), Signal2_5 (ref), Tbl (copy), p2 (copy), MomentsSurfaceLoadManager (upval), SessionGeneration (ref), NextCursor (ref), p4 (copy), Parent (upval), t (ref), dedupeAndTrack (copy), SignalsExperimentalModule (upval), v1 (ref), Signal2_2 (copy), FFlagMomentsModeratedMomentPageModule (upval), IsEndsWithCaughtUp (copy), appendTerminalPage (copy)
+		-- upvalues: Flag2 (ref), Signal3 (copy), FFlagMomentsParentTimeLimit (upval), Flag3 (ref), Count (ref), Flag1 (ref), Signal2_3 (copy), Analytics (upval), RecommendationSource1 (copy), Signal2_1 (copy), commitItems (copy), config (upval), PendingFeedOverlayModule (copy), findMomentIndex (copy), p1 (copy), Signal2 (copy), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (ref), PagerStoreModule (copy), Status (ref), Loading2 (copy), v2 (ref), p3 (copy), Signal2_4 (copy), Signal2_5 (ref), Tbl (copy), p2 (copy), MomentsSurfaceLoadManager (upval), SessionGeneration (ref), NextCursor (ref), p4 (copy), Parent (upval), t (ref), dedupeAndTrack (copy), FFlagMomentsStatsDeepLink (upval), RecommendationSource (upval), InitialMomentId (ref), SignalsExperimentalModule (upval), v1 (ref), Signal2_2 (copy), FFlagMomentsModeratedMomentPageModule (upval), IsEndsWithCaughtUp (copy), appendTerminalPage (copy)
 		if Flag2 then return end
 		if not IsCountMatch and not Signal3(false) then return end
 		if FFlagMomentsParentTimeLimit and Flag3 then return end
@@ -321,7 +328,7 @@ return function(p1, Callback, p2, p3, p4)
 		local SessionGeneration1 = nil
 		
 		if IsCountMatch then
-			Analytics.reportMomentsFeedLoadAttempt(RecommendationSource)
+			Analytics.reportMomentsFeedLoadAttempt(RecommendationSource1)
 			Signal2_1(nil)
 			commitItems({ config })
 			
@@ -373,7 +380,7 @@ return function(p1, Callback, p2, p3, p4)
 				end
 			end
 		else
-			Analytics.reportMomentsFeedLoadMore("attempted", RecommendationSource)
+			Analytics.reportMomentsFeedLoadMore("attempted", RecommendationSource1)
 			
 			if not p5 then
 				PagerStoreModule.addItems({ config })
@@ -401,7 +408,7 @@ return function(p1, Callback, p2, p3, p4)
 		end
 		local NextCursor1 = if IsCountMatch then nil else NextCursor
 		task.spawn(function()
-			-- upvalues: p1 (upval), NextCursor1 (copy), Flag2 (upval), Count1 (copy), Count (upval), Flag1 (upval), p2 (upval), IsCountMatch (copy), SessionGeneration1 (ref), MomentsSurfaceLoadManager (upval), FFlagMomentsParentTimeLimit (upval), p4 (upval), Parent (upval), PendingFeedOverlayModule (upval), commitItems (upval), findMomentIndex (upval), Signal2 (upval), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (upval), PagerStoreModule (upval), Flag3 (upval), Status (upval), Loading2 (upval), Analytics (upval), RecommendationSource (upval), t (upval), dedupeAndTrack (upval), SignalsExperimentalModule (upval), NextCursor (upval), v1 (upval), Signal2_2 (upval), FFlagMomentsModeratedMomentPageModule (upval), p3 (upval), IsEndsWithCaughtUp (upval), appendTerminalPage (upval), Signal2_1 (upval), Signal2_3 (upval)
+			-- upvalues: p1 (upval), NextCursor1 (copy), Flag2 (upval), Count1 (copy), Count (upval), Flag1 (upval), p2 (upval), IsCountMatch (copy), SessionGeneration1 (ref), MomentsSurfaceLoadManager (upval), FFlagMomentsParentTimeLimit (upval), p4 (upval), Parent (upval), PendingFeedOverlayModule (upval), commitItems (upval), findMomentIndex (upval), Signal2 (upval), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (upval), PagerStoreModule (upval), Flag3 (upval), Status (upval), Loading2 (upval), Analytics (upval), RecommendationSource1 (upval), t (upval), dedupeAndTrack (upval), FFlagMomentsStatsDeepLink (upval), RecommendationSource (upval), InitialMomentId (upval), SignalsExperimentalModule (upval), NextCursor (upval), v1 (upval), Signal2_2 (upval), FFlagMomentsModeratedMomentPageModule (upval), p3 (upval), IsEndsWithCaughtUp (upval), appendTerminalPage (upval), Signal2_1 (upval), Signal2_3 (upval)
 			local Success, Result = pcall(p1.fetchAsync, NextCursor1)
 			
 			if Flag2 or Count1 ~= Count then return end
@@ -447,14 +454,14 @@ return function(p1, Callback, p2, p3, p4)
 						if FFlagMomentsParentTimeLimit and Flag3 then
 							Abort = "LimitReached"
 						elseif PendingFeedOverlayModule ~= nil then
-							local Count = 0
+							local v4 = 0
 							
 							for _, value3 in PagerStoreModule.getItems(false) do
 								if value3.kind ~= "skeleton" and (value3.kind ~= "endState" and value3.kind ~= "caughtUp") then
-									Count += 1
+									v4 += 1
 								end
 							end
-							if Count > 0 then
+							if v4 > 0 then
 								Abort = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
 							elseif Status == "Loaded" then
 								Abort = "Empty"
@@ -463,7 +470,7 @@ return function(p1, Callback, p2, p3, p4)
 						Loading2(Abort)
 						Abort = Analytics
 						Abort = Abort.reportMomentsFeedState
-						Abort("failed", RecommendationSource, if Success then "malformedResponse" else "requestFailed")
+						Abort("failed", RecommendationSource1, if Success then "malformedResponse" else "requestFailed")
 						
 						if IsSessionGenerationMatch then
 							Abort = MomentsSurfaceLoadManager
@@ -485,10 +492,10 @@ return function(p1, Callback, p2, p3, p4)
 						Abort(true)
 						Abort = if PagerStoreModule.getCount(false) == 0 then "Empty" else "Loaded"
 						Status = Abort
-						local LoadingMore: string = Status
+						local LoadingMore1: string = Status
 						
 						if FFlagMomentsParentTimeLimit and Flag3 then
-							LoadingMore = "LimitReached"
+							LoadingMore1 = "LimitReached"
 						elseif PendingFeedOverlayModule ~= nil then
 							local Count = 0
 							
@@ -498,15 +505,15 @@ return function(p1, Callback, p2, p3, p4)
 								end
 							end
 							if Count > 0 then
-								LoadingMore = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
+								LoadingMore1 = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
 							elseif Status == "Loaded" then
-								LoadingMore = "Empty"
+								LoadingMore1 = "Empty"
 							end
 						end
-						Loading2(LoadingMore)
+						Loading2(LoadingMore1)
 						Abort = Analytics
 						Abort = Abort.reportMomentsFeedLoadMore
-						Abort("failed", RecommendationSource, if Success then "malformedResponse" else "requestFailed")
+						Abort("failed", RecommendationSource1, if Success then "malformedResponse" else "requestFailed")
 					end
 					return
 				else
@@ -517,24 +524,33 @@ return function(p1, Callback, p2, p3, p4)
 						Abort = dedupeAndTrack(Result1.items)
 						
 						local function commitFirstPage()
-							-- upvalues: commitItems (upval), Abort (ref), PendingFeedOverlayModule (upval), findMomentIndex (upval), p1 (upval), Signal2 (upval), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (upval), PagerStoreModule (upval), Result1 (copy)
+							-- upvalues: commitItems (upval), Abort (ref), PendingFeedOverlayModule (upval), findMomentIndex (upval), p1 (upval), Signal2 (upval), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (upval), PagerStoreModule (upval), Result1 (copy), FFlagMomentsStatsDeepLink (upval), RecommendationSource (upval), InitialMomentId (upval)
 							commitItems(Abort)
 							
 							if PendingFeedOverlayModule ~= nil then
-								local v4 = findMomentIndex(p1.initialMomentId)
-								Signal2(v4)
+								local v5 = findMomentIndex(p1.initialMomentId)
+								Signal2(v5)
 								
-								if FFlagMomentsFixTappedMomentIndexModule and v4 ~= nil and not Flag then
+								if FFlagMomentsFixTappedMomentIndexModule and v5 ~= nil and not Flag then
 									Flag = true
-									PagerStoreModule.goToItem(v4)
+									PagerStoreModule.goToItem(v5)
 								end
 								if FFlagMomentsFixTappedMomentIndexModule then
 									Flag = true
 								end
-								local v5 = findMomentIndex(Result1.initialMomentId)
+								local v6 = findMomentIndex(Result1.initialMomentId)
 								
-								if v5 ~= nil then
-									PagerStoreModule.goToItem(v5)
+								if v6 ~= nil then
+									PagerStoreModule.goToItem(v6)
+								end
+							end
+							if FFlagMomentsStatsDeepLink and Result1.initialMomentId ~= nil and p1.recommendationSource == RecommendationSource.Profile then
+								for i, value in PagerStoreModule.getItems(false) do
+									if (value.kind == "moment" or value.kind == "avatarMoment") and value.moment.momentId == Result1.initialMomentId then
+										InitialMomentId = Result1.initialMomentId
+										PagerStoreModule.goToItem(i)
+										break
+									end
 								end
 							end
 						end
@@ -542,25 +558,7 @@ return function(p1, Callback, p2, p3, p4)
 						if FFlagMomentsFixTappedMomentIndexModule then
 							SignalsExperimentalModule.batch(commitFirstPage)
 						else
-							commitItems(Abort)
-							
-							if PendingFeedOverlayModule ~= nil then
-								local v4 = findMomentIndex(p1.initialMomentId)
-								Signal2(v4)
-								
-								if FFlagMomentsFixTappedMomentIndexModule and v4 ~= nil and not Flag then
-									Flag = true
-									PagerStoreModule.goToItem(v4)
-								end
-								if FFlagMomentsFixTappedMomentIndexModule then
-									Flag = true
-								end
-								local v5 = findMomentIndex(Result1.initialMomentId)
-								
-								if v5 ~= nil then
-									PagerStoreModule.goToItem(v5)
-								end
-							end
+							commitFirstPage()
 						end
 					else
 						Abort = dedupeAndTrack(Result1.items)
@@ -585,14 +583,14 @@ return function(p1, Callback, p2, p3, p4)
 					if FFlagMomentsParentTimeLimit and Flag3 then
 						LoadingMore = "LimitReached"
 					elseif PendingFeedOverlayModule ~= nil then
-						local Count1 = 0
+						local Count = 0
 						
 						for _, value2 in PagerStoreModule.getItems(false) do
 							if value2.kind ~= "skeleton" and (value2.kind ~= "endState" and value2.kind ~= "caughtUp") then
-								Count1 += 1
+								Count += 1
 							end
 						end
-						if Count1 > 0 then
+						if Count > 0 then
 							LoadingMore = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
 						elseif Status == "Loaded" then
 							LoadingMore = "Empty"
@@ -601,7 +599,7 @@ return function(p1, Callback, p2, p3, p4)
 					Loading2(LoadingMore)
 					
 					if IsCountMatch then
-						Analytics.reportMomentsFeedState(if Empty == "Loaded" then "loaded" else "empty", RecommendationSource, nil)
+						Analytics.reportMomentsFeedState(if Empty == "Loaded" then "loaded" else "empty", RecommendationSource1, nil)
 					end
 					if IsSessionGenerationMatch then
 						local CurrentItem = PagerStoreModule.getCurrentItem(false)
@@ -625,12 +623,12 @@ return function(p1, Callback, p2, p3, p4)
 			else
 				if IsCountMatch and PendingFeedOverlayModule ~= nil then
 					commitItems({})
-					local v6 = findMomentIndex(p1.initialMomentId)
-					Signal2(v6)
+					local v7 = findMomentIndex(p1.initialMomentId)
+					Signal2(v7)
 					
-					if FFlagMomentsFixTappedMomentIndexModule and v6 ~= nil and not Flag then
+					if FFlagMomentsFixTappedMomentIndexModule and v7 ~= nil and not Flag then
 						Flag = true
-						PagerStoreModule.goToItem(v6)
+						PagerStoreModule.goToItem(v7)
 					end
 				else
 					local Items = PagerStoreModule.getItems(false)
@@ -664,9 +662,9 @@ return function(p1, Callback, p2, p3, p4)
 				Loading2(LoadingMore)
 				
 				if IsCountMatch then
-					Analytics.reportMomentsFeedState("failed", RecommendationSource, "parentalTimeLimitReached")
+					Analytics.reportMomentsFeedState("failed", RecommendationSource1, "parentalTimeLimitReached")
 				else
-					Analytics.reportMomentsFeedLoadMore("failed", RecommendationSource, "parentalTimeLimitReached")
+					Analytics.reportMomentsFeedLoadMore("failed", RecommendationSource1, "parentalTimeLimitReached")
 				end
 				if IsSessionGenerationMatch then
 					MomentsSurfaceLoadManager.abort("parentalTimeLimitReached")
@@ -681,7 +679,7 @@ return function(p1, Callback, p2, p3, p4)
 	end
 	
 	local function loadMore()
-		-- upvalues: PendingFeedOverlayModule (copy), Count (ref), Signal1 (copy), p3 (copy), Signal5 (copy), Flag1 (ref), Signal4 (copy), Flag2 (ref), Signal3 (copy), FFlagMomentsParentTimeLimit (upval), Flag3 (ref), Signal2_3 (copy), Analytics (upval), RecommendationSource (copy), PagerStoreModule (copy), config (upval), Status (ref), isTerminalPage (upval), Loading2 (copy), NextCursor (ref), p1 (copy), p2 (copy), MomentsSurfaceLoadManager (upval), p4 (copy), Parent (upval), commitItems (copy), findMomentIndex (copy), Signal2 (copy), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (ref), t (ref), dedupeAndTrack (copy), SignalsExperimentalModule (upval), v1 (ref), Signal2_2 (copy), FFlagMomentsModeratedMomentPageModule (upval), IsEndsWithCaughtUp (copy), appendTerminalPage (copy), Signal2_1 (copy)
+		-- upvalues: PendingFeedOverlayModule (copy), Count (ref), Signal1 (copy), p3 (copy), Signal5 (copy), Flag1 (ref), Signal4 (copy), Flag2 (ref), Signal3 (copy), FFlagMomentsParentTimeLimit (upval), Flag3 (ref), Signal2_3 (copy), Analytics (upval), RecommendationSource1 (copy), PagerStoreModule (copy), config (upval), Status (ref), isTerminalPage (upval), Loading2 (copy), NextCursor (ref), p1 (copy), p2 (copy), MomentsSurfaceLoadManager (upval), p4 (copy), Parent (upval), commitItems (copy), findMomentIndex (copy), Signal2 (copy), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (ref), t (ref), dedupeAndTrack (copy), FFlagMomentsStatsDeepLink (upval), RecommendationSource (upval), InitialMomentId (ref), SignalsExperimentalModule (upval), v1 (ref), Signal2_2 (copy), FFlagMomentsModeratedMomentPageModule (upval), IsEndsWithCaughtUp (copy), appendTerminalPage (copy), Signal2_1 (copy)
 		if PendingFeedOverlayModule ~= nil and (Count == 0 or Signal1(false) ~= nil) then return end
 		if p3 ~= nil and Signal5(false) then return end
 		if Flag1 or Signal4(false) then return end
@@ -693,7 +691,7 @@ return function(p1, Callback, p2, p3, p4)
 		Flag1 = true
 		Signal2_3(false)
 		local Count2 = nil
-		Analytics.reportMomentsFeedLoadMore("attempted", RecommendationSource)
+		Analytics.reportMomentsFeedLoadMore("attempted", RecommendationSource1)
 		PagerStoreModule.addItems({ config })
 		Status = "LoadingMore"
 		local LoadingMore: string = Status
@@ -716,25 +714,25 @@ return function(p1, Callback, p2, p3, p4)
 		end
 		Loading2(LoadingMore)
 		local NextCursor1 = NextCursor
-		local v7 = false
+		local v5 = false
 		task.spawn(function()
-			-- upvalues: p1 (upval), NextCursor1 (copy), Flag2 (upval), Count1 (copy), Count (upval), Flag1 (upval), p2 (upval), v7 (copy), Count2 (ref), MomentsSurfaceLoadManager (upval), FFlagMomentsParentTimeLimit (upval), p4 (upval), Parent (upval), PendingFeedOverlayModule (upval), commitItems (upval), findMomentIndex (upval), Signal2 (upval), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (upval), PagerStoreModule (upval), Flag3 (upval), Status (upval), Loading2 (upval), Analytics (upval), RecommendationSource (upval), t (upval), dedupeAndTrack (upval), SignalsExperimentalModule (upval), NextCursor (upval), v1 (upval), Signal2_2 (upval), FFlagMomentsModeratedMomentPageModule (upval), p3 (upval), IsEndsWithCaughtUp (upval), appendTerminalPage (upval), Signal2_1 (upval), Signal2_3 (upval)
+			-- upvalues: p1 (upval), NextCursor1 (copy), Flag2 (upval), Count1 (copy), Count (upval), Flag1 (upval), p2 (upval), v5 (copy), Count2 (ref), MomentsSurfaceLoadManager (upval), FFlagMomentsParentTimeLimit (upval), p4 (upval), Parent (upval), PendingFeedOverlayModule (upval), commitItems (upval), findMomentIndex (upval), Signal2 (upval), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (upval), PagerStoreModule (upval), Flag3 (upval), Status (upval), Loading2 (upval), Analytics (upval), RecommendationSource1 (upval), t (upval), dedupeAndTrack (upval), FFlagMomentsStatsDeepLink (upval), RecommendationSource (upval), InitialMomentId (upval), SignalsExperimentalModule (upval), NextCursor (upval), v1 (upval), Signal2_2 (upval), FFlagMomentsModeratedMomentPageModule (upval), p3 (upval), IsEndsWithCaughtUp (upval), appendTerminalPage (upval), Signal2_1 (upval), Signal2_3 (upval)
 			local Success, Result = pcall(p1.fetchAsync, NextCursor1)
 			
 			if Flag2 or Count1 ~= Count then return end
 			Flag1 = false
-			local IsSessionGenerationMatch: boolean = p2 and (v7 and (Count2 ~= nil and MomentsSurfaceLoadManager.getSessionGeneration() == Count2))
+			local IsSessionGenerationMatch: boolean = p2 and (v5 and (Count2 ~= nil and MomentsSurfaceLoadManager.getSessionGeneration() == Count2))
 			
 			if IsSessionGenerationMatch then
 				MomentsSurfaceLoadManager.primaryDataResponseReceived()
 			end
-			local v8 = if FFlagMomentsParentTimeLimit and not Success and p4 ~= nil then require(Parent.DataHydration.MomentsParseMomentsLimitError)(Result) else nil
+			local v6 = if FFlagMomentsParentTimeLimit and not Success and p4 ~= nil then require(Parent.DataHydration.MomentsParseMomentsLimitError)(Result) else nil
 			
-			if v8 == nil then
+			if v6 == nil then
 				local Result1 = if Success and type(Result) == "table" and type(Result.items) == "table" then Result else nil
 				
 				if Result1 == nil then
-					local Abort = v7
+					local Abort = v5
 					
 					if Abort then
 						Abort = PendingFeedOverlayModule
@@ -764,14 +762,14 @@ return function(p1, Callback, p2, p3, p4)
 						if FFlagMomentsParentTimeLimit and Flag3 then
 							Abort = "LimitReached"
 						elseif PendingFeedOverlayModule ~= nil then
-							local Count = 0
+							local v7 = 0
 							
 							for _, value3 in PagerStoreModule.getItems(false) do
 								if value3.kind ~= "skeleton" and (value3.kind ~= "endState" and value3.kind ~= "caughtUp") then
-									Count += 1
+									v7 += 1
 								end
 							end
-							if Count > 0 then
+							if v7 > 0 then
 								Abort = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
 							elseif Status == "Loaded" then
 								Abort = "Empty"
@@ -780,7 +778,7 @@ return function(p1, Callback, p2, p3, p4)
 						Loading2(Abort)
 						Abort = Analytics
 						Abort = Abort.reportMomentsFeedState
-						Abort("failed", RecommendationSource, if Success then "malformedResponse" else "requestFailed")
+						Abort("failed", RecommendationSource1, if Success then "malformedResponse" else "requestFailed")
 						
 						if IsSessionGenerationMatch then
 							Abort = MomentsSurfaceLoadManager
@@ -802,10 +800,10 @@ return function(p1, Callback, p2, p3, p4)
 						Abort(true)
 						Abort = if PagerStoreModule.getCount(false) == 0 then "Empty" else "Loaded"
 						Status = Abort
-						local LoadingMore: string = Status
+						local LoadingMore1: string = Status
 						
 						if FFlagMomentsParentTimeLimit and Flag3 then
-							LoadingMore = "LimitReached"
+							LoadingMore1 = "LimitReached"
 						elseif PendingFeedOverlayModule ~= nil then
 							local Count = 0
 							
@@ -815,43 +813,52 @@ return function(p1, Callback, p2, p3, p4)
 								end
 							end
 							if Count > 0 then
-								LoadingMore = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
+								LoadingMore1 = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
 							elseif Status == "Loaded" then
-								LoadingMore = "Empty"
+								LoadingMore1 = "Empty"
 							end
 						end
-						Loading2(LoadingMore)
+						Loading2(LoadingMore1)
 						Abort = Analytics
 						Abort = Abort.reportMomentsFeedLoadMore
-						Abort("failed", RecommendationSource, if Success then "malformedResponse" else "requestFailed")
+						Abort("failed", RecommendationSource1, if Success then "malformedResponse" else "requestFailed")
 					end
 					return
 				else
 					local Abort = nil
 					
-					if v7 then
+					if v5 then
 						t = {}
 						Abort = dedupeAndTrack(Result1.items)
 						
 						local function commitFirstPage()
-							-- upvalues: commitItems (upval), Abort (ref), PendingFeedOverlayModule (upval), findMomentIndex (upval), p1 (upval), Signal2 (upval), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (upval), PagerStoreModule (upval), Result1 (copy)
+							-- upvalues: commitItems (upval), Abort (ref), PendingFeedOverlayModule (upval), findMomentIndex (upval), p1 (upval), Signal2 (upval), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (upval), PagerStoreModule (upval), Result1 (copy), FFlagMomentsStatsDeepLink (upval), RecommendationSource (upval), InitialMomentId (upval)
 							commitItems(Abort)
 							
 							if PendingFeedOverlayModule ~= nil then
-								local v9 = findMomentIndex(p1.initialMomentId)
-								Signal2(v9)
+								local v8 = findMomentIndex(p1.initialMomentId)
+								Signal2(v8)
 								
-								if FFlagMomentsFixTappedMomentIndexModule and v9 ~= nil and not Flag then
+								if FFlagMomentsFixTappedMomentIndexModule and v8 ~= nil and not Flag then
 									Flag = true
-									PagerStoreModule.goToItem(v9)
+									PagerStoreModule.goToItem(v8)
 								end
 								if FFlagMomentsFixTappedMomentIndexModule then
 									Flag = true
 								end
-								local v10 = findMomentIndex(Result1.initialMomentId)
+								local v9 = findMomentIndex(Result1.initialMomentId)
 								
-								if v10 ~= nil then
-									PagerStoreModule.goToItem(v10)
+								if v9 ~= nil then
+									PagerStoreModule.goToItem(v9)
+								end
+							end
+							if FFlagMomentsStatsDeepLink and Result1.initialMomentId ~= nil and p1.recommendationSource == RecommendationSource.Profile then
+								for i, value in PagerStoreModule.getItems(false) do
+									if (value.kind == "moment" or value.kind == "avatarMoment") and value.moment.momentId == Result1.initialMomentId then
+										InitialMomentId = Result1.initialMomentId
+										PagerStoreModule.goToItem(i)
+										break
+									end
 								end
 							end
 						end
@@ -859,25 +866,7 @@ return function(p1, Callback, p2, p3, p4)
 						if FFlagMomentsFixTappedMomentIndexModule then
 							SignalsExperimentalModule.batch(commitFirstPage)
 						else
-							commitItems(Abort)
-							
-							if PendingFeedOverlayModule ~= nil then
-								local v9 = findMomentIndex(p1.initialMomentId)
-								Signal2(v9)
-								
-								if FFlagMomentsFixTappedMomentIndexModule and v9 ~= nil and not Flag then
-									Flag = true
-									PagerStoreModule.goToItem(v9)
-								end
-								if FFlagMomentsFixTappedMomentIndexModule then
-									Flag = true
-								end
-								local v10 = findMomentIndex(Result1.initialMomentId)
-								
-								if v10 ~= nil then
-									PagerStoreModule.goToItem(v10)
-								end
-							end
+							commitFirstPage()
 						end
 					else
 						Abort = dedupeAndTrack(Result1.items)
@@ -893,7 +882,7 @@ return function(p1, Callback, p2, p3, p4)
 						commitItems(Copy)
 					end
 					NextCursor = Result1.nextCursor
-					v1 = if v7 or #Abort ~= 0 then 0 else v1 + 1
+					v1 = if v5 or #Abort ~= 0 then 0 else v1 + 1
 					Signal2_2(Result1.nextCursor ~= nil and v1 < 3)
 					local Empty: string = if PagerStoreModule.getCount(false) == 0 then "Empty" else "Loaded"
 					Status = Empty
@@ -902,14 +891,14 @@ return function(p1, Callback, p2, p3, p4)
 					if FFlagMomentsParentTimeLimit and Flag3 then
 						LoadingMore = "LimitReached"
 					elseif PendingFeedOverlayModule ~= nil then
-						local Count1 = 0
+						local Count = 0
 						
 						for _, value2 in PagerStoreModule.getItems(false) do
 							if value2.kind ~= "skeleton" and (value2.kind ~= "endState" and value2.kind ~= "caughtUp") then
-								Count1 += 1
+								Count += 1
 							end
 						end
-						if Count1 > 0 then
+						if Count > 0 then
 							LoadingMore = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
 						elseif Status == "Loaded" then
 							LoadingMore = "Empty"
@@ -917,8 +906,8 @@ return function(p1, Callback, p2, p3, p4)
 					end
 					Loading2(LoadingMore)
 					
-					if v7 then
-						Analytics.reportMomentsFeedState(if Empty == "Loaded" then "loaded" else "empty", RecommendationSource, nil)
+					if v5 then
+						Analytics.reportMomentsFeedState(if Empty == "Loaded" then "loaded" else "empty", RecommendationSource1, nil)
 					end
 					if IsSessionGenerationMatch then
 						local CurrentItem = PagerStoreModule.getCurrentItem(false)
@@ -940,14 +929,14 @@ return function(p1, Callback, p2, p3, p4)
 					return
 				end
 			else
-				if v7 and PendingFeedOverlayModule ~= nil then
+				if v5 and PendingFeedOverlayModule ~= nil then
 					commitItems({})
-					local v11 = findMomentIndex(p1.initialMomentId)
-					Signal2(v11)
+					local v10 = findMomentIndex(p1.initialMomentId)
+					Signal2(v10)
 					
-					if FFlagMomentsFixTappedMomentIndexModule and v11 ~= nil and not Flag then
+					if FFlagMomentsFixTappedMomentIndexModule and v10 ~= nil and not Flag then
 						Flag = true
-						PagerStoreModule.goToItem(v11)
+						PagerStoreModule.goToItem(v10)
 					end
 				else
 					local Items = PagerStoreModule.getItems(false)
@@ -958,7 +947,7 @@ return function(p1, Callback, p2, p3, p4)
 					end
 				end
 				Flag3 = true
-				p4.markLimitReached(v8.limitSeconds)
+				p4.markLimitReached(v6.limitSeconds)
 				Status = if PagerStoreModule.getCount(false) == 0 then "Empty" else "Loaded"
 				local LoadingMore: string = Status
 				
@@ -980,10 +969,10 @@ return function(p1, Callback, p2, p3, p4)
 				end
 				Loading2(LoadingMore)
 				
-				if v7 then
-					Analytics.reportMomentsFeedState("failed", RecommendationSource, "parentalTimeLimitReached")
+				if v5 then
+					Analytics.reportMomentsFeedState("failed", RecommendationSource1, "parentalTimeLimitReached")
 				else
-					Analytics.reportMomentsFeedLoadMore("failed", RecommendationSource, "parentalTimeLimitReached")
+					Analytics.reportMomentsFeedLoadMore("failed", RecommendationSource1, "parentalTimeLimitReached")
 				end
 				if IsSessionGenerationMatch then
 					MomentsSurfaceLoadManager.abort("parentalTimeLimitReached")
@@ -993,7 +982,7 @@ return function(p1, Callback, p2, p3, p4)
 	end
 	
 	local function loadBeyondLimit()
-		-- upvalues: Flag2 (ref), p3 (copy), Signal5 (copy), Signal3 (copy), Tbl (copy), PagerStoreModule (copy), v2 (ref), Signal2_4 (copy), appendTerminalPage (copy), config (upval), FFlagMomentsParentTimeLimit (upval), Flag3 (ref), Count (ref), Flag1 (ref), Signal2_3 (copy), Analytics (upval), RecommendationSource (copy), Status (ref), PendingFeedOverlayModule (copy), isTerminalPage (upval), Loading2 (copy), NextCursor (ref), p1 (copy), p2 (copy), MomentsSurfaceLoadManager (upval), p4 (copy), Parent (upval), commitItems (copy), findMomentIndex (copy), Signal2 (copy), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (ref), t (ref), dedupeAndTrack (copy), SignalsExperimentalModule (upval), v1 (ref), Signal2_2 (copy), FFlagMomentsModeratedMomentPageModule (upval), IsEndsWithCaughtUp (copy), Signal2_1 (copy)
+		-- upvalues: Flag2 (ref), p3 (copy), Signal5 (copy), Signal3 (copy), Tbl (copy), PagerStoreModule (copy), v2 (ref), Signal2_4 (copy), appendTerminalPage (copy), config (upval), FFlagMomentsParentTimeLimit (upval), Flag3 (ref), Count (ref), Flag1 (ref), Signal2_3 (copy), Analytics (upval), RecommendationSource1 (copy), Status (ref), PendingFeedOverlayModule (copy), isTerminalPage (upval), Loading2 (copy), NextCursor (ref), p1 (copy), p2 (copy), MomentsSurfaceLoadManager (upval), p4 (copy), Parent (upval), commitItems (copy), findMomentIndex (copy), Signal2 (copy), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (ref), t (ref), dedupeAndTrack (copy), FFlagMomentsStatsDeepLink (upval), RecommendationSource (upval), InitialMomentId (ref), SignalsExperimentalModule (upval), v1 (ref), Signal2_2 (copy), FFlagMomentsModeratedMomentPageModule (upval), IsEndsWithCaughtUp (copy), Signal2_1 (copy)
 		if Flag2 or p3 == nil or not Signal5(false) then return end
 		if not Signal3(false) and #Tbl == 0 then return end
 		local Items = PagerStoreModule.getItems(false)
@@ -1040,7 +1029,7 @@ return function(p1, Callback, p2, p3, p4)
 		Flag1 = true
 		Signal2_3(false)
 		Count3 = nil
-		Analytics.reportMomentsFeedLoadMore("attempted", RecommendationSource)
+		Analytics.reportMomentsFeedLoadMore("attempted", RecommendationSource1)
 		
 		if not Flag4 then
 			PagerStoreModule.addItems({ config })
@@ -1066,25 +1055,25 @@ return function(p1, Callback, p2, p3, p4)
 		end
 		Loading2(LoadingMore)
 		local NextCursor1 = NextCursor
-		local v12 = false
+		local v8 = false
 		task.spawn(function()
-			-- upvalues: p1 (upval), NextCursor1 (copy), Flag2 (upval), Count2 (copy), Count (upval), Flag1 (upval), p2 (upval), v12 (copy), Count3 (ref), MomentsSurfaceLoadManager (upval), FFlagMomentsParentTimeLimit (upval), p4 (upval), Parent (upval), PendingFeedOverlayModule (upval), commitItems (upval), findMomentIndex (upval), Signal2 (upval), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (upval), PagerStoreModule (upval), Flag3 (upval), Status (upval), Loading2 (upval), Analytics (upval), RecommendationSource (upval), t (upval), dedupeAndTrack (upval), SignalsExperimentalModule (upval), NextCursor (upval), v1 (upval), Signal2_2 (upval), FFlagMomentsModeratedMomentPageModule (upval), p3 (upval), IsEndsWithCaughtUp (upval), appendTerminalPage (upval), Signal2_1 (upval), Signal2_3 (upval)
+			-- upvalues: p1 (upval), NextCursor1 (copy), Flag2 (upval), Count2 (copy), Count (upval), Flag1 (upval), p2 (upval), v8 (copy), Count3 (ref), MomentsSurfaceLoadManager (upval), FFlagMomentsParentTimeLimit (upval), p4 (upval), Parent (upval), PendingFeedOverlayModule (upval), commitItems (upval), findMomentIndex (upval), Signal2 (upval), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (upval), PagerStoreModule (upval), Flag3 (upval), Status (upval), Loading2 (upval), Analytics (upval), RecommendationSource1 (upval), t (upval), dedupeAndTrack (upval), FFlagMomentsStatsDeepLink (upval), RecommendationSource (upval), InitialMomentId (upval), SignalsExperimentalModule (upval), NextCursor (upval), v1 (upval), Signal2_2 (upval), FFlagMomentsModeratedMomentPageModule (upval), p3 (upval), IsEndsWithCaughtUp (upval), appendTerminalPage (upval), Signal2_1 (upval), Signal2_3 (upval)
 			local Success, Result = pcall(p1.fetchAsync, NextCursor1)
 			
 			if Flag2 or Count2 ~= Count then return end
 			Flag1 = false
-			local IsSessionGenerationMatch: boolean = p2 and (v12 and (Count3 ~= nil and MomentsSurfaceLoadManager.getSessionGeneration() == Count3))
+			local IsSessionGenerationMatch: boolean = p2 and (v8 and (Count3 ~= nil and MomentsSurfaceLoadManager.getSessionGeneration() == Count3))
 			
 			if IsSessionGenerationMatch then
 				MomentsSurfaceLoadManager.primaryDataResponseReceived()
 			end
-			local v13 = if FFlagMomentsParentTimeLimit and not Success and p4 ~= nil then require(Parent.DataHydration.MomentsParseMomentsLimitError)(Result) else nil
+			local v9 = if FFlagMomentsParentTimeLimit and not Success and p4 ~= nil then require(Parent.DataHydration.MomentsParseMomentsLimitError)(Result) else nil
 			
-			if v13 == nil then
+			if v9 == nil then
 				local Result1 = if Success and type(Result) == "table" and type(Result.items) == "table" then Result else nil
 				
 				if Result1 == nil then
-					local Abort = v12
+					local Abort = v8
 					
 					if Abort then
 						Abort = PendingFeedOverlayModule
@@ -1114,14 +1103,14 @@ return function(p1, Callback, p2, p3, p4)
 						if FFlagMomentsParentTimeLimit and Flag3 then
 							Abort = "LimitReached"
 						elseif PendingFeedOverlayModule ~= nil then
-							local Count = 0
+							local v10 = 0
 							
 							for _, value3 in PagerStoreModule.getItems(false) do
 								if value3.kind ~= "skeleton" and (value3.kind ~= "endState" and value3.kind ~= "caughtUp") then
-									Count += 1
+									v10 += 1
 								end
 							end
-							if Count > 0 then
+							if v10 > 0 then
 								Abort = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
 							elseif Status == "Loaded" then
 								Abort = "Empty"
@@ -1130,7 +1119,7 @@ return function(p1, Callback, p2, p3, p4)
 						Loading2(Abort)
 						Abort = Analytics
 						Abort = Abort.reportMomentsFeedState
-						Abort("failed", RecommendationSource, if Success then "malformedResponse" else "requestFailed")
+						Abort("failed", RecommendationSource1, if Success then "malformedResponse" else "requestFailed")
 						
 						if IsSessionGenerationMatch then
 							Abort = MomentsSurfaceLoadManager
@@ -1152,10 +1141,10 @@ return function(p1, Callback, p2, p3, p4)
 						Abort(true)
 						Abort = if PagerStoreModule.getCount(false) == 0 then "Empty" else "Loaded"
 						Status = Abort
-						local LoadingMore: string = Status
+						local LoadingMore1: string = Status
 						
 						if FFlagMomentsParentTimeLimit and Flag3 then
-							LoadingMore = "LimitReached"
+							LoadingMore1 = "LimitReached"
 						elseif PendingFeedOverlayModule ~= nil then
 							local Count = 0
 							
@@ -1165,43 +1154,52 @@ return function(p1, Callback, p2, p3, p4)
 								end
 							end
 							if Count > 0 then
-								LoadingMore = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
+								LoadingMore1 = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
 							elseif Status == "Loaded" then
-								LoadingMore = "Empty"
+								LoadingMore1 = "Empty"
 							end
 						end
-						Loading2(LoadingMore)
+						Loading2(LoadingMore1)
 						Abort = Analytics
 						Abort = Abort.reportMomentsFeedLoadMore
-						Abort("failed", RecommendationSource, if Success then "malformedResponse" else "requestFailed")
+						Abort("failed", RecommendationSource1, if Success then "malformedResponse" else "requestFailed")
 					end
 					return
 				else
 					local Abort = nil
 					
-					if v12 then
+					if v8 then
 						t = {}
 						Abort = dedupeAndTrack(Result1.items)
 						
 						local function commitFirstPage()
-							-- upvalues: commitItems (upval), Abort (ref), PendingFeedOverlayModule (upval), findMomentIndex (upval), p1 (upval), Signal2 (upval), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (upval), PagerStoreModule (upval), Result1 (copy)
+							-- upvalues: commitItems (upval), Abort (ref), PendingFeedOverlayModule (upval), findMomentIndex (upval), p1 (upval), Signal2 (upval), FFlagMomentsFixTappedMomentIndexModule (upval), Flag (upval), PagerStoreModule (upval), Result1 (copy), FFlagMomentsStatsDeepLink (upval), RecommendationSource (upval), InitialMomentId (upval)
 							commitItems(Abort)
 							
 							if PendingFeedOverlayModule ~= nil then
-								local v14 = findMomentIndex(p1.initialMomentId)
-								Signal2(v14)
+								local v11 = findMomentIndex(p1.initialMomentId)
+								Signal2(v11)
 								
-								if FFlagMomentsFixTappedMomentIndexModule and v14 ~= nil and not Flag then
+								if FFlagMomentsFixTappedMomentIndexModule and v11 ~= nil and not Flag then
 									Flag = true
-									PagerStoreModule.goToItem(v14)
+									PagerStoreModule.goToItem(v11)
 								end
 								if FFlagMomentsFixTappedMomentIndexModule then
 									Flag = true
 								end
-								local v15 = findMomentIndex(Result1.initialMomentId)
+								local v12 = findMomentIndex(Result1.initialMomentId)
 								
-								if v15 ~= nil then
-									PagerStoreModule.goToItem(v15)
+								if v12 ~= nil then
+									PagerStoreModule.goToItem(v12)
+								end
+							end
+							if FFlagMomentsStatsDeepLink and Result1.initialMomentId ~= nil and p1.recommendationSource == RecommendationSource.Profile then
+								for i, value in PagerStoreModule.getItems(false) do
+									if (value.kind == "moment" or value.kind == "avatarMoment") and value.moment.momentId == Result1.initialMomentId then
+										InitialMomentId = Result1.initialMomentId
+										PagerStoreModule.goToItem(i)
+										break
+									end
 								end
 							end
 						end
@@ -1209,25 +1207,7 @@ return function(p1, Callback, p2, p3, p4)
 						if FFlagMomentsFixTappedMomentIndexModule then
 							SignalsExperimentalModule.batch(commitFirstPage)
 						else
-							commitItems(Abort)
-							
-							if PendingFeedOverlayModule ~= nil then
-								local v14 = findMomentIndex(p1.initialMomentId)
-								Signal2(v14)
-								
-								if FFlagMomentsFixTappedMomentIndexModule and v14 ~= nil and not Flag then
-									Flag = true
-									PagerStoreModule.goToItem(v14)
-								end
-								if FFlagMomentsFixTappedMomentIndexModule then
-									Flag = true
-								end
-								local v15 = findMomentIndex(Result1.initialMomentId)
-								
-								if v15 ~= nil then
-									PagerStoreModule.goToItem(v15)
-								end
-							end
+							commitFirstPage()
 						end
 					else
 						Abort = dedupeAndTrack(Result1.items)
@@ -1243,7 +1223,7 @@ return function(p1, Callback, p2, p3, p4)
 						commitItems(Copy)
 					end
 					NextCursor = Result1.nextCursor
-					v1 = if v12 or #Abort ~= 0 then 0 else v1 + 1
+					v1 = if v8 or #Abort ~= 0 then 0 else v1 + 1
 					Signal2_2(Result1.nextCursor ~= nil and v1 < 3)
 					local Empty: string = if PagerStoreModule.getCount(false) == 0 then "Empty" else "Loaded"
 					Status = Empty
@@ -1252,14 +1232,14 @@ return function(p1, Callback, p2, p3, p4)
 					if FFlagMomentsParentTimeLimit and Flag3 then
 						LoadingMore = "LimitReached"
 					elseif PendingFeedOverlayModule ~= nil then
-						local Count1 = 0
+						local Count = 0
 						
 						for _, value2 in PagerStoreModule.getItems(false) do
 							if value2.kind ~= "skeleton" and (value2.kind ~= "endState" and value2.kind ~= "caughtUp") then
-								Count1 += 1
+								Count += 1
 							end
 						end
-						if Count1 > 0 then
+						if Count > 0 then
 							LoadingMore = if Status == "LoadingMore" then "LoadingMore" else "Loaded"
 						elseif Status == "Loaded" then
 							LoadingMore = "Empty"
@@ -1267,8 +1247,8 @@ return function(p1, Callback, p2, p3, p4)
 					end
 					Loading2(LoadingMore)
 					
-					if v12 then
-						Analytics.reportMomentsFeedState(if Empty == "Loaded" then "loaded" else "empty", RecommendationSource, nil)
+					if v8 then
+						Analytics.reportMomentsFeedState(if Empty == "Loaded" then "loaded" else "empty", RecommendationSource1, nil)
 					end
 					if IsSessionGenerationMatch then
 						local CurrentItem = PagerStoreModule.getCurrentItem(false)
@@ -1290,14 +1270,14 @@ return function(p1, Callback, p2, p3, p4)
 					return
 				end
 			else
-				if v12 and PendingFeedOverlayModule ~= nil then
+				if v8 and PendingFeedOverlayModule ~= nil then
 					commitItems({})
-					local v16 = findMomentIndex(p1.initialMomentId)
-					Signal2(v16)
+					local v13 = findMomentIndex(p1.initialMomentId)
+					Signal2(v13)
 					
-					if FFlagMomentsFixTappedMomentIndexModule and v16 ~= nil and not Flag then
+					if FFlagMomentsFixTappedMomentIndexModule and v13 ~= nil and not Flag then
 						Flag = true
-						PagerStoreModule.goToItem(v16)
+						PagerStoreModule.goToItem(v13)
 					end
 				else
 					local Items = PagerStoreModule.getItems(false)
@@ -1308,7 +1288,7 @@ return function(p1, Callback, p2, p3, p4)
 					end
 				end
 				Flag3 = true
-				p4.markLimitReached(v13.limitSeconds)
+				p4.markLimitReached(v9.limitSeconds)
 				Status = if PagerStoreModule.getCount(false) == 0 then "Empty" else "Loaded"
 				local LoadingMore: string = Status
 				
@@ -1330,10 +1310,10 @@ return function(p1, Callback, p2, p3, p4)
 				end
 				Loading2(LoadingMore)
 				
-				if v12 then
-					Analytics.reportMomentsFeedState("failed", RecommendationSource, "parentalTimeLimitReached")
+				if v8 then
+					Analytics.reportMomentsFeedState("failed", RecommendationSource1, "parentalTimeLimitReached")
 				else
-					Analytics.reportMomentsFeedLoadMore("failed", RecommendationSource, "parentalTimeLimitReached")
+					Analytics.reportMomentsFeedLoadMore("failed", RecommendationSource1, "parentalTimeLimitReached")
 				end
 				if IsSessionGenerationMatch then
 					MomentsSurfaceLoadManager.abort("parentalTimeLimitReached")
@@ -1531,7 +1511,7 @@ return function(p1, Callback, p2, p3, p4)
 	return {
 		getInitialIndex = Signal,
 		isInitialMoment = isInitialMoment,
-		observabilityFeedType = RecommendationSource,
+		observabilityFeedType = RecommendationSource1,
 		pager = PagerStoreModule,
 		getStatus = Loading,
 		getError = Signal1,

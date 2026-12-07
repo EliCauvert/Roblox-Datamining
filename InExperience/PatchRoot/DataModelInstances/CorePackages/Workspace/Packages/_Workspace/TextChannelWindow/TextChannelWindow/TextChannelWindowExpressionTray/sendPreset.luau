@@ -1,6 +1,6 @@
 ﻿local TextChatService = game:GetService("TextChatService")
 local TextChannelWindow = script:FindFirstAncestor("TextChannelWindow")
-local IsDirectChatChannelModule = require(TextChannelWindow.Parent.ChatUIPrimitives.isDirectChatChannel)
+local IsDirectChatChannelModule = require(TextChannelWindow.isDirectChatChannel)
 local FFlagExpChatUniverseChatPresetEnabledModule = require(TextChannelWindow.Flags.FFlagExpChatUniverseChatPresetEnabled)
 local FFlagExpChatTextChannelWindowQuickWordsNonDirectModule = require(TextChannelWindow.Flags.FFlagExpChatTextChannelWindowQuickWordsNonDirect)
 local LoggerModule = require(TextChannelWindow.Logger)

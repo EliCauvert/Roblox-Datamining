@@ -113,5 +113,17 @@ return {
 	reportMomentsEngagementToastShown = function(Kind, p1)
 		-- upvalues: RealtimeTelemetryActionListModule (copy), RealtimeEventNamesModule (copy), RealtimeTelemetryEmitterModule (copy)
 		(p1 or RealtimeTelemetryEmitterModule.emit)(RealtimeTelemetryActionListModule[RealtimeEventNamesModule.MomentsEngagementToastShown], { kind = Kind })
+	end,
+	reportMomentsSearchAction = function(Action, p1)
+		-- upvalues: RealtimeTelemetryActionListModule (copy), RealtimeEventNamesModule (copy), RealtimeTelemetryEmitterModule (copy)
+		(p1 or RealtimeTelemetryEmitterModule.emit)(RealtimeTelemetryActionListModule[RealtimeEventNamesModule.MomentsSearchAction], { action = Action })
+	end,
+	reportMomentsSearchResults = function(Status, p1)
+		-- upvalues: RealtimeTelemetryActionListModule (copy), RealtimeEventNamesModule (copy), RealtimeTelemetryEmitterModule (copy)
+		(p1 or RealtimeTelemetryEmitterModule.emit)(RealtimeTelemetryActionListModule[RealtimeEventNamesModule.MomentsSearchResults], { status = Status })
+	end,
+	reportMomentsSearchLatency = function(Status, StatValue, p1)
+		-- upvalues: RealtimeTelemetryActionListModule (copy), RealtimeEventNamesModule (copy), RealtimeTelemetryEmitterModule (copy)
+		(p1 or RealtimeTelemetryEmitterModule.emit)(RealtimeTelemetryActionListModule[RealtimeEventNamesModule.MomentsSearchLatency], { status = Status, statValue = StatValue })
 	end
 }

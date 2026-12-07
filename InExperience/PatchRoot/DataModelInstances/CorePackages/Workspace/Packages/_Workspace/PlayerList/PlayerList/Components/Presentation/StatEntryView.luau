@@ -9,11 +9,10 @@ local FFlagFontFacePlayerList = require(Parent1.SharedFlags).FFlagFontFacePlayer
 local FormatStatStringModule = require(Parent.Common.FormatStatString)
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local UseLayoutValuesModule = require(Parent.Common.useLayoutValues)
-local FFlagRemoveNewPlayerListOverlayModule = require(Parent.Flags.FFlagRemoveNewPlayerListOverlay)
 local FFlagEnableMobilePlayerListOnConsoleModule = require(Parent.Flags.FFlagEnableMobilePlayerListOnConsole)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseStyleFunction (copy), UseLayoutValuesModule (copy), FFlagFontFacePlayerList (copy), UseTokensFunction (copy), NormalizeFontFaceFunction (copy), FFlagEnableMobilePlayerListOnConsoleModule (copy), ReactModule (copy), FormatStatStringModule (copy), FFlagRemoveNewPlayerListOverlayModule (copy)
+	-- upvalues: UseStyleFunction (copy), UseLayoutValuesModule (copy), FFlagFontFacePlayerList (copy), UseTokensFunction (copy), NormalizeFontFaceFunction (copy), FFlagEnableMobilePlayerListOnConsoleModule (copy), ReactModule (copy), FormatStatStringModule (copy)
 	local UseStyleResult = UseStyleFunction()
 	local UseLayoutValuesModuleResult = UseLayoutValuesModule()
 	local UseTokensResult = if FFlagFontFacePlayerList then UseTokensFunction() else nil
@@ -86,19 +85,19 @@ return ReactModule.memo(function(p1)
 			}),
 			StatText = ReactModule.createElement("TextLabel", UseMemoResult)
 		}) else ReactModule.createElement("TextLabel", UseMemoResult),
-		DoubleOverLay = if FFlagRemoveNewPlayerListOverlayModule or not p1.doubleOverlay or not p1.overlayStyle then nil else ReactModule.createElement("Frame", {
+		DoubleOverLay = if p1.doubleOverlay and p1.overlayStyle then ReactModule.createElement("Frame", {
 			ZIndex = 1,
 			BorderSizePixel = 0,
 			Size = UDim2.new(1, 0, 1, 0),
 			BackgroundTransparency = p1.overlayStyle.Transparency,
 			BackgroundColor3 = p1.overlayStyle.Color
-		}),
-		OverlayFrame = if FFlagRemoveNewPlayerListOverlayModule or not p1.overlayStyle then nil else ReactModule.createElement("Frame", {
+		}) else nil,
+		OverlayFrame = if p1.overlayStyle then ReactModule.createElement("Frame", {
 			ZIndex = 2,
 			BorderSizePixel = 0,
 			Size = UDim2.new(1, 0, 1, 0),
 			BackgroundTransparency = p1.overlayStyle.Transparency,
 			BackgroundColor3 = p1.overlayStyle.Color
-		})
+		}) else nil
 	})
 end)

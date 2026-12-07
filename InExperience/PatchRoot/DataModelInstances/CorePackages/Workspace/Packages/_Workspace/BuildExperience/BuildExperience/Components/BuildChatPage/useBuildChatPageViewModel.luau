@@ -27,6 +27,8 @@ local UseChatSessionCoreModule = require(BuildExperience.Chat.useChatSessionCore
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local _ = require(BuildExperience.Telemetry.getCreatorCreditUsageImpressionParameters)
 local FFlagBuildExperienceChatOpenIdModule = require(BuildExperience.Flags.FFlagBuildExperienceChatOpenId)
+local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
+local UseDictationTelemetryGranularityModule = require(BuildExperience.Components.Chat.useDictationTelemetryGranularity)
 local FFlagBuildExperienceClickEventIdsModule = require(BuildExperience.Flags.FFlagBuildExperienceClickEventIds)
 local GetBuildPromptChipsStoreModule = require(BuildExperience.Stores.GetBuildPromptChipsStore)
 local GetBuildOverflowMenuStoreModule = require(BuildExperience.Stores.GetBuildOverflowMenuStore)
@@ -43,6 +45,8 @@ local UseCreatorCreditChatUpsellViewModelModule = require(script.Parent.useCreat
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
 local FFlagBuildExperienceAnalytics = require(Parent.SharedFlags).FFlagBuildExperienceAnalytics
 local FFlagBuildExperienceUnreadServiceModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadService)
+local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
+local UseSuggestedContentRatingAttentionModule = if FFlagBuildExperienceSuggestedContentRatingModule then require(BuildExperience.Components.SuggestedContentRatingCard.useSuggestedContentRatingAttention) else nil
 local FFlagBuildAdsFundedNotCreatedError = require(Parent.SharedFlags).FFlagBuildAdsFundedNotCreatedError
 local FFlagBuildAdUpsellModule = require(BuildExperience.Flags.FFlagBuildAdUpsell)
 local FFlagBuildExperienceAdsAndRobuxTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceAdsAndRobuxTelemetry)
@@ -57,6 +61,8 @@ local UseGamePermissionsModule = require(BuildExperience.useGamePermissions)
 local FFlagBuildExperiencePlaytestCardPublishCtaModule = require(BuildExperience.Flags.FFlagBuildExperiencePlaytestCardPublishCta)
 local FFlagBuildExperienceManageDevProductModule = require(BuildExperience.Flags.FFlagBuildExperienceManageDevProduct)
 local FFlagBuildInspirationTabModule = require(BuildExperience.Flags.FFlagBuildInspirationTab)
+local FFlagBuildChatCardCarouselModule = require(BuildExperience.Flags.FFlagBuildChatCardCarousel)
+local GetBuildChatCarouselCardsModule = require(BuildExperience.Components.BuildChatCarousel.getBuildChatCarouselCards)
 local BuildAppStorageKeyEngineFeature = game:GetEngineFeature("BuildAppStorageKey")
 local BuildAppStorageModule = if BuildAppStorageKeyEngineFeature then require(BuildExperience.Storage.BuildAppStorage) else nil
 local Default = require(Parent.LinkingProtocol).LinkingProtocol.default
@@ -224,11 +230,11 @@ local function usePromptChipViewModel(p1, Target, NoCanEditOnBuild)
 	local UseRefResult = ReactModule.useRef(nil)
 	local v1 = 0
 	
-	local function v101(_) end
+	local function v107(_) end
 	
 	local v2 = false
 	
-	local function v103(_) end
+	local function v109(_) end
 	
 	local UseRefResult1 = { current = false }
 	local UseRefResult2 = { current = 0 }
@@ -237,28 +243,28 @@ local function usePromptChipViewModel(p1, Target, NoCanEditOnBuild)
 	local UseRefResult5 = { current = 0 }
 	
 	if FFlagBuildExperienceFTUXChipSendGuidanceModule then
-		v1, v101 = ReactModule.useState(0)
-		v2, v103 = ReactModule.useState(false)
+		v1, v107 = ReactModule.useState(0)
+		v2, v109 = ReactModule.useState(false)
 		UseRefResult1 = ReactModule.useRef(false)
 		UseRefResult2 = ReactModule.useRef(0)
 		UseRefResult3 = ReactModule.useRef(false)
 		UseRefResult4 = ReactModule.useRef(0)
 		UseRefResult5 = ReactModule.useRef(0)
 		ReactModule.useEffect(function()
-			-- upvalues: UseRefResult2 (ref), UseRefResult4 (ref), UseRefResult5 (ref), v101 (ref), v103 (ref), UseRefResult1 (ref), UseRefResult (copy)
+			-- upvalues: UseRefResult2 (ref), UseRefResult4 (ref), UseRefResult5 (ref), v107 (ref), v109 (ref), UseRefResult1 (ref), UseRefResult (copy)
 			UseRefResult2.current = 0
 			UseRefResult4.current = 0
 			UseRefResult5.current = 0
-			v101(0)
-			v103(false)
+			v107(0)
+			v109(false)
 			UseRefResult1.current = false
 			UseRefResult.current = nil
 		end, { Text })
 		SetPrefilledComposerText = ReactModule.useCallback(function(p2)
-			-- upvalues: UseRefResult1 (ref), v103 (ref), p1 (copy)
+			-- upvalues: UseRefResult1 (ref), v109 (ref), p1 (copy)
 			if p2 ~= "" then
 				UseRefResult1.current = true
-				v103(true)
+				v109(true)
 			end
 			p1.setPrefilledComposerText(p2)
 		end, { p1.setPrefilledComposerText })
@@ -269,7 +275,7 @@ local function usePromptChipViewModel(p1, Target, NoCanEditOnBuild)
 		PromptChips = if IsActive then UseSignalStateResult else {}
 		IsPromptChipsLoading = IsActive and UseSignalStateResult1 == PromptChipsStatusModule.PROMPT_CHIPS_STATUS.Loading
 		OnPromptChipActivated = ReactModule.useCallback(function(p2)
-			-- upvalues: p1 (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (upval), UseRefResult4 (ref), UseRefResult5 (ref), UseBuildPromptChipRequestsModuleResult (copy), UseRefResult (copy), IsActive (copy), UseRefResult2 (ref), v101 (ref)
+			-- upvalues: p1 (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (upval), UseRefResult4 (ref), UseRefResult5 (ref), UseBuildPromptChipRequestsModuleResult (copy), UseRefResult (copy), IsActive (copy), UseRefResult2 (ref), v107 (ref)
 			local Value = p1.composerText:getValue()
 			
 			if FFlagBuildExperienceFTUXChipSendGuidanceModule then
@@ -279,14 +285,14 @@ local function usePromptChipViewModel(p1, Target, NoCanEditOnBuild)
 			local Current = UseRefResult4.current
 			local Current1 = UseRefResult5.current
 			UseBuildPromptChipRequestsModuleResult.requestChipsForSelection(Value, p2, function(Current2)
-				-- upvalues: FFlagBuildExperienceFTUXChipSendGuidanceModule (upval), Current (copy), UseRefResult4 (upval), p1 (upval), Value (copy), UseRefResult (upval), Current1 (copy), UseRefResult5 (upval), IsActive (upval), UseRefResult2 (upval), v101 (upval)
+				-- upvalues: FFlagBuildExperienceFTUXChipSendGuidanceModule (upval), Current (copy), UseRefResult4 (upval), p1 (upval), Value (copy), UseRefResult (upval), Current1 (copy), UseRefResult5 (upval), IsActive (upval), UseRefResult2 (upval), v107 (upval)
 				if (not FFlagBuildExperienceFTUXChipSendGuidanceModule or Current == UseRefResult4.current) and p1.composerText:getValue() == Value then
 					UseRefResult.current = Current2
 					p1.setComposerText(Current2)
 					
 					if FFlagBuildExperienceFTUXChipSendGuidanceModule and Current1 == UseRefResult5.current and IsActive and Current2 ~= Value then
 						UseRefResult2.current = math.min(UseRefResult2.current + 1, 4)
-						v101(UseRefResult2.current)
+						v107(UseRefResult2.current)
 					end
 				end
 			end)
@@ -313,7 +319,7 @@ local function usePromptChipViewModel(p1, Target, NoCanEditOnBuild)
 	end
 	if FFlagBuildRequestPromptChipsOnEditModule or FFlagBuildExperienceFTUXChipSendGuidanceModule then
 		SetComposerText = ReactModule.useCallback(function(Current)
-			-- upvalues: p1 (copy), UseRefResult (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (upval), UseRefResult5 (ref), UseRefResult1 (ref), v103 (ref), FFlagBuildRequestPromptChipsOnEditModule (upval), UseBuildPromptChipRequestsModuleResult (copy)
+			-- upvalues: p1 (copy), UseRefResult (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (upval), UseRefResult5 (ref), UseRefResult1 (ref), v109 (ref), FFlagBuildRequestPromptChipsOnEditModule (upval), UseBuildPromptChipRequestsModuleResult (copy)
 			p1.setComposerText(Current)
 			
 			if UseRefResult.current == Current then
@@ -329,7 +335,7 @@ local function usePromptChipViewModel(p1, Target, NoCanEditOnBuild)
 			end
 			if FFlagBuildExperienceFTUXChipSendGuidanceModule then
 				UseRefResult1.current = true
-				v103(true)
+				v109(true)
 			end
 			if FFlagBuildRequestPromptChipsOnEditModule then
 				UseBuildPromptChipRequestsModuleResult.requestChipsForEdit(Current)
@@ -475,7 +481,7 @@ local function useChatPromptDraft(p1, p2, p3)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), useUniverseSummary (copy), GetBuildOverflowMenuStoreModule (copy), GetCreatorAgentResumeStoreModule (copy), ReactModule (copy), BuildAppStorageKeyEngineFeature (copy), BuildAppStorageModule (copy), UserInputService (copy), GuiService (copy), PermissionsProtocol (copy), MessageBusService (copy), RealtimeMessageId (copy), Default (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), FFlagBuildExperienceChatOpenIdModule (copy), useChatOpen (copy), FFlagBuildExperienceModelPickerModule (copy), GetBuildModelSelectionStoreModule (copy), CreatorAgentChatModule (copy), FFlagBuildAdUpsellModule (copy), GetAdUpsellEventStoreModule (copy), UseChatSessionCoreModule (copy), useChatOpenSessionLink (copy), usePromptChipViewModel (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), UseBuildModelSelectionModule (copy), FFlagBuildExperienceAnalytics (copy), useChatPromptDraft (copy), UseChatPlaytestFooterModule (copy), UniverseConfigurationModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), FFlagEnableBuildAdPromotionModule (copy), useCreatorCreditUpsell (copy), GameConfigurationLabelsModule (copy), FFlagBuildExperienceLibrary (copy), getResolvedSessionId (copy), UseAdUpsellChatViewModelModule (copy), config1 (copy), useAdCampaignCreatedToastView (copy), FFlagBuildAgentAdCampaignCardModule (copy), UseAgentAdCampaignChatViewModelModule (copy), config2 (copy), FFlagBuildExperienceUnreadServiceModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), FFlagBuildExperienceClickEventIdsModule (copy), SendBuildExperienceEventModule (copy), config (copy), FFlagBuildExperienceAnswerFormModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy)
+	-- upvalues: UseTokensFunction (copy), useUniverseSummary (copy), GetBuildOverflowMenuStoreModule (copy), GetCreatorAgentResumeStoreModule (copy), ReactModule (copy), BuildAppStorageKeyEngineFeature (copy), BuildAppStorageModule (copy), UserInputService (copy), GuiService (copy), PermissionsProtocol (copy), MessageBusService (copy), RealtimeMessageId (copy), Default (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), FFlagBuildExperienceChatOpenIdModule (copy), useChatOpen (copy), FFlagBuildExperienceModelPickerModule (copy), GetBuildModelSelectionStoreModule (copy), CreatorAgentChatModule (copy), FFlagBuildAdUpsellModule (copy), GetAdUpsellEventStoreModule (copy), UseChatSessionCoreModule (copy), useChatOpenSessionLink (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), FFlagBuildChatCardCarouselModule (copy), GetBuildChatCarouselCardsModule (copy), usePromptChipViewModel (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), UseBuildModelSelectionModule (copy), FFlagBuildExperienceAnalytics (copy), useChatPromptDraft (copy), UseChatPlaytestFooterModule (copy), UniverseConfigurationModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), FFlagEnableBuildAdPromotionModule (copy), useCreatorCreditUpsell (copy), GameConfigurationLabelsModule (copy), FFlagBuildExperienceLibrary (copy), getResolvedSessionId (copy), UseAdUpsellChatViewModelModule (copy), config1 (copy), useAdCampaignCreatedToastView (copy), FFlagBuildAgentAdCampaignCardModule (copy), UseAgentAdCampaignChatViewModelModule (copy), config2 (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), UseSuggestedContentRatingAttentionModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), FFlagBuildExperienceClickEventIdsModule (copy), SendBuildExperienceEventModule (copy), config (copy), FFlagBuildExperienceAnswerFormModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseUniverseSummaryResult = useUniverseSummary(p1.target.universeId)
 	local BuildOverflowMenuStoreModule = GetBuildOverflowMenuStoreModule()
@@ -689,6 +695,30 @@ return function(p1)
 		useChatOpenSessionLink(UseChatOpenResult, p1.target, UseChatSessionCoreModuleResult.currentSessionId)
 	end
 	local IsChatEmpty = #UseChatSessionCoreModuleResult.messages == 0
+	local UniverseId = p1.target.universeId
+	local PlaceId = p1.target.placeId
+	local SessionId = p1.target.sessionId
+	local CurrentSessionId = UseChatSessionCoreModuleResult.currentSessionId
+	local UseDictationTelemetryGranularityModuleResult = if FFlagBuildExperienceComposerDictationModule then UseDictationTelemetryGranularityModule(UniverseId, PlaceId, CurrentSessionId or SessionId) else nil
+	local UseMemoResult1 = nil
+	local UseResult9 = nil
+	
+	if FFlagBuildChatCardCarouselModule then
+		UseMemoResult1 = ReactModule.useMemo(GetBuildChatCarouselCardsModule, {})
+		UseResult9 = ReactModule.useCallback(function(p2)
+			-- upvalues: UseChatSessionCoreModuleResult (copy)
+			if p2 == "" then
+				UseChatSessionCoreModuleResult.setComposerText(p2)
+				
+				return
+			else
+				UseChatSessionCoreModuleResult.setPrefilledComposerText(p2)
+			end
+		end, {
+			UseChatSessionCoreModuleResult.setComposerText,
+			UseChatSessionCoreModuleResult.setPrefilledComposerText
+		})
+	end
 	local UsePromptChipViewModelResult = usePromptChipViewModel(UseChatSessionCoreModuleResult, p1.target, NoCanEditOnBuild)
 	local PromptChips = UsePromptChipViewModelResult.promptChips
 	local IsPromptChipsLoading = UsePromptChipViewModelResult.isPromptChipsLoading
@@ -696,7 +726,7 @@ return function(p1)
 	local OnPromptChipExhausted = UsePromptChipViewModelResult.onPromptChipExhausted
 	local OnComposerChanged = UsePromptChipViewModelResult.onComposerChanged
 	local IsSendGated = UsePromptChipViewModelResult.isSendGated
-	local UseResult9 = if FFlagBuildExperienceFTUXChipSendGuidanceModule then ReactModule.useCallback(function()
+	local UseResult10 = if FFlagBuildExperienceFTUXChipSendGuidanceModule then ReactModule.useCallback(function()
 		-- upvalues: UsePromptChipViewModelResult (copy), UseChatSessionCoreModuleResult (copy)
 		return not UsePromptChipViewModelResult.isSendGatedNow() and UseChatSessionCoreModuleResult.sendMessage()
 	end, {
@@ -813,15 +843,15 @@ return function(p1)
 		p1.target.universeId,
 		p1.target.sessionId
 	})
-	local UseResult10 = ReactModule.useCallback(function()
+	local UseResult11 = ReactModule.useCallback(function()
 		-- upvalues: UseChatSessionCoreModuleResult (copy)
 		if UseChatSessionCoreModuleResult.textBoxRef.current then
 			UseChatSessionCoreModuleResult.textBoxRef.current.releaseFocus()
 		end
 	end, { UseChatSessionCoreModuleResult.textBoxRef })
-	local UseResult11 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseResult10 (copy), p1 (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval)
-		UseResult10()
+	local UseResult12 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseResult11 (copy), p1 (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval)
+		UseResult11()
 		
 		if p1.onOpenCreatorCreditPage ~= nil then
 			if FFlagBuildExperienceAdsAndRobuxTelemetryModule and p2 ~= nil then
@@ -831,18 +861,18 @@ return function(p1)
 			end
 			p1.onOpenCreatorCreditPage()
 		end
-	end, { UseResult10, p1.onOpenCreatorCreditPage })
-	local UseResult12 = if p1.onOpenCreatorCreditPage == nil then nil else UseResult11
-	local UseResult13 = if FFlagEnableBuildAdPromotionModule then ReactModule.useCallback(function()
-		-- upvalues: UseResult10 (copy), p1 (copy)
-		UseResult10()
+	end, { UseResult11, p1.onOpenCreatorCreditPage })
+	local UseResult13 = if p1.onOpenCreatorCreditPage == nil then nil else UseResult12
+	local UseResult14 = if FFlagEnableBuildAdPromotionModule then ReactModule.useCallback(function()
+		-- upvalues: UseResult11 (copy), p1 (copy)
+		UseResult11()
 		
 		if p1.onOpenGetUsersPage ~= nil then
 			p1.onOpenGetUsersPage()
 		end
-	end, { UseResult10, p1.onOpenGetUsersPage }) else nil
-	local UseResult14 = if p1.onOpenGetUsersPage == nil then nil else UseResult13
-	local UseCreatorCreditUpsellResult = useCreatorCreditUpsell(p1, UseChatSessionCoreModuleResult, UseBuildModelSelectionModuleResult, UseStateResult11, UseResult12, UseChatOpenResult)
+	end, { UseResult11, p1.onOpenGetUsersPage }) else nil
+	local UseResult15 = if p1.onOpenGetUsersPage == nil then nil else UseResult14
+	local UseCreatorCreditUpsellResult = useCreatorCreditUpsell(p1, UseChatSessionCoreModuleResult, UseBuildModelSelectionModuleResult, UseStateResult11, UseResult13, UseChatOpenResult)
 	local IsAudienceMatch: boolean = if FFlagBuildAdUpsellModule then GameConfigurationLabelsModule.getAudience(UseUniverseSummaryResult) == UniverseConfigurationModule.PrivacyType.Public else FFlagEnableBuildAdPromotionModule and GameConfigurationLabelsModule.getAudience(UseUniverseSummaryResult) == UniverseConfigurationModule.PrivacyType.Public
 	local ResolvedSessionId = if FFlagBuildAdUpsellModule or FFlagBuildExperienceLibrary then getResolvedSessionId(UseChatSessionCoreModuleResult.messages, p1.target.sessionId, p1.target.universeId) else nil
 	local UseAdUpsellChatViewModelModuleResult = if FFlagBuildAdUpsellModule then UseAdUpsellChatViewModelModule({
@@ -853,12 +883,13 @@ return function(p1)
 		isPageVisible = p1.isFocused ~= false,
 		universeId = p1.target.universeId
 	}) else config1
-	local UseAdCampaignCreatedToastViewResult = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then useAdCampaignCreatedToastView(p1.target.universeId, ResolvedSessionId, UseResult14) else nil
+	local UseAdCampaignCreatedToastViewResult = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then useAdCampaignCreatedToastView(p1.target.universeId, ResolvedSessionId, UseResult15) else nil
 	local UseAgentAdCampaignChatViewModelModuleResult = if FFlagBuildAgentAdCampaignCardModule then UseAgentAdCampaignChatViewModelModule({
 		universeId = p1.target.universeId,
 		sessionId = ResolvedSessionId,
 		isPageVisible = p1.isFocused ~= false
 	}) else config2
+	local UseSuggestedContentRatingAttentionModuleResult = if FFlagBuildExperienceSuggestedContentRatingModule then UseSuggestedContentRatingAttentionModule(p1.target.universeId, p1.isFocusedForRatingDots) else nil
 	
 	if FFlagBuildExperienceUnreadServiceModule then
 		local UnreadStore = CreatorAgentChatModule.getUnreadStore(false)
@@ -876,10 +907,10 @@ return function(p1)
 			p1.target.universeId or false
 		})
 	end
-	local UseResult15 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseResult10 (copy), p1 (copy), FFlagBuildPublishSheetReturnOnBackModule (upval)
+	local UseResult16 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseResult11 (copy), p1 (copy), FFlagBuildPublishSheetReturnOnBackModule (upval)
 		if p2.type == "openPage" then
-			UseResult10()
+			UseResult11()
 			
 			if p1.onOpenConfigurationPage then
 				p1.onOpenConfigurationPage(p2.page, if FFlagBuildPublishSheetReturnOnBackModule then p2.onReturn else nil)
@@ -887,7 +918,7 @@ return function(p1)
 				return
 			end
 		elseif p2.type == "openInvitePicker" then
-			UseResult10()
+			UseResult11()
 			
 			if p1.onOpenInvitePicker then
 				p1.onOpenInvitePicker()
@@ -895,20 +926,20 @@ return function(p1)
 				return
 			end
 		elseif p2.type == "openInviteManagement" then
-			UseResult10()
+			UseResult11()
 			
 			if p1.onOpenInviteManagement then
 				p1.onOpenInviteManagement()
 			end
 		end
 	end, {
-		UseResult10,
+		UseResult11,
 		p1.onOpenConfigurationPage,
 		p1.onOpenInvitePicker,
 		p1.onOpenInviteManagement
 	})
-	local UseResult16 = if FFlagBuildExperiencePlaytestCardPublishCtaModule then ReactModule.useCallback(function()
-		-- upvalues: FFlagBuildExperienceClickEventIdsModule (upval), SendBuildExperienceEventModule (upval), p1 (copy), UseChatSessionCoreModuleResult (copy), UseResult15 (copy)
+	local UseResult17 = if FFlagBuildExperiencePlaytestCardPublishCtaModule then ReactModule.useCallback(function()
+		-- upvalues: FFlagBuildExperienceClickEventIdsModule (upval), SendBuildExperienceEventModule (upval), p1 (copy), UseChatSessionCoreModuleResult (copy), UseResult16 (copy)
 		if FFlagBuildExperienceClickEventIdsModule then
 			SendBuildExperienceEventModule("PUBLISH_CLICK", {
 				universeId = p1.target.universeId,
@@ -916,9 +947,9 @@ return function(p1)
 				conversationId = UseChatSessionCoreModuleResult.currentSessionId or p1.target.sessionId
 			}, { context = "chat_widget" })
 		end
-		UseResult15({ type = "openPage", page = "publish" })
+		UseResult16({ type = "openPage", page = "publish" })
 	end, {
-		UseResult15,
+		UseResult16,
 		UseChatSessionCoreModuleResult.playtestPlaceId,
 		UseChatSessionCoreModuleResult.currentSessionId,
 		p1.target.universeId,
@@ -933,29 +964,29 @@ return function(p1)
 		onPageMetricsChanged = UseResult5,
 		selectedChipGroupName = UseStateResult,
 		onChipActivated = ReactModule.useCallback(function(p2)
-			-- upvalues: UseResult10 (copy), UseStateResult2 (copy)
-			UseResult10()
+			-- upvalues: UseResult11 (copy), UseStateResult2 (copy)
+			UseResult11()
 			UseStateResult2(p2)
-		end, { UseResult10 }),
+		end, { UseResult11 }),
 		onChipBottomSheetClose = function()
 			-- upvalues: UseStateResult2 (copy)
 			UseStateResult2(nil)
 		end,
 		onClose = ReactModule.useCallback(function()
-			-- upvalues: UseResult10 (copy), p1 (copy)
-			UseResult10()
+			-- upvalues: UseResult11 (copy), p1 (copy)
+			UseResult11()
 			p1.onClose()
-		end, { UseResult10, p1.onClose }),
+		end, { UseResult11, p1.onClose }),
 		onOpenLibrary = ReactModule.useCallback(function()
-			-- upvalues: UseResult10 (copy), p1 (copy), ResolvedSessionId (copy)
-			UseResult10()
+			-- upvalues: UseResult11 (copy), p1 (copy), ResolvedSessionId (copy)
+			UseResult11()
 			
 			if p1.onOpenLibrary ~= nil then
 				p1.onOpenLibrary(ResolvedSessionId)
 			end
-		end, { UseResult10, p1.onOpenLibrary, ResolvedSessionId }),
+		end, { UseResult11, p1.onOpenLibrary, ResolvedSessionId }),
 		isLibraryDisabled = FFlagBuildExperienceLibrary and (p1.target.universeId == nil or NoCanEdit),
-		onOverflowMenuAction = UseResult15,
+		onOverflowMenuAction = UseResult16,
 		onPlayActivated = ReactModule.useCallback(function()
 			-- upvalues: SendBuildExperienceEventModule (upval), p1 (copy), UseChatSessionCoreModuleResult (copy), FFlagBuildExperienceClickEventIdsModule (upval)
 			SendBuildExperienceEventModule("PLAYTEST_CLICK", {
@@ -975,12 +1006,12 @@ return function(p1)
 			p1.target.sessionId
 		}),
 		onOpenAgentsPage = ReactModule.useCallback(function()
-			-- upvalues: UseResult10 (copy), p1 (copy), SubagentTaskState (copy), config (upval)
-			UseResult10()
+			-- upvalues: UseResult11 (copy), p1 (copy), SubagentTaskState (copy), config (upval)
+			UseResult11()
 			p1.onOpenAgentsPage(SubagentTaskState or config)
-		end, { UseResult10, p1.onOpenAgentsPage, SubagentTaskState }),
-		onOpenCreatorCreditPage = UseResult12,
-		onOpenGetUsersPage = UseResult14,
+		end, { UseResult11, p1.onOpenAgentsPage, SubagentTaskState }),
+		onOpenCreatorCreditPage = UseResult13,
+		onOpenGetUsersPage = UseResult15,
 		onAdCampaignCreatedToastView = UseAdCampaignCreatedToastViewResult,
 		isUniversePublic = IsAudienceMatch,
 		buildOverflowMenuStore = BuildOverflowMenuStoreModule,
@@ -990,7 +1021,7 @@ return function(p1)
 		onSubmitAnswerText = if FFlagBuildExperienceAnswerFormModule then UseChatSessionCoreModuleResult.submitAnswerText else nil,
 		clockBinding = UseChatSessionCoreModuleResult.clockBinding,
 		onPlaytest = BuildChatPlaytestCta.onPlaytest,
-		onPublish = if p1.onOpenConfigurationPage == nil then nil else UseResult16,
+		onPublish = if p1.onOpenConfigurationPage == nil then nil else UseResult17,
 		isPlaytestLoading = BuildChatPlaytestCta.isPlaytestLoading,
 		isPlaytestDisabled = NoCanEdit1,
 		showPushNotificationsUpsell = if BuildAppStorageKeyEngineFeature then UseStateResult8 and NoUseStateResult7 else NoUseStateResult7,
@@ -1037,15 +1068,18 @@ return function(p1)
 		getAgentAdCampaignCardState = UseAgentAdCampaignChatViewModelModuleResult.getCardState,
 		isAgentAdCampaignCreateDisabled = if NoCanAdvertise then config2.isCreateDisabled else UseAgentAdCampaignChatViewModelModuleResult.isCreateDisabled,
 		agentAdCampaignAttemptedOption = UseAgentAdCampaignChatViewModelModuleResult.attemptedOption,
-		onAgentAdCampaignActive = if NoCanAdvertise then nil else UseResult14,
+		onAgentAdCampaignActive = if NoCanAdvertise then nil else UseResult15,
 		onAgentAdCampaignSheetClose = UseAgentAdCampaignChatViewModelModuleResult.onSheetClose,
 		onAgentAdCampaignSheetCreate = UseAgentAdCampaignChatViewModelModuleResult.onSheetCreate,
 		isAdUpsellVisible = p1.isFocused ~= false,
 		isChatEmpty = IsChatEmpty,
+		chatCarouselCards = UseMemoResult1,
+		onChatCarouselSetComposerText = UseResult9,
 		isHistoryLoading = UseChatSessionCoreModuleResult.isHistoryLoading or v1,
 		isNewGameTarget = IsIsNewGameTarget,
 		hasPublishedTurn = UseChatSessionCoreModuleResult.hasPublishedTurn,
 		hasPublishedVersion = UseUniverseSummaryResult ~= nil and UseUniverseSummaryResult.isActive,
+		hasPublishAttention = UseSuggestedContentRatingAttentionModuleResult,
 		hasTaskGroups = HasTaskGroups,
 		taskState = SubagentTaskState,
 		scrollingFrameRef = UseChatSessionCoreModuleResult.setScrollingFrame,
@@ -1062,6 +1096,8 @@ return function(p1)
 		isPromptChipsLoading = IsPromptChipsLoading,
 		onPromptChipActivated = OnPromptChipActivated,
 		onPromptChipExhausted = OnPromptChipExhausted,
+		getDictationTelemetryGranularity = UseDictationTelemetryGranularityModuleResult,
+		isDictationSurfaceVisible = if FFlagBuildExperienceComposerDictationModule then p1.isDictationSurfaceVisible ~= false else nil,
 		composerImages = UseChatSessionCoreModuleResult.composerImages,
 		onComposerImagesChanged = UseChatSessionCoreModuleResult.setComposerImages,
 		onRetryComposerImage = UseChatSessionCoreModuleResult.retryComposerImage,
@@ -1077,7 +1113,7 @@ return function(p1)
 		canSendWhileResponding = UseChatSessionCoreModuleResult.canSendWhileResponding,
 		isChatReadOnly = NoCanEditOnBuild,
 		chatPermissions = ChatPermissions,
-		onSend = UseResult9,
+		onSend = UseResult10,
 		onStop = UseChatSessionCoreModuleResult.stopAssistantResponse,
 		statusChipGap = UseTokensResult.Gap.Small,
 		paddingBottom = UseTokensResult.Padding.Small + Largest

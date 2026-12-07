@@ -1,4 +1,25 @@
-﻿local GetOpenChannelNameModule = require(script:FindFirstAncestor("ExpChat").getOpenChannelName)
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
+local FFlagExpChatUseChannelTabsStore = require(ExpChat.Parent.SharedFlags).FFlagExpChatUseChannelTabsStore
+local GetChannelTabsStoreModule = if FFlagExpChatUseChannelTabsStore then require(ExpChat.Stores.GetChannelTabsStore) else nil
+
+local function getOpenChannelName(p1)
+	-- upvalues: FFlagExpChatUseChannelTabsStore (copy), GetChannelTabsStoreModule (copy)
+	local TextChannels = p1.TextChannels
+	
+	if TextChannels == nil then
+		return nil
+	end
+	local TargetTextChannel = TextChannels.targetTextChannel
+	
+	if TargetTextChannel == nil or TargetTextChannel.Name == nil then
+		local SelectedChannelName = TextChannels.selectedChannelName
+		local ChannelTabsState = if FFlagExpChatUseChannelTabsStore then GetChannelTabsStoreModule(false).getChannelTabsState(false) else p1.ChannelTabs
+		
+		return if SelectedChannelName == nil or ChannelTabsState == nil or ChannelTabsState.allChannelTabs[SelectedChannelName] == nil then if ChannelTabsState == nil then SelectedChannelName else ChannelTabsState.selectedTabName or "RBXGeneral" else SelectedChannelName
+	else
+		return TargetTextChannel.Name
+	end
+end
 
 local function _(p1, p2)
 	local Name = nil
@@ -18,8 +39,8 @@ local function _(p1, p2)
 end
 
 return function(p1, p2, Name): boolean
-	-- upvalues: GetOpenChannelNameModule (copy)
-	local OpenChannelNameModule = GetOpenChannelNameModule(p1)
+	-- upvalues: getOpenChannelName (copy)
+	local OpenChannelName = getOpenChannelName(p1)
 	local v1 = nil
 	local Name1 = nil
 	repeat
@@ -37,5 +58,5 @@ return function(p1, p2, Name): boolean
 		end
 		v1 = Name1
 	until true
-	return OpenChannelNameModule == nil or v1 == nil or v1 == OpenChannelNameModule
+	return OpenChannelName == nil or v1 == nil or v1 == OpenChannelName
 end

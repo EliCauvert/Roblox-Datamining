@@ -16,6 +16,8 @@ local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.F
 local FFlagBuildExperienceMonetizationMultiKindModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationMultiKind)
 local FFlagBuildExperienceDeveloperProductContextModule = require(BuildExperience.Flags.FFlagBuildExperienceDeveloperProductContext)
 local FFlagBuildExperienceSingleLineComposerModule = require(BuildExperience.Flags.FFlagBuildExperienceSingleLineComposer)
+local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
+local UseDictationTelemetryGranularityModule = require(BuildExperience.Components.Chat.useDictationTelemetryGranularity)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
 local FFlagBuildExperienceMonetizationProductEditingModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationProductEditing)
 local FFlagBuildExperienceMonetizationManageKindsModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationManageKinds)
@@ -881,7 +883,7 @@ local function useMonetizationLocalization()
 end
 
 return function(p3)
-	-- upvalues: useMonetizationLocalization (copy), t (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceMonetizationProductEditingModule (copy), ReactModule (copy), config1 (copy), useOptionsState (copy), FFlagBuildExperienceMonetizationMultiKindModule (copy), noop (copy), applyProductOverrides (copy), config (copy), useManageProductState (copy), SendBuildExperienceEventModule (copy), clearReadBackOverrides (copy), FFlagBuildExperienceMonetizationManageKindsModule (copy), GetProductKindCapabilitiesModule (copy), FFlagBuildExperienceMonetizationKindRegionalPricingModule (copy), FormatErrorModule (copy), resolveProductEditSubmit (copy), validateProductEdit (copy), applyProductEditResult (copy), FFlagBuildCheckGamePermissionsModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), UseOnScreenKeyboardHeightModule (copy), GetBuildPromptDraftStoreModule (copy), productResourceUrl (copy), FFlagBuildExperienceDeveloperProductContextModule1 (copy), FFlagBuildExperienceSingleLineComposerModule (copy), getRegionalPricingViewState (copy), getKindEditState (copy)
+	-- upvalues: useMonetizationLocalization (copy), t (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceMonetizationProductEditingModule (copy), ReactModule (copy), config1 (copy), useOptionsState (copy), FFlagBuildExperienceMonetizationMultiKindModule (copy), noop (copy), applyProductOverrides (copy), config (copy), useManageProductState (copy), SendBuildExperienceEventModule (copy), clearReadBackOverrides (copy), FFlagBuildExperienceMonetizationManageKindsModule (copy), GetProductKindCapabilitiesModule (copy), FFlagBuildExperienceMonetizationKindRegionalPricingModule (copy), FormatErrorModule (copy), resolveProductEditSubmit (copy), validateProductEdit (copy), applyProductEditResult (copy), FFlagBuildCheckGamePermissionsModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), UseOnScreenKeyboardHeightModule (copy), GetBuildPromptDraftStoreModule (copy), productResourceUrl (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), FFlagBuildExperienceDeveloperProductContextModule1 (copy), FFlagBuildExperienceSingleLineComposerModule (copy), getRegionalPricingViewState (copy), getKindEditState (copy)
 	local UseMonetizationLocalizationResult = useMonetizationLocalization()
 	local Products = p3.products or t
 	local InitialMode = if FFlagBuildExperienceMonetizationNativeUIModule or p3.initialMode ~= "options" then p3.initialMode else nil
@@ -1579,6 +1581,7 @@ return function(p3)
 			UseBindingResult, OnComposerActivated, UseStateResult, p3.sessionId,
 			p3.universeId, ApplyProductOverridesResult, UseBindingResult2
 		})
+		local UseDictationTelemetryGranularityModuleResult = if FFlagBuildExperienceComposerDictationModule then UseDictationTelemetryGranularityModule(p3.universeId, p3.placeId, p3.sessionId) else nil
 		ChatActions = if UseStateResult == "detail" and ApplyProductOverridesResult ~= nil and ((ApplyProductOverridesResult ~= nil and (if ApplyProductOverridesResult.productKind == nil then ApplyProductOverridesResult.canManage ~= false else ApplyProductOverridesResult.productKind == "DeveloperProduct" and ApplyProductOverridesResult.canManage ~= false) or FFlagBuildExperienceDeveloperProductContextModule1 and (ApplyProductOverridesResult ~= nil and (ApplyProductOverridesResult.productKind == "GamePass" or ApplyProductOverridesResult.productKind == "Subscription"))) and p3.universeId ~= nil) then {
 			isAssistantResponding = false,
 			canSendWhileResponding = false,
@@ -1591,7 +1594,10 @@ return function(p3)
 			isSingleLine = if FFlagBuildExperienceSingleLineComposerModule then true else nil,
 			onSend = UseResult11,
 			onStop = function() end,
-			isReadOnly = not IsCanEditOnBuild
+			isReadOnly = not IsCanEditOnBuild,
+			dictationSurface = if FFlagBuildExperienceComposerDictationModule then "monetization_detail" else nil,
+			getDictationTelemetryGranularity = UseDictationTelemetryGranularityModuleResult,
+			isDictationSurfaceVisible = p3.isDictationSurfaceVisible
 		} else nil
 	end
 	local UseResult12 = ReactModule.useCallback(function()
@@ -1616,7 +1622,7 @@ return function(p3)
 		IsPermissionCanMonetize, p3.onCreateProduct, p3.sessionId, p3.universeId,
 		UseMemoResult
 	})
-	local UseResult13 = ReactModule.useCallback(function()
+	local UseResult11 = ReactModule.useCallback(function()
 		-- upvalues: UseMemoResult (copy), SendBuildExperienceEventModule (upval), p3 (copy)
 		SendBuildExperienceEventModule("MONETIZATION_RETRY_CLICK", UseMemoResult)
 		
@@ -1624,7 +1630,7 @@ return function(p3)
 			p3.onRetryCatalog()
 		end
 	end, { p3.onRetryCatalog, UseMemoResult })
-	local UseResult14 = if FFlagBuildExperienceMonetizationMultiKindModule then ReactModule.useCallback(function(p4)
+	local UseResult121 = if FFlagBuildExperienceMonetizationMultiKindModule then ReactModule.useCallback(function(p4)
 		-- upvalues: UseMemoResult (copy), SendBuildExperienceEventModule (upval), p3 (copy)
 		local config = { catalogKind = tostring(p4) }
 		
@@ -1683,7 +1689,7 @@ return function(p3)
 	config2.productManagedPricingError = UseStateResult4
 	config2.productManagedPricingErrorLabel = RegionalPricingViewState.errorLabel
 	config2.productSaleStatusError = ProductSaleStatusError ~= false
-	config2.productSaleStatusErrorLabel = if FFlagBuildExperienceMonetizationManageKindsModule and ProductSaleStatusError and ProductKindCapabilitiesModule ~= nil then if ProductKindCapabilitiesModule.priceRequiredForSale and PriceInRobux == nil then UseMonetizationLocalizationResult.kindPriceRequiredForSale else UseMonetizationLocalizationResult.updateError else nil
+	config2.productSaleStatusErrorLabel = if FFlagBuildExperienceMonetizationManageKindsModule and (ProductSaleStatusError and ProductKindCapabilitiesModule ~= nil) then if ProductKindCapabilitiesModule.priceRequiredForSale and PriceInRobux == nil then UseMonetizationLocalizationResult.kindPriceRequiredForSale else UseMonetizationLocalizationResult.updateError else nil
 	config2.productEditError = ProductEditError
 	config2.editName = EditName
 	config2.editDescription = EditDescription
@@ -1708,8 +1714,8 @@ return function(p3)
 	config2.onEditPriceChanged = UseResult8
 	config2.onCancelProductEdit = UseResult9
 	config2.onSaveProductEdit = UseResult10
-	config2.onRetryCatalog = UseResult13
-	config2.onRetryCatalogSource = UseResult14
+	config2.onRetryCatalog = UseResult11
+	config2.onRetryCatalogSource = UseResult121
 	config2.labels = {
 		title = UseMonetizationLocalizationResult.title,
 		options = UseOptionsStateResult.labels.options,

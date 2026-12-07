@@ -20,16 +20,33 @@ return function(p1)
 	local InventoryStore = P0.inventoryStore or AvatarInventoryModule.getAvatarInventoryStore(false)
 	
 	return {
-		getWornOutfit = CreateComputedFunction(function(p2)
+		getWornOutfits = CreateComputedFunction(function(p2)
 			-- upvalues: AvatarStateStore (copy), AvatarsPageStore (copy), InventoryStore (copy), IsWearingOutfitModule (upval), GetOutfitAvatarStateModule (upval), GetOutfitKindModule (upval)
+			local DataResults = {}
 			local AvatarState = AvatarStateStore.getAvatarState(p2)
+			
+			if AvatarState == nil then
+				return DataResults
+			end
+			for _, value in AvatarsPageStore.getEntries(p2) do
+				local DataResult = InventoryStore.getOutfit(value.itemId).data(p2)
+				
+				if DataResult and DataResult.outfitDetail and IsWearingOutfitModule(GetOutfitAvatarStateModule(value.itemId, DataResult.outfitDetail), GetOutfitKindModule(DataResult.itemCategory.itemSubType, DataResult.outfitDetail), AvatarState) then
+					table.insert(DataResults, DataResult)
+				end
+			end
+			return DataResults
+		end),
+		getWornOutfit = CreateComputedFunction(function(p3)
+			-- upvalues: AvatarStateStore (copy), AvatarsPageStore (copy), InventoryStore (copy), IsWearingOutfitModule (upval), GetOutfitAvatarStateModule (upval), GetOutfitKindModule (upval)
+			local AvatarState = AvatarStateStore.getAvatarState(p3)
 			
 			if AvatarState == nil then
 				return nil
 			end
 			local DataResult = nil
-			for _, value in AvatarsPageStore.getEntries(p2) do
-				DataResult = InventoryStore.getOutfit(value.itemId).data(p2)
+			for _, value in AvatarsPageStore.getEntries(p3) do
+				DataResult = InventoryStore.getOutfit(value.itemId).data(p3)
 				
 				if DataResult and DataResult.outfitDetail and IsWearingOutfitModule(GetOutfitAvatarStateModule(value.itemId, DataResult.outfitDetail), GetOutfitKindModule(DataResult.itemCategory.itemSubType, DataResult.outfitDetail), AvatarState) then
 					return DataResult
@@ -37,9 +54,9 @@ return function(p1)
 			end
 			return nil
 		end),
-		getIsSearchComplete = CreateComputedFunction(function(p3)
+		getIsSearchComplete = CreateComputedFunction(function(p4)
 			-- upvalues: AvatarsPageStore (copy)
-			return AvatarsPageStore.getLastPageReached(p3)
+			return AvatarsPageStore.getLastPageReached(p4)
 		end)
 	}
 end

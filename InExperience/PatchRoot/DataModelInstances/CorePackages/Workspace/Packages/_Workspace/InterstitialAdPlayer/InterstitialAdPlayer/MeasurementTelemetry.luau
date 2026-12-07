@@ -1,6 +1,7 @@
 ﻿local Parent = script.Parent
 local _ = require(Parent.types)
 local FFlagLuaAppInterstitialAdEndCardModule = require(Parent.Flags.FFlagLuaAppInterstitialAdEndCard)
+local FFlagLuaAppInterstitialAdMeasurementSentCounterModule = require(Parent.Flags.FFlagLuaAppInterstitialAdMeasurementSentCounter)
 local LuaAppInterstitialAdMeasurementThrottleHundredthsPercent = game:DefineFastInt("LuaAppInterstitialAdMeasurementThrottleHundredthsPercent", 10000)
 local StandardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 local config = {
@@ -33,6 +34,12 @@ local t = {}
 for i, value in config do
 	t[i] = makeConfig(i, value)
 end
+local config1 = {
+	eventName = "InterstitialAdMeasurementSentCounter",
+	description = "Counts the interstitial ad's measurement events the player sends, by event name.",
+	backends = { "RobloxTelemetryCounter" },
+	lastUpdated = { 26, 12, 3 }
+}
 local MeasurementTelemetryModule = {
 	fieldsFor = function(p1, p2, p3, Client_event_timestamp)
 		local config = {
@@ -56,13 +63,17 @@ local MeasurementTelemetryModule = {
 }
 
 function MeasurementTelemetryModule.createSink(TelemetryService, Callback)
-	-- upvalues: t (copy), makeConfig (copy), StandardizedFields (copy), MeasurementTelemetryModule (copy)
+	-- upvalues: t (copy), makeConfig (copy), StandardizedFields (copy), MeasurementTelemetryModule (copy), FFlagLuaAppInterstitialAdMeasurementSentCounterModule (copy), config1 (copy)
 	return function(p4, p5, p6)
-		-- upvalues: TelemetryService (copy), t (upval), makeConfig (upval), StandardizedFields (upval), MeasurementTelemetryModule (upval), Callback (copy)
+		-- upvalues: TelemetryService (copy), t (upval), makeConfig (upval), StandardizedFields (upval), MeasurementTelemetryModule (upval), Callback (copy), FFlagLuaAppInterstitialAdMeasurementSentCounterModule (upval), config1 (upval)
 		TelemetryService:LogEvent(t[p4.name] or makeConfig(p4.name, p4.name), {
 			standardizedFields = StandardizedFields,
 			customFields = MeasurementTelemetryModule.fieldsFor(p4, p5, p6, Callback())
 		})
+		
+		if FFlagLuaAppInterstitialAdMeasurementSentCounterModule then
+			TelemetryService:LogCounter(config1, { customFields = { event_name = p4.name } }, 1)
+		end
 	end
 end
 

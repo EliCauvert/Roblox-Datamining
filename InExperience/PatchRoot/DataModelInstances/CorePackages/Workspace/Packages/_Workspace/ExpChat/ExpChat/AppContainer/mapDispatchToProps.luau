@@ -9,8 +9,6 @@ local Parent = ExpChat.Parent
 local PromiseModule = require(Parent.Promise)
 local List = require(Parent.llama).List
 local ExpChatSharedModule = require(Parent.ExpChatShared)
-local TypingModule = require(Parent.ChatUIPrimitives.Typing)
-local GetChatWindowTypingChannelModule = require(ExpChat.Typing.getChatWindowTypingChannel)
 local Analytics = ExpChatSharedModule.Analytics
 local LoggerModule = require(script.Parent.Logger)
 local ConfigModule = require(ExpChat.Config)
@@ -41,7 +39,7 @@ local FFlagExpChatDictation = SharedFlagsModule.FFlagExpChatDictation
 local FFlagExpChatDictationGrafanaMetricsModule = require(ExpChat.Flags.FFlagExpChatDictationGrafanaMetrics)
 
 return function(Callback)
-	-- upvalues: Players (copy), AutoCastCommandFunction (copy), RBXWhisperCommand (copy), PromiseModule (copy), LoggerModule (copy), GetMessagesStoreModule (copy), Analytics (copy), ChatInputBarResetTargetChannelFunction (copy), FFlagExpChatFixBackspaceNilTargetChannel (copy), GetTransparencyStoreModule (copy), TypingModule (copy), ExpChatSharedModule (copy), GetChatWindowTypingChannelModule (copy), RunVirtualChatCommandModule (copy), Commands (copy), TextChatService (copy), ExpChatFlipDictationPriorityV2 (copy), FFlagExpChatDictatedSpeechEnabledModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), List (copy), ConfigModule (copy), FFlagExpChatDictation (copy), DictationAnalyticsModule (copy), ComputeEditDistanceModule (copy), FFlagExpChatDictationGrafanaMetricsModule (copy), ExpChatUseVirtualCommandRunner (copy), GlobalCommands (copy), RunGlobalChatCommandModule (copy)
+	-- upvalues: Players (copy), AutoCastCommandFunction (copy), RBXWhisperCommand (copy), PromiseModule (copy), LoggerModule (copy), GetMessagesStoreModule (copy), Analytics (copy), ChatInputBarResetTargetChannelFunction (copy), FFlagExpChatFixBackspaceNilTargetChannel (copy), GetTransparencyStoreModule (copy), RunVirtualChatCommandModule (copy), Commands (copy), TextChatService (copy), ExpChatFlipDictationPriorityV2 (copy), FFlagExpChatDictatedSpeechEnabledModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), List (copy), ConfigModule (copy), FFlagExpChatDictation (copy), DictationAnalyticsModule (copy), ComputeEditDistanceModule (copy), FFlagExpChatDictationGrafanaMetricsModule (copy), ExpChatUseVirtualCommandRunner (copy), GlobalCommands (copy), RunGlobalChatCommandModule (copy)
 	return {
 		activateWhisperMode = function(UserId)
 			-- upvalues: Players (upval), AutoCastCommandFunction (upval), RBXWhisperCommand (upval), PromiseModule (upval), LoggerModule (upval)
@@ -87,19 +85,7 @@ return function(Callback)
 			GetTransparencyStoreModule(false).resetAllTransparency()
 		end,
 		onSendChat = function(Text: string, p1, p2, TargetTextChannel)
-			-- upvalues: TypingModule (upval), ExpChatSharedModule (upval), GetChatWindowTypingChannelModule (upval), GetMessagesStoreModule (upval), RunVirtualChatCommandModule (upval), Players (upval), Commands (upval), TextChatService (upval), LoggerModule (upval), PromiseModule (upval), ExpChatFlipDictationPriorityV2 (upval), FFlagExpChatDictatedSpeechEnabledModule (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), List (upval), ConfigModule (upval), FFlagExpChatDictation (upval), DictationAnalyticsModule (upval), Analytics (upval), ComputeEditDistanceModule (upval), FFlagExpChatDictationGrafanaMetricsModule (upval)
-			if TypingModule.Debug.isCommandsEnabled then
-				local Store = ExpChatSharedModule.context.store
-				
-				if TypingModule.Debug.tryCommand(Text, {
-					channel = (if Store then GetChatWindowTypingChannelModule(Store:getState()) else nil) or TargetTextChannel,
-					getStore = TypingModule.getTypingStore,
-					emit = function(p3)
-						-- upvalues: GetMessagesStoreModule (upval)
-						GetMessagesStoreModule(false).addSystemMessage(p3, "RBXGeneral")
-					end
-				}) then return end
-			end
+			-- upvalues: RunVirtualChatCommandModule (upval), Players (upval), Commands (upval), TextChatService (upval), LoggerModule (upval), PromiseModule (upval), ExpChatFlipDictationPriorityV2 (upval), FFlagExpChatDictatedSpeechEnabledModule (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), List (upval), ConfigModule (upval), FFlagExpChatDictation (upval), DictationAnalyticsModule (upval), Analytics (upval), ComputeEditDistanceModule (upval), FFlagExpChatDictationGrafanaMetricsModule (upval)
 			if string.sub(Text, 1, 1) == "/" and RunVirtualChatCommandModule(Text, Players.LocalPlayer and Players.LocalPlayer.UserId or 0, Commands.getVirtualLocalEnabledCommands(), "RBXGeneral") then return end
 			local ChatInputBarConfiguration = TextChatService:FindFirstChildOfClass("ChatInputBarConfiguration")
 			local TargetTextChannel1 = TargetTextChannel

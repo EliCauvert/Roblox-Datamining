@@ -1973,6 +1973,11 @@ Feature.Avatar.Message.LCSortUnequipBody,Wil je het item niet meer gebruiken?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Geen gelaagde make-upitems gebruikt. Gebruik een item om te bewerken.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Je hebt je aanpassingen niet toegepast. Weet je zeker dat je wilt afsluiten?
 Feature.Avatar.Message.LeavingComposerWithoutSave,"De wijzigingen die je hebt aangebracht, worden niet opgeslagen als je stopt."
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Je kunt slechts één emote en één achtergrond selecteren.
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Een of meer items in je avatar zijn niet openbaar beschikbaar.
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,Voor de geselecteerde achtergrond is Roblox Plus vereist.
+Feature.Avatar.Message.LookApiUnownedBackground,Je bent niet de eigenaar van de geselecteerde achtergrond.
+Feature.Avatar.Message.LookApiUnownedEmote,Je bent niet de eigenaar van de geselecteerde emote.
 Feature.Avatar.Message.LooksAvatarSaved,Je kunt de naam van je avatar altijd bewerken in Aanpassen
 Feature.Avatar.Message.LooksCharacterSaved,Je kunt de naam van je personage altijd bewerken in Aanpassen
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,Netwerkfout. Probeer het later opnieuw
@@ -2113,13 +2118,19 @@ Feature.AvatarSwitcher.Message.Unsupported,Deze ervaring maakt gebruik van een a
 Feature.AvatarWorkshop.Action.EditAvatar,Avatar bewerken
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,Deze avatar toevoegen aan je avatars?
+Feature.AvatarWorkshop.Description.PinAvatarToGame,Je gebruikt deze avatar elke keer dat je deelneemt aan {gameName}. Je profielavatar verandert niet.
 Feature.AvatarWorkshop.Heading.AddAvatar,Avatar toevoegen?
 Feature.AvatarWorkshop.Heading.Customize,Aanpassen
+Feature.AvatarWorkshop.Heading.PinAvatarToGame,Avatar vastpinnen op {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,Je avatars
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
+Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} vastgepind op {gameName}
+Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} ontkoppeld van {gameName}
 Feature.AvatarWorkshop.Message.LoadItemsError,Er is iets misgegaan bij het laden van je items.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,Kan geen items meer laden.
 Feature.AvatarWorkshop.Message.NoItemsOwned,Je hebt hier nog geen items.
+Feature.AvatarWorkshop.Message.PinAvatarError,Er is een onbekende fout opgetreden. Avatar niet vastgepind.
+Feature.AvatarWorkshop.Message.UnpinAvatarError,Er is een onbekende fout opgetreden. Avatar niet ontkoppeld.
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,Open je externe browser en maak snel een selfie om te bevestigen dat je een mens bent.
@@ -2422,6 +2433,8 @@ Feature.Build.Label.DeveloperProducts,Ontwikkelaarsproducten
 Feature.Build.Label.Done,
 Feature.Build.Label.EasyPerformanceReport,Eenvoudig te lezen resultaten
 Feature.Build.Label.Error,
+Feature.Build.Label.FileSizeKb,{number} KB
+Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Gratis
 Feature.Build.Label.FreeBuildUsage,Gratis Build-tegoed
@@ -2621,6 +2634,10 @@ Feature.Build.Message.ExpandAudience,Breid je geschiktheid voor doelgroepen uit 
 Feature.Build.Message.ExperiencesLoadFailed,Kan ervaringen niet laden
 Feature.Build.Message.FailedTitle,{TITLE} mislukt
 Feature.Build.Message.FailedWithTitle,Mislukt: {TITLE}
+Feature.Build.Message.FilePickerGenericError,
+Feature.Build.Message.FileTypesNotSupported,Sommige bestanden kunnen niet worden toegevoegd. Probeer een ander bestandstype.
+Feature.Build.Message.FilesExceedSizeLimit,Een of meer bestanden overschrijden de limiet van {size}.
+Feature.Build.Message.FilesTruncated,We hebben {count} bestanden toegevoegd. Voeg de rest toe in je volgende bericht.
 Feature.Build.Message.FinishedTitle,{TITLE} voltooid
 Feature.Build.Message.FriendsLoadFailed,Kan je vrienden niet laden. Probeer het nog een keer.
 Feature.Build.Message.GameNotCreated,Je spel is niet gemaakt. Probeer het nog een keer.
@@ -2628,7 +2645,9 @@ Feature.Build.Message.GamePublishFailed,Je spel kon niet worden gepubliceerd. Pr
 Feature.Build.Message.GameShared,Spel gedeeld
 Feature.Build.Message.GameSharedWith,Spel gedeeld met {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"Hallo, {DISPLAY_NAME}"
+Feature.Build.Message.ImageModRejected,Sommige afbeeldingen zijn in strijd met onze regels en kunnen niet worden toegevoegd.
 Feature.Build.Message.ImageUploadFailed,Je afbeeldingen konden niet worden geüpload. Probeer het nog een keer.
+Feature.Build.Message.ImagesTruncated,We hebben {count} afbeeldingen toegevoegd. Voeg de rest toe in je volgende bericht.
 Feature.Build.Message.InvalidMessage,Er is iets misgegaan met je bericht. Bewerk het en probeer het nog een keer.
 Feature.Build.Message.InvitesLoadFailed,Kan uitnodigingen niet laden
 Feature.Build.Message.LimitBelowSpend,Je hebt vandaag al {ALREADY_SPENT} Robux uitgegeven. Stel een limiet in die ten minste even hoog is.
@@ -3906,6 +3925,19 @@ Feature.Home.HeadingFriends,Vrienden ({friendCount})
 Feature.Home.Label.HappeningNow,Nu gaande
 Feature.Home.PeopleList.ChatWith,Chat met {username}
 Feature.Home.Robux,
+Feature.InAppBugReporting.Message.AppVersion,Build: {value}
+Feature.InAppBugReporting.Message.CommentEmptyError,De details mogen niet leeg zijn
+Feature.InAppBugReporting.Message.CommentLabel,Beschrijving van ticket
+Feature.InAppBugReporting.Message.CommentPlaceholder,Geef details zodat wij het probleem kunnen reproduceren.
+Feature.InAppBugReporting.Message.CommentTooShortError,De details moeten ten minste {minLength} tekens lang zijn
+Feature.InAppBugReporting.Message.DeviceName,Apparaat: {value}
+Feature.InAppBugReporting.Message.MinCharacterCount,{currentCount}/{minCount} minimum aantal tekens
+Feature.InAppBugReporting.Message.Screen,Scherm: {value}
+Feature.InAppBugReporting.Message.ScreenshotAnnotation,De schermafbeelding is bijgevoegd
+Feature.InAppBugReporting.Message.SystemVersion,Besturingssysteem: {value}
+Feature.InAppBugReporting.Message.Title,
+Feature.InAppBugReporting.Message.ToastFailure,Het indienen van de feedback is mislukt
+Feature.InAppBugReporting.Message.ToastSuccess,De feedback is ingediend
 Feature.InExperienceIntervention.Action.LetUsKnow,Laat het ons weten
 Feature.InExperienceIntervention.Action.Understand,
 Feature.InExperienceIntervention.Description.BeRespectful,Houd je in de toekomst aan de regels en wees respectvol.
@@ -4162,7 +4194,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,Er zijn meer momenten om te beki
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment verwijderd
-Feature.Moments.Label.PostFeedbackModeratedBadge,Gemodereerd
+Feature.Moments.Label.PostFeedbackModeratedBadge,
 Feature.Moments.Label.PostFeedbackPostingBadge,Bezig met posten...
 Feature.Moments.Label.PostFeedbackPostingBody,Dit kan een minuut duren
 Feature.Moments.Label.PostFeedbackPostingSnackbar,"Je moment wordt gepost. Houd de app open, we houden je op de hoogte."
@@ -4726,7 +4758,7 @@ Feature.SettingsHub.Label.LoadingFriendsListFailed,
 Feature.SettingsHub.Label.LogoutButton,Afmelden
 Feature.SettingsHub.Label.LogoutConfirmation,Weet je zeker dat je je wilt afmelden?
 Feature.SettingsHub.Label.MethodOfAbuse,Type misbruik?
-Feature.SettingsHub.Label.Moderated,
+Feature.SettingsHub.Label.Moderated,Gemodereerd
 Feature.SettingsHub.Label.ModeratedInviteError,De uitnodiging voor de ervaring is gemodereerd en niet verzonden.
 Feature.SettingsHub.Label.Mute,
 Feature.SettingsHub.Label.NoFriendsPageMessage,"Voeg vrienden toe, zodat jullie samen kunnen verkennen."
@@ -5621,7 +5653,7 @@ InstantApps.Shortcuts.Label.SuccessAddingExperienceToHomeScreen,{experience_name
 InstantApps.Shortcuts.Label.TryAgain,
 InstantApps.Shortcuts.Label.ViewShortcut,Snelkoppeling bekijken
 Notifications.Moments.Body.MomentPostFailed,
-Notifications.Moments.Body.MomentPostModerated,
+Notifications.Moments.Body.MomentPostModerated,"Het moment dat je hebt gepost, heeft de regels van onze community overtreden"
 Notifications.Moments.Body.MomentPostSuccess,Anderen kunnen het nu bekijken en erop reageren
 Notifications.Moments.Title.MomentPostFailed,Moment is niet gepost
 Notifications.Moments.Title.MomentPostModerated,

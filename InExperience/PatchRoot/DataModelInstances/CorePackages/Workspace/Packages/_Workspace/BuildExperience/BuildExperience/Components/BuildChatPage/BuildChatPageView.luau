@@ -2,6 +2,7 @@
 local Parent = BuildExperience.Parent
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
+local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local FFlagBuildExperienceFTUXChipSendGuidanceModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXChipSendGuidance)
 local FFlagBuildExperienceFTUXChipComposerPlaceholderModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXChipComposerPlaceholder)
 local FFlagBuildEnableFTUXChipsModule = require(BuildExperience.Flags.FFlagBuildEnableFTUXChips)
@@ -23,6 +24,9 @@ local _ = require(BuildExperience.Chat.chatTypes)
 local ChatCardEmphasisPositionProviderModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.ChatCardEmphasisPositionProvider)
 local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local BuildEmptyStateModule = require(BuildExperience.Components.BuildEmptyState.BuildEmptyState)
+local BuildChatCarouselModule = require(BuildExperience.Components.BuildChatCarousel.BuildChatCarousel)
+local _ = require(BuildExperience.Components.BuildChatCarousel.BuildChatCarouselTypes)
+local FFlagBuildChatCardCarouselModule = require(BuildExperience.Flags.FFlagBuildChatCardCarousel)
 local IsEnabled = require(Parent.DataHydration.CreatorAgentChat).experimentOverride.isEnabled()
 local AgentSpecDebugSheetModule = if IsEnabled then require(BuildExperience.Components.AgentSpecDebug.AgentSpecDebugSheet) else nil
 local BuildOverflowMenuButtonModule = require(BuildExperience.Components.BuildPillMenu.BuildOverflowMenuButton)
@@ -42,9 +46,11 @@ local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperi
 local FFlagBuildAdsFundedNotCreatedError = require(Parent.SharedFlags).FFlagBuildAdsFundedNotCreatedError
 local _ = require(BuildExperience.Chat.useChatSessionCore)
 local FFlagEnableBuildAdPromotionModule = require(BuildExperience.Flags.FFlagEnableBuildAdPromotion)
+local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
 local FFlagBuildExperienceChatAccordionScrollAnchorModule = require(BuildExperience.Flags.FFlagBuildExperienceChatAccordionScrollAnchor)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
 local _ = require(BuildExperience.useGamePermissions)
+local _ = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local UseScrollPerformanceTrackerModule = require(BuildExperience.Telemetry.useScrollPerformanceTracker)
 local FFlagBuildExperienceAdsAndRobuxTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceAdsAndRobuxTelemetry)
 local Divider = FoundationModule.Divider
@@ -141,7 +147,7 @@ local function renderAdUpsells(p1, Tbl, ScrollingFrameRef, CongratsText)
 end
 
 return function(p2)
-	-- upvalues: FFlagBuildExperienceAnswerFormModule (copy), IsEnabled (copy), ReactModule (copy), UseLocalizationFunction (copy), FFlagBuildExperienceFTUXChipComposerPlaceholderModule (copy), FFlagBuildEnableFTUXChipsModule (copy), LocalizationStringsModule (copy), FFlagBuildAdUpsellModule (copy), UseTokensFunction (copy), UseScrollPerformanceTrackerModule (copy), ChatMessageListModule (copy), BuildEmptyStateModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), ChatConstantsModule (copy), PushNotificationsUpsellCardModule (copy), renderAdUpsells (copy), AnswerFormContainerModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), View (copy), FFlagBuildAdUpsellPinnedModule (copy), BuyMoreRobuxCardModule (copy), ChatActionsModule (copy), FFlagBuildExperienceModelPickerModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceLibrary (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Text (copy), PlayButtonModule (copy), IconVariant (copy), BuildOverflowMenuButtonModule (copy), FFlagEnableBuildAdPromotionModule (copy), Divider (copy), ScrollView (copy), AgentSpecDebugSheetModule (copy), CreateAdCampaignSheetContainerModule (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), AdCampaignCreatedToastModule (copy)
+	-- upvalues: FFlagBuildExperienceAnswerFormModule (copy), IsEnabled (copy), ReactModule (copy), UseLocalizationFunction (copy), FFlagBuildExperienceFTUXChipComposerPlaceholderModule (copy), FFlagBuildEnableFTUXChipsModule (copy), LocalizationStringsModule (copy), FFlagBuildAdUpsellModule (copy), UseTokensFunction (copy), UseScrollPerformanceTrackerModule (copy), FFlagBuildChatCardCarouselModule (copy), BuildChatCarouselModule (copy), ChatMessageListModule (copy), BuildEmptyStateModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), ChatConstantsModule (copy), PushNotificationsUpsellCardModule (copy), renderAdUpsells (copy), AnswerFormContainerModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), View (copy), FFlagBuildAdUpsellPinnedModule (copy), BuyMoreRobuxCardModule (copy), ChatActionsModule (copy), FFlagBuildExperienceModelPickerModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceLibrary (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Text (copy), PlayButtonModule (copy), IconVariant (copy), BuildOverflowMenuButtonModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), FFlagEnableBuildAdPromotionModule (copy), Divider (copy), ScrollView (copy), AgentSpecDebugSheetModule (copy), CreateAdCampaignSheetContainerModule (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), AdCampaignCreatedToastModule (copy)
 	local HasAnswerForm: boolean = FFlagBuildExperienceAnswerFormModule and p2.answerForm ~= nil
 	local v1 = false
 	local Callback = nil
@@ -166,6 +172,10 @@ return function(p2)
 		UseRefResult.current = Current
 		p2.scrollingFrameRef(Current)
 	end, { p2.scrollingFrameRef })
+	local Element = if FFlagBuildChatCardCarouselModule and p2.chatCarouselCards and p2.onChatCarouselSetComposerText then ReactModule.createElement(BuildChatCarouselModule, {
+		cards = p2.chatCarouselCards,
+		setComposerText = p2.onChatCarouselSetComposerText
+	}) else nil
 	local ChatMessageListModuleResult = ChatMessageListModule({
 		isPageVisible = p2.isAdUpsellVisible,
 		scrollingFrameRef = UseRefResult,
@@ -173,7 +183,8 @@ return function(p2)
 		messages = p2.messages,
 		clockBinding = p2.clockBinding,
 		localToolActions = p2.localToolActions,
-		emptyState = if HasAnswerForm then nil else ReactModule.createElement(BuildEmptyStateModule),
+		emptyState = if HasAnswerForm then nil elseif Element == nil then ReactModule.createElement(BuildEmptyStateModule) else Element,
+		isEmptyStateUnpadded = if FFlagBuildChatCardCarouselModule then Element ~= nil else nil,
 		isHistoryLoading = p2.isHistoryLoading,
 		onPlaytest = p2.onPlaytest,
 		onPublish = p2.onPublish,
@@ -294,6 +305,7 @@ return function(p2)
 					icon = IconName.ThreeDotsHorizontal,
 					hasPublishedTurn = p2.hasPublishedTurn,
 					hasPublishedVersion = p2.hasPublishedVersion,
+					hasPublishAttention = if FFlagBuildExperienceSuggestedContentRatingModule then p2.hasPublishAttention else nil,
 					target = {
 						universeId = p2.target.universeId,
 						placeId = p2.target.placeId,
@@ -390,6 +402,9 @@ return function(p2)
 					isPromptChipsLoading = p2.isPromptChipsLoading,
 					onPromptChipActivated = p2.onPromptChipActivated,
 					onPromptChipExhausted = p2.onPromptChipExhausted,
+					dictationSurface = if FFlagBuildExperienceComposerDictationModule then "build_chat_page" else nil,
+					getDictationTelemetryGranularity = p2.getDictationTelemetryGranularity,
+					isDictationSurfaceVisible = p2.isDictationSurfaceVisible,
 					images = p2.composerImages,
 					onImagesChanged = p2.onComposerImagesChanged,
 					onRetryImage = p2.onRetryComposerImage,
@@ -441,7 +456,7 @@ return function(p2)
 			attemptedOption = p2.agentAdCampaignAttemptedOption,
 			runStartTimeMs = p2.agentAdCampaignRunStartTimeMs
 		}) else nil,
-		AdCampaignCreatedToast = if FFlagBuildAdUpsellModule and p2.isAdCampaignCreatedToastVisible and p2.isAdUpsellVisible then ReactModule.createElement(AdCampaignCreatedToastModule, {
+		AdCampaignCreatedToast = if FFlagBuildAdUpsellModule and (p2.isAdCampaignCreatedToastVisible and p2.isAdUpsellVisible) then ReactModule.createElement(AdCampaignCreatedToastModule, {
 			testId = "AdCampaignCreatedToast",
 			actionText = if p2.onOpenGetUsersPage == nil then nil else UseLocalizationResult.adCampaignCreatedView,
 			onActionActivated = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then p2.onAdCampaignCreatedToastView else p2.onOpenGetUsersPage,

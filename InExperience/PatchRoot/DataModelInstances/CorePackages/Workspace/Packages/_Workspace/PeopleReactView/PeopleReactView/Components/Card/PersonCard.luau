@@ -3,34 +3,21 @@ local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)
 local ReactIsModule = require(Parent.ReactIs)
-local SignalsModule = require(Parent.Signals)
-local SignalsReactModule = require(Parent.SignalsReact)
 local View = require(Parent.Foundation).View
-local PeopleServiceModule = require(Parent.PeopleService)
 local CardDetailsModule = require(PeopleReactView.Components.Card.CardDetails)
 local CardThumbnailModule = require(PeopleReactView.Components.Card.CardThumbnail)
 local CardTooltipModule = require(PeopleReactView.Components.Card.CardTooltip)
-local FlagsService = PeopleServiceModule.getService("Flags")
-local GetFFlagPeoplePageEnablePersonSignalStoreFunction = FlagsService.GetFFlagPeoplePageEnablePersonSignalStore
-local GetFFlagPeoplePageLazyRenderCardsFunction = FlagsService.GetFFlagPeoplePageLazyRenderCards
 
 return ReactModule.memo(function(p1)
-	-- upvalues: GetFFlagPeoplePageEnablePersonSignalStoreFunction (copy), SignalsReactModule (copy), SignalsModule (copy), ReactIsModule (copy), ReactModule (copy), LocalPlayer (copy), View (copy), CardThumbnailModule (copy), GetFFlagPeoplePageLazyRenderCardsFunction (copy), CardDetailsModule (copy), CardTooltipModule (copy)
-	local UseSignalBindingResult = if GetFFlagPeoplePageEnablePersonSignalStoreFunction() then SignalsReactModule.useSignalBinding(SignalsModule.createComputed(function(p2)
-		-- upvalues: p1 (copy)
-		return if type(p1.layoutOrder) == "function" then p1.layoutOrder(p2) else p1.layoutOrder or 0
-	end)) else nil
+	-- upvalues: ReactIsModule (copy), ReactModule (copy), LocalPlayer (copy), View (copy), CardThumbnailModule (copy), CardDetailsModule (copy), CardTooltipModule (copy)
 	local MapResult = if ReactIsModule.isBinding(p1.width) then p1.width:map(function(XOffset): UDim2
 		return UDim2.new(0, XOffset, 0, 0)
 	end) else UDim2.new(0, p1.width, 0, 0)
-	local UseStateResult, UseStateResult2 = ReactModule.useState(if GetFFlagPeoplePageEnablePersonSignalStoreFunction() then p1.showTooltip else false)
-	
-	if not GetFFlagPeoplePageEnablePersonSignalStoreFunction() then
-		ReactModule.useEffect(function()
-			-- upvalues: UseStateResult2 (copy), p1 (copy), LocalPlayer (upval)
-			UseStateResult2(p1.showTooltip and (LocalPlayer ~= nil and p1.person.UserId == LocalPlayer.UserId))
-		end, { p1.showTooltip, p1.person })
-	end
+	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
+	ReactModule.useEffect(function()
+		-- upvalues: UseStateResult2 (copy), p1 (copy), LocalPlayer (upval)
+		UseStateResult2(p1.showTooltip == true and (LocalPlayer ~= nil and p1.person.UserId == LocalPlayer.UserId))
+	end, { p1.showTooltip, p1.person })
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy), p1 (copy)
 		UseStateResult2(false)
@@ -41,7 +28,7 @@ return ReactModule.memo(function(p1)
 		tag = "auto-y",
 		Size = MapResult,
 		ZIndex = if UseStateResult then 2 else 1,
-		LayoutOrder = if GetFFlagPeoplePageEnablePersonSignalStoreFunction() then UseSignalBindingResult else p1.layoutOrder
+		LayoutOrder = p1.layoutOrder
 	}, {
 		CardContent = ReactModule.createElement(View, {
 			tag = "size-full-0 auto-y col bg-surface-100 radius-medium"
@@ -49,7 +36,6 @@ return ReactModule.memo(function(p1)
 			CardThumbnail = ReactModule.createElement(CardThumbnailModule, {
 				layoutOrder = 1,
 				person = p1.person,
-				shouldShowMenu = if GetFFlagPeoplePageLazyRenderCardsFunction() then p1.shouldShowMenu else nil,
 				isCompactCardLayout = p1.isCompactCardLayout
 			}),
 			CardDetails = ReactModule.createElement(CardDetailsModule, {

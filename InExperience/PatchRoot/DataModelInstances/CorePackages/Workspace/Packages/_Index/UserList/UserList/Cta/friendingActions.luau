@@ -5,7 +5,6 @@ local ProfileCTAStore = DataHydrationModule.Profile.ProfileCTAStore
 local Requests = DataHydrationModule.Friends.Requests
 local FriendsStore = DataHydrationModule.Friends.FriendsStore
 local FriendsStoreChallengeNetworkModule = require(UserList.Networking.friendsStoreChallengeNetwork)
-local FFlagEnableFriendsStoreChallengeInterceptor = require(Parent.SharedFlags).FFlagEnableFriendsStoreChallengeInterceptor
 local Images = require(Parent.UIBlox).App.ImageSet.Images
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local FriendingErrorCodesModule = require(script.Parent.FriendingErrorCodes)
@@ -45,8 +44,8 @@ return {
 	end,
 	getErrorToastMessage = getErrorToastMessage,
 	executeAddFriend = function(p1)
-		-- upvalues: Requests (copy), FFlagEnableFriendsStoreChallengeInterceptor (copy), FriendsStoreChallengeNetworkModule (copy), ProfileCTAStore (copy), SetCurrentToastMessageFunction (copy), IconsActionsFriendsFriendAdd (copy), showErrorToast (copy)
-		return Requests.RequestFriendshipFromUserId(p1.targetUserId, p1.friendshipOriginSourceType, if FFlagEnableFriendsStoreChallengeInterceptor then FriendsStoreChallengeNetworkModule else nil):andThen(function()
+		-- upvalues: Requests (copy), FriendsStoreChallengeNetworkModule (copy), ProfileCTAStore (copy), SetCurrentToastMessageFunction (copy), IconsActionsFriendsFriendAdd (copy), showErrorToast (copy)
+		return Requests.RequestFriendshipFromUserId(p1.targetUserId, p1.friendshipOriginSourceType, FriendsStoreChallengeNetworkModule):andThen(function()
 			-- upvalues: p1 (copy), ProfileCTAStore (upval), SetCurrentToastMessageFunction (upval), IconsActionsFriendsFriendAdd (upval)
 			ProfileCTAStore.get().getCTA(p1.targetUserId, true)
 			p1.dispatch(SetCurrentToastMessageFunction({

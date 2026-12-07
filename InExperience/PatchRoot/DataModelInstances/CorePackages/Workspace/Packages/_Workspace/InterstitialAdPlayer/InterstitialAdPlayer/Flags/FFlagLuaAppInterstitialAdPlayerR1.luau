@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("LuaAppInterstitialAdPlayerR1", false)
+﻿return game:DefineFastFlag("LuaAppInterstitialAdPlayerR2Dev", false)

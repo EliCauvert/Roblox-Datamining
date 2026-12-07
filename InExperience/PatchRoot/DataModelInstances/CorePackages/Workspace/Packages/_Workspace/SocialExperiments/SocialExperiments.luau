@@ -9,7 +9,6 @@
 	ExpChatNewSystemMessagesExperimentation = require(script.ExpChatNewSystemMessagesExperimentation),
 	ExpChatGlobalTabDefaultExperimentation = require(script.ExpChatGlobalTabDefaultExperimentation),
 	ExpChatMessageHistoryExperimentation = require(script.ExpChatMessageHistoryExperimentation),
-	ExpChatTypingIndicatorsExperimentation = require(script.ExpChatTypingIndicatorsExperimentation),
 	QueueExperimentation = require(script.QueueExperimentation),
 	ScheduledSquadsListExperimentation = require(script.ScheduledSquadsListExperimentation),
 	SquadCoordinationExperienceJoinExperimentation = require(script.SquadCoordinationExperienceJoinExperimentation),

@@ -2,6 +2,7 @@
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local Dictionary = require(Parent.llama).Dictionary
+local ExpChatSharedModule = require(Parent.ExpChatShared)
 local UseStableSignalFunction = require(Parent.ChatUIPrimitives).Hooks.useStableSignal
 local GetMessagesStoreModule = require(ExpChat.Stores.GetMessagesStore)
 local ChatWindowModule = require(script.Parent.ChatWindow)
@@ -10,13 +11,11 @@ local UseV2MessagePoolModule = require(ExpChat.ChatWindow.UI.BottomLockedScrollV
 local FFlagExpChatEnableV2ChatWindowModule = require(ExpChat.Flags.FFlagExpChatEnableV2ChatWindow)
 local FFlagExpChatRewriteInlineModule = require(ExpChat.Flags.FFlagExpChatRewriteInline)
 local GetFFlagChatWindowUseCallbackOptimizationsModule = require(ExpChat.Flags.getFFlagChatWindowUseCallbackOptimizations)
-local GetFFlagTextChatEnableUniverseChatTabsFunction = require(Parent.ExpChatShared).Flags.GetFFlagTextChatEnableUniverseChatTabs
+local GetFFlagTextChatEnableUniverseChatTabsFunction = ExpChatSharedModule.Flags.GetFFlagTextChatEnableUniverseChatTabs
 local IsGlobalChatMessageModule = require(ExpChat.isGlobalChatMessage)
-local FFlagExpChatTypingIndicators = require(Parent.SharedFlags).FFlagExpChatTypingIndicators
-local ChatWindowTypingRowModule = if FFlagExpChatTypingIndicators then require(ExpChat.Typing.ChatWindowTypingRow) else nil
 
 return function(p1)
-	-- upvalues: UseStableSignalFunction (copy), ReactModule (copy), IsGlobalChatMessageModule (copy), GetFFlagChatWindowUseCallbackOptimizationsModule (copy), GetMessagesStoreModule (copy), FFlagExpChatEnableV2ChatWindowModule (copy), UseV2MessagePoolModule (copy), FFlagExpChatRewriteInlineModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), CreateMessageChildrenModule (copy), FFlagExpChatTypingIndicators (copy), ChatWindowTypingRowModule (copy), ChatWindowModule (copy), Dictionary (copy)
+	-- upvalues: UseStableSignalFunction (copy), ReactModule (copy), IsGlobalChatMessageModule (copy), GetFFlagChatWindowUseCallbackOptimizationsModule (copy), GetMessagesStoreModule (copy), FFlagExpChatEnableV2ChatWindowModule (copy), UseV2MessagePoolModule (copy), FFlagExpChatRewriteInlineModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), CreateMessageChildrenModule (copy), ChatWindowModule (copy), Dictionary (copy)
 	local UseStableSignalResult, UseStableSignalResult2 = UseStableSignalFunction({})
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function(p2)
@@ -69,14 +68,5 @@ return function(p1)
 		UseStableSignalResult2(Children1 or {})
 		UseRefResult.current = Children1
 	end
-	return ReactModule.createElement(ChatWindowModule, Dictionary.join(p1, {
-		messageComponentsSignal = UseStableSignalResult,
-		footer = if FFlagExpChatTypingIndicators then ReactModule.useMemo(function()
-			-- upvalues: ReactModule (upval), ChatWindowTypingRowModule (upval), TextTransparency (copy), p1 (copy)
-			return ReactModule.createElement(ChatWindowTypingRowModule, {
-				textTransparency = TextTransparency,
-				chatWindowSettings = p1.chatWindowSettings
-			})
-		end, { TextTransparency, p1.chatWindowSettings }) else nil
-	}))
+	return ReactModule.createElement(ChatWindowModule, Dictionary.join(p1, { messageComponentsSignal = UseStableSignalResult }))
 end

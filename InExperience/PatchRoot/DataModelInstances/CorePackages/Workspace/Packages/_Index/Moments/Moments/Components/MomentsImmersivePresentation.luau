@@ -43,6 +43,7 @@ local UseNavigationFunction = NavigationModule.useNavigation
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagMomentsOptimisticProfilePending = SharedFlagsModule.FFlagMomentsOptimisticProfilePending
+local FFlagMomentsStatsDeepLink = SharedFlagsModule.FFlagMomentsStatsDeepLink
 local FFlagMomentsAvatarLookTryOn = SharedFlagsModule.FFlagMomentsAvatarLookTryOn
 local Analytics = MomentsCommonModule.Analytics
 local EventNames = Analytics.EventNames
@@ -62,7 +63,7 @@ local function PushedFeedSafeAreaProvider(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), CreateMomentsStoreModule (copy), FFlagEnableArgus (copy), CreateSignalTrackerFunction (copy), FFlagMomentsOptimisticProfilePending (copy), UseCreationEntryModule (copy), UseUploadHostModule (copy), LogCreateIntentModule (copy), FunnelEventNames (copy), UseMomentsGatingFunction (copy), ImmersiveFeedKind (copy), GetDeepLinkStoreModule (copy), CreateUserMomentsFeedSourceModule (copy), IsStudioModule (copy), GetFFlagArgusStudioMockFeedModule (copy), CreateMockFeedSourceFunction (copy), CreateMomentsFeedSourceModule (copy), CreateRecommendationTelemetryFunction (copy), MomentsFeedTypeModule (copy), Moments (copy), LogMomentsLayerExposureFunction (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), UseNavigationFocusFunction (copy), UseSignalStateFunction (copy), FeedPlaybackSuspension (copy), GetMomentsPreferencesStoreModule (copy), ReportModalCovering (copy), FFlagMomentsPersonalizedRecommendationsEntryPointModule (copy), AccountSettingsCoveringModule (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), FFlagMomentsFlushDwellBeforeNavigationModule (copy), UseNavigationFunction (copy), RoactNavigationModule (copy), MomentsImmersiveNavigationMenu (copy), MomentsBackHeaderModule (copy), MomentsFeedSurfaceModule (copy), PushedFeedSafeAreaProvider (copy), View (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), ConstantsModule (copy), CreationFlowScreen (copy), FTUXEducationScreenModule (copy), MomentsHostShellModule (copy), FFlagMomentsAvatarLookTryOn (copy)
+	-- upvalues: ReactModule (copy), CreateMomentsStoreModule (copy), FFlagEnableArgus (copy), CreateSignalTrackerFunction (copy), FFlagMomentsOptimisticProfilePending (copy), UseCreationEntryModule (copy), UseUploadHostModule (copy), LogCreateIntentModule (copy), FunnelEventNames (copy), UseMomentsGatingFunction (copy), ImmersiveFeedKind (copy), GetDeepLinkStoreModule (copy), FFlagMomentsStatsDeepLink (copy), CreateUserMomentsFeedSourceModule (copy), IsStudioModule (copy), GetFFlagArgusStudioMockFeedModule (copy), CreateMockFeedSourceFunction (copy), CreateMomentsFeedSourceModule (copy), CreateRecommendationTelemetryFunction (copy), MomentsFeedTypeModule (copy), Moments (copy), LogMomentsLayerExposureFunction (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), UseNavigationFocusFunction (copy), UseSignalStateFunction (copy), FeedPlaybackSuspension (copy), GetMomentsPreferencesStoreModule (copy), ReportModalCovering (copy), FFlagMomentsPersonalizedRecommendationsEntryPointModule (copy), AccountSettingsCoveringModule (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), FFlagMomentsFlushDwellBeforeNavigationModule (copy), UseNavigationFunction (copy), RoactNavigationModule (copy), MomentsImmersiveNavigationMenu (copy), MomentsBackHeaderModule (copy), MomentsFeedSurfaceModule (copy), PushedFeedSafeAreaProvider (copy), View (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), ConstantsModule (copy), CreationFlowScreen (copy), FTUXEducationScreenModule (copy), MomentsHostShellModule (copy), FFlagMomentsAvatarLookTryOn (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	
@@ -109,15 +110,55 @@ return ReactModule.memo(function(p1)
 			UseRefResult3.current = Text
 		end
 	end
+	local StatsFeedItemId = if FFlagMomentsStatsDeepLink and FeedKind == ImmersiveFeedKind.User then p1.statsFeedItemId else nil
+	local UseRefResult4 = if FFlagMomentsStatsDeepLink then ReactModule.useRef(nil) else nil
+	
+	if UseRefResult4 ~= nil then
+		UseRefResult4.current = p1.onStatsMomentUnavailable
+	end
+	if FFlagMomentsStatsDeepLink then
+		ReactModule.useEffect(function()
+			-- upvalues: StatsFeedItemId (copy), GetDeepLinkStoreModule (upval)
+			if StatsFeedItemId == nil then
+				return nil
+			else
+				local DeepLinkStoreModule = GetDeepLinkStoreModule()
+				DeepLinkStoreModule.setPendingStatsFeedItemId(StatsFeedItemId)
+				
+				return function()
+					-- upvalues: DeepLinkStoreModule (copy), StatsFeedItemId (upval)
+					if DeepLinkStoreModule.getPendingStatsFeedItemId(false) == StatsFeedItemId then
+						DeepLinkStoreModule.setPendingStatsFeedItemId(nil)
+					end
+				end
+			end
+		end, { StatsFeedItemId })
+	end
+	local OnStatsTargetUnavailable = if StatsFeedItemId == nil then nil else function()
+		-- upvalues: GetDeepLinkStoreModule (upval), UseRefResult4 (copy)
+		GetDeepLinkStoreModule().setPendingStatsFeedItemId(nil)
+		local Current: () -> () = if UseRefResult4 == nil then nil else UseRefResult4.current
+		
+		if Current ~= nil then
+			Current()
+		end
+	end
+	local List = {
+		FeedKind, TargetUserId, InitialIndex, InitialMomentId, Current, Current1
+	}
+	
+	if FFlagMomentsStatsDeepLink then
+		table.insert(List, StatsFeedItemId or false)
+	end
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: FeedKind (copy), ImmersiveFeedKind (upval), CreateUserMomentsFeedSourceModule (upval), TargetUserId (copy), InitialIndex (copy), InitialMomentId (copy), IsStudioModule (upval), GetFFlagArgusStudioMockFeedModule (upval), CreateMockFeedSourceFunction (upval), CreateMomentsFeedSourceModule (upval), Current (copy), Current1 (copy)
+		-- upvalues: FeedKind (copy), ImmersiveFeedKind (upval), CreateUserMomentsFeedSourceModule (upval), TargetUserId (copy), InitialIndex (copy), InitialMomentId (copy), StatsFeedItemId (copy), OnStatsTargetUnavailable (copy), IsStudioModule (upval), GetFFlagArgusStudioMockFeedModule (upval), CreateMockFeedSourceFunction (upval), CreateMomentsFeedSourceModule (upval), Current (copy), Current1 (copy)
 		return if FeedKind == ImmersiveFeedKind.User then CreateUserMomentsFeedSourceModule(TargetUserId or 0, {
 			initialIndex = InitialIndex,
-			initialMomentId = InitialMomentId
+			initialMomentId = InitialMomentId,
+			statsFeedItemId = StatsFeedItemId,
+			onStatsTargetUnavailable = OnStatsTargetUnavailable
 		}) elseif IsStudioModule() and GetFFlagArgusStudioMockFeedModule() then CreateMockFeedSourceFunction() else CreateMomentsFeedSourceModule(Current.getMomentsSessionId, { signalTracker = Current1 })
-	end, {
-		FeedKind, TargetUserId, InitialIndex, InitialMomentId, Current, Current1
-	})
+	end, List)
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: FeedKind (copy), ImmersiveFeedKind (upval), FFlagEnableArgus (upval), CreateRecommendationTelemetryFunction (upval), Current (copy), Current1 (copy), MomentsFeedTypeModule (upval)
 		return if FeedKind == ImmersiveFeedKind.Trending and FFlagEnableArgus then CreateRecommendationTelemetryFunction({

@@ -98,7 +98,8 @@ return function(p1)
 			extraInfoStyle = p1.extraInfoStyle,
 			onExtraInfoClicked = p1.onExtraInfoClicked,
 			showInsignia = if FFlagTrustedFriendStarEnabled then p1.showInsignia else nil,
-			showTrustedLabel = if FFlagTrustedFriendStarEnabled then p1.showTrustedLabel else nil
+			showTrustedLabel = if FFlagTrustedFriendStarEnabled then p1.showTrustedLabel else nil,
+			onTitleStackActivated = if FFlagTrustedFriendStarEnabled then p1.onTitleStackActivated else nil
 		})
 	})
 end

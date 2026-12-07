@@ -24,14 +24,13 @@ local SquadRegroupEntryPoint = EnumsModule.SquadRegroupEntryPoint
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local RegroupTextTruncationFix = game:DefineFastFlag("RegroupTextTruncationFix", false)
 local FFlagSquadsEnableFoundationTestIdsModule = require(Squads.Flags.FFlagSquadsEnableFoundationTestIds)
-local FFlagSquadsPresenceStoreMigration = require(Parent.SquadsCore.Flags).FFlagSquadsPresenceStoreMigration
 local FFlagUseSignalsForSquadExperienceInvite = DependenciesModule.SharedFlags.FFlagUseSignalsForSquadExperienceInvite
 local GetSquadExperienceInviteStoreFunction = require(Parent.SquadsCore.Stores).GetSquadExperienceInviteStore
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
-local UseGetPresenceByUserId = if FFlagSquadsPresenceStoreMigration then require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId else nil
+local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), React (copy), SquadExternalContractContext (copy), UseLocalizationFunction (copy), FFlagUseSignalsForSquadExperienceInvite (copy), UseSignalStateFunction (copy), GetSquadExperienceInviteStoreFunction (copy), UseSelectorFunction (copy), UseCurrentSquadIdFunction (copy), UseIsExperienceInviteRetryBlockedFunction (copy), FFlagSquadsPresenceStoreMigration (copy), UseGetPresenceByUserId (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), Foundation (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), Image (copy), RegroupTextTruncationFix (copy), ButtonSize (copy), ButtonVariant (copy), LoggerModule (copy), CreateExperienceInviteModule (copy), SquadExperienceInviteSource (copy), EventNamesModule (copy), RbxAnalyticsService (copy), SquadToastActionsAndStates (copy), SquadRegroupEntryPoint (copy)
+	-- upvalues: UseDispatchFunction (copy), React (copy), SquadExternalContractContext (copy), UseLocalizationFunction (copy), FFlagUseSignalsForSquadExperienceInvite (copy), UseSignalStateFunction (copy), GetSquadExperienceInviteStoreFunction (copy), UseSelectorFunction (copy), UseCurrentSquadIdFunction (copy), UseIsExperienceInviteRetryBlockedFunction (copy), UseGetPresenceByUserIdFunction (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), Foundation (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), Image (copy), RegroupTextTruncationFix (copy), ButtonSize (copy), ButtonVariant (copy), LoggerModule (copy), CreateExperienceInviteModule (copy), SquadExperienceInviteSource (copy), EventNamesModule (copy), RbxAnalyticsService (copy), SquadToastActionsAndStates (copy), SquadRegroupEntryPoint (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseContextResult = React.useContext(SquadExternalContractContext)
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -45,13 +44,9 @@ return function(p1)
 	local UseSignalStateResult = if FFlagUseSignalsForSquadExperienceInvite then UseSignalStateFunction(GetSquadExperienceInviteStoreFunction(false).getHasCurrentExperienceInvite) else UseSelectorFunction(UseResult) ~= nil
 	local UseCurrentSquadIdResult = UseCurrentSquadIdFunction()
 	local UseIsExperienceInviteRetryBlockedResult = UseIsExperienceInviteRetryBlockedFunction(UseCurrentSquadIdResult)
-	local UseResult1 = React.useCallback(function(p2)
-		-- upvalues: p1 (copy)
-		return p2 and (p2.Squad and (p2.Squad.Presence and (p2.Squad.Presence.byUserId and p2.Squad.Presence.byUserId[tostring(p1.localUserId)])))
-	end, { p1.localUserId })
-	local UseGetPresenceByUserIdResult = if FFlagSquadsPresenceStoreMigration then UseGetPresenceByUserId((tostring(p1.localUserId))) else UseSelectorFunction(UseResult1)
-	local RootPlaceId = if FFlagSquadsPresenceStoreMigration then if UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.rootPlaceId ~= "" then UseGetPresenceByUserIdResult.rootPlaceId else nil else UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.rootPlaceId or nil
-	local UniverseId = if FFlagSquadsPresenceStoreMigration then if UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.universeId ~= "" then UseGetPresenceByUserIdResult.universeId elseif UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.gameId ~= "" then UseGetPresenceByUserIdResult.gameId else nil else UseGetPresenceByUserIdResult and (UseGetPresenceByUserIdResult.universeId or UseGetPresenceByUserIdResult.gameId) or nil
+	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction((tostring(p1.localUserId)))
+	local RootPlaceId = if UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.rootPlaceId ~= "" then UseGetPresenceByUserIdResult.rootPlaceId else nil
+	local UniverseId = if UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.universeId ~= "" then UseGetPresenceByUserIdResult.universeId elseif UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.gameId ~= "" then UseGetPresenceByUserIdResult.gameId else nil
 	local RbxthumbWithTypeSizeAndOptions = if UniverseId == nil then nil else GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(UniverseId), Constants.RbxthumbTypes.GameIcon, 150, false)
 	
 	return React.createElement(Foundation.View, {
@@ -95,22 +90,22 @@ return function(p1)
 			isDisabled = UseSignalStateResult or UseIsExperienceInviteRetryBlockedResult,
 			testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lobby-regroup-row--join-button" else nil,
 			onActivated = React.useCallback(function()
-				-- upvalues: RootPlaceId (copy), LoggerModule (upval), UseDispatchResult (copy), CreateExperienceInviteModule (upval), UseContextResult (copy), SquadExperienceInviteSource (upval), EventNamesModule (upval), UseCurrentSquadIdResult (copy), p1 (copy), FFlagSquadsPresenceStoreMigration (upval), UseGetPresenceByUserIdResult (copy), RbxAnalyticsService (upval), SquadToastActionsAndStates (upval), SquadRegroupEntryPoint (upval)
+				-- upvalues: RootPlaceId (copy), LoggerModule (upval), UseDispatchResult (copy), CreateExperienceInviteModule (upval), UseContextResult (copy), SquadExperienceInviteSource (upval), EventNamesModule (upval), UseCurrentSquadIdResult (copy), p1 (copy), UseGetPresenceByUserIdResult (copy), RbxAnalyticsService (upval), SquadToastActionsAndStates (upval), SquadRegroupEntryPoint (upval)
 				if RootPlaceId == nil then
 					LoggerModule:warning("SquadRegroupEventReceiver: Join clicked but rootPlaceId is missing from local presence")
 					
 					return
 				else
 					UseDispatchResult(CreateExperienceInviteModule(tostring(RootPlaceId), UseContextResult, SquadExperienceInviteSource.Regroup)):andThen(function(Result)
-						-- upvalues: UseContextResult (upval), EventNamesModule (upval), UseCurrentSquadIdResult (upval), p1 (upval), FFlagSquadsPresenceStoreMigration (upval), UseGetPresenceByUserIdResult (upval), RbxAnalyticsService (upval), SquadToastActionsAndStates (upval), SquadRegroupEntryPoint (upval)
+						-- upvalues: UseContextResult (upval), EventNamesModule (upval), UseCurrentSquadIdResult (upval), p1 (upval), UseGetPresenceByUserIdResult (upval), RbxAnalyticsService (upval), SquadToastActionsAndStates (upval), SquadRegroupEntryPoint (upval)
 						UseContextResult.fireSquadAnalytics(EventNamesModule.SquadRegroupButtonClicked, {
 							clientTimestamp = os.time(),
 							squadId = UseCurrentSquadIdResult,
 							initiatorId = p1.localUserId,
-							gameInstanceId = if FFlagSquadsPresenceStoreMigration then UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.gameId else UseGetPresenceByUserIdResult.gameId,
-							rootPlaceId = if FFlagSquadsPresenceStoreMigration then UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.rootPlaceId else UseGetPresenceByUserIdResult.rootPlaceId,
-							placeId = if FFlagSquadsPresenceStoreMigration then UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.placeId else UseGetPresenceByUserIdResult.placeId,
-							universeId = if FFlagSquadsPresenceStoreMigration then UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.universeId else UseGetPresenceByUserIdResult.universeId,
+							gameInstanceId = UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.gameId,
+							rootPlaceId = UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.rootPlaceId,
+							placeId = UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.placeId,
+							universeId = UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.universeId,
 							playSessionId = RbxAnalyticsService:GetPlaySessionId(),
 							experienceInviteId = Result,
 							button = SquadToastActionsAndStates.RegroupJoin,

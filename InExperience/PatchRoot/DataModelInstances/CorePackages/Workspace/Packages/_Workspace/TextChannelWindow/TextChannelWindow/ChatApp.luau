@@ -8,7 +8,6 @@ local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local InputHandlersModule = require(Parent.InputHandlers)
 local _ = require(Parent.Signals)
 local ChatUIPrimitivesModule = require(Parent.ChatUIPrimitives)
-local TypingModule = require(Parent.ChatUIPrimitives.Typing)
 local TextChatWindowInputBarHostModule = require(script.Parent.TextChatWindowInputBarHost)
 local ChatWindowTopBannerModule = require(script.Parent.ChatWindowTopBanner)
 local MessageListAreaModule = require(script.Parent.MessageListArea)
@@ -50,7 +49,7 @@ local config = {
 }
 
 local function ChatWindowBody(p1)
-	-- upvalues: FoundationModule (copy), CreateNextOrderFunction (copy), ReactModule (copy), config (copy), FFlagExpChatTextChannelWindowThemeByBackgroundModule (copy), MessageListAreaModule (copy), TypingModule (copy), TextChatWindowInputBarHostModule (copy), ChatWindowTopBannerModule (copy)
+	-- upvalues: FoundationModule (copy), CreateNextOrderFunction (copy), ReactModule (copy), config (copy), FFlagExpChatTextChannelWindowThemeByBackgroundModule (copy), MessageListAreaModule (copy), TextChatWindowInputBarHostModule (copy), ChatWindowTopBannerModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local NextOrder = CreateNextOrderFunction()
 	
@@ -75,17 +74,8 @@ local function ChatWindowBody(p1)
 					windowName = p1.windowName,
 					selectableRows = p1.focusNavEnabled,
 					selectionCursor = p1.selectionCursor,
-					onLatestUsernameChanged = p1.onLatestUsernameChanged,
-					typingChannel = p1.typingChannel,
-					typingStore = p1.typingStore
+					onLatestUsernameChanged = p1.onLatestUsernameChanged
 				})
-			}),
-			typingSlot = TypingModule.DebugSlots.createReservedSlot({
-				store = p1.typingStore,
-				channel = p1.typingChannel,
-				textColor = UseTokensResult.Color.Content.Muted.Color3,
-				paddingLeft = UseTokensResult.Size.Size_200,
-				LayoutOrder = NextOrder()
 			}),
 			inputBar = ReactModule.createElement(FoundationModule.View, {
 				tag = "size-full-0 auto-y padding-small",

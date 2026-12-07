@@ -19,6 +19,7 @@ local FocusNavigableSurfaceIdentifierEnumModule = require(FocusNavigationUtils.F
 local UseAutoFocusModule = require(FocusNavigationUtils.useAutoFocus)
 local UseDescendantHasFocusModule = require(FocusNavigationUtils.useDescendantHasFocus)
 local UseAnyDescendantHasFocusModule = require(FocusNavigationUtils.useAnyDescendantHasFocus)
+local IsFocusInContainerModule = require(FocusNavigationUtils.isFocusInContainer)
 local GlobalFocusTelemetryModule = require(FocusNavigationUtils.GlobalFocusTelemetry)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local CentralOverlayType = require(Parent.RobloxAppEnums).CentralOverlayType
@@ -30,6 +31,7 @@ local FFlagEnableDrawerFocusNav = SharedFlagsModule.FFlagEnableDrawerFocusNav
 local FFlagSearchAllRegistryEntriesForAutoFocus = SharedFlagsModule.FFlagSearchAllRegistryEntriesForAutoFocus
 local FFlagFixGlobalFocusPriorityModule = require(script.Parent.FFlagFixGlobalFocusPriority)
 local FFlagGamepadDisconnectAutoFocusSuppressionModule = require(script.Parent.Flags.FFlagGamepadDisconnectAutoFocusSuppression)
+local FFlagFixStaleGlobalFocus = SharedFlagsModule.FFlagFixStaleGlobalFocus
 local config = {
 	[Enum.UserInputType.MouseButton1] = true,
 	[Enum.UserInputType.MouseButton2] = true,
@@ -87,7 +89,7 @@ local function createGameLeaveSubscription(Callback)
 end
 
 return function(p1)
-	-- upvalues: UseLastInputMethodModule (copy), UseFocusGuiObjectFunction (copy), UseFocusedGuiObjectFunction (copy), ReactModule (copy), UseLastInputModeModule (copy), FFlagLuaAppResponsiveEnginePreferredInput (copy), ResponsiveModule (copy), SessionService (copy), SessionType (copy), GlobalFocusTelemetryModule (copy), UserInputService (copy), config (copy), NavigationModule (copy), UseRegistryEntryFunction (copy), FocusNavigableSurfaceIdentifierEnumModule (copy), FFlagAppIaHomeSubTab (copy), FFlagEnableDrawerFocusNav (copy), UseSelectorFunction (copy), FFlagGamepadDisconnectAutoFocusSuppressionModule (copy), CentralOverlayType (copy), UseAutoFocusModule (copy), UseDescendantHasFocusModule (copy), FFlagSearchAllRegistryEntriesForAutoFocus (copy), UseRegistryEntriesFunction (copy), UseAnyDescendantHasFocusModule (copy), FFlagFixGlobalFocusPriorityModule (copy), RunService (copy), AutoFocusFailsafeThreshold (copy), createGameLeaveSubscription (copy)
+	-- upvalues: UseLastInputMethodModule (copy), UseFocusGuiObjectFunction (copy), UseFocusedGuiObjectFunction (copy), ReactModule (copy), UseLastInputModeModule (copy), FFlagLuaAppResponsiveEnginePreferredInput (copy), ResponsiveModule (copy), SessionService (copy), SessionType (copy), GlobalFocusTelemetryModule (copy), UserInputService (copy), config (copy), NavigationModule (copy), FFlagFixStaleGlobalFocus (copy), UseRegistryEntryFunction (copy), FocusNavigableSurfaceIdentifierEnumModule (copy), FFlagAppIaHomeSubTab (copy), FFlagEnableDrawerFocusNav (copy), UseSelectorFunction (copy), FFlagGamepadDisconnectAutoFocusSuppressionModule (copy), CentralOverlayType (copy), UseAutoFocusModule (copy), UseDescendantHasFocusModule (copy), FFlagSearchAllRegistryEntriesForAutoFocus (copy), UseRegistryEntriesFunction (copy), UseAnyDescendantHasFocusModule (copy), FFlagFixGlobalFocusPriorityModule (copy), IsFocusInContainerModule (copy), RunService (copy), AutoFocusFailsafeThreshold (copy), createGameLeaveSubscription (copy)
 	local UseLastInputMethodModuleResult = UseLastInputMethodModule()
 	local UseFocusGuiObjectResult = UseFocusGuiObjectFunction()
 	local UseFocusedGuiObjectResult = UseFocusedGuiObjectFunction()
@@ -133,10 +135,15 @@ return function(p1)
 	local Index = if State then State.index else nil
 	local UseRefResult2 = ReactModule.useRef(Index)
 	ReactModule.useEffect(function()
-		-- upvalues: IsFocus (copy), UseRefResult2 (copy), Index (copy), UseFocusGuiObjectResult (copy)
+		-- upvalues: IsFocus (copy), UseRefResult2 (copy), Index (copy), FFlagFixStaleGlobalFocus (upval), UseFocusGuiObjectResult (copy)
 		if IsFocus and UseRefResult2.current ~= nil and Index ~= nil and UseRefResult2.current < Index then
-			UseRefResult2.current = Index
+			if not FFlagFixStaleGlobalFocus then
+				UseRefResult2.current = Index
+			end
 			UseFocusGuiObjectResult(nil)
+		end
+		if FFlagFixStaleGlobalFocus then
+			UseRefResult2.current = Index
 		end
 	end, { Index, IsFocus })
 	local UseRefResult3 = ReactModule.useRef(nil)
@@ -243,10 +250,16 @@ return function(p1)
 	local UseDescendantHasFocusModuleResult11 = if FFlagEnableDrawerFocusNav then UseDescendantHasFocusModule(UseRegistryEntryResult11) else false
 	local UseDescendantHasFocusModuleResult12 = if UseRegistryEntryResult3 then UseDescendantHasFocusModuleResult3 elseif UseRegistryEntryResult2 then UseDescendantHasFocusModuleResult2 elseif UseRegistryEntryResult5 then UseDescendantHasFocusModuleResult4 elseif UseRegistryEntryResult4 then UseDescendantHasFocusModuleResult5 elseif UseRegistryEntryResult7 then UseDescendantHasFocusModuleResult9 elseif FFlagEnableDrawerFocusNav and UseRegistryEntryResult11 then UseDescendantHasFocusModuleResult11 else UseDescendantHasFocusModuleResult or ((if FFlagSearchAllRegistryEntriesForAutoFocus then UseAnyDescendantHasFocusModuleResult else UseDescendantHasFocusModuleResult1) or (UseDescendantHasFocusModuleResult6 or (UseDescendantHasFocusModuleResult7 or (UseDescendantHasFocusModuleResult8 or FFlagAppIaHomeSubTab and UseDescendantHasFocusModuleResult10))))
 	local UseRefResult5 = ReactModule.useRef(UseMemoResult)
-	local NoFFlagFixGlobalFocusPriorityModule: boolean = if UseRegistryEntryResult3 and not UseDescendantHasFocusModuleResult3 then not FFlagFixGlobalFocusPriorityModule or (if UseRegistryEntryResult3 then not UseDescendantHasFocusModuleResult3 elseif UseRegistryEntryResult2 then not UseDescendantHasFocusModuleResult2 elseif UseRegistryEntryResult5 then not UseDescendantHasFocusModuleResult4 elseif UseRegistryEntryResult4 then not UseDescendantHasFocusModuleResult5 elseif UseRegistryEntryResult7 then not UseDescendantHasFocusModuleResult9 elseif FFlagEnableDrawerFocusNav and UseRegistryEntryResult11 then not UseDescendantHasFocusModuleResult11 elseif UseRegistryEntryResult1 then not UseDescendantHasFocusModuleResult1 elseif UseRegistryEntryResult8 then not UseDescendantHasFocusModuleResult7 elseif UseRegistryEntryResult then not UseDescendantHasFocusModuleResult elseif UseRegistryEntryResult6 then not UseDescendantHasFocusModuleResult6 elseif UseRegistryEntryResult9 then not UseDescendantHasFocusModuleResult8 elseif FFlagAppIaHomeSubTab and UseRegistryEntryResult10 then not UseDescendantHasFocusModuleResult10 else false) elseif FFlagFixGlobalFocusPriorityModule then if UseRegistryEntryResult3 then not UseDescendantHasFocusModuleResult3 elseif UseRegistryEntryResult2 then not UseDescendantHasFocusModuleResult2 elseif UseRegistryEntryResult5 then not UseDescendantHasFocusModuleResult4 elseif UseRegistryEntryResult4 then not UseDescendantHasFocusModuleResult5 elseif UseRegistryEntryResult7 then not UseDescendantHasFocusModuleResult9 elseif FFlagEnableDrawerFocusNav and UseRegistryEntryResult11 then not UseDescendantHasFocusModuleResult11 elseif UseRegistryEntryResult1 then not UseDescendantHasFocusModuleResult1 elseif UseRegistryEntryResult8 then not UseDescendantHasFocusModuleResult7 elseif UseRegistryEntryResult then not UseDescendantHasFocusModuleResult elseif UseRegistryEntryResult6 then not UseDescendantHasFocusModuleResult6 elseif UseRegistryEntryResult9 then not UseDescendantHasFocusModuleResult8 elseif FFlagAppIaHomeSubTab and UseRegistryEntryResult10 then not UseDescendantHasFocusModuleResult10 else false else UseRegistryEntryResult2 and not UseDescendantHasFocusModuleResult2 or (UseRegistryEntryResult5 and not UseDescendantHasFocusModuleResult4 or (UseRegistryEntryResult4 and not UseDescendantHasFocusModuleResult5 or (UseRegistryEntryResult7 and not UseDescendantHasFocusModuleResult9 or (FFlagEnableDrawerFocusNav and UseRegistryEntryResult11 and not UseDescendantHasFocusModuleResult11 or (UseRegistryEntryResult1 and not UseDescendantHasFocusModuleResult1 or (UseRegistryEntryResult8 and not UseDescendantHasFocusModuleResult7 or (UseRegistryEntryResult and not UseDescendantHasFocusModuleResult or (UseRegistryEntryResult6 and not UseDescendantHasFocusModuleResult6 or (UseRegistryEntryResult9 and not UseDescendantHasFocusModuleResult8 or (FFlagAppIaHomeSubTab and UseRegistryEntryResult10 and not UseDescendantHasFocusModuleResult10 or false))))))))))
+	local NoUseDescendantHasFocusModuleResult3 = if FFlagFixStaleGlobalFocus then if FFlagFixStaleGlobalFocus or not FFlagFixGlobalFocusPriorityModule then nil elseif UseRegistryEntryResult3 then not UseDescendantHasFocusModuleResult3 elseif UseRegistryEntryResult2 then not UseDescendantHasFocusModuleResult2 elseif UseRegistryEntryResult5 then not UseDescendantHasFocusModuleResult4 elseif UseRegistryEntryResult4 then not UseDescendantHasFocusModuleResult5 elseif UseRegistryEntryResult7 then not UseDescendantHasFocusModuleResult9 elseif FFlagEnableDrawerFocusNav and UseRegistryEntryResult11 then not UseDescendantHasFocusModuleResult11 elseif UseRegistryEntryResult1 then not UseDescendantHasFocusModuleResult1 elseif UseRegistryEntryResult8 then not UseDescendantHasFocusModuleResult7 elseif UseRegistryEntryResult then not UseDescendantHasFocusModuleResult elseif UseRegistryEntryResult6 then not UseDescendantHasFocusModuleResult6 elseif UseRegistryEntryResult9 then not UseDescendantHasFocusModuleResult8 elseif FFlagAppIaHomeSubTab and UseRegistryEntryResult10 then not UseDescendantHasFocusModuleResult10 else false elseif FFlagFixStaleGlobalFocus or not FFlagFixGlobalFocusPriorityModule then UseRegistryEntryResult3 and not UseDescendantHasFocusModuleResult3 or (UseRegistryEntryResult2 and not UseDescendantHasFocusModuleResult2 or (UseRegistryEntryResult5 and not UseDescendantHasFocusModuleResult4 or (UseRegistryEntryResult4 and not UseDescendantHasFocusModuleResult5 or (UseRegistryEntryResult7 and not UseDescendantHasFocusModuleResult9 or (FFlagEnableDrawerFocusNav and UseRegistryEntryResult11 and not UseDescendantHasFocusModuleResult11 or (UseRegistryEntryResult1 and not UseDescendantHasFocusModuleResult1 or (UseRegistryEntryResult8 and not UseDescendantHasFocusModuleResult7 or (UseRegistryEntryResult and not UseDescendantHasFocusModuleResult or (UseRegistryEntryResult6 and not UseDescendantHasFocusModuleResult6 or (UseRegistryEntryResult9 and not UseDescendantHasFocusModuleResult8 or (FFlagAppIaHomeSubTab and UseRegistryEntryResult10 and not UseDescendantHasFocusModuleResult10 or false))))))))))) elseif UseRegistryEntryResult3 then not UseDescendantHasFocusModuleResult3 elseif UseRegistryEntryResult2 then not UseDescendantHasFocusModuleResult2 elseif UseRegistryEntryResult5 then not UseDescendantHasFocusModuleResult4 elseif UseRegistryEntryResult4 then not UseDescendantHasFocusModuleResult5 elseif UseRegistryEntryResult7 then not UseDescendantHasFocusModuleResult9 elseif FFlagEnableDrawerFocusNav and UseRegistryEntryResult11 then not UseDescendantHasFocusModuleResult11 elseif UseRegistryEntryResult1 then not UseDescendantHasFocusModuleResult1 elseif UseRegistryEntryResult8 then not UseDescendantHasFocusModuleResult7 elseif UseRegistryEntryResult then not UseDescendantHasFocusModuleResult elseif UseRegistryEntryResult6 then not UseDescendantHasFocusModuleResult6 elseif UseRegistryEntryResult9 then not UseDescendantHasFocusModuleResult8 elseif FFlagAppIaHomeSubTab and UseRegistryEntryResult10 then not UseDescendantHasFocusModuleResult10 else false
 	ReactModule.useEffect(function()
-		-- upvalues: UsePreferredInputResult (copy), ResponsiveModule (upval), UseRefResult5 (copy), UseMemoResult (copy), p1 (copy), NoFFlagFixGlobalFocusPriorityModule (ref), UseFocusGuiObjectResult (copy)
-		if UsePreferredInputResult == ResponsiveModule.Input.Directional and UseRefResult5.current ~= UseMemoResult and not p1 and NoFFlagFixGlobalFocusPriorityModule then
+		-- upvalues: NoUseDescendantHasFocusModuleResult3 (ref), FFlagFixStaleGlobalFocus (upval), UseMemoResult (copy), IsFocusInContainerModule (upval), UsePreferredInputResult (copy), ResponsiveModule (upval), UseRefResult5 (copy), p1 (copy), UseFocusGuiObjectResult (copy)
+		local NoUseDescendantHasFocusModuleResult: boolean = NoUseDescendantHasFocusModuleResult3
+		
+		if FFlagFixStaleGlobalFocus then
+			local UseMemoResultEntry = UseMemoResult[1]
+			NoUseDescendantHasFocusModuleResult = UseMemoResultEntry ~= nil and not IsFocusInContainerModule(UseMemoResultEntry)
+		end
+		if UsePreferredInputResult == ResponsiveModule.Input.Directional and UseRefResult5.current ~= UseMemoResult and not p1 and NoUseDescendantHasFocusModuleResult then
 			UseFocusGuiObjectResult(nil)
 		end
 		UseRefResult5.current = UseMemoResult
@@ -254,7 +267,7 @@ return function(p1)
 		UseMemoResult,
 		UsePreferredInputResult,
 		p1,
-		NoFFlagFixGlobalFocusPriorityModule,
+		NoUseDescendantHasFocusModuleResult3,
 		UseFocusGuiObjectResult
 	})
 	local NoNoUseRegistryEntryResult: boolean = if FFlagLuaAppResponsiveEnginePreferredInput then (UsePreferredInputResult == ResponsiveModule.Input.Directional or IsFocus) and (not UseDescendantHasFocusModuleResult12 and (not p1 and not NoUseRegistryEntryResult)) else IsFocus and (not UseDescendantHasFocusModuleResult12 and (not p1 and not NoUseRegistryEntryResult))
@@ -277,7 +290,7 @@ return function(p1)
 			end
 			v1 = UseAutoFocusModuleResult()
 			
-			local function v90()
+			local function v94()
 				-- upvalues: GlobalFocusTelemetryModule (upval), UseMemoResult (upval), UseFocusedGuiObjectResult (upval), UseRefResult5 (upval), UseRegistryEntryResult3 (upval), UseRegistryEntryResult2 (upval), UseRegistryEntryResult5 (upval), UseRegistryEntryResult4 (upval), UseRegistryEntryResult7 (upval), UseRegistryEntryResult1 (upval), UseRegistryEntryResult8 (upval), UseRegistryEntryResult (upval), UseRegistryEntryResult6 (upval), UseRegistryEntryResult9 (upval), UseRegistryEntryResult10 (upval), UseRefResult4 (upval), UseRefResult3 (upval), UseSelectorResult (upval), UseRefResult1 (upval), v1 (ref), UseAutoFocusModuleResult (upval)
 				GlobalFocusTelemetryModule.sendAutoFocusFailureCounter(UseMemoResult)
 				GlobalFocusTelemetryModule.sendAutoFocusFailureEvent(UseFocusedGuiObjectResult, UseRefResult5.current, UseMemoResult, {
@@ -304,11 +317,11 @@ return function(p1)
 			local v2 = false
 			local v3 = 0
 			Connection = RunService.Heartbeat:Connect(function(DeltaTime: number)
-				-- upvalues: v3 (ref), AutoFocusFailsafeThreshold (upval), v2 (ref), v90 (copy)
+				-- upvalues: v3 (ref), AutoFocusFailsafeThreshold (upval), v2 (ref), v94 (copy)
 				v3 += DeltaTime
 				
 				if AutoFocusFailsafeThreshold < v3 and not v2 then
-					v90()
+					v94()
 					v2 = true
 					v3 = 0
 				end

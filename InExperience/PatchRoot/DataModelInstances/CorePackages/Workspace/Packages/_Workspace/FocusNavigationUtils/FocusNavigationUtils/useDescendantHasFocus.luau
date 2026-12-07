@@ -1,45 +1,35 @@
 ﻿local GuiService = game:GetService("GuiService")
 local ReactModule = require(script:FindFirstAncestor("FocusNavigationUtils").Parent.React)
+local IsFocusInContainerModule = require(script.Parent.isFocusInContainer)
 
-local function _(Ancestor): boolean
-	-- upvalues: GuiService (copy)
-	local SelectedCoreObject = GuiService.SelectedCoreObject
-	
-	return if Ancestor and SelectedCoreObject then (SelectedCoreObject == Ancestor or SelectedCoreObject:IsDescendantOf(Ancestor)) and SelectedCoreObject:FindFirstAncestorOfClass("CoreGui") ~= nil else false
-end
-
-return function(Ancestor)
-	-- upvalues: GuiService (copy), ReactModule (copy)
-	local SelectedCoreObject = GuiService.SelectedCoreObject
-	local UseStateResult, UseStateResult2 = ReactModule.useState(if Ancestor and SelectedCoreObject then (SelectedCoreObject == Ancestor or SelectedCoreObject:IsDescendantOf(Ancestor)) and SelectedCoreObject:FindFirstAncestorOfClass("CoreGui") ~= nil else false)
+return function(p1)
+	-- upvalues: IsFocusInContainerModule (copy), ReactModule (copy), GuiService (copy)
+	local UseStateResult, UseStateResult2 = ReactModule.useState((IsFocusInContainerModule(p1)))
 	ReactModule.useEffect(function()
-		-- upvalues: Ancestor (copy), UseStateResult2 (copy), GuiService (upval)
+		-- upvalues: p1 (copy), UseStateResult2 (copy), IsFocusInContainerModule (upval), GuiService (upval)
 		local Connection = nil
 		local AncestryChangedConnection = nil
 		
-		if Ancestor then
-			local SelectedCoreObject = GuiService.SelectedCoreObject
-			UseStateResult2(if Ancestor and SelectedCoreObject then (SelectedCoreObject == Ancestor or SelectedCoreObject:IsDescendantOf(Ancestor)) and SelectedCoreObject:FindFirstAncestorOfClass("CoreGui") ~= nil else false)
+		if p1 then
+			UseStateResult2(IsFocusInContainerModule(p1))
 			Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
-				-- upvalues: AncestryChangedConnection (ref), Ancestor (upval), GuiService (upval), UseStateResult2 (upval)
+				-- upvalues: AncestryChangedConnection (ref), IsFocusInContainerModule (upval), p1 (upval), GuiService (upval), UseStateResult2 (upval)
 				if AncestryChangedConnection then
 					AncestryChangedConnection:Disconnect()
 				end
+				local IsFocusInContainerModule1 = IsFocusInContainerModule(p1)
 				local SelectedCoreObject = GuiService.SelectedCoreObject
-				local HasCoreGui: boolean = if Ancestor and SelectedCoreObject then (SelectedCoreObject == Ancestor or SelectedCoreObject:IsDescendantOf(Ancestor)) and SelectedCoreObject:FindFirstAncestorOfClass("CoreGui") ~= nil else false
-				local SelectedCoreObject1 = GuiService.SelectedCoreObject
 				
-				if HasCoreGui and SelectedCoreObject1 then
-					AncestryChangedConnection = SelectedCoreObject1.AncestryChanged:Connect(function()
-						-- upvalues: SelectedCoreObject1 (copy), AncestryChangedConnection (upval), UseStateResult2 (upval), Ancestor (upval), GuiService (upval)
-						if SelectedCoreObject1:FindFirstAncestorOfClass("CoreGui") == nil then
+				if IsFocusInContainerModule1 and SelectedCoreObject then
+					AncestryChangedConnection = SelectedCoreObject.AncestryChanged:Connect(function()
+						-- upvalues: SelectedCoreObject (copy), AncestryChangedConnection (upval), UseStateResult2 (upval), IsFocusInContainerModule (upval), p1 (upval)
+						if SelectedCoreObject:FindFirstAncestorOfClass("CoreGui") == nil then
 							AncestryChangedConnection:Disconnect()
-							local SelectedCoreObject1 = GuiService.SelectedCoreObject
-							UseStateResult2(if Ancestor and SelectedCoreObject1 then (SelectedCoreObject1 == Ancestor or SelectedCoreObject1:IsDescendantOf(Ancestor)) and SelectedCoreObject1:FindFirstAncestorOfClass("CoreGui") ~= nil else false)
+							UseStateResult2(IsFocusInContainerModule(p1))
 						end
 					end)
 				end
-				UseStateResult2(HasCoreGui)
+				UseStateResult2(IsFocusInContainerModule1)
 			end)
 		else
 			UseStateResult2(false)
@@ -53,7 +43,7 @@ return function(Ancestor)
 				AncestryChangedConnection:Disconnect()
 			end
 		end
-	end, { Ancestor })
+	end, { p1 })
 	
 	return UseStateResult
 end

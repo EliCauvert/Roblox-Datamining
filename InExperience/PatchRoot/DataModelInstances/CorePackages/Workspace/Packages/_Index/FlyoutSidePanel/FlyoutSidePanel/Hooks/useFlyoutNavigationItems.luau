@@ -21,10 +21,8 @@ local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagArgoEnableMoments = SharedFlagsModule.FFlagArgoEnableMoments
 local FFlagLuaAppEnableSduiHomePage = SharedFlagsModule.FFlagLuaAppEnableSduiHomePage
 local FFlagFlyoutFilterWebViewsAndBrowserLinks = SharedFlagsModule.FFlagFlyoutFilterWebViewsAndBrowserLinks
-local FFlagFlyoutAddAdjustScreenModule = require(script.Parent.Parent.Flags.FFlagFlyoutAddAdjustScreen)
 local FFlagFlyoutSidePanelTradesEntryModule = require(script.Parent.Parent.Flags.FFlagFlyoutSidePanelTradesEntry)
 local FFlagFlyoutHideSortDeeplinkItemsModule = require(script.Parent.Parent.Flags.FFlagFlyoutHideSortDeeplinkItems)
-local FFlagFlyoutGateLearnPlace = SharedFlagsModule.FFlagFlyoutGateLearnPlace
 local FFlagEnableTradesEntryForNonPremium = SharedFlagsModule.FFlagEnableTradesEntryForNonPremium
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local UseMomentsGatingFunction = MomentsCommonModule.Hooks.useMomentsGating
@@ -48,10 +46,10 @@ local function updateNotifications(p1, p2, p3, p4, p5)
 end
 
 local function shouldSkipLibraryItem(Premium, Item, p1): boolean
-	-- upvalues: FFlagFlyoutAddAdjustScreenModule (copy), FlyoutContentSettingsModule (copy), FFlagFlyoutHideSortDeeplinkItemsModule (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (copy), FFlagEnableTradesEntryForNonPremium (copy), FFlagEnableBlackbird (copy), FFlagEnableBlackbirdOnFlyoutMenu (copy)
+	-- upvalues: FlyoutContentSettingsModule (copy), FFlagFlyoutHideSortDeeplinkItemsModule (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (copy), FFlagEnableTradesEntryForNonPremium (copy), FFlagEnableBlackbird (copy), FFlagEnableBlackbirdOnFlyoutMenu (copy)
 	if Item == nil then
 		return true
-	elseif FFlagFlyoutAddAdjustScreenModule and Premium == FlyoutContentSettingsModule.ItemType.AdjustScreen and not p1.supportsOverscan then
+	elseif Premium == FlyoutContentSettingsModule.ItemType.AdjustScreen and not p1.supportsOverscan then
 		return true
 	elseif FFlagFlyoutHideSortDeeplinkItemsModule and FlyoutContentSettingsModule.itemIsGameSortDeeplink(Item) then
 		return true
@@ -80,7 +78,7 @@ local function shouldSkipLibraryItem(Premium, Item, p1): boolean
 end
 
 return function()
-	-- upvalues: ConstantsModule (copy), UseSelectorFunction (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy), FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore (copy), UseFriendRequestsBadgeCountModule (copy), FFlagLuaAppEnableSduiHomePage (copy), UseHomeSortDropDownOptionsModule (copy), ReactModule (copy), UseAppPolicyFunction (copy), FFlagFlyoutGateLearnPlace (copy), FFlagFlyoutAddAdjustScreenModule (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (copy), FFlagFlyoutSidePanelTradesEntryModule (copy), FFlagEnableBlackbirdCheck (copy), UseMomentsGatingFunction (copy), FFlagEnableRMOnMorePageGUAC (copy), FlyoutContentSettingsModule (copy), shouldSkipLibraryItem (copy), updateNotifications (copy), GetFFlagPlatformEventEnabledFunction (copy), GetFStringPlatformEventUrlFunction (copy), FFlagFlyoutRemoveMomentsForArgoEnabled (copy), FFlagEnableArgus (copy), FFlagArgoEnableMoments (copy), FFlagEnableRMOnMorePageForAll (copy), CanRenderNativeMomentsFunction (copy), AppPage (copy)
+	-- upvalues: ConstantsModule (copy), UseSelectorFunction (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy), FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore (copy), UseFriendRequestsBadgeCountModule (copy), FFlagLuaAppEnableSduiHomePage (copy), UseHomeSortDropDownOptionsModule (copy), ReactModule (copy), UseAppPolicyFunction (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (copy), FFlagFlyoutSidePanelTradesEntryModule (copy), FFlagEnableBlackbirdCheck (copy), UseMomentsGatingFunction (copy), FFlagEnableRMOnMorePageGUAC (copy), FlyoutContentSettingsModule (copy), shouldSkipLibraryItem (copy), updateNotifications (copy), GetFFlagPlatformEventEnabledFunction (copy), GetFStringPlatformEventUrlFunction (copy), FFlagFlyoutRemoveMomentsForArgoEnabled (copy), FFlagEnableArgus (copy), FFlagArgoEnableMoments (copy), FFlagEnableRMOnMorePageForAll (copy), CanRenderNativeMomentsFunction (copy), AppPage (copy)
 	local FLYOUTDEFAULTPOLICY = ConstantsModule.FLYOUT_DEFAULT_POLICY
 	local UseSelectorResult = UseSelectorFunction(function(p1)
 		return p1.NotificationBadgeCounts
@@ -152,16 +150,16 @@ return function()
 	local UseAppPolicyResult3 = UseAppPolicyFunction(function(p1)
 		return p1.getRedeemTileEnabled()
 	end)
-	local NoFFlagFlyoutGateLearnPlace = not FFlagFlyoutGateLearnPlace or UseAppPolicyFunction(function(p1)
+	local UseAppPolicyResult4 = UseAppPolicyFunction(function(p1)
 		return p1.getLearnPlaceEnabled()
 	end)
-	local UseAppPolicyResult4 = if FFlagFlyoutAddAdjustScreenModule then UseAppPolicyFunction(function(p1)
+	local UseAppPolicyResult5 = UseAppPolicyFunction(function(p1)
 		return p1.getSupportsOverscan()
-	end) else false
+	end)
 	local NoFFlagFlyoutFilterWebViewsAndBrowserLinks = not FFlagFlyoutFilterWebViewsAndBrowserLinks or UseAppPolicyFunction(function(p1)
 		return p1.getWebViewSupport()
 	end)
-	local UseAppPolicyResult5 = if FFlagFlyoutFilterWebViewsAndBrowserLinks then UseAppPolicyFunction(function(p1)
+	local UseAppPolicyResult6 = if FFlagFlyoutFilterWebViewsAndBrowserLinks then UseAppPolicyFunction(function(p1)
 		return p1.shouldUseExternalBrowserForMorePageItem()
 	end) else false
 	local UseSelectorResult4 = if FFlagFlyoutSidePanelTradesEntryModule then UseSelectorFunction(function(p1): boolean
@@ -182,7 +180,7 @@ return function()
 	local NoUseAppPolicyResult2: boolean = not UseAppPolicyResult2 or UseAppPolicyResult2 == ""
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult2 (ref), UseMemoResult (ref), UseAppPolicyResult (copy), NoUseAppPolicyResult2 (copy), UseAppPolicyResult3 (copy), UseSelectorResult4 (copy), UseAppPolicyResult1 (copy), NoFFlagFlyoutFilterWebViewsAndBrowserLinks (copy), UseAppPolicyResult5 (copy), UseAppPolicyResult4 (copy), FLYOUTDEFAULTPOLICY (copy), FlyoutContentSettingsModule (upval), shouldSkipLibraryItem (upval), updateNotifications (upval), UseSelectorResult (copy), UseSelectorResult1 (copy), UseSelectorResult2 (copy), UseFriendRequestsBadgeCountModuleResult (copy), GetFFlagPlatformEventEnabledFunction (upval), GetFStringPlatformEventUrlFunction (upval), FFlagFlyoutGateLearnPlace (upval), NoFFlagFlyoutGateLearnPlace (copy), FFlagFlyoutRemoveMomentsForArgoEnabled (upval), FFlagEnableArgus (upval), FFlagArgoEnableMoments (upval), UseMomentsGatingResult (copy), FFlagEnableRMOnMorePageForAll (upval), NoFFlagEnableRMOnMorePageGUAC (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (upval), CanRenderNativeMomentsFunction (upval), AppPage (upval)
+		-- upvalues: UseMemoResult2 (ref), UseMemoResult (ref), UseAppPolicyResult (copy), NoUseAppPolicyResult2 (copy), UseAppPolicyResult3 (copy), UseSelectorResult4 (copy), UseAppPolicyResult1 (copy), NoFFlagFlyoutFilterWebViewsAndBrowserLinks (copy), UseAppPolicyResult6 (copy), UseAppPolicyResult5 (copy), FLYOUTDEFAULTPOLICY (copy), FlyoutContentSettingsModule (upval), shouldSkipLibraryItem (upval), updateNotifications (upval), UseSelectorResult (copy), UseSelectorResult1 (copy), UseSelectorResult2 (copy), UseFriendRequestsBadgeCountModuleResult (copy), GetFFlagPlatformEventEnabledFunction (upval), GetFStringPlatformEventUrlFunction (upval), UseAppPolicyResult4 (copy), FFlagFlyoutRemoveMomentsForArgoEnabled (upval), FFlagEnableArgus (upval), FFlagArgoEnableMoments (upval), UseMomentsGatingResult (copy), FFlagEnableRMOnMorePageForAll (upval), NoFFlagEnableRMOnMorePageGUAC (copy), FFlagFlyoutFilterWebViewsAndBrowserLinks (upval), CanRenderNativeMomentsFunction (upval), AppPage (upval)
 		local MyLibraryItems = {}
 		local AdditionalNavigationItems = {}
 		local config = {
@@ -194,8 +192,8 @@ return function()
 			hasPaidTradingAccess = UseSelectorResult4,
 			disableBlackbirdEntrypoints = UseAppPolicyResult1,
 			webViewSupported = NoFFlagFlyoutFilterWebViewsAndBrowserLinks,
-			externalBrowserAllowed = UseAppPolicyResult5,
-			supportsOverscan = UseAppPolicyResult4
+			externalBrowserAllowed = UseAppPolicyResult6,
+			supportsOverscan = UseAppPolicyResult5
 		}
 		
 		for _, value in FLYOUTDEFAULTPOLICY.MyLibrary do
@@ -213,14 +211,14 @@ return function()
 			if Item ~= nil then
 				if Moments == FlyoutContentSettingsModule.ItemType.Events then
 					if not GetFFlagPlatformEventEnabledFunction() or GetFStringPlatformEventUrlFunction() == "" then continue end
-				elseif Moments == FlyoutContentSettingsModule.ItemType.Learn and FFlagFlyoutGateLearnPlace then
-					if not NoFFlagFlyoutGateLearnPlace then
+				elseif Moments == FlyoutContentSettingsModule.ItemType.Learn then
+					if not UseAppPolicyResult4 then
 						continue
 					end
 				elseif Moments == FlyoutContentSettingsModule.ItemType.Moments and (FFlagFlyoutRemoveMomentsForArgoEnabled and FFlagEnableArgus and FFlagArgoEnableMoments or FFlagFlyoutRemoveMomentsForArgoEnabled and UseMomentsGatingResult ~= nil and not UseMomentsGatingResult.isSupportedOnPlatform or (UseMomentsGatingResult == nil or not UseMomentsGatingResult.isFlyoutEntryEnabled) and (not FFlagEnableRMOnMorePageForAll and not NoFFlagEnableRMOnMorePageGUAC)) then
 					continue
 				end
-				if not FFlagFlyoutFilterWebViewsAndBrowserLinks or NoFFlagFlyoutFilterWebViewsAndBrowserLinks or not FlyoutContentSettingsModule.itemRequiresWebView(Item, UseAppPolicyResult5) then
+				if not FFlagFlyoutFilterWebViewsAndBrowserLinks or NoFFlagFlyoutFilterWebViewsAndBrowserLinks or not FlyoutContentSettingsModule.itemRequiresWebView(Item, UseAppPolicyResult6) then
 					local Copy = table.clone(Item)
 					
 					if Moments == FlyoutContentSettingsModule.ItemType.Moments and UseMomentsGatingResult ~= nil then
@@ -244,11 +242,9 @@ return function()
 		UseMemoResult2, UseMemoResult, FLYOUTDEFAULTPOLICY, UseSelectorResult,
 		UseAppPolicyResult, UseAppPolicyResult1, NoUseAppPolicyResult2,
 		if FFlagFlyoutFilterWebViewsAndBrowserLinks then NoFFlagFlyoutFilterWebViewsAndBrowserLinks else nil,
-		if FFlagFlyoutFilterWebViewsAndBrowserLinks then UseAppPolicyResult5 else nil,
+		if FFlagFlyoutFilterWebViewsAndBrowserLinks then UseAppPolicyResult6 else nil,
 		if FFlagFlyoutSidePanelTradesEntryModule then UseSelectorResult4 else nil,
-		NoFFlagEnableRMOnMorePageGUAC,
-		if FFlagFlyoutGateLearnPlace then NoFFlagFlyoutGateLearnPlace else nil,
-		if FFlagFlyoutAddAdjustScreenModule then UseAppPolicyResult4 else nil,
+		NoFFlagEnableRMOnMorePageGUAC, UseAppPolicyResult4, UseAppPolicyResult5,
 		UseMomentsGatingResult,
 		if FFlagLuaAppFixNotificationBadgeCountsSync then UseSelectorResult1 else nil,
 		if FFlagLuaAppFixNotificationBadgeCountsSync then UseSelectorResult2 else nil,

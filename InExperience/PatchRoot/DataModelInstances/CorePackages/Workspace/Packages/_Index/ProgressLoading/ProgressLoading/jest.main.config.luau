@@ -2,7 +2,10 @@
 
 return {
 	displayName = "ProgressLoading",
-	testPathIgnorePatterns = { "/LoadingScreenMilestones/" },
+	testPathIgnorePatterns = {
+		"/LoadingScreenMilestones/",
+		"/RatingDisplay/RejoinHistory"
+	},
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.LogHandler,
 		JestConfigsModule.setupFiles.UIBloxInitializer,

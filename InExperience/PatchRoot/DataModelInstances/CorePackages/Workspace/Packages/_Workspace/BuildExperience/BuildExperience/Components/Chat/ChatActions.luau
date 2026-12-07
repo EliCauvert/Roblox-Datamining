@@ -10,6 +10,8 @@ local FFlagBuildExperienceFTUXChipExhaustedTelemetryModule = require(BuildExperi
 local FFlagBuildFTUXChipInfiniteScrollModule = require(BuildExperience.Flags.FFlagBuildFTUXChipInfiniteScroll)
 local FFlagBuildChatPasteAsAttachmentModule = require(BuildExperience.Flags.FFlagBuildChatPasteAsAttachment)
 local FFlagBuildChatAttachmentMenuModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentMenu)
+local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
+local FFlagBuildExperienceComposerDictationChipsModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictationChips)
 local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
 local FFlagBuildChatAttachPhotosModule = require(BuildExperience.Flags.FFlagBuildChatAttachPhotos)
 local FFlagBuildChatAttachmentsInComposerModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentsInComposer)
@@ -31,6 +33,8 @@ local ChatCaptureGalleryContainerModule = require(script.Parent.ChatCaptureGalle
 local ChatComposerModule = require(script.Parent.ChatComposer)
 local ChatComposerAttachmentRowModule = require(script.Parent.ChatComposerAttachmentRow)
 local ChatImagePreviewListModule = require(script.Parent.ChatImagePreviewList)
+local _ = require(script.Parent.createComposerDictationTelemetry)
+local MatchPromptChipModule = require(script.Parent.matchPromptChip)
 local PromptChipGroupModule = require(script.Parent.PromptChipGroup)
 local ChatResourceAttachmentListModule = require(script.Parent.ChatResourceAttachmentList)
 local _ = require(script.Parent.usePickFiles)
@@ -54,6 +58,22 @@ local function renderMaxAttachmentsSnackbar(Count, Title, DismissPickError, Test
 end
 
 local function _(p1, p2)
+	-- upvalues: MatchPromptChipModule (copy)
+	return function(p3): boolean
+		-- upvalues: MatchPromptChipModule (upval), p1 (copy), p2 (copy)
+		local v1 = MatchPromptChipModule(p3, p1)
+		
+		if v1 == nil then
+			return false
+		else
+			p2(v1)
+			
+			return true
+		end
+	end
+end
+
+local _ = function(p1, p2)
 	local PickError = p1.pickError
 	
 	return if PickError == nil or PickError.addedCount == nil then p2 else PickError.addedCount
@@ -66,8 +86,47 @@ local _ = function(p1, p2, p3, TestId)
 	return if PickError == nil then nil else renderMaxAttachmentsSnackbar(PickError.count, if PickError.reason == "Truncated" then p3 else p2, p1.dismissPickError, TestId)
 end
 
+local function useDictationOptions(Frame, PromptChips, p1)
+	-- upvalues: FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildExperienceComposerDictationChipsModule (copy), ReactModule (copy), MatchPromptChipModule (copy)
+	if FFlagBuildExperienceComposerDictationModule then
+		local OnPromptChipActivatedFunction = Frame.onPromptChipActivated
+		local HasOnPromptChipActivatedFunction: boolean = FFlagBuildExperienceComposerDictationChipsModule and (p1 and (#PromptChips > 0 and OnPromptChipActivatedFunction ~= nil))
+		local DictationSurface = Frame.dictationSurface
+		local GetDictationTelemetryGranularity = Frame.getDictationTelemetryGranularity
+		local IsDictationSurfaceVisible = Frame.isDictationSurfaceVisible
+		
+		return ReactModule.useMemo(function()
+			-- upvalues: DictationSurface (copy), GetDictationTelemetryGranularity (copy), IsDictationSurfaceVisible (copy), HasOnPromptChipActivatedFunction (copy), OnPromptChipActivatedFunction (copy), PromptChips (copy), MatchPromptChipModule (upval)
+			return {
+				surface = DictationSurface or "other",
+				getTelemetryGranularity = GetDictationTelemetryGranularity,
+				isSurfaceVisible = IsDictationSurfaceVisible,
+				onTranscript = if HasOnPromptChipActivatedFunction and OnPromptChipActivatedFunction ~= nil then function(p2): boolean
+					-- upvalues: MatchPromptChipModule (upval), PromptChips (copy), OnPromptChipActivatedFunction (copy)
+					local v1 = MatchPromptChipModule(p2, PromptChips)
+					
+					if v1 == nil then
+						return false
+					else
+						OnPromptChipActivatedFunction(v1)
+						
+						return true
+					end
+				end else nil
+			}
+		end, {
+			DictationSurface, GetDictationTelemetryGranularity, IsDictationSurfaceVisible,
+			HasOnPromptChipActivatedFunction,
+			if HasOnPromptChipActivatedFunction then OnPromptChipActivatedFunction else nil,
+			if HasOnPromptChipActivatedFunction then PromptChips else nil
+		})
+	else
+		return nil
+	end
+end
+
 return function(Frame)
-	-- upvalues: FFlagBuildChatAttachTextFilesModule (copy), UsePickedTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), UsePickedImagesModule (copy), FFlagBuildEnableFTUXChipsModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), ReactModule (copy), IsImageAttachmentSupportedModule (copy), FFlagBuildChatAttachmentMenuModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FIntBuildChatMaxResourceAttachmentsModule (copy), ChatConstantsModule (copy), FFlagBuildChatFilePickerErrorMessagesModule (copy), CreateGalleryCaptureSourceModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), PastedTextAttachmentModule (copy), IconName (copy), ChatResourceAttachmentListModule (copy), FFlagBuildChatAttachmentsInComposerModule (copy), View (copy), renderMaxAttachmentsSnackbar (copy), AutoDismissSnackbarModule (copy), FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule (copy), ChatImagePreviewListModule (copy), ChatComposerModule (copy), FFlagBuildExperienceModelPickerModule (copy), ChatComposerAttachmentRowModule (copy), GetRemainingResourceAttachmentsModule (copy), ChatTypesModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceSingleLineComposerModule (copy), PromptChipGroupModule (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), Text (copy), ChatCaptureGalleryContainerModule (copy), GetRemainingImageAttachmentsModule (copy)
+	-- upvalues: FFlagBuildChatAttachTextFilesModule (copy), UsePickedTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), UsePickedImagesModule (copy), FFlagBuildEnableFTUXChipsModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), useDictationOptions (copy), ReactModule (copy), IsImageAttachmentSupportedModule (copy), FFlagBuildChatAttachmentMenuModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FIntBuildChatMaxResourceAttachmentsModule (copy), ChatConstantsModule (copy), FFlagBuildChatFilePickerErrorMessagesModule (copy), CreateGalleryCaptureSourceModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), PastedTextAttachmentModule (copy), IconName (copy), ChatResourceAttachmentListModule (copy), FFlagBuildChatAttachmentsInComposerModule (copy), View (copy), renderMaxAttachmentsSnackbar (copy), AutoDismissSnackbarModule (copy), FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule (copy), ChatImagePreviewListModule (copy), ChatComposerModule (copy), FFlagBuildExperienceModelPickerModule (copy), ChatComposerAttachmentRowModule (copy), GetRemainingResourceAttachmentsModule (copy), ChatTypesModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceSingleLineComposerModule (copy), PromptChipGroupModule (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), Text (copy), ChatCaptureGalleryContainerModule (copy), GetRemainingImageAttachmentsModule (copy)
 	local Images = Frame.images or {}
 	local ResourceAttachments = Frame.resourceAttachments or {}
 	local PromptChips = Frame.promptChips or {}
@@ -84,6 +143,7 @@ return function(Frame)
 	local v3: boolean = FFlagBuildEnableFTUXChipsModule and (#PromptChips > 0 or Frame.isPromptChipsLoading == true)
 	local HasFtuxGuidanceText: boolean = FFlagBuildExperienceFTUXChipSendGuidanceModule and (v3 and Frame.ftuxGuidanceText ~= nil)
 	local LayoutOrder: number = if v2 then if v1 then 3 else 2 elseif v1 then 2 else 1
+	local UseDictationOptionsResult = useDictationOptions(Frame, PromptChips, v3)
 	local Unmounted, Unmounted2 = ReactModule.useState("unmounted")
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(false)
@@ -308,6 +368,7 @@ return function(Frame)
 		onRetry = Frame.onRetryImage
 	})
 	config1.Composer = ReactModule.createElement(ChatComposerModule, {
+		dictation = UseDictationOptionsResult,
 		LayoutOrder = LayoutOrder,
 		modelPicker = if FFlagBuildExperienceModelPickerModule then Frame.modelPicker else nil,
 		text = Frame.composerText,

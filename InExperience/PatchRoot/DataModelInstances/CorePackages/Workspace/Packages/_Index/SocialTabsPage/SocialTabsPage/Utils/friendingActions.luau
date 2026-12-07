@@ -4,7 +4,6 @@ local Parent = SocialTabsPage.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local ProfileCTAStore = DataHydrationModule.Profile.ProfileCTAStore
 local FriendsStoreChallengeNetworkModule = require(SocialTabsPage.Networking.friendsStoreChallengeNetwork)
-local FFlagEnableFriendsStoreChallengeInterceptor = require(Parent.SharedFlags).FFlagEnableFriendsStoreChallengeInterceptor
 local GetResult = DataHydrationModule.Friends.FriendsStore.get()
 local FriendingErrorCodesModule = require(SocialTabsPage.Enums.FriendingErrorCodes)
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
@@ -52,8 +51,8 @@ end
 
 return {
 	executeAddFriend = function(p1)
-		-- upvalues: FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), FFlagEnableFriendsStoreChallengeInterceptor (copy), FriendsStoreChallengeNetworkModule (copy), NetworkingFriendsModule (copy), ProfileCTAStore (copy), SetCurrentToastMessageFunction (copy), IconsActionsFriendsFriendAdd (copy), showErrorToast (copy)
-		return (if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.RequestFriendship(p1.targetUserId, p1.friendshipOriginSourceType, nil, if FFlagEnableFriendsStoreChallengeInterceptor then FriendsStoreChallengeNetworkModule else nil) else p1.dispatch(NetworkingFriendsModule.RequestFriendshipFromUserId.API({
+		-- upvalues: FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), FriendsStoreChallengeNetworkModule (copy), NetworkingFriendsModule (copy), ProfileCTAStore (copy), SetCurrentToastMessageFunction (copy), IconsActionsFriendsFriendAdd (copy), showErrorToast (copy)
+		return (if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.RequestFriendship(p1.targetUserId, p1.friendshipOriginSourceType, nil, FriendsStoreChallengeNetworkModule) else p1.dispatch(NetworkingFriendsModule.RequestFriendshipFromUserId.API({
 			currentUserId = p1.currentUserId,
 			targetUserId = p1.targetUserId,
 			friendshipOriginSourceType = p1.friendshipOriginSourceType

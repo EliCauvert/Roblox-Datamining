@@ -96,7 +96,6 @@ return {
 	ExpChatMessageHistoryLayer = "ExperienceChat.MessageHistory",
 	ExpChatSystemMessagesExpLayer = "ExperienceChat.SystemMessages",
 	ExpChatTabOrderLayer = "ExperienceChat.TabOrder",
-	ExpChatTypingIndicatorsLayer = "ExperienceChat.TypingIndicators",
 	ExpChatPresetChatLayer = "UniverseChat.PresetChat",
 	ExpChatPresetChatAutocompleteLayer = "UniverseChat.PresetChatAutocomplete",
 	ExpChatPresetChatEmojiTabLayer = "UniverseChat.PresetChat.Emojis",

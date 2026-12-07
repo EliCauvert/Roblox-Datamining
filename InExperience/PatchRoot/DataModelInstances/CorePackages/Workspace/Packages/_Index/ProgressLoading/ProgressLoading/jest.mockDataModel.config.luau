@@ -3,7 +3,10 @@
 return {
 	displayName = "ProgressLoading-MockDataModel",
 	mockDataModel = true,
-	testMatch = { "**/LoadingScreenMilestones/**/*.test" },
+	testMatch = {
+		"**/LoadingScreenMilestones/**/*.test",
+		"**/RatingDisplay/RejoinHistory.test"
+	},
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.LogHandler,
 		JestConfigsModule.setupFiles.UIBloxInitializer,

@@ -64,7 +64,9 @@ local Frozen = table.freeze({
 		buildUrl = UrlBuilder.new({
 			path = "v1/groups/{groupId}/pages/header",
 			base = HttpModule.Url.GROUPS_URL
-		})
+		}),
+		cacheSingleEntryWithIdentifier = if FFlagEnableGroupHeader then true else nil,
+		replacesSavedEntries = if FFlagEnableGroupHeader then true else nil
 	}),
 	members = table.freeze({
 		surfaceKey = "GroupMembers",

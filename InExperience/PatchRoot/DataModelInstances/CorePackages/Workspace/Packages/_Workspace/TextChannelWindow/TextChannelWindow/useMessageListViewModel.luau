@@ -2,7 +2,6 @@
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.ChatUIPrimitives.MessageList)
-local _ = require(Parent.ChatUIPrimitives.Typing)
 local CreateProjectorFunction = require(script.Parent.toMessageEnvelopes).createProjector
 local TextChannelWindowPerfTracker = require(Parent.ChatUIPrimitives).Telemetry.TextChannelWindowPerfTracker
 local Signal = SignalsModule.createSignal({})
@@ -24,8 +23,6 @@ return function(p1)
 			end)
 		end, { MessagesSignal }),
 		onUserScrollInput = p1.onScroll,
-		onMessageRendered = TextChannelWindowPerfTracker.finishMessageIntervals,
-		typingChannel = p1.typingChannel,
-		typingStore = p1.typingStore
+		onMessageRendered = TextChannelWindowPerfTracker.finishMessageIntervals
 	}
 end

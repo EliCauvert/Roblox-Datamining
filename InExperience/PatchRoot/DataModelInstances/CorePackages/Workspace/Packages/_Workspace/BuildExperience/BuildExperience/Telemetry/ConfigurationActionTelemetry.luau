@@ -17,6 +17,7 @@ end
 
 return {
 	Action = {
+		AcceptSuggestedRating = "accept_suggested_rating",
 		ArchiveGame = "archive_game",
 		AudienceChange = "audience_change",
 		ExperienceDetailsSave = "experience_details_save",
@@ -30,14 +31,17 @@ return {
 		GamesList = "games_list",
 		PublishFooter = "publish_footer",
 		PublishSnackbar = "publish_snackbar",
-		Settings = "settings"
+		Settings = "settings",
+		SuggestedRatingCard = "suggested_rating_card"
 	},
 	FailureReason = {
 		AccountTooNew = "account_too_new",
 		AudienceNotPublic = "audience_not_public",
 		ContentUnrated = "content_unrated",
+		Forbidden = "forbidden",
 		RatingRequired = "rating_required",
-		RequestFailed = "request_failed"
+		RequestFailed = "request_failed",
+		Stale = "stale"
 	},
 	Stage = {
 		RefreshEligibility = "refresh_eligibility",
