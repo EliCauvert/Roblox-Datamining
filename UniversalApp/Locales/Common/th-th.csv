@@ -2285,6 +2285,11 @@ Feature.Avatar.Message.LCSortUnequipBody,คุณต้องการถอด
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,ไม่ได้ใส่ไอเท็มแต่งหน้าซ้อนชั้น โปรดใส่ไอเท็มเพื่อเริ่มแก้ไข
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,คุณยังไม่ได้ใช้การปรับแต่งของคุณ คุณแน่ใจหรือไม่ว่าคุณต้องการออก?
 Feature.Avatar.Message.LeavingComposerWithoutSave,การเปลี่ยนแปลงที่คุณดำเนินการจะไม่ได้รับการบันทึกหากคุณออกจากหน้านี้
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,คุณเลือกได้เพียงท่าทางเดียวและพื้นหลังเดียว
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,มีไอเท็มในอวาตาร์ของคุณอย่างน้อยหนึ่งรายการที่ไม่ได้เผยแพร่สู่สาธารณะ
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,ต้องเป็นสมาชิก Roblox Plus จึงจะใช้พื้นหลังที่เลือกได้
+Feature.Avatar.Message.LookApiUnownedBackground,คุณไม่ได้เป็นเจ้าของพื้นหลังที่เลือก
+Feature.Avatar.Message.LookApiUnownedEmote,คุณไม่ได้เป็นเจ้าของท่าทางที่เลือก
 Feature.Avatar.Message.LooksAvatarSaved,คุณสามารถแก้ไขชื่ออวาตาร์ได้เสมอในการปรับแต่ง
 Feature.Avatar.Message.LooksCharacterSaved,คุณสามารถแก้ไขชื่อตัวละครของคุณได้เสมอในการปรับแต่ง
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,เกิดข้อผิดพลาดกับเครือข่าย โปรดลองอีกครั้งในภายหลัง
@@ -2715,6 +2720,8 @@ Feature.Build.Label.DeveloperProducts,
 Feature.Build.Label.Done,เสร็จ
 Feature.Build.Label.EasyPerformanceReport,ดูผลโฆษณาได้ง่าย
 Feature.Build.Label.Error,
+Feature.Build.Label.FileSizeKb,{number} KB
+Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,ฟรี
 Feature.Build.Label.FreeBuildUsage,โควต้าการใช้งาน Build ฟรี
@@ -2914,6 +2921,10 @@ Feature.Build.Message.ExpandAudience,ขยายคุณสมบัติข�
 Feature.Build.Message.ExperiencesLoadFailed,ไม่สามารถโหลดประสบการณ์ได้
 Feature.Build.Message.FailedTitle,{TITLE}ไม่สำเร็จ
 Feature.Build.Message.FailedWithTitle,ไม่สำเร็จ: {TITLE}
+Feature.Build.Message.FilePickerGenericError,เกิดข้อผิดพลาดบางอย่าง โปรดลองอีกครั้ง
+Feature.Build.Message.FileTypesNotSupported,ไม่สามารถเพิ่มบางไฟล์ได้ โปรดลองใช้ไฟล์ประเภทอื่น
+Feature.Build.Message.FilesExceedSizeLimit,มีอย่างน้อยหนึ่งไฟล์ที่มีขนาดเกินขีดจำกัด {size}
+Feature.Build.Message.FilesTruncated,เราเพิ่มไว้แล้ว {count} ไฟล์ โปรดเพิ่มไฟล์ที่เหลือในข้อความถัดไป
 Feature.Build.Message.FinishedTitle,{TITLE}เสร็จแล้ว
 Feature.Build.Message.FriendsLoadFailed,ไม่สามารถโหลดเพื่อนได้ โปรดลองอีกครั้ง
 Feature.Build.Message.GameNotCreated,สร้างเกมของคุณไม่สำเร็จ โปรดลองอีกครั้ง
@@ -2921,7 +2932,9 @@ Feature.Build.Message.GamePublishFailed,ไม่สามารถเผยแ�
 Feature.Build.Message.GameShared,แชร์เกมแล้ว
 Feature.Build.Message.GameSharedWith,แชร์เกมกับ {DISPLAY_NAME} แล้ว
 Feature.Build.Message.HiDisplayName,สวัสดี {DISPLAY_NAME}
+Feature.Build.Message.ImageModRejected,มีบางภาพขัดต่อกฎของเรา จึงไม่สามารถเพิ่มได้
 Feature.Build.Message.ImageUploadFailed,ไม่สามารถอัปโหลดภาพของคุณได้ โปรดลองอีกครั้ง
+Feature.Build.Message.ImagesTruncated,เราเพิ่มไว้แล้ว {count} ภาพ โปรดเพิ่มรูปที่เหลือในข้อความถัดไป
 Feature.Build.Message.InvalidMessage,มีปัญหาบางอย่างเกิดขึ้นกับข้อความของคุณ โปรดแก้ไขแล้วลองอีกครั้ง
 Feature.Build.Message.InvitesLoadFailed,ไม่สามารถโหลดคำเชิญได้
 Feature.Build.Message.LimitBelowSpend,วันนี้คุณใช้ไปแล้ว {ALREADY_SPENT} Robux ตั้งวงเงินให้มีมูลค่าไม่น้อยกว่าจำนวนดังกล่าว
@@ -4591,7 +4604,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,ยังมีโมเมน�
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,ลบโมเมนต์แล้ว
-Feature.Moments.Label.PostFeedbackModeratedBadge,ถูกกลั่นกรอง
+Feature.Moments.Label.PostFeedbackModeratedBadge,
 Feature.Moments.Label.PostFeedbackPostingBadge,กำลังโพสต์...
 Feature.Moments.Label.PostFeedbackPostingBody,อาจใช้เวลาสักครู่
 Feature.Moments.Label.PostFeedbackPostingSnackbar,กำลังโพสต์โมเมนต์ของคุณ โปรดเปิดแอปไว้ แล้วเราจะแจ้งให้คุณทราบ
@@ -5880,6 +5893,7 @@ Feature.UniversalShareSheet.Response.SharedMessage,ส่งข้อควา�
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + อีก {N} คน
 Feature.UserLibrary.Label.Library,ไลบรารี
+Feature.UserLibrary.Response.RefreshFailed,รีเฟรชไม่ได้
 Feature.VIPServer.Message.TooManyFreeServersOnGame,คุณไม่สามารถเพิ่มเซิร์ฟเวอร์ส่วนตัวฟรีในเกมนี้ได้อีก
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,คุณไม่สามารถเพิ่มเซิร์ฟเวอร์ส่วนตัวฟรีที่เปิดใช้งานอยู่ได้อีก โปรดปิดใช้งานบางเซิร์ฟเวอร์ก่อน
 Feature.VerificationUpsell.Action.AddPhone,
@@ -6264,7 +6278,7 @@ Notifications.DesktopPushNotificationPrompts.Heading.EnablePrompt,เชื่�
 Notifications.DesktopPushNotificationPrompts.Heading.SystemTrayPrompt,เข้าถึง Roblox ได้ในคลิกเดียว
 Notifications.DesktopPushNotificationPrompts.Label.GetNotifications,รับการแจ้งเตือน
 Notifications.Moments.Body.MomentPostFailed,
-Notifications.Moments.Body.MomentPostModerated,
+Notifications.Moments.Body.MomentPostModerated,โมเมนต์ที่คุณโพสต์ละเมิดกฎของชุมชน
 Notifications.Moments.Body.MomentPostSuccess,คนอื่นๆ ดูและแสดงความรู้สึกต่อโมเมนต์นี้ได้แล้ว
 Notifications.Moments.Title.MomentPostFailed,
 Notifications.Moments.Title.MomentPostModerated,

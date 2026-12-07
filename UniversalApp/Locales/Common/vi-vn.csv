@@ -2302,6 +2302,11 @@ Feature.Avatar.Message.LCSortUnequipBody,Bạn có muốn cởi bỏ vật phẩ
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Chưa trang bị Vật phẩm trang điểm theo lớp. Hãy trang bị vật phẩm để chỉnh sửa.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Bạn chưa áp dụng các điều chỉnh. Bạn có chắc chắn muốn rời không?
 Feature.Avatar.Message.LeavingComposerWithoutSave,Những thay đổi mà bạn đã thực hiện sẽ không được lưu nếu bạn rời.
+Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Bạn chỉ được chọn một biểu cảm và một hình nền.
+Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Một hoặc nhiều vật phẩm trong avatar của bạn không đăng bán công khai.
+Feature.Avatar.Message.LookApiPlusIneligibleBackground,Bạn cần đăng ký gói Roblox Plus mới có thể sử dụng hình nền đã chọn.
+Feature.Avatar.Message.LookApiUnownedBackground,Bạn không sở hữu hình nền đã chọn.
+Feature.Avatar.Message.LookApiUnownedEmote,Bạn không sở hữu biểu cảm đã chọn.
 Feature.Avatar.Message.LooksAvatarSaved,Bạn luôn có thể điều chỉnh tên avatar của mình trong phần tùy chỉnh
 Feature.Avatar.Message.LooksCharacterSaved,Bạn luôn có thể điều chỉnh tên nhân vật của mình trong phần tùy chỉnh
 Feature.Avatar.Message.LooksPurchaseFailedNetworkError,"Lỗi mạng, vui lòng thử lại sau"
@@ -2732,6 +2737,8 @@ Feature.Build.Label.DeveloperProducts,Sản phẩm của nhà phát triển
 Feature.Build.Label.Done,Hoàn tất
 Feature.Build.Label.EasyPerformanceReport,Kết quả dễ đọc
 Feature.Build.Label.Error,
+Feature.Build.Label.FileSizeKb,{number} KB
+Feature.Build.Label.FileSizeMb,{number} MB
 Feature.Build.Label.Filters,
 Feature.Build.Label.Free,Miễn phí
 Feature.Build.Label.FreeBuildUsage,Lượt sử dụng Build miễn phí
@@ -2931,6 +2938,10 @@ Feature.Build.Message.ExpandAudience,Mở rộng đối tượng người chơi 
 Feature.Build.Message.ExperiencesLoadFailed,Không tải được trải nghiệm
 Feature.Build.Message.FailedTitle,{TITLE} không thành công
 Feature.Build.Message.FailedWithTitle,Không thành công: {TITLE}
+Feature.Build.Message.FilePickerGenericError,
+Feature.Build.Message.FileTypesNotSupported,Không thể thêm một số tệp. Hãy thử dùng loại tệp khác.
+Feature.Build.Message.FilesExceedSizeLimit,Một hoặc nhiều tệp vượt quá giới hạn kích thước {size}.
+Feature.Build.Message.FilesTruncated,Chúng tôi đã thêm {count} tệp. Hãy thêm những tệp còn lại trong tin nhắn tiếp theo của bạn.
 Feature.Build.Message.FinishedTitle,Đã hoàn tất {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Không tải được danh sách bạn bè. Vui lòng thử lại.
 Feature.Build.Message.GameNotCreated,Không tạo được trò chơi của bạn. Vui lòng thử lại.
@@ -2938,7 +2949,9 @@ Feature.Build.Message.GamePublishFailed,Trò chơi của bạn chưa thể đăn
 Feature.Build.Message.GameShared,Đã chia sẻ trò chơi
 Feature.Build.Message.GameSharedWith,Đã chia sẻ trò chơi với {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,Xin chào {DISPLAY_NAME}!
+Feature.Build.Message.ImageModRejected,Một số hình ảnh vi phạm quy tắc của chúng tôi nên không thể thêm vào.
 Feature.Build.Message.ImageUploadFailed,Không tải được hình ảnh của bạn lên. Vui lòng thử lại.
+Feature.Build.Message.ImagesTruncated,Chúng tôi đã thêm {count} hình ảnh. Hãy thêm những hình ảnh còn lại trong tin nhắn tiếp theo của bạn.
 Feature.Build.Message.InvalidMessage,Đã có lỗi xảy ra với tin nhắn của bạn. Hãy chỉnh sửa và thử lại.
 Feature.Build.Message.InvitesLoadFailed,Không tải được lời mời
 Feature.Build.Message.LimitBelowSpend,Hôm nay bạn đã chi tiêu {ALREADY_SPENT} Robux. Hãy cài đặt giới hạn ít nhất bằng mức đó.
@@ -4608,7 +4621,7 @@ Feature.Moments.Label.NonInfiniteScrollEndTitle,Còn nhiều Khoảnh khắc kh�
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Khoảnh khắc đã bị xóa
-Feature.Moments.Label.PostFeedbackModeratedBadge,Đã kiểm duyệt
+Feature.Moments.Label.PostFeedbackModeratedBadge,
 Feature.Moments.Label.PostFeedbackPostingBadge,Đang đăng...
 Feature.Moments.Label.PostFeedbackPostingBody,Quá trình này có thể mất chút thời gian
 Feature.Moments.Label.PostFeedbackPostingSnackbar,"Đang đăng Khoảnh khắc của bạn. Hãy giữ ứng dụng ở trạng thái mở, chúng tôi sẽ thông báo cho bạn khi hoàn tất"
@@ -5897,6 +5910,7 @@ Feature.UniversalShareSheet.Response.SharedMessage,Tin nhắn đã được gử
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} người khác
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Response.RefreshFailed,Không thể làm mới
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Bạn không thể tạo thêm máy chủ riêng miễn phí trong trò chơi này.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Số lượng máy chủ riêng tư miễn phí có thể hoạt động cùng lúc đã đạt mức tối đa. Vui lòng tắt máy chủ khác trước.
 Feature.VerificationUpsell.Action.AddPhone,
@@ -6281,7 +6295,7 @@ Notifications.DesktopPushNotificationPrompts.Heading.EnablePrompt,Duy trì kết
 Notifications.DesktopPushNotificationPrompts.Heading.SystemTrayPrompt,Roblox luôn trong tầm tay bạn
 Notifications.DesktopPushNotificationPrompts.Label.GetNotifications,Nhận thông báo
 Notifications.Moments.Body.MomentPostFailed,"Đã xảy ra sự cố, vui lòng thử lại sau"
-Notifications.Moments.Body.MomentPostModerated,
+Notifications.Moments.Body.MomentPostModerated,Khoảnh khắc bạn đăng đã vi phạm quy tắc cộng đồng của chúng tôi
 Notifications.Moments.Body.MomentPostSuccess,"Bây giờ, người khác có thể xem và bày tỏ cảm xúc với Khoảnh khắc đó"
 Notifications.Moments.Title.MomentPostFailed,Không thể đăng Khoảnh khắc
 Notifications.Moments.Title.MomentPostModerated,
