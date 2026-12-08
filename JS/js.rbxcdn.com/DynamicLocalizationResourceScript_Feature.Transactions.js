@@ -184,6 +184,22 @@ Roblox.LangDynamic["Feature.Transactions"] = {
     "Description.ReferralPayout": "Plus Referral Payout",
     "Description.PendingRobuxReferralPayout": "These Robux are pending and will be released in 21 days.",
     "Label.LicensedMarketplaceTooltip": "A percentage of revenue goes to a licensing fee.",
-    "Label.TransactionTypeAdRewards": "Ad Rewards"
+    "Label.TransactionTypeAdRewards": "Ad Rewards",
+    "Type.ReceivedRobux": "Received Robux",
+    "Aria.RobuxBalance": "Robux balance: {amount}",
+    "Aria.DateRange": "Transactions date range",
+    "Aria.DismissCreatorTransactionsBanner": "Dismiss banner",
+    "Label.CreatorTransactionsQuestion": "Looking for creator transactions?",
+    "Action.GoToCreatorHubTransactions": "Go to Creator Hub",
+    "Status.Completed": "Completed",
+    "Type.SentRobux": "Sent Robux",
+    "Type.ItemPurchase": "Item purchase",
+    "Type.CurrencyPurchase": "Currency purchase",
+    "Type.Stipend": "Stipend",
+    "Type.CsAdjustment": "Adjustment",
+    "Type.Trade": "Trade",
+    "Label.UserIdOptional": "Enter user ID (optional)",
+    "Label.To": "To",
+    "Label.TransactionId": "Transaction ID"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.Transactions");

@@ -38,6 +38,10 @@ Roblox.LangDynamic["Feature.LegallySensitiveContent"] = {
     "Description.ParentSide.AllowYourChildToJoinGameWithFriends": "This allows your child to join a game together with friends",
     "Description.PlayGamesTogetherWithYourFriends": "Play games together with your friends.",
     "Description.ParentSide.AllowYourChildGamesChatWithFriends": "This allows your child to join games and/or chat with friends",
-    "Description.ParentSide.FriendsChat": "This allows your child to chat with friends"
+    "Description.ParentSide.FriendsChat": "This allows your child to chat with friends",
+    "Heading.ParentUpdatesOptIn.GeneralMarketing": "Do you want parent tips from us?",
+    "Description.ParentUpdatesOptIn.GeneralMarketing": "We'll send safety tips, news about new features, and learning resources to your inbox. You can change this anytime.",
+    "Action.ParentUpdatesOptIn.Yes": "Yes, send emails",
+    "Action.ParentUpdatesOptIn.Skip": "Not now"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.LegallySensitiveContent");

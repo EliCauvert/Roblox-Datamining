@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "d25da6f8-7ead-adf7-ec59-5827c59818dc")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "0b421515-c0e9-6e84-a5e3-bbf3f90cb6a1")
     } catch (e) {}
 }();
 (() => {
@@ -196,6 +196,7 @@
                 getExperienceOverviewUrl: a => "/dashboard/creations/experiences/".concat(a, "/overview"),
                 getConfigureBundlePath: a => "/dashboard/creations/bundle/".concat(a, "/configure"),
                 getConfigureExperienceUrl: a => "/dashboard/creations/experiences/".concat(a, "/configure"),
+                getExperienceEventsUrl: a => "/dashboard/creations/experiences/".concat(a, "/events"),
                 configureCreatorStoreItemBasePath: "/dashboard/creations/store/",
                 getConfigureCreatorStoreItemUrl: a => "".concat(J.configureCreatorStoreItemBasePath).concat(a, "/configure"),
                 getConfigureAvatarItemsUrl: a => "/dashboard/creations/catalog/".concat(a, "/configure"),
@@ -480,5 +481,5 @@
     }]);
 })()
 
-//# debugId=d25da6f8-7ead-adf7-ec59-5827c59818dc
-//# sourceMappingURL=0jd20ac9rfv-s.js.map
+//# debugId=0b421515-c0e9-6e84-a5e3-bbf3f90cb6a1
+//# sourceMappingURL=1wuf8n95j-tzs.js.map

@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "8f4b8d862d54ef275efb16215e6fb0c897a0b63d"
+            id: "31ef0110583840d41c9948611b89b34de0966c67"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "6966d300-b02f-4a42-b7b4-b01292147a0e", e._sentryDebugIdIdentifier = "sentry-dbid-6966d300-b02f-4a42-b7b4-b01292147a0e")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "30668015-14c5-4417-bb7f-f46a2c70bd8e", e._sentryDebugIdIdentifier = "sentry-dbid-30668015-14c5-4417-bb7f-f46a2c70bd8e")
     } catch (e) {}
 }(),
 function() {
@@ -13821,9 +13821,19 @@ function() {
                             children: e
                         }, t)
                     })
-                },
-                fO = "WwwCommon",
-                fj = function(e) {
+                };
+
+            function fO(e, t) {
+                try {
+                    t()
+                } catch (t) {
+                    try {
+                        console.error("@rbx/observability-framework: ".concat(e, " threw"), t)
+                    } catch (e) {}
+                }
+            }
+            var fj = "WwwCommon",
+                fU = function(e) {
                     var t = e.publish,
                         r = e.captureException,
                         n = e.featureName;
@@ -13832,8 +13842,10 @@ function() {
                         if (null != i) {
                             var a = (0, el._)(i, Error) ? i.name || "Error" : "UnknownError",
                                 o = n ? "".concat(n, "_").concat(e) : e;
-                            return null == r || r(i, {
-                                error_counter: o
+                            return fO("captureException", function() {
+                                null == r || r(i, {
+                                    error_counter: o
+                                })
                             }), eE(eI({}, t), {
                                 errorType: a
                             })
@@ -13843,8 +13855,12 @@ function() {
                     return {
                         trackCounter: function() {
                             for (var e = arguments.length, r = Array(e), n = 0; n < e; n++) r[n] = arguments[n];
-                            var i = eC(r, 2);
-                            t(i[0], i[1])
+                            var i = eC(r, 2),
+                                a = i[0],
+                                o = i[1];
+                            fO("publish", function() {
+                                t(a, o)
+                            })
                         },
                         trackError: function() {
                             for (var e = arguments.length, r = Array(e), n = 0; n < e; n++) r[n] = arguments[n];
@@ -13855,7 +13871,9 @@ function() {
                                 l = i(o, eE(eI({}, null != s ? s : {}), {
                                     severity: "error"
                                 }), u);
-                            t(o, l)
+                            fO("publish", function() {
+                                t(o, l)
+                            })
                         },
                         trackCriticalError: function() {
                             for (var e = arguments.length, r = Array(e), n = 0; n < e; n++) r[n] = arguments[n];
@@ -13866,33 +13884,35 @@ function() {
                                 l = i(o, eE(eI({}, null != s ? s : {}), {
                                     severity: "critical"
                                 }), u);
-                            t(o, l)
+                            fO("publish", function() {
+                                t(o, l)
+                            })
                         }
                     }
                 }({
-                    publish: sn(fO)
+                    publish: sn(fj)
                 });
-            fj.trackCounter;
-            var fU = fj.trackError;
-            fj.trackCriticalError;
-            var fk = function() {
+            fU.trackCounter;
+            var fk = fU.trackError;
+            fU.trackCriticalError;
+            var fB = function() {
                     if ("u" > typeof document) {
                         var e = document.querySelector('meta[name="page-meta"]');
                         return null == e ? void 0 : e.dataset.internalPageName
                     }
                 },
-                fB = function(e) {
+                fz = function(e) {
                     return "string" == typeof e && e.length > 0
                 },
-                fz = function(e, t, r) {
+                fF = function(e, t, r) {
                     var n;
-                    "u" > typeof window && fU(e, {
+                    "u" > typeof window && fk(e, {
                         key: r,
                         namespace: t,
-                        internalPageName: null != (n = fk()) ? n : "unknown"
+                        internalPageName: null != (n = fB()) ? n : "unknown"
                     })
                 },
-                fF = function(e) {
+                fG = function(e) {
                     var t, r, n, i, a, o, s, u, l, c, d, f, p, h = (t = rA(e), r = {
                         "!": rl().messages
                     }, n = t ? "!.".concat(t) : "!", a = (i = rl()).cache, o = i.formats, s = i.formatters, u = i.getMessageFallback, l = i.locale, c = i.onError, d = i.timeZone, f = r["!"], p = "!" === n ? void 0 : n.slice(2), d || rc || !rd || (rc = !0, c(new tS(tT.ENVIRONMENT_FALLBACK, void 0))), (0, tp.useMemo)(function() {
@@ -14010,34 +14030,34 @@ function() {
                     return (0, tp.useMemo)(function() {
                         return Object.assign(function(t, r, n) {
                             var i = rA(t);
-                            return void 0 === n || h.has(i) ? h(i, r) : (fz("TranslationKeyNotFound", e, i), n)
+                            return void 0 === n || h.has(i) ? h(i, r) : (fF("TranslationKeyNotFound", e, i), n)
                         }, {
                             rich: function(e, t) {
                                 return h.rich(rA(e), t)
                             },
                             has: function(e) {
-                                return fB(e) && h.has(rA(e))
+                                return fz(e) && h.has(rA(e))
                             },
                             dynamic: function(t, r) {
                                 var n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
-                                if (!fB(t)) return fz("TranslationKeyNotFound", e, String(t)), n;
+                                if (!fz(t)) return fF("TranslationKeyNotFound", e, String(t)), n;
                                 var i = rA(t),
                                     a = h.has(i);
-                                return a || fz("TranslationKeyNotFound", e, i), a ? h(i, r) : n
+                                return a || fF("TranslationKeyNotFound", e, i), a ? h(i, r) : n
                             },
                             html: function(t, r, n) {
-                                if (!fB(t)) return fz("TranslationKeyNotFound", e, String(t)), null;
+                                if (!fz(t)) return fF("TranslationKeyNotFound", e, String(t)), null;
                                 var i = rA(t);
-                                if (!h.has(i)) return fz("TranslationKeyNotFound", e, i), null;
+                                if (!h.has(i)) return fF("TranslationKeyNotFound", e, i), null;
                                 var a = f_(function(e) {
                                     return h(i, e)
                                 }, r, n);
-                                return null == a && fz("TranslationMalformed", e, i), a
+                                return null == a && fF("TranslationMalformed", e, i), a
                             }
                         })
                     }, [h, e])
                 },
-                fG = function(e) {
+                fH = function(e) {
                     var t = e.iconName,
                         r = e.label;
                     return (0, X.jsxs)("div", {
@@ -14051,7 +14071,7 @@ function() {
                         })]
                     })
                 },
-                fH = function(e) {
+                fW = function(e) {
                     var t, r = e.featureConfig,
                         n = e.currencySubscriptionBenefit,
                         i = e.freeTrialOffer,
@@ -14074,43 +14094,43 @@ function() {
                         }, [r]);
                     return (0, X.jsxs)("div", {
                         className: "gap-y-xlarge flex flex-col",
-                        children: [u && (l ? (0, X.jsx)(fG, {
+                        children: [u && (l ? (0, X.jsx)(fH, {
                             iconName: "icon-regular-tag",
                             label: a("Description.Benefit.DiscountV3", {
                                 trialUnlockDays: o.number(s)
                             })
-                        }) : (0, X.jsx)(fG, {
+                        }) : (0, X.jsx)(fH, {
                             iconName: "icon-regular-tag",
                             label: a("Description.Benefit.DiscountBase", {
                                 discountPercent: o.number(.01 * u.discountPercent, {
                                     style: "percent"
                                 })
                             })
-                        })), (0, X.jsx)(fG, {
+                        })), (0, X.jsx)(fH, {
                             iconName: "icon-regular-paint-brush",
                             label: a("Description.Benefit.Customize")
-                        }), (0, X.jsx)(fG, {
+                        }), (0, X.jsx)(fH, {
                             iconName: "icon-regular-controller",
                             label: a("Label.BlackbirdPSDiscount")
-                        }), n && n.entitledAmountMicrosPerGrantingPeriod > 0 && (0, X.jsx)(fG, {
+                        }), n && n.entitledAmountMicrosPerGrantingPeriod > 0 && (0, X.jsx)(fH, {
                             iconName: "icon-regular-robux",
                             label: a("Description.Benefit.RobuxStipend", {
                                 amount: o.number(Math.round(n.entitledAmountMicrosPerGrantingPeriod / 1e6)),
                                 periodType: n.grantingPeriodType
                             })
-                        }), r.isRobuxTransferEnabled && (0, X.jsx)(fG, {
+                        }), r.isRobuxTransferEnabled && (0, X.jsx)(fH, {
                             iconName: "icon-regular-robux",
                             label: a("Description.Benefit.RobuxTransfers")
-                        }), r.isTradingEnabled && (0, X.jsx)(fG, {
+                        }), r.isTradingEnabled && (0, X.jsx)(fH, {
                             iconName: "icon-regular-hand-two-arrows-horizontal",
                             label: a("Description.Benefit.TradeResellItems")
-                        }), r.isUgcPublishingEnabled && (0, X.jsx)(fG, {
+                        }), r.isUgcPublishingEnabled && (0, X.jsx)(fH, {
                             iconName: "icon-regular-arrow-up-from-landscape-rectangle",
                             label: a("Description.Benefit.PublishItems")
                         })]
                     })
                 },
-                fW = function() {
+                fq = function() {
                     var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         t = e.referrerId,
                         r = e.enabled,
@@ -14144,7 +14164,7 @@ function() {
                         isLoading: a && u
                     }
                 },
-                fq = function(e, t) {
+                fY = function(e, t) {
                     var r = rb();
                     return (0, tp.useMemo)(function() {
                         var n = e.units + 1e-9 * e.nanos;
@@ -14154,11 +14174,11 @@ function() {
                         }, t))
                     }, [r, e, t])
                 },
-                fY = function(e) {
+                fV = function(e) {
                     var t, r, n;
                     return Math.floor((null != (t = null == (n = e.productTypeDetails.robloxSubscriptionProductDetails) || null == (r = n.featureConfig.currencySubscriptionConfig) ? void 0 : r.entitledAmountMicros) ? t : 0) / 1e6)
                 },
-                fV = function() {
+                fQ = function() {
                     var e, t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         r = t.enabled,
                         n = void 0 === r || r,
@@ -14182,7 +14202,7 @@ function() {
                                                 })];
                                             case 1:
                                                 return [2, null != (e = t.sent().products.toSorted(function(e, t) {
-                                                    return fY(e) - fY(t)
+                                                    return fV(e) - fV(t)
                                                 }).at(0)) ? e : null]
                                         }
                                     })
@@ -14207,7 +14227,7 @@ function() {
                         isLoading: n && s
                     }
                 },
-                fQ = new Map([
+                fX = new Map([
                     ["Invalid", "Invalid"],
                     ["Eligible", "Eligible"],
                     ["Ineligible", "Ineligible"],
@@ -14215,7 +14235,7 @@ function() {
                     [1, "Eligible"],
                     [2, "Ineligible"]
                 ]),
-                fX = function() {
+                fK = function() {
                     var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         t = e.referrerId,
                         r = e.enabled,
@@ -14236,7 +14256,7 @@ function() {
                                                     referrerId: n
                                                 })];
                                             case 1:
-                                                return e = t.sent().eligibility, [2, fQ.get(e)]
+                                                return e = t.sent().eligibility, [2, fX.get(e)]
                                         }
                                     })
                                 })()
@@ -14249,7 +14269,7 @@ function() {
                         isLoading: a && u
                     }
                 },
-                fK = function(e) {
+                fZ = function(e) {
                     var t = Number.parseInt(null != e ? e : "", 10),
                         r = Number.isFinite(t) && t > 0,
                         n = (0, rj.useQuery)({
@@ -14267,7 +14287,7 @@ function() {
                         isLoading: r && a
                     }
                 },
-                fZ = function(e) {
+                fJ = function(e) {
                     var t = e.productType,
                         r = e.productId,
                         n = e.deviceMeta,
@@ -14331,14 +14351,14 @@ function() {
                         children: m
                     })
                 },
-                fJ = "margin-x-auto width-full max-width-[200px] medium:max-width-[320px]",
-                f$ = "margin-bottom-[-8px]",
-                f0 = {
+                f$ = "margin-x-auto width-full max-width-[200px] medium:max-width-[320px]",
+                f0 = "margin-bottom-[-8px]",
+                f1 = {
                     currencyCode: "USD",
                     units: 0,
                     nanos: 0
                 },
-                f1 = {
+                f2 = {
                     invalid: {
                         key: "Description.ReferralInvalid",
                         fallback: "This referral link is no longer valid. You can still join Roblox Plus without the referral reward."
@@ -14348,14 +14368,14 @@ function() {
                         fallback: "This referral reward is not available on your account. You can still join Roblox Plus."
                     }
                 },
-                f2 = function(e, t) {
+                f4 = function(e, t) {
                     var r = new URLSearchParams({
                         ctx: "plus_referral",
                         referralCode: e
                     });
                     return t && r.set("referrerId", t), "/plus?".concat(r.toString())
                 },
-                f4 = function(e) {
+                f3 = function(e) {
                     var t = e.face,
                         r = e.open,
                         n = e.onOpenChange,
@@ -14366,22 +14386,22 @@ function() {
                         u = e.subscribePrice,
                         l = e.subscribePeriodType,
                         c = e.featureConfig,
-                        d = fF("Feature.RobloxSubscription"),
+                        d = fG("Feature.RobloxSubscription"),
                         f = function(e, t) {
                             var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
                             return d.has(e) ? d(e, t) : r
                         },
                         p = "pitch" === t,
                         h = rf().number(100),
-                        m = fq(null != u ? u : f0),
-                        v = fK(p ? a : void 0),
+                        m = fY(null != u ? u : f1),
+                        v = fZ(p ? a : void 0),
                         g = v.handle,
                         y = v.isLoading,
                         b = f("Heading.ReferralRecipientJoin", void 0, "Join Plus, get"),
                         w = f("Action.ReferralJoinPlus", void 0, "Join Roblox Plus"),
                         x = f("Action.Subscribe", void 0, "Subscribe"),
                         I = (0, tp.useMemo)(function() {
-                            var e, t, r = void 0 !== i ? f2(i, a) : void 0;
+                            var e, t, r = void 0 !== i ? f4(i, a) : void 0;
                             return eE(eI({}, s), {
                                 redirectUrl: null != (e = s.redirectUrl) ? e : r,
                                 referrerId: null != (t = s.referrerId) ? t : a
@@ -14445,11 +14465,11 @@ function() {
                                 className: "gap-y-medium padding-top-small padding-bottom-small medium:padding-top-medium medium:padding-bottom-medium flex flex-col",
                                 children: [(0, X.jsx)("img", {
                                     alt: "",
-                                    className: "".concat(fJ, " ").concat(f$, " dark:hidden"),
+                                    className: "".concat(f$, " ").concat(f0, " dark:hidden"),
                                     src: fC("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgMzIwIDE4MCI+PHBhdGggZmlsbD0iIzFiMjU0YiIgZmlsbC1vcGFjaXR5PSIuMTYiIGQ9Ik0yNTYuNDg2IDM2LjkwNWE0IDQgMCAwIDEgMi42MzEgNC44NGwtMjMuODExIDg4Ljg2Ni0uMDU5LjE5OGE0IDQgMCAwIDEtNC42NCAyLjY3OWwtLjItLjA0OS02NS4xMzMtMTcuNDUyLS40NDgtMS42NzMgNjUuOTY5IDE3LjY3NmEyLjUgMi41IDAgMCAwIDMuMDYyLTEuNzY3bDIzLjgxMS04OC44NjZhMi41IDIuNSAwIDAgMC0xLjc2OC0zLjA2MmwtODguODY1LTIzLjgxYTIuNSAyLjUgMCAwIDAtMy4wNjIgMS43NjdMMTUxLjI2MiA2My42OWwtLjc3Ni0yLjg5OCAxMi4wMzgtNDQuOTI4YTQgNCAwIDAgMSA0Ljg5OS0yLjgyOWw4OC44NjUgMjMuODEyeiIvPjxwYXRoIGZpbGw9IiMyMDIyMjciIGQ9Ik0yMDIuMjMzIDQyLjc4YTkuODYgOS44NiAwIDAgMSA5LjMyMiAyLjQ5OGwxNi4wNzQgMTUuNzM5YzIuNDQ4IDIuMzk3IDMuNDIxIDUuODc2IDIuNTUgOS4xMjVsLTUuNzE2IDIxLjMzMi0uMDg2LjMwMmMtLjk0NiAzLjEwMy0zLjQ2OSA1LjUtNi42ODUgNi4zMjVsLTIxLjc5IDUuNTkzLS4zMTIuMDc1YTkuODYgOS44NiAwIDAgMS05LjAwOS0yLjU3M2wtMTYuMDc0LTE1LjczOGMtMi4zNzItMi4zMjMtMy4zNTktNS42Ni0yLjYyNy04LjgybC4wNzctLjMwNUwxNzMuNjcyIDU1Yy44NDQtMy4xNDggMy4yOTMtNS42MTggNi40NjMtNi41NDNsLjMwOS0uMDg0em02LjE3MyA1LjcxNGE1LjM2IDUuMzYgMCAwIDAtNS4wNTQtMS4zNTRsLTIxLjc4OSA1LjU5MmMtMS43ODIuNDU3LTMuMTAzIDEuNzktMy41NDQgMy40MzRsLTUuNzE2IDIxLjMzMWMtLjQ0IDEuNjQ0LjAzNyAzLjQ2IDEuMzUyIDQuNzQ2bDE2LjA3NCAxNS43MzhhNS4zNiA1LjM2IDAgMCAwIDUuMDU0IDEuMzU0bDIxLjc5LTUuNTkyYzEuNzgyLS40NTcgMy4xMDMtMS43OSAzLjU0NC0zLjQzNGw1LjcxNS0yMS4zMzJjLjQ0MS0xLjY0NC0uMDM3LTMuNDU4LTEuMzUyLTQuNzQ2em0tNi4yNzcgNS4yODhhNC4xNiA0LjE2IDAgMCAxIDQuMDE1IDEuMDc2bDExLjMwNCAxMS4zMDNhNC4xNiA0LjE2IDAgMCAxIDEuMDc1IDQuMDE0bC00LjEzNyAxNS40NDFhNC4xNiA0LjE2IDAgMCAxLTIuOTM5IDIuOTRsLTE1LjQ0MSA0LjEzNmE0LjE2IDQuMTYgMCAwIDEtNC4wMTQtMS4wNzZsLTExLjMwNC0xMS4zMDNhNC4xNiA0LjE2IDAgMCAxLTEuMDc1LTQuMDE0bDQuMTM3LTE1LjQ0MWE0LjE2IDQuMTYgMCAwIDEgMi45MzktMi45NHptLTcuMjUyIDkuMDE1YTIuMjUgMi4yNSAwIDAgMC0yLjc1NSAxLjU5MWwtMy40OTUgMTMuMDRhMi4yNSAyLjI1IDAgMCAwIDEuNTkxIDIuNzU2bDEzLjA0IDMuNDk0YTIuMjUgMi4yNSAwIDAgMCAyLjc1Ni0xLjU5MWwzLjQ5NC0xMy4wNGEyLjI1IDIuMjUgMCAwIDAtMS41OTEtMi43NTZ6Ii8+PHBhdGggZmlsbD0iIzFiMjU0YiIgZmlsbC1vcGFjaXR5PSIuMTYiIGQ9Im0xNjYuOTg1IDEzNy44MDMuMzg4IDEuNDQ5LTg4Ljg2NSAyMy44MTEtLjM4OC0xLjQ0OXptMS43NjgtMy4wNjItMjMuODExLTg4Ljg2NWEyLjUgMi41IDAgMCAwLTMuMDYyLTEuNzY4TDUzLjAxNSA2Ny45MmEyLjUgMi41IDAgMCAwLTEuNzY4IDMuMDYxbDIzLjgxMSA4OC44NjZhMi41IDIuNSAwIDAgMCAzLjA2MiAxLjc2N2wuMzg4IDEuNDQ5LS4yLjA0OWE0IDQgMCAwIDEtNC42NC0yLjY3OWwtLjA1OS0uMTk4TDQ5Ljc5OCA3MS4zN2E0IDQgMCAwIDEgMi44MjgtNC45bDg4Ljg2Ni0yMy44MS4yLS4wNWE0IDQgMCAwIDEgNC42OTkgMi44NzhsMjMuODExIDg4Ljg2NS4wNDkuMmE0IDQgMCAwIDEtMi42OCA0LjY0MWwtLjE5OC4wNTgtLjM4OC0xLjQ0OWEyLjUgMi41IDAgMCAwIDEuNzY4LTMuMDYyIi8+PHBhdGggZmlsbD0iIzIwMjIyNyIgZD0iTTk3LjUxMyA3NC45MDJhOS44NiA5Ljg2IDAgMCAxIDkuMzIxLTIuNDk4bDIxLjc5IDUuNTkzYzMuMzE5Ljg1MiA1LjkwMSAzLjM3OCA2Ljc3MSA2LjYyOGw1LjcxNiAyMS4zMzEuMDc3LjMwNWMuNzMyIDMuMTYxLS4yNTUgNi40OTgtMi42MjcgOC44MmwtMTYuMDc0IDE1LjczOS0uMjMzLjIyMWE5Ljg2IDkuODYgMCAwIDEtOS4wODkgMi4yNzdsLTcuMzg5LTEuODk3YTMgMyAwIDAgMS0yLjE1Mi0yLjEzbC03LjUwNy0yOC4wMTYtMS4wMDMtMy43NGE0IDQgMCAwIDEgMi44MjgtNC45bDE3LjM4Ny00LjY2YTQgNCAwIDAgMSA0Ljg5OCAyLjgyOGw0LjA3NyAxNS4yMTNhNCA0IDAgMCAxLTIuODI5IDQuODk5bC04LjY5MyAyLjMzYTEuNzUgMS43NSAwIDAgMS0uOTA2LTMuMzgxbDguNjk0LTIuMzNhLjUuNSAwIDAgMCAuMzUzLS42MTJsLTQuMDc2LTE1LjIxM2EuNS41IDAgMCAwLS42MTMtLjM1NGwtMTcuMzg2IDQuNjZhLjUuNSAwIDAgMC0uMzUzLjYxM2w4LjQzNCAzMS40NzYgNy4xMDYgMS44MjRhNi4zNiA2LjM2IDAgMCAwIDYuMDA0LTEuNjA4bDE2LjA3My0xNS43MzljMS41NjctMS41MzQgMi4xNTQtMy43MTggMS42MTgtNS43MTlsLTUuNzE1LTIxLjMzMWMtLjUzNy0yLjAwMS0yLjEzNy0zLjYtNC4yNjEtNC4xNDRsLTIxLjc5LTUuNTkzYTYuMzYgNi4zNiAwIDAgMC02LjAwMyAxLjYwOEw4My44ODcgOTMuMTQxYy0xLjU2NiAxLjUzNC0yLjE1NCAzLjcxOC0xLjYxOCA1LjcxOWw1LjcxNiAyMS4zMzFjLjUzNiAyLjAwMSAyLjEzNyAzLjU5OSA0LjI2IDQuMTQ0bDMuMTMxLjgwM2ExLjc1IDEuNzUgMCAwIDEtLjg3IDMuMzlsLTMuMTMtLjgwM2MtMy4yMTYtLjgyNi01Ljc0LTMuMjIyLTYuNjg2LTYuMzI1bC0uMDg2LS4zMDMtNS43MTUtMjEuMzMxYy0uODQ0LTMuMTQ4LjA0Mi02LjUxMiAyLjMyNS04Ljg5OGwuMjI1LS4yMjh6Ii8+PC9zdmc+")
                                 }), (0, X.jsx)("img", {
                                     alt: "",
-                                    className: "".concat(fJ, " ").concat(f$, " hidden dark:block"),
+                                    className: "".concat(f$, " ").concat(f0, " hidden dark:block"),
                                     src: fC("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgMzIwIDE4MCI+PHBhdGggZmlsbD0iI2QwZDlmYiIgZmlsbC1vcGFjaXR5PSIuMTYiIGQ9Ik0yNTYuNDg2IDM2LjkwNWE0IDQgMCAwIDEgMi42MzEgNC44NGwtMjMuODExIDg4Ljg2Ni0uMDU5LjE5OGE0IDQgMCAwIDEtNC42NCAyLjY3OWwtLjItLjA0OS02NS4xMzMtMTcuNDUyLS40NDgtMS42NzMgNjUuOTY5IDE3LjY3NmEyLjUgMi41IDAgMCAwIDMuMDYyLTEuNzY3bDIzLjgxMS04OC44NjZhMi41IDIuNSAwIDAgMC0xLjc2OC0zLjA2MmwtODguODY1LTIzLjgxYTIuNSAyLjUgMCAwIDAtMy4wNjIgMS43NjdMMTUxLjI2MiA2My42OWwtLjc3Ni0yLjg5OCAxMi4wMzgtNDQuOTI4YTQgNCAwIDAgMSA0Ljg5OS0yLjgyOWw4OC44NjUgMjMuODEyeiIvPjxwYXRoIGZpbGw9IiNmN2Y3ZjgiIGQ9Ik0yMDIuMjMzIDQyLjc4YTkuODYgOS44NiAwIDAgMSA5LjMyMiAyLjQ5OGwxNi4wNzQgMTUuNzM5YzIuNDQ4IDIuMzk3IDMuNDIxIDUuODc2IDIuNTUgOS4xMjVsLTUuNzE2IDIxLjMzMi0uMDg2LjMwMmMtLjk0NiAzLjEwMy0zLjQ2OSA1LjUtNi42ODUgNi4zMjVsLTIxLjc5IDUuNTkzLS4zMTIuMDc1YTkuODYgOS44NiAwIDAgMS05LjAwOS0yLjU3M2wtMTYuMDc0LTE1LjczOGMtMi4zNzItMi4zMjMtMy4zNTktNS42Ni0yLjYyNy04LjgybC4wNzctLjMwNUwxNzMuNjcyIDU1Yy44NDQtMy4xNDggMy4yOTMtNS42MTggNi40NjMtNi41NDNsLjMwOS0uMDg0em02LjUyMyA1LjM1NmE1Ljg2IDUuODYgMCAwIDAtNS41MjgtMS40ODJsLTIxLjc5IDUuNTkzYy0xLjk1My41MDItMy40MTQgMS45NjctMy45MDIgMy43OWwtNS43MTYgMjEuMzNjLS40ODggMS44MjMuMDQ0IDMuODIzIDEuNDg1IDUuMjMzbDE2LjA3NSAxNS43NGE1Ljg2IDUuODYgMCAwIDAgNS41MjcgMS40OGwyMS43OTEtNS41OTJjMS45NTMtLjUwMiAzLjQxMy0xLjk2NyAzLjkwMi0zLjc5bDUuNzE1LTIxLjMzMWMuNDg5LTEuODIzLS4wNDMtMy44MjItMS40ODQtNS4yMzN6bS02LjYyNyA1LjY0NmE0LjE2IDQuMTYgMCAwIDEgNC4wMTUgMS4wNzZsMTEuMzA0IDExLjMwM2E0LjE2IDQuMTYgMCAwIDEgMS4wNzUgNC4wMTRsLTQuMTM3IDE1LjQ0MWE0LjE2IDQuMTYgMCAwIDEtMi45MzkgMi45NGwtMTUuNDQxIDQuMTM2YTQuMTYgNC4xNiAwIDAgMS00LjAxNC0xLjA3NmwtMTEuMzA0LTExLjMwM2E0LjE2IDQuMTYgMCAwIDEtMS4wNzUtNC4wMTRsNC4xMzctMTUuNDQxYTQuMTYgNC4xNiAwIDAgMSAyLjkzOS0yLjk0em0tNy4yNTIgOS4wMTVhMi4yNSAyLjI1IDAgMCAwLTIuNzU1IDEuNTkxbC0zLjQ5NSAxMy4wNGEyLjI1IDIuMjUgMCAwIDAgMS41OTEgMi43NTZsMTMuMDQgMy40OTRhMi4yNSAyLjI1IDAgMCAwIDIuNzU2LTEuNTkxbDMuNDk0LTEzLjA0YTIuMjUgMi4yNSAwIDAgMC0xLjU5MS0yLjc1NnoiLz48cGF0aCBmaWxsPSIjZDBkOWZiIiBmaWxsLW9wYWNpdHk9Ii4xNiIgZD0ibTE2Ni45ODUgMTM3LjgwMy4zODggMS40NDktODguODY1IDIzLjgxMS0uMzg4LTEuNDQ5em0xLjc2OC0zLjA2Mi0yMy44MTEtODguODY1YTIuNSAyLjUgMCAwIDAtMy4wNjItMS43NjhMNTMuMDE1IDY3LjkyYTIuNSAyLjUgMCAwIDAtMS43NjggMy4wNjFsMjMuODExIDg4Ljg2NmEyLjUgMi41IDAgMCAwIDMuMDYyIDEuNzY3bC4zODggMS40NDktLjIuMDQ5YTQgNCAwIDAgMS00LjY0LTIuNjc5bC0uMDU5LS4xOThMNDkuNzk4IDcxLjM3YTQgNCAwIDAgMSAyLjgyOC00LjlsODguODY2LTIzLjgxLjItLjA1YTQgNCAwIDAgMSA0LjY5OSAyLjg3OGwyMy44MTEgODguODY1LjA0OS4yYTQgNCAwIDAgMS0yLjY4IDQuNjQxbC0uMTk4LjA1OC0uMzg4LTEuNDQ5YTIuNSAyLjUgMCAwIDAgMS43NjgtMy4wNjIiLz48cGF0aCBmaWxsPSIjZjdmN2Y4IiBkPSJNOTcuNDA1IDc0LjQ5OEE5Ljg2IDkuODYgMCAwIDEgMTA2LjcyNiA3MmwyMS43OSA1LjU5M2MzLjMxOS44NTIgNS45MDEgMy4zNzggNi43NzEgNi42MjhsNS43MTYgMjEuMzMxLjA3Ny4zMDVjLjczMiAzLjE2MS0uMjU1IDYuNDk4LTIuNjI3IDguODJsLTE2LjA3NCAxNS43MzktLjIzMy4yMjFhOS44NiA5Ljg2IDAgMCAxLTkuMDg5IDIuMjc3bC03LjUzMS0xLjkzNGEyLjI1IDIuMjUgMCAwIDEtMS42MTQtMS41OTdsLTcuNjU3LTI4LjU3OC0uMDA1LjAwMS0xLjAwMi0zLjc0YTMuNzUgMy43NSAwIDAgMSAyLjY1MS00LjU5NGwxNy4zODYtNC42NmEzLjc1IDMuNzUgMCAwIDEgNC41OTMgMi42NTJsNC4wNzYgMTUuMjEzYTMuNzUgMy43NSAwIDAgMS0yLjY1MSA0LjU5M2wtOC42OTMgMi4zMjlhMS41IDEuNSAwIDAgMS0uNzc3LTIuODk4bDguNjkzLTIuMzI5YS43NS43NSAwIDAgMCAuNTMxLS45MTlMMTE2Ljk4IDkxLjI0YS43NS43NSAwIDAgMC0uOTE4LS41M2wtMTcuMzg2IDQuNjZhLjc1Ljc1IDAgMCAwLS41My45MTlsOC41NDUgMzEuODkzIDcuMTEyIDEuODI2YTYuODYgNi44NiAwIDAgMCA2LjQ3Ny0xLjczNWwxNi4wNzQtMTUuNzM5YzEuNjkzLTEuNjU3IDIuMzM1LTQuMDI2IDEuNzUxLTYuMjA1bC01LjcxNS0yMS4zMzJjLS41ODQtMi4xNzktMi4zMjUtMy45MS00LjYyLTQuNDk5bC0yMS43OS01LjU5M2E2Ljg2IDYuODYgMCAwIDAtNi40NzYgMS43MzZMODMuNDMgOTIuMzc5Yy0xLjY5MyAxLjY1OC0yLjMzNSA0LjAyNy0xLjc1MiA2LjIwNmw1LjcxNiAyMS4zMzJjLjU4NCAyLjE3OSAyLjMyNSAzLjkwOSA0LjYyIDQuNDk4bDIuNDA0LjYxN2ExLjUgMS41IDAgMCAxLS43NDUgMi45MDZsLTIuNDA1LS42MTdjLTMuMjE2LS44MjYtNS43NC0zLjIyMi02LjY4NS02LjMyNmwtLjA4Ny0uMzAyLTUuNzE1LTIxLjMzMWMtLjg0NC0zLjE0OC4wNDItNi41MTIgMi4zMjUtOC44OTlsLjIyNS0uMjI3eiIvPjwvc3ZnPg==")
                                 }), (0, X.jsxs)("div", {
                                     className: "gap-y-medium text-align-x-left flex flex-col items-start",
@@ -14480,7 +14500,7 @@ function() {
                                         price: m,
                                         periodType: null != l ? l : n9
                                     })
-                                }), c && (0, X.jsx)(fH, {
+                                }), c && (0, X.jsx)(fW, {
                                     featureConfig: eE(eI({}, c), {
                                         isTradingEnabled: !1,
                                         isUgcPublishingEnabled: !1
@@ -14495,12 +14515,12 @@ function() {
                                     size: "XLarge"
                                 }), (0, X.jsx)("p", {
                                     className: "text-body-small medium:text-body-medium content-emphasis margin-none",
-                                    children: f(f1[t].key, void 0, f1[t].fallback)
+                                    children: f(f2[t].key, void 0, f2[t].fallback)
                                 })]
                             }), p ? (0, X.jsx)(fI, {
                                 children: (0, X.jsxs)("div", {
                                     className: "gap-y-medium width-full flex flex-col",
-                                    children: [(0, X.jsx)(fZ, eE(eI({}, I), {
+                                    children: [(0, X.jsx)(fJ, eE(eI({}, I), {
                                         className: "width-full",
                                         size: "Large",
                                         trackSubscriptionButtonClick: T,
@@ -14513,7 +14533,7 @@ function() {
                                 })
                             }) : (0, X.jsxs)(fI, {
                                 className: "gap-y-small flex flex-col",
-                                children: [(0, X.jsx)(fZ, eE(eI({}, s), {
+                                children: [(0, X.jsx)(fJ, eE(eI({}, s), {
                                     className: "width-full",
                                     size: "Large",
                                     trackSubscriptionButtonClick: T,
@@ -14532,7 +14552,7 @@ function() {
                         })
                     })
                 },
-                f3 = function(e) {
+                f5 = function(e) {
                     var t = e.face,
                         r = e.hasReferrerId,
                         n = e.referrerId,
@@ -14549,7 +14569,7 @@ function() {
                         } : {})), cv(t, r, n, i, a))
                     }, [t, r, n, i, a, o]), null
                 },
-                f5 = function(e) {
+                f6 = function(e) {
                     var t = e.open,
                         r = e.onOpenChange,
                         n = e.invite,
@@ -14562,13 +14582,13 @@ function() {
                         c = e.subscribeFeatureConfig,
                         d = e.subscribeEligibleOffers,
                         f = void 0 !== n && o,
-                        p = fX({
+                        p = fK({
                             referrerId: null == n ? void 0 : n.referrerId,
                             enabled: f
                         }),
                         h = p.eligibility,
                         m = p.isLoading,
-                        v = fV({
+                        v = fQ({
                             enabled: void 0 === s || void 0 === u || void 0 === c || void 0 === d
                         }),
                         g = v.subscribeButtonProps,
@@ -14577,20 +14597,20 @@ function() {
                         w = v.subscribeFeatureConfig,
                         x = v.isLoading,
                         I = null != s ? s : g;
-                    if (fW({
+                    if (fq({
                             referrerId: null == n ? void 0 : n.referrerId,
                             enabled: f && void 0 !== n.code && "Eligible" === h
                         }), m) return null;
                     var E = f && "Eligible" === h ? "pitch" : "Ineligible" === h ? "ineligible" : "invalid";
                     return "pitch" === E && x || void 0 === I ? null : (0, X.jsxs)(th().Fragment, {
-                        children: [(0, X.jsx)(f3, {
+                        children: [(0, X.jsx)(f5, {
                             face: E,
                             hasReferrerId: (null == n ? void 0 : n.referrerId) !== void 0,
                             open: t,
                             referralCode: null == n ? void 0 : n.code,
                             referrerId: null == n ? void 0 : n.referrerId,
                             surface: i
-                        }), (0, X.jsx)(f4, {
+                        }), (0, X.jsx)(f3, {
                             face: E,
                             featureConfig: null != c ? c : w,
                             open: t,
@@ -14604,21 +14624,21 @@ function() {
                         })]
                     })
                 },
-                f6 = ot(window.location.hostname),
-                f8 = new nY({
-                    robloxSiteDomain: f6.rootDomain,
-                    basePath: oe(f6.rootDomain, "subscriptions"),
+                f8 = ot(window.location.hostname),
+                f7 = new nY({
+                    robloxSiteDomain: f8.rootDomain,
+                    basePath: oe(f8.rootDomain, "subscriptions"),
                     credentials: "include"
                 }),
-                f7 = new ip(f8),
-                f9 = new id(f8),
-                pe = function(e) {
+                f9 = new ip(f7),
+                pe = new id(f7),
+                pt = function(e) {
                     var t = e.enabled,
                         r = (0, sm.userId)(),
                         n = (0, rj.useQuery)({
                             queryKey: ["referral-share-link", r],
                             queryFn: function() {
-                                return f7.subscriptionsV2CreateSubscriptionReferralLink()
+                                return f9.subscriptionsV2CreateSubscriptionReferralLink()
                             },
                             enabled: t && null !== r
                         }),
@@ -14631,9 +14651,9 @@ function() {
                         error: null != o ? o : void 0
                     }
                 },
-                pt = ["Feature.RobloxSubscription"],
-                pr = "margin-x-auto width-full max-width-[320px]",
-                pn = [{
+                pr = ["Feature.RobloxSubscription"],
+                pn = "margin-x-auto width-full max-width-[320px]",
+                pi = [{
                     opening: "linkStart",
                     closing: "linkEnd",
                     render: function(e) {
@@ -14646,12 +14666,12 @@ function() {
                         })
                     }
                 }],
-                pi = "padding-x-large medium:padding-x-xlarge margin-x-auto width-full medium:max-width-[600px] large:max-width-[792px] xlarge:max-width-[840px]",
-                pa = {
+                pa = "padding-x-large medium:padding-x-xlarge margin-x-auto width-full medium:max-width-[600px] large:max-width-[792px] xlarge:max-width-[840px]",
+                po = {
                     2: "medium:[grid-template-columns:repeat(2,minmax(0,1fr))]",
                     3: "medium:[grid-template-columns:repeat(3,minmax(0,1fr))]"
                 },
-                po = function(e) {
+                ps = function(e) {
                     var t, r = e.robuxEarned,
                         n = e.referralCount,
                         i = e.pendingRobux,
@@ -14682,7 +14702,7 @@ function() {
                             className: "text-heading-small content-emphasis margin-none",
                             children: o("Heading.ReferralHistory", void 0, "Referral history")
                         }), (0, X.jsx)("div", {
-                            className: "".concat("[grid-template-columns:repeat(2,minmax(0,1fr))]", " ").concat(null != (t = pa[l.length]) ? t : "", " width-full gap-medium grid"),
+                            className: "".concat("[grid-template-columns:repeat(2,minmax(0,1fr))]", " ").concat(null != (t = po[l.length]) ? t : "", " width-full gap-medium grid"),
                             "data-testid": "plus-referral-stats-cards",
                             children: l.map(function(e) {
                                 var t = e.key,
@@ -14709,7 +14729,7 @@ function() {
                         })]
                     })
                 },
-                ps = function(e) {
+                pu = function(e) {
                     var t = e.label,
                         r = e.amount,
                         n = e.description;
@@ -14736,13 +14756,13 @@ function() {
                         })]
                     })
                 },
-                pu = function(e) {
+                pl = function(e) {
                     var t = e.shareUrl,
                         r = e.robloxPlusUserBenefits,
                         n = (0, J.useTranslation)(),
                         i = n.translate,
                         a = n.intl,
-                        o = pe({
+                        o = pt({
                             enabled: void 0 === t
                         }),
                         s = o.shareUrl,
@@ -14829,14 +14849,14 @@ function() {
                     return (0, X.jsxs)("main", {
                         className: "bg-surface-0 flex flex-col",
                         children: [(0, X.jsxs)("div", {
-                            className: "".concat(pi, " gap-y-large medium:gap-y-xxlarge margin-top-large padding-bottom-medium flex flex-col"),
+                            className: "".concat(pa, " gap-y-large medium:gap-y-xxlarge margin-top-large padding-bottom-medium flex flex-col"),
                             children: [(0, X.jsx)("img", {
                                 alt: "",
-                                className: "".concat(pr, " ").concat("", " dark:hidden"),
+                                className: "".concat(pn, " ").concat("", " dark:hidden"),
                                 src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgMzIwIDE4MCI+PHBhdGggZmlsbD0iIzFiMjU0YiIgZmlsbC1vcGFjaXR5PSIuMTYiIGQ9Ik0yNTYuNDg2IDM2LjkwNWE0IDQgMCAwIDEgMi42MzEgNC44NGwtMjMuODExIDg4Ljg2Ni0uMDU5LjE5OGE0IDQgMCAwIDEtNC42NCAyLjY3OWwtLjItLjA0OS02NS4xMzMtMTcuNDUyLS40NDgtMS42NzMgNjUuOTY5IDE3LjY3NmEyLjUgMi41IDAgMCAwIDMuMDYyLTEuNzY3bDIzLjgxMS04OC44NjZhMi41IDIuNSAwIDAgMC0xLjc2OC0zLjA2MmwtODguODY1LTIzLjgxYTIuNSAyLjUgMCAwIDAtMy4wNjIgMS43NjdMMTUxLjI2MiA2My42OWwtLjc3Ni0yLjg5OCAxMi4wMzgtNDQuOTI4YTQgNCAwIDAgMSA0Ljg5OS0yLjgyOWw4OC44NjUgMjMuODEyeiIvPjxwYXRoIGZpbGw9IiMyMDIyMjciIGQ9Ik0yMDIuMjMzIDQyLjc4YTkuODYgOS44NiAwIDAgMSA5LjMyMiAyLjQ5OGwxNi4wNzQgMTUuNzM5YzIuNDQ4IDIuMzk3IDMuNDIxIDUuODc2IDIuNTUgOS4xMjVsLTUuNzE2IDIxLjMzMi0uMDg2LjMwMmMtLjk0NiAzLjEwMy0zLjQ2OSA1LjUtNi42ODUgNi4zMjVsLTIxLjc5IDUuNTkzLS4zMTIuMDc1YTkuODYgOS44NiAwIDAgMS05LjAwOS0yLjU3M2wtNS40NTEtNS4zMzdhMyAzIDAgMCAxLS43OTktMi45Mmw3LjUwNy0yOC4wMTYgMS4wMDItMy43NDJhNCA0IDAgMCAxIDQuODk5LTIuODI4bDE3LjM4NyA0LjY1N2E0IDQgMCAwIDEgMi44MjggNC44OTlsLTQuMDc2IDE1LjIxM2E0IDQgMCAwIDEtNC44OTkgMi44MjlsLTguNjkzLTIuMzNhMS43NSAxLjc1IDAgMCAxIC45MDUtMy4zOGw4LjY5NCAyLjMyOWEuNS41IDAgMCAwIC42MTItLjM1NGw0LjA3Ny0xNS4yMTNhLjUuNSAwIDAgMC0uMzU0LS42MTJsLTE3LjM4Ny00LjY1N2EuNS41IDAgMCAwLS42MTMuMzUzbC04LjQzMyAzMS40NzYgNS4yNDIgNS4xMzNhNi4zNiA2LjM2IDAgMCAwIDYuMDAzIDEuNjA5bDIxLjc5LTUuNTkzYzIuMTI0LS41NDYgMy43MjQtMi4xNDQgNC4yNjEtNC4xNDRsNS43MTUtMjEuMzMyYy41MzYtMi0uMDUxLTQuMTg1LTEuNjE4LTUuNzE5TDIwOS4xMDcgNDcuNzhhNi4zNiA2LjM2IDAgMCAwLTYuMDA0LTEuNjA5bC0yMS43ODkgNS41OTNjLTIuMTI0LjU0NS0zLjcyNSAyLjE0My00LjI2MSA0LjE0NGwtNS43MTYgMjEuMzMyYy0uNTM2IDIgLjA1MiA0LjE4NSAxLjYxOCA1LjcxOWwyLjMxIDIuMjZjLjQ1MS40NDIuNjI5IDEuMDkzLjQ2NiAxLjcwNC0uMzQ3IDEuMjkzLTEuOTU4IDEuNzM0LTIuOTE0Ljc5N2wtMi4zMS0yLjI2MWMtMi4zNzItMi4zMjMtMy4zNTktNS42Ni0yLjYyNy04LjgybC4wNzctLjMwNUwxNzMuNjcyIDU1Yy44NDQtMy4xNDggMy4yOTMtNS42MTcgNi40NjMtNi41NDNsLjMwOS0uMDg0eiIvPjxwYXRoIGZpbGw9IiMxYjI1NGIiIGZpbGwtb3BhY2l0eT0iLjE2IiBkPSJtMTY2Ljk4NSAxMzcuODAzLjM4OCAxLjQ0OS04OC44NjUgMjMuODExLS4zODgtMS40NDl6bTEuNzY4LTMuMDYyLTIzLjgxMS04OC44NjVhMi41IDIuNSAwIDAgMC0zLjA2Mi0xLjc2OEw1My4wMTUgNjcuOTJhMi41IDIuNSAwIDAgMC0xLjc2OCAzLjA2MWwyMy44MTEgODguODY2YTIuNSAyLjUgMCAwIDAgMy4wNjIgMS43NjdsLjM4OCAxLjQ0OS0uMi4wNDlhNCA0IDAgMCAxLTQuNjQtMi42NzlsLS4wNTktLjE5OEw0OS43OTggNzEuMzdhNCA0IDAgMCAxIDIuODI4LTQuOWw4OC44NjYtMjMuODEuMi0uMDVhNCA0IDAgMCAxIDQuNjk5IDIuODc4bDIzLjgxMSA4OC44NjUuMDQ5LjJhNCA0IDAgMCAxLTIuNjggNC42NDFsLS4xOTguMDU4LS4zODgtMS40NDlhMi41IDIuNSAwIDAgMCAxLjc2OC0zLjA2MiIvPjxwYXRoIGZpbGw9IiMyMDIyMjciIGQ9Ik0xMjAuOTU1IDcwLjI0NmM1LjA1NC0zLjg4MiAxMi4zMjEuMDM1IDExLjg2MSA2LjM5MmwtMi45OTIgNDEuMzkzLS4wNDcuNDUyYy0uNTk0IDQuNDgtNS4wNzQgNy4zODQtOS40MDUgNi4wOTdsLS40MzMtLjE0My01LjUxMy0yLjAwNS02LjA5MyA5LjY0Yy0uODIxIDEuMzAxLTIuMjQ3IDEuODEzLTMuNTAzIDEuNjgyLTEuMjYtLjEzMS0yLjU5NS0uOTUtMy4wMTMtMi41MTFMOTcuODM5IDExNi40bC0xMi40NDMtNC41MjVjLTUuMzkyLTEuOTYtNi41Ni05LjAyMy0yLjE4OC0xMi42M2wuMjEyLS4xNjh6bS0xNS43NzYgNjAuMDIzcS4wMDYuMDAxLjAxMy4wMDNhLjI1LjI1IDAgMCAwIC4xMjQtLjAxNy4xMi4xMiAwIDAgMCAuMDU4LS4wNTJoLjAwMWw1LjY4NC04Ljk5NS05LjIwNS0zLjM0OHptMjQuMTQ2LTUzLjg4NGMuMjQyLTMuMzQ3LTMuNTgzLTUuNDAzLTYuMjM4LTMuMzYzbC0zNy41MzQgMjguODNjLTIuNDMgMS44NjctMS44NDMgNS42ODUgMS4wMzkgNi43MzRsMTIuMDEgNC4zNjcgMTAuOTYzLTE2LjAxYTEuNzUgMS43NSAwIDAgMSAyLjg4NyAxLjk3OWwtMTAuNDUzIDE1LjI2NiAxOS4xMzYgNi45NTljMi40MjEuODggNS4wMTItLjc5NyA1LjE5OC0zLjM2OXoiLz48L3N2Zz4="
                             }), (0, X.jsx)("img", {
                                 alt: "",
-                                className: "".concat(pr, " ").concat("", " hidden dark:block"),
+                                className: "".concat(pn, " ").concat("", " hidden dark:block"),
                                 src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgMzIwIDE4MCI+PHBhdGggZmlsbD0iI2QwZDlmYiIgZmlsbC1vcGFjaXR5PSIuMTYiIGQ9Ik0yNTYuNDg2IDM2LjkwNWE0IDQgMCAwIDEgMi42MzEgNC44NGwtMjMuODExIDg4Ljg2Ni0uMDU5LjE5OGE0IDQgMCAwIDEtNC42NCAyLjY3OWwtLjItLjA0OS02NS4xMzMtMTcuNDUyLS40NDgtMS42NzMgNjUuOTY5IDE3LjY3NmEyLjUgMi41IDAgMCAwIDMuMDYyLTEuNzY3bDIzLjgxMS04OC44NjZhMi41IDIuNSAwIDAgMC0xLjc2OC0zLjA2MmwtODguODY1LTIzLjgxYTIuNSAyLjUgMCAwIDAtMy4wNjIgMS43NjdMMTUxLjI2MiA2My42OWwtLjc3Ni0yLjg5OCAxMi4wMzgtNDQuOTI4YTQgNCAwIDAgMSA0Ljg5OS0yLjgyOWw4OC44NjUgMjMuODEyeiIvPjxwYXRoIGZpbGw9IiNmN2Y3ZjgiIGQ9Ik0yMDIuMjMzIDQyLjc4YTkuODYgOS44NiAwIDAgMSA5LjMyMiAyLjQ5OGwxNi4wNzQgMTUuNzM5YzIuNDQ4IDIuMzk3IDMuNDIxIDUuODc2IDIuNTUgOS4xMjVsLTUuNzE2IDIxLjMzMi0uMDg2LjMwMmMtLjk0NiAzLjEwMy0zLjQ2OSA1LjUtNi42ODUgNi4zMjVsLTIxLjc5IDUuNTkzLS4zMTIuMDc1YTkuODYgOS44NiAwIDAgMS05LjAwOS0yLjU3M2wtNS40NTEtNS4zMzdhMyAzIDAgMCAxLS43OTktMi45Mmw3LjUwNy0yOC4wMTYgMS4wMDItMy43NDJhNCA0IDAgMCAxIDQuODk5LTIuODI4bDE3LjM4NyA0LjY1N2E0IDQgMCAwIDEgMi44MjggNC44OTlsLTQuMDc2IDE1LjIxM2E0IDQgMCAwIDEtNC44OTkgMi44MjlsLTguNjkzLTIuMzNhMS43NSAxLjc1IDAgMCAxIC45MDUtMy4zOGw4LjY5NCAyLjMyOWEuNS41IDAgMCAwIC42MTItLjM1NGw0LjA3Ny0xNS4yMTNhLjUuNSAwIDAgMC0uMzU0LS42MTJsLTE3LjM4Ny00LjY1N2EuNS41IDAgMCAwLS42MTMuMzUzbC04LjQzMyAzMS40NzYgNS4yNDIgNS4xMzNhNi4zNiA2LjM2IDAgMCAwIDYuMDAzIDEuNjA5bDIxLjc5LTUuNTkzYzIuMTI0LS41NDYgMy43MjQtMi4xNDQgNC4yNjEtNC4xNDRsNS43MTUtMjEuMzMyYy41MzYtMi0uMDUxLTQuMTg1LTEuNjE4LTUuNzE5TDIwOS4xMDcgNDcuNzhhNi4zNiA2LjM2IDAgMCAwLTYuMDA0LTEuNjA5bC0yMS43ODkgNS41OTNjLTIuMTI0LjU0NS0zLjcyNSAyLjE0My00LjI2MSA0LjE0NGwtNS43MTYgMjEuMzMyYy0uNTM2IDIgLjA1MiA0LjE4NSAxLjYxOCA1LjcxOWwyLjMxIDIuMjZjLjQ1MS40NDIuNjI5IDEuMDkzLjQ2NiAxLjcwNC0uMzQ3IDEuMjkzLTEuOTU4IDEuNzM0LTIuOTE0Ljc5N2wtMi4zMS0yLjI2MWMtMi4zNzItMi4zMjMtMy4zNTktNS42Ni0yLjYyNy04LjgybC4wNzctLjMwNUwxNzMuNjcyIDU1Yy44NDQtMy4xNDggMy4yOTMtNS42MTcgNi40NjMtNi41NDNsLjMwOS0uMDg0eiIvPjxwYXRoIGZpbGw9IiNkMGQ5ZmIiIGZpbGwtb3BhY2l0eT0iLjE2IiBkPSJtMTY2Ljk4NSAxMzcuODAzLjM4OCAxLjQ0OS04OC44NjUgMjMuODExLS4zODgtMS40NDl6bTEuNzY4LTMuMDYyLTIzLjgxMS04OC44NjVhMi41IDIuNSAwIDAgMC0zLjA2Mi0xLjc2OEw1My4wMTUgNjcuOTJhMi41IDIuNSAwIDAgMC0xLjc2OCAzLjA2MWwyMy44MTEgODguODY2YTIuNSAyLjUgMCAwIDAgMy4wNjIgMS43NjdsLjM4OCAxLjQ0OS0uMi4wNDlhNCA0IDAgMCAxLTQuNjQtMi42NzlsLS4wNTktLjE5OEw0OS43OTggNzEuMzdhNCA0IDAgMCAxIDIuODI4LTQuOWw4OC44NjYtMjMuODEuMi0uMDVhNCA0IDAgMCAxIDQuNjk5IDIuODc4bDIzLjgxMSA4OC44NjUuMDQ5LjJhNCA0IDAgMCAxLTIuNjggNC42NDFsLS4xOTguMDU4LS4zODgtMS40NDlhMi41IDIuNSAwIDAgMCAxLjc2OC0zLjA2MiIvPjxwYXRoIGZpbGw9IiNmN2Y3ZjgiIGQ9Ik0xMjAuOTU1IDcwLjI0NWM1LjA1My0zLjg4MSAxMi4zMjEuMDM1IDExLjg2MSA2LjM5MmwtMi45OTIgNDEuMzkzLS4wNDcuNDUzYy0uNTk0IDQuNDgtNS4wNzQgNy4zODQtOS40MDUgNi4wOTdsLS40MzMtLjE0My01Ljc1NC0yLjA5My02LjA2MyA5LjU5NWMtLjc2NSAxLjIxLTIuMDkyIDEuNjg4LTMuMjY2IDEuNTY2LTEuMTc4LS4xMjItMi40MTEtLjg4NC0yLjc5OC0yLjMyN2wtMy45MzItMTQuNjczLTEyLjczLTQuNjNjLTUuMzkyLTEuOTYxLTYuNTYxLTkuMDIzLTIuMTg4LTEyLjYzbC4yMTItLjE2OXptLTE1Ljk5OSA2MC4xNTdjLjAwOS4wMzQuMDIuMDQ3LjAzNy4wNmEuMzYuMzYgMCAwIDAgLjE3My4wNTkuNDMuNDMgMCAwIDAgLjQxOS0uMTg1bDUuNzE0LTkuMDQyLTkuNzMyLTMuNTM5em0yNC44NjctNTMuOThjLjI3My0zLjc3OC00LjA0My02LjEtNy4wNDEtMy43OTdsLTM3LjUzNSAyOC44M2MtMi43NDMgMi4xMDctMi4wNzggNi40MTggMS4xNzQgNy42MDFsMTIuMTMyIDQuNDExIDExLjIxNy0xNi4zODJhMS41IDEuNSAwIDAgMSAyLjQ3NiAxLjY5NGwtMTAuNzgyIDE1Ljc0NiAxOS41IDcuMDkzYzIuNzMzLjk5MyA1LjY1OC0uOTAxIDUuODY4LTMuODA0eiIvPjwvc3ZnPg=="
                             }), (0, X.jsxs)("div", {
                                 className: "gap-y-none flex flex-col",
@@ -14861,16 +14881,16 @@ function() {
                                 })]
                             }), (0, X.jsxs)("div", {
                                 className: "gap-y-medium flex flex-col",
-                                children: [(0, X.jsx)(ps, {
+                                children: [(0, X.jsx)(pu, {
                                     amount: y,
                                     description: i("Description.ReferralReferrerReward", void 0, "When anyone joins Plus with your link."),
                                     label: i("Label.ReferralYouGet", void 0, "You get")
-                                }), (0, X.jsx)(ps, {
+                                }), (0, X.jsx)(pu, {
                                     amount: y,
                                     description: i("Description.ReferralRecipientReward", void 0, "Offer valid for new Plus subscribers only."),
                                     label: i("Label.ReferralTheyGet", void 0, "Your referrals get")
                                 })]
-                            }), (0, X.jsx)(po, {
+                            }), (0, X.jsx)(ps, {
                                 pendingRobux: null == r ? void 0 : r.pendingRobuxEarnedFromReferrals,
                                 referralCount: null == r ? void 0 : r.referralsCount,
                                 robuxEarned: null == r ? void 0 : r.robuxEarnedFromReferrals
@@ -14878,7 +14898,7 @@ function() {
                         }), (0, X.jsx)("div", {
                             className: "padding-top-small padding-bottom-medium medium:padding-y-medium shrink-0",
                             children: (0, X.jsxs)("div", {
-                                className: "".concat(pi, " gap-y-xsmall flex flex-col"),
+                                className: "".concat(pa, " gap-y-xsmall flex flex-col"),
                                 children: [(0, X.jsxs)("div", {
                                     className: "gap-x-small flex items-start",
                                     children: [(0, X.jsx)("div", {
@@ -14903,13 +14923,13 @@ function() {
                                     })]
                                 }), (0, X.jsx)("span", {
                                     className: "text-caption-medium content-muted",
-                                    children: cE(i, "Description.ReferralTerms", pn)
+                                    children: cE(i, "Description.ReferralTerms", pi)
                                 })]
                             })
                         })]
                     })
                 },
-                pl = function(e) {
+                pc = function(e) {
                     var t = e.onClose,
                         r = e.robloxPlusUserBenefits,
                         n = e.subscribeButtonProps,
@@ -14923,7 +14943,7 @@ function() {
                     return (c.current = t, (0, tp.useEffect)(function() {
                         if (!(0, sm.isAuthenticated)()) return void c.current();
                         var e = !0;
-                        return f7.subscriptionsV2CreateSubscriptionReferralLink().then(function(t) {
+                        return f9.subscriptionsV2CreateSubscriptionReferralLink().then(function(t) {
                                 e && (l(t.deepLinkUrl), o("ready"))
                             }).catch(function() {
                                 e && o("invalid")
@@ -14932,11 +14952,11 @@ function() {
                                 e = !1
                             }
                     }, []), "loading" === a) ? null : (0, X.jsx)(J.TranslationProvider, {
-                        config: eD(pt),
-                        children: "ready" === a ? (0, X.jsx)(pu, {
+                        config: eD(pr),
+                        children: "ready" === a ? (0, X.jsx)(pl, {
                             robloxPlusUserBenefits: r,
                             shareUrl: u
-                        }) : (0, X.jsx)(f5, {
+                        }) : (0, X.jsx)(f6, {
                             open: !0,
                             subscribeButtonProps: n,
                             onOpenChange: function(e) {
@@ -14945,8 +14965,8 @@ function() {
                         })
                     })
                 },
-                pc = "function" == typeof crypto.randomUUID,
-                pd = function() {
+                pd = "function" == typeof crypto.randomUUID,
+                pf = function() {
                     var e = new Uint8Array(16);
                     crypto.getRandomValues(e);
                     var t = Array.from(e, function(e, t) {
@@ -14954,15 +14974,15 @@ function() {
                     });
                     return "".concat(t.slice(0, 4).join(""), "-").concat(t.slice(4, 6).join(""), "-").concat(t.slice(6, 8).join(""), "-") + "".concat(t.slice(8, 10).join(""), "-").concat(t.slice(10, 16).join(""))
                 },
-                pf = function e() {
+                pp = function e() {
                     var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {
                         baseUrl: ""
                     };
                     ec(this, e), ex(this, "configuration", void 0), ex(this, "baseUrl", void 0), this.configuration = t, this.baseUrl = t.baseUrl
                 },
-                pp = function() {
+                ph = function() {
                     function e() {
-                        var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : new pf;
+                        var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : new pp;
                         ec(this, e), ex(this, "configuration", void 0), ex(this, "baseUrl", void 0), this.configuration = t, this.baseUrl = t.baseUrl
                     }
                     return tv(e, [{
@@ -15039,7 +15059,7 @@ function() {
                         }
                     }]), e
                 }(),
-                ph = function(e) {
+                pm = function(e) {
                     var t, r = "".concat(e, "="),
                         n = null == (t = document.cookie.split("; ").find(function(e) {
                             return e.startsWith(r)
@@ -15049,7 +15069,7 @@ function() {
                         value: decodeURIComponent(n)
                     }
                 },
-                pm = function(e, t, r) {
+                pv = function(e, t, r) {
                     var n, i = null == r.sameSite ? "" : ";samesite=".concat(r.sameSite),
                         a = null == r.domain ? "" : ";domain=".concat(r.domain),
                         o = ";path=".concat(null != (n = r.path) ? n : "/"),
@@ -15057,18 +15077,18 @@ function() {
                         u = null == r.maxAge ? "" : ";max-age=".concat(r.maxAge);
                     document.cookie = "".concat(e, "=").concat(encodeURIComponent(t), ";secure").concat(i).concat(a).concat(o).concat(s).concat(u)
                 },
-                pv = function(e, t, r) {
-                    pm(e, t, r)
+                pg = function(e, t, r) {
+                    pv(e, t, r)
                 },
-                pg = function(e, t) {
-                    pm(e, "", {
+                py = function(e, t) {
+                    pv(e, "", {
                         domain: t.domain,
                         path: t.path,
                         expires: new Date(0)
                     })
                 },
-                py = "RBXPaymentsFlowContext",
-                pb = {
+                pb = "RBXPaymentsFlowContext",
+                pw = {
                     WEB_ROBUX_PURCHASE: "WebRobuxPurchase",
                     MOBILE_WEB_ROBUX_PURCHASE: "MobileWebRobuxPurchase",
                     MOBILE_WEB_PREMIUM_PURCHASE: "MobileWebPremiumPurchase",
@@ -15102,7 +15122,7 @@ function() {
                     WEB_APP_THEME_PLUS_UPSELL: "WebAppThemePlusUpsell",
                     WEB_PROFILE_FRAME_PLUS_UPSELL: "WebProfileFramePlusUpsell"
                 },
-                pw = {
+                px = {
                     ROBUX_UPSELL: "RobuxUpsell",
                     ROBUX_UPSELL_EXCEED_LARGEST_PACKAGE: "RobuxUpsellExceedLargestPackage",
                     PURCHASE_WARNING: "PurchaseWarning",
@@ -15190,11 +15210,11 @@ function() {
                     BUY_ROBUX_HYDRATION: "BuyRobuxHydration",
                     PURCHASE_SPINNER: "PurchaseSpinner"
                 },
-                px = {
+                pI = {
                     VIEW_SHOWN: "ViewShown",
                     USER_INPUT: "UserInput"
                 },
-                pI = eE(eI({}, {
+                pE = eE(eI({}, {
                     U13PaymentModal: "U13PaymentModal",
                     U13MonthlyThreshold1Modal: "U13MonthlyThreshold1Modal",
                     U13MonthlyThreshold2Modal: "U13MonthlyThreshold2Modal",
@@ -15300,7 +15320,7 @@ function() {
                     TIER_SELECTED: "TierSelected",
                     SUBSCRIBE_CLICKED: "SubscribeClicked"
                 }),
-                pE = {
+                pS = {
                     ABANDONED: "Abandoned",
                     FAILED_PREPARE_PAYMENT_REQUEST: "FailedPreparePaymentRequest",
                     PASSED_PREPARE_PAYMENT_REQUEST: "PassedPreparePaymentRequest",
@@ -15324,35 +15344,35 @@ function() {
                     CANCEL: "Cancel",
                     PAYMENT_FLOW_ENDED: "PaymentFlowEnded"
                 },
-                pS = "Game Pass",
-                pT = "Private Server",
-                pP = "Bundle",
-                pM = "Package",
-                pN = "Product",
-                pC = {
+                pT = "Game Pass",
+                pP = "Private Server",
+                pM = "Bundle",
+                pN = "Package",
+                pC = "Product",
+                pA = {
                     FLOW_CONTINUE: "payment-user-journey:continue",
                     FLOW_REFERRER_VALID: "payment-user-journey:referrer-valid"
                 },
-                pA = function() {
+                pD = function() {
                     return null != ix && null != iI
                 },
-                pD = function() {
+                pL = function() {
                     return {
                         domain: ".".concat(ei().domain),
                         maxAge: 600
                     }
                 },
-                pL = function() {
+                pR = function() {
                     function e(t, r) {
                         ec(this, e), ex(this, "purchaseFlowUuid", void 0), ex(this, "triggeringContext", void 0), this.purchaseFlowUuid = t, this.triggeringContext = r
                     }
                     return tv(e, [{
                         key: "save",
                         value: function() {
-                            if (pA()) {
+                            if (pD()) {
                                 var e, t, r = "".concat(null != (e = this.purchaseFlowUuid) ? e : "", ",").concat(null != (t = this.triggeringContext) ? t : ""),
-                                    n = pD();
-                                pv(py, r, {
+                                    n = pL();
+                                pg(pb, r, {
                                     domain: n.domain,
                                     maxAge: n.maxAge
                                 })
@@ -15361,25 +15381,35 @@ function() {
                     }], [{
                         key: "stop",
                         value: function() {
-                            pA() && pg(py, {
-                                domain: pD().domain
+                            pD() && py(pb, {
+                                domain: pL().domain
                             })
                         }
                     }, {
                         key: "loadFromCookie",
                         value: function() {
-                            if (!pA()) return null;
-                            var t = ph(py);
+                            if (!pD()) return null;
+                            var t = pm(pb);
                             if (null == t || "" === t.value) return null;
                             var r = eC(t.value.split(","), 2),
                                 n = r[0],
                                 i = r[1];
-                            return new e("" === n ? void 0 : n, null != i && (0, rp.isStringEnum)(pb, i) ? i : void 0)
+                            return new e("" === n ? void 0 : n, null != i && (0, rp.isStringEnum)(pw, i) ? i : void 0)
                         }
                     }]), e
                 }();
 
-            function pR(e, t) {
+            function p_(e, t) {
+                try {
+                    t()
+                } catch (t) {
+                    try {
+                        console.error("@rbx/observability-framework: ".concat(e, " threw"), t)
+                    } catch (e) {}
+                }
+            }
+
+            function pO(e, t) {
                 var r = t.publish,
                     n = t.captureException,
                     i = t.featureName;
@@ -15388,8 +15418,10 @@ function() {
                     if (null != r) {
                         var a = (0, el._)(r, Error) ? r.name || "Error" : "UnknownError",
                             o = i ? "".concat(i, "_").concat(e) : e;
-                        return null == n || n(r, {
-                            error_counter: o
+                        return p_("captureException", function() {
+                            null == n || n(r, {
+                                error_counter: o
+                            })
                         }), eE(eI({}, t), {
                             errorType: a
                         })
@@ -15399,8 +15431,12 @@ function() {
                 return {
                     trackCounter: function() {
                         for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                        var i = eC(t, 2);
-                        r(i[0], i[1])
+                        var i = eC(t, 2),
+                            a = i[0],
+                            o = i[1];
+                        p_("publish", function() {
+                            r(a, o)
+                        })
                     },
                     trackError: function() {
                         for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
@@ -15411,7 +15447,9 @@ function() {
                             l = a(o, eE(eI({}, null != s ? s : {}), {
                                 severity: "error"
                             }), u);
-                        r(o, l)
+                        p_("publish", function() {
+                            r(o, l)
+                        })
                     },
                     trackCriticalError: function() {
                         for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
@@ -15422,17 +15460,19 @@ function() {
                             l = a(o, eE(eI({}, null != s ? s : {}), {
                                 severity: "critical"
                             }), u);
-                        r(o, l)
+                        p_("publish", function() {
+                            r(o, l)
+                        })
                     }
                 }
             }
-            var p_ = function(e, t) {
+            var pj = function(e, t) {
                     var r;
                     null == ix || null == (r = ix.Sentry) || r.captureException(e, t ? {
                         tags: t
                     } : void 0)
                 },
-                pO = {
+                pU = {
                     featureName: "PaymentsFlowAnalytics",
                     team: "Economy > Payments & Fraud",
                     features: {
@@ -15451,52 +15491,52 @@ function() {
                         }
                     }
                 },
-                pj = sn(pO.featureName),
-                pU = pR(pO, {
-                    publish: pj,
-                    captureException: p_,
-                    featureName: pO.featureName
+                pk = sn(pU.featureName),
+                pB = pO(pU, {
+                    publish: pk,
+                    captureException: pj,
+                    featureName: pU.featureName
                 }),
-                pk = pU.trackCounter,
-                pB = pU.trackError,
-                pz = "__rbxPaymentsFlowListenersAttached",
-                pF = function(e) {
+                pz = pB.trackCounter,
+                pF = pB.trackError,
+                pG = "__rbxPaymentsFlowListenersAttached",
+                pH = function(e) {
                     var t = e.currentTarget;
                     return null != t && "innerText" in t && "string" == typeof t.innerText ? t.innerText : ""
                 },
-                pG = function(e) {
+                pW = function(e) {
                     var t;
                     null == iI || null == (t = iI.querySelector("#header li a.robux-menu-btn")) || t.addEventListener("click", function(t) {
                         e.sendUserPurchaseFlowEvent({
-                            triggerContext: pb.WEB_ROBUX_PURCHASE,
+                            triggerContext: pw.WEB_ROBUX_PURCHASE,
                             isMidPurchaseStep: !1,
-                            viewName: pw.NAVIGATION_MENU,
-                            purchaseEventType: px.USER_INPUT,
-                            viewMessage: pF(t)
+                            viewName: px.NAVIGATION_MENU,
+                            purchaseEventType: pI.USER_INPUT,
+                            viewMessage: pH(t)
                         })
                     })
                 },
-                pH = function(e) {
+                pq = function(e) {
                     var t, r;
                     null == iI || null == (t = iI.querySelector("#item-details #upgrade-button")) || t.addEventListener("click", function() {
                         e.sendUserPurchaseFlowEvent({
-                            triggerContext: pb.WEB_PREMIUM_PURCHASE,
+                            triggerContext: pw.WEB_PREMIUM_PURCHASE,
                             isMidPurchaseStep: !1,
-                            viewName: pw.PREMIUM_UPSELL,
-                            purchaseEventType: px.USER_INPUT,
-                            viewMessage: pI.GET_PREMIUM
+                            viewName: px.PREMIUM_UPSELL,
+                            purchaseEventType: pI.USER_INPUT,
+                            viewMessage: pE.GET_PREMIUM
                         })
                     }), null == iI || null == (r = iI.querySelector("#item-details .premium-prompt a")) || r.addEventListener("click", function(t) {
                         e.sendUserPurchaseFlowEvent({
-                            triggerContext: pb.WEB_PREMIUM_PURCHASE,
+                            triggerContext: pw.WEB_PREMIUM_PURCHASE,
                             isMidPurchaseStep: !1,
-                            viewName: pw.PREMIUM_UPSELL,
-                            purchaseEventType: px.USER_INPUT,
-                            viewMessage: pF(t)
+                            viewName: px.PREMIUM_UPSELL,
+                            purchaseEventType: pI.USER_INPUT,
+                            viewMessage: pH(t)
                         })
                     })
                 },
-                pW = function() {
+                pY = function() {
                     for (var e = arguments.length, t = Array(e), r = 0; r < e; r++) t[r] = arguments[r];
                     var n = !0,
                         i = !1,
@@ -15517,70 +15557,70 @@ function() {
                     }
                     return ""
                 },
-                pq = "__rbxPaymentsFlowUuid",
-                pY = function(e) {
+                pV = "__rbxPaymentsFlowUuid",
+                pQ = function(e) {
                     if (null != e && "type" in e && "string" == typeof e.type) return e.type
                 },
-                pV = [{
-                    web: pb.WEB_ROBUX_PURCHASE,
-                    webview: pb.WEBVIEW_ROBUX_PURCHASE,
-                    mobileWeb: pb.MOBILE_WEB_ROBUX_PURCHASE
+                pX = [{
+                    web: pw.WEB_ROBUX_PURCHASE,
+                    webview: pw.WEBVIEW_ROBUX_PURCHASE,
+                    mobileWeb: pw.MOBILE_WEB_ROBUX_PURCHASE
                 }, {
-                    web: pb.WEB_PREMIUM_PURCHASE,
-                    webview: pb.WEBVIEW_PREMIUM_PURCHASE,
-                    mobileWeb: pb.MOBILE_WEB_PREMIUM_PURCHASE
+                    web: pw.WEB_PREMIUM_PURCHASE,
+                    webview: pw.WEBVIEW_PREMIUM_PURCHASE,
+                    mobileWeb: pw.MOBILE_WEB_PREMIUM_PURCHASE
                 }, {
-                    web: pb.WEB_ROBLOX_PLUS_PURCHASE,
-                    webview: pb.WEBVIEW_ROBLOX_PLUS_PURCHASE,
-                    mobileWeb: pb.MOBILE_WEB_ROBLOX_PLUS_PURCHASE
+                    web: pw.WEB_ROBLOX_PLUS_PURCHASE,
+                    webview: pw.WEBVIEW_ROBLOX_PLUS_PURCHASE,
+                    mobileWeb: pw.MOBILE_WEB_ROBLOX_PLUS_PURCHASE
                 }],
-                pQ = new pp(new pf({
+                pK = new ph(new pp({
                     baseUrl: "https://ecsv2.".concat(ei().domain, "/www")
                 })),
-                pX = function() {
+                pZ = function() {
                     return "function" == typeof(null == ix ? void 0 : ix.fetch)
                 },
-                pK = function() {
+                pJ = function() {
                     var e = (0, iv.getDeviceMeta)();
                     return (null == e ? void 0 : e.isIosApp) ? "iosApp" : (null == e ? void 0 : e.isAndroidApp) ? "androidApp" : [null == e ? void 0 : e.isInApp, null == e ? void 0 : e.isAmazonApp, null == e ? void 0 : e.isUWPApp, null == e ? void 0 : e.isXboxApp, null == e ? void 0 : e.isWin32App, null == e ? void 0 : e.isUniversalApp, null == e ? void 0 : e.isSamsungGalaxyStoreApp, null == e ? void 0 : e.isPcGdkApp, null == e ? void 0 : e.isStudio].some(function(e) {
                         return !0 === e
                     }) ? "otherApp" : "browser"
                 },
-                pZ = function() {
+                p$ = function() {
                     var e;
                     return null != (e = null == iI ? void 0 : iI.visibilityState) ? e : "unknown"
                 },
-                pJ = function(e, t, r, n, i) {
+                p0 = function(e, t, r, n, i) {
                     var a;
-                    pk(e, {
+                    pz(e, {
                         eventName: t,
                         viewName: r,
                         platform: n,
-                        visibility: pZ(),
+                        visibility: p$(),
                         elapsed: (a = Date.now() - i) < 100 ? "lt100ms" : a < 1e3 ? "lt1s" : a < 1e4 ? "lt10s" : "gte10s"
                     })
                 },
-                p$ = function(e, t, r, n) {
-                    var i = pK(),
+                p1 = function(e, t, r, n) {
+                    var i = pJ(),
                         a = null != r ? r : "",
-                        o = "fetch" === n && pX() ? "fetch" : "img";
-                    pk("UserPaymentFlowEventSent", {
+                        o = "fetch" === n && pZ() ? "fetch" : "img";
+                    pz("UserPaymentFlowEventSent", {
                         transport: o,
                         requestedTransport: n,
                         eventName: t
                     });
                     var s = Date.now();
-                    "img" === o ? pQ.sendEventViaImg(e, function(e) {
-                        e || pJ("UserPaymentFlowEventImgFailed", t, a, i, s)
-                    }) : pQ.sendEventViaFetch(e, function(e) {
-                        e || pJ("UserPaymentFlowEventFetchFailed", t, a, i, s)
+                    "img" === o ? pK.sendEventViaImg(e, function(e) {
+                        e || p0("UserPaymentFlowEventImgFailed", t, a, i, s)
+                    }) : pK.sendEventViaFetch(e, function(e) {
+                        e || p0("UserPaymentFlowEventFetchFailed", t, a, i, s)
                     }).catch(function(e) {
-                        pB("UserPaymentFlowSendEventKeepaliveError", null, e)
+                        pF("UserPaymentFlowSendEventKeepaliveError", null, e)
                     })
                 },
-                p0 = new(function() {
+                p2 = new(function() {
                     function e() {
-                        ec(this, e), ex(this, "purchaseFlowUuid", ""), ex(this, "triggerContext", void 0), ex(this, "ENUM_TRIGGERING_CONTEXT", pb), ex(this, "ENUM_VIEW_NAME", pw), ex(this, "ENUM_PURCHASE_EVENT_TYPE", px), ex(this, "ENUM_VIEW_MESSAGE", pI), ex(this, "ENUM_PURCHASE_STATUS", pE), ex(this, "ENUM_CUSTOM_EVENT", pC), ex(this, "eventMetadata", {}), ex(this, "webStack", void 0), pA() && this.loadOrStartPaymentFlow()
+                        ec(this, e), ex(this, "purchaseFlowUuid", ""), ex(this, "triggerContext", void 0), ex(this, "ENUM_TRIGGERING_CONTEXT", pw), ex(this, "ENUM_VIEW_NAME", px), ex(this, "ENUM_PURCHASE_EVENT_TYPE", pI), ex(this, "ENUM_VIEW_MESSAGE", pE), ex(this, "ENUM_PURCHASE_STATUS", pS), ex(this, "ENUM_CUSTOM_EVENT", pA), ex(this, "eventMetadata", {}), ex(this, "webStack", void 0), pD() && this.loadOrStartPaymentFlow()
                     }
                     return tv(e, [{
                         key: "loadOrStartPaymentFlow",
@@ -15588,11 +15628,11 @@ function() {
                             if (null != ix) try {
                                 if (this.purchaseFlowUuid || this.tryLoadPreExistingCtx(), this.purchaseFlowUuid || this.adoptSharedFlowUuid(), !this.purchaseFlowUuid) {
                                     var t = e.getUrlAnalyticId();
-                                    this.purchaseFlowUuid = null != t ? t : pc ? crypto.randomUUID() : pd(), this.writePaymentFlowContextIntoCookie()
+                                    this.purchaseFlowUuid = null != t ? t : pd ? crypto.randomUUID() : pf(), this.writePaymentFlowContextIntoCookie()
                                 }
                                 this.publishSharedFlowUuid()
                             } catch (e) {
-                                pB("UserPaymentFlowStartFlowError", null, e)
+                                pF("UserPaymentFlowStartFlowError", null, e)
                             }
                         }
                     }, {
@@ -15608,12 +15648,12 @@ function() {
                     }, {
                         key: "setWebStack",
                         value: function(e) {
-                            pA() && (this.webStack = e)
+                            pD() && (this.webStack = e)
                         }
                     }, {
                         key: "mergeEventMetadata",
                         value: function(e) {
-                            pA() && (this.eventMetadata = eI({}, this.eventMetadata, e))
+                            pD() && (this.eventMetadata = eI({}, this.eventMetadata, e))
                         }
                     }, {
                         key: "startRobuxUpsellFlow",
@@ -15621,7 +15661,7 @@ function() {
                             var t = e.assetType,
                                 r = e.isReseller,
                                 n = e.itemId;
-                            this.eventMetadata.item_type = t, this.eventMetadata.item_id = void 0 === n ? "" : n, t === pS ? this.triggerContext = pb.WEB_GAME_PASS_ROBUX_UPSELL : t === pN ? this.triggerContext = pb.WEB_DEVELOPER_PRODUCT_ROBUX_UPSELL : "Place" === t ? this.triggerContext = pb.WEB_PAID_GAME_ROBUX_UPSELL : t === pT ? this.triggerContext = pb.WEB_PRIVATE_SERVER_ROBUX_UPSELL : t === pP || t === pM ? this.triggerContext = pb.WEB_CATALOG_BUNDLE_ITEM_ROBUX_UPSELL : void 0 !== r && r ? this.triggerContext = pb.WEB_CATALOG_COLLECTIVE_ITEM_ROBUX_UPSELL : this.triggerContext = pb.WEB_CATALOG_ROBUX_UPSELL, this.writePaymentFlowContextIntoCookie()
+                            this.eventMetadata.item_type = t, this.eventMetadata.item_id = void 0 === n ? "" : n, t === pT ? this.triggerContext = pw.WEB_GAME_PASS_ROBUX_UPSELL : t === pC ? this.triggerContext = pw.WEB_DEVELOPER_PRODUCT_ROBUX_UPSELL : "Place" === t ? this.triggerContext = pw.WEB_PAID_GAME_ROBUX_UPSELL : t === pP ? this.triggerContext = pw.WEB_PRIVATE_SERVER_ROBUX_UPSELL : t === pM || t === pN ? this.triggerContext = pw.WEB_CATALOG_BUNDLE_ITEM_ROBUX_UPSELL : void 0 !== r && r ? this.triggerContext = pw.WEB_CATALOG_COLLECTIVE_ITEM_ROBUX_UPSELL : this.triggerContext = pw.WEB_CATALOG_ROBUX_UPSELL, this.writePaymentFlowContextIntoCookie()
                         }
                     }, {
                         key: "startRobloxPlusUpsellFlow",
@@ -15629,26 +15669,26 @@ function() {
                             var t = e.assetType,
                                 r = e.isReseller,
                                 n = e.itemId;
-                            if (this.eventMetadata.item_type = t, this.eventMetadata.item_id = void 0 === n ? "" : n, void 0 !== r && r) this.triggerContext = pb.WEB_CATALOG_RESALE_ITEM_PLUS_UPSELL;
+                            if (this.eventMetadata.item_type = t, this.eventMetadata.item_id = void 0 === n ? "" : n, void 0 !== r && r) this.triggerContext = pw.WEB_CATALOG_RESALE_ITEM_PLUS_UPSELL;
                             else switch (t) {
-                                case pS:
-                                    this.triggerContext = pb.WEB_GAME_PASS_PLUS_UPSELL;
-                                    break;
-                                case pN:
-                                    this.triggerContext = pb.WEB_DEVELOPER_PRODUCT_PLUS_UPSELL;
-                                    break;
                                 case pT:
-                                    this.triggerContext = pb.WEB_PRIVATE_SERVER_PLUS_UPSELL;
+                                    this.triggerContext = pw.WEB_GAME_PASS_PLUS_UPSELL;
+                                    break;
+                                case pC:
+                                    this.triggerContext = pw.WEB_DEVELOPER_PRODUCT_PLUS_UPSELL;
                                     break;
                                 case pP:
+                                    this.triggerContext = pw.WEB_PRIVATE_SERVER_PLUS_UPSELL;
+                                    break;
                                 case pM:
-                                    this.triggerContext = pb.WEB_CATALOG_BUNDLE_ITEM_PLUS_UPSELL;
+                                case pN:
+                                    this.triggerContext = pw.WEB_CATALOG_BUNDLE_ITEM_PLUS_UPSELL;
                                     break;
                                 case "Subscription":
-                                    this.triggerContext = pb.WEB_DEVELOPER_SUBSCRIPTION_PLUS_UPSELL;
+                                    this.triggerContext = pw.WEB_DEVELOPER_SUBSCRIPTION_PLUS_UPSELL;
                                     break;
                                 default:
-                                    this.triggerContext = pb.WEB_CATALOG_SINGLE_ITEM_PLUS_UPSELL
+                                    this.triggerContext = pw.WEB_CATALOG_SINGLE_ITEM_PLUS_UPSELL
                             }
                             this.writePaymentFlowContextIntoCookie()
                         }
@@ -15673,12 +15713,12 @@ function() {
                                 u = t.eventMetadata,
                                 l = t.eventOnlyMetadata,
                                 c = t.isTerminalView;
-                            if (pA()) try {
+                            if (pD()) try {
                                 var d = e.reclassifyPlatformTriggeringContext({
                                     triggerContext: n
                                 });
-                                if (this.eventMetadata = eI({}, this.eventMetadata, void 0 === u ? {} : u), !a && !o && !s) return void pB("UserPaymentFlowWrongUsageOfMethod");
-                                this.adoptSharedTriggerContext(), !this.triggerContext && (this.triggerContext = d, this.writePaymentFlowContextIntoCookie(), i && pk("UserPaymentFlowMidPurchaseStepTriggeredWithoutCtx")), this.sendEvent({
+                                if (this.eventMetadata = eI({}, this.eventMetadata, void 0 === u ? {} : u), !a && !o && !s) return void pF("UserPaymentFlowWrongUsageOfMethod");
+                                this.adoptSharedTriggerContext(), !this.triggerContext && (this.triggerContext = d, this.writePaymentFlowContextIntoCookie(), i && pz("UserPaymentFlowMidPurchaseStepTriggeredWithoutCtx")), this.sendEvent({
                                     eventName: "UserPurchaseFlow",
                                     viewName: a,
                                     purchaseEventType: o,
@@ -15686,7 +15726,7 @@ function() {
                                     eventOnlyMetadata: l
                                 }, r), void 0 !== c && c && this.handleTerminalPage(r)
                             } catch (e) {
-                                pB("UserPaymentFlowSendUserEventError", null, e)
+                                pF("UserPaymentFlowSendUserEventError", null, e)
                             }
                         }
                     }, {
@@ -15706,11 +15746,11 @@ function() {
                                 i = t.status,
                                 a = t.viewMessage,
                                 o = t.viewName;
-                            if (pA()) try {
+                            if (pD()) try {
                                 var s = e.reclassifyPlatformTriggeringContext({
                                     triggerContext: n
                                 });
-                                if (!i && !a && !o) return void pB("UserPaymentFlowWrongUsageOfMethod");
+                                if (!i && !a && !o) return void pF("UserPaymentFlowWrongUsageOfMethod");
                                 this.adoptSharedTriggerContext(), this.triggerContext || (this.triggerContext = s, this.writePaymentFlowContextIntoCookie()), this.sendEvent({
                                     eventName: "UserPurchaseStatus",
                                     viewName: o,
@@ -15718,7 +15758,7 @@ function() {
                                     status: i
                                 }, r), e.isTerminalView(o) && this.handleTerminalPage(r)
                             } catch (e) {
-                                pB("UserPaymentFlowSendStatusEventError", null, e)
+                                pF("UserPaymentFlowSendStatusEventError", null, e)
                             }
                         }
                     }, {
@@ -15726,27 +15766,27 @@ function() {
                         value: function() {
                             if (!this.triggerContext) {
                                 this.adoptSharedFlowUuid();
-                                var e = pL.loadFromCookie();
+                                var e = pR.loadFromCookie();
                                 (null == e ? void 0 : e.triggeringContext) != null && e.purchaseFlowUuid === this.purchaseFlowUuid && (this.triggerContext = e.triggeringContext)
                             }
                         }
                     }, {
                         key: "adoptSharedFlowUuid",
                         value: function() {
-                            if (null != ix && pq in ix) {
-                                var e = ix[pq];
+                            if (null != ix && pV in ix) {
+                                var e = ix[pV];
                                 "string" == typeof e && "" !== e && (this.purchaseFlowUuid = e)
                             }
                         }
                     }, {
                         key: "publishSharedFlowUuid",
                         value: function() {
-                            null != ix && this.purchaseFlowUuid && Object.assign(ix, ex({}, pq, this.purchaseFlowUuid))
+                            null != ix && this.purchaseFlowUuid && Object.assign(ix, ex({}, pV, this.purchaseFlowUuid))
                         }
                     }, {
                         key: "writePaymentFlowContextIntoCookie",
                         value: function() {
-                            this.adoptSharedFlowUuid(), new pL(this.purchaseFlowUuid, this.triggerContext).save()
+                            this.adoptSharedFlowUuid(), new pR(this.purchaseFlowUuid, this.triggerContext).save()
                         }
                     }, {
                         key: "sendEvent",
@@ -15757,18 +15797,18 @@ function() {
                                 o = t.viewMessage,
                                 s = t.status,
                                 u = t.eventOnlyMetadata;
-                            if (this.adoptSharedFlowUuid(), !this.purchaseFlowUuid || !this.triggerContext) return void pB("UserPaymentFlowSendEventWithoutUuidOrCtx");
+                            if (this.adoptSharedFlowUuid(), !this.purchaseFlowUuid || !this.triggerContext) return void pF("UserPaymentFlowSendEventWithoutUuidOrCtx");
                             if (null != ix) {
                                 var l = e.getReferralUrl(),
                                     c = e.extractView(l),
                                     d = e.extractView(ix.location.href),
-                                    f = "fetch" === r && pX() ? "fetch" : "img",
+                                    f = "fetch" === r && pZ() ? "fetch" : "img",
                                     p = JSON.stringify(eE(eI({}, this.eventMetadata, u, void 0 === this.webStack ? {} : {
                                         webStack: this.webStack
                                     }), {
                                         eventTransport: f
                                     }));
-                                p$({
+                                p1({
                                     target: "www",
                                     localTime: new Date,
                                     eventType: n,
@@ -15794,23 +15834,23 @@ function() {
                                 var e = iI.referrer,
                                     t = e && new URL(e).hostname.endsWith(ei().domain),
                                     r = ix.performance.getEntriesByType("navigation")[0],
-                                    n = pY(r);
+                                    n = pQ(r);
                                 if (!t && "back_forward" !== n && "reload" !== n) return;
-                                var i = pL.loadFromCookie();
+                                var i = pR.loadFromCookie();
                                 i && (i.purchaseFlowUuid && (this.purchaseFlowUuid = i.purchaseFlowUuid), i.triggeringContext && (this.triggerContext = i.triggeringContext))
                             } catch (e) {
-                                pB("UserPaymentFlowLoadPreExistingCtxError", null, e)
+                                pF("UserPaymentFlowLoadPreExistingCtxError", null, e)
                             }
                         }
                     }, {
                         key: "handleTerminalPage",
                         value: function(e) {
                             if (this.purchaseFlowUuid) {
-                                if (!this.triggerContext) return void pB("UserPaymentFlowFlowEndedWithoutTriggerContext");
-                                pL.stop(), this.sendStatusEvent({
+                                if (!this.triggerContext) return void pF("UserPaymentFlowFlowEndedWithoutTriggerContext");
+                                pR.stop(), this.sendStatusEvent({
                                     triggerContext: this.triggerContext,
-                                    status: pE.PAYMENT_FLOW_ENDED
-                                }, e), pk("UserPaymentFlowFlowEnded")
+                                    status: pS.PAYMENT_FLOW_ENDED
+                                }, e), pz("UserPaymentFlowFlowEnded")
                             }
                         }
                     }], [{
@@ -15823,7 +15863,7 @@ function() {
                     }, {
                         key: "isTerminalView",
                         value: function(e) {
-                            return e === pw.CHECKOUT_SUCCESS
+                            return e === px.CHECKOUT_SUCCESS
                         }
                     }, {
                         key: "getReferralUrl",
@@ -15831,7 +15871,7 @@ function() {
                             var e;
                             if (null == iI) return "";
                             try {
-                                return pW(iI.referrer, null == ix || null == (e = ix.frames.top) ? void 0 : e.document.referrer)
+                                return pY(iI.referrer, null == ix || null == (e = ix.frames.top) ? void 0 : e.document.referrer)
                             } catch (e) {
                                 return iI.referrer
                             }
@@ -15853,7 +15893,7 @@ function() {
                                 a = !1,
                                 o = void 0;
                             try {
-                                for (var s, u = pV[Symbol.iterator](); !(i = (s = u.next()).done); i = !0) {
+                                for (var s, u = pX[Symbol.iterator](); !(i = (s = u.next()).done); i = !0) {
                                     var l = s.value,
                                         c = l.web,
                                         d = l.webview,
@@ -15874,13 +15914,13 @@ function() {
                         }
                     }]), e
                 }());
-            if (null != iI && (null == ix || !0 !== Reflect.get(ix, pz) && (Object.assign(ix, ex({}, pz, !0)), 1))) {
-                var p1 = function() {
-                    pG(p0), (null == iI ? void 0 : iI.getElementById("display-price-container")) == null && pH(p0)
+            if (null != iI && (null == ix || !0 !== Reflect.get(ix, pG) && (Object.assign(ix, ex({}, pG, !0)), 1))) {
+                var p4 = function() {
+                    pW(p2), (null == iI ? void 0 : iI.getElementById("display-price-container")) == null && pq(p2)
                 };
-                "loading" === iI.readyState ? iI.addEventListener("DOMContentLoaded", p1) : p1()
+                "loading" === iI.readyState ? iI.addEventListener("DOMContentLoaded", p4) : p4()
             }
-            var p2 = function(e) {
+            var p3 = function(e) {
                     if (!e.trim()) return null;
                     try {
                         return BigInt(e)
@@ -15888,29 +15928,29 @@ function() {
                         return null
                     }
                 },
-                p4 = function(e) {
+                p5 = function(e) {
                     return e > 0 && e <= Number.MAX_SAFE_INTEGER ? e.toString() : null
                 },
-                p3 = function(e) {
-                    var t = p2(e);
-                    return null == t ? null : p4(t)
-                },
-                p5 = "blackbird",
                 p6 = function(e) {
+                    var t = p3(e);
+                    return null == t ? null : p5(t)
+                },
+                p8 = "blackbird",
+                p7 = function(e) {
                     var t, r, n, i, a = null != (t = e.userid) ? t : e.user,
-                        o = null == a ? void 0 : null != (r = p3(a)) ? r : void 0;
+                        o = null == a ? void 0 : null != (r = p6(a)) ? r : void 0;
                     if ("string" == typeof o) return {
                         isAuthenticated: !0,
                         id: o,
                         userName: null != (n = e.name) ? n : e.userName,
                         displayName: null != (i = e.displayname) ? i : e.userDisplayName,
                         isPremiumUser: "true" === e.ispremiumuser || "true" === e.userIsPremium,
-                        membership: e.membership === p5 || e.userMembership === p5 ? p5 : void 0,
+                        membership: e.membership === p8 || e.userMembership === p8 ? p8 : void 0,
                         isVerified: "true" === e.hasverifiedbadge || "true" === e.userHasVerifiedBadge,
                         isUnder13: "true" === e.isunder13 || "AgeUnder13" === e.userAgeBracket
                     }
                 },
-                p8 = function() {
+                p9 = function() {
                     function e(t) {
                         ec(this, e), ex(this, "value", void 0), this.value = t
                     }
@@ -15957,7 +15997,7 @@ function() {
                     }, {
                         key: "orElseAsync",
                         value: function(e) {
-                            return p9.fromResult(this.cast())
+                            return ht.fromResult(this.cast())
                         }
                     }, {
                         key: "inspect",
@@ -16001,7 +16041,7 @@ function() {
                         }
                     }]), e
                 }(),
-                p7 = function() {
+                he = function() {
                     function e(t) {
                         ec(this, e), ex(this, "error", void 0), this.error = t
                     }
@@ -16038,7 +16078,7 @@ function() {
                     }, {
                         key: "andThenAsync",
                         value: function(e) {
-                            return p9.fromResult(this.cast())
+                            return ht.fromResult(this.cast())
                         }
                     }, {
                         key: "orElse",
@@ -16096,11 +16136,11 @@ function() {
                 var t = e.findIndex(function(e) {
                     return e.isErr()
                 });
-                return -1 === t ? new p8(e.map(function(e) {
+                return -1 === t ? new p9(e.map(function(e) {
                     return e.getOrNull()
                 })) : e[t]
             };
-            var p9 = function() {
+            var ht = function() {
                     function e(t) {
                         ec(this, e), ex(this, "promise", void 0), this.promise = t
                     }
@@ -16114,9 +16154,9 @@ function() {
                                         switch (i.label) {
                                             case 0:
                                                 if (!e.isOk()) return [3, 2];
-                                                return n = p8.bind, [4, t(e.value)];
+                                                return n = p9.bind, [4, t(e.value)];
                                             case 1:
-                                                return r = new(n.apply(p8, [void 0, i.sent()])), [3, 3];
+                                                return r = new(n.apply(p9, [void 0, i.sent()])), [3, 3];
                                             case 2:
                                                 r = e.cast(), i.label = 3;
                                             case 3:
@@ -16136,9 +16176,9 @@ function() {
                                         switch (i.label) {
                                             case 0:
                                                 if (!e.isErr()) return [3, 2];
-                                                return n = p7.bind, [4, t(e.error)];
+                                                return n = he.bind, [4, t(e.error)];
                                             case 1:
-                                                return r = new(n.apply(p7, [void 0, i.sent()])), [3, 3];
+                                                return r = new(n.apply(he, [void 0, i.sent()])), [3, 3];
                                             case 2:
                                                 r = e.cast(), i.label = 3;
                                             case 3:
@@ -16236,9 +16276,9 @@ function() {
                         key: "fromPromise",
                         value: function(t, r) {
                             return new e(t.then(function(e) {
-                                return new p8(e)
+                                return new p9(e)
                             }).catch(function(e) {
-                                return new p7(r(e))
+                                return new he(r(e))
                             }))
                         }
                     }, {
@@ -16273,14 +16313,14 @@ function() {
                         }
                     }]), e
                 }(),
-                he = function(e) {
-                    return new p8(e)
+                hr = function(e) {
+                    return new p9(e)
                 },
-                ht = function(e) {
-                    return new p7(e)
-                },
-                hr = r(848),
                 hn = function(e) {
+                    return new he(e)
+                },
+                hi = r(848),
+                ha = function(e) {
                     function t(e) {
                         var r;
                         return ec(this, t), ex(r = eu(this, t, [e.error.message, {
@@ -16289,7 +16329,7 @@ function() {
                     }
                     return ef(t, e), t
                 }(eh(Error)),
-                hi = function(e) {
+                ho = function(e) {
                     function t(e) {
                         var r;
                         return ec(this, t), ex(r = eu(this, t, [e.message, {
@@ -16298,46 +16338,46 @@ function() {
                     }
                     return ef(t, e), t
                 }(eh(Error)),
-                ha = function(e) {
+                hs = function(e) {
                     var t;
                     try {
                         t = JSON.parse(e)
                     } catch (e) {
-                        return ht(new hn({
+                        return hn(new ha({
                             code: "Syntax",
                             error: e
                         }))
                     }
                     if (null != t && (void 0 === t ? "undefined" : (0, es._)(t)) === "object") try {
-                        (0, hr.scan)(t)
+                        (0, hi.scan)(t)
                     } catch (e) {
-                        return ht(new hn({
+                        return hn(new ha({
                             code: "PrototypeProperty",
                             error: e
                         }))
                     }
-                    return he(t)
+                    return hr(t)
                 },
-                ho = function(e, t) {
+                hu = function(e, t) {
                     try {
-                        return he(JSON.stringify(e, void 0, t))
+                        return hr(JSON.stringify(e, void 0, t))
                     } catch (e) {
-                        return ht(new hi(e))
+                        return hn(new ho(e))
                     }
                 },
-                hs = function(e) {
+                hl = function(e) {
                     try {
                         localStorage.removeItem(e)
                     } catch (e) {}
                 },
-                hu = function(e) {
+                hc = function(e) {
                     var t = null;
                     try {
                         t = localStorage.getItem(e)
                     } catch (e) {}
-                    return null == t ? null : ha(t).getOrNull()
+                    return null == t ? null : hs(t).getOrNull()
                 },
-                hl = function(e) {
+                hd = function(e) {
                     function t(e) {
                         var r;
                         return ec(this, t), ex(r = eu(this, t, [e.code, {
@@ -16346,26 +16386,26 @@ function() {
                     }
                     return ef(t, e), t
                 }(eh(Error)),
-                hc = function(e, t) {
-                    var r = ho(t);
-                    if (r.isErr()) return ht(new hl({
+                hf = function(e, t) {
+                    var r = hu(t);
+                    if (r.isErr()) return hn(new hd({
                         code: "JsonSerialization",
                         error: r.error
                     }));
                     try {
-                        return localStorage.setItem(e, r.value), he(null)
+                        return localStorage.setItem(e, r.value), hr(null)
                     } catch (e) {
-                        return ht(new hl({
+                        return hn(new hd({
                             code: "Unknown",
                             error: e
                         }))
                     }
                 },
-                hd = 0,
-                hf = function(e) {
-                    hd = Number.MAX_SAFE_INTEGER;
-                    var t = hu("expiryList");
-                    if (null != t && 0 !== t.version) return ht(new hl({
+                hp = 0,
+                hh = function(e) {
+                    hp = Number.MAX_SAFE_INTEGER;
+                    var t = hc("expiryList");
+                    if (null != t && 0 !== t.version) return hn(new hd({
                         code: "PageRefreshNeeded"
                     }));
                     var r = Date.now(),
@@ -16382,9 +16422,9 @@ function() {
                                 var p = e.options.maxAge;
                                 if (null != p) {
                                     var h = r + p;
-                                    hd = Math.min(hd, h), n[d] = h
+                                    hp = Math.min(hp, h), n[d] = h
                                 }
-                            } else r >= f ? hs(d) : (hd = Math.min(hd, f), n[d] = f)
+                            } else r >= f ? hl(d) : (hp = Math.min(hp, f), n[d] = f)
                         }
                     } catch (e) {
                         a = !0, o = e
@@ -16395,26 +16435,36 @@ function() {
                             if (a) throw o
                         }
                     }
-                    return hc("expiryList", {
+                    return hf("expiryList", {
                         version: 0,
                         data: n
                     })
                 },
-                hp = function(e, t) {
+                hm = function(e, t) {
                     var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-                    return hf({
+                    return hh({
                         key: e,
                         options: r
                     }).andThen(function() {
-                        return hc(e, t)
+                        return hf(e, t)
                     })
                 },
-                hh = window.CoreUtilities;
+                hv = window.Roblox["core-scripts"].util.url;
 
-            function hm(e) {
+            function hg(e, t) {
+                try {
+                    t()
+                } catch (t) {
+                    try {
+                        console.error("@rbx/observability-framework: ".concat(e, " threw"), t)
+                    } catch (e) {}
+                }
+            }
+
+            function hy(e) {
                 return (void 0 === e ? "undefined" : (0, es._)(e)) === "object" && "config" in e
             }
-            var hv = {
+            var hb = {
                     featureName: "PaymentsPackage",
                     team: "Economy > Payments & Fraud",
                     features: {
@@ -16459,19 +16509,19 @@ function() {
                         }
                     }
                 },
-                hg = sn(hv.featureName),
-                hy = pR(hv, {
-                    publish: hg,
-                    captureException: p_
+                hw = sn(hb.featureName),
+                hx = pO(hb, {
+                    publish: hw,
+                    captureException: pj
                 });
-            hy.trackCounter, hy.trackError, hy.trackCriticalError;
-            var hb = function(e) {
+            hx.trackCounter, hx.trackError, hx.trackCriticalError;
+            var hI = function(e) {
                 return ew(function() {
                     var t, r, n, i, a, o, s, u, l;
                     return eS(this, function(c) {
                         switch (c.label) {
                             case 0:
-                                t = e.eventCounterProps.call, hg(r = "".concat(t, "_API"), {
+                                t = e.eventCounterProps.call, hw(r = "".concat(t, "_API"), {
                                     statusCode: "Throughput"
                                 }), c.label = 1;
                             case 1:
@@ -16491,7 +16541,7 @@ function() {
                             case 6:
                                 i = c.sent(), c.label = 7;
                             case 7:
-                                return o = i.data, s = i.headers, hg(r, {
+                                return o = i.data, s = i.headers, hw(r, {
                                     statusCode: "200"
                                 }), [2, {
                                     data: o,
@@ -16499,12 +16549,12 @@ function() {
                                 }];
                             case 8:
                                 throw l = function(e) {
-                                        if (hm(e)) {
+                                        if (hy(e)) {
                                             var t, r, n;
                                             return null != (t = null != (r = e.code) ? r : null == e || null == (n = e.response) ? void 0 : n.status.toString()) ? t : "UnknownAxiosError"
                                         }
                                         return "UnknownError"
-                                    }(u = c.sent()), hg(r, {
+                                    }(u = c.sent()), hw(r, {
                                         statusCode: l
                                     }),
                                     function(e) {
@@ -16514,10 +16564,10 @@ function() {
                                                     r = e.parameters;
                                                 return "generic-challenge-error" === t && (null == r ? void 0 : r.kind) === "abandoned"
                                             }(e)) return !1;
-                                        if (!hm(e)) return !0;
+                                        if (!hy(e)) return !0;
                                         var t, r = null == (t = e.response) ? void 0 : t.status;
                                         return void 0 === r || r >= 500
-                                    }(u) && p_(u, {
+                                    }(u) && pj(u, {
                                         call: t,
                                         statusCode: l
                                     }), u;
@@ -16542,17 +16592,22 @@ function() {
                 ef(o, tp.Component), tv(o, [{
                     key: "componentDidCatch",
                     value: function(e, t) {
-                        var r, o = null != (r = this.props.name) ? r : "ReactCrash";
-                        n(o, {
-                            severity: "critical",
-                            errorType: e.name || "Error"
+                        var r, o = null != (r = this.props.name) ? r : "ReactCrash",
+                            s = a ? "".concat(a, "_").concat(o) : o;
+                        hg("captureException", function() {
+                            null == i || i(e, eI({
+                                error_counter: s
+                            }, t.componentStack ? {
+                                componentStack: t.componentStack
+                            } : {}))
                         });
-                        var s = a ? "".concat(a, "_").concat(o) : o;
-                        null == i || i(e, eI({
-                            error_counter: s
-                        }, t.componentStack ? {
-                            componentStack: t.componentStack
-                        } : {}))
+                        var u = e.name || "Error";
+                        hg("publish", function() {
+                            n(o, {
+                                severity: "critical",
+                                errorType: u
+                            })
+                        })
                     }
                 }, {
                     key: "render",
@@ -16572,35 +16627,35 @@ function() {
                         }
                     }
                 }])
-            }(hv, {
-                publish: hg,
-                captureException: p_,
-                featureName: hv.featureName
+            }(hb, {
+                publish: hw,
+                captureException: pj,
+                featureName: hb.featureName
             });
-            var hw = "paymentSession-".concat(null != (H = null == (W = function() {
+            var hE = "paymentSession-".concat(null != (H = null == (W = function() {
                     if ("u" > typeof document) {
                         var e, t;
-                        return p6(null != (e = null == (t = document.querySelector('meta[name="user-data"]')) ? void 0 : t.dataset) ? e : document.documentElement.dataset)
+                        return p7(null != (e = null == (t = document.querySelector('meta[name="user-data"]')) ? void 0 : t.dataset) ? e : document.documentElement.dataset)
                     }
                 }()) ? void 0 : W.id) ? H : "loggedout"),
-                hx = function(e) {
+                hS = function(e) {
                     return new Date(e.expiresAt) < new Date
                 },
-                hI = function() {
+                hT = function() {
                     var e;
-                    return (null == (e = hh.urlService.getQueryParam("paymentSessionId")) ? void 0 : e.toString()) || void 0
+                    return (null == (e = (0, hv.getQueryParam)("paymentSessionId")) ? void 0 : e.toString()) || void 0
                 },
-                hE = function() {
+                hP = function() {
                     var e;
-                    if (!q || (e = q).settled && (!e.session || hx(e.session))) {
+                    if (!q || (e = q).settled && (!e.session || hS(e.session))) {
                         var t = {
                             request: ew(function() {
                                 return eS(this, function(e) {
-                                    return [2, hb({
+                                    return [2, hI({
                                         method: "POST",
                                         url: "".concat(en.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-sessions"),
                                         data: {
-                                            paymentFlowId: p0.getPaymentFlowUuid()
+                                            paymentFlowId: p2.getPaymentFlowUuid()
                                         },
                                         config: {
                                             withCredentials: !0
@@ -16621,11 +16676,11 @@ function() {
                     }
                     return q.request
                 },
-                hS = function(e) {
+                hM = function(e) {
                     if ((null == Y ? void 0 : Y.id) !== e) {
                         var t = ew(function() {
                             return eS(this, function(t) {
-                                return [2, hb({
+                                return [2, hI({
                                     method: "GET",
                                     url: "".concat(en.EnvironmentUrls.apiGatewayUrl, "/payments-gateway/v1/payment-sessions/").concat(e),
                                     config: {
@@ -16648,10 +16703,10 @@ function() {
                     }
                     return Y.request
                 },
-                hT = function(e) {
+                hN = function(e) {
                     if (V) return V;
-                    var t, r = null !== (Date.now() >= hd && hf(), t = hu(hw)) && void 0 !== t ? t : void 0,
-                        n = hI();
+                    var t, r = null !== (Date.now() >= hp && hh(), t = hc(hE)) && void 0 !== t ? t : void 0,
+                        n = hT();
                     return n ? (null == r ? void 0 : r.id) === n ? V = {
                         session: r,
                         wasCreated: !1
@@ -16664,12 +16719,12 @@ function() {
                     }
                 };
 
-            function hP() {
+            function hC() {
                 var e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
                 return function() {
                     var e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
                         t = eC((0, tp.useState)(function() {
-                            return hT(e)
+                            return hN(e)
                         }), 1)[0],
                         r = eC((0, tp.useState)(t.session), 2),
                         n = r[0],
@@ -16684,14 +16739,14 @@ function() {
                                     switch (a.label) {
                                         case 0:
                                             if (!e) return [3, 2];
-                                            return [4, hS(e)];
+                                            return [4, hM(e)];
                                         case 1:
                                             return r = a.sent(), [3, 3];
                                         case 2:
                                             r = void 0, a.label = 3;
                                         case 3:
                                             if (!(n = !(t = r))) return [3, 5];
-                                            return s(!0), [4, hE()];
+                                            return s(!0), [4, hP()];
                                         case 4:
                                             t = a.sent(), a.label = 5;
                                         case 5:
@@ -16699,17 +16754,17 @@ function() {
                                             return V = {
                                                 session: t,
                                                 wasCreated: n
-                                            }, hp(hw, t), i(t), [2]
+                                            }, hm(hE, t), i(t), [2]
                                     }
                                 })
                             })()
                         }, []);
                     return (0, tp.useEffect)(function() {
                         if (n) {
-                            hx(n) && u();
+                            hS(n) && u();
                             return
                         }
-                        u(hI())
+                        u(hT())
                     }, [u, n]), (0, tp.useMemo)(function() {
                         return {
                             paymentSession: n,
@@ -16718,7 +16773,7 @@ function() {
                     }, [n, o])
                 }(e).paymentSession
             }
-            var hM = function(e) {
+            var hA = function(e) {
                     var t = new URLSearchParams(e),
                         r = t.get("referralCode"),
                         n = t.get("referrerId");
@@ -16736,7 +16791,7 @@ function() {
                         kind: "none"
                     }
                 },
-                hN = function(e) {
+                hD = function(e) {
                     var t = e.isReferralRolloutEnabled,
                         r = e.subscribeButtonProps,
                         n = e.subscribePrice,
@@ -16745,12 +16800,12 @@ function() {
                         o = e.subscribeEligibleOffers,
                         s = (0, tp.useMemo)(function() {
                             var e;
-                            return hM(null != (e = null == ix ? void 0 : ix.location.search) ? e : "")
+                            return hA(null != (e = null == ix ? void 0 : ix.location.search) ? e : "")
                         }, []),
                         u = eC((0, tp.useState)("none" !== s.kind), 2),
                         l = u[0],
                         c = u[1];
-                    return "none" === s.kind ? null : (0, X.jsx)(f5, {
+                    return "none" === s.kind ? null : (0, X.jsx)(f6, {
                         invite: "invite" === s.kind ? s : void 0,
                         isReferralRolloutEnabled: t,
                         open: l,
@@ -16763,7 +16818,7 @@ function() {
                         onOpenChange: c
                     })
                 },
-                hC = function(e) {
+                hL = function(e) {
                     var t = e.title,
                         r = e.body,
                         n = e.equipText,
@@ -16806,7 +16861,7 @@ function() {
                         })]
                     })
                 },
-                hA = function(e) {
+                hR = function(e) {
                     var t = e.size,
                         r = e.variant,
                         n = (0, (0, J.useTranslation)().translate)("Label.Blackbird");
@@ -16840,12 +16895,12 @@ function() {
                         })]
                     })
                 },
-                hD = function(e) {
+                h_ = function(e) {
                     var t = e.eligibleOffers,
                         r = e.price,
                         n = e.periodType,
                         i = (0, J.useTranslation)().translate,
-                        a = fq(r),
+                        a = fY(r),
                         o = i("Description.BillingInfo", {
                             price: "<span class='text-heading-medium'>".concat((0, ax.escapeHtml)(a), "</span>"),
                             periodType: n
@@ -16877,7 +16932,7 @@ function() {
                         className: "text-body-large"
                     })
                 },
-                hL = {
+                hO = {
                     Neutral: "bg-shift-200",
                     Standard: "bg-shift-200",
                     Contrast: "bg-system-contrast",
@@ -16888,7 +16943,7 @@ function() {
                     OverMediaLight: "bg-[var(--light-mode-over-media-0)]",
                     OverMedia: "bg-over-media-0"
                 },
-                hR = {
+                hj = {
                     Neutral: "content-emphasis",
                     Standard: "content-emphasis",
                     Contrast: "content-inverse-emphasis",
@@ -16899,7 +16954,7 @@ function() {
                     OverMediaLight: "content-[var(--light-mode-content-emphasis)]",
                     OverMedia: "content-emphasis"
                 },
-                h_ = {
+                hU = {
                     Neutral: "content-emphasis",
                     Standard: "content-emphasis",
                     Contrast: "content-inverse-emphasis",
@@ -16910,7 +16965,7 @@ function() {
                     OverMediaLight: "content-[var(--light-mode-content-emphasis)]",
                     OverMedia: "content-emphasis"
                 },
-                hO = {
+                hk = {
                     Neutral: "stroke-none",
                     Standard: "stroke-none",
                     Contrast: "stroke-none",
@@ -16921,35 +16976,35 @@ function() {
                     OverMediaLight: "stroke-none",
                     OverMedia: "stroke-none"
                 },
-                hj = {
+                hB = {
                     Small: "height-600",
                     XSmall: "height-400"
                 },
-                hU = {
+                hz = {
                     Small: "padding-x-small",
                     XSmall: "padding-x-xsmall"
                 },
-                hk = {
+                hF = {
                     Small: "width-600",
                     XSmall: "width-400"
                 },
-                hB = {
+                hG = {
                     Small: "text-label-small",
                     XSmall: "text-caption-small"
                 },
-                hz = {
+                hH = {
                     Small: "padding-y-xsmall",
                     XSmall: "padding-y-none"
                 },
-                hF = {
+                hW = {
                     Small: "XSmall",
                     XSmall: "XSmall"
                 },
-                hG = {
+                hq = {
                     Pill: "radius-circle",
                     Box: "radius-small"
                 },
-                hH = th().forwardRef(function(e, t) {
+                hY = th().forwardRef(function(e, t) {
                     var r = tL([e, t]),
                         n = r[0],
                         i = r.slice(1),
@@ -16970,59 +17025,59 @@ function() {
                     l && (y = "Leading" === d ? "padding-right-xxsmall" : "padding-left-xxsmall");
                     var b = l && th().createElement(i0, {
                         name: l,
-                        size: hF[p],
-                        className: h_[u]
+                        size: hW[p],
+                        className: hU[u]
                     });
                     return th().createElement("div", eE(eI({
                         ref: v
                     }, m), {
-                        className: iD("foundation-web-badge flex items-center select-none gap-[var(--size-150)]", hG[void 0 === h ? "Pill" : h], hj[p], g ? [hk[p], "justify-center"] : ["width-[fit-content]", hU[p]], hL[u], hR[u], hO[u], a)
+                        className: iD("foundation-web-badge flex items-center select-none gap-[var(--size-150)]", hq[void 0 === h ? "Pill" : h], hB[p], g ? [hF[p], "justify-center"] : ["width-[fit-content]", hz[p]], hO[u], hj[u], hk[u], a)
                     }), "Leading" === d && b, o && th().createElement("span", {
-                        className: iD("text-no-wrap text-truncate-split", hB[p], hz[p], y, hR[u])
+                        className: iD("text-no-wrap text-truncate-split", hG[p], hH[p], y, hj[u])
                     }, o), "Trailing" === d && b)
                 });
-            hH.displayName = "Badge";
-            var hW = {
+            hY.displayName = "Badge";
+            var hV = {
                     XSmall: "size-400",
                     Small: "size-500",
                     Medium: "size-600"
                 },
-                hq = {
+                hQ = {
                     XSmall: "size-150",
                     Small: "size-200",
                     Medium: "size-250"
                 },
-                hY = {
+                hX = {
                     XSmall: "size-1200",
                     Small: "size-1400",
                     Medium: "size-1600"
                 },
-                hV = {
+                hK = {
                     XSmall: "text-title-small",
                     Small: "text-title-small",
                     Medium: "text-title-medium"
                 },
-                hQ = {
+                hZ = {
                     XSmall: void 0,
                     Small: "padding-top-xxsmall",
                     Medium: "padding-y-xxsmall"
                 },
-                hX = {
+                hJ = {
                     XSmall: "text-body-small",
                     Small: "text-body-small",
                     Medium: "text-body-medium"
                 },
-                hK = {
+                h$ = {
                     XSmall: "padding-medium",
                     Small: "padding-large",
                     Medium: "padding-xlarge"
                 },
-                hZ = {
+                h0 = {
                     XSmall: "Small",
                     Small: "Medium",
                     Medium: "Large"
                 },
-                hJ = (0, tp.forwardRef)(function(e, t) {
+                h1 = (0, tp.forwardRef)(function(e, t) {
                     var r = e.layout,
                         n = e.size,
                         i = e.type,
@@ -17038,7 +17093,7 @@ function() {
                         h = void 0 !== p && p,
                         m = (0, tp.useMemo)(function() {
                             return o && th().createElement("div", {
-                                className: iD(hV[n], hQ[n], "content-emphasis text-align-x-start", "clip [display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical]")
+                                className: iD(hK[n], hZ[n], "content-emphasis text-align-x-start", "clip [display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical]")
                             }, o)
                         }, [o, n]),
                         v = (0, tp.useMemo)(function() {
@@ -17048,13 +17103,13 @@ function() {
                         }, [c]),
                         g = (0, tp.useMemo)(function() {
                             return s && th().createElement("div", {
-                                className: iD(hX[n], "content-default text-align-x-start")
+                                className: iD(hJ[n], "content-default text-align-x-start")
                             }, s)
                         }, [s, n]),
                         y = (0, tp.useMemo)(function() {
                             return l && th().createElement(i0, {
                                 name: l,
-                                size: hZ[n]
+                                size: h0[n]
                             })
                         }, [l, n]),
                         b = (0, tp.useMemo)(function() {
@@ -17062,19 +17117,19 @@ function() {
                                 case "Checkmark":
                                     return d && th().createElement(i0, {
                                         name: "icon-filled-check",
-                                        size: hZ[n]
+                                        size: h0[n]
                                     });
                                 case "Checkbox":
                                     return th().createElement("div", {
-                                        className: iD(hW[n], "flex items-center justify-center radius-small padding-none content-default", d ? "stroke-none" : "stroke-standard stroke-emphasis", d ? "bg-system-contrast" : "bg-none")
+                                        className: iD(hV[n], "flex items-center justify-center radius-small padding-none content-default", d ? "stroke-none" : "stroke-standard stroke-emphasis", d ? "bg-system-contrast" : "bg-none")
                                     }, d && th().createElement("div", {
-                                        className: iD(hW[n], "content-inverse-emphasis icon icon-filled-check")
+                                        className: iD(hV[n], "content-inverse-emphasis icon icon-filled-check")
                                     }));
                                 case "Radio":
                                     return th().createElement("div", {
-                                        className: iD(hW[n], "radius-circle flex items-center justify-center stroke-emphasis stroke-standard", d ? "bg-system-contrast" : "bg-none")
+                                        className: iD(hV[n], "radius-circle flex items-center justify-center stroke-emphasis stroke-standard", d ? "bg-system-contrast" : "bg-none")
                                     }, d && th().createElement("div", {
-                                        className: iD("radius-circle bg-inverse-action-sub-emphasis", hq[n])
+                                        className: iD("radius-circle bg-inverse-action-sub-emphasis", hQ[n])
                                     }));
                                 default:
                                     return console.error("Invalid OptionSelector type ".concat(i)), null
@@ -17082,12 +17137,12 @@ function() {
                         }, [i, n, d]),
                         w = (0, tp.useMemo)(function() {
                             return u && th().createElement("div", {
-                                className: iD(hY[n], "flex items-center justify-center clip shrink-0")
+                                className: iD(hX[n], "flex items-center justify-center clip shrink-0")
                             }, u)
                         }, [u, n]),
                         x = (0, tp.useMemo)(function() {
                             var e = !h && th().createElement("div", {
-                                className: hW[n]
+                                className: hV[n]
                             }, b);
                             switch (r) {
                                 case "Horizontal":
@@ -17118,7 +17173,7 @@ function() {
                         }, [r, w, y, m, g, b, n, v, h]);
                     return th().createElement("button", {
                         type: "button",
-                        className: iD("bg-none width-full radius-medium stroke-standard", i1, d ? "stroke-system-contrast" : "stroke-emphasis", hK[n], a ? cS : "cursor-pointer"),
+                        className: iD("bg-none width-full radius-medium stroke-standard", i1, d ? "stroke-system-contrast" : "stroke-emphasis", h$[n], a ? cS : "cursor-pointer"),
                         disabled: a,
                         ref: t,
                         onClick: function() {
@@ -17126,8 +17181,8 @@ function() {
                         }
                     }, th().createElement(i2, null), x)
                 });
-            hJ.displayName = "OptionSelector";
-            var h$ = function(e, t) {
+            h1.displayName = "OptionSelector";
+            var h2 = function(e, t) {
                     switch (e) {
                         case 1:
                             return t("Label.BillingPeriodMonthly");
@@ -17144,7 +17199,7 @@ function() {
                             })
                     }
                 },
-                h0 = function(e) {
+                h4 = function(e) {
                     var t, r = e.option,
                         n = e.isSelected,
                         i = e.isBestValue,
@@ -17181,8 +17236,8 @@ function() {
                                 className: "gap-xsmall flex flex-row items-center",
                                 children: [(0, X.jsx)("span", {
                                     className: "text-title-medium content-emphasis",
-                                    children: h$(r.months, o)
-                                }), i && (0, X.jsx)(hH, {
+                                    children: h2(r.months, o)
+                                }), i && (0, X.jsx)(hY, {
                                     label: o("Label.BestValue"),
                                     size: "XSmall",
                                     variant: "Neutral"
@@ -17204,7 +17259,7 @@ function() {
                     });
                     return (0, X.jsx)("div", {
                         "data-testid": "billing-period-option-".concat(r.productId),
-                        children: (0, X.jsx)(hJ, {
+                        children: (0, X.jsx)(h1, {
                             hideSelectedIndicator: !0,
                             isSelected: n,
                             label: void 0,
@@ -17216,17 +17271,17 @@ function() {
                         })
                     })
                 },
-                h1 = [],
-                h2 = !1,
-                h4 = !1;
+                h3 = [],
+                h5 = !1,
+                h6 = !1;
 
-            function h3() {
+            function h8() {
                 var e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
                     t = !0,
                     r = !1,
                     n = void 0;
                 try {
-                    for (var i, a = h1[Symbol.iterator](); !(t = (i = a.next()).done); t = !0)(0, i.value)(e)
+                    for (var i, a = h3[Symbol.iterator](); !(t = (i = a.next()).done); t = !0)(0, i.value)(e)
                 } catch (e) {
                     r = !0, n = e
                 } finally {
@@ -17237,7 +17292,7 @@ function() {
                     }
                 }
             }
-            var h5 = {
+            var h7 = {
                     featureName: "SubscriptionsCommon",
                     team: "Economy > Payments & Fraud > Subscriptions",
                     features: {
@@ -17261,8 +17316,8 @@ function() {
                         }
                     }
                 },
-                h6 = sn(h5.featureName),
-                h8 = function(e, t) {
+                h9 = sn(h7.featureName),
+                me = function(e, t) {
                     var r, n, i = null != (r = t.flushIntervalMs) ? r : 5e3;
 
                     function a(e, r) {
@@ -17328,7 +17383,7 @@ function() {
                                     }),
                                     i = BigInt(1),
                                     a = "u" > typeof crypto && "function" == typeof crypto.randomUUID ? crypto.randomUUID() : "web-telemetry-".concat(Date.now(), "-").concat(Math.random().toString(16).slice(2));
-                                e || h4 || "u" > typeof document && "hidden" === document.visibilityState ? oy("/v1/events/optimized", o3([o2([], n.map(o0), r, i, a)]).buffer) : ob("/v1/events/optimized", o3([o2([], n.map(o0), r, i, a)]))
+                                e || h6 || "u" > typeof document && "hidden" === document.visibilityState ? oy("/v1/events/optimized", o3([o2([], n.map(o0), r, i, a)]).buffer) : ob("/v1/events/optimized", o3([o2([], n.map(o0), r, i, a)]))
                             }(t)
                         } catch (t) {
                             a("@rbx/web-telemetry: failed to send histograms: ".concat(String(t)), {
@@ -17336,11 +17391,11 @@ function() {
                             })
                         }
                     }
-                    return h1.push(s), h2 || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
-                            "hidden" === document.visibilityState && h3()
+                    return h3.push(s), h5 || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
+                            "hidden" === document.visibilityState && h8()
                         }), "u" > typeof window && window.addEventListener("beforeunload", function() {
-                            h4 = !0, h3()
-                        }), h2 = !0),
+                            h6 = !0, h8()
+                        }), h5 = !0),
                         function(t, r, u) {
                             var l, c = "".concat(e, "_").concat(t);
                             if (! function(e, t) {
@@ -17403,16 +17458,16 @@ function() {
                                     }, i))
                                 }()
                         }
-                }(h5.featureName, {}),
-                h7 = pR(h5, {
-                    publish: h6
+                }(h7.featureName, {}),
+                mt = pO(h7, {
+                    publish: h9
                 }).trackCounter,
-                h9 = p0.ENUM_PURCHASE_EVENT_TYPE,
-                me = p0.ENUM_VIEW_MESSAGE,
-                mt = function(e, t, r, n) {
+                mr = p2.ENUM_PURCHASE_EVENT_TYPE,
+                mn = p2.ENUM_VIEW_MESSAGE,
+                mi = function(e, t, r, n) {
                     var i = e.analyticsContext,
                         a = e.paymentSessionId;
-                    p0.sendUserPurchaseFlowEvent({
+                    p2.sendUserPurchaseFlowEvent({
                         triggerContext: i.triggeringContext,
                         isMidPurchaseStep: !1,
                         viewName: i.viewName,
@@ -17423,48 +17478,48 @@ function() {
                         }) : n
                     })
                 },
-                mr = function(e) {
+                ma = function(e) {
                     return {
                         productId: e.productId,
                         months: String(e.months)
                     }
                 },
-                mn = function(e, t) {
+                mo = function(e, t) {
                     var r = t.map(function(e) {
                         return e.months
                     }).sort(function(e, t) {
                         return e - t
                     }).join(",");
-                    mt(e, h9.VIEW_SHOWN, me.ROBLOX_PLUS_BILLING_PERIOD_SHEET_OPENED, {
+                    mi(e, mr.VIEW_SHOWN, mn.ROBLOX_PLUS_BILLING_PERIOD_SHEET_OPENED, {
                         termMonths: r
-                    }), h7("BillingPeriodSheetShown", {
+                    }), mt("BillingPeriodSheetShown", {
                         viewName: e.analyticsContext.viewName,
                         termMonths: r
                     })
                 },
-                mi = function(e, t) {
-                    mt(e, h9.USER_INPUT, me.ROBLOX_PLUS_BILLING_PERIOD_SELECTED, mr(t)), h7("BillingPeriodOptionSelected", {
+                ms = function(e, t) {
+                    mi(e, mr.USER_INPUT, mn.ROBLOX_PLUS_BILLING_PERIOD_SELECTED, ma(t)), mt("BillingPeriodOptionSelected", {
                         viewName: e.analyticsContext.viewName,
                         months: String(t.months)
                     })
                 },
-                ma = function(e, t) {
+                mu = function(e, t) {
                     var r = void 0 !== t.freeTrialEndDate;
-                    mt(e, h9.USER_INPUT, r ? me.ROBLOX_PLUS_FREE_TRIAL : me.ROBLOX_PLUS_SUBSCRIBE, eE(eI({}, mr(t)), {
+                    mi(e, mr.USER_INPUT, r ? mn.ROBLOX_PLUS_FREE_TRIAL : mn.ROBLOX_PLUS_SUBSCRIBE, eE(eI({}, ma(t)), {
                         isFreeTrial: String(r)
-                    })), h7("BillingPeriodSubscribeClick", {
+                    })), mt("BillingPeriodSubscribeClick", {
                         viewName: e.analyticsContext.viewName,
                         months: String(t.months),
                         isFreeTrial: String(r)
                     })
                 },
-                mo = function(e, t) {
-                    mt(e, h9.USER_INPUT, me.ROBLOX_PLUS_BILLING_PERIOD_SHEET_DISMISSED, mr(t)), h7("BillingPeriodSheetDismissed", {
+                ml = function(e, t) {
+                    mi(e, mr.USER_INPUT, mn.ROBLOX_PLUS_BILLING_PERIOD_SHEET_DISMISSED, ma(t)), mt("BillingPeriodSheetDismissed", {
                         viewName: e.analyticsContext.viewName,
                         months: String(t.months)
                     })
                 },
-                ms = [{
+                mc = [{
                     opening: "linkStart",
                     closing: "linkEnd",
                     render: function(e) {
@@ -17477,7 +17532,7 @@ function() {
                         })
                     }
                 }],
-                mu = function(e) {
+                md = function(e) {
                     var t, r = e.isOpen,
                         n = e.onOpenChange,
                         i = e.options,
@@ -17509,7 +17564,7 @@ function() {
                         if (!r) {
                             g.current = !1;
                             return
-                        }!g.current && 0 !== i.length && s && (g.current = !0, mn({
+                        }!g.current && 0 !== i.length && s && (g.current = !0, mo({
                             analyticsContext: a,
                             paymentSessionId: s
                         }, i))
@@ -17531,7 +17586,7 @@ function() {
                                 periodType: E
                             }
                         }, n9) : null,
-                        T = void 0 === x ? cE(p, "Description.SubscriptionLegalBillingCycle", ms) : S ? cE(p, "Description.SubscriptionFreeTrialLegalV2", ms, {
+                        T = void 0 === x ? cE(p, "Description.SubscriptionLegalBillingCycle", mc) : S ? cE(p, "Description.SubscriptionFreeTrialLegalV2", mc, {
                             date: x.toLocaleDateString(void 0, {
                                 year: "numeric",
                                 month: "long",
@@ -17540,7 +17595,7 @@ function() {
                             trialDuration: String(S.trialDuration),
                             trialPeriodLabel: p(S.trialPeriodKey),
                             billingPeriodLabel: p(S.billingPeriodKey)
-                        }) : cE(p, "Description.SubscriptionFreeTrialLegal", ms, {
+                        }) : cE(p, "Description.SubscriptionFreeTrialLegal", mc, {
                             date: x.toLocaleDateString(void 0, {
                                 year: "numeric",
                                 month: "long",
@@ -17550,7 +17605,7 @@ function() {
                     return (0, X.jsx)(fy, {
                         open: r,
                         onOpenChange: function(e) {
-                            e || mo(w, b), n(e)
+                            e || ml(w, b), n(e)
                         },
                         children: (0, X.jsxs)(fb, {
                             centerSheetSize: "Medium",
@@ -17567,12 +17622,12 @@ function() {
                                 }), (0, X.jsx)("div", {
                                     className: "gap-y-medium flex flex-col",
                                     children: i.map(function(e) {
-                                        return (0, X.jsx)(h0, {
+                                        return (0, X.jsx)(h4, {
                                             isBestValue: e.productId === y,
                                             isSelected: e.productId === b.productId,
                                             option: e,
                                             onSelect: function() {
-                                                e.productId !== b.productId && mi(w, e), v(e.productId), null == c || c(e)
+                                                e.productId !== b.productId && ms(w, e), v(e.productId), null == c || c(e)
                                             }
                                         }, e.productId)
                                     })
@@ -17580,7 +17635,7 @@ function() {
                             }), (0, X.jsx)(fI, {
                                 children: (0, X.jsxs)("div", {
                                     className: "gap-y-medium flex flex-col",
-                                    children: [(0, X.jsx)(fZ, {
+                                    children: [(0, X.jsx)(fJ, {
                                         className: "width-full",
                                         deviceMeta: o,
                                         isDisabled: void 0 !== l && l,
@@ -17590,7 +17645,7 @@ function() {
                                         referrerId: u,
                                         size: "Medium",
                                         trackSubscriptionButtonClick: function() {
-                                            ma(w, b), null == d || d(b)
+                                            mu(w, b), null == d || d(b)
                                         },
                                         onMobilePurchaseInitiated: f,
                                         children: p(void 0 === x ? "Action.Subscribe" : "Action.TryItForFree")
@@ -17604,16 +17659,16 @@ function() {
                         })
                     })
                 },
-                ml = {
+                mf = {
                     Small: "padding-xsmall",
                     Medium: "padding-small",
                     Large: "padding-small"
                 },
-                mc = {
+                mp = {
                     Utility: "bg-action-link",
                     OverMedia: "bg-over-media-100"
                 },
-                md = function(e) {
+                mh = function(e) {
                     var t = e.variant,
                         r = e.size,
                         n = e.isCircular,
@@ -17621,13 +17676,13 @@ function() {
                         a = tA(e, ["variant", "size", "isCircular", "className"]);
                     return th().createElement("button", eI({
                         type: "button",
-                        className: iD("foundation-web-close-affordance flex stroke-none bg-none cursor-pointer", i_, mc[t], ml[r], n && "radius-circle", i)
+                        className: iD("foundation-web-close-affordance flex stroke-none bg-none cursor-pointer", i_, mp[t], mf[r], n && "radius-circle", i)
                     }, a), th().createElement(iO, null), th().createElement(iR, {
                         name: "icon-regular-x",
                         size: r
                     }))
                 },
-                mf = (0, tp.createContext)({
+                mm = (0, tp.createContext)({
                     size: "Medium",
                     isModal: !0,
                     hasCloseAffordance: !1,
@@ -17636,27 +17691,27 @@ function() {
                     hasDescription: !1,
                     type: "Default"
                 }),
-                mp = function() {
-                    var e = (0, tp.useContext)(mf);
+                mv = function() {
+                    var e = (0, tp.useContext)(mm);
                     if (!e) throw Error("Dialog components must be used within a Dialog");
                     return e
                 },
-                mh = {
+                mg = {
                     Small: "padding-x-large",
                     Medium: "padding-x-xlarge",
                     Large: "padding-x-xlarge"
                 },
-                mm = {
+                my = {
                     Small: "padding-top-large",
                     Medium: "padding-top-xlarge",
                     Large: "padding-top-xlarge"
                 },
-                mv = {
+                mb = {
                     Small: "padding-bottom-large",
                     Medium: "padding-bottom-xlarge",
                     Large: "padding-bottom-xlarge"
                 },
-                mg = function(e) {
+                mw = function(e) {
                     var t = e.open,
                         r = e.onOpenChange,
                         n = e.children,
@@ -17692,15 +17747,15 @@ function() {
                                 pointerEvents: "unset"
                             })
                         }, 0)
-                    }, [g, t]), th().createElement(mf.Provider, {
+                    }, [g, t]), th().createElement(mm.Provider, {
                         value: y
                     }, th().createElement(dz, {
                         open: t,
                         onOpenChange: r
                     }, n))
                 };
-            mg.displayName = "Dialog";
-            var my = function(e) {
+            mw.displayName = "Dialog";
+            var mx = function(e) {
                 var t = e.children,
                     r = e.className,
                     n = e.style,
@@ -17708,7 +17763,7 @@ function() {
                     a = e.overlayStyle,
                     o = e.onOpenAutoFocus,
                     s = tA(e, ["children", "className", "style", "overlayClassName", "overlayStyle", "onOpenAutoFocus"]),
-                    u = mp(),
+                    u = mv(),
                     l = u.size,
                     c = u.isModal,
                     d = u.hasCloseAffordance,
@@ -17730,29 +17785,29 @@ function() {
                     className: "absolute foundation-web-dialog-close-container"
                 }, th().createElement(d6, {
                     asChild: !0
-                }, th().createElement(md, {
+                }, th().createElement(mh, {
                     variant: "OverMedia",
                     size: l,
                     isCircular: !0,
                     "aria-label": f
                 }))), t)))
             };
-            my.displayName = "DialogContent";
-            var mb = function(e) {
+            mx.displayName = "DialogContent";
+            var mI = function(e) {
                 var t = e.children,
                     r = e.className,
                     n = tA(e, ["children", "className"]),
-                    i = mp(),
+                    i = mv(),
                     a = i.size,
                     o = i.hasMarginTop,
                     s = i.hasMarginBottom,
-                    u = iD(mh[a], o && mm[a], s && mv[a], r);
+                    u = iD(mg[a], o && my[a], s && mb[a], r);
                 return th().createElement("div", eI({
                     className: u
                 }, n), t)
             };
-            mb.displayName = "DialogBody";
-            var mw = function(e) {
+            mI.displayName = "DialogBody";
+            var mE = function(e) {
                 var t = e.children,
                     r = e.className,
                     n = e.hidden,
@@ -17762,25 +17817,25 @@ function() {
                     }, i), t);
                 return n ? th().createElement(fh, null, a) : a
             };
-            mw.displayName = "DialogTitle";
-            var mx = function(e) {
+            mE.displayName = "DialogTitle";
+            var mS = function(e) {
                 var t = e.children,
                     r = e.className,
                     n = tA(e, ["children", "className"]),
-                    i = mp().size,
-                    a = iD(mh[i], mv[i], r);
+                    i = mv().size,
+                    a = iD(mg[i], mb[i], r);
                 return th().createElement("div", eI({
                     className: a
                 }, n), t)
             };
-            mx.displayName = "DialogFooter";
-            var mI = function(e) {
+            mS.displayName = "DialogFooter";
+            var mT = function(e) {
                     var t = e.open,
                         r = e.onOpenChange,
                         n = e.title,
                         i = e.body,
                         a = (0, J.useTranslation)().translate;
-                    return (0, X.jsx)(mg, {
+                    return (0, X.jsx)(mw, {
                         closeLabel: a("Action.Close"),
                         hasCloseAffordance: !0,
                         isModal: !0,
@@ -17788,22 +17843,22 @@ function() {
                         size: "Small",
                         type: "Default",
                         onOpenChange: r,
-                        children: (0, X.jsxs)(my, {
+                        children: (0, X.jsxs)(mx, {
                             className: "stroke-standard stroke-default flex flex-col items-start",
                             style: {
                                 width: "100%",
                                 maxWidth: 320
                             },
-                            children: [(0, X.jsxs)(mb, {
+                            children: [(0, X.jsxs)(mI, {
                                 className: "width-full gap-small padding-top-medium padding-x-xlarge padding-bottom-large flex flex-col items-start",
-                                children: [(0, X.jsx)(mw, {
+                                children: [(0, X.jsx)(mE, {
                                     className: "margin-none text-heading-small content-emphasis text-align-x-start",
                                     children: n
                                 }), (0, X.jsx)("p", {
                                     className: "margin-none text-body-medium content-default text-align-x-start whitespace-pre-line",
                                     children: i
                                 })]
-                            }), (0, X.jsx)(mx, {
+                            }), (0, X.jsx)(mS, {
                                 className: "width-full",
                                 children: (0, X.jsx)(iZ, {
                                     className: "width-full",
@@ -17818,40 +17873,40 @@ function() {
                         })
                     })
                 },
-                mE = r(611),
-                mS = r.n(mE);
+                mP = r(611),
+                mM = r.n(mP);
 
-            function mT() {}
-            var mP = (0, tp.createContext)({
+            function mN() {}
+            var mC = (0, tp.createContext)({
                     itemCount: 0,
                     currentPage: -1,
                     canNext: !1,
                     canPrev: !1,
                     allVisible: !0,
-                    goTo: mT,
-                    next: mT,
-                    prev: mT,
+                    goTo: mN,
+                    next: mN,
+                    prev: mN,
                     registerItem: function() {
-                        return mT
+                        return mN
                     }
                 }),
-                mM = (0, tp.createContext)(null),
-                mN = 0,
-                mC = {
+                mA = (0, tp.createContext)(null),
+                mD = 0,
+                mL = {
                     position: "absolute",
                     top: "50%",
                     left: 0,
                     transform: "translateY(-50%)",
                     zIndex: 10
                 },
-                mA = {
+                mR = {
                     position: "absolute",
                     top: "50%",
                     right: 0,
                     transform: "translateY(-50%)",
                     zIndex: 10
                 },
-                mD = {
+                m_ = {
                     borderRadius: "9999px",
                     border: "none",
                     padding: 0,
@@ -17859,10 +17914,10 @@ function() {
                     transition: "opacity var(--time-100) var(--ease-linear)"
                 };
 
-            function mL(e, t) {
+            function mO(e, t) {
                 return "Page ".concat(String(e + 1), " of ").concat(String(t))
             }
-            var mR = Object.assign(function(e) {
+            var mj = Object.assign(function(e) {
                     var t, r, n = e.children,
                         i = e.className,
                         a = e.ariaLabel,
@@ -17955,13 +18010,13 @@ function() {
                             registerItem: E
                         }
                     }, [b, y, g, m, w, p, x, I, E]);
-                    return (0, X.jsx)(mP.Provider, {
+                    return (0, X.jsx)(mC.Provider, {
                         value: S,
-                        children: (0, X.jsx)(mM.Provider, {
+                        children: (0, X.jsx)(mA.Provider, {
                             value: o,
                             children: (0, X.jsx)("div", {
                                 "aria-label": a,
-                                className: mS()("relative min-width-0 clip-x", i),
+                                className: mM()("relative min-width-0 clip-x", i),
                                 "data-testid": "carousel-root",
                                 role: null != a ? "region" : void 0,
                                 children: n
@@ -17974,13 +18029,13 @@ function() {
                             r = e.children,
                             n = e.gap,
                             i = tA(e, ["className", "children", "gap"]),
-                            a = (0, tp.useContext)(mM),
+                            a = (0, tp.useContext)(mA),
                             o = (0, tp.useCallback)(function(e) {
                                 null != a && (a.current = e)
                             }, [a]);
                         return (0, X.jsx)("div", eE(eI({
                             ref: o,
-                            className: mS()("flex flex-row min-width-0 width-full scroll-x", "large" === (void 0 === n ? "medium" : n) ? "gap-large" : "gap-medium", t),
+                            className: mM()("flex flex-row min-width-0 width-full scroll-x", "large" === (void 0 === n ? "medium" : n) ? "gap-large" : "gap-medium", t),
                             "data-testid": "carousel-track",
                             style: {
                                 scrollSnapType: "x mandatory",
@@ -17995,15 +18050,15 @@ function() {
                         var t = e.className,
                             r = e.children,
                             n = tA(e, ["className", "children"]),
-                            i = (0, tp.useContext)(mP).registerItem,
+                            i = (0, tp.useContext)(mC).registerItem,
                             a = (0, tp.useRef)(null),
                             o = (0, tp.useRef)("");
-                        return "" === o.current && (mN += 1, o.current = "carousel-item-".concat(String(mN))), (0, tp.useEffect)(function() {
+                        return "" === o.current && (mD += 1, o.current = "carousel-item-".concat(String(mD))), (0, tp.useEffect)(function() {
                             var e = a.current;
                             if (null != e) return i(o.current, e)
                         }, [i]), (0, X.jsx)("div", eE(eI({
                             ref: a,
-                            className: mS()("carousel-item shrink-0", t),
+                            className: mM()("carousel-item shrink-0", t),
                             style: {
                                 scrollSnapAlign: "start"
                             }
@@ -18014,50 +18069,50 @@ function() {
                     PrevButton: function(e) {
                         var t = e.ariaLabel,
                             r = e.className,
-                            n = (0, tp.useContext)(mP),
+                            n = (0, tp.useContext)(mC),
                             i = n.canPrev,
                             a = n.prev;
                         return i ? (0, X.jsx)(aq, {
                             ariaLabel: t,
-                            className: mS()(r),
+                            className: mM()(r),
                             "data-testid": "carousel-prev-button",
                             icon: "icon-filled-chevron-large-left",
                             isCircular: !0,
                             onClick: a,
                             size: "Medium",
-                            style: mC,
+                            style: mL,
                             variant: "OverMedia"
                         }) : null
                     },
                     NextButton: function(e) {
                         var t = e.ariaLabel,
                             r = e.className,
-                            n = (0, tp.useContext)(mP),
+                            n = (0, tp.useContext)(mC),
                             i = n.canNext,
                             a = n.next;
                         return i ? (0, X.jsx)(aq, {
                             ariaLabel: t,
-                            className: mS()(r),
+                            className: mM()(r),
                             "data-testid": "carousel-next-button",
                             icon: "icon-filled-chevron-large-right",
                             isCircular: !0,
                             onClick: a,
                             size: "Medium",
-                            style: mA,
+                            style: mR,
                             variant: "OverMedia"
                         }) : null
                     },
                     Indicator: function(e) {
                         var t = e.className,
                             r = e.formatDotLabel,
-                            n = void 0 === r ? mL : r,
-                            i = (0, tp.useContext)(mP),
+                            n = void 0 === r ? mO : r,
+                            i = (0, tp.useContext)(mC),
                             a = i.itemCount,
                             o = i.currentPage,
                             s = i.allVisible,
                             u = i.goTo;
                         return a <= 1 || s ? null : (0, X.jsx)("div", {
-                            className: mS()("flex flex-row items-center justify-center gap-small", t),
+                            className: mM()("flex flex-row items-center justify-center gap-small", t),
                             "data-testid": "carousel-indicator",
                             role: "tablist",
                             children: Array.from({
@@ -18073,7 +18128,7 @@ function() {
                                         u(t)
                                     },
                                     role: "tab",
-                                    style: eE(eI({}, mD), {
+                                    style: eE(eI({}, m_), {
                                         opacity: r ? 1 : .22
                                     }),
                                     type: "button"
@@ -18082,7 +18137,7 @@ function() {
                         })
                     }
                 }),
-                m_ = function(e, t) {
+                mU = function(e, t) {
                     var r = (0, J.useTranslation)().intl;
                     return (0, tp.useMemo)(function() {
                         if (e) return r.n(al(e), eI({
@@ -18091,7 +18146,7 @@ function() {
                         }, t))
                     }, [r, e, t])
                 },
-                mO = function(e) {
+                mk = function(e) {
                     var t = e.icon,
                         r = e.text;
                     return (0, X.jsxs)("div", {
@@ -18105,7 +18160,7 @@ function() {
                         })]
                     })
                 },
-                mj = function(e) {
+                mB = function(e) {
                     var t = e.product,
                         r = e.buttonProps,
                         n = e.trackSubscribeClick,
@@ -18113,8 +18168,8 @@ function() {
                         a = i.translate,
                         o = i.intl,
                         s = af(t),
-                        u = m_(t.localizedPrice),
-                        l = m_(t.localizedStrikethroughPrice);
+                        u = mU(t.localizedPrice),
+                        l = mU(t.localizedStrikethroughPrice);
                     return (0, X.jsxs)("div", {
                         className: "bg-surface-100 padding-medium radius-large gap-y-small height-full flex flex-col",
                         "data-testid": "plus-bundle-card-".concat(t.productKey.id),
@@ -18139,21 +18194,21 @@ function() {
                             className: "gap-y-large flex flex-col",
                             children: [(0, X.jsxs)("div", {
                                 className: "gap-y-small padding-top-small flex flex-col",
-                                children: [(0, X.jsx)(mO, {
+                                children: [(0, X.jsx)(mk, {
                                     icon: "icon-regular-roblox-plus",
                                     text: a("Description.Benefit.AllPlus.V2")
-                                }), (0, X.jsx)(mO, {
+                                }), (0, X.jsx)(mk, {
                                     icon: "icon-regular-robux",
                                     text: a("Description.Benefit.RobuxAllowance", {
                                         amount: o.n(s)
                                     })
-                                }), l && (0, X.jsx)(mO, {
+                                }), l && (0, X.jsx)(mk, {
                                     icon: "icon-regular-pig",
                                     text: a("Description.Benefit.BetterValue.V2", {
                                         oldAmount: l
                                     })
                                 })]
-                            }), (0, X.jsx)(fZ, eE(eI({}, r), {
+                            }), (0, X.jsx)(fJ, eE(eI({}, r), {
                                 className: "width-full",
                                 productId: t.productKey.id,
                                 productType: t.productKey.type,
@@ -18169,7 +18224,7 @@ function() {
                         })]
                     })
                 },
-                mU = function(e) {
+                mz = function(e) {
                     var t = e.bundles,
                         r = e.buttonProps,
                         n = e.trackSubscribeClick,
@@ -18188,22 +18243,22 @@ function() {
                                 className: "text-body-medium content-default",
                                 children: i("Description.GetRobuxEveryMonth")
                             })]
-                        }), (0, X.jsxs)(mR, {
+                        }), (0, X.jsxs)(mj, {
                             ariaLabel: a,
                             className: "margin-x-[calc(var(--padding-xxlarge)*-1)] large:margin-x-none self-stretch",
                             children: [(0, X.jsx)("div", {
                                 className: o,
-                                children: (0, X.jsx)(mR.PrevButton, {
+                                children: (0, X.jsx)(mj.PrevButton, {
                                     ariaLabel: "Previous bundle",
                                     className: "medium:flex hidden"
                                 })
-                            }), (0, X.jsx)(mR.Track, {
+                            }), (0, X.jsx)(mj.Track, {
                                 className: "padding-x-xxlarge large:padding-x-none large:[scroll-padding-inline:0] [scroll-padding-inline:var(--padding-xxlarge)]",
                                 gap: "large",
                                 children: t.map(function(e) {
-                                    return (0, X.jsx)(mR.Item, {
+                                    return (0, X.jsx)(mj.Item, {
                                         className: "width-[313px] medium:width-[240px] flex flex-col",
-                                        children: (0, X.jsx)(mj, {
+                                        children: (0, X.jsx)(mB, {
                                             buttonProps: r,
                                             product: e,
                                             trackSubscribeClick: n
@@ -18212,52 +18267,52 @@ function() {
                                 })
                             }), (0, X.jsx)("div", {
                                 className: o,
-                                children: (0, X.jsx)(mR.NextButton, {
+                                children: (0, X.jsx)(mj.NextButton, {
                                     ariaLabel: "Next bundle",
                                     className: "medium:flex hidden"
                                 })
-                            }), (0, X.jsx)(mR.Indicator, {
+                            }), (0, X.jsx)(mj.Indicator, {
                                 className: "padding-top-medium medium:hidden"
                             })]
                         })]
                     })
                 },
-                mk = {
+                mF = {
                     Comfortable: "padding-xlarge",
                     Default: "padding-large",
                     Compact: "padding-medium"
                 },
-                mB = {
+                mG = {
                     Comfortable: "gap-large",
                     Default: "gap-large",
                     Compact: "gap-medium"
                 },
-                mz = {
+                mH = {
                     Comfortable: "text-heading-medium",
                     Default: "text-heading-medium",
                     Compact: "text-heading-small"
                 },
-                mF = {
+                mW = {
                     Comfortable: "radius-large",
                     Default: "radius-large",
                     Compact: "radius-medium"
                 },
-                mG = {
+                mq = {
                     Comfortable: "max-width-[480px]",
                     Default: "max-width-[320px]",
                     Compact: "max-width-[280px]"
                 },
-                mH = {
+                mY = {
                     Comfortable: "min-height-[calc(var(--size-2700)*2)]",
                     Default: "min-height-[calc(var(--size-2600)*2)]",
                     Compact: "min-height-[calc(var(--size-2300)*2)]"
                 },
-                mW = {
+                mV = {
                     Comfortable: "gap-small",
                     Default: "gap-small",
                     Compact: "gap-[var(--size-150)]"
                 },
-                mq = (0, tp.forwardRef)(function(e, t) {
+                mQ = (0, tp.forwardRef)(function(e, t) {
                     var r = tL([e, t]),
                         n = r[0],
                         i = r.slice(1),
@@ -18276,28 +18331,28 @@ function() {
                         g = n.className,
                         y = tA(n, ["title", "description", "eyebrow", "leading", "badge", "children", "trailing", "mediaRight", "mediaBottom", "variant", "density", "className"]),
                         b = eC(i, 1)[0],
-                        w = mk[v],
+                        w = mF[v],
                         x = u || void 0 !== a || l,
                         I = s || x || o;
                     return th().createElement("div", eI({
                         ref: b,
-                        className: iD("foundation-web-card relative flex flex-col width-full clip text-align-x-start", mF[v], "Standard" === (void 0 === h ? "Standard" : h) ? "bg-none stroke-standard stroke-default" : "bg-shift-200", g)
+                        className: iD("foundation-web-card relative flex flex-col width-full clip text-align-x-start", mW[v], "Standard" === (void 0 === h ? "Standard" : h) ? "bg-none stroke-standard stroke-default" : "bg-shift-200", g)
                     }, y), th().createElement("div", {
                         className: iD(f ? "grid [grid-template-columns:minmax(0,1fr)_auto]" : "flex", "width-full min-width-0")
                     }, th().createElement("div", {
-                        className: iD("flex flex-col fill min-width-0", mB[v], w)
+                        className: iD("flex flex-col fill min-width-0", mG[v], w)
                     }, I && th().createElement("div", {
-                        className: iD("flex flex-col min-width-0", mG[v])
+                        className: iD("flex flex-col min-width-0", mq[v])
                     }, s && th().createElement("div", {
                         className: "text-body-medium content-default"
                     }, s), x && th().createElement("div", {
                         className: "flex items-center gap-small min-width-0 padding-y-xxsmall"
                     }, (u || void 0 !== a) && th().createElement("div", {
-                        className: iD("flex items-center min-width-0", mW[v])
+                        className: iD("flex items-center min-width-0", mV[v])
                     }, u && th().createElement("div", {
                         className: "flex items-center shrink-0"
                     }, u), void 0 !== a && th().createElement("div", {
-                        className: iD("content-emphasis min-width-0 text-truncate-split", mz[v])
+                        className: iD("content-emphasis min-width-0 text-truncate-split", mH[v])
                     }, a)), l && th().createElement("div", {
                         className: "flex items-center shrink-0"
                     }, l)), o && th().createElement("div", {
@@ -18305,7 +18360,7 @@ function() {
                     }, o)), c && th().createElement("div", {
                         className: "flex flex-col min-width-0"
                     }, c)), f && th().createElement("div", {
-                        className: iD("foundation-web-card-media-right relative self-stretch aspect-4-5", mH[v])
+                        className: iD("foundation-web-card-media-right relative self-stretch aspect-4-5", mY[v])
                     }, th().createElement("div", {
                         className: "absolute inset-[0px] flex"
                     }, f)), d && th().createElement("div", {
@@ -18314,34 +18369,34 @@ function() {
                         className: "flex width-full"
                     }, p))
                 });
-            mq.displayName = "Card";
-            var mY = {
+            mQ.displayName = "Card";
+            var mX = {
                     Comfortable: "text-title-large",
                     Default: "text-title-medium",
                     Compact: "text-title-medium"
                 },
-                mV = {
+                mK = {
                     Comfortable: "text-body-medium",
                     Default: "text-body-small",
                     Compact: "text-body-small"
                 },
-                mQ = {
+                mZ = {
                     Comfortable: "max-width-[340px]",
                     Default: "max-width-[280px]",
                     Compact: "max-width-[320px]"
                 },
-                mX = "clip max-height-[2lh]",
-                mK = {
+                mJ = "clip max-height-[2lh]",
+                m$ = {
                     Informative: {
                         default: void 0,
-                        compact: mX
+                        compact: mJ
                     },
                     Upsell: {
-                        default: mX,
+                        default: mJ,
                         compact: "text-truncate-end text-no-wrap"
                     }
                 },
-                mZ = (0, tp.forwardRef)(function(e, t) {
+                m0 = (0, tp.forwardRef)(function(e, t) {
                     var r = tL([e, t]),
                         n = r[0],
                         i = r.slice(1),
@@ -18363,8 +18418,8 @@ function() {
                         w = eC(i, 1)[0],
                         x = m;
                     void 0 === x && (x = "Informative" === h ? "Comfortable" : g ? "Compact" : "Default");
-                    var I = mK[h][g ? "compact" : "default"];
-                    return th().createElement(mq, eI({
+                    var I = m$[h][g ? "compact" : "default"];
+                    return th().createElement(mQ, eI({
                         ref: w,
                         variant: void 0 === f ? "Emphasis" : f,
                         density: "Compact",
@@ -18378,19 +18433,19 @@ function() {
                     }, s), th().createElement("div", {
                         className: "flex flex-col fill min-width-0 gap-small"
                     }, th().createElement("div", {
-                        className: iD("flex flex-col min-width-0", "Comfortable" === x && "gap-xxsmall padding-bottom-xsmall", mQ[x])
+                        className: iD("flex flex-col min-width-0", "Comfortable" === x && "gap-xxsmall padding-bottom-xsmall", mZ[x])
                     }, th().createElement("div", {
-                        className: iD("content-emphasis min-width-0 text-truncate-split text-no-wrap", mY[x])
+                        className: iD("content-emphasis min-width-0 text-truncate-split text-no-wrap", mX[x])
                     }, a), o && th().createElement("div", {
-                        className: iD("content-default min-width-0", I, mV[x])
+                        className: iD("content-default min-width-0", I, mK[x])
                     }, o)), l && th().createElement("div", {
                         className: "flex items-center gap-small"
                     }, l)), u && th().createElement("div", {
                         className: "flex items-center shrink-0"
                     }, u)))
                 });
-            mZ.displayName = "Banner";
-            var mJ = function(e) {
+            m0.displayName = "Banner";
+            var m1 = function(e) {
                     var t = e.isClaiming,
                         r = e.onClaim,
                         n = (0, J.useTranslation)().translate,
@@ -18408,7 +18463,7 @@ function() {
                     var s = function() {
                         t || (si(ou.PLUS_DAYS_EASTER_EGG_CLICK), r())
                     };
-                    return (0, X.jsx)(mZ, {
+                    return (0, X.jsx)(m0, {
                         "aria-disabled": t,
                         className: "hover:bg-surface-100 [&_div]:max-width-full cursor-pointer",
                         density: "Default",
@@ -18433,24 +18488,24 @@ function() {
                         }
                     })
                 },
-                m$ = function(e) {
+                m2 = function(e) {
                     var t = e.open,
                         r = e.onOpenChange,
                         n = (0, J.useTranslation)().translate,
                         i = (0, tp.useRef)(!1);
                     return (0, tp.useEffect)(function() {
                         t && !i.current && (i.current = !0, si(ou.PLUS_DAYS_RESTART_PROMPT_SHOWN))
-                    }, [t]), (0, X.jsx)(mI, {
+                    }, [t]), (0, X.jsx)(mT, {
                         body: n("Description.PlusDaysRestartBody", void 0, "Close and reopen Roblox to see Plus Days. If you still don't see it, update the app."),
                         open: t,
                         title: n("Description.PlusDaysRestartTitle", void 0, "Restart Roblox"),
                         onOpenChange: r
                     })
                 },
-                m0 = function(e) {
+                m4 = function(e) {
                     return ["plus-days-event-eligibility", e]
                 },
-                m1 = function(e) {
+                m3 = function(e) {
                     var t = e.enabled,
                         r = e.failureEvent,
                         n = e.refetchOnMount,
@@ -18458,9 +18513,9 @@ function() {
                             return oh(window.location.hostname)
                         }, []),
                         a = (0, rj.useQuery)({
-                            queryKey: m0(i),
+                            queryKey: m4(i),
                             queryFn: function() {
-                                return f9.subscriptionEventsGetEventEligibility({
+                                return pe.subscriptionEventsGetEventEligibility({
                                     eventType: oc,
                                     subscriptionProductType: n2,
                                     subscriptionProductId: null != i ? i : ""
@@ -18479,12 +18534,12 @@ function() {
                         eligibility: a.data
                     }
                 },
-                m2 = function(e) {
+                m5 = function(e) {
                     var t, r = (0, rj.useQueryClient)(),
                         n = (0, tp.useMemo)(function() {
                             return "true" === new URLSearchParams(window.location.search).get("plusDays")
                         }, []),
-                        i = m1({
+                        i = m3({
                             enabled: e.isInApp,
                             failureEvent: ou.PLUS_DAYS_ELIGIBILITY_FAILED
                         }),
@@ -18492,7 +18547,7 @@ function() {
                         o = i.eligibility,
                         s = (0, rj.useMutation)({
                             mutationFn: function() {
-                                return f9.subscriptionEventsClaimEventEasterEgg({
+                                return pe.subscriptionEventsClaimEventEasterEgg({
                                     claimEventEasterEggRequest: {
                                         eventType: oc,
                                         subscriptionProductKey: {
@@ -18507,7 +18562,7 @@ function() {
                                     return eS(this, function(t) {
                                         switch (t.label) {
                                             case 0:
-                                                if (r.setQueryData(m0(a), e), !(e.status === n5 && n)) return [3, 2];
+                                                if (r.setQueryData(m4(a), e), !(e.status === n5 && n)) return [3, 2];
                                                 return [4, om()];
                                             case 1:
                                                 t.sent(), t.label = 2;
@@ -18530,38 +18585,38 @@ function() {
                         }
                     }
                 },
-                m4 = {
+                m6 = {
                     itemId: 0x4b45c0ee905a,
                     itemType: ol.ItemType.Asset
                 },
-                m3 = function(e) {
+                m8 = function(e) {
                     var t = e.itemId,
                         r = e.itemType;
                     return "roblox://navigation/item_details?itemId=".concat(t, "&itemType=").concat(r)
                 },
-                m5 = function(e) {
-                    return (0, ol.navigateToDeepLink)(m3(e))
+                m7 = function(e) {
+                    return (0, ol.navigateToDeepLink)(m8(e))
                 },
-                m6 = function() {
+                m9 = function() {
                     return (0, ol.navigateToDeepLink)("roblox://navigation/avatar")
                 },
-                m8 = {
+                ve = {
                     enabled: !1,
                     arrivedGiftDate: new Date(2026, 7, 14)
                 },
-                m7 = function(e) {
+                vt = function(e) {
                     var t, r, n, i = e.deviceMeta,
                         a = e.robloxSubscriptionProducts,
                         o = e.isEntrypointDisabled,
                         s = e.onMobilePurchaseInitiated,
                         u = (0, J.useTranslation)().translate,
-                        l = (null != (t = hP()) ? t : {}).id,
-                        c = m2(i),
+                        l = (null != (t = hC()) ? t : {}).id,
+                        c = m5(i),
                         d = eC((0, tp.useState)(!1), 2),
                         f = d[0],
                         p = d[1],
                         h = (0, tp.useMemo)(function() {
-                            return hM(window.location.search)
+                            return hA(window.location.search)
                         }, []),
                         m = "invite" === h.kind ? h.referrerId : void 0,
                         v = a[0],
@@ -18569,7 +18624,7 @@ function() {
                         y = g[0],
                         b = g[1],
                         w = (0, tp.useMemo)(function() {
-                            return m8.arrivedGiftDate.toLocaleDateString(void 0, {
+                            return ve.arrivedGiftDate.toLocaleDateString(void 0, {
                                 day: "2-digit",
                                 month: "short",
                                 year: "numeric"
@@ -18644,12 +18699,12 @@ function() {
                     (0, tp.useEffect)(function() {
                         if (!k.current && l) {
                             k.current = !0;
-                            var e = L ? p0.ENUM_VIEW_MESSAGE.ROBLOX_PLUS_FREE_TRIAL : p0.ENUM_VIEW_MESSAGE.ROBLOX_PLUS_SUBSCRIBE;
-                            p0.sendUserPurchaseFlowEvent({
-                                triggerContext: p0.ENUM_TRIGGERING_CONTEXT.WEB_ROBLOX_PLUS_PURCHASE,
+                            var e = L ? p2.ENUM_VIEW_MESSAGE.ROBLOX_PLUS_FREE_TRIAL : p2.ENUM_VIEW_MESSAGE.ROBLOX_PLUS_SUBSCRIBE;
+                            p2.sendUserPurchaseFlowEvent({
+                                triggerContext: p2.ENUM_TRIGGERING_CONTEXT.WEB_ROBLOX_PLUS_PURCHASE,
                                 isMidPurchaseStep: !1,
-                                viewName: p0.ENUM_VIEW_NAME.ROBLOX_PLUS_LANDING,
-                                purchaseEventType: p0.ENUM_PURCHASE_EVENT_TYPE.VIEW_SHOWN,
+                                viewName: p2.ENUM_VIEW_NAME.ROBLOX_PLUS_LANDING,
+                                purchaseEventType: p2.ENUM_PURCHASE_EVENT_TYPE.VIEW_SHOWN,
                                 viewMessage: e,
                                 eventMetadata: l ? {
                                     paymentSessionId: l
@@ -18681,12 +18736,12 @@ function() {
                         G = F[0],
                         H = F[1],
                         W = (0, tp.useCallback)(function(e) {
-                            var t = am(e) ? p0.ENUM_VIEW_MESSAGE.ROBLOX_PLUS_FREE_TRIAL : p0.ENUM_VIEW_MESSAGE.ROBLOX_PLUS_SUBSCRIBE;
-                            p0.sendUserPurchaseFlowEvent({
-                                triggerContext: p0.ENUM_TRIGGERING_CONTEXT.WEB_ROBLOX_PLUS_PURCHASE,
+                            var t = am(e) ? p2.ENUM_VIEW_MESSAGE.ROBLOX_PLUS_FREE_TRIAL : p2.ENUM_VIEW_MESSAGE.ROBLOX_PLUS_SUBSCRIBE;
+                            p2.sendUserPurchaseFlowEvent({
+                                triggerContext: p2.ENUM_TRIGGERING_CONTEXT.WEB_ROBLOX_PLUS_PURCHASE,
                                 isMidPurchaseStep: !1,
-                                viewName: p0.ENUM_VIEW_NAME.ROBLOX_PLUS_LANDING,
-                                purchaseEventType: p0.ENUM_PURCHASE_EVENT_TYPE.USER_INPUT,
+                                viewName: p2.ENUM_VIEW_NAME.ROBLOX_PLUS_LANDING,
+                                purchaseEventType: p2.ENUM_PURCHASE_EVENT_TYPE.USER_INPUT,
                                 viewMessage: t,
                                 eventMetadata: eI({
                                     product_id: e.productKey.id
@@ -18703,8 +18758,8 @@ function() {
                         }, [W]),
                         Y = (0, tp.useMemo)(function() {
                             return {
-                                triggeringContext: p0.ENUM_TRIGGERING_CONTEXT.WEB_ROBLOX_PLUS_PURCHASE,
-                                viewName: p0.ENUM_VIEW_NAME.ROBLOX_PLUS_LANDING
+                                triggeringContext: p2.ENUM_TRIGGERING_CONTEXT.WEB_ROBLOX_PLUS_PURCHASE,
+                                viewName: p2.ENUM_VIEW_NAME.ROBLOX_PLUS_LANDING
                             }
                         }, []),
                         V = u(L ? "Action.TryItForFree" : "Action.Subscribe"),
@@ -18750,7 +18805,7 @@ function() {
                                 })
                             }
                         }], {
-                            price: m_(v.localizedPrice),
+                            price: mU(v.localizedPrice),
                             periodType: v.periodType
                         }),
                         er = (0, X.jsxs)("div", {
@@ -18760,7 +18815,7 @@ function() {
                             role: "region",
                             children: [(0, X.jsx)(ai, {}), (0, X.jsxs)("div", {
                                 className: "width-full gap-y-medium padding-b-[env(safe-area-inset-bottom\\,0px)] padding-x-xxlarge flex flex-col items-stretch",
-                                children: [M ? ee("min-width-0 width-full") : (0, X.jsx)(fZ, eE(eI({}, K), {
+                                children: [M ? ee("min-width-0 width-full") : (0, X.jsx)(fJ, eE(eI({}, K), {
                                     className: "min-width-0 width-full",
                                     size: "Medium",
                                     children: V
@@ -18775,22 +18830,22 @@ function() {
                             className: "width-full min-width-0 large:items-center flex flex-col items-start",
                             children: (0, X.jsxs)("div", {
                                 className: "margin-top-[48px] width-full min-width-0 content-emphasis large:max-width-[792px] large:self-auto large:padding-x-xlarge gap-y-xxlarge flex flex-col self-stretch",
-                                children: [m8.enabled && (0, X.jsx)("div", {
+                                children: [ve.enabled && (0, X.jsx)("div", {
                                     className: "width-full min-width-0 padding-x-xxlarge large:padding-x-none",
-                                    children: (0, X.jsx)(hC, {
+                                    children: (0, X.jsx)(hL, {
                                         body: u("Description.BannerBodyArrivedPurchase", {
                                             date: w
                                         }),
                                         title: u("Description.BannerTitleArrivedPurchase"),
                                         onItemDetailsClick: function() {
-                                            m5(m4).catch(function() {})
+                                            m7(m6).catch(function() {})
                                         }
                                     })
                                 }), (0, X.jsxs)("div", {
                                     className: "width-full min-width-0 gap-y-xxlarge padding-x-xxlarge text-align-x-start large:gap-y-[24px] large:items-center large:padding-x-none large:text-align-x-center flex flex-col items-start",
                                     children: [(0, X.jsxs)("div", {
                                         className: "gap-y-xsmall large:items-center flex flex-col items-start",
-                                        children: [(0, X.jsx)(hA, {
+                                        children: [(0, X.jsx)(hR, {
                                             variant: "compact"
                                         }), (0, X.jsxs)("h1", {
                                             className: "font-builder-extended text-display-small large:![font-size:var(--font-size-1000)] content-emphasis ![font-size:var(--font-size-800)]",
@@ -18810,7 +18865,7 @@ function() {
                                         children: [P ? (0, X.jsx)("span", {
                                             className: "text-body-large content-emphasis",
                                             children: et
-                                        }) : (0, X.jsx)(hD, {
+                                        }) : (0, X.jsx)(h_, {
                                             eligibleOffers: v.eligibleOffers,
                                             periodType: v.periodType,
                                             price: v.localizedPrice
@@ -18818,7 +18873,7 @@ function() {
                                             className: "width-full gap-y-medium padding-t-none large:margin-x-auto large:margin-top-[24px] large:flex large:max-width-[min(440px,100%)] large:width-full large:flex-col large:items-center hidden items-start",
                                             children: (0, X.jsx)("div", {
                                                 className: "width-full gap-x-small flex shrink-0 flex-row items-start justify-center",
-                                                children: M ? ee("width-full large:width-[230px] shrink-0", "Medium") : (0, X.jsx)(fZ, eE(eI({}, K), {
+                                                children: M ? ee("width-full large:width-[230px] shrink-0", "Medium") : (0, X.jsx)(fJ, eE(eI({}, K), {
                                                     className: "width-full large:width-[230px] shrink-0",
                                                     size: "Medium",
                                                     children: V
@@ -18828,11 +18883,11 @@ function() {
                                     })]
                                 }), c.isClaimable && !o && (0, X.jsx)("div", {
                                     className: "width-full min-width-0 padding-x-xxlarge large:padding-x-none",
-                                    children: (0, X.jsx)(mJ, {
+                                    children: (0, X.jsx)(m1, {
                                         isClaiming: c.isClaiming,
                                         onClaim: c.claim
                                     })
-                                }), c.shouldPromptRestart && !o && (0, X.jsx)(m$, {
+                                }), c.shouldPromptRestart && !o && (0, X.jsx)(m2, {
                                     open: !f,
                                     onOpenChange: function(e) {
                                         p(!e)
@@ -18856,7 +18911,7 @@ function() {
                                                 })
                                             }
                                         })]
-                                    }), P && (0, X.jsx)(mU, {
+                                    }), P && (0, X.jsx)(mz, {
                                         bundles: E,
                                         buttonProps: Q,
                                         trackSubscribeClick: q
@@ -18867,14 +18922,14 @@ function() {
                                     })]
                                 })]
                             })
-                        }), er, (0, X.jsx)(mI, {
+                        }), er, (0, X.jsx)(mT, {
                             body: null != (r = null == G ? void 0 : G.secondary) ? r : "",
                             open: null != G,
                             title: null != (n = null == G ? void 0 : G.primary) ? n : "",
                             onOpenChange: function(e) {
                                 e || H(null)
                             }
-                        }), M && (0, X.jsx)(mu, {
+                        }), M && (0, X.jsx)(md, {
                             analyticsContext: Y,
                             deviceMeta: i,
                             isDisabled: o,
@@ -18884,7 +18939,7 @@ function() {
                             referrerId: m,
                             onMobilePurchaseInitiated: s,
                             onOpenChange: b
-                        }), (0, X.jsx)(hN, {
+                        }), (0, X.jsx)(hD, {
                             subscribeButtonProps: Z,
                             subscribeEligibleOffers: v.eligibleOffers,
                             subscribeFeatureConfig: ad(v),
@@ -18893,7 +18948,7 @@ function() {
                         })]
                     })
                 },
-                m9 = function(e) {
+                vr = function(e) {
                     if (null == e) return "NetworkError";
                     if ((void 0 === e ? "undefined" : (0, es._)(e)) === "object") {
                         var t = e.status,
@@ -18907,7 +18962,7 @@ function() {
                     }
                     return "UnknownError"
                 },
-                ve = new Map([
+                vn = new Map([
                     ["Invalid", "Invalid"],
                     ["Eligible", "Eligible"],
                     ["Ineligible", "Ineligible"],
@@ -18915,7 +18970,7 @@ function() {
                     [1, "Eligible"],
                     [2, "Ineligible"]
                 ]),
-                vt = function() {
+                vi = function() {
                     var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         t = e.enabled,
                         r = (void 0 === t || t) && iy(),
@@ -18936,28 +18991,28 @@ function() {
                                                     return eS(this, function(a) {
                                                         switch (a.label) {
                                                             case 0:
-                                                                e = "".concat("SenderReferralEligibility", "_API"), t = performance.now(), h6(e, {
+                                                                e = "".concat("SenderReferralEligibility", "_API"), t = performance.now(), h9(e, {
                                                                     statusCode: "Throughput"
                                                                 }), a.label = 1;
                                                             case 1:
                                                                 return a.trys.push([1, 3, 4, 5]), [4, r()];
                                                             case 2:
-                                                                return n = a.sent(), h6(e, {
+                                                                return n = a.sent(), h9(e, {
                                                                     statusCode: "200"
                                                                 }), [2, n];
                                                             case 3:
-                                                                throw i = a.sent(), h6(e, {
-                                                                    statusCode: m9(i)
+                                                                throw i = a.sent(), h9(e, {
+                                                                    statusCode: vr(i)
                                                                 }), i;
                                                             case 4:
-                                                                return h8("".concat(e, "_LatencyMs"), void 0, performance.now() - t), [7];
+                                                                return me("".concat(e, "_LatencyMs"), void 0, performance.now() - t), [7];
                                                             case 5:
                                                                 return [2]
                                                         }
                                                     })
                                                 })())];
                                             case 1:
-                                                return e = t.sent().eligibility, [2, ve.get(e)]
+                                                return e = t.sent().eligibility, [2, vn.get(e)]
                                         }
                                     })
                                 })()
@@ -18970,7 +19025,7 @@ function() {
                         isLoading: r && a
                     }
                 },
-                vr = function(e) {
+                va = function(e) {
                     var t = e.title,
                         r = e.body;
                     return (0, X.jsxs)("div", {
@@ -18993,18 +19048,18 @@ function() {
                         })]
                     })
                 },
-                vn = new Set(["_self", "_parent", "_top"]),
-                vi = {
+                vo = new Set(["_self", "_parent", "_top"]),
+                vs = {
                     Small: "text-body-small",
                     Medium: "text-body-medium",
                     Large: "text-body-large"
                 },
-                va = {
+                vu = {
                     Standard: "content-emphasis",
                     Emphasis: "content-emphasis",
                     Inverse: "content-inverse-default"
                 },
-                vo = (0, tp.forwardRef)(function(e, t) {
+                vl = (0, tp.forwardRef)(function(e, t) {
                     var r, n, i, a = tL([e, t]),
                         o = a[0],
                         s = a.slice(1),
@@ -19019,8 +19074,8 @@ function() {
                         v = o.asChild,
                         g = tA(o, ["children", "className", "size", "color", "variant", "underline", "isExternal", "asChild"]),
                         y = eC(s, 1)[0],
-                        b = (r = null != (i = g.as) ? i : "a", n = "button" === g.as ? void 0 : g.target, void 0 !== m ? m : "button" !== r && void 0 !== n && !vn.has(n)),
-                        w = iD("foundation-web-link", "button" === g.as && "bg-none stroke-none padding-none appearance-none [text-align:inherit]", ("Standalone" === (void 0 === f ? "Standalone" : f) || b) && "inline-flex items-center gap-xsmall", void 0 !== c && vi[c], va[void 0 === d ? "Emphasis" : d], "always" === h ? "underline" : "no-underline", "hover" === h && "hover:underline", "motion-safe:transition-opacity", "hover:cursor-pointer hover:[opacity:0.8]", "radius-xsmall focus-visible:[outline-style:solid] focus-visible:[outline-width:var(--stroke-standard)] focus-visible:[outline-color:var(--color-system-emphasis)]", l),
+                        b = (r = null != (i = g.as) ? i : "a", n = "button" === g.as ? void 0 : g.target, void 0 !== m ? m : "button" !== r && void 0 !== n && !vo.has(n)),
+                        w = iD("foundation-web-link", "button" === g.as && "bg-none stroke-none padding-none appearance-none [text-align:inherit]", ("Standalone" === (void 0 === f ? "Standalone" : f) || b) && "inline-flex items-center gap-xsmall", void 0 !== c && vs[c], vu[void 0 === d ? "Emphasis" : d], "always" === h ? "underline" : "no-underline", "hover" === h && "hover:underline", "motion-safe:transition-opacity", "hover:cursor-pointer hover:[opacity:0.8]", "radius-xsmall focus-visible:[outline-style:solid] focus-visible:[outline-width:var(--stroke-standard)] focus-visible:[outline-color:var(--color-system-emphasis)]", l),
                         x = b ? th().createElement("span", {
                             "aria-hidden": !0,
                             "data-testid": "foundation-web-icon",
@@ -19055,17 +19110,17 @@ function() {
                         className: w
                     }), u, x)
                 });
-            vo.displayName = "Link";
-            var vs = {
+            vl.displayName = "Link";
+            var vc = {
                     Small: "padding-xsmall",
                     Medium: "padding-small",
                     Large: "padding-small"
                 },
-                vu = {
+                vd = {
                     Utility: "bg-action-link",
                     OverMedia: "bg-over-media-100"
                 },
-                vl = function(e) {
+                vf = function(e) {
                     var t = e.variant,
                         r = e.size,
                         n = e.isCircular,
@@ -19073,13 +19128,13 @@ function() {
                         a = tA(e, ["variant", "size", "isCircular", "className"]);
                     return th().createElement("button", eI({
                         type: "button",
-                        className: iD("foundation-web-close-affordance flex stroke-none bg-none cursor-pointer", i1, vu[t], vs[r], n && "radius-circle", i)
+                        className: iD("foundation-web-close-affordance flex stroke-none bg-none cursor-pointer", i1, vd[t], vc[r], n && "radius-circle", i)
                     }, a), th().createElement(i2, null), th().createElement(i0, {
                         name: "icon-regular-x",
                         size: r
                     }))
                 },
-                vc = (0, tp.createContext)({
+                vp = (0, tp.createContext)({
                     size: "Medium",
                     isModal: !0,
                     hasCloseAffordance: !1,
@@ -19088,27 +19143,27 @@ function() {
                     hasDescription: !1,
                     type: "Default"
                 }),
-                vd = function() {
-                    var e = (0, tp.useContext)(vc);
+                vh = function() {
+                    var e = (0, tp.useContext)(vp);
                     if (!e) throw Error("Dialog components must be used within a Dialog");
                     return e
                 },
-                vf = {
+                vm = {
                     Small: "padding-x-large",
                     Medium: "padding-x-xlarge",
                     Large: "padding-x-xlarge"
                 },
-                vp = {
+                vv = {
                     Small: "padding-top-large",
                     Medium: "padding-top-xlarge",
                     Large: "padding-top-xlarge"
                 },
-                vh = {
+                vg = {
                     Small: "padding-bottom-large",
                     Medium: "padding-bottom-xlarge",
                     Large: "padding-bottom-xlarge"
                 },
-                vm = function(e) {
+                vy = function(e) {
                     var t = e.open,
                         r = e.onOpenChange,
                         n = e.children,
@@ -19144,15 +19199,15 @@ function() {
                                 pointerEvents: "unset"
                             })
                         }, 0)
-                    }, [g, t]), th().createElement(vc.Provider, {
+                    }, [g, t]), th().createElement(vp.Provider, {
                         value: y
                     }, th().createElement(dz, {
                         open: t,
                         onOpenChange: r
                     }, n))
                 };
-            vm.displayName = "Dialog";
-            var vv = function(e) {
+            vy.displayName = "Dialog";
+            var vb = function(e) {
                 var t = e.children,
                     r = e.className,
                     n = e.style,
@@ -19160,7 +19215,7 @@ function() {
                     a = e.overlayStyle,
                     o = e.onOpenAutoFocus,
                     s = tA(e, ["children", "className", "style", "overlayClassName", "overlayStyle", "onOpenAutoFocus"]),
-                    u = vd(),
+                    u = vh(),
                     l = u.size,
                     c = u.isModal,
                     d = u.hasCloseAffordance,
@@ -19182,29 +19237,29 @@ function() {
                     className: "absolute foundation-web-dialog-close-container"
                 }, th().createElement(d6, {
                     asChild: !0
-                }, th().createElement(vl, {
+                }, th().createElement(vf, {
                     variant: "OverMedia",
                     size: l,
                     isCircular: !0,
                     "aria-label": f
                 }))), t)))
             };
-            vv.displayName = "DialogContent";
-            var vg = function(e) {
+            vb.displayName = "DialogContent";
+            var vw = function(e) {
                 var t = e.children,
                     r = e.className,
                     n = tA(e, ["children", "className"]),
-                    i = vd(),
+                    i = vh(),
                     a = i.size,
                     o = i.hasMarginTop,
                     s = i.hasMarginBottom,
-                    u = iD(vf[a], o && vp[a], s && vh[a], r);
+                    u = iD(vm[a], o && vv[a], s && vg[a], r);
                 return th().createElement("div", eI({
                     className: u
                 }, n), t)
             };
-            vg.displayName = "DialogBody";
-            var vy = function(e) {
+            vw.displayName = "DialogBody";
+            var vx = function(e) {
                 var t = e.children,
                     r = e.className,
                     n = e.hidden,
@@ -19214,123 +19269,123 @@ function() {
                     }, i), t);
                 return n ? th().createElement(fh, null, a) : a
             };
-            vy.displayName = "DialogTitle";
-            var vb = function(e) {
+            vx.displayName = "DialogTitle";
+            var vI = function(e) {
                 var t = e.children,
                     r = e.className,
                     n = tA(e, ["children", "className"]),
-                    i = vd().size,
-                    a = iD(vf[i], vh[i], r);
+                    i = vh().size,
+                    a = iD(vm[i], vg[i], r);
                 return th().createElement("div", eI({
                     className: a
                 }, n), t)
             };
 
-            function vw(e) {
-                return (vw = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(e) {
+            function vE(e) {
+                return (vE = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(e) {
                     return typeof e
                 } : function(e) {
                     return e && "function" == typeof Symbol && e.constructor === Symbol && e !== Symbol.prototype ? "symbol" : typeof e
                 })(e)
             }
 
-            function vx(e, t) {
+            function vS(e, t) {
                 if (t.length < e) throw TypeError(e + " argument" + (e > 1 ? "s" : "") + " required, but only " + t.length + " present")
             }
 
-            function vI(e) {
-                vx(1, arguments);
+            function vT(e) {
+                vS(1, arguments);
                 var t = Object.prototype.toString.call(e);
-                return (0, el._)(e, Date) || "object" === vw(e) && "[object Date]" === t ? new Date(e.getTime()) : "number" == typeof e || "[object Number]" === t ? new Date(e) : (("string" == typeof e || "[object String]" === t) && "u" > typeof console && (console.warn("Starting with v2.0.0-beta.1 date-fns doesn't accept strings as date arguments. Please use `parseISO` to parse strings. See: https://github.com/date-fns/date-fns/blob/master/docs/upgradeGuide.md#string-arguments"), console.warn(Error().stack)), new Date(NaN))
+                return (0, el._)(e, Date) || "object" === vE(e) && "[object Date]" === t ? new Date(e.getTime()) : "number" == typeof e || "[object Number]" === t ? new Date(e) : (("string" == typeof e || "[object String]" === t) && "u" > typeof console && (console.warn("Starting with v2.0.0-beta.1 date-fns doesn't accept strings as date arguments. Please use `parseISO` to parse strings. See: https://github.com/date-fns/date-fns/blob/master/docs/upgradeGuide.md#string-arguments"), console.warn(Error().stack)), new Date(NaN))
             }
 
-            function vE(e) {
+            function vP(e) {
                 if (null === e || !0 === e || !1 === e) return NaN;
                 var t = Number(e);
                 return isNaN(t) ? t : t < 0 ? Math.ceil(t) : Math.floor(t)
             }
 
-            function vS(e) {
-                vx(1, arguments);
-                var t = vI(e),
+            function vM(e) {
+                vS(1, arguments);
+                var t = vT(e),
                     r = t.getUTCDay();
                 return t.setUTCDate(t.getUTCDate() - (7 * (r < 1) + r - 1)), t.setUTCHours(0, 0, 0, 0), t
             }
 
-            function vT(e) {
-                vx(1, arguments);
-                var t = vI(e),
+            function vN(e) {
+                vS(1, arguments);
+                var t = vT(e),
                     r = t.getUTCFullYear(),
                     n = new Date(0);
                 n.setUTCFullYear(r + 1, 0, 4), n.setUTCHours(0, 0, 0, 0);
-                var i = vS(n),
+                var i = vM(n),
                     a = new Date(0);
                 a.setUTCFullYear(r, 0, 4), a.setUTCHours(0, 0, 0, 0);
-                var o = vS(a);
+                var o = vM(a);
                 return t.getTime() >= i.getTime() ? r + 1 : t.getTime() >= o.getTime() ? r : r - 1
             }
-            vb.displayName = "DialogFooter";
-            var vP = {};
+            vI.displayName = "DialogFooter";
+            var vC = {};
 
-            function vM(e, t) {
-                vx(1, arguments);
-                var r, n, i, a, o, s, u, l, c = vE(null != (r = null != (n = null != (i = null != (a = null == t ? void 0 : t.weekStartsOn) ? a : null == t || null == (o = t.locale) || null == (s = o.options) ? void 0 : s.weekStartsOn) ? i : vP.weekStartsOn) ? n : null == (u = vP.locale) || null == (l = u.options) ? void 0 : l.weekStartsOn) ? r : 0);
+            function vA(e, t) {
+                vS(1, arguments);
+                var r, n, i, a, o, s, u, l, c = vP(null != (r = null != (n = null != (i = null != (a = null == t ? void 0 : t.weekStartsOn) ? a : null == t || null == (o = t.locale) || null == (s = o.options) ? void 0 : s.weekStartsOn) ? i : vC.weekStartsOn) ? n : null == (u = vC.locale) || null == (l = u.options) ? void 0 : l.weekStartsOn) ? r : 0);
                 if (!(c >= 0 && c <= 6)) throw RangeError("weekStartsOn must be between 0 and 6 inclusively");
-                var d = vI(e),
+                var d = vT(e),
                     f = d.getUTCDay();
                 return d.setUTCDate(d.getUTCDate() - (7 * (f < c) + f - c)), d.setUTCHours(0, 0, 0, 0), d
             }
 
-            function vN(e, t) {
-                vx(1, arguments);
-                var r, n, i, a, o, s, u, l, c = vI(e),
+            function vD(e, t) {
+                vS(1, arguments);
+                var r, n, i, a, o, s, u, l, c = vT(e),
                     d = c.getUTCFullYear(),
-                    f = vE(null != (r = null != (n = null != (i = null != (a = null == t ? void 0 : t.firstWeekContainsDate) ? a : null == t || null == (o = t.locale) || null == (s = o.options) ? void 0 : s.firstWeekContainsDate) ? i : vP.firstWeekContainsDate) ? n : null == (u = vP.locale) || null == (l = u.options) ? void 0 : l.firstWeekContainsDate) ? r : 1);
+                    f = vP(null != (r = null != (n = null != (i = null != (a = null == t ? void 0 : t.firstWeekContainsDate) ? a : null == t || null == (o = t.locale) || null == (s = o.options) ? void 0 : s.firstWeekContainsDate) ? i : vC.firstWeekContainsDate) ? n : null == (u = vC.locale) || null == (l = u.options) ? void 0 : l.firstWeekContainsDate) ? r : 1);
                 if (!(f >= 1 && f <= 7)) throw RangeError("firstWeekContainsDate must be between 1 and 7 inclusively");
                 var p = new Date(0);
                 p.setUTCFullYear(d + 1, 0, f), p.setUTCHours(0, 0, 0, 0);
-                var h = vM(p, t),
+                var h = vA(p, t),
                     m = new Date(0);
                 m.setUTCFullYear(d, 0, f), m.setUTCHours(0, 0, 0, 0);
-                var v = vM(m, t);
+                var v = vA(m, t);
                 return c.getTime() >= h.getTime() ? d + 1 : c.getTime() >= v.getTime() ? d : d - 1
             }
 
-            function vC(e, t) {
+            function vL(e, t) {
                 for (var r = Math.abs(e).toString(); r.length < t;) r = "0" + r;
                 return (e < 0 ? "-" : "") + r
             }
-            var vA = function(e, t) {
+            var vR = function(e, t) {
                     var r = e.getUTCFullYear(),
                         n = r > 0 ? r : 1 - r;
-                    return vC("yy" === t ? n % 100 : n, t.length)
+                    return vL("yy" === t ? n % 100 : n, t.length)
                 },
-                vD = function(e, t) {
+                v_ = function(e, t) {
                     var r = e.getUTCMonth();
-                    return "M" === t ? String(r + 1) : vC(r + 1, 2)
+                    return "M" === t ? String(r + 1) : vL(r + 1, 2)
                 },
-                vL = function(e, t) {
+                vO = function(e, t) {
                     var r = t.length;
-                    return vC(Math.floor(e.getUTCMilliseconds() * Math.pow(10, r - 3)), t.length)
+                    return vL(Math.floor(e.getUTCMilliseconds() * Math.pow(10, r - 3)), t.length)
                 };
 
-            function vR(e, t) {
+            function vj(e, t) {
                 var r = e > 0 ? "-" : "+",
                     n = Math.abs(e),
                     i = Math.floor(n / 60),
                     a = n % 60;
-                return 0 === a ? r + String(i) : r + String(i) + (t || "") + vC(a, 2)
+                return 0 === a ? r + String(i) : r + String(i) + (t || "") + vL(a, 2)
             }
 
-            function v_(e, t) {
-                return e % 60 == 0 ? (e > 0 ? "-" : "+") + vC(Math.abs(e) / 60, 2) : vO(e, t)
+            function vU(e, t) {
+                return e % 60 == 0 ? (e > 0 ? "-" : "+") + vL(Math.abs(e) / 60, 2) : vk(e, t)
             }
 
-            function vO(e, t) {
+            function vk(e, t) {
                 var r = Math.abs(e);
-                return (e > 0 ? "-" : "+") + vC(Math.floor(r / 60), 2) + (t || "") + vC(r % 60, 2)
+                return (e > 0 ? "-" : "+") + vL(Math.floor(r / 60), 2) + (t || "") + vL(r % 60, 2)
             }
-            var vj = {
+            var vB = {
                     G: function(e, t, r) {
                         var n = +(e.getUTCFullYear() > 0);
                         switch (t) {
@@ -19357,20 +19412,20 @@ function() {
                                 unit: "year"
                             })
                         }
-                        return vA(e, t)
+                        return vR(e, t)
                     },
                     Y: function(e, t, r, n) {
-                        var i = vN(e, n),
+                        var i = vD(e, n),
                             a = i > 0 ? i : 1 - i;
-                        return "YY" === t ? vC(a % 100, 2) : "Yo" === t ? r.ordinalNumber(a, {
+                        return "YY" === t ? vL(a % 100, 2) : "Yo" === t ? r.ordinalNumber(a, {
                             unit: "year"
-                        }) : vC(a, t.length)
+                        }) : vL(a, t.length)
                     },
                     R: function(e, t) {
-                        return vC(vT(e), t.length)
+                        return vL(vN(e), t.length)
                     },
                     u: function(e, t) {
-                        return vC(e.getUTCFullYear(), t.length)
+                        return vL(e.getUTCFullYear(), t.length)
                     },
                     Q: function(e, t, r) {
                         var n = Math.ceil((e.getUTCMonth() + 1) / 3);
@@ -19378,7 +19433,7 @@ function() {
                             case "Q":
                                 return String(n);
                             case "QQ":
-                                return vC(n, 2);
+                                return vL(n, 2);
                             case "Qo":
                                 return r.ordinalNumber(n, {
                                     unit: "quarter"
@@ -19406,7 +19461,7 @@ function() {
                             case "q":
                                 return String(n);
                             case "qq":
-                                return vC(n, 2);
+                                return vL(n, 2);
                             case "qo":
                                 return r.ordinalNumber(n, {
                                     unit: "quarter"
@@ -19433,7 +19488,7 @@ function() {
                         switch (t) {
                             case "M":
                             case "MM":
-                                return vD(e, t);
+                                return v_(e, t);
                             case "Mo":
                                 return r.ordinalNumber(n + 1, {
                                     unit: "month"
@@ -19461,7 +19516,7 @@ function() {
                             case "L":
                                 return String(n + 1);
                             case "LL":
-                                return vC(n + 1, 2);
+                                return vL(n + 1, 2);
                             case "Lo":
                                 return r.ordinalNumber(n + 1, {
                                     unit: "month"
@@ -19485,51 +19540,51 @@ function() {
                     },
                     w: function(e, t, r, n) {
                         var i = function(e, t) {
-                            vx(1, arguments);
-                            var r = vI(e);
-                            return Math.round((vM(r, t).getTime() - (function(e, t) {
-                                vx(1, arguments);
-                                var r, n, i, a, o, s, u, l, c = vE(null != (r = null != (n = null != (i = null != (a = null == t ? void 0 : t.firstWeekContainsDate) ? a : null == t || null == (o = t.locale) || null == (s = o.options) ? void 0 : s.firstWeekContainsDate) ? i : vP.firstWeekContainsDate) ? n : null == (u = vP.locale) || null == (l = u.options) ? void 0 : l.firstWeekContainsDate) ? r : 1),
-                                    d = vN(e, t),
+                            vS(1, arguments);
+                            var r = vT(e);
+                            return Math.round((vA(r, t).getTime() - (function(e, t) {
+                                vS(1, arguments);
+                                var r, n, i, a, o, s, u, l, c = vP(null != (r = null != (n = null != (i = null != (a = null == t ? void 0 : t.firstWeekContainsDate) ? a : null == t || null == (o = t.locale) || null == (s = o.options) ? void 0 : s.firstWeekContainsDate) ? i : vC.firstWeekContainsDate) ? n : null == (u = vC.locale) || null == (l = u.options) ? void 0 : l.firstWeekContainsDate) ? r : 1),
+                                    d = vD(e, t),
                                     f = new Date(0);
-                                return f.setUTCFullYear(d, 0, c), f.setUTCHours(0, 0, 0, 0), vM(f, t)
+                                return f.setUTCFullYear(d, 0, c), f.setUTCHours(0, 0, 0, 0), vA(f, t)
                             })(r, t).getTime()) / 6048e5) + 1
                         }(e, n);
                         return "wo" === t ? r.ordinalNumber(i, {
                             unit: "week"
-                        }) : vC(i, t.length)
+                        }) : vL(i, t.length)
                     },
                     I: function(e, t, r) {
                         var n = function(e) {
-                            vx(1, arguments);
-                            var t = vI(e);
-                            return Math.round((vS(t).getTime() - (function(e) {
-                                vx(1, arguments);
-                                var t = vT(e),
+                            vS(1, arguments);
+                            var t = vT(e);
+                            return Math.round((vM(t).getTime() - (function(e) {
+                                vS(1, arguments);
+                                var t = vN(e),
                                     r = new Date(0);
-                                return r.setUTCFullYear(t, 0, 4), r.setUTCHours(0, 0, 0, 0), vS(r)
+                                return r.setUTCFullYear(t, 0, 4), r.setUTCHours(0, 0, 0, 0), vM(r)
                             })(t).getTime()) / 6048e5) + 1
                         }(e);
                         return "Io" === t ? r.ordinalNumber(n, {
                             unit: "week"
-                        }) : vC(n, t.length)
+                        }) : vL(n, t.length)
                     },
                     d: function(e, t, r) {
                         var n, i;
                         return "do" === t ? r.ordinalNumber(e.getUTCDate(), {
                             unit: "date"
-                        }) : (n = e, i = t, vC(n.getUTCDate(), i.length))
+                        }) : (n = e, i = t, vL(n.getUTCDate(), i.length))
                     },
                     D: function(e, t, r) {
                         var n = function(e) {
-                            vx(1, arguments);
-                            var t = vI(e),
+                            vS(1, arguments);
+                            var t = vT(e),
                                 r = t.getTime();
                             return t.setUTCMonth(0, 1), t.setUTCHours(0, 0, 0, 0), Math.floor((r - t.getTime()) / 864e5) + 1
                         }(e);
                         return "Do" === t ? r.ordinalNumber(n, {
                             unit: "dayOfYear"
-                        }) : vC(n, t.length)
+                        }) : vL(n, t.length)
                     },
                     E: function(e, t, r) {
                         var n = e.getUTCDay();
@@ -19565,7 +19620,7 @@ function() {
                             case "e":
                                 return String(a);
                             case "ee":
-                                return vC(a, 2);
+                                return vL(a, 2);
                             case "eo":
                                 return r.ordinalNumber(a, {
                                     unit: "day"
@@ -19599,7 +19654,7 @@ function() {
                             case "c":
                                 return String(a);
                             case "cc":
-                                return vC(a, t.length);
+                                return vL(a, t.length);
                             case "co":
                                 return r.ordinalNumber(a, {
                                     unit: "day"
@@ -19633,7 +19688,7 @@ function() {
                             case "i":
                                 return String(i);
                             case "ii":
-                                return vC(i, t.length);
+                                return vL(i, t.length);
                             case "io":
                                 return r.ordinalNumber(i, {
                                     unit: "day"
@@ -19741,64 +19796,64 @@ function() {
                                 unit: "hour"
                             })
                         }
-                        return n = e, i = t, vC(n.getUTCHours() % 12 || 12, i.length)
+                        return n = e, i = t, vL(n.getUTCHours() % 12 || 12, i.length)
                     },
                     H: function(e, t, r) {
                         var n, i;
                         return "Ho" === t ? r.ordinalNumber(e.getUTCHours(), {
                             unit: "hour"
-                        }) : (n = e, i = t, vC(n.getUTCHours(), i.length))
+                        }) : (n = e, i = t, vL(n.getUTCHours(), i.length))
                     },
                     K: function(e, t, r) {
                         var n = e.getUTCHours() % 12;
                         return "Ko" === t ? r.ordinalNumber(n, {
                             unit: "hour"
-                        }) : vC(n, t.length)
+                        }) : vL(n, t.length)
                     },
                     k: function(e, t, r) {
                         var n = e.getUTCHours();
                         return (0 === n && (n = 24), "ko" === t) ? r.ordinalNumber(n, {
                             unit: "hour"
-                        }) : vC(n, t.length)
+                        }) : vL(n, t.length)
                     },
                     m: function(e, t, r) {
                         var n, i;
                         return "mo" === t ? r.ordinalNumber(e.getUTCMinutes(), {
                             unit: "minute"
-                        }) : (n = e, i = t, vC(n.getUTCMinutes(), i.length))
+                        }) : (n = e, i = t, vL(n.getUTCMinutes(), i.length))
                     },
                     s: function(e, t, r) {
                         var n, i;
                         return "so" === t ? r.ordinalNumber(e.getUTCSeconds(), {
                             unit: "second"
-                        }) : (n = e, i = t, vC(n.getUTCSeconds(), i.length))
+                        }) : (n = e, i = t, vL(n.getUTCSeconds(), i.length))
                     },
                     S: function(e, t) {
-                        return vL(e, t)
+                        return vO(e, t)
                     },
                     X: function(e, t, r, n) {
                         var i = (n._originalDate || e).getTimezoneOffset();
                         if (0 === i) return "Z";
                         switch (t) {
                             case "X":
-                                return v_(i);
+                                return vU(i);
                             case "XXXX":
                             case "XX":
-                                return vO(i);
+                                return vk(i);
                             default:
-                                return vO(i, ":")
+                                return vk(i, ":")
                         }
                     },
                     x: function(e, t, r, n) {
                         var i = (n._originalDate || e).getTimezoneOffset();
                         switch (t) {
                             case "x":
-                                return v_(i);
+                                return vU(i);
                             case "xxxx":
                             case "xx":
-                                return vO(i);
+                                return vk(i);
                             default:
-                                return vO(i, ":")
+                                return vk(i, ":")
                         }
                     },
                     O: function(e, t, r, n) {
@@ -19807,9 +19862,9 @@ function() {
                             case "O":
                             case "OO":
                             case "OOO":
-                                return "GMT" + vR(i, ":");
+                                return "GMT" + vj(i, ":");
                             default:
-                                return "GMT" + vO(i, ":")
+                                return "GMT" + vk(i, ":")
                         }
                     },
                     z: function(e, t, r, n) {
@@ -19818,19 +19873,19 @@ function() {
                             case "z":
                             case "zz":
                             case "zzz":
-                                return "GMT" + vR(i, ":");
+                                return "GMT" + vj(i, ":");
                             default:
-                                return "GMT" + vO(i, ":")
+                                return "GMT" + vk(i, ":")
                         }
                     },
                     t: function(e, t, r, n) {
-                        return vC(Math.floor((n._originalDate || e).getTime() / 1e3), t.length)
+                        return vL(Math.floor((n._originalDate || e).getTime() / 1e3), t.length)
                     },
                     T: function(e, t, r, n) {
-                        return vC((n._originalDate || e).getTime(), t.length)
+                        return vL((n._originalDate || e).getTime(), t.length)
                     }
                 },
-                vU = function(e, t) {
+                vz = function(e, t) {
                     switch (e) {
                         case "P":
                             return t.date({
@@ -19850,7 +19905,7 @@ function() {
                             })
                     }
                 },
-                vk = function(e, t) {
+                vF = function(e, t) {
                     switch (e) {
                         case "p":
                             return t.time({
@@ -19870,13 +19925,13 @@ function() {
                             })
                     }
                 },
-                vB = {
-                    p: vk,
+                vG = {
+                    p: vF,
                     P: function(e, t) {
                         var r, n = e.match(/(P+)(p+)?/) || [],
                             i = n[1],
                             a = n[2];
-                        if (!a) return vU(e, t);
+                        if (!a) return vz(e, t);
                         switch (i) {
                             case "P":
                                 r = t.dateTime({
@@ -19898,19 +19953,19 @@ function() {
                                     width: "full"
                                 })
                         }
-                        return r.replace("{{date}}", vU(i, t)).replace("{{time}}", vk(a, t))
+                        return r.replace("{{date}}", vz(i, t)).replace("{{time}}", vF(a, t))
                     }
                 },
-                vz = ["D", "DD"],
-                vF = ["YY", "YYYY"];
+                vH = ["D", "DD"],
+                vW = ["YY", "YYYY"];
 
-            function vG(e, t, r) {
+            function vq(e, t, r) {
                 if ("YYYY" === e) throw RangeError("Use `yyyy` instead of `YYYY` (in `".concat(t, "`) for formatting years to the input `").concat(r, "`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md"));
                 if ("YY" === e) throw RangeError("Use `yy` instead of `YY` (in `".concat(t, "`) for formatting years to the input `").concat(r, "`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md"));
                 if ("D" === e) throw RangeError("Use `d` instead of `D` (in `".concat(t, "`) for formatting days of the month to the input `").concat(r, "`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md"));
                 if ("DD" === e) throw RangeError("Use `dd` instead of `DD` (in `".concat(t, "`) for formatting days of the month to the input `").concat(r, "`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md"))
             }
-            var vH = {
+            var vY = {
                 lessThanXSeconds: {
                     one: "less than a second",
                     other: "less than {{count}} seconds"
@@ -19974,15 +20029,15 @@ function() {
                 }
             };
 
-            function vW(e) {
+            function vV(e) {
                 return function() {
                     var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         r = t.width ? String(t.width) : e.defaultWidth;
                     return e.formats[r] || e.formats[e.defaultWidth]
                 }
             }
-            var vq = {
-                    date: vW({
+            var vQ = {
+                    date: vV({
                         formats: {
                             full: "EEEE, MMMM do, y",
                             long: "MMMM do, y",
@@ -19991,7 +20046,7 @@ function() {
                         },
                         defaultWidth: "full"
                     }),
-                    time: vW({
+                    time: vV({
                         formats: {
                             full: "h:mm:ss a zzzz",
                             long: "h:mm:ss a z",
@@ -20000,7 +20055,7 @@ function() {
                         },
                         defaultWidth: "full"
                     }),
-                    dateTime: vW({
+                    dateTime: vV({
                         formats: {
                             full: "{{date}} 'at' {{time}}",
                             long: "{{date}} 'at' {{time}}",
@@ -20010,7 +20065,7 @@ function() {
                         defaultWidth: "full"
                     })
                 },
-                vY = {
+                vX = {
                     lastWeek: "'last' eeee 'at' p",
                     yesterday: "'yesterday at' p",
                     today: "'today at' p",
@@ -20019,7 +20074,7 @@ function() {
                     other: "P"
                 };
 
-            function vV(e) {
+            function vK(e) {
                 return function(t, r) {
                     var n;
                     if ("formatting" === (null != r && r.context ? String(r.context) : "standalone") && e.formattingValues) {
@@ -20035,7 +20090,7 @@ function() {
                 }
             }
 
-            function vQ(e) {
+            function vZ(e) {
                 return function(t) {
                     var r, n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                         i = n.width,
@@ -20061,18 +20116,18 @@ function() {
                     }
                 }
             }
-            var vX = {
+            var vJ = {
                     code: "en-US",
                     formatDistance: function(e, t, r) {
-                        var n, i = vH[e];
+                        var n, i = vY[e];
                         if (n = "string" == typeof i ? i : 1 === t ? i.one : i.other.replace("{{count}}", t.toString()), null != r && r.addSuffix)
                             if (r.comparison && r.comparison > 0) return "in " + n;
                             else return n + " ago";
                         return n
                     },
-                    formatLong: vq,
+                    formatLong: vQ,
                     formatRelative: function(e, t, r, n) {
-                        return vY[e]
+                        return vX[e]
                     },
                     localize: {
                         ordinalNumber: function(e, t) {
@@ -20088,7 +20143,7 @@ function() {
                             }
                             return r + "th"
                         },
-                        era: vV({
+                        era: vK({
                             values: {
                                 narrow: ["B", "A"],
                                 abbreviated: ["BC", "AD"],
@@ -20096,7 +20151,7 @@ function() {
                             },
                             defaultWidth: "wide"
                         }),
-                        quarter: vV({
+                        quarter: vK({
                             values: {
                                 narrow: ["1", "2", "3", "4"],
                                 abbreviated: ["Q1", "Q2", "Q3", "Q4"],
@@ -20107,7 +20162,7 @@ function() {
                                 return e - 1
                             }
                         }),
-                        month: vV({
+                        month: vK({
                             values: {
                                 narrow: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
                                 abbreviated: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -20115,7 +20170,7 @@ function() {
                             },
                             defaultWidth: "wide"
                         }),
-                        day: vV({
+                        day: vK({
                             values: {
                                 narrow: ["S", "M", "T", "W", "T", "F", "S"],
                                 short: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
@@ -20124,7 +20179,7 @@ function() {
                             },
                             defaultWidth: "wide"
                         }),
-                        dayPeriod: vV({
+                        dayPeriod: vK({
                             values: {
                                 narrow: {
                                     am: "a",
@@ -20213,7 +20268,7 @@ function() {
                                 rest: e.slice(n.length)
                             }
                         }),
-                        era: vQ({
+                        era: vZ({
                             matchPatterns: {
                                 narrow: /^(b|a)/i,
                                 abbreviated: /^(b\.?\s?c\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?)/i,
@@ -20225,7 +20280,7 @@ function() {
                             },
                             defaultParseWidth: "any"
                         }),
-                        quarter: vQ({
+                        quarter: vZ({
                             matchPatterns: {
                                 narrow: /^[1234]/i,
                                 abbreviated: /^q[1234]/i,
@@ -20240,7 +20295,7 @@ function() {
                                 return e + 1
                             }
                         }),
-                        month: vQ({
+                        month: vZ({
                             matchPatterns: {
                                 narrow: /^[jfmasond]/i,
                                 abbreviated: /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i,
@@ -20253,7 +20308,7 @@ function() {
                             },
                             defaultParseWidth: "any"
                         }),
-                        day: vQ({
+                        day: vZ({
                             matchPatterns: {
                                 narrow: /^[smtwf]/i,
                                 short: /^(su|mo|tu|we|th|fr|sa)/i,
@@ -20267,7 +20322,7 @@ function() {
                             },
                             defaultParseWidth: "any"
                         }),
-                        dayPeriod: vQ({
+                        dayPeriod: vZ({
                             matchPatterns: {
                                 narrow: /^(a|p|mi|n|(in the|at) (morning|afternoon|evening|night))/i,
                                 any: /^([ap]\.?\s?m\.?|midnight|noon|(in the|at) (morning|afternoon|evening|night))/i
@@ -20293,18 +20348,18 @@ function() {
                         firstWeekContainsDate: 1
                     }
                 },
-                vK = /[yYQqMLwIdDecihHKkms]o|(\w)\1*|''|'(''|[^'])+('|$)|./g,
-                vZ = /P+p+|P+|p+|''|'(''|[^'])+('|$)|./g,
-                vJ = /^'([^]*?)'?$/,
-                v$ = /''/g,
-                v0 = /[a-zA-Z]/,
-                v1 = function() {
+                v$ = /[yYQqMLwIdDecihHKkms]o|(\w)\1*|''|'(''|[^'])+('|$)|./g,
+                v0 = /P+p+|P+|p+|''|'(''|[^'])+('|$)|./g,
+                v1 = /^'([^]*?)'?$/,
+                v2 = /''/g,
+                v4 = /[a-zA-Z]/,
+                v3 = function() {
                     return ["plus-plan-changes", "products-refresh"]
                 },
-                v2 = function(e) {
+                v5 = function(e) {
                     return ["plus-plan-changes", "pending", e]
                 },
-                v4 = function() {
+                v6 = function() {
                     var e = (0, rj.useQueryClient)();
                     return (0, rj.useMutation)({
                         mutationFn: function(e) {
@@ -20325,13 +20380,13 @@ function() {
                                     switch (s.label) {
                                         case 0:
                                             return [4, e.cancelQueries({
-                                                queryKey: v2(n)
+                                                queryKey: v5(n)
                                             })];
                                         case 1:
-                                            if (s.sent(), e.setQueryData(v2(n), null), i = ["plus-plan-changes", "products", n], (a = e.getQueryData(i)) && a.length > 0) return [2];
-                                            return o = e.getQueryState(i), e.setQueryDefaults(v1(), {
+                                            if (s.sent(), e.setQueryData(v5(n), null), i = ["plus-plan-changes", "products", n], (a = e.getQueryData(i)) && a.length > 0) return [2];
+                                            return o = e.getQueryState(i), e.setQueryDefaults(v3(), {
                                                 cacheTime: 1 / 0
-                                            }), e.setQueryData(v1(), {
+                                            }), e.setQueryData(v3(), {
                                                 startingUpdateCount: (null != (t = null == o ? void 0 : o.dataUpdateCount) ? t : 0) + (null != (r = null == o ? void 0 : o.errorUpdateCount) ? r : 0)
                                             }), [2, e.invalidateQueries({
                                                 queryKey: i
@@ -20342,13 +20397,13 @@ function() {
                         }
                     })
                 },
-                v3 = function() {
+                v8 = function() {
                     var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         t = e.subscriptionId,
                         r = e.enabled,
                         n = (void 0 === r || r) && !!t,
                         i = (0, rj.useQuery)({
-                            queryKey: v2(null != t ? t : ""),
+                            queryKey: v5(null != t ? t : ""),
                             enabled: n,
                             queryFn: function() {
                                 return ew(function() {
@@ -20376,7 +20431,7 @@ function() {
                         isLoading: n && o
                     }
                 },
-                v5 = function() {
+                v7 = function() {
                     var e, t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         r = t.productKey,
                         n = t.enabled,
@@ -20405,26 +20460,26 @@ function() {
                         isLoading: i && s
                     }
                 },
-                v6 = function(e, t) {
-                    var r = fY(e);
+                v9 = function(e, t) {
+                    var r = fV(e);
                     return r > 0 ? "".concat(t("Label.BlackbirdShort"), " ").concat(r) : t("Label.Blackbird")
                 },
-                v8 = function(e) {
+                ge = function(e) {
                     var t, r = e.subscriptionId,
                         n = e.nextRenewalTimestampMs,
                         i = e.className,
                         a = e.style,
                         o = e.testId,
-                        s = fF("Feature.RobloxSubscription"),
+                        s = fG("Feature.RobloxSubscription"),
                         u = rf(),
                         l = rl().locale,
-                        c = v3({
+                        c = v8({
                             subscriptionId: r
                         }).pendingPlanChange,
-                        d = v5({
+                        d = v7({
                             productKey: null == c ? void 0 : c.targetSubscriptionProductKey
                         }).targetProduct,
-                        f = v4(),
+                        f = v6(),
                         p = f.mutate,
                         h = f.isLoading,
                         m = f.isError,
@@ -20439,31 +20494,31 @@ function() {
                         S = null == d ? void 0 : d.localizedPriceDisplayString;
                     if (!r || !c || c.planChangeId === x || !d || !S || !E) return null;
                     var T = c.planChangeId,
-                        P = v6(d, s),
+                        P = v9(d, s),
                         M = function() {
                             var e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
                             return e && "en" === new Intl.Locale(l).language ? function(e, t, r) {
-                                vx(2, arguments);
+                                vS(2, arguments);
                                 var n, i, a, o, s, u, l, c, d, f, p, h, m, v, g, y, b, w, x, I = String(t),
-                                    E = null != (i = null != (a = null == r ? void 0 : r.locale) ? a : vP.locale) ? i : vX,
-                                    S = vE(null != (o = null != (s = null != (u = null != (l = null == r ? void 0 : r.firstWeekContainsDate) ? l : null == r || null == (c = r.locale) || null == (d = c.options) ? void 0 : d.firstWeekContainsDate) ? u : vP.firstWeekContainsDate) ? s : null == (f = vP.locale) || null == (p = f.options) ? void 0 : p.firstWeekContainsDate) ? o : 1);
+                                    E = null != (i = null != (a = null == r ? void 0 : r.locale) ? a : vC.locale) ? i : vJ,
+                                    S = vP(null != (o = null != (s = null != (u = null != (l = null == r ? void 0 : r.firstWeekContainsDate) ? l : null == r || null == (c = r.locale) || null == (d = c.options) ? void 0 : d.firstWeekContainsDate) ? u : vC.firstWeekContainsDate) ? s : null == (f = vC.locale) || null == (p = f.options) ? void 0 : p.firstWeekContainsDate) ? o : 1);
                                 if (!(S >= 1 && S <= 7)) throw RangeError("firstWeekContainsDate must be between 1 and 7 inclusively");
-                                var T = vE(null != (h = null != (m = null != (v = null != (g = null == r ? void 0 : r.weekStartsOn) ? g : null == r || null == (y = r.locale) || null == (b = y.options) ? void 0 : b.weekStartsOn) ? v : vP.weekStartsOn) ? m : null == (w = vP.locale) || null == (x = w.options) ? void 0 : x.weekStartsOn) ? h : 0);
+                                var T = vP(null != (h = null != (m = null != (v = null != (g = null == r ? void 0 : r.weekStartsOn) ? g : null == r || null == (y = r.locale) || null == (b = y.options) ? void 0 : b.weekStartsOn) ? v : vC.weekStartsOn) ? m : null == (w = vC.locale) || null == (x = w.options) ? void 0 : x.weekStartsOn) ? h : 0);
                                 if (!(T >= 0 && T <= 6)) throw RangeError("weekStartsOn must be between 0 and 6 inclusively");
                                 if (!E.localize) throw RangeError("locale must contain localize property");
                                 if (!E.formatLong) throw RangeError("locale must contain formatLong property");
-                                var P = vI(e);
+                                var P = vT(e);
                                 if (! function(e) {
-                                        return vx(1, arguments), (!! function(e) {
-                                            return vx(1, arguments), (0, el._)(e, Date) || "object" === vw(e) && "[object Date]" === Object.prototype.toString.call(e)
-                                        }(e) || "number" == typeof e) && !isNaN(Number(vI(e)))
+                                        return vS(1, arguments), (!! function(e) {
+                                            return vS(1, arguments), (0, el._)(e, Date) || "object" === vE(e) && "[object Date]" === Object.prototype.toString.call(e)
+                                        }(e) || "number" == typeof e) && !isNaN(Number(vT(e)))
                                     }(P)) throw RangeError("Invalid time value");
                                 var M = ((n = new Date(Date.UTC(P.getFullYear(), P.getMonth(), P.getDate(), P.getHours(), P.getMinutes(), P.getSeconds(), P.getMilliseconds()))).setUTCFullYear(P.getFullYear()), P.getTime() - n.getTime()),
                                     N = function(e, t) {
-                                        return vx(2, arguments),
+                                        return vS(2, arguments),
                                             function(e, t) {
-                                                return vx(2, arguments), new Date(vI(e).getTime() + vE(t))
-                                            }(e, -vE(t))
+                                                return vS(2, arguments), new Date(vT(e).getTime() + vP(t))
+                                            }(e, -vP(t))
                                     }(P, M),
                                     C = {
                                         firstWeekContainsDate: S,
@@ -20471,18 +20526,18 @@ function() {
                                         locale: E,
                                         _originalDate: P
                                     };
-                                return I.match(vZ).map(function(e) {
+                                return I.match(v0).map(function(e) {
                                     var t = e[0];
-                                    return "p" === t || "P" === t ? (0, vB[t])(e, E.formatLong) : e
-                                }).join("").match(vK).map(function(n) {
+                                    return "p" === t || "P" === t ? (0, vG[t])(e, E.formatLong) : e
+                                }).join("").match(v$).map(function(n) {
                                     if ("''" === n) return "'";
                                     var i, a, o = n[0];
                                     if ("'" === o) {
-                                        return (a = (i = n).match(vJ)) ? a[1].replace(v$, "'") : i
+                                        return (a = (i = n).match(v1)) ? a[1].replace(v2, "'") : i
                                     }
-                                    var s = vj[o];
-                                    if (s) return null != r && r.useAdditionalWeekYearTokens || -1 === vF.indexOf(n) || vG(n, t, String(e)), null != r && r.useAdditionalDayOfYearTokens || -1 === vz.indexOf(n) || vG(n, t, String(e)), s(N, n, E.localize, C);
-                                    if (o.match(v0)) throw RangeError("Format string contains an unescaped latin alphabet character `" + o + "`");
+                                    var s = vB[o];
+                                    if (s) return null != r && r.useAdditionalWeekYearTokens || -1 === vW.indexOf(n) || vq(n, t, String(e)), null != r && r.useAdditionalDayOfYearTokens || -1 === vH.indexOf(n) || vq(n, t, String(e)), s(N, n, E.localize, C);
+                                    if (o.match(v4)) throw RangeError("Format string contains an unescaped latin alphabet character `" + o + "`");
                                     return n
                                 }).join("")
                             }(E, "MMMM do, yyyy") : u.dateTime(E, eE(eI({}, e && {
@@ -20511,7 +20566,7 @@ function() {
                                 productName: P,
                                 date: M()
                             })
-                        }), (0, X.jsx)(vo, {
+                        }), (0, X.jsx)(vl, {
                             as: "button",
                             className: "shrink-0",
                             size: "Medium",
@@ -20520,17 +20575,17 @@ function() {
                                 h || v(), b(!0)
                             },
                             children: s("Action.CancelPlanChange")
-                        }), (0, X.jsx)(vm, {
+                        }), (0, X.jsx)(vy, {
                             closeLabel: s("Action.Close"),
                             hasCloseAffordance: !0,
                             isModal: !0,
                             open: y,
                             size: "Small",
                             onOpenChange: b,
-                            children: (0, X.jsxs)(vv, {
-                                children: [(0, X.jsxs)(vg, {
+                            children: (0, X.jsxs)(vb, {
+                                children: [(0, X.jsxs)(vw, {
                                     className: "gap-xsmall flex flex-col",
-                                    children: [(0, X.jsx)(vy, {
+                                    children: [(0, X.jsx)(vx, {
                                         className: "text-heading-small content-emphasis",
                                         children: s("Header.PendingPlanChangeDialogTitle")
                                     }), (0, X.jsx)("p", {
@@ -20545,7 +20600,7 @@ function() {
                                         role: "alert",
                                         children: m ? s("Message.CancelPlanChangeFailed") : ""
                                     })]
-                                }), (0, X.jsx)(vb, {
+                                }), (0, X.jsx)(vI, {
                                     children: (0, X.jsx)(fN, {
                                         className: "width-full",
                                         isLoading: h,
@@ -20568,8 +20623,8 @@ function() {
                         })]
                     })
                 },
-                v7 = function(e, t) {
-                    return (v7 = Object.setPrototypeOf || (0, el._)({
+                gt = function(e, t) {
+                    return (gt = Object.setPrototypeOf || (0, el._)({
                         __proto__: []
                     }, Array) && function(e, t) {
                         e.__proto__ = t
@@ -20578,16 +20633,16 @@ function() {
                     })(e, t)
                 };
 
-            function v9(e, t) {
+            function gr(e, t) {
                 if ("function" != typeof t && null !== t) throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
 
                 function r() {
                     this.constructor = e
                 }
-                v7(e, t), e.prototype = null === t ? Object.create(t) : (r.prototype = t.prototype, new r)
+                gt(e, t), e.prototype = null === t ? Object.create(t) : (r.prototype = t.prototype, new r)
             }
 
-            function ge(e, t, r, n) {
+            function gn(e, t, r, n) {
                 return new(r || (r = Promise))(function(i, a) {
                     function o(e) {
                         try {
@@ -20615,7 +20670,7 @@ function() {
                 })
             }
 
-            function gt(e, t) {
+            function gi(e, t) {
                 var r, n, i, a = {
                         label: 0,
                         sent: function() {
@@ -20688,21 +20743,21 @@ function() {
             }
             "function" == typeof SuppressedError && SuppressedError;
 
-            function gr(e) {
+            function ga(e) {
                 var t;
                 return null == (t = e) ? t : {
                     periodIndex: t.periodIndex,
                     discountPercent: t.discountPercent
                 }
             }
-            var gn = function(e) {
+            var go = function(e) {
                     function t() {
                         return null !== e && e.apply(this, arguments) || this
                     }
-                    return v9(t, e), t.prototype.robloxPlusGetRobloxPlusUserBenefitsRaw = function(e, t) {
-                        return ge(this, void 0, void 0, function() {
+                    return gr(t, e), t.prototype.robloxPlusGetRobloxPlusUserBenefitsRaw = function(e, t) {
+                        return gn(this, void 0, void 0, function() {
                             var r, n;
-                            return gt(this, function(i) {
+                            return gi(this, function(i) {
                                 switch (i.label) {
                                     case 0:
                                         return r = {}, n = {}, void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (n["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
@@ -20728,8 +20783,8 @@ function() {
                             })
                         })
                     }, t.prototype.robloxPlusGetRobloxPlusUserBenefits = function() {
-                        return ge(this, arguments, void 0, function(e, t) {
-                            return void 0 === e && (e = {}), gt(this, function(r) {
+                        return gn(this, arguments, void 0, function(e, t) {
+                            return void 0 === e && (e = {}), gi(this, function(r) {
                                 switch (r.label) {
                                     case 0:
                                         return [4, this.robloxPlusGetRobloxPlusUserBenefitsRaw(e, t)];
@@ -20742,14 +20797,14 @@ function() {
                         })
                     }, t
                 }(nk),
-                gi = function(e) {
+                gs = function(e) {
                     function t() {
                         return null !== e && e.apply(this, arguments) || this
                     }
-                    return v9(t, e), t.prototype.robloxSubscriptionMetadataGetRobloxSubscriptionMetadataRaw = function(e, t) {
-                        return ge(this, void 0, void 0, function() {
+                    return gr(t, e), t.prototype.robloxSubscriptionMetadataGetRobloxSubscriptionMetadataRaw = function(e, t) {
+                        return gn(this, void 0, void 0, function() {
                             var r, n;
-                            return gt(this, function(i) {
+                            return gi(this, function(i) {
                                 switch (i.label) {
                                     case 0:
                                         return r = {}, n = {}, void 0 !== e.robloxUniverseId && null !== e.robloxUniverseId && (n["Roblox-Universe-Id"] = String(e.robloxUniverseId)), void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (n["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
@@ -20776,8 +20831,8 @@ function() {
                             })
                         })
                     }, t.prototype.robloxSubscriptionMetadataGetRobloxSubscriptionMetadata = function() {
-                        return ge(this, arguments, void 0, function(e, t) {
-                            return void 0 === e && (e = {}), gt(this, function(r) {
+                        return gn(this, arguments, void 0, function(e, t) {
+                            return void 0 === e && (e = {}), gi(this, function(r) {
                                 switch (r.label) {
                                     case 0:
                                         return [4, this.robloxSubscriptionMetadataGetRobloxSubscriptionMetadataRaw(e, t)];
@@ -20790,14 +20845,14 @@ function() {
                         })
                     }, t
                 }(nk),
-                ga = function(e) {
+                gu = function(e) {
                     function t() {
                         return null !== e && e.apply(this, arguments) || this
                     }
-                    return v9(t, e), t.prototype.robloxSubscriptionProductsGetRobloxSubscriptionProductRaw = function(e, t) {
-                        return ge(this, void 0, void 0, function() {
+                    return gr(t, e), t.prototype.robloxSubscriptionProductsGetRobloxSubscriptionProductRaw = function(e, t) {
+                        return gn(this, void 0, void 0, function() {
                             var r, n;
-                            return gt(this, function(i) {
+                            return gi(this, function(i) {
                                 switch (i.label) {
                                     case 0:
                                         if (null === e.robloxSubscriptionProductId || void 0 === e.robloxSubscriptionProductId) throw new nF("robloxSubscriptionProductId", "Required parameter requestParameters.robloxSubscriptionProductId was null or undefined when calling robloxSubscriptionProductsGetRobloxSubscriptionProduct.");
@@ -20824,11 +20879,11 @@ function() {
                                                     periodType: t.periodType,
                                                     isRenewable: t.isRenewable,
                                                     featureConfig: null == (n = t.featureConfig) ? n : {
-                                                        virtualTransactionDiscounts: null === n.virtualTransactionDiscounts ? null : n.virtualTransactionDiscounts.map(gr),
+                                                        virtualTransactionDiscounts: null === n.virtualTransactionDiscounts ? null : n.virtualTransactionDiscounts.map(ga),
                                                         isRobuxTransferEnabled: n.isRobuxTransferEnabled,
                                                         isTradingEnabled: n.isTradingEnabled,
                                                         isUgcPublishingEnabled: n.isUgcPublishingEnabled,
-                                                        privateServerDiscounts: null === n.privateServerDiscounts ? null : n.privateServerDiscounts.map(gr),
+                                                        privateServerDiscounts: null === n.privateServerDiscounts ? null : n.privateServerDiscounts.map(ga),
                                                         currencySubscriptionConfig: null == (i = n.currencySubscriptionConfig) ? i : {
                                                             currencyType: i.currencyType,
                                                             entitledAmountMicros: i.entitledAmountMicros
@@ -20850,8 +20905,8 @@ function() {
                             })
                         })
                     }, t.prototype.robloxSubscriptionProductsGetRobloxSubscriptionProduct = function(e, t) {
-                        return ge(this, void 0, void 0, function() {
-                            return gt(this, function(r) {
+                        return gn(this, void 0, void 0, function() {
+                            return gi(this, function(r) {
                                 switch (r.label) {
                                     case 0:
                                         return [4, this.robloxSubscriptionProductsGetRobloxSubscriptionProductRaw(e, t)];
@@ -20864,43 +20919,43 @@ function() {
                         })
                     }, t
                 }(nk),
-                go = function(e, t) {
+                gl = function(e, t) {
                     return new Date(Date.UTC(e, t + 1, 0)).getUTCDate()
                 },
-                gs = function(e, t) {
+                gc = function(e, t) {
                     var r = e.getUTCFullYear(),
                         n = e.getUTCMonth(),
                         i = e.getUTCDate(),
                         a = n + t,
                         o = r + Math.floor(a / 12),
                         s = (a % 12 + 12) % 12,
-                        u = Math.min(i, go(o, s));
+                        u = Math.min(i, gl(o, s));
                     return new Date(Date.UTC(o, s, u, e.getUTCHours(), e.getUTCMinutes(), e.getUTCSeconds(), e.getUTCMilliseconds()))
                 },
-                gu = function(e, t) {
+                gd = function(e, t) {
                     var r = e.getUTCFullYear() + t,
                         n = e.getUTCMonth(),
-                        i = Math.min(e.getUTCDate(), go(r, n));
+                        i = Math.min(e.getUTCDate(), gl(r, n));
                     return new Date(Date.UTC(r, n, i, e.getUTCHours(), e.getUTCMinutes(), e.getUTCSeconds(), e.getUTCMilliseconds()))
                 },
-                gl = function(e, t, r) {
+                gf = function(e, t, r) {
                     var n = new Date(e);
                     switch (r) {
                         case "Week":
                             return n.setUTCDate(n.getUTCDate() + 7 * t), n;
                         case "Month":
-                            return gs(n, t);
+                            return gc(n, t);
                         case "Year":
-                            return gu(n, t);
+                            return gd(n, t);
                         default:
                             throw Error("Unsupported period type: ".concat(r))
                     }
                 },
-                gc = function(e, t, r, n) {
-                    for (var i = 0; i < 1e3 && !(n < gl(e, i + 1, t).getTime());) i += 1;
+                gp = function(e, t, r, n) {
+                    for (var i = 0; i < 1e3 && !(n < gf(e, i + 1, t).getTime());) i += 1;
                     return r && r < n && i > 0 && (i -= 1), i
                 },
-                gd = function(e) {
+                gh = function(e) {
                     var t = e.currentDiscountPercent,
                         r = e.nextDiscount,
                         n = e.activationTimestampMs,
@@ -20914,7 +20969,7 @@ function() {
                             if (!r) return null;
                             var e = null != i ? i : n,
                                 t = Date.now(),
-                                a = gl(e, r.periodIndex, o).getTime();
+                                a = gf(e, r.periodIndex, o).getTime();
                             return {
                                 discountPercent: r.discountPercent,
                                 targetDateDaysUntil: Math.max(1, Math.ceil((a - t) / 864e5)),
@@ -20975,7 +21030,7 @@ function() {
                         })]
                     })
                 },
-                gf = function(e) {
+                gm = function(e) {
                     var t = e.scrollLeft,
                         r = e.scrollWidth,
                         n = e.clientWidth,
@@ -20983,7 +21038,7 @@ function() {
                         a = r - n;
                     return a <= 1 ? "Middle" : i <= 1 ? "Start" : i >= a - 1 ? "End" : "Middle"
                 },
-                gp = (0, tp.forwardRef)(function(e, t) {
+                gv = (0, tp.forwardRef)(function(e, t) {
                     var r = tL([e, t]),
                         n = r[0],
                         i = r.slice(1),
@@ -21006,7 +21061,7 @@ function() {
                         x = b[1],
                         I = (0, tp.useCallback)(function() {
                             var e = m.current;
-                            e && (y(gf(e)), x(!!e && e.scrollWidth - e.clientWidth > 1))
+                            e && (y(gm(e)), x(!!e && e.scrollWidth - e.clientWidth > 1))
                         }, []);
                     (0, tp.useEffect)(function() {
                         I();
@@ -21103,8 +21158,8 @@ function() {
                         isDisabled: !M
                     })))
                 });
-            gp.displayName = "CollectionCarousel";
-            var gh = function(e) {
+            gv.displayName = "CollectionCarousel";
+            var gg = function(e) {
                     var t = e.children,
                         r = (0, (0, J.useTranslation)().translate)("Heading.InteractWithPlus", void 0, "Get more out of Plus");
                     return (0, X.jsxs)("div", {
@@ -21112,14 +21167,14 @@ function() {
                         children: [(0, X.jsx)("span", {
                             className: "text-heading-small content-emphasis",
                             children: r
-                        }), (0, X.jsx)(gp, {
+                        }), (0, X.jsx)(gv, {
                             "aria-label": r,
                             hasMargin: !1,
                             children: t
                         })]
                     })
                 },
-                gm = function(e) {
+                gy = function(e) {
                     var t = e.robloxSubscriptionProduct,
                         r = (0, J.useTranslation)().translate,
                         n = eC((0, tp.useState)(!1), 2),
@@ -21129,8 +21184,9 @@ function() {
                             a(!0)
                         }, []),
                         s = (0, tp.useMemo)(function() {
-                            var e = new URL("/my/account#!/subscriptions", window.location.origin);
-                            return e.searchParams.append("id", t.productKey.id), e.searchParams.append("type", t.productKey.type), e.toString()
+                            var e = new URL("/my/account#!/subscriptions", window.location.origin),
+                                r = t.productKey.type === n2 ? "RobloxPlus" : t.productKey.type;
+                            return e.searchParams.append("id", t.productKey.id), e.searchParams.append("type", r), e.toString()
                         }, [t.productKey.id, t.productKey.type]);
                     return (0, X.jsx)(iZ, {
                         as: "a",
@@ -21141,8 +21197,8 @@ function() {
                         children: r("Action.ViewAccount")
                     })
                 },
-                gv = ["[&::after]:[content:'']", "[&::after]:absolute", "[&::after]:inset-[0]", "[&::after]:[background:linear-gradient(90deg,var(--color-extended-white-0)_0%,var(--color-extended-white-20)_50%,var(--color-extended-white-0)_100%)]", "[&::after]:[animation:foundation-web-skeleton-shimmer_1.5s_linear_infinite]", "motion-reduce:[&::after]:[content:none]"],
-                gg = (0, tp.forwardRef)(function(e, t) {
+                gb = ["[&::after]:[content:'']", "[&::after]:absolute", "[&::after]:inset-[0]", "[&::after]:[background:linear-gradient(90deg,var(--color-extended-white-0)_0%,var(--color-extended-white-20)_50%,var(--color-extended-white-0)_100%)]", "[&::after]:[animation:foundation-web-skeleton-shimmer_1.5s_linear_infinite]", "motion-reduce:[&::after]:[content:none]"],
+                gw = (0, tp.forwardRef)(function(e, t) {
                     var r = tL([e, t]),
                         n = r[0],
                         i = r.slice(1),
@@ -21163,16 +21219,16 @@ function() {
                         "aria-hidden": "true",
                         "data-variant": u
                     }, f), {
-                        className: iD("relative clip block bg-[var(--color-common-shimmer)]", h && "radius-xsmall", m && "radius-circle", !h && !m && "radius-small", (void 0 === l || l) && gv, a),
+                        className: iD("relative clip block bg-[var(--color-common-shimmer)]", h && "radius-xsmall", m && "radius-circle", !h && !m && "radius-small", (void 0 === l || l) && gb, a),
                         style: eI({}, v, o)
                     }))
                 });
-            gg.displayName = "Skeleton";
-            var gy = Error("thumbnail pending"),
-                gb = function(e, t) {
-                    return t === gy && e < 5
+            gw.displayName = "Skeleton";
+            var gx = Error("thumbnail pending"),
+                gI = function(e, t) {
+                    return t === gx && e < 5
                 },
-                gw = function() {
+                gE = function() {
                     var e, t;
                     return {
                         promise: new Promise(function(r, n) {
@@ -21182,13 +21238,13 @@ function() {
                         reject: t
                     }
                 },
-                gx = "150x150",
-                gI = "webp",
-                gE = function(e) {
+                gS = "150x150",
+                gT = "webp",
+                gP = function(e) {
                     var t, r, n, i;
-                    return "".concat(e.type, ":").concat(e.targetId, ":").concat(null != (t = e.size) ? t : gx, ":").concat(null != (r = e.format) ? r : gI, ":").concat(null != (n = e.version) ? n : "", ":").concat(null != (i = e.headShape) ? i : "", ":").concat(e.includeBackground ? "bg" : "", ":").concat(e.includeProfileFrame ? "frame" : "")
+                    return "".concat(e.type, ":").concat(e.targetId, ":").concat(null != (t = e.size) ? t : gS, ":").concat(null != (r = e.format) ? r : gT, ":").concat(null != (n = e.version) ? n : "", ":").concat(null != (i = e.headShape) ? i : "", ":").concat(e.includeBackground ? "bg" : "", ":").concat(e.includeProfileFrame ? "frame" : "")
                 },
-                gS = ts({
+                gM = ts({
                     data: (P = ts({
                         requestId: tn(),
                         state: new tu(eI({
@@ -21207,7 +21263,7 @@ function() {
                         element: P
                     }, eB(void 0))))
                 }),
-                gT = function(e, t) {
+                gN = function(e, t) {
                     var r = new Map;
                     return e.data.forEach(function(e) {
                         var n = e.requestId,
@@ -21230,7 +21286,7 @@ function() {
                         })
                     }), r
                 },
-                gP = (M = {
+                gC = (M = {
                     delay: 50,
                     maxSize: 100
                 }, N = function(e) {
@@ -21242,11 +21298,11 @@ function() {
                                     return t = er.Url.parse(ei().thumbnailsApi).getOrThrow().withPath("/v1/batch"), r = e.map(function(e) {
                                         var t, r;
                                         return eI({
-                                            requestId: gE(e),
+                                            requestId: gP(e),
                                             type: e.type,
                                             targetId: e.targetId,
-                                            size: null != (t = e.size) ? t : gx,
-                                            format: null != (r = e.format) ? r : gI
+                                            size: null != (t = e.size) ? t : gS,
+                                            format: null != (r = e.format) ? r : gT
                                         }, null != e.version ? {
                                             version: e.version
                                         } : {}, e.headShape ? {
@@ -21256,7 +21312,7 @@ function() {
                                         } : {}, e.includeProfileFrame && "AvatarHeadShot" === e.type ? {
                                             includeProfileFrame: !0
                                         } : {})
-                                    }), n = 0, [4, et.post(t, r, gS, {
+                                    }), n = 0, [4, et.post(t, r, gM, {
                                         credentials: "include",
                                         headers: {
                                             Accept: "application/json"
@@ -21267,20 +21323,20 @@ function() {
                                         }
                                     })];
                                 case 1:
-                                    return [2, gT(i.sent().getOrThrow(), n)]
+                                    return [2, gN(i.sent().getOrThrow(), n)]
                             }
                         })
                     })()
                 }, C = function(e, t) {
                     var r;
-                    return null != (r = e.get(gE(t))) ? r : {
+                    return null != (r = e.get(gP(t))) ? r : {
                         state: "Error"
                     }
-                }, t = M, n = N, a = t.delay, o = t.maxSize, s = [], u = gw(), l = function() {
+                }, t = M, n = N, a = t.delay, o = t.maxSize, s = [], u = gE(), l = function() {
                     var e = u.resolve,
                         t = u.reject,
                         r = s;
-                    s = [], u = gw(), n(r).then(e).catch(t)
+                    s = [], u = gE(), n(r).then(e).catch(t)
                 }, A = function(e) {
                     0 === s.length && (i = setTimeout(l, a)), s.push(e);
                     var t = u.promise;
@@ -21290,8 +21346,8 @@ function() {
                         return C(t, e)
                     })
                 }),
-                gM = new Set(["GameIcon", "GameThumbnail"]),
-                gN = function(e) {
+                gA = new Set(["GameIcon", "GameThumbnail"]),
+                gD = function(e) {
                     var t = e.type,
                         r = e.format;
                     return ew(function() {
@@ -21299,7 +21355,7 @@ function() {
                         return eS(this, function(n) {
                             switch (n.label) {
                                 case 0:
-                                    if ("webp" !== (e = gM.has(t) ? "webp" : null != r ? r : gI)) return [2, e];
+                                    if ("webp" !== (e = gA.has(t) ? "webp" : null != r ? r : gT)) return [2, e];
                                     return [4, (null != Q || (Q = new Promise(function(e) {
                                         if (void 0 === ix) return void e(!0);
                                         var t = new ix.Image;
@@ -21315,7 +21371,7 @@ function() {
                         })
                     })()
                 },
-                gC = function() {
+                gL = function() {
                     if (void 0 === iI) return {
                         batchSize: 100,
                         waitMs: 1e3
@@ -21332,12 +21388,12 @@ function() {
                         waitMs: 0 === d ? 1e3 : d
                     }
                 },
-                gA = [],
-                gD = !1,
-                gL = function() {
-                    if (gD = !1, 0 !== gA.length) {
-                        var e = gA;
-                        gA = [];
+                gR = [],
+                g_ = !1,
+                gO = function() {
+                    if (g_ = !1, 0 !== gR.length) {
+                        var e = gR;
+                        gR = [];
                         try {
                             et.postUntyped(er.Url.parse("".concat(ei().beaconApi, "/v1/measurements")).getOrThrow(), e, {
                                 credentials: "include",
@@ -21347,26 +21403,26 @@ function() {
                         } catch (e) {}
                     }
                 },
-                gR = function() {
+                gj = function() {
                     var e, t = null == iI ? void 0 : iI.getElementsByName("thumbnail-meta-data")[0],
                         r = void 0 === t ? 10 : rw(null != (e = t.dataset.thumbnailMetricsSampleSize) ? e : "");
                     return null !== r && Math.floor(100 * Math.random()) <= r
                 },
-                g_ = function(e) {
+                gU = function(e) {
                     return "".concat("AvatarHeadShot" === e ? "AvatarHeadshot" : e, "_2d")
                 },
-                gO = function(e, t) {
-                    var r = ho(t);
-                    gA.push({
+                gk = function(e, t) {
+                    var r = hu(t);
+                    gR.push({
                         metricName: e,
                         jsonData: r.isOk() ? r.value : "{}"
                     });
-                    var n = gC(),
+                    var n = gL(),
                         i = n.batchSize,
                         a = n.waitMs;
-                    gA.length >= i ? gL() : gD || (gD = !0, setTimeout(gL, a))
+                    gR.length >= i ? gO() : g_ || (g_ = !0, setTimeout(gO, a))
                 },
-                gj = function(e) {
+                gB = function(e) {
                     var t, r = e.targetId,
                         n = e.type,
                         i = e.size,
@@ -21387,7 +21443,7 @@ function() {
                         b = (0, rj.useQuery)({
                             queryKey: ["thumbnail-2d", n, r, i, a, o, s, y, l],
                             staleTime: 1 / 0,
-                            retry: gb,
+                            retry: gI,
                             queryFn: function() {
                                 return ew(function() {
                                     var e, t;
@@ -21409,17 +21465,17 @@ function() {
                                                     return eS(this, function(r) {
                                                         switch (r.label) {
                                                             case 0:
-                                                                return e = [eI({}, c)], t = {}, [4, gN(c)];
+                                                                return e = [eI({}, c)], t = {}, [4, gD(c)];
                                                             case 1:
-                                                                return [2, gP.apply(void 0, [eE.apply(void 0, e.concat([(t.format = r.sent(), t)]))])]
+                                                                return [2, gC.apply(void 0, [eE.apply(void 0, e.concat([(t.format = r.sent(), t)]))])]
                                                         }
                                                     })
                                                 })())];
                                             case 1:
-                                                if (t = u.sent(), m.current += null != (e = t.transportRetries) ? e : 0, "Pending" === t.state) throw m.current += 1, gy;
-                                                return gR() && gO("ThumbnailStatusCountWebapp", {
+                                                if (t = u.sent(), m.current += null != (e = t.transportRetries) ? e : 0, "Pending" === t.state) throw m.current += 1, gx;
+                                                return gj() && gk("ThumbnailStatusCountWebapp", {
                                                     Status: t.state,
-                                                    ThumbnailType: g_(n)
+                                                    ThumbnailType: gU(n)
                                                 }), [2, t]
                                         }
                                     })
@@ -21434,17 +21490,17 @@ function() {
                     (0, tp.useEffect)(function() {
                         h.current = Date.now(), m.current = 0, v.current = !1, g.current = !1
                     }, [n, r, i, a, o, s, y, l]), (0, tp.useEffect)(function() {
-                        !v.current && x && I === gy && (v.current = !0, gR() && gO("ThumbnailTimeoutWebapp", {
-                            ThumbnailType: g_(n)
+                        !v.current && x && I === gx && (v.current = !0, gj() && gk("ThumbnailTimeoutWebapp", {
+                            ThumbnailType: gU(n)
                         }))
                     }, [x, I, n]);
                     var T = null != (t = null == w ? void 0 : w.imageUrl) ? t : null,
-                        P = (null == w ? void 0 : w.state) === "Blocked" ? "icon-blocked" : (null == w ? void 0 : w.state) === "InReview" ? "icon-in-review" : (null == w ? void 0 : w.state) === "Error" ? "icon-broken" : x ? I === gy ? "icon-pending" : "icon-broken" : "",
+                        P = (null == w ? void 0 : w.state) === "Blocked" ? "icon-blocked" : (null == w ? void 0 : w.state) === "InReview" ? "icon-in-review" : (null == w ? void 0 : w.state) === "Error" ? "icon-broken" : x ? I === gx ? "icon-pending" : "icon-broken" : "",
                         M = null != E ? E : S,
                         N = ["thumbnail-2d-container float-left overflow-hidden", void 0 === f ? "" : f, P, M && "thumbnail-2d-loading"].filter(Boolean).join(" ");
                     return (0, X.jsxs)("span", {
                         className: N,
-                        children: [M && (0, X.jsx)(gg, {
+                        children: [M && (0, X.jsx)(gw, {
                             className: "thumbnail-2d-skeleton",
                             variant: "Rectangle",
                             width: "100%",
@@ -21456,13 +21512,13 @@ function() {
                             onLoad: function() {
                                 if (!g.current && (null == w ? void 0 : w.state) === "Completed") {
                                     g.current = !0;
-                                    var e = g_(n),
+                                    var e = gU(n),
                                         t = m.current;
-                                    gO("ThumbnailLoadDurationWebapp", {
+                                    gk("ThumbnailLoadDurationWebapp", {
                                         Status: "Success",
                                         ThumbnailType: e,
                                         Value: String(Date.now() - h.current)
-                                    }), gO(0 === t ? "ThumbnailNoRetrySuccessWebapp" : "ThumbnailRetryWebapp", 0 === t ? {
+                                    }), gk(0 === t ? "ThumbnailNoRetrySuccessWebapp" : "ThumbnailRetryWebapp", 0 === t ? {
                                         ThumbnailType: e
                                     } : {
                                         ThumbnailType: e,
@@ -21474,7 +21530,7 @@ function() {
                         })]
                     })
                 },
-                gU = function(e) {
+                gz = function(e) {
                     var t = e.assetId,
                         r = e.name,
                         n = e.isClaimed,
@@ -21487,20 +21543,20 @@ function() {
                     }, []);
                     var u = function() {
                             if (n) {
-                                si(ou.PLUS_DAYS_ITEM_EQUIP_CLICK), m6().catch(function() {});
+                                si(ou.PLUS_DAYS_ITEM_EQUIP_CLICK), m9().catch(function() {});
                                 return
                             }
                             i || (si(ou.PLUS_DAYS_ITEM_CLAIM_CLICK), a())
                         },
                         l = null != r ? r : o("Description.PlusDaysItemTitle", void 0, "Today's Plus Days item");
-                    return (0, X.jsx)(mZ, {
+                    return (0, X.jsx)(m0, {
                         "aria-disabled": i,
                         className: "hover:bg-surface-100 [&_div]:max-width-full cursor-pointer",
                         density: "Default",
                         description: n ? o("Description.PlusDaysItemClaimedBody", void 0, "Redeemed. Tap to equip.") : o("Description.PlusDaysItemBody", void 0, "Free for Plus subscribers. Tap to redeem."),
                         leading: (0, X.jsx)("span", {
                             className: "bg-shift-300 radius-medium flex size-[48px] shrink-0 items-center justify-center clip",
-                            children: (0, X.jsx)(gj, {
+                            children: (0, X.jsx)(gB, {
                                 altName: l,
                                 containerClassName: "size-full",
                                 format: "webp",
@@ -21522,7 +21578,7 @@ function() {
                         }
                     })
                 },
-                gk = function(e) {
+                gF = function(e) {
                     var t = e.shouldDeeplinkToReferral,
                         r = e.onOpenDashboard,
                         n = (0, J.useTranslation)(),
@@ -21553,23 +21609,23 @@ function() {
                         })]
                     })
                 },
-                gB = {
+                gG = {
                     Compact: "gap-small",
                     Default: "gap-medium"
                 },
-                gz = {
+                gH = {
                     Compact: "text-body-small",
                     Default: "text-body-medium"
                 },
-                gF = {
+                gW = {
                     Standard: "bg-none [box-shadow:inset_0_0_0_var(--stroke-standard)_var(--color-stroke-default)]",
                     Emphasis: "bg-shift-200"
                 },
-                gG = {
+                gq = {
                     Standard: "[box-shadow:inset_0_calc(var(--stroke-standard)*-1)_0_0_var(--color-stroke-default)]",
                     Emphasis: "[background-image:linear-gradient(var(--color-shift-200),var(--color-shift-200))]"
                 },
-                gH = (0, tp.forwardRef)(function(e, t) {
+                gY = (0, tp.forwardRef)(function(e, t) {
                     var r = tL([e, t]),
                         n = r[0],
                         i = r.slice(1),
@@ -21588,32 +21644,32 @@ function() {
                         g = "Compact" === v ? "padding-medium" : "padding-large";
                     return "Default" === v && f && (g = "padding-y-large padding-x-xlarge"), th().createElement("div", eI({
                         ref: m,
-                        className: iD("foundation-web-context-banner flex items-center width-full min-width-0 [box-sizing:border-box]", g, f ? iD("sticky top-[0] [z-index:1] radius-none bg-surface-100", gG[l]) : iD("radius-medium", gF[l]), p)
+                        className: iD("foundation-web-context-banner flex items-center width-full min-width-0 [box-sizing:border-box]", g, f ? iD("sticky top-[0] [z-index:1] radius-none bg-surface-100", gq[l]) : iD("radius-medium", gW[l]), p)
                     }, h), th().createElement("div", {
                         className: "flex items-center wrap width-full min-width-0 gap-x-large gap-y-small padding-y-xxsmall min-height-600 [box-sizing:border-box]"
                     }, th().createElement("div", {
-                        className: iD("flex items-center grow-1 basis-0 min-width-[min(200px,100%)]", gB[v])
+                        className: iD("flex items-center grow-1 basis-0 min-width-[min(200px,100%)]", gG[v])
                     }, o && th().createElement("div", {
                         className: "flex items-center shrink-0"
                     }, o), th().createElement("div", {
-                        className: iD("content-emphasis min-width-0 text-wrap [overflow-wrap:anywhere]", gz[v])
+                        className: iD("content-emphasis min-width-0 text-wrap [overflow-wrap:anywhere]", gH[v])
                     }, a)), s && th().createElement("div", {
                         className: "flex items-center shrink-0 margin-left-auto"
                     }, s)))
                 });
-            gH.displayName = "ContextBanner";
-            var gW = function(e) {
+            gY.displayName = "ContextBanner";
+            var gV = function(e) {
                     var t, r = e.deviceMeta,
                         n = e.upgradeProduct,
                         i = e.onMobilePurchaseInitiated,
                         a = (0, J.useTranslation)().translate,
-                        o = m_(n.localizedPrice),
-                        s = (null != (t = hP()) ? t : {}).id,
+                        o = mU(n.localizedPrice),
+                        s = (null != (t = hC()) ? t : {}).id,
                         u = (0, tp.useMemo)(function() {
-                            return hM(window.location.search)
+                            return hA(window.location.search)
                         }, []),
                         l = "invite" === u.kind ? u.referrerId : void 0,
-                        c = "Eligible" === fX({
+                        c = "Eligible" === fK({
                             referrerId: l
                         }).eligibility ? l : void 0,
                         d = (0, tp.useRef)(!1);
@@ -21622,24 +21678,24 @@ function() {
                     }, []);
                     var f = (0, tp.useRef)(!1);
                     (0, tp.useEffect)(function() {
-                        !f.current && s && (f.current = !0, p0.sendUserPurchaseFlowEvent({
-                            triggerContext: p0.ENUM_TRIGGERING_CONTEXT.WEB_ROBLOX_PLUS_PURCHASE,
+                        !f.current && s && (f.current = !0, p2.sendUserPurchaseFlowEvent({
+                            triggerContext: p2.ENUM_TRIGGERING_CONTEXT.WEB_ROBLOX_PLUS_PURCHASE,
                             isMidPurchaseStep: !1,
-                            viewName: p0.ENUM_VIEW_NAME.ROBLOX_PLUS_LANDING,
-                            purchaseEventType: p0.ENUM_PURCHASE_EVENT_TYPE.VIEW_SHOWN,
-                            viewMessage: p0.ENUM_VIEW_MESSAGE.ROBLOX_PLUS_SUBSCRIBE,
+                            viewName: p2.ENUM_VIEW_NAME.ROBLOX_PLUS_LANDING,
+                            purchaseEventType: p2.ENUM_PURCHASE_EVENT_TYPE.VIEW_SHOWN,
+                            viewMessage: p2.ENUM_VIEW_MESSAGE.ROBLOX_PLUS_SUBSCRIBE,
                             eventMetadata: {
                                 paymentSessionId: s
                             }
                         }))
                     }, [s]);
                     var p = (0, tp.useCallback)(function() {
-                        si(ou.UPGRADE_BANNER_CLICK), p0.sendUserPurchaseFlowEvent({
-                            triggerContext: p0.ENUM_TRIGGERING_CONTEXT.WEB_ROBLOX_PLUS_PURCHASE,
+                        si(ou.UPGRADE_BANNER_CLICK), p2.sendUserPurchaseFlowEvent({
+                            triggerContext: p2.ENUM_TRIGGERING_CONTEXT.WEB_ROBLOX_PLUS_PURCHASE,
                             isMidPurchaseStep: !1,
-                            viewName: p0.ENUM_VIEW_NAME.ROBLOX_PLUS_LANDING,
-                            purchaseEventType: p0.ENUM_PURCHASE_EVENT_TYPE.USER_INPUT,
-                            viewMessage: p0.ENUM_VIEW_MESSAGE.ROBLOX_PLUS_SUBSCRIBE,
+                            viewName: p2.ENUM_VIEW_NAME.ROBLOX_PLUS_LANDING,
+                            purchaseEventType: p2.ENUM_PURCHASE_EVENT_TYPE.USER_INPUT,
+                            viewMessage: p2.ENUM_VIEW_MESSAGE.ROBLOX_PLUS_SUBSCRIBE,
                             eventMetadata: eI({
                                 product_id: n.productKey.id
                             }, s ? {
@@ -21647,8 +21703,8 @@ function() {
                             } : {})
                         })
                     }, [s, n.productKey.id]);
-                    return (0, X.jsx)(gH, {
-                        trailing: (0, X.jsx)(fZ, {
+                    return (0, X.jsx)(gY, {
+                        trailing: (0, X.jsx)(fJ, {
                             deviceMeta: r,
                             paymentSessionId: s,
                             productId: n.productKey.id,
@@ -21666,7 +21722,7 @@ function() {
                         }, "Keep your Plus benefits for ".concat(o, "/month"))
                     })
                 },
-                gq = function(e) {
+                gQ = function(e) {
                     var t = e.title,
                         r = e.value;
                     return (0, X.jsxs)("div", {
@@ -21680,7 +21736,7 @@ function() {
                         })]
                     })
                 },
-                gY = function(e) {
+                gX = function(e) {
                     var t = e.currentDiscountPercent,
                         r = e.savedRobux,
                         n = e.itemsBoughtWithDiscountCount,
@@ -21707,23 +21763,23 @@ function() {
                             className: "gap-y-small flex flex-col",
                             children: [(0, X.jsxs)("div", {
                                 className: "gap-x-small flex",
-                                children: [(0, X.jsx)(gq, {
+                                children: [(0, X.jsx)(gQ, {
                                     title: s("Label.Savings.InGameItems"),
                                     value: s("Label.Savings.PercentOff", {
                                         discountPercent: u.n(.01 * t, {
                                             style: "percent"
                                         })
                                     })
-                                }), (0, X.jsx)(gq, {
+                                }), (0, X.jsx)(gQ, {
                                     title: s("Label.Savings.ItemsBought"),
                                     value: void 0 === n ? "—" : u.n(n)
                                 })]
                             }), (0, X.jsxs)("div", {
                                 className: "gap-x-small flex",
-                                children: [(0, X.jsx)(gq, {
+                                children: [(0, X.jsx)(gQ, {
                                     title: s("Label.Savings.PrivateServers"),
                                     value: void 0 === i ? "—" : u.n(i)
-                                }), (0, X.jsx)(gq, {
+                                }), (0, X.jsx)(gQ, {
                                     title: s("Label.Savings.RobuxSent"),
                                     value: (0, X.jsxs)("span", {
                                         className: "gap-x-xsmall flex items-center",
@@ -21740,7 +21796,7 @@ function() {
                         })]
                     })
                 },
-                gV = function(e) {
+                gK = function(e) {
                     var t = e.activationTimestampMs,
                         r = e.expirationTimestampMs,
                         n = e.nextRenewalTimestampMs,
@@ -21789,7 +21845,7 @@ function() {
                         })]
                     })
                 },
-                gQ = {
+                gZ = {
                     avatarBackground: {
                         appDeepLink: "roblox://navigation/avatar?customizetab=backgrounds"
                     },
@@ -21812,7 +21868,7 @@ function() {
                         webUrl: "https://help.roblox.com/hc/articles/203313180-Creating-and-Selling-Avatar-Items"
                     }
                 },
-                gX = function(e, t) {
+                gJ = function(e, t) {
                     var r = null == e ? void 0 : e.appDeepLink;
                     if (t && null != r) return function() {
                         (0, ol.navigateToDeepLink)(r).catch(function() {})
@@ -21822,7 +21878,7 @@ function() {
                         window.location.href = n.startsWith("/") ? (0, ih.getAbsoluteUrl)(n) : n
                     }
                 },
-                gK = function(e) {
+                g$ = function(e) {
                     var t, r, n = e.currentDiscountPercent,
                         i = e.deviceMeta,
                         a = e.featureConfig,
@@ -21846,7 +21902,7 @@ function() {
                             }), (0, X.jsx)("div", {
                                 className: "foundation-web-list-item-container",
                                 children: u.map(function(e) {
-                                    var t = gX(gQ[e.id], l);
+                                    var t = gJ(gZ[e.id], l);
                                     return (0, X.jsx)(sw, {
                                         description: e.secondary,
                                         divider: "None",
@@ -21870,7 +21926,7 @@ function() {
                                     }, e.id)
                                 })
                             })]
-                        }), (0, X.jsx)(mI, {
+                        }), (0, X.jsx)(mT, {
                             body: null != (t = null == d ? void 0 : d.expandedSecondary) ? t : "",
                             open: null != d,
                             title: null != (r = null == d ? void 0 : d.expandedPrimary) ? r : "",
@@ -21880,8 +21936,8 @@ function() {
                         })]
                     })
                 },
-                gZ = function(e, t) {
-                    return (gZ = Object.setPrototypeOf || (0, el._)({
+                g0 = function(e, t) {
+                    return (g0 = Object.setPrototypeOf || (0, el._)({
                         __proto__: []
                     }, Array) && function(e, t) {
                         e.__proto__ = t
@@ -21890,16 +21946,16 @@ function() {
                     })(e, t)
                 };
 
-            function gJ(e, t) {
+            function g1(e, t) {
                 if ("function" != typeof t && null !== t) throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
 
                 function r() {
                     this.constructor = e
                 }
-                gZ(e, t), e.prototype = null === t ? Object.create(t) : (r.prototype = t.prototype, new r)
+                g0(e, t), e.prototype = null === t ? Object.create(t) : (r.prototype = t.prototype, new r)
             }
 
-            function g$(e, t, r, n) {
+            function g2(e, t, r, n) {
                 return new(r || (r = Promise))(function(i, a) {
                     function o(e) {
                         try {
@@ -21927,7 +21983,7 @@ function() {
                 })
             }
 
-            function g0(e, t) {
+            function g4(e, t) {
                 var r, n, i, a = {
                         label: 0,
                         sent: function() {
@@ -21999,7 +22055,7 @@ function() {
                 }
             }
 
-            function g1(e) {
+            function g3(e) {
                 var t;
                 return null == (t = e) ? t : {
                     name: nG(t, "name") ? t.name : void 0,
@@ -22011,24 +22067,24 @@ function() {
                 }
             }
 
-            function g2(e) {
+            function g5(e) {
                 var t;
                 return null == (t = e) ? t : {
                     name: nG(t, "name") ? t.name : void 0,
                     displayName: nG(t, "displayName") ? t.displayName : void 0,
                     categoryType: nG(t, "categoryType") ? t.categoryType : void 0,
-                    items: nG(t, "items") ? t.items.map(g1) : void 0
+                    items: nG(t, "items") ? t.items.map(g3) : void 0
                 }
             }
             "function" == typeof SuppressedError && SuppressedError;
 
-            function g4(e, t) {
+            function g6(e, t) {
                 return null == e ? e : {
-                    categories: nG(e, "categories") ? e.categories.map(g2) : void 0
+                    categories: nG(e, "categories") ? e.categories.map(g5) : void 0
                 }
             }
 
-            function g3(e) {
+            function g8(e) {
                 var t;
                 return null == (t = e) ? t : {
                     userAssetId: nG(t, "userAssetId") ? t.userAssetId : void 0,
@@ -22043,7 +22099,7 @@ function() {
                 }
             }
 
-            function g5(e) {
+            function g7(e) {
                 var t;
                 return null == (t = e) ? t : {
                     id: nG(t, "id") ? t.id : void 0,
@@ -22053,7 +22109,7 @@ function() {
                 }
             }
 
-            function g6(e) {
+            function g9(e) {
                 var t, r;
                 return null == (t = e) ? t : {
                     universeId: nG(t, "universeId") ? t.universeId : void 0,
@@ -22070,10 +22126,10 @@ function() {
                 function t() {
                     return null !== e && e.apply(this, arguments) || this
                 }
-                gJ(t, e), t.prototype.v1PackagesPackageIdAssetsGetRaw = function(e, t) {
-                    return g$(this, void 0, void 0, function() {
+                g1(t, e), t.prototype.v1PackagesPackageIdAssetsGetRaw = function(e, t) {
+                    return g2(this, void 0, void 0, function() {
                         var r, n;
-                        return g0(this, function(i) {
+                        return g4(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.packageID || void 0 === e.packageID) throw new nF("packageID", "Required parameter requestParameters.packageID was null or undefined when calling v1PackagesPackageIdAssetsGet.");
@@ -22094,8 +22150,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1PackagesPackageIdAssetsGet = function(e, t) {
-                    return g$(this, void 0, void 0, function() {
-                        return g0(this, function(r) {
+                    return g2(this, void 0, void 0, function() {
+                        return g4(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1PackagesPackageIdAssetsGetRaw(e, t)];
@@ -22112,10 +22168,10 @@ function() {
                 function t() {
                     return null !== e && e.apply(this, arguments) || this
                 }
-                gJ(t, e), t.prototype.v1CollectionsItemsItemTypeItemTargetIdDeleteRaw = function(e, t) {
-                    return g$(this, void 0, void 0, function() {
+                g1(t, e), t.prototype.v1CollectionsItemsItemTypeItemTargetIdDeleteRaw = function(e, t) {
+                    return g2(this, void 0, void 0, function() {
                         var r, n;
-                        return g0(this, function(i) {
+                        return g4(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.itemType || void 0 === e.itemType) throw new nF("itemType", "Required parameter requestParameters.itemType was null or undefined when calling v1CollectionsItemsItemTypeItemTargetIdDelete.");
@@ -22133,8 +22189,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1CollectionsItemsItemTypeItemTargetIdDelete = function(e, t) {
-                    return g$(this, void 0, void 0, function() {
-                        return g0(this, function(r) {
+                    return g2(this, void 0, void 0, function() {
+                        return g4(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1CollectionsItemsItemTypeItemTargetIdDeleteRaw(e, t)];
@@ -22146,9 +22202,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1CollectionsItemsItemTypeItemTargetIdPostRaw = function(e, t) {
-                    return g$(this, void 0, void 0, function() {
+                    return g2(this, void 0, void 0, function() {
                         var r, n;
-                        return g0(this, function(i) {
+                        return g4(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.itemType || void 0 === e.itemType) throw new nF("itemType", "Required parameter requestParameters.itemType was null or undefined when calling v1CollectionsItemsItemTypeItemTargetIdPost.");
@@ -22166,8 +22222,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1CollectionsItemsItemTypeItemTargetIdPost = function(e, t) {
-                    return g$(this, void 0, void 0, function() {
-                        return g0(this, function(r) {
+                    return g2(this, void 0, void 0, function() {
+                        return g4(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1CollectionsItemsItemTypeItemTargetIdPostRaw(e, t)];
@@ -22180,14 +22236,14 @@ function() {
                     })
                 }
             }(nk);
-            var g8 = function(e) {
+            var ye = function(e) {
                     function t() {
                         return null !== e && e.apply(this, arguments) || this
                     }
-                    return gJ(t, e), t.prototype.v1UsersUserIdAssetsCollectiblesGetRaw = function(e, t) {
-                        return g$(this, void 0, void 0, function() {
+                    return g1(t, e), t.prototype.v1UsersUserIdAssetsCollectiblesGetRaw = function(e, t) {
+                        return g2(this, void 0, void 0, function() {
                             var r, n;
-                            return g0(this, function(i) {
+                            return g4(this, function(i) {
                                 switch (i.label) {
                                     case 0:
                                         if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1UsersUserIdAssetsCollectiblesGet.");
@@ -22203,15 +22259,15 @@ function() {
                                             return null == e ? e : {
                                                 previousPageCursor: nG(e, "previousPageCursor") ? e.previousPageCursor : void 0,
                                                 nextPageCursor: nG(e, "nextPageCursor") ? e.nextPageCursor : void 0,
-                                                data: nG(e, "data") ? e.data.map(g3) : void 0
+                                                data: nG(e, "data") ? e.data.map(g8) : void 0
                                             }
                                         })]
                                 }
                             })
                         })
                     }, t.prototype.v1UsersUserIdAssetsCollectiblesGet = function(e, t) {
-                        return g$(this, void 0, void 0, function() {
-                            return g0(this, function(r) {
+                        return g2(this, void 0, void 0, function() {
+                            return g4(this, function(r) {
                                 switch (r.label) {
                                     case 0:
                                         return [4, this.v1UsersUserIdAssetsCollectiblesGetRaw(e, t)];
@@ -22223,9 +22279,9 @@ function() {
                             })
                         })
                     }, t.prototype.v1UsersUserIdCanViewInventoryGetRaw = function(e, t) {
-                        return g$(this, void 0, void 0, function() {
+                        return g2(this, void 0, void 0, function() {
                             var r, n;
-                            return g0(this, function(i) {
+                            return g4(this, function(i) {
                                 switch (i.label) {
                                     case 0:
                                         if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1UsersUserIdCanViewInventoryGet.");
@@ -22246,8 +22302,8 @@ function() {
                             })
                         })
                     }, t.prototype.v1UsersUserIdCanViewInventoryGet = function(e, t) {
-                        return g$(this, void 0, void 0, function() {
-                            return g0(this, function(r) {
+                        return g2(this, void 0, void 0, function() {
+                            return g4(this, function(r) {
                                 switch (r.label) {
                                     case 0:
                                         return [4, this.v1UsersUserIdCanViewInventoryGetRaw(e, t)];
@@ -22259,9 +22315,9 @@ function() {
                             })
                         })
                     }, t.prototype.v1UsersUserIdCategoriesFavoritesGetRaw = function(e, t) {
-                        return g$(this, void 0, void 0, function() {
+                        return g2(this, void 0, void 0, function() {
                             var r, n;
-                            return g0(this, function(i) {
+                            return g4(this, function(i) {
                                 switch (i.label) {
                                     case 0:
                                         if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1UsersUserIdCategoriesFavoritesGet.");
@@ -22274,14 +22330,14 @@ function() {
                                         }, t)];
                                     case 1:
                                         return [2, new nH(i.sent(), function(e) {
-                                            return g4(e)
+                                            return g6(e)
                                         })]
                                 }
                             })
                         })
                     }, t.prototype.v1UsersUserIdCategoriesFavoritesGet = function(e, t) {
-                        return g$(this, void 0, void 0, function() {
-                            return g0(this, function(r) {
+                        return g2(this, void 0, void 0, function() {
+                            return g4(this, function(r) {
                                 switch (r.label) {
                                     case 0:
                                         return [4, this.v1UsersUserIdCategoriesFavoritesGetRaw(e, t)];
@@ -22293,9 +22349,9 @@ function() {
                             })
                         })
                     }, t.prototype.v1UsersUserIdCategoriesGetRaw = function(e, t) {
-                        return g$(this, void 0, void 0, function() {
+                        return g2(this, void 0, void 0, function() {
                             var r, n;
-                            return g0(this, function(i) {
+                            return g4(this, function(i) {
                                 switch (i.label) {
                                     case 0:
                                         if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1UsersUserIdCategoriesGet.");
@@ -22308,14 +22364,14 @@ function() {
                                         }, t)];
                                     case 1:
                                         return [2, new nH(i.sent(), function(e) {
-                                            return g4(e)
+                                            return g6(e)
                                         })]
                                 }
                             })
                         })
                     }, t.prototype.v1UsersUserIdCategoriesGet = function(e, t) {
-                        return g$(this, void 0, void 0, function() {
-                            return g0(this, function(r) {
+                        return g2(this, void 0, void 0, function() {
+                            return g4(this, function(r) {
                                 switch (r.label) {
                                     case 0:
                                         return [4, this.v1UsersUserIdCategoriesGetRaw(e, t)];
@@ -22327,9 +22383,9 @@ function() {
                             })
                         })
                     }, t.prototype.v1UsersUserIdItemsItemTypeItemTargetIdGetRaw = function(e, t) {
-                        return g$(this, void 0, void 0, function() {
+                        return g2(this, void 0, void 0, function() {
                             var r, n;
-                            return g0(this, function(i) {
+                            return g4(this, function(i) {
                                 switch (i.label) {
                                     case 0:
                                         if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1UsersUserIdItemsItemTypeItemTargetIdGet.");
@@ -22347,15 +22403,15 @@ function() {
                                             return null == e ? e : {
                                                 previousPageCursor: nG(e, "previousPageCursor") ? e.previousPageCursor : void 0,
                                                 nextPageCursor: nG(e, "nextPageCursor") ? e.nextPageCursor : void 0,
-                                                data: nG(e, "data") ? e.data.map(g5) : void 0
+                                                data: nG(e, "data") ? e.data.map(g7) : void 0
                                             }
                                         })]
                                 }
                             })
                         })
                     }, t.prototype.v1UsersUserIdItemsItemTypeItemTargetIdGet = function(e, t) {
-                        return g$(this, void 0, void 0, function() {
-                            return g0(this, function(r) {
+                        return g2(this, void 0, void 0, function() {
+                            return g4(this, function(r) {
                                 switch (r.label) {
                                     case 0:
                                         return [4, this.v1UsersUserIdItemsItemTypeItemTargetIdGetRaw(e, t)];
@@ -22367,9 +22423,9 @@ function() {
                             })
                         })
                     }, t.prototype.v1UsersUserIdItemsItemTypeItemTargetIdIsOwnedGetRaw = function(e, t) {
-                        return g$(this, void 0, void 0, function() {
+                        return g2(this, void 0, void 0, function() {
                             var r, n, i;
-                            return g0(this, function(a) {
+                            return g4(this, function(a) {
                                 switch (a.label) {
                                     case 0:
                                         if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1UsersUserIdItemsItemTypeItemTargetIdIsOwnedGet.");
@@ -22388,8 +22444,8 @@ function() {
                             })
                         })
                     }, t.prototype.v1UsersUserIdItemsItemTypeItemTargetIdIsOwnedGet = function(e, t) {
-                        return g$(this, void 0, void 0, function() {
-                            return g0(this, function(r) {
+                        return g2(this, void 0, void 0, function() {
+                            return g4(this, function(r) {
                                 switch (r.label) {
                                     case 0:
                                         return [4, this.v1UsersUserIdItemsItemTypeItemTargetIdIsOwnedGetRaw(e, t)];
@@ -22402,15 +22458,15 @@ function() {
                         })
                     }, t
                 }(nk),
-                g7 = nk;
+                yt = nk;
 
-            function g9() {
-                return null !== g7 && g7.apply(this, arguments) || this
+            function yr() {
+                return null !== yt && yt.apply(this, arguments) || this
             }
-            gJ(g9, g7), g9.prototype.v1UsersUserIdPlacesInventoryGetRaw = function(e, t) {
-                return g$(this, void 0, void 0, function() {
+            g1(yr, yt), yr.prototype.v1UsersUserIdPlacesInventoryGetRaw = function(e, t) {
+                return g2(this, void 0, void 0, function() {
                     var r, n;
-                    return g0(this, function(i) {
+                    return g4(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1UsersUserIdPlacesInventoryGet.");
@@ -22429,15 +22485,15 @@ function() {
                                     return null == e ? e : {
                                         previousPageCursor: nG(e, "previousPageCursor") ? e.previousPageCursor : void 0,
                                         nextPageCursor: nG(e, "nextPageCursor") ? e.nextPageCursor : void 0,
-                                        data: nG(e, "data") ? e.data.map(g6) : void 0
+                                        data: nG(e, "data") ? e.data.map(g9) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, g9.prototype.v1UsersUserIdPlacesInventoryGet = function(e, t) {
-                return g$(this, void 0, void 0, function() {
-                    return g0(this, function(r) {
+            }, yr.prototype.v1UsersUserIdPlacesInventoryGet = function(e, t) {
+                return g2(this, void 0, void 0, function() {
+                    return g4(this, function(r) {
                         switch (r.label) {
                             case 0:
                                 return [4, this.v1UsersUserIdPlacesInventoryGetRaw(e, t)];
@@ -22449,38 +22505,38 @@ function() {
                     })
                 })
             };
-            var ye = ot(window.location.hostname),
-                yt = new g8(new nY({
-                    robloxSiteDomain: ye.rootDomain,
-                    basePath: a9(ye.rootDomain, "inventory"),
+            var yn = ot(window.location.hostname),
+                yi = new ye(new nY({
+                    robloxSiteDomain: yn.rootDomain,
+                    basePath: a9(yn.rootDomain, "inventory"),
                     credentials: "include"
                 })),
-                yr = function(e) {
+                ya = function(e) {
                     if (e === ol.ItemType.Asset) return 0;
                     throw Error("Unsupported gift item type: ".concat(e))
                 },
-                yn = function(e, t) {
+                yo = function(e, t) {
                     return ["owns-gift-item", e, t.itemId, t.itemType]
                 },
-                yi = function() {
+                ys = function() {
                     var e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0],
-                        t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : m4,
+                        t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : m6,
                         r = (0, sm.userId)();
                     return (0, rj.useQuery)({
-                        queryKey: yn(r, t),
+                        queryKey: yo(r, t),
                         queryFn: function() {
                             if (null == r) throw Error("Cannot check gift item ownership without a user id");
-                            return yt.v1UsersUserIdItemsItemTypeItemTargetIdIsOwnedGet({
+                            return yi.v1UsersUserIdItemsItemTypeItemTargetIdIsOwnedGet({
                                 userId: r,
-                                itemType: yr(t.itemType),
+                                itemType: ya(t.itemType),
                                 itemTargetId: t.itemId
                             })
                         },
                         enabled: e && null != r
                     })
                 },
-                ya = function(e, t) {
-                    return (ya = Object.setPrototypeOf || (0, el._)({
+                yu = function(e, t) {
+                    return (yu = Object.setPrototypeOf || (0, el._)({
                         __proto__: []
                     }, Array) && function(e, t) {
                         e.__proto__ = t
@@ -22489,16 +22545,16 @@ function() {
                     })(e, t)
                 };
 
-            function yo(e, t) {
+            function yl(e, t) {
                 if ("function" != typeof t && null !== t) throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
 
                 function r() {
                     this.constructor = e
                 }
-                ya(e, t), e.prototype = null === t ? Object.create(t) : (r.prototype = t.prototype, new r)
+                yu(e, t), e.prototype = null === t ? Object.create(t) : (r.prototype = t.prototype, new r)
             }
 
-            function ys(e, t, r, n) {
+            function yc(e, t, r, n) {
                 return new(r || (r = Promise))(function(i, a) {
                     function o(e) {
                         try {
@@ -22526,7 +22582,7 @@ function() {
                 })
             }
 
-            function yu(e, t) {
+            function yd(e, t) {
                 var r, n, i, a = {
                         label: 0,
                         sent: function() {
@@ -22598,7 +22654,7 @@ function() {
                 }
             }
 
-            function yl(e) {
+            function yf(e) {
                 var t;
                 return null == (t = e) ? t : {
                     owned: nG(t, "owned") ? t.owned : void 0,
@@ -22610,7 +22666,7 @@ function() {
                 }
             }
 
-            function yc(e) {
+            function yp(e) {
                 var t;
                 return null == (t = e) ? t : {
                     robuxDiscountAmount: nG(t, "robuxDiscountAmount") ? t.robuxDiscountAmount : void 0,
@@ -22620,26 +22676,26 @@ function() {
                 }
             }
 
-            function yd(e, t) {
+            function yh(e, t) {
                 return null == e ? e : {
                     originalPrice: nG(e, "originalPrice") ? e.originalPrice : void 0,
                     totalDiscountPercentage: nG(e, "totalDiscountPercentage") ? e.totalDiscountPercentage : void 0,
                     totalDiscountAmount: nG(e, "totalDiscountAmount") ? e.totalDiscountAmount : void 0,
-                    discounts: nG(e, "discounts") ? e.discounts.map(yc) : void 0
+                    discounts: nG(e, "discounts") ? e.discounts.map(yp) : void 0
                 }
             }
 
-            function yf(e) {
+            function ym(e) {
                 var t;
                 return null == (t = e) ? t : {
                     days: nG(t, "days") ? t.days : void 0,
                     price: nG(t, "price") ? t.price : void 0,
-                    discountInformation: nG(t, "discountInformation") ? yd(t.discountInformation) : void 0,
+                    discountInformation: nG(t, "discountInformation") ? yh(t.discountInformation) : void 0,
                     selected: nG(t, "selected") ? t.selected : void 0
                 }
             }
 
-            function yp(e) {
+            function yv(e) {
                 var t, r;
                 return null == (t = e) ? t : {
                     id: nG(t, "id") ? t.id : void 0,
@@ -22658,7 +22714,7 @@ function() {
                         name: nG(r, "name") ? r.name : void 0,
                         description: nG(r, "description") ? r.description : void 0,
                         productId: nG(r, "productId") ? r.productId : void 0,
-                        bundledItems: nG(r, "bundledItems") ? r.bundledItems.map(yl) : void 0,
+                        bundledItems: nG(r, "bundledItems") ? r.bundledItems.map(yf) : void 0,
                         itemStatus: nG(r, "itemStatus") ? r.itemStatus : void 0,
                         itemRestrictions: nG(r, "itemRestrictions") ? r.itemRestrictions : void 0,
                         creatorHasVerifiedBadge: nG(r, "creatorHasVerifiedBadge") ? r.creatorHasVerifiedBadge : void 0,
@@ -22679,14 +22735,14 @@ function() {
                         isOffSale: nG(r, "isOffSale") ? r.isOffSale : void 0,
                         quantityLimitPerUser: nG(r, "quantityLimitPerUser") ? r.quantityLimitPerUser : void 0,
                         supportsHeadShapes: nG(r, "supportsHeadShapes") ? r.supportsHeadShapes : void 0,
-                        timedOptions: nG(r, "timedOptions") ? r.timedOptions.map(yf) : void 0
+                        timedOptions: nG(r, "timedOptions") ? r.timedOptions.map(ym) : void 0
                     } : void 0,
                     httpStatusCode: nG(t, "httpStatusCode") ? t.httpStatusCode : void 0
                 }
             }
             "function" == typeof SuppressedError && SuppressedError;
 
-            function yh(e, t) {
+            function yg(e, t) {
                 return null == e ? e : {
                     id: nG(e, "id") ? e.id : void 0,
                     name: nG(e, "name") ? e.name : void 0,
@@ -22695,7 +22751,7 @@ function() {
                 }
             }
 
-            function ym(e) {
+            function yy(e) {
                 var t, r, n, i, a;
                 return null == (t = e) ? t : {
                     id: nG(t, "id") ? t.id : void 0,
@@ -22703,8 +22759,8 @@ function() {
                     description: nG(t, "description") ? t.description : void 0,
                     bundleType: nG(t, "bundleType") ? t.bundleType : void 0,
                     isRecolorable: nG(t, "isRecolorable") ? t.isRecolorable : void 0,
-                    items: nG(t, "items") ? t.items.map(yl) : void 0,
-                    creator: nG(t, "creator") ? yh(t.creator) : void 0,
+                    items: nG(t, "items") ? t.items.map(yf) : void 0,
+                    creator: nG(t, "creator") ? yg(t.creator) : void 0,
                     product: nG(t, "product") ? null == (r = t.product) ? r : {
                         id: nG(r, "id") ? r.id : void 0,
                         type: nG(r, "type") ? r.type : void 0,
@@ -22742,11 +22798,11 @@ function() {
                         lowestAvailableResaleItemInstanceId: nG(i, "lowestAvailableResaleItemInstanceId") ? i.lowestAvailableResaleItemInstanceId : void 0,
                         resaleRestriction: nG(i, "resaleRestriction") ? i.resaleRestriction : void 0
                     } : void 0,
-                    discountInformation: nG(t, "discountInformation") ? yd(t.discountInformation) : void 0
+                    discountInformation: nG(t, "discountInformation") ? yh(t.discountInformation) : void 0
                 }
             }
 
-            function yv(e) {
+            function yb(e) {
                 var t;
                 return null == (t = e) ? t : {
                     owned: nG(t, "owned") ? t.owned : void 0,
@@ -22758,7 +22814,7 @@ function() {
                 }
             }
 
-            function yg(e) {
+            function yw(e) {
                 var t;
                 return null == (t = e) ? t : {
                     subcategory: nG(t, "subcategory") ? t.subcategory : void 0,
@@ -22771,7 +22827,7 @@ function() {
                 }
             }
 
-            function yy(e) {
+            function yx(e) {
                 var t;
                 return null == (t = e) ? t : {
                     category: nG(t, "category") ? t.category : void 0,
@@ -22781,12 +22837,12 @@ function() {
                     categoryId: nG(t, "categoryId") ? t.categoryId : void 0,
                     name: nG(t, "name") ? t.name : void 0,
                     orderIndex: nG(t, "orderIndex") ? t.orderIndex : void 0,
-                    subcategories: nG(t, "subcategories") ? t.subcategories.map(yg) : void 0,
+                    subcategories: nG(t, "subcategories") ? t.subcategories.map(yw) : void 0,
                     isSearchable: nG(t, "isSearchable") ? t.isSearchable : void 0
                 }
             }
 
-            function yb(e) {
+            function yI(e) {
                 var t;
                 return null == (t = e) ? t : {
                     userId: nG(t, "userId") ? t.userId : void 0,
@@ -22795,7 +22851,7 @@ function() {
                 }
             }
 
-            function yw(e) {
+            function yE(e) {
                 var t;
                 return null == (t = e) ? t : {
                     genre: nG(t, "genre") ? t.genre : void 0,
@@ -22804,7 +22860,7 @@ function() {
                 }
             }
 
-            function yx(e) {
+            function yS(e) {
                 var t;
                 return null == (t = e) ? t : {
                     currencyType: nG(t, "currencyType") ? t.currencyType : void 0,
@@ -22813,7 +22869,7 @@ function() {
                 }
             }
 
-            function yI(e) {
+            function yT(e) {
                 var t;
                 return null == (t = e) ? t : {
                     name: nG(t, "name") ? t.name : void 0,
@@ -22821,7 +22877,7 @@ function() {
                 }
             }
 
-            function yE(e) {
+            function yP(e) {
                 var t;
                 return null == (t = e) ? t : {
                     sortAggregation: nG(t, "sortAggregation") ? t.sortAggregation : void 0,
@@ -22832,7 +22888,7 @@ function() {
                 }
             }
 
-            function yS(e) {
+            function yM(e) {
                 var t;
                 return null == (t = e) ? t : {
                     sortType: nG(t, "sortType") ? t.sortType : void 0,
@@ -22844,7 +22900,7 @@ function() {
                 }
             }
 
-            function yT(e, t) {
+            function yN(e, t) {
                 return null == e ? e : {
                     id: nG(e, "id") ? e.id : void 0,
                     licenseType: nG(e, "licenseType") ? e.licenseType : void 0,
@@ -22852,7 +22908,7 @@ function() {
                 }
             }
 
-            function yP(e) {
+            function yC(e) {
                 var t;
                 return null == (t = e) ? t : {
                     taxonomyId: nG(t, "taxonomyId") ? t.taxonomyId : void 0,
@@ -22860,7 +22916,7 @@ function() {
                 }
             }
 
-            function yM(e) {
+            function yA(e) {
                 var t;
                 return null == (t = e) ? t : {
                     id: nG(t, "id") ? t.id : void 0,
@@ -22871,7 +22927,7 @@ function() {
                     name: nG(t, "name") ? t.name : void 0,
                     description: nG(t, "description") ? t.description : void 0,
                     productId: nG(t, "productId") ? t.productId : void 0,
-                    bundledItems: nG(t, "bundledItems") ? t.bundledItems.map(yl) : void 0,
+                    bundledItems: nG(t, "bundledItems") ? t.bundledItems.map(yf) : void 0,
                     itemStatus: nG(t, "itemStatus") ? t.itemStatus : void 0,
                     itemRestrictions: nG(t, "itemRestrictions") ? t.itemRestrictions : void 0,
                     creatorHasVerifiedBadge: nG(t, "creatorHasVerifiedBadge") ? t.creatorHasVerifiedBadge : void 0,
@@ -22892,18 +22948,18 @@ function() {
                     isOffSale: nG(t, "isOffSale") ? t.isOffSale : void 0,
                     quantityLimitPerUser: nG(t, "quantityLimitPerUser") ? t.quantityLimitPerUser : void 0,
                     supportsHeadShapes: nG(t, "supportsHeadShapes") ? t.supportsHeadShapes : void 0,
-                    timedOptions: nG(t, "timedOptions") ? t.timedOptions.map(yf) : void 0
+                    timedOptions: nG(t, "timedOptions") ? t.timedOptions.map(ym) : void 0
                 }
             }
 
-            function yN(e) {
+            function yD(e) {
                 var t;
                 return null == (t = e) ? t : {
-                    bundledItems: nG(t, "bundledItems") ? t.bundledItems.map(yv) : void 0,
-                    taxonomy: nG(t, "taxonomy") ? t.taxonomy.map(yP) : void 0,
+                    bundledItems: nG(t, "bundledItems") ? t.bundledItems.map(yb) : void 0,
+                    taxonomy: nG(t, "taxonomy") ? t.taxonomy.map(yC) : void 0,
                     itemCreatedUtc: nG(t, "itemCreatedUtc") ? new Date(t.itemCreatedUtc) : void 0,
-                    discountInformation: nG(t, "discountInformation") ? yd(t.discountInformation) : void 0,
-                    license: nG(t, "license") ? yT(t.license) : void 0,
+                    discountInformation: nG(t, "discountInformation") ? yh(t.discountInformation) : void 0,
+                    license: nG(t, "license") ? yN(t.license) : void 0,
                     id: nG(t, "id") ? t.id : void 0,
                     itemType: nG(t, "itemType") ? t.itemType : void 0,
                     assetType: nG(t, "assetType") ? t.assetType : void 0,
@@ -22932,11 +22988,11 @@ function() {
                     isOffSale: nG(t, "isOffSale") ? t.isOffSale : void 0,
                     quantityLimitPerUser: nG(t, "quantityLimitPerUser") ? t.quantityLimitPerUser : void 0,
                     supportsHeadShapes: nG(t, "supportsHeadShapes") ? t.supportsHeadShapes : void 0,
-                    timedOptions: nG(t, "timedOptions") ? t.timedOptions.map(yf) : void 0
+                    timedOptions: nG(t, "timedOptions") ? t.timedOptions.map(ym) : void 0
                 }
             }
 
-            function yC(e, t) {
+            function yL(e, t) {
                 return null == e ? e : {
                     elasticsearchQuery: nG(e, "elasticsearchQuery") ? e.elasticsearchQuery : void 0,
                     isFromCache: nG(e, "isFromCache") ? e.isFromCache : void 0,
@@ -22949,7 +23005,7 @@ function() {
                 }
             }
 
-            function yA(e) {
+            function yR(e) {
                 var t;
                 return null == (t = e) ? t : {
                     id: nG(t, "id") ? t.id : void 0,
@@ -22957,30 +23013,30 @@ function() {
                 }
             }
 
-            function yD(e) {
+            function y_(e) {
                 if (void 0 !== e) return null === e ? null : {
                     itemType: e.itemType,
                     id: e.id
                 }
             }
 
-            function yL(e) {
+            function yO(e) {
                 if (void 0 !== e) return null === e ? null : {
-                    items: void 0 === e.items ? void 0 : e.items.map(yD)
+                    items: void 0 === e.items ? void 0 : e.items.map(y_)
                 }
             }
 
-            function yR(e) {
+            function yj(e) {
                 var t;
                 return null == (t = e) ? t : {
                     id: nG(t, "id") ? t.id : void 0,
                     name: nG(t, "name") ? t.name : void 0,
                     bundleType: nG(t, "bundleType") ? t.bundleType : void 0,
-                    creator: nG(t, "creator") ? yh(t.creator) : void 0
+                    creator: nG(t, "creator") ? yg(t.creator) : void 0
                 }
             }
 
-            function y_(e) {
+            function yU(e) {
                 var t;
                 return null == (t = e) ? t : {
                     id: nG(t, "id") ? t.id : void 0,
@@ -22989,7 +23045,7 @@ function() {
                 }
             }
 
-            function yO(e) {
+            function yk(e) {
                 var t;
                 return null == (t = e) ? t : {
                     displayName: nG(t, "displayName") ? t.displayName : void 0,
@@ -22997,29 +23053,29 @@ function() {
                 }
             }
 
-            function yj(e) {
+            function yB(e) {
                 if (void 0 !== e) return null === e ? null : {
                     TargetId: e.targetId,
                     ItemType: e.itemType
                 }
             }
 
-            function yU(e, t) {
+            function yz(e, t) {
                 return null == e ? e : {
                     previousPageCursor: nG(e, "previousPageCursor") ? e.previousPageCursor : void 0,
                     nextPageCursor: nG(e, "nextPageCursor") ? e.nextPageCursor : void 0,
-                    data: nG(e, "data") ? e.data.map(yR) : void 0
+                    data: nG(e, "data") ? e.data.map(yj) : void 0
                 }
             }
-            var yk = nk;
+            var yF = nk;
 
-            function yB() {
-                return null !== yk && yk.apply(this, arguments) || this
+            function yG() {
+                return null !== yF && yF.apply(this, arguments) || this
             }
-            yo(yB, yk), yB.prototype.v1AssetsAssetIdBundlesGetRaw = function(e, t) {
-                return ys(this, void 0, void 0, function() {
+            yl(yG, yF), yG.prototype.v1AssetsAssetIdBundlesGetRaw = function(e, t) {
+                return yc(this, void 0, void 0, function() {
                     var r, n;
-                    return yu(this, function(i) {
+                    return yd(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 if (null === e.assetId || void 0 === e.assetId) throw new nF("assetId", "Required parameter requestParameters.assetId was null or undefined when calling v1AssetsAssetIdBundlesGet.");
@@ -23035,15 +23091,15 @@ function() {
                                     return null == e ? e : {
                                         previousPageCursor: nG(e, "previousPageCursor") ? e.previousPageCursor : void 0,
                                         nextPageCursor: nG(e, "nextPageCursor") ? e.nextPageCursor : void 0,
-                                        data: nG(e, "data") ? e.data.map(ym) : void 0
+                                        data: nG(e, "data") ? e.data.map(yy) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, yB.prototype.v1AssetsAssetIdBundlesGet = function(e, t) {
-                return ys(this, void 0, void 0, function() {
-                    return yu(this, function(r) {
+            }, yG.prototype.v1AssetsAssetIdBundlesGet = function(e, t) {
+                return yc(this, void 0, void 0, function() {
+                    return yd(this, function(r) {
                         switch (r.label) {
                             case 0:
                                 return [4, this.v1AssetsAssetIdBundlesGetRaw(e, t)];
@@ -23054,10 +23110,10 @@ function() {
                         }
                     })
                 })
-            }, yB.prototype.v1BundlesBundleIdDetailsGetRaw = function(e, t) {
-                return ys(this, void 0, void 0, function() {
+            }, yG.prototype.v1BundlesBundleIdDetailsGetRaw = function(e, t) {
+                return yc(this, void 0, void 0, function() {
                     var r, n;
-                    return yu(this, function(i) {
+                    return yd(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 if (null === e.bundleId || void 0 === e.bundleId) throw new nF("bundleId", "Required parameter requestParameters.bundleId was null or undefined when calling v1BundlesBundleIdDetailsGet.");
@@ -23070,14 +23126,14 @@ function() {
                                 }, t)];
                             case 1:
                                 return [2, new nH(i.sent(), function(e) {
-                                    return ym(e)
+                                    return yy(e)
                                 })]
                         }
                     })
                 })
-            }, yB.prototype.v1BundlesBundleIdDetailsGet = function(e, t) {
-                return ys(this, void 0, void 0, function() {
-                    return yu(this, function(r) {
+            }, yG.prototype.v1BundlesBundleIdDetailsGet = function(e, t) {
+                return yc(this, void 0, void 0, function() {
+                    return yd(this, function(r) {
                         switch (r.label) {
                             case 0:
                                 return [4, this.v1BundlesBundleIdDetailsGetRaw(e, t)];
@@ -23088,10 +23144,10 @@ function() {
                         }
                     })
                 })
-            }, yB.prototype.v1BundlesBundleIdRecommendationsGetRaw = function(e, t) {
-                return ys(this, void 0, void 0, function() {
+            }, yG.prototype.v1BundlesBundleIdRecommendationsGetRaw = function(e, t) {
+                return yc(this, void 0, void 0, function() {
                     var r, n;
-                    return yu(this, function(i) {
+                    return yd(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 if (null === e.bundleId || void 0 === e.bundleId) throw new nF("bundleId", "Required parameter requestParameters.bundleId was null or undefined when calling v1BundlesBundleIdRecommendationsGet.");
@@ -23105,15 +23161,15 @@ function() {
                             case 1:
                                 return [2, new nH(i.sent(), function(e) {
                                     return null == e ? e : {
-                                        data: nG(e, "data") ? e.data.map(ym) : void 0
+                                        data: nG(e, "data") ? e.data.map(yy) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, yB.prototype.v1BundlesBundleIdRecommendationsGet = function(e, t) {
-                return ys(this, void 0, void 0, function() {
-                    return yu(this, function(r) {
+            }, yG.prototype.v1BundlesBundleIdRecommendationsGet = function(e, t) {
+                return yc(this, void 0, void 0, function() {
+                    return yd(this, function(r) {
                         switch (r.label) {
                             case 0:
                                 return [4, this.v1BundlesBundleIdRecommendationsGetRaw(e, t)];
@@ -23124,10 +23180,10 @@ function() {
                         }
                     })
                 })
-            }, yB.prototype.v1BundlesDetailsGetRaw = function(e, t) {
-                return ys(this, void 0, void 0, function() {
+            }, yG.prototype.v1BundlesDetailsGetRaw = function(e, t) {
+                return yc(this, void 0, void 0, function() {
                     var r, n;
-                    return yu(this, function(i) {
+                    return yd(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 if (null === e.bundleIds || void 0 === e.bundleIds) throw new nF("bundleIds", "Required parameter requestParameters.bundleIds was null or undefined when calling v1BundlesDetailsGet.");
@@ -23140,14 +23196,14 @@ function() {
                                 }, t)];
                             case 1:
                                 return [2, new nH(i.sent(), function(e) {
-                                    return e.map(ym)
+                                    return e.map(yy)
                                 })]
                         }
                     })
                 })
-            }, yB.prototype.v1BundlesDetailsGet = function(e, t) {
-                return ys(this, void 0, void 0, function() {
-                    return yu(this, function(r) {
+            }, yG.prototype.v1BundlesDetailsGet = function(e, t) {
+                return yc(this, void 0, void 0, function() {
+                    return yd(this, function(r) {
                         switch (r.label) {
                             case 0:
                                 return [4, this.v1BundlesDetailsGetRaw(e, t)];
@@ -23158,10 +23214,10 @@ function() {
                         }
                     })
                 })
-            }, yB.prototype.v1UsersUserIdBundlesBundleTypeGetRaw = function(e, t) {
-                return ys(this, void 0, void 0, function() {
+            }, yG.prototype.v1UsersUserIdBundlesBundleTypeGetRaw = function(e, t) {
+                return yc(this, void 0, void 0, function() {
                     var r, n;
-                    return yu(this, function(i) {
+                    return yd(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1UsersUserIdBundlesBundleTypeGet.");
@@ -23176,14 +23232,14 @@ function() {
                                 }, t)];
                             case 1:
                                 return [2, new nH(i.sent(), function(e) {
-                                    return yU(e)
+                                    return yz(e)
                                 })]
                         }
                     })
                 })
-            }, yB.prototype.v1UsersUserIdBundlesBundleTypeGet = function(e, t) {
-                return ys(this, void 0, void 0, function() {
-                    return yu(this, function(r) {
+            }, yG.prototype.v1UsersUserIdBundlesBundleTypeGet = function(e, t) {
+                return yc(this, void 0, void 0, function() {
+                    return yd(this, function(r) {
                         switch (r.label) {
                             case 0:
                                 return [4, this.v1UsersUserIdBundlesBundleTypeGetRaw(e, t)];
@@ -23194,10 +23250,10 @@ function() {
                         }
                     })
                 })
-            }, yB.prototype.v1UsersUserIdBundlesGetRaw = function(e, t) {
-                return ys(this, void 0, void 0, function() {
+            }, yG.prototype.v1UsersUserIdBundlesGetRaw = function(e, t) {
+                return yc(this, void 0, void 0, function() {
                     var r, n;
-                    return yu(this, function(i) {
+                    return yd(this, function(i) {
                         switch (i.label) {
                             case 0:
                                 if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1UsersUserIdBundlesGet.");
@@ -23210,14 +23266,14 @@ function() {
                                 }, t)];
                             case 1:
                                 return [2, new nH(i.sent(), function(e) {
-                                    return yU(e)
+                                    return yz(e)
                                 })]
                         }
                     })
                 })
-            }, yB.prototype.v1UsersUserIdBundlesGet = function(e, t) {
-                return ys(this, void 0, void 0, function() {
-                    return yu(this, function(r) {
+            }, yG.prototype.v1UsersUserIdBundlesGet = function(e, t) {
+                return yc(this, void 0, void 0, function() {
+                    return yd(this, function(r) {
                         switch (r.label) {
                             case 0:
                                 return [4, this.v1UsersUserIdBundlesGetRaw(e, t)];
@@ -23229,14 +23285,14 @@ function() {
                     })
                 })
             };
-            var yz = function(e) {
+            var yH = function(e) {
                 function t() {
                     return null !== e && e.apply(this, arguments) || this
                 }
-                return yo(t, e), t.prototype.v1CatalogCheckItemConfigurationAccessGetRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                return yl(t, e), t.prototype.v1CatalogCheckItemConfigurationAccessGetRaw = function(e, t) {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.itemId || void 0 === e.itemId) throw new nF("itemId", "Required parameter requestParameters.itemId was null or undefined when calling v1CatalogCheckItemConfigurationAccessGet.");
@@ -23258,8 +23314,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1CatalogCheckItemConfigurationAccessGet = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1CatalogCheckItemConfigurationAccessGetRaw(e, t)];
@@ -23271,9 +23327,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1CatalogItemsDetailsCompletePostRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.robloxPlaceId || void 0 === e.robloxPlaceId) throw new nF("robloxPlaceId", "Required parameter requestParameters.robloxPlaceId was null or undefined when calling v1CatalogItemsDetailsCompletePost.");
@@ -23285,20 +23341,20 @@ function() {
                                         method: "POST",
                                         headers: n,
                                         query: r,
-                                        body: yL(e.model)
+                                        body: yO(e.model)
                                     }, t)];
                                 case 1:
                                     return [2, new nH(i.sent(), function(e) {
                                         return null == e ? e : {
-                                            data: nG(e, "data") ? e.data.map(yp) : void 0
+                                            data: nG(e, "data") ? e.data.map(yv) : void 0
                                         }
                                     })]
                             }
                         })
                     })
                 }, t.prototype.v1CatalogItemsDetailsCompletePost = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1CatalogItemsDetailsCompletePostRaw(e, t)];
@@ -23310,9 +23366,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1CatalogItemsDetailsPostRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.model || void 0 === e.model) throw new nF("model", "Required parameter requestParameters.model was null or undefined when calling v1CatalogItemsDetailsPost.");
@@ -23322,20 +23378,20 @@ function() {
                                         method: "POST",
                                         headers: n,
                                         query: r,
-                                        body: yL(e.model)
+                                        body: yO(e.model)
                                     }, t)];
                                 case 1:
                                     return [2, new nH(i.sent(), function(e) {
                                         return null == e ? e : {
-                                            data: nG(e, "data") ? e.data.map(yN) : void 0
+                                            data: nG(e, "data") ? e.data.map(yD) : void 0
                                         }
                                     })]
                             }
                         })
                     })
                 }, t.prototype.v1CatalogItemsDetailsPost = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1CatalogItemsDetailsPostRaw(e, t)];
@@ -23347,9 +23403,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1CatalogItemsItemIdDetailsGetRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.itemId || void 0 === e.itemId) throw new nF("itemId", "Required parameter requestParameters.itemId was null or undefined when calling v1CatalogItemsItemIdDetailsGet.");
@@ -23367,10 +23423,10 @@ function() {
                                             rootPlaceId: nG(e, "rootPlaceId") ? e.rootPlaceId : void 0,
                                             universeName: nG(e, "universeName") ? e.universeName : void 0,
                                             itemCreatedUtc: nG(e, "itemCreatedUtc") ? new Date(e.itemCreatedUtc) : void 0,
-                                            taxonomy: nG(e, "taxonomy") ? e.taxonomy.map(yP) : void 0,
-                                            discountInformation: nG(e, "discountInformation") ? yd(e.discountInformation) : void 0,
+                                            taxonomy: nG(e, "taxonomy") ? e.taxonomy.map(yC) : void 0,
+                                            discountInformation: nG(e, "discountInformation") ? yh(e.discountInformation) : void 0,
                                             renderProperties: nG(e, "renderProperties") ? e.renderProperties : void 0,
-                                            license: nG(e, "license") ? yT(e.license) : void 0,
+                                            license: nG(e, "license") ? yN(e.license) : void 0,
                                             expectedSellerId: nG(e, "expectedSellerId") ? e.expectedSellerId : void 0,
                                             owned: nG(e, "owned") ? e.owned : void 0,
                                             isPurchasable: nG(e, "isPurchasable") ? e.isPurchasable : void 0,
@@ -23384,7 +23440,7 @@ function() {
                                             name: nG(e, "name") ? e.name : void 0,
                                             description: nG(e, "description") ? e.description : void 0,
                                             productId: nG(e, "productId") ? e.productId : void 0,
-                                            bundledItems: nG(e, "bundledItems") ? e.bundledItems.map(yl) : void 0,
+                                            bundledItems: nG(e, "bundledItems") ? e.bundledItems.map(yf) : void 0,
                                             itemStatus: nG(e, "itemStatus") ? e.itemStatus : void 0,
                                             itemRestrictions: nG(e, "itemRestrictions") ? e.itemRestrictions : void 0,
                                             creatorHasVerifiedBadge: nG(e, "creatorHasVerifiedBadge") ? e.creatorHasVerifiedBadge : void 0,
@@ -23405,15 +23461,15 @@ function() {
                                             isOffSale: nG(e, "isOffSale") ? e.isOffSale : void 0,
                                             quantityLimitPerUser: nG(e, "quantityLimitPerUser") ? e.quantityLimitPerUser : void 0,
                                             supportsHeadShapes: nG(e, "supportsHeadShapes") ? e.supportsHeadShapes : void 0,
-                                            timedOptions: nG(e, "timedOptions") ? e.timedOptions.map(yf) : void 0
+                                            timedOptions: nG(e, "timedOptions") ? e.timedOptions.map(ym) : void 0
                                         }
                                     })]
                             }
                         })
                     })
                 }, t.prototype.v1CatalogItemsItemIdDetailsGet = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1CatalogItemsItemIdDetailsGetRaw(e, t)];
@@ -23425,9 +23481,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1CatalogMetadataGetRaw = function(e) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var t, r;
-                        return yu(this, function(n) {
+                        return yd(this, function(n) {
                             switch (n.label) {
                                 case 0:
                                     return t = {}, r = {}, [4, this.request({
@@ -23468,8 +23524,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1CatalogMetadataGet = function(e) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(t) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(t) {
                             switch (t.label) {
                                 case 0:
                                     return [4, this.v1CatalogMetadataGetRaw(e)];
@@ -23481,9 +23537,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1CatalogSponsoredItemsGetRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.count || void 0 === e.count) throw new nF("count", "Required parameter requestParameters.count was null or undefined when calling v1CatalogSponsoredItemsGet.");
@@ -23499,15 +23555,15 @@ function() {
                                 case 1:
                                     return [2, new nH(i.sent(), function(e) {
                                         return null == e ? e : {
-                                            data: nG(e, "data") ? e.data.map(y_) : void 0
+                                            data: nG(e, "data") ? e.data.map(yU) : void 0
                                         }
                                     })]
                             }
                         })
                     })
                 }, t.prototype.v1CatalogSponsoredItemsGet = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1CatalogSponsoredItemsGetRaw(e, t)];
@@ -23524,10 +23580,10 @@ function() {
                 function t() {
                     return null !== e && e.apply(this, arguments) || this
                 }
-                yo(t, e), t.prototype.v1AssetToCategoryGetRaw = function(e) {
-                    return ys(this, void 0, void 0, function() {
+                yl(t, e), t.prototype.v1AssetToCategoryGetRaw = function(e) {
+                    return yc(this, void 0, void 0, function() {
                         var t, r;
-                        return yu(this, function(n) {
+                        return yd(this, function(n) {
                             switch (n.label) {
                                 case 0:
                                     return t = {}, r = {}, [4, this.request({
@@ -23543,8 +23599,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1AssetToCategoryGet = function(e) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(t) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(t) {
                             switch (t.label) {
                                 case 0:
                                     return [4, this.v1AssetToCategoryGetRaw(e)];
@@ -23556,9 +23612,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1AssetToSubcategoryGetRaw = function(e) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var t, r;
-                        return yu(this, function(n) {
+                        return yd(this, function(n) {
                             switch (n.label) {
                                 case 0:
                                     return t = {}, r = {}, [4, this.request({
@@ -23574,8 +23630,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1AssetToSubcategoryGet = function(e) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(t) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(t) {
                             switch (t.label) {
                                 case 0:
                                     return [4, this.v1AssetToSubcategoryGetRaw(e)];
@@ -23587,9 +23643,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1CategoriesGetRaw = function(e) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var t, r;
-                        return yu(this, function(n) {
+                        return yd(this, function(n) {
                             switch (n.label) {
                                 case 0:
                                     return t = {}, r = {}, [4, this.request({
@@ -23601,14 +23657,14 @@ function() {
                                     }, e)];
                                 case 1:
                                     return [2, new nH(n.sent(), function(e) {
-                                        return e.map(yy)
+                                        return e.map(yx)
                                     })]
                             }
                         })
                     })
                 }, t.prototype.v1CategoriesGet = function(e) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(t) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(t) {
                             switch (t.label) {
                                 case 0:
                                     return [4, this.v1CategoriesGetRaw(e)];
@@ -23620,9 +23676,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1SubcategoriesGetRaw = function(e) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var t, r;
-                        return yu(this, function(n) {
+                        return yd(this, function(n) {
                             switch (n.label) {
                                 case 0:
                                     return t = {}, r = {}, [4, this.request({
@@ -23638,8 +23694,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1SubcategoriesGet = function(e) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(t) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(t) {
                             switch (t.label) {
                                 case 0:
                                     return [4, this.v1SubcategoriesGetRaw(e)];
@@ -23656,10 +23712,10 @@ function() {
                 function t() {
                     return null !== e && e.apply(this, arguments) || this
                 }
-                yo(t, e), t.prototype.v1FavoritesAssetsAssetIdCountGetRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                yl(t, e), t.prototype.v1FavoritesAssetsAssetIdCountGetRaw = function(e, t) {
+                    return yc(this, void 0, void 0, function() {
                         var r, n, i;
-                        return yu(this, function(a) {
+                        return yd(this, function(a) {
                             switch (a.label) {
                                 case 0:
                                     if (null === e.assetId || void 0 === e.assetId) throw new nF("assetId", "Required parameter requestParameters.assetId was null or undefined when calling v1FavoritesAssetsAssetIdCountGet.");
@@ -23676,8 +23732,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesAssetsAssetIdCountGet = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1FavoritesAssetsAssetIdCountGetRaw(e, t)];
@@ -23689,9 +23745,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesBundlesBundleIdCountGetRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n, i;
-                        return yu(this, function(a) {
+                        return yd(this, function(a) {
                             switch (a.label) {
                                 case 0:
                                     if (null === e.bundleId || void 0 === e.bundleId) throw new nF("bundleId", "Required parameter requestParameters.bundleId was null or undefined when calling v1FavoritesBundlesBundleIdCountGet.");
@@ -23708,8 +23764,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesBundlesBundleIdCountGet = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1FavoritesBundlesBundleIdCountGetRaw(e, t)];
@@ -23721,9 +23777,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdAssetsAssetIdFavoriteDeleteRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1FavoritesUsersUserIdAssetsAssetIdFavoriteDelete.");
@@ -23741,8 +23797,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdAssetsAssetIdFavoriteDelete = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1FavoritesUsersUserIdAssetsAssetIdFavoriteDeleteRaw(e, t)];
@@ -23754,9 +23810,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdAssetsAssetIdFavoriteGetRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1FavoritesUsersUserIdAssetsAssetIdFavoriteGet.");
@@ -23780,8 +23836,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdAssetsAssetIdFavoriteGet = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1FavoritesUsersUserIdAssetsAssetIdFavoriteGetRaw(e, t)];
@@ -23793,9 +23849,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdAssetsAssetIdFavoritePostRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1FavoritesUsersUserIdAssetsAssetIdFavoritePost.");
@@ -23813,8 +23869,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdAssetsAssetIdFavoritePost = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1FavoritesUsersUserIdAssetsAssetIdFavoritePostRaw(e, t)];
@@ -23826,9 +23882,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdBundlesBundleIdFavoriteDeleteRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1FavoritesUsersUserIdBundlesBundleIdFavoriteDelete.");
@@ -23846,8 +23902,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdBundlesBundleIdFavoriteDelete = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1FavoritesUsersUserIdBundlesBundleIdFavoriteDeleteRaw(e, t)];
@@ -23859,9 +23915,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdBundlesBundleIdFavoriteGetRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1FavoritesUsersUserIdBundlesBundleIdFavoriteGet.");
@@ -23885,8 +23941,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdBundlesBundleIdFavoriteGet = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1FavoritesUsersUserIdBundlesBundleIdFavoriteGetRaw(e, t)];
@@ -23898,9 +23954,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdBundlesBundleIdFavoritePostRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1FavoritesUsersUserIdBundlesBundleIdFavoritePost.");
@@ -23918,8 +23974,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdBundlesBundleIdFavoritePost = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1FavoritesUsersUserIdBundlesBundleIdFavoritePostRaw(e, t)];
@@ -23931,9 +23987,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdFavoritesAssetTypeIdAssetsGetRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1FavoritesUsersUserIdFavoritesAssetTypeIdAssetsGet.");
@@ -23950,15 +24006,15 @@ function() {
                                         return null == e ? e : {
                                             previousPageCursor: nG(e, "previousPageCursor") ? e.previousPageCursor : void 0,
                                             nextPageCursor: nG(e, "nextPageCursor") ? e.nextPageCursor : void 0,
-                                            data: nG(e, "data") ? e.data.map(yM) : void 0
+                                            data: nG(e, "data") ? e.data.map(yA) : void 0
                                         }
                                     })]
                             }
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdFavoritesAssetTypeIdAssetsGet = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1FavoritesUsersUserIdFavoritesAssetTypeIdAssetsGetRaw(e, t)];
@@ -23970,9 +24026,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdFavoritesSubtypeIdBundlesGetRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.userId || void 0 === e.userId) throw new nF("userId", "Required parameter requestParameters.userId was null or undefined when calling v1FavoritesUsersUserIdFavoritesSubtypeIdBundlesGet.");
@@ -23987,7 +24043,7 @@ function() {
                                 case 1:
                                     return [2, new nH(i.sent(), function(e) {
                                         return null == e ? e : {
-                                            favorites: nG(e, "favorites") ? e.favorites.map(ym) : void 0,
+                                            favorites: nG(e, "favorites") ? e.favorites.map(yy) : void 0,
                                             moreFavorites: nG(e, "moreFavorites") ? e.moreFavorites : void 0,
                                             nextCursor: nG(e, "nextCursor") ? e.nextCursor : void 0,
                                             previousCursor: nG(e, "previousCursor") ? e.previousCursor : void 0
@@ -23997,8 +24053,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1FavoritesUsersUserIdFavoritesSubtypeIdBundlesGet = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1FavoritesUsersUserIdFavoritesSubtypeIdBundlesGetRaw(e, t)];
@@ -24015,10 +24071,10 @@ function() {
                 function t() {
                     return null !== e && e.apply(this, arguments) || this
                 }
-                yo(t, e), t.prototype.v1RecommendationsMetadataGetRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                yl(t, e), t.prototype.v1RecommendationsMetadataGetRaw = function(e, t) {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     return r = {}, void 0 !== e.page && (r.page = e.page), n = {}, [4, this.request({
@@ -24041,8 +24097,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1RecommendationsMetadataGet = function() {
-                    return ys(this, arguments, void 0, function(e, t) {
-                        return void 0 === e && (e = {}), yu(this, function(r) {
+                    return yc(this, arguments, void 0, function(e, t) {
+                        return void 0 === e && (e = {}), yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1RecommendationsMetadataGetRaw(e, t)];
@@ -24059,10 +24115,10 @@ function() {
                 function t() {
                     return null !== e && e.apply(this, arguments) || this
                 }
-                yo(t, e), t.prototype.v1SearchItemsDetailsGetRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                yl(t, e), t.prototype.v1SearchItemsDetailsGetRaw = function(e, t) {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     return r = {}, void 0 !== e.category && (r.Category = e.category), void 0 !== e.subcategory && (r.Subcategory = e.subcategory), void 0 !== e.sortAggregation && (r.SortAggregation = e.sortAggregation), void 0 !== e.sortType && (r.SortType = e.sortType), void 0 !== e.creatorType && (r.CreatorType = e.creatorType), void 0 !== e.creatorTargetId && (r.CreatorTargetId = e.creatorTargetId), void 0 !== e.creatorName && (r.CreatorName = e.creatorName), void 0 !== e.maxPrice && (r.MaxPrice = e.maxPrice), void 0 !== e.minPrice && (r.MinPrice = e.minPrice), void 0 !== e.keyword && (r.Keyword = e.keyword), void 0 !== e.includeNotForSale && (r.IncludeNotForSale = e.includeNotForSale), void 0 !== e.triggeredByTopicDiscovery && (r.TriggeredByTopicDiscovery = e.triggeredByTopicDiscovery), void 0 !== e.salesTypeFilter && (r.SalesTypeFilter = e.salesTypeFilter), void 0 !== e.topics && (r.Topics = e.topics), void 0 !== e.limit && (r.limit = e.limit), void 0 !== e.cursor && (r.cursor = e.cursor), void 0 !== e.sortOrder && (r.sortOrder = e.sortOrder), n = {}, [4, this.request({
@@ -24076,18 +24132,18 @@ function() {
                                     return [2, new nH(i.sent(), function(e) {
                                         return null == e ? e : {
                                             keyword: nG(e, "keyword") ? e.keyword : void 0,
-                                            elasticsearchDebugInfo: nG(e, "elasticsearchDebugInfo") ? yC(e.elasticsearchDebugInfo) : void 0,
+                                            elasticsearchDebugInfo: nG(e, "elasticsearchDebugInfo") ? yL(e.elasticsearchDebugInfo) : void 0,
                                             previousPageCursor: nG(e, "previousPageCursor") ? e.previousPageCursor : void 0,
                                             nextPageCursor: nG(e, "nextPageCursor") ? e.nextPageCursor : void 0,
-                                            data: nG(e, "data") ? e.data.map(yM) : void 0
+                                            data: nG(e, "data") ? e.data.map(yA) : void 0
                                         }
                                     })]
                             }
                         })
                     })
                 }, t.prototype.v1SearchItemsDetailsGet = function() {
-                    return ys(this, arguments, void 0, function(e, t) {
-                        return void 0 === e && (e = {}), yu(this, function(r) {
+                    return yc(this, arguments, void 0, function(e, t) {
+                        return void 0 === e && (e = {}), yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1SearchItemsDetailsGetRaw(e, t)];
@@ -24099,9 +24155,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1SearchItemsGetRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.category || void 0 === e.category) throw new nF("category", "Required parameter requestParameters.category was null or undefined when calling v1SearchItemsGet.");
@@ -24117,18 +24173,18 @@ function() {
                                     return [2, new nH(i.sent(), function(e) {
                                         return null == e ? e : {
                                             keyword: nG(e, "keyword") ? e.keyword : void 0,
-                                            elasticsearchDebugInfo: nG(e, "elasticsearchDebugInfo") ? yC(e.elasticsearchDebugInfo) : void 0,
+                                            elasticsearchDebugInfo: nG(e, "elasticsearchDebugInfo") ? yL(e.elasticsearchDebugInfo) : void 0,
                                             previousPageCursor: nG(e, "previousPageCursor") ? e.previousPageCursor : void 0,
                                             nextPageCursor: nG(e, "nextPageCursor") ? e.nextPageCursor : void 0,
-                                            data: nG(e, "data") ? e.data.map(yA) : void 0
+                                            data: nG(e, "data") ? e.data.map(yR) : void 0
                                         }
                                     })]
                             }
                         })
                     })
                 }, t.prototype.v1SearchItemsGet = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1SearchItemsGetRaw(e, t)];
@@ -24140,9 +24196,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1SearchNavigationMenuItemsGetRaw = function(e) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var t, r;
-                        return yu(this, function(n) {
+                        return yd(this, function(n) {
                             switch (n.label) {
                                 case 0:
                                     return t = {}, r = {}, [4, this.request({
@@ -24156,14 +24212,14 @@ function() {
                                     return [2, new nH(n.sent(), function(e) {
                                         var t;
                                         return null == e ? e : {
-                                            categories: nG(e, "categories") ? e.categories.map(yy) : void 0,
-                                            genres: nG(e, "genres") ? e.genres.map(yw) : void 0,
+                                            categories: nG(e, "categories") ? e.categories.map(yx) : void 0,
+                                            genres: nG(e, "genres") ? e.genres.map(yE) : void 0,
                                             sortMenu: nG(e, "sortMenu") ? null == (t = e.sortMenu) ? t : {
-                                                sortOptions: nG(t, "sortOptions") ? t.sortOptions.map(yS) : void 0,
-                                                sortAggregations: nG(t, "sortAggregations") ? t.sortAggregations.map(yE) : void 0
+                                                sortOptions: nG(t, "sortOptions") ? t.sortOptions.map(yM) : void 0,
+                                                sortAggregations: nG(t, "sortAggregations") ? t.sortAggregations.map(yP) : void 0
                                             } : void 0,
-                                            creatorFilters: nG(e, "creatorFilters") ? e.creatorFilters.map(yb) : void 0,
-                                            priceFilters: nG(e, "priceFilters") ? e.priceFilters.map(yx) : void 0,
+                                            creatorFilters: nG(e, "creatorFilters") ? e.creatorFilters.map(yI) : void 0,
+                                            priceFilters: nG(e, "priceFilters") ? e.priceFilters.map(yS) : void 0,
                                             defaultGearSubcategory: nG(e, "defaultGearSubcategory") ? e.defaultGearSubcategory : void 0,
                                             defaultCategory: nG(e, "defaultCategory") ? e.defaultCategory : void 0,
                                             defaultCategoryIdForRecommendedSearch: nG(e, "defaultCategoryIdForRecommendedSearch") ? e.defaultCategoryIdForRecommendedSearch : void 0,
@@ -24180,15 +24236,15 @@ function() {
                                             freeFilter: nG(e, "freeFilter") ? e.freeFilter : void 0,
                                             customRobuxFilter: nG(e, "customRobuxFilter") ? e.customRobuxFilter : void 0,
                                             robuxFilter: nG(e, "robuxFilter") ? e.robuxFilter : void 0,
-                                            salesTypeFilters: nG(e, "salesTypeFilters") ? e.salesTypeFilters.map(yI) : void 0
+                                            salesTypeFilters: nG(e, "salesTypeFilters") ? e.salesTypeFilters.map(yT) : void 0
                                         }
                                     })]
                             }
                         })
                     })
                 }, t.prototype.v1SearchNavigationMenuItemsGet = function(e) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(t) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(t) {
                             switch (t.label) {
                                 case 0:
                                     return [4, this.v1SearchNavigationMenuItemsGetRaw(e)];
@@ -24205,10 +24261,10 @@ function() {
                 function t() {
                     return null !== e && e.apply(this, arguments) || this
                 }
-                yo(t, e), t.prototype.v1TopicGetTopicsPostRaw = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
+                yl(t, e), t.prototype.v1TopicGetTopicsPostRaw = function(e, t) {
+                    return yc(this, void 0, void 0, function() {
                         var r, n;
-                        return yu(this, function(i) {
+                        return yd(this, function(i) {
                             switch (i.label) {
                                 case 0:
                                     if (null === e.model || void 0 === e.model) throw new nF("model", "Required parameter requestParameters.model was null or undefined when calling v1TopicGetTopicsPost.");
@@ -24220,7 +24276,7 @@ function() {
                                         query: r,
                                         body: function(e) {
                                             if (void 0 !== e) return null === e ? null : {
-                                                items: void 0 === e.items ? void 0 : e.items.map(yj),
+                                                items: void 0 === e.items ? void 0 : e.items.map(yB),
                                                 selectTopics: e.selectTopics,
                                                 inputQuery: e.inputQuery,
                                                 maxResult: e.maxResult,
@@ -24232,7 +24288,7 @@ function() {
                                     return [2, new nH(i.sent(), function(e) {
                                         var t;
                                         return null == e ? e : {
-                                            topics: nG(e, "topics") ? e.topics.map(yO) : void 0,
+                                            topics: nG(e, "topics") ? e.topics.map(yk) : void 0,
                                             queries: nG(e, "queries") ? e.queries : void 0,
                                             error: nG(e, "error") ? null == (t = e.error) ? t : {
                                                 message: nG(t, "Message") ? t.Message : void 0,
@@ -24244,8 +24300,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1TopicGetTopicsPost = function(e, t) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(r) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(r) {
                             switch (r.label) {
                                 case 0:
                                     return [4, this.v1TopicGetTopicsPostRaw(e, t)];
@@ -24257,9 +24313,9 @@ function() {
                         })
                     })
                 }, t.prototype.v1TopicMetadataGetRaw = function(e) {
-                    return ys(this, void 0, void 0, function() {
+                    return yc(this, void 0, void 0, function() {
                         var t, r;
-                        return yu(this, function(n) {
+                        return yd(this, function(n) {
                             switch (n.label) {
                                 case 0:
                                     return t = {}, r = {}, [4, this.request({
@@ -24280,8 +24336,8 @@ function() {
                         })
                     })
                 }, t.prototype.v1TopicMetadataGet = function(e) {
-                    return ys(this, void 0, void 0, function() {
-                        return yu(this, function(t) {
+                    return yc(this, void 0, void 0, function() {
+                        return yd(this, function(t) {
                             switch (t.label) {
                                 case 0:
                                     return [4, this.v1TopicMetadataGetRaw(e)];
@@ -24294,15 +24350,15 @@ function() {
                     })
                 }
             }(nk);
-            var yF = ot(window.location.hostname),
-                yG = new yz(new nY({
-                    robloxSiteDomain: yF.rootDomain,
-                    basePath: a9(yF.rootDomain, "catalog"),
+            var yW = ot(window.location.hostname),
+                yq = new yH(new nY({
+                    robloxSiteDomain: yW.rootDomain,
+                    basePath: a9(yW.rootDomain, "catalog"),
                     credentials: "include"
                 })),
-                yH = function() {
+                yY = function() {
                     var e, t, r = (0, rj.useQueryClient)(),
-                        n = m1({
+                        n = m3({
                             enabled: !0,
                             failureEvent: ou.PLUS_DAYS_ITEM_ELIGIBILITY_FAILED,
                             refetchOnMount: !0
@@ -24317,7 +24373,7 @@ function() {
                                     return eS(this, function(t) {
                                         switch (t.label) {
                                             case 0:
-                                                return [4, f9.subscriptionEventsListEventItems({
+                                                return [4, pe.subscriptionEventsListEventItems({
                                                     eventType: oc
                                                 })];
                                             case 1:
@@ -24343,7 +24399,7 @@ function() {
                             itemId: null != s ? s : 0,
                             itemType: ol.ItemType.Asset
                         },
-                        l = yi(void 0 !== s, u).data,
+                        l = ys(void 0 !== s, u).data,
                         c = (0, rj.useQuery)({
                             queryKey: ["plus-days-item-name", s],
                             queryFn: function() {
@@ -24353,7 +24409,7 @@ function() {
                                     return eS(this, function(r) {
                                         switch (r.label) {
                                             case 0:
-                                                return [4, yG.v1CatalogItemsItemIdDetailsGet({
+                                                return [4, yq.v1CatalogItemsItemIdDetailsGet({
                                                     itemId: e,
                                                     itemType: "Asset"
                                                 })];
@@ -24370,7 +24426,7 @@ function() {
                         }),
                         d = (0, rj.useMutation)({
                             mutationFn: function(e) {
-                                return f9.subscriptionEventsClaimItem({
+                                return pe.subscriptionEventsClaimItem({
                                     claimItemRequest: {
                                         eventType: oc,
                                         subscriptionProductKey: {
@@ -24382,7 +24438,7 @@ function() {
                                 })
                             },
                             onSuccess: function(e, t) {
-                                e.status === n6 ? r.setQueryData(yn((0, sm.userId)(), {
+                                e.status === n6 ? r.setQueryData(yo((0, sm.userId)(), {
                                     itemId: t,
                                     itemType: ol.ItemType.Asset
                                 }), !0) : si(ou.PLUS_DAYS_ITEM_CLAIM_REJECTED)
@@ -24404,7 +24460,7 @@ function() {
                         }
                     }
                 },
-                yW = function(e) {
+                yV = function(e) {
                     var t, r, n, i = e.deviceMeta,
                         a = e.robloxSubscriptionProduct,
                         o = e.robloxSubscriptionMembership,
@@ -24416,7 +24472,7 @@ function() {
                         f = e.onMobilePurchaseInitiated,
                         p = e.onOpenReferrals,
                         h = (0, J.useTranslation)().translate,
-                        m = vt().eligibility,
+                        m = vi().eligibility,
                         v = void 0 !== d,
                         g = null == s ? void 0 : s.robuxSavedWithPlus,
                         y = null == s ? void 0 : s.itemsBoughtWithPlusDiscount,
@@ -24429,7 +24485,7 @@ function() {
                         }, [o.activeOffers]),
                         I = null != (t = o.paidTenureStartTimestampMs) ? t : void 0,
                         E = (0, tp.useMemo)(function() {
-                            return gc(null != I ? I : o.activationTimestampMs, o.periodType, o.nextRenewalTimestampMs, Date.now())
+                            return gp(null != I ? I : o.activationTimestampMs, o.periodType, o.nextRenewalTimestampMs, Date.now())
                         }, [I, o.activationTimestampMs, o.nextRenewalTimestampMs, o.periodType]),
                         S = (0, tp.useMemo)(function() {
                             var e, t, r, n, i, s, u, l, c, d, f;
@@ -24451,13 +24507,13 @@ function() {
                             }
                         }, [a, o.productTypeMembershipDetails, E]),
                         T = null != (r = null == (n = S.current) ? void 0 : n.discountPercent) ? r : 0,
-                        P = yi(!1).data,
-                        M = yH();
+                        P = ys(!1).data,
+                        M = yY();
                     return (0, X.jsx)("div", {
                         className: "flex flex-col items-center",
                         children: (0, X.jsxs)("div", {
                             className: "margin-top-[48px] padding-x-xlarge content-emphasis gap-y-xxlarge width-full large:max-width-[792px] flex flex-col",
-                            children: [!1, l && (0, X.jsx)(vr, {
+                            children: [!1, l && (0, X.jsx)(va, {
                                 body: h("Subtext.FreeTrialBanner", {
                                     date: new Date(o.expirationTimestampMs).toLocaleDateString(void 0, {
                                         day: "2-digit",
@@ -24468,7 +24524,7 @@ function() {
                                 title: h("Header.FreeTrialBannerTitle")
                             }), (0, X.jsxs)("div", {
                                 className: "gap-y-small large:items-center flex flex-col",
-                                children: [(0, X.jsx)(hA, {}), (0, X.jsx)(gV, {
+                                children: [(0, X.jsx)(hR, {}), (0, X.jsx)(gK, {
                                     activationTimestampMs: o.activationTimestampMs,
                                     expirationTimestampMs: o.expirationTimestampMs,
                                     hasFreeTrial: null != x,
@@ -24476,21 +24532,21 @@ function() {
                                     nextRenewalTimestampMs: o.nextRenewalTimestampMs
                                 }), (0, X.jsxs)("div", {
                                     className: "width-full gap-xlarge flex flex-col",
-                                    children: [d && !u && (0, X.jsx)(gW, {
+                                    children: [d && !u && (0, X.jsx)(gV, {
                                         deviceMeta: i,
                                         upgradeProduct: d,
                                         onMobilePurchaseInitiated: f
-                                    }), (0, X.jsx)(v8, {
+                                    }), (0, X.jsx)(ge, {
                                         nextRenewalTimestampMs: o.nextRenewalTimestampMs,
                                         subscriptionId: o.subscriptionId
-                                    }), (0, X.jsx)(gd, {
+                                    }), (0, X.jsx)(gh, {
                                         activationTimestampMs: o.activationTimestampMs,
                                         currentDiscountPercent: T,
                                         isCancelled: !v && (null === o.nextRenewalTimestampMs || 0 === o.nextRenewalTimestampMs),
                                         nextDiscount: S.next,
                                         periodType: o.periodType,
                                         trialEndTimestampMs: I
-                                    }), void 0 !== M.assetId && (0, X.jsx)(gU, {
+                                    }), void 0 !== M.assetId && (0, X.jsx)(gz, {
                                         assetId: M.assetId,
                                         isClaimed: M.isClaimed,
                                         isClaiming: M.isClaiming,
@@ -24500,18 +24556,18 @@ function() {
                                 })]
                             }), (0, X.jsxs)("div", {
                                 className: "flex flex-col gap-y-[32px]",
-                                children: [iy() && "Eligible" === m ? (0, X.jsx)(gh, {
-                                    children: (0, X.jsx)(gk, {
+                                children: [iy() && "Eligible" === m ? (0, X.jsx)(gg, {
+                                    children: (0, X.jsx)(gF, {
                                         shouldDeeplinkToReferral: c,
                                         onOpenDashboard: p
                                     })
-                                }) : null, (0, X.jsx)(gY, {
+                                }) : null, (0, X.jsx)(gX, {
                                     currentDiscountPercent: T,
                                     itemsBoughtWithDiscountCount: y,
                                     privateServersCreatedCount: b,
                                     robuxSentToFriendsCount: w,
                                     savedRobux: g
-                                }), (0, X.jsx)(gK, {
+                                }), (0, X.jsx)(g$, {
                                     currentDiscountPercent: T,
                                     deviceMeta: i,
                                     featureConfig: ad(a),
@@ -24519,7 +24575,7 @@ function() {
                                 }), (0, X.jsx)(ar, {
                                     children: (0, X.jsx)("div", {
                                         className: "gap-y-medium flex flex-col",
-                                        children: (0, X.jsx)(gm, {
+                                        children: (0, X.jsx)(gy, {
                                             robloxSubscriptionProduct: a
                                         })
                                     })
@@ -24528,7 +24584,7 @@ function() {
                         })
                     })
                 },
-                yq = function(e) {
+                yQ = function(e) {
                     var t, r, n = e.deviceMeta,
                         i = e.robloxSubscriptionProduct,
                         a = e.onDismiss,
@@ -24614,7 +24670,7 @@ function() {
                                     })]
                                 })]
                             })
-                        }), c, (0, X.jsx)(mI, {
+                        }), c, (0, X.jsx)(mT, {
                             body: null != (t = null == u ? void 0 : u.secondary) ? t : "",
                             open: null != u,
                             title: null != (r = null == u ? void 0 : u.primary) ? r : "",
@@ -24624,20 +24680,20 @@ function() {
                         })]
                     })
                 },
-                yY = ot(window.location.hostname),
-                yV = new nj({
-                    robloxSiteDomain: yY.rootDomain,
-                    basePath: oe(yY.rootDomain, "roblox-subscriptions"),
+                yX = ot(window.location.hostname),
+                yK = new nj({
+                    robloxSiteDomain: yX.rootDomain,
+                    basePath: oe(yX.rootDomain, "roblox-subscriptions"),
                     credentials: "include"
                 });
-            new gi(yV);
-            var yQ = new gn(yV);
-            new ga(yV);
-            var yX = function(e, t) {
+            new gs(yK);
+            var yZ = new go(yK);
+            new gu(yK);
+            var yJ = function(e, t) {
                     var r = (0, tp.useRef)();
                     return t(e) && (r.current = e), r.current
                 },
-                yK = function() {
+                y$ = function() {
                     var e, t, r, n, i, a, o, s = (0, tp.useMemo)(function() {
                             return (0, iv.getDeviceMeta)()
                         }, []),
@@ -24671,7 +24727,7 @@ function() {
                                     return eS(this, function(t) {
                                         switch (t.label) {
                                             case 0:
-                                                return [4, f7.subscriptionsV2ListSubscriptions({
+                                                return [4, f9.subscriptionsV2ListSubscriptions({
                                                     productType: n2,
                                                     expirationTimestampMsStart: Date.now(),
                                                     resultsPerPage: 1,
@@ -24688,7 +24744,7 @@ function() {
                             retryDelay: 100,
                             refetchInterval: !!w && 3e3
                         }),
-                        E = yX(I.data, function() {
+                        E = yJ(I.data, function() {
                             return void 0 !== I.data
                         }),
                         S = null == E ? void 0 : E.productKey.id,
@@ -24701,7 +24757,7 @@ function() {
                                         switch (r.label) {
                                             case 0:
                                                 if (!S) return [2, !1];
-                                                return [4, f7.subscriptionsV2ListAvailableSubscriptionProducts({
+                                                return [4, f9.subscriptionsV2ListAvailableSubscriptionProducts({
                                                     productType: n2,
                                                     includePurchased: !0,
                                                     grantType: "FaeFreeTrial"
@@ -24729,7 +24785,7 @@ function() {
                                     return eS(this, function(e) {
                                         switch (e.label) {
                                             case 0:
-                                                return [4, f7.subscriptionsV2ListAvailableSubscriptionProducts({
+                                                return [4, f9.subscriptionsV2ListAvailableSubscriptionProducts({
                                                     productType: n2,
                                                     includePurchased: !1,
                                                     includeUpgrades: !0,
@@ -24752,17 +24808,17 @@ function() {
                             retryDelay: 100,
                             refetchInterval: !!w && 3e3
                         }),
-                        N = yX(M.data, function() {
+                        N = yJ(M.data, function() {
                             return void 0 !== M.data
                         }),
-                        C = yX(null != (e = null == (n = I.data) ? void 0 : n.productInfo) ? e : null == N ? void 0 : N[0], function() {
+                        C = yJ(null != (e = null == (n = I.data) ? void 0 : n.productInfo) ? e : null == N ? void 0 : N[0], function() {
                             var e;
                             return (null == (e = I.data) ? void 0 : e.productInfo) !== void 0 || void 0 !== N
                         }),
                         A = (0, rj.useQuery)({
                             queryKey: ["get-roblox-plus-user-benefits"],
                             queryFn: function() {
-                                return yQ.robloxPlusGetRobloxPlusUserBenefits()
+                                return yZ.robloxPlusGetRobloxPlusUserBenefits()
                             },
                             enabled: !!E,
                             retry: 3
@@ -24789,7 +24845,7 @@ function() {
                             retryDelay: 100,
                             staleTime: 1 / 0
                         }),
-                        L = yX((null == (i = D.data) ? void 0 : i.DisableBlackbirdEntrypoints) === !0, function() {
+                        L = yJ((null == (i = D.data) ? void 0 : i.DisableBlackbirdEntrypoints) === !0, function() {
                             return void 0 !== D.data
                         }),
                         R = (null == s ? void 0 : s.isInApp) === !0 && (null == (a = D.data) ? void 0 : a.ShouldDeeplinkToReferral) === !0,
@@ -24877,7 +24933,7 @@ function() {
                     }) : (0, X.jsx)(iJ, {}) : w ? (0, X.jsx)(aw, {}) : (0, X.jsx)(iJ, {});
                     if (w && B) return (0, X.jsx)(aw, {});
                     if (l)
-                        if (G && !H) return (0, X.jsx)(yq, {
+                        if (G && !H) return (0, X.jsx)(yQ, {
                             deviceMeta: s,
                             robloxSubscriptionMembership: E,
                             robloxSubscriptionProduct: C,
@@ -24886,7 +24942,7 @@ function() {
                         else if (w) return (0, X.jsx)(aw, {});
                     else return (0, X.jsx)(iJ, {});
                     var W = null != (r = null == N ? void 0 : N[0]) ? r : C;
-                    return v ? (0, X.jsx)(pl, {
+                    return v ? (0, X.jsx)(pc, {
                         robloxPlusUserBenefits: A.data,
                         subscribeButtonProps: {
                             productId: W.productKey.id,
@@ -24896,7 +24952,7 @@ function() {
                             onMobilePurchaseInitiated: F
                         },
                         onClose: k
-                    }) : G ? (0, X.jsx)(yW, {
+                    }) : G ? (0, X.jsx)(yV, {
                         deviceMeta: s,
                         isEntrypointDisabled: L,
                         isFaeFreeTrial: !0 === T.data,
@@ -24909,43 +24965,43 @@ function() {
                         }),
                         onMobilePurchaseInitiated: F,
                         onOpenReferrals: U
-                    }) : N ? (0, X.jsx)(m7, {
+                    }) : N ? (0, X.jsx)(vt, {
                         deviceMeta: s,
                         isEntrypointDisabled: L,
                         robloxSubscriptionProducts: N,
                         onMobilePurchaseInitiated: F
                     }) : (0, X.jsx)(aw, {})
                 },
-                yZ = function(e) {
+                y0 = function(e) {
                     var t = e.children;
                     return (0, X.jsx)("div", {
                         className: "clip-x margin-bottom-[160px] min-height-[400px] padding-top-[16px] large:margin-bottom-[120px] relative",
                         children: t
                     })
                 },
-                yJ = function() {
+                y1 = function() {
                     return (0, X.jsx)(rj.QueryClientProvider, {
                         client: J.queryClient,
-                        children: (0, X.jsx)(yZ, {
-                            children: (0, X.jsx)(yK, {})
+                        children: (0, X.jsx)(y0, {
+                            children: (0, X.jsx)(y$, {})
                         })
                     })
                 };
             tf = function(e) {
                 return Z().userDataStore.getUser(e)
             };
-            var y$ = rO.P;
+            var y2 = rO.P;
             ee()(function() {
                 (0, J.renderWithErrorBoundary)((0, X.jsx)(r_, {
-                    namespaces: y$,
+                    namespaces: y2,
                     children: (0, X.jsx)(J.TranslationProvider, {
                         config: rO.P,
-                        children: (0, X.jsx)(yJ, {})
+                        children: (0, X.jsx)(y1, {})
                     })
-                }), document.getElementById("roblox-subscription-container"), void 0, (0, X.jsx)(yZ, {
+                }), document.getElementById("roblox-subscription-container"), void 0, (0, X.jsx)(y0, {
                     children: (0, X.jsx)(iJ, {})
                 }))
             })
         }()
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "RobloxSubscription");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/robloxSubscription-dabbcaafc1a45a3e.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/robloxSubscription-f3c9112d66bff2d9.js.map

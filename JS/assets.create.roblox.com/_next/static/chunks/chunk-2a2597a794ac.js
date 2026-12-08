@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "ce89aeff-1815-e76c-a441-fe5390b8257e")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "fb89f3bd-8b48-217b-7262-3f00b73187fa")
     } catch (e) {}
 }();
 (() => {
@@ -1343,7 +1343,7 @@
         }, "l", 0, (a, c) => null == a || a.status === b.Y.Active && !m(a, c), "n", 0, k, "q", 0, function(a, b) {
             let c = a.toLowerCase(),
                 d = l.has(c) ? "".concat(c, "accessory") : c;
-            return "".concat("".concat("https://assets.create.roblox.com/2dc79e663bbffc8ceceb60c0bf721d455b92553c/assets", "/unifiedFeeSystem"), "/").concat(b ? "".concat(d, ".svg") : "".concat(d, "_black.svg"))
+            return "".concat("".concat("https://assets.create.roblox.com/e799b027c9f4e29345cff3b8514d60a0d824b074/assets", "/unifiedFeeSystem"), "/").concat(b ? "".concat(d, ".svg") : "".concat(d, "_black.svg"))
         }, "u", 0, (a, b) => a ? {
             startTime: null != a.startTime ? new Date(Math.max(a.startTime.getTime(), b.getTime())) : null,
             endTime: a.endTime
@@ -1550,5 +1550,5 @@
     }]);
 })()
 
-//# debugId=ce89aeff-1815-e76c-a441-fe5390b8257e
-//# sourceMappingURL=1smx1p5hf4lvu.js.map
+//# debugId=fb89f3bd-8b48-217b-7262-3f00b73187fa
+//# sourceMappingURL=0s5w-79lt_7mq.js.map

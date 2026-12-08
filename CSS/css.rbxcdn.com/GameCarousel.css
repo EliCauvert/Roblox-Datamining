@@ -1808,7 +1808,6 @@
 }
 
 .featured-grid-item-container.wide-featured-tile>a .game-card-name-info .game-card-name,
-.featured-grid-item-container.wide-featured-tile>a .game-card-name-info .btn-common-play-game-lg.btn-primary-md.btn-full-width,
 .featured-grid-item-container.wide-featured-tile>a .game-card-name-info .game-play-button-lg.btn-primary-md.btn-full-width,
 .featured-grid-item-container.wide-featured-tile>a .game-card-name-info .stacked-play-buttons-container {
     margin-top: 8px
@@ -1869,13 +1868,9 @@
     margin-left: 0
 }
 
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-lg,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-economy-robux-white-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-purchase-lg,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-action-needed-lg,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-unplayable-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-unplayable-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-control-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .play-button {
@@ -1900,68 +1895,34 @@
     display: flex
 }
 
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-lg.purchase-button,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-lg.purchase-button,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-lg.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-lg.game-play-button-action-needed-lg,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-economy-robux-white-lg.purchase-button,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-purchase-lg.purchase-button,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-economy-robux-white-lg.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-purchase-lg.game-play-button-action-needed-lg,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-action-needed-lg.purchase-button,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-action-needed-lg.purchase-button,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-action-needed-lg.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-action-needed-lg.game-play-button-action-needed-lg,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-unplayable-lg.purchase-button,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-unplayable-lg.purchase-button,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-unplayable-lg.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-unplayable-lg.game-play-button-action-needed-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-control-lg.purchase-button,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-control-lg.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-control-lg.game-play-button-action-needed-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .play-button.purchase-button,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .play-button.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .play-button.game-play-button-action-needed-lg {
     padding-left: 8px;
     padding-right: 8px
 }
 
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-lg .btn-text,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-lg .btn-text,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-economy-robux-white-lg .btn-text,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-purchase-lg .btn-text,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-action-needed-lg .btn-text,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-action-needed-lg .btn-text,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-unplayable-lg .btn-text,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-unplayable-lg .btn-text,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-control-lg .btn-text,
 .game-card-link .game-card-name-info .stacked-play-buttons-container .play-button .btn-text {
     white-space: nowrap
 }
 
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-lg .icon-robux-white,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-lg .icon-robux-white,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-economy-robux-white-lg .icon-robux-white,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-purchase-lg .icon-robux-white,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-action-needed-lg .icon-robux-white,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-action-needed-lg .icon-robux-white,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-unplayable-lg .icon-robux-white,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-unplayable-lg .icon-robux-white,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-control-lg .icon-robux-white,
-.game-card-link .game-card-name-info .stacked-play-buttons-container .play-button .icon-robux-white {
-    background-position: 0 -56px;
-    background-size: 200%;
-    width: 28px;
-    height: 28px
-}
-
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg,
-.game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg,
 .game-card-link .game-card-name-info .play-button {
     border-radius: 8px;
@@ -1982,60 +1943,21 @@
     display: flex
 }
 
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg.purchase-button,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg.purchase-button,
-.game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg.purchase-button,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg.purchase-button,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg.purchase-button,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg.purchase-button,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg.purchase-button,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg.purchase-button,
 .game-card-link .game-card-name-info .play-button.purchase-button,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg.game-play-button-action-needed-lg,
-.game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg.game-play-button-action-needed-lg,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg.game-play-button-action-needed-lg,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg.game-play-button-action-needed-lg,
-.game-card-link .game-card-name-info .play-button.btn-common-play-game-action-needed-lg,
 .game-card-link .game-card-name-info .play-button.game-play-button-action-needed-lg {
     width: -webkit-fit-content;
     width: -moz-fit-content;
     width: fit-content;
     padding-left: 8px;
     padding-right: 8px
-}
-
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg .icon-common-play,
-.game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-common-play,
-.game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg .icon-common-play,
-.game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg .icon-common-play,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg .icon-common-play,
-.game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg .icon-common-play,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg .icon-common-play,
-.game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg .icon-common-play,
-.game-card-link .game-card-name-info .play-button .icon-common-play {
-    background-position: 0 0;
-    background-size: 200%;
-    width: 28px;
-    height: 28px
-}
-
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg .icon-robux-white,
-.game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-robux-white,
-.game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg .icon-robux-white,
-.game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg .icon-robux-white,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg .icon-robux-white,
-.game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg .icon-robux-white,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg .icon-robux-white,
-.game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg .icon-robux-white,
-.game-card-link .game-card-name-info .play-button .icon-robux-white {
-    background-position: 0 -56px;
-    background-size: 200%;
-    width: 28px;
-    height: 28px
 }
 
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-filled-play-large,
@@ -2083,22 +2005,14 @@
     height: 25px
 }
 
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg .icon-status-private,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-status-private,
-.game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg .icon-status-private,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg .icon-status-private,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg .icon-status-private,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg .icon-status-private,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg .icon-status-private,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg .icon-status-private,
 .game-card-link .game-card-name-info .play-button .icon-status-private,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg .icon-status-private-primary,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-status-private-primary,
-.game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg .icon-status-private-primary,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg .icon-status-private-primary,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg .icon-status-private-primary,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg .icon-status-private-primary,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg .icon-status-private-primary,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg .icon-status-private-primary,
 .game-card-link .game-card-name-info .play-button .icon-status-private-primary {
     background-position: 0 -72px;
@@ -2107,24 +2021,11 @@
     height: 36px
 }
 
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg .icon-status-unavailable,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-status-unavailable,
-.game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg .icon-status-unavailable,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg .icon-status-unavailable,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg .icon-status-unavailable,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg .icon-status-unavailable,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg .icon-status-unavailable,
 .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg .icon-status-unavailable,
-.game-card-link .game-card-name-info .play-button .icon-status-unavailable,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg .icon-status-unavailable-secondary,
-.game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-status-unavailable-secondary,
-.game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg .icon-status-unavailable-secondary,
-.game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg .icon-status-unavailable-secondary,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg .icon-status-unavailable-secondary,
-.game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg .icon-status-unavailable-secondary,
-.game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg .icon-status-unavailable-secondary,
-.game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg .icon-status-unavailable-secondary,
-.game-card-link .game-card-name-info .play-button .icon-status-unavailable-secondary {
+.game-card-link .game-card-name-info .play-button .icon-status-unavailable {
     background-position: 0 -180px;
     background-size: 200%;
     width: 36px;
@@ -2216,13 +2117,9 @@
         max-width: 100%
     }
 
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-lg,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-economy-robux-white-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-purchase-lg,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-action-needed-lg,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-unplayable-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-unplayable-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-control-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .play-button {
@@ -2236,55 +2133,25 @@
         padding-right: 8px
     }
 
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-lg.purchase-button,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-lg.purchase-button,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-lg.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-lg.game-play-button-action-needed-lg,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-economy-robux-white-lg.purchase-button,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-purchase-lg.purchase-button,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-economy-robux-white-lg.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-purchase-lg.game-play-button-action-needed-lg,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-action-needed-lg.purchase-button,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-action-needed-lg.purchase-button,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-action-needed-lg.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-action-needed-lg.game-play-button-action-needed-lg,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-unplayable-lg.purchase-button,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-unplayable-lg.purchase-button,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-unplayable-lg.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-unplayable-lg.game-play-button-action-needed-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-control-lg.purchase-button,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-control-lg.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-control-lg.game-play-button-action-needed-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .play-button.purchase-button,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .play-button.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .stacked-play-buttons-container .play-button.game-play-button-action-needed-lg {
         padding-left: 8px;
         padding-right: 8px
     }
 
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-economy-robux-white-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-purchase-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-action-needed-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-action-needed-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-common-play-game-unplayable-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.game-play-button-unplayable-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .btn-full-width.btn-control-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .stacked-play-buttons-container .play-button .icon-robux-white {
-        background-position: 0 -36px;
-        background-size: 200%;
-        width: 18px;
-        height: 18px
-    }
-
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg,
-    .game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg,
     .game-card-link .game-card-name-info .play-button {
         border-radius: 4px;
@@ -2293,51 +2160,16 @@
         margin-top: 3px
     }
 
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg.game-play-button-action-needed-lg,
-    .game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg.game-play-button-action-needed-lg,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg.game-play-button-action-needed-lg,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg.game-play-button-action-needed-lg,
-    .game-card-link .game-card-name-info .play-button.btn-common-play-game-action-needed-lg,
     .game-card-link .game-card-name-info .play-button.game-play-button-action-needed-lg {
         width: -webkit-fit-content;
         width: -moz-fit-content;
         width: fit-content;
         padding-left: 8px;
         padding-right: 8px
-    }
-
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg .icon-common-play,
-    .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-common-play,
-    .game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg .icon-common-play,
-    .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg .icon-common-play,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg .icon-common-play,
-    .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg .icon-common-play,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg .icon-common-play,
-    .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg .icon-common-play,
-    .game-card-link .game-card-name-info .play-button .icon-common-play {
-        background-position: 0 0;
-        background-size: 200%;
-        width: 18px;
-        height: 18px
-    }
-
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg .icon-robux-white,
-    .game-card-link .game-card-name-info .play-button .icon-robux-white {
-        background-position: 0 -36px;
-        background-size: 200%;
-        width: 18px;
-        height: 18px
     }
 
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-filled-play-large,
@@ -2385,22 +2217,14 @@
         height: 16px
     }
 
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg .icon-status-private,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-status-private,
-    .game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg .icon-status-private,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg .icon-status-private,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg .icon-status-private,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg .icon-status-private,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg .icon-status-private,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg .icon-status-private,
     .game-card-link .game-card-name-info .play-button .icon-status-private,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg .icon-status-private-primary,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-status-private-primary,
-    .game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg .icon-status-private-primary,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg .icon-status-private-primary,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg .icon-status-private-primary,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg .icon-status-private-primary,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg .icon-status-private-primary,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg .icon-status-private-primary,
     .game-card-link .game-card-name-info .play-button .icon-status-private-primary {
         background-position: 0 -36px;
@@ -2409,24 +2233,11 @@
         height: 18px
     }
 
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg .icon-status-unavailable,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-status-unavailable,
-    .game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg .icon-status-unavailable,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg .icon-status-unavailable,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg .icon-status-unavailable,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg .icon-status-unavailable,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg .icon-status-unavailable,
     .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg .icon-status-unavailable,
-    .game-card-link .game-card-name-info .play-button .icon-status-unavailable,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-lg .icon-status-unavailable-secondary,
-    .game-card-link .game-card-name-info .btn-full-width.game-play-button-lg .icon-status-unavailable-secondary,
-    .game-card-link .game-card-name-info .btn-full-width.btn-economy-robux-white-lg .icon-status-unavailable-secondary,
-    .game-card-link .game-card-name-info .btn-full-width.game-play-button-purchase-lg .icon-status-unavailable-secondary,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-action-needed-lg .icon-status-unavailable-secondary,
-    .game-card-link .game-card-name-info .btn-full-width.game-play-button-action-needed-lg .icon-status-unavailable-secondary,
-    .game-card-link .game-card-name-info .btn-full-width.btn-common-play-game-unplayable-lg .icon-status-unavailable-secondary,
-    .game-card-link .game-card-name-info .btn-full-width.game-play-button-unplayable-lg .icon-status-unavailable-secondary,
-    .game-card-link .game-card-name-info .play-button .icon-status-unavailable-secondary {
+    .game-card-link .game-card-name-info .play-button .icon-status-unavailable {
         background-position: 0 -90px;
         background-size: 200%;
         width: 18px;
@@ -2481,7 +2292,16 @@
 .thumbnail-2d-container.thumbnail-2d-loading {
     width: 100%;
     height: 100%;
-    display: block
+    display: block;
+    position: relative
+}
+
+.thumbnail-2d-loading>.thumbnail-2d-skeleton {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0
 }
 
 .thumbnail-2d-container img {
@@ -2559,15 +2379,29 @@
     background-image: var(--image-thumbnail-pending)
 }
 
-button.btn-common-play-game-lg,
 button.game-play-button-lg,
-button.btn-economy-robux-white-lg,
 button.game-play-button-purchase-lg,
-button.btn-common-play-game-action-needed-lg,
 button.game-play-button-action-needed-lg,
-button.btn-common-play-game-unplayable-lg,
 button.game-play-button-unplayable-lg {
-    height: auto
+    height: auto;
+    font-size: 20px;
+    font-weight: var(--font-weight-500);
+    white-space: nowrap;
+    line-height: 100%
+}
+
+button.game-play-button-lg .btn-text,
+button.game-play-button-purchase-lg .btn-text,
+button.game-play-button-action-needed-lg .btn-text,
+button.game-play-button-unplayable-lg .btn-text {
+    vertical-align: middle
+}
+
+button.game-play-button-lg:disabled,
+button.game-play-button-purchase-lg:disabled,
+button.game-play-button-action-needed-lg:disabled,
+button.game-play-button-unplayable-lg:disabled {
+    cursor: not-allowed
 }
 
 button.game-play-button-unplayable {
@@ -3586,17 +3420,6 @@ button.game-play-button-unplayable {
     border: none
 }
 
-.in-game-friend-card {
-    cursor: default;
-    -ms-flex-direction: row;
-    flex-direction: row;
-    -ms-flex-pack: start;
-    justify-content: flex-start;
-    padding: 10px;
-    display: -ms-flexbox;
-    display: flex
-}
-
 .in-game-friend-card--iarc {
     cursor: default
 }
@@ -3654,21 +3477,6 @@ button.game-play-button-unplayable {
 
 .dark-theme .friend-tile-dropdown-button:hover {
     background-color: var(--color-extended-white-10)
-}
-
-.friend-tile-non-styled-button {
-    text-align: left;
-    background-color: transparent;
-    border: 0;
-    padding: 0
-}
-
-.friend-tile-game-card,
-.thumbnail-2d-container.shimmer.friend-tile-game-card {
-    border-radius: 5px;
-    width: 100px;
-    height: 100px;
-    margin-right: 10px
 }
 
 .friend-tile-verified-badge {
@@ -3741,10 +3549,36 @@ button.game-play-button-unplayable {
     color: var(--inverse-content-emphasis)
 }
 
+.sdui-tile-overflow-menu {
+    z-index: 4;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 12px;
+    right: 12px
+}
+
+.sdui-tile-overflow-menu-host:has(:focus-visible) .sdui-tile-overflow-menu {
+    opacity: 1;
+    pointer-events: auto
+}
+
+.sdui-tile-overflow-menu:has([data-state=open]) {
+    opacity: 1;
+    pointer-events: auto
+}
+
+@media (hover:hover) {
+    .sdui-tile-overflow-menu-host:hover .sdui-tile-overflow-menu {
+        opacity: 1;
+        pointer-events: auto
+    }
+}
+
 .sdui-tile-image-container:before {
     content: "";
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
     background-color: transparent;
     width: 100%;
     height: 100%;
@@ -3754,8 +3588,12 @@ button.game-play-button-unplayable {
     left: 0
 }
 
+.sdui-tile-video-container {
+    z-index: 1
+}
+
 .sdui-tile-overlay-container {
-    z-index: 2;
+    z-index: 3;
     pointer-events: none;
     position: absolute;
     top: 0;
@@ -3864,13 +3702,9 @@ button.game-play-button-unplayable {
     display: flex
 }
 
-.sdui-play-button .btn-full-width.btn-common-play-game-lg,
 .sdui-play-button .btn-full-width.game-play-button-lg,
-.sdui-play-button .btn-full-width.btn-economy-robux-white-lg,
 .sdui-play-button .btn-full-width.game-play-button-purchase-lg,
-.sdui-play-button .btn-full-width.btn-common-play-game-action-needed-lg,
 .sdui-play-button .btn-full-width.game-play-button-action-needed-lg,
-.sdui-play-button .btn-full-width.btn-common-play-game-unplayable-lg,
 .sdui-play-button .btn-full-width.game-play-button-unplayable-lg,
 .sdui-play-button .btn-full-width.btn-control-lg,
 .sdui-play-button .play-button {
@@ -3893,7 +3727,6 @@ button.game-play-button-unplayable {
 }
 
 .sdui-play-button .btn-full-width.purchase-button,
-.sdui-play-button .btn-full-width.btn-common-play-game-action-needed-lg,
 .sdui-play-button .btn-full-width.game-play-button-action-needed-lg,
 .sdui-play-button .btn-full-width.demo-play-button {
     width: -webkit-fit-content;
@@ -3909,36 +3742,6 @@ button.game-play-button-unplayable {
 
 .sdui-play-button .purchase-button .btn-text {
     margin-left: 5px
-}
-
-.sdui-play-button .icon-common-play {
-    background-position: 0 0 !important;
-    background-size: 200% !important;
-    width: 28px !important;
-    height: 28px !important
-}
-
-.sdui-play-button .icon-robux-white {
-    background-position: 0 -56px !important;
-    background-size: 200% !important;
-    width: 28px !important;
-    height: 28px !important
-}
-
-.sdui-play-button .icon-status-private,
-.sdui-play-button .icon-status-private-primary {
-    background-position: 0 -72px !important;
-    background-size: 200% !important;
-    width: 36px !important;
-    height: 36px !important
-}
-
-.sdui-play-button .icon-status-unavailable,
-.sdui-play-button .icon-status-unavailable-secondary {
-    background-position: 0 -180px !important;
-    background-size: 200% !important;
-    width: 36px !important;
-    height: 36px !important
 }
 
 .sdui-play-button .icon-filled-play-large,
@@ -3967,13 +3770,9 @@ button.game-play-button-unplayable {
         height: 27px
     }
 
-    .sdui-play-button .btn-full-width.btn-common-play-game-lg,
     .sdui-play-button .btn-full-width.game-play-button-lg,
-    .sdui-play-button .btn-full-width.btn-economy-robux-white-lg,
     .sdui-play-button .btn-full-width.game-play-button-purchase-lg,
-    .sdui-play-button .btn-full-width.btn-common-play-game-action-needed-lg,
     .sdui-play-button .btn-full-width.game-play-button-action-needed-lg,
-    .sdui-play-button .btn-full-width.btn-common-play-game-unplayable-lg,
     .sdui-play-button .btn-full-width.game-play-button-unplayable-lg,
     .sdui-play-button .btn-full-width.btn-control-lg,
     .sdui-play-button .play-button {
@@ -3983,7 +3782,6 @@ button.game-play-button-unplayable {
     }
 
     .sdui-play-button .btn-full-width.purchase-button,
-    .sdui-play-button .btn-full-width.btn-common-play-game-action-needed-lg,
     .sdui-play-button .btn-full-width.game-play-button-action-needed-lg,
     .sdui-play-button .btn-full-width.demo-play-button {
         width: -webkit-fit-content;
@@ -3991,27 +3789,6 @@ button.game-play-button-unplayable {
         width: fit-content;
         padding-left: 8px;
         padding-right: 8px
-    }
-
-    .sdui-play-button .icon-common-play {
-        background-position: 0 0 !important;
-        width: 18px !important;
-        height: 18px !important
-    }
-
-    .sdui-play-button .icon-robux-white,
-    .sdui-play-button .icon-status-private,
-    .sdui-play-button .icon-status-private-primary {
-        background-position: 0 -36px !important;
-        width: 18px !important;
-        height: 18px !important
-    }
-
-    .sdui-play-button .icon-status-unavailable,
-    .sdui-play-button .icon-status-unavailable-secondary {
-        background-position: 0 -90px !important;
-        width: 18px !important;
-        height: 18px !important
     }
 
     .sdui-play-button .icon-filled-play-large {
@@ -4027,6 +3804,41 @@ button.game-play-button-unplayable {
     .sdui-play-button .icon-filled-circle-slash {
         width: 16px !important;
         height: 16px !important
+    }
+}
+
+.sdui-play-button.sdui-play-button--labeled {
+    height: auto
+}
+
+.sdui-play-button.sdui-play-button--labeled .stacked-play-buttons-container {
+    -ms-flex: 1 0 auto;
+    flex: 1 0 auto;
+    width: 100%
+}
+
+.sdui-play-button.sdui-play-button--labeled .btn-full-width.game-play-button-lg {
+    -ms-flex: 1 0 auto;
+    flex: 1 0 auto;
+    width: 100%;
+    height: auto;
+    padding: 12px
+}
+
+.sdui-play-button.sdui-play-button--labeled .play-button-text {
+    font-size: 16px;
+    font-weight: 600
+}
+
+@media (max-width:543px) {
+    .sdui-play-button.sdui-play-button--labeled {
+        height: auto
+    }
+
+    .sdui-play-button.sdui-play-button--labeled .btn-full-width.game-play-button-lg {
+        border-radius: 8px;
+        width: 100%;
+        height: auto
     }
 }
 
@@ -4495,6 +4307,11 @@ button.download-link-underline {
     border-radius: 8px;
     padding: 10px;
     font-size: 10px
+}
+
+.games-info-tooltip-content {
+    box-sizing: border-box;
+    max-width: 220px
 }
 
 .native-ad-label .games-info-tooltip {
@@ -8105,6 +7922,10 @@ body {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M5 3C3.89543 3 3 3.89543 3 5V27C3 28.1046 3.89543 29 5 29H27C28.1046 29 29 28.1046 29 27V16C29 15.4477 28.5523 15 28 15C27.4477 15 27 15.4477 27 16V27H5V5L16 5C16.5523 5 17 4.55228 17 4C17 3.44772 16.5523 3 16 3H5Z' fill='black'/%3E %3Cpath d='M28 11C28.5523 11 29 10.5523 29 10V4C29 3.44772 28.5523 3 28 3H22C21.4477 3 21 3.44772 21 4C21 4.55228 21.4477 5 22 5H25.5858L15.2929 15.2929C14.9024 15.6834 14.9024 16.3166 15.2929 16.7071C15.6834 17.0976 16.3166 17.0976 16.7071 16.7071L27 6.41421V10C27 10.5523 27.4477 11 28 11Z' fill='black'/%3E%3C/svg%3E")
 }
 
+.icon-regular-arrow-wide-right {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M26.7764 16.6306C27.0965 16.2378 27.0741 15.6587 26.708 15.2927L18.708 7.29267C18.3175 6.90249 17.6844 6.9024 17.2939 7.29267C16.9035 7.6831 16.9037 8.31619 17.2939 8.70673L23.5869 14.9997H6.00098C5.4489 14.9998 5.00122 15.4477 5.00098 15.9997C5.00098 16.5519 5.44876 16.9996 6.00098 16.9997H23.5869L17.2939 23.2927C16.9035 23.6831 16.9037 24.3162 17.2939 24.7067C17.6845 25.0973 18.3175 25.0973 18.708 24.7067L26.708 16.7067L26.7764 16.6306Z' fill='black'/%3E%3C/svg%3E")
+}
+
 .icon-regular-bell {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M15.0359 3C11.3279 3 8.10586 5.54806 7.25128 9.15627L4.02709 22.7695C3.90776 23.2734 4.19274 23.785 4.68394 23.9487L5.00017 23C4.68394 23.9487 4.68394 23.9487 4.68394 23.9487L4.68745 23.9498L4.69206 23.9514L4.7046 23.9554L4.7431 23.9674C4.77479 23.9771 4.81862 23.9901 4.87507 24.0059C4.98796 24.0375 5.15134 24.0804 5.36906 24.1306C5.80447 24.2311 6.45738 24.3612 7.35875 24.49C8.30867 24.6257 9.535 24.76 11.0741 24.8567C11.137 25.2183 11.2396 25.5727 11.3808 25.9134C11.632 26.52 12.0003 27.0712 12.4646 27.5355C12.9289 27.9998 13.4801 28.3681 14.0867 28.6194C14.6934 28.8707 15.3436 29 16.0002 29C16.6568 29 17.307 28.8707 17.9136 28.6194C18.5202 28.3681 19.0714 27.9998 19.5357 27.5355C20 27.0712 20.3683 26.52 20.6196 25.9134C20.7607 25.5727 20.8633 25.2183 20.9262 24.8567C22.4653 24.76 23.6917 24.6257 24.6416 24.49C25.5429 24.3612 26.1959 24.2311 26.6313 24.1306C26.849 24.0804 27.0124 24.0375 27.1253 24.0059C27.1817 23.9901 27.2255 23.9771 27.2572 23.9674L27.2957 23.9554L27.3083 23.9514L27.3129 23.9498L27.3148 23.9492C27.3148 23.9492 27.3164 23.9487 27.0002 23L27.3164 23.9487C27.8076 23.785 28.0926 23.2734 27.9732 22.7695L24.7491 9.15627C23.8945 5.54806 20.6724 3 16.9644 3H15.0359ZM18.8441 24.9551C18.8222 25.0202 18.7981 25.0845 18.7718 25.1481C18.621 25.512 18.4001 25.8427 18.1215 26.1213C17.8429 26.3999 17.5122 26.6209 17.1482 26.7716C16.7842 26.9224 16.3941 27 16.0002 27C15.6062 27 15.2161 26.9224 14.8521 26.7716C14.4881 26.6209 14.1574 26.3999 13.8788 26.1213C13.6003 25.8427 13.3793 25.512 13.2285 25.1481C13.2022 25.0845 13.1781 25.0202 13.1563 24.9551C14.0267 24.9837 14.9733 25 16.0002 25C17.0271 25 17.9737 24.9837 18.8441 24.9551ZM7.64159 22.51C7.0384 22.4239 6.5623 22.3384 6.20194 22.2649L9.19744 9.6172C9.83837 6.91104 12.2549 5 15.0359 5H16.9644C19.7454 5 22.162 6.91104 22.8029 9.6172L25.7984 22.2649C25.438 22.3384 24.9619 22.4239 24.3587 22.51C22.6612 22.7526 19.9589 23 16.0002 23C12.0414 23 9.33913 22.7526 7.64159 22.51Z' fill='black'/%3E%3C/svg%3E")
 }
@@ -8175,6 +7996,10 @@ body {
 
 .icon-filled-flag {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M3.74028 2.03439C4.27357 1.89081 4.82229 2.20674 4.96586 2.74003L5.26959 3.86815L9.76813 2.46235C11.9142 1.79171 14.2499 2.15409 16.0918 3.44346C17.4087 4.36525 19.075 4.63354 20.6147 4.17165L25.7122 2.64239C27.3212 2.15968 28.7725 3.75559 28.1395 5.31164L26.1669 10.1609L29.6324 13.8864C30.6441 14.9739 30.1592 16.7458 28.7347 17.1666L22.2907 19.0706C20.0985 19.7183 17.7307 19.3319 15.858 18.0211C14.551 17.1062 12.9115 16.803 11.3637 17.1899L9.01435 17.7773L11.9659 28.74C12.1094 29.2733 11.7935 29.822 11.2602 29.9656C10.7269 30.1092 10.1782 29.7933 10.0346 29.26L3.03463 3.25998C2.89105 2.72668 3.20698 2.17797 3.74028 2.03439Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-regular-gear {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M17.8807 6.20909L17.0256 4.04306C16.688 4.01457 16.3461 4 16.0004 4C15.6548 4 15.3129 4.01456 14.9754 4.04305L14.1203 6.20907C13.8567 6.87669 13.3299 7.37564 12.7027 7.62278C12.2898 7.78548 11.8916 7.97797 11.5107 8.19772C10.9259 8.53513 10.2064 8.63632 9.51935 8.4259L7.29206 7.74376C6.82168 8.23971 6.39332 8.77561 6.01262 9.3457L7.17333 11.3655C7.53093 11.9877 7.59259 12.7106 7.39482 13.355C7.2667 13.7725 7.16811 14.2031 7.10155 14.6446C7.00088 15.3125 6.63136 15.9384 6.03825 16.3445L4.11431 17.6619C4.20928 18.3485 4.36227 19.016 4.56807 19.6595L6.87597 20.0121C7.58459 20.1204 8.18787 20.5221 8.56855 21.078C8.81846 21.4429 9.09466 21.7886 9.39445 22.1124C9.85277 22.6075 10.1108 23.2858 10.0586 24.0016L9.88886 26.3296C10.4739 26.6767 11.0907 26.9752 11.7336 27.2199L13.4488 25.6348C13.9751 25.1485 14.6651 24.9272 15.3369 24.976C15.5557 24.9919 15.777 25 16.0004 25C16.2239 25 16.4452 24.9919 16.664 24.976C17.3359 24.9272 18.0258 25.1485 18.5521 25.6348L20.2672 27.2198C20.9102 26.9752 21.527 26.6766 22.1121 26.3296L21.9423 24.0015C21.8901 23.2858 22.1482 22.6074 22.6065 22.1124C22.9062 21.7886 23.1824 21.4429 23.4323 21.078C23.813 20.5222 24.4163 20.1204 25.1249 20.0121L27.4327 19.6596C27.6385 19.016 27.7915 18.3485 27.8865 17.6618L25.9626 16.3445C25.3695 15.9384 25 15.3124 24.8993 14.6446C24.8328 14.2031 24.7342 13.7725 24.6061 13.3551C24.4083 12.7107 24.47 11.9878 24.8276 11.3655L25.9883 9.3458C25.6075 8.77569 25.1792 8.23976 24.7088 7.74379L22.4815 8.42591C21.7945 8.63633 21.075 8.53514 20.4902 8.19772C20.1093 7.97798 19.7111 7.78549 19.2982 7.62279C18.671 7.37565 18.1442 6.87671 17.8807 6.20909ZM18.178 2.16834C18.3496 2.19515 18.4927 2.31272 18.5565 2.47434L19.741 5.47468C19.7931 5.60682 19.8993 5.70996 20.0315 5.76205C20.5369 5.96122 21.024 6.19673 21.4897 6.46538C21.6129 6.53646 21.7599 6.55524 21.8959 6.51359L24.9794 5.56921C25.1454 5.51838 25.3263 5.55678 25.4543 5.67405C26.5275 6.65711 27.4469 7.80526 28.1724 9.07828C28.2584 9.2292 28.2556 9.41428 28.1691 9.56489L26.5616 12.362C26.4908 12.4852 26.4764 12.6325 26.5181 12.7683C26.675 13.2795 26.7956 13.8066 26.877 14.3465C26.8982 14.4872 26.9752 14.6139 27.0926 14.6943L29.7543 16.5168C29.8973 16.6148 29.9801 16.7799 29.9685 16.9529C29.8682 18.4452 29.534 19.8734 29.0024 21.2011C28.9379 21.3622 28.7917 21.4752 28.6202 21.5014L25.427 21.9892C25.2867 22.0106 25.1626 22.091 25.0824 22.2081C24.7772 22.6538 24.44 23.0759 24.0741 23.4711C23.9776 23.5754 23.9267 23.7144 23.937 23.8561L24.1718 27.0763C24.1844 27.2492 24.1069 27.4169 23.9644 27.5156C22.7769 28.3385 21.456 28.9823 20.0406 29.4082C19.8745 29.4582 19.695 29.4143 19.5676 29.2965L17.1947 27.1036C17.0905 27.0073 16.9504 26.9605 16.8089 26.9707C16.5419 26.9901 16.2723 27 16.0004 27C15.7286 27 15.459 26.9901 15.192 26.9707C15.0506 26.9605 14.9104 27.0074 14.8062 27.1036L12.4333 29.2966C12.3059 29.4143 12.1264 29.4582 11.9603 29.4082C10.545 28.9824 9.22402 28.3385 8.03651 27.5157C7.89398 27.417 7.81649 27.2493 7.8291 27.0764L8.06393 23.8561C8.07426 23.7144 8.02338 23.5754 7.92686 23.4712C7.56096 23.076 7.22372 22.6538 6.91844 22.2081C6.83826 22.091 6.7142 22.0106 6.57392 21.9892L3.38064 21.5013C3.20915 21.4751 3.06287 21.3622 2.99838 21.2011C2.46677 19.8734 2.13265 18.4452 2.03233 16.953C2.0207 16.78 2.10347 16.6149 2.24654 16.5169L4.9083 14.6943C5.0257 14.6139 5.10268 14.4872 5.12389 14.3465C5.20529 13.8066 5.32594 13.2795 5.48283 12.7683C5.52451 12.6324 5.51006 12.4852 5.43928 12.362L3.83178 9.56478C3.74523 9.41417 3.74247 9.22909 3.82847 9.07817C4.55395 7.80518 5.47336 6.65705 6.54649 5.67402C6.6745 5.55676 6.85544 5.51835 7.02143 5.56918L10.105 6.51358C10.241 6.55523 10.388 6.53645 10.5112 6.46537C10.9769 6.19672 11.464 5.9612 11.9695 5.76203C12.1017 5.70994 12.2078 5.6068 12.26 5.47466L13.4445 2.47432C13.5083 2.3127 13.6513 2.19513 13.823 2.16832C14.5325 2.05751 15.2598 2 16.0004 2C16.7411 2 17.4684 2.05752 18.178 2.16834ZM19.0005 16C19.0005 14.3431 17.6573 13 16.0005 13C14.3436 13 13.0005 14.3431 13.0005 16C13.0005 17.6569 14.3436 19 16.0005 19C17.6573 19 19.0005 17.6569 19.0005 16ZM21.0005 16C21.0005 18.7614 18.7619 21 16.0005 21C13.2391 21 11.0005 18.7614 11.0005 16C11.0005 13.2386 13.2391 11 16.0005 11C18.7619 11 21.0005 13.2386 21.0005 16Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-regular-guilded {
