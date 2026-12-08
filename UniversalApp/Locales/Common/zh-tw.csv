@@ -561,7 +561,6 @@ Authentication.SignUp.Label.BirthdayWithAge,生日（{yearsOld} 歲）
 Authentication.SignUp.Label.ConfirmBirthday,確認生日
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,日
-Authentication.SignUp.Label.DontUseRealName,不要使用您的真名
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,輸入你的電子郵件
 Authentication.SignUp.Label.EnterYourParentsEmail,輸入家長的電子郵件
@@ -605,7 +604,6 @@ Authentication.SignUp.Label.SetUpPasskey,或設定密碼金鑰
 Authentication.SignUp.Label.SignUp,註冊
 Authentication.SignUp.Label.Skip,跳過
 Authentication.SignUp.Label.Use8CharPassword,請使用 8 個字元以上
-Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,只包含字母、數字、「＿」
 Authentication.SignUp.Label.UsernameError2,3 到 20 個字元之間
 Authentication.SignUp.Label.UsernameError3,未被使用
@@ -708,7 +706,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,頭部圍籠未緊�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,已修改的外部圍籠頂點中，有 {irrelevant_percent}% 未覆蓋飾品。請調整圍籠，使其更貼合飾品形狀。
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,{cage_name} 的 UV 值不正確。{incorrect_uv_count} 個 UV 不正確（{unreferenced_vertex_count} 個未參考、{non_template_uv_count} 個非範本、{duplicate_mapping_count} 個重複對映），以及 {unmatched_template_count} 個未匹配的範本頂點。
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} 有 {degenerate_triangle_percent}% 的退化三角形。
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,動態頭部有表情品質問題。畫面上的左眼（視覺化外掛程式中頭部左側的紅色圓點）閉上：{left_eye_close}、畫面上的右眼（視覺化外掛程式中頭部右側的藍色圓點）閉上：{right_eye_close}、嘴巴張開（視覺化外掛程式中的綠色圓點）：{mouth_open}、開心：{is_happy}、悲傷：{is_sad}。分數越高越好，分數為 {threshold} 或以下則無法上傳。眼睛完全閉上時，閉眼分數為 1.00；眼睛未移動時，分數為 0。負分數表示表情動作的方向錯誤或幅度過大，例如眼睛睜得太大，或上眼瞼遠遠超過下眼瞼。分數為 -1.00 也可能表示該眼睛或嘴巴的上下點在平靜表情中位於同一高度，因此沒有可供衡量的張開程度。
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,關節設定異常。關節總數：{joint_number}，左手關節：{left_hand_joint_number}，右手關節：{right_hand_joint_number}。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} 在總共 {num_disconnected_components} 個元件中，有 {num_small_volume_islands} 個小型未連接的網格島嶼。請移除浮動幾何。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,{partName} 具有非流形幾何。請檢查是否有非平面的面、自我相交表面，或是兩個以上的面共用的邊。
@@ -717,7 +714,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,{mesh_outside_outer
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,輸入的資料不完整或無效，因此無法計算 {measureName} 的驗證資料。這並不會使你無法上傳。
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,紋理 {textureName} 的複雜度較低。紋理可能缺乏足夠的細節或變化。
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,紋理 {textureName} 的解析度較低，為 {texture_width}x{texture_height}。建議使用解析度較高的紋理。
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,{partName} 有 {intersecting_tri_face_percent}% 個自相交面，超過允許的 {threshold}%。視覺化外掛程式會以紅色標示這些面。請移動其頂點，使表面不再穿過其自身。在圍籠中，這通常是圍籠折疊到自身的位置。
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,{partName} 有 {intersecting_tri_face_percent}% 個自相交面，超過允許的 {threshold}%。
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} 有 {uv_outside_bound_vert_percent}% 的 UV 頂點超出 [0,1] 界限。"
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,{partName} 有 {similar_vertex_percent}% 個類似頂點，超過允許的 {threshold}%。
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,「{PartName}」中的飾品附件「{AttachmentName}」，必須放置在網格表面附近。目前位置 [{CurrentPosition}] 超出有效區域。請將其移動至更靠近 [{ClosestValidPosition}] 的位置。
@@ -851,11 +848,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart} 無法延伸
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,FaceControls 上的 InternalOverrideFACSData 屬性在上傳時，必須為空。
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,基本臉部缺少必要的眼睛特徵。請在基本臉部上新增眼睛，然後再試一次。
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,基本臉部缺少必要的嘴巴。請在基本臉部上新增嘴巴，然後再試一次。
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,無法偵測到開心的表情。請調整嘴巴圍籠（視覺化外掛程式中的綠色圓點）或開心表情 FACS，使投影的嘴巴網格如預期般變形。
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,無法偵測到開心的表情。請調整嘴巴圍籠或開心表情 FACS，使投影的嘴巴網格如預期般變形。
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,畫面上的左眼（視覺化外掛程式中頭部左側的紅色圓點）閉得不夠緊。請檢查右眼的 FACS 控制和對應的圍籠。
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,無法偵測到張嘴的表情。請調整嘴巴圍籠（視覺化外掛程式中的綠色圓點）或張嘴 FACS，使投影的嘴巴網格如預期般變形。
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,無法偵測到張嘴的表情。請調整嘴巴圍籠或張嘴 FACS，使投影的嘴巴網格如預期般變形。
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,畫面上的右眼（視覺化外掛程式中頭部右側的藍色圓點）閉得不夠緊。請檢查左眼的 FACS 控制和對應的圍籠。
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,無法偵測到悲傷的表情。請調整嘴巴圍籠（視覺化外掛程式中的綠色圓點）或悲傷表情 FACS，使投影的嘴巴網格如預期般變形。
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,無法偵測到悲傷的表情。請調整嘴巴圍籠或悲傷表情 FACS，使投影的嘴巴網格如預期般變形。
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,FACS 偵測到你的頭部被放大至 {modPercent}%，但更改頭部的行為違反了市集的臉部動畫政策。
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,動態頭部最多可以有 {maxFacsJointCount} 個 FACS 關節，但這個頭部有 {actualJointCount} 個。請減少 FACS 關節的數量，然後再試一次。
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,FACS 偵測到你的頭部被縮小至 {modPercent}%，但更改頭部的行為違反了市集的臉部動畫政策。
@@ -911,13 +908,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,在「{fullName}」中
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,在素材類型 {assetTypeName} 的 [{minBound}] 和 [{maxBound}] 受限 UV 區域內，發現 {instanceName} 的 ColorMap 中有不透明像素。
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,{instanceName} 的 ColorMap 不透明區域，不在素材類型 {assetTypeName} 的 [{minBound}] 和 [{maxBound}] 允許 UV 區域內。
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,以下個體具有無效的材質：{InstanceNameList}。只允許使用以下材質：{AllowedMaterials}。
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,身體圍籠與身體網格相交。有 {negtiveSDFPercent}% 的身體圍籠頂點位於身體網格內部。請將這些圍籠頂點移到剛好位於網格外的位置，包括在肌肉等新增的細節上方。
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,身體圍籠與身體網格相交。有 {negtiveSDFPercent}% 的身體圍籠頂點位於身體網格內部。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,身體圍籠與身體網格之間的距離過遠。身體圍籠與網格之間的最大距離為 {max_sdf}，已超過允許的門檻值 {max_sdf_threshold}
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,頭部圍籠與頭部網格相交。有 {negtiveSDFPercent}% 的頭部圍籠頂點位於頭部網格內部。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,頭部圍籠與頭部網格之間的距離太遠。頭部圍籠與網格之間的最長距離為 {max_sdf}，已超過允許上限 {max_sdf_threshold}
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,外部圍籠與成像網格相交。有 {negtiveSDFPercent}% 的外部圍籠頂點位於渲染網格內部。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,外部圍籠與成像網格之間的距離過遠。外部圍籠與網格之間的最大距離為 {max_sdf}，已超過允許的門檻值 {max_sdf_threshold}
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,已修改的外部圍籠頂點中，有 {outer_cage_face_irrelevant_percent}% 未覆蓋飾品。請確認僅在必要時移動外部圍籠。若要修正此問題，請將距離飾品較遠的外部圍籠頂點移回與內部圍籠完全相同的位置。飾品本身通常不需要變更。視覺化外掛程式會以紅色標示未覆蓋飾品的圍籠面。
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,已修改的外部圍籠頂點中，有 {outer_cage_face_irrelevant_percent}% 未覆蓋飾品。請確保僅在必要的位置移動外部圍籠。
 Common.UGCValidation.ErrorLabel.MeasureCageUV,圍籠 {cage_name} 中有 {incorrect_uv_count} 個 UV 值不正確或不屬於該範本。請更正圍籠的 UV。
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,配件的網格頂點中，有 {mesh_outside_outer_cage_percent}% 位於其外部圍籠之外。請進行調整，讓更多的飾品位於兩個圍籠之間。
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName} 的大小大於允許的邊界大小上限。類型 {assetTypeName} 的最大尺寸為 [{maxSizeX}, {maxSizeY}, {maxSizeZ}]。"
@@ -947,7 +944,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,{assetName} 正沿著�
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName}「{InstancePath}」具有無效的屬性：{ProblematicProperties}。屬性超過顯示的位元組上限（上限為 0 表示屬性必須為空白）；其他屬性則包含 NaN/Inf 值，或超過其預設大小上限。
 Common.UGCValidation.ErrorLabel.PropertyNotFound,在「{PropertyName}」上未找到屬性「{InstancePath}」。
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,「{InstancePath}」上的屬性「{PropertyName}」無效。預期應為 {ComparisonMethod} {ExpectedValue}。
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,已成像的動畫缺少一或多個必要的臉部表情（閉眼、張嘴、開心、悲傷）。在視覺化外掛程式中，紅色和藍色圓點標示畫面上的左眼和右眼，而綠色圓點則標示嘴巴。
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,已成像的動畫缺少一或多個必要的臉部表情（閉眼、張嘴、開心、悲傷）。
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,「{PartName}」中的骨架附件「{AttachmentName}」，必須放置在該身體部位與相鄰部位連接的關節邊界附近。目前位置 [{CurrentPosition}] 與連接平面距離過遠。請將其移動至更靠近 [{ClosestValidPosition}] 的位置。
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,無法載入 SurfaceAppearance「{FullName}」的紋理「{FieldName}」。請確認紋理存在，然後再試一次。
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance（{FullName}）的 AlphaMode 無效。預期為 Enum.AlphaMode.Overlay。
@@ -2305,10 +2302,7 @@ Feature.Avatar.Message.LCSortUnequipBody,解除裝備道具？
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,未裝備分層妝容道具，裝備後即可編輯。
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,您尚未套用調整。確定要離開嗎？
 Feature.Avatar.Message.LeavingComposerWithoutSave,若您離開，您所做的變更將不會儲存。
-Feature.Avatar.Message.LookApiAvatarHashModerated,此服飾已受到審核。
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,只能選擇一個動作和一個背景。
-Feature.Avatar.Message.LookApiInvalidOutfit,此服飾無法上傳至「美好時光」。
-Feature.Avatar.Message.LookApiInvalidOwnership,你並未擁有此服飾的所有道具。
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,你的虛擬人偶中有一或多個未公開的道具。
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,所選的背景需要 Roblox Plus 才能使用。
 Feature.Avatar.Message.LookApiUnownedBackground,所選的背景並非你所擁有。
@@ -2594,7 +2588,6 @@ Feature.Build.Content.NewGame,新遊戲
 Feature.Build.CreateDeveloperProductDraft,協助我為我的遊戲建立開發者產品。
 Feature.Build.CreatePassDraft,協助我為遊戲建立特權證。
 Feature.Build.CreateSubscriptionDraft,協助我為遊戲建立訂閱方案。
-Feature.Build.Description.AcceptSuggestedRating,接受此分級即可更新你的遊戲分級。若不接受，分級將維持為「內容可能有所不同」。
 Feature.Build.Description.ActivateDeveloperProduct,釋出開發者產品 {PRODUCT_ID} 以供購買。
 Feature.Build.Description.ActivateGamePass,釋出遊戲通行證 {PRODUCT_ID} 以供購買。
 Feature.Build.Description.ActivateSubscription,釋出訂閱 {PRODUCT_ID} 以供購買。
@@ -2666,7 +2659,6 @@ Feature.Build.Description.ShareLatest,分享最新版本的變更內容。
 Feature.Build.Description.ShopButton,在遊戲中顯示購物按鈕
 Feature.Build.Description.ShortAdCampaign,快速瞭解大家對這款遊戲的看法。
 Feature.Build.Description.StopBuild,組建仍在運作中。如果現在停止，你必須再次傳送請求。
-Feature.Build.Description.SuggestedRatingContent,發佈遊戲時，如果遊戲需要分級，我們會提出分級建議。你也可以自行回答分級問題。
 Feature.Build.Description.UpdateDeveloperProduct,更新開發者產品 {PRODUCT_ID}。
 Feature.Build.Description.UpdateGamePass,更新遊戲通行證 {PRODUCT_ID}。
 Feature.Build.Description.UpdateSubscription,更新訂閱 {PRODUCT_ID}。
@@ -2759,7 +2751,6 @@ Feature.Build.Label.GroupGames,群組遊戲
 Feature.Build.Label.Groups,
 Feature.Build.Label.Hi,嗨
 Feature.Build.Label.IconThumbnails,圖示和縮圖
-Feature.Build.Label.ImageNumber,圖片 {number}
 Feature.Build.Label.Images2D,2D 圖片
 Feature.Build.Label.InProgress,進行中
 Feature.Build.Label.InputNeeded,必須輸入內容
@@ -2922,13 +2913,11 @@ Feature.Build.Message.AccountRequirements,你的帳號不符合使用組建的�
 Feature.Build.Message.AccountTooNew,你的帳號太新，無法發佈。請在 2 天後再試一次。
 Feature.Build.Message.AdCampaignCreateFailed,我們無法建立你的廣告活動，請再試一次。
 Feature.Build.Message.AdPerformanceLoadFailed,無法載入你的廣告成效。請稍後再回來查看。
-Feature.Build.Message.AdsDataDelayed,資料最多可能會延遲 48 小時。
 Feature.Build.Message.AdsStatsEmpty,投放廣告，提高遊戲曝光度。
 Feature.Build.Message.AdsStatsEmptyFree,投放免費廣告，提高遊戲曝光度。
 Feature.Build.Message.AllFriendsAdded,你已邀請所有好友成為搶先遊玩的測試員。
 Feature.Build.Message.AnswerBuildQuestion,在下方回答組建的問題。
 Feature.Build.Message.AssetDetailsUnavailable,無法載入詳細資訊
-Feature.Build.Message.AttachmentsLoadFailed,部分檔案無法載入。
 Feature.Build.Message.AudienceIneligible,不符合向此受眾發佈的資格
 Feature.Build.Message.BuildAccountBlocked,你的帳號目前無法使用組建。
 Feature.Build.Message.BuildBusy,組建忙碌中。請稍候片刻再試。
@@ -2962,17 +2951,13 @@ Feature.Build.Message.GameSharedWith,遊戲已分享給 {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,{DISPLAY_NAME}，你好：
 Feature.Build.Message.ImageModRejected,部分圖片違反我們的規定，因此無法新增。
 Feature.Build.Message.ImageUploadFailed,無法上傳圖片，請再試一次。
-Feature.Build.Message.ImageUploadFailedClickRetry,部分圖片無法上傳。請按一下即可重試。
-Feature.Build.Message.ImageUploadFailedTapRetry,部分圖片無法上傳。請輕觸即可重試。
 Feature.Build.Message.ImagesTruncated,我們已新增 {count} 張圖片。請在下一則訊息中新增其餘圖片。
 Feature.Build.Message.InvalidMessage,你的訊息發生錯誤。請編輯後再試一次。
 Feature.Build.Message.InvitesLoadFailed,無法載入邀請
 Feature.Build.Message.LimitBelowSpend,你今日已花費 {ALREADY_SPENT} Robux。請設定一個至少達到該金額的上限。
 Feature.Build.Message.LinkCopied,連結已複製到剪貼簿。
 Feature.Build.Message.LoadingVersions,正在載入版本紀錄...
-Feature.Build.Message.MakeGamesByChatting,下一款你愛玩的遊戲可能就是自己的創作。
-Feature.Build.Message.MaxFiles,最多可新增 {limit} 個檔案。請移除一個檔案，即可繼續新增。
-Feature.Build.Message.MaxImages,最多可新增 {limit} 張圖片。請移除一張圖片，即可繼續新增。
+Feature.Build.Message.MakeGamesByChatting,有遊戲靈感嗎？不久只要聊天你就能將之實現。
 Feature.Build.Message.NoAssetsFound,這裡尚無素材。
 Feature.Build.Message.NoCapturesAvailable,尚無截圖
 Feature.Build.Message.NoDescriptionProvided,未提供說明。
@@ -2990,7 +2975,6 @@ Feature.Build.Message.PublishExpandAudience,發佈以擴大受眾
 Feature.Build.Message.PublishNotReverted,無法還原發佈的內容，請再試一次。
 Feature.Build.Message.PublishPromotionUpsell,恭喜你發佈遊戲！你有 {promotionCount} 次免費廣告機會，有助於提高遊戲曝光度。
 Feature.Build.Message.PublishPromotionUpsellSingular,恭喜你發佈遊戲！你有 1 次免費廣告機會，有助於提高遊戲曝光度。
-Feature.Build.Message.PublishedSuggestedRatingComing,遊戲已發佈。我們很快就會提出分級建議，供你審核。
 Feature.Build.Message.QuestionnaireNeeded,此遊戲是在組建之外編輯的。請完成內容問卷以發佈。
 Feature.Build.Message.ReadyToPlay,你的遊戲已可在 Roblox 上遊玩！
 Feature.Build.Message.ResetHours,{HOURS} 小時後重置
@@ -3005,9 +2989,6 @@ Feature.Build.Message.ShareLinkFailed,無法建立分享連結，請再試一次
 Feature.Build.Message.SignedOut,已登出，請登入後再試一次。
 Feature.Build.Message.StepForMinutesSeconds,{TITLE} {MINUTES} 分 {REM_SECONDS} 秒
 Feature.Build.Message.StepForSeconds,{TITLE} {SECONDS} 秒
-Feature.Build.Message.SuggestedRatingFailed,我們無法更新你的遊戲分級，請再試一次。
-Feature.Build.Message.SuggestedRatingNotAllowed,你沒有變更此遊戲分級的權限。
-Feature.Build.Message.SuggestedRatingOutOfDate,建議的分級已過時。請查看遊戲的最新分級。
 Feature.Build.Message.TasksCompleted,已完成 {NUM_COMPLETED_TASKS} 項任務
 Feature.Build.Message.ThinkingSeconds,思考了 {SECONDS} 秒
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,成為此創作者信任的好友，即可玩對方的遊戲。
@@ -3083,7 +3064,6 @@ Feature.Build.Title.PushNotifications,推播通知
 Feature.Build.Title.RevertLastChange,是否要復原上次的變更？
 Feature.Build.Title.StopBuild,要停止這項請求嗎？
 Feature.Build.Title.Subscription,
-Feature.Build.Title.SuggestedRating,建議的分級：{displayName}
 Feature.Build.Title.Tasks,任務
 Feature.Build.Title.TurnActivity,活動
 Feature.Build.Title.UseYourAdCredits,使用廣告點數
@@ -4692,6 +4672,23 @@ Feature.Moments.Label.VoiceTimeoutBody,旁白生成逾時。
 Feature.Moments.Label.VoiceTooManyNumbersError,指令碼包含過多數字
 Feature.Moments.Label.WriteComment,撰寫留言
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,
+Feature.Moments.Reframe.Distance.Far,遠
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,反向
+Feature.Moments.Reframe.Editor.Section.Adjust,攝影機調整
+Feature.Moments.Reframe.Editor.Section.Camera,選擇攝影機
+Feature.Moments.Reframe.Editor.Section.Distance,距離
+Feature.Moments.Reframe.Editor.Section.Frame,裁切
+Feature.Moments.Reframe.Editor.Title,重新取景
+Feature.Moments.Reframe.Preset.Above,上方
+Feature.Moments.Reframe.Preset.Action,動作鏡頭
+Feature.Moments.Reframe.Preset.Drone,空拍機
+Feature.Moments.Reframe.Preset.Follow,跟隨
+Feature.Moments.Reframe.Preset.Front,前方
+Feature.Moments.Reframe.Preset.Orbit,環繞
+Feature.Moments.Reframe.Preset.YourCamera,你的攝影機
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,留言
 Feature.Moments.Title.CommentsWithCappedCount,超過 {count} 則留言
 Feature.Moments.Title.CommentsWithCount,{count} 則留言
@@ -5178,7 +5175,6 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,發送垃圾訊息違反規�
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,禁止謾罵
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,禁止極端暴力
 Feature.NotApproved.Title.AvatarBrokeRules,你的虛擬人偶違反了規定
-Feature.NotApproved.ViewStandard.RuleExpl.Asset,檢視我們的社群標準
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 分鐘
@@ -5314,7 +5310,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,已更新名稱。
-Feature.Profile.Heading.Bio,簡介
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,已更新顯示名稱
 Feature.Profile.Heading.EditAgedUpDisplayName,編輯名稱

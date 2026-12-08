@@ -545,7 +545,6 @@ Authentication.SignUp.Label.BirthdayWithAge,生日（{yearsOld} 岁）
 Authentication.SignUp.Label.ConfirmBirthday,确认生日
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,日
-Authentication.SignUp.Label.DontUseRealName,请勿使用真实姓名
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,输入你的电子邮箱
 Authentication.SignUp.Label.EnterYourParentsEmail,输入你家长的电子邮箱
@@ -589,7 +588,6 @@ Authentication.SignUp.Label.SetUpPasskey,或设置通行密钥
 Authentication.SignUp.Label.SignUp,注册
 Authentication.SignUp.Label.Skip,跳过
 Authentication.SignUp.Label.Use8CharPassword,使用 8 个或更多字符
-Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,只包含字母、数字及“ _”
 Authentication.SignUp.Label.UsernameError2,3 到 20 个字符之间
 Authentication.SignUp.Label.UsernameError3,未被使用
@@ -4671,6 +4669,23 @@ Feature.Moments.Label.VoiceTimeoutBody,旁白生成超时。
 Feature.Moments.Label.VoiceTooManyNumbersError,脚本包含的数字过多
 Feature.Moments.Label.WriteComment,留下评论
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,
+Feature.Moments.Reframe.Distance.Far,远
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,反向
+Feature.Moments.Reframe.Editor.Section.Adjust,镜头调整
+Feature.Moments.Reframe.Editor.Section.Camera,选择镜头
+Feature.Moments.Reframe.Editor.Section.Distance,距离
+Feature.Moments.Reframe.Editor.Section.Frame,裁剪
+Feature.Moments.Reframe.Editor.Title,重新构图
+Feature.Moments.Reframe.Preset.Above,上方
+Feature.Moments.Reframe.Preset.Action,动作镜头
+Feature.Moments.Reframe.Preset.Drone,无人机
+Feature.Moments.Reframe.Preset.Follow,跟随
+Feature.Moments.Reframe.Preset.Front,前方
+Feature.Moments.Reframe.Preset.Orbit,轨道
+Feature.Moments.Reframe.Preset.YourCamera,你的镜头
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,评论
 Feature.Moments.Title.CommentsWithCappedCount,超过 {count} 条评论
 Feature.Moments.Title.CommentsWithCount,{count} 条评论
@@ -5158,7 +5173,6 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,发送垃圾信息违反规�
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,禁止使用脏话
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,禁止极端暴力
 Feature.NotApproved.Title.AvatarBrokeRules,你的虚拟形象违反了规定
-Feature.NotApproved.ViewStandard.RuleExpl.Asset,查看我们的社区准则
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 分钟
@@ -5293,7 +5307,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,名称已更新。
-Feature.Profile.Heading.Bio,个人简介
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,昵称已更新
 Feature.Profile.Heading.EditAgedUpDisplayName,编辑名称

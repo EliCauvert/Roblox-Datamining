@@ -545,7 +545,6 @@ Authentication.SignUp.Label.BirthdayWithAge,जन्मदिन ({yearsOld} �
 Authentication.SignUp.Label.ConfirmBirthday,जन्मदिन कंफ़र्म करें
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,दिन
-Authentication.SignUp.Label.DontUseRealName,असली नाम इस्तेमाल न करें
 Authentication.SignUp.Label.EmailAddress,ईमेल एड्रेस
 Authentication.SignUp.Label.EnterYourEmail,अपना ईमेल पता डालें
 Authentication.SignUp.Label.EnterYourParentsEmail,अपने पेरेंट का ईमेल पता डालें
@@ -589,7 +588,6 @@ Authentication.SignUp.Label.SetUpPasskey,या कोई पास-की स�
 Authentication.SignUp.Label.SignUp,साइन-अप करें
 Authentication.SignUp.Label.Skip,
 Authentication.SignUp.Label.Use8CharPassword,कम से कम 8 कैरेक्टर का इस्तेमाल करें
-Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"इसमें सिर्फ़ अक्षर, संख्याएँ और _ शामिल हैं"
 Authentication.SignUp.Label.UsernameError2,3 से 20 कैरेक्टर के बीच का है
 Authentication.SignUp.Label.UsernameError3,यह पहले से इस्तेमाल में नहीं है
@@ -601,7 +599,7 @@ Authentication.SignUp.Label.WhensYourBirthday,
 Authentication.SignUp.Label.Year,साल
 Authentication.SignUp.Label.YearsOld,({yearsOld} साल)
 Authentication.SignUp.Labely.Boy,लड़का
-Authentication.SignUp.Message.Username.NoRealNameUse,
+Authentication.SignUp.Message.Username.NoRealNameUse,असली नाम इस्तेमाल न करें
 Authentication.SignUp.PasswordErrorLength,8 से 200 कैरेक्टर के बीच है
 Authentication.SignUp.Response.AgedUpDisplayNameSetFirst,नाम को पहले सेट किया जाना चाहिए.
 Authentication.SignUp.Response.BirthdayMustBeSetFirst,जन्मदिन सबसे पहले सेट किया जाना चाहिए.
@@ -4674,6 +4672,23 @@ Feature.Moments.Label.VoiceTimeoutBody,वॉइसओवर जेनरेश�
 Feature.Moments.Label.VoiceTooManyNumbersError,स्क्रिप्ट में बहुत ज़्यादा नंबर हैं
 Feature.Moments.Label.WriteComment,कमेंट लिखें
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,नज़दीक
+Feature.Moments.Reframe.Distance.Far,दूर
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,उलटी दिशा में चलाएँ
+Feature.Moments.Reframe.Editor.Section.Adjust,कैमरे में एडजस्टमेंट
+Feature.Moments.Reframe.Editor.Section.Camera,कोई कैमरा चुनें
+Feature.Moments.Reframe.Editor.Section.Distance,दूरी
+Feature.Moments.Reframe.Editor.Section.Frame,क्रॉप करें
+Feature.Moments.Reframe.Editor.Title,रीफ़्रेम करें
+Feature.Moments.Reframe.Preset.Above,ऊपर से
+Feature.Moments.Reframe.Preset.Action,ऐक्शन शॉट
+Feature.Moments.Reframe.Preset.Drone,ड्रोन से
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,सामने से
+Feature.Moments.Reframe.Preset.Orbit,चक्कर लगाना
+Feature.Moments.Reframe.Preset.YourCamera,आपका कैमरा
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,कमेंट्स
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ कमेंट्स
 Feature.Moments.Title.CommentsWithCount,{count} कमेंट्स
@@ -5160,7 +5175,6 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,स्पैमिंग न
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,गाली-गलौज न करें
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,बहुत ज़्यादा हिंसा न दिखाएँ
 Feature.NotApproved.Title.AvatarBrokeRules,आपके अवतार ने नियमों का उल्लंघन किया है
-Feature.NotApproved.ViewStandard.RuleExpl.Asset,हमारे कम्यूनिटी स्टैंडर्ड्स देखें
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 मिनट
@@ -5296,7 +5310,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,नाम अपडेट किया गया.
-Feature.Profile.Heading.Bio,बायो
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,डिसप्ले नाम अपडेट किया गया
 Feature.Profile.Heading.EditAgedUpDisplayName,नाम एडिट करें

@@ -545,7 +545,6 @@ Authentication.SignUp.Label.BirthdayWithAge,Verjaardag ({yearsOld} jaar)
 Authentication.SignUp.Label.ConfirmBirthday,Verjaardag bevestigen
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,Dag
-Authentication.SignUp.Label.DontUseRealName,Gebruik niet je echte naam
 Authentication.SignUp.Label.EmailAddress,E-mailadres
 Authentication.SignUp.Label.EnterYourEmail,Voer je e-mailadres in
 Authentication.SignUp.Label.EnterYourParentsEmail,Voer het e-mailadres van je ouder in
@@ -589,7 +588,6 @@ Authentication.SignUp.Label.SetUpPasskey,Of stel een toegangssleutel in
 Authentication.SignUp.Label.SignUp,Registreren
 Authentication.SignUp.Label.Skip,Overslaan
 Authentication.SignUp.Label.Use8CharPassword,Gebruik 8 tekens of meer
-Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"Bevat alleen letters, cijfers en _"
 Authentication.SignUp.Label.UsernameError2,Is tussen de 3 en 20 tekens lang
 Authentication.SignUp.Label.UsernameError3,Is nog niet in gebruik
@@ -601,7 +599,7 @@ Authentication.SignUp.Label.WhensYourBirthday,
 Authentication.SignUp.Label.Year,Jaar
 Authentication.SignUp.Label.YearsOld,({yearsOld} jaar)
 Authentication.SignUp.Labely.Boy,Jongen
-Authentication.SignUp.Message.Username.NoRealNameUse,
+Authentication.SignUp.Message.Username.NoRealNameUse,Gebruik niet je echte naam
 Authentication.SignUp.PasswordErrorLength,Is tussen de 8 en 200 tekens lang
 Authentication.SignUp.Response.AgedUpDisplayNameSetFirst,Naam moet eerst worden ingesteld.
 Authentication.SignUp.Response.BirthdayMustBeSetFirst,Verjaardag moet eerst worden ingesteld.
@@ -4675,6 +4673,23 @@ Feature.Moments.Label.VoiceTimeoutBody,De tijdslimiet voor het genereren van de 
 Feature.Moments.Label.VoiceTooManyNumbersError,Script bevat te veel getallen
 Feature.Moments.Label.WriteComment,Schrijf een reactie
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,Dichtbij
+Feature.Moments.Reframe.Distance.Far,Ver
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Richting omkeren
+Feature.Moments.Reframe.Editor.Section.Adjust,Camera-aanpassingen
+Feature.Moments.Reframe.Editor.Section.Camera,Een camera kiezen
+Feature.Moments.Reframe.Editor.Section.Distance,Afstand
+Feature.Moments.Reframe.Editor.Section.Frame,Bijsnijden
+Feature.Moments.Reframe.Editor.Title,Opnieuw kadreren
+Feature.Moments.Reframe.Preset.Above,Boven
+Feature.Moments.Reframe.Preset.Action,Actieshot
+Feature.Moments.Reframe.Preset.Drone,Drone
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,Voor
+Feature.Moments.Reframe.Preset.Orbit,Omloop
+Feature.Moments.Reframe.Preset.YourCamera,Jouw camera
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ reacties
 Feature.Moments.Title.CommentsWithCount,{count} reacties
@@ -5161,7 +5176,6 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,Spammen is tegen de regels
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,Niet vloeken
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,Geen extreem geweld
 Feature.NotApproved.Title.AvatarBrokeRules,Je avatar heeft de regels overtreden
-Feature.NotApproved.ViewStandard.RuleExpl.Asset,Bekijk onze Communityrichtlijnen
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 minuten
@@ -5297,7 +5311,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Naam bijgewerkt.
-Feature.Profile.Heading.Bio,Biografie
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,Schermnaam bijgewerkt
 Feature.Profile.Heading.EditAgedUpDisplayName,Naam bewerken

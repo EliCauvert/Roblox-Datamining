@@ -562,7 +562,6 @@ Authentication.SignUp.Label.BirthdayWithAge,Fecha de nacimiento ({yearsOld} año
 Authentication.SignUp.Label.ConfirmBirthday,Confirma tu fecha de nacimiento
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,Día
-Authentication.SignUp.Label.DontUseRealName,No utilices tu nombre real
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,Ingresa tu correo electrónico
 Authentication.SignUp.Label.EnterYourParentsEmail,Ingresa el correo electrónico de tu padre o madre
@@ -606,7 +605,6 @@ Authentication.SignUp.Label.SetUpPasskey,o configura una clave de acceso
 Authentication.SignUp.Label.SignUp,Regístrate
 Authentication.SignUp.Label.Skip,Saltar
 Authentication.SignUp.Label.Use8CharPassword,Usa 8 caracteres o más
-Authentication.SignUp.Label.Username,Usuario
 Authentication.SignUp.Label.UsernameError1,"Solo puede contener letras, números y _"
 Authentication.SignUp.Label.UsernameError2,Entre 3 y 20 caracteres
 Authentication.SignUp.Label.UsernameError3,No está en uso
@@ -618,7 +616,7 @@ Authentication.SignUp.Label.WhensYourBirthday,
 Authentication.SignUp.Label.Year,Año
 Authentication.SignUp.Label.YearsOld,({yearsOld} años)
 Authentication.SignUp.Labely.Boy,Niño
-Authentication.SignUp.Message.Username.NoRealNameUse,
+Authentication.SignUp.Message.Username.NoRealNameUse,No utilices tu nombre real
 Authentication.SignUp.PasswordErrorLength,Tiene entre 8 y 200 caracteres
 Authentication.SignUp.Response.AgedUpDisplayNameSetFirst,Antes debes determinar el nombre.
 Authentication.SignUp.Response.BirthdayMustBeSetFirst,Antes debes determinar tu fecha de nacimiento.
@@ -709,7 +707,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"La jaula de cabeza
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,El {irrelevant_percent}% de los vértices de la caja exterior modificada no cubren el accesorio. Ajusta la caja para que se adapte mejor a la forma del accesorio.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"La jaula {cage_name} tiene valores UV incorrectos. {incorrect_uv_count} UV incorrectos ({unreferenced_vertex_count} sin referencia, {non_template_uv_count} no pertenecen a la plantilla, {duplicate_mapping_count} asignaciones duplicadas), {unmatched_template_count} vértices de la plantilla que no coinciden."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} tiene un {degenerate_triangle_percent}% de triángulos degenerados.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"La cabeza dinámica tiene problemas de calidad de expresión. Ojo izquierdo en la pantalla (puntos rojos en el lado izquierdo de la cabeza en el complemento de visualización) cerrado: {left_eye_close}, ojo derecho en la pantalla (puntos azules en el lado derecho de la cabeza en el complemento de visualización) cerrado: {right_eye_close}, boca abierta (puntos verdes en el complemento de visualización): {mouth_open}, feliz: {is_happy}, triste: {is_sad}. Cuanto más alto, mejor. Una puntuación de {threshold} o menos hace que la carga falle. El cierre del ojo es 1.00 cuando el ojo se cierra completamente y 0 cuando no se mueve. Una puntuación negativa significa que la expresión se movió en la dirección equivocada o demasiado lejos; por ejemplo, el ojo se abrió más o el párpado superior pasó mucho más allá del párpado inferior. Una puntuación de -1.00 también puede significar que los puntos superior e inferior de ese ojo o de la boca están a la misma altura en la pose neutra, por lo que no hay ninguna apertura que medir."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Configuración de articulaciones inesperada. Total de articulaciones: {joint_number}, articulaciones de la mano izquierda: {left_hand_joint_number}, articulaciones de la mano derecha: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} tiene {num_small_volume_islands} pequeñas islas de malla desconectadas de un total de {num_disconnected_components} componentes. Elimina la geometría flotante.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} tiene una geometría no múltiple. Verifica si hay caras no planas, superficies que se cruzan consigo mismas o aristas compartidas por más de dos caras."
@@ -718,7 +715,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,El {mesh_outside_ou
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,No se pudieron calcular los datos de validación de recurso de {measureName} porque los datos de entrada no estaban completos o no eran válidos. Esto no impide que lo subas.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,La textura {textureName} tiene baja complejidad. Es posible que la textura carezca de suficiente detalle o variación.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,La textura {textureName} tiene una resolución baja de {texture_width}x{texture_height}. Considera usar una textura de mayor resolución.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} tiene un {intersecting_tri_face_percent}% de caras que se cruzan consigo mismas, lo que excede el {threshold}% permitido. El complemento de visualización resalta estas caras en rojo. Mueve sus vértices para que la superficie ya no pase a través de sí misma. En una jaula, este suele ser un punto donde la jaula se dobla sobre sí misma."
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} tiene un {intersecting_tri_face_percent}% de caras que se cruzan consigo mismas, lo que excede el {threshold}% permitido."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} tiene un {uv_outside_bound_vert_percent}% de vértices UV fuera de los límites [0,1]."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName} tiene un {similar_vertex_percent}% de vértices similares, lo que excede el {threshold}% permitido."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,El accesorio “{AttachmentName}” en “{PartName}” debe colocarse cerca de la superficie de la malla. La posición actual [{CurrentPosition}] está fuera de la región válida. Muévelo más cerca de [{ClosestValidPosition}].
@@ -852,11 +849,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart} no puede ext
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,La propiedad InternalOverrideFACSData en FaceControls debe estar vacía al cargar.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,A la cara base le faltan las características oculares requeridas. Agrega ojos al rostro base e inténtalo de nuevo.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,La cara base necesita una boca. Agrégala e inténtalo de nuevo.
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,No se puede detectar la expresión de felicidad. Ajusta la jaula de la boca (puntos verdes en el complemento de visualización) o el Sistema de Codificación Facial de expresión de felicidad para que la malla de la boca proyectada se deforme como se espera.
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,No se puede detectar la expresión de felicidad. Ajusta la jaula de la boca o el Sistema de Codificación Facial de expresión de felicidad para que la malla de la boca proyectada se deforme como se espera.
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,El ojo izquierdo en la pantalla (puntos rojos en el lado izquierdo de la cabeza en el complemento de visualización) no se cierra lo suficiente. Revisa los controles del Sistema de Codificación Facial del ojo derecho y la jaula correspondiente.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,No se puede detectar la expresión de boca abierta. Ajusta la jaula de la boca (puntos verdes en el complemento de visualización) o el Sistema de Codificación Facial de boca abierta para que la malla de la boca proyectada se deforme como se espera.
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,No se puede detectar la expresión de boca abierta. Ajusta la jaula de la boca o el FACS de boca abierta para que la malla de la boca proyectada se deforme como se espera.
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,El ojo derecho en la pantalla (puntos azules en el lado derecho de la cabeza en el complemento de visualización) no se cierra lo suficiente. Revisa los controles del Sistema de Codificación Facial del ojo izquierdo y la jaula correspondiente.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,No se puede detectar la expresión de tristeza. Ajusta la jaula de la boca (puntos verdes en el complemento de visualización) o el Sistema de Codificación Facial de expresión de tristeza para que la malla de la boca proyectada se deforme como se espera.
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,No se puede detectar la expresión de tristeza. Ajusta la jaula de la boca o el Sistema de Codificación Facial de expresión de tristeza para que la malla de la boca proyectada se deforme como se espera.
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,"Se detectó que FACs agrandó tu cabeza al {modPercent}%, pero alterar la cabeza va en contra de la política del mercado para las animaciones faciales."
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"Las cabezas dinámicas pueden tener un máximo de {maxFacsJointCount} articulaciones del Sistema de Codificación Facial, pero esta cabeza tiene {actualJointCount}. Reduce el número de articulaciones del Sistema de Codificación Facial e inténtalo de nuevo."
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,"Se detectó que FACs redujo tu cabeza al {modPercent}%, pero alterar la cabeza va en contra de la política del mercado para las animaciones faciales."
@@ -913,13 +910,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,La resolución de la t
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,Se encontraron píxeles opacos en el ColorMap para {instanceName} dentro de un área UV restringida de [{minBound}] y [{maxBound}] para el tipo de recurso {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,El área opaca del ColorMap para {instanceName} no se encuentra dentro del área UV permitida de [{minBound}] y [{maxBound}] para el tipo de recurso {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,Las siguientes instancias tienen un material no válido: {InstanceNameList}. Solo se permiten estos materiales: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"La jaula de cuerpo se cruza con la malla de cuerpo. El {negtiveSDFPercent}% de los vértices de la jaula de cuerpo están dentro de la malla de cuerpo. Mueve esos vértices de la jaula hacia afuera hasta que queden justo fuera de la malla, incluso sobre los detalles agregados, como los músculos."
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,La jaula de cuerpo se cruza con la malla de cuerpo. El {negtiveSDFPercent}% de los vértices de la jaula de cuerpo están dentro de la malla de cuerpo.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"La jaula de cabeza está demasiado lejos de la malla de cabeza. La distancia máxima entre ambas es de {max_sdf}, lo cual supera el límite permitido de {max_sdf_threshold}."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,La jaula de cabeza se cruza con la malla de cabeza. El {negtiveSDFPercent}% de los vértices de la jaula de cabeza están dentro de la malla de cabeza.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,La jaula exterior se cruza con la malla de renderizado. El {negtiveSDFPercent}% de los vértices de la jaula exterior están dentro de la malla de renderizado.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"La jaula exterior está demasiado lejos de la malla de renderizado. La distancia máxima entre ambas es de {max_sdf}, lo cual supera el límite permitido de {max_sdf_threshold}."
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,"El {outer_cage_face_irrelevant_percent}% de los vértices de la caja exterior modificada no cubren el accesorio. Asegúrate de mover la caja exterior solo si es necesario. Para solucionarlo, mueve los vértices de la caja exterior que están alejados del accesorio hasta que vuelvan a estar exactamente en las mismas posiciones que los de la caja interior. Por lo general, no es necesario cambiar el accesorio en sí. El complemento de visualización resalta en rojo las caras de la caja que no cubren el accesorio."
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,El {outer_cage_face_irrelevant_percent}% de los vértices de la caja exterior modificada no cubren el accesorio. Asegúrate de mover la caja exterior únicamente cuando sea necesario.
 Common.UGCValidation.ErrorLabel.MeasureCageUV,Hay {incorrect_uv_count} valores UV en la jaula {cage_name} que son incorrectos o no pertenecen a la plantilla. Corrige los valores UV de la jaula.
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,El {mesh_outside_outer_cage_percent}% de los vértices de la malla del accesorio están fuera de su jaula exterior. Realiza los ajustes necesarios para que una mayor parte del accesorio quede entre las jaulas.
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName} tiene un tamaño superior al tamaño máximo permitido de la caja delimitadora. El tamaño máximo para el tipo {assetTypeName} es [{maxSizeX}, {maxSizeY}, {maxSizeZ}]."
@@ -949,7 +946,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName} está apu
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName} “{InstancePath}” tiene propiedades no válidas: {ProblematicProperties}. Se excedió un límite de bytes mostrado (un límite de 0 significa que la propiedad debe estar vacía); cualquier otra propiedad contiene valores NaN/Inf o excede su límite de tamaño predeterminado.
 Common.UGCValidation.ErrorLabel.PropertyNotFound,No se encontró la propiedad {PropertyName} en {InstancePath}.
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,La propiedad {PropertyName} en {InstancePath} no es válida. Se esperaba que fuera {ComparisonMethod} {ExpectedValue}.
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"A la animación renderizada le faltan una o más expresiones faciales requeridas (ojo cerrado, boca abierta, feliz, triste). En el complemento de visualización, los puntos rojos y azules marcan el ojo izquierdo y el derecho en la pantalla, y los puntos verdes marcan la boca."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"A la animación renderizada le faltan una o más expresiones faciales requeridas (ojo cerrado, boca abierta, feliz, triste)."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,El accesorio de rig “{AttachmentName}” en “{PartName}” debe colocarse cerca del límite de la articulación donde esta parte del cuerpo se conecta con otra adyacente. La posición actual [{CurrentPosition}] está demasiado lejos del plano de conexión. Muévelo más cerca de [{ClosestValidPosition}].
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,Error al cargar la textura {FieldName} de SurfaceAppearance {FullName}. Asegúrate de que exista la textura e inténtalo de nuevo.
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance ({FullName}) tiene un AlphaMode no válido. Se esperaba Enum.AlphaMode.Overlay.
@@ -2121,7 +2118,6 @@ Feature.Avatar.Label.HeadSize,Tamaño de la cabeza
 Feature.Avatar.Label.Heads,Cabezas
 Feature.Avatar.Label.Idle,Inactividad
 Feature.Avatar.Label.IdleAnimations,Animaciones de inactividad
-Feature.Avatar.Label.InspiredByRecentPurchases,Según tus compras recientes
 Feature.Avatar.Label.Jacket,Saco
 Feature.Avatar.Label.Jackets,Abrigos y similares
 Feature.Avatar.Label.Jump,Salto
@@ -2307,10 +2303,7 @@ Feature.Avatar.Message.LCSortUnequipBody,¿Quieres desequipar el objeto?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,No hay objetos de maquillaje equipados. Equipa el objeto para editar.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,No has aplicado tus ajustes. ¿Realmente quieres salir?
 Feature.Avatar.Message.LeavingComposerWithoutSave,Los cambios que realizaste no se guardarán si sales.
-Feature.Avatar.Message.LookApiAvatarHashModerated,Este atuendo ha sido moderado.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Solo puedes seleccionar un gesto y un fondo.
-Feature.Avatar.Message.LookApiInvalidOutfit,Este atuendo no está disponible para subirlo a Momentos.
-Feature.Avatar.Message.LookApiInvalidOwnership,No eres propietario de todos los objetos de este atuendo.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Uno o más objetos de tu avatar no están disponibles públicamente.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,Para usar el fondo seleccionado se requiere Roblox Plus.
 Feature.Avatar.Message.LookApiUnownedBackground,No eres dueño del fondo seleccionado.
@@ -2596,7 +2589,6 @@ Feature.Build.Content.NewGame,Juego nuevo
 Feature.Build.CreateDeveloperProductDraft,Ayúdame a crear un producto del desarrollador para mi juego.
 Feature.Build.CreatePassDraft,Ayúdame a crear un pase para mi juego.
 Feature.Build.CreateSubscriptionDraft,Ayúdame a crear una suscripción para mi juego.
-Feature.Build.Description.AcceptSuggestedRating,"Acéptala para actualizar la clasificación de tu juego. Si no lo haces, seguirá apareciendo como “El contenido puede variar”."
 Feature.Build.Description.ActivateDeveloperProduct,Haz que el producto del desarrollador {PRODUCT_ID} esté disponible para su compra.
 Feature.Build.Description.ActivateGamePass,Haz que el pase del juego {PRODUCT_ID} esté disponible para su compra.
 Feature.Build.Description.ActivateSubscription,Haz que la suscripción {PRODUCT_ID} esté disponible para su compra.
@@ -2668,7 +2660,6 @@ Feature.Build.Description.ShareLatest,Comparte lo que ha cambiado en tu última 
 Feature.Build.Description.ShopButton,Muestra un botón de la Tienda en tu juego
 Feature.Build.Description.ShortAdCampaign,Una forma rápida de ver qué opinan las personas de tu juego.
 Feature.Build.Description.StopBuild,"Build sigue funcionando. Si lo detienes ahora, tendrás que volver a enviar tu solicitud."
-Feature.Build.Description.SuggestedRatingContent,"Cuando publiques, te sugeriremos una clasificación si tu juego la necesita. También puedes responder tú mismo las preguntas de clasificación."
 Feature.Build.Description.UpdateDeveloperProduct,Actualizar producto del desarrollador {PRODUCT_ID}.
 Feature.Build.Description.UpdateGamePass,Actualizar el pase del juego {PRODUCT_ID}.
 Feature.Build.Description.UpdateSubscription,Actualizar la suscripción {PRODUCT_ID}.
@@ -2761,7 +2752,6 @@ Feature.Build.Label.GroupGames,Juegos de grupo
 Feature.Build.Label.Groups,Grupos
 Feature.Build.Label.Hi,Hola
 Feature.Build.Label.IconThumbnails,Ícono y miniaturas
-Feature.Build.Label.ImageNumber,Imagen {number}
 Feature.Build.Label.Images2D,Imágenes 2D
 Feature.Build.Label.InProgress,En curso
 Feature.Build.Label.InputNeeded,Se necesita una entrada
@@ -2924,13 +2914,11 @@ Feature.Build.Message.AccountRequirements,Tu cuenta no cumple los requisitos par
 Feature.Build.Message.AccountTooNew,Tu cuenta es demasiado nueva para publicar. Inténtalo de nuevo cuando tenga 2 días.
 Feature.Build.Message.AdCampaignCreateFailed,No se pudo crear tu campaña. Inténtalo de nuevo.
 Feature.Build.Message.AdPerformanceLoadFailed,No se pudieron cargar los resultados de tu anuncio. Vuelve a consultar más tarde.
-Feature.Build.Message.AdsDataDelayed,Los datos pueden demorar hasta 48 horas.
 Feature.Build.Message.AdsStatsEmpty,Publica un anuncio para que más personas puedan encontrar tu juego.
 Feature.Build.Message.AdsStatsEmptyFree,Publica un anuncio gratuito para que más personas puedan encontrar tu juego.
 Feature.Build.Message.AllFriendsAdded,Invitaste a todas tus amistades como evaluadores de juego.
 Feature.Build.Message.AnswerBuildQuestion,Responde la pregunta de la compilación a continuación.
 Feature.Build.Message.AssetDetailsUnavailable,No se pudieron cargar los detalles
-Feature.Build.Message.AttachmentsLoadFailed,Algunos archivos no se cargaron.
 Feature.Build.Message.AudienceIneligible,No es elegible para este público
 Feature.Build.Message.BuildAccountBlocked,"Por el momento, la compilación no está disponible en tu cuenta."
 Feature.Build.Message.BuildBusy,La compilación se está procesando. Espera un minuto e inténtalo de nuevo.
@@ -2964,17 +2952,13 @@ Feature.Build.Message.GameSharedWith,Se compartió el juego con {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"Hola, {DISPLAY_NAME}:"
 Feature.Build.Message.ImageModRejected,Algunas imágenes van en contra de nuestras reglas y no se pueden agregar.
 Feature.Build.Message.ImageUploadFailed,No pudimos cargar tus imágenes. Inténtalo de nuevo.
-Feature.Build.Message.ImageUploadFailedClickRetry,No se pudieron cargar algunas imágenes. Haz clic para volver a intentarlo.
-Feature.Build.Message.ImageUploadFailedTapRetry,No se pudieron cargar algunas imágenes. Toca para volver a intentarlo.
 Feature.Build.Message.ImagesTruncated,Agregamos {count} imágenes. Agrega las demás en tu próximo mensaje.
 Feature.Build.Message.InvalidMessage,Algo salió mal con tu mensaje. Edítalo e inténtalo de nuevo.
 Feature.Build.Message.InvitesLoadFailed,No se pudieron cargar las invitaciones
 Feature.Build.Message.LimitBelowSpend,Ya gastaste {ALREADY_SPENT} Robux hoy. Establece un límite que sea al menos esa cantidad.
 Feature.Build.Message.LinkCopied,Enlace copiado al portapapeles
 Feature.Build.Message.LoadingVersions,Cargando el historial de versiones…
-Feature.Build.Message.MakeGamesByChatting,Tu próximo juego favorito podría ser uno que tú crees.
-Feature.Build.Message.MaxFiles,Puedes agregar hasta {limit} archivos. Elimina uno para agregar más.
-Feature.Build.Message.MaxImages,Puedes agregar hasta {limit} imágenes. Elimina una para agregar más.
+Feature.Build.Message.MakeGamesByChatting,¿Tienes una idea para un juego? Pronto podrás hacerla realidad simplemente chateando.
 Feature.Build.Message.NoAssetsFound,Aún no hay recursos aquí.
 Feature.Build.Message.NoCapturesAvailable,Aún no hay capturas
 Feature.Build.Message.NoDescriptionProvided,No se proporcionó la descripción.
@@ -3006,9 +2990,6 @@ Feature.Build.Message.ShareLinkFailed,No se pudieron crear los enlaces para comp
 Feature.Build.Message.SignedOut,Cerraste sesión. Inicia sesión e inténtalo de nuevo.
 Feature.Build.Message.StepForMinutesSeconds,"{TITLE} durante {MINUTES} min, {REM_SECONDS} s"
 Feature.Build.Message.StepForSeconds,{TITLE} durante {SECONDS} s
-Feature.Build.Message.SuggestedRatingFailed,No pudimos actualizar la clasificación de tu juego. Inténtalo de nuevo.
-Feature.Build.Message.SuggestedRatingNotAllowed,No tienes permiso para cambiar la clasificación de este juego.
-Feature.Build.Message.SuggestedRatingOutOfDate,La clasificación sugerida está desactualizada. Revisa tu juego para ver la clasificación más reciente.
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS} tareas completadas
 Feature.Build.Message.ThinkingSeconds,Pensando durante {SECONDS} s
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,Conviértete en amigo de confianza de este creador para jugar su juego.
@@ -3084,7 +3065,6 @@ Feature.Build.Title.PushNotifications,Notificaciones push
 Feature.Build.Title.RevertLastChange,¿Deshacer el último cambio?
 Feature.Build.Title.StopBuild,¿Quieres detener esta solicitud?
 Feature.Build.Title.Subscription,Suscripción
-Feature.Build.Title.SuggestedRating,Clasificación sugerida: {displayName}
 Feature.Build.Title.Tasks,Tareas
 Feature.Build.Title.TurnActivity,Actividad
 Feature.Build.Title.UseYourAdCredits,Usa tus créditos publicitarios
@@ -3396,7 +3376,7 @@ Feature.Catalog.Label.Trending,Tendencias
 Feature.Catalog.Label.TryOns,Accesorios de prueba
 Feature.Catalog.Label.TryOnsMultiple,Accesorios de prueba ({numItems})
 Feature.Catalog.Label.Unlimited,Ilimitado
-Feature.Catalog.Label.Username,
+Feature.Catalog.Label.Username,Usuario
 Feature.Catalog.Label.UsingBundleParts,Usar {count} partes del paquete
 Feature.Catalog.Label.WaistAccessories,Accesorios para la cintura
 Feature.Catalog.Label.WearAfterPurchase,
@@ -4693,6 +4673,23 @@ Feature.Moments.Label.VoiceTimeoutBody,Se agotó el tiempo de espera para la gen
 Feature.Moments.Label.VoiceTooManyNumbersError,El script contiene demasiados números
 Feature.Moments.Label.WriteComment,Escribe un comentario
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,
+Feature.Moments.Reframe.Distance.Far,Lejos
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Dirección inversa
+Feature.Moments.Reframe.Editor.Section.Adjust,Ajustes de la cámara
+Feature.Moments.Reframe.Editor.Section.Camera,Elige una cámara
+Feature.Moments.Reframe.Editor.Section.Distance,Distancia
+Feature.Moments.Reframe.Editor.Section.Frame,Recortar
+Feature.Moments.Reframe.Editor.Title,Reencuadrar
+Feature.Moments.Reframe.Preset.Above,Arriba
+Feature.Moments.Reframe.Preset.Action,Toma de acción
+Feature.Moments.Reframe.Preset.Drone,Dron
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,Frontal
+Feature.Moments.Reframe.Preset.Orbit,Órbita
+Feature.Moments.Reframe.Preset.YourCamera,Tu cámara
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Comentarios
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ comentarios
 Feature.Moments.Title.CommentsWithCount,{count} comentarios
@@ -5179,7 +5176,6 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,El spam va en contra de las 
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,No insultes
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,No uses violencia extrema
 Feature.NotApproved.Title.AvatarBrokeRules,Tu avatar infringió las reglas
-Feature.NotApproved.ViewStandard.RuleExpl.Asset,Vista de Normas de la comunidad
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,Por 15 minutos
@@ -5315,7 +5311,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Nombre actualizado.
-Feature.Profile.Heading.Bio,Biografía
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,Nombre de visualización actualizado
 Feature.Profile.Heading.EditAgedUpDisplayName,Editar nombre

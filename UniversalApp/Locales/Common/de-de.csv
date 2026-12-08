@@ -562,7 +562,6 @@ Authentication.SignUp.Label.BirthdayWithAge,Geburtstag ({yearsOld} Jahre alt)
 Authentication.SignUp.Label.ConfirmBirthday,Geburtstag bestätigen
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,Tag
-Authentication.SignUp.Label.DontUseRealName,Verwende nicht deinen richtigen Namen.
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,Gib deine E-Mail-Adresse ein
 Authentication.SignUp.Label.EnterYourParentsEmail,Gib die E-Mail-Adresse deiner Eltern ein
@@ -606,7 +605,6 @@ Authentication.SignUp.Label.SetUpPasskey,Oder richte einen Passkey ein
 Authentication.SignUp.Label.SignUp,Registrieren
 Authentication.SignUp.Label.Skip,Überspringen
 Authentication.SignUp.Label.Use8CharPassword,Verwende mindestens 8 Zeichen.
-Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"Enthält nur Buchstaben, Zahlen und _"
 Authentication.SignUp.Label.UsernameError2,Ist zwischen 3 und 20 Zeichen lang
 Authentication.SignUp.Label.UsernameError3,Ist noch nicht im Gebrauch
@@ -4683,6 +4681,23 @@ Feature.Moments.Label.VoiceTimeoutBody,Zeitüberschreitung bei der Erstellung de
 Feature.Moments.Label.VoiceTooManyNumbersError,Das Skript enthält zu viele Ziffern
 Feature.Moments.Label.WriteComment,Verfasse einen Kommentar
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,Nah
+Feature.Moments.Reframe.Distance.Far,Fern
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Richtung umkehren
+Feature.Moments.Reframe.Editor.Section.Adjust,Kameraeinstellungen
+Feature.Moments.Reframe.Editor.Section.Camera,Wähle eine Kamera aus
+Feature.Moments.Reframe.Editor.Section.Distance,Entfernung
+Feature.Moments.Reframe.Editor.Section.Frame,Zuschneiden
+Feature.Moments.Reframe.Editor.Title,Neu ausrichten
+Feature.Moments.Reframe.Preset.Above,Oben
+Feature.Moments.Reframe.Preset.Action,Action-Aufnahme
+Feature.Moments.Reframe.Preset.Drone,Drohne
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,Vorne
+Feature.Moments.Reframe.Preset.Orbit,Orbit
+Feature.Moments.Reframe.Preset.YourCamera,Deine Kamera
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Kommentare
 Feature.Moments.Title.CommentsWithCappedCount,Über {count} Kommentare
 Feature.Moments.Title.CommentsWithCount,{count} Kommentare
@@ -5169,7 +5184,6 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,Spam verstößt gegen die Re
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,Keine Schimpfwörter
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,Keine extreme Gewaltdarstellung
 Feature.NotApproved.Title.AvatarBrokeRules,Dein Avatar hat gegen die Regeln verstoßen
-Feature.NotApproved.ViewStandard.RuleExpl.Asset,Community-Regeln ansehen
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 Minuten
@@ -5305,7 +5319,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,Store
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Name aktualisiert.
-Feature.Profile.Heading.Bio,Biografie
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,Anzeigename aktualisiert
 Feature.Profile.Heading.EditAgedUpDisplayName,Namen bearbeiten

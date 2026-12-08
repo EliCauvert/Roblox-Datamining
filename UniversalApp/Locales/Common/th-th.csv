@@ -545,7 +545,6 @@ Authentication.SignUp.Label.BirthdayWithAge,วันเกิด ({yearsOld} �
 Authentication.SignUp.Label.ConfirmBirthday,ยืนยันวันเกิด
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,วัน
-Authentication.SignUp.Label.DontUseRealName,อย่าใช้ชื่อจริง
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,กรอกอีเมลของคุณ
 Authentication.SignUp.Label.EnterYourParentsEmail,กรอกอีเมลของผู้ปกครองคุณ
@@ -589,7 +588,6 @@ Authentication.SignUp.Label.SetUpPasskey,หรือตั้งค่าพา
 Authentication.SignUp.Label.SignUp,ลงทะเบียน
 Authentication.SignUp.Label.Skip,ข้าม
 Authentication.SignUp.Label.Use8CharPassword,ต้องมีความยาวอย่างน้อย 8 อักขระ
-Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,ต้องประกอบด้วยตัวอักษร ตัวเลข และ _ เท่านั้น
 Authentication.SignUp.Label.UsernameError2,มีความยาวระหว่าง 3 ถึง 20 อักขระ
 Authentication.SignUp.Label.UsernameError3,ยังไม่ถูกใช้ไป
@@ -4676,6 +4674,23 @@ Feature.Moments.Label.VoiceTimeoutBody,การสร้างเสียง�
 Feature.Moments.Label.VoiceTooManyNumbersError,สคริปต์มีตัวเลขมากเกินไป
 Feature.Moments.Label.WriteComment,เขียนความคิดเห็น
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,ใกล้
+Feature.Moments.Reframe.Distance.Far,ไกล
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,กลับทิศทาง
+Feature.Moments.Reframe.Editor.Section.Adjust,การปรับแต่งมุมกล้อง
+Feature.Moments.Reframe.Editor.Section.Camera,เลือกกล้อง
+Feature.Moments.Reframe.Editor.Section.Distance,ระยะทาง
+Feature.Moments.Reframe.Editor.Section.Frame,ครอบตัด
+Feature.Moments.Reframe.Editor.Title,ปรับเฟรม
+Feature.Moments.Reframe.Preset.Above,ด้านบน
+Feature.Moments.Reframe.Preset.Action,ตัดสลับมุมกล้อง
+Feature.Moments.Reframe.Preset.Drone,โดรน
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,
+Feature.Moments.Reframe.Preset.Orbit,ออร์บิต
+Feature.Moments.Reframe.Preset.YourCamera,กล้องของคุณ
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,ความคิดเห็น
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ ความคิดเห็น
 Feature.Moments.Title.CommentsWithCount,{count} ความคิดเห็น
@@ -5162,7 +5177,6 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,การสแปมนั�
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,ห้ามสบถ
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,ห้ามแสดงความรุนแรงสุดโต่ง
 Feature.NotApproved.Title.AvatarBrokeRules,อวาตาร์ของคุณละเมิดกฎ
-Feature.NotApproved.ViewStandard.RuleExpl.Asset,ดูมาตรฐานชุมชนของเรา
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 นาที
@@ -5298,7 +5312,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,อัปเดตชื่อแล้ว
-Feature.Profile.Heading.Bio,
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,อัปเดตชื่อที่แสดงแล้ว
 Feature.Profile.Heading.EditAgedUpDisplayName,แก้ไขชื่อ

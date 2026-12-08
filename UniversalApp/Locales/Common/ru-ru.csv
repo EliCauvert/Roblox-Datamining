@@ -313,7 +313,6 @@ Authentication.SignUp.Label.BirthdayWithAge,Дата рождения ({yearsOld
 Authentication.SignUp.Label.ConfirmBirthday,Подтвердить дату рождения
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,День
-Authentication.SignUp.Label.DontUseRealName,Не используй своё настоящее имя
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.Error.MinimumAge5,Новые аккаунты не могут иметь возраст пользователя младше 5 лет
 Authentication.SignUp.Label.Error.UsernameAlreadyInUse,Это имя пользователя уже используется
@@ -348,7 +347,6 @@ Authentication.SignUp.Label.SetUpPasskey,Или настрой ключ дост
 Authentication.SignUp.Label.SignUp,Регистрация
 Authentication.SignUp.Label.Skip,Пропустить
 Authentication.SignUp.Label.Use8CharPassword,Используй не более 8 символов
-Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"Содержит только буквы, цифры и символ «_»"
 Authentication.SignUp.Label.UsernameError2,Содержит от 3 до 20 символов
 Authentication.SignUp.Label.UsernameError3,Не используется другими пользователями
