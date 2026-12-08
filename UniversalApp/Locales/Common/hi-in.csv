@@ -545,6 +545,7 @@ Authentication.SignUp.Label.BirthdayWithAge,जन्मदिन ({yearsOld} �
 Authentication.SignUp.Label.ConfirmBirthday,जन्मदिन कंफ़र्म करें
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,दिन
+Authentication.SignUp.Label.DontUseRealName,असली नाम इस्तेमाल न करें
 Authentication.SignUp.Label.EmailAddress,ईमेल एड्रेस
 Authentication.SignUp.Label.EnterYourEmail,अपना ईमेल पता डालें
 Authentication.SignUp.Label.EnterYourParentsEmail,अपने पेरेंट का ईमेल पता डालें
@@ -588,6 +589,7 @@ Authentication.SignUp.Label.SetUpPasskey,या कोई पास-की स�
 Authentication.SignUp.Label.SignUp,साइन-अप करें
 Authentication.SignUp.Label.Skip,
 Authentication.SignUp.Label.Use8CharPassword,कम से कम 8 कैरेक्टर का इस्तेमाल करें
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"इसमें सिर्फ़ अक्षर, संख्याएँ और _ शामिल हैं"
 Authentication.SignUp.Label.UsernameError2,3 से 20 कैरेक्टर के बीच का है
 Authentication.SignUp.Label.UsernameError3,यह पहले से इस्तेमाल में नहीं है
@@ -599,7 +601,7 @@ Authentication.SignUp.Label.WhensYourBirthday,
 Authentication.SignUp.Label.Year,साल
 Authentication.SignUp.Label.YearsOld,({yearsOld} साल)
 Authentication.SignUp.Labely.Boy,लड़का
-Authentication.SignUp.Message.Username.NoRealNameUse,असली नाम इस्तेमाल न करें
+Authentication.SignUp.Message.Username.NoRealNameUse,
 Authentication.SignUp.PasswordErrorLength,8 से 200 कैरेक्टर के बीच है
 Authentication.SignUp.Response.AgedUpDisplayNameSetFirst,नाम को पहले सेट किया जाना चाहिए.
 Authentication.SignUp.Response.BirthdayMustBeSetFirst,जन्मदिन सबसे पहले सेट किया जाना चाहिए.
@@ -690,6 +692,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"हेड के�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,"बाहरी केज के बदले गए वर्टिसेज़ का {irrelevant_percent}% हिस्सा ऐक्सेसरीज़ को कवर नहीं करता है. कृपया केज को एडजस्ट करें, ताकि वह ऐक्सेसरी के आकार के मुताबिक बेहतर ढंग से फ़िट हो सके."
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} में गलत UV वैल्यू हैं. {incorrect_uv_count} गलत UV ({unreferenced_vertex_count} रेफ़रेंस नहीं दिए गए, {non_template_uv_count} नॉन-टेम्पलेट, {duplicate_mapping_count} डुप्लिकेट मैपिंग), {unmatched_template_count} अनमैच टेम्पलेट वर्टिसेज़."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} में {degenerate_triangle_percent}% डिजेनरेट ट्रायंगल हैं.
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"डायनैमिक हेड के एक्सप्रेशन की क्वॉलिटी में समस्याएँ हैं. स्क्रीन पर मौजूद बाईं आँख (विज़ुअलाइज़ेशन प्लग-इन में सिर की बाईं ओर लाल डॉट्स) बंद है : {left_eye_close}, स्क्रीन पर मौजूद दाईं आँख (विज़ुअलाइज़ेशन प्लग-इन में सिर की दाईं ओर नीले डॉट्स) बंद है : {right_eye_close}, मुँह खुला (विज़ुअलाइज़ेशन प्लग-इन में हरे डॉट्स) है : {mouth_open}, खुश : {is_happy}, उदास : {is_sad}. स्कोर जितना ज़्यादा होगा, नतीजा उतना अच्छा मिलेगा. {threshold} या इससे कम स्कोर होने पर अपलोड नहीं हो पाएगा. आँख पूरी तरह से बंद हो, तो आँख बंद होने का स्कोर 1.00 होता है और उसके मूव नहीं होने पर स्कोर 0 होता है. नेगेटिव स्कोर का मतलब है कि एक्सप्रेशन गलत दिशा में है या बहुत ज़्यादा बदल गया है. उदाहरण के लिए, आँख बहुत ज़्यादा खुल गई हो या ऊपरी पलक, निचली पलक से बहुत आगे निकल गई हो. -1.00 के स्कोर का मतलब यह भी हो सकता है कि सामान्य एक्सप्रेशन में आँख या मुँह के ऊपर और नीचे वाले डॉट्स एक ही ऊँचाई पर हैं, इसलिए इसका हिसाब नहीं लगाया जा सकता कि वे कितना खुले हुए हैं."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"इस जॉइंट कॉन्फ़िगरेशन की उम्मीद नहीं थी. कुल जॉइंट : {joint_number}, बाएँ हाथ के जॉइंट : {left_hand_joint_number}, दाएँ हाथ के जॉइंट : {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} में कुल {num_disconnected_components} कॉम्पोनेंट में से {num_small_volume_islands} छोटे डिस्कनेक्ट हुए मेश आइलैंड मौजूद हैं. कृपया फ़्लोटिंग ज्योमेट्री हटा दें.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} में नॉन-मैनिफ़ोल्ड ज्योमेट्री है. कृपया देखें कि कहीं नॉन-प्लेनर फ़ेस, आपस में कटती हुई सर्फ़ेस या दो से ज़्यादा फ़ेस द्वारा शेयर किए जाने वाले एज तो नहीं हैं."
@@ -698,7 +701,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,"मेश वर�
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,"{measureName} के लिए वैलिडेशन डेटा का हिसाब नहीं लगाया जा सका, क्योंकि इनपुट डेटा अधूरा या अमान्य था. इससे आपका अपलोड ब्लॉक नहीं होता है."
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,टेक्स्चर {textureName} थोड़ा कम मुश्किल है. हो सकता है कि टेक्स्चर में पर्याप्त जानकारी या वेरिएशन न हो.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,टेक्स्चर {textureName} का रिज़ॉल्यूशन {texture_width}x{texture_height} कम है. ज़्यादा रिज़ॉल्यूशन वाला टेक्स्चर इस्तेमाल करें.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} में {intersecting_tri_face_percent}% चेहरे आपस में इंटरसेक्ट हो रहे हैं, जो तय सीमा {threshold}% से ज़्यादा हैं."
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} के {intersecting_tri_face_percent}% चेहरे आपस में इंटरसेक्ट हो रहे हैं, जो तय सीमा {threshold}% से ज़्यादा हैं. विज़ुअलाइज़ेशन प्लग-इन इन चेहरों को लाल रंग से आउटलाइन करता है. उनके वर्टिसेज़ को इस तरह से मूव करें कि सतह अपने ही आर-पार न जाए. केज में, यह आम तौर पर वह जगह होती है, जहाँ उसका कोई हिस्सा मुड़कर अपने ही ऊपर आ जाता है."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} में {uv_outside_bound_vert_percent}% UV वर्टिसेज़ हैं, जो [0,1] की सीमा से बाहर हैं."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName} में {similar_vertex_percent}% मिलते-जुलते वर्टिसेज़ हैं, जो तय सीमा {threshold}% से ज़्यादा हैं."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,'{PartName}' में ऐक्सेसरी अटैचमेंट '{AttachmentName}' को मेश की सतह के पास रखना चाहिए. मौजूदा पोज़िशन [{CurrentPosition}] मान्य क्षेत्र से बाहर है. इसे [{ClosestValidPosition}] के करीब लाएँ.
@@ -832,11 +835,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart} को {uppe
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,FaceControls पर InternalOverrideFACSData प्रॉपर्टी अपलोड के समय खाली होनी चाहिए.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,बेस चेहरे में आँखों के ज़रूरी फ़ीचर्स मौजूद नहीं हैं. बेस चेहरे में आँखें जोड़कर फिर से कोशिश करें.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,"बेस चेहरे में मुँह ज़रूरी है, लेकिन वह मौजूद नहीं है. बेस चेहरे में मुँह जोड़कर फिर से कोशिश करें."
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,"खुशी का एक्सप्रेशन नहीं पहचाना जा सका. मुँह के केज या खुशी वाले FACS पोज़ में बदलाव करें, ताकि प्रोजेक्ट किया गया मुँह का मेश उम्मीद के मुताबिक मुड़ सके."
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,"खुशी का एक्सप्रेशन नहीं पहचाना जा सका. मुँह के केज (विज़ुअलाइज़ेशन प्लग-इन में मौजूद हरे डॉट्स) या खुशी वाले FACS पोज़ में बदलाव करें, ताकि प्रोजेक्ट किया गया मुँह का मेश उम्मीद के मुताबिक मुड़ सके."
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,स्क्रीन पर मौजूद बाईं आँख (विज़ुअलाइज़ेशन प्लग-इन में सिर की बाईं ओर लाल डॉट्स) ठीक से बंद नहीं हो रही है. दाईं आँख के FACS कंट्रोल और संबंधित केज को चेक करें.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"मुँह खोलने का एक्सप्रेशन नहीं पहचाना जा सका. मुँह के केज या मुँह खोलने वाले FACS पोज़ में बदलाव करें, ताकि प्रोजेक्ट किया गया मुँह का मेश उम्मीद के मुताबिक मुड़ सके."
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"मुँह खोलने का एक्सप्रेशन नहीं पहचाना जा सका. मुँह के केज (विज़ुअलाइज़ेशन प्लग-इन में मौजूद हरे डॉट्स) या मुँह खोलने वाले FACS पोज़ में बदलाव करें, ताकि प्रोजेक्ट किया गया मुँह का मेश उम्मीद के मुताबिक मुड़ सके."
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,स्क्रीन पर मौजूद दाईं आँख (विज़ुअलाइज़ेशन प्लग-इन में सिर की दाईं ओर मौजूद नीले डॉट्स) ठीक से बंद नहीं हो रही है. बाईं आँख के FACS कंट्रोल और संबंधित केज को चेक करें.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"उदासी का एक्सप्रेशन नहीं पहचाना जा सका. मुँह के केज या उदासी वाले FACS पोज़ में बदलाव करें, ताकि प्रोजेक्ट किया गया मुँह का मेश उम्मीद के मुताबिक मुड़ सके."
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"उदासी का एक्सप्रेशन नहीं पहचाना जा सका. मुँह के केज (विज़ुअलाइज़ेशन प्लग-इन में मौजूद हरे डॉट्स) या उदासी वाले FACS पोज़ में बदलाव करें, ताकि प्रोजेक्ट किया गया मुँह का मेश उम्मीद के मुताबिक मुड़ सके."
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,"FACs को आपके सिर को {modPercent}% तक फैलाते हुए पाया गया, लेकिन सिर में बदलाव करना 'चेहरे के ऐनिमेशन के लिए मार्केटप्लेस पॉलिसी' के खिलाफ़ है."
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"डायनैमिक हेड में ज़्यादा-से-ज़्यादा {maxFacsJointCount} FACS जॉइंट हो सकते हैं, लेकिन इस हेड में {actualJointCount} हैं. कृपया FACS जॉइंट की संख्या कम करके फिर से कोशिश करें."
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,"FACs को आपके सिर को {modPercent}% तक सिकोड़ते हुए पाया गया, लेकिन सिर में बदलाव करना 'चेहरे के ऐनिमेशन के लिए मार्केटप्लेस पॉलिसी' के खिलाफ़ है."
@@ -892,12 +895,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,"'{fullName}' मे�
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,{instanceName} के ColorMap में {assetTypeName} ऐसेट टाइप के लिए प्रतिबंधित UV एरिया [{minBound}] और [{maxBound}] के बीच आर-पार न देखे जा सकने वाले पिक्सेल पाए गए.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,"{instanceName} के ColorMap का आर-पास नहीं दिखने वाला एरिया, {assetTypeName} ऐसेट टाइप के लिए तय अनुमत UV एरिया [{minBound}] और [{maxBound}] के अंदर नहीं है."
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,नीचे दिए गए इंस्टैंस में एक अमान्य मटीरियल है : {InstanceNameList}. सिर्फ़ इन मटीरियल की परमिशन है : {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"बॉडी केज, बॉडी मेश के साथ इंटरसेक्ट कर रहा है. बॉडी केज के {negtiveSDFPercent}% वर्टिसेस, बॉडी मेश के अंदर हैं."
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"बॉडी केज, बॉडी मेश को इंटरसेक्ट कर रहा है. बॉडी केज के {negtiveSDFPercent}% वर्टिसेज़, बॉडी मेश के अंदर हैं. इन वर्टिसेज़ को बाहर की ओर इस तरह से मूव करें कि वे माँसपेशियों जैसी जोड़ी गई अतिरिक्त बारीकियों सहित मेश के ठीक बाहर रहें."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"बॉडी केज, बॉडी मेश से बहुत दूर है. बॉडी केज और मेश के बीच की अधिकतम दूरी {max_sdf} है, जो {max_sdf_threshold} की अधिकतम सीमा से ज़्यादा है"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,"हेड केज, हेड मेश के साथ इंटरसेक्ट कर रहा है. हेड केज के {negtiveSDFPercent}% वर्टिसेस, हेड मेश के अंदर हैं."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,"हेड केज, हेड मेश से बहुत दूर है. हेड केज और मेश के बीच की अधिकतम दूरी {max_sdf} है, जो {max_sdf_threshold} की अधिकतम सीमा से ज़्यादा है"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,"बाहरी केज, रेंडर मेश के साथ इंटरसेक्ट कर रहा है. बाहरी केज के {negtiveSDFPercent}% वर्टिसेस, रेंडर मेश के अंदर हैं."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"बाहरी केज, रेंडर मेश से बहुत दूर है. बाहरी केज और मेश के बीच की अधिकतम दूरी {max_sdf} है, जो कि {max_sdf_threshold} की अधिकतम सीमा से ज़्यादा है"
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,"बाहरी केज के बदले गए वर्टिसेज़ का {outer_cage_face_irrelevant_percent}% हिस्सा ऐक्सेसरीज़ को कवर नहीं करता. पक्का करें कि बाहरी केज को सिर्फ़ ज़रूरत पड़ने पर ही मूव किया जाए. इसे ठीक करने के लिए, ऐक्सेसरीज़ से दूर मौजूद बाहरी केज के वर्टिसेज़ को वापस ठीक उसी जगह पर ले जाएँ, जहाँ अंदर वाले केज के वर्टिसेज़ हैं. आम तौर पर आपको ऐक्सेसरी को बदलने की ज़रूरत नहीं होती. विज़ुअलाइज़ेशन प्लग-इन उन केज फ़ेस को लाल रंग से आउटलाइन करता है, जो ऐक्सेसरी को कवर नहीं करते."
 Common.UGCValidation.ErrorLabel.MeasureCageUV,"केज {cage_name} में {incorrect_uv_count} ऐसी UV वैल्यू हैं, जो गलत हैं या टेम्पलेट से संबंधित नहीं हैं. कृपया केज UV को सही करें."
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,"ऐक्सेसरी के {mesh_outside_outer_cage_percent}% मेश वर्टिसेस, उसके बाहरी केज के बाहर हैं. एडजस्टमेंट करें, जिससे कि ऐक्सेसरी का ज़्यादा-से-ज़्यादा हिस्सा केज के बीच रहे."
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName} का आकार अधिकतम अनुमत बाउंडिंग साइज़ से बड़ा है. {assetTypeName} टाइप के लिए अधिकतम अनुमत साइज़ [{maxSizeX},{maxSizeY}, {maxSizeZ}] है."
@@ -927,7 +931,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName} का �
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName} '{InstancePath}' में अमान्य प्रॉपर्टी हैं : {ProblematicProperties}. दिखाई गई बाइट लिमिट पार हो गई है (0 की लिमिट का मतलब है कि प्रॉपर्टी खाली होनी चाहिए); किसी भी अन्य प्रॉपर्टी में NaN/Inf वैल्यू हैं या वह अपनी डिफ़ॉल्ट साइज़ लिमिट से ज़्यादा है.
 Common.UGCValidation.ErrorLabel.PropertyNotFound,"प्रॉपर्टी '{PropertyName}', '{InstancePath}' पर नहीं मिली."
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,'{InstancePath}' पर प्रॉपर्टी '{PropertyName}' अमान्य है. इसकी वैल्यू {ComparisonMethod} {ExpectedValue} होनी चाहिए थी.
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"रेंडर किए गए ऐनिमेशन में एक या एक से ज़्यादा ज़रूरी फ़ेशियल एक्सप्रेशन (आँख बंद, मुँह खुला, खुश, उदास) मौजूद नहीं हैं."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"रेंडर किए गए ऐनिमेशन में चेहरे के एक या एक से ज़्यादा ज़रूरी एक्सप्रेशन (आँख बंद, मुँह खुला, खुश, उदास) मौजूद नहीं हैं. विज़ुअलाइज़ेशन प्लग-इन में, लाल और नीले डॉट्स स्क्रीन पर मौजूद बाईं और दाईं आँख को दिखाते हैं और हरे डॉट्स मुँह को दिखाते हैं."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,"'{PartName}' में रिग अटैचमेंट '{AttachmentName}' को जॉइंट की उस सीमा के पास रखना चाहिए, जहाँ यह बॉडी पार्ट आस-पास मौजूद किसी दूसरे पार्ट से जुड़ता है. मौजूदा पोज़िशन [{CurrentPosition}] कनेक्शन प्लेन से बहुत दूर है. इसे [{ClosestValidPosition}] के करीब लाएँ."
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,SurfaceAppearance '{FullName}' के लिए टेक्स्चर '{FieldName}' को लोड नहीं किया जा सका. पक्का करें कि टेक्स्चर मौजूद है और फिर दोबारा कोशिश करें.
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance ({FullName}) में अमान्य AlphaMode है. Enum.AlphaMode.Overlay की उम्मीद थी.
@@ -2097,6 +2101,7 @@ Feature.Avatar.Label.HeadSize,सिर का साइज़
 Feature.Avatar.Label.Heads,
 Feature.Avatar.Label.Idle,Idle
 Feature.Avatar.Label.IdleAnimations,Idle ऐनिमेशन
+Feature.Avatar.Label.InspiredByRecentPurchases,आपकी हाल की खरीदारियों के आधार पर
 Feature.Avatar.Label.Jacket,जैकेट
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,Jump
@@ -2282,7 +2287,10 @@ Feature.Avatar.Message.LCSortUnequipBody,क्या आपको आइटम 
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,लेयर वाला कोई मेकअप आइटम नहीं लगाया गया है. एडिट करने के लिए आइटम लगाएँ.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,आपने अपने एडजस्टमेंट्स लागू नहीं किए हैं. क्या आपको वाकई इसे छोड़ना है?
 Feature.Avatar.Message.LeavingComposerWithoutSave,"अगर आप अभी पेज छोड़ दें, तो आपने जो बदलाव किए हैं वे सेव नहीं होंगे."
+Feature.Avatar.Message.LookApiAvatarHashModerated,इस आउटफ़िट को मॉडरेट कर दिया गया है.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,आपके पास सिर्फ़ एक emote और एक बैकग्राउंड चुनने का विकल्प है.
+Feature.Avatar.Message.LookApiInvalidOutfit,इस आउटफ़िट को Moments पर अपलोड नहीं किया जा सकता.
+Feature.Avatar.Message.LookApiInvalidOwnership,इस आउटफ़िट के सभी आइटम आपके नहीं हैं.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,आपके अवतार में मौजूद एक या एक से ज़्यादा आइटम सभी के लिए उपलब्ध नहीं हैं.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,"चुने गए बैकग्राउंड का इस्तेमाल करने के लिए, आपके पास Roblox Plus का सब्सक्रिप्शन होना चाहिए."
 Feature.Avatar.Message.LookApiUnownedBackground,चुना गया बैकग्राउंड आपका नहीं है.
@@ -2568,6 +2576,7 @@ Feature.Build.Content.NewGame,नया गेम
 Feature.Build.CreateDeveloperProductDraft,मेरे गेम के लिए डेवलपर प्रॉडक्ट बनाने में मेरी मदद करें.
 Feature.Build.CreatePassDraft,मेरे गेम के लिए पास क्रिएट करने में मेरी मदद करें.
 Feature.Build.CreateSubscriptionDraft,मेरे गेम के लिए सब्सक्रिप्शन क्रिएट करने में मेरी मदद करें.
+Feature.Build.Description.AcceptSuggestedRating,"अपने गेम की रेटिंग अपडेट करने के लिए इसे स्वीकार करें. ऐसा न करने पर, इस पर 'कॉन्टेंट अलग हो सकता है' दिखता रहेगा."
 Feature.Build.Description.ActivateDeveloperProduct,डेवलपर प्रॉडक्ट {PRODUCT_ID} को खरीदने के लिए उपलब्ध कराएँ.
 Feature.Build.Description.ActivateGamePass,गेम पास {PRODUCT_ID} को खरीदने के लिए उपलब्ध कराएँ.
 Feature.Build.Description.ActivateSubscription,सब्सक्रिप्शन {PRODUCT_ID} को खरीदने के लिए उपलब्ध कराएँ.
@@ -2639,6 +2648,7 @@ Feature.Build.Description.ShareLatest,शेयर करें कि आपक
 Feature.Build.Description.ShopButton,अपने गेम में 'खरीदें' बटन दिखाएँ
 Feature.Build.Description.ShortAdCampaign,यह जानने का तेज़ तरीका कि लोग आपके गेम के बारे में क्या सोचते हैं.
 Feature.Build.Description.StopBuild,"'बिल्ड' अभी भी काम कर रहा है. इसे अभी रोकने पर, आपको अपनी रिक्वेस्ट फिर से भेजनी होगी."
+Feature.Build.Description.SuggestedRatingContent,"आपके गेम पब्लिश करने पर, ज़रूरत होने पर हम आपके गेम के लिए एक रेटिंग सुझाएँगे. आपके पास रेटिंग से जुड़े सवालों के जवाब खुद से भी देने का विकल्प होगा."
 Feature.Build.Description.UpdateDeveloperProduct,डेवलपर प्रॉडक्ट {PRODUCT_ID} को अपडेट करें.
 Feature.Build.Description.UpdateGamePass,गेम पास {PRODUCT_ID} को अपडेट करें.
 Feature.Build.Description.UpdateSubscription,सब्सक्रिप्शन {PRODUCT_ID} को अपडेट करें.
@@ -2731,6 +2741,7 @@ Feature.Build.Label.GroupGames,ग्रुप गेम्स
 Feature.Build.Label.Groups,
 Feature.Build.Label.Hi,हैलो
 Feature.Build.Label.IconThumbnails,आइकॉन और थंबनेल
+Feature.Build.Label.ImageNumber,इमेज {number}
 Feature.Build.Label.Images2D,2D इमेज
 Feature.Build.Label.InProgress,जारी है
 Feature.Build.Label.InputNeeded,इनपुट चाहिए
@@ -2893,11 +2904,13 @@ Feature.Build.Message.AccountRequirements,"आपका अकाउंट, ब�
 Feature.Build.Message.AccountTooNew,आपका अकाउंट बिल्कुल नया होने की वजह से पब्लिश नहीं किया जा सकता. 2 दिन बाद फिर से कोशिश करें.
 Feature.Build.Message.AdCampaignCreateFailed,हम आपका कैंपेन क्रिएट नहीं कर सके. फिर से कोशिश करें.
 Feature.Build.Message.AdPerformanceLoadFailed,आपके ऐड के रिज़ल्ट लोड नहीं हो सके. कुछ देर बाद फिर से देखें.
+Feature.Build.Message.AdsDataDelayed,डेटा दिखने में 48 घंटे तक की देर हो सकती है.
 Feature.Build.Message.AdsStatsEmpty,"एक ऐड चलाएँ, ताकि ज़्यादा लोग आपका गेम खोज सकें."
 Feature.Build.Message.AdsStatsEmptyFree,"फ़्री ऐड चलाएँ, ताकि ज़्यादा लोग आपका गेम खोज सकें."
 Feature.Build.Message.AllFriendsAdded,आपने अपने सभी फ़्रेंड्स को अर्ली टेस्टर्स के रूप में इनवाइट किया है.
 Feature.Build.Message.AnswerBuildQuestion,नीचे बिल्ड के सवाल का जवाब दें.
 Feature.Build.Message.AssetDetailsUnavailable,विस्तृत जानकारी लोड नहीं हो सकी
+Feature.Build.Message.AttachmentsLoadFailed,कुछ फ़ाइलें लोड नहीं हुईं.
 Feature.Build.Message.AudienceIneligible,इस ऑडियंस के लिए योग्य नहीं है
 Feature.Build.Message.BuildAccountBlocked,बिल्ड अभी आपके अकाउंट के लिए उपलब्ध नहीं है.
 Feature.Build.Message.BuildBusy,बिल्ड व्यस्त है. थोड़ी देर इंतज़ार करें और फिर से कोशिश करें.
@@ -2931,13 +2944,17 @@ Feature.Build.Message.GameSharedWith,गेम इनके साथ शेय�
 Feature.Build.Message.HiDisplayName,"हैलो, {DISPLAY_NAME}"
 Feature.Build.Message.ImageModRejected,कुछ इमेज हमारे नियमों के खिलाफ़ हैं और उन्हें जोड़ा नहीं जा सकता.
 Feature.Build.Message.ImageUploadFailed,आपकी इमेज अपलोड नहीं की जा सकीं. फिर से कोशिश करें.
+Feature.Build.Message.ImageUploadFailedClickRetry,कुछ इमेज अपलोड नहीं हो सकीं. दोबारा कोशिश करने के लिए क्लिक करें.
+Feature.Build.Message.ImageUploadFailedTapRetry,कुछ इमेज अपलोड नहीं हो सकीं. दोबारा कोशिश करने के लिए टैप करें.
 Feature.Build.Message.ImagesTruncated,हमने {count} इमेज जोड़ दी हैं. बाकी इमेज अपने अगले मैसेज में जोड़ें.
 Feature.Build.Message.InvalidMessage,आपके मैसेज में कुछ गड़बड़ी हुई. इसे एडिट करके फिर से कोशिश करें.
 Feature.Build.Message.InvitesLoadFailed,इनवाइट्स लोड नहीं हो सके
 Feature.Build.Message.LimitBelowSpend,आपने आज पहले ही {ALREADY_SPENT} Robux खर्च कर लिए हैं. कम-से-कम उतने के बराबर लिमिट सेट करें.
 Feature.Build.Message.LinkCopied,लिंक को क्लिपबोर्ड पर कॉपी किया गया.
 Feature.Build.Message.LoadingVersions,वर्ज़न हिस्ट्री लोड हो रही है...
-Feature.Build.Message.MakeGamesByChatting,कोई गेम बनाने का आइडिया है? जल्द ही सिर्फ़ चैट करके उसे हकीकत में बदला जा सकेगा.
+Feature.Build.Message.MakeGamesByChatting,"हो सकता है कि आपका अगला पसंदीदा गेम वही हो, जिसे आप खुद बनाएँ."
+Feature.Build.Message.MaxFiles,ज़्यादा-से-ज़्यादा {limit} फ़ाइलें जोड़ी जा सकती हैं. और फ़ाइलें जोड़ने के लिए कोई एक फ़ाइल हटाएँ.
+Feature.Build.Message.MaxImages,ज़्यादा-से-ज़्यादा {limit} इमेज जोड़ी जा सकती हैं. और इमेज जोड़ने के लिए कोई एक इमेज हटाएँ.
 Feature.Build.Message.NoAssetsFound,अभी तक यहाँ कोई ऐसेट नहीं है.
 Feature.Build.Message.NoCapturesAvailable,अभी तक कोई कैप्चर नहीं है
 Feature.Build.Message.NoDescriptionProvided,कोई जानकारी नहीं दी गई.
@@ -2955,6 +2972,7 @@ Feature.Build.Message.PublishExpandAudience,अपनी ऑडियंस ब�
 Feature.Build.Message.PublishNotReverted,आपका पब्लिश रिवर्ट नहीं हुआ. फिर से कोशिश करें.
 Feature.Build.Message.PublishPromotionUpsell,"अपना गेम पब्लिश करने पर आपको बधाई! आपके पास {promotionCount} फ़्री ऐड्स हैं, जिनकी मदद से ज़्यादा लोग इसे खोज सकते हैं."
 Feature.Build.Message.PublishPromotionUpsellSingular,"अपना गेम पब्लिश करने पर आपको बधाई! आपके पास 1 फ़्री ऐड है, जिसकी मदद से ज़्यादा लोग इसे खोज सकते हैं."
+Feature.Build.Message.PublishedSuggestedRatingComing,"गेम पब्लिश हो गया. हम जल्द ही एक रेटिंग का सुझाव देंगे, जिसे आपको रिव्यू करना होगा."
 Feature.Build.Message.QuestionnaireNeeded,"इस गेम को बिल्ड के बाहर एडिट किया गया था. पब्लिश करने के लिए, कॉन्टेंट क्वेश्चनेयर पूरा करें."
 Feature.Build.Message.ReadyToPlay,आपका गेम Roblox पर खेलने के लिए तैयार है!
 Feature.Build.Message.ResetHours,{HOURS} घंटे में रीसेट होगा
@@ -2969,6 +2987,9 @@ Feature.Build.Message.ShareLinkFailed,शेयर लिंक नहीं ब
 Feature.Build.Message.SignedOut,आपको साइन-आउट कर दिया गया है. साइन-इन करके फिर से कोशिश करें.
 Feature.Build.Message.StepForMinutesSeconds,{TITLE} के लिए {MINUTES} मिनट {REM_SECONDS} सेकंड
 Feature.Build.Message.StepForSeconds,{TITLE} के लिए {SECONDS} सेकंड
+Feature.Build.Message.SuggestedRatingFailed,हम आपके गेम की रेटिंग अपडेट नहीं कर सके. दोबारा कोशिश करें.
+Feature.Build.Message.SuggestedRatingNotAllowed,आपके पास इस गेम की रेटिंग बदलने की परमिशन नहीं है.
+Feature.Build.Message.SuggestedRatingOutOfDate,सुझाई गई रेटिंग पुरानी है. नई रेटिंग जानने के लिए अपना गेम देखें.
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS} टास्क पूरे हुए
 Feature.Build.Message.ThinkingSeconds,{SECONDS} सेकंड तक प्रोसेस कर रहा है
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,"इस क्रिएटर का गेम खेलने के लिए, उनके भरोसेमंद दोस्त बनें."
@@ -3044,6 +3065,7 @@ Feature.Build.Title.PushNotifications,पुश नोटिफ़िकेश�
 Feature.Build.Title.RevertLastChange,पिछला बदलाव वापस लेना है?
 Feature.Build.Title.StopBuild,इस रिक्वेस्ट को रोकना है?
 Feature.Build.Title.Subscription,
+Feature.Build.Title.SuggestedRating,सुझाई गई रेटिंग : {displayName}
 Feature.Build.Title.Tasks,टास्क
 Feature.Build.Title.TurnActivity,ऐक्टिविटी
 Feature.Build.Title.UseYourAdCredits,अपने ऐड क्रेडिट इस्तेमाल करें
@@ -3373,6 +3395,7 @@ Feature.Catalog.LabelCollectibles,कलेक्टिबल्स
 Feature.Catalog.LabelContentDeleted,कॉन्टेंट डिलीट किया गया
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,कोई रीसेलर नहीं
+Feature.Catalog.LabelOffSale,ऑफ़सेल
 Feature.Catalog.LabelPants,पैंट्स
 Feature.Catalog.LabelPastDay,पिछला दिन
 Feature.Catalog.LabelPastWeek,पिछला हफ़्ता
@@ -5137,6 +5160,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,स्पैमिंग न
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,गाली-गलौज न करें
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,बहुत ज़्यादा हिंसा न दिखाएँ
 Feature.NotApproved.Title.AvatarBrokeRules,आपके अवतार ने नियमों का उल्लंघन किया है
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,हमारे कम्यूनिटी स्टैंडर्ड्स देखें
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 मिनट
@@ -5272,6 +5296,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,नाम अपडेट किया गया.
+Feature.Profile.Heading.Bio,बायो
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,डिसप्ले नाम अपडेट किया गया
 Feature.Profile.Heading.EditAgedUpDisplayName,नाम एडिट करें

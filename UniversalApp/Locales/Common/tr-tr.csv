@@ -562,6 +562,7 @@ Authentication.SignUp.Label.BirthdayWithAge,Doğum Günü ({yearsOld} yaşında)
 Authentication.SignUp.Label.ConfirmBirthday,Doğum Gününü Onayla
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,Gün
+Authentication.SignUp.Label.DontUseRealName,Gerçek adını kullanma
 Authentication.SignUp.Label.EmailAddress,E-posta Adresi
 Authentication.SignUp.Label.EnterYourEmail,E-posta adresini gir
 Authentication.SignUp.Label.EnterYourParentsEmail,Ebeveyninin e-posta adresini gir
@@ -605,6 +606,7 @@ Authentication.SignUp.Label.SetUpPasskey,Veya bir geçiş anahtarı ayarla
 Authentication.SignUp.Label.SignUp,Kaydol
 Authentication.SignUp.Label.Skip,Atla
 Authentication.SignUp.Label.Use8CharPassword,8 veya daha fazla karakter kullan
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"Yalnızca harfler, sayılar ve _ içeriyor"
 Authentication.SignUp.Label.UsernameError2,3 ila 20 karakter uzunluğunda
 Authentication.SignUp.Label.UsernameError3,Kullanımda değil
@@ -616,7 +618,7 @@ Authentication.SignUp.Label.WhensYourBirthday,
 Authentication.SignUp.Label.Year,Yıl
 Authentication.SignUp.Label.YearsOld,({yearsOld} yaşında)
 Authentication.SignUp.Labely.Boy,
-Authentication.SignUp.Message.Username.NoRealNameUse,Gerçek adını kullanma
+Authentication.SignUp.Message.Username.NoRealNameUse,
 Authentication.SignUp.PasswordErrorLength,8 ila 200 karakter uzunluğunda
 Authentication.SignUp.Response.AgedUpDisplayNameSetFirst,Önce ad ayarlanmalı.
 Authentication.SignUp.Response.BirthdayMustBeSetFirst,Önce doğum günü ayarlanmalı.
@@ -707,6 +709,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Kafa kafesi, kafa 
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,Değiştirilen dış kafes köşelerinin yüzde {irrelevant_percent} kadarı aksesuarı kapsamıyor. Lütfen kafesi aksesuarın şekline daha iyi uyacak şekilde ayarla.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name}, yanlış UV değerleri içeriyor. {incorrect_uv_count} yanlış UV ({unreferenced_vertex_count} referanssız, {non_template_uv_count} şablon dışı, {duplicate_mapping_count} yinelenen eşleme), {unmatched_template_count} eşleşmeyen şablon köşesi."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} için bozuk üçgen oranı yüzde {degenerate_triangle_percent}.
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Dinamik kafada ifade kalitesi sorunları var. Ekranda sol göz (Görselleştirme Eklentisinde kafanın sol tarafındaki kırmızı noktalar) kapalı: {left_eye_close}, ekranda sağ göz (Görselleştirme Eklentisinde kafanın sağ tarafındaki mavi noktalar) kapalı: {right_eye_close}, ağız açık (Görselleştirme Eklentisindeki yeşil noktalar): {mouth_open}, mutlu: {is_happy}, üzgün: {is_sad}. Daha yüksek puan daha iyidir ve {threshold} veya daha düşük bir puan yüklemenin başarısız olmasına neden olur. Göz tamamen kapandığında göz kapanma değeri 1,00, göz hiç hareket etmediğinde ise 0'dır. Negatif bir puan, ifadenin yanlış yönde veya çok fazla hareket ettiği anlamına gelir; örneğin göz daha fazla açılmış veya üst göz kapağı alt göz kapağının çok ötesine geçmiş olabilir. -1,00 puanı, o gözün veya ağzın üst ve alt noktalarının nötr pozda aynı yükseklikte olduğu anlamına da gelebilir, yani ölçülecek bir açıklık yoktur."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Beklenmeyen eklem yapılandırması. Toplam eklem sayısı: {joint_number}, sol el eklemleri: {left_hand_joint_number}, sağ el eklemleri: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,"{partName}, toplam {num_disconnected_components} bileşen içinde {num_small_volume_islands} küçük bağlantısız mesh adasına sahip. Lütfen serbest geometriyi kaldır."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} çok katlı olmayan geometri içeriyor. Lütfen düzlemsel olmayan yüzleri, kendi kendini kesen yüzeyleri veya ikiden fazla yüz tarafından paylaşılan kenarları kontrol et."
@@ -715,7 +718,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,"Mesh köşelerinin
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,"Giriş verileri eksik veya geçersiz olduğundan {measureName} için doğrulama verileri hesaplanamadı. Bu, yükleme işlemini engellemez."
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,{textureName} dokusu düşük karmaşıklığa sahip. Dokuda yeterli ayrıntı veya çeşitlilik olmayabilir.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,{textureName} dokusu düşük bir çözünürlüğe ({texture_width}x{texture_height}) sahip. Daha yüksek çözünürlüklü bir doku kullanmayı düşün.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} için kendi kendini kesen yüz oranı yüzde {intersecting_tri_face_percent} ve bu, yüzde {threshold} olan izin verilen oranı aşıyor."
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} için kendi kendini kesen yüz oranı yüzde {intersecting_tri_face_percent} ve bu, yüzde {threshold} olan izin verilen oranı aşıyor. Görselleştirme Eklentisi bu yüzleri kırmızı renkle gösterir. Yüzeyin artık kendi içinden geçmemesi için köşelerini taşı. Bir kafeste bu, genellikle kafesin kendi üzerine katlandığı bir noktadır."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} için [0,1] sınır değerleri dışındaki UV köşesi oranı yüzde {uv_outside_bound_vert_percent}."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName} için benzer köşe oranı yüzde {similar_vertex_percent} ve bu, yüzde {threshold} olan izin verilen oranı aşıyor."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,"""{PartName}"" içindeki ""{AttachmentName}"" aksesuar eklentisi, mesh yüzeyine yakın yerleştirilmelidir. Mevcut konum [{CurrentPosition}], geçerli bölgenin dışında. [{ClosestValidPosition}] konumuna yaklaştır."
@@ -849,11 +852,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,"{lowerPart}, {upperPart
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,FaceControls'taki InternalOverrideFACSData özelliği yükleme sırasında boş olmalıdır.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,Temel yüzde gerekli göz özellikleri eksik. Temel yüze göz ekleyip tekrar dene.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,Temel yüzde gerekli olan ağız eksik. Temel yüze bir ağız ekleyerek tekrar dene.
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,"Mutluluk ifadesi algılanamıyor. Ağız kafesini veya mutlu ifade Yüz Hareketi Kodlama Sistemini (FACS), ağız için yansıtılan mesh beklendiği gibi deforme olacak şekilde ayarla."
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,"Mutluluk ifadesi algılanamıyor. Ağız kafesini (Görselleştirme Eklentisindeki yeşil noktalar) veya mutlu ifade Yüz Hareketi Kodlama Sistemini (FACS), ağız için yansıtılan mesh beklendiği gibi deforme olacak şekilde ayarla."
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,Ekranda sol göz (Görselleştirme Eklentisinde kafanın sol tarafındaki kırmızı noktalar) yeterince kapanmıyor. Sağ göz Yüz Hareketi Kodlama Sistemi (FACS) denetimlerini ve ilgili kafesi kontrol et.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"Ağız açık ifadesi algılanamıyor. Ağız kafesini veya ağız açık Yüz Hareketi Kodlama Sistemini (FACS), ağız için yansıtılan mesh beklendiği gibi deforme olacak şekilde ayarla."
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"Ağız açık ifadesi algılanamıyor. Ağız kafesini (Görselleştirme Eklentisindeki yeşil noktalar) veya ağız açık Yüz Hareketi Kodlama Sistemini (FACS), ağız için yansıtılan mesh beklendiği gibi deforme olacak şekilde ayarla."
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,Ekranda sağ göz (Görselleştirme Eklentisinde kafanın sağ tarafındaki mavi noktalar) yeterince kapanmıyor. Sol göz Yüz Hareketi Kodlama Sistemi (FACS) denetimlerini ve ilgili kafesi kontrol et.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"Üzüntü ifadesi algılanamıyor. Ağız kafesini veya üzgün ifade Yüz Hareketi Kodlama Sistemini (FACS), ağız için yansıtılan mesh beklendiği gibi deforme olacak şekilde ayarla."
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"Üzüntü ifadesi algılanamıyor. Ağız kafesini (Görselleştirme Eklentisindeki yeşil noktalar) veya üzgün ifade Yüz Hareketi Kodlama Sistemini (FACS), ağız için yansıtılan mesh beklendiği gibi deforme olacak şekilde ayarla."
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,"Yüz Hareketi Kodlama Sistemi'nin (FAC) başını {modPercent}% oranında büyüttüğü tespit edildi oysa başı değiştirmek, yüz animasyonları için pazar yeri politikasına aykırıdır."
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,Dinamik kafalarda en fazla {maxFacsJointCount} Yüz Hareketi Kodlama Sistemi (FACS) eklemi olabilir ancak bu kafada {actualJointCount} eklem var. Lütfen FACS eklemi sayısını azaltıp tekrar dene.
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,"Yüz Hareketi Kodlama Sistemi'nin (FAC) başını {modPercent}% oranında küçülttüğü tespit edildi oysa başı değiştirmek, yüz animasyonları için pazar yeri politikasına aykırıdır."
@@ -909,13 +912,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,"""{fullName}"" içind
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,"{instanceName} için Renk Haritasındaki opak pikseller, {assetTypeName} varlık tipi için [{minBound}]-[{maxBound}] değerlerindeki kısıtlı UV alanında bulundu."
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,"{instanceName} için ColorMap'in opak alanı, {assetTypeName} varlık tipi için izin verilen [{minBound}]-[{maxBound}] değerlerindeki UV alanına denk gelmiyor."
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,Şu durumlarda geçersiz bir malzeme var: {InstanceNameList}. Yalnızca şu malzemelere izin verilir: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"Vücut kafesi, vücut mesh'iyle kesişiyor. Vücut kafesi köşelerinin yüzde {negtiveSDFPercent} kadarı vücut mesh'inin içinde yer alıyor."
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"Vücut kafesi, vücut mesh'iyle kesişiyor. Vücut kafesi köşelerinin yüzde {negtiveSDFPercent} kadarı vücut mesh'inin içinde yer alıyor. Bu kafes köşelerini, kaslar gibi eklenen ayrıntıların da üzerinde olmak üzere mesh'in hemen dışına yerleşene kadar dışarı doğru kaydır."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"Kafa kafesi, gövde mesh'ine çok uzak. Gövde kafesi ile mesh arasındaki maksimum mesafe {max_sdf} olup izin verilen {max_sdf_threshold} eşiğinin üzerinde."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,"Kafa kafesi, kafa mesh'iyle kesişiyor. Kafa kafesi köşelerinin yüzde {negtiveSDFPercent} kadarı kafa mesh'inin içinde."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,"Kafa kafesi, kafa mesh'ine çok uzak. Kafa kafesi ile mesh arasındaki maksimum mesafe {max_sdf} olup izin verilen {max_sdf_threshold} eşiğinin üzerindedir."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,"Dış kafes, görsele dönüştürme mesh'i ile kesişiyor. Dış kafes köşelerinin yüzde {negtiveSDFPercent} kadarı görsele dönüştürme mesh'inin içinde."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"Dış kafes, görsele dönüştürme mesh'ine çok uzak. Dış kafes ile mesh arasındaki maksimum mesafe {max_sdf} olup izin verilen {max_sdf_threshold} eşiğinin üzerinde."
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,Değiştirilen dış kafes köşelerinin yüzde {outer_cage_face_irrelevant_percent} kadarı aksesuarı kapsamıyor. Dış kafesi yalnızca gerektiğinde hareket ettirmeye dikkat et.
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,"Değiştirilen dış kafes köşelerinin yüzde {outer_cage_face_irrelevant_percent} kadarı aksesuarı kapsamıyor. Dış kafesi yalnızca gerektiğinde hareket ettirmeye dikkat et. Bunu düzeltmek için aksesuardan uzakta olan dış kafes köşelerini, iç kafesle tam olarak aynı konumlara geri taşı. Genellikle aksesuarın kendisini değiştirmenize gerek yoktur. Görselleştirme Eklentisi, aksesuarı kapsamayan kafes yüzlerini kırmızı renkle gösterir."
 Common.UGCValidation.ErrorLabel.MeasureCageUV,{cage_name} kafesindeki {incorrect_uv_count} UV değeri yanlış veya şabloba ait değil. Lütfen kafes UV'sini düzelt.
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,Aksesuara ait ağ köşelerinin yüzde {mesh_outside_outer_cage_percent} kadarı dış kafesinin dışında. Aksesuarın daha büyük bir kısmının kafesler arasına yerleştirilmesi için ayarlamalar yap.
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName}, izin verilen maksimum sınırlayıcı boyuttan daha büyük bir boyuta sahip. {assetTypeName} tipi için boyut maksimum [{maxSizeX}, {maxSizeY}, {maxSizeZ}] olabilir."
@@ -945,7 +948,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName}, dünya Z
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,"{ClassName} ""{InstancePath}"" geçersiz özelliklere sahip: {ProblematicProperties}. Gösterilen bayt sınırı aşıldı (0 sınırı, özelliğin boş olması gerektiği anlamına gelir); diğer tüm özellikler NaN/Inf değerleri içeriyor veya varsayılan boyut sınırını aşıyor."
 Common.UGCValidation.ErrorLabel.PropertyNotFound,"""{InstancePath}"" üzerinde ""{PropertyName}"" özelliği bulunamadı."
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,"""{InstancePath}"" üzerindeki ""{PropertyName}"" özelliği geçersiz. {ComparisonMethod} {ExpectedValue} olması bekleniyordu."
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Görsele dönüştürülen animasyonda gerekli yüz ifadelerinden en az biri (göz kapalı, ağız açık, mutlu, üzgün) eksik."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Görsele dönüştürülen animasyonda gerekli yüz ifadelerinden en az biri (göz kapalı, ağız açık, mutlu, üzgün) eksik. Görselleştirme Eklentisinde kırmızı ve mavi noktalar ekranda sol ve sağ gözü, yeşil noktalar ise ağzı işaretler."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,"""{PartName}"" içindeki ""{AttachmentName}"" düzenek eklentisi, bu vücut parçasının bitişik bir parçaya bağlandığı eklem sınırının yakınına yerleştirilmelidir. Mevcut konum [{CurrentPosition}], bağlantı düzleminden çok uzak. [{ClosestValidPosition}] konumuna yaklaştır."
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,"""{FullName}"" SurfaceAppearance için ""{FieldName}"" dokusu yüklenemedi. Dokunun mevcut olduğundan emin ol ve tekrar dene."
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance ({FullName}) geçersiz bir AlphaMode içeriyor. Enum.AlphaMode.Overlay bekleniyordu.
@@ -2073,6 +2076,7 @@ Feature.Avatar.Label.HeadSize,Kafa Boyutu
 Feature.Avatar.Label.Heads,Kafalar
 Feature.Avatar.Label.Idle,Boşta durma
 Feature.Avatar.Label.IdleAnimations,Boşta Durma Animasyonları
+Feature.Avatar.Label.InspiredByRecentPurchases,Son Satın Alımlarından Esinlendi
 Feature.Avatar.Label.Jacket,Ceket
 Feature.Avatar.Label.Jackets,Ceketler
 Feature.Avatar.Label.Jump,Zıplama
@@ -2258,7 +2262,10 @@ Feature.Avatar.Message.LCSortUnequipBody,Bu öğeyi donanmayı bırakmak ister m
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Donanılan Hiç Katmanlı Makyaj Öğesi Yok. Düzenlemek için Öğeyi Donan.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Ayarlaman henüz uygulanmadı. Ayrılmak istediğine emin misin?
 Feature.Avatar.Message.LeavingComposerWithoutSave,Ayrılırsan yaptığın değişiklikler kaydedilmeyecek.
+Feature.Avatar.Message.LookApiAvatarHashModerated,Bu kıyafet denetlenmiştir.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Yalnızca bir ifade ve bir arka plan seçebilirsin.
+Feature.Avatar.Message.LookApiInvalidOutfit,Bu kıyafet Anlar'a yüklenemez.
+Feature.Avatar.Message.LookApiInvalidOwnership,Bu kıyafetteki tüm öğelere sahip değilsin.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Avatarındaki bir veya daha fazla öğe herkese açık değil.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,Seçilen arka planın kullanılabilmesi için Roblox Plus gerekir.
 Feature.Avatar.Message.LookApiUnownedBackground,Seçilen arka plan sana ait değil.
@@ -2544,6 +2551,7 @@ Feature.Build.Content.NewGame,Yeni oyun
 Feature.Build.CreateDeveloperProductDraft,Oyunum için bir geliştirici ürünü oluşturmama yardımcı ol.
 Feature.Build.CreatePassDraft,Oyunum için bir bilet oluşturmama yardımcı ol.
 Feature.Build.CreateSubscriptionDraft,Oyunum için bir abonelik oluşturmama yardımcı ol.
+Feature.Build.Description.AcceptSuggestedRating,"Oyununun yaş sınırlamasını güncellemek için bunu kabul et. Aksi takdirde, ""Düzey değişiklik gösterebilir"" olarak kalacaktır."
 Feature.Build.Description.ActivateDeveloperProduct,{PRODUCT_ID} kimlikli geliştirici ürününü satışa hazır hâle getir.
 Feature.Build.Description.ActivateGamePass,{PRODUCT_ID} kimlikli oyun biletini satışa hazır hâle getir.
 Feature.Build.Description.ActivateSubscription,{PRODUCT_ID} kimlikli aboneliği satışa hazır hâle getir.
@@ -2615,6 +2623,7 @@ Feature.Build.Description.ShareLatest,En son versiyonunda nelerin değiştiğini
 Feature.Build.Description.ShopButton,Oyununda alışveriş düğmesi göster
 Feature.Build.Description.ShortAdCampaign,"İnsanların, oyunun hakkında ne düşündüğünü görmenin hızlı bir yolu."
 Feature.Build.Description.StopBuild,İnşa Et hâlâ çalışıyor. Şimdi son verirsen talebini tekrar göndermen gerekecek.
+Feature.Build.Description.SuggestedRatingContent,"Oyununu yayınladığında, oyunun için ihtiyaç varsa bir yaş sınırlaması önereceğiz. Yaş sınırlaması sorularını kendin de yanıtlayabilirsin."
 Feature.Build.Description.UpdateDeveloperProduct,Geliştirici ürününü ({PRODUCT_ID}) güncelle.
 Feature.Build.Description.UpdateGamePass,{PRODUCT_ID} kimlikli oyun biletini güncelle.
 Feature.Build.Description.UpdateSubscription,{PRODUCT_ID} kimlikli aboneliği güncelle.
@@ -2707,6 +2716,7 @@ Feature.Build.Label.GroupGames,Grup oyunları
 Feature.Build.Label.Groups,Gruplar
 Feature.Build.Label.Hi,Merhaba
 Feature.Build.Label.IconThumbnails,Simge ve küçük resimler
+Feature.Build.Label.ImageNumber,{number}. görsel
 Feature.Build.Label.Images2D,2 boyutlu görseller
 Feature.Build.Label.InProgress,Devam ediyor
 Feature.Build.Label.InputNeeded,Giriş gerekli
@@ -2869,11 +2879,13 @@ Feature.Build.Message.AccountRequirements,"Hesabın, İnşa Et'i kullanma gerekl
 Feature.Build.Message.AccountTooNew,Hesabın yayınlanamayacak kadar yeni. 2 günü doldurduğunda tekrar dene.
 Feature.Build.Message.AdCampaignCreateFailed,Kampanyanı oluşturamadık. Tekrar dene.
 Feature.Build.Message.AdPerformanceLoadFailed,Reklam sonuçların yüklenemedi. Daha sonra tekrar kontrol et.
+Feature.Build.Message.AdsDataDelayed,Veriler 48 saate kadar gecikebilir.
 Feature.Build.Message.AdsStatsEmpty,Daha fazla insanın oyununu bulabilmesi için bir reklam yayınla.
 Feature.Build.Message.AdsStatsEmptyFree,Daha fazla insanın oyununu bulabilmesi için ücretsiz bir reklam yayınla.
 Feature.Build.Message.AllFriendsAdded,Tüm arkadaşlarını erken test kullanıcısı olmaya davet ettin.
 Feature.Build.Message.AnswerBuildQuestion,İnşa Et'in sorusunu aşağıda yanıtla.
 Feature.Build.Message.AssetDetailsUnavailable,Ayrıntılar yüklenemedi
+Feature.Build.Message.AttachmentsLoadFailed,Bazı dosyalar yüklenmedi.
 Feature.Build.Message.AudienceIneligible,Bu kitle için gerekli şartları karşılamıyor
 Feature.Build.Message.BuildAccountBlocked,İnşa Et şu anda hesabında kullanılamıyor.
 Feature.Build.Message.BuildBusy,İnşa Et meşgul. Bir dakika bekle ve tekrar dene.
@@ -2907,13 +2919,17 @@ Feature.Build.Message.GameSharedWith,Oyun {DISPLAY_NAME} ile paylaşıldı
 Feature.Build.Message.HiDisplayName,Merhaba {DISPLAY_NAME}
 Feature.Build.Message.ImageModRejected,Bazı görseller kurallarımıza aykırı ve eklenemiyor.
 Feature.Build.Message.ImageUploadFailed,Görsellerin yüklenemedi. Tekrar dene.
+Feature.Build.Message.ImageUploadFailedClickRetry,Bazı görseller yüklenemedi. Tekrar denemek için tıkla.
+Feature.Build.Message.ImageUploadFailedTapRetry,Bazı görseller yüklenemedi. Tekrar denemek için dokun.
 Feature.Build.Message.ImagesTruncated,{count} görsel ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.InvalidMessage,Mesajınla ilgili bir şeyler yanlış gitti. Düzenle ve tekrar dene.
 Feature.Build.Message.InvitesLoadFailed,Davetler yüklenemedi
 Feature.Build.Message.LimitBelowSpend,Bugün zaten {ALREADY_SPENT} Robux harcadın. En az bu kadar olan bir sınır belirle.
 Feature.Build.Message.LinkCopied,"Bağlantı, panoya kopyalandı."
 Feature.Build.Message.LoadingVersions,Sürüm geçmişi yükleniyor...
-Feature.Build.Message.MakeGamesByChatting,Bir oyun fikrin mi var? Yakında sadece sohbet ederek bunu gerçeğe dönüştürebileceksin.
+Feature.Build.Message.MakeGamesByChatting,Bir sonraki favori oyunun senin yapacağın bir oyun olabilir.
+Feature.Build.Message.MaxFiles,En fazla {limit} dosya ekleyebilirsin. Daha fazla eklemek için birini kaldır.
+Feature.Build.Message.MaxImages,En fazla {limit} görsel ekleyebilirsin. Daha fazla eklemek için birini kaldır.
 Feature.Build.Message.NoAssetsFound,Burada henüz varlık yok.
 Feature.Build.Message.NoCapturesAvailable,Henüz hiçbir şey yakalanmadı
 Feature.Build.Message.NoDescriptionProvided,Açıklama sağlanmadı.
@@ -2931,6 +2947,7 @@ Feature.Build.Message.PublishExpandAudience,Kitleni genişletmek için yayınla
 Feature.Build.Message.PublishNotReverted,Yayınlaman geri döndürülmedi. Tekrar dene.
 Feature.Build.Message.PublishPromotionUpsell,Oyununu yayınladığın için tebrikler! Daha fazla insanın oyununu bulmasına yardımcı olmak için {promotionCount} ücretsiz reklamın var.
 Feature.Build.Message.PublishPromotionUpsellSingular,Oyununu yayınladığın için tebrikler! Daha fazla insanın oyununu bulmasına yardımcı olmak için 1 ücretsiz reklamın var.
+Feature.Build.Message.PublishedSuggestedRatingComing,Oyun yayınlandı. Yakında incelemen için bir yaş sınırlaması önereceğiz.
 Feature.Build.Message.QuestionnaireNeeded,Bu oyun İnşa Et dışında düzenlendi. Yayınlamak için içerik anketini tamamla.
 Feature.Build.Message.ReadyToPlay,Oyunun Roblox'ta oynamaya hazır!
 Feature.Build.Message.ResetHours,{HOURS} saat içinde sıfırlanacak
@@ -2945,6 +2962,9 @@ Feature.Build.Message.ShareLinkFailed,Paylaşım bağlantısı oluşturulamadı.
 Feature.Build.Message.SignedOut,Çıkış yaptın. Giriş yapıp tekrar dene.
 Feature.Build.Message.StepForMinutesSeconds,{MINUTES} dk. {REM_SECONDS} sn. için {TITLE}
 Feature.Build.Message.StepForSeconds,{SECONDS} sn. için {TITLE}
+Feature.Build.Message.SuggestedRatingFailed,Oyununun yaş sınırlamasını güncelleyemedik. Tekrar dene.
+Feature.Build.Message.SuggestedRatingNotAllowed,Bu oyunun yaş sınırlamasını değiştirme iznin yok.
+Feature.Build.Message.SuggestedRatingOutOfDate,Önerilen yaş sınırlaması güncel değil. En son yaş sınırlamasını görmek için oyununu kontrol et.
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS} görev tamamlandı
 Feature.Build.Message.ThinkingSeconds,{SECONDS} saniyedir düşünülüyor
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,Oyununu oynamak için bu yaratıcıyla birbirinizin güvenilir arkadaşı olun.
@@ -3020,6 +3040,7 @@ Feature.Build.Title.PushNotifications,Anlık bildirimler
 Feature.Build.Title.RevertLastChange,Son değişiklik geri alınsın mı?
 Feature.Build.Title.StopBuild,Bu talep durdurulsun mu?
 Feature.Build.Title.Subscription,Abonelik
+Feature.Build.Title.SuggestedRating,Önerilen yaş sınırlaması: {displayName}
 Feature.Build.Title.Tasks,Görevler
 Feature.Build.Title.TurnActivity,Etkinlik
 Feature.Build.Title.UseYourAdCredits,Reklam kredilerini kullan
@@ -3349,6 +3370,7 @@ Feature.Catalog.LabelCollectibles,Toplanabilir Parçalar
 Feature.Catalog.LabelContentDeleted,İçerik Silindi
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Satıcı Yok
+Feature.Catalog.LabelOffSale,Satışa Kapalı
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Geçmiş Gün
 Feature.Catalog.LabelPastWeek,Geçen Hafta
@@ -5113,6 +5135,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,Spam göndermek kurallara ay
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,Küfür yasaktır
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,Aşırı şiddet yasaktır
 Feature.NotApproved.Title.AvatarBrokeRules,Avatarın kuralları ihlal etti
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,Topluluk Standartlarımızı görüntüleyin
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 dakika
@@ -5248,6 +5271,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Ad Güncellendi.
+Feature.Profile.Heading.Bio,Biyografi
 Feature.Profile.Heading.DisplayName,Görünen Ad
 Feature.Profile.Heading.DisplayNameUpdated,Görünen Ad Güncellendi
 Feature.Profile.Heading.EditAgedUpDisplayName,Adı Düzenle

@@ -563,6 +563,7 @@ Authentication.SignUp.Label.BirthdayWithAge,Birthday ({yearsOld} years old)
 Authentication.SignUp.Label.ConfirmBirthday,Confirm Birthday
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,Day
+Authentication.SignUp.Label.DontUseRealName,Don’t use your real name
 Authentication.SignUp.Label.EmailAddress,Email Address
 Authentication.SignUp.Label.EnterYourEmail,Enter your email
 Authentication.SignUp.Label.EnterYourParentsEmail,Enter your parent's email
@@ -606,6 +607,7 @@ Authentication.SignUp.Label.SetUpPasskey,Or set up a passkey
 Authentication.SignUp.Label.SignUp,Sign Up
 Authentication.SignUp.Label.Skip,Skip
 Authentication.SignUp.Label.Use8CharPassword,Use 8 characters or more
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"Contains only letters, numbers, and _"
 Authentication.SignUp.Label.UsernameError2,Is between 3 and 20 characters long
 Authentication.SignUp.Label.UsernameError3,Is not already in use
@@ -2125,6 +2127,7 @@ Feature.Avatar.Label.HeadSize,Head Size
 Feature.Avatar.Label.Heads,Heads
 Feature.Avatar.Label.Idle,Idle
 Feature.Avatar.Label.IdleAnimations,Idle Animations
+Feature.Avatar.Label.InspiredByRecentPurchases,Inspired By Your Recent Purchases
 Feature.Avatar.Label.Jacket,Jacket
 Feature.Avatar.Label.Jackets,Jackets
 Feature.Avatar.Label.Jump,Jump
@@ -2995,7 +2998,7 @@ Feature.Build.Message.PublishExpandAudience,Publish to expand your audience
 Feature.Build.Message.PublishNotReverted,Your publish wasn't reverted. Try again.
 Feature.Build.Message.PublishPromotionUpsell,Congratulations on publishing your game! You have {promotionCount} free ads to help more people find it.
 Feature.Build.Message.PublishPromotionUpsellSingular,Congratulations on publishing your game! You have 1 free ad to help more people find it.
-Feature.Build.Message.PublishedSuggestedRatingComing,Game published. We'll suggest a rating soon for you to review.
+Feature.Build.Message.PublishedSuggestedRatingComing,Game published. We’ll check your rating and let you know if it should change.
 Feature.Build.Message.QuestionnaireNeeded,This game was edited outside of Build. Complete the content questionnaire to publish.
 Feature.Build.Message.ReadyToPlay,Your game is ready to play on Roblox!
 Feature.Build.Message.ResetHours,Resets in {HOURS} hours
@@ -5189,6 +5192,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,Spamming's against the rules
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,No swearing
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,No extreme violence
 Feature.NotApproved.Title.AvatarBrokeRules,Your avatar broke the rules
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,View our Community Standards
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 minutes
@@ -5324,6 +5328,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Name Updated.
+Feature.Profile.Heading.Bio,Bio
 Feature.Profile.Heading.DisplayName,Display Name
 Feature.Profile.Heading.DisplayNameUpdated,Display Name Updated
 Feature.Profile.Heading.EditAgedUpDisplayName,Edit Name

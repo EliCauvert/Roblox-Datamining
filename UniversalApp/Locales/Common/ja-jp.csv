@@ -562,6 +562,7 @@ Authentication.SignUp.Label.BirthdayWithAge,生年月日（{yearsOld} 歳）
 Authentication.SignUp.Label.ConfirmBirthday,生年月日を確認してください
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,日
+Authentication.SignUp.Label.DontUseRealName,本名を使わないでください
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,
 Authentication.SignUp.Label.EnterYourParentsEmail,保護者のメールアドレスを入力
@@ -605,6 +606,7 @@ Authentication.SignUp.Label.SetUpPasskey,またはパスキーを設定
 Authentication.SignUp.Label.SignUp,新規登録
 Authentication.SignUp.Label.Skip,スキップ
 Authentication.SignUp.Label.Use8CharPassword,8文字以上にしてください
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,半角英数字と下線 _ のみ使用可
 Authentication.SignUp.Label.UsernameError2,半角英字3文字以上20文字以内
 Authentication.SignUp.Label.UsernameError3,使われていないユーザーネームであること
@@ -707,6 +709,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,頭のケージが�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,修正されたアウターケージの頂点の{irrelevant_percent}%がアクセサリを覆っていません。アクセサリの形状に合うようにケージを調整してください。
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,{cage_name}のUV値が正しくありません。不適切なUVが{incorrect_uv_count}個（未参照{unreferenced_vertex_count}個、テンプレート非対応{non_template_uv_count}個、重複マッピング{duplicate_mapping_count}個）あり、テンプレートの頂点と不一致のものが{unmatched_template_count}個あります。
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName}には、退化した三角形が{degenerate_triangle_percent}%含まれています。
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,「動く頭」に、表情の品質に関する問題があります。画面上の左目（視覚化プラグインでは頭部の左側にある赤い点）の閉じ具合：{left_eye_close}、画面上の右目（視覚化プラグインでは頭部の右側にある青い点）の閉じ具合：{right_eye_close}、口の開き具合（視覚化プラグインでは緑色の点）：{mouth_open}、喜びの表情：{is_happy}、悲しみの表情：{is_sad}。スコアは高いほど良く、スコアが{threshold}以下の場合、アップロードは失敗します。目が完全に閉じている場合は「目の閉じ具合」が1.00、目が動かない場合は0になります。スコアがマイナスである場合、表情が間違った方向に動いたか、動きすぎたことを意味します。たとえば、目が大きく開いた、または上まぶたが下まぶたを大きく超えた場合などです。スコアが-1.00である場合、ニュートラルなポーズでその目または口の上部と下部の点が同じ高さにあるため、測定できる開口部がないことも考えられます。
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,予期しないジョイント構成です。ジョイント総数：{joint_number}、左手のジョイント：{left_hand_joint_number}、右手のジョイント：{right_hand_joint_number}。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName}には、合計{num_disconnected_components}個のコンポーネントのうち、{num_small_volume_islands}個の小さく分離したメッシュアイランドがあります。浮遊ジオメトリを削除してください。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,{partName}には、非多様体ジオメトリが含まれています。平面でない面、自己交差するサーフェス、または3つ以上の面で共有されているエッジがないか確認してください。
@@ -715,7 +718,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,メッシュの頂�
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,{measureName}の検証データは、入力データが不完全または無効であったため、計算できませんでした。これはアップロードを妨げるものではありません。
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,テクスチャ{textureName}の複雑度が低くなっています。テクスチャのディテールやバリエーションが不足している可能性があります。
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,テクスチャ{textureName}の解像度が低くなっています（{texture_width}x{texture_height}）。より高解像度のテクスチャの使用を検討してください。
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,{partName}には{intersecting_tri_face_percent}%の自己交差面があり、これは許容される{threshold}%を超えています。
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,{partName}には{intersecting_tri_face_percent}%の自己交差面があり、これは許容される{threshold}%を超えています。視覚化プラグインは、これらの面を赤で囲みます。表面が自身を貫通しなくなるように、これらの頂点を移動してください。ケージの場合、通常はケージが折り重なっている部分です。
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName}には、[0,1]の境界外のUV頂点が{uv_outside_bound_vert_percent}%含まれています。"
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,{partName}には{similar_vertex_percent}%の近接頂点があり、これは許容される{threshold}%を超えています。
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,「{PartName}」のアクセサリアタッチメント「{AttachmentName}」は、メッシュの表面の近くに配置する必要があります。現在の位置[{CurrentPosition}]は有効な領域外です。[{ClosestValidPosition}]に近づけてください。
@@ -849,11 +852,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart}は{upperPart
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,アップロード時、FaceControlsのInternalOverrideFACSDataプロパティは空にする必要があります。
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,ベースの顔に必須の目の機能がありません。ベースの顔に目を追加してから、もう一度お試しください。
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,ベースの顔に必須の口がありません。ベースの顔に口を追加してから、もう一度お試しください。
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,喜びの表情を検出できません。投影された口のメッシュが期待どおりに変形するように、口のケージまたは喜びの表情のFACS（表情コーディングシステム）を調整してください。
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,喜びの表情を検出できません。投影された口のメッシュが期待どおりに変形するように、口のケージ（視覚化プラグインで緑色の点）または喜びの表情のFACS（表情コーディングシステム）を調整してください。
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,画面上の左目（視覚化プラグインで頭部の左側にある赤い点）が十分に閉じません。右目のFACS（表情コーディングシステム）操作と対応するケージを確認してください。
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,口を開けた表情を検出できません。投影された口のメッシュが期待どおりに変形するように、口のケージまたは口を開けた表情のFACS（表情コーディングシステム）を調整してください。
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,口を開けた表情を検出できません。投影された口のメッシュが期待どおりに変形するように、口のケージ（視覚化プラグインで緑色の点）または口を開けた表情のFACS（表情コーディングシステム）を調整してください。
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,画面上の右目（視覚化プラグインで頭部の右側にある青い点）が十分に閉じません。左目のFACS（表情コーディングシステム）操作と対応するケージを確認してください。
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,悲しみの表情を検出できません。投影された口のメッシュが期待どおりに変形するように、口のケージまたは悲しみの表情のFACS（表情コーディングシステム）を調整してください。
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,悲しみの表情を検出できません。投影された口のメッシュが期待どおりに変形するように、口のケージ（視覚化プラグインで緑色の点）または悲しい表情のFACS（表情コーディングシステム）を調整してください。
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,頭部を{modPercent}%に拡大するFACS（表情コーディングシステム）が検出されましたが、頭部の変更は表情アニメーションに関するマーケットプレイスのポリシーに違反します。
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,「動く頭」には最大{maxFacsJointCount}個のFACS（表情コーディングシステム）ジョイントを含めることができますが、この頭には{actualJointCount}個含まれています。FACSジョイントの数を減らしてから、もう一度お試しください。
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,頭部を{modPercent}%に縮小するFACS（表情コーディングシステム）が検出されましたが、頭部の変更は表情アニメーションに関するマーケットプレイスのポリシーに違反します。
@@ -909,13 +912,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,「{fullName}」で見
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,{instanceName}のカラーマップの不透明ピクセルが、アセットタイプ{assetTypeName}に対する制限されたUV領域[{minBound}]および[{maxBound}]内で検出されました。
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,{instanceName}のカラーマップの不透明領域は、アセットタイプ{assetTypeName}に対する許容UV領域[{minBound}]および[{maxBound}]内にありません。
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,以下のインスタンスに無効なマテリアルがあります：{InstanceNameList}。次のマテリアルのみが許可されています：{AllowedMaterials}。
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,身体ケージが身体メッシュと交差しています。身体ケージの頂点の{negtiveSDFPercent}%が身体メッシュ内にあります。
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,ボディケージがボディメッシュと交差しています。ボディケージの頂点の{negtiveSDFPercent}%がボディメッシュ内にあります。メッシュのすぐ外側にくるまで、これらのケージ頂点を外側に移動してください。筋肉などの多く追加されたディテールも移動してください。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,ケージが頭部メッシュから離れすぎています。頭部ケージとメッシュの間の最大距離は{max_sdf}であり、許容されるしきい値{max_sdf_threshold}を超えています。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,頭部ケージが頭部メッシュと交差しています。頭部ケージの頂点の {negtiveSDFPercent}%が頭部メッシュ内にあります。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,頭部ケージが頭部メッシュから離れすぎています。頭部ケージとメッシュの間の最大距離は{max_sdf}であり、許容されるしきい値{max_sdf_threshold}を超えています。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,アウターケージがレンダリングメッシュと交差しています。アウターケージの頂点の{negtiveSDFPercent}%がレンダリングメッシュの内側にあります。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,アウターケージがレンダリングメッシュから離れすぎています。アウターケージとメッシュの間の最大距離は{max_sdf}であり、許容されるしきい値{max_sdf_threshold}を超えています。
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,修正されたアウターケージの頂点の{outer_cage_face_irrelevant_percent}%がアクセサリに対応していません。アウターケージは必要な場合にのみ動かすようにしてください。
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,修正されたアウターケージの頂点の{outer_cage_face_irrelevant_percent}%がアクセサリを覆っていません。アウターケージは必要な場合にのみ動かすようにしてください。これを修正するには、アクセサリから離れているアウターケージの頂点を、内側のケージとまったく同じ位置に戻してください。通常、アクセサリ自体を変更する必要はありません。視覚化プラグインは、アクセサリを覆っていないケージの面を赤で囲みます。
 Common.UGCValidation.ErrorLabel.MeasureCageUV,{cage_name}のケージに、正しくないかテンプレートに属さないUV値が{incorrect_uv_count}個あります。ケージのUVを修正してください。
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,アクセサリのメッシュの頂点の{mesh_outside_outer_cage_percent}%が、アウターケージの外側にあります。アクセサリのより多くの部分がケージの間に配置されるように調整してください。
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,{meshName}のサイズが、許可されている最大バウンディングサイズを超えています。タイプ{assetTypeName}の最大サイズは、[{maxSizeX}、{maxSizeY}、{maxSizeZ}]です。
@@ -945,7 +948,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,{assetName}はワー�
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName}「{InstancePath}」に無効なプロパティがあります：{ProblematicProperties}。表示されているバイト数の上限を超えています（上限が0の場合、そのプロパティは空である必要があります）。それ以外のプロパティにはNaN/Inf値が含まれているか、デフォルトのサイズ上限を超えています。
 Common.UGCValidation.ErrorLabel.PropertyNotFound,プロパティ「{PropertyName}」が「{InstancePath}」に見つかりませんでした。
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,「{InstancePath}」のプロパティ「{PropertyName}」が無効です。{ComparisonMethod} {ExpectedValue}の値である必要があります。
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,レンダリングされたアニメーションに、必須の表情（目を閉じた表情、口を開けた表情、喜びの表情、悲しみの表情）の一部または全部がありません。
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,レンダリングされたアニメーションに、必須の表情（目を閉じた表情、口を開けた表情、喜びの表情、悲しみの表情）の一部または全部がありません。視覚化プラグインでは、画面上の左目と右目が赤色と青色の点で、口が緑色の点で示されます。
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,「{PartName}」のリグアタッチメント「{AttachmentName}」は、このボディパーツの隣接パーツに接続するジョイント境界の近くに配置する必要があります。現在の位置[{CurrentPosition}]は接続面から離れすぎています。[{ClosestValidPosition}]に近づけてください。
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,SurfaceAppearance「{FullName}」のテクスチャ「{FieldName}」を読み込めませんでした。テクスチャが存在することを確認してから、もう一度お試しください。
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance（{FullName}）のAlphaModeが無効です。Enum.AlphaMode.Overlayである必要があります。
@@ -2117,6 +2120,7 @@ Feature.Avatar.Label.HeadSize,頭のサイズ
 Feature.Avatar.Label.Heads,
 Feature.Avatar.Label.Idle,待機
 Feature.Avatar.Label.IdleAnimations,待機アニメ
+Feature.Avatar.Label.InspiredByRecentPurchases,最近の購入に基づくおすすめアイテム
 Feature.Avatar.Label.Jacket,ジャケット
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,ジャンプ
@@ -2302,7 +2306,10 @@ Feature.Avatar.Message.LCSortUnequipBody,アイテムの装備を外しますか
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,レイヤードメイクアイテムが装備されていません。アイテムを装備して編集しましょう。
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,調整を適用していません。終了しますか？
 Feature.Avatar.Message.LeavingComposerWithoutSave,終了すると変更内容は保存されません。
+Feature.Avatar.Message.LookApiAvatarHashModerated,このファッションは内容規制されました。
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,選択できるリアクションと背景はそれぞれ1つだけです。
+Feature.Avatar.Message.LookApiInvalidOutfit,この衣装はモーメントにアップロードできません。
+Feature.Avatar.Message.LookApiInvalidOwnership,この衣装の中のアイテムの中に、所有していないものがあります。
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,アバターアイテムのうち1点以上が公開されていません。
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,選択した背景を使用するには、Roblox Plusが必要です。
 Feature.Avatar.Message.LookApiUnownedBackground,選択した背景を所有していません。
@@ -2588,6 +2595,7 @@ Feature.Build.Content.NewGame,新規のゲーム
 Feature.Build.CreateDeveloperProductDraft,ゲームの開発者製品を作成するのを手伝ってください。
 Feature.Build.CreatePassDraft,ゲームのパスを作成するのを手伝ってください。
 Feature.Build.CreateSubscriptionDraft,ゲームの定期購入を作成するのを手伝ってください。
+Feature.Build.Description.AcceptSuggestedRating,ゲームのレーティングを更新するには承認してください。承認しない場合、「コンテンツが異なる場合があります」のままになります。
 Feature.Build.Description.ActivateDeveloperProduct,開発者製品（{PRODUCT_ID}）を購入できるようにします。
 Feature.Build.Description.ActivateGamePass,ゲームパス（{PRODUCT_ID}）を購入できるようにします。
 Feature.Build.Description.ActivateSubscription,定期購入（{PRODUCT_ID}）を購入できるようにします。
@@ -2659,6 +2667,7 @@ Feature.Build.Description.ShareLatest,最新バージョンの変更内容を共
 Feature.Build.Description.ShopButton,ゲームにショップボタンを表示します
 Feature.Build.Description.ShortAdCampaign,ゲームに対する人々の反応を簡単に確認する方法です。
 Feature.Build.Description.StopBuild,ビルドはまだ機能しています。今停止すると、再度リクエストを送信する必要があります。
+Feature.Build.Description.SuggestedRatingContent,ゲームを公開する際、レーティングが必要な場合は推奨レーティングが表示されます。また、レーティングに関する質問にご自身で回答することもできます。
 Feature.Build.Description.UpdateDeveloperProduct,開発者製品{PRODUCT_ID}を更新してください。
 Feature.Build.Description.UpdateGamePass,{PRODUCT_ID}のゲームパスを更新します。
 Feature.Build.Description.UpdateSubscription,{PRODUCT_ID}の定期購入を更新します。
@@ -2751,6 +2760,7 @@ Feature.Build.Label.GroupGames,グループゲーム
 Feature.Build.Label.Groups,
 Feature.Build.Label.Hi,こんにちは
 Feature.Build.Label.IconThumbnails,アイコンとサムネイル
+Feature.Build.Label.ImageNumber,画像{number}
 Feature.Build.Label.Images2D,2D画像
 Feature.Build.Label.InProgress,進行中
 Feature.Build.Label.InputNeeded,入力が必要です
@@ -2913,11 +2923,13 @@ Feature.Build.Message.AccountRequirements,アカウントがビルドを使用�
 Feature.Build.Message.AccountTooNew,お持ちのアカウントは公開するには新しすぎます。2日目になってからもう一度お試しください。
 Feature.Build.Message.AdCampaignCreateFailed,キャンペーンを作成できませんでした。もう一度お試しください。
 Feature.Build.Message.AdPerformanceLoadFailed,広告の結果を読み込めませんでした。後ほどもう一度ご確認ください。
+Feature.Build.Message.AdsDataDelayed,データは最大48時間遅れで反映される場合があります。
 Feature.Build.Message.AdsStatsEmpty,広告を実施して、より多くの人にゲームを見つけてもらいましょう。
 Feature.Build.Message.AdsStatsEmptyFree,無料の広告を実施して、より多くの人にゲームを見つけてもらいましょう。
 Feature.Build.Message.AllFriendsAdded,すべての友達を早期テスターとして招待しました。
 Feature.Build.Message.AnswerBuildQuestion,以下のビルドの質問に答えてください。
 Feature.Build.Message.AssetDetailsUnavailable,詳細を読み込めませんでした
+Feature.Build.Message.AttachmentsLoadFailed,一部のファイルを読み込めませんでした。
 Feature.Build.Message.AudienceIneligible,このオーディエンスの対象外
 Feature.Build.Message.BuildAccountBlocked,現在、お持ちのアカウントではビルドを利用できません。
 Feature.Build.Message.BuildBusy,ビルドがビジー状態です。しばらくしてからもう一度お試しください。
@@ -2951,13 +2963,17 @@ Feature.Build.Message.GameSharedWith,{DISPLAY_NAME}さんとゲームをシェ�
 Feature.Build.Message.HiDisplayName,こんにちは、{DISPLAY_NAME}さん
 Feature.Build.Message.ImageModRejected,一部の画像は当社のルールに違反しているため、追加されません。
 Feature.Build.Message.ImageUploadFailed,画像をアップロードできませんでした。もう一度お試しください。
+Feature.Build.Message.ImageUploadFailedClickRetry,一部の画像をアップロードできませんでした。クリックしてもう一度お試しください。
+Feature.Build.Message.ImageUploadFailedTapRetry,一部の画像をアップロードできませんでした。タップしてもう一度お試しください。
 Feature.Build.Message.ImagesTruncated,{count}枚の画像を追加しました。残りの画像は次のメッセージで追加してください。
 Feature.Build.Message.InvalidMessage,メッセージに問題が発生しました。編集してから、もう一度お試しください。
 Feature.Build.Message.InvitesLoadFailed,招待を読み込めませんでした
 Feature.Build.Message.LimitBelowSpend,今日すでに{ALREADY_SPENT} Robuxを使用しました。それ以上の限度額を設定してください。
 Feature.Build.Message.LinkCopied,リンクをクリップボードにコピーしました。
 Feature.Build.Message.LoadingVersions,バージョン履歴を読み込み中...
-Feature.Build.Message.MakeGamesByChatting,ゲームのアイデアをお持ちですか？もうすぐ、チャットするだけでそれを実現できるようになります。
+Feature.Build.Message.MakeGamesByChatting,次のお気に入りゲームは、あなたが作るゲームかもしれません。
+Feature.Build.Message.MaxFiles,ファイルは{limit}件まで追加できます。さらに追加するには、1つ削除してください。
+Feature.Build.Message.MaxImages,画像は{limit}枚まで追加できます。さらに追加するには、1つ削除してください。
 Feature.Build.Message.NoAssetsFound,ここにはまだアセットがありません。
 Feature.Build.Message.NoCapturesAvailable,まだ切り抜きはありません
 Feature.Build.Message.NoDescriptionProvided,詳細がありません。
@@ -2975,6 +2991,7 @@ Feature.Build.Message.PublishExpandAudience,公開してオーディエンスを
 Feature.Build.Message.PublishNotReverted,公開は元に戻りませんでした。もう一度お試しください。
 Feature.Build.Message.PublishPromotionUpsell,ゲームの公開、おめでとうございます！より多くの人に見つけてもらうために、無料広告を{promotionCount}回ご利用いただけます。
 Feature.Build.Message.PublishPromotionUpsellSingular,ゲームの公開、おめでとうございます！より多くの人に見つけてもらうために、無料広告を1回ご利用いただけます。
+Feature.Build.Message.PublishedSuggestedRatingComing,ゲームが公開されました。まもなく推奨レーティングが表示されますので、ご確認ください。
 Feature.Build.Message.QuestionnaireNeeded,このゲームはビルド外で編集されました。公開するには、コンテンツに関する質問フォームに回答してください。
 Feature.Build.Message.ReadyToPlay,あなたのゲームをRobloxでプレイするための準備完了です！
 Feature.Build.Message.ResetHours,{HOURS}時間後にリセット
@@ -2989,6 +3006,9 @@ Feature.Build.Message.ShareLinkFailed,共有リンクを作成できませんで
 Feature.Build.Message.SignedOut,ログアウトしました。ログインしてもう一度お試しください。
 Feature.Build.Message.StepForMinutesSeconds,{TITLE}：{MINUTES}分{REM_SECONDS}秒
 Feature.Build.Message.StepForSeconds,{TITLE}：{SECONDS}秒
+Feature.Build.Message.SuggestedRatingFailed,ゲームのレーティングを更新できませんでした。もう一度お試しください。
+Feature.Build.Message.SuggestedRatingNotAllowed,このゲームのレーティングを変更する権限がありません。
+Feature.Build.Message.SuggestedRatingOutOfDate,推奨レーティングが古くなっています。ゲームで最新のレーティングを確認してください。
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS}のタスクが完了しました
 Feature.Build.Message.ThinkingSeconds,思考時間{SECONDS}秒
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,このゲームをプレイするには、クリエーターと信頼できる友達になりましょう。
@@ -3064,6 +3084,7 @@ Feature.Build.Title.PushNotifications,プッシュ通知
 Feature.Build.Title.RevertLastChange,最終変更を元に戻しますか？
 Feature.Build.Title.StopBuild,このリクエストを停止しますか？
 Feature.Build.Title.Subscription,
+Feature.Build.Title.SuggestedRating,推奨レーティング：{displayName}
 Feature.Build.Title.Tasks,タスク
 Feature.Build.Title.TurnActivity,アクティビティ
 Feature.Build.Title.UseYourAdCredits,広告クレジットを使用
@@ -3393,6 +3414,7 @@ Feature.Catalog.LabelCollectibles,コレクタブル
 Feature.Catalog.LabelContentDeleted,コンテンツ削除済
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,再販者なし
+Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,昨日
 Feature.Catalog.LabelPastWeek,
@@ -5156,6 +5178,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,迷惑メッセージはル�
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,暴言の禁止
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,過剰な暴力表現の禁止
 Feature.NotApproved.Title.AvatarBrokeRules,あなたのアバターにルール違反がありました
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,Robloxのコミュニティ基準を表示
 Feature.Notifications.Action.PushUpsellAllow,許可する
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15分
@@ -5290,6 +5313,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,名前を更新しました。
+Feature.Profile.Heading.Bio,
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,表示名が更新されました
 Feature.Profile.Heading.EditAgedUpDisplayName,名前を編集

@@ -562,6 +562,7 @@ Authentication.SignUp.Label.BirthdayWithAge,Geburtstag ({yearsOld} Jahre alt)
 Authentication.SignUp.Label.ConfirmBirthday,Geburtstag bestätigen
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,Tag
+Authentication.SignUp.Label.DontUseRealName,Verwende nicht deinen richtigen Namen.
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,Gib deine E-Mail-Adresse ein
 Authentication.SignUp.Label.EnterYourParentsEmail,Gib die E-Mail-Adresse deiner Eltern ein
@@ -605,6 +606,7 @@ Authentication.SignUp.Label.SetUpPasskey,Oder richte einen Passkey ein
 Authentication.SignUp.Label.SignUp,Registrieren
 Authentication.SignUp.Label.Skip,Überspringen
 Authentication.SignUp.Label.Use8CharPassword,Verwende mindestens 8 Zeichen.
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"Enthält nur Buchstaben, Zahlen und _"
 Authentication.SignUp.Label.UsernameError2,Ist zwischen 3 und 20 Zeichen lang
 Authentication.SignUp.Label.UsernameError3,Ist noch nicht im Gebrauch
@@ -2108,6 +2110,7 @@ Feature.Avatar.Label.HeadSize,Kopfgröße
 Feature.Avatar.Label.Heads,Köpfe
 Feature.Avatar.Label.Idle,Untätig
 Feature.Avatar.Label.IdleAnimations,Untätige Animationen
+Feature.Avatar.Label.InspiredByRecentPurchases,Von deinen letzten Käufen inspiriert
 Feature.Avatar.Label.Jacket,Jacke
 Feature.Avatar.Label.Jackets,Jacken
 Feature.Avatar.Label.Jump,Springen
@@ -5166,6 +5169,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,Spam verstößt gegen die Re
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,Keine Schimpfwörter
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,Keine extreme Gewaltdarstellung
 Feature.NotApproved.Title.AvatarBrokeRules,Dein Avatar hat gegen die Regeln verstoßen
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,Community-Regeln ansehen
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 Minuten
@@ -5301,6 +5305,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,Store
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Name aktualisiert.
+Feature.Profile.Heading.Bio,Biografie
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,Anzeigename aktualisiert
 Feature.Profile.Heading.EditAgedUpDisplayName,Namen bearbeiten

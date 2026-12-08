@@ -562,6 +562,7 @@ Authentication.SignUp.Label.BirthdayWithAge,Data urodzenia ({yearsOld} lat)
 Authentication.SignUp.Label.ConfirmBirthday,Potwierdź datę urodzenia
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,Dzień
+Authentication.SignUp.Label.DontUseRealName,Nie używaj swojego prawdziwego imienia ani nazwiska
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,Wprowadź swój adres e-mail
 Authentication.SignUp.Label.EnterYourParentsEmail,Wprowadź adres e-mail rodzica
@@ -605,6 +606,7 @@ Authentication.SignUp.Label.SetUpPasskey,Lub skonfiguruj klucz dostępu
 Authentication.SignUp.Label.SignUp,Zarejestruj się
 Authentication.SignUp.Label.Skip,Pomiń
 Authentication.SignUp.Label.Use8CharPassword,Użyj co najmniej 8 znaków
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"Zawiera tylko liczby, cyfry i znak _"
 Authentication.SignUp.Label.UsernameError2,Zawiera od 3 do 20 znaków
 Authentication.SignUp.Label.UsernameError3,Jeszcze nie jest w użyciu
@@ -2117,6 +2119,7 @@ Feature.Avatar.Label.HeadSize,Wielkość głowy
 Feature.Avatar.Label.Heads,Głowy
 Feature.Avatar.Label.Idle,Bezczynność
 Feature.Avatar.Label.IdleAnimations,Animacje – bezczynność
+Feature.Avatar.Label.InspiredByRecentPurchases,Inspirowane Twoimi ostatnimi zakupami
 Feature.Avatar.Label.Jacket,Kurtka
 Feature.Avatar.Label.Jackets,Kurtki
 Feature.Avatar.Label.Jump,Skok
@@ -2302,7 +2305,10 @@ Feature.Avatar.Message.LCSortUnequipBody,Czy chcesz zdjąć przedmiot?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,"Nie założono żadnych elementów warstwowego makijażu. Załóż element, aby go edytować."
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Nie zastosowano modyfikacji. Czy na pewno chcesz wyjść?
 Feature.Avatar.Message.LeavingComposerWithoutSave,"Wprowadzone zmiany nie zostaną zapisane, jeśli stąd wyjdziesz."
+Feature.Avatar.Message.LookApiAvatarHashModerated,Ten strój został poddany moderacji.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Możesz wybrać tylko jedną emotkę i jedno tło.
+Feature.Avatar.Message.LookApiInvalidOutfit,Tego stroju nie można przesłać do Momentów.
+Feature.Avatar.Message.LookApiInvalidOwnership,Nie posiadasz wszystkich przedmiotów użytych w tym stroju.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Co najmniej jeden przedmiot w Twoim awatarze nie jest publicznie dostępny.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,"Aby skorzystać z wybranego tła, wymagana jest subskrypcja Roblox Plus."
 Feature.Avatar.Message.LookApiUnownedBackground,Nie masz wybranego tła.
@@ -3393,6 +3399,7 @@ Feature.Catalog.LabelCollectibles,Przedmioty kolekcjonerskie
 Feature.Catalog.LabelContentDeleted,Zawartość usunięta
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Bez odsprzedawców
+Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Ostatni dzień
 Feature.Catalog.LabelPastWeek,Ostatni tydzień
@@ -5157,6 +5164,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,Spamowanie jest niezgodne z 
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,Zakaz przeklinania
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,Zakaz skrajnej przemocy
 Feature.NotApproved.Title.AvatarBrokeRules,Twój awatar naruszył zasady
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,Zobacz nasze standardy społeczności
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 min
@@ -5292,6 +5300,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Zaktualizowano nazwę.
+Feature.Profile.Heading.Bio,Bio
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,Zaktualizowano nazwę wyświetlaną
 Feature.Profile.Heading.EditAgedUpDisplayName,Edycja nazwy
