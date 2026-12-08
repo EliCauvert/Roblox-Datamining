@@ -1806,6 +1806,7 @@ Feature.Avatar.Label.HeadSize,Wielkość głowy
 Feature.Avatar.Label.Heads,Głowy
 Feature.Avatar.Label.Idle,Bezczynność
 Feature.Avatar.Label.IdleAnimations,Animacje – bezczynność
+Feature.Avatar.Label.InspiredByRecentPurchases,Inspirowane Twoimi ostatnimi zakupami
 Feature.Avatar.Label.Jacket,Kurtka
 Feature.Avatar.Label.Jackets,Kurtki
 Feature.Avatar.Label.Jump,
@@ -1991,7 +1992,10 @@ Feature.Avatar.Message.LCSortUnequipBody,Czy chcesz zdjąć przedmiot?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,"Nie założono żadnych elementów warstwowego makijażu. Załóż element, aby go edytować."
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Nie zastosowano modyfikacji. Czy na pewno chcesz wyjść?
 Feature.Avatar.Message.LeavingComposerWithoutSave,"Wprowadzone zmiany nie zostaną zapisane, jeśli stąd wyjdziesz."
+Feature.Avatar.Message.LookApiAvatarHashModerated,Ten strój został poddany moderacji.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Możesz wybrać tylko jedną emotkę i jedno tło.
+Feature.Avatar.Message.LookApiInvalidOutfit,Tego stroju nie można przesłać do Momentów.
+Feature.Avatar.Message.LookApiInvalidOwnership,Nie posiadasz wszystkich przedmiotów użytych w tym stroju.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Co najmniej jeden przedmiot w Twoim awatarze nie jest publicznie dostępny.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,"Aby skorzystać z wybranego tła, wymagana jest subskrypcja Roblox Plus."
 Feature.Avatar.Message.LookApiUnownedBackground,Nie masz wybranego tła.
@@ -3166,6 +3170,7 @@ Feature.Catalog.LabelCollectibles,Przedmioty kolekcjonerskie
 Feature.Catalog.LabelContentDeleted,Zawartość usunięta
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Bez odsprzedawców
+Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Ostatni dzień
 Feature.Catalog.LabelPastWeek,Ostatni tydzień
@@ -4454,6 +4459,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Zaktualizowano nazwę.
+Feature.Profile.Heading.Bio,Bio
 Feature.Profile.Heading.DisplayName,Nazwa wyświetlana
 Feature.Profile.Heading.DisplayNameUpdated,Zaktualizowano nazwę wyświetlaną
 Feature.Profile.Heading.EditAgedUpDisplayName,Edycja nazwy
@@ -5534,6 +5540,7 @@ InGame.ConnectionError.RemoteAttestationGeneralFailure,"Roblox nie był w stanie
 InGame.ConnectionError.RemoteAttestationOSOutOfDate,"Ta gra wymaga aktualnej instalacji Androida. Sprawdź, czy Twój system operacyjny jest aktualny."
 InGame.ConnectionError.RemoteAttestationTimeout,Roblox nie mógł zweryfikować integralności aplikacji z powodu problemu z siecią. Połącz się ponownie.
 InGame.ConnectionError.RemoteAttestationUnsupported,Ta gra ma dodatkowe wymagania dotyczące bezpieczeństwa sprzętu. Uruchom Robloxa na obsługiwanym urządzeniu.
+InGame.ConnectionError.ServerOutOfMemory,Nastąpiło rozłączenie z projektem. Serwer wyczerpał dostępną pamięć i został wyłączony.
 InGame.ConnectionError.ServerShutdown,Nastąpiło rozłączenie z projektem. Serwer został wyłączony.
 InGame.ConnectionError.TeleportErrors,Teleportacja nie powiodła się z powodu nieoczekiwanego błędu. Spróbuj się teleportować ponownie.
 InGame.ConnectionError.TeleportFailure,

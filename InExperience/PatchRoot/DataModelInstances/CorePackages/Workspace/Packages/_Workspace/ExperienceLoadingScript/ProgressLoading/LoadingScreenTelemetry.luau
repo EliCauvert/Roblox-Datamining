@@ -1,1 +1,1 @@
-﻿return require(script.Parent.Parent.Parent.Parent._Index.ProgressLoading.ProgressLoading.LoadingScreenTelemetry)
+﻿return require(script.Parent.Parent.Parent.Parent._Workspace.ProgressLoading.ProgressLoading.LoadingScreenTelemetry)

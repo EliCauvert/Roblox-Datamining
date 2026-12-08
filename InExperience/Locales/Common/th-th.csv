@@ -185,6 +185,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,Cage ของศ�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,จุดยอดของ Outer Cage ที่ปรับแก้แล้วจำนวน {irrelevant_percent}% ไม่ได้ครอบคลุมไอเท็มเสริม โปรดปรับ Cage ให้พอดีกับรูปทรงของไอเท็มเสริมมากขึ้น
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} มีค่า UV ที่ไม่ถูกต้อง โดยมีค่า UV ที่ไม่ถูกต้อง {incorrect_uv_count} รายการ (ไม่มีการอ้างอิง {unreferenced_vertex_count} รายการ, ไม่ตรงกับแม่แบบ {non_template_uv_count} รายการ, แมปซ้ำ {duplicate_mapping_count} รายการ) และมีจุดยอดของแม่แบบที่ไม่ตรงกัน {unmatched_template_count} รายการ"
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} มีสามเหลี่ยมเสื่อมสภาพ {degenerate_triangle_percent}%
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"ศีรษะแบบเคลื่อนไหวมีปัญหาด้านคุณภาพการแสดงสีหน้า การปิดตาซ้ายบนหน้าจอ (จุดสีแดงที่ด้านซ้ายของศีรษะในปลั๊กอินการแสดงภาพ): {left_eye_close}, การปิดตาขวาบนหน้าจอ (จุดสีน้ำเงินที่ด้านขวาของศีรษะในปลั๊กอินการแสดงภาพ): {right_eye_close}, อ้าปาก (จุดสีเขียวในปลั๊กอินการแสดงภาพ): {mouth_open}, ดีใจ: {is_happy}, เศร้า: {is_sad} ยิ่งมีค่าสูงยิ่งดี และคะแนน {threshold} หรือน้อยกว่านั้นจะอัปโหลดไม่สำเร็จ การปิดตาจะมีค่าเท่ากับ 1.00 เมื่อตาปิดสนิท และเท่ากับ 0 เมื่อตาไม่ขยับ คะแนนติดลบหมายความว่าการแสดงอารมณ์เคลื่อนไหวผิดทางหรือไกลเกินไป เช่น ดวงตาเบิกกว้างขึ้น หรือเปลือกตาบนเคลื่อนผ่านเปลือกตาล่างไปไกลเกินไป คะแนน -1.00 ยังอาจหมายความว่าจุดด้านบนและด้านล่างของดวงตาหรือปากนั้นอยู่สูงเท่ากันในท่าทางปกติ จึงไม่มีการเปิดให้วัดได้"
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"การกำหนดค่าข้อต่อผิดปกติ จำนวนข้อต่อทั้งหมด:{joint_number}, ข้อต่อมือซ้าย: {left_hand_joint_number}, ข้อต่อมือขวา: {right_hand_joint_number}"
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} มีเมชขนาดเล็กที่ไม่เชื่อมต่อกัน {num_small_volume_islands} ส่วนจากองค์ประกอบทั้งหมด {num_disconnected_components} ส่วน โปรดลบรูปทรงที่ลอยอยู่ออก
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,{partName} มีรูปเรขาคณิตที่ไม่ใช่แมนิโฟลด์ โปรดตรวจสอบผิวหน้าที่ไม่อยู่ในระนาบเดียวกัน พื้นผิวที่ตัดกันเอง หรือขอบที่มีผิวหน้าใช้ร่วมกันมากกว่า 2 ด้าน
@@ -193,7 +194,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,จุดยอด�
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,ไม่สามารถคำนวณข้อมูลการตรวจสอบความถูกต้องสำหรับ {measureName} ได้ เนื่องจากข้อมูลที่ป้อนไม่ครบถ้วนหรือไม่ถูกต้อง แต่ไม่เป็นการบล็อคการอัปโหลดของคุณ
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,พื้นผิว {textureName} มีความซับซ้อนต่ำ จึงอาจมีรายละเอียดหรือความแตกต่างไม่เพียงพอ
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,พื้นผิว {textureName} มีความละเอียดต่ำที่ {texture_width}x{texture_height} ลองใช้พื้นผิวที่มีความละเอียดสูงขึ้น
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,{partName} มีหน้าตัดกันเอง {intersecting_tri_face_percent}% ซึ่งเกินจำนวนที่อนุญาตไว้ที่ {threshold}%
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,{partName} มีหน้าตัดกันเอง {intersecting_tri_face_percent}% ซึ่งเกินจำนวนที่อนุญาตไว้ที่ {threshold}% ปลั๊กอินการแสดงภาพจะแสดงขอบของผิวหน้าเหล่านี้เป็นสีแดง ให้ย้ายจุดยอดของหน้าเหล่านั้นเพื่อให้พื้นผิวไม่ตัดผ่านตัวเองอีกต่อไป โดยปกติแล้วใน Cage จุดนี้จะเป็นจุดที่ Cage พับทับกันเอง
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} มีจุดยอด UV นอกขอบเขต [0,1] {uv_outside_bound_vert_percent}%"
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,{partName} มีจุดตัดที่คล้ายกัน {similar_vertex_percent}% ซึ่งเกินจำนวนที่อนุญาตไว้ที่ {threshold}%
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,ต้องวางจุดเชื่อมต่อไอเท็มเสริม '{AttachmentName}' ใน '{PartName}' ไว้ใกล้ๆ พื้นผิวของเมช ตำแหน่งปัจจุบัน [{CurrentPosition}] อยู่นอกพื้นที่ที่ถูกต้อง โปรดย้ายไปอยู่ใกล้ๆ [{ClosestValidPosition}]
@@ -327,11 +328,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,ไม่สามาร
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,คุณสมบัติ InternalOverrideFACSData บน FaceControls ต้องว่างเปล่าเมื่ออัปโหลด
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,ใบหน้าพื้นฐานไม่มีลักษณะดวงตาที่จำเป็นต้องใช้ เพิ่มตาลงในใบหน้าพื้นฐานแล้วลองอีกครั้ง
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,ใบหน้าพื้นฐานไม่มีปากที่จำเป็นต้องใช้ เพิ่มปากลงในใบหน้าพื้นฐานแล้วลองอีกครั้ง
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,ตรวจไม่พบท่าดีใจ ปรับ Cage สำหรับปากหรือ FACS สำหรับท่าดีใจ เพื่อให้เมชปากที่ฉายเปลี่ยนรูปร่างตามที่คาดไว้
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,ตรวจไม่พบท่าดีใจ ปรับ Cage สำหรับปาก (จุดสีเขียวในปลั๊กอินการแสดงภาพ) หรือ FACS สำหรับท่าทางแสดงความสุข เพื่อให้เมชปากที่ฉายเปลี่ยนรูปร่างตามที่คาดไว้
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,ตาซ้ายบนหน้าจอ (จุดสีแดงที่ด้านซ้ายของศีรษะในปลั๊กอินการแสดงภาพ) ปิดไม่สนิทพอ ตรวจสอบการควบคุม FACS สำหรับตาขวาและ Cage ที่เกี่ยวข้อง
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,ตรวจไม่พบท่าอ้าปาก ปรับ Cage สำหรับปากหรือ FACS สำหรับท่าอ้าปาก เพื่อให้เมชปากที่ฉายเปลี่ยนรูปร่างตามที่คาดไว้
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,ตรวจไม่พบท่าอ้าปาก ปรับ Cage สำหรับปาก (จุดสีเขียวในปลั๊กอินการแสดงภาพ) หรือ FACS สำหรับท่าอ้าปาก เพื่อให้เมชปากที่ฉายเปลี่ยนรูปร่างตามที่คาดไว้
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,ตาขวาบนหน้าจอ (จุดสีฟ้าที่ด้านขวาของศีรษะในปลั๊กอินการแสดงภาพ) ปิดไม่สนิทพอ ตรวจสอบการควบคุม FACS สำหรับตาซ้ายและ Cage ที่เกี่ยวข้อง
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,ตรวจไม่พบท่าเศร้า ปรับ Cage สำหรับปากหรือ FACS สำหรับท่าเศร้า เพื่อให้เมชปากที่ฉายเปลี่ยนรูปร่างตามที่คาดไว้
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,ตรวจไม่พบท่าเศร้า ปรับ Cage สำหรับปาก (จุดสีเขียวในปลั๊กอินการแสดงภาพ) หรือ FACS สำหรับท่าทางแสดงความเศร้า เพื่อให้เมชปากที่ฉายเปลี่ยนรูปร่างตามที่คาดไว้
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,ตรวจพบ FACs ที่ทำให้ศีรษะที่คุณทำให้ใหญ่ขึ้นเป็น {modPercent}% แต่การปรับเปลี่ยนศีรษะนั้นขัดต่อนโยบายของมาร์เก็ตเพลสเกี่ยวกับการเคลื่อนไหวใบหน้า
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,ศีรษะแบบเคลื่อนไหวมีข้อต่อ FACS ได้สูงสุด {maxFacsJointCount} จุด แต่ศีรษะนี้มีข้อต่อ {actualJointCount} จุด โปรดลดจำนวนข้อต่อ FACS แล้วลองอีกครั้ง
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,ตรวจพบ FACs ที่ทำให้ศีรษะที่คุณทำเล็กลงเหลือ {modPercent}% แต่การปรับเปลี่ยนศีรษะนั้นขัดต่อนโยบายของมาร์เก็ตเพลสเกี่ยวกับการเคลื่อนไหวใบหน้า
@@ -387,13 +388,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,ความละเ�
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,พบพิกเซลทึบแสงใน ColorMap สำหรับ {instanceName} ภายในพื้นที่ UV ที่ถูกจำกัดระหว่าง [{minBound}] ถึง [{maxBound}] สำหรับทรัพยากรประเภท {assetTypeName}
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,พื้นที่ทึบแสงของ ColorMap สำหรับ {instanceName} ไม่อยู่ภายในพื้นที่ UV ที่อนุญาตระหว่าง [{minBound}] ถึง [{maxBound}] สำหรับทรัพยากรประเภท {assetTypeName}
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,อินสแตนซ์ต่อไปนี้มีวัสดุที่ไม่ถูกต้อง: {InstanceNameList} อนุญาตให้ใช้วัสดุเหล่านี้เท่านั้น: {AllowedMaterials}
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,Cage ของร่างกายตัดขวางกับเมชของร่างกาย จุดตัดของ Cage ของร่างกาย {negtiveSDFPercent}% อยู่ภายในเมชของร่างกาย
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,Cage ของร่างกายตัดขวางกับเมชของร่างกาย จุดยอดของ Cage ของร่างกาย {negtiveSDFPercent}% อยู่ภายในเมชของร่างกาย เลื่อนจุดยอดของ Cage เหล่านั้นออกไปจนกระทั่งอยู่ด้านนอกเมชพอดี รวมถึงเหนือรายละเอียดที่เพิ่มเข้ามา เช่น กล้ามเนื้อ
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,Cage ของร่างกายอยู่ห่างจากเมชของร่างกายมากเกินไป ระยะห่างสูงสุดระหว่าง Cage ของร่างกายกับเมชคือ {max_sdf} ซึ่งเกินเกณฑ์ {max_sdf_threshold} ที่อนุญาต
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,Cage ของศีรษะตัดขวางกับเมชของศีรษะ จุดตัดของ Cage ของศีรษะ {negtiveSDFPercent}% อยู่ภายในเมชของศีรษะ
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,Cage ของศีรษะอยู่ห่างจากเมชของศีรษะมากเกินไป ระยะห่างสูงสุดระหว่าง Cage ของศีรษะกับเมชคือ {max_sdf} ซึ่งเกินเกณฑ์ {max_sdf_threshold} ที่อนุญาต
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,Cage ด้านนอกตัดขวางกับเมชเรนเดอร์ จุดตัดของ Cage ด้านนอก {negtiveSDFPercent}% อยู่ภายในเมชเรนเดอร์
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,Cage ด้านนอกอยู่ห่างจากเมชเรนเดอร์มากเกินไป ระยะห่างสูงสุดระหว่าง Cage ด้านนอกกับเมชคือ {max_sdf} ซึ่งเกินเกณฑ์ {max_sdf_threshold} ที่อนุญาต
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% ของจุดยอด Cage ด้านนอกที่แก้ไขไม่ครอบคลุมไอเท็มเสริม ตรวจสอบให้แน่ใจว่าคุณกำลังย้าย Cage ด้านนอกเฉพาะจุดที่จำเป็นเท่านั้น
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% ของจุดยอด Cage ด้านนอกที่แก้ไขไม่ครอบคลุมไอเท็มเสริม ตรวจสอบว่าคุณกำลังย้าย Cage ด้านนอกเฉพาะจุดที่จำเป็นเท่านั้น หากต้องการแก้ปัญหานี้ ให้ย้ายจุดยอด Cage ด้านนอกที่อยู่ห่างจากไอเท็มเสริมกลับไปที่ตำแหน่งเดียวกับ Cage ด้านในพอดี โดยปกติแล้ว คุณไม่จำเป็นต้องเปลี่ยนไอเท็มเสริมเอง ปลั๊กอินการแสดงภาพจะแสดงเส้นขอบของหน้า Cage ที่ไม่ครอบคลุมไอเท็มเสริมเป็นสีแดง
 Common.UGCValidation.ErrorLabel.MeasureCageUV,มีค่า UV {incorrect_uv_count} รายการใน Cage {cage_name} ที่ไม่ถูกต้องหรือไม่สอดคล้องกับแม่แบบ โปรดแก้ไขค่า UV ของ Cage
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,{mesh_outside_outer_cage_percent}% ของจุดตัดของเมชสำหรับไอเท็มเสริมอยู่นอก Cage ด้านนอกของไอเท็มเสริมนั้น ปรับให้ไอเท็มเสริมอยู่ระหว่าง Cage มากขึ้น
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName} มีขนาดใหญ่กว่าขนาดขอบเขตสูงสุดที่อนุญาต โดยขนาดสูงสุดสำหรับประเภท {assetTypeName} คือ [{maxSizeX}, {maxSizeY}, {maxSizeZ}]"
@@ -423,7 +424,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName} ชี้
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName} '{InstancePath}' มีคุณสมบัติที่ไม่ถูกต้อง: {ProblematicProperties} เกินขีดจำกัดไบต์ที่แสดง (ขีดจำกัด 0 หมายความว่าคุณสมบัติต้องว่างเปล่า) คุณสมบัติอื่นใดมีค่า NaN/Inf หรือเกินขีดจำกัดขนาดเริ่มต้น
 Common.UGCValidation.ErrorLabel.PropertyNotFound,ไม่พบคุณสมบัติ '{PropertyName}' ใน '{InstancePath}'
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,คุณสมบัติ '{PropertyName}' ใน '{InstancePath}' ไม่ถูกต้อง คาดว่าจะ{ComparisonMethod} {ExpectedValue}
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,แอนิเมชันที่เรนเดอร์ไม่มีการแสดงสีหน้าที่จำเป็นต้องใช้อย่างน้อยหนึ่งอย่าง (ปิดตา อ้าปาก ดีใจ เศร้า)
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,แอนิเมชันที่เรนเดอร์ไม่มีการแสดงสีหน้าที่จำเป็น ซึ่งต้องมีอย่างน้อยหนึ่งท่าทาง (ปิดตา อ้าปาก ดีใจ เศร้า) ในปลั๊กอินการแสดงภาพ จุดสีแดงและสีน้ำเงินจะแสดงตำแหน่งตาซ้ายและตาขวาบนหน้าจอ ส่วนจุดสีเขียวจะแสดงตำแหน่งปาก
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,ต้องวางจุดเชื่อมต่อ Rig '{AttachmentName}' ใน '{PartName}' ใกล้ขอบเขตข้อต่อที่ชิ้นส่วนร่างกายนี้เชื่อมต่อกับส่วนที่อยู่ติดกัน ตำแหน่งปัจจุบัน [{CurrentPosition}] อยู่ห่างจากระนาบการเชื่อมต่อเกินไป โปรดย้ายไปอยู่ใกล้ๆ [{ClosestValidPosition}]
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,โหลดพื้นผิว '{FieldName}' สำหรับ SurfaceAppearance '{FullName}' ไม่สำเร็จ โปรดตรวจสอบให้แน่ใจว่ามีพื้นผิวนั้นอยู่แล้วลองอีกครั้ง
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance ({FullName}) มี AlphaMode ที่ไม่ถูกต้อง คาดว่าจะเป็น Enum.AlphaMode.Overlay
@@ -641,6 +642,7 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,อีกนิดเดี�
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,นี่เป็นโฆษณาตัวอย่าง โฆษณาจริงจะไม่ปรากฏเนื่องจากประสบการณ์ของคุณไม่มีสิทธิ์
 CoreScripts.Ads.Label.SkipAd,ข้ามโฆษณา
 CoreScripts.Ads.Label.SkipIn,ข้ามในอีก {RBX_NUMBER}
+CoreScripts.Ads.Label.SkipToGameIn,ข้ามไปที่เกมในอีก {RBX_NUMBER} วินาที
 CoreScripts.Ads.Label.SponsoredAds,ได้รับการสนับสนุน
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,ประสบการณ์ที่ได้รับการสนับสนุนคือประสบการณ์ที่ชำระเงินโดยครีเอเตอร์ สำหรับผู้ใช้ในสหภาพยุโรป อาจมีการแสดงประสบการณ์เหล่านี้ให้เห็นตามข้อมูลทั่วไปเกี่ยวกับประเภทอุปกรณ์ที่คุณใช้ ตำแหน่งที่ตั้ง และข้อมูลประชากร สำหรับผู้ใช้ที่อยู่นอกสหภาพยุโรป อาจมีการแสดงโฆษณาตามข้อมูลเพิ่มเติมด้วย
 CoreScripts.Ads.Label.Teleporting,กำลังเทเลพอร์ต...
@@ -1789,6 +1791,7 @@ Feature.Avatar.Label.HeadSize,ขนาดของศีรษะ
 Feature.Avatar.Label.Heads,
 Feature.Avatar.Label.Idle,อยู่นิ่ง
 Feature.Avatar.Label.IdleAnimations,แอนิเมชันการอยู่นิ่ง
+Feature.Avatar.Label.InspiredByRecentPurchases,อิงจากการซื้อล่าสุดของคุณ
 Feature.Avatar.Label.Jacket,เสื้อแจ็คเก็ต
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,
@@ -1974,7 +1977,10 @@ Feature.Avatar.Message.LCSortUnequipBody,คุณต้องการถอด
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,ไม่ได้ใส่ไอเท็มแต่งหน้าซ้อนชั้น โปรดใส่ไอเท็มเพื่อเริ่มแก้ไข
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,คุณยังไม่ได้ใช้การปรับแต่งของคุณ คุณแน่ใจหรือไม่ว่าคุณต้องการออก?
 Feature.Avatar.Message.LeavingComposerWithoutSave,การเปลี่ยนแปลงที่คุณดำเนินการจะไม่ได้รับการบันทึกหากคุณออกจากหน้านี้
+Feature.Avatar.Message.LookApiAvatarHashModerated,ชุดนี้ไม่ผ่านเกณฑ์การกลั่นกรอง
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,คุณเลือกได้เพียงท่าทางเดียวและพื้นหลังเดียว
+Feature.Avatar.Message.LookApiInvalidOutfit,ไม่สามารถอัปโหลดชุดนี้ไปยังโมเมนต์ได้
+Feature.Avatar.Message.LookApiInvalidOwnership,คุณไม่ได้เป็นเจ้าของไอเท็มทั้งหมดในชุดนี้
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,มีไอเท็มในอวาตาร์ของคุณอย่างน้อยหนึ่งรายการที่ไม่ได้เผยแพร่สู่สาธารณะ
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,ต้องเป็นสมาชิก Roblox Plus จึงจะใช้พื้นหลังที่เลือกได้
 Feature.Avatar.Message.LookApiUnownedBackground,คุณไม่ได้เป็นเจ้าของพื้นหลังที่เลือก
@@ -2125,8 +2131,11 @@ Feature.AvatarWorkshop.Heading.Customize,ปรับแต่ง
 Feature.AvatarWorkshop.Heading.PinAvatarToGame,ปักหมุดอวาตาร์ไว้ที่ {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,อวาตาร์ของคุณ
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
+Feature.AvatarWorkshop.Message.AvatarAdded,เพิ่ม {avatarName} แล้ว
+Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,อวาตาร์ของคุณอาจดูแตกต่างไปจากเดิมในเกม
 Feature.AvatarWorkshop.Message.AvatarPinned,ปักหมุด {avatarName} ไว้ที่ {gameName} แล้ว
 Feature.AvatarWorkshop.Message.AvatarUnpinned,เลิกปักหมุด {avatarName} จาก {gameName} แล้ว
+Feature.AvatarWorkshop.Message.CannotShowAvatarParts,เกมนี้แสดงบางส่วนของอวาตาร์นี้ไม่ได้
 Feature.AvatarWorkshop.Message.LoadItemsError,มีบางอย่างผิดปกติขณะโหลดไอเท็มของคุณ
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,ไม่สามารถโหลดไอเท็มเพิ่มเติมได้
 Feature.AvatarWorkshop.Message.NoItemsOwned,คุณยังไม่ได้เป็นเจ้าของไอเท็มไหนในหมวดนี้เลย
@@ -2285,6 +2294,7 @@ Feature.Build.Content.NewGame,เกมใหม่
 Feature.Build.CreateDeveloperProductDraft,ช่วยฉันสร้างผลิตภัณฑ์นักพัฒนาสำหรับเกมของฉัน
 Feature.Build.CreatePassDraft,ช่วยฉันสร้างบัตรผ่านสำหรับเกมของฉัน
 Feature.Build.CreateSubscriptionDraft,ช่วยฉันสร้างการสมัครสมาชิกสำหรับเกมของฉัน
+Feature.Build.Description.AcceptSuggestedRating,ยอมรับเพื่ออัปเดตเรตติ้งของเกม หากไม่ดำเนินการ จะยังมีการคงสถานะเป็น “เนื้อหาอาจแตกต่างออกไป”
 Feature.Build.Description.ActivateDeveloperProduct,เปิดให้ซื้อผลิตภัณฑ์นักพัฒนา {PRODUCT_ID}
 Feature.Build.Description.ActivateGamePass,เปิดให้ซื้อบัตรผ่านเกม {PRODUCT_ID}
 Feature.Build.Description.ActivateSubscription,เปิดขายการสมัครสมาชิก {PRODUCT_ID}
@@ -2356,6 +2366,7 @@ Feature.Build.Description.ShareLatest,แชร์ว่าเวอร์ชั
 Feature.Build.Description.ShopButton,แสดงปุ่มร้านค้าในเกมของคุณ
 Feature.Build.Description.ShortAdCampaign,วิธีที่รวดเร็วในการดูว่าผู้ใช้คิดอย่างไรเกี่ยวกับเกมของคุณ
 Feature.Build.Description.StopBuild,Build ยังทำงานอยู่ หากหยุดตอนนี้ คุณจะต้องส่งคำขออีกครั้ง
+Feature.Build.Description.SuggestedRatingContent,เมื่อคุณเผยแพร่ เราจะแนะนำเรตติ้งหากเกมของคุณต้องใช้ หรือคุณจะตอบคำถามเกี่ยวกับเรตติ้งด้วยตัวเองก็ได้
 Feature.Build.Description.UpdateDeveloperProduct,อัปเดตผลิตภัณฑ์นักพัฒนา {PRODUCT_ID}
 Feature.Build.Description.UpdateGamePass,อัปเดตบัตรผ่านเกม {PRODUCT_ID}
 Feature.Build.Description.UpdateSubscription,อัปเดตการสมัครสมาชิก {PRODUCT_ID}
@@ -2448,6 +2459,7 @@ Feature.Build.Label.GroupGames,เกมของกลุ่ม
 Feature.Build.Label.Groups,กลุ่ม
 Feature.Build.Label.Hi,สวัสดี
 Feature.Build.Label.IconThumbnails,ไอคอนและภาพขนาดย่อ
+Feature.Build.Label.ImageNumber,ภาพที่ {number}
 Feature.Build.Label.Images2D,ภาพ 2 มิติ
 Feature.Build.Label.InProgress,อยู่ระหว่างดำเนินการ
 Feature.Build.Label.InputNeeded,ต้องกรอกข้อมูล
@@ -2610,11 +2622,13 @@ Feature.Build.Message.AccountRequirements,บัญชีของคุณม�
 Feature.Build.Message.AccountTooNew,บัญชีของคุณยังใหม่เกินไปที่จะเผยแพร่ ลองอีกครั้งเมื่อบัญชีมีอายุ 2 วัน
 Feature.Build.Message.AdCampaignCreateFailed,เราไม่สามารถสร้างแคมเปญของคุณได้ โปรดลองอีกครั้ง
 Feature.Build.Message.AdPerformanceLoadFailed,ไม่สามารถโหลดผลโฆษณาของคุณ โปรดกลับมาอีกครั้งในภายหลัง
+Feature.Build.Message.AdsDataDelayed,ข้อมูลอาจแสดงผลล่าช้าถึง 48 ชั่วโมง
 Feature.Build.Message.AdsStatsEmpty,ลงโฆษณาเพื่อให้ผู้ใช้พบเกมของคุณมากขึ้น
 Feature.Build.Message.AdsStatsEmptyFree,ลงโฆษณาฟรีเพื่อให้ผู้ใช้พบเกมของคุณมากขึ้น
 Feature.Build.Message.AllFriendsAdded,คุณเชิญเพื่อนทุกคนมาเป็นผู้ทดลองเล่นระยะแรกแล้ว
 Feature.Build.Message.AnswerBuildQuestion,ตอบคำถามของ Build ด้านล่าง
 Feature.Build.Message.AssetDetailsUnavailable,ไม่สามารถโหลดรายละเอียดได้
+Feature.Build.Message.AttachmentsLoadFailed,โหลดไฟล์บางไฟล์ไม่สำเร็จ
 Feature.Build.Message.AudienceIneligible,ไม่มีสิทธิ์เผยแพร่ให้กลุ่มเป้าหมายนี้
 Feature.Build.Message.BuildAccountBlocked,บัญชีของคุณไม่สามารถใช้ Build ได้ในขณะนี้
 Feature.Build.Message.BuildBusy,Build ยุ่งอยู่ โปรดรอสักครู่แล้วลองอีกครั้ง
@@ -2648,13 +2662,17 @@ Feature.Build.Message.GameSharedWith,แชร์เกมกับ {DISPLAY_NAM
 Feature.Build.Message.HiDisplayName,สวัสดี {DISPLAY_NAME}
 Feature.Build.Message.ImageModRejected,มีบางภาพขัดต่อกฎของเรา จึงไม่สามารถเพิ่มได้
 Feature.Build.Message.ImageUploadFailed,ไม่สามารถอัปโหลดภาพของคุณได้ โปรดลองอีกครั้ง
+Feature.Build.Message.ImageUploadFailedClickRetry,ไม่สามารถอัปโหลดบางภาพได้ คลิกเพื่อลองอีกครั้ง
+Feature.Build.Message.ImageUploadFailedTapRetry,ไม่สามารถอัปโหลดบางภาพได้ แตะเพื่อลองอีกครั้ง
 Feature.Build.Message.ImagesTruncated,เราเพิ่มไว้แล้ว {count} ภาพ โปรดเพิ่มรูปที่เหลือในข้อความถัดไป
 Feature.Build.Message.InvalidMessage,มีปัญหาบางอย่างเกิดขึ้นกับข้อความของคุณ โปรดแก้ไขแล้วลองอีกครั้ง
 Feature.Build.Message.InvitesLoadFailed,ไม่สามารถโหลดคำเชิญได้
 Feature.Build.Message.LimitBelowSpend,วันนี้คุณใช้ไปแล้ว {ALREADY_SPENT} Robux ตั้งวงเงินให้มีมูลค่าไม่น้อยกว่าจำนวนดังกล่าว
 Feature.Build.Message.LinkCopied,คัดลอกลิงก์ไปยังคลิปบอร์ดแล้ว
 Feature.Build.Message.LoadingVersions,กำลังโหลดประวัติเวอร์ชัน...
-Feature.Build.Message.MakeGamesByChatting,มีไอเดียสร้างเกมใช่ไหม? เร็วๆ นี้คุณจะทำให้เกมเป็นจริงได้ แค่แชทบอก
+Feature.Build.Message.MakeGamesByChatting,เกมโปรดเกมต่อไปอาจเป็นเกมที่คุณสร้างขึ้นเอง
+Feature.Build.Message.MaxFiles,คุณสามารถเพิ่มได้สูงสุด {limit} ไฟล์ โปรดลบออก 1 รายการเพื่อเพิ่มอีก
+Feature.Build.Message.MaxImages,คุณสามารถเพิ่มได้สูงสุด {limit} ภาพ โปรดลบออก 1 รายการเพื่อเพิ่มอีก
 Feature.Build.Message.NoAssetsFound,ยังไม่มีทรัพยากรในนี้
 Feature.Build.Message.NoCapturesAvailable,ยังไม่มีภาพที่จับไว้
 Feature.Build.Message.NoDescriptionProvided,ไม่มีคำอธิบาย
@@ -2672,6 +2690,7 @@ Feature.Build.Message.PublishExpandAudience,เผยแพร่เพื่อ
 Feature.Build.Message.PublishNotReverted,ย้อนกลับการเผยแพร่ของคุณไม่สำเร็จ โปรดลองอีกครั้ง
 Feature.Build.Message.PublishPromotionUpsell,ยินดีด้วยที่เผยแพร่เกมแล้ว! คุณมีสิทธิ์โฆษณาฟรี {promotionCount} ครั้ง เพื่อช่วยให้ผู้ใช้หาเกมของคุณเจอมากขึ้น
 Feature.Build.Message.PublishPromotionUpsellSingular,ยินดีด้วยที่เผยแพร่เกมแล้ว! คุณมีโฆษณาฟรี 1 ครั้งเพื่อช่วยให้ผู้ใช้หาเกมของคุณเจอมากขึ้น
+Feature.Build.Message.PublishedSuggestedRatingComing,เผยแพร่เกมแล้ว เราจะแนะนำเรตติ้งให้คุณตรวจสอบเร็วๆ นี้
 Feature.Build.Message.QuestionnaireNeeded,เกมนี้ได้รับการแก้ไขนอก Build กรอกแบบสอบถามเกี่ยวกับเนื้อหาให้ครบถ้วนเพื่อเผยแพร่
 Feature.Build.Message.ReadyToPlay,เกมของคุณพร้อมให้เล่นบน Roblox แล้ว!
 Feature.Build.Message.ResetHours,รีเซ็ตใน {HOURS} ชั่วโมง
@@ -2686,6 +2705,9 @@ Feature.Build.Message.ShareLinkFailed,ไม่สามารถสร้าง
 Feature.Build.Message.SignedOut,คุณออกจากระบบแล้ว โปรดลงชื่อเข้าใช้แล้วลองอีกครั้ง
 Feature.Build.Message.StepForMinutesSeconds,{TITLE} เป็นเวลา {MINUTES} นาที {REM_SECONDS} วินาที
 Feature.Build.Message.StepForSeconds,{TITLE} เป็นเวลา {SECONDS} วินาที
+Feature.Build.Message.SuggestedRatingFailed,เราอัปเดตเรตติ้งของเกมคุณไม่ได้ โปรดลองอีกครั้ง
+Feature.Build.Message.SuggestedRatingNotAllowed,คุณไม่มีสิทธิ์เปลี่ยนเรตติ้งของเกมนี้
+Feature.Build.Message.SuggestedRatingOutOfDate,เรตติ้งแนะนำไม่เป็นปัจจุบัน โปรดตรวจสอบเรตติ้งล่าสุดของเกม
 Feature.Build.Message.TasksCompleted,เสร็จแล้ว {NUM_COMPLETED_TASKS} งาน
 Feature.Build.Message.ThinkingSeconds,ใช้เวลาคิดไป {SECONDS} วินาที
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,ขอเป็นเพื่อนที่เชื่อได้กับครีเอเตอร์รายนี้เพื่อเล่นเกมของครีเอเตอร์
@@ -2761,6 +2783,7 @@ Feature.Build.Title.PushNotifications,การแจ้งเตือนแบ
 Feature.Build.Title.RevertLastChange,เลิกทำการเปลี่ยนแปลงล่าสุดไหม?
 Feature.Build.Title.StopBuild,หยุดคำขอนี้ใช่ไหม?
 Feature.Build.Title.Subscription,
+Feature.Build.Title.SuggestedRating,เรตติ้งแนะนำ: {displayName}
 Feature.Build.Title.Tasks,งาน
 Feature.Build.Title.TurnActivity,กิจกรรม
 Feature.Build.Title.UseYourAdCredits,ใช้เครดิตโฆษณาของคุณ
@@ -3149,6 +3172,7 @@ Feature.Catalog.LabelCollectibles,ของสะสม
 Feature.Catalog.LabelContentDeleted,เนื้อหาถูกลบแล้ว
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,ไม่มีผู้ขายต่อ
+Feature.Catalog.LabelOffSale,หยุดขาย
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,วันที่ผ่านมา
 Feature.Catalog.LabelPastWeek,
@@ -3391,7 +3415,7 @@ Feature.CloudClient.Description.RobloxRealityOffer,{productName} เปลี่
 Feature.CloudClient.Description.RobloxRealityPreview,Restyle เป็นเวอร์ชันที่ให้ทดลองใช้ได้ก่อนใคร อะไรๆ อาจดูแตกต่างไปจากเกมต้นฉบับ
 Feature.CloudClient.Description.RobloxRealityPreviewV2,{productName} เป็นเวอร์ชันที่ให้ทดลองได้ก่อนใคร อะไรๆ อาจดูแตกต่างไปจากเกมต้นฉบับ
 Feature.CloudClient.Heading.CloudPlayOffer,เล่นผ่าน Cloud Play
-Feature.CloudClient.Heading.GalleryUnavailableCloudPlay,ยังไม่สามารถใช้แกลเลอรีใน Cloud Play ได้
+Feature.CloudClient.Heading.GalleryUnavailableCloudPlay,ยังไม่สามารถใช้แกลเลอรีกับ Cloud Play ได้
 Feature.CloudClient.Heading.GalleryUnavailableRobloxReality,ยังไม่สามารถใช้แกลเลอรีกับ Restyle ได้
 Feature.CloudClient.Heading.GalleryUnavailableRobloxRealityV2,ยังไม่สามารถใช้แกลเลอรีกับ {productName} ได้
 Feature.CloudClient.Heading.RobloxRealityOffer,ลองเล่นเกมของคุณด้วย {productName}
@@ -4437,6 +4461,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,อัปเดตชื่อแล้ว
+Feature.Profile.Heading.Bio,
 Feature.Profile.Heading.DisplayName,ชื่อที่แสดง
 Feature.Profile.Heading.DisplayNameUpdated,อัปเดตชื่อที่แสดงแล้ว
 Feature.Profile.Heading.EditAgedUpDisplayName,แก้ไขชื่อ
@@ -5517,6 +5542,7 @@ InGame.ConnectionError.RemoteAttestationGeneralFailure,Roblox ไม่สาม
 InGame.ConnectionError.RemoteAttestationOSOutOfDate,เกมนี้ต้องติดตั้ง Android เวอร์ชันล่าสุด โปรดตรวจสอบว่าระบบปฏิบัติการของคุณเป็นเวอร์ชันล่าสุดแล้ว
 InGame.ConnectionError.RemoteAttestationTimeout,Roblox ไม่สามารถตรวจสอบความสมบูรณ์ของแอปได้เนื่องจากปัญหาด้านเครือข่าย โปรดเชื่อมต่ออีกครั้ง
 InGame.ConnectionError.RemoteAttestationUnsupported,เกมนี้เปิดใช้งานข้อกำหนดด้านความปลอดภัยของฮาร์ดแวร์เพิ่มเติม โปรดเรียกใช้ Roblox จากอุปกรณ์ที่รองรับ
+InGame.ConnectionError.ServerOutOfMemory,การเชื่อมต่อกับประสบการณ์ถูกตัด เซิร์ฟเวอร์มีหน่วยความจำไม่เพียงพอและปิดการทำงาน
 InGame.ConnectionError.ServerShutdown,ยกเลิกการเชื่อมต่อกับประสบการณ์แล้ว เนื่องจากเซิร์ฟเวอร์ปิดการทำงาน
 InGame.ConnectionError.TeleportErrors,เทเลพอร์ตไม่สำเร็จเนื่องจากข้อผิดพลาดที่ไม่คาดคิด โปรดลองเทเลพอร์ตอีกครั้ง
 InGame.ConnectionError.TeleportFailure,
@@ -5583,7 +5609,7 @@ InGame.InspectMenu.Description.SingleBundleNotice,ไอเท็มนี้เ
 InGame.InspectMenu.Label.Avatar,อวาตาร์ของ {PLAYER_NAME}
 InGame.InspectMenu.Label.Limited,
 InGame.InspectMenu.Label.LimitedItems,ไอเท็มแบบลิมิเต็ด
-InGame.InspectMenu.Label.Offsale,หยุดขาย
+InGame.InspectMenu.Label.Offsale,
 InGame.InspectMenu.Label.Owned,
 InGame.InspectMenu.Label.OwnedItems,ไอเท็มที่เป็นเจ้าของแล้ว ({QUANTITY})
 InGame.InspectMenu.Label.PremiumOnly,Premium เท่านั้น

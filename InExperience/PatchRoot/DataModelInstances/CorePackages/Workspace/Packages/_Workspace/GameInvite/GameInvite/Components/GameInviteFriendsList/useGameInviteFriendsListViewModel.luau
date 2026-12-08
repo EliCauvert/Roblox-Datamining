@@ -20,6 +20,7 @@ local FFlagGameInviteInExpJoinCtaModule = require(GameInvite.Flags.FFlagGameInvi
 local FFlagGameInviteInExpLivePresenceModule = require(GameInvite.Flags.FFlagGameInviteInExpLivePresence)
 local FFlagGameInviteInExpRefetchOnPresenceEventModule = require(GameInvite.Flags.FFlagGameInviteInExpRefetchOnPresenceEvent)
 local FFlagGameInviteEnableJoinForPioneer = require(Parent.SharedFlags).FFlagGameInviteEnableJoinForPioneer
+local FFlagInviteFriendsListAddEmptyState = require(Parent.SharedFlags).FFlagInviteFriendsListAddEmptyState
 local NotificationsCommonModule = require(Parent.NotificationsCommon)
 local UseRefetchOnlineFriendsOnPresenceEventModule = if FFlagGameInviteInExpRefetchOnPresenceEventModule or FFlagGameInviteEnableJoinForPioneer then require(script.Parent.useRefetchOnlineFriendsOnPresenceEvent) else nil
 local FFlagUserListHideNotJoinableJoin = require(Parent.SharedFlags).FFlagUserListHideNotJoinableJoin
@@ -27,6 +28,10 @@ local IsPioneerLaunch = if FFlagUserListHideNotJoinableJoin then require(Parent.
 local User = require(Parent.UserList).Enums.EntityType.User
 
 local function ignoreRowSelection() end
+
+local function _(p1, p2, p3, p4)
+	return if p1 then "LoadFailed" elseif p2 then nil elseif p3 then if p4 == 0 then "NoSearchResults" else nil else "NoFriends"
+end
 
 local function createJoinCtaConfig(p1, OnActivated)
 	-- upvalues: NotificationsCommonModule (copy), GameInviteConstantsModule (copy), FFlagUserListHideNotJoinableJoin (copy), IsPioneerLaunch (copy), FFlagGameInviteHidePresenceInOtherExperienceModule (copy), IsJoinVisibleModule (copy), IsInThisServerModule (copy), IsJoinExpectedModule (copy)
@@ -62,7 +67,7 @@ local function useJoinCtaConfig(FriendsById, UseContextResult, OnActivated)
 end
 
 return function(p1)
-	-- upvalues: NotificationsCommonModule (copy), ReactModule (copy), FriendsMenuModule (copy), GameDetailsContextModule (copy), UseAppPolicyFunction (copy), FFlagGameInviteInExpLivePresenceModule (copy), DataHydrationModule (copy), User (copy), FFlagGameInviteInExpRefetchOnPresenceEventModule (copy), UseRefetchOnlineFriendsOnPresenceEventModule (copy), FFlagGameInviteInExpJoinCtaModule (copy), UseGameInviteJoinCardModule (copy), useJoinCtaConfig (copy), GameInviteFriendRowModule (copy), ignoreRowSelection (copy), CanShareGameInviteLinkModule (copy)
+	-- upvalues: NotificationsCommonModule (copy), ReactModule (copy), FriendsMenuModule (copy), GameDetailsContextModule (copy), UseAppPolicyFunction (copy), FFlagGameInviteInExpLivePresenceModule (copy), DataHydrationModule (copy), User (copy), FFlagGameInviteInExpRefetchOnPresenceEventModule (copy), UseRefetchOnlineFriendsOnPresenceEventModule (copy), FFlagGameInviteInExpJoinCtaModule (copy), UseGameInviteJoinCardModule (copy), useJoinCtaConfig (copy), GameInviteFriendRowModule (copy), ignoreRowSelection (copy), CanShareGameInviteLinkModule (copy), FFlagInviteFriendsListAddEmptyState (copy)
 	local IsGameInviteJoinForPioneerEnabled = NotificationsCommonModule.isGameInviteJoinForPioneerEnabled
 	local UseContextResult = ReactModule.useContext(FriendsMenuModule.FriendsListContext)
 	local Friends = UseContextResult.friends
@@ -102,8 +107,7 @@ return function(p1)
 		-- upvalues: FetchMoreFriendsFunction (copy)
 		FetchMoreFriendsFunction()
 	end, { FetchMoreFriendsFunction })
-	
-	return {
+	local config = {
 		layoutOrder = p1.layoutOrder,
 		size = p1.size,
 		entities = UseMemoResult.entities,
@@ -123,4 +127,17 @@ return function(p1)
 		ctaConfig = if FFlagGameInviteInExpJoinCtaModule or IsGameInviteJoinForPioneerEnabled then UseJoinCtaConfigResult else nil,
 		joinCard = if FFlagGameInviteInExpJoinCtaModule or IsGameInviteJoinForPioneerEnabled then if UseJoinCtaConfigResult == nil then nil else UseGameInviteJoinCardModuleResult else nil
 	}
+	local LoadFailed = nil
+	
+	if FFlagInviteFriendsListAddEmptyState then
+		local IsFetchingFriends = UseContextResult.isFetchingFriends
+		local HasFriends = UseContextResult.hasFriends
+		local CountFriends = #Friends
+		LoadFailed = if UseContextResult.isFriendsListFetchFailed then "LoadFailed" elseif IsFetchingFriends then nil elseif HasFriends then if CountFriends == 0 then "NoSearchResults" else nil else "NoFriends"
+	else
+		LoadFailed = nil
+	end
+	config.emptyState = LoadFailed
+	
+	return config
 end

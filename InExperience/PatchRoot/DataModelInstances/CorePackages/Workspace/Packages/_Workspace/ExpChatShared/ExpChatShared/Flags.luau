@@ -10,7 +10,6 @@
 	FFlagExpChatUseUpdatedUserCountStrings = require(script.FFlagExpChatUseUpdatedUserCountStrings),
 	GetFFlagExpChatSyntheticSystemMessageRichText = require(script.GetFFlagExpChatSyntheticSystemMessageRichText),
 	GetFFlagExpChatSuppressWelcomeMessageTabUnread = require(script.GetFFlagExpChatSuppressWelcomeMessageTabUnread),
-	GetFFlagExpChatUseIsDefaultTextChannel = require(script.GetFFlagExpChatUseIsDefaultTextChannel),
 	GetFFlagTextChatEnableUniverseChatTabs = require(script.GetFFlagTextChatEnableUniverseChatTabs),
 	getFFlagUseCharacterStore = require(script.getFFlagUseCharacterStore),
 	FIntPresetChatCooldownLuaMs = require(script.FIntPresetChatCooldownLuaMs)

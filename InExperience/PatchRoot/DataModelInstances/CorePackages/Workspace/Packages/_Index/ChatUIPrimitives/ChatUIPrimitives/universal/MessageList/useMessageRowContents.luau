@@ -4,6 +4,7 @@ local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local FFlagExpChatIdentityDisplayColorModule = require(ChatUIPrimitives.Flags.FFlagExpChatIdentityDisplayColor)
+local FFlagExpChatTextChannelWindowPlayerRoles = require(Parent.SharedFlags).FFlagExpChatTextChannelWindowPlayerRoles
 local _ = require(script.Parent.Parent.Types)
 local GetReplyPreviewModule = require(script.Parent.Reply.getReplyPreview)
 local _ = require(script.Parent.groupMessages)
@@ -24,7 +25,7 @@ local function contentKindsKey(p1): string
 end
 
 return function(Callback)
-	-- upvalues: ReactModule (copy), FFlagExpChatIdentityDisplayColorModule (copy), SignalsModule (copy), contentKindsKey (copy), SignalsReactModule (copy), UnpackContentModule (copy), GetReplyPreviewModule (copy)
+	-- upvalues: ReactModule (copy), FFlagExpChatIdentityDisplayColorModule (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy), SignalsModule (copy), contentKindsKey (copy), SignalsReactModule (copy), UnpackContentModule (copy), GetReplyPreviewModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), contentKindsKey (upval), Callback (copy)
 		return SignalsModule.createComputed(function(p2)
@@ -35,9 +36,9 @@ return function(Callback)
 	
 	return {
 		getIdentity = ReactModule.useMemo(function()
-			-- upvalues: Callback (copy), FFlagExpChatIdentityDisplayColorModule (upval)
+			-- upvalues: Callback (copy), FFlagExpChatIdentityDisplayColorModule (upval), FFlagExpChatTextChannelWindowPlayerRoles (upval)
 			return function(p2)
-				-- upvalues: Callback (upval), FFlagExpChatIdentityDisplayColorModule (upval)
+				-- upvalues: Callback (upval), FFlagExpChatIdentityDisplayColorModule (upval), FFlagExpChatTextChannelWindowPlayerRoles (upval)
 				local Author = Callback(p2).message.author
 				
 				return if Author == nil then nil else {
@@ -45,6 +46,7 @@ return function(Callback)
 					userId = Author.userId,
 					displayName = Author.displayName,
 					displayColor = if FFlagExpChatIdentityDisplayColorModule then Author.displayColor else nil,
+					roles = if FFlagExpChatTextChannelWindowPlayerRoles then Author.roles else nil,
 					avatarContent = `rbxthumb://type=AvatarHeadShot&id={Author.userId}&w=150&h=150`
 				}
 			end

@@ -1,0 +1,1 @@
+﻿return game:DefineFastInt("GameJoinRatingResolveWaitMs", 2000)

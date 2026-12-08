@@ -8,6 +8,7 @@ local ReactModule = require(Parent.React)
 local AdMenuModule = require(InterstitialAdPlayer.Components.AdMenu)
 local OverMediaControlsModule = require(InterstitialAdPlayer.Components.OverMediaControls)
 local FFlagLuaAppInterstitialAdPlayerR1Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR1)
+local FFlagLuaAppInterstitialAdPlusUpsellModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsell)
 local Badge = FoundationModule.Badge
 local Button = FoundationModule.Button
 local Icon = FoundationModule.Icon
@@ -45,13 +46,14 @@ local function fadeIn(Time, ReducedMotion, p1)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), OverMediaControlsModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), UsePreferencesFunction (copy), fadeIn (copy), ReactModule (copy), View (copy), Image (copy), Text (copy), Button (copy), ButtonVariant (copy), InputSize (copy), AdMenuModule (copy), PopoverSide (copy), PopoverAlign (copy), Icon (copy), IconSize (copy), Badge (copy), BadgeVariant (copy), BadgeShape (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), OverMediaControlsModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), UsePreferencesFunction (copy), fadeIn (copy), ReactModule (copy), View (copy), Image (copy), Text (copy), Button (copy), ButtonVariant (copy), InputSize (copy), AdMenuModule (copy), PopoverSide (copy), PopoverAlign (copy), Icon (copy), IconSize (copy), Badge (copy), BadgeVariant (copy), BadgeShape (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		Ad = "Feature.NativeAds.Label.Ad",
 		Play = if FFlagLuaAppInterstitialAdPlayerR1Module then nil else "Feature.ExperienceDetails.PlayButtonText.Play",
 		Cta = OverMediaControlsModule.ctaLabelKey(p1.ctaButtonType),
 		SkipAd = if FFlagLuaAppInterstitialAdPlayerR1Module then "CoreScripts.Ads.Label.SkipAd" else nil,
+		GoAdFree = if FFlagLuaAppInterstitialAdPlayerR1Module and FFlagLuaAppInterstitialAdPlusUpsellModule then "CoreScripts.Ads.Action.GoAdFree" else nil,
 		AutoJoin = if FFlagLuaAppInterstitialAdPlayerR1Module or not p1.secondsLeft then nil else {
 			"CoreScripts.Ads.Label.InterstitialEndCardAutoJoin",
 			RBX_NUMBER = p1.secondsLeft
@@ -68,6 +70,7 @@ return function(p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local NoUseStateResult: boolean = p1.advertiserLogo ~= nil and (p1.advertiserLogo ~= "" and not UseStateResult)
 	local AutoJoin = if FFlagLuaAppInterstitialAdPlayerR1Module or not p1.secondsLeft then nil else UseLocalizationResult.AutoJoin
+	local OnGoAdFree = if FFlagLuaAppInterstitialAdPlusUpsellModule then p1.onGoAdFree else nil
 	
 	return ReactModule.createElement(View, {
 		testId = "interstitial-ad-player--end-card",
@@ -137,7 +140,20 @@ return function(p1)
 				side = PopoverSide.Top,
 				align = PopoverAlign.Start,
 				onOpenOverlay = p1.onOpenOverlay,
-				onClose = p1.onCloseOverlay
+				onClose = p1.onCloseOverlay,
+				leadingItems = if FFlagLuaAppInterstitialAdPlusUpsellModule and OnGoAdFree then {
+					{
+						id = "GoAdFree",
+						icon = "roblox-plus",
+						text = UseLocalizationResult.GoAdFree
+					}
+				} else nil,
+				onLeadingItemActivated = if FFlagLuaAppInterstitialAdPlusUpsellModule and OnGoAdFree then function(p2)
+					-- upvalues: OnGoAdFree (copy)
+					if p2 == "GoAdFree" then
+						OnGoAdFree()
+					end
+				end else nil
 			}, {
 				Badge = ReactModule.createElement(View, {
 					testId = "interstitial-ad-player--end-card-ad-badge",

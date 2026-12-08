@@ -1,9 +1,12 @@
 ﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
-local TModule = require(ChatUIPrimitives.Parent.t)
+local Parent = ChatUIPrimitives.Parent
+local TModule = require(Parent.t)
 local FFlagExpChatIdentityDisplayColorModule = require(ChatUIPrimitives.Flags.FFlagExpChatIdentityDisplayColor)
+local FFlagExpChatTextChannelWindowPlayerRoles = require(Parent.SharedFlags).FFlagExpChatTextChannelWindowPlayerRoles
 local PlainTextTypesModule = require(script.Parent.ContentKinds.PlainText.PlainTextTypes)
 local PresetTypesModule = require(script.Parent.ContentKinds.Preset.PresetTypes)
 local EmojiTypesModule = require(script.Parent.ContentKinds.Emoji.EmojiTypes)
+local _ = require(script.Parent.Identity.IdentityTypes)
 local ArrayResult = TModule.array(TModule.union(TModule.strictInterface({ plainText = PlainTextTypesModule.isValid }), TModule.strictInterface({ preset = PresetTypesModule.isValid }), TModule.strictInterface({ emoji = EmojiTypesModule.isValid }), TModule.strictInterface({
 	system = require(script.Parent.ContentKinds.System.SystemTypes).isValid
 })))
@@ -11,7 +14,8 @@ local ArrayResult1 = TModule.array(TModule.union(TModule.strictInterface({ plain
 local InterfaceResult = TModule.interface({
 	userId = TModule.string,
 	displayName = TModule.string,
-	displayColor = if FFlagExpChatIdentityDisplayColorModule then TModule.optional(TModule.Color3) else nil
+	displayColor = if FFlagExpChatIdentityDisplayColorModule then TModule.optional(TModule.Color3) else nil,
+	roles = if FFlagExpChatTextChannelWindowPlayerRoles then TModule.optional(TModule.array(TModule.interface({ displayText = TModule.string, color = TModule.Color3 }))) else nil
 })
 local InterfaceResult1 = TModule.interface({
 	contents = ArrayResult1,

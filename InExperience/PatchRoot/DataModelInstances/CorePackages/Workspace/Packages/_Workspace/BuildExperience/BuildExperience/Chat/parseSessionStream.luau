@@ -4,6 +4,7 @@ local ChatTypesModule = require(script.Parent.chatTypes)
 local FFlagBuildAdUpsellModule = require(BuildExperience.Flags.FFlagBuildAdUpsell)
 local FFlagBuildChatKeepSentImagePreviewsModule = require(BuildExperience.Flags.FFlagBuildChatKeepSentImagePreviews)
 local FFlagBuildExperienceThoughtStatus = CreatorAgentChatModule.FFlagBuildExperienceThoughtStatus
+local FFlagBuildExperienceGameListLiveHeader = CreatorAgentChatModule.FFlagBuildExperienceGameListLiveHeader
 local PublishToolUtils = CreatorAgentChatModule.PublishToolUtils
 local TurnStateReducer = CreatorAgentChatModule.TurnStateReducer
 local SubagentTasks = CreatorAgentChatModule.SubagentTasks
@@ -153,14 +154,15 @@ local _ = function(Tbl)
 	return Copy
 end
 
-local function parseChatItems(List, p3)
-	-- upvalues: shouldEmitAssistantTurn (copy), FFlagBuildExperienceThoughtStatus (copy), contentBlocksToText (copy), contentBlocksToImages (copy), contentBlocksToResourceAttachments (copy), contentBlockToResourceAttachment (copy), TurnStateReducer (copy)
+local function parseChatItems(List, p3, IsStartsMidTurn)
+	-- upvalues: FFlagBuildExperienceGameListLiveHeader (copy), shouldEmitAssistantTurn (copy), FFlagBuildExperienceThoughtStatus (copy), contentBlocksToText (copy), contentBlocksToImages (copy), contentBlocksToResourceAttachments (copy), contentBlockToResourceAttachment (copy), TurnStateReducer (copy)
 	local List1 = {}
 	local ApplySessionUpdateResult = nil
 	local StartSequenceId = nil
 	local EndSequenceId = nil
 	local SequenceIds = {}
 	local Flag = false
+	local IsStartsMidTurn1 = FFlagBuildExperienceGameListLiveHeader and IsStartsMidTurn
 	
 	local function flushActiveTurn(p4)
 		-- upvalues: ApplySessionUpdateResult (ref), Flag (ref), shouldEmitAssistantTurn (upval), FFlagBuildExperienceThoughtStatus (upval), List1 (copy), StartSequenceId (ref), EndSequenceId (ref), SequenceIds (ref)
@@ -207,6 +209,21 @@ local function parseChatItems(List, p3)
 		end
 	end
 	
+	local function _()
+		-- upvalues: List1 (copy)
+		local Entry = nil
+		for i = #List1, 1, -1 do
+			Entry = List1[i]
+			
+			if Entry.kind == "assistant_turn" then
+				Entry.isPast = true
+				break
+			end
+		end
+	end
+	local Entry = nil
+	local Entry1 = nil
+	
 	for _, value in List do
 		local SessionUpdate = value.sessionUpdate
 		local SequenceId: number = value.sequenceId
@@ -216,6 +233,22 @@ local function parseChatItems(List, p3)
 			if SessionUpdate == "agent_message" or (SessionUpdate == "agent_message_chunk" or (SessionUpdate == "tool_call_update" or (SessionUpdate == "tool_call_content_chunk" or (SessionUpdate == "state_change" or FFlagBuildExperienceThoughtStatus and SessionUpdate == "agent_thought_chunk")))) then
 				if ApplySessionUpdateResult == nil then
 					ApplySessionUpdateResult = TurnStateReducer.createEmptyTurnState(p3)
+					
+					if FFlagBuildExperienceGameListLiveHeader and IsStartsMidTurn then
+						for i1 = #List1, 1, -1 do
+							Entry1 = List1[i1]
+							
+							if Entry1.kind ~= "assistant_turn" then
+								continue
+							end
+							Entry1.isPast = true
+							break
+						end
+					end
+					if FFlagBuildExperienceGameListLiveHeader and IsStartsMidTurn1 then
+						Flag = true
+						IsStartsMidTurn1 = false
+					end
 				end
 				if SessionUpdate == "state_change" and value.state == "running" then
 					Flag = true
@@ -278,6 +311,22 @@ local function parseChatItems(List, p3)
 		end
 		local MessageId = value.messageId
 		appendUserMessage(if typeof(MessageId) == "string" and MessageId ~= "" then MessageId else nil, SequenceId1, ContentBlocksToTextResult, ContentBlocksToImagesResult, ContentBlocksToResourceAttachmentsResult)
+		
+		if FFlagBuildExperienceGameListLiveHeader then
+			IsStartsMidTurn1 = false
+			
+			if IsStartsMidTurn then
+				for i = #List1, 1, -1 do
+					Entry = List1[i]
+					
+					if Entry.kind ~= "assistant_turn" then
+						continue
+					end
+					Entry.isPast = true
+					break
+				end
+			end
+		end
 	end
 	flushActiveTurn(if FFlagBuildExperienceThoughtStatus then true else nil)
 	
@@ -342,7 +391,7 @@ local function buildTurnFeedbackIds(p5, TurnFeedbackIds)
 end
 
 return function(Tbl, p5)
-	-- upvalues: parseChatItems (copy), buildUserMessageItem (copy), FFlagBuildChatKeepSentImagePreviewsModule (copy), withSentImages (copy), TurnStateReducer (copy), PublishToolUtils (copy), SubagentTasks (copy), FFlagBuildAdUpsellModule (copy), buildTurnFeedbackIds (copy), ChatTypesModule (copy)
+	-- upvalues: parseChatItems (copy), FFlagBuildExperienceGameListLiveHeader (copy), buildUserMessageItem (copy), FFlagBuildChatKeepSentImagePreviewsModule (copy), withSentImages (copy), TurnStateReducer (copy), PublishToolUtils (copy), SubagentTasks (copy), FFlagBuildAdUpsellModule (copy), buildTurnFeedbackIds (copy), ChatTypesModule (copy)
 	local SessionId = p5.sessionId
 	local Copy = table.clone(Tbl)
 	table.sort(Copy, function(A, B): boolean
@@ -351,7 +400,7 @@ return function(Tbl, p5)
 		
 		return ((if typeof(SequenceId) == "number" and SequenceId >= 0 then SequenceId else nil) or -1) < ((if typeof(SequenceId1) == "number" and SequenceId1 >= 0 then SequenceId1 else nil) or -1)
 	end)
-	local ParseChatItemsResult = parseChatItems(Copy, SessionId or "")
+	local ParseChatItemsResult = parseChatItems(Copy, SessionId or "", FFlagBuildExperienceGameListLiveHeader and p5.startsMidTurn == true)
 	local LatestSequenceId = nil
 	
 	for _, value in Tbl do
@@ -422,7 +471,7 @@ return function(Tbl, p5)
 		if IncludesPublishPlaceToolResult and TurnState.isDone then
 			Count1 = #List
 		end
-		if NoIsDone1 then
+		if NoIsDone1 and (not FFlagBuildExperienceGameListLiveHeader or value1.isPast ~= true) then
 			Count = #List
 			ActiveTurnState = TurnState
 			StartSequenceId = value1.startSequenceId

@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("BuildExperienceSuggestedContentRating", false)
+﻿return require(script:FindFirstAncestor("BuildExperience").Parent.SharedFlags).FFlagBuildExperienceSuggestedContentRating

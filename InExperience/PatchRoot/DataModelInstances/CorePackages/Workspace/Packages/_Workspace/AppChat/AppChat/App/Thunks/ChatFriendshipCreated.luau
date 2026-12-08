@@ -1,6 +1,5 @@
 ﻿local UserService = game:GetService("UserService")
-local AppChat = script:FindFirstAncestor("AppChat")
-local Parent = AppChat.Parent
+local Parent = script:FindFirstAncestor("AppChat").Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local PromiseModule = require(Parent.Promise)
 local UserLibModule = require(Parent.UserLib)
@@ -9,12 +8,9 @@ local GetConversationMetadata = AppChatNetworkingModule.rodux.GetConversationMet
 local PreloadUsersThumbnailFunction = UserLibModule.Thunks.PreloadUsersThumbnail
 local UpdateUsersFunction = UserLibModule.Thunks.UpdateUsers
 local UserModel = UserLibModule.Models.UserModel
-local ReceiveUsersPresenceFunction = UserLibModule.Utils.receiveUsersPresence
-local NetworkingPresenceModule = require(AppChat.Http.NetworkingPresence)
-local FFlagAppChatPresenceStoreMigrationModule = require(AppChat.Flags.FFlagAppChatPresenceStoreMigration)
 
 local function AddNewFriend(p1, Id, p2)
-	-- upvalues: UserService (copy), UserModel (copy), UpdateUsersFunction (copy), PreloadUsersThumbnailFunction (copy), USERCAROUSELHEADSHOT (copy), FFlagAppChatPresenceStoreMigrationModule (copy), NetworkingPresenceModule (copy), ReceiveUsersPresenceFunction (copy), GetConversationMetadata (copy), PromiseModule (copy)
+	-- upvalues: UserService (copy), UserModel (copy), UpdateUsersFunction (copy), PreloadUsersThumbnailFunction (copy), USERCAROUSELHEADSHOT (copy), GetConversationMetadata (copy), PromiseModule (copy)
 	local UserService1 = p2 and p2.UserService or UserService
 	local Success, Result = pcall(function()
 		-- upvalues: UserService1 (copy), Id (copy)
@@ -22,34 +18,25 @@ local function AddNewFriend(p1, Id, p2)
 	end)
 	
 	if not Success then return end
-	if not Result or not Result.Username or not Result.DisplayName then return end
-	p1:dispatch(UpdateUsersFunction({
-		(UserModel.fromDataTable({
-			isFriend = true,
-			friendRank = 0,
-			id = Id,
-			name = Result.Username,
-			displayName = Result.DisplayName,
-			hasVerifiedBadge = Result.HasVerifiedBadge
+	if Result and Result.Username and Result.DisplayName then
+		p1:dispatch(UpdateUsersFunction({
+			(UserModel.fromDataTable({
+				isFriend = true,
+				friendRank = 0,
+				id = Id,
+				name = Result.Username,
+				displayName = Result.DisplayName,
+				hasVerifiedBadge = Result.HasVerifiedBadge
+			}))
 		}))
-	}))
-	local list = { Id }
-	local List = {
-		(p1:dispatch(PreloadUsersThumbnailFunction(list, USERCAROUSELHEADSHOT, nil)))
-	}
-	
-	if not FFlagAppChatPresenceStoreMigrationModule then
-		table.insert(List, p1:dispatch(NetworkingPresenceModule.GetPresencesFromUserIds.API(list)):andThen(function(Result)
-			-- upvalues: ReceiveUsersPresenceFunction (upval), p1 (copy)
-			ReceiveUsersPresenceFunction(Result.responseBody.userPresences, p1)
-			
-			return Result
-		end):catch(function(Err)
-			warn("NetworkingPresence failure in ChatFriendshipCreated, Status: " .. tostring(Err))
-		end))
+		local list = {
+			(p1:dispatch(PreloadUsersThumbnailFunction({ Id }, USERCAROUSELHEADSHOT, nil)))
+		}
+		p1:dispatch(GetConversationMetadata.API())
+		PromiseModule.all(list)
+		
+		return
 	end
-	p1:dispatch(GetConversationMetadata.API())
-	PromiseModule.all(List)
 end
 
 return function(Id)

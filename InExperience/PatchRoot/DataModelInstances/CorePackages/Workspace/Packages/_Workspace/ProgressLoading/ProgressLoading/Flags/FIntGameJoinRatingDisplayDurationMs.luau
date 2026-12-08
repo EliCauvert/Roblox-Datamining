@@ -1,0 +1,1 @@
+﻿return game:DefineFastInt("GameJoinRatingDisplayDurationMs", 4000)

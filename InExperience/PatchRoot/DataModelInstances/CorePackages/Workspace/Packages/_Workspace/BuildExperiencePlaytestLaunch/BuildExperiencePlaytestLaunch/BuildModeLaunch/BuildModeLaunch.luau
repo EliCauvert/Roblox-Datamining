@@ -2,7 +2,9 @@
 local MemStorageService = game:GetService("MemStorageService")
 local NotificationService = game:GetService("NotificationService")
 local BuildExperiencePlaytestLaunch = script:FindFirstAncestor("BuildExperiencePlaytestLaunch")
-local FFlagBuildExperienceLibrary = require(BuildExperiencePlaytestLaunch.Parent.SharedFlags).FFlagBuildExperienceLibrary
+local SharedFlagsModule = require(BuildExperiencePlaytestLaunch.Parent.SharedFlags)
+local FFlagBuildExperienceLibrary = SharedFlagsModule.FFlagBuildExperienceLibrary
+local FFlagBuildExperienceLibraryAppTheme = SharedFlagsModule.FFlagBuildExperienceLibraryAppTheme
 local FFlagBuildModeLaunchKeepsWrittenPayloadModule = require(BuildExperiencePlaytestLaunch.Flags.FFlagBuildModeLaunchKeepsWrittenPayload)
 
 local function _(Text: string): string?
@@ -14,6 +16,10 @@ local function _(Text: string): string?
 		end
 	end
 	return nil
+end
+
+local _ = function(p1)
+	return if type(p1) == "string" and p1 ~= "" then p1 else nil
 end
 
 local function getGamePlaceId()
@@ -28,6 +34,8 @@ function BuildModeLaunchModule.new(p1)
 	return (setmetatable({
 		cachedResult = nil,
 		cachedSelectedTheme = nil,
+		cachedThemeName = nil,
+		appThemeName = nil,
 		cachedChatSessionId = nil,
 		cachedChatPlaceId = nil,
 		cachedTeamTestPlaceId = nil,
@@ -36,35 +44,41 @@ function BuildModeLaunchModule.new(p1)
 end
 
 function BuildModeLaunchModule:set(ChatSessionId, ChatPlaceId, p1)
-	-- upvalues: FFlagBuildExperienceLibrary (copy), NotificationService (copy), FFlagBuildModeLaunchKeepsWrittenPayloadModule (copy), MemStorageService (copy), HttpService (copy)
+	-- upvalues: FFlagBuildExperienceLibrary (copy), FFlagBuildExperienceLibraryAppTheme (copy), NotificationService (copy), FFlagBuildModeLaunchKeepsWrittenPayloadModule (copy), MemStorageService (copy), HttpService (copy)
 	local config = { hasBuildMode = true }
 	
 	if p1 then
 		config.teamTestPlaceId = ChatPlaceId
 	end
-	repeat
-		if not FFlagBuildExperienceLibrary then break end
-		local SelectedTheme: string = NotificationService.SelectedTheme
-		local CachedSelectedTheme = nil
+	if FFlagBuildExperienceLibrary then
+		local CachedSelectedTheme = if FFlagBuildExperienceLibraryAppTheme and self.appThemeName == nil then self.cachedSelectedTheme else nil
 		repeat
-			if type(SelectedTheme) == "string" then
-				local Lowered = string.lower(SelectedTheme)
-				
-				if Lowered == "light" or Lowered == "dark" then
-					CachedSelectedTheme = Lowered
-					break
+			if CachedSelectedTheme then break end
+			local SelectedTheme: string = NotificationService.SelectedTheme
+			repeat
+				if type(SelectedTheme) == "string" then
+					local Lowered = string.lower(SelectedTheme)
+					
+					if Lowered == "light" or Lowered == "dark" then
+						CachedSelectedTheme = Lowered
+						break
+					end
 				end
-			end
-			CachedSelectedTheme = nil
-		until true
-		if not CachedSelectedTheme then
+				CachedSelectedTheme = nil
+			until true
+			if CachedSelectedTheme then break end
 			CachedSelectedTheme = self.cachedSelectedTheme
-		end
+		until true
 		self.cachedSelectedTheme = CachedSelectedTheme
 		config.selectedTheme = self.cachedSelectedTheme
+		
+		if FFlagBuildExperienceLibraryAppTheme then
+			self.cachedThemeName = self.appThemeName or self.cachedThemeName
+			config.themeName = self.cachedThemeName
+		end
 		config.chatSessionId = ChatSessionId
 		config.chatPlaceId = ChatPlaceId
-	until true
+	end
 	if FFlagBuildModeLaunchKeepsWrittenPayloadModule then
 		config.targetPlaceId = ChatPlaceId
 		self.cachedResult = true
@@ -87,12 +101,16 @@ function BuildModeLaunchModule:clear()
 end
 
 function BuildModeLaunchModule:hasBuildMode()
-	-- upvalues: FFlagBuildExperienceLibrary (copy), MemStorageService (copy), HttpService (copy), FFlagBuildModeLaunchKeepsWrittenPayloadModule (copy)
+	-- upvalues: FFlagBuildExperienceLibrary (copy), FFlagBuildExperienceLibraryAppTheme (copy), MemStorageService (copy), HttpService (copy), FFlagBuildModeLaunchKeepsWrittenPayloadModule (copy)
 	if self.cachedResult ~= nil then
 		return self.cachedResult
 	end
 	if FFlagBuildExperienceLibrary then
 		self.cachedSelectedTheme = nil
+		
+		if FFlagBuildExperienceLibraryAppTheme then
+			self.cachedThemeName = nil
+		end
 		self.cachedChatSessionId = nil
 		self.cachedChatPlaceId = nil
 	end
@@ -137,6 +155,10 @@ function BuildModeLaunchModule:hasBuildMode()
 		until true
 		self.cachedSelectedTheme = CachedSelectedTheme
 		
+		if FFlagBuildExperienceLibraryAppTheme then
+			local ThemeName = Result.themeName
+			self.cachedThemeName = if type(ThemeName) == "string" and ThemeName ~= "" then ThemeName else nil
+		end
 		if type(Result.chatSessionId) ~= "string" or Result.chatSessionId == "" or type(Result.chatPlaceId) ~= "number" then break end
 		self.cachedChatSessionId = Result.chatSessionId
 		self.cachedChatPlaceId = Result.chatPlaceId
@@ -151,6 +173,18 @@ function BuildModeLaunchModule:applyViewerTheme()
 	if self.cachedSelectedTheme ~= nil then
 		NotificationService.SelectedTheme = self.cachedSelectedTheme
 	end
+end
+
+function BuildModeLaunchModule:setAppThemeName(AppThemeName)
+	self.appThemeName = AppThemeName
+end
+
+function BuildModeLaunchModule:getLaunchSelectedTheme()
+	return self.cachedSelectedTheme
+end
+
+function BuildModeLaunchModule:getLaunchThemeName()
+	return self.cachedThemeName
 end
 
 function BuildModeLaunchModule:getChatSessionId(CachedChatPlaceId)

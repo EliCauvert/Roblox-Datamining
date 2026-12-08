@@ -11,6 +11,7 @@ local UseIconFontLoadedModule = require(InterstitialAdPlayer.Components.useIconF
 local FFlagLuaAppInterstitialAdEndCardModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdEndCard)
 local FFlagLuaAppInterstitialAdPlayerR1Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR1)
 local FFlagLuaAppInterstitialAdPlusUpsellModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsell)
+local FFlagLuaAppInterstitialAdPlusUpsellForAllModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsellForAll)
 local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 
 local function _(p1)
@@ -60,7 +61,7 @@ local function useGameName(Callback, PlaceId)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), sameView (copy), UseIconFontLoadedModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), useGameName (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), VideoPlayerModule (copy)
+	-- upvalues: ReactModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), sameView (copy), FFlagLuaAppInterstitialAdPlusUpsellForAllModule (copy), UseIconFontLoadedModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), useGameName (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), VideoPlayerModule (copy)
 	local Host = p1.host
 	local Environment = p1.environment
 	local Config = Host.config
@@ -192,10 +193,11 @@ return function(p1)
 	
 	if FFlagLuaAppInterstitialAdPlusUpsellModule then
 		ReactModule.useEffect(function()
-			-- upvalues: Environment (copy), Config (copy), Host (copy), UseResult (copy), Current (copy)
+			-- upvalues: Environment (copy), FFlagLuaAppInterstitialAdPlusUpsellForAllModule (upval), Config (copy), Host (copy), UseResult (copy), Current (copy)
 			local OffersPlusUpsellFunction = Environment.offersPlusUpsell
+			local IsShouldShowSubscriptionUpsell: boolean = if FFlagLuaAppInterstitialAdPlusUpsellForAllModule then Config.shouldShowSubscriptionUpsell ~= false else Config.shouldShowSubscriptionUpsell == true
 			
-			if OffersPlusUpsellFunction == nil or Config.shouldShowSubscriptionUpsell ~= true then
+			if OffersPlusUpsellFunction == nil or not IsShouldShowSubscriptionUpsell then
 				return nil
 			else
 				local Flag = true
@@ -341,17 +343,17 @@ return function(p1)
 			UseResult(Current:back("Button"))
 		end,
 		onOpenPlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then function(p2)
-			-- upvalues: Environment (copy), UseRefResult3 (copy), Current (copy), UseResult (copy), Host (copy)
+			-- upvalues: Environment (copy), UseRefResult3 (copy), Current (copy), UseResult (copy), Host (copy), FFlagLuaAppInterstitialAdPlayerR1Module (upval)
 			local OpenPlusUpsellFunction = Environment.openPlusUpsell
 			
 			if Environment.countPlusUpsell then
-				Environment.countPlusUpsell(if p2 == "chip" then "chip_tapped" else "menu_tapped")
+				Environment.countPlusUpsell("tapped", p2)
 			end
 			if OpenPlusUpsellFunction == nil or not Current:canOpenOverlay("PlusUpsell") then return end
 			UseResult(Current:openOverlay("PlusUpsell"))
 			local OpenPlusUpsellResult = OpenPlusUpsellFunction(Host.experience.universeId, p2, {
 				onClosed = function(p3)
-					-- upvalues: UseRefResult3 (copy), UseResult (upval), Current (upval)
+					-- upvalues: UseRefResult3 (copy), UseResult (upval), Current (upval), FFlagLuaAppInterstitialAdPlayerR1Module (upval)
 					UseRefResult3.current = nil
 					
 					if p3 then
@@ -360,12 +362,25 @@ return function(p1)
 					if Current.overlay == "PlusUpsell" then
 						UseResult(Current:closeOverlay())
 					end
+					if FFlagLuaAppInterstitialAdPlayerR1Module and p3 and Current.phase == "EndCard" then
+						UseResult(Current:setAwaitingPlusGrant(true))
+					end
 				end,
+				onGrantChecksEnded = if FFlagLuaAppInterstitialAdPlayerR1Module then function()
+					-- upvalues: UseResult (upval), Current (upval)
+					UseResult(Current:setAwaitingPlusGrant(false))
+				end else nil,
 				onSubscribed = function()
-					-- upvalues: UseRefResult3 (copy), Current (upval), UseResult (upval)
+					-- upvalues: UseRefResult3 (copy), FFlagLuaAppInterstitialAdPlayerR1Module (upval), Current (upval), UseResult (upval)
 					UseRefResult3.current = nil
 					
-					if Current:isActive() then
+					if FFlagLuaAppInterstitialAdPlayerR1Module then
+						if Current:isActive() or Current.phase == "EndCard" then
+							UseResult(Current:subscribedToPlus())
+							
+							return
+						end
+					elseif Current:isActive() then
 						UseResult(Current:subscribedToPlus())
 					end
 				end
@@ -383,7 +398,7 @@ return function(p1)
 			-- upvalues: UseRefResult4 (copy), Environment (copy)
 			if not UseRefResult4.current and Environment.countPlusUpsell then
 				UseRefResult4.current = true
-				Environment.countPlusUpsell("chip_shown")
+				Environment.countPlusUpsell("shown", "chip")
 			end
 		end else nil,
 		onEndCardPlay = if FFlagLuaAppInterstitialAdEndCardModule then function()

@@ -14,11 +14,12 @@ local FFlagSduiAiOverviewEnabled = require(Parent.SharedFlags).FFlagSduiAiOvervi
 local FFlagSduiPinShortcutAction = require(Parent.SharedFlags).FFlagSduiPinShortcutAction
 local FFlagLuaAppSduiHomePageSupport = require(Parent.SharedFlags).FFlagLuaAppSduiHomePageSupport
 local FFlagLuaAppSduiGameTileFeedback = require(Parent.SharedFlags).FFlagLuaAppSduiGameTileFeedback
+local FFlagLuaAppSupportInterestTagCatcher = require(Parent.SharedFlags).FFlagLuaAppSupportInterestTagCatcher
 local FFlagLuaAppNotInterestedTileFeedbackButton = require(Parent.SharedFlags).FFlagLuaAppNotInterestedTileFeedbackButton
 local FFlagAXOwnMarketplaceTryOnAction = require(Parent.SharedFlags).FFlagAXOwnMarketplaceTryOnAction
 
 return function()
-	-- upvalues: SduiActionType (copy), ServerDrivenUi (copy), FFlagSduiActionsUpdateFiresOwnTelemetry (copy), FFlagSduiOpenSearchResultsTabAction (copy), FFlagLuaAppSduiOpenExternalLinkAction (copy), FFlagSduiAiOverviewEnabled (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagLuaAppNotInterestedTileFeedbackButton (copy), FFlagAXOwnMarketplaceTryOnAction (copy), Parent (copy), FFlagLuaAppSduiUpdateUserSettingsAction (copy), FFlagMoveSduiUpdateUserSettingsToAccountManagement (copy), FFlagLuaAppSduiHomePageSupport (copy), FFlagSduiChartsSortDetailGenreFilter (copy), FFlagSduiSearchGuidedPills (copy), FFlagSduiPinShortcutAction (copy), GetSduiActionHandlerRegistryFunction (copy)
+	-- upvalues: SduiActionType (copy), ServerDrivenUi (copy), FFlagSduiActionsUpdateFiresOwnTelemetry (copy), FFlagSduiOpenSearchResultsTabAction (copy), FFlagLuaAppSduiOpenExternalLinkAction (copy), FFlagSduiAiOverviewEnabled (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagLuaAppSupportInterestTagCatcher (copy), FFlagLuaAppNotInterestedTileFeedbackButton (copy), FFlagAXOwnMarketplaceTryOnAction (copy), Parent (copy), FFlagLuaAppSduiUpdateUserSettingsAction (copy), FFlagMoveSduiUpdateUserSettingsToAccountManagement (copy), FFlagLuaAppSduiHomePageSupport (copy), FFlagSduiChartsSortDetailGenreFilter (copy), FFlagSduiSearchGuidedPills (copy), FFlagSduiPinShortcutAction (copy), GetSduiActionHandlerRegistryFunction (copy)
 	GetSduiActionHandlerRegistryFunction().registerActionHandlerConfigs({
 		[SduiActionType.DismissDialog] = {
 			skipUnifiedLogging = false,
@@ -209,6 +210,13 @@ return function()
 			lazyHandler = function()
 				-- upvalues: ServerDrivenUi (upval)
 				return require(ServerDrivenUi.Actions.SduiUndoGameTileNotInterestedAction)
+			end
+		} else nil,
+		[SduiActionType.SubmitInterestTags] = if FFlagLuaAppSupportInterestTagCatcher then {
+			skipUnifiedLogging = false,
+			lazyHandler = function()
+				-- upvalues: ServerDrivenUi (upval)
+				return require(ServerDrivenUi.Actions.SduiSubmitInterestTagsAction)
 			end
 		} else nil,
 		[SduiActionType.OpenGameNotInterestedFeedback] = if FFlagLuaAppSduiGameTileFeedback and FFlagLuaAppNotInterestedTileFeedbackButton then {

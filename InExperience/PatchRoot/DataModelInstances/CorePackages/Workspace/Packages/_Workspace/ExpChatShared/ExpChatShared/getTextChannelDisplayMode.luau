@@ -1,9 +1,9 @@
-﻿local GetFFlagExpChatUseIsDefaultTextChannelModule = require(script.Parent.Flags.GetFFlagExpChatUseIsDefaultTextChannel)
+﻿local EngineFeatureEnableTextChannelDisplayModeModule = require(script.Parent.Flags.EngineFeatureEnableTextChannelDisplayMode)
 local TextChatService = game:GetService("TextChatService")
 
 return function()
-	-- upvalues: GetFFlagExpChatUseIsDefaultTextChannelModule (copy), TextChatService (copy)
-	if GetFFlagExpChatUseIsDefaultTextChannelModule() then
+	-- upvalues: EngineFeatureEnableTextChannelDisplayModeModule (copy), TextChatService (copy)
+	if EngineFeatureEnableTextChannelDisplayModeModule then
 		local ChatWindowConfiguration = TextChatService:FindFirstChildOfClass("ChatWindowConfiguration")
 		
 		return if ChatWindowConfiguration == nil then nil else ChatWindowConfiguration.TextChannelDisplayMode

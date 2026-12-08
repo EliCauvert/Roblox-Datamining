@@ -43,8 +43,11 @@ local PlayerPermissionsModule = require(CoreGui.RobloxGui.Modules.PlayerPermissi
 local ScriptProfilerEngineFeature = game:GetEngineFeature("ScriptProfiler")
 local DevConsoleRequestOrchestratorTab2 = game:DefineFastFlag("DevConsoleRequestOrchestratorTab2", false)
 local DevConsoleAdminSeesDevTabs = game:DefineFastFlag("DevConsoleAdminSeesDevTabs", false)
+local InputDebugDevConsoleEngineFeature = game:GetEngineFeature("InputDebugDevConsole")
+local v1: number = if InputDebugDevConsoleEngineFeature then 1 else 0
+local MainViewInputDebugModule = if InputDebugDevConsoleEngineFeature then require(Components.InputDebug.MainViewInputDebug) else nil
 local Default = require(CoreGui.RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
-local v1 = false
+local v2 = false
 local Tbl = {
 	Log = {
 		layoutOrder = 1,
@@ -72,7 +75,8 @@ local Tbl = {
 		tab = MainViewDebugVisualizationsModule
 	},
 	ScriptProfiler = if ScriptProfilerEngineFeature then { layoutOrder = 11, tab = MainViewScriptProfilerModule } else nil,
-	LuauHeap = { layoutOrder = 12, tab = MainViewLuauHeapModule }
+	LuauHeap = { layoutOrder = 12, tab = MainViewLuauHeapModule },
+	["Input Debug"] = if InputDebugDevConsoleEngineFeature then { layoutOrder = 13, tab = MainViewInputDebugModule } else nil
 }
 local config = {
 	Log = { layoutOrder = 1, tab = MainViewLogModule },
@@ -87,20 +91,20 @@ local TabList = {
 }
 local config1 = {
 	VoiceChat = {
-		layoutOrder = 13,
 		tab = MainViewVoiceChatModule,
+		layoutOrder = v1 + 13,
 		isEnabled = function()
 			-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), ConstantsModule (copy), Default (copy)
 			return not GetFFlagVoiceDebugConsoleV2Module() and (game:GetEngineFeature(ConstantsModule.EngineFeature.VoiceChatDevConsoleTab) and (Default ~= nil and Default:canUseService()))
 		end
 	},
 	VoiceDebug = {
-		layoutOrder = 14,
-		playerVisibleLayoutOrder = 13,
 		tab = MainViewVoiceDebugModule,
+		layoutOrder = v1 + 14,
+		playerVisibleLayoutOrder = v1 + 13,
 		isEnabled = function()
-			-- upvalues: v1 (ref)
-			return v1
+			-- upvalues: v2 (ref)
+			return v2
 		end
 	},
 	RequestOrchestrator = {
@@ -231,21 +235,21 @@ function Module:refreshTabList()
 end
 
 function Module.refreshVoiceDevConsoleAvailability(p1)
-	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), Default (copy), IsVoiceDebugTabEngineVersionSupportedModule (copy), v1 (ref), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), Tbl (copy), VoiceDebugRoleTabModule (copy), VoiceDebugRoleConstantsModule (copy)
+	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), Default (copy), IsVoiceDebugTabEngineVersionSupportedModule (copy), v2 (ref), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), Tbl (copy), VoiceDebugRoleTabModule (copy), VoiceDebugRoleConstantsModule (copy), v1 (copy)
 	if not GetFFlagVoiceDebugConsoleV2Module() then return end
 	if not Default then return end
 	if IsVoiceDebugTabEngineVersionSupportedModule.get() then
 		local function apply()
-			-- upvalues: Default (upval), v1 (upval), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (upval), Tbl (upval), VoiceDebugRoleTabModule (upval), VoiceDebugRoleConstantsModule (upval), p1 (copy)
+			-- upvalues: Default (upval), v2 (upval), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (upval), Tbl (upval), VoiceDebugRoleTabModule (upval), VoiceDebugRoleConstantsModule (upval), v1 (upval), p1 (copy)
 			local VoiceChatAvailableResult = Default:VoiceChatAvailable()
 			
-			if VoiceChatAvailableResult == v1 then return end
-			v1 = VoiceChatAvailableResult
+			if VoiceChatAvailableResult == v2 then return end
+			v2 = VoiceChatAvailableResult
 			
 			if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then
-				Tbl.VoiceDebug = if v1 then {
+				Tbl.VoiceDebug = if v2 then {
 					tab = VoiceDebugRoleTabModule.Creator,
-					layoutOrder = VoiceDebugRoleConstantsModule.CREATOR_TAB_LAYOUT_ORDER
+					layoutOrder = VoiceDebugRoleConstantsModule.CREATOR_TAB_LAYOUT_ORDER + v1
 				} else nil
 			end
 			p1:refreshTabList()
@@ -262,11 +266,11 @@ function Module.refreshVoiceDevConsoleAvailability(p1)
 end
 
 function Module:refreshPlayerVoiceDebugTab()
-	-- upvalues: GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), GetFFlagVoiceDebugConsoleV2Module (copy), Default (copy), v1 (ref), TabList (copy), VoiceDebugRoleTabModule (copy), VoiceDebugRoleConstantsModule (copy), MainViewVoiceDebugModule (copy), SetTabListModule (copy)
+	-- upvalues: GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), GetFFlagVoiceDebugConsoleV2Module (copy), Default (copy), v2 (ref), TabList (copy), VoiceDebugRoleTabModule (copy), VoiceDebugRoleConstantsModule (copy), MainViewVoiceDebugModule (copy), SetTabListModule (copy)
 	if not GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then return end
 	TabList.VoiceDebug = nil
 	
-	if GetFFlagVoiceDebugConsoleV2Module() and (Default and v1) then
+	if GetFFlagVoiceDebugConsoleV2Module() and (Default and v2) then
 		if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then
 			TabList.VoiceDebug = {
 				tab = VoiceDebugRoleTabModule.Player,

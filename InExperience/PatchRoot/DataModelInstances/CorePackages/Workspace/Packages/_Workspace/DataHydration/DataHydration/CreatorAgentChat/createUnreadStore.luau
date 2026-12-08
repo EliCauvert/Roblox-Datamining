@@ -3,14 +3,16 @@ local Parent = DataHydration.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.Signals)
+local FFlagBuildExperienceSuggestedContentRating = require(Parent.SharedFlags).FFlagBuildExperienceSuggestedContentRating
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
 local _ = require(DataHydration.DataHydrationTypes)
 local OnTerminalModule = require(script.Parent.onTerminal)
+local UnreadGameDotsModule = require(script.Parent.unreadGameDots)
 local _ = require(script.Parent.types)
 
 return function(p1)
-	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), HttpClientModule (copy), PromiseModule (copy), OnTerminalModule (copy)
+	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), HttpClientModule (copy), PromiseModule (copy), FFlagBuildExperienceSuggestedContentRating (copy), UnreadGameDotsModule (copy), OnTerminalModule (copy)
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
 		replaceItems = true,
@@ -92,7 +94,7 @@ return function(p1)
 			return DataResolverModule1.refetchItem(p3)
 		end,
 		acknowledge = function(p3)
-			-- upvalues: DataResolverModule1 (copy), p1 (copy), OnTerminalModule (upval), DataResolverModule (copy)
+			-- upvalues: DataResolverModule1 (copy), DataResolverModule (copy), FFlagBuildExperienceSuggestedContentRating (upval), UnreadGameDotsModule (upval), p1 (copy), OnTerminalModule (upval)
 			local UniverseId = p3.universeId
 			local DataResult = DataResolverModule1.getCachedItem(p3.kind).data(false)
 			local Flag = nil
@@ -109,10 +111,17 @@ return function(p1)
 					end
 				end
 			end
+			if p3.event ~= nil then
+				local DataResult1 = DataResolverModule.getCachedItem("summary").data(false)
+				
+				if not FFlagBuildExperienceSuggestedContentRating or DataResult1 ~= nil and not UnreadGameDotsModule.hasReasons(DataResult1) then
+					p3 = { kind = p3.kind, universeId = p3.universeId }
+				end
+			end
 			local UnreadAckResult = p1.unreadAck(p3)
 			OnTerminalModule(UnreadAckResult.state, function(p4)
-				-- upvalues: Flag (copy), DataResolverModule1 (upval), p3 (copy), DataResolverModule (upval)
-				if p4.cleared or Flag then
+				-- upvalues: FFlagBuildExperienceSuggestedContentRating (upval), Flag (copy), DataResolverModule1 (upval), p3 (ref), DataResolverModule (upval)
+				if p4.cleared or FFlagBuildExperienceSuggestedContentRating and p4.stillUnread == true or Flag then
 					DataResolverModule1.refetchItem(p3.kind)
 					DataResolverModule.refetchItem("summary")
 				end

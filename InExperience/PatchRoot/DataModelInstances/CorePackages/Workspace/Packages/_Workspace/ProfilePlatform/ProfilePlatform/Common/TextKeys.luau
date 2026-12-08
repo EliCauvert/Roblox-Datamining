@@ -149,6 +149,7 @@ return {
 	About = "CommonUI.Features.Label.About",
 	AboutDetailsHeading = "Feature.Profile.Label.AboutDetailsHeading",
 	AboutThisProfile = "Feature.Profile.Action.AboutThisProfile",
+	Bio = "Feature.Profile.Heading.Bio",
 	NoBioYet = "Feature.Profile.Label.NoBioYet",
 	SocialLinks = "Feature.Groups.Heading.SocialLinksNew",
 	NoSocialLink = "Feature.Profile.Label.NoSocialLink",

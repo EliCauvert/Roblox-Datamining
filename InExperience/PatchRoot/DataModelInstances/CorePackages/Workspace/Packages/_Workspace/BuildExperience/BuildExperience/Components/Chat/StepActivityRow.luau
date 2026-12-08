@@ -122,7 +122,7 @@ return function(Frame)
 		}, {
 			Rail = if Frame.isLast == true and not RichText then nil else ReactModule.createElement(View, {
 				testId = "StepActivityRow.Rail",
-				tag = "bg-shift-200",
+				tag = "bg-shift-400",
 				AnchorPoint = Vector2.new(0.5, 0),
 				Position = UDim2.fromScale(0.5, 0),
 				Size = UDim2.new(0, 1, 1, 0)
@@ -226,7 +226,7 @@ return function(Frame)
 		}, {
 			Line = ReactModule.createElement(View, {
 				testId = "StepActivityRow.Connector",
-				tag = "bg-shift-200",
+				tag = "bg-shift-400",
 				Size = UDim2.fromOffset(1, UseTokensResult.Size.Size_150)
 			})
 		})

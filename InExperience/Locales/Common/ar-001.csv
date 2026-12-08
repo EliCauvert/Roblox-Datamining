@@ -185,6 +185,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,لا يتبع قف�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,ما نسبته {irrelevant_percent}% من رؤوس القفص الخارجي المعدلة لا تغطي الإكسسوار. يُرجى ضبط القفص ليتناسب بشكل أفضل مع شكل الإكسسوار.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,يحتوي {cage_name} على قيم إحداثيات UV غير صحيحة. توجد {incorrect_uv_count} من إحداثيات UV غير صحيحة ({unreferenced_vertex_count} بدون مرجع، و{non_template_uv_count} لا تتبع القالب، و{duplicate_mapping_count} من التعيينات المكررة)، بالإضافة إلى {unmatched_template_count} من رؤوس القوالب غير المطابقة.
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,يحتوي الجزء {partName} على نسبة {degenerate_triangle_percent}% من المثلثات الملتوية.
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,توجد مشكلات في جودة تعبيرات الرأس الديناميكي. إغلاق العين اليسرى على الشاشة (النقاط الحمراء على الجانب الأيسر من الرأس في مكون التصور الإضافي): {left_eye_close}، إغلاق العين اليمنى على الشاشة (النقاط الزرقاء على الجانب الأيمن من الرأس في مكون التصور الإضافي): {right_eye_close}، فتح الفم (النقاط الخضراء في مكون التصور الإضافي): {mouth_open}، السعادة: {is_happy}، الحزن: {is_sad}. كلما ارتفعت النتيجة كان ذلك أفضل، وتؤدي النتيجة {threshold} أو أقل إلى فشل الرفع. تكون قيمة إغلاق العين 1.00 عندما تنغلق العين تمامًا، و0 عندما لا تتحرك. تعني النتيجة السالبة أن التعبير تحرك في الاتجاه الخاطئ أو أكثر من اللازم، مثل أن تنفتح العين أكثر، أو يتجاوز الجفن العلوي الجفن السفلي بمسافة كبيرة. قد تعني النتيجة -1.00 أيضًا أن النقاط العلوية والسفلية لتلك العين أو للفم تقع على الارتفاع نفسه في الوضعية المحايدة، فلا توجد فتحة يمكن قياسها.
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,تهيئة مفاصل غير متوقعة. إجمالي المفاصل: {joint_number}، مفاصل اليد اليسرى: {left_hand_joint_number}، مفاصل اليد اليمنى: {right_hand_joint_number}.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,يحتوي الجزء {partName} على {num_small_volume_islands} من الجزر الصغيرة المنفصلة من أصل mesh من إجمالي {num_disconnected_components} من المكونات. يرجى إزالة الأشكال الهندسية العائمة.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,يحتوي الجزء {partName} على أشكال هندسية غير متشعبة. يُرجى التحقق من وجود أوجه غير مستوية أو أسطح تتقاطع مع نفسها أو حواف مشتركة بين أكثر من وجهين.
@@ -193,7 +194,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,تقع ما نسب�
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,تعذر احتساب بيانات التحقق لـ {measureName} لأن بيانات الإدخال غير مكتملة أو غير صالحة. هذا لا يمنع عملية الرفع.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,تتميز الهيئة {textureName} بانخفاض تعقيدها. قد تفتقر الهيئة إلى التفاصيل أو التباين الكافيين.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,تتميز الهيئة {textureName} بدقة منخفضة تبلغ {texture_width}x{texture_height}. يُرجى استخدام هيئة ذات دقة أعلى.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,يحتوي الجزء {partName} على نسبة {intersecting_tri_face_percent}% من الأوجه المتقاطعة ذاتيًا، وهو ما يتجاوز النسبة المسموح بها البالغة {threshold}%.
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,يحتوي الجزء {partName} على نسبة {intersecting_tri_face_percent}% من الأوجه المتقاطعة ذاتيًا، وهو ما يتجاوز النسبة المسموح بها البالغة {threshold}%. يحدد مكون التصور الإضافي هذه الأوجه بخط أحمر. حرّك رؤوسها حتى لا يخترق السطح نفسه. في القفص، يكون ذلك عادةً موضعًا ينطوي فيه القفص على نفسه.
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,يحتوي الجزء {partName} على نسبة {uv_outside_bound_vert_percent} % من رؤوس إحداثيات UV خارج الحدود [0،1].
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,يحتوي الجزء {partName} على نسبة {similar_vertex_percent}% من الرؤوس المتطابقة، وهو ما يتجاوز النسبة المسموح بها البالغة {threshold}%.
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,"يجب وضع نقطة اتصال الإكسسوار ""{AttachmentName}"" في الجزء ""{PartName}"" بالقرب من سطح mesh. الموضع الحالي [{CurrentPosition}] خارج النطاق الصالح. انقله ليكون أقرب إلى [{ClosestValidPosition}]."
@@ -327,11 +328,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,لا يمكن لـ {lowe
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,يجب أن تكون خاصية InternalOverrideFACSData في FaceControls فارغة عند الرفع.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,يفتقر الوجه الأساسي إلى ملامح العين المطلوبة. يُرجى إضافة عينين إلى الوجه الأساسي والمحاولة مرة أخرى.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,يفتقر الوجه الأساسي إلى الفم المطلوب. يرجى إضافة فم إلى الوجه الأساسي والمحاولة مرة أخرى.
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,تعذّر رصد تعبير السعادة. قم بضبط غلاف الفم أو نظام تعبير السعادة حتى يتشكل مجسم الفم المسقط كما هو متوقع.
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,تعذّر رصد تعبير السعادة. اضبط قفص الفم (النقاط الخضراء في مكون التصور الإضافي) أو عناصر تحكم FACS لتعبير السعادة حتى يتشكل mesh الفم المُسقَط كما هو متوقع.
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,لا تُغلق العين اليسرى على الشاشة (النقاط الحمراء على الجانب الأيسر من الرأس في مكون التصور الإضافي) بما فيه الكفاية. تحقق من عناصر تحكم نظام FACS للعين اليمنى والقفص المقابل.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,تعذّر رصد تعبير فتح الفم. قم بضبط غلاف الفم أو نظام تعبير فتح الفم حتى يتشكل مجسم الفم المسقط كما هو متوقع.
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,تعذّر رصد تعبير فتح الفم. اضبط قفص الفم (النقاط الخضراء في مكون التصور الإضافي) أو عناصر تحكم FACS لتعبير فتح الفم حتى يتشكل mesh الفم المُسقَط كما هو متوقع.
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,لا تُغلق العين اليمنى على الشاشة (النقاط الزرقاء على الجانب الأيمن من الرأس في مكون التصور الإضافي) بما فيه الكفاية. تحقق من عناصر تحكم نظام FACS للعين اليسرى والقفص المقابل.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,تعذّر رصد تعبير الحزن. قم بضبط غلاف الفم أو نظام تعبير الحزن حتى يتشكل مجسم الفم المسقط كما هو متوقع.
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,تعذّر رصد تعبير الحزن. اضبط قفص الفم (النقاط الخضراء في مكون التصور الإضافي) أو عناصر تحكم FACS لتعبير الحزن حتى يتشكل mesh الفم المُسقَط كما هو متوقع.
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,تم اكتشاف أن نظام FACS قام بتوسيع حجم رأسك إلى {modPercent}%، لكن تعديل الرأس مخالف لسياسة المتجر المتعلقة بحركات الوجه.
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,يمكن أن تحتوي الرؤوس الديناميكية على {maxFacsJointCount} من مفاصل نظام FACS كحد أقصى، لكن هذا الرأس يحتوي على {actualJointCount}. يُرجى تقليل عدد مفاصل نظام FACS والمحاولة مرة أخرى.
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,تم اكتشاف أن نظام FACS قام بتقليص حجم رأسك إلى {modPercent}%، لكن تغيير الرأس مخالف لسياسة المتجر المتعلقة بحركات الوجه.
@@ -387,13 +388,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,"دقة الهيئة {
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,تم العثور على وحدات بكسل غير شفافة في ColorMap للحالة {instanceName} ضمن منطقة UV مقيدة بين [{minBound}] و[{maxBound}] لنوع الأصل {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,لا تقع المنطقة المعتمة في ColorMap للحالة {instanceName} ضمن منطقة UV المسموح بها بين [{minBound}] و[{maxBound}] لنوع الأصل {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,الحالات التالية تحتوي على مادة غير صالحة: {InstanceNameList}. المواد المسموح بها فقط هي: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,يتقاطع قفص الجسم مع mesh الجسم. {negtiveSDFPercent}% من قمم قفص الجسم تقع داخل mesh الجسم.
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,يتقاطع قفص الجسم مع mesh الجسم. {negtiveSDFPercent}% من قمم قفص الجسم تقع داخل mesh الجسم. حرّك رؤوس القفص هذه إلى الخارج حتى تستقر خارج mesh مباشرةً، بما في ذلك فوق التفاصيل المضافة مثل العضلات.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,قفص الرأس بعيد جدًا عن mesh الرأس. يبلغ الحد الأقصى للمسافة بين قفص الرأس و {max_sdf}، وهو أعلى من الحد المسموح به {max_sdf_threshold}
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,يتقاطع قفص الرأس مع mesh الرأس. {negtiveSDFPercent}% من قمم قفص الرأس تقع داخل mesh الرأس.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,قفص الرأس بعيد جدًا عن mesh الرأس. يبلغ الحد الأقصى للمسافة بين قفص الرأس وmesh {max_sdf}، وهو أعلى من الحد المسموح به {max_sdf_threshold}
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,يتقاطع القفص الخارجي مع mesh العرض. {negtiveSDFPercent}% من قمم القفص الخارجي تقع داخل mesh العرض.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,القفص الخارجي بعيد جدًا عن mesh العرض. يبلغ الحد الأقصى للمسافة بين القفص الخارجي وmesh {max_sdf}، وهو أعلى من الحد المسموح به {max_sdf_threshold}
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% من رؤوس القفص الخارجي المُعدَّلة لا تغطي الإكسسوار. تأكد من تحريك القفص الخارجي فقط عند الحاجة.
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% من رؤوس القفص الخارجي المعدَّلة لا تغطي الإكسسوار. تأكد من تحريك القفص الخارجي فقط عند الحاجة. لإصلاح ذلك، أعِد رؤوس القفص الخارجي البعيدة عن الإكسسوار إلى المواضع نفسها تمامًا التي تشغلها رؤوس القفص الداخلي. عادةً لا تحتاج إلى تغيير الإكسسوار نفسه. يحدد مكون التصور الإضافي أوجه القفص التي لا تغطي الإكسسوار بخط أحمر.
 Common.UGCValidation.ErrorLabel.MeasureCageUV,توجد {incorrect_uv_count} قيم UV في القفص {cage_name} غير صحيحة أو لا تنتمي إلى القالب. يرجى تصحيح قيم UV للقفص.
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,{mesh_outside_outer_cage_percent}% من قمم mesh الخاصة بالإكسسوار تقع خارج قفصه الخارجي. قم بإجراء تعديلات لوضع جزء أكبر من الإكسسوار بين الأقفاص.
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,حجم {meshName} أكبر من الحد الأقصى المسموح به لحجم الإطار المحيط. الحد الأقصى للحجم للنوع {assetTypeName} هو [{maxSizeX}، {maxSizeY}، {maxSizeZ}].
@@ -423,7 +424,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,يشير {assetName} �
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,"يحتوي {ClassName} ""{InstancePath}"" على خصائص غير صالحة: {ProblematicProperties}. لقد تم تجاوز حد البايت المحدد (الحد 0 يعني أن الخاصية يجب أن تكون فارغة)، أو أن إحدى الخصائص تحتوي على قيم NaN/Inf أو تجاوزت الحد الافتراضي للحجم."
 Common.UGCValidation.ErrorLabel.PropertyNotFound,"لم يتم العثور على الخاصية ""{PropertyName}"" في ""{InstancePath}""."
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,"الخاصية ""{PropertyName}"" في ""{InstancePath}"" غير صالحة. المتوقع أن تكون {ComparisonMethod} {ExpectedValue}."
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,تفتقر الرسوم المتحركة التي تم تقديمها إلى تعبير واحد أو أكثر من تعابير الوجه المطلوبة (إغلاق العين، فتح الفم، السعادة، الحزن).
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,تفتقر الرسوم المتحركة التي تم تقديمها إلى تعبير واحد أو أكثر من تعابير الوجه المطلوبة (إغلاق العين، فتح الفم، السعادة، الحزن). في مكون التصور الإضافي، تحدد النقاط الحمراء والزرقاء العين اليسرى واليمنى على الشاشة، وتحدد النقاط الخضراء الفم.
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,"يجب وضع نقطة اتصال rig ""{AttachmentName}"" في الجزء ""{PartName}"" بالقرب من حدود المفصل حيث يتصل جزء الجسد هذا بجزء مجاور. الموضع الحالي [{CurrentPosition}] بعيد جدًا عن مستوى الاتصال. انقله ليكون أقرب إلى [{ClosestValidPosition}]."
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,"تعذَّر تحميل الهيئة ""{FieldName}"" لـ SurfaceAppearance ""{FullName}"". تأكد من وجود الهيئة ثم حاول مرة أخرى."
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,خاصية AlphaMode لـ SurfaceAppearance ({FullName}) غير صالحة. يجب أن تكون Enum.AlphaMode.Overlay.
@@ -641,6 +642,7 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,لقد أوشكت على ا�
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,هذا إعلان تجريبي. لن يتم عرض الإعلانات الحقيقية لأن تجربتك غير مؤهلة.
 CoreScripts.Ads.Label.SkipAd,تخطي الإعلان
 CoreScripts.Ads.Label.SkipIn,التخطي خلال {RBX_NUMBER}
+CoreScripts.Ads.Label.SkipToGameIn,الانتقال إلى اللعبة خلال {RBX_NUMBER} ث
 CoreScripts.Ads.Label.SponsoredAds,ممولة
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,التجارب التي تم رعايتها مدفوعة من قبل المصممين. بالنسبة للمستخدمي في الاتحاد الأوروبي، قد يتم عرضهم لك على أساس معلومات عامة مثل نوع جهازك وموقعك الجغرافي. أما خارج الاتحاد الأوروبي، فقد يتم عرض الإعلانات استنادًا إلى معلومات إضافية.
 CoreScripts.Ads.Label.Teleporting,انتقال فوري...
@@ -1742,6 +1744,7 @@ Feature.Avatar.Label.HeadSize,حجم الرأس
 Feature.Avatar.Label.Heads,رؤوس
 Feature.Avatar.Label.Idle,سكون
 Feature.Avatar.Label.IdleAnimations,هيئة سكون
+Feature.Avatar.Label.InspiredByRecentPurchases,مستوحاة من مشترياتك الأخيرة
 Feature.Avatar.Label.Jacket,جاكيت
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,
@@ -1927,7 +1930,10 @@ Feature.Avatar.Message.LCSortUnequipBody,هل تريد عدم تجهيز هذا 
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,لا توجد عناصر مكياج ذات طبقات مُجهّزة. جهّز عنصرًا للتحرير.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,لم تطبق أي تعديلات. هل أنت متأكد من أنك تريد المغادرة؟
 Feature.Avatar.Message.LeavingComposerWithoutSave,في حالة الخروج، لن يتم حفظ التغييرات التي أجريتها.
+Feature.Avatar.Message.LookApiAvatarHashModerated,تم الإشراف على هذا الزيّ.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,يمكنك تحديد Emote واحدة وخلفية واحدة فقط.
+Feature.Avatar.Message.LookApiInvalidOutfit,لا يمكن رفع هذا الزيّ إلى اللحظات.
+Feature.Avatar.Message.LookApiInvalidOwnership,لا تملك كل العناصر الموجودة في هذا الزيّ.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,عنصر أو أكثر في أفاتارك غير متاح للعامة.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,يتطلب استخدام الخلفية التي حددتها الاشتراك في Roblox Plus.
 Feature.Avatar.Message.LookApiUnownedBackground,لا تملك الخلفية التي حددتها.
@@ -2078,8 +2084,11 @@ Feature.AvatarWorkshop.Heading.Customize,
 Feature.AvatarWorkshop.Heading.PinAvatarToGame,تثبيت الأفاتار في {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,أفاتاراتك
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
+Feature.AvatarWorkshop.Message.AvatarAdded,تمت إضافة {avatarName}
+Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,قد يبدو الأفاتار الخاص بك مختلفًا داخل اللعبة.
 Feature.AvatarWorkshop.Message.AvatarPinned,تم تثبيت {avatarName} في {gameName}
 Feature.AvatarWorkshop.Message.AvatarUnpinned,تم إلغاء تثبيت {avatarName} من {gameName}
+Feature.AvatarWorkshop.Message.CannotShowAvatarParts,لا يمكن لهذه اللعبة عرض أجزاء من هذا الأفاتار.
 Feature.AvatarWorkshop.Message.LoadItemsError,حدث خطأ ما أثناء تحميل عناصرك.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,تعذَّر تحميل المزيد من العناصر.
 Feature.AvatarWorkshop.Message.NoItemsOwned,لا تملك أي عناصر هنا حتى الآن.
@@ -2238,6 +2247,7 @@ Feature.Build.Content.NewGame,لعبة جديدة
 Feature.Build.CreateDeveloperProductDraft,ساعدني في إنشاء منتج مطور للعبتي.
 Feature.Build.CreatePassDraft,ساعدني في إنشاء تذكرة للعبتي.
 Feature.Build.CreateSubscriptionDraft,ساعدني في إنشاء اشتراك للعبتي.
+Feature.Build.Description.AcceptSuggestedRating,"اقبله لتحديث تصنيف لعبتك. وإذا لم تقبله، فسيبقى التصنيف ""قد يختلف المحتوى""."
 Feature.Build.Description.ActivateDeveloperProduct,إتاحة منتج المطوّر {PRODUCT_ID} للشراء.
 Feature.Build.Description.ActivateGamePass,إتاحة تذكرة اللعبة {PRODUCT_ID} للشراء.
 Feature.Build.Description.ActivateSubscription,إتاحة الاشتراك {PRODUCT_ID} للشراء.
@@ -2309,6 +2319,7 @@ Feature.Build.Description.ShareLatest,شارك التغييرات التي أُ�
 Feature.Build.Description.ShopButton,إظهار زر المتجر في لعبتك
 Feature.Build.Description.ShortAdCampaign,طريقة سريعة لمعرفة رأي الأشخاص في لعبتك.
 Feature.Build.Description.StopBuild,لا تزال ميزة Build تعمل. إذا أوقفتها الآن، فستحتاج إلى إرسال طلبك مرة أخرى.
+Feature.Build.Description.SuggestedRatingContent,عند النشر، سنقترح عليك تصنيفًا إذا كانت لعبتك تحتاج إلى ذلك. يمكنك أيضًا الإجابة عن أسئلة التصنيف بنفسك.
 Feature.Build.Description.UpdateDeveloperProduct,تحديث منتج المطوّر {PRODUCT_ID}.
 Feature.Build.Description.UpdateGamePass,تحديث تذكرة اللعبة {PRODUCT_ID}.
 Feature.Build.Description.UpdateSubscription,تحديث الاشتراك {PRODUCT_ID}.
@@ -2401,6 +2412,7 @@ Feature.Build.Label.GroupGames,ألعاب المجموعات
 Feature.Build.Label.Groups,المجموعات
 Feature.Build.Label.Hi,مرحبًا
 Feature.Build.Label.IconThumbnails,الأيقونة والصور المصغرة
+Feature.Build.Label.ImageNumber,الصورة {number}
 Feature.Build.Label.Images2D,صور 2D
 Feature.Build.Label.InProgress,قيد التقدم
 Feature.Build.Label.InputNeeded,الإدخال مطلوب
@@ -2563,6 +2575,7 @@ Feature.Build.Message.AccountRequirements,لا يفي حسابك بمتطلبا�
 Feature.Build.Message.AccountTooNew,حسابك جديد جدًا بحيث لا يمكن النشر. حاول مرة أخرى بعد يومين من إنشائه.
 Feature.Build.Message.AdCampaignCreateFailed,تعذّر علينا إنشاء حملتك. حاول مرة أخرى.
 Feature.Build.Message.AdPerformanceLoadFailed,تعذّر تحميل نتائج إعلانك. تحقّق مرة أخرى لاحقًا.
+Feature.Build.Message.AdsDataDelayed,قد يتأخر ظهور البيانات حتى 48 ساعة.
 Feature.Build.Message.AdsStatsEmpty,اعرض إعلانًا ليتمكن المزيد من الأشخاص من العثور على لعبتك.
 Feature.Build.Message.AdsStatsEmptyFree,اعرض إعلانًا مجانيًا ليتمكن المزيد من الأشخاص من العثور على لعبتك.
 Feature.Build.Message.AllFriendsAdded,لقد دعوت جميع أصدقائك كمختبري لعب مبكرين.
@@ -2602,13 +2615,15 @@ Feature.Build.Message.GameSharedWith,تمت مشاركة اللعبة مع {DISP
 Feature.Build.Message.HiDisplayName,مرحبًا، {DISPLAY_NAME}
 Feature.Build.Message.ImageModRejected,بعض الصور تخالف قواعدنا ولا يمكن إضافتها.
 Feature.Build.Message.ImageUploadFailed,تعذَّر رفع صورك. حاول مرة أخرى.
+Feature.Build.Message.ImageUploadFailedClickRetry,تعذَّر رفع بعض الصور. اضغط لإعادة المحاولة.
+Feature.Build.Message.ImageUploadFailedTapRetry,
 Feature.Build.Message.ImagesTruncated,أضفنا {count} من الصور. أضف الباقي في رسالتك التالية.
 Feature.Build.Message.InvalidMessage,حدث خطأ ما في رسالتك. يُرجى تعديلها والمحاولة مرة أخرى.
 Feature.Build.Message.InvitesLoadFailed,تعذَّر تحميل الدعوات
 Feature.Build.Message.LimitBelowSpend,لقد أنفقت بالفعل {ALREADY_SPENT} من عملات Robux اليوم. عيّن حدًا لا يقل عن هذا المبلغ.
 Feature.Build.Message.LinkCopied,تم نسخ الرابط إلى الحافظة.
 Feature.Build.Message.LoadingVersions,جارٍ تحميل سجل الإصدارات...
-Feature.Build.Message.MakeGamesByChatting,لديك فكرة لعبة؟ قريبًا ستتمكن من تحويلها إلى واقع بمجرد الدردشة.
+Feature.Build.Message.MakeGamesByChatting,قد تكون لعبتك المفضلة التالية لعبةً تصنعها بنفسك.
 Feature.Build.Message.MaxFiles,يمكنك إضافة {limit} من الملفات كحد أقصى. أزِل ملفًا لإضافة المزيد.
 Feature.Build.Message.MaxImages,يمكنك إضافة {limit} من الصور كحد أقصى. أزِل صورة لإضافة المزيد.
 Feature.Build.Message.NoAssetsFound,لا توجد أصول هنا حتى الآن.
@@ -2628,6 +2643,7 @@ Feature.Build.Message.PublishExpandAudience,يمكنك النشر لتوسيع �
 Feature.Build.Message.PublishNotReverted,لم يتم التراجع عن عملية النشر. حاوِل مرة أخرى.
 Feature.Build.Message.PublishPromotionUpsell,تهانينا على نشر لعبتك! لديك {promotionCount} من الإعلانات المجانية لمساعدة المزيد من الأشخاص في العثور عليها.
 Feature.Build.Message.PublishPromotionUpsellSingular,تهانينا على نشر لعبتك! لديك 1 إعلان مجاني لمساعدة المزيد من الأشخاص في العثور عليها.
+Feature.Build.Message.PublishedSuggestedRatingComing,تم نشر اللعبة. سنقترح عليك تصنيفًا قريبًا لتراجعه.
 Feature.Build.Message.QuestionnaireNeeded,تم تحرير هذه اللعبة خارج ميزة Build. أكمل استبيان المحتوى للنشر.
 Feature.Build.Message.ReadyToPlay,لعبتك جاهزة للتشغيل على منصّة Roblox!
 Feature.Build.Message.ResetHours,ستتم إعادة التعيين خلال {HOURS} من الساعات
@@ -2642,6 +2658,9 @@ Feature.Build.Message.ShareLinkFailed,تعذَّر إنشاء رابط المش�
 Feature.Build.Message.SignedOut,لقد تم تسجيل خروجك. سجّل الدخول وحاول مرة أخرى.
 Feature.Build.Message.StepForMinutesSeconds,{TITLE} لمدة {MINUTES} من الدقائق و{REM_SECONDS} من الثواني
 Feature.Build.Message.StepForSeconds,{TITLE} لمدة {SECONDS} من الثواني
+Feature.Build.Message.SuggestedRatingFailed,تعذَّر تحديث تصنيف لعبتك. حاول مرة أخرى.
+Feature.Build.Message.SuggestedRatingNotAllowed,ليس لديك إذن بتغيير تصنيف هذه اللعبة.
+Feature.Build.Message.SuggestedRatingOutOfDate,التصنيف المقترح لم يعد محدَّثًا. تحقَّق من لعبتك لمعرفة أحدث تصنيف.
 Feature.Build.Message.TasksCompleted,تم إكمال {NUM_COMPLETED_TASKS} من المهام
 Feature.Build.Message.ThinkingSeconds,استغرق التفكير {SECONDS} من الثواني
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,كن صديقًا موثوقًا به لهذا المصمم لتتمكن من تشغيل لعبته.
@@ -2717,6 +2736,7 @@ Feature.Build.Title.PushNotifications,الإشعارات الفورية
 Feature.Build.Title.RevertLastChange,هل تريد التراجع عن آخر تغيير؟
 Feature.Build.Title.StopBuild,هل تريد إيقاف هذا الطلب؟
 Feature.Build.Title.Subscription,الاشتراك
+Feature.Build.Title.SuggestedRating,التصنيف المقترح: {displayName}
 Feature.Build.Title.Tasks,المهام
 Feature.Build.Title.TurnActivity,النشاط
 Feature.Build.Title.UseYourAdCredits,استخدِم أرصدتك الإعلانية
@@ -3105,6 +3125,7 @@ Feature.Catalog.LabelCollectibles,عناصر محصّلة
 Feature.Catalog.LabelContentDeleted,محتوى محذوف
 Feature.Catalog.LabelFree,مجاني
 Feature.Catalog.LabelNoResellers,لا يوجد بائعين
+Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,البارحة
 Feature.Catalog.LabelPastWeek,
@@ -4393,6 +4414,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,تم تحديث الاسم.
+Feature.Profile.Heading.Bio,السيرة الذاتية
 Feature.Profile.Heading.DisplayName,اسم العرض
 Feature.Profile.Heading.DisplayNameUpdated,تم تحديث اسم العرض
 Feature.Profile.Heading.EditAgedUpDisplayName,تحرير الاسم
@@ -5472,6 +5494,7 @@ InGame.ConnectionError.RemoteAttestationGeneralFailure,لم تتمكن منصّ�
 InGame.ConnectionError.RemoteAttestationOSOutOfDate,تتطلب هذه اللعبة تثبيتًا محدثًا لنظام Android. يُرجى التأكد من تحديث نظام التشغيل.
 InGame.ConnectionError.RemoteAttestationTimeout,لم تتمكن منصّة Roblox من التحقق من سلامة التطبيق بسبب مشكلة في الشبكة. يُرجى إعادة الاتصال.
 InGame.ConnectionError.RemoteAttestationUnsupported,تم تمكين متطلبات أمان المكونات الإضافية في هذه اللعبة. يُرجى تشغيل Roblox على جهاز مدعوم.
+InGame.ConnectionError.ServerOutOfMemory,تم قطع الاتصال بالتجربة. نفدت ذاكرة الخادم فتوقف عن العمل.
 InGame.ConnectionError.ServerShutdown,تم قطع الاتصال بالتجربة. تم إغلاق الخادم.
 InGame.ConnectionError.TeleportErrors,تعذّر الانتقال الفوري بسبب خطأ غير متوقع. الرجاء محاولة الانتقال مجددًا.
 InGame.ConnectionError.TeleportFailure,

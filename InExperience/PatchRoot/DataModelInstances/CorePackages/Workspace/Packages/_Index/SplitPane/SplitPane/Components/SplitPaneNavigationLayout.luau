@@ -10,6 +10,8 @@ local UseSplitPaneRenderModule = require(script.Parent.Parent.Hooks.useSplitPane
 local UseSplitPaneFocusNavBridgeModule = require(script.Parent.Parent.Hooks.useSplitPaneFocusNavBridge)
 local FFlagSplitPaneEducationalTour = SharedFlagsModule.FFlagSplitPaneEducationalTour
 local FFlagNavigationCommandHandle = SharedFlagsModule.FFlagNavigationCommandHandle
+local FFlagSplitPaneKeepRootStackMounted = SharedFlagsModule.FFlagSplitPaneKeepRootStackMounted
+local SplitPaneStoreModule = require(script.Parent.Parent.Stores.SplitPaneStore)
 local SplitPaneEducationalTourModule = if FFlagSplitPaneEducationalTour then require(script.Parent.SplitPaneEducationalTour) else nil
 local SupportPaneTopRoutePublisherModule = if FFlagNavigationCommandHandle then require(script.Parent.SupportPaneTopRoutePublisher) else nil
 local config = { [Constants.TempRnSwitchNavigatorName] = true }
@@ -54,7 +56,7 @@ local function useSupportPaneAnchorRef()
 end
 
 return function(p1)
-	-- upvalues: UseSplitPaneRenderModule (copy), ReactModule (copy), UseSplitPaneFocusNavBridgeModule (copy), FFlagSplitPaneEducationalTour (copy), useSupportPaneAnchorRef (copy), FFlagNavigationCommandHandle (copy), isHomeActive (copy), Enums (copy), SplitView (copy), SupportPaneTopRoutePublisherModule (copy), SplitPaneEducationalTourModule (copy)
+	-- upvalues: UseSplitPaneRenderModule (copy), ReactModule (copy), UseSplitPaneFocusNavBridgeModule (copy), FFlagSplitPaneEducationalTour (copy), useSupportPaneAnchorRef (copy), FFlagSplitPaneKeepRootStackMounted (copy), SplitPaneStoreModule (copy), SplitView (copy), Enums (copy), FFlagNavigationCommandHandle (copy), isHomeActive (copy), SupportPaneTopRoutePublisherModule (copy), SplitPaneEducationalTourModule (copy)
 	local UseSplitPaneRenderModuleResult = UseSplitPaneRenderModule(p1.screens, p1.cards, p1.paneIndices, p1.isRouteActiveOnPane)
 	local UseRefResult = ReactModule.useRef(nil)
 	UseSplitPaneFocusNavBridgeModule(UseRefResult)
@@ -64,6 +66,37 @@ return function(p1)
 	
 	if FFlagSplitPaneEducationalTour then
 		SupportPaneRef, Ref = useSupportPaneAnchorRef()
+	end
+	local RootStackSizeProbe = nil
+	
+	if FFlagSplitPaneKeepRootStackMounted then
+		local UseResult = ReactModule.useCallback(function(Frame)
+			-- upvalues: SplitPaneStoreModule (upval)
+			SplitPaneStoreModule.getStore().setRootStackSize(if Frame == nil then nil else Frame.AbsoluteSize)
+		end, {})
+		
+		if p1.isSplitLayoutEnabled == false or p1.keepsRootStackMounted == true then
+			RootStackSizeProbe = ReactModule.createElement("Frame", {
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				Size = UDim2.fromScale(1, 1),
+				ref = UseResult,
+				[ReactModule.Change.AbsoluteSize] = UseResult
+			})
+		end
+	end
+	if FFlagSplitPaneKeepRootStackMounted and (p1.isSplitLayoutEnabled == false or p1.keepsRootStackMounted == true and not UseSplitPaneRenderModuleResult.isBreakpointEnabled) then
+		return ReactModule.createElement(ReactModule.Fragment, nil, {
+			RootStackSizeProbe = RootStackSizeProbe,
+			SplitView = ReactModule.createElement(SplitView, { supportPaneMode = Enums.SupportPaneMode.Normal }, {
+				ContentPaneSurface = ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					BorderSizePixel = 0,
+					Size = UDim2.fromScale(1, 1),
+					ref = UseRefResult
+				}, p1.cards)
+			})
+		})
 	end
 	if UseSplitPaneRenderModuleResult.isBreakpointEnabled then
 		local State = nil
@@ -98,6 +131,7 @@ return function(p1)
 		local HasNextEntry = next(UseSplitPaneRenderModuleResult.overlaySlotChildren) ~= nil
 		
 		return ReactModule.createElement(ReactModule.Fragment, nil, {
+			RootStackSizeProbe = RootStackSizeProbe,
 			SplitView = ReactModule.createElement(SplitView, {
 				supportPane = SupportPane,
 				supportPaneMode = SupportPaneMode,

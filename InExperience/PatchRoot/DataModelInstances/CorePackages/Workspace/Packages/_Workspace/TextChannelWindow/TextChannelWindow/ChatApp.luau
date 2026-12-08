@@ -16,7 +16,6 @@ local ThemeFromBackgroundColorModule = require(script.Parent.themeFromBackground
 local UseChatWindowEntryHandoffModule = require(script.Parent.useChatWindowEntryHandoff)
 local SelectionInputsModule = require(script.Parent.FocusNavigation.SelectionInputs)
 local FFlagExpChatTextChannelWindowThemeByBackgroundModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowThemeByBackground)
-local FFlagExpChatTextChannelWindowFocusNavModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowFocusNav)
 local FFlagExpChatExpressionTrayReducedMotion = ChatUIPrimitivesModule.Flags.FFlagExpChatExpressionTrayReducedMotion
 local ExpChatTCWAllowKeyboardNav = game:DefineFastFlag("ExpChatTCWAllowKeyboardNav", false)
 local FFlagExpChatTCWMemoizeChatWindowBodyModule = require(script.Parent.Flags.FFlagExpChatTCWMemoizeChatWindowBody)
@@ -28,7 +27,7 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local CreateNextOrderFunction = ReactUtilsModule.createNextOrder
-local NewResult = if FFlagExpChatTextChannelWindowFocusNavModule then ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui) else nil
+local NewResult = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
 local NavigateBacks = {}
 
 if ExpChatTCWAllowKeyboardNav then
@@ -200,23 +199,16 @@ local function useReducedMotion()
 	return UseStateResult
 end
 
-return function(Tbl)
-	-- upvalues: FFlagExpChatTextChannelWindowThemeByBackgroundModule (copy), ThemeFromBackgroundColorModule (copy), FoundationModule (copy), FFlagExpChatExpressionTrayReducedMotion (copy), useReducedMotion (copy), FFlagExpChatTextChannelWindowFocusNavModule (copy), ReactModule (copy), ReactFocusNavigationModule (copy), NewResult (copy), Provider (copy), ChatAppFocusNav (copy), MemoResult (copy)
-	local ThemeFromBackgroundColorModuleResult = if FFlagExpChatTextChannelWindowThemeByBackgroundModule and Tbl.backgroundColor then ThemeFromBackgroundColorModule(Tbl.backgroundColor) else FoundationModule.Enums.ColorMode.Dark
+return function(p1)
+	-- upvalues: FFlagExpChatTextChannelWindowThemeByBackgroundModule (copy), ThemeFromBackgroundColorModule (copy), FoundationModule (copy), FFlagExpChatExpressionTrayReducedMotion (copy), useReducedMotion (copy), ReactModule (copy), ReactFocusNavigationModule (copy), NewResult (copy), Provider (copy), ChatAppFocusNav (copy)
 	local UseReducedMotionResult = if FFlagExpChatExpressionTrayReducedMotion then useReducedMotion() else false
-	local Element = nil
 	
-	if FFlagExpChatTextChannelWindowFocusNavModule then
-		Element = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
-			registryProvider = ReactModule.createElement(Provider, nil, { inner = ReactModule.createElement(ChatAppFocusNav, Tbl) })
-		})
-	else
-		local Copy = table.clone(Tbl)
-		Copy.focusNavEnabled = false
-		Element = ReactModule.createElement(MemoResult, Copy)
-	end
 	return ReactModule.createElement(FoundationModule.FoundationProvider, {
-		colorMode = ThemeFromBackgroundColorModuleResult,
+		colorMode = if FFlagExpChatTextChannelWindowThemeByBackgroundModule and p1.backgroundColor then ThemeFromBackgroundColorModule(p1.backgroundColor) else FoundationModule.Enums.ColorMode.Dark,
 		preferences = if FFlagExpChatExpressionTrayReducedMotion then { reducedMotion = UseReducedMotionResult } else nil
-	}, { inner = Element })
+	}, {
+		inner = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
+			registryProvider = ReactModule.createElement(Provider, nil, { inner = ReactModule.createElement(ChatAppFocusNav, p1) })
+		})
+	})
 end

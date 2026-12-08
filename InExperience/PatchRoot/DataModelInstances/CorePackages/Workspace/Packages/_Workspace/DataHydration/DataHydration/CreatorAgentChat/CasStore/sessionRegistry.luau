@@ -1,16 +1,38 @@
 ﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local SignalsUtilsModule = require(Parent.SignalsUtils)
 local FFlagBuildExperienceModelPickerData = require(Parent.SharedFlags).FFlagBuildExperienceModelPickerData
+local FFlagBuildExperienceGameListLiveHeaderModule = require(script.Parent.Parent.FFlagBuildExperienceGameListLiveHeader)
 local CreateChatSessionModule = require(script.Parent.Parent.createChatSession)
 local IsEnabled = FFlagBuildExperienceModelPickerData and require(script.Parent.Parent.experimentOverride).isEnabled()
 local _ = require(script.Parent.Parent.ChatSession.sessionDeps)
 local _ = require(script.Parent.Parent.types)
 
 local function createAccountRegistry(p1)
-	-- upvalues: IsEnabled (copy), CreateChatSessionModule (copy)
+	-- upvalues: FFlagBuildExperienceGameListLiveHeaderModule (copy), IsEnabled (copy), CreateChatSessionModule (copy)
 	local t = {}
 	local Keys = {}
 	local Keys1 = {}
+	
+	local function registerCasSession(Key, Key1)
+		-- upvalues: Keys1 (copy), Keys (copy), FFlagBuildExperienceGameListLiveHeaderModule (upval), p1 (copy)
+		if typeof(Key1) ~= "string" or Key1 == "" then return end
+		local Key2 = Keys1[Key]
+		
+		if Key2 ~= nil and Key2 ~= Key1 and Keys[Key2] == Key then
+			Keys[Key2] = nil
+		end
+		local Key3 = Keys[Key1]
+		
+		if Key3 ~= nil and Key3 ~= Key then
+			Keys1[Key3] = nil
+		end
+		Keys[Key1] = Key
+		Keys1[Key] = Key1
+		
+		if FFlagBuildExperienceGameListLiveHeaderModule and p1.onCasSessionRegistered ~= nil then
+			p1.onCasSessionRegistered()
+		end
+	end
 	
 	local function _(p2, p3, p4): string
 		-- upvalues: IsEnabled (upval)
@@ -19,7 +41,7 @@ local function createAccountRegistry(p1)
 	
 	return {
 		getSessionForProject = function(p2, p3, Key)
-			-- upvalues: IsEnabled (upval), Keys (copy), t (copy), Keys1 (copy), CreateChatSessionModule (upval), p1 (copy)
+			-- upvalues: IsEnabled (upval), Keys (copy), t (copy), registerCasSession (copy), CreateChatSessionModule (upval), p1 (copy)
 			local SessionName: string = if typeof(Key) == "string" and Key ~= "" and (IsEnabled or p2 == nil or p3 == nil) then `session:{Key}` elseif p2 == nil or p3 == nil then "anonymous" else `{p2}:{p3}`
 			
 			if typeof(Key) == "string" and Key ~= "" then
@@ -39,7 +61,7 @@ local function createAccountRegistry(p1)
 			local Entry = t[SessionName]
 			
 			if Entry == nil then
-				local v1 = nil
+				local Key2 = nil
 				local ChatSessionModule = CreateChatSessionModule({
 					initialize = p1.initialize,
 					sessionNew = p1.sessionNew,
@@ -49,91 +71,31 @@ local function createAccountRegistry(p1)
 					submitToolResult = p1.submitToolResult,
 					getActiveTurnHandle = p1.getActiveTurnHandle,
 					onCasSessionIdChanged = function(Key)
-						-- upvalues: v1 (ref), Keys1 (upval), Keys (upval)
-						if v1 ~= nil then
-							local v2 = v1
-							
-							if typeof(Key) == "string" then
-								if Key == "" then return end
-								local Key1 = Keys1[v2]
-								
-								if Key1 ~= nil and Key1 ~= Key and Keys[Key1] == v2 then
-									Keys[Key1] = nil
-								end
-								local Key2 = Keys[Key]
-								
-								if Key2 ~= nil and Key2 ~= v2 then
-									Keys1[Key2] = nil
-								end
-								Keys[Key] = v2
-								Keys1[v2] = Key
-							end
+						-- upvalues: Key2 (ref), registerCasSession (upval)
+						if Key2 ~= nil then
+							registerCasSession(Key2, Key)
 						end
 					end
 				}, p2, p3, Key)
-				v1 = ChatSessionModule
+				Key2 = ChatSessionModule
 				t[SessionName] = ChatSessionModule
 				
 				if IsEnabled and p2 ~= nil and p3 ~= nil then
 					t[if p2 == nil or p3 == nil then "anonymous" else `{p2}:{p3}`] = ChatSessionModule
 				end
-				if typeof(Key) == "string" and Key ~= "" then
-					local Key4 = Keys1[ChatSessionModule]
-					
-					if Key4 ~= nil and Key4 ~= Key and Keys[Key4] == ChatSessionModule then
-						Keys[Key4] = nil
-					end
-					local Key5 = Keys[Key]
-					
-					if Key5 ~= nil and Key5 ~= ChatSessionModule then
-						Keys1[Key5] = nil
-					end
-					Keys[Key] = ChatSessionModule
-					Keys1[ChatSessionModule] = Key
-				end
-				return ChatSessionModule
-			else
-				if typeof(Key) ~= "string" or Key == "" then
-					return Entry
-				end
-				Entry.setCasSessionId(Key)
+				registerCasSession(ChatSessionModule, Key)
 				
-				if typeof(Key) == "string" then
-					if Key == "" then
-						return Entry
-					end
-					local Key2 = Keys1[Entry]
-					
-					if Key2 ~= nil and Key2 ~= Key and Keys[Key2] == Entry then
-						Keys[Key2] = nil
-					end
-					local Key3 = Keys[Key]
-					
-					if Key3 ~= nil and Key3 ~= Entry then
-						Keys1[Key3] = nil
-					end
-					Keys[Key] = Entry
-					Keys1[Entry] = Key
-				end
+				return ChatSessionModule
+			elseif typeof(Key) == "string" and Key ~= "" then
+				Entry.setCasSessionId(Key)
+				registerCasSession(Entry, Key)
+				
+				return Entry
+			else
 				return Entry
 			end
 		end,
-		registerCasSession = function(Key, Key1)
-			-- upvalues: Keys1 (copy), Keys (copy)
-			if typeof(Key1) ~= "string" or Key1 == "" then return end
-			local Key2 = Keys1[Key]
-			
-			if Key2 ~= nil and Key2 ~= Key1 and Keys[Key2] == Key then
-				Keys[Key2] = nil
-			end
-			local Key3 = Keys[Key1]
-			
-			if Key3 ~= nil and Key3 ~= Key then
-				Keys1[Key3] = nil
-			end
-			Keys[Key1] = Key
-			Keys1[Key] = Key1
-		end,
+		registerCasSession = registerCasSession,
 		getSessionByCasSessionId = function(CasSessionId)
 			-- upvalues: Keys (copy)
 			local Key = Keys[CasSessionId]

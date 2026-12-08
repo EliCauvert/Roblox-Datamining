@@ -1,7 +1,6 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local RoduxModule = require(Parent.Rodux)
-local FFlagAppChatPresenceStoreMigrationModule = require(AppChat.Flags.FFlagAppChatPresenceStoreMigration)
 local FFlagAppChatRemoveAliasesSliceModule = require(AppChat.Flags.FFlagAppChatRemoveAliasesSlice)
 local FFlagAppChatRemovePlaceInfosAsyncModule = require(AppChat.Flags.FFlagAppChatRemovePlaceInfosAsync)
 local FFlagAppChatUseDataHydrationForChatTimeoutsModule = require(AppChat.Flags.FFlagAppChatUseDataHydrationForChatTimeouts)
@@ -12,7 +11,7 @@ local FFlagAppChatUseSignalsForExternalNavigationRequestModule = require(AppChat
 local FFlagAppChatUseSignalsForLastEntryPointModule = require(AppChat.Flags.FFlagAppChatUseSignalsForLastEntryPoint)
 
 return function()
-	-- upvalues: RoduxModule (copy), FFlagAppChatUseDataHydrationForPlaceInfosModule (copy), Parent (copy), FFlagAppChatRemovePlaceInfosAsyncModule (copy), FFlagAppChatRemoveAliasesSliceModule (copy), FFlagAppChatUseSignalsForAppLoadedModule (copy), AppChat (copy), FFlagAppChatUseSignalsForChatSettingsModule (copy), FFlagAppChatUseDataHydrationForChatTimeoutsModule (copy), FFlagAppChatUseSignalsForExternalNavigationRequestModule (copy), FFlagAppChatUseSignalsForLastEntryPointModule (copy), FFlagAppChatPresenceStoreMigrationModule (copy)
+	-- upvalues: RoduxModule (copy), FFlagAppChatUseDataHydrationForPlaceInfosModule (copy), Parent (copy), FFlagAppChatRemovePlaceInfosAsyncModule (copy), FFlagAppChatRemoveAliasesSliceModule (copy), FFlagAppChatUseSignalsForAppLoadedModule (copy), AppChat (copy), FFlagAppChatUseSignalsForChatSettingsModule (copy), FFlagAppChatUseDataHydrationForChatTimeoutsModule (copy), FFlagAppChatUseSignalsForExternalNavigationRequestModule (copy), FFlagAppChatUseSignalsForLastEntryPointModule (copy)
 	return RoduxModule.combineReducers({
 		PlaceInfos = if FFlagAppChatUseDataHydrationForPlaceInfosModule then nil else require(Parent.PlaceInfoRodux).Reducers.PlaceInfosReducer,
 		PlaceInfosAsync = if FFlagAppChatRemovePlaceInfosAsyncModule then nil else require(Parent.PlaceInfoRodux).Reducers.PlaceInfosAsyncReducer,
@@ -27,7 +26,6 @@ return function()
 		LastEntryPoint = if FFlagAppChatUseSignalsForLastEntryPointModule then nil else require(script.LastEntryPoint),
 		Modals = require(script.Modals),
 		ParticipantMetadata = require(script.ParticipantMetadata),
-		Presence = if FFlagAppChatPresenceStoreMigrationModule then nil else require(script.Presence),
 		networkStatus = require(AppChat.Http.RoduxNetworking).installReducer()
 	})
 end

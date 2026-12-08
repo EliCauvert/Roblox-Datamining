@@ -3,46 +3,22 @@ local Parent = AppChat.Parent
 local Component = require(Parent.PlayerContextualMenu).Component
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
-local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local ResponsiveModule = require(Parent.Responsive)
 local MemoFunction = ReactModule.memo
-local ConvertUserPresenceTypeToStringFunction = require(Parent.SocialCommon).Utils.convertUserPresenceTypeToString
 local Images = UIBloxModule.App.ImageSet.Images
 local Interactable = UIBloxModule.Core.Control.Interactable
 local UseIsInExperienceModule = require(AppChat.Hooks.useIsInExperience)
 local NewResult = require(AppChat.Logger):new(script.Name)
 local _ = require(AppChat.types)
 local UseGetFriendshipStatusFunction = require(Parent.FriendsHydrationReact).useGetFriendshipStatus
-local FFlagAppChatPresenceStoreMigrationModule = require(AppChat.Flags.FFlagAppChatPresenceStoreMigration)
 local FFlagSkipBlockModal = require(Parent.SharedFlags).FFlagSkipBlockModal
-local UseGetPresenceByUserId = if FFlagAppChatPresenceStoreMigrationModule then require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId else nil
+local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
 
 function PlayerContextualMenuWrapper(p1)
-	-- upvalues: ResponsiveModule (copy), FFlagAppChatPresenceStoreMigrationModule (copy), UseGetPresenceByUserId (copy), UseSelectorFunction (copy), ConvertUserPresenceTypeToStringFunction (copy), UseGetFriendshipStatusFunction (copy), UseIsInExperienceModule (copy), ReactModule (copy), Interactable (copy), Component (copy), NewResult (copy), FFlagSkipBlockModal (copy), Images (copy)
+	-- upvalues: ResponsiveModule (copy), UseGetPresenceByUserIdFunction (copy), UseGetFriendshipStatusFunction (copy), UseIsInExperienceModule (copy), ReactModule (copy), Interactable (copy), Component (copy), NewResult (copy), FFlagSkipBlockModal (copy), Images (copy)
 	local UseBreakpointXOrSmallerResult = ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small)
-	local Config = nil
+	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(p1.participantId)
 	
-	if FFlagAppChatPresenceStoreMigrationModule then
-		local UseGetPresenceByUserIdResult = UseGetPresenceByUserId(p1.participantId)
-		Config = if UseGetPresenceByUserIdResult then {
-			locationString = UseGetPresenceByUserIdResult.lastLocation,
-			locationPlaceId = if UseGetPresenceByUserIdResult.placeId == "" then nil else UseGetPresenceByUserIdResult.placeId,
-			locationRootPlaceId = if UseGetPresenceByUserIdResult.rootPlaceId == "" then nil else UseGetPresenceByUserIdResult.rootPlaceId,
-			locationUniverseId = if UseGetPresenceByUserIdResult.universeId == "" then nil else UseGetPresenceByUserIdResult.universeId,
-			status = UseGetPresenceByUserIdResult.userPresenceType
-		} else nil
-	else
-		local UseSelectorResultEntry = UseSelectorFunction(function(p2)
-			return p2.ChatAppReducer.Presence.byUserId
-		end)[p1.participantId]
-		Config = if UseSelectorResultEntry then {
-			locationString = UseSelectorResultEntry.lastLocation,
-			locationPlaceId = UseSelectorResultEntry.placeId,
-			locationRootPlaceId = UseSelectorResultEntry.rootPlaceId,
-			locationUniverseId = UseSelectorResultEntry.universeId,
-			status = ConvertUserPresenceTypeToStringFunction(UseSelectorResultEntry.userPresenceType)
-		} else nil
-	end
 	return ReactModule.createElement(Interactable, {
 		Size = UDim2.new(1, 0, 1, 0),
 		BackgroundTransparency = 1,
@@ -52,7 +28,13 @@ function PlayerContextualMenuWrapper(p1)
 	}, {
 		PCM = ReactModule.createElement(Component, {
 			enableExperienceCTAs = not UseIsInExperienceModule(),
-			subjectPresence = Config,
+			subjectPresence = if UseGetPresenceByUserIdResult then {
+				locationString = UseGetPresenceByUserIdResult.lastLocation,
+				locationPlaceId = if UseGetPresenceByUserIdResult.placeId == "" then nil else UseGetPresenceByUserIdResult.placeId,
+				locationRootPlaceId = if UseGetPresenceByUserIdResult.rootPlaceId == "" then nil else UseGetPresenceByUserIdResult.rootPlaceId,
+				locationUniverseId = if UseGetPresenceByUserIdResult.universeId == "" then nil else UseGetPresenceByUserIdResult.universeId,
+				status = UseGetPresenceByUserIdResult.userPresenceType
+			} else nil,
 			subjectUserId = p1.participantId,
 			robloxFriendshipStatus = UseGetFriendshipStatusFunction(p1.participantId),
 			closeCentralOverlayThunk = function() end,

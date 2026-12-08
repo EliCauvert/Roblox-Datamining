@@ -1,16 +1,13 @@
 ﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
-local Parent = AmpV2Wizard.Parent
-local ReactModule = require(Parent.React)
+local ReactModule = require(AmpV2Wizard.Parent.React)
 local _ = require(AmpV2Wizard.Types)
 local WalkerReducerModule = require(AmpV2Wizard.walkerReducer)
 local FFlagAmpV2WizardAnalyticsModule = require(AmpV2Wizard.FFlagAmpV2WizardAnalytics)
 local FFlagAmpV2WizardAuthorizationModalModule = require(AmpV2Wizard.FFlagAmpV2WizardAuthorizationModal)
 local VpcEntryAnalyticsModule = require(AmpV2Wizard.VpcEntryAnalytics)
-local FFlagLuaAppAmpWizardSendAnalyticsSessionId = require(Parent.SharedFlags).FFlagLuaAppAmpWizardSendAnalyticsSessionId
 local EventNames = require(AmpV2Wizard.WizardEventNames).EventNames
 
 local function buildEventContext(Current, Surface, RootFlow)
-	-- upvalues: FFlagLuaAppAmpWizardSendAnalyticsSessionId (copy)
 	local CurrentNodeId = Current.currentNodeId
 	local Node = if CurrentNodeId == nil then nil else Current.nodes[CurrentNodeId]
 	
@@ -21,7 +18,7 @@ local function buildEventContext(Current, Surface, RootFlow)
 		surface = Surface,
 		node = CurrentNodeId,
 		nodeType = if Node == nil then nil else Node.type,
-		analyticsSessionId = if FFlagLuaAppAmpWizardSendAnalyticsSessionId and Current.analyticsSessionId ~= "" then Current.analyticsSessionId else nil
+		analyticsSessionId = if Current.analyticsSessionId == "" then nil else Current.analyticsSessionId
 	}
 end
 
@@ -39,7 +36,7 @@ end
 local function noopSend(_, _) end
 
 return function(p1)
-	-- upvalues: noopSend (copy), FFlagAmpV2WizardAnalyticsModule (copy), AmpV2Wizard (copy), ReactModule (copy), WalkerReducerModule (copy), FFlagAmpV2WizardAuthorizationModalModule (copy), buildEventContext (copy), EventNames (copy), FFlagLuaAppAmpWizardSendAnalyticsSessionId (copy), VpcEntryAnalyticsModule (copy)
+	-- upvalues: noopSend (copy), FFlagAmpV2WizardAnalyticsModule (copy), AmpV2Wizard (copy), ReactModule (copy), WalkerReducerModule (copy), FFlagAmpV2WizardAuthorizationModalModule (copy), buildEventContext (copy), EventNames (copy), VpcEntryAnalyticsModule (copy)
 	local Api = p1.api
 	local Target = p1.target
 	local RootFlow = p1.rootFlow
@@ -109,14 +106,14 @@ return function(p1)
 	end, { SendEvent, Surface, RootFlow })
 	local UseRefResult4 = ReactModule.useRef(p1.initialFragment.resumeSourcePage ~= nil)
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult4 (copy), UseRefResult (copy), UseResult1 (copy), EventNames (upval), FFlagLuaAppAmpWizardSendAnalyticsSessionId (upval), VpcEntryAnalyticsModule (upval), Surface (copy), RootFlow (copy), p1 (copy)
-		if UseRefResult4.current or UseRefResult.current.currentNodeId == nil then return end
-		UseRefResult4.current = true
-		UseResult1(EventNames.FlowStart)
-		
-		if FFlagLuaAppAmpWizardSendAnalyticsSessionId then
+		-- upvalues: UseRefResult4 (copy), UseRefResult (copy), UseResult1 (copy), EventNames (upval), VpcEntryAnalyticsModule (upval), Surface (copy), RootFlow (copy), p1 (copy)
+		if not UseRefResult4.current and UseRefResult.current.currentNodeId ~= nil then
+			UseRefResult4.current = true
+			UseResult1(EventNames.FlowStart)
 			local Current = UseRefResult.current
 			VpcEntryAnalyticsModule.sendWizardLaunch(Current.analyticsStrings, Current.analyticsSessionId, Surface, RootFlow, Current.chosenFlow, p1.initialFragment.entry)
+			
+			return
 		end
 	end, {})
 	ReactModule.useEffect(function()

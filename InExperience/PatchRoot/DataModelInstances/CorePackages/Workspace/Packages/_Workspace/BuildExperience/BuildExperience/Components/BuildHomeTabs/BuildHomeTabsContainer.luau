@@ -7,6 +7,7 @@ local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local FFlagBuildExperienceFoundationTabsModule = require(BuildExperience.Flags.FFlagBuildExperienceFoundationTabs)
 local FFlagBuildExperienceUnreadServiceModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadService)
 local FFlagBuildExperienceHomeTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceHomeTelemetry)
+local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
 local FFlagBuildInspirationTabModule = require(BuildExperience.Flags.FFlagBuildInspirationTab)
 local FFlagBuildUpdatedSearchUXForGAModule = require(BuildExperience.Flags.FFlagBuildUpdatedSearchUXForGA)
 local BuildHomeTabsViewModule = require(script.Parent.BuildHomeTabsView)
@@ -30,11 +31,11 @@ local Options = {
 local DefaultFilter = { games = GamesFilterModule.SharedGames }
 
 return function(Frame)
-	-- upvalues: GetPreviewsFilterStoreModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), CreatorAgentChatModule (copy), SignalsReactModule (copy), ReactModule (copy), UseBuildHomeTabsViewModelModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), UsePreviewResultsModule (copy), BUILDHOMETAB (copy), FFlagBuildExperienceFoundationTabsModule (copy), UseBuildHomeTabsFillBehaviorModule (copy), UsePreviewsTabViewModelModule (copy), FFlagBuildInspirationTabModule (copy), BuildInspirationTabModule (copy), BuildHomeTabsViewModule (copy), PreviewsTabViewModule (copy), MyCreationsFilterContainerModule (copy), DefaultFilter (copy), Options (copy)
+	-- upvalues: GetPreviewsFilterStoreModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), CreatorAgentChatModule (copy), SignalsReactModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), ReactModule (copy), UseBuildHomeTabsViewModelModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), UsePreviewResultsModule (copy), BUILDHOMETAB (copy), FFlagBuildExperienceFoundationTabsModule (copy), UseBuildHomeTabsFillBehaviorModule (copy), UsePreviewsTabViewModelModule (copy), FFlagBuildInspirationTabModule (copy), BuildInspirationTabModule (copy), BuildHomeTabsViewModule (copy), PreviewsTabViewModule (copy), MyCreationsFilterContainerModule (copy), DefaultFilter (copy), Options (copy)
 	local CreatorGroupsStore = Frame.creatorGroupsStore
 	local PreviewsFilterStore = Frame.previewsFilterStore or GetPreviewsFilterStoreModule()
 	local UseFilterResult = PreviewsFilterStore.useFilter()
-	local UnreadSummary = nil
+	local Tbl = nil
 	local Entries = nil
 	local UseResult = nil
 	
@@ -45,8 +46,17 @@ return function(Frame)
 		local UseSignalStateResult = SignalsReactModule.useSignalState(Summary.data)
 		local UseSignalStateResult1 = SignalsReactModule.useSignalState(Summary.status)
 		local UseSignalStateResult2 = SignalsReactModule.useSignalState(PlaytestCategory.data)
-		UnreadSummary = if UseSignalStateResult1 == "Ready" then UseSignalStateResult else nil
+		Tbl = if UseSignalStateResult1 == "Ready" then UseSignalStateResult else nil
 		Entries = if SignalsReactModule.useSignalState(PlaytestCategory.status) == "Ready" and UseSignalStateResult2 ~= nil then UseSignalStateResult2.entries else nil
+		local GameCategory = UnreadStore.getCategory("game")
+		local UseSignalStateResult3 = SignalsReactModule.useSignalState(GameCategory.data)
+		local UseSignalStateResult31 = SignalsReactModule.useSignalState(GameCategory.status)
+		local HasReasons = Tbl ~= nil and (Tbl.hasUnreadGames and (not FFlagBuildExperienceSuggestedContentRatingModule and CreatorAgentChatModule.unreadGameDots.hasReasons(Tbl)))
+		
+		if Tbl ~= nil and HasReasons then
+			Tbl = table.clone(Tbl)
+			Tbl.hasUnreadGames = UseSignalStateResult31 == "Ready" and (UseSignalStateResult3 ~= nil and CreatorAgentChatModule.unreadGameDots.anyShowsDot(UseSignalStateResult3.entries, nil, false))
+		end
 		UseResult = ReactModule.useCallback(function()
 			-- upvalues: UnreadStore (copy)
 			UnreadStore.refreshCategory("playtest")
@@ -54,17 +64,21 @@ return function(Frame)
 		end, { UnreadStore })
 		local IsIsFocused = Frame.isFocused ~= false
 		ReactModule.useEffect(function()
-			-- upvalues: IsIsFocused (copy), UnreadStore (copy)
+			-- upvalues: IsIsFocused (copy), UnreadStore (copy), HasReasons (copy)
 			if IsIsFocused then
 				UnreadStore.refreshCategory("playtest")
+				
+				if HasReasons then
+					UnreadStore.refreshCategory("game")
+				end
 			end
-		end, { UnreadStore, IsIsFocused })
+		end, { UnreadStore, IsIsFocused, HasReasons })
 	end
 	local UseBuildHomeTabsViewModelModuleResult = UseBuildHomeTabsViewModelModule({
 		tabStore = Frame.tabStore,
 		searchQueryStore = if FFlagBuildUpdatedSearchUXForGAModule then nil else Frame.searchQueryStore,
 		isFocused = if FFlagBuildExperienceHomeTelemetryModule then Frame.isFocused else nil,
-		unreadSummary = UnreadSummary
+		unreadSummary = Tbl
 	})
 	local UsePreviewResultsModuleResult = UsePreviewResultsModule({
 		searchStore = Frame.searchStore,

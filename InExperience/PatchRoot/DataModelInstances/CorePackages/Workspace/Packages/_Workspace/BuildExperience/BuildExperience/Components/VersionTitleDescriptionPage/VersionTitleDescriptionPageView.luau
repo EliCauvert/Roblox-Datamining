@@ -133,7 +133,7 @@ local function VersionTitleDescriptionSavePageView(p1)
 				}, {
 					Save = ReactModule.createElement(Button, {
 						onActivated = p1.onSave,
-						size = InputSize.Large,
+						size = InputSize.Small,
 						testId = `{TestId}-save`,
 						text = UseLocalizationResult.save,
 						variant = ButtonVariant.Emphasis,

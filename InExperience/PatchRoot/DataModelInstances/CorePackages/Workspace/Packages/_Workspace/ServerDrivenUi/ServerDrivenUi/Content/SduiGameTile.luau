@@ -49,10 +49,11 @@ local FFlagLuaAppNotInterestedTileFeedbackButton = require(Parent.SharedFlags).F
 local FFlagSduiGameTileUseFooterComponentAsDefault = require(Parent.SharedFlags).FFlagSduiGameTileUseFooterComponentAsDefault
 local FFlagLuaAppSduiGameTileFooterTrailingComponent = require(Parent.SharedFlags).FFlagLuaAppSduiGameTileFooterTrailingComponent
 local FFlagSduiActiveFriendsFooterTreatment = require(Parent.SharedFlags).FFlagSduiActiveFriendsFooterTreatment
+local FFlagLuaAppSduiGameTileLaunchData = require(Parent.SharedFlags).FFlagLuaAppSduiGameTileLaunchData
 local Signal = if FFlagLuaAppSduiGameTileFeedback then SignalsModule.createSignal(false) else nil
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UsePreferencesFunction (copy), FFlagSduiTileDisableLegacyHover (copy), ReactModule (copy), UseUidRefStringFunction (copy), FFlagLuaAppSduiGameTileFeedback (copy), Signal (ref), GetGameTileHiddenStoreFunction (copy), SignalsModule (copy), SignalsReactModule (copy), FFlagLuaAppNotInterestedTileFeedbackButton (copy), FFlagLuaAppSduiGameTileInteractionFeedback (copy), UseTriggerGameTileFeedbackCallbacksFunction (copy), SduiErrors (copy), GetInputModeStoreFunction (copy), SduiParseHelpers (copy), VideoEndReason (copy), SduiParsers (copy), SduiActionType (copy), GetOverflowMenuSignalStoreFunction (copy), Default (copy), FFlagSduiGameTileEnableHoverInVR (copy), ResponsiveModule (copy), GameTileOverflowMenuActionFunction (copy), SduiGameTileDisableDefaultPlayButtonOnHover (copy), SduiBuilder (copy), FFlagSduiFixSearchTelemetry (copy), FindAnalyticsFieldInAncestorsFunction (copy), SduiPlayButton (copy), FFlagEnableGameJoinEarlyAccess (copy), LocalizeStringsFunction (copy), DiscoveryAnalyticsModule (copy), SduiHoldToPlayModule (copy), SduiGameTileFooterModule (copy), FFlagSduiGameTileUseFooterComponentAsDefault (copy), FFlagSduiActiveFriendsFooterTreatment (copy), FFlagLuaAppSduiGameTileFooterTrailingComponent (copy), SduiTileOverflowMenu (copy), FFlagSduiGameTileDirectAction (copy), SduiDefaultTileImageModule (copy), SduiGameVideoThumbnailModule (copy), GetSduiComponentWrapperFunction (copy), SduiTileModule (copy), CryoModule (copy), ZoomAnimatedFrame (copy), TileHoverShadowModule (copy)
+	-- upvalues: UseTokensFunction (copy), UsePreferencesFunction (copy), FFlagSduiTileDisableLegacyHover (copy), ReactModule (copy), UseUidRefStringFunction (copy), FFlagLuaAppSduiGameTileLaunchData (copy), FFlagLuaAppSduiGameTileFeedback (copy), Signal (ref), GetGameTileHiddenStoreFunction (copy), SignalsModule (copy), SignalsReactModule (copy), FFlagLuaAppNotInterestedTileFeedbackButton (copy), FFlagLuaAppSduiGameTileInteractionFeedback (copy), UseTriggerGameTileFeedbackCallbacksFunction (copy), SduiErrors (copy), GetInputModeStoreFunction (copy), SduiParseHelpers (copy), VideoEndReason (copy), SduiParsers (copy), SduiActionType (copy), GetOverflowMenuSignalStoreFunction (copy), Default (copy), FFlagSduiGameTileEnableHoverInVR (copy), ResponsiveModule (copy), GameTileOverflowMenuActionFunction (copy), SduiGameTileDisableDefaultPlayButtonOnHover (copy), SduiBuilder (copy), FFlagSduiFixSearchTelemetry (copy), FindAnalyticsFieldInAncestorsFunction (copy), SduiPlayButton (copy), FFlagEnableGameJoinEarlyAccess (copy), LocalizeStringsFunction (copy), DiscoveryAnalyticsModule (copy), SduiHoldToPlayModule (copy), SduiGameTileFooterModule (copy), FFlagSduiGameTileUseFooterComponentAsDefault (copy), FFlagSduiActiveFriendsFooterTreatment (copy), FFlagLuaAppSduiGameTileFooterTrailingComponent (copy), SduiTileOverflowMenu (copy), FFlagSduiGameTileDirectAction (copy), SduiDefaultTileImageModule (copy), SduiGameVideoThumbnailModule (copy), GetSduiComponentWrapperFunction (copy), SduiTileModule (copy), CryoModule (copy), ZoomAnimatedFrame (copy), TileHoverShadowModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UsePreferencesResult = UsePreferencesFunction()
 	local EnableLegacyHoverState = not FFlagSduiTileDisableLegacyHover and p1.enableLegacyHoverState
@@ -61,6 +62,27 @@ return ReactModule.memo(function(p1)
 	local Current = UseUidRefStringFunction().current
 	local UniverseId = p1.universeId
 	local PlaceId = p1.placeId
+	local PlaceIdOverride = nil
+	local UseMemoResult = nil
+	local UseMemoResult1 = nil
+	
+	if FFlagLuaAppSduiGameTileLaunchData then
+		PlaceIdOverride = if p1.placeIdOverride == "" then nil else p1.placeIdOverride
+		local LaunchDataOverride = if p1.launchDataOverride == "" then nil else p1.launchDataOverride
+		UseMemoResult = ReactModule.useMemo(function()
+			-- upvalues: LaunchDataOverride (copy)
+			return if LaunchDataOverride then { launchData = LaunchDataOverride } else nil
+		end, { LaunchDataOverride })
+		UseMemoResult1 = ReactModule.useMemo(function()
+			-- upvalues: PlaceIdOverride (ref), UseMemoResult (ref), PlaceId (copy), UniverseId (copy)
+			return if PlaceIdOverride or UseMemoResult then {
+				placeId = PlaceId,
+				universeId = UniverseId,
+				placeIdOverride = PlaceIdOverride,
+				experienceJoinData = UseMemoResult
+			} else nil
+		end, { PlaceId, UniverseId, PlaceIdOverride, UseMemoResult })
+	end
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function(Current)
 		-- upvalues: UseRefResult1 (copy), p1 (copy)
@@ -120,7 +142,7 @@ return ReactModule.memo(function(p1)
 		v1, Callback = UseTriggerGameTileFeedbackCallbacksFunction(TriggerFeedbackFunction)
 	end
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), SduiErrors (upval), GetInputModeStoreFunction (upval), SduiParseHelpers (upval), UseRefResult2 (copy), VideoPlaybackContext (copy), VideoEndReason (upval), UniverseId (copy), SduiParsers (upval), SduiActionType (upval), PlaceId (copy), FFlagLuaAppSduiGameTileInteractionFeedback (upval), Callback (ref)
+		-- upvalues: p1 (copy), SduiErrors (upval), GetInputModeStoreFunction (upval), SduiParseHelpers (upval), UseRefResult2 (copy), VideoPlaybackContext (copy), VideoEndReason (upval), UniverseId (copy), SduiParsers (upval), SduiActionType (upval), FFlagLuaAppSduiGameTileLaunchData (upval), UseMemoResult1 (ref), PlaceId (copy), FFlagLuaAppSduiGameTileInteractionFeedback (upval), Callback (ref)
 		p1.sduiContext.dependencies.logger.reportCounter(SduiErrors.SduiCounterName.GameTileActivated, {
 			name = GetInputModeStoreFunction(false).getLastInputType(false)
 		}, true)
@@ -135,7 +157,7 @@ return ReactModule.memo(function(p1)
 		end
 		
 		local Success, Result = pcall(function()
-			-- upvalues: UseRefResult2 (upval), VideoPlaybackContext (upval), VideoEndReason (upval), UniverseId (upval), p1 (upval), SduiParsers (upval), SduiActionType (upval), PlaceId (upval), SduiErrors (upval), GetInputModeStoreFunction (upval), logFailure (copy)
+			-- upvalues: UseRefResult2 (upval), VideoPlaybackContext (upval), VideoEndReason (upval), UniverseId (upval), p1 (upval), SduiParsers (upval), SduiActionType (upval), FFlagLuaAppSduiGameTileLaunchData (upval), UseMemoResult1 (upval), PlaceId (upval), SduiErrors (upval), GetInputModeStoreFunction (upval), logFailure (copy)
 			if UseRefResult2.current then
 				p1.sduiContext.dependencies.logger.reportCounter(SduiErrors.SduiCounterName.GameTileActivatedWhenDisabled, {
 					name = GetInputModeStoreFunction(false).getLastInputType(false)
@@ -153,7 +175,7 @@ return ReactModule.memo(function(p1)
 			end
 			local SafeParseResult: () -> () = SduiParsers.safeParseCallback({
 				actionType = SduiActionType.OpenGameDetails,
-				actionParams = { placeId = PlaceId, universeId = UniverseId }
+				actionParams = if FFlagLuaAppSduiGameTileLaunchData and UseMemoResult1 then UseMemoResult1 else { placeId = PlaceId, universeId = UniverseId }
 			}, p1.sduiContext, p1.analyticsContext)
 			
 			if SafeParseResult then
@@ -177,7 +199,8 @@ return ReactModule.memo(function(p1)
 	end, {
 		p1.onActivated, p1.sduiContext, p1.analyticsContext, PlaceId, UniverseId,
 		p1.componentConfig, VideoPlaybackContext,
-		if FFlagLuaAppSduiGameTileInteractionFeedback then Callback else nil
+		if FFlagLuaAppSduiGameTileInteractionFeedback then Callback else nil,
+		if FFlagLuaAppSduiGameTileLaunchData then UseMemoResult1 else nil
 	})
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
@@ -288,8 +311,8 @@ return ReactModule.memo(function(p1)
 			Default1:reset()
 		end
 	end, { UseStateResult1 })
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), UseStateResult1 (copy), SduiGameTileDisableDefaultPlayButtonOnHover (upval), SduiBuilder (upval), UniverseId (copy), PlaceId (copy), FFlagSduiFixSearchTelemetry (upval), FindAnalyticsFieldInAncestorsFunction (upval), FFlagSduiTileDisableLegacyHover (upval), ReactModule (upval), SduiPlayButton (upval), FFlagEnableGameJoinEarlyAccess (upval), UseResult8 (copy), LocalizeStringsFunction (upval)
+	local UseMemoResult2 = ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), UseStateResult1 (copy), SduiGameTileDisableDefaultPlayButtonOnHover (upval), SduiBuilder (upval), UniverseId (copy), PlaceId (copy), FFlagSduiFixSearchTelemetry (upval), FindAnalyticsFieldInAncestorsFunction (upval), FFlagSduiTileDisableLegacyHover (upval), ReactModule (upval), SduiPlayButton (upval), FFlagLuaAppSduiGameTileLaunchData (upval), PlaceIdOverride (ref), UseMemoResult (ref), UseMemoResult1 (ref), FFlagEnableGameJoinEarlyAccess (upval), UseResult8 (copy), LocalizeStringsFunction (upval)
 		if p1.ctaButtonComponent then
 			return p1.ctaButtonComponent
 		elseif UseStateResult1 and (not SduiGameTileDisableDefaultPlayButtonOnHover or not p1.disableDefaultPlayButtonOnHover) then
@@ -308,7 +331,10 @@ return ReactModule.memo(function(p1)
 				isPlayableWhenLoading = true,
 				preferSecondaryPlayButton = true,
 				universeId = UniverseId,
-				placeId = PlaceId,
+				placeId = if FFlagLuaAppSduiGameTileLaunchData and PlaceIdOverride then PlaceIdOverride else PlaceId,
+				rootPlaceId = if FFlagLuaAppSduiGameTileLaunchData and PlaceIdOverride then PlaceId else nil,
+				experienceJoinData = if FFlagLuaAppSduiGameTileLaunchData then UseMemoResult else nil,
+				openGameDetailsActionParams = if FFlagLuaAppSduiGameTileLaunchData then UseMemoResult1 else nil,
 				sduiContext = p1.sduiContext,
 				playableText = LocalizeStringsFunction(p1.sduiContext.dependencies.localization, { Join = "Common.VisitGame.Label.Play" }).Join,
 				width = UDim.new(0, 60),
@@ -323,7 +349,10 @@ return ReactModule.memo(function(p1)
 				isPlayableWhenLoading = true,
 				preferSecondaryPlayButton = true,
 				universeId = UniverseId,
-				placeId = PlaceId,
+				placeId = if FFlagLuaAppSduiGameTileLaunchData and PlaceIdOverride then PlaceIdOverride else PlaceId,
+				rootPlaceId = if FFlagLuaAppSduiGameTileLaunchData and PlaceIdOverride then PlaceId else nil,
+				experienceJoinData = if FFlagLuaAppSduiGameTileLaunchData then UseMemoResult else nil,
+				openGameDetailsActionParams = if FFlagLuaAppSduiGameTileLaunchData then UseMemoResult1 else nil,
 				sduiContext = p1.sduiContext,
 				analyticsContext = AnalyticsContext,
 				enableEarlyAccessState = not FFlagEnableGameJoinEarlyAccess and nil,
@@ -338,10 +367,13 @@ return ReactModule.memo(function(p1)
 		UseStateResult1, p1.enableLegacyHoverState, UniverseId, PlaceId,
 		p1.ctaButtonComponent, p1.analyticsContext, p1.sduiContext, UseResult8,
 		p1.enableUiBloxButton, p1.openGameDetailsOnPurchaseRequired,
-		if SduiGameTileDisableDefaultPlayButtonOnHover then p1.disableDefaultPlayButtonOnHover else nil
+		if SduiGameTileDisableDefaultPlayButtonOnHover then p1.disableDefaultPlayButtonOnHover else nil,
+		if FFlagLuaAppSduiGameTileLaunchData then PlaceIdOverride else nil,
+		if FFlagLuaAppSduiGameTileLaunchData then UseMemoResult else nil,
+		if FFlagLuaAppSduiGameTileLaunchData then UseMemoResult1 else nil
 	})
 	local UseResult9 = if FFlagSduiTileDisableLegacyHover then nil else ReactModule.useCallback(function(Offset: number, BackgroundColor3, Offset1)
-		-- upvalues: p1 (copy), ReactModule (upval), UseResult5 (copy), UseResult6 (copy), UseRefResult (copy), UseMemoResult (copy)
+		-- upvalues: p1 (copy), ReactModule (upval), UseResult5 (copy), UseResult6 (copy), UseRefResult (copy), UseMemoResult2 (copy)
 		return if p1.enableLegacyHoverState then ReactModule.createElement("Frame", {
 			AutomaticSize = Enum.AutomaticSize.Y,
 			Position = UDim2.new(0, -Offset, 0, -Offset),
@@ -364,10 +396,10 @@ return ReactModule.memo(function(p1)
 				PaddingTop = UDim.new(0, Offset * 2)
 			}),
 			UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, Offset1) }),
-			ctaButtonComponent = UseMemoResult
+			ctaButtonComponent = UseMemoResult2
 		}) else nil
 	end, {
-		UseMemoResult,
+		UseMemoResult2,
 		UseResult5,
 		UseResult6,
 		p1.enableLegacyHoverState
@@ -386,12 +418,14 @@ return ReactModule.memo(function(p1)
 				}),
 				universeId = UniverseId,
 				placeId = p1.placeId,
+				placeIdOverride = if FFlagLuaAppSduiGameTileLaunchData then PlaceIdOverride else nil,
+				experienceJoinData = if FFlagLuaAppSduiGameTileLaunchData then UseMemoResult else nil,
 				guiObject = UseRefResult1.current,
 				setDisabledForHold = UseResult1
 			})
 		end
 	end
-	local UseMemoResult1 = ReactModule.useMemo(function()
+	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), ReactModule (upval), SduiGameTileFooterModule (upval), UseStateResult1 (copy), UseStateResult (copy), FFlagSduiGameTileUseFooterComponentAsDefault (upval), UniverseId (copy), PlaceId (copy), FFlagSduiActiveFriendsFooterTreatment (upval)
 		return if p1.disableDefaultFooterLogic then p1.footerComponent else ReactModule.createElement(SduiGameTileFooterModule, {
 			isHovered = UseStateResult1,
@@ -416,8 +450,8 @@ return ReactModule.memo(function(p1)
 		p1.metadataFontStyle,
 		if FFlagSduiActiveFriendsFooterTreatment then p1.activeFriendsFooterComponent else nil
 	})
-	local UseMemoResult2 = if FFlagLuaAppSduiGameTileFooterTrailingComponent then ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), UseMemoResult1 (copy), ReactModule (upval)
+	local UseMemoResult4 = if FFlagLuaAppSduiGameTileFooterTrailingComponent then ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), UseMemoResult3 (copy), ReactModule (upval)
 		return if p1.footerTrailingComponent then ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			AutomaticSize = Enum.AutomaticSize.Y,
@@ -428,11 +462,11 @@ return ReactModule.memo(function(p1)
 				SortOrder = Enum.SortOrder.Name,
 				HorizontalFlex = Enum.UIFlexAlignment.Fill
 			}),
-			["1_Footer"] = UseMemoResult1,
+			["1_Footer"] = UseMemoResult3,
 			["2_FooterTrailing"] = p1.footerTrailingComponent
-		}) else UseMemoResult1
-	end, { p1.footerTrailingComponent, UseMemoResult1 }) else nil
-	local Element1 = if FFlagLuaAppSduiGameTileFeedback and (HasHiddenStateComponent and p1.overflowMenuComponent and not UseSignalStateResult) then ReactModule.createElement(SduiTileOverflowMenu, {
+		}) else UseMemoResult3
+	end, { p1.footerTrailingComponent, UseMemoResult3 }) else nil
+	local Element = if FFlagLuaAppSduiGameTileFeedback and HasHiddenStateComponent and p1.overflowMenuComponent and not UseSignalStateResult then ReactModule.createElement(SduiTileOverflowMenu, {
 		debugName = "SduiGameTile.OverflowMenu",
 		zIndex = 5,
 		componentConfig = p1.overflowMenuComponent,
@@ -444,11 +478,11 @@ return ReactModule.memo(function(p1)
 		parentRef = UseRefResult1,
 		sduiContext = p1.sduiContext
 	}) else nil
-	local Element2 = nil
+	local Element1 = nil
 	
 	if p1.videoPlayer and (not FFlagLuaAppSduiGameTileFeedback or not UseSignalStateResult) then
 		local CornerRadius = p1.cornerRadius or UseTokensResult.Radius.Medium
-		Element2 = ReactModule.createElement(SduiGameVideoThumbnailModule, {
+		Element1 = ReactModule.createElement(SduiGameVideoThumbnailModule, {
 			sduiContext = p1.sduiContext,
 			analyticsContext = p1.analyticsContext,
 			videoPlayer = p1.videoPlayer,
@@ -466,7 +500,7 @@ return ReactModule.memo(function(p1)
 			playbackCandidateRef = UseRefResult1
 		})
 	end
-	local Element = if FFlagLuaAppSduiGameTileFeedback and UseSignalStateResult and p1.hiddenStateComponent then ReactModule.createElement(SduiTileModule, {
+	local Element2 = if FFlagLuaAppSduiGameTileFeedback and UseSignalStateResult and p1.hiddenStateComponent then ReactModule.createElement(SduiTileModule, {
 		isDisabled = true,
 		isHovered = false,
 		selectable = false,
@@ -499,7 +533,7 @@ return ReactModule.memo(function(p1)
 		zIndex = p1.zIndex
 	}) else ReactModule.createElement(SduiTileModule, CryoModule.Dictionary.join(p1, {
 		testId = "--sdui-game-tile",
-		ctaButtonComponent = UseMemoResult,
+		ctaButtonComponent = UseMemoResult2,
 		onMouseEnter = UseResult5,
 		onMouseLeave = UseResult6,
 		onSelectionGained = UseResult3,
@@ -507,13 +541,13 @@ return ReactModule.memo(function(p1)
 		onGuiStateChanged = if FFlagLuaAppSduiGameTileInteractionFeedback then v1 else nil,
 		renderLegacyHoverState = if FFlagSduiTileDisableLegacyHover then nil else UseResult9,
 		isHovered = UseStateResult1,
-		imageComponent = if Element2 then Element2 else p1.imageComponent,
+		imageComponent = if Element1 then Element1 else p1.imageComponent,
 		setGuiObject = UseResult,
 		onActivated = UseResult2,
-		onTouchLongPress = if FFlagLuaAppSduiGameTileFeedback and Element1 then UseResult7 else nil,
-		thumbnailOverflowMenuComponent = if FFlagLuaAppSduiGameTileFeedback then Element1 else nil,
+		onTouchLongPress = if FFlagLuaAppSduiGameTileFeedback and Element then UseResult7 else nil,
+		thumbnailOverflowMenuComponent = if FFlagLuaAppSduiGameTileFeedback then Element else nil,
 		focusNavActionsComponent = CloneElementResult,
-		footerComponent = if FFlagLuaAppSduiGameTileFooterTrailingComponent then UseMemoResult2 else UseMemoResult1
+		footerComponent = if FFlagLuaAppSduiGameTileFooterTrailingComponent then UseMemoResult4 else UseMemoResult3
 	}))
 	
 	if EnableLegacyHoverState then
@@ -531,9 +565,9 @@ return ReactModule.memo(function(p1)
 				hoverPadding = p1.containmentPadding,
 				containmentPadding = p1.containmentPadding
 			}) else nil,
-			Tile = Element
+			Tile = Element2
 		})
 	else
-		return Element
+		return Element2
 	end
 end)

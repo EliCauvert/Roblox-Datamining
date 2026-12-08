@@ -1,6 +1,7 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
+local FFlagSendTemplateContextWithPromptModule = require(BuildExperience.Flags.FFlagSendTemplateContextWithPrompt)
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
@@ -15,6 +16,7 @@ local AskUserControllerModule = require(script.Parent.askUserController)
 local ClientDataModelControllerModule = require(script.Parent.clientDataModelController)
 local ClientLogsControllerModule = require(script.Parent.clientLogsController)
 local LocalToolOverlayModule = require(script.Parent.localToolOverlay)
+local _ = require(script.Parent.ftuxChipSelection)
 local IsWaitingOnUserInputModule = require(script.Parent.isWaitingOnUserInput)
 local ProposePlanControllerModule = require(script.Parent.proposePlanController)
 local AskManageDevProductControllerModule = if FFlagBuildExperienceManageDevProductModule then require(script.Parent.askManageDevProductController) else nil
@@ -385,8 +387,8 @@ local function createLocalToolControllers(p2, p3, p4)
 end
 
 return {
-	createLiveAssistantTurn = function(p7, Prompt, Callback3, p8, p9, Callback1, Callback2, SendConfiguration, ExpectedSessionId, IsCancelled)
-		-- upvalues: createLocalToolControllers (copy), FFlagBuildExperienceChatOpenIdModule (copy), CreatorAgentChatModule (copy), StudioAskUserTool (copy), StudioProposePlanTool (copy), StudioClientLogsTool (copy), StudioClientDataModelTools (copy), UnifiedMonetizationToolModule (copy), FFlagBuildExperienceManageDevProductModule (copy), StudioManageDevProductTool (copy), FFlagBuildExperienceManageDevProductModule1 (copy), StudioManageGamePassTool (copy), FFlagBuildExperienceManageDevProductModule2 (copy), StudioManageSubscriptionTool (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), CreatePromptLifecycleTelemetryModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceHistoryPollTelemetry (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (copy), FFlagBuildExperienceLibrary (copy), resolvePromptFailure (copy), Debug (copy), getPromptFailureTelemetryParameters (copy), LocalizationStringsModule (copy), config1 (copy), FFlagBuildExperienceModelPickerModule (copy), trackPromptActivity (copy)
+	createLiveAssistantTurn = function(p7, Prompt, Callback3, p8, p9, Callback, Callback1, SendConfiguration, ExpectedSessionId, IsCancelled, p10)
+		-- upvalues: createLocalToolControllers (copy), FFlagBuildExperienceChatOpenIdModule (copy), CreatorAgentChatModule (copy), StudioAskUserTool (copy), StudioProposePlanTool (copy), StudioClientLogsTool (copy), StudioClientDataModelTools (copy), UnifiedMonetizationToolModule (copy), FFlagBuildExperienceManageDevProductModule (copy), StudioManageDevProductTool (copy), FFlagBuildExperienceManageDevProductModule1 (copy), StudioManageGamePassTool (copy), FFlagBuildExperienceManageDevProductModule2 (copy), StudioManageSubscriptionTool (copy), FFlagSendTemplateContextWithPromptModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), CreatePromptLifecycleTelemetryModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceHistoryPollTelemetry (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (copy), FFlagBuildExperienceLibrary (copy), resolvePromptFailure (copy), Debug (copy), getPromptFailureTelemetryParameters (copy), LocalizationStringsModule (copy), config1 (copy), FFlagBuildExperienceModelPickerModule (copy), trackPromptActivity (copy)
 		local LocalToolControllers = createLocalToolControllers(p7, p8, p9)
 		local UniverseId = p7.universeId
 		local ChatOpenIdForUniverse = if FFlagBuildExperienceChatOpenIdModule then CreatorAgentChatModule.chatOpenTelemetry.getChatOpenIdForUniverse(UniverseId) else nil
@@ -415,7 +417,8 @@ return {
 			_roblox = {
 				application = "build-on-mobile",
 				localTools = List,
-				providerConfig = { universeId = UniverseId }
+				providerConfig = { universeId = UniverseId },
+				ftux = if FFlagSendTemplateContextWithPromptModule then p10 else nil
 			}
 		}
 		local PromptLifecycleTelemetryModule = if FFlagBuildExperiencePromptFailureTelemetry then CreatePromptLifecycleTelemetryModule(function()
@@ -429,21 +432,21 @@ return {
 		end) else nil
 		local Flag = false
 		local SendPromptResult = nil
-		local Callback: (() -> ())? = nil
+		local Callback2: (() -> ())? = nil
 		
-		local function _(p10)
-			-- upvalues: Callback (ref)
-			if Callback ~= nil then
-				Callback()
-				Callback = nil
+		local function _(p11)
+			-- upvalues: Callback2 (ref)
+			if Callback2 ~= nil then
+				Callback2()
+				Callback2 = nil
 			end
-			p10.finish()
+			p11.finish()
 		end
 		
 		local config = {
 			prompt = Prompt,
 			promptMeta = PromptMeta,
-			onDroppedChatMessage = function(MessageId, p10)
+			onDroppedChatMessage = function(MessageId, p11)
 				-- upvalues: UniverseId (copy), p7 (copy), ChatOpenIdForUniverse (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceHistoryPollTelemetry (upval)
 				local v1 = "DROPPED_CHAT_MESSAGE"
 				local config = {
@@ -455,14 +458,14 @@ return {
 				}
 				local v2 = nil
 				
-				if FFlagBuildExperienceHistoryPollTelemetry and p10 ~= nil then
+				if FFlagBuildExperienceHistoryPollTelemetry and p11 ~= nil then
 					v2 = {
-						pollTrigger = p10.pollTrigger,
-						appliedFromThisPoll = tostring(p10.appliedFromThisPoll)
+						pollTrigger = p11.pollTrigger,
+						appliedFromThisPoll = tostring(p11.appliedFromThisPoll)
 					}
 					
-					if p10.priorSequenceId ~= nil then
-						v2.priorSequenceId = tostring(p10.priorSequenceId)
+					if p11.priorSequenceId ~= nil then
+						v2.priorSequenceId = tostring(p11.priorSequenceId)
 					end
 				else
 					v2 = nil
@@ -470,7 +473,7 @@ return {
 				SendBuildExperienceEventModule(v1, config, v2)
 			end,
 			onReceived = function(TurnId)
-				-- upvalues: Flag (ref), SendBuildExperienceEventModule (upval), UniverseId (copy), p7 (copy), ChatOpenIdForUniverse (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), Callback1 (copy)
+				-- upvalues: Flag (ref), SendBuildExperienceEventModule (upval), UniverseId (copy), p7 (copy), ChatOpenIdForUniverse (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), Callback (copy)
 				if not Flag then
 					SendBuildExperienceEventModule("SEND_PROMPT_RECIEVED", {
 						universeId = UniverseId,
@@ -482,12 +485,12 @@ return {
 						isInExperience = if game.GameId == 0 then "false" else "true"
 					} else nil)
 				end
-				if Callback1 ~= nil then
-					Callback1(TurnId)
+				if Callback ~= nil then
+					Callback(TurnId)
 				end
 			end,
-			onAccepted = if FFlagBuildExperienceLibrary and Callback2 ~= nil then function()
-				-- upvalues: Flag (ref), SendBuildExperienceEventModule (upval), UniverseId (copy), p7 (copy), ChatOpenIdForUniverse (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), Callback2 (copy)
+			onAccepted = if FFlagBuildExperienceLibrary and Callback1 ~= nil then function()
+				-- upvalues: Flag (ref), SendBuildExperienceEventModule (upval), UniverseId (copy), p7 (copy), ChatOpenIdForUniverse (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), Callback1 (copy)
 				Flag = true
 				SendBuildExperienceEventModule("SEND_PROMPT_RECIEVED", {
 					universeId = UniverseId,
@@ -497,21 +500,21 @@ return {
 				}, if FFlagBuildExperiencePromptIsInExperienceTelemetryModule then {
 					isInExperience = if game.GameId == 0 then "false" else "true"
 				} else nil)
-				Callback2()
+				Callback1()
 			end else nil,
-			onCompleted = function(p10)
-				-- upvalues: resolvePromptFailure (upval), SendPromptResult (ref), Debug (upval), UniverseId (copy), p7 (copy), getPromptFailureTelemetryParameters (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), PromptLifecycleTelemetryModule (copy), LocalizationStringsModule (upval), config1 (upval), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), SendBuildExperienceEventModule (upval), ChatOpenIdForUniverse (copy), Callback (ref), Callback3 (copy)
-				local ResolvePromptFailureResult = resolvePromptFailure(p10, SendPromptResult.getSetupError(false))
+			onCompleted = function(p11)
+				-- upvalues: resolvePromptFailure (upval), SendPromptResult (ref), Debug (upval), UniverseId (copy), p7 (copy), getPromptFailureTelemetryParameters (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), PromptLifecycleTelemetryModule (copy), LocalizationStringsModule (upval), config1 (upval), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), SendBuildExperienceEventModule (upval), ChatOpenIdForUniverse (copy), Callback2 (ref), Callback3 (copy)
+				local ResolvePromptFailureResult = resolvePromptFailure(p11, SendPromptResult.getSetupError(false))
 				
 				if ResolvePromptFailureResult == nil then
-					if FFlagBuildExperiencePromptFailureTelemetry and PromptLifecycleTelemetryModule ~= nil and p10 ~= nil and (p10.status == "failed" or p10.stopReason == "error") then
-						local config = { status = p10.status }
+					if FFlagBuildExperiencePromptFailureTelemetry and PromptLifecycleTelemetryModule ~= nil and p11 ~= nil and (p11.status == "failed" or p11.stopReason == "error") then
+						local config = { status = p11.status }
 						
-						if p10.stopReason ~= nil then
-							config.stopReason = p10.stopReason
+						if p11.stopReason ~= nil then
+							config.stopReason = p11.stopReason
 						end
-						if p10.errorCode ~= nil then
-							config.errorCode = tostring(p10.errorCode)
+						if p11.errorCode ~= nil then
+							config.errorCode = tostring(p11.errorCode)
 						end
 						for i1, value1 in PromptLifecycleTelemetryModule.getLifecycleParameters() do
 							config[i1] = value1
@@ -583,9 +586,9 @@ return {
 					}, PromptFailureTelemetryParameters)
 				end
 				if FFlagBuildExperiencePromptFailureTelemetry and PromptLifecycleTelemetryModule ~= nil then
-					if Callback ~= nil then
-						Callback()
-						Callback = nil
+					if Callback2 ~= nil then
+						Callback2()
+						Callback2 = nil
 					end
 					PromptLifecycleTelemetryModule.finish()
 				end
@@ -603,9 +606,9 @@ return {
 		return {
 			getOptimisticLocalTools = LocalToolControllers.getOptimisticLocalTools,
 			getLocalToolActions = LocalToolControllers.getLocalToolActions,
-			getSetupErrorText = function(p11)
+			getSetupErrorText = function(p12)
 				-- upvalues: SendPromptResult (ref), LocalizationStringsModule (upval), config1 (upval)
-				local SetupError = SendPromptResult.getSetupError(p11)
+				local SetupError = SendPromptResult.getSetupError(p12)
 				
 				if SetupError == nil then
 					return nil
@@ -632,12 +635,12 @@ return {
 				return LocalizationStringsModule.CHAT_DEFAULT_FAILURE
 			end,
 			start = function()
-				-- upvalues: FFlagBuildExperiencePromptFailureTelemetry (upval), PromptLifecycleTelemetryModule (copy), Callback (ref), trackPromptActivity (upval), SendPromptResult (ref), LocalToolControllers (copy)
+				-- upvalues: FFlagBuildExperiencePromptFailureTelemetry (upval), PromptLifecycleTelemetryModule (copy), Callback2 (ref), trackPromptActivity (upval), SendPromptResult (ref), LocalToolControllers (copy)
 				if FFlagBuildExperiencePromptFailureTelemetry and PromptLifecycleTelemetryModule ~= nil then
 					PromptLifecycleTelemetryModule.start()
 					
-					if Callback == nil then
-						Callback = trackPromptActivity(SendPromptResult, PromptLifecycleTelemetryModule, LocalToolControllers.getOptimisticLocalTools)
+					if Callback2 == nil then
+						Callback2 = trackPromptActivity(SendPromptResult, PromptLifecycleTelemetryModule, LocalToolControllers.getOptimisticLocalTools)
 					end
 				end
 				SendPromptResult.start()
@@ -649,12 +652,12 @@ return {
 			end,
 			reportUserStop = if FFlagBuildExperiencePromptFailureTelemetry and PromptLifecycleTelemetryModule ~= nil then PromptLifecycleTelemetryModule.reportUserStop else nil,
 			detach = if FFlagBuildExperiencePromptFailureTelemetry and PromptLifecycleTelemetryModule ~= nil then function()
-				-- upvalues: LocalToolControllers (copy), PromptLifecycleTelemetryModule (copy), Callback (ref)
+				-- upvalues: LocalToolControllers (copy), PromptLifecycleTelemetryModule (copy), Callback2 (ref)
 				LocalToolControllers.stopPending()
 				
-				if Callback ~= nil then
-					Callback()
-					Callback = nil
+				if Callback2 ~= nil then
+					Callback2()
+					Callback2 = nil
 				end
 				PromptLifecycleTelemetryModule.finish()
 			end else LocalToolControllers.stopPending,
@@ -663,10 +666,10 @@ return {
 			trySubmitAnswerText = LocalToolControllers.trySubmitAnswerText
 		}
 	end,
-	createResumedAssistantTurn = function(p11, p12, Callback, AfterSequenceId, p13, p14)
+	createResumedAssistantTurn = function(p12, p13, Callback, AfterSequenceId, p14, p15)
 		-- upvalues: createLocalToolControllers (copy), FFlagBuildExperienceChatOpenIdModule (copy), CreatorAgentChatModule (copy), SignalsModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceModelPickerModule (copy), ErrorCodes (copy), config (copy), Forbidden (copy), FFlagBuildExperiencePaywallBlockTelemetryModule (copy), FFlagBuildExperienceHistoryPollTelemetry (copy)
-		local LocalToolControllers = createLocalToolControllers(p11, p13, p14)
-		local ChatOpenIdForUniverse = if FFlagBuildExperienceChatOpenIdModule then CreatorAgentChatModule.chatOpenTelemetry.getChatOpenIdForUniverse(p11.universeId) else nil
+		local LocalToolControllers = createLocalToolControllers(p12, p14, p15)
+		local ChatOpenIdForUniverse = if FFlagBuildExperienceChatOpenIdModule then CreatorAgentChatModule.chatOpenTelemetry.getChatOpenIdForUniverse(p12.universeId) else nil
 		local Signal = SignalsModule.createSignal(nil)
 		local Flag = false
 		local Flag1 = false
@@ -686,7 +689,7 @@ return {
 		end
 		
 		local function finish()
-			-- upvalues: Flag1 (ref), Effect (ref), StartPollingActiveTurnResult (ref), FFlagBuildExperiencePromptFailureTelemetry (upval), p12 (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), SendBuildExperienceEventModule (upval), p11 (copy), ChatOpenIdForUniverse (copy), Callback (copy), FFlagBuildExperienceModelPickerModule (upval), ErrorCodes (upval), config (upval), Forbidden (upval), FFlagBuildExperiencePaywallBlockTelemetryModule (upval)
+			-- upvalues: Flag1 (ref), Effect (ref), StartPollingActiveTurnResult (ref), FFlagBuildExperiencePromptFailureTelemetry (upval), p13 (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), SendBuildExperienceEventModule (upval), p12 (copy), ChatOpenIdForUniverse (copy), Callback (copy), FFlagBuildExperienceModelPickerModule (upval), ErrorCodes (upval), config (upval), Forbidden (upval), FFlagBuildExperiencePaywallBlockTelemetryModule (upval)
 			if Flag1 then return end
 			Flag1 = true
 			
@@ -699,7 +702,7 @@ return {
 				StartPollingActiveTurnResult = nil
 			end
 			if FFlagBuildExperiencePromptFailureTelemetry then
-				local StateResult = p12.state(false)
+				local StateResult = p13.state(false)
 				
 				if (StateResult.status == "failed" or StateResult.stopReason == "error") and StateResult.requestId == nil then
 					local config1 = { status = StateResult.status }
@@ -716,16 +719,16 @@ return {
 						config1.isInExperience = if game.GameId == 0 then "false" else "true"
 					end
 					SendBuildExperienceEventModule("AGENT_TURN_FAILED", {
-						universeId = p11.universeId,
-						placeId = p11.placeId,
-						conversationId = p11.getCasSessionId(),
+						universeId = p12.universeId,
+						placeId = p12.placeId,
+						conversationId = p12.getCasSessionId(),
 						chatOpenId = ChatOpenIdForUniverse
 					}, config1)
 				end
 			end
 			local v1 = nil
 			if FFlagBuildExperienceModelPickerModule then
-				local StateResult = p12.state(false)
+				local StateResult = p13.state(false)
 				
 				if StateResult == nil then
 					v1 = nil
@@ -761,35 +764,35 @@ return {
 		return {
 			getOptimisticLocalTools = LocalToolControllers.getOptimisticLocalTools,
 			getLocalToolActions = LocalToolControllers.getLocalToolActions,
-			getSetupErrorText = function(p15)
+			getSetupErrorText = function(p16)
 				-- upvalues: Signal (copy)
-				return Signal(p15)
+				return Signal(p16)
 			end,
 			start = function()
-				-- upvalues: Flag (ref), p11 (copy), ChatOpenIdForUniverse (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceHistoryPollTelemetry (upval), AfterSequenceId (copy), StartPollingActiveTurnResult (ref), Effect (ref), SignalsModule (upval), p12 (copy), finish (copy)
+				-- upvalues: Flag (ref), p12 (copy), ChatOpenIdForUniverse (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceHistoryPollTelemetry (upval), AfterSequenceId (copy), StartPollingActiveTurnResult (ref), Effect (ref), SignalsModule (upval), p13 (copy), finish (copy)
 				if Flag then return end
 				Flag = true
 				local config = {
-					onDroppedChatMessage = function(MessageId, p15)
-						-- upvalues: p11 (upval), ChatOpenIdForUniverse (upval), SendBuildExperienceEventModule (upval), FFlagBuildExperienceHistoryPollTelemetry (upval)
+					onDroppedChatMessage = function(MessageId, p16)
+						-- upvalues: p12 (upval), ChatOpenIdForUniverse (upval), SendBuildExperienceEventModule (upval), FFlagBuildExperienceHistoryPollTelemetry (upval)
 						local v1 = "DROPPED_CHAT_MESSAGE"
 						local config = {
-							universeId = p11.universeId,
-							placeId = p11.placeId,
-							conversationId = p11.getCasSessionId(),
+							universeId = p12.universeId,
+							placeId = p12.placeId,
+							conversationId = p12.getCasSessionId(),
 							chatOpenId = ChatOpenIdForUniverse,
 							messageId = MessageId
 						}
 						local v2 = nil
 						
-						if FFlagBuildExperienceHistoryPollTelemetry and p15 ~= nil then
+						if FFlagBuildExperienceHistoryPollTelemetry and p16 ~= nil then
 							v2 = {
-								pollTrigger = p15.pollTrigger,
-								appliedFromThisPoll = tostring(p15.appliedFromThisPoll)
+								pollTrigger = p16.pollTrigger,
+								appliedFromThisPoll = tostring(p16.appliedFromThisPoll)
 							}
 							
-							if p15.priorSequenceId ~= nil then
-								v2.priorSequenceId = tostring(p15.priorSequenceId)
+							if p16.priorSequenceId ~= nil then
+								v2.priorSequenceId = tostring(p16.priorSequenceId)
 							end
 						else
 							v2 = nil
@@ -801,19 +804,19 @@ return {
 				if AfterSequenceId ~= nil then
 					config.afterSequenceId = AfterSequenceId
 				end
-				StartPollingActiveTurnResult = p11.startPollingActiveTurn(config)
-				Effect = SignalsModule.createEffect(function(p15)
-					-- upvalues: p12 (upval), finish (upval)
-					if p12.state(p15).isDone then
+				StartPollingActiveTurnResult = p12.startPollingActiveTurn(config)
+				Effect = SignalsModule.createEffect(function(p16)
+					-- upvalues: p13 (upval), finish (upval)
+					if p13.state(p16).isDone then
 						finish()
 					end
 				end)
 			end,
 			stop = function()
-				-- upvalues: FFlagBuildExperienceModelPickerModule (upval), LocalToolControllers (copy), p12 (copy), Flag1 (ref), Effect (ref), StartPollingActiveTurnResult (ref)
+				-- upvalues: FFlagBuildExperienceModelPickerModule (upval), LocalToolControllers (copy), p13 (copy), Flag1 (ref), Effect (ref), StartPollingActiveTurnResult (ref)
 				if FFlagBuildExperienceModelPickerModule then
 					LocalToolControllers.stopPending()
-					p12.cancel()
+					p13.cancel()
 					
 					return
 				end
@@ -828,16 +831,16 @@ return {
 					StartPollingActiveTurnResult = nil
 				end
 				LocalToolControllers.stopPending()
-				p12.cancel()
+				p13.cancel()
 			end,
 			reportUserStop = if FFlagBuildExperiencePromptFailureTelemetry then function()
-				-- upvalues: Flag1 (ref), Flag2 (ref), SendBuildExperienceEventModule (upval), p11 (copy), ChatOpenIdForUniverse (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval)
+				-- upvalues: Flag1 (ref), Flag2 (ref), SendBuildExperienceEventModule (upval), p12 (copy), ChatOpenIdForUniverse (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval)
 				if not Flag1 and not Flag2 then
 					Flag2 = true
 					SendBuildExperienceEventModule("SEND_PROMPT_STOPPED", {
-						universeId = p11.universeId,
-						placeId = p11.placeId,
-						conversationId = p11.getCasSessionId(),
+						universeId = p12.universeId,
+						placeId = p12.placeId,
+						conversationId = p12.getCasSessionId(),
 						chatOpenId = ChatOpenIdForUniverse
 					}, {
 						isResumedTurn = "true",
@@ -866,16 +869,16 @@ return {
 			trySubmitAnswerText = LocalToolControllers.trySubmitAnswerText
 		}
 	end,
-	getPromptFailureComposerError = function(p11)
+	getPromptFailureComposerError = function(p12)
 		-- upvalues: LocalizationStringsModule (copy), config1 (copy)
-		if p11.isContentPolicy then
+		if p12.isContentPolicy then
 			return LocalizationStringsModule.CHAT_POLICY_REJECTION
 		end
-		if p11.setupStage == "missing_project" then
+		if p12.setupStage == "missing_project" then
 			return LocalizationStringsModule.CHAT_MISSING_PROJECT
 		end
-		if p11.errorCode ~= nil then
-			local Entry = config1[p11.errorCode]
+		if p12.errorCode ~= nil then
+			local Entry = config1[p12.errorCode]
 			
 			if Entry ~= nil then
 				return Entry
@@ -907,30 +910,30 @@ return {
 		end
 		return LocalizationStringsModule.CHAT_DEFAULT_FAILURE
 	end,
-	getAdmissionFailureTelemetryParameters = function(p11, ErrorCopyKey, p12)
+	getAdmissionFailureTelemetryParameters = function(p12, ErrorCopyKey, p13)
 		-- upvalues: ChatConstantsModule (copy), CreatorAgentChatModule (copy)
 		local config = {
 			isContentPolicy = "false",
 			receivedResponse = "false",
-			admissionFailure = if p11 == nil then "error" else p11.kind,
+			admissionFailure = if p12 == nil then "error" else p12.kind,
 			errorCopyKey = ErrorCopyKey,
-			elapsedMs = tostring(p12),
-			stalled = tostring(ChatConstantsModule.PROMPT_STALL_SECONDS * 1000 <= p12)
+			elapsedMs = tostring(p13),
+			stalled = tostring(ChatConstantsModule.PROMPT_STALL_SECONDS * 1000 <= p13)
 		}
 		
-		if p11 == nil then
+		if p12 == nil then
 			config.failureKind = CreatorAgentChatModule.RequestFailureKind.Unknown
 			
 			return config
 		end
-		if p11.errorCode ~= nil then
-			config.errorCode = tostring(p11.errorCode)
+		if p12.errorCode ~= nil then
+			config.errorCode = tostring(p12.errorCode)
 		end
-		if p11.reason ~= nil then
-			config.outOfCreditsReason = p11.reason
+		if p12.reason ~= nil then
+			config.outOfCreditsReason = p12.reason
 		end
-		local BlockDetails = p11.blockDetails
-		local SetupError = p11.setupError
+		local BlockDetails = p12.blockDetails
+		local SetupError = p12.setupError
 		
 		if BlockDetails == nil then
 			if SetupError ~= nil and SetupError.fundingDetails ~= nil then
@@ -970,7 +973,7 @@ return {
 		local RequestFailure = if SetupError == nil then nil else SetupError.requestFailure
 		
 		if RequestFailure == nil then
-			if p11.kind == "setup" or p11.kind == "quota" then
+			if p12.kind == "setup" or p12.kind == "quota" then
 				config.failureKind = CreatorAgentChatModule.RequestFailureKind.Unknown
 			end
 		else

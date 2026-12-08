@@ -13,6 +13,10 @@ return {
 	Hooks = require(v1.Hooks),
 	Navigation = require(v1.Navigation),
 	CommunityListRouting = require(v1.CommunityListRouting),
+	getCommunityLinkRouting = function()
+		-- upvalues: v1 (copy)
+		return require(v1.CommunityLinkRouting)
+	end,
 	getGroupSidebar = function()
 		-- upvalues: v1 (copy)
 		return require(v1.Common.GroupSidebar)

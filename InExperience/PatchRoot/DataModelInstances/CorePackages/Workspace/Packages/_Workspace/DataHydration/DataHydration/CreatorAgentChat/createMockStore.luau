@@ -387,10 +387,11 @@ return function(p1)
 	
 	local config = {
 		[AcpProtocolModule.Methods.UnreadSummary] = function()
-			-- upvalues: Copy (copy), Copy1 (copy)
+			-- upvalues: Copy (copy), Copy1 (copy), P8 (copy)
 			return {
 				hasUnreadGames = #Copy > 0,
-				hasUnreadPlaytests = #Copy1 > 0
+				hasUnreadPlaytests = #Copy1 > 0,
+				reasonsVersion = if P8.supportsUnreadReasons then 1 else nil
 			}, nil
 		end,
 		[AcpProtocolModule.Methods.UnreadList] = function(p5)
@@ -403,10 +404,29 @@ return function(p1)
 			}, nil
 		end,
 		[AcpProtocolModule.Methods.UnreadAck] = function(p5)
-			-- upvalues: Copy (copy), Copy1 (copy)
+			-- upvalues: Copy (copy), Copy1 (copy), P8 (copy)
 			local Copy2 = if p5.kind == "game" then Copy else Copy1
 			for i, value in Copy2 do
 				if value.universeId == p5.universeId then
+					if P8.supportsUnreadReasons and p5.kind == "game" and p5.event ~= nil then
+						local Reasons = value.reasons or { "activity" }
+						local Reasons1 = {}
+						
+						for _, reason in Reasons do
+							if reason == "content_rating" then
+								table.insert(Reasons1, reason)
+							end
+						end
+						if #Reasons1 > 0 then
+							Copy2[i] = { universeId = value.universeId, reasons = Reasons1 }
+							
+							return {
+								stillUnread = true,
+								cleared = #Reasons1 < #Reasons,
+								reasons = Reasons1
+							}, nil
+						end
+					end
 					table.remove(Copy2, i)
 					
 					return { cleared = true }, nil
@@ -666,8 +686,8 @@ return function(p1)
 		-- upvalues: AcpProtocolModule (upval), t (copy), jsonError (upval), httpStatusForCode (upval), runResponder (copy), FFlagBuildExperienceModelPickerData (upval), jsonOk (upval), config (copy)
 		if p7.method == AcpProtocolModule.Methods.SessionPrompt then
 			local Entry = t[p7.params.sessionId]
-			local config1 = nil
 			local v2 = nil
+			local config1 = nil
 			
 			if Entry == nil or Entry.closedUtc ~= nil then
 				v2 = nil

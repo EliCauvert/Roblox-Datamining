@@ -304,7 +304,7 @@ local function TitleDescriptionSavePage(p1)
 						UseResult, UseBindingResult, UseBindingResult1, TitleText, DescriptionText,
 						p1.universeId
 					}),
-					size = InputSize.Large,
+					size = InputSize.Small,
 					testId = `{TestId}-save`,
 					text = UseLocalizationResult.save,
 					variant = ButtonVariant.Emphasis,

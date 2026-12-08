@@ -185,6 +185,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,头部笼架未紧�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,修改后的外部笼架顶点中有 {irrelevant_percent}% 未覆盖配饰。请调整笼架，使其更贴合配饰形状。
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,“{cage_name}”的 UV 值不正确。其中有 {incorrect_uv_count} 个错误 UV（{unreferenced_vertex_count} 个未引用，{non_template_uv_count} 个非模板，{duplicate_mapping_count} 个重复映射），{unmatched_template_count} 个未匹配的模板顶点。
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,“{partName}”有 {degenerate_triangle_percent}% 的退化三角形。
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,动态头部存在表情质量问题。屏幕上的左眼（可视化插件中头部左侧的红点）闭合：{left_eye_close}；屏幕上的右眼（可视化插件中头部右侧的蓝点）闭合：{right_eye_close}；嘴部张开（可视化插件中的绿点）：{mouth_open}；高兴：{is_happy}；悲伤：{is_sad}。分数越高越好，分数不超过 {threshold} 则上传失败。当眼睛完全闭合时，闭眼分数为 1.00，当眼睛不移动时，分数为 0。负分表示表情动作方向错误或幅度过大，例如眼睛睁得过大，或上眼睑远远超过下眼睑。分数为 -1.00 也可能意味着在中性面部表情时，该眼睛的上下点或嘴巴的上下点位于同一高度，因此无法测量其张开程度。
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,接头配置异常。接头总数：{joint_number}；左手接头：{left_hand_joint_number}；右手接头：{right_hand_joint_number}。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,在总计 {num_disconnected_components} 个组件中，“{partName}”有 {num_small_volume_islands} 个小的不相连网格孤岛。请移除浮动几何体。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,“{partName}”包含非流形几何体。请检查是否存在非平面面、自相交表面或由两个以上面共用的边。
@@ -193,7 +194,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,{mesh_outside_outer
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,无法计算“{measureName}”的验证数据，原因是输入数据不完整或无效。你的上传操作不受影响。
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,纹理“{textureName}”的复杂度较低。该纹理可能缺乏足够的细节或变化。
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,纹理“{textureName}”的分辨率较低，为 {texture_width}x{texture_height}。请考虑使用更高分辨率的纹理。
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,“{partName}”有 {intersecting_tri_face_percent}% 的面自相交，超出了允许的 {threshold}%。
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,{partName}有 {intersecting_tri_face_percent}% 的面自相交，超出了允许的 {threshold}%。可视化插件会以红色勾勒出这些面。请移动它们的顶点，使表面不再穿过自身。在笼架中，这通常是笼架折叠到自身的位置。
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"“{partName}”有 {uv_outside_bound_vert_percent}% 的 UV 顶点超出 [0,1] 边界。"
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,“{partName}”有 {similar_vertex_percent}% 的顶点相似，超出了允许的 {threshold}%。
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,“{PartName}”中的配件附件“{AttachmentName}”必须放置在网格表面附近。当前位置 [{CurrentPosition}] 在有效区域之外。请将其移动到更靠近 [{ClosestValidPosition}] 的位置。
@@ -327,11 +328,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,“{lowerPart}”无法�
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,上传时，FaceControls 上的 InternalOverrideFACSData 属性必须为空。
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,基础面部缺少必需的眼睛特征。请为基础面部添加眼睛，然后重试。
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,基础面部缺少必需的嘴部。请为基础面部添加嘴部，然后重试。
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,无法检测到高兴表情。请调整嘴部笼或高兴表情 FACS，使投影的嘴部网格按预期变形。
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,无法检测到高兴表情。请调整嘴部笼架（可视化插件中的绿点）或高兴表情 FACS，使投影的嘴部网格按预期变形。
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,屏幕上的左眼（可视化插件中头部左侧的红点）闭合不足。请检查右眼 FACS 控制项和对应的笼架。
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,无法检测到张嘴表情。请调整嘴部笼架或张嘴 FACS，使投影的嘴部网格按预期变形。
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,无法检测到张嘴表情。请调整嘴部笼架（可视化插件中的绿点）或张嘴 FACS，使投影的嘴部网格按预期变形。
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,屏幕上的右眼（可视化插件中头部右侧的蓝点）闭合不足。请检查左眼 FACS 控制项和对应的笼架。
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,无法检测到悲伤表情。请调整嘴部笼架或悲伤表情 FACS，使投影的嘴部网格按预期变形。
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,无法检测到悲伤表情。请调整嘴部笼架（可视化插件中的绿点）或悲伤表情 FACS，使投影的嘴部网格按预期变形。
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,检测到 FACS 将你的头部扩大到 {modPercent}%，但修改头部大小违反了脸部动画的商城政策。
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,动态头部最多可以有 {maxFacsJointCount} 个 FACS 关节，但此头部有 {actualJointCount} 个。请减少 FACS 关节的数量，然后重试。
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,检测到 FACS 将你的头部缩小到 {modPercent}%，但修改头部大小违反了脸部动画的商城政策。
@@ -387,13 +388,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,在“{fullName}”中
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,在素材类型“{assetTypeName}”的 [{minBound}] 至 [{maxBound}] 受限 UV 区域内，发现“{instanceName}”的 ColorMap 存在不透明像素。
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,“{instanceName}”的 ColorMap 不透明区域不在素材类型“{assetTypeName}”允许的 UV 区域 [{minBound}] 至 [{maxBound}] 内。
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,以下实例的材质无效：{InstanceNameList}。只允许使用以下材质：{AllowedMaterials}。
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,身体笼架与身体网格相交。{negtiveSDFPercent}% 的身体包围体顶点位于身体网格内。
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,身体笼架与身体网格相交。{negtiveSDFPercent}% 的身体笼架顶点位于身体网格内。将这些笼架顶点移出，直到它们刚好位于网格之外，包括肌肉等新增细节的上方。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,身体笼架与身体网格之间的距离过大。身体笼架与身体网格之间的最大距离为 {max_sdf}，超过了允许的阈值 {max_sdf_threshold}
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,头部笼架与头部网格相交。{negtiveSDFPercent}% 的头部笼架顶点位于头部网格内。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,头部笼架与头部网格之间的距离过大。头部笼架与头部网格之间的最大距离为 {max_sdf}，超过了允许的上限 {max_sdf_threshold}。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,外部笼架与渲染网格相交。{negtiveSDFPercent}% 的外部笼架顶点位于渲染网格内。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,外部笼架与渲染网格之间的距离过大。外部笼架与渲染网格之间的最大距离为 {max_sdf}，超过了允许的阈值 {max_sdf_threshold}
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% 的已修改外部笼架顶点未覆盖配饰。请确保仅在必要的位置移动外部笼架。
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% 的已修改外部笼架顶点未覆盖配饰。请确保仅在必要的位置移动外部笼架。要解决此问题，请将距离配饰较远的外部笼架顶点移回与内部笼架完全相同的位置。通常情况下，你无需更改配饰本身。可视化插件会以红色勾勒出未覆盖配饰的笼架面。
 Common.UGCValidation.ErrorLabel.MeasureCageUV,在笼架“{cage_name}”中，有 {incorrect_uv_count} 个 UV 值不正确或不属于该模板。请更正笼架的 UV 值。
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,{mesh_outside_outer_cage_percent}% 的配饰网格顶点位于其外部笼架之外。请进行调整，将配饰的更多部分置于两个笼架之间。
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"“{meshName}”的尺寸大于允许的最大边界尺寸。类型“{assetTypeName}”的最大尺寸为 [{maxSizeX}, {maxSizeY}, {maxSizeZ}]。"
@@ -423,7 +424,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,“{assetName}”指�
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName} '{InstancePath}' 有无效属性： {ProblematicProperties}。超出了显示的字节限制（限制为 0 表示属性必须为空）；任何其他属性包含 NaN/Inf 值或超出其默认大小限制。
 Common.UGCValidation.ErrorLabel.PropertyNotFound,在“{InstancePath}”上未找到属性“{PropertyName}”。
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,“{InstancePath}”上的属性“{PropertyName}”无效，预期应为 {ComparisonMethod} {ExpectedValue}。
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,渲染的动画缺少一个或多个必要的面部表情（闭眼、张嘴、高兴、悲伤）。
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,渲染的动画缺少一个或多个必要的面部表情（闭眼、张嘴、高兴、悲伤）。在可视化插件中，红点和蓝点分别标记屏幕上的左眼和右眼，绿点标记嘴部。
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,“{PartName}”中的骨架附件“{AttachmentName}”必须放置在该身体部位与相邻部位连接的关节边界附近。当前位置 [{CurrentPosition}] 离连接平面过远。请将其移动到更靠近 [{ClosestValidPosition}] 的位置。
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,SurfaceAppearance“{FullName}”的纹理“{FieldName}”加载失败。请确保纹理存在，然后重试。
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance ({FullName}) 的 AlphaMode 无效。预期为 Enum.AlphaMode.Overlay。
@@ -641,6 +642,7 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,你马上就要获得奖励�
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,这是测试广告。你的体验不符合条件，因此不会显示真实广告。
 CoreScripts.Ads.Label.SkipAd,跳过广告
 CoreScripts.Ads.Label.SkipIn,{RBX_NUMBER} 后可跳过
+CoreScripts.Ads.Label.SkipToGameIn,将在 {RBX_NUMBER} 秒后跳转到游戏
 CoreScripts.Ads.Label.SponsoredAds,赞助
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,推广体验由创作者付费。对于欧盟用户，系统可能会根据设备类型、位置和受众特征等一般信息来向你显示广告。对于欧盟外的用户，系统可能还会根据其他信息来显示广告。
 CoreScripts.Ads.Label.Teleporting,传送中...
@@ -1786,6 +1788,7 @@ Feature.Avatar.Label.HeadSize,头部尺寸
 Feature.Avatar.Label.Heads,
 Feature.Avatar.Label.Idle,闲置
 Feature.Avatar.Label.IdleAnimations,闲置动画
+Feature.Avatar.Label.InspiredByRecentPurchases,根据你最近的购买记录推荐
 Feature.Avatar.Label.Jacket,夹克
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,
@@ -1971,7 +1974,10 @@ Feature.Avatar.Message.LCSortUnequipBody,是否确定要解除装备道具？
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,未装备层叠妆容道具，装备后即可编辑。
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,你尚未应用你的调整。是否确定要离开？
 Feature.Avatar.Message.LeavingComposerWithoutSave,如果你离开，你所做的更改将不会被保存。
+Feature.Avatar.Message.LookApiAvatarHashModerated,此穿搭未通过审核。
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,你只能选择一个表情和一个背景。
+Feature.Avatar.Message.LookApiInvalidOutfit,此穿搭无法上传到“精彩瞬间”。
+Feature.Avatar.Message.LookApiInvalidOwnership,此穿搭中的部分道具不属于你。
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,你的虚拟形象中有道具未公开提供。
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,所选背景需要拥有 Roblox Plus 才能使用。
 Feature.Avatar.Message.LookApiUnownedBackground,你不拥有所选的背景。
@@ -2123,8 +2129,11 @@ Feature.AvatarWorkshop.Heading.Customize,
 Feature.AvatarWorkshop.Heading.PinAvatarToGame,将虚拟形象置顶至“{gameName}”
 Feature.AvatarWorkshop.Heading.YourAvatars,你的虚拟形象
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
+Feature.AvatarWorkshop.Message.AvatarAdded,{avatarName}已添加
+Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,你的虚拟形象在游戏中的外观可能有所不同。
 Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} 已置顶至“{gameName}”
 Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} 已从“{gameName}”取消置顶
+Feature.AvatarWorkshop.Message.CannotShowAvatarParts,此游戏无法显示此虚拟形象的某些部件。
 Feature.AvatarWorkshop.Message.LoadItemsError,加载你的道具时出现问题。
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,无法加载更多道具。
 Feature.AvatarWorkshop.Message.NoItemsOwned,你在这里还没有任何道具。
@@ -2283,6 +2292,7 @@ Feature.Build.Content.NewGame,新游戏
 Feature.Build.CreateDeveloperProductDraft,帮我为我的游戏创建开发者产品。
 Feature.Build.CreatePassDraft,帮我为我的游戏创建通行证。
 Feature.Build.CreateSubscriptionDraft,帮我为我的游戏创建订阅。
+Feature.Build.Description.AcceptSuggestedRating,接受该评级以更新你游戏的评级。如果你不接受，分级将保持为“内容可能有所不同”。
 Feature.Build.Description.ActivateDeveloperProduct,使开发者产品 {PRODUCT_ID} 可供购买。
 Feature.Build.Description.ActivateGamePass,使游戏通行证 {PRODUCT_ID} 可供购买。
 Feature.Build.Description.ActivateSubscription,使订阅 {PRODUCT_ID} 可供购买。
@@ -2354,6 +2364,7 @@ Feature.Build.Description.ShareLatest,分享最新版本的变化。
 Feature.Build.Description.ShopButton,在你的游戏中显示购买按钮
 Feature.Build.Description.ShortAdCampaign,快速了解人们对你游戏的看法。
 Feature.Build.Description.StopBuild,Build 仍在运行。如果你现在停止，你需要再次发送请求。
+Feature.Build.Description.SuggestedRatingContent,当你发布时，如果你的游戏需要评级，我们会建议一个评级。你也可以自行回答评级问题。
 Feature.Build.Description.UpdateDeveloperProduct,更新开发者产品 {PRODUCT_ID}。
 Feature.Build.Description.UpdateGamePass,更新游戏通行证 {PRODUCT_ID}。
 Feature.Build.Description.UpdateSubscription,更新订阅 {PRODUCT_ID}。
@@ -2446,6 +2457,7 @@ Feature.Build.Label.GroupGames,群组游戏
 Feature.Build.Label.Groups,群组
 Feature.Build.Label.Hi,你好
 Feature.Build.Label.IconThumbnails,标志和缩略图
+Feature.Build.Label.ImageNumber,图片 {number}
 Feature.Build.Label.Images2D,2D 图片
 Feature.Build.Label.InProgress,进行中
 Feature.Build.Label.InputNeeded,需要输入内容
@@ -2608,11 +2620,13 @@ Feature.Build.Message.AccountRequirements,你的帐户不符合使用 Build 的�
 Feature.Build.Message.AccountTooNew,你的帐户刚刚创建，暂时无法发布。请在帐户创建 2 天后重试。
 Feature.Build.Message.AdCampaignCreateFailed,无法创建广告活动。请重试。
 Feature.Build.Message.AdPerformanceLoadFailed,无法加载你的广告结果。请稍后再来。
+Feature.Build.Message.AdsDataDelayed,数据最多可能延迟 48 小时显示。
 Feature.Build.Message.AdsStatsEmpty,投放广告，让更多人找到你的游戏。
 Feature.Build.Message.AdsStatsEmptyFree,投放免费广告，让更多人找到你的游戏。
 Feature.Build.Message.AllFriendsAdded,你已邀请所有好友成为初期测试玩家。
 Feature.Build.Message.AnswerBuildQuestion,在下方回答 Build 的问题。
 Feature.Build.Message.AssetDetailsUnavailable,无法加载详细信息
+Feature.Build.Message.AttachmentsLoadFailed,部分文件未加载。
 Feature.Build.Message.AudienceIneligible,不具备面向此受众发布的资格
 Feature.Build.Message.BuildAccountBlocked,你的帐户目前无法使用 Build。
 Feature.Build.Message.BuildBusy,Build 忙碌中。请稍后重试。
@@ -2646,13 +2660,17 @@ Feature.Build.Message.GameSharedWith,游戏已分享给{DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,{DISPLAY_NAME}，你好！
 Feature.Build.Message.ImageModRejected,部分图片违反了我们的规则，无法添加。
 Feature.Build.Message.ImageUploadFailed,无法上传你的图片。请重试。
+Feature.Build.Message.ImageUploadFailedClickRetry,部分图片无法上传。请点按以重试。
+Feature.Build.Message.ImageUploadFailedTapRetry,部分图片无法上传。请轻点以重试。
 Feature.Build.Message.ImagesTruncated,我们添加了 {count} 张图片。请在下一条信息中添加其余图片。
 Feature.Build.Message.InvalidMessage,信息出错了。请编辑并重试。
 Feature.Build.Message.InvitesLoadFailed,无法加载邀请
 Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} Robux。设置的限额至少应达到该金额。
 Feature.Build.Message.LinkCopied,链接已复制到剪贴板。
 Feature.Build.Message.LoadingVersions,正在加载版本历史记录…
-Feature.Build.Message.MakeGamesByChatting,有游戏创意吗？很快，你只需聊天就能将它变为现实。
+Feature.Build.Message.MakeGamesByChatting,你的下一款心仪游戏可能就是你制作的游戏。
+Feature.Build.Message.MaxFiles,你最多可以添加 {limit} 个文件。请移除一个文件，以便添加更多。
+Feature.Build.Message.MaxImages,你最多可以添加 {limit} 个图片。请移除一个图片，以便添加更多。
 Feature.Build.Message.NoAssetsFound,这里尚无素材。
 Feature.Build.Message.NoCapturesAvailable,尚无截图
 Feature.Build.Message.NoDescriptionProvided,没有提供描述。
@@ -2670,6 +2688,7 @@ Feature.Build.Message.PublishExpandAudience,发布并扩大受众范围
 Feature.Build.Message.PublishNotReverted,你的发布未还原。请重试。
 Feature.Build.Message.PublishPromotionUpsell,恭喜你成功发布游戏！你有 {promotionCount} 次免费广告机会，可以帮助更多人找到该游戏。
 Feature.Build.Message.PublishPromotionUpsellSingular,恭喜你成功发布游戏！你有 1 次免费广告机会，可以帮助更多人找到该游戏。
+Feature.Build.Message.PublishedSuggestedRatingComing,游戏已发布。我们很快会建议一个评级，供你查看。
 Feature.Build.Message.QuestionnaireNeeded,此游戏是在 Build 之外编辑的。请填写内容问卷，以便发布游戏。
 Feature.Build.Message.ReadyToPlay,你的游戏已可在 Roblox 上游玩！
 Feature.Build.Message.ResetHours,{HOURS} 小时后重置
@@ -2684,6 +2703,9 @@ Feature.Build.Message.ShareLinkFailed,无法创建分享链接。请重试。
 Feature.Build.Message.SignedOut,你已注销。请登录并重试。
 Feature.Build.Message.StepForMinutesSeconds,{TITLE}（{MINUTES} 分 {REM_SECONDS} 秒）
 Feature.Build.Message.StepForSeconds,{TITLE}（{SECONDS} 秒）
+Feature.Build.Message.SuggestedRatingFailed,我们无法更新你游戏的评级。请重试。
+Feature.Build.Message.SuggestedRatingNotAllowed,你没有更改此游戏评级的权限。
+Feature.Build.Message.SuggestedRatingOutOfDate,建议的分级已过期。请检查你的游戏，确认最新评级。
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS} 个任务已完成
 Feature.Build.Message.ThinkingSeconds,正在思考（{SECONDS} 秒）
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,成为此创作者的可信好友，以便游玩他们的游戏。
@@ -2759,6 +2781,7 @@ Feature.Build.Title.PushNotifications,推送通知
 Feature.Build.Title.RevertLastChange,是否撤消上次更改？
 Feature.Build.Title.StopBuild,要停止此请求吗？
 Feature.Build.Title.Subscription,
+Feature.Build.Title.SuggestedRating,建议评级：{displayName}
 Feature.Build.Title.Tasks,任务
 Feature.Build.Title.TurnActivity,活动
 Feature.Build.Title.UseYourAdCredits,使用你的广告点数
@@ -3147,6 +3170,7 @@ Feature.Catalog.LabelCollectibles,收藏品
 Feature.Catalog.LabelContentDeleted,已删除内容
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,无人转售
+Feature.Catalog.LabelOffSale,
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,昨天
 Feature.Catalog.LabelPastWeek,上星期
@@ -4431,6 +4455,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,名称已更新。
+Feature.Profile.Heading.Bio,个人简介
 Feature.Profile.Heading.DisplayName,昵称
 Feature.Profile.Heading.DisplayNameUpdated,昵称已更新
 Feature.Profile.Heading.EditAgedUpDisplayName,编辑名称
@@ -5511,6 +5536,7 @@ InGame.ConnectionError.RemoteAttestationGeneralFailure,Roblox 无法验证 App �
 InGame.ConnectionError.RemoteAttestationOSOutOfDate,此游戏需要安装最新版本的 Android。请确保你的操作系统是最新版本。
 InGame.ConnectionError.RemoteAttestationTimeout,由于网络问题，Roblox 无法验证 App 的完整性。请重新连接。
 InGame.ConnectionError.RemoteAttestationUnsupported,此游戏启用了额外的硬件安全要求设置。请在支持的设备上运行 Roblox。
+InGame.ConnectionError.ServerOutOfMemory,已与体验断开连接。服务器内存不足并已关闭。
 InGame.ConnectionError.ServerShutdown,已与体验断开连接。服务器已关闭。
 InGame.ConnectionError.TeleportErrors,由于意外错误，传送失败。请尝试再次传送。
 InGame.ConnectionError.TeleportFailure,

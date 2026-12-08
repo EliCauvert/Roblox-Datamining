@@ -660,7 +660,7 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,You're so close to earning y
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,This is a test ad. Real ads won’t be shown because your experience is not eligible.
 CoreScripts.Ads.Label.SkipAd,Skip ad
 CoreScripts.Ads.Label.SkipIn,Skip in {RBX_NUMBER}
-CoreScripts.Ads.Label.SkipToGameIn,Skip to game in {RBX_NUMBER}s
+CoreScripts.Ads.Label.SkipToGameIn,Loading game {RBX_NUMBER}s
 CoreScripts.Ads.Label.SponsoredAds,Sponsored
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Sponsored Experiences are paid for by Creators. For EU users, they may be shown to you based on general information about your device type, location, and demographics. Outside of the EU, ads may also be shown based on additional information."
 CoreScripts.Ads.Label.Teleporting,Teleporting...
@@ -1808,6 +1808,7 @@ Feature.Avatar.Label.HeadSize,Head Size
 Feature.Avatar.Label.Heads,Heads
 Feature.Avatar.Label.Idle,Idle
 Feature.Avatar.Label.IdleAnimations,Idle Animations
+Feature.Avatar.Label.InspiredByRecentPurchases,Inspired By Your Recent Purchases
 Feature.Avatar.Label.Jacket,Jacket
 Feature.Avatar.Label.Jackets,Jackets
 Feature.Avatar.Label.Jump,
@@ -2706,7 +2707,7 @@ Feature.Build.Message.PublishExpandAudience,Publish to expand your audience
 Feature.Build.Message.PublishNotReverted,Your publish wasn't reverted. Try again.
 Feature.Build.Message.PublishPromotionUpsell,Congratulations on publishing your game! You have {promotionCount} free ads to help more people find it.
 Feature.Build.Message.PublishPromotionUpsellSingular,Congratulations on publishing your game! You have 1 free ad to help more people find it.
-Feature.Build.Message.PublishedSuggestedRatingComing,Game published. We'll suggest a rating soon for you to review.
+Feature.Build.Message.PublishedSuggestedRatingComing,Game published. We’ll check your rating and let you know if it should change.
 Feature.Build.Message.QuestionnaireNeeded,This game was edited outside of Build. Complete the content questionnaire to publish.
 Feature.Build.Message.ReadyToPlay,Your game is ready to play on Roblox!
 Feature.Build.Message.ResetHours,Resets in {HOURS} hours
@@ -4477,6 +4478,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Name Updated.
+Feature.Profile.Heading.Bio,Bio
 Feature.Profile.Heading.DisplayName,Display Name
 Feature.Profile.Heading.DisplayNameUpdated,Display Name Updated
 Feature.Profile.Heading.EditAgedUpDisplayName,Edit Name
@@ -5562,6 +5564,7 @@ InGame.ConnectionError.RemoteAttestationGeneralFailure,"Roblox was not able to v
 InGame.ConnectionError.RemoteAttestationOSOutOfDate,This game requires an up-to-date Android installation. Please ensure your operating system is up-to-date.
 InGame.ConnectionError.RemoteAttestationTimeout,Roblox was not able to verify the integrity of the app due to a network issue. Please reconnect.
 InGame.ConnectionError.RemoteAttestationUnsupported,This game has enabled additional hardware security requirements. Please run Roblox on a supported device.
+InGame.ConnectionError.ServerOutOfMemory,Disconnected from the experience. The server ran out of memory and shut down.
 InGame.ConnectionError.ServerShutdown,Disconnected from the experience. The server has shut down.
 InGame.ConnectionError.TeleportErrors,Teleport failed due to an unexpected error. Please try teleporting again.
 InGame.ConnectionError.TeleportFailure,

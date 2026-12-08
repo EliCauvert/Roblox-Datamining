@@ -5,6 +5,8 @@ local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
+local FFlagProfileAboutDetailsUseSheet = require(Parent.SharedFlags).FFlagProfileAboutDetailsUseSheet
+local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local Icon = FoundationModule.Icon
@@ -14,7 +16,9 @@ local CircleI = BuilderIconsModule.Icon.CircleI
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), View (copy), Text (copy), Icon (copy), CircleI (copy), InputSize (copy), IconVariant (copy)
+	-- upvalues: FFlagTrustedFriendStarEnabled (copy), FFlagProfileAboutDetailsUseSheet (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), View (copy), Text (copy), Icon (copy), CircleI (copy), InputSize (copy), IconVariant (copy)
+	local TextTitleMedium: string = if FFlagTrustedFriendStarEnabled and FFlagProfileAboutDetailsUseSheet and p1.isUserProfile then "text-title-medium" else "text-heading-small"
+	
 	if not p1.joinDateTime or p1.joinDateTime == "" then
 		return nil
 	end
@@ -32,7 +36,7 @@ return function(p1)
 		}, {
 			Title = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
-				tag = "auto-y size-full-0 text-align-x-left text-heading-small",
+				tag = `size-full-0 auto-y text-align-x-left {TextTitleMedium}`,
 				Text = UseLocalizationResult.statistics
 			}),
 			Content = ReactModule.createElement(View, {

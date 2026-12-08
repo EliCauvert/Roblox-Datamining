@@ -25,11 +25,9 @@ local PlayerDropDownModule = require(Parent.PlayerDropDown)
 local Connection = Parent1.Components.Connection
 local EventConnectionsModule = require(Connection.EventConnections)
 local ContextActionsBinderModule = require(Connection.ContextActionsBinder)
-local TopStatConnectorModule = require(Connection.TopStatConnector)
 local WithLayoutValuesFunction = require(Connection.LayoutValues).WithLayoutValues
 local FFlagPlayerListFixMobileScrollingModule = require(Parent1.Flags.FFlagPlayerListFixMobileScrolling)
 local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
-local FFlagPlayerListRemoveTopStatModule = require(Parent1.Flags.FFlagPlayerListRemoveTopStat)
 local config = { dampingRatio = 1, frequency = 4 }
 
 local function _(p1, p2, p3, p4, p5)
@@ -179,9 +177,9 @@ function PlayerListApp.renderBodyChildren(p1, _, p2)
 end
 
 function PlayerListApp.render(p1)
-	-- upvalues: RoactModule (copy), ContextActionsBinderModule (copy), WithLayoutValuesFunction (copy), FFlagEnableMobilePlayerListOnConsole (copy), Players (copy), getTeamCount (copy), ConstantsModule (copy), PlayerListDisplayContainerModule (copy), EventConnectionsModule (copy), FFlagPlayerListRemoveTopStatModule (copy), TopStatConnectorModule (copy), FFlagPlayerListFixMobileScrollingModule (copy), PlayerDropDownModule (copy), EnabledResult (copy), playerListSizeFromViewportSize (copy)
+	-- upvalues: RoactModule (copy), ContextActionsBinderModule (copy), WithLayoutValuesFunction (copy), FFlagEnableMobilePlayerListOnConsole (copy), Players (copy), getTeamCount (copy), ConstantsModule (copy), PlayerListDisplayContainerModule (copy), EventConnectionsModule (copy), FFlagPlayerListFixMobileScrollingModule (copy), PlayerDropDownModule (copy), EnabledResult (copy), playerListSizeFromViewportSize (copy)
 	return if p1.state.visible then WithLayoutValuesFunction(function(p2)
-		-- upvalues: FFlagEnableMobilePlayerListOnConsole (upval), p1 (copy), Players (upval), getTeamCount (upval), ConstantsModule (upval), RoactModule (upval), PlayerListDisplayContainerModule (upval), EventConnectionsModule (upval), ContextActionsBinderModule (upval), FFlagPlayerListRemoveTopStatModule (upval), TopStatConnectorModule (upval), FFlagPlayerListFixMobileScrollingModule (upval), PlayerDropDownModule (upval), EnabledResult (upval), playerListSizeFromViewportSize (upval)
+		-- upvalues: FFlagEnableMobilePlayerListOnConsole (upval), p1 (copy), Players (upval), getTeamCount (upval), ConstantsModule (upval), RoactModule (upval), PlayerListDisplayContainerModule (upval), EventConnectionsModule (upval), ContextActionsBinderModule (upval), FFlagPlayerListFixMobileScrollingModule (upval), PlayerDropDownModule (upval), EnabledResult (upval), playerListSizeFromViewportSize (upval)
 		if FFlagEnableMobilePlayerListOnConsole then
 			p2 = p1.props.layoutValues
 		end
@@ -210,9 +208,6 @@ function PlayerListApp.render(p1)
 		t.EventConnections = RoactModule.createElement(EventConnectionsModule)
 		t.ContextActionsBindings = RoactModule.createElement(ContextActionsBinderModule)
 		
-		if not FFlagPlayerListRemoveTopStatModule then
-			t.TopStatConnector = RoactModule.createElement(TopStatConnectorModule)
-		end
 		return RoactModule.createElement("ImageButton", {
 			Active = p1.props.displayOptions.isVisible,
 			Size = UDim2.new(1, 0, 1, 0),

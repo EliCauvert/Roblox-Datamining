@@ -19,6 +19,7 @@ local FFlagSplitPaneFixClassicThemeHeader = SharedFlagsModule.FFlagSplitPaneFixC
 local FFlagEnableSplitPaneTelemetry = SharedFlagsModule.FFlagEnableSplitPaneTelemetry
 local FFlagEnableSplitPaneStackFallbackFix = SharedFlagsModule.FFlagEnableSplitPaneStackFallbackFix
 local FFlagAXPauseSceneWhenSplitPaneCollapsed = SharedFlagsModule.FFlagAXPauseSceneWhenSplitPaneCollapsed
+local FFlagSplitPaneKeepRootStackMounted = SharedFlagsModule.FFlagSplitPaneKeepRootStackMounted
 
 local function _()
 	-- upvalues: GetRegionOverridesFunction (copy), RegionName (copy)
@@ -43,20 +44,20 @@ local v1 = nil
 local Effect1 = nil
 
 local function createSplitPaneStore()
-	-- upvalues: GetRegionOverridesFunction (copy), RegionName (copy), v1 (ref), CreateCurrentScreenOrientationSignalModule (copy), DisplayModule (copy), SupportPaneWidthRulesModule (copy), SignalsModule (copy), evaluateShouldDefaultToCollapsed (copy), EnablePersistSplitPanePreferenceFeatureModule (copy), CreateSplitPanePreferenceModule (copy), SupportPaneMode (copy), FFlagEnableSplitPaneTelemetry (copy), Effect (ref), FFlagSplitPaneFixClassicThemeHeader (copy), FFlagAXPauseSceneWhenSplitPaneCollapsed (copy), SignalsUtilsModule (copy), FFlagEnableSplitPaneStackFallbackFix (copy), Effect1 (ref), SplitPaneTelemetryModule (copy), GetTelemetrySnapshotModule (copy)
+	-- upvalues: GetRegionOverridesFunction (copy), RegionName (copy), v1 (ref), CreateCurrentScreenOrientationSignalModule (copy), DisplayModule (copy), SupportPaneWidthRulesModule (copy), SignalsModule (copy), evaluateShouldDefaultToCollapsed (copy), EnablePersistSplitPanePreferenceFeatureModule (copy), CreateSplitPanePreferenceModule (copy), SupportPaneMode (copy), FFlagEnableSplitPaneTelemetry (copy), Effect (ref), FFlagSplitPaneFixClassicThemeHeader (copy), FFlagSplitPaneKeepRootStackMounted (copy), FFlagAXPauseSceneWhenSplitPaneCollapsed (copy), SignalsUtilsModule (copy), FFlagEnableSplitPaneStackFallbackFix (copy), Effect1 (ref), SplitPaneTelemetryModule (copy), GetTelemetrySnapshotModule (copy)
 	local RegionOverrides = if GetRegionOverridesFunction and RegionName then GetRegionOverridesFunction(RegionName.SupportRegion) else nil
 	local WidthScale = if RegionOverrides and RegionOverrides.widthScale then RegionOverrides.widthScale else 0.33
 	local MinWidth = if RegionOverrides and RegionOverrides.minWidth then RegionOverrides.minWidth else 0
 	local MaxWidth = if RegionOverrides and RegionOverrides.maxWidth then RegionOverrides.maxWidth else 1e999
-	local Callback = nil
+	local Callback1 = nil
 	local CurrentScreenOrientationSignalModule, CurrentScreenOrientationSignalModule2 = CreateCurrentScreenOrientationSignalModule()
 	v1 = CurrentScreenOrientationSignalModule2
-	Callback = CurrentScreenOrientationSignalModule
+	Callback1 = CurrentScreenOrientationSignalModule
 	
 	local function evaluateBreakpointEnabled(p1)
-		-- upvalues: DisplayModule (upval), Callback (ref), SupportPaneWidthRulesModule (upval)
+		-- upvalues: DisplayModule (upval), Callback1 (ref), SupportPaneWidthRulesModule (upval)
 		local DesignSpaceViewportWidth = DisplayModule.GetDisplayStore(p1).getDesignSpaceViewportWidth(p1)
-		local CallbackResult = Callback(p1)
+		local CallbackResult = Callback1(p1)
 		
 		return (CallbackResult == Enum.ScreenOrientation.LandscapeLeft or CallbackResult == Enum.ScreenOrientation.LandscapeRight) and SupportPaneWidthRulesModule.isSplitEnabledForWidth(DesignSpaceViewportWidth)
 	end
@@ -65,14 +66,14 @@ local function createSplitPaneStore()
 	local Signal1, Signal2_1 = SignalsModule.createSignal(nil)
 	local Signal3, Signal2_2 = SignalsModule.createSignal(nil)
 	local Computed = SignalsModule.createComputed(evaluateShouldDefaultToCollapsed)
-	local Callback1 = nil
-	local Callback3 = nil
+	local Callback = nil
+	local Callback2 = nil
 	
 	if EnablePersistSplitPanePreferenceFeatureModule then
-		Callback1, Callback3 = CreateSplitPanePreferenceModule()
+		Callback, Callback2 = CreateSplitPanePreferenceModule()
 	end
 	local function computeSupportPaneMode(p1, p2)
-		-- upvalues: Signal3 (copy), Signal1 (copy), EnablePersistSplitPanePreferenceFeatureModule (upval), Callback1 (ref), SupportPaneMode (upval), Computed (copy)
+		-- upvalues: Signal3 (copy), Signal1 (copy), EnablePersistSplitPanePreferenceFeatureModule (upval), Callback (ref), SupportPaneMode (upval), Computed (copy)
 		local SignalResult = Signal3(p1)
 		
 		if SignalResult ~= nil then
@@ -84,7 +85,7 @@ local function createSplitPaneStore()
 			return SignalResult1
 		end
 		if EnablePersistSplitPanePreferenceFeatureModule then
-			local CallbackResult = Callback1(p1)
+			local CallbackResult = Callback(p1)
 			
 			if CallbackResult ~= nil then
 				return if CallbackResult then SupportPaneMode.Collapsed else SupportPaneMode.Normal
@@ -97,7 +98,7 @@ local function createSplitPaneStore()
 	end
 	
 	local Computed1 = SignalsModule.createComputed(function(p1)
-		-- upvalues: FFlagEnableSplitPaneTelemetry (upval), computeSupportPaneMode (copy), Signal3 (copy), Signal1 (copy), EnablePersistSplitPanePreferenceFeatureModule (upval), Callback1 (ref), SupportPaneMode (upval), Computed (copy)
+		-- upvalues: FFlagEnableSplitPaneTelemetry (upval), computeSupportPaneMode (copy), Signal3 (copy), Signal1 (copy), EnablePersistSplitPanePreferenceFeatureModule (upval), Callback (ref), SupportPaneMode (upval), Computed (copy)
 		if FFlagEnableSplitPaneTelemetry then
 			return (computeSupportPaneMode(p1))
 		end
@@ -112,7 +113,7 @@ local function createSplitPaneStore()
 			return SignalResult1
 		end
 		if EnablePersistSplitPanePreferenceFeatureModule then
-			local CallbackResult = Callback1(p1)
+			local CallbackResult = Callback(p1)
 			
 			if CallbackResult ~= nil then
 				return if CallbackResult then SupportPaneMode.Collapsed else SupportPaneMode.Normal
@@ -140,15 +141,15 @@ local function createSplitPaneStore()
 	local Signal6, Signal2_5 = SignalsModule.createSignal(nil)
 	
 	if not FFlagEnableSplitPaneTelemetry then
-		local ComputedResult = Computed(false)
+		local ComputedResult1 = Computed(false)
 		Effect = SignalsModule.createEffect(function(p1)
-			-- upvalues: Computed (copy), ComputedResult (ref), Signal2_1 (copy)
-			local ComputedResult1 = Computed(p1)
+			-- upvalues: Computed (copy), ComputedResult1 (ref), Signal2_1 (copy)
+			local ComputedResult = Computed(p1)
 			
-			if ComputedResult1 ~= ComputedResult then
+			if ComputedResult ~= ComputedResult1 then
 				Signal2_1(nil)
 			end
-			ComputedResult = ComputedResult1
+			ComputedResult1 = ComputedResult
 		end)
 	end
 	local Computed2 = SignalsModule.createComputed(function(p1)
@@ -161,20 +162,26 @@ local function createSplitPaneStore()
 	local v3 = nil
 	
 	if FFlagSplitPaneFixClassicThemeHeader then
-		v2, v57 = SignalsModule.createSignal(nil)
+		v2, v60 = SignalsModule.createSignal(nil)
 	end
 	local v4 = nil
 	local v5 = nil
 	
+	if FFlagSplitPaneKeepRootStackMounted then
+		v4, v62 = SignalsModule.createSignal(nil)
+	end
+	local v6 = nil
+	local v7 = nil
+	
 	if FFlagAXPauseSceneWhenSplitPaneCollapsed then
-		v4, v59 = SignalsModule.createSignal(false)
+		v6, v64 = SignalsModule.createSignal(false)
 	end
 	local Signal7, Signal2_6 = SignalsModule.createSignal(false)
-	local Callback2 = nil
+	local Callback3 = nil
 	local SetIsTelemetrySessionInitialized = nil
 	
 	if FFlagEnableSplitPaneTelemetry then
-		Callback2, SetIsTelemetrySessionInitialized = SignalsUtilsModule.createSessionScopedSignal(false)
+		Callback3, SetIsTelemetrySessionInitialized = SignalsUtilsModule.createSessionScopedSignal(false)
 	end
 	local function setSupportWidth(p1)
 		-- upvalues: DisplayModule (upval), Signal2 (copy), MinWidth (copy), MaxWidth (copy)
@@ -215,10 +222,10 @@ local function createSplitPaneStore()
 		end)
 		GetWasSplitPaneAvailable = Signal8
 	end
-	local v6 = nil
-	v6 = {
-		getCurrentScreenOrientation = Callback,
-		getIsTelemetrySessionInitialized = Callback2,
+	local config = nil
+	config = {
+		getCurrentScreenOrientation = Callback1,
+		getIsTelemetrySessionInitialized = Callback3,
 		setIsTelemetrySessionInitialized = SetIsTelemetrySessionInitialized,
 		getSupportWidth = Signal,
 		getSupportWidthFraction = Computed2,
@@ -237,14 +244,16 @@ local function createSplitPaneStore()
 		end,
 		getContentRegionRect = if FFlagSplitPaneFixClassicThemeHeader then v2 else nil,
 		setContentRegionRect = if FFlagSplitPaneFixClassicThemeHeader then v3 else nil,
+		getRootStackSize = if FFlagSplitPaneKeepRootStackMounted then v4 else nil,
+		setRootStackSize = if FFlagSplitPaneKeepRootStackMounted then v5 else nil,
 		getIsBreakpointEnabled = SignalsModule.createComputed(evaluateBreakpointEnabled),
 		getWasSplitPaneAvailable = GetWasSplitPaneAvailable,
 		getIsSplitPaneActive = Computed3,
 		getIsSplitEnabled = Computed3,
 		getSupportPaneModeIfActive = Computed4,
 		getIsSplitPaneCollapsedOrNotActive = Computed5,
-		getHasSupportRoute = if FFlagAXPauseSceneWhenSplitPaneCollapsed then v4 else nil,
-		setHasSupportRoute = if FFlagAXPauseSceneWhenSplitPaneCollapsed then v5 else nil,
+		getHasSupportRoute = if FFlagAXPauseSceneWhenSplitPaneCollapsed then v6 else nil,
+		setHasSupportRoute = if FFlagAXPauseSceneWhenSplitPaneCollapsed then v7 else nil,
 		getIsSplitEligible = Signal7,
 		setIsSplitEligible = Signal2_6,
 		getSupportPaneMode = getSupportPaneMode,
@@ -264,7 +273,7 @@ local function createSplitPaneStore()
 			Signal2_2(nil)
 		end,
 		toggleSupportPaneMode = function(Collapsed)
-			-- upvalues: FFlagEnableSplitPaneTelemetry (upval), Computed5 (copy), SplitPaneTelemetryModule (upval), Computed4 (copy), Computed1 (copy), SupportPaneMode (upval), Signal3 (copy), Signal2_2 (copy), Signal2_1 (copy), EnablePersistSplitPanePreferenceFeatureModule (upval), Callback3 (ref), Callback2 (ref), GetTelemetrySnapshotModule (upval), v6 (ref)
+			-- upvalues: FFlagEnableSplitPaneTelemetry (upval), Computed5 (copy), SplitPaneTelemetryModule (upval), Computed4 (copy), Computed1 (copy), SupportPaneMode (upval), Signal3 (copy), Signal2_2 (copy), Signal2_1 (copy), EnablePersistSplitPanePreferenceFeatureModule (upval), Callback2 (ref), Callback3 (ref), GetTelemetrySnapshotModule (upval), config (ref)
 			local ComputedResult = if FFlagEnableSplitPaneTelemetry then Computed5(false) else nil
 			local TelemetryStateFromMode = if FFlagEnableSplitPaneTelemetry then SplitPaneTelemetryModule.getTelemetryStateFromMode(Computed4(false)) else nil
 			local Normal = if Computed1(false) == Collapsed then SupportPaneMode.Normal else Collapsed
@@ -276,16 +285,16 @@ local function createSplitPaneStore()
 			end
 			if EnablePersistSplitPanePreferenceFeatureModule and (Collapsed == SupportPaneMode.Collapsed or Collapsed == SupportPaneMode.Normal) then
 				Signal2_1(Normal)
-				Callback3(Normal == SupportPaneMode.Collapsed)
+				Callback2(Normal == SupportPaneMode.Collapsed)
 			end
-			if FFlagEnableSplitPaneTelemetry and Callback2(false) then
+			if FFlagEnableSplitPaneTelemetry and Callback3(false) then
 				local TelemetryStateFromMode1 = SplitPaneTelemetryModule.getTelemetryStateFromMode(Computed4(false))
 				
 				if TelemetryStateFromMode ~= TelemetryStateFromMode1 then
 					SplitPaneTelemetryModule.logStateChanged(TelemetryStateFromMode1, SplitPaneTelemetryModule.Action.Toggle)
 				end
 				if ComputedResult ~= Computed5(false) then
-					SplitPaneTelemetryModule.logSplitPaneViewChange(GetTelemetrySnapshotModule(v6, false), SplitPaneTelemetryModule.Action.Toggle)
+					SplitPaneTelemetryModule.logSplitPaneViewChange(GetTelemetrySnapshotModule(config, false), SplitPaneTelemetryModule.Action.Toggle)
 				end
 			end
 		end,
@@ -298,38 +307,38 @@ local function createSplitPaneStore()
 	}
 	
 	if FFlagEnableSplitPaneTelemetry then
-		local ComputedResult1 = Computed(false)
+		local ComputedResult = Computed(false)
 		local EvaluateBreakpointEnabledResult = evaluateBreakpointEnabled(false)
 		Effect = SignalsModule.createEffect(function(p1)
-			-- upvalues: Computed (copy), ComputedResult1 (ref), evaluateBreakpointEnabled (copy), EvaluateBreakpointEnabledResult (ref), computeSupportPaneMode (copy), SplitPaneTelemetryModule (upval), v6 (ref), SupportPaneMode (upval), Signal2_1 (copy), Computed4 (copy), GetTelemetrySnapshotModule (upval)
-			local ComputedResult = Computed(p1)
-			local IsNotComputedResultMatch = ComputedResult ~= ComputedResult1
+			-- upvalues: Computed (copy), ComputedResult (ref), evaluateBreakpointEnabled (copy), EvaluateBreakpointEnabledResult (ref), computeSupportPaneMode (copy), SplitPaneTelemetryModule (upval), config (ref), SupportPaneMode (upval), Signal2_1 (copy), Computed4 (copy), GetTelemetrySnapshotModule (upval)
+			local ComputedResult1 = Computed(p1)
+			local IsNotComputedResultMatch = ComputedResult1 ~= ComputedResult
 			local EvaluateBreakpointEnabledResult1 = evaluateBreakpointEnabled(p1)
 			
 			if IsNotComputedResultMatch or EvaluateBreakpointEnabledResult1 ~= EvaluateBreakpointEnabledResult then
-				local SupportPaneMode1 = computeSupportPaneMode(false, ComputedResult1)
-				local TelemetryStateFromMode = SplitPaneTelemetryModule.getTelemetryStateFromMode(if EvaluateBreakpointEnabledResult and v6.getIsSplitEligible(false) then SupportPaneMode1 else nil)
-				local NoEvaluateBreakpointEnabledResult: boolean = not EvaluateBreakpointEnabledResult or (not v6.getIsSplitEligible(false) or SupportPaneMode1 == SupportPaneMode.Collapsed)
+				local SupportPaneMode1 = computeSupportPaneMode(false, ComputedResult)
+				local TelemetryStateFromMode = SplitPaneTelemetryModule.getTelemetryStateFromMode(if EvaluateBreakpointEnabledResult and config.getIsSplitEligible(false) then SupportPaneMode1 else nil)
+				local NoEvaluateBreakpointEnabledResult: boolean = not EvaluateBreakpointEnabledResult or (not config.getIsSplitEligible(false) or SupportPaneMode1 == SupportPaneMode.Collapsed)
 				
 				if IsNotComputedResultMatch then
 					Signal2_1(nil)
 				end
-				if v6.getIsTelemetrySessionInitialized(false) then
+				if config.getIsTelemetrySessionInitialized(false) then
 					local TelemetryStateFromMode1 = SplitPaneTelemetryModule.getTelemetryStateFromMode(Computed4(false))
 					
 					if TelemetryStateFromMode ~= TelemetryStateFromMode1 then
 						SplitPaneTelemetryModule.logStateChanged(TelemetryStateFromMode1, SplitPaneTelemetryModule.Action.ViewportChanged)
 					end
-					if NoEvaluateBreakpointEnabledResult ~= v6.getIsSplitPaneCollapsedOrNotActive(false) then
-						SplitPaneTelemetryModule.logSplitPaneViewChange(GetTelemetrySnapshotModule(v6, false), SplitPaneTelemetryModule.Action.ViewportChanged)
+					if NoEvaluateBreakpointEnabledResult ~= config.getIsSplitPaneCollapsedOrNotActive(false) then
+						SplitPaneTelemetryModule.logSplitPaneViewChange(GetTelemetrySnapshotModule(config, false), SplitPaneTelemetryModule.Action.ViewportChanged)
 					end
 				end
 			end
-			ComputedResult1 = ComputedResult
+			ComputedResult = ComputedResult1
 			EvaluateBreakpointEnabledResult = EvaluateBreakpointEnabledResult1
 		end)
 	end
-	return v6
+	return config
 end
 
 local v2 = nil

@@ -14,15 +14,17 @@ local WorkshopToastHostModule = require(AvatarWorkshop.Components.WorkshopToastH
 local ScreenTitlesModule = require(AvatarWorkshop.Constants.ScreenTitles)
 local GetActiveRouteModule = require(AvatarWorkshop.Navigation.getActiveRoute)
 local FFlagAlignSideSheetWindowCloseRight = require(Parent.SharedFlags).FFlagAlignSideSheetWindowCloseRight
+local FFlagAvatarWorkshopAlignCloseRightModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopAlignCloseRight)
+local FFlagAlignSideSheetWindowCloseRight1 = FFlagAlignSideSheetWindowCloseRight or FFlagAvatarWorkshopAlignCloseRightModule
 
 local function WorkshopLayout(p1)
-	-- upvalues: ReactModule (copy), WorkshopWindowContextModule (copy), GetActiveRouteModule (copy), FFlagAlignSideSheetWindowCloseRight (copy), TopBarModule (copy), ScreenTitlesModule (copy), RoactNavigationModule (copy), VerticalLayoutModule (copy), CurrentAvatarPreviewModule (copy), FoundationModule (copy), HorizontalLayoutModule (copy)
+	-- upvalues: ReactModule (copy), WorkshopWindowContextModule (copy), GetActiveRouteModule (copy), FFlagAlignSideSheetWindowCloseRight1 (copy), TopBarModule (copy), ScreenTitlesModule (copy), RoactNavigationModule (copy), VerticalLayoutModule (copy), CurrentAvatarPreviewModule (copy), FoundationModule (copy), HorizontalLayoutModule (copy)
 	local UseContextResult = ReactModule.useContext(WorkshopWindowContextModule)
 	local Navigation = p1.navigation
 	local ActiveRouteModule = GetActiveRouteModule(Navigation)
 	local RouteName = ActiveRouteModule.routeName
 	local RouteName1 = Navigation.state.routes[1].routeName
-	local IsRouteNameMatch: boolean = FFlagAlignSideSheetWindowCloseRight and (not UseContextResult.verticalLayout and RouteName == RouteName1)
+	local IsRouteNameMatch: boolean = FFlagAlignSideSheetWindowCloseRight1 and (not UseContextResult.verticalLayout and RouteName == RouteName1)
 	local Element = ReactModule.createElement(TopBarModule, {
 		titleKey = ScreenTitlesModule[RouteName],
 		onClose = UseContextResult.onClose,
@@ -30,7 +32,7 @@ local function WorkshopLayout(p1)
 			-- upvalues: Navigation (copy), RouteName1 (copy)
 			Navigation.navigate(RouteName1)
 		end,
-		hideClose = if FFlagAlignSideSheetWindowCloseRight then IsRouteNameMatch else nil
+		hideClose = if FFlagAlignSideSheetWindowCloseRight1 then IsRouteNameMatch else nil
 	})
 	local Element1 = ReactModule.createElement(RoactNavigationModule.RobloxSwitchView, p1)
 	local Descriptor = p1.descriptors[ActiveRouteModule.key]

@@ -56,6 +56,7 @@ return function(p1)
 			-- upvalues: DataResolverModule (copy)
 			return (DataResolverModule.fetchItem((tostring(p2))))
 		end,
+		getAccountResetGeneration = DataResolverModule.getAccountResetGeneration,
 		clear = DataResolverModule.clear,
 		dispose = DataResolverModule.dispose
 	}

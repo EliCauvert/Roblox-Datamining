@@ -16,6 +16,7 @@ local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagB
 local FFlagBuildChatAttachPhotosModule = require(BuildExperience.Flags.FFlagBuildChatAttachPhotos)
 local FFlagBuildChatAttachmentsInComposerModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentsInComposer)
 local FFlagBuildChatFilePickerErrorMessagesModule = require(BuildExperience.Flags.FFlagBuildChatFilePickerErrorMessages)
+local FFlagBuildChatCapturesMaxImagesMessageModule = require(BuildExperience.Flags.FFlagBuildChatCapturesMaxImagesMessage)
 local FIntBuildChatMaxResourceAttachmentsModule = require(BuildExperience.Flags.FIntBuildChatMaxResourceAttachments)
 local FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule = require(BuildExperience.Flags.FIntBuildChatMaxFilesSnackbarAutoDismissSeconds)
 local IsImageAttachmentSupportedModule = require(BuildExperience.utils.isImageAttachmentSupported)
@@ -37,6 +38,7 @@ local _ = require(script.Parent.createComposerDictationTelemetry)
 local MatchPromptChipModule = require(script.Parent.matchPromptChip)
 local PromptChipGroupModule = require(script.Parent.PromptChipGroup)
 local ChatResourceAttachmentListModule = require(script.Parent.ChatResourceAttachmentList)
+local UseMaxAttachmentsMessageModule = require(script.Parent.useMaxAttachmentsMessage)
 local _ = require(script.Parent.usePickFiles)
 local UsePickedImagesModule = require(script.Parent.usePickedImages)
 local UsePickedTextFilesModule = require(script.Parent.usePickedTextFiles)
@@ -45,11 +47,11 @@ local View = FoundationModule.View
 local Text = FoundationModule.Text
 local IconName = FoundationModule.Enums.IconName
 
-local function renderMaxAttachmentsSnackbar(Count, Title, DismissPickError, TestId)
+local function renderMaxAttachmentsSnackbar(Count, MaxFiles, DismissPickError, TestId)
 	-- upvalues: ReactModule (copy), AutoDismissSnackbarModule (copy), FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule (copy)
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		[`Shown{Count}`] = ReactModule.createElement(AutoDismissSnackbarModule, {
-			title = Title,
+			title = MaxFiles,
 			onClose = DismissPickError,
 			autoDismissSeconds = FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule,
 			testId = TestId
@@ -126,17 +128,22 @@ local function useDictationOptions(Frame, PromptChips, p1)
 end
 
 return function(Frame)
-	-- upvalues: FFlagBuildChatAttachTextFilesModule (copy), UsePickedTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), UsePickedImagesModule (copy), FFlagBuildEnableFTUXChipsModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), useDictationOptions (copy), ReactModule (copy), IsImageAttachmentSupportedModule (copy), FFlagBuildChatAttachmentMenuModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FIntBuildChatMaxResourceAttachmentsModule (copy), ChatConstantsModule (copy), FFlagBuildChatFilePickerErrorMessagesModule (copy), CreateGalleryCaptureSourceModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), PastedTextAttachmentModule (copy), IconName (copy), ChatResourceAttachmentListModule (copy), FFlagBuildChatAttachmentsInComposerModule (copy), View (copy), renderMaxAttachmentsSnackbar (copy), AutoDismissSnackbarModule (copy), FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule (copy), ChatImagePreviewListModule (copy), ChatComposerModule (copy), FFlagBuildExperienceModelPickerModule (copy), ChatComposerAttachmentRowModule (copy), GetRemainingResourceAttachmentsModule (copy), ChatTypesModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceSingleLineComposerModule (copy), PromptChipGroupModule (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), Text (copy), ChatCaptureGalleryContainerModule (copy), GetRemainingImageAttachmentsModule (copy)
+	-- upvalues: FFlagBuildChatCapturesMaxImagesMessageModule (copy), UseMaxAttachmentsMessageModule (copy), GetRemainingResourceAttachmentsModule (copy), FFlagBuildChatAttachTextFilesModule (copy), UsePickedTextFilesModule (copy), GetRemainingImageAttachmentsModule (copy), FFlagBuildChatAttachPhotosModule (copy), UsePickedImagesModule (copy), FFlagBuildEnableFTUXChipsModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), useDictationOptions (copy), ReactModule (copy), IsImageAttachmentSupportedModule (copy), FFlagBuildChatAttachmentMenuModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FIntBuildChatMaxResourceAttachmentsModule (copy), ChatConstantsModule (copy), FFlagBuildChatFilePickerErrorMessagesModule (copy), CreateGalleryCaptureSourceModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), PastedTextAttachmentModule (copy), IconName (copy), ChatResourceAttachmentListModule (copy), FFlagBuildChatAttachmentsInComposerModule (copy), View (copy), renderMaxAttachmentsSnackbar (copy), AutoDismissSnackbarModule (copy), FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule (copy), ChatImagePreviewListModule (copy), ChatComposerModule (copy), FFlagBuildExperienceModelPickerModule (copy), ChatComposerAttachmentRowModule (copy), ChatTypesModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceSingleLineComposerModule (copy), PromptChipGroupModule (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), Text (copy), ChatCaptureGalleryContainerModule (copy)
 	local Images = Frame.images or {}
 	local ResourceAttachments = Frame.resourceAttachments or {}
 	local PromptChips = Frame.promptChips or {}
+	local UseMaxAttachmentsMessageModuleResult = if FFlagBuildChatCapturesMaxImagesMessageModule then UseMaxAttachmentsMessageModule(GetRemainingResourceAttachmentsModule(ResourceAttachments) > 0) else nil
 	local UsePickedTextFilesModuleResult = if FFlagBuildChatAttachTextFilesModule then UsePickedTextFilesModule({
 		resourceAttachments = ResourceAttachments,
-		onAddPickedTextFiles = Frame.onAddPickedTextFiles
+		onAddPickedTextFiles = Frame.onAddPickedTextFiles,
+		onPickAtLimit = if FFlagBuildChatCapturesMaxImagesMessageModule then UseMaxAttachmentsMessageModuleResult.show else nil
 	}) else nil
+	local IsRemainingImageAttachmentsModuleAbove = if FFlagBuildChatCapturesMaxImagesMessageModule then GetRemainingImageAttachmentsModule(Images) > 0 else nil
+	local UseMaxAttachmentsMessageModuleResult1 = if FFlagBuildChatCapturesMaxImagesMessageModule then UseMaxAttachmentsMessageModule(IsRemainingImageAttachmentsModuleAbove) else nil
 	local UsePickedImagesModuleResult = if FFlagBuildChatAttachPhotosModule then UsePickedImagesModule({
 		images = Images,
-		onAddPickedImages = Frame.onAddPickedImages
+		onAddPickedImages = Frame.onAddPickedImages,
+		onPickAtLimit = if FFlagBuildChatCapturesMaxImagesMessageModule then UseMaxAttachmentsMessageModuleResult1.show else nil
 	}) else nil
 	local v1 = #Images > 0
 	local v2 = #ResourceAttachments > 0
@@ -159,7 +166,7 @@ return function(Frame)
 				limit = FIntBuildChatMaxResourceAttachmentsModule
 			} else nil,
 			photos = if FFlagBuildChatAttachPhotosModule then LocalizationStringsModule.CHAT_ATTACHMENT_MENU_PHOTOS else nil,
-			maxImages = if FFlagBuildChatAttachPhotosModule then {
+			maxImages = if FFlagBuildChatAttachPhotosModule or FFlagBuildChatCapturesMaxImagesMessageModule then {
 				LocalizationStringsModule.CHAT_ATTACHMENT_MAX_IMAGES,
 				limit = ChatConstantsModule.MAX_IMAGE_ATTACHMENTS
 			} else nil,
@@ -244,6 +251,19 @@ return function(Frame)
 		Unmounted2("open")
 	end
 	
+	local v6 = if FFlagBuildChatCapturesMaxImagesMessageModule then function()
+		-- upvalues: IsRemainingImageAttachmentsModuleAbove (copy), UseRefResult1 (copy), UseRefResult (copy), CreateGalleryCaptureSourceModule (upval), Unmounted2 (copy), UseMaxAttachmentsMessageModuleResult1 (copy)
+		if IsRemainingImageAttachmentsModuleAbove then
+			UseRefResult1.current = true
+			UseRefResult.current = CreateGalleryCaptureSourceModule(nil, nil, { Enum.CaptureType.Screenshot })
+			Unmounted2("open")
+			
+			return
+		else
+			UseMaxAttachmentsMessageModuleResult1.show()
+		end
+	end else nil
+	
 	local function _()
 		-- upvalues: Unmounted2 (copy)
 		Unmounted2("closing")
@@ -310,7 +330,7 @@ return function(Frame)
 			id = "captures",
 			text = v4.captures,
 			icon = IconName.FrameCamera,
-			onActivated = openCaptureGallery
+			onActivated = if FFlagBuildChatCapturesMaxImagesMessageModule then v6 else openCaptureGallery
 		})
 	end
 	local Element = if v2 then ReactModule.createElement(ChatResourceAttachmentListModule, {
@@ -327,7 +347,7 @@ return function(Frame)
 		LayoutOrder = Frame.LayoutOrder
 	}
 	local config1 = {
-		MaxFilesSnackbar = if FFlagBuildChatAttachTextFilesModule and UsePickedTextFilesModuleResult.maxMessageCount ~= nil then if FFlagBuildChatAttachPhotosModule then renderMaxAttachmentsSnackbar(UsePickedTextFilesModuleResult.maxMessageCount, v4.maxFiles, UsePickedTextFilesModuleResult.dismissMaxMessage, "ChatActions.MaxFilesSnackbar") else ReactModule.createElement(ReactModule.Fragment, nil, {
+		MaxFilesSnackbar = if FFlagBuildChatCapturesMaxImagesMessageModule then if FFlagBuildChatAttachTextFilesModule and UseMaxAttachmentsMessageModuleResult.count ~= nil then renderMaxAttachmentsSnackbar(UseMaxAttachmentsMessageModuleResult.count, v4.maxFiles, UseMaxAttachmentsMessageModuleResult.dismiss, "ChatActions.MaxFilesSnackbar") else nil elseif FFlagBuildChatAttachTextFilesModule and UsePickedTextFilesModuleResult.maxMessageCount ~= nil then if FFlagBuildChatAttachPhotosModule then renderMaxAttachmentsSnackbar(UsePickedTextFilesModuleResult.maxMessageCount, v4.maxFiles, UsePickedTextFilesModuleResult.dismissMaxMessage, "ChatActions.MaxFilesSnackbar") else ReactModule.createElement(ReactModule.Fragment, nil, {
 			[`Shown{UsePickedTextFilesModuleResult.maxMessageCount}`] = ReactModule.createElement(AutoDismissSnackbarModule, {
 				testId = "ChatActions.MaxFilesSnackbar",
 				title = v4.maxFiles,
@@ -335,7 +355,7 @@ return function(Frame)
 				autoDismissSeconds = FIntBuildChatMaxFilesSnackbarAutoDismissSecondsModule
 			})
 		}) else nil,
-		MaxImagesSnackbar = if FFlagBuildChatAttachPhotosModule and UsePickedImagesModuleResult.maxMessageCount ~= nil then renderMaxAttachmentsSnackbar(UsePickedImagesModuleResult.maxMessageCount, v4.maxImages, UsePickedImagesModuleResult.dismissMaxMessage, "ChatActions.MaxImagesSnackbar") else nil
+		MaxImagesSnackbar = if FFlagBuildChatCapturesMaxImagesMessageModule then if UseMaxAttachmentsMessageModuleResult1.count == nil then nil else renderMaxAttachmentsSnackbar(UseMaxAttachmentsMessageModuleResult1.count, v4.maxImages, UseMaxAttachmentsMessageModuleResult1.dismiss, "ChatActions.MaxImagesSnackbar") elseif FFlagBuildChatAttachPhotosModule and UsePickedImagesModuleResult.maxMessageCount ~= nil then renderMaxAttachmentsSnackbar(UsePickedImagesModuleResult.maxMessageCount, v4.maxImages, UsePickedImagesModuleResult.dismissMaxMessage, "ChatActions.MaxImagesSnackbar") else nil
 	}
 	local ChatActionsFilesPickErrorSnackbar = nil
 	

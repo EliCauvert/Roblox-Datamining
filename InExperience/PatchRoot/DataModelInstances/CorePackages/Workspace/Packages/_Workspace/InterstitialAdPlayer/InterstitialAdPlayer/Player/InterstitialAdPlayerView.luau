@@ -406,7 +406,11 @@ return function(p1)
 				isCovered = if FFlagLuaAppInterstitialAdPlayerR1Module then View1.overlay ~= nil and View1.overlay ~= "Browser" else nil,
 				onToggleMenu = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onToggleMenu else nil,
 				onOpenOverlay = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onOpenOverlay else nil,
-				onCloseOverlay = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onCloseOverlay else nil
+				onCloseOverlay = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onCloseOverlay else nil,
+				onGoAdFree = if FFlagLuaAppInterstitialAdPlayerR1Module and FFlagLuaAppInterstitialAdPlusUpsellModule and View1.offersPlusUpsell and IsNotUsePreferredInputResultMatch and p1.onOpenPlusUpsell then function()
+					-- upvalues: p1 (copy)
+					p1.onOpenPlusUpsell("end_card")
+				end else nil
 			})
 		}) else nil,
 		WhyThisAd = if View1.overlay == "WhyThisAd" then ReactModule.createElement(WhyThisAdDialogModule, {

@@ -7,12 +7,11 @@ local CreateUpsellNodeModule = require(AmpV2Wizard.Nodes.createUpsellNode)
 local OdpAnalyticsModule = require(AmpV2Wizard.OdpAnalytics)
 local VpcEntryAnalyticsModule = require(AmpV2Wizard.VpcEntryAnalytics)
 local FFlagLuaAppOdpRequestSentToast = require(Parent.SharedFlags).FFlagLuaAppOdpRequestSentToast
-local FFlagLuaAppAmpWizardSendAnalyticsSessionId = require(Parent.SharedFlags).FFlagLuaAppAmpWizardSendAnalyticsSessionId
 
 return function(RecourseAction)
-	-- upvalues: CreateUpsellNodeModule (copy), OdpAnalyticsModule (copy), AppPage (copy), FFlagLuaAppAmpWizardSendAnalyticsSessionId (copy), VpcEntryAnalyticsModule (copy), FFlagLuaAppOdpRequestSentToast (copy)
+	-- upvalues: CreateUpsellNodeModule (copy), OdpAnalyticsModule (copy), AppPage (copy), VpcEntryAnalyticsModule (copy), FFlagLuaAppOdpRequestSentToast (copy)
 	return CreateUpsellNodeModule(function(p1, p2, p3, Callback)
-		-- upvalues: OdpAnalyticsModule (upval), AppPage (upval), RecourseAction (copy), FFlagLuaAppAmpWizardSendAnalyticsSessionId (upval), VpcEntryAnalyticsModule (upval), FFlagLuaAppOdpRequestSentToast (upval)
+		-- upvalues: OdpAnalyticsModule (upval), AppPage (upval), RecourseAction (copy), VpcEntryAnalyticsModule (upval), FFlagLuaAppOdpRequestSentToast (upval)
 		local OdpAnalytics = OdpAnalyticsModule.createOdpAnalytics(p3.analyticsStrings)
 		
 		local function _(p4)
@@ -28,8 +27,8 @@ return function(RecourseAction)
 				recourseData = p2.requestDetails,
 				isInExperienceEntry = p2.isInExperienceEntry,
 				entryPointEventCtx = p3.analytics.flowId,
-				analyticsSessionId = if FFlagLuaAppAmpWizardSendAnalyticsSessionId then p3.analyticsSessionId else nil,
-				vpcEntryAnalytics = if FFlagLuaAppAmpWizardSendAnalyticsSessionId then VpcEntryAnalyticsModule.createVpcEntryAnalytics(p3.analyticsStrings, p3.analyticsSessionId, p3.analytics.surface, p2.requestType) else nil,
+				analyticsSessionId = p3.analyticsSessionId,
+				vpcEntryAnalytics = VpcEntryAnalyticsModule.createVpcEntryAnalytics(p3.analyticsStrings, p3.analyticsSessionId, p3.analytics.surface, p2.requestType),
 				onRequestSent = if FFlagLuaAppOdpRequestSentToast then function(_)
 					-- upvalues: OdpAnalytics (copy), p3 (copy)
 					OdpAnalytics.remoteRequestSent(p3.odpEventContext, p3.analyticsSessionId, p3.launchProps)

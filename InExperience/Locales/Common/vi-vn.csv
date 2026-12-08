@@ -202,6 +202,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Khung bao của đ
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,{irrelevant_percent}% các đỉnh của khung bao ngoài đã sửa đổi không bao phủ được phụ kiện. Vui lòng điều chỉnh khung bao để vừa vặn hơn với hình dáng phụ kiện.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} có các giá trị UV không chính xác. Có {incorrect_uv_count} UV không chính xác ({unreferenced_vertex_count} chưa được tham chiếu, {non_template_uv_count} không phải mẫu, {duplicate_mapping_count} ánh xạ trùng lặp), {unmatched_template_count} điểm đỉnh mẫu không khớp."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} có {degenerate_triangle_percent}% tam giác suy biến.
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Đầu hiệu ứng động có vấn đề về chất lượng biểu cảm. Mắt trái trên màn hình (các chấm đỏ ở phía bên trái của đầu trong Plugin trực quan hóa) đang nhắm: {left_eye_close}, mắt phải trên màn hình (các chấm xanh dương ở phía bên phải của đầu trong Plugin trực quan hóa) đang nhắm: {right_eye_close}, miệng mở (các chấm xanh lá trong Plugin trực quan hóa): {mouth_open}, vui: {is_happy}, buồn: {is_sad}. Điểm càng cao càng tốt, và điểm số từ {threshold} trở xuống là không đạt yêu cầu tải lên. Điểm nhắm mắt bằng 1,00 khi mắt nhắm hoàn toàn và bằng 0 khi mắt không cử động. Điểm âm nghĩa là biểu cảm di chuyển sai hướng hoặc quá mức, ví dụ như mắt mở to hơn hoặc mí trên vượt quá mí dưới đáng kể. Điểm -1,00 cũng có thể cho thấy các chấm trên và dưới của mắt hoặc miệng đó đang nằm ở cùng độ cao trong tư thế trung tính, nên không có khoảng hở để đo lường."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Cấu hình khớp không hợp lệ. Tổng số khớp: {joint_number}, khớp tay trái: {left_hand_joint_number}, khớp tay phải: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} có {num_small_volume_islands} đảo lưới nhỏ không liên kết với nhau trong tổng số {num_disconnected_components} thành phần. Vui lòng xóa bớt các hình khối trôi nổi.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} có cấu trúc hình học không đa tạp. Vui lòng kiểm tra các mặt không đồng phẳng, các bề mặt tự cắt nhau hoặc các cạnh dùng chung cho nhiều hơn hai mặt."
@@ -210,7 +211,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,{mesh_outside_outer
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,Không tính toán được dữ liệu xác thực cho {measureName} do dữ liệu đầu vào không đầy đủ hoặc không hợp lệ. Điều này không ngăn cản quá trình đăng tải của bạn.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,Vân đồ họa {textureName} có độ phức tạp thấp. Vân đồ họa này có thể thiếu các chi tiết hoặc độ đa dạng cần thiết.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,Vân đồ họa {textureName} có độ phân giải thấp ({texture_width}x{texture_height}). Hãy cân nhắc sử dụng vân đồ họa có độ phân giải cao hơn.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} có {intersecting_tri_face_percent}% số bề mặt tự giao cắt, vượt quá mức {threshold}% cho phép."
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} có {intersecting_tri_face_percent}% số mặt tự giao cắt, vượt quá ngưỡng {threshold}% cho phép. Plugin trực quan hóa sẽ tạo viền đỏ trên các mặt này. Hãy di chuyển các đỉnh để bề mặt không còn tự xuyên qua chính nó. Trên khung bao, đây thường là vị trí khung bao bị gập chồng lên nhau."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} có {uv_outside_bound_vert_percent}% điểm đỉnh UV nằm ngoài giới hạn [0,1]."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName} có {similar_vertex_percent}% số đỉnh trùng lặp, vượt quá mức {threshold}% cho phép."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,"Chỗ đính ""{AttachmentName}"" của phụ kiện trong ""{PartName}"" phải đặt gần bề mặt của lưới. Vị trí hiện tại [{CurrentPosition}] nằm ngoài vùng hợp lệ. Hãy di chuyển đến gần [{ClosestValidPosition}] hơn."
@@ -344,11 +345,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart} không thể
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,Thuộc tính InternalOverrideFACSData trên FaceControls phải để trống khi tải lên.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,Khuôn mặt gốc còn thiếu các đặc điểm bắt buộc của mắt. Hãy thêm mắt vào khuôn mặt gốc và thử lại.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,Khuôn mặt gốc còn thiếu phần bắt buộc là miệng. Hãy thêm miệng vào khuôn mặt gốc rồi thử lại.
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,Không phát hiện được biểu cảm vui. Hãy điều chỉnh khung bao miệng hoặc FACS biểu cảm vui để lưới miệng mô phỏng biến đổi hình dạng như dự kiến.
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,Không phát hiện được biểu cảm vui. Hãy điều chỉnh khung bao miệng (các chấm xanh lá cây trong Plugin trực quan hóa) hoặc FACS biểu cảm vui để lưới miệng được chiếu có sự biến đổi hình dạng như dự kiến.
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,Mắt trái trên màn hình (các chấm đỏ ở phía bên trái của đầu trong Plugin trực quan hóa) nhắm chưa đủ kín. Hãy kiểm tra các thao tác điều khiển FACS của mắt phải và khung bao tương ứng.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,Không phát hiện được biểu cảm mở miệng. Hãy điều chỉnh khung bao miệng hoặc FACS miệng mở để lưới miệng mô phỏng biến đổi hình dạng như dự kiến.
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,Không phát hiện được biểu cảm mở miệng. Hãy điều chỉnh khung bao miệng (các chấm xanh lá cây trong Plugin trực quan hóa) hoặc FACS miệng mở để lưới miệng được chiếu có sự biến đổi hình dạng như dự kiến.
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,Mắt phải trên màn hình (các chấm xanh dương ở phía bên phải của đầu trong Plugin trực quan hóa) nhắm chưa đủ kín. Hãy kiểm tra các thao tác điều khiển FACS của mắt trái và khung bao tương ứng.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,Không phát hiện được biểu cảm buồn. Hãy điều chỉnh khung bao miệng hoặc FACS biểu cảm buồn để lưới miệng mô phỏng biến đổi hình dạng như dự kiến.
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,Không phát hiện được biểu cảm buồn. Hãy điều chỉnh khung bao miệng (các chấm xanh lá cây trong Plugin trực quan hóa) hoặc FACS biểu cảm buồn để lưới miệng được chiếu có sự biến đổi hình dạng như dự kiến.
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,"FACS phát hiện đầu của bạn bị phóng to lên {modPercent}%, tuy nhiên việc thay đổi kích thước đầu là vi phạm chính sách về chợ đối với hiệu ứng khuôn mặt."
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"Đầu hiệu ứng động có thể có tối đa {maxFacsJointCount} khớp FACS, nhưng đầu này có {actualJointCount}. Vui lòng giảm số lượng khớp FACS rồi thử lại."
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,"FACS phát hiện đầu của bạn bị thu nhỏ còn {modPercent}%, tuy nhiên việc thay đổi kích thước đầu là vi phạm chính sách về chợ đối với hiệu ứng khuôn mặt."
@@ -404,13 +405,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,"Độ phân giải k�
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,Phát hiện các pixel mờ trong ColorMap của {instanceName} nằm trong vùng UV bị hạn chế từ [{minBound}] đến [{maxBound}] đối với loại tài sản {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,Vùng mờ trong ColorMap của {instanceName} không nằm trong vùng UV được phép từ [{minBound}] đến [{maxBound}] đối với loại tài sản {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,Các đối tượng sau có vật liệu không hợp lệ: {InstanceNameList}. Chỉ các vật liệu sau mới được phép sử dụng: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,Khung bao và lưới bề mặt của thân giao nhau. {negtiveSDFPercent}% các đỉnh khung bao của thân nằm bên trong lưới bề mặt của thân.
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"Khung bao của thân giao cắt với lưới của thân. Có {negtiveSDFPercent}% số đỉnh của khung bao thân nằm bên trong lưới của thân. Hãy di chuyển các đỉnh khung bao đó ra ngoài cho đến khi đỉnh nằm sát bên ngoài lưới, bao gồm cả các chi tiết được thêm vào, chẳng hạn như cơ bắp."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"Khung bao và lưới bề mặt của thân cách nhau quá xa. Khoảng cách tối đa giữa khung bao và lưới bề mặt của thân là {max_sdf}, cao hơn ngưỡng cho phép {max_sdf_threshold}"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,Khung bao và lưới bề mặt của đầu giao nhau. {negtiveSDFPercent}% các đỉnh khung bao của đầu nằm bên trong lưới bề mặt của đầu.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,"Khung bao và lưới bề mặt của đầu cách nhau quá xa. Khoảng cách tối đa giữa khung bao và lưới bề mặt của đầu là {max_sdf}, cao hơn ngưỡng cho phép {max_sdf_threshold}"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,Khung bao ngoài và lưới bề mặt kết xuất giao nhau. {negtiveSDFPercent}% các đỉnh của khung bao ngoài nằm bên trong lưới bề mặt kết xuất.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"Khung bao ngoài và lưới bề mặt kết xuất cách nhau quá xa. Khoảng cách tối đa giữa khung bao ngoài và lưới bề mặt kết xuất là {max_sdf}, cao hơn ngưỡng cho phép {max_sdf_threshold}"
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% các đỉnh của khung bao ngoài đã sửa đổi không bao phủ phụ kiện. Hãy đảm bảo bạn chỉ di chuyển khung bao ngoài ở những vị trí cần thiết.
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,"Có {outer_cage_face_irrelevant_percent}% số đỉnh của khung bao ngoài đã chỉnh sửa không bao phủ phụ kiện. Hãy đảm bảo bạn chỉ di chuyển khung bao ngoài ở những vị trí cần thiết. Để khắc phục, hãy đưa các đỉnh khung bao ngoài đang nằm xa phụ kiện về đúng vị trí khớp với khung bao trong. Thông thường, bạn không cần chỉnh sửa bản thân phụ kiện. Plugin trực quan hóa sẽ tạo viền đỏ trên các mặt khung bao không bao phủ phụ kiện."
 Common.UGCValidation.ErrorLabel.MeasureCageUV,Có {incorrect_uv_count} giá trị UV trong khung bao {cage_name} không chính xác hoặc không thuộc về mẫu. Vui lòng sửa UV của khung bao.
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,{mesh_outside_outer_cage_percent}% các đỉnh của lưới bề mặt dành cho phụ kiện nằm bên ngoài khung bao ngoài của phụ kiện đó. Hãy điều chỉnh để phụ kiện được đặt trong các khung bao nhiều hơn.
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName} có kích thước lớn hơn kích thước giới hạn tối đa cho phép. Kích thước tối đa cho loại {assetTypeName} là [{maxSizeX}, {maxSizeY}, {maxSizeZ}]."
@@ -440,7 +441,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName} đang hư
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,"{ClassName} ""{InstancePath}"" có các thuộc tính không hợp lệ: {ProblematicProperties}. Đã vượt quá giới hạn số byte được hiển thị (giới hạn 0 có nghĩa là thuộc tính phải trống). Bất kỳ thuộc tính nào khác đều có thể chứa các giá trị NaN/Inf hoặc vượt quá giới hạn kích thước mặc định của nó."
 Common.UGCValidation.ErrorLabel.PropertyNotFound,"Không tìm thấy thuộc tính ""{PropertyName}"" trên ""{InstancePath}""."
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,"Thuộc tính ""{PropertyName}"" trên ""{InstancePath}"" không hợp lệ. Giá trị nên có là {ComparisonMethod} {ExpectedValue}."
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Hiệu ứng động đã kết xuất bị thiếu một hoặc nhiều biểu cảm khuôn mặt bắt buộc (nhắm mắt, mở miệng, vui, buồn)."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Hiệu ứng động đã kết xuất bị thiếu một hoặc nhiều biểu cảm khuôn mặt bắt buộc (nhắm mắt, mở miệng, vui, buồn). Trong Plugin trực quan hóa, chấm đỏ và xanh dương lần lượt đánh dấu mắt trái và mắt phải trên màn hình, còn chấm xanh lá đánh dấu miệng."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,"Chỗ đính ""{AttachmentName}"" của bộ khung trong ""{PartName}"" phải đặt gần vùng tiếp giáp của khớp kết nối bộ phận cơ thể này với bộ phận liền kề. Vị trí hiện tại [{CurrentPosition}] quá xa mặt phẳng kết nối. Hãy di chuyển đến gần [{ClosestValidPosition}] hơn."
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,"Không tải được kết cấu ""{FieldName}"" cho SurfaceAppearance ""{FullName}"". Hãy đảm bảo kết cấu có tồn tại rồi thử lại."
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance ({FullName}) có AlphaMode không hợp lệ. Mức được mong đợi là Enum.AlphaMode.Overlay.
@@ -658,6 +659,7 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,Bạn sắp nhận được 
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,Đây là quảng cáo thử nghiệm. Quảng cáo thực tế sẽ không được hiển thị vì trải nghiệm của bạn không đủ điều kiện.
 CoreScripts.Ads.Label.SkipAd,Bỏ qua quảng cáo
 CoreScripts.Ads.Label.SkipIn,Bỏ qua sau {RBX_NUMBER}
+CoreScripts.Ads.Label.SkipToGameIn,Bỏ qua để vào trò chơi sau {RBX_NUMBER} giây
 CoreScripts.Ads.Label.SponsoredAds,Được tài trợ
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Trải nghiệm được tài trợ do Người sáng tạo trả phí. Đối với người dùng EU, những trải nghiệm này có thể được hiển thị cho bạn dựa trên thông tin tổng quan về loại thiết bị, vị trí và thông tin nhân khẩu học của bạn. Ở ngoài EU, quảng cáo cũng có thể được hiển thị dựa trên các thông tin bổ sung."
 CoreScripts.Ads.Label.Teleporting,Đang dịch chuyển...
@@ -1806,6 +1808,7 @@ Feature.Avatar.Label.HeadSize,Kích Cỡ Đầu
 Feature.Avatar.Label.Heads,
 Feature.Avatar.Label.Idle,Nhàn Rỗi
 Feature.Avatar.Label.IdleAnimations,Hiệu Ứng Nhàn Rỗi
+Feature.Avatar.Label.InspiredByRecentPurchases,Gợi ý dựa trên những vật phẩm bạn mới mua
 Feature.Avatar.Label.Jacket,Áo Khoác
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,
@@ -1991,7 +1994,10 @@ Feature.Avatar.Message.LCSortUnequipBody,Bạn có muốn cởi bỏ vật phẩ
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Chưa trang bị Vật phẩm trang điểm theo lớp. Hãy trang bị vật phẩm để chỉnh sửa.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Bạn chưa áp dụng các điều chỉnh. Bạn có chắc chắn muốn rời không?
 Feature.Avatar.Message.LeavingComposerWithoutSave,Những thay đổi mà bạn đã thực hiện sẽ không được lưu nếu bạn rời.
+Feature.Avatar.Message.LookApiAvatarHashModerated,Trang phục này đã bị kiểm duyệt.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Bạn chỉ được chọn một biểu cảm và một hình nền.
+Feature.Avatar.Message.LookApiInvalidOutfit,Không thể tải trang phục này lên Khoảnh khắc.
+Feature.Avatar.Message.LookApiInvalidOwnership,Bạn chưa sở hữu hết mọi vật phẩm trong trang phục này.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Một hoặc nhiều vật phẩm trong avatar của bạn không đăng bán công khai.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,Bạn cần đăng ký gói Roblox Plus mới có thể sử dụng hình nền đã chọn.
 Feature.Avatar.Message.LookApiUnownedBackground,Bạn không sở hữu hình nền đã chọn.
@@ -2142,8 +2148,11 @@ Feature.AvatarWorkshop.Heading.Customize,Tùy chỉnh
 Feature.AvatarWorkshop.Heading.PinAvatarToGame,Ghim avatar vào {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,Avatar của bạn
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
+Feature.AvatarWorkshop.Message.AvatarAdded,Đã thêm {avatarName}
+Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,Avatar của bạn có thể trông sẽ khác khi vào trò chơi.
 Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} đã được ghim vào {gameName}
 Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} đã được bỏ ghim khỏi {gameName}
+Feature.AvatarWorkshop.Message.CannotShowAvatarParts,Trò chơi này không thể hiển thị một số bộ phận của avatar này.
 Feature.AvatarWorkshop.Message.LoadItemsError,Đã xảy ra lỗi khi tải vật phẩm của bạn.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,Không thể tải thêm vật phẩm.
 Feature.AvatarWorkshop.Message.NoItemsOwned,Bạn chưa sở hữu bất kỳ vật phẩm nào ở đây.
@@ -2302,6 +2311,7 @@ Feature.Build.Content.NewGame,Trò chơi mới
 Feature.Build.CreateDeveloperProductDraft,Giúp tôi tạo một sản phẩm của nhà phát triển cho trò chơi của mình.
 Feature.Build.CreatePassDraft,Giúp tôi tạo vé cho trò chơi của mình.
 Feature.Build.CreateSubscriptionDraft,Giúp tôi tạo gói đăng ký cho trò chơi của mình.
+Feature.Build.Description.AcceptSuggestedRating,"Hãy chấp nhận để cập nhật mức phân loại cho trò chơi của bạn. Nếu không, trò chơi vẫn giữ nhãn Nội dung có thể thay đổi."
 Feature.Build.Description.ActivateDeveloperProduct,Cho phép mua sản phẩm {PRODUCT_ID} của nhà phát triển.
 Feature.Build.Description.ActivateGamePass,Cho phép mua vé trò chơi {PRODUCT_ID}.
 Feature.Build.Description.ActivateSubscription,Cho phép mua gói đăng ký {PRODUCT_ID}.
@@ -2373,6 +2383,7 @@ Feature.Build.Description.ShareLatest,Chia sẻ về những thay đổi trong p
 Feature.Build.Description.ShopButton,Hiển thị nút cửa hàng trong trò chơi của bạn
 Feature.Build.Description.ShortAdCampaign,Cách nhanh chóng để biết mọi người nghĩ gì về trò chơi của bạn.
 Feature.Build.Description.StopBuild,"Tính năng Tạo dựng vẫn đang hoạt động. Nếu dừng lúc này, bạn sẽ cần phải gửi lại yêu cầu."
+Feature.Build.Description.SuggestedRatingContent,"Khi bạn đăng trò chơi, chúng tôi sẽ đề xuất mức phân loại nếu trò chơi cần có. Bạn cũng có thể tự trả lời các câu hỏi hỗ trợ phân loại."
 Feature.Build.Description.UpdateDeveloperProduct,Cập nhật sản phẩm của nhà phát triển {PRODUCT_ID}.
 Feature.Build.Description.UpdateGamePass,Cập nhật vé trò chơi {PRODUCT_ID}.
 Feature.Build.Description.UpdateSubscription,Cập nhật gói đăng ký {PRODUCT_ID}.
@@ -2465,6 +2476,7 @@ Feature.Build.Label.GroupGames,Trò chơi của nhóm
 Feature.Build.Label.Groups,
 Feature.Build.Label.Hi,Xin chào
 Feature.Build.Label.IconThumbnails,Biểu tượng và hình nhỏ
+Feature.Build.Label.ImageNumber,Hình ảnh {number}
 Feature.Build.Label.Images2D,Hình ảnh 2D
 Feature.Build.Label.InProgress,Đang thực hiện
 Feature.Build.Label.InputNeeded,Cần thông tin đầu vào
@@ -2627,11 +2639,13 @@ Feature.Build.Message.AccountRequirements,Tài khoản của bạn không đáp 
 Feature.Build.Message.AccountTooNew,Tài khoản của bạn còn quá mới nên chưa thể đăng. Hãy thử lại khi bạn đã tạo tài khoản được 2 ngày.
 Feature.Build.Message.AdCampaignCreateFailed,Chúng tôi không tạo được chiến dịch của bạn. Vui lòng thử lại.
 Feature.Build.Message.AdPerformanceLoadFailed,Không tải được kết quả quảng cáo của bạn. Hãy quay lại sau.
+Feature.Build.Message.AdsDataDelayed,Dữ liệu có thể cập nhật chậm tối đa 48 giờ.
 Feature.Build.Message.AdsStatsEmpty,Chạy quảng cáo để nhiều người có thể tìm thấy trò chơi của bạn hơn.
 Feature.Build.Message.AdsStatsEmptyFree,Chạy quảng cáo miễn phí để nhiều người có thể tìm thấy trò chơi của bạn hơn.
 Feature.Build.Message.AllFriendsAdded,Bạn đã mời tất cả bạn bè tham gia thử nghiệm sớm.
 Feature.Build.Message.AnswerBuildQuestion,Trả lời câu hỏi của Build ở bên dưới.
 Feature.Build.Message.AssetDetailsUnavailable,Không tải được thông tin chi tiết
+Feature.Build.Message.AttachmentsLoadFailed,Không tải được một số tệp.
 Feature.Build.Message.AudienceIneligible,Không đủ điều kiện cho đối tượng này
 Feature.Build.Message.BuildAccountBlocked,Tài khoản của bạn chưa sử dụng được Build vào lúc này.
 Feature.Build.Message.BuildBusy,Build đang bận. Hãy đợi một lát rồi thử lại.
@@ -2665,13 +2679,17 @@ Feature.Build.Message.GameSharedWith,Đã chia sẻ trò chơi với {DISPLAY_NA
 Feature.Build.Message.HiDisplayName,Xin chào {DISPLAY_NAME}!
 Feature.Build.Message.ImageModRejected,Một số hình ảnh vi phạm quy tắc của chúng tôi nên không thể thêm vào.
 Feature.Build.Message.ImageUploadFailed,Không tải được hình ảnh của bạn lên. Vui lòng thử lại.
+Feature.Build.Message.ImageUploadFailedClickRetry,Không thể tải lên một số hình ảnh. Hãy nhấp chuột để thử lại.
+Feature.Build.Message.ImageUploadFailedTapRetry,Không thể tải lên một số hình ảnh. Hãy nhấn để thử lại.
 Feature.Build.Message.ImagesTruncated,Chúng tôi đã thêm {count} hình ảnh. Hãy thêm những hình ảnh còn lại trong tin nhắn tiếp theo của bạn.
 Feature.Build.Message.InvalidMessage,Đã có lỗi xảy ra với tin nhắn của bạn. Hãy chỉnh sửa và thử lại.
 Feature.Build.Message.InvitesLoadFailed,Không tải được lời mời
 Feature.Build.Message.LimitBelowSpend,Hôm nay bạn đã chi tiêu {ALREADY_SPENT} Robux. Hãy cài đặt giới hạn ít nhất bằng mức đó.
 Feature.Build.Message.LinkCopied,Đã sao chép đường liên kết vào bộ nhớ tạm.
 Feature.Build.Message.LoadingVersions,Đang tải lịch sử phiên bản...
-Feature.Build.Message.MakeGamesByChatting,"Bạn có ý tưởng về trò chơi? Sắp tới, bạn sẽ có thể biến ý tưởng thành hiện thực chỉ bằng cách trò chuyện."
+Feature.Build.Message.MakeGamesByChatting,Biết đâu trò chơi bạn thích nhất sắp tới lại do chính tay bạn tạo ra.
+Feature.Build.Message.MaxFiles,Bạn có thể thêm tối đa {limit} tệp. Hãy xóa bớt một tệp để thêm mới.
+Feature.Build.Message.MaxImages,Bạn có thể thêm tối đa {limit} hình ảnh. Hãy xóa bớt một hình ảnh để thêm mới.
 Feature.Build.Message.NoAssetsFound,Chưa có tài sản nào ở đây.
 Feature.Build.Message.NoCapturesAvailable,Chưa có ảnh chụp nào
 Feature.Build.Message.NoDescriptionProvided,Không có mô tả nào được cung cấp.
@@ -2689,6 +2707,7 @@ Feature.Build.Message.PublishExpandAudience,Đăng để mở rộng đối tư�
 Feature.Build.Message.PublishNotReverted,Không hủy đăng được. Vui lòng thử lại.
 Feature.Build.Message.PublishPromotionUpsell,Chúc mừng bạn đã đăng trò chơi! Bạn có {promotionCount} lượt quảng cáo miễn phí để giúp nhiều người tìm thấy trò chơi hơn.
 Feature.Build.Message.PublishPromotionUpsellSingular,Chúc mừng bạn đã đăng trò chơi! Bạn có 1 lượt quảng cáo miễn phí để giúp nhiều người tìm thấy trò chơi hơn.
+Feature.Build.Message.PublishedSuggestedRatingComing,Đã đăng trò chơi. Chúng tôi sẽ sớm đề xuất mức phân loại để bạn xem xét.
 Feature.Build.Message.QuestionnaireNeeded,Trò chơi này đã được chỉnh sửa bên ngoài Build. Vui lòng trả lời khảo sát nội dung để đăng.
 Feature.Build.Message.ReadyToPlay,Trò chơi của bạn đã sẵn sàng để chơi trên Roblox!
 Feature.Build.Message.ResetHours,Làm mới sau {HOURS} giờ
@@ -2703,6 +2722,9 @@ Feature.Build.Message.ShareLinkFailed,Không thể tạo đường liên kết c
 Feature.Build.Message.SignedOut,Bạn đã đăng xuất. Hãy đăng nhập và thử lại.
 Feature.Build.Message.StepForMinutesSeconds,{TITLE} trong {MINUTES} phút {REM_SECONDS} giây
 Feature.Build.Message.StepForSeconds,{TITLE} trong {SECONDS} giây
+Feature.Build.Message.SuggestedRatingFailed,Không cập nhật được mức phân loại cho trò chơi của bạn. Vui lòng thử lại.
+Feature.Build.Message.SuggestedRatingNotAllowed,Bạn không có quyền thay đổi mức phân loại của trò chơi này.
+Feature.Build.Message.SuggestedRatingOutOfDate,Mức phân loại được đề xuất không còn hiệu lực. Hãy kiểm tra trò chơi của bạn để xem mức phân loại mới nhất.
 Feature.Build.Message.TasksCompleted,Đã hoàn thành {NUM_COMPLETED_TASKS} nhiệm vụ
 Feature.Build.Message.ThinkingSeconds,Suy nghĩ trong {SECONDS}giây
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,Hãy trở thành bạn bè đáng tin cậy với nhà sáng tạo này để chơi trò chơi của họ.
@@ -2778,6 +2800,7 @@ Feature.Build.Title.PushNotifications,Thông báo đẩy
 Feature.Build.Title.RevertLastChange,Khôi phục về bản thay đổi gần nhất?
 Feature.Build.Title.StopBuild,Dừng yêu cầu này?
 Feature.Build.Title.Subscription,Gói đăng ký
+Feature.Build.Title.SuggestedRating,Đề xuất mức phân loại: {displayName}
 Feature.Build.Title.Tasks,Nhiệm vụ
 Feature.Build.Title.TurnActivity,Hoạt động
 Feature.Build.Title.UseYourAdCredits,Dùng tín dụng quảng cáo của bạn
@@ -3166,6 +3189,7 @@ Feature.Catalog.LabelCollectibles,Đồ Sưu Tập
 Feature.Catalog.LabelContentDeleted,Nội Dung Đã Bị Xóa
 Feature.Catalog.LabelFree,Miễn Phí
 Feature.Catalog.LabelNoResellers,Không Có Người Bán Lại
+Feature.Catalog.LabelOffSale,Ngừng bán
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Hôm Qua
 Feature.Catalog.LabelPastWeek,Tuần Qua
@@ -4454,6 +4478,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Đã Cập Nhật Tên.
+Feature.Profile.Heading.Bio,Tiểu sử
 Feature.Profile.Heading.DisplayName,Tên Hiển Thị
 Feature.Profile.Heading.DisplayNameUpdated,Đã Cập Nhật Tên Hiển Thị
 Feature.Profile.Heading.EditAgedUpDisplayName,Chỉnh Sửa Tên
@@ -5534,6 +5559,7 @@ InGame.ConnectionError.RemoteAttestationGeneralFailure,"Roblox không thể xác
 InGame.ConnectionError.RemoteAttestationOSOutOfDate,Trò chơi này yêu cầu cài đặt phiên bản Android mới nhất. Vui lòng đảm bảo hệ điều hành của bạn đã được cập nhật.
 InGame.ConnectionError.RemoteAttestationTimeout,Roblox không thể xác minh tính toàn vẹn của ứng dụng do sự cố mạng. Vui lòng kết nối lại.
 InGame.ConnectionError.RemoteAttestationUnsupported,Trò chơi này đã bật yêu cầu bổ sung về bảo mật phần cứng. Vui lòng chạy Roblox trên thiết bị được hỗ trợ.
+InGame.ConnectionError.ServerOutOfMemory,Mất kết nối với trải nghiệm. Máy chủ đã hết bộ nhớ và bị tắt.
 InGame.ConnectionError.ServerShutdown,Mất kết nối khỏi trải nghiệm. Máy chủ đã tắt.
 InGame.ConnectionError.TeleportErrors,Không dịch chuyển được do có lỗi không lường trước. Vui lòng thử dịch chuyển lại.
 InGame.ConnectionError.TeleportFailure,

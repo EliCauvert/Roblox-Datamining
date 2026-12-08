@@ -43,6 +43,8 @@ local GetPhotoAttachmentFlowModule = require(BuildExperience.FilePicker.getPhoto
 local ReadTextFileAsyncModule = require(BuildExperience.FilePicker.readTextFileAsync)
 local StartPickedImageUploadModule = require(BuildExperience.FilePicker.startPickedImageUpload)
 local CreatorAgentChatModule1 = require(script.Parent.creatorAgentChat)
+local _ = require(script.Parent.ftuxChipSelection)
+local FFlagSendTemplateContextWithPromptModule = require(BuildExperience.Flags.FFlagSendTemplateContextWithPrompt)
 local GetNewGameChatDraftKeyModule = require(script.Parent.getNewGameChatDraftKey)
 local ParseSessionStreamModule = require(script.Parent.parseSessionStream)
 local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
@@ -199,7 +201,7 @@ local _ = function(p1, Enabled, p2, p3, SetupErrorText)
 end
 
 return function(p1)
-	-- upvalues: FFlagBuildExperienceModelPickerModule (copy), ReactModule (copy), GetBuildCreatorCreditRefreshStoreModule (copy), LocalizationRoactContext (copy), LocalizationStringsModule (copy), SignalsReactModule (copy), LocalUserIdStore (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildAdUpsellModule (copy), CreatorAgentChatModule (copy), GetAgentRollbackRequestStoreModule (copy), UseBuildModelSessionModule (copy), Signal4 (copy), SignalsModule (copy), noopSetAgentSpecVersion (copy), IsEnabled (copy), UseBuildInternalTestingModule (copy), FFlagBuildChatKeepSentImagePreviewsModule (copy), Signal1 (copy), Signal2 (copy), Signal3 (copy), ParseSessionStreamModule (copy), SessionPromptMessageFilterModule (copy), Signal (copy), hasPendingLocalToolResponse (copy), noteLiveAdUpsellTurns (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperiencePrefillSkipsDraftPersistModule (copy), BuildAppStorageKeyEngineFeature (copy), FFlagBuildExperienceNewGameChatDraftModule (copy), FFlagBuildExperienceRestoreStoppedPromptModule (copy), ReactUtilsModule (copy), UseChatScrollModule (copy), GetPlaytestLoadingStoreModule (copy), MessageBusService (copy), GameMessageId (copy), BuildAppStorageModule (copy), AppLifecycleObserverService (copy), GetNewGameChatDraftKeyModule (copy), FFlagBuildChatAttachTextFilesModule (copy), ChatTypesModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), ReadTextFileAsyncModule (copy), PickedTextFileAttachmentModule (copy), GetRemainingResourceAttachmentsModule (copy), FFlagBuildChatAttachPhotosModule (copy), ReportPickedImageUploadFinishedModule (copy), PickedImageAttachmentModule (copy), FFlagBuildChatCaptureUploadConsistencyModule (copy), UploadCaptureAsyncModule (copy), ChatConstantsModule (copy), GetPhotoAttachmentFlowModule (copy), GetRemainingImageAttachmentsModule (copy), StartPickedImageUploadModule (copy), FIntBuildChatPhotoMaxFileBytesModule (copy), UseAttachmentLoadErrorTextModule (copy), FFlagBuildExperienceAnswerFormModule (copy), CreatorAgentChatModule1 (copy), BeginBuildModelSendModule (copy), CreatorCreditModule (copy), FFlagBuildExperiencePaywallBlockTelemetryModule (copy), FFlagBuildExperienceChatOpenIdModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (copy), BuildAgentRollbackPromptModule (copy), UseAgentRollbackRequestModule (copy), GetBuildModelSelectionStoreModule (copy), UniverseCreateModule (copy), GetDefaultTemplatePlaceIdModule (copy), Debug (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), UniverseConfigurationModule (copy), RequestFailureKind (copy), PastedTextAttachmentModule (copy), LaunchPlaytestWithLoadingStateModule (copy), GetActiveAnswerFormModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy)
+	-- upvalues: FFlagBuildExperienceModelPickerModule (copy), ReactModule (copy), GetBuildCreatorCreditRefreshStoreModule (copy), LocalizationRoactContext (copy), LocalizationStringsModule (copy), SignalsReactModule (copy), LocalUserIdStore (copy), FFlagBuildExperienceLibrary (copy), FFlagSendTemplateContextWithPromptModule (copy), FFlagBuildAdUpsellModule (copy), CreatorAgentChatModule (copy), GetAgentRollbackRequestStoreModule (copy), UseBuildModelSessionModule (copy), Signal4 (copy), SignalsModule (copy), noopSetAgentSpecVersion (copy), IsEnabled (copy), UseBuildInternalTestingModule (copy), FFlagBuildChatKeepSentImagePreviewsModule (copy), Signal1 (copy), Signal2 (copy), Signal3 (copy), ParseSessionStreamModule (copy), SessionPromptMessageFilterModule (copy), Signal (copy), hasPendingLocalToolResponse (copy), noteLiveAdUpsellTurns (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperiencePrefillSkipsDraftPersistModule (copy), BuildAppStorageKeyEngineFeature (copy), FFlagBuildExperienceNewGameChatDraftModule (copy), FFlagBuildExperienceRestoreStoppedPromptModule (copy), ReactUtilsModule (copy), UseChatScrollModule (copy), GetPlaytestLoadingStoreModule (copy), MessageBusService (copy), GameMessageId (copy), BuildAppStorageModule (copy), AppLifecycleObserverService (copy), GetNewGameChatDraftKeyModule (copy), FFlagBuildChatAttachTextFilesModule (copy), ChatTypesModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), ReadTextFileAsyncModule (copy), PickedTextFileAttachmentModule (copy), GetRemainingResourceAttachmentsModule (copy), FFlagBuildChatAttachPhotosModule (copy), ReportPickedImageUploadFinishedModule (copy), PickedImageAttachmentModule (copy), FFlagBuildChatCaptureUploadConsistencyModule (copy), UploadCaptureAsyncModule (copy), ChatConstantsModule (copy), GetPhotoAttachmentFlowModule (copy), GetRemainingImageAttachmentsModule (copy), StartPickedImageUploadModule (copy), FIntBuildChatPhotoMaxFileBytesModule (copy), UseAttachmentLoadErrorTextModule (copy), FFlagBuildExperienceAnswerFormModule (copy), CreatorAgentChatModule1 (copy), BeginBuildModelSendModule (copy), CreatorCreditModule (copy), FFlagBuildExperiencePaywallBlockTelemetryModule (copy), FFlagBuildExperienceChatOpenIdModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (copy), BuildAgentRollbackPromptModule (copy), UseAgentRollbackRequestModule (copy), GetBuildModelSelectionStoreModule (copy), UniverseCreateModule (copy), GetDefaultTemplatePlaceIdModule (copy), Debug (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), UniverseConfigurationModule (copy), RequestFailureKind (copy), PastedTextAttachmentModule (copy), LaunchPlaytestWithLoadingStateModule (copy), GetActiveAnswerFormModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy)
 	if FFlagBuildExperienceModelPickerModule then
 		ReactModule.useEffect(function()
 			-- upvalues: GetBuildCreatorCreditRefreshStoreModule (upval)
@@ -234,6 +236,7 @@ return function(p1)
 	local NoHydrateHistoryWhen = p1.hydrateHistoryWhen == nil or p1.hydrateHistoryWhen
 	local NoSendMessageWhen = p1.sendMessageWhen == nil or p1.sendMessageWhen
 	local IsIsLibraryChat: boolean = FFlagBuildExperienceLibrary and p1.isLibraryChat == true
+	local UseRefResult1 = if FFlagSendTemplateContextWithPromptModule then ReactModule.useRef(nil) else nil
 	local Current = if FFlagBuildAdUpsellModule then ReactModule.useRef(p1.trackAdUpsellTurns == true).current else false
 	local CreatorAgentChatStore = CreatorAgentChatModule.getCreatorAgentChatStore()
 	local AgentRollbackRequestStoreModule = GetAgentRollbackRequestStoreModule()
@@ -247,6 +250,17 @@ return function(p1)
 		CreatorAgentChatStore,
 		UseSignalStateResult
 	})
+	
+	if FFlagSendTemplateContextWithPromptModule then
+		ReactModule.useLayoutEffect(function()
+			-- upvalues: UseRefResult1 (copy), UseMemoResult (copy)
+			local Current = UseRefResult1.current
+			
+			if Current ~= nil and Current.session ~= UseMemoResult then
+				UseRefResult1.current = nil
+			end
+		end, { UseMemoResult })
+	end
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: UseMemoResult (copy), SessionId (ref)
 		if UseMemoResult ~= nil and SessionId ~= nil and SessionId ~= "" then
@@ -261,17 +275,17 @@ return function(p1)
 	local v3 = nil
 	
 	if FFlagBuildExperienceModelPickerModule then
-		local UseRefResult1 = ReactModule.useRef(true)
-		v1 = UseRefResult1
+		local UseRefResult2 = ReactModule.useRef(true)
+		v1 = UseRefResult2
 		ReactModule.useLayoutEffect(function()
-			-- upvalues: UseRefResult1 (copy)
-			UseRefResult1.current = true
+			-- upvalues: UseRefResult2 (copy)
+			UseRefResult2.current = true
 			
 			return function()
-				-- upvalues: UseRefResult1 (upval)
-				UseRefResult1.current = false
+				-- upvalues: UseRefResult2 (upval)
+				UseRefResult2.current = false
 			end
-		end, { UseRefResult1 })
+		end, { UseRefResult2 })
 		UseMemoResult1 = ReactModule.useMemo(function()
 			return { pending = false, mounted = true }
 		end, {
@@ -281,7 +295,7 @@ return function(p1)
 			p1.placeId,
 			p1.sessionId
 		})
-		v2, v130 = ReactModule.useState(false)
+		v2, v134 = ReactModule.useState(false)
 		local UseMemoResult2 = UseMemoResult1
 		local Callback = v3
 		ReactModule.useLayoutEffect(function()
@@ -315,7 +329,7 @@ return function(p1)
 	local InternalTesting = nil
 	
 	if FFlagBuildExperienceModelPickerModule and IsEnabled then
-		InternalTesting, v138 = UseBuildInternalTestingModule(if UseBuildModelSessionModuleResult == nil then nil else UseBuildModelSessionModuleResult.entry, UseMemoResult, p1.sessionId)
+		InternalTesting, v142 = UseBuildInternalTestingModule(if UseBuildModelSessionModuleResult == nil then nil else UseBuildModelSessionModuleResult.entry, UseMemoResult, p1.sessionId)
 		PreviewHash = if InternalTesting == nil then nil else InternalTesting.previewHash
 		
 		UseResult1 = function(p2)
@@ -326,27 +340,27 @@ return function(p1)
 			end
 		end
 	elseif IsEnabled then
-		local UseRefResult20 = ReactModule.useRef(nil)
+		local UseRefResult8 = ReactModule.useRef(nil)
 		
-		if UseRefResult20.current == nil then
-			UseRefResult20.current = CreatorAgentChatModule.experimentOverride.createPendingKey()
+		if UseRefResult8.current == nil then
+			UseRefResult8.current = CreatorAgentChatModule.experimentOverride.createPendingKey()
 		end
-		local Current1 = UseRefResult20.current
+		local Current1 = UseRefResult8.current
 		v4 = Current1
-		local UseRefResult21 = ReactModule.useRef(false)
-		v5 = UseRefResult21
+		local UseRefResult9 = ReactModule.useRef(false)
+		v5 = UseRefResult9
 		local Key = CreatorAgentChatModule.experimentOverride.getKey(CasSessionId) or Current1
 		PreviewHash = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 			-- upvalues: CreatorAgentChatModule (upval), Key (copy)
 			return CreatorAgentChatModule.experimentOverride.getStateSignal(Key)
 		end, { Key }))).specVersion
 		UseResult1 = ReactModule.useCallback(function(p2)
-			-- upvalues: UseMemoResult (copy), CreatorAgentChatModule (upval), Current1 (copy), UseRefResult21 (copy)
+			-- upvalues: UseMemoResult (copy), CreatorAgentChatModule (upval), Current1 (copy), UseRefResult9 (copy)
 			local Key = CreatorAgentChatModule.experimentOverride.getKey(if UseMemoResult == nil then nil else UseMemoResult.getCasSessionId())
 			
 			if Key == nil then
 				Key = Current1
-				UseRefResult21.current = true
+				UseRefResult9.current = true
 				
 				if UseMemoResult ~= nil then
 					UseMemoResult.setPendingExperimentKey(Current1)
@@ -355,8 +369,8 @@ return function(p1)
 			CreatorAgentChatModule.experimentOverride.set(Key, p2)
 		end, { UseMemoResult, Current1 })
 		ReactModule.useEffect(function()
-			-- upvalues: UseMemoResult (copy), UseRefResult21 (copy), Current1 (copy)
-			if UseMemoResult ~= nil and UseRefResult21.current then
+			-- upvalues: UseMemoResult (copy), UseRefResult9 (copy), Current1 (copy)
+			if UseMemoResult ~= nil and UseRefResult9.current then
 				UseMemoResult.setPendingExperimentKey(Current1)
 				
 				return
@@ -373,9 +387,9 @@ return function(p1)
 	local Events = if UseSignalStateResult1.session == UseMemoResult and UseSignalStateResult1.sessionId == CasSessionId then UseSignalStateResult1.events else {}
 	local IsNotSessionIdMatch: boolean = SessionId ~= nil and SessionId ~= "" or UniverseId ~= nil and UniverseId ~= 0
 	local Inverted: boolean = NoHydrateHistoryWhen and (UseMemoResult ~= nil and (IsNotSessionIdMatch and not (UseMemoResult.hasLoadedHistory() and #Events > 0)))
-	local UseStateResult2_5 = nil
-	local UseStateResult9
-	UseStateResult9, UseStateResult2_5 = ReactModule.useState(function()
+	local UseStateResult2_4 = nil
+	local UseStateResult8
+	UseStateResult8, UseStateResult2_4 = ReactModule.useState(function()
 		-- upvalues: UseMemoResult (copy), SessionId (ref), UniverseId (ref), NoHydrateHistoryWhen (copy), Inverted (copy)
 		return {
 			session = UseMemoResult,
@@ -385,54 +399,54 @@ return function(p1)
 			isLoading = Inverted
 		}
 	end)
-	local IsHydrateHistoryWhenMatch: boolean = UseStateResult9 ~= nil and (UseStateResult9.session == UseMemoResult and (UseStateResult9.sessionId == SessionId and UseStateResult9.universeId == UniverseId) and UseStateResult9.hydrateHistoryWhen == NoHydrateHistoryWhen)
-	local NoIsLoading: boolean = if IsHydrateHistoryWhenMatch then not UseStateResult9.isLoading else not Inverted
+	local IsHydrateHistoryWhenMatch: boolean = UseStateResult8 ~= nil and (UseStateResult8.session == UseMemoResult and (UseStateResult8.sessionId == SessionId and UseStateResult8.universeId == UniverseId) and UseStateResult8.hydrateHistoryWhen == NoHydrateHistoryWhen)
+	local NoIsLoading: boolean = if IsHydrateHistoryWhenMatch then not UseStateResult8.isLoading else not Inverted
 	local NoNoIsLoading: boolean = not NoIsLoading or UseMemoResult ~= nil and UseMemoResult.getNextHistoryPageToken() ~= nil
-	local UseStateResult10, UseStateResult2_6 = ReactModule.useState(nil)
+	local UseStateResult9, UseStateResult2_5 = ReactModule.useState(nil)
 	local v6 = nil
 	local Callback3 = nil
 	
 	if FFlagBuildChatKeepSentImagePreviewsModule then
 		v6, Callback3 = ReactModule.useState({})
 	end
-	local UseStateResult11, UseStateResult2_7 = ReactModule.useState(nil)
+	local UseStateResult10, UseStateResult2_6 = ReactModule.useState(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult2_7 (copy)
-		UseStateResult2_7(nil)
+		-- upvalues: UseStateResult2_6 (copy)
+		UseStateResult2_6(nil)
 	end, { UseMemoResult, SessionId })
-	local SessionId1 = SessionId
-	local NoSessionId: boolean = UseStateResult11 ~= nil and UseStateResult11.session == UseMemoResult and (SessionId1 == nil or SessionId1 == "" or (UseStateResult11.sessionId == SessionId1 or UseStateResult11.sessionId == nil and UseStateResult11.session.getCasSessionId() == SessionId1))
-	local UseStateResult12 = if NoSessionId then UseStateResult11 else nil
-	local UseStateResult13, UseStateResult2_8 = ReactModule.useState(nil)
-	local UseRefResult22 = ReactModule.useRef(nil)
-	local UseRefResult23 = ReactModule.useRef(nil)
-	local UseRefResult24 = ReactModule.useRef(0)
-	local UseRefResult25 = nil
-	local v7 = false
+	local SessionId2 = SessionId
+	local NoSessionId: boolean = UseStateResult10 ~= nil and UseStateResult10.session == UseMemoResult and (SessionId2 == nil or SessionId2 == "" or (UseStateResult10.sessionId == SessionId2 or UseStateResult10.sessionId == nil and UseStateResult10.session.getCasSessionId() == SessionId2))
+	local UseStateResult11 = if NoSessionId then UseStateResult10 else nil
+	local UseStateResult12, UseStateResult2_7 = ReactModule.useState(nil)
+	local UseRefResult11 = ReactModule.useRef(nil)
+	local UseRefResult12 = ReactModule.useRef(nil)
+	local UseRefResult13 = ReactModule.useRef(0)
+	local UseRefResult3 = nil
+	local UseStateResult5 = false
 	local Callback2 = nil
 	
 	if FFlagBuildExperienceModelPickerModule then
-		UseRefResult25 = ReactModule.useRef(nil)
-		v7, Callback2 = ReactModule.useState(false)
-		local UseRefResult26 = UseRefResult25
+		UseRefResult3 = ReactModule.useRef(nil)
+		UseStateResult5, Callback2 = ReactModule.useState(false)
+		local UseRefResult4 = UseRefResult3
 		local Callback1 = Callback2
 		ReactModule.useLayoutEffect(function()
-			-- upvalues: IsEnabled (upval), UseRefResult26 (copy), UseRefResult23 (copy), p1 (copy), Callback1 (copy), UseStateResult2_6 (copy)
-			if IsEnabled and UseRefResult26.current ~= nil and not UseRefResult26.current.started and UseRefResult23.current ~= nil and p1.sessionId ~= nil and p1.sessionId ~= "" and UseRefResult23.current.sessionId ~= p1.sessionId then
-				UseRefResult26.current.attempt.release()
-				UseRefResult26.current = nil
+			-- upvalues: IsEnabled (upval), UseRefResult4 (copy), UseRefResult12 (copy), p1 (copy), Callback1 (copy), UseStateResult2_5 (copy)
+			if IsEnabled and UseRefResult4.current ~= nil and not UseRefResult4.current.started and UseRefResult12.current ~= nil and p1.sessionId ~= nil and p1.sessionId ~= "" and UseRefResult12.current.sessionId ~= p1.sessionId then
+				UseRefResult4.current.attempt.release()
+				UseRefResult4.current = nil
 			end
-			if UseRefResult26.current == nil then
+			if UseRefResult4.current == nil then
 				Callback1(false)
-				UseStateResult2_6(nil)
+				UseStateResult2_5(nil)
 			end
 			return function()
-				-- upvalues: UseRefResult26 (upval)
-				local Current = UseRefResult26.current
+				-- upvalues: UseRefResult4 (upval)
+				local Current = UseRefResult4.current
 				
 				if Current ~= nil and (not Current.started or not Current.attempt.isCurrent()) then
 					Current.attempt.release()
-					UseRefResult26.current = nil
+					UseRefResult4.current = nil
 					
 					if Current.onTerminal ~= nil then
 						Current.onTerminal()
@@ -443,103 +457,103 @@ return function(p1)
 			if UseBuildModelSessionModuleResult == nil then nil else UseBuildModelSessionModuleResult.entry,
 			p1.sessionId,
 			Callback1,
-			UseStateResult2_6
+			UseStateResult2_5
 		})
 	end
-	local UseRefResult27 = ReactModule.useRef(nil)
-	local UseResult21 = ReactModule.useCallback(function(Current, Session)
-		-- upvalues: UseRefResult22 (copy), UseRefResult23 (copy), UseStateResult2_8 (copy)
+	local UseRefResult5 = ReactModule.useRef(nil)
+	local UseResult2 = ReactModule.useCallback(function(Current, Session)
+		-- upvalues: UseRefResult11 (copy), UseRefResult12 (copy), UseStateResult2_7 (copy)
 		assert(Current == nil or Session ~= nil, "Active turns require an owning session")
-		UseRefResult22.current = Current
-		UseRefResult23.current = if Current == nil then nil else { session = Session, sessionId = Session.getCasSessionId() }
-		UseStateResult2_8(Current)
-	end, { UseStateResult2_8 })
-	local Current2 = UseRefResult23.current
-	local SessionId2 = SessionId
-	local NoSessionId1: boolean = Current2 ~= nil and Current2.session == UseMemoResult and (SessionId2 == nil or SessionId2 == "" or (Current2.sessionId == SessionId2 or Current2.sessionId == nil and Current2.session.getCasSessionId() == SessionId2))
-	local UseStateResult14 = if NoSessionId1 then UseStateResult13 else nil
-	local UseSignalStateResult2 = SignalsReactModule.useSignalState(if UseStateResult14 == nil then Signal1 else UseStateResult14.getOptimisticLocalTools)
-	local UseSignalStateResult3 = SignalsReactModule.useSignalState(if UseStateResult14 == nil then Signal2 else UseStateResult14.getLocalToolActions)
-	local UseSignalStateResult4 = SignalsReactModule.useSignalState(if UseStateResult14 == nil then Signal3 else UseStateResult14.getSetupErrorText)
+		UseRefResult11.current = Current
+		UseRefResult12.current = if Current == nil then nil else { session = Session, sessionId = Session.getCasSessionId() }
+		UseStateResult2_7(Current)
+	end, { UseStateResult2_7 })
+	local Current1 = UseRefResult12.current
+	local SessionId1 = SessionId
+	local NoSessionId1: boolean = Current1 ~= nil and Current1.session == UseMemoResult and (SessionId1 == nil or SessionId1 == "" or (Current1.sessionId == SessionId1 or Current1.sessionId == nil and Current1.session.getCasSessionId() == SessionId1))
+	local v7 = if NoSessionId1 then UseStateResult12 else nil
+	local UseSignalStateResult2 = SignalsReactModule.useSignalState(if v7 == nil then Signal1 else v7.getOptimisticLocalTools)
+	local UseSignalStateResult3 = SignalsReactModule.useSignalState(if v7 == nil then Signal2 else v7.getLocalToolActions)
+	local UseSignalStateResult4 = SignalsReactModule.useSignalState(if v7 == nil then Signal3 else v7.getSetupErrorText)
 	local UseSignalStateResult5 = nil
 	UseSignalStateResult5 = if UseSignalStateResult4 == nil then UseSignalStateResult4 else UseContextResult:Format(UseSignalStateResult4)
-	local UseMemoResult4 = ReactModule.useMemo(function()
-		-- upvalues: UseStateResult14 (copy), p1 (copy), UseMemoResult (copy), UseStateResult10 (copy), UseSignalStateResult5 (ref)
+	local UseMemoResult3 = ReactModule.useMemo(function()
+		-- upvalues: v7 (copy), p1 (copy), UseMemoResult (copy), UseStateResult9 (copy), UseSignalStateResult5 (ref)
 		local SetupErrorText = UseSignalStateResult5
-		local HasUseStateResult: boolean = p1.createUniverseOnFirstPrompt == true and UseMemoResult == nil and UseStateResult10 ~= nil
+		local HasUseStateResult: boolean = p1.createUniverseOnFirstPrompt == true and UseMemoResult == nil and UseStateResult9 ~= nil
 		
-		return if UseStateResult14 == nil and not HasUseStateResult then nil else { setupErrorText = SetupErrorText }
+		return if v7 == nil and not HasUseStateResult then nil else { setupErrorText = SetupErrorText }
 	end, {
-		UseStateResult14,
+		v7,
 		p1.createUniverseOnFirstPrompt,
-		UseStateResult10,
+		UseStateResult9,
 		UseMemoResult,
 		UseSignalStateResult5
 	})
-	local UseMemoResult5 = ReactModule.useMemo(function()
-		-- upvalues: ParseSessionStreamModule (upval), Events (copy), UseMemoResult (copy), SessionId (ref), UniverseId (ref), PlaceId (ref), UseSignalStateResult2 (copy), UseStateResult10 (copy), SessionPromptMessageFilterModule (upval), UseMemoResult4 (copy), UseStateResult12 (copy), FFlagBuildChatKeepSentImagePreviewsModule (upval), v6 (ref)
+	local UseMemoResult4 = ReactModule.useMemo(function()
+		-- upvalues: ParseSessionStreamModule (upval), Events (copy), UseMemoResult (copy), SessionId (ref), UniverseId (ref), PlaceId (ref), UseSignalStateResult2 (copy), UseStateResult9 (copy), SessionPromptMessageFilterModule (upval), UseMemoResult3 (copy), UseStateResult11 (copy), FFlagBuildChatKeepSentImagePreviewsModule (upval), v6 (ref)
 		return ParseSessionStreamModule(Events, {
 			sessionId = if UseMemoResult == nil then SessionId else UseMemoResult.getCasSessionId() or SessionId,
 			universeId = if UseMemoResult == nil then UniverseId else UseMemoResult.universeId,
 			placeId = if UseMemoResult == nil then PlaceId else UseMemoResult.placeId,
 			optimisticLocalTools = UseSignalStateResult2,
-			pendingUserMessage = if UseStateResult10 == nil or not SessionPromptMessageFilterModule.shouldOptimisticallyDisplay(UseStateResult10.text) then nil else UseStateResult10.text,
-			pendingUserImages = if UseStateResult10 == nil or not SessionPromptMessageFilterModule.shouldOptimisticallyDisplay(UseStateResult10.text) then nil else UseStateResult10.images,
-			pendingUserResourceAttachments = if UseStateResult10 == nil or not SessionPromptMessageFilterModule.shouldOptimisticallyDisplay(UseStateResult10.text) then nil else UseStateResult10.resourceAttachments,
-			pendingUserMessageAfterSequenceId = if UseStateResult10 == nil then nil else UseStateResult10.afterSequenceId,
-			liveAssistantMessage = UseMemoResult4,
-			optimisticCancelledStartSequenceId = if UseStateResult12 == nil then nil else UseStateResult12.startSequenceId,
+			pendingUserMessage = if UseStateResult9 == nil or not SessionPromptMessageFilterModule.shouldOptimisticallyDisplay(UseStateResult9.text) then nil else UseStateResult9.text,
+			pendingUserImages = if UseStateResult9 == nil or not SessionPromptMessageFilterModule.shouldOptimisticallyDisplay(UseStateResult9.text) then nil else UseStateResult9.images,
+			pendingUserResourceAttachments = if UseStateResult9 == nil or not SessionPromptMessageFilterModule.shouldOptimisticallyDisplay(UseStateResult9.text) then nil else UseStateResult9.resourceAttachments,
+			pendingUserMessageAfterSequenceId = if UseStateResult9 == nil then nil else UseStateResult9.afterSequenceId,
+			liveAssistantMessage = UseMemoResult3,
+			optimisticCancelledStartSequenceId = if UseStateResult11 == nil then nil else UseStateResult11.startSequenceId,
 			sentImagesByUri = if FFlagBuildChatKeepSentImagePreviewsModule then v6 else nil
 		})
 	end, {
 		Events, UseMemoResult, SessionId, UniverseId, PlaceId, UseSignalStateResult2,
-		UseStateResult10, UseMemoResult4, UseStateResult12,
+		UseStateResult9, UseMemoResult3, UseStateResult11,
 		if FFlagBuildChatKeepSentImagePreviewsModule then v6 else nil
 	})
-	local UseRefResult28 = if Current then ReactModule.useRef({
+	local UseRefResult6 = if Current then ReactModule.useRef({
 		isInitialized = false,
 		lastProcessedSequenceId = nil,
 		universeId = UniverseId,
 		sessionId = if UseMemoResult == nil then SessionId else UseMemoResult.getCasSessionId() or SessionId,
-		historyWatermarkSequenceId = UseMemoResult5.latestSequenceId,
+		historyWatermarkSequenceId = UseMemoResult4.latestSequenceId,
 		liveTurnIds = {},
 		liveTurnStartSequenceIds = {}
 	}) else nil
-	local UseResult22 = if UseRefResult28 == nil then nil else ReactModule.useCallback(function(p2)
-		-- upvalues: UseRefResult28 (ref)
+	local UseResult3 = if UseRefResult6 == nil then nil else ReactModule.useCallback(function(p2)
+		-- upvalues: UseRefResult6 (ref)
 		if p2 ~= nil then
-			UseRefResult28.current.liveTurnIds[p2] = true
+			UseRefResult6.current.liveTurnIds[p2] = true
 		end
-	end, { UseRefResult28 })
-	local Messages = UseMemoResult5.messages
+	end, { UseRefResult6 })
+	local Messages = UseMemoResult4.messages
 	local HasNextHistoryPageToken: boolean = UseMemoResult ~= nil and UseMemoResult.getNextHistoryPageToken() ~= nil
 	local NoUseMemoResult = UseMemoResult == nil or (not IsNotSessionIdMatch or UseMemoResult.hasLoadedHistory())
 	local NoUseMemoResult1: boolean = NoIsLoading and (NoUseMemoResult and (UseMemoResult == nil or (#Messages > 0 or not HasNextHistoryPageToken)))
 	local NoHasNextHistoryPageToken: boolean = NoUseMemoResult1 and not HasNextHistoryPageToken
-	local SubagentTaskState = UseMemoResult5.subagentTaskState
-	local IncludesPublishTool = UseMemoResult5.includesPublishTool
+	local SubagentTaskState = UseMemoResult4.subagentTaskState
+	local IncludesPublishTool = UseMemoResult4.includesPublishTool
 	local Message = Messages[#Messages]
 	local UseSignalStateResult6 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 		-- upvalues: PlaceId (ref), AgentRollbackRequestStoreModule (copy), Signal (upval)
 		return if PlaceId == nil then Signal else AgentRollbackRequestStoreModule.getIsPendingForPlaceId(PlaceId)
 	end, { PlaceId, AgentRollbackRequestStoreModule })))
-	local HasUseStateResult = UseStateResult14 ~= nil or (if Message == nil or Message.kind ~= "assistant_turn" then UseSignalStateResult6 else not Message.isDone or UseSignalStateResult6)
-	local HasPendingLocalToolResponse = HasUseStateResult and (not UseSignalStateResult6 and hasPendingLocalToolResponse(UseSignalStateResult2))
-	local ActiveTurnState = UseMemoResult5.activeTurnState
+	local IsAssistantResponding = v7 ~= nil or (if Message == nil or Message.kind ~= "assistant_turn" then UseSignalStateResult6 else not Message.isDone or UseSignalStateResult6)
+	local HasPendingLocalToolResponse = IsAssistantResponding and (not UseSignalStateResult6 and hasPendingLocalToolResponse(UseSignalStateResult2))
+	local ActiveTurnState = UseMemoResult4.activeTurnState
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult14 (copy), ActiveTurnState (copy)
-		if UseStateResult14 ~= nil and ActiveTurnState ~= nil then
-			UseStateResult14.syncFromTurnState(ActiveTurnState)
+		-- upvalues: v7 (copy), ActiveTurnState (copy)
+		if v7 ~= nil and ActiveTurnState ~= nil then
+			v7.syncFromTurnState(ActiveTurnState)
 			
 			return
 		end
-	end, { UseStateResult14, ActiveTurnState })
+	end, { v7, ActiveTurnState })
 	
 	if Current then
 		ReactModule.useEffect(function()
-			-- upvalues: p1 (copy), UseRefResult28 (ref), UseMemoResult (copy), UniverseId (ref), SessionId (ref), UseMemoResult5 (copy), NoUseMemoResult1 (copy), noteLiveAdUpsellTurns (upval), Messages (copy)
+			-- upvalues: p1 (copy), UseRefResult6 (ref), UseMemoResult (copy), UniverseId (ref), SessionId (ref), UseMemoResult4 (copy), NoUseMemoResult1 (copy), noteLiveAdUpsellTurns (upval), Messages (copy)
 			local OnAssistantTurnCompletedFunction: (any) -> () = p1.onAssistantTurnCompleted
-			local UseRefResult = UseRefResult28
+			local UseRefResult = UseRefResult6
 			local UniverseId1 = if UseMemoResult == nil then UniverseId else UseMemoResult.universeId or UniverseId
 			local SessionId1 = if UseMemoResult == nil then SessionId else UseMemoResult.getCasSessionId() or SessionId
 			local Current = UseRefResult.current
@@ -554,14 +568,14 @@ return function(p1)
 					lastProcessedSequenceId = nil,
 					universeId = UniverseId1,
 					sessionId = SessionId1,
-					historyWatermarkSequenceId = UseMemoResult5.latestSequenceId,
+					historyWatermarkSequenceId = UseMemoResult4.latestSequenceId,
 					liveTurnIds = {},
 					liveTurnStartSequenceIds = {}
 				}
 				UseRefResult.current = Current
 			end
 			if not NoUseMemoResult1 then
-				Current.historyWatermarkSequenceId = Current.historyWatermarkSequenceId or UseMemoResult5.latestSequenceId
+				Current.historyWatermarkSequenceId = Current.historyWatermarkSequenceId or UseMemoResult4.latestSequenceId
 				noteLiveAdUpsellTurns(Current, Messages)
 				
 				return
@@ -577,7 +591,7 @@ return function(p1)
 					end
 				end
 				if v8 == nil then
-					Current.lastProcessedSequenceId = Current.historyWatermarkSequenceId or UseMemoResult5.latestSequenceId
+					Current.lastProcessedSequenceId = Current.historyWatermarkSequenceId or UseMemoResult4.latestSequenceId
 				else
 					Current.lastProcessedSequenceId = v8 - 1
 				end
@@ -605,58 +619,58 @@ return function(p1)
 			end
 		end, {
 			p1.onAssistantTurnCompleted, UseMemoResult, UniverseId, SessionId,
-			NoUseMemoResult1, Messages, UseMemoResult5.latestSequenceId
+			NoUseMemoResult1, Messages, UseMemoResult4.latestSequenceId
 		})
 	end
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding("")
-	local UseStateResult15, UseStateResult2_9 = ReactModule.useState(nil)
-	local UseStateResult16, UseStateResult2_10 = ReactModule.useState(false)
-	local UseResult23 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseStateResult2_9 (copy), UseStateResult2_10 (copy)
-		UseStateResult2_9(p2)
-		UseStateResult2_10(false)
+	local UseStateResult6, UseStateResult2_2 = ReactModule.useState(nil)
+	local UseStateResult7, UseStateResult2_3 = ReactModule.useState(false)
+	local UseResult4 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseStateResult2_2 (copy), UseStateResult2_3 (copy)
+		UseStateResult2_2(p2)
+		UseStateResult2_3(false)
 	end, {})
-	local UseResult24 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseStateResult2_9 (copy), UseStateResult2_10 (copy)
-		UseStateResult2_9(p2)
-		UseStateResult2_10(true)
+	local UseResult5 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseStateResult2_2 (copy), UseStateResult2_3 (copy)
+		UseStateResult2_2(p2)
+		UseStateResult2_3(true)
 	end, {})
-	local UseRefResult29 = ReactModule.useRef("")
-	local UseRefResult3 = nil
+	local UseRefResult7 = ReactModule.useRef("")
+	local v9 = nil
 	
 	if FFlagBuildExperienceInGameShellComposer then
-		local UseRefResult2 = ReactModule.useRef(p1.onComposerTextChanged)
-		UseRefResult2.current = p1.onComposerTextChanged
-		UseRefResult3 = UseRefResult2
+		local UseRefResult14 = ReactModule.useRef(p1.onComposerTextChanged)
+		UseRefResult14.current = p1.onComposerTextChanged
+		v9 = UseRefResult14
 	end
-	local UseRefResult4 = ReactModule.useRef("")
-	local UseRefResult5 = if FFlagBuildExperiencePrefillSkipsDraftPersistModule and BuildAppStorageKeyEngineFeature then ReactModule.useRef(nil) else nil
-	local UseRefResult6 = ReactModule.useRef(nil)
-	local UseRefResult7 = ReactModule.useRef(CasSessionId)
-	local UseRefResult8 = ReactModule.useRef(nil)
-	UseRefResult7.current = CasSessionId
+	local UseRefResult15 = ReactModule.useRef("")
+	local UseRefResult16 = if FFlagBuildExperiencePrefillSkipsDraftPersistModule and BuildAppStorageKeyEngineFeature then ReactModule.useRef(nil) else nil
+	local UseRefResult17 = ReactModule.useRef(nil)
+	local UseRefResult18 = ReactModule.useRef(CasSessionId)
+	local UseRefResult19 = ReactModule.useRef(nil)
+	UseRefResult18.current = CasSessionId
 	local NoUniverseId: boolean = p1.createUniverseOnFirstPrompt == true and UniverseId == nil
 	local IsCreateUniverseOnFirstPrompt = p1.createUniverseOnFirstPrompt == true
-	local UseRefResult9 = if FFlagBuildExperienceNewGameChatDraftModule then ReactModule.useRef(IsCreateUniverseOnFirstPrompt) else { current = IsCreateUniverseOnFirstPrompt }
-	UseRefResult9.current = IsCreateUniverseOnFirstPrompt
-	local UseRefResult10 = if FFlagBuildExperienceRestoreStoppedPromptModule then ReactModule.useRef(nil) else nil
-	local UseRefResult11 = ReactModule.useRef({})
-	local UseRefResult12 = ReactModule.useRef(0)
-	local UseStateResult5, UseStateResult2_2 = ReactModule.useState({})
-	local UseRefResult13 = ReactModule.useRef({})
-	local UseStateResult6, UseStateResult2_3 = ReactModule.useState({})
-	local UseRefResult14 = ReactModule.useRef({})
-	local UseRefResult15 = ReactModule.useRef({ universeId = p1.universeId, placeId = p1.placeId })
-	local UseRefResult16 = ReactModule.useRef(nil)
+	local UseRefResult20 = if FFlagBuildExperienceNewGameChatDraftModule then ReactModule.useRef(IsCreateUniverseOnFirstPrompt) else { current = IsCreateUniverseOnFirstPrompt }
+	UseRefResult20.current = IsCreateUniverseOnFirstPrompt
+	local UseRefResult21 = if FFlagBuildExperienceRestoreStoppedPromptModule then ReactModule.useRef(nil) else nil
+	local UseRefResult22 = ReactModule.useRef({})
+	local UseRefResult23 = ReactModule.useRef(0)
+	local UseStateResult13, UseStateResult2_8 = ReactModule.useState({})
+	local UseRefResult24 = ReactModule.useRef({})
+	local UseStateResult14, UseStateResult2_9 = ReactModule.useState({})
+	local UseRefResult25 = ReactModule.useRef({})
+	local UseRefResult26 = ReactModule.useRef({ universeId = p1.universeId, placeId = p1.placeId })
+	local UseRefResult27 = ReactModule.useRef(nil)
 	local UseClockResult = ReactUtilsModule.useClock()
 	local UseChatScrollModuleResult = UseChatScrollModule(IsIsLibraryChat)
-	local UseResult2 = ReactModule.useCallback(function(p2, p3)
+	local UseResult6 = ReactModule.useCallback(function(p2, p3)
 		-- upvalues: GetPlaytestLoadingStoreModule (upval)
 		GetPlaytestLoadingStoreModule().setAgentStatusForPlaceId(p2, p3)
 	end, {})
-	local UseResult3 = ReactModule.useCallback(function(Callback)
+	local UseResult7 = ReactModule.useCallback(function(Callback)
 		-- upvalues: UseChatScrollModuleResult (copy), UseMemoResult (copy)
-		local function v304()
+		local function v311()
 			-- upvalues: Callback (copy)
 			return Callback ~= nil and Callback()
 		end
@@ -664,7 +678,7 @@ return function(p1)
 		UseChatScrollModuleResult.captureDistanceFromBottom()
 		
 		if UseMemoResult ~= nil then
-			UseMemoResult.requestOlderHistoryWhile(v304, function()
+			UseMemoResult.requestOlderHistoryWhile(v311, function()
 				-- upvalues: UseChatScrollModuleResult (upval)
 				return UseChatScrollModuleResult.isNearTopRef.current
 			end)
@@ -672,52 +686,52 @@ return function(p1)
 			return
 		end
 	end, { UseMemoResult, UseChatScrollModuleResult })
-	local UseResult4 = ReactModule.useCallback(function(Callback)
-		-- upvalues: UseMemoResult (copy), UseChatScrollModuleResult (copy), UseResult3 (copy)
+	local UseResult8 = ReactModule.useCallback(function(Callback)
+		-- upvalues: UseMemoResult (copy), UseChatScrollModuleResult (copy), UseResult7 (copy)
 		task.delay(0.1, function()
-			-- upvalues: Callback (copy), UseMemoResult (upval), UseChatScrollModuleResult (upval), UseResult3 (upval)
+			-- upvalues: Callback (copy), UseMemoResult (upval), UseChatScrollModuleResult (upval), UseResult7 (upval)
 			if Callback() then return end
 			if UseMemoResult == nil then return end
 			if UseMemoResult.getNextHistoryPageToken() == nil then return end
 			if UseChatScrollModuleResult.isNearTopRef.current then
-				UseResult3(Callback)
+				UseResult7(Callback)
 				
 				return
 			end
 		end)
-	end, { UseResult3, UseChatScrollModuleResult, UseMemoResult })
-	local UseResult5 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseMemoResult (copy), UseResult4 (copy)
+	end, { UseResult7, UseChatScrollModuleResult, UseMemoResult })
+	local UseResult9 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseMemoResult (copy), UseResult8 (copy)
 		if UseMemoResult == nil then return end
 		if UseMemoResult.getNextHistoryPageToken() ~= nil then
-			UseResult4(p2)
+			UseResult8(p2)
 			
 			return
 		end
-	end, { UseResult4, UseMemoResult })
-	local UseRefResult17 = ReactModule.useRef(UseResult5)
-	UseRefResult17.current = UseResult5
+	end, { UseResult8, UseMemoResult })
+	local UseRefResult28 = ReactModule.useRef(UseResult9)
+	UseRefResult28.current = UseResult9
 	ReactModule.useEffect(function()
-		-- upvalues: UseChatScrollModuleResult (copy), UseResult3 (copy)
+		-- upvalues: UseChatScrollModuleResult (copy), UseResult7 (copy)
 		UseChatScrollModuleResult.setOnScrolledToTop(function()
-			-- upvalues: UseResult3 (upval)
-			UseResult3(nil)
+			-- upvalues: UseResult7 (upval)
+			UseResult7(nil)
 		end)
 		
 		return function()
 			-- upvalues: UseChatScrollModuleResult (upval)
 			UseChatScrollModuleResult.setOnScrolledToTop(nil)
 		end
-	end, { UseChatScrollModuleResult.setOnScrolledToTop, UseResult3 })
+	end, { UseChatScrollModuleResult.setOnScrolledToTop, UseResult7 })
 	ReactModule.useEffect(function()
-		-- upvalues: NoHydrateHistoryWhen (copy), UseMemoResult (copy), UseStateResult2_5 (ref), SessionId (ref), UniverseId (ref), UseRefResult17 (copy), IsIsLibraryChat (copy), UseRefResult22 (copy), FFlagBuildExperienceModelPickerModule (upval), CreatorAgentChatStore (copy), UseStateResult2_1 (copy), PlaceId (ref), UseSignalStateResult (ref)
+		-- upvalues: NoHydrateHistoryWhen (copy), UseMemoResult (copy), UseStateResult2_4 (ref), SessionId (ref), UniverseId (ref), UseRefResult28 (copy), IsIsLibraryChat (copy), UseRefResult11 (copy), FFlagBuildExperienceModelPickerModule (upval), CreatorAgentChatStore (copy), UseStateResult2_1 (copy), PlaceId (ref), UseSignalStateResult (ref)
 		if NoHydrateHistoryWhen and UseMemoResult ~= nil then
 			local Flag = false
 			
 			local function _(IsLoading)
-				-- upvalues: UseStateResult2_5 (upval), Flag (ref), UseMemoResult (upval), SessionId (upval), UniverseId (upval), NoHydrateHistoryWhen (upval)
-				if UseStateResult2_5 ~= nil and not Flag then
-					UseStateResult2_5({
+				-- upvalues: UseStateResult2_4 (upval), Flag (ref), UseMemoResult (upval), SessionId (upval), UniverseId (upval), NoHydrateHistoryWhen (upval)
+				if UseStateResult2_4 ~= nil and not Flag then
+					UseStateResult2_4({
 						session = UseMemoResult,
 						sessionId = SessionId,
 						universeId = UniverseId,
@@ -731,8 +745,8 @@ return function(p1)
 			
 			local Inverted = not (UseMemoResult.hasLoadedHistory() and #UseMemoResult.getMergedHistory(false) > 0)
 			
-			if UseStateResult2_5 ~= nil and not Flag then
-				UseStateResult2_5({
+			if UseStateResult2_4 ~= nil and not Flag then
+				UseStateResult2_4({
 					session = UseMemoResult,
 					sessionId = SessionId,
 					universeId = UniverseId,
@@ -748,26 +762,26 @@ return function(p1)
 			end
 			
 			local _ = function()
-				-- upvalues: Flag (ref), CasSessionId (copy), UseMemoResult (upval), UseRefResult17 (upval), isHydrateCancelled (copy)
+				-- upvalues: Flag (ref), CasSessionId (copy), UseMemoResult (upval), UseRefResult28 (upval), isHydrateCancelled (copy)
 				if not (if Flag then true else CasSessionId ~= nil and CasSessionId ~= "" and UseMemoResult.getCasSessionId() ~= CasSessionId) then
-					UseRefResult17.current(isHydrateCancelled)
+					UseRefResult28.current(isHydrateCancelled)
 					
 					return
 				end
 			end
 			
 			local function hydrateKnownSession(CasSessionId1)
-				-- upvalues: UseMemoResult (upval), IsIsLibraryChat (upval), UseRefResult22 (upval), UseStateResult2_5 (upval), Flag (ref), SessionId (upval), UniverseId (upval), NoHydrateHistoryWhen (upval), FFlagBuildExperienceModelPickerModule (upval), CasSessionId (copy), UseRefResult17 (upval), isHydrateCancelled (copy)
+				-- upvalues: UseMemoResult (upval), IsIsLibraryChat (upval), UseRefResult11 (upval), UseStateResult2_4 (upval), Flag (ref), SessionId (upval), UniverseId (upval), NoHydrateHistoryWhen (upval), FFlagBuildExperienceModelPickerModule (upval), CasSessionId (copy), UseRefResult28 (upval), isHydrateCancelled (copy)
 				UseMemoResult.setCasSessionId(CasSessionId1)
 				
-				if not IsIsLibraryChat or UseRefResult22.current == nil then
+				if not IsIsLibraryChat or UseRefResult11.current == nil then
 					if IsIsLibraryChat or not UseMemoResult.hasLoadedHistory() or #UseMemoResult.getMergedHistory(false) <= 0 or FFlagBuildExperienceModelPickerModule and not UseMemoResult.hasObservedModels(false) then
 						if UseMemoResult.refreshSession(isHydrateCancelled, true) and not (if Flag then true else CasSessionId ~= nil and CasSessionId ~= "" and UseMemoResult.getCasSessionId() ~= CasSessionId) and not (if Flag then true else CasSessionId ~= nil and CasSessionId ~= "" and UseMemoResult.getCasSessionId() ~= CasSessionId) then
-							UseRefResult17.current(isHydrateCancelled)
+							UseRefResult28.current(isHydrateCancelled)
 						end
-						if UseStateResult2_5 ~= nil then
+						if UseStateResult2_4 ~= nil then
 							if Flag then return end
-							UseStateResult2_5({
+							UseStateResult2_4({
 								isLoading = false,
 								session = UseMemoResult,
 								sessionId = SessionId,
@@ -778,11 +792,11 @@ return function(p1)
 						return
 					else
 						if not (if Flag then true else CasSessionId ~= nil and CasSessionId ~= "" and UseMemoResult.getCasSessionId() ~= CasSessionId) then
-							UseRefResult17.current(isHydrateCancelled)
+							UseRefResult28.current(isHydrateCancelled)
 						end
-						if UseStateResult2_5 ~= nil then
+						if UseStateResult2_4 ~= nil then
 							if Flag then return end
-							UseStateResult2_5({
+							UseStateResult2_4({
 								isLoading = false,
 								session = UseMemoResult,
 								sessionId = SessionId,
@@ -792,9 +806,9 @@ return function(p1)
 						end
 						return
 					end
-				elseif UseStateResult2_5 ~= nil then
+				elseif UseStateResult2_4 ~= nil then
 					if Flag then return end
-					UseStateResult2_5({
+					UseStateResult2_4({
 						isLoading = false,
 						session = UseMemoResult,
 						sessionId = SessionId,
@@ -805,7 +819,7 @@ return function(p1)
 			end
 			
 			task.spawn(function()
-				-- upvalues: SessionId (upval), IsIsLibraryChat (upval), UseMemoResult (upval), hydrateKnownSession (copy), FFlagBuildExperienceModelPickerModule (upval), UniverseId (upval), UseStateResult2_5 (upval), Flag (ref), NoHydrateHistoryWhen (upval), CreatorAgentChatStore (upval), CasSessionId (copy), UseStateResult2_1 (upval), PlaceId (upval), UseSignalStateResult (upval)
+				-- upvalues: SessionId (upval), IsIsLibraryChat (upval), UseMemoResult (upval), hydrateKnownSession (copy), FFlagBuildExperienceModelPickerModule (upval), UniverseId (upval), UseStateResult2_4 (upval), Flag (ref), NoHydrateHistoryWhen (upval), CreatorAgentChatStore (upval), CasSessionId (copy), UseStateResult2_1 (upval), PlaceId (upval), UseSignalStateResult (upval)
 				local CasSessionId1 = SessionId
 				
 				if IsIsLibraryChat and (CasSessionId1 == nil or CasSessionId1 == "") then
@@ -863,9 +877,9 @@ return function(p1)
 						end
 						UseMemoResult.markHistoryLoaded()
 						
-						if UseStateResult2_5 ~= nil then
+						if UseStateResult2_4 ~= nil then
 							if Flag then return end
-							UseStateResult2_5({
+							UseStateResult2_4({
 								isLoading = false,
 								session = UseMemoResult,
 								sessionId = SessionId,
@@ -874,9 +888,9 @@ return function(p1)
 							})
 						end
 						return
-					elseif UseStateResult2_5 ~= nil then
+					elseif UseStateResult2_4 ~= nil then
 						if Flag then return end
-						UseStateResult2_5({
+						UseStateResult2_4({
 							isLoading = false,
 							session = UseMemoResult,
 							sessionId = SessionId,
@@ -885,9 +899,9 @@ return function(p1)
 						})
 					end
 					return
-				elseif UseStateResult2_5 ~= nil then
+				elseif UseStateResult2_4 ~= nil then
 					if Flag then return end
-					UseStateResult2_5({
+					UseStateResult2_4({
 						isLoading = false,
 						session = UseMemoResult,
 						sessionId = SessionId,
@@ -901,8 +915,8 @@ return function(p1)
 				-- upvalues: Flag (ref)
 				Flag = true
 			end
-		elseif UseStateResult2_5 ~= nil then
-			UseStateResult2_5({
+		elseif UseStateResult2_4 ~= nil then
+			UseStateResult2_4({
 				isLoading = false,
 				session = UseMemoResult,
 				sessionId = SessionId,
@@ -915,12 +929,12 @@ return function(p1)
 		NoHydrateHistoryWhen, IsIsLibraryChat, UseSignalStateResult
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: UseMemoResult (copy), SessionId (ref), UseRefResult17 (copy), MessageBusService (upval), GameMessageId (upval), UseRefResult (copy), BuildAppStorageKeyEngineFeature (upval), FFlagBuildExperiencePrefillSkipsDraftPersistModule (upval), UseRefResult29 (copy), UseRefResult5 (copy), BuildAppStorageModule (upval), UseRefResult4 (copy), UseBindingResult2 (copy), FFlagBuildExperienceInGameShellComposer (upval), UseRefResult3 (ref), UseResult23 (copy), AppLifecycleObserverService (upval)
+		-- upvalues: UseMemoResult (copy), SessionId (ref), UseRefResult28 (copy), MessageBusService (upval), GameMessageId (upval), UseRefResult (copy), BuildAppStorageKeyEngineFeature (upval), FFlagBuildExperiencePrefillSkipsDraftPersistModule (upval), UseRefResult7 (copy), UseRefResult16 (copy), BuildAppStorageModule (upval), UseRefResult15 (copy), UseBindingResult2 (copy), FFlagBuildExperienceInGameShellComposer (upval), v9 (ref), UseResult4 (copy), AppLifecycleObserverService (upval)
 		if UseMemoResult == nil then return end
 		local Flag = false
 		
 		local function refreshKnownSession()
-			-- upvalues: UseMemoResult (upval), SessionId (upval), Flag (ref), UseRefResult17 (upval)
+			-- upvalues: UseMemoResult (upval), SessionId (upval), Flag (ref), UseRefResult28 (upval)
 			local CasSessionId = UseMemoResult.getCasSessionId()
 			
 			if (CasSessionId == nil or CasSessionId == "") and (SessionId ~= nil and SessionId ~= "") then
@@ -928,12 +942,12 @@ return function(p1)
 			end
 			if CasSessionId ~= nil and CasSessionId ~= "" then
 				task.spawn(function()
-					-- upvalues: Flag (upval), UseMemoResult (upval), UseRefResult17 (upval)
+					-- upvalues: Flag (upval), UseMemoResult (upval), UseRefResult28 (upval)
 					if UseMemoResult.refreshSession(function()
 						-- upvalues: Flag (upval)
 						return Flag
 					end, true) and not Flag then
-						UseRefResult17.current(function()
+						UseRefResult28.current(function()
 							-- upvalues: Flag (upval)
 							return Flag
 						end)
@@ -945,7 +959,7 @@ return function(p1)
 		end
 		
 		local SubscribeResult = MessageBusService:Subscribe(GameMessageId, function(_)
-			-- upvalues: UseRefResult (upval), BuildAppStorageKeyEngineFeature (upval), UseMemoResult (upval), SessionId (upval), FFlagBuildExperiencePrefillSkipsDraftPersistModule (upval), UseRefResult29 (upval), UseRefResult5 (upval), BuildAppStorageModule (upval), UseRefResult4 (upval), UseBindingResult2 (upval), FFlagBuildExperienceInGameShellComposer (upval), UseRefResult3 (upval), UseResult23 (upval), refreshKnownSession (copy)
+			-- upvalues: UseRefResult (upval), BuildAppStorageKeyEngineFeature (upval), UseMemoResult (upval), SessionId (upval), FFlagBuildExperiencePrefillSkipsDraftPersistModule (upval), UseRefResult7 (upval), UseRefResult16 (upval), BuildAppStorageModule (upval), UseRefResult15 (upval), UseBindingResult2 (upval), FFlagBuildExperienceInGameShellComposer (upval), v9 (upval), UseResult4 (upval), refreshKnownSession (copy)
 			UseRefResult.current = true
 			
 			if BuildAppStorageKeyEngineFeature then
@@ -954,18 +968,18 @@ return function(p1)
 				if (CasSessionId == nil or CasSessionId == "") and (SessionId ~= nil and SessionId ~= "") then
 					CasSessionId = SessionId
 				end
-				local IsCurrentMatch: boolean = FFlagBuildExperiencePrefillSkipsDraftPersistModule and (UseRefResult29.current ~= "" and UseRefResult29.current == UseRefResult5.current)
+				local IsCurrentMatch: boolean = FFlagBuildExperiencePrefillSkipsDraftPersistModule and (UseRefResult7.current ~= "" and UseRefResult7.current == UseRefResult16.current)
 				
 				if CasSessionId ~= nil and CasSessionId ~= "" and not IsCurrentMatch then
 					local ChatDraft = BuildAppStorageModule.getChatDraft(CasSessionId) or ""
-					UseRefResult4.current = ChatDraft
-					UseRefResult29.current = ChatDraft
+					UseRefResult15.current = ChatDraft
+					UseRefResult7.current = ChatDraft
 					UseBindingResult2(ChatDraft)
 					
-					if FFlagBuildExperienceInGameShellComposer and UseRefResult3 ~= nil and UseRefResult3.current ~= nil then
-						UseRefResult3.current(ChatDraft)
+					if FFlagBuildExperienceInGameShellComposer and v9 ~= nil and v9.current ~= nil then
+						v9.current(ChatDraft)
 					end
-					UseResult23(nil)
+					UseResult4(nil)
 				end
 			end
 			refreshKnownSession()
@@ -978,7 +992,7 @@ return function(p1)
 			SubscribeResult:Disconnect()
 			OnUnhideConnection:Disconnect()
 		end
-	end, { UseMemoResult, SessionId, UseRefResult, UseRefResult3 })
+	end, { UseMemoResult, SessionId, UseRefResult, v9 })
 	ReactModule.useEffect(function()
 		-- upvalues: NoHydrateHistoryWhen (copy), UseChatScrollModuleResult (copy)
 		if NoHydrateHistoryWhen then
@@ -993,157 +1007,157 @@ return function(p1)
 		SessionId,
 		UseChatScrollModuleResult
 	})
-	local UseResult6 = ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult29 (copy), UseBindingResult2 (copy), FFlagBuildExperienceInGameShellComposer (upval), UseRefResult3 (ref), UseResult23 (copy)
-		UseRefResult29.current = Current
+	local UseResult10 = ReactModule.useCallback(function(Current)
+		-- upvalues: UseRefResult7 (copy), UseBindingResult2 (copy), FFlagBuildExperienceInGameShellComposer (upval), v9 (ref), UseResult4 (copy)
+		UseRefResult7.current = Current
 		UseBindingResult2(Current)
 		
-		if FFlagBuildExperienceInGameShellComposer and UseRefResult3 ~= nil and UseRefResult3.current ~= nil then
-			UseRefResult3.current(Current)
+		if FFlagBuildExperienceInGameShellComposer and v9 ~= nil and v9.current ~= nil then
+			v9.current(Current)
 		end
-		UseResult23(nil)
-	end, { UseBindingResult2, UseResult23 })
-	local UseResult7 = if BuildAppStorageKeyEngineFeature then ReactModule.useCallback(function()
-		-- upvalues: UseRefResult6 (copy)
-		if UseRefResult6.current ~= nil then
-			task.cancel(UseRefResult6.current)
-			UseRefResult6.current = nil
+		UseResult4(nil)
+	end, { UseBindingResult2, UseResult4 })
+	local UseResult11 = if BuildAppStorageKeyEngineFeature then ReactModule.useCallback(function()
+		-- upvalues: UseRefResult17 (copy)
+		if UseRefResult17.current ~= nil then
+			task.cancel(UseRefResult17.current)
+			UseRefResult17.current = nil
 		end
 	end, {}) else nil
-	local UseResult8 = if FFlagBuildExperienceNewGameChatDraftModule then ReactModule.useCallback(function()
-		-- upvalues: UseRefResult7 (copy), UseRefResult9 (ref), GetNewGameChatDraftKeyModule (upval)
-		local Current = UseRefResult7.current
+	local UseResult12 = if FFlagBuildExperienceNewGameChatDraftModule then ReactModule.useCallback(function()
+		-- upvalues: UseRefResult18 (copy), UseRefResult20 (ref), GetNewGameChatDraftKeyModule (upval)
+		local Current = UseRefResult18.current
 		
-		return if Current == nil or Current == "" then if UseRefResult9.current then GetNewGameChatDraftKeyModule() else nil else Current
+		return if Current == nil or Current == "" then if UseRefResult20.current then GetNewGameChatDraftKeyModule() else nil else Current
 	end, {}) else nil
-	local UseResult9 = if BuildAppStorageKeyEngineFeature then ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult4 (copy), UseResult7 (copy), FFlagBuildExperienceNewGameChatDraftModule (upval), UseResult8 (copy), UseRefResult7 (copy), UseRefResult6 (copy), BuildAppStorageModule (upval)
-		UseRefResult4.current = Current
-		UseResult7()
-		local UseResultResult = if FFlagBuildExperienceNewGameChatDraftModule then UseResult8() else UseRefResult7.current
+	local UseResult13 = if BuildAppStorageKeyEngineFeature then ReactModule.useCallback(function(Current)
+		-- upvalues: UseRefResult15 (copy), UseResult11 (copy), FFlagBuildExperienceNewGameChatDraftModule (upval), UseResult12 (copy), UseRefResult18 (copy), UseRefResult17 (copy), BuildAppStorageModule (upval)
+		UseRefResult15.current = Current
+		UseResult11()
+		local UseResultResult = if FFlagBuildExperienceNewGameChatDraftModule then UseResult12() else UseRefResult18.current
 		
 		if UseResultResult ~= nil and UseResultResult ~= "" then
-			UseRefResult6.current = task.delay(0.5, function()
-				-- upvalues: UseRefResult6 (upval), BuildAppStorageModule (upval), UseResultResult (copy), Current (copy)
-				UseRefResult6.current = nil
+			UseRefResult17.current = task.delay(0.5, function()
+				-- upvalues: UseRefResult17 (upval), BuildAppStorageModule (upval), UseResultResult (copy), Current (copy)
+				UseRefResult17.current = nil
 				BuildAppStorageModule.setChatDraft(UseResultResult, Current)
 			end)
 			
 			return
 		end
-	end, { UseResult7, UseResult8 }) else nil
-	local UseResult10 = if BuildAppStorageKeyEngineFeature then ReactModule.useCallback(function(Current)
-		-- upvalues: FFlagBuildExperienceNewGameChatDraftModule (upval), UseResult8 (copy), UseRefResult7 (copy), UseRefResult4 (copy), UseResult7 (copy), BuildAppStorageModule (upval)
-		local UseResultResult = if FFlagBuildExperienceNewGameChatDraftModule then UseResult8() else UseRefResult7.current
+	end, { UseResult11, UseResult12 }) else nil
+	local UseResult14 = if BuildAppStorageKeyEngineFeature then ReactModule.useCallback(function(Current)
+		-- upvalues: FFlagBuildExperienceNewGameChatDraftModule (upval), UseResult12 (copy), UseRefResult18 (copy), UseRefResult15 (copy), UseResult11 (copy), BuildAppStorageModule (upval)
+		local UseResultResult = if FFlagBuildExperienceNewGameChatDraftModule then UseResult12() else UseRefResult18.current
 		
 		if UseResultResult ~= nil and UseResultResult ~= "" then
-			UseRefResult4.current = Current
-			UseResult7()
+			UseRefResult15.current = Current
+			UseResult11()
 			BuildAppStorageModule.setChatDraft(UseResultResult, Current)
 			
 			return
 		end
-	end, { UseResult7, UseResult8 }) else nil
-	local UseResult11 = if BuildAppStorageKeyEngineFeature then ReactModule.useCallback(function(Current, p2)
-		-- upvalues: FFlagBuildExperienceNewGameChatDraftModule (upval), UseRefResult9 (ref), GetNewGameChatDraftKeyModule (upval), BuildAppStorageModule (upval), UseRefResult4 (copy), UseResult7 (copy)
-		local NewGameChatDraftKeyModule = if FFlagBuildExperienceNewGameChatDraftModule and UseRefResult9.current then GetNewGameChatDraftKeyModule() else nil
+	end, { UseResult11, UseResult12 }) else nil
+	local UseResult15 = if BuildAppStorageKeyEngineFeature then ReactModule.useCallback(function(Current, p2)
+		-- upvalues: FFlagBuildExperienceNewGameChatDraftModule (upval), UseRefResult20 (ref), GetNewGameChatDraftKeyModule (upval), BuildAppStorageModule (upval), UseRefResult15 (copy), UseResult11 (copy)
+		local NewGameChatDraftKeyModule = if FFlagBuildExperienceNewGameChatDraftModule and UseRefResult20.current then GetNewGameChatDraftKeyModule() else nil
 		
 		if NewGameChatDraftKeyModule ~= nil then
 			BuildAppStorageModule.setChatDraft(NewGameChatDraftKeyModule, "")
 		end
-		if p2 ~= nil and p2 ~= "" and UseRefResult4.current == Current then
-			UseRefResult4.current = ""
-			UseResult7()
+		if p2 ~= nil and p2 ~= "" and UseRefResult15.current == Current then
+			UseRefResult15.current = ""
+			UseResult11()
 			BuildAppStorageModule.setChatDraft(p2, "")
 			
 			return
 		end
-	end, { UseResult7 }) else nil
-	local UseResult12 = ReactModule.useCallback(function(Current)
-		-- upvalues: UseResult6 (copy), BuildAppStorageKeyEngineFeature (upval), FFlagBuildExperiencePrefillSkipsDraftPersistModule (upval), UseRefResult5 (copy), UseResult9 (copy)
-		UseResult6(Current)
+	end, { UseResult11 }) else nil
+	local UseResult16 = ReactModule.useCallback(function(Current)
+		-- upvalues: UseResult10 (copy), BuildAppStorageKeyEngineFeature (upval), FFlagBuildExperiencePrefillSkipsDraftPersistModule (upval), UseRefResult16 (copy), UseResult13 (copy)
+		UseResult10(Current)
 		
 		if BuildAppStorageKeyEngineFeature then
 			if FFlagBuildExperiencePrefillSkipsDraftPersistModule then
-				local Current1 = UseRefResult5.current
+				local Current1 = UseRefResult16.current
 				
 				if Current1 ~= nil and Current == Current1 then return end
-				UseRefResult5.current = nil
+				UseRefResult16.current = nil
 			end
-			UseResult9(Current)
+			UseResult13(Current)
 		end
-	end, { UseResult6, UseResult9 })
-	local UseResult13 = if FFlagBuildExperiencePrefillSkipsDraftPersistModule and BuildAppStorageKeyEngineFeature then ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult5 (copy), UseResult6 (copy)
-		UseRefResult5.current = Current
-		UseResult6(Current)
-	end, { UseResult6 }) else UseResult12
+	end, { UseResult10, UseResult13 })
+	local UseResult17 = if FFlagBuildExperiencePrefillSkipsDraftPersistModule and BuildAppStorageKeyEngineFeature then ReactModule.useCallback(function(Current)
+		-- upvalues: UseRefResult16 (copy), UseResult10 (copy)
+		UseRefResult16.current = Current
+		UseResult10(Current)
+	end, { UseResult10 }) else UseResult16
 	
 	if FFlagBuildExperienceNewGameChatDraftModule and BuildAppStorageKeyEngineFeature then
 		ReactModule.useEffect(function()
-			-- upvalues: NoUniverseId (copy), CasSessionId (copy), GetNewGameChatDraftKeyModule (upval), BuildAppStorageModule (upval), UseRefResult29 (copy), UseRefResult4 (copy), UseResult6 (copy)
+			-- upvalues: NoUniverseId (copy), CasSessionId (copy), GetNewGameChatDraftKeyModule (upval), BuildAppStorageModule (upval), UseRefResult7 (copy), UseRefResult15 (copy), UseResult10 (copy)
 			if not NoUniverseId or CasSessionId ~= nil and CasSessionId ~= "" then return end
 			local NewGameChatDraftKeyModule = GetNewGameChatDraftKeyModule()
 			
 			if NewGameChatDraftKeyModule == nil then return end
 			local ChatDraft = BuildAppStorageModule.getChatDraft(NewGameChatDraftKeyModule) or ""
 			
-			if ChatDraft ~= "" and UseRefResult29.current == "" then
-				UseRefResult4.current = ChatDraft
-				UseResult6(ChatDraft)
+			if ChatDraft ~= "" and UseRefResult7.current == "" then
+				UseRefResult15.current = ChatDraft
+				UseResult10(ChatDraft)
 			end
-		end, { NoUniverseId, CasSessionId, UseResult6 })
+		end, { NoUniverseId, CasSessionId, UseResult10 })
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: BuildAppStorageKeyEngineFeature (upval), CasSessionId (copy), UseRefResult8 (copy), UseResult7 (copy), FFlagBuildExperiencePrefillSkipsDraftPersistModule (upval), UseRefResult29 (copy), UseRefResult5 (copy), UseRefResult4 (copy), BuildAppStorageModule (upval), UseResult6 (copy), UseRefResult6 (copy)
+		-- upvalues: BuildAppStorageKeyEngineFeature (upval), CasSessionId (copy), UseRefResult19 (copy), UseResult11 (copy), FFlagBuildExperiencePrefillSkipsDraftPersistModule (upval), UseRefResult7 (copy), UseRefResult16 (copy), UseRefResult15 (copy), BuildAppStorageModule (upval), UseResult10 (copy), UseRefResult17 (copy)
 		if not BuildAppStorageKeyEngineFeature then return end
 		if CasSessionId == nil or CasSessionId == "" then return end
-		local Current = UseRefResult8.current
-		UseRefResult8.current = CasSessionId
-		UseResult7()
+		local Current = UseRefResult19.current
+		UseRefResult19.current = CasSessionId
+		UseResult11()
 		
-		if FFlagBuildExperiencePrefillSkipsDraftPersistModule and Current == nil and UseRefResult29.current ~= "" and UseRefResult29.current == UseRefResult5.current then
-			UseRefResult4.current = BuildAppStorageModule.getChatDraft(CasSessionId) or ""
-		elseif Current == nil and UseRefResult29.current ~= "" then
-			UseRefResult4.current = UseRefResult29.current
-			BuildAppStorageModule.setChatDraft(CasSessionId, UseRefResult29.current)
+		if FFlagBuildExperiencePrefillSkipsDraftPersistModule and Current == nil and UseRefResult7.current ~= "" and UseRefResult7.current == UseRefResult16.current then
+			UseRefResult15.current = BuildAppStorageModule.getChatDraft(CasSessionId) or ""
+		elseif Current == nil and UseRefResult7.current ~= "" then
+			UseRefResult15.current = UseRefResult7.current
+			BuildAppStorageModule.setChatDraft(CasSessionId, UseRefResult7.current)
 		else
 			local ChatDraft = BuildAppStorageModule.getChatDraft(CasSessionId) or ""
-			UseRefResult4.current = ChatDraft
-			UseResult6(ChatDraft)
+			UseRefResult15.current = ChatDraft
+			UseResult10(ChatDraft)
 		end
 		return function()
-			-- upvalues: UseRefResult6 (upval), UseResult7 (upval), BuildAppStorageModule (upval), CasSessionId (upval), UseRefResult4 (upval)
-			local HasCurrent = UseRefResult6.current ~= nil
-			UseResult7()
+			-- upvalues: UseRefResult17 (upval), UseResult11 (upval), BuildAppStorageModule (upval), CasSessionId (upval), UseRefResult15 (upval)
+			local HasCurrent = UseRefResult17.current ~= nil
+			UseResult11()
 			
 			if HasCurrent then
-				BuildAppStorageModule.setChatDraft(CasSessionId, UseRefResult4.current)
+				BuildAppStorageModule.setChatDraft(CasSessionId, UseRefResult15.current)
 			end
 		end
 	end, {
 		CasSessionId,
-		UseResult7,
-		UseResult6,
+		UseResult11,
+		UseResult10,
 		if FFlagBuildExperienceModelPickerModule then UseMemoResult else nil
 	})
-	local UseRefResult30 = if FFlagBuildChatAttachTextFilesModule then ReactModule.useRef({}) else nil
+	local UseRefResult10 = if FFlagBuildChatAttachTextFilesModule then ReactModule.useRef({}) else nil
 	
 	if FFlagBuildChatAttachTextFilesModule then
 		ReactModule.useEffect(function()
-			-- upvalues: UseRefResult30 (copy)
+			-- upvalues: UseRefResult10 (copy)
 			return function()
-				-- upvalues: UseRefResult30 (upval)
-				for _, value in UseRefResult30.current do
+				-- upvalues: UseRefResult10 (upval)
+				for _, value in UseRefResult10.current do
 					value:Destroy()
 				end
-				table.clear(UseRefResult30.current)
+				table.clear(UseRefResult10.current)
 			end
 		end, {})
 	end
 	local function cancelRemovedTextFileLoads(Current)
-		-- upvalues: UseRefResult30 (copy), ChatTypesModule (upval)
-		local Current1 = UseRefResult30.current
+		-- upvalues: UseRefResult10 (copy), ChatTypesModule (upval)
+		local Current1 = UseRefResult10.current
 		
 		if next(Current1) == nil then return end
 		local t = {}
@@ -1160,21 +1174,21 @@ return function(p1)
 	end
 	
 	local function commitComposerResourceAttachments(Current, p2)
-		-- upvalues: FFlagBuildChatAttachTextFilesModule (upval), cancelRemovedTextFileLoads (copy), UseRefResult14 (copy), UseStateResult2_3 (copy), UseResult23 (copy)
+		-- upvalues: FFlagBuildChatAttachTextFilesModule (upval), cancelRemovedTextFileLoads (copy), UseRefResult25 (copy), UseStateResult2_9 (copy), UseResult4 (copy)
 		if FFlagBuildChatAttachTextFilesModule then
 			cancelRemovedTextFileLoads(Current)
 		end
-		UseRefResult14.current = Current
-		UseStateResult2_3(Current)
+		UseRefResult25.current = Current
+		UseStateResult2_9(Current)
 		
 		if not FFlagBuildChatAttachTextFilesModule or not p2 then
-			UseResult23(nil)
+			UseResult4(nil)
 		end
 	end
 	
 	local function findComposerResourceAttachmentIndexByUri(ResourceAttachmentUri)
-		-- upvalues: UseRefResult14 (copy), ChatTypesModule (upval)
-		for i, value in UseRefResult14.current do
+		-- upvalues: UseRefResult25 (copy), ChatTypesModule (upval)
+		for i, value in UseRefResult25.current do
 			if ChatTypesModule.getResourceAttachmentUri(value) == ResourceAttachmentUri then
 				return i
 			end
@@ -1183,29 +1197,29 @@ return function(p1)
 	end
 	
 	local function addComposerResourceAttachment(p2)
-		-- upvalues: UseRefResult14 (copy), FFlagBuildChatAttachTextFilesModule (upval), cancelRemovedTextFileLoads (copy), UseStateResult2_3 (copy), UseResult23 (copy)
-		local Copy = table.clone(UseRefResult14.current)
+		-- upvalues: UseRefResult25 (copy), FFlagBuildChatAttachTextFilesModule (upval), cancelRemovedTextFileLoads (copy), UseStateResult2_9 (copy), UseResult4 (copy)
+		local Copy = table.clone(UseRefResult25.current)
 		table.insert(Copy, p2)
 		
 		if FFlagBuildChatAttachTextFilesModule then
 			cancelRemovedTextFileLoads(Copy)
 		end
-		UseRefResult14.current = Copy
-		UseStateResult2_3(Copy)
-		UseResult23(nil)
+		UseRefResult25.current = Copy
+		UseStateResult2_9(Copy)
+		UseResult4(nil)
 	end
 	
-	local UseResult26 = if FFlagBuildChatPasteAsAttachmentModule then ReactModule.useCallback(addComposerResourceAttachment, {}) else nil
+	local UseResult18 = if FFlagBuildChatPasteAsAttachmentModule then ReactModule.useCallback(addComposerResourceAttachment, {}) else nil
 	
 	local function loadComposerTextFile(Uri, CurrentEntry)
-		-- upvalues: ReadTextFileAsyncModule (upval), UseRefResult30 (copy), UseRefResult14 (copy), PickedTextFileAttachmentModule (upval), FFlagBuildChatAttachTextFilesModule (upval), cancelRemovedTextFileLoads (copy), UseStateResult2_3 (copy), UseResult23 (copy)
+		-- upvalues: ReadTextFileAsyncModule (upval), UseRefResult10 (copy), UseRefResult25 (copy), PickedTextFileAttachmentModule (upval), FFlagBuildChatAttachTextFilesModule (upval), cancelRemovedTextFileLoads (copy), UseStateResult2_9 (copy), UseResult4 (copy)
 		local TextFileAsyncModule = ReadTextFileAsyncModule(CurrentEntry)
 		
-		if UseRefResult30.current[Uri] ~= CurrentEntry then return end
-		UseRefResult30.current[Uri] = nil
+		if UseRefResult10.current[Uri] ~= CurrentEntry then return end
+		UseRefResult10.current[Uri] = nil
 		local MimeType = CurrentEntry:GetMimeType()
 		CurrentEntry:Destroy()
-		local Copy = table.clone(UseRefResult14.current)
+		local Copy = table.clone(UseRefResult25.current)
 		
 		for i, value in Copy do
 			if value.type == "resource" and value.resource.uri == Uri then
@@ -1214,11 +1228,11 @@ return function(p1)
 				if FFlagBuildChatAttachTextFilesModule then
 					cancelRemovedTextFileLoads(Copy)
 				end
-				UseRefResult14.current = Copy
-				UseStateResult2_3(Copy)
+				UseRefResult25.current = Copy
+				UseStateResult2_9(Copy)
 				
 				if not FFlagBuildChatAttachTextFilesModule then
-					UseResult23(nil)
+					UseResult4(nil)
 					break
 				end
 				break
@@ -1227,8 +1241,8 @@ return function(p1)
 	end
 	
 	local function addComposerPickedTextFiles(List)
-		-- upvalues: UseRefResult14 (copy), GetRemainingResourceAttachmentsModule (upval), PickedTextFileAttachmentModule (upval), UseRefResult30 (copy), FFlagBuildChatAttachTextFilesModule (upval), cancelRemovedTextFileLoads (copy), UseStateResult2_3 (copy), UseResult23 (copy), loadComposerTextFile (copy)
-		local Copy = table.clone(UseRefResult14.current)
+		-- upvalues: UseRefResult25 (copy), GetRemainingResourceAttachmentsModule (upval), PickedTextFileAttachmentModule (upval), UseRefResult10 (copy), FFlagBuildChatAttachTextFilesModule (upval), cancelRemovedTextFileLoads (copy), UseStateResult2_9 (copy), UseResult4 (copy), loadComposerTextFile (copy)
+		local Copy = table.clone(UseRefResult25.current)
 		local RemainingResourceAttachmentsModule = GetRemainingResourceAttachmentsModule(Copy)
 		local List1 = {}
 		
@@ -1237,7 +1251,7 @@ return function(p1)
 				value:Destroy()
 			else
 				local Loading = PickedTextFileAttachmentModule.createLoading(value:GetName())
-				UseRefResult30.current[Loading.resource.uri] = value
+				UseRefResult10.current[Loading.resource.uri] = value
 				table.insert(Copy, Loading)
 				table.insert(List1, Loading.resource.uri)
 			end
@@ -1246,74 +1260,74 @@ return function(p1)
 		if FFlagBuildChatAttachTextFilesModule then
 			cancelRemovedTextFileLoads(Copy)
 		end
-		UseRefResult14.current = Copy
-		UseStateResult2_3(Copy)
-		UseResult23(nil)
+		UseRefResult25.current = Copy
+		UseStateResult2_9(Copy)
+		UseResult4(nil)
 		
 		for _, value1 in List1 do
-			task.spawn(loadComposerTextFile, value1, UseRefResult30.current[value1])
+			task.spawn(loadComposerTextFile, value1, UseRefResult10.current[value1])
 		end
 	end
 	
-	local UseResult27 = if FFlagBuildChatAttachTextFilesModule then ReactModule.useCallback(addComposerPickedTextFiles, {}) else nil
+	local UseResult19 = if FFlagBuildChatAttachTextFilesModule then ReactModule.useCallback(addComposerPickedTextFiles, {}) else nil
 	
 	local function removeComposerResourceAttachmentAtIndex(Index)
-		-- upvalues: UseRefResult14 (copy), FFlagBuildChatAttachTextFilesModule (upval), cancelRemovedTextFileLoads (copy), UseStateResult2_3 (copy), UseResult23 (copy)
-		local Copy = table.clone(UseRefResult14.current)
+		-- upvalues: UseRefResult25 (copy), FFlagBuildChatAttachTextFilesModule (upval), cancelRemovedTextFileLoads (copy), UseStateResult2_9 (copy), UseResult4 (copy)
+		local Copy = table.clone(UseRefResult25.current)
 		table.remove(Copy, Index)
 		
 		if FFlagBuildChatAttachTextFilesModule then
 			cancelRemovedTextFileLoads(Copy)
 		end
-		UseRefResult14.current = Copy
-		UseStateResult2_3(Copy)
-		UseResult23(nil)
+		UseRefResult25.current = Copy
+		UseStateResult2_9(Copy)
+		UseResult4(nil)
 	end
 	
 	local function clearComposerResourceAttachments()
-		-- upvalues: FFlagBuildChatAttachTextFilesModule (upval), cancelRemovedTextFileLoads (copy), UseRefResult14 (copy), UseStateResult2_3 (copy), UseResult23 (copy)
+		-- upvalues: FFlagBuildChatAttachTextFilesModule (upval), cancelRemovedTextFileLoads (copy), UseRefResult25 (copy), UseStateResult2_9 (copy), UseResult4 (copy)
 		local Current = {}
 		
 		if FFlagBuildChatAttachTextFilesModule then
 			cancelRemovedTextFileLoads(Current)
 		end
-		UseRefResult14.current = Current
-		UseStateResult2_3(Current)
-		UseResult23(nil)
+		UseRefResult25.current = Current
+		UseStateResult2_9(Current)
+		UseResult4(nil)
 	end
 	
-	local UseRefResult31 = ReactModule.useRef(commitComposerResourceAttachments)
-	UseRefResult31.current = commitComposerResourceAttachments
+	local UseRefResult29 = ReactModule.useRef(commitComposerResourceAttachments)
+	UseRefResult29.current = commitComposerResourceAttachments
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: UseRefResult15 (copy), p1 (copy), UseRefResult31 (copy)
-		local Current = UseRefResult15.current
+		-- upvalues: UseRefResult26 (copy), p1 (copy), UseRefResult29 (copy)
+		local Current = UseRefResult26.current
 		
 		if Current.universeId ~= p1.universeId or Current.placeId ~= p1.placeId then
-			UseRefResult31.current({})
+			UseRefResult29.current({})
 		end
-		UseRefResult15.current = { universeId = p1.universeId, placeId = p1.placeId }
+		UseRefResult26.current = { universeId = p1.universeId, placeId = p1.placeId }
 	end, { p1.universeId, p1.placeId })
-	local UseRefResult32 = if FFlagBuildChatAttachPhotosModule then ReactModule.useRef({}) else nil
-	local UseRefResult33 = if FFlagBuildChatAttachPhotosModule then ReactModule.useRef(UseMemoResult) else nil
+	local UseRefResult30 = if FFlagBuildChatAttachPhotosModule then ReactModule.useRef({}) else nil
+	local UseRefResult31 = if FFlagBuildChatAttachPhotosModule then ReactModule.useRef(UseMemoResult) else nil
 	
 	if FFlagBuildChatAttachPhotosModule then
-		UseRefResult33.current = UseMemoResult
+		UseRefResult31.current = UseMemoResult
 	end
 	if FFlagBuildChatAttachPhotosModule then
 		ReactModule.useEffect(function()
-			-- upvalues: UseRefResult32 (copy)
+			-- upvalues: UseRefResult30 (copy)
 			return function()
-				-- upvalues: UseRefResult32 (upval)
-				for _, value in UseRefResult32.current do
+				-- upvalues: UseRefResult30 (upval)
+				for _, value in UseRefResult30.current do
 					value.cancel()
 				end
-				table.clear(UseRefResult32.current)
+				table.clear(UseRefResult30.current)
 			end
 		end, {})
 	end
 	local function cancelRemovedPickedImageUploads(Current)
-		-- upvalues: UseRefResult32 (copy)
-		local Current1 = UseRefResult32.current
+		-- upvalues: UseRefResult30 (copy)
+		local Current1 = UseRefResult30.current
 		
 		if next(Current1) == nil then return end
 		local t = {}
@@ -1332,12 +1346,12 @@ return function(p1)
 	end
 	
 	local function _(Current)
-		-- upvalues: FFlagBuildChatAttachPhotosModule (upval), cancelRemovedPickedImageUploads (copy), UseRefResult13 (copy), UseStateResult2_2 (copy)
+		-- upvalues: FFlagBuildChatAttachPhotosModule (upval), cancelRemovedPickedImageUploads (copy), UseRefResult24 (copy), UseStateResult2_8 (copy)
 		if FFlagBuildChatAttachPhotosModule then
 			cancelRemovedPickedImageUploads(Current)
 		end
-		UseRefResult13.current = Current
-		UseStateResult2_2(Current)
+		UseRefResult24.current = Current
+		UseStateResult2_8(Current)
 	end
 	
 	local _ = function(List): boolean
@@ -1351,8 +1365,8 @@ return function(p1)
 	end
 	
 	local function updateComposerImage(Capture, Callback)
-		-- upvalues: UseRefResult13 (copy), FFlagBuildChatAttachPhotosModule (upval), cancelRemovedPickedImageUploads (copy), UseStateResult2_2 (copy)
-		local Current = UseRefResult13.current
+		-- upvalues: UseRefResult24 (copy), FFlagBuildChatAttachPhotosModule (upval), cancelRemovedPickedImageUploads (copy), UseStateResult2_8 (copy)
+		local Current = UseRefResult24.current
 		local Copy = table.clone(Current)
 		
 		for i, value in Current do
@@ -1362,8 +1376,8 @@ return function(p1)
 				if FFlagBuildChatAttachPhotosModule then
 					cancelRemovedPickedImageUploads(Copy)
 				end
-				UseRefResult13.current = Copy
-				UseStateResult2_2(Copy)
+				UseRefResult24.current = Copy
+				UseStateResult2_8(Copy)
 				
 				return Copy
 			end
@@ -1372,8 +1386,8 @@ return function(p1)
 	end
 	
 	local function updateComposerPickedImage(Id, Callback)
-		-- upvalues: UseRefResult13 (copy), FFlagBuildChatAttachPhotosModule (upval), cancelRemovedPickedImageUploads (copy), UseStateResult2_2 (copy)
-		local Copy = table.clone(UseRefResult13.current)
+		-- upvalues: UseRefResult24 (copy), FFlagBuildChatAttachPhotosModule (upval), cancelRemovedPickedImageUploads (copy), UseStateResult2_8 (copy)
+		local Copy = table.clone(UseRefResult24.current)
 		
 		for i, value in Copy do
 			if value.id == Id then
@@ -1382,16 +1396,16 @@ return function(p1)
 				if FFlagBuildChatAttachPhotosModule then
 					cancelRemovedPickedImageUploads(Copy)
 				end
-				UseRefResult13.current = Copy
-				UseStateResult2_2(Copy)
+				UseRefResult24.current = Copy
+				UseStateResult2_8(Copy)
 				break
 			end
 		end
 	end
 	
 	local function reportPickedImageUpload(Error1, Durations)
-		-- upvalues: UseRefResult33 (copy), ReportPickedImageUploadFinishedModule (upval)
-		local Current = UseRefResult33.current
+		-- upvalues: UseRefResult31 (copy), ReportPickedImageUploadFinishedModule (upval)
+		local Current = UseRefResult31.current
 		ReportPickedImageUploadFinishedModule({
 			universeId = if Current == nil then nil else Current.universeId,
 			placeId = if Current == nil then nil else Current.placeId,
@@ -1413,10 +1427,10 @@ return function(p1)
 	end
 	
 	local function beginComposerImageUpload(Capture)
-		-- upvalues: UseRefResult12 (copy), UseRefResult11 (copy), updateComposerImage (copy), FFlagBuildChatCaptureUploadConsistencyModule (upval), FFlagBuildChatAttachPhotosModule (upval), UseResult23 (copy), UploadCaptureAsyncModule (upval), FormatResult1 (copy)
-		UseRefResult12.current += 1
-		local Current = UseRefResult12.current
-		UseRefResult11.current[Capture] = Current
+		-- upvalues: UseRefResult23 (copy), UseRefResult22 (copy), updateComposerImage (copy), FFlagBuildChatCaptureUploadConsistencyModule (upval), FFlagBuildChatAttachPhotosModule (upval), UseResult4 (copy), UploadCaptureAsyncModule (upval), FormatResult1 (copy)
+		UseRefResult23.current += 1
+		local Current = UseRefResult23.current
+		UseRefResult22.current[Capture] = Current
 		local UpdateComposerImageResult = updateComposerImage(Capture, function(Tbl)
 			local Copy = table.clone(Tbl)
 			Copy.uri = nil
@@ -1437,9 +1451,9 @@ return function(p1)
 			end
 			if Flag then
 				UploadCaptureAsyncModule(Capture):andThen(function(Result)
-					-- upvalues: UseRefResult11 (upval), Capture (copy), Current (copy), updateComposerImage (upval), FFlagBuildChatCaptureUploadConsistencyModule (upval), FFlagBuildChatAttachPhotosModule (upval), UseResult23 (upval)
-					if UseRefResult11.current[Capture] ~= Current then return end
-					UseRefResult11.current[Capture] = nil
+					-- upvalues: UseRefResult22 (upval), Capture (copy), Current (copy), updateComposerImage (upval), FFlagBuildChatCaptureUploadConsistencyModule (upval), FFlagBuildChatAttachPhotosModule (upval), UseResult4 (upval)
+					if UseRefResult22.current[Capture] ~= Current then return end
+					UseRefResult22.current[Capture] = nil
 					local UpdateComposerImageResult = updateComposerImage(Capture, function(Tbl)
 						-- upvalues: Result (copy)
 						local Copy = table.clone(Tbl)
@@ -1460,13 +1474,13 @@ return function(p1)
 							end
 						end
 						if not Flag then
-							UseResult23(nil)
+							UseResult4(nil)
 						end
 					end
 				end):catch(function(Err)
-					-- upvalues: UseRefResult11 (upval), Capture (copy), Current (copy), updateComposerImage (upval), FFlagBuildChatCaptureUploadConsistencyModule (upval), UseResult23 (upval), FormatResult1 (upval)
-					if UseRefResult11.current[Capture] ~= Current then return end
-					UseRefResult11.current[Capture] = nil
+					-- upvalues: UseRefResult22 (upval), Capture (copy), Current (copy), updateComposerImage (upval), FFlagBuildChatCaptureUploadConsistencyModule (upval), UseResult4 (upval), FormatResult1 (upval)
+					if UseRefResult22.current[Capture] ~= Current then return end
+					UseRefResult22.current[Capture] = nil
 					updateComposerImage(Capture, function(Tbl)
 						-- upvalues: Err (copy)
 						local Copy = table.clone(Tbl)
@@ -1478,65 +1492,65 @@ return function(p1)
 					end)
 					
 					if not FFlagBuildChatCaptureUploadConsistencyModule then
-						UseResult23(FormatResult1)
+						UseResult4(FormatResult1)
 					end
 				end)
 				
 				return
 			end
 		end
-		UseResult23(nil)
+		UseResult4(nil)
 	end
 	
 	local function setComposerImages(p2)
-		-- upvalues: UseRefResult13 (copy), ChatConstantsModule (upval), FFlagBuildChatCaptureUploadConsistencyModule (upval), FFlagBuildChatAttachPhotosModule (upval), UseRefResult11 (copy), cancelRemovedPickedImageUploads (copy), UseStateResult2_2 (copy), UseResult23 (copy), beginComposerImageUpload (copy)
-		local Current = UseRefResult13.current
+		-- upvalues: UseRefResult24 (copy), ChatConstantsModule (upval), FFlagBuildChatCaptureUploadConsistencyModule (upval), FFlagBuildChatAttachPhotosModule (upval), UseRefResult22 (copy), cancelRemovedPickedImageUploads (copy), UseStateResult2_8 (copy), UseResult4 (copy), beginComposerImageUpload (copy)
+		local Current = UseRefResult24.current
 		local Current1 = {}
 		local Captures = {}
-		local v9 = nil
-		local Tbl = nil
 		local v10 = nil
+		local Tbl = nil
+		local v11 = nil
 		
 		for i = 1, math.min(#p2, ChatConstantsModule.MAX_IMAGE_ATTACHMENTS) do
-			local v11 = p2[i]
-			Tbl = v11
+			local v12 = p2[i]
+			Tbl = v12
 			
 			if FFlagBuildChatCaptureUploadConsistencyModule then
-				if v11.capture ~= nil then
-					v10 = nil
+				if v12.capture ~= nil then
+					v11 = nil
 					
 					for _, value in Current do
-						if value.capture == v11.capture then
-							v10 = value
+						if value.capture == v12.capture then
+							v11 = value
 							break
 						end
 					end
-					if v10 ~= nil then
-						Tbl = v10
-					elseif v11.uri == nil and v11.uploadStatus ~= nil then
+					if v11 ~= nil then
+						Tbl = v11
+					elseif v12.uri == nil and v12.uploadStatus ~= nil then
 						continue
 					end
 				end
-			elseif v11.capture ~= nil and v11.uri == nil and v11.uploadStatus == nil then
+			elseif v12.capture ~= nil and v12.uri == nil and v12.uploadStatus == nil then
 				for _, value1 in Current do
-					if value1.capture == v11.capture then
+					if value1.capture == v12.capture then
 						Tbl = value1
 						break
 					end
 				end
 			end
-			if FFlagBuildChatAttachPhotosModule and v11.id ~= nil then
-				v9 = nil
+			if FFlagBuildChatAttachPhotosModule and v12.id ~= nil then
+				v10 = nil
 				
 				for _, value2 in Current do
-					if value2.id == v11.id then
-						v9 = value2
+					if value2.id == v12.id then
+						v10 = value2
 						break
 					end
 				end
-				if v9 ~= nil then
-					Tbl = v9
-				elseif v11.uri == nil then
+				if v10 ~= nil then
+					Tbl = v10
+				elseif v12.uri == nil then
 					continue
 				end
 			end
@@ -1563,14 +1577,14 @@ return function(p1)
 				end
 			end
 			if not Flag and value3.capture ~= nil then
-				UseRefResult11.current[value3.capture] = nil
+				UseRefResult22.current[value3.capture] = nil
 			end
 		end
 		if FFlagBuildChatAttachPhotosModule then
 			cancelRemovedPickedImageUploads(Current1)
 		end
-		UseRefResult13.current = Current1
-		UseStateResult2_2(Current1)
+		UseRefResult24.current = Current1
+		UseStateResult2_8(Current1)
 		
 		if not FFlagBuildChatCaptureUploadConsistencyModule then
 			local Flag1 = false
@@ -1588,14 +1602,14 @@ return function(p1)
 				return
 			end
 		end
-		UseResult23(nil)
+		UseResult4(nil)
 	end
 	
-	local UseRefResult34 = ReactModule.useRef(setComposerImages)
-	UseRefResult34.current = setComposerImages
+	local UseRefResult32 = ReactModule.useRef(setComposerImages)
+	UseRefResult32.current = setComposerImages
 	
 	local function addComposerPickedImages(List)
-		-- upvalues: GetPhotoAttachmentFlowModule (upval), UseRefResult13 (copy), GetRemainingImageAttachmentsModule (upval), PickedImageAttachmentModule (upval), FFlagBuildChatAttachPhotosModule (upval), cancelRemovedPickedImageUploads (copy), UseStateResult2_2 (copy), FFlagBuildChatCaptureUploadConsistencyModule (upval), UseResult23 (copy), UseRefResult32 (copy), StartPickedImageUploadModule (upval), onPickedImageUploadUpdate (copy)
+		-- upvalues: GetPhotoAttachmentFlowModule (upval), UseRefResult24 (copy), GetRemainingImageAttachmentsModule (upval), PickedImageAttachmentModule (upval), FFlagBuildChatAttachPhotosModule (upval), cancelRemovedPickedImageUploads (copy), UseStateResult2_8 (copy), FFlagBuildChatCaptureUploadConsistencyModule (upval), UseResult4 (copy), UseRefResult30 (copy), StartPickedImageUploadModule (upval), onPickedImageUploadUpdate (copy)
 		local PhotoAttachmentFlowModule = GetPhotoAttachmentFlowModule()
 		
 		if PhotoAttachmentFlowModule == nil then
@@ -1604,7 +1618,7 @@ return function(p1)
 			end
 			error("addComposerPickedImages needs a photo attachment flow")
 		end
-		local Copy = table.clone(UseRefResult13.current)
+		local Copy = table.clone(UseRefResult24.current)
 		local RemainingImageAttachmentsModule = GetRemainingImageAttachmentsModule(Copy)
 		local List1 = {}
 		
@@ -1621,8 +1635,8 @@ return function(p1)
 		if FFlagBuildChatAttachPhotosModule then
 			cancelRemovedPickedImageUploads(Copy)
 		end
-		UseRefResult13.current = Copy
-		UseStateResult2_2(Copy)
+		UseRefResult24.current = Copy
+		UseStateResult2_8(Copy)
 		
 		if not FFlagBuildChatCaptureUploadConsistencyModule then
 			local Flag = false
@@ -1636,7 +1650,7 @@ return function(p1)
 			if Flag then
 				for _, value2 in List1 do
 					local Id = value2.id
-					UseRefResult32.current[Id] = StartPickedImageUploadModule(value2.file, PhotoAttachmentFlowModule, function(p3)
+					UseRefResult30.current[Id] = StartPickedImageUploadModule(value2.file, PhotoAttachmentFlowModule, function(p3)
 						-- upvalues: onPickedImageUploadUpdate (upval), Id (copy)
 						onPickedImageUploadUpdate(Id, p3)
 					end)
@@ -1644,14 +1658,14 @@ return function(p1)
 				return
 			end
 		end
-		UseResult23(nil)
+		UseResult4(nil)
 	end
 	
-	local UseResult28 = if FFlagBuildChatAttachPhotosModule then ReactModule.useCallback(addComposerPickedImages, {}) else nil
+	local UseResult20 = if FFlagBuildChatAttachPhotosModule then ReactModule.useCallback(addComposerPickedImages, {}) else nil
 	
 	local _ = function(p3, p4)
-		-- upvalues: UseRefResult32 (copy), PickedImageAttachmentModule (upval), updateComposerPickedImage (copy)
-		local CurrentEntry = UseRefResult32.current[p3]
+		-- upvalues: UseRefResult30 (copy), PickedImageAttachmentModule (upval), updateComposerPickedImage (copy)
+		local CurrentEntry = UseRefResult30.current[p3]
 		
 		if CurrentEntry ~= nil and PickedImageAttachmentModule.canRetry(p4) then
 			updateComposerPickedImage(p3, PickedImageAttachmentModule.retry)
@@ -1662,12 +1676,12 @@ return function(p1)
 	end
 	
 	local function retryComposerImage(p3)
-		-- upvalues: UseRefResult13 (copy), FFlagBuildChatAttachPhotosModule (upval), UseRefResult32 (copy), PickedImageAttachmentModule (upval), updateComposerPickedImage (copy), beginComposerImageUpload (copy)
-		local CurrentEntry = UseRefResult13.current[p3]
+		-- upvalues: UseRefResult24 (copy), FFlagBuildChatAttachPhotosModule (upval), UseRefResult30 (copy), PickedImageAttachmentModule (upval), updateComposerPickedImage (copy), beginComposerImageUpload (copy)
+		local CurrentEntry = UseRefResult24.current[p3]
 		
 		if FFlagBuildChatAttachPhotosModule and CurrentEntry ~= nil and CurrentEntry.id ~= nil then
 			local Id = CurrentEntry.id
-			local CurrentEntry1 = UseRefResult32.current[Id]
+			local CurrentEntry1 = UseRefResult30.current[Id]
 			
 			if CurrentEntry1 ~= nil then
 				if not PickedImageAttachmentModule.canRetry(CurrentEntry) then return end
@@ -1683,8 +1697,8 @@ return function(p1)
 		end
 	end
 	
-	local HasPendingResourceAttachment = if FFlagBuildChatAttachTextFilesModule then ChatTypesModule.hasPendingResourceAttachment(UseStateResult6) else false
-	for _, value1 in UseStateResult5 do
+	local HasPendingResourceAttachment = if FFlagBuildChatAttachTextFilesModule then ChatTypesModule.hasPendingResourceAttachment(UseStateResult14) else false
+	for _, value1 in UseStateResult13 do
 		if value1.uri == nil or (value1.uploadStatus == "uploading" or value1.uploadStatus == "failed") then
 			HasPendingResourceAttachment = true
 			break
@@ -1694,45 +1708,45 @@ return function(p1)
 	local FIntBuildChatPhotoMaxFileBytesModule1 = nil
 	
 	if FFlagBuildChatAttachTextFilesModule then
-		for _, value2 in UseStateResult6 do
+		for _, value2 in UseStateResult14 do
 			if value2.type == "resource" and value2.loadError ~= nil then
 				LoadError = value2.loadError
 			end
 		end
 	end
 	if FFlagBuildChatAttachPhotosModule then
-		for _, value in UseStateResult5 do
+		for _, value in UseStateResult13 do
 			if value.loadError ~= nil then
 				LoadError = value.loadError
 				FIntBuildChatPhotoMaxFileBytesModule1 = FIntBuildChatPhotoMaxFileBytesModule
-			elseif FFlagBuildChatCaptureUploadConsistencyModule and value.capture ~= nil and value.uploadStatus == "failed" then
+			elseif FFlagBuildChatCaptureUploadConsistencyModule and (value.capture ~= nil and value.uploadStatus == "failed") then
 				LoadError = "UploadFailed"
 			end
 		end
 	end
 	local UseAttachmentLoadErrorTextModuleResult = if FFlagBuildChatAttachTextFilesModule or FFlagBuildChatAttachPhotosModule then UseAttachmentLoadErrorTextModule(LoadError, FIntBuildChatPhotoMaxFileBytesModule1) else nil
-	local UseResult25 = ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult24 (copy), UseRefResult23 (copy), UseMemoResult (copy), SessionId (ref), FFlagBuildExperienceAnswerFormModule (upval), UseRefResult22 (copy), UseRefResult29 (copy), UseResult12 (copy), CreatorAgentChatModule1 (upval), UseContextResult (copy), UseResult23 (copy)
+	local UseResult21 = ReactModule.useCallback(function(Current)
+		-- upvalues: UseRefResult13 (copy), UseRefResult12 (copy), UseMemoResult (copy), SessionId (ref), FFlagBuildExperienceAnswerFormModule (upval), UseRefResult11 (copy), UseRefResult7 (copy), UseResult16 (copy), CreatorAgentChatModule1 (upval), UseContextResult (copy), UseResult4 (copy)
 		return function(p3, p4)
-			-- upvalues: UseRefResult24 (upval), Current (copy), UseRefResult23 (upval), UseMemoResult (upval), SessionId (upval), FFlagBuildExperienceAnswerFormModule (upval), UseRefResult22 (upval), UseRefResult29 (upval), UseResult12 (upval), CreatorAgentChatModule1 (upval), UseContextResult (upval), UseResult23 (upval)
-			if UseRefResult24.current == Current then
-				local Current1 = UseRefResult23.current
+			-- upvalues: UseRefResult13 (upval), Current (copy), UseRefResult12 (upval), UseMemoResult (upval), SessionId (upval), FFlagBuildExperienceAnswerFormModule (upval), UseRefResult11 (upval), UseRefResult7 (upval), UseResult16 (upval), CreatorAgentChatModule1 (upval), UseContextResult (upval), UseResult4 (upval)
+			if UseRefResult13.current == Current then
+				local Current1 = UseRefResult12.current
 				local SessionId1 = SessionId
 				
 				if Current1 ~= nil and Current1.session == UseMemoResult and (SessionId1 == nil or SessionId1 == "" or (Current1.sessionId == SessionId1 or Current1.sessionId == nil and Current1.session.getCasSessionId() == SessionId1)) then
 					local HasNextEntry = false
 					
 					if FFlagBuildExperienceAnswerFormModule then
-						local Current2 = UseRefResult22.current
+						local Current2 = UseRefResult11.current
 						
 						if Current2 ~= nil then
 							HasNextEntry = next(Current2.getLocalToolActions(false).onAnswerSelectedByToolCallId) ~= nil
 						end
 					end
-					if p3 ~= nil and UseRefResult29.current == "" and not HasNextEntry then
-						UseResult12(p3)
+					if p3 ~= nil and UseRefResult7.current == "" and not HasNextEntry then
+						UseResult16(p3)
 					end
-					UseResult23((UseContextResult:Format((CreatorAgentChatModule1.getToolResultFailureComposerError(p4)))))
+					UseResult4((UseContextResult:Format((CreatorAgentChatModule1.getToolResultFailureComposerError(p4)))))
 					
 					return
 				end
@@ -1741,20 +1755,20 @@ return function(p1)
 	end, {
 		UseMemoResult,
 		SessionId,
-		UseResult12,
-		UseResult23,
+		UseResult16,
+		UseResult4,
 		UseContextResult
 	})
-	local UseStateResult8 = nil
-	local UseResult14 = p1.onPromptFailure
+	local FundingFailure = nil
+	local OnPromptFailureFunction = p1.onPromptFailure
 	
 	if FFlagBuildExperienceModelPickerModule then
-		local UseStateResult7, UseStateResult2_4 = ReactModule.useState(nil)
-		UseStateResult8 = if UseStateResult7 == nil or UseStateResult7.owner ~= UseMemoResult then nil else UseStateResult7
-		UseResult14 = ReactModule.useCallback(function(OutOfCredits, Reason)
-			-- upvalues: CreatorAgentChatModule (upval), UseStateResult2_4 (copy), UseMemoResult (copy), p1 (copy)
+		local UseStateResult15, UseStateResult2_10 = ReactModule.useState(nil)
+		FundingFailure = if UseStateResult15 == nil or UseStateResult15.owner ~= UseMemoResult then nil else UseStateResult15
+		OnPromptFailureFunction = ReactModule.useCallback(function(OutOfCredits, Reason)
+			-- upvalues: CreatorAgentChatModule (upval), UseStateResult2_10 (copy), UseMemoResult (copy), p1 (copy)
 			if OutOfCredits == CreatorAgentChatModule.ErrorCodes.OutOfCredits then
-				UseStateResult2_4(function(p3)
+				UseStateResult2_10(function(p3)
 					-- upvalues: Reason (copy), UseMemoResult (upval)
 					return {
 						count = if p3 then p3.count + 1 else 1,
@@ -1768,24 +1782,24 @@ return function(p1)
 			end
 		end, { UseMemoResult, p1.onPromptFailure })
 	end
-	local UseResult15 = ReactModule.useCallback(function(Current, p3, p4, p5, p6, Current1)
-		-- upvalues: UseRefResult24 (copy), FFlagBuildExperienceModelPickerModule (upval), v1 (ref), GetBuildCreatorCreditRefreshStoreModule (upval), UseResult21 (copy), UseRefResult27 (copy), UseStateResult2_6 (copy), UseResult14 (ref), UseResult2 (copy), UseRefResult34 (copy), UseRefResult31 (copy), UseResult12 (copy), CreatorAgentChatModule1 (upval), UseContextResult (copy), UseResult23 (copy), UseChatScrollModuleResult (copy), p1 (copy), SessionId (ref), UseSignalStateResult (ref), UseStateResult2 (copy)
-		if UseRefResult24.current ~= Current then return end
+	local UseResult22 = ReactModule.useCallback(function(Current, p3, p4, p5, p6, Current1)
+		-- upvalues: UseRefResult13 (copy), FFlagBuildExperienceModelPickerModule (upval), v1 (ref), GetBuildCreatorCreditRefreshStoreModule (upval), UseResult2 (copy), UseRefResult5 (copy), UseStateResult2_5 (copy), OnPromptFailureFunction (ref), UseResult6 (copy), UseRefResult32 (copy), UseRefResult29 (copy), UseResult16 (copy), CreatorAgentChatModule1 (upval), UseContextResult (copy), UseResult4 (copy), UseChatScrollModuleResult (copy), p1 (copy), SessionId (ref), UseSignalStateResult (ref), UseStateResult2 (copy)
+		if UseRefResult13.current ~= Current then return end
 		if FFlagBuildExperienceModelPickerModule and v1 ~= nil and not v1.current then
 			GetBuildCreatorCreditRefreshStoreModule(false).settled()
 			
 			return
 		end
-		UseResult21(nil)
-		UseRefResult27.current = nil
-		UseStateResult2_6(nil)
+		UseResult2(nil)
+		UseRefResult5.current = nil
+		UseStateResult2_5(nil)
 		
 		if FFlagBuildExperienceModelPickerModule then
 			GetBuildCreatorCreditRefreshStoreModule(false).settled()
 		end
 		if p3 == nil then
 			if Current1.placeId ~= nil then
-				UseResult2(Current1.placeId, "Completed")
+				UseResult6(Current1.placeId, "Completed")
 			end
 			UseChatScrollModuleResult.scrollToBottomAfterSend()
 			local CasSessionId = Current1.getCasSessionId()
@@ -1810,54 +1824,54 @@ return function(p1)
 					end
 				end
 				task.spawn(function()
-					-- upvalues: Current1 (copy), UseRefResult24 (upval), Current (copy)
+					-- upvalues: Current1 (copy), UseRefResult13 (upval), Current (copy)
 					Current1.refreshSession(function(): boolean
-						-- upvalues: UseRefResult24 (upval), Current (upval)
-						return UseRefResult24.current ~= Current
+						-- upvalues: UseRefResult13 (upval), Current (upval)
+						return UseRefResult13.current ~= Current
 					end)
 				end)
 			end
 			return
 		else
-			if UseResult14 ~= nil then
-				UseResult14(p3.errorCode, p3.outOfCreditsReason)
+			if OnPromptFailureFunction ~= nil then
+				OnPromptFailureFunction(p3.errorCode, p3.outOfCreditsReason)
 			end
 			if Current1.placeId ~= nil then
-				UseResult2(Current1.placeId, "Idle")
+				UseResult6(Current1.placeId, "Idle")
 			end
 			if p5 ~= nil then
-				UseRefResult34.current(p5)
+				UseRefResult32.current(p5)
 			end
 			if p6 ~= nil then
-				UseRefResult31.current(p6)
+				UseRefResult29.current(p6)
 			end
 			if p4 ~= nil then
-				UseResult12(p4)
-				UseResult23((UseContextResult:Format((CreatorAgentChatModule1.getPromptFailureComposerError(p3)))))
+				UseResult16(p4)
+				UseResult4((UseContextResult:Format((CreatorAgentChatModule1.getPromptFailureComposerError(p3)))))
 			end
 			task.spawn(function()
-				-- upvalues: Current1 (copy), UseRefResult24 (upval), Current (copy)
+				-- upvalues: Current1 (copy), UseRefResult13 (upval), Current (copy)
 				Current1.refreshSession(function(): boolean
-					-- upvalues: UseRefResult24 (upval), Current (upval)
-					return UseRefResult24.current ~= Current
+					-- upvalues: UseRefResult13 (upval), Current (upval)
+					return UseRefResult13.current ~= Current
 				end)
 			end)
 		end
 	end, {
-		v1, p1.createUniverseOnFirstPrompt, UseResult14, p1.onProjectResolved,
-		SessionId, UseResult2, UseStateResult2, UseSignalStateResult,
-		UseChatScrollModuleResult, UseResult12, UseResult23, UseResult21,
-		UseStateResult2_6, UseContextResult
+		v1, p1.createUniverseOnFirstPrompt, OnPromptFailureFunction,
+		p1.onProjectResolved, SessionId, UseResult6, UseStateResult2,
+		UseSignalStateResult, UseChatScrollModuleResult, UseResult16, UseResult4,
+		UseResult2, UseStateResult2_5, UseContextResult
 	})
-	local UseRefResult18 = ReactModule.useRef(NoHydrateHistoryWhen)
+	local UseRefResult33 = ReactModule.useRef(NoHydrateHistoryWhen)
 	ReactModule.useEffect(function()
-		-- upvalues: NoHydrateHistoryWhen (copy), UseRefResult18 (copy), IsIsLibraryChat (copy), HasUseStateResult (copy), UseStateResult14 (copy), UseChatScrollModuleResult (copy)
-		local NoCurrent: boolean = NoHydrateHistoryWhen and not UseRefResult18.current
-		UseRefResult18.current = NoHydrateHistoryWhen
+		-- upvalues: NoHydrateHistoryWhen (copy), UseRefResult33 (copy), IsIsLibraryChat (copy), IsAssistantResponding (copy), v7 (copy), UseChatScrollModuleResult (copy)
+		local NoCurrent: boolean = NoHydrateHistoryWhen and not UseRefResult33.current
+		UseRefResult33.current = NoHydrateHistoryWhen
 		
 		if IsIsLibraryChat then return end
 		if not NoHydrateHistoryWhen then return end
-		if NoCurrent or HasUseStateResult or UseStateResult14 ~= nil then
+		if NoCurrent or IsAssistantResponding or v7 ~= nil then
 			UseChatScrollModuleResult.scrollToBottomUnconditionally()
 			task.defer(UseChatScrollModuleResult.scrollToBottomUnconditionally)
 			task.delay(0.15, UseChatScrollModuleResult.scrollToBottomUnconditionally)
@@ -1865,18 +1879,18 @@ return function(p1)
 			return
 		end
 	end, {
-		NoHydrateHistoryWhen, IsIsLibraryChat, HasUseStateResult, UseStateResult14,
-		#Messages, UseChatScrollModuleResult
+		NoHydrateHistoryWhen, IsIsLibraryChat, IsAssistantResponding, v7, #Messages,
+		UseChatScrollModuleResult
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult22 (copy), UseRefResult23 (copy), UseMemoResult (copy), SessionId (ref), UseStateResult12 (copy), UseRefResult24 (copy), UseRefResult27 (copy), PlaceId (ref), UseResult2 (copy), CreatorAgentChatModule1 (upval), UseResult15 (copy), UseResult25 (copy), UseResult (copy), UseResult21 (copy), UseChatScrollModuleResult (copy), UseMemoResult5 (copy), UseStateResult14 (copy), CreatorAgentChatStore (copy), HasUseStateResult (copy)
-		if UseRefResult22.current ~= nil then
-			local Current = UseRefResult23.current
+		-- upvalues: UseRefResult11 (copy), UseRefResult12 (copy), UseMemoResult (copy), SessionId (ref), UseStateResult11 (copy), UseRefResult13 (copy), UseRefResult5 (copy), PlaceId (ref), UseResult6 (copy), CreatorAgentChatModule1 (upval), UseResult22 (copy), UseResult21 (copy), UseResult (copy), UseResult2 (copy), UseChatScrollModuleResult (copy), UseMemoResult4 (copy), v7 (copy), CreatorAgentChatStore (copy), IsAssistantResponding (copy)
+		if UseRefResult11.current ~= nil then
+			local Current = UseRefResult12.current
 			local SessionId1 = SessionId
 			
 			if Current ~= nil and Current.session == UseMemoResult and (SessionId1 == nil or SessionId1 == "" or (Current.sessionId == SessionId1 or Current.sessionId == nil and Current.session.getCasSessionId() == SessionId1)) then return end
 		end
-		if UseStateResult12 ~= nil then return end
+		if UseStateResult11 ~= nil then return end
 		if UseMemoResult == nil then return end
 		local CasSessionId = UseMemoResult.getCasSessionId()
 		local Text = nil
@@ -1890,70 +1904,76 @@ return function(p1)
 		end
 		if Text == nil then return end
 		local function attachResumedTurn(ActiveTurnHandle, Current: number)
-			-- upvalues: UseRefResult24 (upval), UseRefResult27 (upval), PlaceId (upval), UseResult2 (upval), CreatorAgentChatModule1 (upval), UseMemoResult (upval), UseResult15 (upval), UseResult25 (upval), UseResult (upval), UseResult21 (upval), UseChatScrollModuleResult (upval)
-			UseRefResult24.current += 1
-			local Current1 = UseRefResult24.current
-			UseRefResult27.current = Current
+			-- upvalues: UseRefResult13 (upval), UseRefResult5 (upval), PlaceId (upval), UseResult6 (upval), CreatorAgentChatModule1 (upval), UseMemoResult (upval), UseResult22 (upval), UseResult21 (upval), UseResult (upval), UseResult2 (upval), UseChatScrollModuleResult (upval)
+			UseRefResult13.current += 1
+			local Current1 = UseRefResult13.current
+			UseRefResult5.current = Current
 			
 			if PlaceId ~= nil then
-				UseResult2(PlaceId, "Loading")
+				UseResult6(PlaceId, "Loading")
 			end
 			local ResumedAssistantTurn = CreatorAgentChatModule1.createResumedAssistantTurn(UseMemoResult, ActiveTurnHandle, function(p3)
-				-- upvalues: UseResult15 (upval), Current1 (copy), UseMemoResult (upval)
-				UseResult15(Current1, p3, nil, nil, nil, UseMemoResult)
-			end, if Current == nil then nil else Current - 1, UseResult25(Current1), UseResult)
-			UseResult21(ResumedAssistantTurn, UseMemoResult)
+				-- upvalues: UseResult22 (upval), Current1 (copy), UseMemoResult (upval)
+				UseResult22(Current1, p3, nil, nil, nil, UseMemoResult)
+			end, if Current == nil then nil else Current - 1, UseResult21(Current1), UseResult)
+			UseResult2(ResumedAssistantTurn, UseMemoResult)
 			ResumedAssistantTurn.start()
 			UseChatScrollModuleResult.scrollToBottomUnconditionally()
 		end
 		
-		if UseMemoResult5.activeTurnState == nil or UseMemoResult5.activeTurnItemIndex == nil or UseMemoResult5.activeTurnState.isDone then
-			UseRefResult27.current = nil
+		if UseMemoResult4.activeTurnState == nil or UseMemoResult4.activeTurnItemIndex == nil or UseMemoResult4.activeTurnState.isDone then
+			UseRefResult5.current = nil
 			local ActiveTurnHandle = CreatorAgentChatStore.getActiveTurnHandle(Text)
 			local StateResult = if ActiveTurnHandle == nil then nil else ActiveTurnHandle.state(false)
 			local NoIsDone: boolean = ActiveTurnHandle ~= nil and (StateResult ~= nil and not StateResult.isDone)
 			
-			if not HasUseStateResult and not NoIsDone then return end
+			if not IsAssistantResponding and not NoIsDone then return end
 			if NoIsDone then
 				attachResumedTurn(ActiveTurnHandle, nil)
 			end
 			return
 		else
-			local ActiveTurnStartSequenceId = UseMemoResult5.activeTurnStartSequenceId
+			local ActiveTurnStartSequenceId = UseMemoResult4.activeTurnStartSequenceId
 			
-			if UseRefResult27.current == ActiveTurnStartSequenceId and UseStateResult14 ~= nil then return end
-			local ResumeTurnFromHistoryResult = CreatorAgentChatStore.resumeTurnFromHistory(Text, UseMemoResult5.activeTurnState, UseMemoResult5.activeTurnSequenceIds)
+			if UseRefResult5.current == ActiveTurnStartSequenceId and v7 ~= nil then return end
+			local ResumeTurnFromHistoryResult = CreatorAgentChatStore.resumeTurnFromHistory(Text, UseMemoResult4.activeTurnState, UseMemoResult4.activeTurnSequenceIds)
 			
 			if ResumeTurnFromHistoryResult ~= nil then
 				attachResumedTurn(ResumeTurnFromHistoryResult, ActiveTurnStartSequenceId)
 			end
 		end
 	end, {
-		UseMemoResult5, UseMemoResult, SessionId, CreatorAgentChatStore,
-		HasUseStateResult, UseStateResult14, PlaceId, UseResult2, UseResult15,
-		UseChatScrollModuleResult, UseResult21, UseStateResult12, UseResult25,
-		UseResult
+		UseMemoResult4, UseMemoResult, SessionId, CreatorAgentChatStore,
+		IsAssistantResponding, v7, PlaceId, UseResult6, UseResult22,
+		UseChatScrollModuleResult, UseResult2, UseStateResult11, UseResult21, UseResult
 	})
-	local UseResult16 = ReactModule.useCallback(function(Current, Text, p3, Images, ResourceAttachments, Current1, AfterSequenceId, p4, Callback4, Callback1: () -> (), Callback3, Attempt, Callback5)
-		-- upvalues: UseStateResult2_6 (copy), UseResult22 (ref), BuildAppStorageKeyEngineFeature (upval), UseResult11 (copy), SessionId (ref), FFlagBuildExperienceRestoreStoppedPromptModule (upval), UseRefResult10 (ref), FFlagBuildExperienceLibrary (upval), FFlagBuildExperienceModelPickerModule (upval), CreatorAgentChatModule1 (upval), UseRefResult22 (copy), UseRefResult24 (copy), UseResult21 (copy), UseRefResult27 (copy), UseResult2 (copy), UseResult15 (copy), UseResult25 (copy), UseResult (copy), UseChatScrollModuleResult (copy), UseRefResult25 (ref), Callback2 (ref), BeginBuildModelSendModule (upval), UseBuildModelSessionModuleResult (ref), CreatorCreditModule (upval), CreatorAgentChatModule (upval), v4 (ref), IsEnabled (upval), FFlagBuildExperiencePaywallBlockTelemetryModule (upval), FFlagBuildExperienceChatOpenIdModule (upval), LocalizationStringsModule (upval), GetBuildCreatorCreditRefreshStoreModule (upval), UseResult14 (ref), SendBuildExperienceEventModule (upval), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), UseResult24 (copy), UseContextResult (copy)
+	local UseResult23 = ReactModule.useCallback(function(Current, PromptText, p3, Images, ResourceAttachments, Current1, AfterSequenceId, p4, Callback3, Callback1: () -> (), Callback4, Attempt, Callback5, Selection)
+		-- upvalues: FFlagSendTemplateContextWithPromptModule (upval), UseRefResult1 (copy), UseStateResult2_5 (copy), UseResult3 (ref), BuildAppStorageKeyEngineFeature (upval), UseResult15 (copy), SessionId (ref), FFlagBuildExperienceRestoreStoppedPromptModule (upval), UseRefResult21 (ref), FFlagBuildExperienceLibrary (upval), FFlagBuildExperienceModelPickerModule (upval), CreatorAgentChatModule1 (upval), UseRefResult11 (copy), UseRefResult13 (copy), UseResult2 (copy), UseRefResult5 (copy), UseResult6 (copy), UseResult22 (copy), UseResult21 (copy), UseResult (copy), UseChatScrollModuleResult (copy), UseRefResult3 (ref), Callback2 (ref), BeginBuildModelSendModule (upval), UseBuildModelSessionModuleResult (ref), CreatorCreditModule (upval), CreatorAgentChatModule (upval), v4 (ref), IsEnabled (upval), FFlagBuildExperiencePaywallBlockTelemetryModule (upval), FFlagBuildExperienceChatOpenIdModule (upval), LocalizationStringsModule (upval), GetBuildCreatorCreditRefreshStoreModule (upval), OnPromptFailureFunction (ref), SendBuildExperienceEventModule (upval), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), UseResult5 (copy), UseContextResult (copy)
+		if FFlagSendTemplateContextWithPromptModule and Selection ~= nil then
+			UseRefResult1.current = {
+				session = Current,
+				promptText = PromptText,
+				selection = Selection
+			}
+		end
 		local function startAdmitted(p5)
-			-- upvalues: UseStateResult2_6 (upval), Text (copy), Images (copy), ResourceAttachments (copy), AfterSequenceId (copy), UseResult22 (upval), BuildAppStorageKeyEngineFeature (upval), p4 (copy), UseResult11 (upval), Current (copy), SessionId (upval), FFlagBuildExperienceRestoreStoppedPromptModule (upval), UseRefResult10 (upval), Current1 (copy), Callback4 (copy), FFlagBuildExperienceLibrary (upval), Callback3 (copy), FFlagBuildExperienceModelPickerModule (upval), Attempt (ref), CreatorAgentChatModule1 (upval), p3 (copy), UseRefResult22 (upval), UseRefResult24 (upval), UseResult21 (upval), UseRefResult27 (upval), UseResult2 (upval), Callback1 (copy), UseResult15 (upval), UseResult25 (upval), UseResult (upval), UseChatScrollModuleResult (upval)
-			UseStateResult2_6({
-				text = Text,
+			-- upvalues: UseStateResult2_5 (upval), PromptText (copy), Images (copy), ResourceAttachments (copy), AfterSequenceId (copy), UseResult3 (upval), BuildAppStorageKeyEngineFeature (upval), p4 (copy), UseResult15 (upval), Current (copy), SessionId (upval), FFlagBuildExperienceRestoreStoppedPromptModule (upval), UseRefResult21 (upval), Current1 (copy), Callback3 (copy), FFlagBuildExperienceLibrary (upval), Callback4 (copy), FFlagBuildExperienceModelPickerModule (upval), Attempt (ref), CreatorAgentChatModule1 (upval), p3 (copy), UseRefResult11 (upval), UseRefResult13 (upval), UseResult2 (upval), UseRefResult5 (upval), UseResult6 (upval), Callback1 (copy), UseResult22 (upval), UseResult21 (upval), UseResult (upval), Selection (copy), UseChatScrollModuleResult (upval)
+			UseStateResult2_5({
+				text = PromptText,
 				images = Images,
 				resourceAttachments = ResourceAttachments,
 				afterSequenceId = AfterSequenceId
 			})
 			local UseResult1: (any) -> () = if BuildAppStorageKeyEngineFeature and p4 ~= nil then function(p6)
-				-- upvalues: UseResult1 (copy), UseResult11 (upval), p4 (upval), Current (upval), SessionId (upval)
+				-- upvalues: UseResult1 (copy), UseResult15 (upval), p4 (upval), Current (upval), SessionId (upval)
 				if UseResult1 ~= nil then
 					UseResult1(p6)
 				end
-				UseResult11(p4, Current.getCasSessionId() or SessionId)
-			end else UseResult22
+				UseResult15(p4, Current.getCasSessionId() or SessionId)
+			end else UseResult3
 			
-			if FFlagBuildExperienceRestoreStoppedPromptModule and UseRefResult10 ~= nil then
-				local UseRefResult = UseRefResult10
+			if FFlagBuildExperienceRestoreStoppedPromptModule and UseRefResult21 ~= nil then
+				local UseRefResult = UseRefResult21
 				
 				UseResult1 = function(p6)
 					-- upvalues: UseRefResult (copy), Current1 (upval), UseResult1 (copy)
@@ -1964,21 +1984,21 @@ return function(p1)
 					end
 				end
 			end
-			if Callback4 ~= nil then
+			if Callback3 ~= nil then
 				UseResult1 = function(p6)
-					-- upvalues: UseResult1 (copy), Callback4 (upval), Current (upval)
+					-- upvalues: UseResult1 (copy), Callback3 (upval), Current (upval)
 					if UseResult1 ~= nil then
 						UseResult1(p6)
 					end
-					Callback4(Current.getCasSessionId())
+					Callback3(Current.getCasSessionId())
 				end
 			end
-			local v12: () -> () = if FFlagBuildExperienceLibrary and Callback3 ~= nil then function()
-				-- upvalues: BuildAppStorageKeyEngineFeature (upval), p4 (upval), UseResult11 (upval), Current (upval), SessionId (upval), Callback3 (upval)
+			local v13: () -> () = if FFlagBuildExperienceLibrary and Callback4 ~= nil then function()
+				-- upvalues: BuildAppStorageKeyEngineFeature (upval), p4 (upval), UseResult15 (upval), Current (upval), SessionId (upval), Callback4 (upval)
 				if BuildAppStorageKeyEngineFeature and p4 ~= nil then
-					UseResult11(p4, Current.getCasSessionId() or SessionId)
+					UseResult15(p4, Current.getCasSessionId() or SessionId)
 				end
-				Callback3(Current.getCasSessionId())
+				Callback4(Current.getCasSessionId())
 			end else nil
 			
 			if FFlagBuildExperienceModelPickerModule and Attempt ~= nil then
@@ -1993,10 +2013,10 @@ return function(p1)
 						end
 					end
 				end
-				local Callback2 = v12
+				local Callback2 = v13
 				
 				if Callback2 ~= nil then
-					v12 = function()
+					v13 = function()
 						-- upvalues: Attempt1 (copy), Callback2 (copy)
 						if Attempt1.isCurrent() then
 							Callback2()
@@ -2006,19 +2026,19 @@ return function(p1)
 			end
 			local LiveAssistantTurn = nil
 			LiveAssistantTurn = CreatorAgentChatModule1.createLiveAssistantTurn(Current, p3, function(p6)
-				-- upvalues: FFlagBuildExperienceModelPickerModule (upval), Attempt (upval), UseRefResult22 (upval), LiveAssistantTurn (ref), UseRefResult24 (upval), Current1 (upval), UseResult21 (upval), UseRefResult27 (upval), UseStateResult2_6 (upval), Current (upval), UseResult2 (upval), Callback1 (upval), UseResult15 (upval), p4 (upval), Images (upval), ResourceAttachments (upval)
+				-- upvalues: FFlagBuildExperienceModelPickerModule (upval), Attempt (upval), UseRefResult11 (upval), LiveAssistantTurn (ref), UseRefResult13 (upval), Current1 (upval), UseResult2 (upval), UseRefResult5 (upval), UseStateResult2_5 (upval), Current (upval), UseResult6 (upval), Callback1 (upval), UseResult22 (upval), p4 (upval), Images (upval), ResourceAttachments (upval)
 				if FFlagBuildExperienceModelPickerModule and Attempt ~= nil then
 					local IsCurrent = Attempt.isCurrent()
 					Attempt.release()
 					
 					if not IsCurrent then
-						if UseRefResult22.current == LiveAssistantTurn and UseRefResult24.current == Current1 then
-							UseResult21(nil)
-							UseRefResult27.current = nil
-							UseStateResult2_6(nil)
+						if UseRefResult11.current == LiveAssistantTurn and UseRefResult13.current == Current1 then
+							UseResult2(nil)
+							UseRefResult5.current = nil
+							UseStateResult2_5(nil)
 							
 							if Current.placeId ~= nil then
-								UseResult2(Current.placeId, "Idle")
+								UseResult6(Current.placeId, "Idle")
 							end
 						end
 						if Callback1 ~= nil then
@@ -2027,20 +2047,20 @@ return function(p1)
 						return
 					end
 				end
-				UseResult15(Current1, p6, p4, Images, ResourceAttachments, Current)
+				UseResult22(Current1, p6, p4, Images, ResourceAttachments, Current)
 				
 				if Callback1 ~= nil then
 					Callback1()
 				end
-			end, UseResult25(Current1), UseResult, UseResult1, v12, if FFlagBuildExperienceModelPickerModule then p5 else nil, if FFlagBuildExperienceModelPickerModule and p5 ~= nil then p5.sessionId else nil, if FFlagBuildExperienceModelPickerModule and Attempt ~= nil then function(): boolean
+			end, UseResult21(Current1), UseResult, UseResult1, v13, if FFlagBuildExperienceModelPickerModule then p5 else nil, if FFlagBuildExperienceModelPickerModule and p5 ~= nil then p5.sessionId else nil, if FFlagBuildExperienceModelPickerModule and Attempt ~= nil then function(): boolean
 				-- upvalues: Attempt (upval)
 				return not Attempt.isCurrent()
-			end else nil)
+			end else nil, Selection)
 			
 			if Current.placeId ~= nil then
-				UseResult2(Current.placeId, "Loading")
+				UseResult6(Current.placeId, "Loading")
 			end
-			UseResult21(LiveAssistantTurn, Current)
+			UseResult2(LiveAssistantTurn, Current)
 			UseChatScrollModuleResult.scrollToBottomAfterSend()
 			LiveAssistantTurn.start()
 		end
@@ -2050,7 +2070,7 @@ return function(p1)
 			
 			return
 		end
-		local UseRefResult = UseRefResult25
+		local UseRefResult = UseRefResult3
 		local Callback: (any) -> () = Callback2
 		Attempt = Attempt or BeginBuildModelSendModule(if UseBuildModelSessionModuleResult == nil then nil else UseBuildModelSessionModuleResult.entry, CreatorCreditModule.getCreatorCreditStore(false), CreatorAgentChatModule.experimentOverride.getPromptExperiment(CreatorAgentChatModule.experimentOverride.getKey(Current.getCasSessionId()) or v4), if IsEnabled and v4 ~= nil then CreatorAgentChatModule.experimentOverride.getInternalSelection(CreatorAgentChatModule.experimentOverride.getKey(Current.getCasSessionId()) or v4, false) else nil)
 		
@@ -2067,9 +2087,9 @@ return function(p1)
 			local ClockTime = os.clock()
 			local ChatOpenIdForUniverse = if FFlagBuildExperiencePaywallBlockTelemetryModule and FFlagBuildExperienceChatOpenIdModule then CreatorAgentChatModule.chatOpenTelemetry.getChatOpenIdForUniverse(Current.universeId) else nil
 			task.spawn(function()
-				-- upvalues: Attempt1 (copy), Current (copy), UseRefResult24 (upval), Current1 (copy), UseRefResult (copy), Current2 (copy), Callback (copy), UseStateResult2_6 (upval), LocalizationStringsModule (upval), CreatorAgentChatModule1 (upval), GetBuildCreatorCreditRefreshStoreModule (upval), UseResult14 (upval), FFlagBuildExperiencePaywallBlockTelemetryModule (upval), ChatOpenIdForUniverse (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), ClockTime (copy), Callback5 (copy), UseResult24 (upval), UseContextResult (upval), Callback1 (copy), startAdmitted (copy)
+				-- upvalues: Attempt1 (copy), Current (copy), UseRefResult13 (upval), Current1 (copy), UseRefResult (copy), Current2 (copy), Callback (copy), UseStateResult2_5 (upval), LocalizationStringsModule (upval), CreatorAgentChatModule1 (upval), GetBuildCreatorCreditRefreshStoreModule (upval), OnPromptFailureFunction (upval), FFlagBuildExperiencePaywallBlockTelemetryModule (upval), ChatOpenIdForUniverse (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), ClockTime (copy), Callback5 (copy), UseResult5 (upval), UseContextResult (upval), Callback1 (copy), startAdmitted (copy)
 				local Success, Result, Result3 = pcall(Attempt1.prepare, Current)
-				local Inverted: boolean = not Attempt1.isCurrent() or UseRefResult24.current ~= Current1
+				local Inverted: boolean = not Attempt1.isCurrent() or UseRefResult13.current ~= Current1
 				
 				if not Inverted and Success and Result ~= nil then
 					Callback(false)
@@ -2083,10 +2103,10 @@ return function(p1)
 				if UseRefResult.current == Current2 then
 					UseRefResult.current = nil
 					Callback(false)
-					UseStateResult2_6(nil)
+					UseStateResult2_5(nil)
 				end
 				if Inverted then
-					if UseRefResult24.current == Current1 and Callback5 ~= nil then
+					if UseRefResult13.current == Current1 and Callback5 ~= nil then
 						Callback5(true)
 					end
 				else
@@ -2105,8 +2125,8 @@ return function(p1)
 							CHATDEFAULTFAILURE = LocalizationStringsModule.CHAT_ERROR_OUT_OF_CREDITS
 							GetBuildCreatorCreditRefreshStoreModule(false).refresh()
 						end
-						if UseResult14 ~= nil then
-							UseResult14(Result3.errorCode, Result3.reason)
+						if OnPromptFailureFunction ~= nil then
+							OnPromptFailureFunction(Result3.errorCode, Result3.reason)
 						end
 					end
 					if FFlagBuildExperiencePaywallBlockTelemetryModule then
@@ -2129,7 +2149,7 @@ return function(p1)
 					if Callback5 ~= nil then
 						Callback5(false)
 					end
-					UseResult24(UseContextResult:Format(CHATDEFAULTFAILURE))
+					UseResult5(UseContextResult:Format(CHATDEFAULTFAILURE))
 				end
 				if Callback1 ~= nil then
 					Callback1()
@@ -2141,27 +2161,28 @@ return function(p1)
 			Callback1()
 		end
 	end, {
-		UseBuildModelSessionModuleResult, v4, UseRefResult25, UseMemoResult1,
-		Callback2, UseResult24, UseContextResult, UseResult14, UseResult15, UseResult2,
-		UseChatScrollModuleResult, UseResult21, UseStateResult2_6, UseResult25,
-		UseResult, UseResult22, UseResult11, SessionId
+		UseBuildModelSessionModuleResult, v4, UseRefResult3, UseMemoResult1,
+		Callback2, UseResult5, UseContextResult, OnPromptFailureFunction, UseResult22,
+		UseResult6, UseChatScrollModuleResult, UseResult2, UseStateResult2_5,
+		UseResult21, UseResult, UseResult3, UseResult15, SessionId,
+		if FFlagSendTemplateContextWithPromptModule then UseRefResult1 else nil
 	})
-	local UseRefResult19 = ReactModule.useRef(UseMemoResult5.latestSequenceId)
-	UseRefResult19.current = UseMemoResult5.latestSequenceId
+	local UseRefResult34 = ReactModule.useRef(UseMemoResult4.latestSequenceId)
+	UseRefResult34.current = UseMemoResult4.latestSequenceId
 	local UseAgentRollbackRequestModuleResult = UseAgentRollbackRequestModule({
 		universeId = UniverseId,
 		placeId = PlaceId,
 		session = UseMemoResult,
-		activeTurnHandleRef = UseRefResult22,
+		activeTurnHandleRef = UseRefResult11,
 		startRollbackTurn = ReactModule.useCallback(function(p3, Callback1, Callback: () -> ())
-			-- upvalues: UseMemoResult (copy), FFlagBuildExperienceModelPickerModule (upval), UseRefResult25 (ref), UseChatScrollModuleResult (copy), UseRefResult24 (copy), UseStateResult2_7 (copy), BuildAgentRollbackPromptModule (upval), UseResult16 (copy), UseRefResult19 (copy)
+			-- upvalues: UseMemoResult (copy), FFlagBuildExperienceModelPickerModule (upval), UseRefResult3 (ref), UseChatScrollModuleResult (copy), UseRefResult13 (copy), UseStateResult2_6 (copy), BuildAgentRollbackPromptModule (upval), UseResult23 (copy), UseRefResult34 (copy)
 			if UseMemoResult == nil then
 				Callback()
 				
 				return
 			end
 			if FFlagBuildExperienceModelPickerModule then
-				local Current = UseRefResult25.current
+				local Current = UseRefResult3.current
 				
 				if Current ~= nil and not Current.started and Current.attempt.isCurrent() then
 					Callback()
@@ -2170,43 +2191,43 @@ return function(p1)
 				end
 			end
 			UseChatScrollModuleResult.captureStickToBottomForSend()
-			UseRefResult24.current += 1
-			local Current = UseRefResult24.current
-			UseStateResult2_7(nil)
+			UseRefResult13.current += 1
+			local Current = UseRefResult13.current
+			UseStateResult2_6(nil)
 			local AgentRollbackPromptModule = BuildAgentRollbackPromptModule(p3.versionNumber, p3.noteTitle, p3.noteDescription)
-			UseResult16(UseMemoResult, AgentRollbackPromptModule, AgentRollbackPromptModule, nil, nil, Current, UseRefResult19.current, nil, function()
+			UseResult23(UseMemoResult, AgentRollbackPromptModule, AgentRollbackPromptModule, nil, nil, Current, UseRefResult34.current, nil, function()
 				-- upvalues: UseChatScrollModuleResult (upval), Callback1 (copy)
 				UseChatScrollModuleResult.scrollToBottomUnconditionally()
 				Callback1()
 			end, Callback)
 		end, {
 			UseMemoResult,
-			UseRefResult25,
+			UseRefResult3,
 			UseChatScrollModuleResult,
-			UseStateResult2_7,
-			UseResult16
+			UseStateResult2_6,
+			UseResult23
 		})
 	})
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: UseStateResult13 (copy), UseRefResult23 (copy), UseMemoResult (copy), SessionId (ref), UseRefResult24 (copy), UseRefResult27 (copy), UseAgentRollbackRequestModuleResult (copy), UseResult2 (copy), FFlagBuildExperienceModelPickerModule (upval), UseRefResult25 (ref), UseResult21 (copy), UseStateResult2_6 (copy), UseStateResult2_7 (copy)
-		if UseStateResult13 ~= nil then
-			local Current = UseRefResult23.current
+		-- upvalues: UseStateResult12 (copy), UseRefResult12 (copy), UseMemoResult (copy), SessionId (ref), UseRefResult13 (copy), UseRefResult5 (copy), UseAgentRollbackRequestModuleResult (copy), UseResult6 (copy), FFlagBuildExperienceModelPickerModule (upval), UseRefResult3 (ref), UseResult2 (copy), UseStateResult2_5 (copy), UseStateResult2_6 (copy)
+		if UseStateResult12 ~= nil then
+			local Current = UseRefResult12.current
 			local SessionId1 = SessionId
 			
 			if Current == nil or Current.session ~= UseMemoResult or SessionId1 ~= nil and SessionId1 ~= "" and (Current.sessionId ~= SessionId1 and (Current.sessionId ~= nil or Current.session.getCasSessionId() ~= SessionId1)) then
-				local Current1 = UseRefResult23.current
-				UseRefResult24.current += 1
-				UseRefResult27.current = nil
+				local Current1 = UseRefResult12.current
+				UseRefResult13.current += 1
+				UseRefResult5.current = nil
 				
-				if UseAgentRollbackRequestModuleResult.stopRequestBeforeReceipt(UseStateResult13) then
+				if UseAgentRollbackRequestModuleResult.stopRequestBeforeReceipt(UseStateResult12) then
 					if Current1 ~= nil and Current1.session.placeId ~= nil then
-						UseResult2(Current1.session.placeId, "Idle")
+						UseResult6(Current1.session.placeId, "Idle")
 					end
 				else
-					UseStateResult13.detach()
+					UseStateResult12.detach()
 					
 					if FFlagBuildExperienceModelPickerModule then
-						local UseRefResult = UseRefResult25
+						local UseRefResult = UseRefResult3
 						local Current2 = UseRefResult.current
 						
 						if Current2 ~= nil and Current2.started then
@@ -2215,20 +2236,20 @@ return function(p1)
 						end
 					end
 				end
-				UseResult21(nil, nil)
+				UseResult2(nil, nil)
+				UseStateResult2_5(nil)
 				UseStateResult2_6(nil)
-				UseStateResult2_7(nil)
 				
 				return
 			end
 		end
 	end, {
-		UseMemoResult, SessionId, UseStateResult13, UseResult21,
-		UseAgentRollbackRequestModuleResult, UseResult2, UseRefResult25
+		UseMemoResult, SessionId, UseStateResult12, UseResult2,
+		UseAgentRollbackRequestModuleResult, UseResult6, UseRefResult3
 	})
-	local UseResult17 = ReactModule.useCallback(function(Text, p3, Images, ResourceAttachments, Current, AfterSequenceId, p4, p5)
-		-- upvalues: UseStateResult2_6 (copy), FFlagBuildExperienceModelPickerModule (upval), p1 (copy), GetBuildModelSelectionStoreModule (upval), v3 (ref), UseMemoResult1 (ref), UseBuildModelSessionModuleResult (ref), FFlagBuildExperienceChatOpenIdModule (upval), CreatorAgentChatModule (upval), UniverseCreateModule (upval), GetDefaultTemplatePlaceIdModule (upval), Debug (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), UseRefResult24 (copy), UniverseConfigurationModule (upval), UseSignalStateResult (ref), UseStateResult2 (copy), CreatorAgentChatStore (copy), SessionId (ref), IsEnabled (upval), v4 (ref), v5 (ref), UseResult16 (copy), LocalizationStringsModule (upval), ChatConstantsModule (upval), RequestFailureKind (upval), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), SendBuildExperienceEventModule (upval), UseResult21 (copy), UseResult12 (copy), UseRefResult34 (copy), UseRefResult31 (copy), Callback2 (ref), UseResult23 (copy), FormatResult (copy)
-		UseStateResult2_6({
+	local UseResult24 = ReactModule.useCallback(function(Text, p3, Images, ResourceAttachments, Current, AfterSequenceId, p4, p5, p6)
+		-- upvalues: UseStateResult2_5 (copy), FFlagBuildExperienceModelPickerModule (upval), p1 (copy), GetBuildModelSelectionStoreModule (upval), v3 (ref), UseMemoResult1 (ref), UseBuildModelSessionModuleResult (ref), FFlagBuildExperienceChatOpenIdModule (upval), CreatorAgentChatModule (upval), UniverseCreateModule (upval), GetDefaultTemplatePlaceIdModule (upval), Debug (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), UseRefResult13 (copy), UniverseConfigurationModule (upval), UseSignalStateResult (ref), UseStateResult2 (copy), CreatorAgentChatStore (copy), SessionId (ref), IsEnabled (upval), v4 (ref), v5 (ref), UseResult23 (copy), LocalizationStringsModule (upval), ChatConstantsModule (upval), RequestFailureKind (upval), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), SendBuildExperienceEventModule (upval), UseResult2 (copy), UseResult16 (copy), UseRefResult32 (copy), UseRefResult29 (copy), Callback2 (ref), UseResult4 (copy), FormatResult (copy)
+		UseStateResult2_5({
 			text = Text,
 			images = Images,
 			resourceAttachments = ResourceAttachments,
@@ -2260,7 +2281,7 @@ return function(p1)
 			isPublish = true,
 			templatePlaceId = GetDefaultTemplatePlaceIdModule()
 		}):andThen(function(Result)
-			-- upvalues: FFlagBuildExperienceModelPickerModule (upval), UniverseId (ref), Debug (upval), ClockTime (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), Config (ref), Entry (copy), UseRefResult24 (upval), Current (copy), UniverseConfigurationModule (upval), UseMemoResult (copy), UseSignalStateResult (upval), UseStateResult2 (upval), p1 (upval), p4 (copy), CreatorAgentChatStore (upval), SessionId (upval), IsEnabled (upval), CreatorAgentChatModule (upval), v4 (upval), v5 (upval), UseResult16 (upval), Text (copy), p3 (copy), Images (copy), ResourceAttachments (copy), AfterSequenceId (copy), p5 (copy)
+			-- upvalues: FFlagBuildExperienceModelPickerModule (upval), UniverseId (ref), Debug (upval), ClockTime (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), Config (ref), Entry (copy), UseRefResult13 (upval), Current (copy), UniverseConfigurationModule (upval), UseMemoResult (copy), UseSignalStateResult (upval), UseStateResult2 (upval), p1 (upval), p4 (copy), CreatorAgentChatStore (upval), SessionId (upval), IsEnabled (upval), CreatorAgentChatModule (upval), v4 (upval), v5 (upval), UseResult23 (upval), Text (copy), p3 (copy), Images (copy), ResourceAttachments (copy), AfterSequenceId (copy), p5 (copy), p6 (copy)
 			if FFlagBuildExperienceModelPickerModule then
 				UniverseId = Result.universeId
 			end
@@ -2276,7 +2297,7 @@ return function(p1)
 					placeId = Result.rootPlaceId
 				}
 			end
-			if if FFlagBuildExperienceModelPickerModule then not (Entry ~= nil and Entry.getSelection(false) ~= nil) else UseRefResult24.current ~= Current then
+			if if FFlagBuildExperienceModelPickerModule then not (Entry ~= nil and Entry.getSelection(false) ~= nil) else UseRefResult13.current ~= Current then
 				return nil
 			else
 				local UniverseConfigurationStore = UniverseConfigurationModule.getUniverseConfigurationStore()
@@ -2289,8 +2310,8 @@ return function(p1)
 						return UniverseConfigurationStore.setTeamCreate(Result.universeId, true)
 					end
 				end):andThen(function()
-					-- upvalues: FFlagBuildExperienceModelPickerModule (upval), Entry (upval), UseMemoResult (upval), UseRefResult24 (upval), Current (upval), Result (copy), UseSignalStateResult (upval), UseStateResult2 (upval), p1 (upval), p4 (upval), CreatorAgentChatStore (upval), SessionId (upval), IsEnabled (upval), CreatorAgentChatModule (upval), v4 (upval), v5 (upval), UseResult16 (upval), Text (upval), p3 (upval), Images (upval), ResourceAttachments (upval), AfterSequenceId (upval), p5 (upval)
-					if if FFlagBuildExperienceModelPickerModule then not (Entry ~= nil and Entry.getSelection(false) ~= nil) or (UseMemoResult == nil or not UseMemoResult.mounted) else UseRefResult24.current ~= Current then
+					-- upvalues: FFlagBuildExperienceModelPickerModule (upval), Entry (upval), UseMemoResult (upval), UseRefResult13 (upval), Current (upval), Result (copy), UseSignalStateResult (upval), UseStateResult2 (upval), p1 (upval), p4 (upval), CreatorAgentChatStore (upval), SessionId (upval), IsEnabled (upval), CreatorAgentChatModule (upval), v4 (upval), v5 (upval), UseResult23 (upval), Text (upval), p3 (upval), Images (upval), ResourceAttachments (upval), AfterSequenceId (upval), p5 (upval), p6 (upval)
+					if if FFlagBuildExperienceModelPickerModule then not (Entry ~= nil and Entry.getSelection(false) ~= nil) or (UseMemoResult == nil or not UseMemoResult.mounted) else UseRefResult13.current ~= Current then
 						return nil
 					end
 					local config = {
@@ -2316,19 +2337,19 @@ return function(p1)
 					if IsEnabled and (FFlagBuildExperienceModelPickerModule and CreatorAgentChatModule.experimentOverride.has(v4) or v5 ~= nil and v5.current) then
 						SessionForProject.setPendingExperimentKey(v4)
 					end
-					UseResult16(SessionForProject, Text, p3, Images, ResourceAttachments, Current, AfterSequenceId, Text, nil, nil, nil, p4, p5)
+					UseResult23(SessionForProject, Text, p3, Images, ResourceAttachments, Current, AfterSequenceId, Text, nil, nil, nil, p4, p5, p6)
 					
 					return nil
 				end)
 			end
 		end):catch(function(Err)
-			-- upvalues: Debug (upval), ClockTime (copy), UseRefResult24 (upval), Current (copy), p4 (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), Config (ref), FFlagBuildExperienceChatOpenIdModule (upval), ChatOpenIdForUniverse (copy), LocalizationStringsModule (upval), ChatConstantsModule (upval), RequestFailureKind (upval), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), SendBuildExperienceEventModule (upval), UseResult21 (upval), UseStateResult2_6 (upval), UseResult12 (upval), Text (copy), Images (copy), UseRefResult34 (upval), ResourceAttachments (copy), UseRefResult31 (upval), Callback2 (upval), UseResult23 (upval), FormatResult (upval)
+			-- upvalues: Debug (upval), ClockTime (copy), UseRefResult13 (upval), Current (copy), p4 (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), Config (ref), FFlagBuildExperienceChatOpenIdModule (upval), ChatOpenIdForUniverse (copy), LocalizationStringsModule (upval), ChatConstantsModule (upval), RequestFailureKind (upval), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), SendBuildExperienceEventModule (upval), UseResult2 (upval), UseStateResult2_5 (upval), UseResult16 (upval), Text (copy), Images (copy), UseRefResult32 (upval), ResourceAttachments (copy), UseRefResult29 (upval), Callback2 (upval), UseResult4 (upval), FormatResult (upval)
 			Debug.log("warn", "build_experience create_or_configure_universe failed", {
 				durationMs = math.floor((os.clock() - ClockTime) * 1000 + 0.5),
 				error = Err
 			})
 			
-			if UseRefResult24.current ~= Current or p4 ~= nil and not p4.isCurrent() then return end
+			if UseRefResult13.current ~= Current or p4 ~= nil and not p4.isCurrent() then return end
 			if FFlagBuildExperiencePromptFailureTelemetry then
 				local Rounded = math.round((os.clock() - ClockTime) * 1000)
 				local T = if Config == nil then {} else { universeId = Config.universeId, placeId = Config.placeId }
@@ -2362,21 +2383,21 @@ return function(p1)
 				} else nil)
 				SendBuildExperienceEventModule("SEND_PROMPT_FAILED", T, config)
 			end
-			UseResult21(nil)
-			UseStateResult2_6(nil)
-			UseResult12(Text)
+			UseResult2(nil)
+			UseStateResult2_5(nil)
+			UseResult16(Text)
 			
 			if Images ~= nil then
-				UseRefResult34.current(Images)
+				UseRefResult32.current(Images)
 			end
 			if ResourceAttachments ~= nil then
-				UseRefResult31.current(ResourceAttachments)
+				UseRefResult29.current(ResourceAttachments)
 			end
 			if p4 ~= nil then
 				p4.release()
 				Callback2(false)
 			end
-			UseResult23(FormatResult)
+			UseResult4(FormatResult)
 		end)
 		
 		if FFlagBuildExperienceModelPickerModule then
@@ -2397,23 +2418,23 @@ return function(p1)
 	end, {
 		UseMemoResult1, UseBuildModelSessionModuleResult, v3, Callback2, SessionId,
 		CreatorAgentChatStore, p1.onProjectResolved, p1.modelSelectionDraftId,
-		UseResult21, UseResult12, UseResult23, UseStateResult2, UseSignalStateResult,
-		UseStateResult2_6, UseResult16, FormatResult, v4, v5
+		UseResult2, UseResult16, UseResult4, UseStateResult2, UseSignalStateResult,
+		UseStateResult2_5, UseResult23, FormatResult, v4, v5
 	})
-	local UseResult18 = ReactModule.useCallback(function(p3): boolean
-		-- upvalues: NoSendMessageWhen (copy), UseMemoResult1 (ref), UseRefResult29 (copy), UseRefResult13 (copy), UseRefResult14 (copy), FFlagBuildChatAttachTextFilesModule (upval), ChatTypesModule (upval), FFlagBuildChatPasteAsAttachmentModule (upval), PastedTextAttachmentModule (upval), UseResult12 (copy), UseRefResult23 (copy), UseMemoResult (copy), SessionId (ref), UseRefResult22 (copy), HasUseStateResult (copy), IsIsLibraryChat (copy), UseRefResult16 (copy), UseChatScrollModuleResult (copy), p1 (copy), UniverseId (ref), PlaceId (ref), AgentRollbackRequestStoreModule (copy), UseRefResult34 (copy), UseRefResult31 (copy), FFlagBuildExperienceModelPickerModule (upval), UseResult23 (copy), BeginBuildModelSendModule (upval), UseBuildModelSessionModuleResult (ref), CreatorCreditModule (upval), CreatorAgentChatModule (upval), v4 (ref), IsEnabled (upval), UseRefResult25 (ref), Callback2 (ref), UseRefResult24 (copy), UseStateResult2_7 (copy), BuildAppStorageKeyEngineFeature (upval), UseResult10 (copy), UseResult6 (copy), UseResult17 (copy), UseMemoResult5 (copy), UseResult16 (copy), FFlagBuildExperienceLibrary (upval), FFlagBuildChatAttachPhotosModule (upval), FFlagBuildChatKeepSentImagePreviewsModule (upval), Callback3 (ref)
+	local UseResult25 = ReactModule.useCallback(function(p3): boolean
+		-- upvalues: NoSendMessageWhen (copy), UseMemoResult1 (ref), UseRefResult7 (copy), UseRefResult24 (copy), UseRefResult25 (copy), FFlagBuildChatAttachTextFilesModule (upval), ChatTypesModule (upval), FFlagBuildChatPasteAsAttachmentModule (upval), PastedTextAttachmentModule (upval), UseResult16 (copy), UseRefResult12 (copy), UseMemoResult (copy), SessionId (ref), UseRefResult11 (copy), IsAssistantResponding (copy), IsIsLibraryChat (copy), UseRefResult27 (copy), UseChatScrollModuleResult (copy), p1 (copy), UniverseId (ref), PlaceId (ref), AgentRollbackRequestStoreModule (copy), UseRefResult32 (copy), UseRefResult29 (copy), FFlagBuildExperienceModelPickerModule (upval), UseResult4 (copy), BeginBuildModelSendModule (upval), UseBuildModelSessionModuleResult (ref), CreatorCreditModule (upval), CreatorAgentChatModule (upval), v4 (ref), IsEnabled (upval), UseRefResult3 (ref), Callback2 (ref), UseRefResult13 (copy), UseStateResult2_6 (copy), BuildAppStorageKeyEngineFeature (upval), UseResult14 (copy), FFlagSendTemplateContextWithPromptModule (upval), UseRefResult1 (copy), Messages (copy), UseResult10 (copy), UseResult24 (copy), UseMemoResult4 (copy), UseResult23 (copy), FFlagBuildExperienceLibrary (upval), FFlagBuildChatAttachPhotosModule (upval), FFlagBuildChatKeepSentImagePreviewsModule (upval), Callback3 (ref)
 		if not NoSendMessageWhen then
 			return false
 		end
 		if UseMemoResult1 ~= nil and UseMemoResult1.pending then
 			return false
 		end
-		local Replaced = string.gsub(UseRefResult29.current, "^%s*(.-)%s*$", "%1")
-		local Current = UseRefResult13.current
-		local Current1 = UseRefResult14.current
+		local Replaced = string.gsub(UseRefResult7.current, "^%s*(.-)%s*$", "%1")
+		local Current = UseRefResult24.current
+		local Current1 = UseRefResult25.current
 		
 		if Replaced == "" and #Current == 0 and not (if FFlagBuildChatAttachTextFilesModule then ChatTypesModule.hasEmbeddedResourceAttachment(Current1) else FFlagBuildChatPasteAsAttachmentModule and PastedTextAttachmentModule.hasPastedText(Current1)) then
-			UseResult12("")
+			UseResult16("")
 			
 			return false
 		end
@@ -2425,22 +2446,22 @@ return function(p1)
 		if FFlagBuildChatAttachTextFilesModule and ChatTypesModule.hasPendingResourceAttachment(Current1) then
 			return false
 		end
-		local Current2 = UseRefResult23.current
+		local Current2 = UseRefResult12.current
 		local SessionId1 = SessionId
 		local NoSessionId: boolean = Current2 ~= nil and Current2.session == UseMemoResult and (SessionId1 == nil or SessionId1 == "" or (Current2.sessionId == SessionId1 or Current2.sessionId == nil and Current2.session.getCasSessionId() == SessionId1))
-		local Current3 = if NoSessionId then UseRefResult22.current else nil
+		local Current3 = if NoSessionId then UseRefResult11.current else nil
 		
-		if HasUseStateResult or IsIsLibraryChat and Current3 ~= nil then
+		if IsAssistantResponding or IsIsLibraryChat and Current3 ~= nil then
 			if #Current > 0 or #Current1 > 0 then
 				return false
 			end
 			if Current3 == nil or not Current3.trySubmitComposerText(Replaced) then
 				return false
 			end
-			UseResult12("")
+			UseResult16("")
 			
-			if UseRefResult16.current then
-				UseRefResult16.current.releaseFocus()
+			if UseRefResult27.current then
+				UseRefResult27.current.releaseFocus()
 			end
 			UseChatScrollModuleResult.scrollToBottomAfterSend()
 			
@@ -2455,11 +2476,11 @@ return function(p1)
 				return false
 			end
 			local function restoreDraft(p4)
-				-- upvalues: UseRefResult29 (upval), UseRefResult13 (upval), UseRefResult14 (upval), UseResult12 (upval), Replaced (copy), UseRefResult34 (upval), Current (copy), UseRefResult31 (upval), Current1 (copy)
-				if not p4 or UseRefResult29.current == "" and #UseRefResult13.current <= 0 and #UseRefResult14.current <= 0 then
-					UseResult12(Replaced)
-					UseRefResult34.current(Current)
-					UseRefResult31.current(Current1)
+				-- upvalues: UseRefResult7 (upval), UseRefResult24 (upval), UseRefResult25 (upval), UseResult16 (upval), Replaced (copy), UseRefResult32 (upval), Current (copy), UseRefResult29 (upval), Current1 (copy)
+				if not p4 or UseRefResult7.current == "" and #UseRefResult24.current <= 0 and #UseRefResult25.current <= 0 then
+					UseResult16(Replaced)
+					UseRefResult32.current(Current)
+					UseRefResult29.current(Current1)
 					
 					return
 				end
@@ -2468,13 +2489,13 @@ return function(p1)
 			local Attempt = nil
 			
 			if FFlagBuildExperienceModelPickerModule then
-				UseResult23(nil)
+				UseResult4(nil)
 				Attempt = BeginBuildModelSendModule(if UseBuildModelSessionModuleResult == nil then nil else UseBuildModelSessionModuleResult.entry, CreatorCreditModule.getCreatorCreditStore(false), CreatorAgentChatModule.experimentOverride.getPromptExperiment(CreatorAgentChatModule.experimentOverride.getKey(if UseMemoResult == nil then nil else UseMemoResult.getCasSessionId()) or v4), if IsEnabled and v4 ~= nil then CreatorAgentChatModule.experimentOverride.getInternalSelection(CreatorAgentChatModule.experimentOverride.getKey(if UseMemoResult == nil then nil else UseMemoResult.getCasSessionId()) or v4, false) else nil)
 				
 				if Attempt == nil then
 					return false
 				end
-				UseRefResult25.current = {
+				UseRefResult3.current = {
 					started = false,
 					attempt = Attempt,
 					restoreDraft = restoreDraft
@@ -2482,28 +2503,49 @@ return function(p1)
 				Callback2(true)
 			end
 			UseChatScrollModuleResult.captureStickToBottomForSend()
-			UseRefResult24.current += 1
-			local Current4 = UseRefResult24.current
-			UseStateResult2_7(nil)
+			UseRefResult13.current += 1
+			local Current4 = UseRefResult13.current
+			UseStateResult2_6(nil)
 			
 			if BuildAppStorageKeyEngineFeature then
-				UseResult10(Replaced)
+				UseResult14(Replaced)
 			end
-			UseResult6("")
-			UseRefResult34.current({})
-			UseRefResult31.current({})
+			local SnapshotResult = nil
 			
-			if UseRefResult16.current then
-				UseRefResult16.current.releaseFocus()
+			if FFlagSendTemplateContextWithPromptModule and p1.ftuxChipSelection ~= nil then
+				SnapshotResult = p1.ftuxChipSelection.snapshot(Replaced)
+				local Current5 = UseRefResult1.current
+				
+				if SnapshotResult == nil and Current5 ~= nil and Current5.session == UseMemoResult and #Messages == 0 then
+					local Copy = table.clone(Current5.selection)
+					Copy.typedText = Current5.selection.typedText or Replaced ~= Current5.promptText
+					SnapshotResult = Copy
+				end
+				if SnapshotResult == nil then
+					UseRefResult1.current = nil
+				else
+					UseRefResult1.current = {
+						session = UseMemoResult,
+						promptText = Replaced,
+						selection = SnapshotResult
+					}
+				end
+			end
+			UseResult10("")
+			UseRefResult32.current({})
+			UseRefResult29.current({})
+			
+			if UseRefResult27.current then
+				UseRefResult27.current.releaseFocus()
 			end
 			local function startPrompt(Replaced1, p4)
-				-- upvalues: NoUniverseId (copy), UseResult17 (upval), Replaced (copy), Current1 (copy), Current4 (copy), UseMemoResult5 (upval), Attempt (ref), FFlagBuildExperienceModelPickerModule (upval), restoreDraft (copy), UseResult16 (upval), UseMemoResult (upval), FFlagBuildExperienceLibrary (upval), p3 (copy)
+				-- upvalues: NoUniverseId (copy), UseResult24 (upval), Replaced (copy), Current1 (copy), Current4 (copy), UseMemoResult4 (upval), Attempt (ref), FFlagBuildExperienceModelPickerModule (upval), restoreDraft (copy), SnapshotResult (ref), UseResult23 (upval), UseMemoResult (upval), FFlagBuildExperienceLibrary (upval), p3 (copy)
 				if NoUniverseId then
-					UseResult17(Replaced, Replaced1, p4, Current1, Current4, UseMemoResult5.latestSequenceId, Attempt, if FFlagBuildExperienceModelPickerModule then restoreDraft else nil)
+					UseResult24(Replaced, Replaced1, p4, Current1, Current4, UseMemoResult4.latestSequenceId, Attempt, if FFlagBuildExperienceModelPickerModule then restoreDraft else nil, SnapshotResult)
 					
 					return
 				else
-					UseResult16(UseMemoResult, Replaced, Replaced1, p4, Current1, Current4, UseMemoResult5.latestSequenceId, Replaced, nil, nil, if FFlagBuildExperienceLibrary then p3 else nil, Attempt, if FFlagBuildExperienceModelPickerModule then restoreDraft else nil)
+					UseResult23(UseMemoResult, Replaced, Replaced1, p4, Current1, Current4, UseMemoResult4.latestSequenceId, Replaced, nil, nil, if FFlagBuildExperienceLibrary then p3 else nil, Attempt, if FFlagBuildExperienceModelPickerModule then restoreDraft else nil, SnapshotResult)
 				end
 			end
 			
@@ -2512,50 +2554,50 @@ return function(p1)
 				
 				return true
 			end
-			local List = {}
+			local List1 = {}
 			
 			if Replaced ~= "" then
-				table.insert(List, { type = "text", text = Replaced })
+				table.insert(List1, { type = "text", text = Replaced })
 			end
-			for _, value1 in Current1 do
-				if value1.type == "resource_link" then
-					table.insert(List, {
-						type = value1.type,
-						uri = value1.uri,
-						name = value1.name,
-						mimeType = value1.mimeType
+			for _, value2 in Current1 do
+				if value2.type == "resource_link" then
+					table.insert(List1, {
+						type = value2.type,
+						uri = value2.uri,
+						name = value2.name,
+						mimeType = value2.mimeType
 					})
 				else
-					table.insert(List, {
-						type = value1.type,
+					table.insert(List1, {
+						type = value2.type,
 						resource = {
 							blob = nil,
-							uri = value1.resource.uri,
-							text = value1.resource.text,
-							mimeType = value1.resource.mimeType
+							uri = value2.resource.uri,
+							text = value2.resource.text,
+							mimeType = value2.resource.mimeType
 						}
 					})
 				end
 			end
-			local List1 = {}
+			local List = {}
 			
-			for _, value2 in Current do
-				local Uri = value2.uri
-				table.insert(List, { type = "image", uri = Uri })
-				table.insert(List1, {
+			for _, value3 in Current do
+				local Uri = value3.uri
+				table.insert(List1, { type = "image", uri = Uri })
+				table.insert(List, {
 					uploadStatus = "uploaded",
-					capture = value2.capture,
+					capture = value3.capture,
 					uri = Uri,
-					previewContent = if FFlagBuildChatAttachPhotosModule then value2.previewContent else nil,
-					aspectRatio = if FFlagBuildChatAttachPhotosModule then value2.aspectRatio else nil
+					previewContent = if FFlagBuildChatAttachPhotosModule then value3.previewContent else nil,
+					aspectRatio = if FFlagBuildChatAttachPhotosModule then value3.aspectRatio else nil
 				})
 			end
 			if FFlagBuildChatKeepSentImagePreviewsModule then
 				local List2 = {}
 				
-				for _, value3 in List1 do
-					if value3.capture ~= nil or value3.previewContent ~= nil then
-						table.insert(List2, value3)
+				for _, value1 in List do
+					if value1.capture ~= nil or value1.previewContent ~= nil then
+						table.insert(List2, value1)
 					end
 				end
 				if #List2 > 0 then
@@ -2570,22 +2612,24 @@ return function(p1)
 					end)
 				end
 			end
-			startPrompt(List, List1)
+			startPrompt(List1, List)
 			
 			return true
 		end
 	end, {
 		NoSendMessageWhen, UseMemoResult1, UseBuildModelSessionModuleResult, v4,
-		UseRefResult25, Callback2, UseResult23, UseMemoResult, SessionId, UniverseId,
-		PlaceId, HasUseStateResult, IsIsLibraryChat, UseChatScrollModuleResult,
-		UseResult12, UseResult6, UseResult10, UseResult17, UseResult16,
-		p1.createUniverseOnFirstPrompt, UseStateResult2_7, UseMemoResult5,
-		AgentRollbackRequestStoreModule
+		UseRefResult3, Callback2, UseResult4, UseMemoResult, SessionId, UniverseId,
+		PlaceId, IsAssistantResponding, IsIsLibraryChat, UseChatScrollModuleResult,
+		UseResult16, UseResult10, UseResult14, UseResult24, UseResult23,
+		p1.createUniverseOnFirstPrompt, p1.ftuxChipSelection,
+		if FFlagSendTemplateContextWithPromptModule then UseRefResult1 else nil,
+		if FFlagSendTemplateContextWithPromptModule then Messages else nil,
+		UseStateResult2_6, UseMemoResult4, AgentRollbackRequestStoreModule
 	})
-	local UseResult19 = ReactModule.useCallback(function()
-		-- upvalues: FFlagBuildExperienceModelPickerModule (upval), UseRefResult25 (ref), Callback2 (ref), UseRefResult24 (copy), UseStateResult2_6 (copy), UseRefResult23 (copy), UseMemoResult (copy), SessionId (ref), UseRefResult22 (copy), UseAgentRollbackRequestModuleResult (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), UseResult21 (copy), UseRefResult27 (copy), FFlagBuildExperienceRestoreStoppedPromptModule (upval), UseRefResult10 (ref), UseStateResult10 (copy), UseRefResult29 (copy), UseMemoResult5 (copy), UseResult12 (copy), UseRefResult13 (copy), UseRefResult34 (copy), UseRefResult14 (copy), UseRefResult31 (copy), UseStateResult2_7 (copy), PlaceId (ref), UseResult2 (copy)
+	local UseResult26 = ReactModule.useCallback(function()
+		-- upvalues: FFlagBuildExperienceModelPickerModule (upval), UseRefResult3 (ref), Callback2 (ref), UseRefResult13 (copy), UseStateResult2_5 (copy), UseRefResult12 (copy), UseMemoResult (copy), SessionId (ref), UseRefResult11 (copy), UseAgentRollbackRequestModuleResult (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), UseResult2 (copy), UseRefResult5 (copy), FFlagBuildExperienceRestoreStoppedPromptModule (upval), UseRefResult21 (ref), UseStateResult9 (copy), UseRefResult7 (copy), UseMemoResult4 (copy), UseResult16 (copy), UseRefResult24 (copy), UseRefResult32 (copy), UseRefResult25 (copy), UseRefResult29 (copy), UseStateResult2_6 (copy), PlaceId (ref), UseResult6 (copy)
 		if FFlagBuildExperienceModelPickerModule then
-			local UseRefResult = UseRefResult25
+			local UseRefResult = UseRefResult3
 			local Current = UseRefResult.current
 			
 			if Current ~= nil and not Current.started then
@@ -2594,8 +2638,8 @@ return function(p1)
 				Callback2(false)
 				
 				if not Current.started then
-					UseRefResult24.current += 1
-					UseStateResult2_6(nil)
+					UseRefResult13.current += 1
+					UseStateResult2_5(nil)
 					
 					if Current.restoreDraft ~= nil then
 						Current.restoreDraft(true)
@@ -2607,10 +2651,10 @@ return function(p1)
 				end
 			end
 		end
-		local Current1 = UseRefResult23.current
+		local Current1 = UseRefResult12.current
 		local SessionId1 = SessionId
 		local NoSessionId: boolean = Current1 ~= nil and Current1.session == UseMemoResult and (SessionId1 == nil or SessionId1 == "" or (Current1.sessionId == SessionId1 or Current1.sessionId == nil and Current1.session.getCasSessionId() == SessionId1))
-		local Current2 = if NoSessionId then UseRefResult22.current else nil
+		local Current2 = if NoSessionId then UseRefResult11.current else nil
 		
 		if Current2 == nil then
 			UseAgentRollbackRequestModuleResult.cancelRequestBeforeTurnStarts()
@@ -2625,8 +2669,8 @@ return function(p1)
 			
 			return
 		else
-			local Current = UseRefResult24.current
-			UseRefResult24.current += 1
+			local Current = UseRefResult13.current
+			UseRefResult13.current += 1
 			
 			if FFlagBuildExperiencePromptFailureTelemetry and Current2.reportUserStop ~= nil then
 				Current2.reportUserStop()
@@ -2634,64 +2678,64 @@ return function(p1)
 			if not UseAgentRollbackRequestModuleResult.stopRequestBeforeReceipt(Current2) then
 				Current2.stop()
 			end
-			UseResult21(nil)
-			UseRefResult27.current = nil
+			UseResult2(nil)
+			UseRefResult5.current = nil
 			
-			if FFlagBuildExperienceRestoreStoppedPromptModule and UseRefResult10 ~= nil and UseRefResult10.current ~= Current and UseStateResult10 ~= nil and UseRefResult29.current == "" and UseMemoResult5.isAwaitingUserMessageEcho then
-				UseResult12(UseStateResult10.text)
+			if FFlagBuildExperienceRestoreStoppedPromptModule and UseRefResult21 ~= nil and UseRefResult21.current ~= Current and UseStateResult9 ~= nil and UseRefResult7.current == "" and UseMemoResult4.isAwaitingUserMessageEcho then
+				UseResult16(UseStateResult9.text)
 				
-				if UseStateResult10.images ~= nil and #UseRefResult13.current == 0 then
-					UseRefResult34.current(UseStateResult10.images)
+				if UseStateResult9.images ~= nil and #UseRefResult24.current == 0 then
+					UseRefResult32.current(UseStateResult9.images)
 				end
-				if UseStateResult10.resourceAttachments ~= nil and #UseRefResult14.current == 0 then
-					UseRefResult31.current(UseStateResult10.resourceAttachments)
+				if UseStateResult9.resourceAttachments ~= nil and #UseRefResult25.current == 0 then
+					UseRefResult29.current(UseStateResult9.resourceAttachments)
 				end
 			end
-			UseStateResult2_6(nil)
-			UseStateResult2_7({
+			UseStateResult2_5(nil)
+			UseStateResult2_6({
 				session = UseMemoResult,
 				sessionId = UseMemoResult.getCasSessionId(),
-				startSequenceId = UseMemoResult5.activeTurnStartSequenceId
+				startSequenceId = UseMemoResult4.activeTurnStartSequenceId
 			})
 			
 			if PlaceId ~= nil then
-				UseResult2(PlaceId, "Idle")
+				UseResult6(PlaceId, "Idle")
 			end
 		end
 	end, {
-		UseRefResult25, Callback2, UseMemoResult, SessionId, PlaceId, UseResult2,
-		UseResult21, UseStateResult2_6, UseStateResult2_7, UseMemoResult5,
+		UseRefResult3, Callback2, UseMemoResult, SessionId, PlaceId, UseResult6,
+		UseResult2, UseStateResult2_5, UseStateResult2_6, UseMemoResult4,
 		UseAgentRollbackRequestModuleResult,
-		if FFlagBuildExperienceRestoreStoppedPromptModule then UseStateResult10 else nil,
-		if FFlagBuildExperienceRestoreStoppedPromptModule then UseResult12 else nil
+		if FFlagBuildExperienceRestoreStoppedPromptModule then UseStateResult9 else nil,
+		if FFlagBuildExperienceRestoreStoppedPromptModule then UseResult16 else nil
 	})
 	local NoAutoFocusComposer = p1.autoFocusComposer == nil or p1.autoFocusComposer
 	local NoAutoFocusComposer1 = if p1.focusComposerWhen == nil then NoAutoFocusComposer else p1.focusComposerWhen
 	ReactModule.useEffect(function()
-		-- upvalues: NoAutoFocusComposer (copy), NoAutoFocusComposer1 (copy), UseRefResult16 (copy)
+		-- upvalues: NoAutoFocusComposer (copy), NoAutoFocusComposer1 (copy), UseRefResult27 (copy)
 		if NoAutoFocusComposer and NoAutoFocusComposer1 then
 			local Flag = false
 			
-			local function v474()
+			local function v484()
 				-- upvalues: Flag (ref)
 				return Flag
 			end
 			
-			local v12 = 8
+			local v13 = 8
 			
 			local function tryFocus()
-				-- upvalues: v474 (copy), UseRefResult16 (copy), v12 (ref), tryFocus (copy)
-				if v474() then return end
-				local Current = UseRefResult16.current
+				-- upvalues: v484 (copy), UseRefResult27 (copy), v13 (ref), tryFocus (copy)
+				if v484() then return end
+				local Current = UseRefResult27.current
 				
 				if Current then
 					Current.focus()
 					
 					return
 				end
-				v12 -= 1
+				v13 -= 1
 				
-				if v12 > 0 then
+				if v13 > 0 then
 					task.delay(0, tryFocus)
 				end
 			end
@@ -2706,27 +2750,27 @@ return function(p1)
 			return function() end
 		end
 	end, { NoAutoFocusComposer, NoAutoFocusComposer1 })
-	local UseResult20 = ReactModule.useCallback(function(p4)
+	local UseResult27 = ReactModule.useCallback(function(p4)
 		-- upvalues: PlaceId (ref), UseRefResult (copy), LaunchPlaytestWithLoadingStateModule (upval)
 		if PlaceId == nil then return end
-		local v12 = if game.GameId == 0 then function()
+		local v13 = if game.GameId == 0 then function()
 			-- upvalues: UseRefResult (upval)
 			UseRefResult.current = true
 		end else nil
 		
-		if LaunchPlaytestWithLoadingStateModule(PlaceId, p4, true, v12) and v12 ~= nil then
+		if LaunchPlaytestWithLoadingStateModule(PlaceId, p4, true, v13) and v13 ~= nil then
 			UseRefResult.current = false
 		end
 	end, { PlaceId, UseRefResult })
-	local UseMemoResult3 = nil
-	UseMemoResult3 = if FFlagBuildExperienceAnswerFormModule then ReactModule.useMemo(function()
-		-- upvalues: UseSignalStateResult3 (copy), UseResult23 (copy)
+	local UseMemoResult5 = nil
+	UseMemoResult5 = if FFlagBuildExperienceAnswerFormModule then ReactModule.useMemo(function()
+		-- upvalues: UseSignalStateResult3 (copy), UseResult4 (copy)
 		local OnAnswerSelectedByToolCallId = {}
 		
 		for i, value in UseSignalStateResult3.onAnswerSelectedByToolCallId do
 			OnAnswerSelectedByToolCallId[i] = function(p4, p5, p6)
-				-- upvalues: UseResult23 (upval), value (copy)
-				UseResult23(nil)
+				-- upvalues: UseResult4 (upval), value (copy)
+				UseResult4(nil)
 				value(p4, p5, p6)
 			end
 		end
@@ -2734,8 +2778,8 @@ return function(p1)
 		
 		for i1, value1 in UseSignalStateResult3.onAnswerConfirmedByToolCallId do
 			OnAnswerConfirmedByToolCallId[i1] = function()
-				-- upvalues: UseResult23 (upval), value1 (copy)
-				UseResult23(nil)
+				-- upvalues: UseResult4 (upval), value1 (copy)
+				UseResult4(nil)
 				value1()
 			end
 		end
@@ -2743,8 +2787,8 @@ return function(p1)
 		
 		for i2, value2 in UseSignalStateResult3.onAnswerBackByToolCallId do
 			OnAnswerBackByToolCallId[i2] = function()
-				-- upvalues: UseResult23 (upval), value2 (copy)
-				UseResult23(nil)
+				-- upvalues: UseResult4 (upval), value2 (copy)
+				UseResult4(nil)
 				value2()
 			end
 		end
@@ -2756,64 +2800,75 @@ return function(p1)
 			onDevProductApprovedByToolCallId = UseSignalStateResult3.onDevProductApprovedByToolCallId,
 			onDevProductRejectedByToolCallId = UseSignalStateResult3.onDevProductRejectedByToolCallId
 		}
-	end, { UseSignalStateResult3, UseResult23 }) else UseSignalStateResult3
+	end, { UseSignalStateResult3, UseResult4 }) else UseSignalStateResult3
+	local UseMemoResult6 = if FFlagBuildExperienceAnswerFormModule then ReactModule.useMemo(function()
+		-- upvalues: GetActiveAnswerFormModule (upval), ActiveTurnState (copy), UseSignalStateResult2 (copy), UseMemoResult5 (ref)
+		return GetActiveAnswerFormModule(ActiveTurnState, UseSignalStateResult2, UseMemoResult5)
+	end, { ActiveTurnState, UseSignalStateResult2, UseMemoResult5 }) else nil
+	local UseResult28 = if FFlagBuildExperienceAnswerFormModule then ReactModule.useCallback(function(p4, p5, p6)
+		-- upvalues: UseRefResult11 (copy), UseRefResult12 (copy), UseMemoResult (copy), SessionId (ref), UseResult4 (copy)
+		local Current = UseRefResult11.current
+		
+		if Current ~= nil then
+			local Current1 = UseRefResult12.current
+			local SessionId1 = SessionId
+			
+			if Current1 ~= nil and Current1.session == UseMemoResult and (SessionId1 == nil or SessionId1 == "" or (Current1.sessionId == SessionId1 or Current1.sessionId == nil and Current1.session.getCasSessionId() == SessionId1)) then
+				UseResult4(nil)
+				
+				return Current.trySubmitAnswerText(p4, p5, p6)
+			end
+		end
+		return false
+	end, { UseMemoResult, SessionId, UseResult4 }) else nil
+	local Selection = nil
 	
+	if FFlagSendTemplateContextWithPromptModule then
+		local Current2 = UseRefResult1.current
+		
+		if Current2 ~= nil and (Current2.session == UseMemoResult and #Messages == 0) then
+			Selection = Current2.selection
+		end
+	end
 	return {
 		currentSessionId = CasSessionId,
 		internalTesting = InternalTesting,
 		agentSpecVersion = PreviewHash,
 		setAgentSpecVersion = UseResult1,
 		messages = Messages,
-		localToolActions = UseMemoResult3,
-		answerForm = if FFlagBuildExperienceAnswerFormModule then ReactModule.useMemo(function()
-			-- upvalues: GetActiveAnswerFormModule (upval), ActiveTurnState (copy), UseSignalStateResult2 (copy), UseMemoResult3 (ref)
-			return GetActiveAnswerFormModule(ActiveTurnState, UseSignalStateResult2, UseMemoResult3)
-		end, { ActiveTurnState, UseSignalStateResult2, UseMemoResult3 }) else nil,
-		submitAnswerText = if FFlagBuildExperienceAnswerFormModule then ReactModule.useCallback(function(p4, p5, p6)
-			-- upvalues: UseRefResult22 (copy), UseRefResult23 (copy), UseMemoResult (copy), SessionId (ref), UseResult23 (copy)
-			local Current = UseRefResult22.current
-			
-			if Current ~= nil then
-				local Current1 = UseRefResult23.current
-				local SessionId1 = SessionId
-				
-				if Current1 ~= nil and Current1.session == UseMemoResult and (SessionId1 == nil or SessionId1 == "" or (Current1.sessionId == SessionId1 or Current1.sessionId == nil and Current1.session.getCasSessionId() == SessionId1)) then
-					UseResult23(nil)
-					
-					return Current.trySubmitAnswerText(p4, p5, p6)
-				end
-			end
-			return false
-		end, { UseMemoResult, SessionId, UseResult23 }) else nil,
+		localToolActions = UseMemoResult5,
+		ftuxRetrySelection = Selection,
+		answerForm = UseMemoResult6,
+		submitAnswerText = UseResult28,
 		composerText = UseBindingResult,
-		composerErrorText = if FFlagBuildChatAttachTextFilesModule or FFlagBuildChatAttachPhotosModule then UseStateResult15 or UseAttachmentLoadErrorTextModuleResult else UseStateResult15,
-		fundingFailure = UseStateResult8,
-		setComposerText = UseResult12,
-		setPrefilledComposerText = UseResult13,
-		composerImages = UseStateResult5,
+		composerErrorText = if FFlagBuildChatAttachTextFilesModule or FFlagBuildChatAttachPhotosModule then UseStateResult6 or UseAttachmentLoadErrorTextModuleResult else UseStateResult6,
+		fundingFailure = FundingFailure,
+		setComposerText = UseResult16,
+		setPrefilledComposerText = UseResult17,
+		composerImages = UseStateResult13,
 		setComposerImages = setComposerImages,
 		retryComposerImage = retryComposerImage,
-		composerResourceAttachments = UseStateResult6,
+		composerResourceAttachments = UseStateResult14,
 		findComposerResourceAttachmentIndexByUri = findComposerResourceAttachmentIndexByUri,
-		addComposerResourceAttachment = if FFlagBuildChatPasteAsAttachmentModule then UseResult26 else addComposerResourceAttachment,
-		addComposerPickedTextFiles = if FFlagBuildChatAttachTextFilesModule then UseResult27 else nil,
-		addComposerPickedImages = if FFlagBuildChatAttachPhotosModule then UseResult28 else nil,
+		addComposerResourceAttachment = if FFlagBuildChatPasteAsAttachmentModule then UseResult18 else addComposerResourceAttachment,
+		addComposerPickedTextFiles = if FFlagBuildChatAttachTextFilesModule then UseResult19 else nil,
+		addComposerPickedImages = if FFlagBuildChatAttachPhotosModule then UseResult20 else nil,
 		removeComposerResourceAttachmentAtIndex = removeComposerResourceAttachmentAtIndex,
 		clearComposerResourceAttachments = clearComposerResourceAttachments,
 		hasPreparedModelSession = if FFlagBuildExperienceModelPickerModule then UseBuildModelSessionModuleResult ~= nil and UseBuildModelSessionModuleResult.hasObservedModels else nil,
 		modelSessionModels = if FFlagBuildExperienceModelPickerModule and UseBuildModelSessionModuleResult ~= nil then UseBuildModelSessionModuleResult.models else nil,
-		isComposerSendBlocked = HasPendingResourceAttachment or FFlagBuildExperienceModelPickerModule and (v2 or (v7 or (if UseBuildModelSessionModuleResult == nil or not UseBuildModelSessionModuleResult.isBusy then UseStateResult15 ~= nil and not UseStateResult16 else not HasUseStateResult or UseStateResult15 ~= nil and not UseStateResult16))),
-		isAssistantResponding = HasUseStateResult,
-		canStopAssistantResponse = UseStateResult14 ~= nil or (UseSignalStateResult6 or FFlagBuildExperienceModelPickerModule and v7),
+		isComposerSendBlocked = HasPendingResourceAttachment or FFlagBuildExperienceModelPickerModule and (v2 or (UseStateResult5 or (if UseBuildModelSessionModuleResult == nil or not UseBuildModelSessionModuleResult.isBusy then UseStateResult6 ~= nil and not UseStateResult7 else not IsAssistantResponding or UseStateResult6 ~= nil and not UseStateResult7))),
+		isAssistantResponding = IsAssistantResponding,
+		canStopAssistantResponse = v7 ~= nil or (UseSignalStateResult6 or FFlagBuildExperienceModelPickerModule and UseStateResult5),
 		canSendWhileResponding = HasPendingLocalToolResponse,
-		sendMessage = UseResult18,
-		stopAssistantResponse = UseResult19,
+		sendMessage = UseResult25,
+		stopAssistantResponse = UseResult26,
 		setScrollingFrame = UseChatScrollModuleResult.setScrollingFrame,
 		anchorScrollToInstance = if FFlagBuildExperienceChatAccordionScrollAnchorModule then UseChatScrollModuleResult.anchorToInstance else nil,
-		textBoxRef = UseRefResult16,
+		textBoxRef = UseRefResult27,
 		clockBinding = UseClockResult,
 		playtestPlaceId = PlaceId,
-		launchPlaytest = if PlaceId == nil then nil else UseResult20,
+		launchPlaytest = if PlaceId == nil then nil else UseResult27,
 		hasPublishedTurn = IncludesPublishTool,
 		subagentTaskState = SubagentTaskState,
 		isHistoryHydrationComplete = NoIsLoading,

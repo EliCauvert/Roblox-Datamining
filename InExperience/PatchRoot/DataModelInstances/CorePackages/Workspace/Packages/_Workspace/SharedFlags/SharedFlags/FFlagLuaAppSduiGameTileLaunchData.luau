@@ -1,0 +1,3 @@
+﻿local FFlagLuaAppSduiSponsoredTwoByOneTileModule = require(script.Parent.FFlagLuaAppSduiSponsoredTwoByOneTile)
+
+return game:DefineFastFlag("LuaAppSduiGameTileLaunchData", false) and FFlagLuaAppSduiSponsoredTwoByOneTileModule

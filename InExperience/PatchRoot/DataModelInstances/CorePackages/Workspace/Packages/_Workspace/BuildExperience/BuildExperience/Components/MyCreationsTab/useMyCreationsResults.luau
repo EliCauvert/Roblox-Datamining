@@ -6,8 +6,10 @@ local FIntMyCreationsSessionListPollingIntervalSecondsModule = require(BuildExpe
 local FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule = require(BuildExperience.Flags.FFlagBuildExperienceMyCreationsFindSessionsByUniverse)
 local FFlagBuildWithGroupsModule = require(BuildExperience.Flags.FFlagBuildWithGroups)
 local FFlagBuildExperienceCursorSearchPagesModule = require(BuildExperience.Flags.FFlagBuildExperienceCursorSearchPages)
+local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
 local FFlagBuildExperienceUnreadServiceModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadService)
 local FFlagBuildUpdatedSearchUXForGAModule = require(BuildExperience.Flags.FFlagBuildUpdatedSearchUXForGA)
+local FFlagBuildExperienceStepListModule = require(BuildExperience.Flags.FFlagBuildExperienceStepList)
 local LocalizationModule = require(Parent.Localization)
 local PromiseModule = require(Parent.Promise)
 local ReactModule = require(Parent.React)
@@ -20,7 +22,10 @@ local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local CreatorGroupsModule = require(Parent.DataHydration.CreatorGroups)
 local UniverseConfigurationModule = require(Parent.DataHydration.UniverseConfiguration)
 local UniverseSearchModule = require(Parent.DataHydration.UniverseSearch)
+local FFlagBuildExperienceStepListModule1 = CreatorAgentChatModule.FFlagBuildExperienceGameListLiveHeader and FFlagBuildExperienceStepListModule
+local UseLiveHeaderLabelsModule = if FFlagBuildExperienceStepListModule1 then require(script.Parent.useLiveHeaderLabels) else nil
 local PrivacyType = UniverseConfigurationModule.PrivacyType
+local EscapeRichTextModule = require(BuildExperience.utils.escapeRichText)
 local ThumbForUniverseIdModule = require(BuildExperience.utils.thumbForUniverseId)
 local UseActiveTabQueryModule = require(BuildExperience.utils.useActiveTabQuery)
 local UseCursorSearchPagesModule = require(BuildExperience.utils.useCursorSearchPages)
@@ -281,23 +286,29 @@ local function useUniverseSessions(p2, Current)
 end
 
 local function markUnreadRows(Items, Entries, UniverseId)
+	-- upvalues: CreatorAgentChatModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy)
 	local t = {}
 	
 	for _, entry in Entries do
-		t[entry.universeId] = true
+		t[entry.universeId] = entry
 	end
 	local Buffer = table.create(#Items)
 	
 	for i, item in Items do
+		local Entry = t[tostring(item.universeId)]
 		local Copy = table.clone(item)
-		Copy.hasUnseenAttention = item.universeId ~= UniverseId and t[tostring(item.universeId)] == true
+		Copy.hasUnseenAttention = Entry ~= nil and CreatorAgentChatModule.unreadGameDots.showsDot(Entry, item.universeId == UniverseId, FFlagBuildExperienceSuggestedContentRatingModule)
+		
+		if FFlagBuildExperienceSuggestedContentRatingModule then
+			Copy.hasPublishAttention = Entry ~= nil and CreatorAgentChatModule.unreadGameDots.hasRating(Entry)
+		end
 		Buffer[i] = Copy
 	end
 	return Buffer
 end
 
 local function buildUniverseItems(Current, Entries, p4, p5, Callback)
-	-- upvalues: buildLatestSessionByUniverseId (copy), UniverseConfigurationModule (copy), PrivacyType (copy), ThumbForUniverseIdModule (copy), FFlagBuildWithGroupsModule (copy)
+	-- upvalues: buildLatestSessionByUniverseId (copy), FFlagBuildExperienceStepListModule1 (copy), UniverseConfigurationModule (copy), PrivacyType (copy), ThumbForUniverseIdModule (copy), FFlagBuildWithGroupsModule (copy)
 	local LatestSessionByUniverseId = buildLatestSessionByUniverseId(Entries)
 	local List = {}
 	
@@ -305,6 +316,7 @@ local function buildUniverseItems(Current, Entries, p4, p5, Callback)
 		if not value.isArchived then
 			local Id = value.id
 			local LatestSessionByUniverseIdEntry = LatestSessionByUniverseId[Id]
+			local Roblox = if FFlagBuildExperienceStepListModule1 and LatestSessionByUniverseIdEntry and LatestSessionByUniverseIdEntry._meta then LatestSessionByUniverseIdEntry._meta._roblox else nil
 			local Name = value.name
 			local config = {
 				sessionId = if LatestSessionByUniverseIdEntry then LatestSessionByUniverseIdEntry.sessionId else nil,
@@ -316,13 +328,15 @@ local function buildUniverseItems(Current, Entries, p4, p5, Callback)
 			local Description = nil
 			
 			if LatestSessionByUniverseIdEntry then
-				local Roblox = LatestSessionByUniverseIdEntry._meta and LatestSessionByUniverseIdEntry._meta._roblox
-				local SessionStatus = if Roblox then Roblox.sessionStatus else nil
+				local Roblox1 = LatestSessionByUniverseIdEntry._meta and LatestSessionByUniverseIdEntry._meta._roblox
+				local SessionStatus = if Roblox1 then Roblox1.sessionStatus else nil
 				Description = if SessionStatus == nil then nil else p4[SessionStatus]
 			else
 				Description = nil
 			end
 			config.description = Description
+			config.sessionStatus = if Roblox then Roblox.sessionStatus else nil
+			config.sessionStatusUpdatedAt = if Roblox then Roblox.sessionStatusUpdatedAt else nil
 			config.visibilityLabel = if UniverseConfigurationModule.getPrivacyTypeForAudiences(value.audiences) == PrivacyType.Public then p5.live else nil
 			config.gameIcon = ThumbForUniverseIdModule(Id)
 			config.isGroupGame = if FFlagBuildWithGroupsModule then value.creatorType == "Group" else nil
@@ -783,7 +797,7 @@ local function useBuildCreators(CreatorGroupsStore, CreatorTargetId, Filter)
 end
 
 return function(p10)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), LocalizationRoactContext (copy), LocalizationModule (copy), CreatorAgentChatModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), UniverseSearchModule (copy), GetSearchQueryStoreModule (copy), GetBuildExperienceRefreshStoreModule (copy), AppLifecycleObserverService (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), UseActiveTabQueryModule (copy), UseSignalStateFunction (copy), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (copy), Players (copy), FFlagBuildWithGroupsModule (copy), CreatorGroupsModule (copy), useBuildCreators (copy), config (copy), FFlagBuildExperienceCursorSearchPagesModule (copy), useCreatorSearchList (copy), useUniverseSearchList (copy), PromiseModule (copy), ignorePromiseRejection (copy), SignalsModule (copy), FIntMyCreationsSessionListPollingIntervalSecondsModule (copy), GetCreatorAgentResumeStoreModule (copy), markUnreadRows (copy), requestHandleToPromise (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), LocalizationRoactContext (copy), LocalizationModule (copy), CreatorAgentChatModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), UniverseSearchModule (copy), GetSearchQueryStoreModule (copy), GetBuildExperienceRefreshStoreModule (copy), AppLifecycleObserverService (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), UseActiveTabQueryModule (copy), UseSignalStateFunction (copy), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (copy), Players (copy), FFlagBuildWithGroupsModule (copy), CreatorGroupsModule (copy), useBuildCreators (copy), config (copy), FFlagBuildExperienceCursorSearchPagesModule (copy), useCreatorSearchList (copy), useUniverseSearchList (copy), PromiseModule (copy), ignorePromiseRejection (copy), SignalsModule (copy), FIntMyCreationsSessionListPollingIntervalSecondsModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), GetCreatorAgentResumeStoreModule (copy), markUnreadRows (copy), FFlagBuildExperienceStepListModule1 (copy), UseLiveHeaderLabelsModule (copy), EscapeRichTextModule (copy), requestHandleToPromise (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		building = LocalizationStringsModule.MY_CREATIONS_BUILDING,
 		inputNeeded = LocalizationStringsModule.MY_CREATIONS_INPUT_NEEDED,
@@ -971,30 +985,40 @@ return function(p10)
 	})
 	local Largest = math.max(0, p10.pollingIntervalSeconds or FIntMyCreationsSessionListPollingIntervalSecondsModule)
 	ReactModule.useEffect(function()
-		-- upvalues: IsIsFocused (copy), Largest (copy), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (upval), UseRefResult2 (copy), ignorePromiseRejection (upval), SessionListStore (copy)
+		-- upvalues: IsIsFocused (copy), Largest (copy), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (upval), UseRefResult2 (copy), ignorePromiseRejection (upval), SessionListStore (copy), FFlagBuildExperienceUnreadServiceModule (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), UnreadStore (copy), CreatorAgentChatModule (upval)
 		if not IsIsFocused or Largest == 0 then return end
 		local Flag = false
 		
 		local function scheduleNextPoll()
-			-- upvalues: Largest (upval), Flag (ref), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (upval), UseRefResult2 (upval), ignorePromiseRejection (upval), SessionListStore (upval), scheduleNextPoll (copy)
+			-- upvalues: Largest (upval), Flag (ref), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (upval), UseRefResult2 (upval), ignorePromiseRejection (upval), SessionListStore (upval), FFlagBuildExperienceUnreadServiceModule (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), UnreadStore (upval), CreatorAgentChatModule (upval), scheduleNextPoll (copy)
 			task.delay(Largest, function()
-				-- upvalues: Flag (upval), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (upval), UseRefResult2 (upval), ignorePromiseRejection (upval), SessionListStore (upval), scheduleNextPoll (upval)
+				-- upvalues: Flag (upval), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (upval), UseRefResult2 (upval), ignorePromiseRejection (upval), SessionListStore (upval), FFlagBuildExperienceUnreadServiceModule (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), UnreadStore (upval), CreatorAgentChatModule (upval), scheduleNextPoll (upval)
 				if Flag then return end
 				if FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule then
 					UseRefResult2.current():catch(ignorePromiseRejection)
 				end
 				SessionListStore.refresh()
+				
+				if FFlagBuildExperienceUnreadServiceModule and FFlagBuildExperienceSuggestedContentRatingModule and CreatorAgentChatModule.unreadGameDots.hasReasons((UnreadStore.getSummary().data(false))) then
+					UnreadStore.refreshCategory("game")
+					UnreadStore.refreshSummary()
+				end
 				scheduleNextPoll()
 			end)
 		end
 		
 		task.delay(Largest, function()
-			-- upvalues: Flag (ref), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (upval), UseRefResult2 (upval), ignorePromiseRejection (upval), SessionListStore (upval), scheduleNextPoll (copy)
+			-- upvalues: Flag (ref), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (upval), UseRefResult2 (upval), ignorePromiseRejection (upval), SessionListStore (upval), FFlagBuildExperienceUnreadServiceModule (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), UnreadStore (upval), CreatorAgentChatModule (upval), scheduleNextPoll (copy)
 			if Flag then return end
 			if FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule then
 				UseRefResult2.current():catch(ignorePromiseRejection)
 			end
 			SessionListStore.refresh()
+			
+			if FFlagBuildExperienceUnreadServiceModule and FFlagBuildExperienceSuggestedContentRatingModule and CreatorAgentChatModule.unreadGameDots.hasReasons((UnreadStore.getSummary().data(false))) then
+				UnreadStore.refreshCategory("game")
+				UnreadStore.refreshSummary()
+			end
 			scheduleNextPoll()
 		end)
 		
@@ -1002,7 +1026,12 @@ return function(p10)
 			-- upvalues: Flag (ref)
 			Flag = true
 		end
-	end, { IsIsFocused, Largest, SessionListStore })
+	end, {
+		IsIsFocused,
+		Largest,
+		SessionListStore,
+		UnreadStore or false
+	})
 	local Items = UseCreatorSearchListResult.items
 	local Items1 = UseCreatorSearchListResult.items
 	local UseResult11 = nil
@@ -1033,8 +1062,48 @@ return function(p10)
 		Items1 = UseMemoResult2
 		UseResult11 = ReactModule.useCallback(function(p11)
 			-- upvalues: UnreadStore (copy)
-			UnreadStore.acknowledge({ kind = "game", universeId = tostring(p11) })
+			UnreadStore.acknowledge({
+				kind = "game",
+				event = "openGame",
+				universeId = tostring(p11)
+			})
 		end, { UnreadStore })
+	end
+	if FFlagBuildExperienceStepListModule1 then
+		local UseLiveHeaderLabelsModuleResult = UseLiveHeaderLabelsModule(CreatorAgentChatStore, ReactModule.useMemo(function()
+			-- upvalues: Items1 (copy)
+			local List = {}
+			
+			for _, value in Items1 do
+				if value.sessionId ~= nil then
+					table.insert(List, {
+						sessionId = value.sessionId,
+						sessionStatus = value.sessionStatus,
+						sessionStatusUpdatedAt = value.sessionStatusUpdatedAt
+					})
+				end
+			end
+			return List
+		end, { Items1 }), IsIsFocused and p10.isActiveTab ~= false)
+		local UseMemoResult3 = ReactModule.useMemo(function()
+			-- upvalues: Items1 (copy), UseLiveHeaderLabelsModuleResult (copy), EscapeRichTextModule (upval)
+			local t = {}
+			
+			for i, value in Items1 do
+				local UseLiveHeaderLabelsModuleResultEntry = if value.sessionId == nil then nil else UseLiveHeaderLabelsModuleResult[value.sessionId]
+				
+				if UseLiveHeaderLabelsModuleResultEntry == nil then
+					t[i] = value
+				else
+					local Copy = table.clone(value)
+					Copy.description = EscapeRichTextModule(UseLiveHeaderLabelsModuleResultEntry)
+					t[i] = Copy
+				end
+			end
+			return t
+		end, { Items1, UseLiveHeaderLabelsModuleResult })
+		Items = UseMemoResult3
+		Items1 = UseMemoResult3
 	end
 	local Status = UseCreatorSearchListResult.status
 	local SourceItemCount: number = UseCreatorSearchListResult.sourceItemCount

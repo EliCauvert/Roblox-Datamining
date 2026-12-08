@@ -23,7 +23,6 @@
 	RegisterPasskey = require(script.RegisterPasskey),
 	SetPassword = require(script.SetPassword),
 	RegisterPreauthPasskey = require(script.RegisterPreauthPasskey),
-	FinishPreauthPasskeyRegistration = require(script.FinishPreauthPasskeyRegistration),
 	FinishARPreauthPasskeyRegistration = require(script.FinishARPreauthPasskeyRegistration),
 	ConsoleDisconnect = require(script.ConsoleDisconnect),
 	StorePreviousAccountData = require(script.StorePreviousAccountData),

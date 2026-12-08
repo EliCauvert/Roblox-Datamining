@@ -1,0 +1,325 @@
+﻿local SnapScroll = script:FindFirstAncestor("SnapScroll")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local ReactModule = require(SnapScroll.Parent.React)
+local SnapMathModule = require(SnapScroll.snapMath)
+
+local function isShown(ScrollingFrame)
+	local Parent = ScrollingFrame
+	while Parent do
+		if Parent:IsA("GuiObject") then
+			if not Parent.Visible then
+				return false
+			end
+		elseif Parent:IsA("LayerCollector") then
+			return Parent.Enabled
+		end
+		Parent = Parent.Parent
+	end
+	return false
+end
+
+local function _(Frame: Frame, Vector): boolean
+	-- upvalues: isShown (copy)
+	if isShown(Frame) then
+		local AbsolutePosition = Frame.AbsolutePosition
+		local AbsoluteSize = Frame.AbsoluteSize
+		
+		return AbsolutePosition.X <= Vector.X and (Vector.X <= AbsolutePosition.X + AbsoluteSize.X and AbsolutePosition.Y <= Vector.Y) and Vector.Y <= AbsolutePosition.Y + AbsoluteSize.Y
+	else
+		return false
+	end
+end
+
+return function(Current)
+	-- upvalues: ReactModule (copy), SnapMathModule (copy), RunService (copy), UserInputService (copy), isShown (copy)
+	local ScrollingFrame = Current.scrollingFrame
+	local Count = Current.count
+	local DistanceBetweenItemStarts = Current.distanceBetweenItemStarts
+	local NativeScrollEnabled = Current.nativeScrollEnabled
+	local UseRefResult = ReactModule.useRef(Current)
+	UseRefResult.current = Current
+	local UseRefResult1 = ReactModule.useRef(1)
+	local UseRefResult2 = ReactModule.useRef(1)
+	local UseRefResult3 = ReactModule.useRef(true)
+	local UseRefResult4 = ReactModule.useRef(false)
+	local UseRefResult5 = ReactModule.useRef(0)
+	local UseRefResult6 = ReactModule.useRef(nil)
+	local UseRefResult7 = ReactModule.useRef(nil)
+	local UseRefResult8 = ReactModule.useRef(0)
+	local UseRefResult9 = ReactModule.useRef(0)
+	local UseRefResult10 = ReactModule.useRef(nil)
+	local UseRefResult11 = ReactModule.useRef({})
+	local UseRefResult12 = ReactModule.useRef(false)
+	local UseRefResult13 = ReactModule.useRef(0)
+	local UseRefResult14 = ReactModule.useRef(0)
+	local UseRefResult15 = ReactModule.useRef(-1e999)
+	local UseResult = ReactModule.useCallback(function(ScrollFrame, Y)
+		-- upvalues: UseRefResult10 (copy)
+		UseRefResult10.current = Y
+		ScrollFrame.CanvasPosition = Vector2.new(ScrollFrame.CanvasPosition.X, Y)
+	end, {})
+	local UseResult1 = ReactModule.useCallback(function(Current)
+		-- upvalues: UseRefResult2 (copy), UseRefResult (copy)
+		if Current ~= UseRefResult2.current then
+			UseRefResult2.current = Current
+			local OnActiveIndexChangedFunction: (any) -> () = UseRefResult.current.onActiveIndexChanged
+			
+			if OnActiveIndexChangedFunction then
+				OnActiveIndexChangedFunction(Current)
+			end
+		end
+	end, {})
+	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: UseRefResult7 (copy)
+		if UseRefResult7.current then
+			UseRefResult7.current:Disconnect()
+			UseRefResult7.current = nil
+		end
+	end, {})
+	local UseResult3 = ReactModule.useCallback(function(p1, Current, p2)
+		-- upvalues: ScrollingFrame (copy), UseRefResult (copy), UseResult2 (copy), UseRefResult14 (copy), SnapMathModule (upval), UseRefResult1 (copy), UseResult1 (copy), UseResult (copy), UseRefResult8 (copy), UseRefResult9 (copy), UseRefResult7 (copy), RunService (upval), UseRefResult3 (copy), UseRefResult12 (copy)
+		local Current1 = UseRefResult.current
+		UseResult2()
+		UseRefResult14.current += 1
+		
+		if Current1.count < 1 then return end
+		local ClampIndexResult = SnapMathModule.clampIndex(p1, Current1.count)
+		UseRefResult1.current = ClampIndexResult
+		
+		if not ScrollingFrame or Current1.distanceBetweenItemStarts <= 0 then
+			UseResult1(ClampIndexResult)
+			
+			return
+		end
+		local OffsetForIndexResult = SnapMathModule.offsetForIndex(ClampIndexResult, Current1.distanceBetweenItemStarts)
+		
+		if p2 or Current1.animated == false then
+			ScrollingFrame:ResetScrollVelocity()
+			UseResult(ScrollingFrame, OffsetForIndexResult)
+			UseResult1(ClampIndexResult)
+			
+			return
+		else
+			UseRefResult8.current = ScrollingFrame.CanvasPosition.Y
+			UseRefResult9.current = Current
+			ScrollingFrame:ResetScrollVelocity()
+			UseRefResult7.current = RunService.Heartbeat:Connect(function(DeltaTime: number)
+				-- upvalues: UseRefResult3 (upval), UseRefResult12 (upval), UseResult2 (upval), ScrollingFrame (copy), UseRefResult (upval), SnapMathModule (upval), UseRefResult8 (upval), UseRefResult9 (upval), OffsetForIndexResult (copy), UseResult (upval), UseResult1 (upval), ClampIndexResult (copy)
+				if not UseRefResult3.current or UseRefResult12.current then
+					UseResult2()
+					
+					return
+				end
+				ScrollingFrame:ResetScrollVelocity()
+				local StepSpringResult, StepSpringResult2 = SnapMathModule.stepSpring(UseRefResult8.current, UseRefResult9.current, OffsetForIndexResult, math.min(DeltaTime, 0.03333333333333333), UseRefResult.current.springFrequency or 3)
+				UseRefResult8.current = StepSpringResult
+				UseRefResult9.current = StepSpringResult2
+				
+				if SnapMathModule.isSettled(StepSpringResult, StepSpringResult2, OffsetForIndexResult) then
+					UseResult2()
+					UseResult(ScrollingFrame, OffsetForIndexResult)
+					UseResult1(ClampIndexResult)
+					
+					return
+				else
+					UseResult(ScrollingFrame, StepSpringResult)
+				end
+			end)
+		end
+	end, { ScrollingFrame, UseResult2, UseResult, UseResult1 })
+	local UseResult4 = ReactModule.useCallback(function(p1, p2)
+		-- upvalues: UseResult3 (copy)
+		UseResult3(p1, 0, p2)
+	end, { UseResult3 })
+	local UseResult5 = ReactModule.useCallback(function(p1, p2, p3)
+		-- upvalues: UseRefResult (copy), SnapMathModule (upval), UseResult3 (copy)
+		local Current = UseRefResult.current
+		
+		if Current.distanceBetweenItemStarts > 0 then
+			UseResult3(SnapMathModule.resolveReleaseIndex(p1, p2, p3, Current.distanceBetweenItemStarts, Current.count, Current.releaseConfig), p3)
+			
+			return
+		end
+	end, { UseResult3 })
+	ReactModule.useLayoutEffect(function()
+		-- upvalues: ScrollingFrame (copy), UseRefResult6 (copy), UseResult2 (copy), Count (copy), DistanceBetweenItemStarts (copy), UseRefResult4 (copy), UseRefResult5 (copy), SnapMathModule (upval), UseRefResult (copy), UseRefResult2 (copy), UseResult3 (copy), UseRefResult1 (copy), UseRefResult7 (copy), UseRefResult12 (copy)
+		local IsNotScrollingFrameMatch = ScrollingFrame ~= UseRefResult6.current
+		
+		if IsNotScrollingFrameMatch then
+			UseResult2()
+		end
+		if Count < 1 then
+			UseResult2()
+			
+			return
+		end
+		if not ScrollingFrame or DistanceBetweenItemStarts <= 0 then return end
+		if not UseRefResult4.current then
+			UseRefResult4.current = true
+			UseRefResult5.current = DistanceBetweenItemStarts
+			UseRefResult6.current = ScrollingFrame
+			local ClampIndexResult = SnapMathModule.clampIndex(UseRefResult.current.initialIndex or 1, Count)
+			UseRefResult2.current = ClampIndexResult
+			UseResult3(ClampIndexResult, 0, true)
+			
+			return
+		end
+		local IsNotDistanceBetweenItemStartsMatch = DistanceBetweenItemStarts ~= UseRefResult5.current
+		UseRefResult5.current = DistanceBetweenItemStarts
+		UseRefResult6.current = ScrollingFrame
+		local ClampIndexResult = SnapMathModule.clampIndex(UseRefResult1.current, Count)
+		local IsClampIndexResultMatch: boolean = UseRefResult7.current ~= nil and ClampIndexResult == UseRefResult1.current
+		
+		if (not UseRefResult12.current or IsNotScrollingFrameMatch) and (not IsClampIndexResultMatch or IsNotDistanceBetweenItemStartsMatch) then
+			UseResult3(ClampIndexResult, 0, true)
+			
+			return
+		end
+	end, {
+		ScrollingFrame,
+		DistanceBetweenItemStarts,
+		Count,
+		UseResult3,
+		UseResult2
+	})
+	ReactModule.useEffect(function()
+		-- upvalues: UseRefResult3 (copy), UseRefResult14 (copy), UseResult2 (copy)
+		UseRefResult3.current = true
+		
+		return function()
+			-- upvalues: UseRefResult3 (upval), UseRefResult14 (upval), UseResult2 (upval)
+			UseRefResult3.current = false
+			UseRefResult14.current += 1
+			UseResult2()
+		end
+	end, { UseResult2 })
+	ReactModule.useEffect(function()
+		-- upvalues: ScrollingFrame (copy), NativeScrollEnabled (copy), UseRefResult11 (copy), UserInputService (upval), isShown (upval), UseRefResult12 (copy), UseRefResult13 (copy), UseResult2 (copy), UseResult5 (copy)
+		if not ScrollingFrame or not NativeScrollEnabled then return end
+		UseRefResult11.current = {}
+		local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input)
+			-- upvalues: ScrollingFrame (copy), isShown (upval), UseRefResult11 (upval), UseRefResult12 (upval), UseRefResult13 (upval), UseResult2 (upval)
+			if Input.UserInputType == Enum.UserInputType.Touch then
+				local Position = Input.Position
+				local IsYBelow = nil
+				
+				if isShown(ScrollingFrame) then
+					local AbsolutePosition = ScrollingFrame.AbsolutePosition
+					local AbsoluteSize = ScrollingFrame.AbsoluteSize
+					IsYBelow = AbsolutePosition.X <= Position.X and (Position.X <= AbsolutePosition.X + AbsoluteSize.X and (AbsolutePosition.Y <= Position.Y and Position.Y <= AbsolutePosition.Y + AbsoluteSize.Y))
+				else
+					IsYBelow = false
+				end
+				if IsYBelow then
+					UseRefResult11.current[Input] = true
+					
+					if next(UseRefResult11.current) == nil then
+						UseRefResult12.current = true
+						UseRefResult13.current = ScrollingFrame.CanvasPosition.Y
+						UseResult2()
+					end
+					return
+				end
+			end
+		end)
+		local InputEndedConnection = UserInputService.InputEnded:Connect(function(Input)
+			-- upvalues: UseRefResult11 (upval), UseRefResult12 (upval), ScrollingFrame (copy), UseResult5 (upval), UseRefResult13 (upval)
+			if not UseRefResult11.current[Input] then return end
+			UseRefResult11.current[Input] = nil
+			
+			if next(UseRefResult11.current) == nil then
+				UseRefResult12.current = false
+				UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, -ScrollingFrame:GetScrollVelocity().Y)
+				
+				return
+			end
+		end)
+		
+		return function()
+			-- upvalues: InputBeganConnection (copy), InputEndedConnection (copy), UseRefResult11 (upval), UseRefResult12 (upval)
+			InputBeganConnection:Disconnect()
+			InputEndedConnection:Disconnect()
+			UseRefResult11.current = {}
+			UseRefResult12.current = false
+		end
+	end, {
+		ScrollingFrame,
+		NativeScrollEnabled,
+		UseResult5,
+		UseResult2
+	})
+	ReactModule.useEffect(function()
+		-- upvalues: ScrollingFrame (copy), NativeScrollEnabled (copy), UserInputService (upval), isShown (upval), UseRefResult15 (copy), UseResult3 (copy), UseRefResult1 (copy)
+		if not ScrollingFrame or NativeScrollEnabled then return end
+		local InputChangedConnection = UserInputService.InputChanged:Connect(function(Input)
+			-- upvalues: ScrollingFrame (copy), isShown (upval), UseRefResult15 (upval), UseResult3 (upval), UseRefResult1 (upval)
+			if Input.UserInputType == Enum.UserInputType.MouseWheel then
+				local Position = Input.Position
+				local IsYBelow = nil
+				
+				if isShown(ScrollingFrame) then
+					local AbsolutePosition = ScrollingFrame.AbsolutePosition
+					local AbsoluteSize = ScrollingFrame.AbsoluteSize
+					IsYBelow = AbsolutePosition.X <= Position.X and (Position.X <= AbsolutePosition.X + AbsoluteSize.X and (AbsolutePosition.Y <= Position.Y and Position.Y <= AbsolutePosition.Y + AbsoluteSize.Y))
+				else
+					IsYBelow = false
+				end
+				if IsYBelow then
+					local ClockTime = os.clock()
+					local IsClockTimeAbove = ClockTime - UseRefResult15.current > 0.3
+					UseRefResult15.current = ClockTime
+					local Z: number = Input.Position.Z
+					
+					if IsClockTimeAbove and Z ~= 0 then
+						UseResult3(UseRefResult1.current + (if Z > 0 then -1 else 1), 0)
+					end
+					return
+				end
+			end
+		end)
+		
+		return function()
+			-- upvalues: InputChangedConnection (copy)
+			InputChangedConnection:Disconnect()
+		end
+	end, { ScrollingFrame, NativeScrollEnabled, UseResult3 })
+	ReactModule.useEffect(function()
+		-- upvalues: ScrollingFrame (copy), UseRefResult10 (copy), UseRefResult12 (copy), UseRefResult7 (copy), UseRefResult14 (copy), UseRefResult (copy), UseResult5 (copy), SnapMathModule (upval), UseRefResult1 (copy)
+		if not ScrollingFrame then return end
+		local Connection = ScrollingFrame:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
+			-- upvalues: UseRefResult10 (upval), ScrollingFrame (copy), UseRefResult12 (upval), UseRefResult7 (upval), UseRefResult14 (upval), UseRefResult (upval), UseResult5 (upval), SnapMathModule (upval), UseRefResult1 (upval)
+			local Current = UseRefResult10.current
+			local Y = ScrollingFrame.CanvasPosition.Y
+			
+			if not UseRefResult12.current and UseRefResult7.current == nil and (Current == nil or math.abs(Y - Current) >= 0.5) then
+				UseRefResult14.current += 1
+				local Current1 = UseRefResult14.current
+				task.delay(0.15, function()
+					-- upvalues: Current1 (copy), UseRefResult14 (upval), UseRefResult12 (upval), UseRefResult (upval), UseResult5 (upval), SnapMathModule (upval), UseRefResult1 (upval), ScrollingFrame (upval)
+					if Current1 == UseRefResult14.current and not UseRefResult12.current then
+						UseResult5(SnapMathModule.offsetForIndex(UseRefResult1.current, UseRefResult.current.distanceBetweenItemStarts), ScrollingFrame.CanvasPosition.Y, 0)
+						
+						return
+					end
+				end)
+				
+				return
+			end
+		end)
+		
+		return function()
+			-- upvalues: Connection (copy), UseRefResult14 (upval)
+			Connection:Disconnect()
+			UseRefResult14.current += 1
+		end
+	end, { ScrollingFrame, UseResult5 })
+	
+	return {
+		getActiveIndex = ReactModule.useCallback(function()
+			-- upvalues: UseRefResult2 (copy)
+			return UseRefResult2.current
+		end, {}),
+		scrollToIndex = UseResult4
+	}
+end

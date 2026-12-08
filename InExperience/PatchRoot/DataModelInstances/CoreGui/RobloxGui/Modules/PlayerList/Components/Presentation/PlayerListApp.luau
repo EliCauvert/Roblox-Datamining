@@ -22,11 +22,9 @@ local TenFootSideBarModule = require(PresentationCommon.TenFootSideBar)
 local Connection = Parent1.Components.Connection
 local EventConnectionsModule = require(Connection.EventConnections)
 local ContextActionsBinderModule = require(Connection.ContextActionsBinder)
-local TopStatConnectorModule = require(Connection.TopStatConnector)
 local WithLayoutValuesFunction = require(Connection.LayoutValues).WithLayoutValues
 local FFlagPlayerListFixPlatformLeaderboardSizing = PlayerListModule.Flags.FFlagPlayerListFixPlatformLeaderboardSizing
 local FFlagPlayerListTwoTabsOnLegacy = PlayerListModule.Flags.FFlagPlayerListTwoTabsOnLegacy
-local FFlagPlayerListRemoveTopStatModule = require(Parent1.Flags.FFlagPlayerListRemoveTopStat)
 local config = { dampingRatio = 1, frequency = 7 }
 local Signal = if FFlagPlayerListFixPlatformLeaderboardSizing and FFlagPlayerListTwoTabsOnLegacy then SignalsModule.createSignal(false) else nil
 local PlayerListApp = RoactModule.PureComponent:extend("PlayerListApp")
@@ -90,9 +88,9 @@ function PlayerListApp.init(p1)
 end
 
 function PlayerListApp.render(p1)
-	-- upvalues: RoactModule (copy), ContextActionsBinderModule (copy), EventConnectionsModule (copy), WithLayoutValuesFunction (copy), StatsUtilsModule (copy), FFlagPlayerListFixPlatformLeaderboardSizing (copy), Constants (copy), Players (copy), getTeamCount (copy), PlayerEntryContainerModule (copy), PlayerListDisplayContainerModule (copy), FFlagPlayerListRemoveTopStatModule (copy), TopStatConnectorModule (copy), TenFootSideBarModule (copy)
+	-- upvalues: RoactModule (copy), ContextActionsBinderModule (copy), EventConnectionsModule (copy), WithLayoutValuesFunction (copy), StatsUtilsModule (copy), FFlagPlayerListFixPlatformLeaderboardSizing (copy), Constants (copy), Players (copy), getTeamCount (copy), PlayerEntryContainerModule (copy), PlayerListDisplayContainerModule (copy), TenFootSideBarModule (copy)
 	return if p1.state.visible then WithLayoutValuesFunction(function(Frame)
-		-- upvalues: p1 (copy), StatsUtilsModule (upval), FFlagPlayerListFixPlatformLeaderboardSizing (upval), Constants (upval), Players (upval), getTeamCount (upval), RoactModule (upval), PlayerEntryContainerModule (upval), PlayerListDisplayContainerModule (upval), EventConnectionsModule (upval), ContextActionsBinderModule (upval), FFlagPlayerListRemoveTopStatModule (upval), TopStatConnectorModule (upval), TenFootSideBarModule (upval)
+		-- upvalues: p1 (copy), StatsUtilsModule (upval), FFlagPlayerListFixPlatformLeaderboardSizing (upval), Constants (upval), Players (upval), getTeamCount (upval), RoactModule (upval), PlayerEntryContainerModule (upval), PlayerListDisplayContainerModule (upval), EventConnectionsModule (upval), ContextActionsBinderModule (upval), TenFootSideBarModule (upval)
 		local ContainerPosition = Frame.ContainerPosition
 		local ContainerSize = Frame.ContainerSize
 		local AnchorPoint = Frame.AnchorPoint
@@ -160,9 +158,6 @@ function PlayerListApp.render(p1)
 		t.EventConnections = RoactModule.createElement(EventConnectionsModule)
 		t.ContextActionsBindings = RoactModule.createElement(ContextActionsBinderModule)
 		
-		if not FFlagPlayerListRemoveTopStatModule then
-			t.TopStatConnector = RoactModule.createElement(TopStatConnectorModule)
-		end
 		if p1.props.displayOptions.isTenFootInterface then
 			t.TenFootSideBar = RoactModule.createElement(TenFootSideBarModule)
 		end

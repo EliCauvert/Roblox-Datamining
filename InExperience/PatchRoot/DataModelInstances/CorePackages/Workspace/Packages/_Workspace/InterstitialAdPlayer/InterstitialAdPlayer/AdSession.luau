@@ -42,6 +42,7 @@ AdSessionModule.BackButtonSeconds = LuaAppInterstitialAdBackButtonSeconds
 AdSessionModule.PlusUpsellChipSeconds = LuaAppInterstitialAdPlusUpsellChipSeconds
 AdSessionModule.EndCardSeconds = LuaAppInterstitialAdEndCardAutoJoinSeconds
 AdSessionModule.EndCardBrowserReopenSeconds = 1
+AdSessionModule.PlusGrantWaitSeconds = if FFlagLuaAppInterstitialAdPlayerR1Module then 10 else nil
 AdSessionModule.MaxCarriedAdvanceSeconds = 0.1
 
 function AdSessionModule.new(Config)
@@ -87,7 +88,8 @@ function AdSessionModule.new(Config)
 		endCardSeconds = if FFlagLuaAppInterstitialAdEndCardModule then 0 else nil,
 		showedEndCard = not FFlagLuaAppInterstitialAdEndCardModule and nil,
 		browserOpenedAt = nil,
-		endCardShownSeconds = if FFlagLuaAppInterstitialAdEndCardModule then 0 else nil
+		endCardShownSeconds = if FFlagLuaAppInterstitialAdEndCardModule then 0 else nil,
+		plusGrantAwaitedSince = nil
 	}, AdSessionModule))
 end
 
@@ -353,8 +355,9 @@ function AdSessionModule:advance(p5)
 		self.endCardShownSeconds += Smallest
 		local EndCardSeconds = self.endCardSeconds
 		local IsMenu: boolean = FFlagLuaAppInterstitialAdPlayerR1Module and self.overlay == "Menu"
+		local IsClockBelow: boolean = FFlagLuaAppInterstitialAdPlayerR1Module and (self.plusGrantAwaitedSince ~= nil and self.clock - self.plusGrantAwaitedSince < AdSessionModule.PlusGrantWaitSeconds)
 		
-		if not self.backgrounded and (self.overlay == nil or config[self.overlay] ~= true) and not IsMenu then
+		if not self.backgrounded and (self.overlay == nil or config[self.overlay] ~= true) and not IsMenu and not IsClockBelow then
 			EndCardSeconds += Smallest
 			self.endCardSeconds = EndCardSeconds
 		end
@@ -382,7 +385,7 @@ function AdSessionModule:advance(p5)
 			self.backgroundSeconds += Smallest
 		end
 		if self.phase == "Loading" then
-			if self.loaded and (p5.position > 0 and not self:isHeld()) then
+			if self.loaded and p5.position > 0 and not self:isHeld() then
 				self.phase = "Playing"
 				self.shown = true
 				table.insert(List, (measure(self, {
@@ -675,16 +678,23 @@ function AdSessionModule:skip()
 end
 
 function AdSessionModule:back(p6)
-	-- upvalues: FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), closeEndCard (copy), Frozen (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), finish (copy)
+	-- upvalues: FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), closeEndCard (copy), Frozen (copy), finish (copy)
 	if FFlagLuaAppInterstitialAdEndCardModule and self.phase == "EndCard" then
 		if p6 == "Device" and self.overlay == "Browser" then
 			local CloseOverlayResult = self:closeOverlay()
 			table.insert(CloseOverlayResult, { kind = "CloseBrowser" })
 			
 			return CloseOverlayResult
-		else
-			return if FFlagLuaAppInterstitialAdPlayerR1Module and p6 == "Device" and self.overlay ~= nil then self:closeOverlay() else closeEndCard(self, Frozen.Cancelled, if p6 == "Button" then "close_button" else "system_back")
 		end
+		if not FFlagLuaAppInterstitialAdPlayerR1Module or p6 ~= "Device" or self.overlay == nil then
+			return (closeEndCard(self, Frozen.Cancelled, if p6 == "Button" then "close_button" else "system_back"))
+		end
+		local CloseOverlayResult = self:closeOverlay()
+		
+		if FFlagLuaAppInterstitialAdPlusUpsellModule and self.overlay == "PlusUpsell" then
+			table.insert(CloseOverlayResult, { kind = "ClosePlusUpsell" })
+		end
+		return CloseOverlayResult
 	elseif not self:isActive() then
 		return {}
 	elseif FFlagLuaAppInterstitialAdPlusUpsellModule and p6 == "Device" and self.overlay == "PlusUpsell" then
@@ -712,9 +722,19 @@ function AdSessionModule:setOffersPlusUpsell(OffersPlusUpsell)
 	return {}
 end
 
+function AdSessionModule:setAwaitingPlusGrant(p6)
+	if p6 and self.phase ~= "EndCard" then
+		return {}
+	else
+		self.plusGrantAwaitedSince = if p6 then self.clock else nil
+		
+		return {}
+	end
+end
+
 function AdSessionModule.subscribedToPlus(p6)
-	-- upvalues: finish (copy), Frozen (copy)
-	return if p6:isActive() then finish(p6, Frozen.Subscribed, "plus_subscribed") else {}
+	-- upvalues: FFlagLuaAppInterstitialAdPlayerR1Module (copy), closeEndCard (copy), Frozen (copy), finish (copy)
+	return if FFlagLuaAppInterstitialAdPlayerR1Module and p6.phase == "EndCard" then closeEndCard(p6, Frozen.Subscribed, "plus_subscribed") elseif p6:isActive() then finish(p6, Frozen.Subscribed, "plus_subscribed") else {}
 end
 
 function AdSessionModule.playFromEndCard(p6)
@@ -728,7 +748,7 @@ local _ = function(p6): boolean
 end
 
 function AdSessionModule:view()
-	-- upvalues: Frozen (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy)
+	-- upvalues: Frozen (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdEndCardModule (copy)
 	local ClickThroughUrl: string = self.config.clickThroughUrl
 	
 	return {
@@ -744,7 +764,7 @@ function AdSessionModule:view()
 		showsJoiningServer = if self.phase == "Finished" or self.phase == "Entering" then self.result ~= Frozen.Cancelled else self.phase == "Playing" and (not self:isHeld() and (not self:canSkip() and self.watchedSeconds < self.joiningServerUntil)),
 		toggleCount = self.toggleCount,
 		showsPlusUpsellChip = if FFlagLuaAppInterstitialAdPlusUpsellModule then self.offersPlusUpsell == true and self.phase == "Playing" and self.watchedSeconds < AdSessionModule.PlusUpsellChipSeconds else nil,
-		offersPlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then self.offersPlusUpsell == true and self:isActive() else nil,
+		offersPlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then if FFlagLuaAppInterstitialAdPlayerR1Module then self.offersPlusUpsell == true and (self:isActive() or self.phase == "EndCard") else self.offersPlusUpsell == true and self:isActive() else nil,
 		showsEndCard = if FFlagLuaAppInterstitialAdEndCardModule then self.phase == "EndCard" or self.phase == "Entering" and self.showedEndCard == true else nil,
 		endCardSecondsLeft = if FFlagLuaAppInterstitialAdEndCardModule and self.phase == "EndCard" and AdSessionModule.EndCardSeconds > 0 then math.max(0, (math.ceil(AdSessionModule.EndCardSeconds - self.endCardSeconds))) else nil,
 		showsBackButton = if FFlagLuaAppInterstitialAdPlayerR1Module then self:isActive() and (self.userPaused or self.watchedSeconds < AdSessionModule.BackButtonSeconds) else nil

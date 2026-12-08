@@ -9,16 +9,14 @@ local EscapeRichFormattingFunction = require(Parent.InlineRichText).escapeRichFo
 local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
 local UserTile = require(Parent.UserTile).UserTile
 local LayoutMode = require(Parent.UserTile).LayoutMode
-local FFlagAppChatPresenceStoreMigrationModule = require(AppChat.Flags.FFlagAppChatPresenceStoreMigration)
 local DataHydrationModule = require(Parent.DataHydration)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local NewResult = require(Parent.Loggers).Logger:new(script.Name)
 local UseFoundationPresenceModule = require(AppChat.Hooks.useFoundationPresence)
-local PresenceType = require(AppChat.Http.RoduxPresence).Enums.PresenceType
 local UserPresence = FoundationModule.Enums.UserPresence
-local PresenceType1 = if FFlagAppChatPresenceStoreMigrationModule then DataHydrationModule.Presence.PresenceEnums.PresenceType else nil
-local GetResult = if FFlagAppChatPresenceStoreMigrationModule then DataHydrationModule.Presence.PresenceStore.get() else nil
+local PresenceType = DataHydrationModule.Presence.PresenceEnums.PresenceType
+local GetResult = DataHydrationModule.Presence.PresenceStore.get()
 
 local function groupPresenceAggregateEquals(p1, p2): boolean
 	return p1.hasInExperienceUser == p2.hasInExperienceUser and p1.hasOnlineUser == p2.hasOnlineUser
@@ -39,7 +37,7 @@ local _ = function(p1)
 end
 
 local function ConversationFacePileInner(p1)
-	-- upvalues: UseLocalUserIdFunction (copy), ReactModule (copy), UseSelectorFunction (copy), FFlagAppChatPresenceStoreMigrationModule (copy), SignalsModule (copy), GetResult (copy), PresenceType1 (copy), groupPresenceAggregateEquals (copy), SignalsReactModule (copy), UseFoundationPresenceModule (copy), UserPresence (copy), PresenceType (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), UserTile (copy), LayoutMode (copy), EscapeRichFormattingFunction (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), ReactModule (copy), UseSelectorFunction (copy), SignalsModule (copy), GetResult (copy), PresenceType (copy), groupPresenceAggregateEquals (copy), SignalsReactModule (copy), UseFoundationPresenceModule (copy), UserPresence (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), UserTile (copy), LayoutMode (copy), EscapeRichFormattingFunction (copy)
 	local ConversationId = p1.conversationId
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local LocalUserId = p1.localUserId
@@ -48,9 +46,6 @@ local function ConversationFacePileInner(p1)
 		-- upvalues: ConversationId (copy)
 		return if p2 and p2.ChatAppReducer and p2.ChatAppReducer.Conversations then p2.ChatAppReducer.Conversations[ConversationId] else nil
 	end, { ConversationId })))
-	local UseSelectorResult1 = if FFlagAppChatPresenceStoreMigrationModule then nil else UseSelectorFunction(function(p2)
-		return if p2 and p2.ChatAppReducer and p2.ChatAppReducer.Presence then p2.ChatAppReducer.Presence.byUserId else nil
-	end)
 	local Participants = p1.participants or (if UseSelectorResult and UseSelectorResult.participants then UseSelectorResult.participants else {})
 	local List = {}
 	
@@ -70,10 +65,10 @@ local function ConversationFacePileInner(p1)
 			end
 		end
 	end
-	local UseMemoResult = if FFlagAppChatPresenceStoreMigrationModule then ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), List (copy), GetResult (upval), PresenceType1 (upval), groupPresenceAggregateEquals (upval)
+	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		-- upvalues: SignalsModule (upval), List (copy), GetResult (upval), PresenceType (upval), groupPresenceAggregateEquals (upval)
 		return SignalsModule.createComputed(function(p2)
-			-- upvalues: List (upval), GetResult (upval), PresenceType1 (upval)
+			-- upvalues: List (upval), GetResult (upval), PresenceType (upval)
 			local HasInExperienceUser = false
 			local HasOnlineUser = false
 			
@@ -83,9 +78,9 @@ local function ConversationFacePileInner(p1)
 				if DataResult then
 					local UserPresenceType = DataResult.userPresenceType
 					
-					if UserPresenceType == PresenceType1.InGame or UserPresenceType == PresenceType1.InStudio then
+					if UserPresenceType == PresenceType.InGame or UserPresenceType == PresenceType.InStudio then
 						HasInExperienceUser = true
-					elseif UserPresenceType == PresenceType1.Online then
+					elseif UserPresenceType == PresenceType.Online then
 						HasOnlineUser = true
 					end
 				end
@@ -95,33 +90,15 @@ local function ConversationFacePileInner(p1)
 				hasOnlineUser = HasOnlineUser
 			}
 		end, groupPresenceAggregateEquals)
-	end, { table.concat(List, ",") }) else nil
-	local UseSignalStateResult = if FFlagAppChatPresenceStoreMigrationModule then SignalsReactModule.useSignalState(UseMemoResult) else nil
+	end, { table.concat(List, ",") })))
 	local Entry = List[1] or Text
 	local UseFoundationPresenceModuleResult = UseFoundationPresenceModule(Entry)
 	local None = UserPresence.None
 	
 	if #List >= 2 then
-		local HasInExperienceUser = false
-		local HasOnlineUser = false
+		local HasOnlineUser = if UseSignalStateResult then UseSignalStateResult.hasOnlineUser else false
 		
-		if FFlagAppChatPresenceStoreMigrationModule then
-			HasInExperienceUser = if UseSignalStateResult then UseSignalStateResult.hasInExperienceUser else false
-			HasOnlineUser = if UseSignalStateResult then UseSignalStateResult.hasOnlineUser else false
-		else
-			for _, value in List do
-				if UseSelectorResult1 and UseSelectorResult1[value] then
-					local UserPresenceType = UseSelectorResult1[value].userPresenceType
-					
-					if UserPresenceType == PresenceType.InGame or UserPresenceType == PresenceType.InStudio then
-						HasInExperienceUser = true
-					elseif UserPresenceType == PresenceType.Online then
-						HasOnlineUser = true
-					end
-				end
-			end
-		end
-		if HasInExperienceUser then
+		if if UseSignalStateResult then UseSignalStateResult.hasInExperienceUser else false then
 			None = UserPresence.InExperience
 		elseif HasOnlineUser then
 			None = UserPresence.Active
@@ -129,24 +106,24 @@ local function ConversationFacePileInner(p1)
 	else
 		None = UseFoundationPresenceModuleResult.presence
 	end
-	local Text2: string? = nil
+	local v1: string? = nil
 	
 	if FFlagEnableBlackbirdCheck and #Participants == 2 then
-		local Text3 = nil
+		local Text2 = nil
 		for _, participant1 in Participants do
 			if type(participant1) == "table" then
 				local Id = participant1.id or participant1.userId
-				Text3 = if Id == nil then nil else tostring(Id)
+				Text2 = if Id == nil then nil else tostring(Id)
 			else
-				Text3 = if participant1 == nil then nil else tostring(participant1)
+				Text2 = if participant1 == nil then nil else tostring(participant1)
 			end
-			if Text3 and tostring(Text3) ~= tostring(Text) then
-				Text2 = tostring(Text3)
+			if Text2 and tostring(Text2) ~= tostring(Text) then
+				v1 = tostring(Text2)
 				break
 			end
 		end
 	end
-	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(Text2)
+	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(v1)
 	
 	return ReactModule.createElement(UserTile, {
 		userId = Entry,

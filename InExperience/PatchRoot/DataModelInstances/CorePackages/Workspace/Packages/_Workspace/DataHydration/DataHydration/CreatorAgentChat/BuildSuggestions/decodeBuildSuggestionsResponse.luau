@@ -12,7 +12,10 @@ return function(p1)
 	
 	for _, option in Options do
 		if typeof(option) == "table" and typeof(option.value) == "string" and option.value ~= "" then
-			table.insert(Chips1, { value = option.value })
+			table.insert(Chips1, {
+				value = option.value,
+				id = if typeof(option.id) == "string" and option.id ~= "" then option.id else nil
+			})
 		end
 	end
 	return {

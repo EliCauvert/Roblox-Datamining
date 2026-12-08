@@ -80,7 +80,6 @@ return function(p1)
 		onDescriptionChanged = UseStateResult2_1,
 		recentCallCount = #RecentCalls,
 		participants = Participants,
-		isSubmitDisabled = string.match(UseStateResult1, "%S") == nil,
 		onSubmit = function()
 			-- upvalues: BugBashParticipantsModule (copy), UseStateResult3 (copy), Players (upval), p1 (copy), SubmitBugBashReportModule (upval), UseStateResult1 (copy), LocalUserIdModule (copy), RecentCalls (copy), LoggerModule (upval), UseStateResult2_3 (copy), UseStateResult2_4 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy)
 			local ReportedUserIds = {}

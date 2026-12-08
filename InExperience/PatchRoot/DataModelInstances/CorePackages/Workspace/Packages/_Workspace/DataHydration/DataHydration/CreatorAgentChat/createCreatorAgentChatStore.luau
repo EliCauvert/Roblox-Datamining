@@ -5,6 +5,7 @@ local SignalsModule = require(Parent.Signals)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsUtilsModule = require(Parent.SignalsUtils)
 local FFlagBuildAgentAdCampaignCardModule = require(script.Parent.FFlagBuildAgentAdCampaignCard)
+local FFlagBuildExperienceGameListLiveHeaderModule = require(script.Parent.FFlagBuildExperienceGameListLiveHeader)
 local FFlagBuildAgentAdCampaignToolCallStatusFallback = require(Parent.SharedFlags).FFlagBuildAgentAdCampaignToolCallStatusFallback
 local DecodeAdCampaignToolCallStatusResultModule = if FFlagBuildAgentAdCampaignToolCallStatusFallback then require(script.Parent.decodeAdCampaignToolCallStatusResult) else nil
 local AcpProtocolModule = require(script.Parent.Acp.AcpProtocol)
@@ -68,7 +69,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy), AcpProtocolModule (copy), config (copy), FFlagBuildExperienceModelPickerData (copy), SignalsUtilsModule (copy), RpcDecoderModule (copy), FFlagBuildExperienceChatOpenId (copy), SignalsModule (copy), OnTerminalModule (copy), appendSessionListEntries (copy), FFlagBuildAgentAdCampaignCardModule (copy), DecodeAdCampaignToolCallStatusResultModule (copy), CreateTurnHandleModule (copy), ExperimentOverrideModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), GetFundingErrorModule (copy), HistoryIngestModule (copy), SessionRegistryModule (copy), ConstantsModule (copy), IngestFrameHandlerModule (copy), FFlagBuildAgentAdCampaignToolCallStatusFallback (copy)
+	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy), AcpProtocolModule (copy), config (copy), FFlagBuildExperienceModelPickerData (copy), SignalsUtilsModule (copy), RpcDecoderModule (copy), FFlagBuildExperienceChatOpenId (copy), SignalsModule (copy), OnTerminalModule (copy), appendSessionListEntries (copy), FFlagBuildAgentAdCampaignCardModule (copy), DecodeAdCampaignToolCallStatusResultModule (copy), CreateTurnHandleModule (copy), ExperimentOverrideModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), GetFundingErrorModule (copy), HistoryIngestModule (copy), FFlagBuildExperienceGameListLiveHeaderModule (copy), SessionRegistryModule (copy), ConstantsModule (copy), IngestFrameHandlerModule (copy), FFlagBuildAgentAdCampaignToolCallStatusFallback (copy)
 	local P5 = p1 or {}
 	local Network = P5.network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())
 	local BaseUrl = P5.baseUrl or AcpProtocolModule.acpUrl()
@@ -224,7 +225,11 @@ return function(p1)
 		assert(p2.kind == "game" or p2.kind == "playtest", "kind must be game or playtest")
 		assert(typeof(p2.universeId) == "string" and p2.universeId ~= "", "universeId is required")
 		
-		return rpcCallSync(AcpProtocolModule.Methods.UnreadAck, { kind = p2.kind, universeId = p2.universeId })
+		return rpcCallSync(AcpProtocolModule.Methods.UnreadAck, {
+			kind = p2.kind,
+			universeId = p2.universeId,
+			event = p2.event
+		})
 	end
 	
 	local function sessionNew(p2)
@@ -371,6 +376,14 @@ return function(p1)
 		end
 	}
 	
+	local function sessionFindByUniverse(p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(p2) == "table", "sessionFindByUniverse requires params")
+		assert(typeof(p2.universeId) == "number" and p2.universeId ~= 0, "universeId is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.SessionFindByUniverse, p2)
+	end
+	
 	local function sessionLoad(SessionId, p2)
 		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
 		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
@@ -381,6 +394,13 @@ return function(p1)
 			mcpServers = p2 and p2.mcpServers,
 			historyPageToken = p2 and p2.historyPageToken
 		})
+	end
+	
+	local function sessionReadTasks(SessionId)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.SessionReadTasks, { sessionId = SessionId })
 	end
 	
 	local _ = function(SessionId)
@@ -435,12 +455,97 @@ return function(p1)
 		return RpcCallResult
 	end
 	
+	local function sessionDelete(SessionId)
+		-- upvalues: AcpProtocolModule (upval), rpcCall (copy), P5 (copy), Count (ref), OnTerminalModule (upval), SessionScopedSignal (copy), unregisterHandle (copy)
+		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
+		local SessionDelete = AcpProtocolModule.Methods.SessionDelete
+		local config = { sessionId = SessionId }
+		local RequestId = nil
+		
+		if P5.generateRequestId then
+			RequestId = P5.generateRequestId()
+		else
+			Count += 1
+			RequestId = Count
+		end
+		local RpcCallResult = rpcCall(RequestId, SessionDelete, config, nil)
+		OnTerminalModule(RpcCallResult.state, function()
+			-- upvalues: SessionScopedSignal (upval), SessionId (copy), AcpProtocolModule (upval), unregisterHandle (upval)
+			local ActiveBySessionEntry = SessionScopedSignal(false).activeBySession[SessionId]
+			
+			if ActiveBySessionEntry then
+				ActiveBySessionEntry.fail("Session deleted before prompt response", AcpProtocolModule.ErrorCodes.Gone)
+				unregisterHandle(ActiveBySessionEntry)
+			end
+		end)
+		
+		return RpcCallResult
+	end
+	
+	local function sessionUpdateInfo(SessionId, Title)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.SessionUpdateInfo, { sessionId = SessionId, title = Title })
+	end
+	
+	local function sessionSaveAndPublish(p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(p2) == "table", "sessionSaveAndPublish requires params")
+		assert(typeof(p2.placeId) == "number" and p2.placeId > 0, "placeId must be a positive number")
+		assert(p2.title == nil or typeof(p2.title) == "string", "title must be a string")
+		assert(p2.description == nil or typeof(p2.description) == "string", "description must be a string")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.SessionSaveAndPublish, p2)
+	end
+	
+	local function adCampaignEligibility(p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(p2) == "table", "adCampaignEligibility requires params")
+		assert(typeof(p2.universeId) == "number" and p2.universeId > 0, "universeId must be a positive number")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.AdCampaignEligibility, p2, (require(script.Parent.decodeAdCampaignEligibilityResult)))
+	end
+	
+	local function adCampaignCreate(p2)
+		-- upvalues: FFlagBuildAgentAdCampaignCardModule (upval), rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(p2) == "table", "adCampaignCreate requires params")
+		assert(typeof(p2.universeId) == "number" and p2.universeId > 0, "universeId must be a positive number")
+		assert(typeof(p2.idempotencyKey) == "string" and p2.idempotencyKey ~= "", "idempotencyKey is required")
+		local DecodeAdCampaignCreateResultModule = require(script.Parent.decodeAdCampaignCreateResult)
+		
+		if FFlagBuildAgentAdCampaignCardModule and p2.toolCallId ~= nil then
+			assert(typeof(p2.toolCallId) == "string" and p2.toolCallId ~= "", "toolCallId is required")
+			
+			return rpcCallSync(AcpProtocolModule.Methods.AdCampaignCreate, p2, function(p3)
+				-- upvalues: DecodeAdCampaignCreateResultModule (copy), p2 (copy)
+				local DecodeAdCampaignCreateResultModuleResult, DecodeAdCampaignCreateResultModuleResult2 = DecodeAdCampaignCreateResultModule(p3)
+				
+				if DecodeAdCampaignCreateResultModuleResult == nil or DecodeAdCampaignCreateResultModuleResult.toolCallId == nil or DecodeAdCampaignCreateResultModuleResult.toolCallId == p2.toolCallId then
+					return DecodeAdCampaignCreateResultModuleResult, DecodeAdCampaignCreateResultModuleResult2
+				else
+					return nil, "Ad campaign create response does not match the requested tool call"
+				end
+			end)
+		else
+			return rpcCallSync(AcpProtocolModule.Methods.AdCampaignCreate, p2, DecodeAdCampaignCreateResultModule)
+		end
+	end
+	
 	local function adCampaignToolCallStatus(p2)
 		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval), DecodeAdCampaignToolCallStatusResultModule (upval)
 		assert(typeof(p2) == "table", "adCampaignToolCallStatus requires params")
 		assert(typeof(p2.toolCallId) == "string" and p2.toolCallId ~= "", "toolCallId is required")
 		
 		return rpcCallSync(AcpProtocolModule.Methods.AdCampaignToolCallStatus, p2, DecodeAdCampaignToolCallStatusResultModule)
+	end
+	
+	local function adCampaignCheckFunds(p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(p2) == "table", "adCampaignCheckFunds requires params")
+		assert(p2.campaignOption == "feedback" or p2.campaignOption == "plays", "campaignOption must be feedback or plays")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.AdCampaignCheckFunds, p2, (require(script.Parent.decodeAdCampaignCheckFundsResult)))
 	end
 	
 	local function registerTurnHandle(SessionId, RequestId, p2, p3)
@@ -507,7 +612,7 @@ return function(p1)
 				local v4 = nil
 				
 				if FFlagBuildExperienceModelPickerData then
-					v3, v128 = GetFundingErrorModule(RpcCallResult.state(false))
+					v3, v138 = GetFundingErrorModule(RpcCallResult.state(false))
 				end
 				ActiveBySessionEntry.fail(p3, p4, ClassifyRequestFailureModuleResult, v3, v4)
 				
@@ -518,6 +623,19 @@ return function(p1)
 		end)
 		
 		return RegisterTurnHandleResult
+	end
+	
+	local function resumeTurnFromHistory(p2, p3, p4)
+		-- upvalues: SessionScopedSignal (copy), registerTurnHandle (copy)
+		assert(typeof(p2) == "string" and p2 ~= "", "sessionId is required")
+		
+		if p3.isDone then
+			return nil
+		else
+			local PublicBySessionEntry = SessionScopedSignal(false).publicBySession[p2]
+			
+			return if PublicBySessionEntry == nil then registerTurnHandle(p2, nil, p3, p4) else PublicBySessionEntry
+		end
 	end
 	
 	local function getActiveTurnHandle(p2)
@@ -536,7 +654,20 @@ return function(p1)
 		}, p2, p3, p4)
 	end
 	
+	local Callback1 = nil
+	local Callback = nil
+	
+	if FFlagBuildExperienceGameListLiveHeaderModule then
+		Callback1, Callback = SignalsModule.createSignal(0)
+	end
 	local SessionRegistry = SessionRegistryModule.createSessionRegistry({
+		onCasSessionRegistered = if FFlagBuildExperienceGameListLiveHeaderModule then function()
+			-- upvalues: Callback (ref), Callback1 (ref)
+			task.defer(function()
+				-- upvalues: Callback (upval), Callback1 (upval)
+				Callback(Callback1(false) + 1)
+			end)
+		end else nil,
 		initialize = initialize,
 		sessionNew = sessionNew,
 		sessionLoad = sessionLoad,
@@ -559,102 +690,18 @@ return function(p1)
 			-- upvalues: config1 (copy)
 			return config1
 		end,
-		sessionFindByUniverse = function(p2)
-			-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(p2) == "table", "sessionFindByUniverse requires params")
-			assert(typeof(p2.universeId) == "number" and p2.universeId ~= 0, "universeId is required")
-			
-			return rpcCallSync(AcpProtocolModule.Methods.SessionFindByUniverse, p2)
-		end,
+		sessionFindByUniverse = sessionFindByUniverse,
 		sessionLoad = sessionLoad,
-		sessionReadTasks = function(SessionId)
-			-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
-			
-			return rpcCallSync(AcpProtocolModule.Methods.SessionReadTasks, { sessionId = SessionId })
-		end,
+		sessionReadTasks = sessionReadTasks,
 		sessionPrompt = sessionPrompt,
 		submitToolResult = submitToolResult,
 		sessionCancel = sessionCancel,
-		sessionDelete = function(SessionId)
-			-- upvalues: AcpProtocolModule (upval), rpcCall (copy), P5 (copy), Count (ref), OnTerminalModule (upval), SessionScopedSignal (copy), unregisterHandle (copy)
-			assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
-			local SessionDelete = AcpProtocolModule.Methods.SessionDelete
-			local config = { sessionId = SessionId }
-			local RequestId = nil
-			
-			if P5.generateRequestId then
-				RequestId = P5.generateRequestId()
-			else
-				Count += 1
-				RequestId = Count
-			end
-			local RpcCallResult = rpcCall(RequestId, SessionDelete, config, nil)
-			OnTerminalModule(RpcCallResult.state, function()
-				-- upvalues: SessionScopedSignal (upval), SessionId (copy), AcpProtocolModule (upval), unregisterHandle (upval)
-				local ActiveBySessionEntry = SessionScopedSignal(false).activeBySession[SessionId]
-				
-				if ActiveBySessionEntry then
-					ActiveBySessionEntry.fail("Session deleted before prompt response", AcpProtocolModule.ErrorCodes.Gone)
-					unregisterHandle(ActiveBySessionEntry)
-				end
-			end)
-			
-			return RpcCallResult
-		end,
-		sessionUpdateInfo = function(SessionId, Title)
-			-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
-			
-			return rpcCallSync(AcpProtocolModule.Methods.SessionUpdateInfo, { sessionId = SessionId, title = Title })
-		end,
-		sessionSaveAndPublish = function(p2)
-			-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(p2) == "table", "sessionSaveAndPublish requires params")
-			assert(typeof(p2.placeId) == "number" and p2.placeId > 0, "placeId must be a positive number")
-			assert(p2.title == nil or typeof(p2.title) == "string", "title must be a string")
-			assert(p2.description == nil or typeof(p2.description) == "string", "description must be a string")
-			
-			return rpcCallSync(AcpProtocolModule.Methods.SessionSaveAndPublish, p2)
-		end,
-		adCampaignEligibility = function(p2)
-			-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(p2) == "table", "adCampaignEligibility requires params")
-			assert(typeof(p2.universeId) == "number" and p2.universeId > 0, "universeId must be a positive number")
-			
-			return rpcCallSync(AcpProtocolModule.Methods.AdCampaignEligibility, p2, (require(script.Parent.decodeAdCampaignEligibilityResult)))
-		end,
-		adCampaignCheckFunds = function(p2)
-			-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(p2) == "table", "adCampaignCheckFunds requires params")
-			assert(p2.campaignOption == "feedback" or p2.campaignOption == "plays", "campaignOption must be feedback or plays")
-			
-			return rpcCallSync(AcpProtocolModule.Methods.AdCampaignCheckFunds, p2, (require(script.Parent.decodeAdCampaignCheckFundsResult)))
-		end,
-		adCampaignCreate = function(p2)
-			-- upvalues: FFlagBuildAgentAdCampaignCardModule (upval), rpcCallSync (copy), AcpProtocolModule (upval)
-			assert(typeof(p2) == "table", "adCampaignCreate requires params")
-			assert(typeof(p2.universeId) == "number" and p2.universeId > 0, "universeId must be a positive number")
-			assert(typeof(p2.idempotencyKey) == "string" and p2.idempotencyKey ~= "", "idempotencyKey is required")
-			local DecodeAdCampaignCreateResultModule = require(script.Parent.decodeAdCampaignCreateResult)
-			
-			if FFlagBuildAgentAdCampaignCardModule and p2.toolCallId ~= nil then
-				assert(typeof(p2.toolCallId) == "string" and p2.toolCallId ~= "", "toolCallId is required")
-				
-				return rpcCallSync(AcpProtocolModule.Methods.AdCampaignCreate, p2, function(p3)
-					-- upvalues: DecodeAdCampaignCreateResultModule (copy), p2 (copy)
-					local DecodeAdCampaignCreateResultModuleResult, DecodeAdCampaignCreateResultModuleResult2 = DecodeAdCampaignCreateResultModule(p3)
-					
-					if DecodeAdCampaignCreateResultModuleResult == nil or DecodeAdCampaignCreateResultModuleResult.toolCallId == nil or DecodeAdCampaignCreateResultModuleResult.toolCallId == p2.toolCallId then
-						return DecodeAdCampaignCreateResultModuleResult, DecodeAdCampaignCreateResultModuleResult2
-					else
-						return nil, "Ad campaign create response does not match the requested tool call"
-					end
-				end)
-			else
-				return rpcCallSync(AcpProtocolModule.Methods.AdCampaignCreate, p2, DecodeAdCampaignCreateResultModule)
-			end
-		end,
+		sessionDelete = sessionDelete,
+		sessionUpdateInfo = sessionUpdateInfo,
+		sessionSaveAndPublish = sessionSaveAndPublish,
+		adCampaignEligibility = adCampaignEligibility,
+		adCampaignCheckFunds = adCampaignCheckFunds,
+		adCampaignCreate = adCampaignCreate,
 		adCampaignToolCallStatus = if FFlagBuildAgentAdCampaignToolCallStatusFallback then adCampaignToolCallStatus else nil,
 		ingestSessionHistory = ingestSessionHistory,
 		ingestFrame = function(p2, p3)
@@ -674,19 +721,14 @@ return function(p1)
 				onTurnDone = unregisterHandle
 			}, p2, p3)
 		end,
-		resumeTurnFromHistory = function(p2, p3, p4)
-			-- upvalues: SessionScopedSignal (copy), registerTurnHandle (copy)
-			assert(typeof(p2) == "string" and p2 ~= "", "sessionId is required")
-			
-			if p3.isDone then
-				return nil
-			else
-				local PublicBySessionEntry = SessionScopedSignal(false).publicBySession[p2]
-				
-				return if PublicBySessionEntry == nil then registerTurnHandle(p2, nil, p3, p4) else PublicBySessionEntry
-			end
-		end,
+		resumeTurnFromHistory = resumeTurnFromHistory,
 		getActiveTurnHandle = getActiveTurnHandle,
-		getSessionForProject = SessionRegistry.getSessionForProject
+		getSessionForProject = SessionRegistry.getSessionForProject,
+		findChatSession = if FFlagBuildExperienceGameListLiveHeaderModule then function(p2, p3)
+			-- upvalues: Callback1 (ref), SessionRegistry (copy)
+			Callback1(p3)
+			
+			return SessionRegistry.getSessionByCasSessionId(p2)
+		end else nil
 	}
 end

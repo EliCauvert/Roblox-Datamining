@@ -101,7 +101,6 @@ local function renderForm(p2)
 				LayoutOrder = 2,
 				variant = ButtonVariant.Emphasis,
 				onActivated = p2.onSubmit,
-				isDisabled = p2.isSubmitDisabled,
 				fillBehavior = FoundationModule.Enums.FillBehavior.Fill
 			})
 		})
@@ -109,7 +108,7 @@ local function renderForm(p2)
 end
 
 local function renderSubmitted(p2, SubmittedReportId)
-	-- upvalues: ReactModule (copy), Text (copy), Button (copy), ButtonVariant (copy), FoundationModule (copy)
+	-- upvalues: ReactModule (copy), Text (copy), View (copy), Button (copy), ButtonVariant (copy), FoundationModule (copy)
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Sent = ReactModule.createElement(Text, {
 			tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
@@ -117,13 +116,14 @@ local function renderSubmitted(p2, SubmittedReportId)
 			LayoutOrder = 2,
 			Text = `Sent! Report ID: {SubmittedReportId}`
 		}),
-		Done = ReactModule.createElement(Button, {
-			text = "Done",
-			testId = "friends-calling-bug-bash-done",
-			LayoutOrder = 3,
-			variant = ButtonVariant.Emphasis,
-			onActivated = p2.onClose,
-			fillBehavior = FoundationModule.Enums.FillBehavior.Fill
+		Actions = ReactModule.createElement(View, { tag = "row size-full-0 auto-y", LayoutOrder = 3 }, {
+			Done = ReactModule.createElement(Button, {
+				text = "Done",
+				testId = "friends-calling-bug-bash-done",
+				variant = ButtonVariant.Emphasis,
+				onActivated = p2.onClose,
+				fillBehavior = FoundationModule.Enums.FillBehavior.Fill
+			})
 		})
 	})
 end

@@ -26,9 +26,9 @@ local config1 = {
 }
 local config2 = {
 	eventName = "InterstitialAdPlusUpsellCounter",
-	description = "\t\tCounts what the interstitial ad's Plus upsell did, so its chip and menu item can be told apart and given rates.\n\t\tCustom field \"action\": chip_shown (once per ad), chip_tapped, menu_tapped or subscribed.\n\t\tCustom field \"source\", with subscribed only: chip or menu, what the upsell the user subscribed in was opened from.\n\t",
+	description = "\t\tCounts what the interstitial ad's Plus upsell did, so each place it is offered gets its own rates.\n\t\tCustom field \"action\": shown (the chip, once per ad), tapped or subscribed.\n\t\tCustom field \"source\": where it was offered: chip, menu (the player's) or end_card (the end card's menu).\n\t",
 	backends = { "RobloxTelemetryCounter" },
-	lastUpdated = { 26, 12, 2 }
+	lastUpdated = { 26, 12, 4 }
 }
 local config3 = {
 	eventName = "InterstitialAdPlusUpsellUnexpectedCounter",

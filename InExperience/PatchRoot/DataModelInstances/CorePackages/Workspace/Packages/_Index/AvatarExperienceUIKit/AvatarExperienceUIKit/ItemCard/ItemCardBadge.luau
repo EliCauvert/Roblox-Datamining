@@ -4,10 +4,9 @@ local FoundationModule = require(Parent.Foundation)
 local Text = FoundationModule.Text
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local ItemCardIconModule = require(script.Parent.ItemCardIcon)
-local AXItemCardBadgeCheckText = game:DefineFastFlag("AXItemCardBadgeCheckText", false)
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), AXItemCardBadgeCheckText (copy), Text (copy), ItemCardIconModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), Text (copy), ItemCardIconModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Elements = {
 		ItemCardBadgeCornerRadius = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0.5, 0) }),
@@ -34,19 +33,6 @@ return function(Frame)
 	for LayoutOrder, value in Frame.content do
 		if value.type ~= "text" then
 			Elements[value.icon .. tostring(LayoutOrder)] = ReactModule.createElement(ItemCardIconModule, { icon = value.icon, LayoutOrder = LayoutOrder })
-			continue
-		end
-		if not AXItemCardBadgeCheckText then
-			Elements[value.text .. tostring(LayoutOrder)] = ReactModule.createElement(Text, {
-				textStyle = UseTokensResult.Color.Content.Emphasis,
-				fontStyle = UseTokensResult.Typography.TitleSmall,
-				LayoutOrder = LayoutOrder,
-				Text = value.text,
-				TextXAlignment = Enum.TextXAlignment.Left,
-				Size = UDim2.fromScale(0, 0),
-				AutomaticSize = Enum.AutomaticSize.XY,
-				TextTruncate = Enum.TextTruncate.AtEnd
-			})
 		elseif value.text ~= "" then
 			Elements[value.text .. tostring(LayoutOrder)] = ReactModule.createElement(Text, {
 				textStyle = UseTokensResult.Color.Content.Emphasis,
