@@ -3,125 +3,125 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "b00b1eaa-3333-5a09-d484-abca66fa1448")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "30c94b0c-d8fe-d404-4700-10c563981554")
     } catch (e) {}
 }();
-(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 255382, 735018, e => {
+(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 255382, 735018, a => {
     "use strict";
-    var s = e.i(415858),
-        t = function(e, s) {
-            return (t = Object.setPrototypeOf || ({
+    var b = a.i(415858),
+        c = function(a, b) {
+            return (c = Object.setPrototypeOf || ({
                 __proto__: []
-            }) instanceof Array && function(e, s) {
-                e.__proto__ = s
-            } || function(e, s) {
-                for (var t in s) Object.prototype.hasOwnProperty.call(s, t) && (e[t] = s[t])
-            })(e, s)
+            }) instanceof Array && function(a, b) {
+                a.__proto__ = b
+            } || function(a, b) {
+                for (var c in b) Object.prototype.hasOwnProperty.call(b, c) && (a[c] = b[c])
+            })(a, b)
         };
 
-    function n(e, s) {
-        if ("function" != typeof s && null !== s) throw TypeError("Class extends value " + String(s) + " is not a constructor or null");
+    function d(a, b) {
+        if ("function" != typeof b && null !== b) throw TypeError("Class extends value " + String(b) + " is not a constructor or null");
 
-        function n() {
-            this.constructor = e
+        function d() {
+            this.constructor = a
         }
-        t(e, s), e.prototype = null === s ? Object.create(s) : (n.prototype = s.prototype, new n)
+        c(a, b), a.prototype = null === b ? Object.create(b) : (d.prototype = b.prototype, new d)
     }
 
-    function r(e, s, t, n) {
-        return new(t || (t = Promise))(function(r, i) {
-            function o(e) {
+    function e(a, b, c, d) {
+        return new(c || (c = Promise))(function(e, f) {
+            function g(a) {
                 try {
-                    u(n.next(e))
-                } catch (e) {
-                    i(e)
+                    i(d.next(a))
+                } catch (a) {
+                    f(a)
                 }
             }
 
-            function a(e) {
+            function h(a) {
                 try {
-                    u(n.throw(e))
-                } catch (e) {
-                    i(e)
+                    i(d.throw(a))
+                } catch (a) {
+                    f(a)
                 }
             }
 
-            function u(e) {
-                var s;
-                e.done ? r(e.value) : ((s = e.value) instanceof t ? s : new t(function(e) {
-                    e(s)
-                })).then(o, a)
+            function i(a) {
+                var b;
+                a.done ? e(a.value) : ((b = a.value) instanceof c ? b : new c(function(a) {
+                    a(b)
+                })).then(g, h)
             }
-            u((n = n.apply(e, s || [])).next())
+            i((d = d.apply(a, b || [])).next())
         })
     }
 
-    function i(e, s) {
-        var t, n, r, i = {
+    function f(a, b) {
+        var c, d, e, f = {
                 label: 0,
                 sent: function() {
-                    if (1 & r[0]) throw r[1];
-                    return r[1]
+                    if (1 & e[0]) throw e[1];
+                    return e[1]
                 },
                 trys: [],
                 ops: []
             },
-            o = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-        return o.next = a(0), o.throw = a(1), o.return = a(2), "function" == typeof Symbol && (o[Symbol.iterator] = function() {
+            g = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+        return g.next = h(0), g.throw = h(1), g.return = h(2), "function" == typeof Symbol && (g[Symbol.iterator] = function() {
             return this
-        }), o;
+        }), g;
 
-        function a(a) {
-            return function(u) {
-                var c = [a, u];
-                if (t) throw TypeError("Generator is already executing.");
-                for (; o && (o = 0, c[0] && (i = 0)), i;) try {
-                    if (t = 1, n && (r = 2 & c[0] ? n.return : c[0] ? n.throw || ((r = n.return) && r.call(n), 0) : n.next) && !(r = r.call(n, c[1])).done) return r;
-                    switch (n = 0, r && (c = [2 & c[0], r.value]), c[0]) {
+        function h(h) {
+            return function(i) {
+                var j = [h, i];
+                if (c) throw TypeError("Generator is already executing.");
+                for (; g && (g = 0, j[0] && (f = 0)), f;) try {
+                    if (c = 1, d && (e = 2 & j[0] ? d.return : j[0] ? d.throw || ((e = d.return) && e.call(d), 0) : d.next) && !(e = e.call(d, j[1])).done) return e;
+                    switch (d = 0, e && (j = [2 & j[0], e.value]), j[0]) {
                         case 0:
                         case 1:
-                            r = c;
+                            e = j;
                             break;
                         case 4:
-                            return i.label++, {
-                                value: c[1],
+                            return f.label++, {
+                                value: j[1],
                                 done: !1
                             };
                         case 5:
-                            i.label++, n = c[1], c = [0];
+                            f.label++, d = j[1], j = [0];
                             continue;
                         case 7:
-                            c = i.ops.pop(), i.trys.pop();
+                            j = f.ops.pop(), f.trys.pop();
                             continue;
                         default:
-                            if (!(r = (r = i.trys).length > 0 && r[r.length - 1]) && (6 === c[0] || 2 === c[0])) {
-                                i = 0;
+                            if (!(e = (e = f.trys).length > 0 && e[e.length - 1]) && (6 === j[0] || 2 === j[0])) {
+                                f = 0;
                                 continue
                             }
-                            if (3 === c[0] && (!r || c[1] > r[0] && c[1] < r[3])) {
-                                i.label = c[1];
+                            if (3 === j[0] && (!e || j[1] > e[0] && j[1] < e[3])) {
+                                f.label = j[1];
                                 break
                             }
-                            if (6 === c[0] && i.label < r[1]) {
-                                i.label = r[1], r = c;
+                            if (6 === j[0] && f.label < e[1]) {
+                                f.label = e[1], e = j;
                                 break
                             }
-                            if (r && i.label < r[2]) {
-                                i.label = r[2], i.ops.push(c);
+                            if (e && f.label < e[2]) {
+                                f.label = e[2], f.ops.push(j);
                                 break
                             }
-                            r[2] && i.ops.pop(), i.trys.pop();
+                            e[2] && f.ops.pop(), f.trys.pop();
                             continue
                     }
-                    c = s.call(e, i)
-                } catch (e) {
-                    c = [6, e], n = 0
+                    j = b.call(a, f)
+                } catch (a) {
+                    j = [6, a], d = 0
                 } finally {
-                    t = r = 0
+                    c = e = 0
                 }
-                if (5 & c[0]) throw c[1];
+                if (5 & j[0]) throw j[1];
                 return {
-                    value: c[0] ? c[1] : void 0,
+                    value: j[0] ? j[1] : void 0,
                     done: !0
                 }
             }
@@ -129,1091 +129,1106 @@
     }
     "function" == typeof SuppressedError && SuppressedError;
 
-    function o(e, t) {
-        return null == e ? e : {
-            status: (0, s.u)(e, "status") ? e.status : void 0
+    function g(a, c) {
+        return null == a ? a : {
+            status: (0, b.u)(a, "status") ? a.status : void 0
         }
     }
 
-    function a(e) {
-        var t;
-        return null == (t = e) ? t : {
-            typeUrl: (0, s.u)(t, "typeUrl") ? t.typeUrl : void 0,
-            value: (0, s.u)(t, "value") ? t.value : void 0
+    function h(a) {
+        var c;
+        return null == (c = a) ? c : {
+            typeUrl: (0, b.u)(c, "typeUrl") ? c.typeUrl : void 0,
+            value: (0, b.u)(c, "value") ? c.value : void 0
         }
     }
 
-    function u(e) {
-        if (void 0 !== e) return null === e ? null : {
-            assetId: e.assetId
+    function i(a) {
+        if (void 0 !== a) return null === a ? null : {
+            assetId: a.assetId
         }
     }
 
-    function c(e) {
-        return e
+    function j(a) {
+        return a
     }
 
-    function d(e) {
-        if (void 0 !== e) return null === e ? null : {
-            assetId: e.assetId,
-            grantToDependencies: e.grantToDependencies,
-            parentVersionNumber: e.parentVersionNumber
+    function k(a) {
+        if (void 0 !== a) return null === a ? null : {
+            assetId: a.assetId,
+            grantToDependencies: a.grantToDependencies,
+            parentVersionNumber: a.parentVersionNumber
         }
     }
 
-    function l(e, t) {
-        return null == e ? e : {
-            requestId: (0, s.u)(e, "requestId") ? e.requestId : void 0,
-            status: (0, s.u)(e, "status") ? e.status : void 0
+    function l(a, c) {
+        return null == a ? a : {
+            requestId: (0, b.u)(a, "requestId") ? a.requestId : void 0,
+            status: (0, b.u)(a, "status") ? a.status : void 0
         }
     }
 
-    function p(e) {
-        var t;
-        return null == (t = e) ? t : {
-            requestId: (0, s.u)(t, "requestId") ? t.requestId : void 0,
-            assetId: (0, s.u)(t, "assetId") ? t.assetId : void 0,
-            assetName: (0, s.u)(t, "assetName") ? t.assetName : void 0,
-            requesterCreatorType: (0, s.u)(t, "requesterCreatorType") ? t.requesterCreatorType : void 0,
-            requesterId: (0, s.u)(t, "requesterId") ? t.requesterId : void 0,
-            ownerCreatorType: (0, s.u)(t, "ownerCreatorType") ? t.ownerCreatorType : void 0,
-            ownerCreatorId: (0, s.u)(t, "ownerCreatorId") ? t.ownerCreatorId : void 0,
-            status: (0, s.u)(t, "status") ? t.status : void 0,
-            createdAt: (0, s.u)(t, "createdAt") ? new Date(t.createdAt) : void 0,
-            expiresAt: (0, s.u)(t, "expiresAt") ? null === t.expiresAt ? null : new Date(t.expiresAt) : void 0
+    function m(a) {
+        var c;
+        return null == (c = a) ? c : {
+            requestId: (0, b.u)(c, "requestId") ? c.requestId : void 0,
+            assetId: (0, b.u)(c, "assetId") ? c.assetId : void 0,
+            assetName: (0, b.u)(c, "assetName") ? c.assetName : void 0,
+            requesterCreatorType: (0, b.u)(c, "requesterCreatorType") ? c.requesterCreatorType : void 0,
+            requesterId: (0, b.u)(c, "requesterId") ? c.requesterId : void 0,
+            ownerCreatorType: (0, b.u)(c, "ownerCreatorType") ? c.ownerCreatorType : void 0,
+            ownerCreatorId: (0, b.u)(c, "ownerCreatorId") ? c.ownerCreatorId : void 0,
+            status: (0, b.u)(c, "status") ? c.status : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            expiresAt: (0, b.u)(c, "expiresAt") ? null === c.expiresAt ? null : new Date(c.expiresAt) : void 0
         }
     }
 
-    function h(e) {
-        if (void 0 !== e) return null === e ? null : {
-            subject: function(e) {
-                if (void 0 !== e) return null === e ? null : {
-                    subjectType: e.subjectType,
-                    subjectId: e.subjectId
+    function n(a) {
+        if (void 0 !== a) return null === a ? null : {
+            subject: function(a) {
+                if (void 0 !== a) return null === a ? null : {
+                    subjectType: a.subjectType,
+                    subjectId: a.subjectId
                 }
-            }(e.subject),
-            action: e.action,
-            assetId: e.assetId,
-            enableDeepAccessCheck: e.enableDeepAccessCheck
+            }(a.subject),
+            action: a.action,
+            assetId: a.assetId,
+            enableDeepAccessCheck: a.enableDeepAccessCheck
         }
     }
 
-    function m(e) {
-        if (void 0 !== e) return null === e ? null : {
-            assetId: e.assetId
+    function o(a) {
+        if (void 0 !== a) return null === a ? null : {
+            assetId: a.assetId
         }
     }
 
-    function v(e) {
-        if (void 0 !== e) return null === e ? null : {
-            subjectType: e.subjectType,
-            subjectId: e.subjectId,
-            action: e.action
+    function p(a) {
+        if (void 0 !== a) return null === a ? null : {
+            subjectType: a.subjectType,
+            subjectId: a.subjectId,
+            action: a.action
         }
     }
 
-    function f(e) {
-        if (void 0 !== e) return null === e ? null : {
-            requests: void 0 === e.requests ? void 0 : null === e.requests ? null : e.requests.map(v),
-            grantToDependencies: e.grantToDependencies,
-            parentVersionNumber: e.parentVersionNumber,
-            enableDeepAccessCheck: e.enableDeepAccessCheck
+    function q(a) {
+        if (void 0 !== a) return null === a ? null : {
+            requests: void 0 === a.requests ? void 0 : null === a.requests ? null : a.requests.map(p),
+            grantToDependencies: a.grantToDependencies,
+            parentVersionNumber: a.parentVersionNumber,
+            enableDeepAccessCheck: a.enableDeepAccessCheck
         }
     }
 
-    function P(e) {
-        if (void 0 !== e) return null === e ? null : {
-            createAssetsAsRestricted: e.createAssetsAsRestricted,
-            createAssetsAsDraft: e.createAssetsAsDraft
+    function r(a) {
+        if (void 0 !== a) return null === a ? null : {
+            createAssetsAsRestricted: a.createAssetsAsRestricted,
+            createAssetsAsDraft: a.createAssetsAsDraft
         }
     }
 
-    function A(e) {
-        var t;
-        return null == (t = e) ? t : {
-            assetId: (0, s.u)(t, "assetId") ? t.assetId : void 0,
-            code: (0, s.u)(t, "code") ? t.code : void 0
+    function s(a) {
+        var c;
+        return null == (c = a) ? c : {
+            assetId: (0, b.u)(c, "assetId") ? c.assetId : void 0,
+            code: (0, b.u)(c, "code") ? c.code : void 0
         }
     }
 
-    function I(e) {
-        var t;
-        return null == (t = e) ? t : {
-            assetId: (0, s.u)(t, "assetId") ? t.assetId : void 0,
-            requestId: (0, s.u)(t, "requestId") ? t.requestId : void 0,
-            status: (0, s.u)(t, "status") ? t.status : void 0
+    function t(a) {
+        var c;
+        return null == (c = a) ? c : {
+            assetId: (0, b.u)(c, "assetId") ? c.assetId : void 0,
+            requestId: (0, b.u)(c, "requestId") ? c.requestId : void 0,
+            status: (0, b.u)(c, "status") ? c.status : void 0
         }
     }
 
-    function w(e) {
-        var t, n;
-        return null == (t = e) ? t : {
-            value: (0, s.u)(t, "value") ? null == (n = t.value) ? n : {
-                status: (0, s.u)(n, "status") ? n.status : void 0
+    function u(a) {
+        var c, d;
+        return null == (c = a) ? c : {
+            value: (0, b.u)(c, "value") ? null == (d = c.value) ? d : {
+                status: (0, b.u)(d, "status") ? d.status : void 0
             } : void 0,
-            error: (0, s.u)(t, "error") ? t.error : void 0
+            error: (0, b.u)(c, "error") ? c.error : void 0
         }
     }
 
-    function q(e) {
-        var t, n;
-        return null == (t = e) ? t : {
-            value: (0, s.u)(t, "value") ? null == (n = t.value) ? n : {
-                isOpenUse: (0, s.u)(n, "isOpenUse") ? n.isOpenUse : void 0
+    function v(a) {
+        var c, d;
+        return null == (c = a) ? c : {
+            value: (0, b.u)(c, "value") ? null == (d = c.value) ? d : {
+                isOpenUse: (0, b.u)(d, "isOpenUse") ? d.isOpenUse : void 0
             } : void 0,
-            error: (0, s.u)(t, "error") ? t.error : void 0
+            error: (0, b.u)(c, "error") ? c.error : void 0
         }
     }
 
-    function y(e) {
-        var t;
-        return null == (t = e) ? t : {
-            parentAssetId: (0, s.u)(t, "parentAssetId") ? t.parentAssetId : void 0,
-            grantedDependentAssetIds: (0, s.u)(t, "grantedDependentAssetIds") ? t.grantedDependentAssetIds : void 0
+    function w(a) {
+        var c;
+        return null == (c = a) ? c : {
+            parentAssetId: (0, b.u)(c, "parentAssetId") ? c.parentAssetId : void 0,
+            grantedDependentAssetIds: (0, b.u)(c, "grantedDependentAssetIds") ? c.grantedDependentAssetIds : void 0
         }
     }
 
-    function R(e) {
-        var t;
-        return null == (t = e) ? t : {
-            assetId: (0, s.u)(t, "assetId") ? t.assetId : void 0,
-            code: (0, s.u)(t, "code") ? t.code : void 0
+    function x(a) {
+        var c;
+        return null == (c = a) ? c : {
+            assetId: (0, b.u)(c, "assetId") ? c.assetId : void 0,
+            code: (0, b.u)(c, "code") ? c.code : void 0
         }
     }
 
-    function g(e) {
-        var t;
-        return null == (t = e) ? t : {
-            action: (0, s.u)(t, "action") ? t.action : void 0,
-            assetId: (0, s.u)(t, "assetId") ? t.assetId : void 0,
-            error: (0, s.u)(t, "error") ? t.error : void 0
+    function y(a) {
+        var c;
+        return null == (c = a) ? c : {
+            action: (0, b.u)(c, "action") ? c.action : void 0,
+            assetId: (0, b.u)(c, "assetId") ? c.assetId : void 0,
+            error: (0, b.u)(c, "error") ? c.error : void 0
         }
     }
 
-    function b(e, t) {
-        return null == e ? e : {
-            creatorType: (0, s.u)(e, "creatorType") ? e.creatorType : void 0,
-            creatorId: (0, s.u)(e, "creatorId") ? e.creatorId : void 0,
-            createAssetsAsRestricted: (0, s.u)(e, "createAssetsAsRestricted") ? e.createAssetsAsRestricted : void 0,
-            createAssetsAsDraft: (0, s.u)(e, "createAssetsAsDraft") ? e.createAssetsAsDraft : void 0
+    function z(a, c) {
+        return null == a ? a : {
+            creatorType: (0, b.u)(a, "creatorType") ? a.creatorType : void 0,
+            creatorId: (0, b.u)(a, "creatorId") ? a.creatorId : void 0,
+            createAssetsAsRestricted: (0, b.u)(a, "createAssetsAsRestricted") ? a.createAssetsAsRestricted : void 0,
+            createAssetsAsDraft: (0, b.u)(a, "createAssetsAsDraft") ? a.createAssetsAsDraft : void 0
         }
     }
 
-    function S(e) {
-        var t, n;
-        return null == (t = e) ? t : {
-            assetId: (0, s.u)(t, "assetId") ? t.assetId : void 0,
-            assetName: (0, s.u)(t, "assetName") ? t.assetName : void 0,
-            assetType: (0, s.u)(t, "assetType") ? t.assetType : void 0,
-            accessStatus: (0, s.u)(t, "accessStatus") ? t.accessStatus : void 0,
-            creator: (0, s.u)(t, "creator") ? null == (n = t.creator) ? n : {
-                type: (0, s.u)(n, "type") ? n.type : void 0,
-                id: (0, s.u)(n, "id") ? n.id : void 0
+    function A(a) {
+        var c, d;
+        return null == (c = a) ? c : {
+            assetId: (0, b.u)(c, "assetId") ? c.assetId : void 0,
+            assetName: (0, b.u)(c, "assetName") ? c.assetName : void 0,
+            assetType: (0, b.u)(c, "assetType") ? c.assetType : void 0,
+            accessStatus: (0, b.u)(c, "accessStatus") ? c.accessStatus : void 0,
+            creator: (0, b.u)(c, "creator") ? null == (d = c.creator) ? d : {
+                type: (0, b.u)(d, "type") ? d.type : void 0,
+                id: (0, b.u)(d, "id") ? d.id : void 0
             } : void 0
         }
     }
 
-    function G(e) {
-        var t;
-        return null == (t = e) ? t : {
-            action: (0, s.u)(t, "action") ? t.action : void 0,
-            subjectId: (0, s.u)(t, "subjectId") ? t.subjectId : void 0,
-            subjectType: (0, s.u)(t, "subjectType") ? t.subjectType : void 0,
-            permissionLevel: (0, s.u)(t, "permissionLevel") ? t.permissionLevel : void 0,
-            permissionSource: (0, s.u)(t, "permissionSource") ? t.permissionSource : void 0
+    function B(a) {
+        var c;
+        return null == (c = a) ? c : {
+            action: (0, b.u)(c, "action") ? c.action : void 0,
+            subjectId: (0, b.u)(c, "subjectId") ? c.subjectId : void 0,
+            subjectType: (0, b.u)(c, "subjectType") ? c.subjectType : void 0,
+            permissionLevel: (0, b.u)(c, "permissionLevel") ? c.permissionLevel : void 0,
+            permissionSource: (0, b.u)(c, "permissionSource") ? c.permissionSource : void 0
         }
     }
 
-    function C(e, t) {
-        return null == e ? e : {
-            isEligible: (0, s.u)(e, "isEligible") ? e.isEligible : void 0
+    function C(a, c) {
+        return null == a ? a : {
+            isEligible: (0, b.u)(a, "isEligible") ? a.isEligible : void 0
         }
     }
 
-    function T(e, t) {
-        return null == e ? e : {
-            requests: (0, s.u)(e, "requests") ? null === e.requests ? null : e.requests.map(p) : void 0,
-            nextCursor: (0, s.u)(e, "nextCursor") ? e.nextCursor : void 0
+    function D(a, c) {
+        return null == a ? a : {
+            requests: (0, b.u)(a, "requests") ? null === a.requests ? null : a.requests.map(m) : void 0,
+            nextCursor: (0, b.u)(a, "nextCursor") ? a.nextCursor : void 0
         }
     }
 
-    function U(e) {
-        var t;
-        return null == (t = e) ? t : {
-            action: (0, s.u)(t, "action") ? t.action : void 0,
-            assetId: (0, s.u)(t, "assetId") ? t.assetId : void 0
+    function E(a) {
+        var c;
+        return null == (c = a) ? c : {
+            action: (0, b.u)(c, "action") ? c.action : void 0,
+            assetId: (0, b.u)(c, "assetId") ? c.assetId : void 0
         }
     }
-    var k = function(e) {
-            function t() {
-                return null !== e && e.apply(this, arguments) || this
+    var F = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return n(t, e), t.prototype.assetPermissionRequestsApproveAssetPermissionRequestRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.assetPermissionRequestsApproveAssetPermissionRequestRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.requestId || void 0 === e.requestId) throw new s.w("requestId", "Required parameter requestParameters.requestId was null or undefined when calling assetPermissionRequestsApproveAssetPermissionRequest.");
-                                return n = {}, r = {}, [4, this.request({
-                                    path: "/v1/asset-permission-requests/{requestId}:approve".replace("{".concat("requestId", "}"), encodeURIComponent(String(e.requestId))),
+                                if (null === a.requestId || void 0 === a.requestId) throw new b.w("requestId", "Required parameter requestParameters.requestId was null or undefined when calling assetPermissionRequestsApproveAssetPermissionRequest.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/asset-permission-requests/{requestId}:approve".replace("{".concat("requestId", "}"), encodeURIComponent(String(a.requestId))),
                                     schemaPath: "/v1/asset-permission-requests/{requestId}:approve",
                                     method: "POST",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return l(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return l(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionRequestsApproveAssetPermissionRequest = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionRequestsApproveAssetPermissionRequest = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionRequestsApproveAssetPermissionRequestRaw(e, s)];
+                                return [4, this.assetPermissionRequestsApproveAssetPermissionRequestRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionRequestsBatchRequestAccessRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionRequestsBatchRequestAccessRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/assets/permissions:batchRequestAccess",
                                     schemaPath: "/v1/assets/permissions:batchRequestAccess",
                                     method: "POST",
-                                    headers: r,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            requests: void 0 === e.requests ? void 0 : null === e.requests ? null : e.requests.map(u)
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            requests: void 0 === a.requests ? void 0 : null === a.requests ? null : a.requests.map(i)
                                         }
-                                    }(e.assetPermissionRequestsBatchRequestAccessRequest)
-                                }, t)];
+                                    }(a.assetPermissionRequestsBatchRequestAccessRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return null == e ? e : {
-                                        requests: (0, s.u)(e, "requests") ? null === e.requests ? null : e.requests.map(I) : void 0,
-                                        errors: (0, s.u)(e, "errors") ? null === e.errors ? null : e.errors.map(A) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        requests: (0, b.u)(a, "requests") ? null === a.requests ? null : a.requests.map(t) : void 0,
+                                        errors: (0, b.u)(a, "errors") ? null === a.errors ? null : a.errors.map(s) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionRequestsBatchRequestAccess = function() {
-                return r(this, arguments, void 0, function(e, s) {
-                    return void 0 === e && (e = {}), i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionRequestsBatchRequestAccess = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionRequestsBatchRequestAccessRaw(e, s)];
+                                return [4, this.assetPermissionRequestsBatchRequestAccessRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionRequestsListOwnerAssetPermissionRequestsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionRequestsListOwnerAssetPermissionRequestsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, void 0 !== e.status && (n.status = e.status), void 0 !== e.assetId && (n.assetId = e.assetId), void 0 !== e.limit && (n.limit = e.limit), void 0 !== e.cursor && (n.cursor = e.cursor), r = {}, [4, this.request({
+                                return d = {}, void 0 !== a.status && (d.status = a.status), void 0 !== a.assetId && (d.assetId = a.assetId), void 0 !== a.limit && (d.limit = a.limit), void 0 !== a.cursor && (d.cursor = a.cursor), e = {}, [4, this.request({
                                     path: "/v1/asset-permission-requests:listByOwner",
                                     schemaPath: "/v1/asset-permission-requests:listByOwner",
                                     method: "GET",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return T(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return D(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionRequestsListOwnerAssetPermissionRequests = function() {
-                return r(this, arguments, void 0, function(e, s) {
-                    return void 0 === e && (e = {}), i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionRequestsListOwnerAssetPermissionRequests = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionRequestsListOwnerAssetPermissionRequestsRaw(e, s)];
+                                return [4, this.assetPermissionRequestsListOwnerAssetPermissionRequestsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionRequestsListRequesterAssetPermissionRequestsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionRequestsListRequesterAssetPermissionRequestsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, void 0 !== e.status && (n.status = e.status), void 0 !== e.limit && (n.limit = e.limit), void 0 !== e.cursor && (n.cursor = e.cursor), r = {}, [4, this.request({
+                                return d = {}, void 0 !== a.status && (d.status = a.status), void 0 !== a.limit && (d.limit = a.limit), void 0 !== a.cursor && (d.cursor = a.cursor), e = {}, [4, this.request({
                                     path: "/v1/asset-permission-requests:listByRequester",
                                     schemaPath: "/v1/asset-permission-requests:listByRequester",
                                     method: "GET",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return T(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return D(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionRequestsListRequesterAssetPermissionRequests = function() {
-                return r(this, arguments, void 0, function(e, s) {
-                    return void 0 === e && (e = {}), i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionRequestsListRequesterAssetPermissionRequests = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionRequestsListRequesterAssetPermissionRequestsRaw(e, s)];
+                                return [4, this.assetPermissionRequestsListRequesterAssetPermissionRequestsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionRequestsRejectAssetPermissionRequestRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionRequestsRejectAssetPermissionRequestRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.requestId || void 0 === e.requestId) throw new s.w("requestId", "Required parameter requestParameters.requestId was null or undefined when calling assetPermissionRequestsRejectAssetPermissionRequest.");
-                                return n = {}, r = {}, [4, this.request({
-                                    path: "/v1/asset-permission-requests/{requestId}:reject".replace("{".concat("requestId", "}"), encodeURIComponent(String(e.requestId))),
+                                if (null === a.requestId || void 0 === a.requestId) throw new b.w("requestId", "Required parameter requestParameters.requestId was null or undefined when calling assetPermissionRequestsRejectAssetPermissionRequest.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/asset-permission-requests/{requestId}:reject".replace("{".concat("requestId", "}"), encodeURIComponent(String(a.requestId))),
                                     schemaPath: "/v1/asset-permission-requests/{requestId}:reject",
                                     method: "POST",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return l(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return l(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionRequestsRejectAssetPermissionRequest = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionRequestsRejectAssetPermissionRequest = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionRequestsRejectAssetPermissionRequestRaw(e, s)];
+                                return [4, this.assetPermissionRequestsRejectAssetPermissionRequestRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t
-        }(s._),
-        j = function(e) {
-            function t() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._),
+        G = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return n(t, e), t.prototype.assetPermissionsBatchCheckAssetPermissionsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.assetPermissionsBatchCheckAssetPermissionsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/assets/check-permissions",
                                     schemaPath: "/v1/assets/check-permissions",
                                     method: "POST",
-                                    headers: r,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            requests: void 0 === e.requests ? void 0 : null === e.requests ? null : e.requests.map(h)
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            requests: void 0 === a.requests ? void 0 : null === a.requests ? null : a.requests.map(n)
                                         }
-                                    }(e.assetPermissionsBatchCheckAssetPermissionsRequest)
-                                }, t)];
+                                    }(a.assetPermissionsBatchCheckAssetPermissionsRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return null == e ? e : {
-                                        results: (0, s.u)(e, "results") ? null === e.results ? null : e.results.map(w) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        results: (0, b.u)(a, "results") ? null === a.results ? null : a.results.map(u) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsBatchCheckAssetPermissions = function() {
-                return r(this, arguments, void 0, function(e, s) {
-                    return void 0 === e && (e = {}), i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsBatchCheckAssetPermissions = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsBatchCheckAssetPermissionsRaw(e, s)];
+                                return [4, this.assetPermissionsBatchCheckAssetPermissionsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsBatchGetAssetAccessPropertiesRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsBatchGetAssetAccessPropertiesRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/assets/access-properties",
                                     schemaPath: "/v1/assets/access-properties",
                                     method: "POST",
-                                    headers: r,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            requests: void 0 === e.requests ? void 0 : null === e.requests ? null : e.requests.map(m)
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            requests: void 0 === a.requests ? void 0 : null === a.requests ? null : a.requests.map(o)
                                         }
-                                    }(e.assetPermissionsBatchGetAssetAccessPropertiesRequest)
-                                }, t)];
+                                    }(a.assetPermissionsBatchGetAssetAccessPropertiesRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return null == e ? e : {
-                                        results: (0, s.u)(e, "results") ? null === e.results ? null : e.results.map(q) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        results: (0, b.u)(a, "results") ? null === a.results ? null : a.results.map(v) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsBatchGetAssetAccessProperties = function() {
-                return r(this, arguments, void 0, function(e, s) {
-                    return void 0 === e && (e = {}), i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsBatchGetAssetAccessProperties = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsBatchGetAssetAccessPropertiesRaw(e, s)];
+                                return [4, this.assetPermissionsBatchGetAssetAccessPropertiesRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsBatchGrantPermissionsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsBatchGrantPermissionsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/assets/permissions",
                                     schemaPath: "/v1/assets/permissions",
                                     method: "PATCH",
-                                    headers: r,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            subjectType: e.subjectType,
-                                            subjectId: e.subjectId,
-                                            action: e.action,
-                                            assetIds: e.assetIds,
-                                            enableDeepAccessCheck: e.enableDeepAccessCheck,
-                                            requests: void 0 === e.requests ? void 0 : null === e.requests ? null : e.requests.map(d)
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            subjectType: a.subjectType,
+                                            subjectId: a.subjectId,
+                                            action: a.action,
+                                            assetIds: a.assetIds,
+                                            enableDeepAccessCheck: a.enableDeepAccessCheck,
+                                            requests: void 0 === a.requests ? void 0 : null === a.requests ? null : a.requests.map(k)
                                         }
-                                    }(e.assetPermissionsBatchGrantPermissionsRequest)
-                                }, t)];
+                                    }(a.assetPermissionsBatchGrantPermissionsRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return null == e ? e : {
-                                        successAssetIds: (0, s.u)(e, "successAssetIds") ? e.successAssetIds : void 0,
-                                        dependenciesGrantResults: (0, s.u)(e, "dependenciesGrantResults") ? null === e.dependenciesGrantResults ? null : e.dependenciesGrantResults.map(y) : void 0,
-                                        errors: (0, s.u)(e, "errors") ? null === e.errors ? null : e.errors.map(R) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        successAssetIds: (0, b.u)(a, "successAssetIds") ? a.successAssetIds : void 0,
+                                        dependenciesGrantResults: (0, b.u)(a, "dependenciesGrantResults") ? null === a.dependenciesGrantResults ? null : a.dependenciesGrantResults.map(w) : void 0,
+                                        errors: (0, b.u)(a, "errors") ? null === a.errors ? null : a.errors.map(x) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsBatchGrantPermissions = function() {
-                return r(this, arguments, void 0, function(e, s) {
-                    return void 0 === e && (e = {}), i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsBatchGrantPermissions = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsBatchGrantPermissionsRaw(e, s)];
+                                return [4, this.assetPermissionsBatchGrantPermissionsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsCheckActionsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsCheckActionsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/assets/check-actions",
                                     schemaPath: "/v1/assets/check-actions",
                                     method: "POST",
-                                    headers: r,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            actions: void 0 === e.actions ? void 0 : null === e.actions ? null : e.actions.map(c),
-                                            assetIds: e.assetIds
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            actions: void 0 === a.actions ? void 0 : null === a.actions ? null : a.actions.map(j),
+                                            assetIds: a.assetIds
                                         }
-                                    }(e.assetPermissionsCheckActionsRequest)
-                                }, t)];
+                                    }(a.assetPermissionsCheckActionsRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), this.isJsonMime(o.headers.get("content-type")) ? [2, new s.H(o)] : [2, new s.U(o)]
+                                return g = f.sent(), this.isJsonMime(g.headers.get("content-type")) ? [2, new b.H(g)] : [2, new b.U(g)]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsCheckActions = function() {
-                return r(this, arguments, void 0, function(e, s) {
-                    return void 0 === e && (e = {}), i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsCheckActions = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsCheckActionsRaw(e, s)];
+                                return [4, this.assetPermissionsCheckActionsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsCopyAssetPermissionsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsCopyAssetPermissionsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeId || void 0 === e.universeId) throw new s.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling assetPermissionsCopyAssetPermissions.");
-                                return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                    path: "/v1/universes/{universeId}/permissions:copyInto".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                                if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling assetPermissionsCopyAssetPermissions.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v1/universes/{universeId}/permissions:copyInto".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                     schemaPath: "/v1/universes/{universeId}/permissions:copyInto",
                                     method: "POST",
-                                    headers: r,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            sourceUniverseId: e.sourceUniverseId
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            sourceUniverseId: a.sourceUniverseId
                                         }
-                                    }(e.assetPermissionsCopyAssetPermissionsRequest)
-                                }, t)];
+                                    }(a.assetPermissionsCopyAssetPermissionsRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return null == e ? e : {
-                                        operationId: (0, s.u)(e, "operationId") ? e.operationId : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        operationId: (0, b.u)(a, "operationId") ? a.operationId : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsCopyAssetPermissions = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsCopyAssetPermissions = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsCopyAssetPermissionsRaw(e, s)];
+                                return [4, this.assetPermissionsCopyAssetPermissionsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetActionGatingStatusRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, a;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsGetActionGatingStatusRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, h;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.assetId || void 0 === e.assetId) throw new s.w("assetId", "Required parameter requestParameters.assetId was null or undefined when calling assetPermissionsGetActionGatingStatus.");
-                                return n = {}, r = {}, [4, this.request({
-                                    path: "/v1/assets/{assetId}/eligibility-status".replace("{".concat("assetId", "}"), encodeURIComponent(String(e.assetId))),
+                                if (null === a.assetId || void 0 === a.assetId) throw new b.w("assetId", "Required parameter requestParameters.assetId was null or undefined when calling assetPermissionsGetActionGatingStatus.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/assets/{assetId}/eligibility-status".replace("{".concat("assetId", "}"), encodeURIComponent(String(a.assetId))),
                                     schemaPath: "/v1/assets/{assetId}/eligibility-status",
                                     method: "GET",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = i.sent(), [2, new s.H(a, function(e) {
-                                    return null == e ? e : {
-                                        canBeDistributedOnStore: (0, s.u)(e, "CanBeDistributedOnStore") ? o(e.CanBeDistributedOnStore) : void 0,
-                                        canBeShared: (0, s.u)(e, "CanBeShared") ? o(e.CanBeShared) : void 0,
-                                        canBeSetToOpenUse: (0, s.u)(e, "CanBeSetToOpenUse") ? o(e.CanBeSetToOpenUse) : void 0,
-                                        metadataState: (0, s.u)(e, "MetadataState") ? e.MetadataState : void 0
+                                return h = f.sent(), [2, new b.H(h, function(a) {
+                                    return null == a ? a : {
+                                        canBeDistributedOnStore: (0, b.u)(a, "CanBeDistributedOnStore") ? g(a.CanBeDistributedOnStore) : void 0,
+                                        canBeShared: (0, b.u)(a, "CanBeShared") ? g(a.CanBeShared) : void 0,
+                                        canBeSetToOpenUse: (0, b.u)(a, "CanBeSetToOpenUse") ? g(a.CanBeSetToOpenUse) : void 0,
+                                        metadataState: (0, b.u)(a, "MetadataState") ? a.MetadataState : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetActionGatingStatus = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsGetActionGatingStatus = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsGetActionGatingStatusRaw(e, s)];
+                                return [4, this.assetPermissionsGetActionGatingStatusRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetAssetDependenciesRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsGetAssetDependenciesRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.assetId || void 0 === e.assetId) throw new s.w("assetId", "Required parameter requestParameters.assetId was null or undefined when calling assetPermissionsGetAssetDependencies.");
-                                return n = {}, void 0 !== e.versionNumber && (n.versionNumber = e.versionNumber), void 0 !== e.dependenciesDegree && (n.dependenciesDegree = e.dependenciesDegree), void 0 !== e.includeAccessStatus && (n.includeAccessStatus = e.includeAccessStatus), void 0 !== e.maxPageSize && (n.maxPageSize = e.maxPageSize), void 0 !== e.pageToken && (n.pageToken = e.pageToken), void 0 !== e.returnCountOnly && (n.returnCountOnly = e.returnCountOnly), r = {}, [4, this.request({
-                                    path: "/v1/assets/{assetId}/dependencies".replace("{".concat("assetId", "}"), encodeURIComponent(String(e.assetId))),
+                                if (null === a.assetId || void 0 === a.assetId) throw new b.w("assetId", "Required parameter requestParameters.assetId was null or undefined when calling assetPermissionsGetAssetDependencies.");
+                                return d = {}, void 0 !== a.versionNumber && (d.versionNumber = a.versionNumber), void 0 !== a.dependenciesDegree && (d.dependenciesDegree = a.dependenciesDegree), void 0 !== a.includeAccessStatus && (d.includeAccessStatus = a.includeAccessStatus), void 0 !== a.maxPageSize && (d.maxPageSize = a.maxPageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.returnCountOnly && (d.returnCountOnly = a.returnCountOnly), e = {}, [4, this.request({
+                                    path: "/v1/assets/{assetId}/dependencies".replace("{".concat("assetId", "}"), encodeURIComponent(String(a.assetId))),
                                     schemaPath: "/v1/assets/{assetId}/dependencies",
                                     method: "GET",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return null == e ? e : {
-                                        results: (0, s.u)(e, "results") ? null === e.results ? null : e.results.map(S) : void 0,
-                                        hasMore: (0, s.u)(e, "hasMore") ? e.hasMore : void 0,
-                                        nextPageToken: (0, s.u)(e, "nextPageToken") ? e.nextPageToken : void 0,
-                                        dependenciesCount: (0, s.u)(e, "dependenciesCount") ? e.dependenciesCount : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        results: (0, b.u)(a, "results") ? null === a.results ? null : a.results.map(A) : void 0,
+                                        hasMore: (0, b.u)(a, "hasMore") ? a.hasMore : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0,
+                                        dependenciesCount: (0, b.u)(a, "dependenciesCount") ? a.dependenciesCount : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetAssetDependencies = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsGetAssetDependencies = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsGetAssetDependenciesRaw(e, s)];
+                                return [4, this.assetPermissionsGetAssetDependenciesRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetAssetPermissionsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsGetAssetPermissionsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.assetId || void 0 === e.assetId) throw new s.w("assetId", "Required parameter requestParameters.assetId was null or undefined when calling assetPermissionsGetAssetPermissions.");
-                                return n = {}, r = {}, [4, this.request({
-                                    path: "/v1/assets/{assetId}/permissions".replace("{".concat("assetId", "}"), encodeURIComponent(String(e.assetId))),
+                                if (null === a.assetId || void 0 === a.assetId) throw new b.w("assetId", "Required parameter requestParameters.assetId was null or undefined when calling assetPermissionsGetAssetPermissions.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/assets/{assetId}/permissions".replace("{".concat("assetId", "}"), encodeURIComponent(String(a.assetId))),
                                     schemaPath: "/v1/assets/{assetId}/permissions",
                                     method: "GET",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return null == e ? e : {
-                                        results: (0, s.u)(e, "results") ? null === e.results ? null : e.results.map(G) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        results: (0, b.u)(a, "results") ? null === a.results ? null : a.results.map(B) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetAssetPermissions = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsGetAssetPermissions = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsGetAssetPermissionsRaw(e, s)];
+                                return [4, this.assetPermissionsGetAssetPermissionsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetGroupSettingsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsGetGroupSettingsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.groupId || void 0 === e.groupId) throw new s.w("groupId", "Required parameter requestParameters.groupId was null or undefined when calling assetPermissionsGetGroupSettings.");
-                                return n = {}, r = {}, [4, this.request({
-                                    path: "/v1/groups/{groupId}/settings".replace("{".concat("groupId", "}"), encodeURIComponent(String(e.groupId))),
+                                if (null === a.groupId || void 0 === a.groupId) throw new b.w("groupId", "Required parameter requestParameters.groupId was null or undefined when calling assetPermissionsGetGroupSettings.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/groups/{groupId}/settings".replace("{".concat("groupId", "}"), encodeURIComponent(String(a.groupId))),
                                     schemaPath: "/v1/groups/{groupId}/settings",
                                     method: "GET",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return b(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return z(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetGroupSettings = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsGetGroupSettings = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsGetGroupSettingsRaw(e, s)];
+                                return [4, this.assetPermissionsGetGroupSettingsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetIsGroupEligibleForBetaRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsGetIsGroupEligibleForBetaRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.groupId || void 0 === e.groupId) throw new s.w("groupId", "Required parameter requestParameters.groupId was null or undefined when calling assetPermissionsGetIsGroupEligibleForBeta.");
-                                return n = {}, r = {}, [4, this.request({
-                                    path: "/v1/is-group-eligible-for-beta/{groupId}".replace("{".concat("groupId", "}"), encodeURIComponent(String(e.groupId))),
+                                if (null === a.groupId || void 0 === a.groupId) throw new b.w("groupId", "Required parameter requestParameters.groupId was null or undefined when calling assetPermissionsGetIsGroupEligibleForBeta.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/is-group-eligible-for-beta/{groupId}".replace("{".concat("groupId", "}"), encodeURIComponent(String(a.groupId))),
                                     schemaPath: "/v1/is-group-eligible-for-beta/{groupId}",
                                     method: "GET",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return C(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return C(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetIsGroupEligibleForBeta = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsGetIsGroupEligibleForBeta = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsGetIsGroupEligibleForBetaRaw(e, s)];
+                                return [4, this.assetPermissionsGetIsGroupEligibleForBetaRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetIsUserEligibleForBetaRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsGetIsUserEligibleForBetaRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.userId || void 0 === e.userId) throw new s.w("userId", "Required parameter requestParameters.userId was null or undefined when calling assetPermissionsGetIsUserEligibleForBeta.");
-                                return n = {}, r = {}, [4, this.request({
-                                    path: "/v1/is-user-eligible-for-beta/{userId}".replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
+                                if (null === a.userId || void 0 === a.userId) throw new b.w("userId", "Required parameter requestParameters.userId was null or undefined when calling assetPermissionsGetIsUserEligibleForBeta.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/is-user-eligible-for-beta/{userId}".replace("{".concat("userId", "}"), encodeURIComponent(String(a.userId))),
                                     schemaPath: "/v1/is-user-eligible-for-beta/{userId}",
                                     method: "GET",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return C(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return C(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetIsUserEligibleForBeta = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsGetIsUserEligibleForBeta = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsGetIsUserEligibleForBetaRaw(e, s)];
+                                return [4, this.assetPermissionsGetIsUserEligibleForBetaRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetOperationStatusRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsGetOperationStatusRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.operationId || void 0 === e.operationId) throw new s.w("operationId", "Required parameter requestParameters.operationId was null or undefined when calling assetPermissionsGetOperationStatus.");
-                                return n = {}, r = {}, [4, this.request({
-                                    path: "/v1/operations/{operationId}".replace("{".concat("operationId", "}"), encodeURIComponent(String(e.operationId))),
+                                if (null === a.operationId || void 0 === a.operationId) throw new b.w("operationId", "Required parameter requestParameters.operationId was null or undefined when calling assetPermissionsGetOperationStatus.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/operations/{operationId}".replace("{".concat("operationId", "}"), encodeURIComponent(String(a.operationId))),
                                     schemaPath: "/v1/operations/{operationId}",
                                     method: "GET",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    var t, n;
-                                    return null == e ? e : {
-                                        path: (0, s.u)(e, "path") ? e.path : void 0,
-                                        operationId: (0, s.u)(e, "operationId") ? e.operationId : void 0,
-                                        done: (0, s.u)(e, "done") ? e.done : void 0,
-                                        error: (0, s.u)(e, "error") ? null == (t = e.error) ? t : {
-                                            code: (0, s.u)(t, "code") ? t.code : void 0,
-                                            message: (0, s.u)(t, "message") ? t.message : void 0,
-                                            details: (0, s.u)(t, "details") ? null === t.details ? null : t.details.map(a) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    var c, d;
+                                    return null == a ? a : {
+                                        path: (0, b.u)(a, "path") ? a.path : void 0,
+                                        operationId: (0, b.u)(a, "operationId") ? a.operationId : void 0,
+                                        done: (0, b.u)(a, "done") ? a.done : void 0,
+                                        error: (0, b.u)(a, "error") ? null == (c = a.error) ? c : {
+                                            code: (0, b.u)(c, "code") ? c.code : void 0,
+                                            message: (0, b.u)(c, "message") ? c.message : void 0,
+                                            details: (0, b.u)(c, "details") ? null === c.details ? null : c.details.map(h) : void 0
                                         } : void 0,
-                                        response: (0, s.u)(e, "response") ? null == (n = e.response) ? n : {
-                                            errors: (0, s.u)(n, "errors") ? null === n.errors ? null : n.errors.map(g) : void 0
+                                        response: (0, b.u)(a, "response") ? null == (d = a.response) ? d : {
+                                            errors: (0, b.u)(d, "errors") ? null === d.errors ? null : d.errors.map(y) : void 0
                                         } : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetOperationStatus = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsGetOperationStatus = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsGetOperationStatusRaw(e, s)];
+                                return [4, this.assetPermissionsGetOperationStatusRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetUserSettingsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsGetUserSettingsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.userId || void 0 === e.userId) throw new s.w("userId", "Required parameter requestParameters.userId was null or undefined when calling assetPermissionsGetUserSettings.");
-                                return n = {}, r = {}, [4, this.request({
-                                    path: "/v1/users/{userId}/settings".replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
+                                if (null === a.userId || void 0 === a.userId) throw new b.w("userId", "Required parameter requestParameters.userId was null or undefined when calling assetPermissionsGetUserSettings.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/users/{userId}/settings".replace("{".concat("userId", "}"), encodeURIComponent(String(a.userId))),
                                     schemaPath: "/v1/users/{userId}/settings",
                                     method: "GET",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return b(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return z(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGetUserSettings = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsGetUserSettings = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsGetUserSettingsRaw(e, s)];
+                                return [4, this.assetPermissionsGetUserSettingsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGrantAssetPermissionsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsGrantAssetPermissionsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.assetId || void 0 === e.assetId) throw new s.w("assetId", "Required parameter requestParameters.assetId was null or undefined when calling assetPermissionsGrantAssetPermissions.");
-                                return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                    path: "/v1/assets/{assetId}/permissions".replace("{".concat("assetId", "}"), encodeURIComponent(String(e.assetId))),
+                                if (null === a.assetId || void 0 === a.assetId) throw new b.w("assetId", "Required parameter requestParameters.assetId was null or undefined when calling assetPermissionsGrantAssetPermissions.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v1/assets/{assetId}/permissions".replace("{".concat("assetId", "}"), encodeURIComponent(String(a.assetId))),
                                     schemaPath: "/v1/assets/{assetId}/permissions",
                                     method: "PATCH",
-                                    headers: r,
-                                    query: n,
-                                    body: f(e.assetPermissionsRevokeAssetPermissionsRequest)
-                                }, t)];
+                                    headers: e,
+                                    query: d,
+                                    body: q(a.assetPermissionsRevokeAssetPermissionsRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o)]
+                                return g = f.sent(), [2, new b.H(g)]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsGrantAssetPermissions = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsGrantAssetPermissions = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsGrantAssetPermissionsRaw(e, s)];
+                                return [4, this.assetPermissionsGrantAssetPermissionsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsListUniverseAssetPermissionsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsListUniverseAssetPermissionsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeId || void 0 === e.universeId) throw new s.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling assetPermissionsListUniverseAssetPermissions.");
-                                return n = {}, void 0 !== e.maxPageSize && (n.maxPageSize = e.maxPageSize), void 0 !== e.pageToken && (n.pageToken = e.pageToken), r = {}, [4, this.request({
-                                    path: "/v1/universes/{universeId}/assets".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                                if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling assetPermissionsListUniverseAssetPermissions.");
+                                return d = {}, void 0 !== a.maxPageSize && (d.maxPageSize = a.maxPageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
+                                    path: "/v1/universes/{universeId}/assets".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                     schemaPath: "/v1/universes/{universeId}/assets",
                                     method: "GET",
-                                    headers: r,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return null == e ? e : {
-                                        results: (0, s.u)(e, "results") ? null === e.results ? null : e.results.map(U) : void 0,
-                                        nextPageToken: (0, s.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        results: (0, b.u)(a, "results") ? null === a.results ? null : a.results.map(E) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsListUniverseAssetPermissions = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsListUniverseAssetPermissions = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsListUniverseAssetPermissionsRaw(e, s)];
+                                return [4, this.assetPermissionsListUniverseAssetPermissionsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsRevokeAssetPermissionsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsRevokeAssetPermissionsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.assetId || void 0 === e.assetId) throw new s.w("assetId", "Required parameter requestParameters.assetId was null or undefined when calling assetPermissionsRevokeAssetPermissions.");
-                                return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                    path: "/v1/assets/{assetId}/permissions".replace("{".concat("assetId", "}"), encodeURIComponent(String(e.assetId))),
+                                if (null === a.assetId || void 0 === a.assetId) throw new b.w("assetId", "Required parameter requestParameters.assetId was null or undefined when calling assetPermissionsRevokeAssetPermissions.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v1/assets/{assetId}/permissions".replace("{".concat("assetId", "}"), encodeURIComponent(String(a.assetId))),
                                     schemaPath: "/v1/assets/{assetId}/permissions",
                                     method: "DELETE",
-                                    headers: r,
-                                    query: n,
-                                    body: f(e.assetPermissionsRevokeAssetPermissionsRequest)
-                                }, t)];
+                                    headers: e,
+                                    query: d,
+                                    body: q(a.assetPermissionsRevokeAssetPermissionsRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o)]
+                                return g = f.sent(), [2, new b.H(g)]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsRevokeAssetPermissions = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsRevokeAssetPermissions = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsRevokeAssetPermissionsRaw(e, s)];
+                                return [4, this.assetPermissionsRevokeAssetPermissionsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsUpdateGroupSettingsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsUpdateGroupSettingsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.groupId || void 0 === e.groupId) throw new s.w("groupId", "Required parameter requestParameters.groupId was null or undefined when calling assetPermissionsUpdateGroupSettings.");
-                                return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                    path: "/v1/groups/{groupId}/settings".replace("{".concat("groupId", "}"), encodeURIComponent(String(e.groupId))),
+                                if (null === a.groupId || void 0 === a.groupId) throw new b.w("groupId", "Required parameter requestParameters.groupId was null or undefined when calling assetPermissionsUpdateGroupSettings.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v1/groups/{groupId}/settings".replace("{".concat("groupId", "}"), encodeURIComponent(String(a.groupId))),
                                     schemaPath: "/v1/groups/{groupId}/settings",
                                     method: "PATCH",
-                                    headers: r,
-                                    query: n,
-                                    body: P(e.assetPermissionsUpdateUserSettingsRequest)
-                                }, t)];
+                                    headers: e,
+                                    query: d,
+                                    body: r(a.assetPermissionsUpdateUserSettingsRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return b(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return z(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsUpdateGroupSettings = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsUpdateGroupSettings = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsUpdateGroupSettingsRaw(e, s)];
+                                return [4, this.assetPermissionsUpdateGroupSettingsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsUpdateUserSettingsRaw = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    var n, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.assetPermissionsUpdateUserSettingsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.userId || void 0 === e.userId) throw new s.w("userId", "Required parameter requestParameters.userId was null or undefined when calling assetPermissionsUpdateUserSettings.");
-                                return n = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                    path: "/v1/users/{userId}/settings".replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
+                                if (null === a.userId || void 0 === a.userId) throw new b.w("userId", "Required parameter requestParameters.userId was null or undefined when calling assetPermissionsUpdateUserSettings.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v1/users/{userId}/settings".replace("{".concat("userId", "}"), encodeURIComponent(String(a.userId))),
                                     schemaPath: "/v1/users/{userId}/settings",
                                     method: "PATCH",
-                                    headers: r,
-                                    query: n,
-                                    body: P(e.assetPermissionsUpdateUserSettingsRequest)
-                                }, t)];
+                                    headers: e,
+                                    query: d,
+                                    body: r(a.assetPermissionsUpdateUserSettingsRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new s.H(o, function(e) {
-                                    return b(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return z(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.assetPermissionsUpdateUserSettings = function(e, s) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.assetPermissionsUpdateUserSettings = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.assetPermissionsUpdateUserSettingsRaw(e, s)];
+                                return [4, this.assetPermissionsUpdateUserSettingsRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t
-        }(s._);
-    e.s(["x", 0, {
-        Restricted: "Restricted",
-        OpenUse: "OpenUse"
+            }, c
+        }(b._);
+    a.s(["$", 0, {
+        Invalid: "Invalid",
+        User: "User",
+        Group: "Group",
+        GroupRoleset: "GroupRoleset",
+        All: "All",
+        Universe: "Universe"
+    }, "J", 0, F, "V", 0, {
+        Invalid: "Invalid",
+        User: "User",
+        Group: "Group"
     }, "W", 0, {
         UnknownError: "UnknownError",
         HasPermission: "HasPermission",
         NoPermission: "NoPermission",
         AssetNotFound: "AssetNotFound"
+    }, "X", 0, {
+        Invalid: "Invalid",
+        Edit: "Edit",
+        Download: "Download",
+        Use: "Use",
+        CopyFromRcc: "CopyFromRcc",
+        UpdateFromRcc: "UpdateFromRcc"
     }, "_", 0, {
         Invalid: "Invalid",
         Edit: "Edit",
@@ -1225,14 +1240,26 @@
         CreateAssetFromAsset: "CreateAssetFromAsset",
         CopyFromRcc: "CopyFromRcc",
         UpdateFromRcc: "UpdateFromRcc"
-    }, "X", 0, {
-        Invalid: "Invalid",
-        Edit: "Edit",
-        Download: "Download",
-        Use: "Use",
-        CopyFromRcc: "CopyFromRcc",
-        UpdateFromRcc: "UpdateFromRcc"
-    }, "J", 0, k, "u", 0, j, "s", 0, {
+    }, "p", 0, {
+        UnknownError: "UnknownError",
+        InvalidRequest: "InvalidRequest",
+        AssetNotFound: "AssetNotFound",
+        CannotManageAsset: "CannotManageAsset",
+        PublicAssetCannotBeGrantedTo: "PublicAssetCannotBeGrantedTo",
+        CannotManageSubject: "CannotManageSubject",
+        SubjectNotFound: "SubjectNotFound",
+        AssetTypeNotEnabled: "AssetTypeNotEnabled",
+        PermissionLimitReached: "PermissionLimitReached",
+        NotRequestable: "NotRequestable",
+        RequesterNotConnected: "RequesterNotConnected",
+        AlreadyPending: "AlreadyPending",
+        AlreadyHasAccess: "AlreadyHasAccess",
+        RequestNotFound: "RequestNotFound",
+        InvalidRequestStatus: "InvalidRequestStatus",
+        RateLimited: "RateLimited",
+        CallerNotOwner: "CallerNotOwner",
+        BatchSizeLimitExceeded: "BatchSizeLimitExceeded"
+    }, "s", 0, {
         Invalid: "Invalid",
         Image: "Image",
         Tshirt: "Tshirt",
@@ -1310,139 +1337,112 @@
         AdsVideo: "AdsVideo",
         OtaUpdate: "OtaUpdate",
         Screenshot: "Screenshot"
-    }, "V", 0, {
-        Invalid: "Invalid",
-        User: "User",
-        Group: "Group"
-    }, "p", 0, {
-        UnknownError: "UnknownError",
-        InvalidRequest: "InvalidRequest",
-        AssetNotFound: "AssetNotFound",
-        CannotManageAsset: "CannotManageAsset",
-        PublicAssetCannotBeGrantedTo: "PublicAssetCannotBeGrantedTo",
-        CannotManageSubject: "CannotManageSubject",
-        SubjectNotFound: "SubjectNotFound",
-        AssetTypeNotEnabled: "AssetTypeNotEnabled",
-        PermissionLimitReached: "PermissionLimitReached",
-        NotRequestable: "NotRequestable",
-        RequesterNotConnected: "RequesterNotConnected",
-        AlreadyPending: "AlreadyPending",
-        AlreadyHasAccess: "AlreadyHasAccess",
-        RequestNotFound: "RequestNotFound",
-        InvalidRequestStatus: "InvalidRequestStatus",
-        RateLimited: "RateLimited",
-        CallerNotOwner: "CallerNotOwner",
-        BatchSizeLimitExceeded: "BatchSizeLimitExceeded"
-    }, "$", 0, {
-        Invalid: "Invalid",
-        User: "User",
-        Group: "Group",
-        GroupRoleset: "GroupRoleset",
-        All: "All",
-        Universe: "Universe"
+    }, "u", 0, G, "x", 0, {
+        Restricted: "Restricted",
+        OpenUse: "OpenUse"
     }], 735018);
-    let B = (0, e.i(272593).f)("asset-permissions-api", "bedev2"),
-        E = new j(B),
-        D = new k(B);
-    e.s(["f", 0, {
-        async batchCheckAssetPermissions(e) {
-            let s = {
-                requests: e.map(e => ({
-                    action: e.permissionType,
-                    assetId: e.assetId,
+    let H = (0, a.i(272593).f)("asset-permissions-api", "bedev2"),
+        I = new G(H),
+        J = new F(H);
+    a.s(["f", 0, {
+        async batchCheckAssetPermissions(a) {
+            let b = {
+                requests: a.map(a => ({
+                    action: a.permissionType,
+                    assetId: a.assetId,
                     subject: {
-                        subjectId: e.subjectId,
-                        subjectType: e.subject
+                        subjectId: a.subjectId,
+                        subjectType: a.subject
                     }
                 }))
             };
-            return (await E.assetPermissionsBatchCheckAssetPermissions({
-                assetPermissionsBatchCheckAssetPermissionsRequest: s
+            return (await I.assetPermissionsBatchCheckAssetPermissions({
+                assetPermissionsBatchCheckAssetPermissionsRequest: b
             })).results
         },
-        async getAssetDependencies(e) {
-            let s = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-                t = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
-            return await E.assetPermissionsGetAssetDependencies({
-                assetId: e,
-                includeAccessStatus: s,
-                returnCountOnly: t
+        async getAssetDependencies(a) {
+            let b = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
+                c = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
+            return await I.assetPermissionsGetAssetDependencies({
+                assetId: a,
+                includeAccessStatus: b,
+                returnCountOnly: c
             })
         },
-        getAssetEligibilityStatus: async e => await E.assetPermissionsGetActionGatingStatus({
-            assetId: e
+        getAssetEligibilityStatus: async a => await I.assetPermissionsGetActionGatingStatus({
+            assetId: a
         }),
-        getAssetPermissions: async e => (await E.assetPermissionsGetAssetPermissions({
-            assetId: e
+        getAssetPermissions: async a => (await I.assetPermissionsGetAssetPermissions({
+            assetId: a
         })).results,
-        grantAssetPermissions(e, s, t, n, r) {
-            let i = {
-                assetId: e
+        grantAssetPermissions(a, b, c, d, e) {
+            let f = {
+                assetId: a
             };
-            return s && (i.assetPermissionsRevokeAssetPermissionsRequest = {
-                requests: s,
-                grantToDependencies: t,
-                parentVersionNumber: n,
-                enableDeepAccessCheck: r
-            }), E.assetPermissionsGrantAssetPermissions(i)
+            return b && (f.assetPermissionsRevokeAssetPermissionsRequest = {
+                requests: b,
+                grantToDependencies: c,
+                parentVersionNumber: d,
+                enableDeepAccessCheck: e
+            }), I.assetPermissionsGrantAssetPermissions(f)
         },
-        listUniverseAssetPermissions: (e, s, t) => E.assetPermissionsListUniverseAssetPermissions({
-            universeId: e,
-            maxPageSize: s,
-            pageToken: t
+        listUniverseAssetPermissions: (a, b, c) => I.assetPermissionsListUniverseAssetPermissions({
+            universeId: a,
+            maxPageSize: b,
+            pageToken: c
         }),
-        batchGrantAssetPermissions: (e, s, t, n, r) => E.assetPermissionsBatchGrantPermissions({
+        batchGrantAssetPermissions: (a, b, c, d, e) => I.assetPermissionsBatchGrantPermissions({
             assetPermissionsBatchGrantPermissionsRequest: {
-                requests: e,
-                enableDeepAccessCheck: s,
-                subjectId: n,
-                subjectType: t,
-                action: r
+                requests: a,
+                enableDeepAccessCheck: b,
+                subjectId: d,
+                subjectType: c,
+                action: e
             }
         }),
-        revokeAssetPermissions(e, s) {
-            let t = {
-                assetId: e
+        revokeAssetPermissions(a, b) {
+            let c = {
+                assetId: a
             };
-            return s && (t.assetPermissionsRevokeAssetPermissionsRequest = {
-                requests: s
-            }), E.assetPermissionsRevokeAssetPermissions(t)
+            return b && (c.assetPermissionsRevokeAssetPermissionsRequest = {
+                requests: b
+            }), I.assetPermissionsRevokeAssetPermissions(c)
         },
-        getUserPermissionSettings: async e => await E.assetPermissionsGetUserSettings({
-            userId: e
+        getUserPermissionSettings: async a => await I.assetPermissionsGetUserSettings({
+            userId: a
         }),
-        getGroupPermissionSettings: async e => await E.assetPermissionsGetGroupSettings({
-            groupId: e
+        getGroupPermissionSettings: async a => await I.assetPermissionsGetGroupSettings({
+            groupId: a
         }),
-        updateUserPermissionSettings: async (e, s) => E.assetPermissionsUpdateUserSettings({
-            userId: e,
-            assetPermissionsUpdateUserSettingsRequest: s
+        updateUserPermissionSettings: async (a, b) => I.assetPermissionsUpdateUserSettings({
+            userId: a,
+            assetPermissionsUpdateUserSettingsRequest: b
         }),
-        updateGroupPermissionSettings: async (e, s) => E.assetPermissionsUpdateGroupSettings({
-            groupId: e,
-            assetPermissionsUpdateUserSettingsRequest: s
+        updateGroupPermissionSettings: async (a, b) => I.assetPermissionsUpdateGroupSettings({
+            groupId: a,
+            assetPermissionsUpdateUserSettingsRequest: b
         }),
-        batchGetAssetAccessProperties: async e => await E.assetPermissionsBatchGetAssetAccessProperties({
+        batchGetAssetAccessProperties: async a => await I.assetPermissionsBatchGetAssetAccessProperties({
             assetPermissionsBatchGetAssetAccessPropertiesRequest: {
-                requests: e
+                requests: a
             }
         }),
         listOwnerAssetPermissionRequests() {
-            let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-            return D.assetPermissionRequestsListOwnerAssetPermissionRequests(e)
+            let a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+            return J.assetPermissionRequestsListOwnerAssetPermissionRequests(a)
         },
         listRequesterAssetPermissionRequests() {
-            let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-            return D.assetPermissionRequestsListRequesterAssetPermissionRequests(e)
+            let a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+            return J.assetPermissionRequestsListRequesterAssetPermissionRequests(a)
         },
-        approveAssetPermissionRequest: e => D.assetPermissionRequestsApproveAssetPermissionRequest({
-            requestId: e
+        approveAssetPermissionRequest: a => J.assetPermissionRequestsApproveAssetPermissionRequest({
+            requestId: a
         }),
-        rejectAssetPermissionRequest: e => D.assetPermissionRequestsRejectAssetPermissionRequest({
-            requestId: e
+        rejectAssetPermissionRequest: a => J.assetPermissionRequestsRejectAssetPermissionRequest({
+            requestId: a
         })
     }], 255382)
 }]);
 
-//# debugId=b00b1eaa-3333-5a09-d484-abca66fa1448
-//# sourceMappingURL=0cljns-fpsjv6.js.map
+//# debugId=30c94b0c-d8fe-d404-4700-10c563981554
+//# sourceMappingURL=2jp43abuehq87.js.map

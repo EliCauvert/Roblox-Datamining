@@ -17,6 +17,12 @@ Roblox.LangDynamic["CreatorDashboard.Controls"] = {
     "Action.More": "More",
     "Action.Copy": "Copy",
     "Action.Verify": "Verify",
-    "Action.Edit": "Edit"
+    "Action.Edit": "Edit",
+    "Action.ViewDetails": "View details",
+    "Action.GetStarted": "Get started",
+    "Action.Add": "Add",
+    "Action.Create": "Create",
+    "Action.ViewDocumentation": "View documentation",
+    "Action.SendRequest": "Send request"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_CreatorDashboard.Controls");

@@ -1224,8 +1224,8 @@
                                                 b = m[0],
                                                 v = m[1];
                                             if ("object" === i(b) && null !== b) {
-                                                if (!$(a, t, b, v, r, o)) return !1
-                                            } else if (!(r || t.has(b) && M(t.get(b), v, !1, o) || $(a, t, b, v, !1, o))) return !1
+                                                if (!L(a, t, b, v, r, o)) return !1
+                                            } else if (!(r || t.has(b) && M(t.get(b), v, !1, o) || L(a, t, b, v, !1, o))) return !1
                                         }
                                         return 0 === a.size
                                     }
@@ -1288,7 +1288,7 @@
                     return !(void 0 === a && !e.has(i) || !M(n, a, !1, o)) && (!t.has(i) && M(n, a, !1, o))
                 }
 
-                function $(t, e, r, n, o, i) {
+                function L(t, e, r, n, o, i) {
                     for (var a = c(t), u = 0; u < a.length; u++) {
                         var p = a[u];
                         if (M(r, p, o, i) && M(n, e.get(p), o, i)) return t.delete(p), !0
@@ -2049,7 +2049,8 @@
                         experimentLayer: "UserCommunities.Groups.Discovery",
                         socialCommunityExperimentLayer: "Social.CommunityPage",
                         storeExperimentLayer: "Social.Store",
-                        aboutTabWithExperienceExperimentLayer: "UserCommunities.Groups.AboutTabWithExperience"
+                        aboutTabWithExperienceExperimentLayer: "UserCommunities.Groups.AboutTabWithExperience",
+                        overviewRedesignExperimentLayer: "UserCommunities.Groups.OverviewRedesign"
                     };
                 o.A.constant("groupsConstants", a), e.default = a
             },
@@ -2555,13 +2556,13 @@
                 }
 
                 function c(t) {
-                    var e, r, o, i, c, u, p = {},
-                        s = function() {
+                    var e, r, o, i, c, u, p, s = {},
+                        l = function() {
                             var t = a(regeneratorRuntime.mark((function t(e) {
                                 return regeneratorRuntime.wrap((function(t) {
                                     for (;;) switch (t.prev = t.next) {
                                         case 0:
-                                            return p[e] || (p[e] = n.ExperimentationService.getAllValuesForLayer(e)), t.abrupt("return", p[e]);
+                                            return s[e] || (s[e] = n.ExperimentationService.getAllValuesForLayer(e)), t.abrupt("return", s[e]);
                                         case 2:
                                         case "end":
                                             return t.stop()
@@ -2573,7 +2574,7 @@
                             }
                         }();
                     return {
-                        getLandingPageExperiment: (u = a(regeneratorRuntime.mark((function e() {
+                        getLandingPageExperiment: (p = a(regeneratorRuntime.mark((function e() {
                             var r, o, i, a, c;
                             return regeneratorRuntime.wrap((function(e) {
                                 for (;;) switch (e.prev = e.next) {
@@ -2587,7 +2588,7 @@
                                         }
                                         return e.abrupt("return", r);
                                     case 3:
-                                        return e.prev = 3, e.next = 6, s(t.experimentLayer);
+                                        return e.prev = 3, e.next = 6, l(t.experimentLayer);
                                     case 6:
                                         (o = e.sent).groupsLandingConfig && (i = o.groupsLandingConfig, a = i.isSearchV2, c = i.useSearchLanding, r.isSearchV2 = a, r.useSearchLanding = c), e.next = 12;
                                         break;
@@ -2603,12 +2604,12 @@
                                 [3, 10]
                             ])
                         }))), function() {
-                            return u.apply(this, arguments)
+                            return p.apply(this, arguments)
                         }),
                         exposeLandingPageExperiment: function() {
                             n.CurrentUser.isAuthenticated && n.ExperimentationService.logLayerExposure(t.experimentLayer)
                         },
-                        isHidingEmptyCommunityTabsExperimentEnabled: (c = a(regeneratorRuntime.mark((function e() {
+                        isHidingEmptyCommunityTabsExperimentEnabled: (u = a(regeneratorRuntime.mark((function e() {
                             var r, o;
                             return regeneratorRuntime.wrap((function(e) {
                                 for (;;) switch (e.prev = e.next) {
@@ -2619,7 +2620,7 @@
                                         }
                                         return e.abrupt("return", !1);
                                     case 2:
-                                        return e.prev = 2, e.next = 5, s(t.socialCommunityExperimentLayer);
+                                        return e.prev = 2, e.next = 5, l(t.socialCommunityExperimentLayer);
                                     case 5:
                                         return o = e.sent, e.abrupt("return", null !== (r = o.hideEmptyCommunityTabs) && void 0 !== r && r);
                                     case 9:
@@ -2634,9 +2635,9 @@
                                 [2, 9]
                             ])
                         }))), function() {
-                            return c.apply(this, arguments)
+                            return u.apply(this, arguments)
                         }),
-                        isGroupExperiencesRedesignExperimentEnabled: (i = a(regeneratorRuntime.mark((function e() {
+                        isGroupExperiencesRedesignExperimentEnabled: (c = a(regeneratorRuntime.mark((function e() {
                             var r, o;
                             return regeneratorRuntime.wrap((function(e) {
                                 for (;;) switch (e.prev = e.next) {
@@ -2647,7 +2648,7 @@
                                         }
                                         return e.abrupt("return", !1);
                                     case 2:
-                                        return e.prev = 2, e.next = 5, s(t.socialCommunityExperimentLayer);
+                                        return e.prev = 2, e.next = 5, l(t.socialCommunityExperimentLayer);
                                     case 5:
                                         return o = e.sent, e.abrupt("return", null !== (r = null == o ? void 0 : o.showGroupExperiencesRedesign) && void 0 !== r && r);
                                     case 9:
@@ -2662,9 +2663,9 @@
                                 [2, 9]
                             ])
                         }))), function() {
-                            return i.apply(this, arguments)
+                            return c.apply(this, arguments)
                         }),
-                        isGroupExperienceServersExperimentEnabled: (o = a(regeneratorRuntime.mark((function e() {
+                        isGroupExperienceServersExperimentEnabled: (i = a(regeneratorRuntime.mark((function e() {
                             var r, o;
                             return regeneratorRuntime.wrap((function(e) {
                                 for (;;) switch (e.prev = e.next) {
@@ -2675,7 +2676,7 @@
                                         }
                                         return e.abrupt("return", !1);
                                     case 2:
-                                        return e.prev = 2, e.next = 5, s(t.aboutTabWithExperienceExperimentLayer);
+                                        return e.prev = 2, e.next = 5, l(t.aboutTabWithExperienceExperimentLayer);
                                     case 5:
                                         return o = e.sent, e.abrupt("return", null !== (r = null == o ? void 0 : o.showGroupExperienceServers) && void 0 !== r && r);
                                     case 9:
@@ -2690,9 +2691,9 @@
                                 [2, 9]
                             ])
                         }))), function() {
-                            return o.apply(this, arguments)
+                            return i.apply(this, arguments)
                         }),
-                        exposeAboutTabExperiment: (r = a(regeneratorRuntime.mark((function e(r) {
+                        exposeAboutTabExperiment: (o = a(regeneratorRuntime.mark((function e(r) {
                             var o;
                             return regeneratorRuntime.wrap((function(e) {
                                 for (;;) switch (e.prev = e.next) {
@@ -2703,7 +2704,7 @@
                                         }
                                         return e.abrupt("return");
                                     case 2:
-                                        return e.prev = 2, e.next = 5, s(t.aboutTabWithExperienceExperimentLayer);
+                                        return e.prev = 2, e.next = 5, l(t.aboutTabWithExperienceExperimentLayer);
                                     case 5:
                                         null != (o = e.sent) && Object.prototype.hasOwnProperty.call(o, "showGroupExperienceServers") && n.ExperimentationService.logLayerExposure(t.aboutTabWithExperienceExperimentLayer), e.next = 11;
                                         break;
@@ -2717,6 +2718,33 @@
                                 [2, 9]
                             ])
                         }))), function(t) {
+                            return o.apply(this, arguments)
+                        }),
+                        exposeOverviewRedesignExperiment: (r = a(regeneratorRuntime.mark((function e() {
+                            var r, o;
+                            return regeneratorRuntime.wrap((function(e) {
+                                for (;;) switch (e.prev = e.next) {
+                                    case 0:
+                                        if (r = null === n.DeviceMeta || void 0 === n.DeviceMeta ? void 0 : (0, n.DeviceMeta)(), n.CurrentUser.isAuthenticated && null != r && r.isInApp && !r.isConsole) {
+                                            e.next = 3;
+                                            break
+                                        }
+                                        return e.abrupt("return");
+                                    case 3:
+                                        return e.prev = 3, e.next = 6, l(t.overviewRedesignExperimentLayer);
+                                    case 6:
+                                        null != (o = e.sent) && Object.prototype.hasOwnProperty.call(o, "logOverviewRedesignExposure") && n.ExperimentationService.logLayerExposure(t.overviewRedesignExperimentLayer), e.next = 12;
+                                        break;
+                                    case 10:
+                                        e.prev = 10, e.t0 = e.catch(3);
+                                    case 12:
+                                    case "end":
+                                        return e.stop()
+                                }
+                            }), e, null, [
+                                [3, 10]
+                            ])
+                        }))), function() {
                             return r.apply(this, arguments)
                         }),
                         getCommunityStoreSortOrderExperimentVariant: (e = a(regeneratorRuntime.mark((function e() {
@@ -2730,7 +2758,7 @@
                                         }
                                         return e.abrupt("return", "Updated");
                                     case 2:
-                                        return e.prev = 2, e.next = 5, s(t.storeExperimentLayer);
+                                        return e.prev = 2, e.next = 5, l(t.storeExperimentLayer);
                                     case 5:
                                         return o = e.sent, n.ExperimentationService.logLayerExposure(t.storeExperimentLayer), e.abrupt("return", null !== (r = null == o ? void 0 : o.communityStoreSortOrder) && void 0 !== r ? r : "Updated");
                                     case 10:
@@ -6652,7 +6680,7 @@
             (0, n.templateCacheGenerator)(e(), "groupsTemplates", o)
         }()
 }();
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/84cd33c89f18bc68f4ed89bbfeee6eb3-groups.bundle.min.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/c768691c0d039dda83a1d13a3a836304-groups.bundle.min.js.map
 
 ! function() {
     var r = {
@@ -12712,7 +12740,7 @@
                             e.updateGroup(r), e.logPageExposure()
                         })).finally((function() {
                             e.loadGroupDetailPolicies(r)
-                        })), e.loadGroupsList(), e.loadHidingEmptyCommunityTabsExperiment(), e.loadGroupExperienceServersExperiment(), e.updateCommunitiesLayoutVisibility(), I.current.name && I.go(I.current.name, {
+                        })), e.loadGroupsList(), x.exposeOverviewRedesignExperiment(), e.loadHidingEmptyCommunityTabsExperiment(), e.loadGroupExperienceServersExperiment(), e.updateCommunitiesLayoutVisibility(), I.current.name && I.go(I.current.name, {
                             success: !0
                         }, {
                             reload: !0
@@ -18377,7 +18405,7 @@
             }))
         }()
 }();
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/9aac0d607d51aeffccd9681ef32872b6-groupDetails.bundle.min.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/eeedd6626d500e8b04da53b93aee71f1-groupDetails.bundle.min.js.map
 
 /*! For license information please see groupProfileHeader.bundle.min.js.LICENSE.txt */
 ! function() {

@@ -3,4307 +3,4153 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "8ed2083f-5a47-cac1-0abb-f187cac8eaa4")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "94a4d168-15e6-01b0-f8fe-3240a3148ccc")
     } catch (e) {}
 }();
-(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 869551, e => {
+(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 869551, a => {
     "use strict";
-    var t, n, i, a, r, o = e.i(785517),
-        l = e.i(643766),
-        s = e.i(203450),
-        u = e.i(138726),
-        d = e.i(177608),
-        c = e.i(796266),
-        m = e.i(341260),
-        p = e.i(500758),
-        f = e.i(79187),
-        h = e.i(134731),
-        v = e.i(671376),
-        x = e.i(692587),
-        y = e.i(85057),
-        g = e.i(745873),
-        b = e.i(117236),
-        I = e.i(427149),
-        w = e.i(9436);
-    let C = () => {
+    var b, c, d, e, f, g = a.i(785517),
+        h = a.i(643766),
+        i = a.i(203450),
+        j = a.i(138726),
+        k = a.i(177608),
+        l = a.i(796266),
+        m = a.i(128252),
+        n = a.i(500758),
+        o = a.i(79187),
+        p = a.i(134731),
+        q = a.i(671376),
+        r = a.i(692587),
+        s = a.i(85057),
+        t = a.i(745873),
+        u = a.i(117236),
+        v = a.i(427149),
+        w = a.i(9436);
+    let x = () => {
         let {
-            ready: e,
-            value: t
-        } = (0, p.f)(w.t);
-        if (e) return t
+            ready: a,
+            value: b
+        } = (0, n.f)(w.t);
+        if (a) return b
     };
-    var T = e.i(119172);
-    let j = "creation-",
-        S = {
-            [v.f.Place]: "Label.Experiences",
-            [v.f.ShareLink]: "Heading.ShareLinks",
-            [v.f.TShirt]: "Label.AvatarItems",
-            [v.f.Decal]: "Label.DevelopmentItems",
-            [v.f.Moments]: "Label.Moments"
+    var y = a.i(119172);
+    let z = "creation-",
+        A = {
+            [q.f.Place]: "Label.Experiences",
+            [q.f.ShareLink]: "Heading.ShareLinks",
+            [q.f.TShirt]: "Label.AvatarItems",
+            [q.f.Decal]: "Label.DevelopmentItems",
+            [q.f.Moments]: "Label.Moments"
         },
-        M = "".concat(j).concat(v.f.Decal);
+        B = "".concat(z).concat(q.f.Decal);
 
-    function E() {
-        let e = (0, m.useRouter)(),
+    function C() {
+        let a = (0, m.useRouter)(),
             {
-                translate: t
-            } = (0, f.A)(),
-            n = (0, g.W)(),
-            i = C(),
+                translate: b
+            } = (0, o.A)(),
+            c = (0, t.W)(),
+            d = x(),
             {
-                value: a
-            } = (0, p.f)(h.E),
-            r = (0, x.d)(e.query.groupId),
-            o = (0, l.useMemo)(() => b.U.filter(e => e.type !== v.f.AssetPermissionRequests || a).filter(e => I.f.isMenuItemEnabled(e, n, void 0, void 0, i)).map(e => {
-                let n = S[e.type];
+                value: e
+            } = (0, n.f)(p.E),
+            f = (0, r.d)(a.query.groupId),
+            g = (0, h.useMemo)(() => u.U.filter(a => a.type !== q.f.AssetPermissionRequests || e).filter(a => v.f.isMenuItemEnabled(a, c, void 0, void 0, d)).map(a => {
+                let c = A[a.type];
                 return {
-                    key: "".concat(j).concat(e.type),
-                    label: n ? t(n) : t(e.nameKey),
-                    href: (0, T.C)((0, T._)(e.type), r)
+                    key: "".concat(z).concat(a.type),
+                    label: c ? b(c) : b(a.nameKey),
+                    href: (0, y.C)((0, y._)(a.type), f)
                 }
-            }), [n, r, a, i, t]),
-            s = (0, l.useMemo)(() => {
-                var t;
-                let n = null != (t = (0, T.h)(e.pathname)) ? t : T.R.Experiences;
-                return "".concat(j).concat(T.i[n])
-            }, [e.pathname]);
+            }), [c, f, e, d, b]),
+            i = (0, h.useMemo)(() => {
+                var b;
+                let c = null != (b = (0, y.h)(a.pathname)) ? b : y.R.Experiences;
+                return "".concat(z).concat(y.i[c])
+            }, [a.pathname]);
         return {
-            activeItem: (0, l.useMemo)(() => o.find(e => e.key === s), [s, o]),
-            activeKey: s,
-            homeHref: (0, T.C)(T.R.Experiences, r),
-            isDevelopmentItemsActive: s === M,
-            items: o
+            activeItem: (0, h.useMemo)(() => g.find(a => a.key === i), [i, g]),
+            activeKey: i,
+            homeHref: (0, y.C)(y.R.Experiences, f),
+            isDevelopmentItemsActive: i === B,
+            items: g
         }
     }
-    let k = () => {
+    let D = () => {
         let {
-            translate: e
-        } = (0, f.A)(), {
-            activeKey: t,
-            items: n
-        } = E();
-        return (0, o.jsx)(y.f, {
-            header: e("Heading.Creations"),
-            activeKey: t,
-            items: n
+            translate: a
+        } = (0, o.A)(), {
+            activeKey: b,
+            items: c
+        } = C();
+        return (0, g.jsx)(s.f, {
+            header: a("Heading.Creations"),
+            activeKey: b,
+            items: c
         })
     };
-    var P = e.i(249024),
-        A = e.i(307640),
-        L = e.i(781510),
-        N = e.i(335020);
-    let R = () => l.default.createElement("div", {
+    var E = a.i(249024),
+        F = a.i(307640),
+        G = a.i(781510),
+        H = a.i(335020);
+    let I = () => h.default.createElement("div", {
             className: "flex items-center justify-center shrink-0 width-600"
-        }, l.default.createElement("span", {
+        }, h.default.createElement("span", {
             className: "text-body-medium content-default"
         }, "/")),
-        U = e => {
+        J = a => {
             let {
-                item: t,
-                isActive: n
-            } = e, {
-                label: i,
-                href: a,
-                leadingIcon: r,
-                mediaSrc: o,
-                onClick: s
-            } = t, u = l.default.createElement("div", {
-                className: (0, N.U)("flex items-center gap-small shrink-0 height-600")
-            }, r && l.default.createElement(P.f, {
-                name: r,
+                item: b,
+                isActive: c
+            } = a, {
+                label: d,
+                href: e,
+                leadingIcon: f,
+                mediaSrc: g,
+                onClick: i
+            } = b, j = h.default.createElement("div", {
+                className: (0, H.U)("flex items-center gap-small shrink-0 height-600")
+            }, f && h.default.createElement(E.f, {
+                name: f,
                 size: "XSmall",
                 className: "content-emphasis"
-            }), o && l.default.createElement("div", {
+            }), g && h.default.createElement("div", {
                 className: "shrink-0 size-500"
-            }, l.default.createElement(L.f, {
-                src: o,
-                alt: i,
+            }, h.default.createElement(G.f, {
+                src: g,
+                alt: d,
                 aspectRatio: "1:1",
                 containerClassName: "radius-small clip"
-            })), l.default.createElement("span", {
-                className: (0, N.U)("text-no-wrap", {
-                    "content-emphasis text-title-medium": n,
-                    "content-default text-body-medium": !n
+            })), h.default.createElement("span", {
+                className: (0, H.U)("text-no-wrap", {
+                    "content-emphasis text-title-medium": c,
+                    "content-default text-body-medium": !c
                 })
-            }, i));
-            return a && !n ? l.default.createElement("a", {
-                href: a,
-                onClick: s,
-                className: (0, N.U)("flex items-center shrink-0 focus-visible:outline-focus radius-small"),
+            }, d));
+            return e && !c ? h.default.createElement("a", {
+                href: e,
+                onClick: i,
+                className: (0, H.U)("flex items-center shrink-0 focus-visible:outline-focus radius-small"),
                 style: {
                     textDecoration: "none"
                 }
-            }, u) : s && !n ? l.default.createElement("button", {
+            }, j) : i && !c ? h.default.createElement("button", {
                 type: "button",
-                onClick: s,
-                className: (0, N.U)("flex items-center shrink-0 cursor-pointer padding-none bg-none focus-visible:outline-focus radius-small"),
+                onClick: i,
+                className: (0, H.U)("flex items-center shrink-0 cursor-pointer padding-none bg-none focus-visible:outline-focus radius-small"),
                 style: {
                     border: "none"
                 }
-            }, u) : l.default.createElement("div", {
+            }, j) : h.default.createElement("div", {
                 className: "flex items-center shrink-0",
-                "aria-current": n ? "page" : void 0
-            }, u)
+                "aria-current": c ? "page" : void 0
+            }, j)
         },
-        O = e => {
+        K = a => {
             let {
-                items: t,
-                maxItems: n,
-                ariaLabel: i,
-                expansionAriaLabel: a,
-                className: r,
-                ...o
-            } = e, [s, u] = (0, l.useState)(!1), d = null != n && t.length > n && !s, c = t, m = !1;
-            d && (c = [t[0], t[t.length - 1]], m = !0);
-            let p = () => {
-                u(!0)
+                items: b,
+                maxItems: c,
+                ariaLabel: d,
+                expansionAriaLabel: e,
+                className: f,
+                ...g
+            } = a, [i, j] = (0, h.useState)(!1), k = null != c && b.length > c && !i, l = b, m = !1;
+            k && (l = [b[0], b[b.length - 1]], m = !0);
+            let n = () => {
+                j(!0)
             };
-            return l.default.createElement("nav", {
-                "aria-label": i,
-                className: (0, N.U)("flex items-center height-1000", r),
-                ...o
-            }, l.default.createElement("ol", {
+            return h.default.createElement("nav", {
+                "aria-label": d,
+                className: (0, H.U)("flex items-center height-1000", f),
+                ...g
+            }, h.default.createElement("ol", {
                 className: "flex items-center padding-none margin-none gap-none",
                 style: {
                     listStyle: "none"
                 }
-            }, c.map((e, t) => {
-                let n = t === c.length - 1;
-                return l.default.createElement(l.default.Fragment, {
-                    key: e.href || "".concat(e.label, "-").concat(t)
-                }, m && 1 === t && l.default.createElement(l.default.Fragment, null, l.default.createElement("li", null, l.default.createElement(A.f, {
+            }, l.map((a, b) => {
+                let c = b === l.length - 1;
+                return h.default.createElement(h.default.Fragment, {
+                    key: a.href || "".concat(a.label, "-").concat(b)
+                }, m && 1 === b && h.default.createElement(h.default.Fragment, null, h.default.createElement("li", null, h.default.createElement(F.f, {
                     icon: "icon-filled-three-dots-horizontal",
-                    ariaLabel: a,
+                    ariaLabel: e,
                     size: "XSmall",
                     variant: "Standard",
-                    onClick: p,
+                    onClick: n,
                     className: "size-600 min-height-600 max-height-600"
-                })), l.default.createElement("li", null, l.default.createElement(R, null))), l.default.createElement("li", null, l.default.createElement(U, {
-                    item: e,
-                    isActive: n
-                })), t < c.length - 1 && l.default.createElement("li", null, l.default.createElement(R, null)))
+                })), h.default.createElement("li", null, h.default.createElement(I, null))), h.default.createElement("li", null, h.default.createElement(J, {
+                    item: a,
+                    isActive: c
+                })), b < l.length - 1 && h.default.createElement("li", null, h.default.createElement(I, null)))
             })))
         };
-    O.displayName = "Breadcrumbs";
-    var _ = e.i(725509);
-    let D = e => {
+    K.displayName = "Breadcrumbs";
+    var L = a.i(725509);
+    let M = a => {
         let {
-            creationsHref: t,
-            creationsLabel: n,
-            currentLabel: i
-        } = e, a = (0, m.useRouter)(), r = (0, _.f)(), s = (0, l.useMemo)(() => [{
-            href: t,
-            label: n,
-            onClick: e => {
-                e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.preventDefault(), a.push(t))
+            creationsHref: b,
+            creationsLabel: c,
+            currentLabel: d
+        } = a, e = (0, m.useRouter)(), f = (0, L.f)(), i = (0, h.useMemo)(() => [{
+            href: b,
+            label: c,
+            onClick: a => {
+                a.altKey || a.ctrlKey || a.metaKey || a.shiftKey || (a.preventDefault(), e.push(b))
             }
         }, {
-            label: i
-        }], [t, n, i, a]);
-        return (0, o.jsx)(O, {
-            ariaLabel: r.breadcrumbs,
+            label: d
+        }], [b, c, d, e]);
+        return (0, g.jsx)(K, {
+            ariaLabel: f.breadcrumbs,
             className: "max-[600px]:[&_li:not(:first-child)]:[display:none]",
-            expansionAriaLabel: r.showHiddenBreadcrumbs,
-            items: s
+            expansionAriaLabel: f.showHiddenBreadcrumbs,
+            items: i
         })
     };
-    var q = e.i(376204);
-    let z = e => {
+    var N = a.i(376204);
+    let O = a => {
             let {
-                fallback: t,
-                ...n
-            } = e, {
-                isEnabled: i
-            } = (0, q.f)();
-            return i ? (0, o.jsx)(D, {
-                ...n
-            }) : t
+                fallback: b,
+                ...c
+            } = a, {
+                isEnabled: d
+            } = (0, N.f)();
+            return d ? (0, g.jsx)(M, {
+                ...c
+            }) : b
         },
-        V = () => {
-            var e;
+        P = () => {
+            var a;
             let {
-                translate: t
-            } = (0, f.A)(), {
-                activeItem: n,
-                homeHref: i,
-                isDevelopmentItemsActive: a
-            } = E(), r = t("Heading.Creations"), l = (0, o.jsx)("h1", {
+                translate: b
+            } = (0, o.A)(), {
+                activeItem: c,
+                homeHref: d,
+                isDevelopmentItemsActive: e
+            } = C(), f = b("Heading.Creations"), h = (0, g.jsx)("h1", {
                 className: "text-heading-large margin-none",
-                children: null != (e = null == n ? void 0 : n.label) ? e : r
+                children: null != (a = null == c ? void 0 : c.label) ? a : f
             });
-            return a && null != n ? (0, o.jsx)(z, {
-                creationsHref: i,
-                creationsLabel: r,
-                currentLabel: n.label,
-                fallback: l
-            }) : l
+            return e && null != c ? (0, g.jsx)(O, {
+                creationsHref: d,
+                creationsLabel: f,
+                currentLabel: c.label,
+                fallback: h
+            }) : h
         },
-        F = (0, l.createContext)({
+        Q = (0, h.createContext)({
             isResolving: !1
         });
-    var G = e.i(814975),
-        B = e.i(252842),
-        K = e.i(533414),
-        H = e.i(456810);
-    let W = {
-            sort: H.K,
-            sortOrder: B.f.Desc,
+    var R = a.i(814975),
+        S = a.i(252842),
+        T = a.i(533414),
+        U = a.i(456810);
+    let V = {
+            sort: U.K,
+            sortOrder: S.f.Desc,
             isArchived: !1,
             isPublishOnly: !1,
             isOnMarketplace: !1
         },
-        X = e => {
+        W = a => {
             let {
-                children: t
-            } = e, {
-                user: n
-            } = (0, G.f)(), [i, a] = (0, K.j)("creationSort.".concat(null == n ? void 0 : n.id), W.sort), r = (0, l.useRef)(i), s = (0, l.useMemo)(() => {
-                let e = r.current;
-                return Object.keys(i).some(t => i[t] !== e[t]) && (r.current = i), r.current
-            }, [i]), [u, d] = (0, K.j)("creationSortOrder.".concat(null == n ? void 0 : n.id), W.sortOrder), [c, m] = (0, l.useState)(W.isArchived), [p, f] = (0, l.useState)(!1), [h, v] = (0, l.useState)(W.isPublishOnly), [x, y] = (0, l.useState)(W.isOnMarketplace), g = (0, l.useCallback)(() => {
-                a(W.sort), d(W.sortOrder), m(W.isArchived), f(!1), v(W.isPublishOnly), y(W.isOnMarketplace)
-            }, [a, d]), b = (0, l.useMemo)(() => ({
-                isArchived: c,
-                isAgeRestrictedCollaboration: p,
-                isOnMarketplace: x,
-                isPublicOnly: h,
-                resetAllFilters: g,
+                children: b
+            } = a, {
+                user: c
+            } = (0, R.f)(), [d, e] = (0, T.j)("creationSort.".concat(null == c ? void 0 : c.id), V.sort), f = (0, h.useRef)(d), i = (0, h.useMemo)(() => {
+                let a = f.current;
+                return Object.keys(d).some(b => d[b] !== a[b]) && (f.current = d), f.current
+            }, [d]), [j, k] = (0, T.j)("creationSortOrder.".concat(null == c ? void 0 : c.id), V.sortOrder), [l, m] = (0, h.useState)(V.isArchived), [n, o] = (0, h.useState)(!1), [p, q] = (0, h.useState)(V.isPublishOnly), [r, s] = (0, h.useState)(V.isOnMarketplace), t = (0, h.useCallback)(() => {
+                e(V.sort), k(V.sortOrder), m(V.isArchived), o(!1), q(V.isPublishOnly), s(V.isOnMarketplace)
+            }, [e, k]), u = (0, h.useMemo)(() => ({
+                isArchived: l,
+                isAgeRestrictedCollaboration: n,
+                isOnMarketplace: r,
+                isPublicOnly: p,
+                resetAllFilters: t,
                 setIsArchived: m,
-                setIsAgeRestrictedCollaboration: f,
-                setIsOnMarketplace: y,
-                setIsPublicOnly: v,
-                setSort: a,
-                setSortOrder: d,
-                sort: s,
-                sortOrder: u
-            }), [c, p, x, h, g, m, f, y, v, a, d, s, u]);
-            return (0, o.jsx)(H.U.Provider, {
-                value: b,
-                children: t
+                setIsAgeRestrictedCollaboration: o,
+                setIsOnMarketplace: s,
+                setIsPublicOnly: q,
+                setSort: e,
+                setSortOrder: k,
+                sort: i,
+                sortOrder: j
+            }), [l, n, r, p, t, m, o, s, q, e, k, i, j]);
+            return (0, g.jsx)(U.U.Provider, {
+                value: u,
+                children: b
             })
         };
-    var Y = e.i(458263),
-        J = e.i(593430),
-        Z = e.i(37819),
-        Q = e.i(865811),
-        $ = e.i(870999),
-        ee = e.i(714039),
-        et = e.i(71375),
-        en = e.i(780880),
-        ei = e.i(881670),
-        ea = e.i(927868),
-        er = e.i(57798),
-        eo = e.i(845592),
-        el = e.i(75325);
-    let es = new Set(null != (i = null == (r = b.U.find(e => "Label.AvatarItems" === e.nameKey)) || null == (a = r.submenuItems) ? void 0 : a.map(e => e.type)) ? i : []);
+    var X = a.i(637181),
+        Y = a.i(593430),
+        Z = a.i(37819),
+        $ = a.i(865811),
+        _ = a.i(870999),
+        aa = a.i(714039),
+        ab = a.i(71375),
+        ac = a.i(780880),
+        ad = a.i(881670),
+        ae = a.i(927868),
+        af = a.i(57798),
+        ag = a.i(845592),
+        ah = a.i(75325);
+    let ai = new Set(null != (d = null == (f = u.U.find(a => "Label.AvatarItems" === a.nameKey)) || null == (e = f.submenuItems) ? void 0 : e.map(a => a.type)) ? d : []);
 
-    function eu(e) {
-        return es.has(e)
+    function aj(a) {
+        return ai.has(a)
     }
-    var ed = e.i(215742),
-        ec = e.i(949599),
-        em = e.i(339544),
-        ep = e.i(643093),
-        ef = e.i(130778);
-    let eh = e => void 0 === e.lookType ? void 0 : "look:".concat(e.lookType),
-        ev = e => (0, ed.T)({
-            assetTypeIds: e.assetTypeIds,
-            bundleTypeIds: e.bundleTypeIds
+    var ak = a.i(215742),
+        al = a.i(949599),
+        am = a.i(339544),
+        an = a.i(643093),
+        ao = a.i(130778);
+    let ap = a => void 0 === a.lookType ? void 0 : "look:".concat(a.lookType),
+        aq = a => (0, ak.T)({
+            assetTypeIds: a.assetTypeIds,
+            bundleTypeIds: a.bundleTypeIds
         }),
-        ex = {
-            activeTab: ef.a,
+        ar = {
+            activeTab: ao.a,
             filterIndex: 0
         };
-    var ey = e.i(475642),
-        eg = e.i(211461),
-        eb = e.i(903351),
-        eI = e.i(536382),
-        ew = e.i(813428),
-        eC = e.i(211388);
-    let eT = "CreatorHub.MomentsCreations.local",
-        ej = e => "".concat(eT, ".").concat(e),
-        eS = "".concat(eT, ".__inactive__"),
-        eM = "active",
-        eE = "pending",
-        ek = "draft",
-        eP = "removed",
-        eA = [eM, ek],
-        eL = [eM, eP, ek],
-        eN = e => new Date(e.modifiedAt).getTime(),
-        eR = "momentMedia",
-        eU = async e => {
-            let t = URL.createObjectURL(e),
-                n = document.createElement("video");
-            try {
-                await new Promise((e, i) => {
-                    n.preload = "metadata", n.muted = !0, n.playsInline = !0, n.addEventListener("loadeddata", () => {
-                        n.currentTime = .1
-                    }), n.addEventListener("seeked", () => {
-                        e()
-                    }, {
-                        once: !0
-                    }), n.addEventListener("error", () => {
-                        i(Error("Failed to load video for thumbnail generation"))
-                    }, {
-                        once: !0
-                    }), n.src = t, n.load()
-                });
-                let e = document.createElement("canvas");
-                e.width = n.videoWidth || 1, e.height = n.videoHeight || 1;
-                let i = e.getContext("2d");
-                if (!i) throw Error("Failed to create canvas context for thumbnail generation");
-                return i.drawImage(n, 0, 0, e.width, e.height), await new Promise((t, n) => {
-                    e.toBlob(e => {
-                        e ? t(e) : n(Error("Failed to encode video thumbnail"))
-                    }, "image/jpeg", .82)
-                })
-            } finally {
-                URL.revokeObjectURL(t), n.removeAttribute("src"), n.load()
-            }
-        }, eO = new Map, e_ = (e, t) => "".concat(e, ":").concat(t), eD = (e, t, n) => new Promise((t, n) => {
-            if ("u" < typeof indexedDB) return void n(Error("IndexedDB is unavailable"));
-            let i = indexedDB.open("".concat("CreatorHub.MomentsVideoMedia", ".").concat(e), 1);
-            i.addEventListener("upgradeneeded", () => {
-                let e = i.result;
-                e.objectStoreNames.contains(eR) || e.createObjectStore(eR, {
+    var as = a.i(475642),
+        at = a.i(211461),
+        au = a.i(239328),
+        av = a.i(418564);
+    let aw = () => {
+        let {
+            translate: a
+        } = (0, o.A)(), {
+            value: b
+        } = (0, n.f)(au.y), [c, d] = (0, T.j)("hasDismissedTaxonomyAnnouncementBanner", null), e = (0, h.useCallback)(() => d(!0), [d]);
+        return c || !b ? null : (0, g.jsx)("div", {
+            className: "padding-top-small",
+            children: (0, g.jsx)(av.f, {
+                allowCloseDialog: !0,
+                onDismiss: e,
+                linkLabel: a("Label.LearnMore"),
+                externalLink: "https://create.roblox.com/docs/marketplace/categories",
+                severity: "info",
+                alertTitle: a("Heading.TaxonomyAnnouncement"),
+                alertDescription: a("Description.TaxonomyAnnouncement")
+            })
+        })
+    };
+    var ax = a.i(903351),
+        ay = a.i(536382),
+        az = a.i(813428),
+        aA = a.i(211388);
+    let aB = "CreatorHub.MomentsCreations.local",
+        aC = a => "".concat(aB, ".").concat(a),
+        aD = "".concat(aB, ".__inactive__"),
+        aE = "active",
+        aF = "pending",
+        aG = "draft",
+        aH = "removed",
+        aI = [aE, aG],
+        aJ = [aE, aH, aG],
+        aK = a => new Date(a.modifiedAt).getTime(),
+        aL = "momentMedia",
+        aM = new Map,
+        aN = (a, b) => "".concat(a, ":").concat(b),
+        aO = (a, b, c) => new Promise((b, c) => {
+            if ("u" < typeof indexedDB) return void c(Error("IndexedDB is unavailable"));
+            let d = indexedDB.open("".concat("CreatorHub.MomentsVideoMedia", ".").concat(a), 1);
+            d.addEventListener("upgradeneeded", () => {
+                let a = d.result;
+                a.objectStoreNames.contains(aL) || a.createObjectStore(aL, {
                     keyPath: "momentId"
                 })
-            }), i.addEventListener("success", () => t(i.result)), i.addEventListener("error", () => {
-                var e;
-                return n(null != (e = i.error) ? e : Error("Failed to open IndexedDB"))
+            }), d.addEventListener("success", () => b(d.result)), d.addEventListener("error", () => {
+                var a;
+                return c(null != (a = d.error) ? a : Error("Failed to open IndexedDB"))
             })
-        }).then(e => new Promise((i, a) => {
-            let r = n(e.transaction(eR, t).objectStore(eR));
-            r.addEventListener("success", () => i(r.result)), r.addEventListener("error", () => {
-                var e;
-                return a(null != (e = r.error) ? e : Error("IndexedDB request failed"))
+        }).then(a => new Promise((d, e) => {
+            let f = c(a.transaction(aL, b).objectStore(aL));
+            f.addEventListener("success", () => d(f.result)), f.addEventListener("error", () => {
+                var a;
+                return e(null != (a = f.error) ? a : Error("IndexedDB request failed"))
             })
-        })), eq = e => "object" == typeof e && null !== e && "momentId" in e && "string" == typeof e.momentId && "videoBlob" in e && e.videoBlob instanceof Blob && "thumbnailBlob" in e && e.thumbnailBlob instanceof Blob && "updatedAt" in e && "string" == typeof e.updatedAt, ez = (e, t) => {
-            let n = e_(e, t),
-                i = eO.get(n);
-            i && (URL.revokeObjectURL(i.thumbnailUrl), URL.revokeObjectURL(i.videoUrl), eO.delete(n))
-        }, eV = async (e, t, n) => {
-            let i = await eU(n),
-                a = {
-                    momentId: t,
-                    videoBlob: n,
-                    thumbnailBlob: i,
-                    fileName: n.name,
-                    updatedAt: new Date().toISOString()
-                };
-            ez(e, t), await eD(e, "readwrite", e => e.put(a))
-        }, eF = new Set(["QuotaExceededError", "NS_ERROR_DOM_QUOTA_REACHED"]), eG = e => !!(e instanceof DOMException && eF.has(e.name)) || e instanceof Error && e.message.toLowerCase().includes("quota"), eB = async (e, t, n, i) => {
-            let a = [],
-                r = async () => {
-                    await eV(e, t, n)
-                };
+        })),
+        aP = a => "object" == typeof a && null !== a && "momentId" in a && "string" == typeof a.momentId && "videoBlob" in a && a.videoBlob instanceof Blob && "thumbnailBlob" in a && a.thumbnailBlob instanceof Blob && "updatedAt" in a && "string" == typeof a.updatedAt,
+        aQ = (a, b) => {
+            let c = aN(a, b),
+                d = aM.get(c);
+            d && (URL.revokeObjectURL(d.thumbnailUrl), URL.revokeObjectURL(d.videoUrl), aM.delete(c))
+        },
+        aR = new Set(["QuotaExceededError", "NS_ERROR_DOM_QUOTA_REACHED"]),
+        aS = a => !!(a instanceof DOMException && aR.has(a.name)) || a instanceof Error && a.message.toLowerCase().includes("quota"),
+        aT = async (a, b) => {
+            0 !== b.length && await Promise.all(b.map(async b => {
+                aQ(a, b), await aO(a, "readwrite", a => a.delete(b))
+            }))
+        }, aU = {
+            version: "1",
+            moments: []
+        }, aV = a => "object" == typeof a && null !== a && !Array.isArray(a), aW = a => aV(a) && "1" === a.version && Array.isArray(a.moments) ? a.moments : [], aX = a => "string" == typeof a ? a : void 0, aY = a => "number" == typeof a && Number.isFinite(a) ? a : void 0, aZ = new Set(Object.values(o.v)), a$ = a => aW(a).map(a => (a => {
+            var b, c, d, e, f, g;
+            let h;
+            if (!aV(a)) return null;
+            let i = null != (b = aX(a.draftId)) ? b : aX(a.id);
+            return null == i || "" === i || a.status !== aG ? null : {
+                draftId: i,
+                status: aG,
+                experienceId: null != (c = aY(a.experienceId)) ? c : 0,
+                rootPlaceId: aY(a.rootPlaceId),
+                experienceName: null != (d = aX(a.experienceName)) ? d : "",
+                description: null != (e = aX(a.description)) ? e : "",
+                modifiedAt: null != (f = aX(a.modifiedAt)) ? f : new Date(0).toISOString(),
+                assetId: aY(a.assetId),
+                thumbnailUrl: aX(a.thumbnailUrl),
+                videoUrl: aX(a.videoUrl),
+                universeId: aY(a.universeId),
+                locale: "string" == typeof(h = g = a.locale) && aZ.has(h) ? g : void 0,
+                ..."boolean" == typeof a.hasLocalVideo ? {
+                    hasLocalVideo: a.hasLocalVideo
+                } : {}
+            }
+        })(a)).filter(a => null != a), a_ = a => {
+            if (!a) return [];
             try {
-                return await r(), {
-                    evictedMediaDraftIds: a
-                }
-            } catch (e) {
-                if (!eG(e)) throw e
+                let b = JSON.parse(a);
+                return a$(b)
+            } catch (a) {
+                return []
             }
-            for (let n of [...i.filter(e => e.draftId !== t && !1 !== e.hasLocalVideo)].sort((e, t) => eN(e) - eN(t))) {
-                await eW(e, [n.draftId]), a.includes(n.draftId) || a.push(n.draftId);
-                try {
-                    return await r(), {
-                        evictedMediaDraftIds: a
+        }, a0 = a => ({
+            version: "1",
+            moments: a
+        }), a1 = () => {
+            let {
+                user: a
+            } = (0, R.f)(), b = null == a ? void 0 : a.id, c = null != b, d = c ? aC(b) : aD, [e, f] = (0, T.j)(d, aU), g = (0, h.useMemo)(() => c ? a$(e) : [], [c, e]);
+            (0, h.useEffect)(() => {
+                if (!c || null == b) return;
+                let a = aW(e).filter(a => aV(a) && a.status !== aG).map(a => {
+                    var b, c;
+                    return aV(a) && null != (b = null != (c = aX(a.draftId)) ? c : aX(a.id)) ? b : ""
+                }).filter(a => "" !== a);
+                0 !== a.length && (f(a0(g)), aT(b, a))
+            }, [c, g, e, f, b]);
+            let i = (0, h.useCallback)((a, e) => {
+                    var g, h, i;
+                    if (!c || null == b || 0 === a.length) return {
+                        moments: [],
+                        evictedMediaDraftIds: []
+                    };
+                    let {
+                        moments: j,
+                        evictedMediaDraftIds: k
+                    } = (i = a_(window.localStorage.getItem(d)), {
+                        moments: [...a.map(a => {
+                            var b;
+                            return {
+                                ...a,
+                                status: aG,
+                                hasLocalVideo: null == (b = a.hasLocalVideo) || b
+                            }
+                        }), ...i].sort((a, b) => aK(b) - aK(a)),
+                        evictedMediaDraftIds: []
+                    }), l = ((a, b) => {
+                        if (0 === b.length) return [...a];
+                        let c = new Set(b);
+                        return a.map(a => c.has(a.draftId) ? {
+                            ...a,
+                            hasLocalVideo: !1
+                        } : a)
+                    })(j, null != (g = null == e ? void 0 : e.storageEvictedMediaDraftIds) ? g : []), m = [...new Set([...null != (h = null == e ? void 0 : e.storageEvictedMediaDraftIds) ? h : [], ...k])];
+                    return f(a0(l)), m.length > 0 && aT(b, m), {
+                        moments: l,
+                        evictedMediaDraftIds: m
                     }
-                } catch (e) {
-                    if (!eG(e)) throw e
-                }
+                }, [c, f, d, b]),
+                j = (0, h.useCallback)((a, b) => i([a], b), [i]),
+                k = (0, h.useCallback)((a, d) => {
+                    if (!c || null == b) return null;
+                    let e = ((a, b, c) => {
+                        let d = a.findIndex(a => a.draftId === b);
+                        if (-1 === d) return null;
+                        let e = [...a];
+                        return e[d] = {
+                            ...e[d],
+                            ...c,
+                            modifiedAt: new Date().toISOString()
+                        }, e
+                    })(g, a, d);
+                    return e ? (f(a0(e)), e) : null
+                }, [c, g, f, b]),
+                l = (0, h.useCallback)(a => {
+                    if (!c || null == b) return null;
+                    let d = -1 === g.findIndex(b => b.draftId === a) ? null : g.filter(b => b.draftId !== a);
+                    return d ? (f(a0(d)), aT(b, [a]), d) : null
+                }, [c, g, f, b]),
+                m = (0, h.useCallback)(a => {
+                    if (!c || null == b) return null;
+                    let d = ((a, b) => {
+                        let c = new Set(b);
+                        if (0 === c.size) return null;
+                        let d = a.filter(a => !c.has(a.draftId));
+                        return d.length === a.length ? null : d
+                    })(g, a);
+                    if (!d) return null;
+                    let e = new Set(a),
+                        h = g.filter(a => e.has(a.draftId)).map(a => a.draftId);
+                    return f(a0(d)), aT(b, h), d
+                }, [c, g, f, b]);
+            return {
+                moments: g,
+                addMoment: j,
+                addMoments: i,
+                updateMoment: k,
+                removeMoment: l,
+                removeMoments: m
             }
-            throw Error("Failed to store moment video locally")
         };
-    async function eK(e, t) {
-        var n, i;
-        let a, r = await eD(e, "readonly", e => e.get(t));
-        if (!eq(r)) return null;
-        let {
-            videoBlob: o
-        } = r;
-        return new File([o], (a = null == (i = (n = r).fileName) ? void 0 : i.trim()) ? a : n.videoBlob.type.includes("quicktime") ? "moment.mov" : "moment.mp4", {
-            type: o.type || "video/mp4"
-        })
-    }
-    let eH = async (e, t) => {
-        let n = e_(e, t),
-            i = eO.get(n);
-        if (i) return i;
-        let a = await eD(e, "readonly", e => e.get(t));
-        if (!eq(a)) return null;
-        let r = {
-            thumbnailUrl: URL.createObjectURL(a.thumbnailBlob),
-            videoUrl: URL.createObjectURL(a.videoBlob)
-        };
-        return eO.set(n, r), r
-    }, eW = async (e, t) => {
-        0 !== t.length && await Promise.all(t.map(async t => {
-            ez(e, t), await eD(e, "readwrite", e => e.delete(t))
-        }))
-    }, eX = {
-        version: "1",
-        moments: []
-    }, eY = e => "object" == typeof e && null !== e && !Array.isArray(e), eJ = e => eY(e) && "1" === e.version && Array.isArray(e.moments) ? e.moments : [], eZ = e => "string" == typeof e ? e : void 0, eQ = e => "number" == typeof e && Number.isFinite(e) ? e : void 0, e$ = new Set(Object.values(f.v)), e0 = e => eJ(e).map(e => (e => {
-        var t, n, i, a, r, o;
-        let l;
-        if (!eY(e)) return null;
-        let s = null != (t = eZ(e.draftId)) ? t : eZ(e.id);
-        return null == s || "" === s || e.status !== ek ? null : {
-            draftId: s,
-            status: ek,
-            experienceId: null != (n = eQ(e.experienceId)) ? n : 0,
-            rootPlaceId: eQ(e.rootPlaceId),
-            experienceName: null != (i = eZ(e.experienceName)) ? i : "",
-            description: null != (a = eZ(e.description)) ? a : "",
-            modifiedAt: null != (r = eZ(e.modifiedAt)) ? r : new Date(0).toISOString(),
-            assetId: eQ(e.assetId),
-            thumbnailUrl: eZ(e.thumbnailUrl),
-            videoUrl: eZ(e.videoUrl),
-            universeId: eQ(e.universeId),
-            locale: "string" == typeof(l = o = e.locale) && e$.has(l) ? o : void 0,
-            ..."boolean" == typeof e.hasLocalVideo ? {
-                hasLocalVideo: e.hasLocalVideo
-            } : {}
-        }
-    })(e)).filter(e => null != e), e1 = e => {
-        if (!e) return [];
-        try {
-            let t = JSON.parse(e);
-            return e0(t)
-        } catch (e) {
-            return []
-        }
-    }, e2 = e => ({
-        version: "1",
-        moments: e
-    }), e4 = () => {
-        let {
-            user: e
-        } = (0, G.f)(), t = null == e ? void 0 : e.id, n = null != t, i = n ? ej(t) : eS, [a, r] = (0, K.j)(i, eX), o = (0, l.useMemo)(() => n ? e0(a) : [], [n, a]);
-        (0, l.useEffect)(() => {
-            if (!n || null == t) return;
-            let e = eJ(a).filter(e => eY(e) && e.status !== ek).map(e => {
-                var t, n;
-                return eY(e) && null != (t = null != (n = eZ(e.draftId)) ? n : eZ(e.id)) ? t : ""
-            }).filter(e => "" !== e);
-            0 !== e.length && (r(e2(o)), eW(t, e))
-        }, [n, o, a, r, t]);
-        let s = (0, l.useCallback)((e, a) => {
-                var o, l, s;
-                if (!n || null == t || 0 === e.length) return {
-                    moments: [],
-                    evictedMediaDraftIds: []
-                };
-                let {
-                    moments: u,
-                    evictedMediaDraftIds: d
-                } = (s = e1(window.localStorage.getItem(i)), {
-                    moments: [...e.map(e => {
-                        var t;
-                        return {
-                            ...e,
-                            status: ek,
-                            hasLocalVideo: null == (t = e.hasLocalVideo) || t
-                        }
-                    }), ...s].sort((e, t) => eN(t) - eN(e)),
-                    evictedMediaDraftIds: []
-                }), c = ((e, t) => {
-                    if (0 === t.length) return [...e];
-                    let n = new Set(t);
-                    return e.map(e => n.has(e.draftId) ? {
-                        ...e,
-                        hasLocalVideo: !1
-                    } : e)
-                })(u, null != (o = null == a ? void 0 : a.storageEvictedMediaDraftIds) ? o : []), m = [...new Set([...null != (l = null == a ? void 0 : a.storageEvictedMediaDraftIds) ? l : [], ...d])];
-                return r(e2(c)), m.length > 0 && eW(t, m), {
-                    moments: c,
-                    evictedMediaDraftIds: m
-                }
-            }, [n, r, i, t]),
-            u = (0, l.useCallback)((e, t) => s([e], t), [s]),
-            d = (0, l.useCallback)((e, i) => {
-                if (!n || null == t) return null;
-                let a = ((e, t, n) => {
-                    let i = e.findIndex(e => e.draftId === t);
-                    if (-1 === i) return null;
-                    let a = [...e];
-                    return a[i] = {
-                        ...a[i],
-                        ...n,
-                        modifiedAt: new Date().toISOString()
-                    }, a
-                })(o, e, i);
-                return a ? (r(e2(a)), a) : null
-            }, [n, o, r, t]),
-            c = (0, l.useCallback)(e => {
-                if (!n || null == t) return null;
-                let i = -1 === o.findIndex(t => t.draftId === e) ? null : o.filter(t => t.draftId !== e);
-                return i ? (r(e2(i)), eW(t, [e]), i) : null
-            }, [n, o, r, t]),
-            m = (0, l.useCallback)(e => {
-                if (!n || null == t) return null;
-                let i = ((e, t) => {
-                    let n = new Set(t);
-                    if (0 === n.size) return null;
-                    let i = e.filter(e => !n.has(e.draftId));
-                    return i.length === e.length ? null : i
-                })(o, e);
-                if (!i) return null;
-                let a = new Set(e),
-                    l = o.filter(e => a.has(e.draftId)).map(e => e.draftId);
-                return r(e2(i)), eW(t, l), i
-            }, [n, o, r, t]);
-        return {
-            moments: o,
-            addMoment: u,
-            addMoments: s,
-            updateMoment: d,
-            removeMoment: c,
-            removeMoments: m
-        }
-    };
-    var e5 = e.i(228096),
-        e8 = e.i(463146),
-        e3 = e.i(900496),
-        e7 = e.i(60584),
-        e6 = e.i(910272),
-        e9 = e.i(415858),
-        te = function(e, t) {
-            return (te = Object.setPrototypeOf || ({
+    var a2 = a.i(228096),
+        a3 = a.i(463146),
+        a4 = a.i(900496),
+        a5 = a.i(60584),
+        a6 = a.i(910272),
+        a7 = a.i(415858),
+        a8 = function(a, b) {
+            return (a8 = Object.setPrototypeOf || ({
                 __proto__: []
-            }) instanceof Array && function(e, t) {
-                e.__proto__ = t
-            } || function(e, t) {
-                for (var n in t) Object.prototype.hasOwnProperty.call(t, n) && (e[n] = t[n])
-            })(e, t)
+            }) instanceof Array && function(a, b) {
+                a.__proto__ = b
+            } || function(a, b) {
+                for (var c in b) Object.prototype.hasOwnProperty.call(b, c) && (a[c] = b[c])
+            })(a, b)
         };
 
-    function tt(e, t) {
-        if ("function" != typeof t && null !== t) throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
+    function a9(a, b) {
+        if ("function" != typeof b && null !== b) throw TypeError("Class extends value " + String(b) + " is not a constructor or null");
 
-        function n() {
-            this.constructor = e
+        function c() {
+            this.constructor = a
         }
-        te(e, t), e.prototype = null === t ? Object.create(t) : (n.prototype = t.prototype, new n)
+        a8(a, b), a.prototype = null === b ? Object.create(b) : (c.prototype = b.prototype, new c)
     }
 
-    function tn(e, t, n, i) {
-        return new(n || (n = Promise))(function(a, r) {
-            function o(e) {
+    function ba(a, b, c, d) {
+        return new(c || (c = Promise))(function(e, f) {
+            function g(a) {
                 try {
-                    s(i.next(e))
-                } catch (e) {
-                    r(e)
+                    i(d.next(a))
+                } catch (a) {
+                    f(a)
                 }
             }
 
-            function l(e) {
+            function h(a) {
                 try {
-                    s(i.throw(e))
-                } catch (e) {
-                    r(e)
+                    i(d.throw(a))
+                } catch (a) {
+                    f(a)
                 }
             }
 
-            function s(e) {
-                var t;
-                e.done ? a(e.value) : ((t = e.value) instanceof n ? t : new n(function(e) {
-                    e(t)
-                })).then(o, l)
+            function i(a) {
+                var b;
+                a.done ? e(a.value) : ((b = a.value) instanceof c ? b : new c(function(a) {
+                    a(b)
+                })).then(g, h)
             }
-            s((i = i.apply(e, t || [])).next())
+            i((d = d.apply(a, b || [])).next())
         })
     }
 
-    function ti(e, t) {
-        var n, i, a, r = {
+    function bb(a, b) {
+        var c, d, e, f = {
                 label: 0,
                 sent: function() {
-                    if (1 & a[0]) throw a[1];
-                    return a[1]
+                    if (1 & e[0]) throw e[1];
+                    return e[1]
                 },
                 trys: [],
                 ops: []
             },
-            o = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-        return o.next = l(0), o.throw = l(1), o.return = l(2), "function" == typeof Symbol && (o[Symbol.iterator] = function() {
+            g = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+        return g.next = h(0), g.throw = h(1), g.return = h(2), "function" == typeof Symbol && (g[Symbol.iterator] = function() {
             return this
-        }), o;
+        }), g;
 
-        function l(l) {
-            return function(s) {
-                var u = [l, s];
-                if (n) throw TypeError("Generator is already executing.");
-                for (; o && (o = 0, u[0] && (r = 0)), r;) try {
-                    if (n = 1, i && (a = 2 & u[0] ? i.return : u[0] ? i.throw || ((a = i.return) && a.call(i), 0) : i.next) && !(a = a.call(i, u[1])).done) return a;
-                    switch (i = 0, a && (u = [2 & u[0], a.value]), u[0]) {
+        function h(h) {
+            return function(i) {
+                var j = [h, i];
+                if (c) throw TypeError("Generator is already executing.");
+                for (; g && (g = 0, j[0] && (f = 0)), f;) try {
+                    if (c = 1, d && (e = 2 & j[0] ? d.return : j[0] ? d.throw || ((e = d.return) && e.call(d), 0) : d.next) && !(e = e.call(d, j[1])).done) return e;
+                    switch (d = 0, e && (j = [2 & j[0], e.value]), j[0]) {
                         case 0:
                         case 1:
-                            a = u;
+                            e = j;
                             break;
                         case 4:
-                            return r.label++, {
-                                value: u[1],
+                            return f.label++, {
+                                value: j[1],
                                 done: !1
                             };
                         case 5:
-                            r.label++, i = u[1], u = [0];
+                            f.label++, d = j[1], j = [0];
                             continue;
                         case 7:
-                            u = r.ops.pop(), r.trys.pop();
+                            j = f.ops.pop(), f.trys.pop();
                             continue;
                         default:
-                            if (!(a = (a = r.trys).length > 0 && a[a.length - 1]) && (6 === u[0] || 2 === u[0])) {
-                                r = 0;
+                            if (!(e = (e = f.trys).length > 0 && e[e.length - 1]) && (6 === j[0] || 2 === j[0])) {
+                                f = 0;
                                 continue
                             }
-                            if (3 === u[0] && (!a || u[1] > a[0] && u[1] < a[3])) {
-                                r.label = u[1];
+                            if (3 === j[0] && (!e || j[1] > e[0] && j[1] < e[3])) {
+                                f.label = j[1];
                                 break
                             }
-                            if (6 === u[0] && r.label < a[1]) {
-                                r.label = a[1], a = u;
+                            if (6 === j[0] && f.label < e[1]) {
+                                f.label = e[1], e = j;
                                 break
                             }
-                            if (a && r.label < a[2]) {
-                                r.label = a[2], r.ops.push(u);
+                            if (e && f.label < e[2]) {
+                                f.label = e[2], f.ops.push(j);
                                 break
                             }
-                            a[2] && r.ops.pop(), r.trys.pop();
+                            e[2] && f.ops.pop(), f.trys.pop();
                             continue
                     }
-                    u = t.call(e, r)
-                } catch (e) {
-                    u = [6, e], i = 0
+                    j = b.call(a, f)
+                } catch (a) {
+                    j = [6, a], d = 0
                 } finally {
-                    n = a = 0
+                    c = e = 0
                 }
-                if (5 & u[0]) throw u[1];
+                if (5 & j[0]) throw j[1];
                 return {
-                    value: u[0] ? u[1] : void 0,
+                    value: j[0] ? j[1] : void 0,
                     done: !0
                 }
             }
         }
     }
 
-    function ta(e) {
-        if (void 0 !== e) return null === e ? null : {
-            chunkNum: e.chunkNum,
-            eTag: e.eTag
+    function bc(a) {
+        if (void 0 !== a) return null === a ? null : {
+            chunkNum: a.chunkNum,
+            eTag: a.eTag
         }
     }
 
-    function tr(e) {
-        if (void 0 !== e) return null === e ? null : {
-            role: e.role,
-            operationId: e.operationId,
-            parts: void 0 === e.parts ? void 0 : null === e.parts ? null : e.parts.map(ta)
+    function bd(a) {
+        if (void 0 !== a) return null === a ? null : {
+            role: a.role,
+            operationId: a.operationId,
+            parts: void 0 === a.parts ? void 0 : null === a.parts ? null : a.parts.map(bc)
         }
     }
 
-    function to(e) {
-        if (void 0 !== e) return null === e ? null : {
-            encryptedCreationContext: e.encryptedCreationContext,
-            file: function(e) {
-                if (void 0 !== e) return null === e ? null : {
-                    contentType: e.contentType,
-                    filesizeBytes: e.filesizeBytes,
-                    md5Checksum: e.md5Checksum,
-                    chunkPlan: e.chunkPlan
+    function be(a) {
+        if (void 0 !== a) return null === a ? null : {
+            encryptedCreationContext: a.encryptedCreationContext,
+            file: function(a) {
+                if (void 0 !== a) return null === a ? null : {
+                    contentType: a.contentType,
+                    filesizeBytes: a.filesizeBytes,
+                    md5Checksum: a.md5Checksum,
+                    chunkPlan: a.chunkPlan
                 }
-            }(e.file),
-            displayName: e.displayName,
-            description: e.description
+            }(a.file),
+            displayName: a.displayName,
+            description: a.description
         }
     }
 
-    function tl(e) {
-        if (void 0 !== e) return null === e ? null : {
-            startTime: e.startTime,
-            endTime: e.endTime
+    function bf(a) {
+        if (void 0 !== a) return null === a ? null : {
+            startTime: a.startTime,
+            endTime: a.endTime
         }
     }
 
-    function ts(e) {
-        if (void 0 !== e) return null === e ? null : {
-            position: e.position,
-            rotation: e.rotation,
-            scale: e.scale,
-            text: e.text,
-            textOverlayStyle: function(e) {
-                if (void 0 !== e) return null === e ? null : {
-                    font: e.font,
-                    fontColor: e.fontColor,
-                    fontSize: e.fontSize,
-                    textXAlignment: e.textXAlignment
+    function bg(a) {
+        if (void 0 !== a) return null === a ? null : {
+            position: a.position,
+            rotation: a.rotation,
+            scale: a.scale,
+            text: a.text,
+            textOverlayStyle: function(a) {
+                if (void 0 !== a) return null === a ? null : {
+                    font: a.font,
+                    fontColor: a.fontColor,
+                    fontSize: a.fontSize,
+                    textXAlignment: a.textXAlignment
                 }
-            }(e.textOverlayStyle),
-            zIndex: e.zIndex
+            }(a.textOverlayStyle),
+            zIndex: a.zIndex
         }
     }
 
-    function tu(e) {
-        if (void 0 !== e) return null === e ? null : {
-            text: e.text,
-            voiceId: e.voiceId,
-            pitch: e.pitch,
-            speed: e.speed,
-            startTime: e.startTime
+    function bh(a) {
+        if (void 0 !== a) return null === a ? null : {
+            text: a.text,
+            voiceId: a.voiceId,
+            pitch: a.pitch,
+            speed: a.speed,
+            startTime: a.startTime
         }
     }
 
-    function td(e) {
-        if (void 0 !== e) return null === e ? null : {
-            assetId: e.assetId,
-            text: e.text,
-            contentDescription: e.contentDescription,
-            seekStartTimeSeconds: e.seekStartTimeSeconds,
-            seekEndTimeSeconds: e.seekEndTimeSeconds,
-            trimStartTimeSeconds: e.trimStartTimeSeconds,
-            trimEndTimeSeconds: e.trimEndTimeSeconds
+    function bi(a) {
+        if (void 0 !== a) return null === a ? null : {
+            assetId: a.assetId,
+            text: a.text,
+            contentDescription: a.contentDescription,
+            seekStartTimeSeconds: a.seekStartTimeSeconds,
+            seekEndTimeSeconds: a.seekEndTimeSeconds,
+            trimStartTimeSeconds: a.trimStartTimeSeconds,
+            trimEndTimeSeconds: a.trimEndTimeSeconds
         }
     }
     "function" == typeof SuppressedError && SuppressedError;
 
-    function tc(e, t) {
-        return null == e ? e : {
-            assetId: (0, e9.u)(e, "assetId") ? e.assetId : void 0,
-            startTime: (0, e9.u)(e, "startTime") ? e.startTime : void 0
+    function bj(a, b) {
+        return null == a ? a : {
+            assetId: (0, a7.u)(a, "assetId") ? a.assetId : void 0,
+            startTime: (0, a7.u)(a, "startTime") ? a.startTime : void 0
         }
     }
 
-    function tm(e) {
-        var t;
-        return null == (t = e) ? t : {
-            position: (0, e9.u)(t, "position") ? t.position : void 0,
-            rotation: (0, e9.u)(t, "rotation") ? t.rotation : void 0,
-            stickerSize: (0, e9.u)(t, "stickerSize") ? t.stickerSize : void 0,
-            scale: (0, e9.u)(t, "scale") ? t.scale : void 0,
-            stickerURI: (0, e9.u)(t, "stickerURI") ? t.stickerURI : void 0,
-            zIndex: (0, e9.u)(t, "zIndex") ? t.zIndex : void 0
+    function bk(a) {
+        var b;
+        return null == (b = a) ? b : {
+            position: (0, a7.u)(b, "position") ? b.position : void 0,
+            rotation: (0, a7.u)(b, "rotation") ? b.rotation : void 0,
+            stickerSize: (0, a7.u)(b, "stickerSize") ? b.stickerSize : void 0,
+            scale: (0, a7.u)(b, "scale") ? b.scale : void 0,
+            stickerURI: (0, a7.u)(b, "stickerURI") ? b.stickerURI : void 0,
+            zIndex: (0, a7.u)(b, "zIndex") ? b.zIndex : void 0
         }
     }
 
-    function tp(e) {
-        if (void 0 !== e) return null === e ? null : {
-            position: e.position,
-            rotation: e.rotation,
-            stickerSize: e.stickerSize,
-            scale: e.scale,
-            stickerURI: e.stickerURI,
-            zIndex: e.zIndex
+    function bl(a) {
+        if (void 0 !== a) return null === a ? null : {
+            position: a.position,
+            rotation: a.rotation,
+            stickerSize: a.stickerSize,
+            scale: a.scale,
+            stickerURI: a.stickerURI,
+            zIndex: a.zIndex
         }
     }
 
-    function tf(e) {
-        var t, n;
-        return null == (t = e) ? t : {
-            position: (0, e9.u)(t, "position") ? t.position : void 0,
-            rotation: (0, e9.u)(t, "rotation") ? t.rotation : void 0,
-            scale: (0, e9.u)(t, "scale") ? t.scale : void 0,
-            text: (0, e9.u)(t, "text") ? t.text : void 0,
-            textOverlayStyle: (0, e9.u)(t, "textOverlayStyle") ? null == (n = t.textOverlayStyle) ? n : {
-                font: (0, e9.u)(n, "font") ? n.font : void 0,
-                fontColor: (0, e9.u)(n, "fontColor") ? n.fontColor : void 0,
-                fontSize: (0, e9.u)(n, "fontSize") ? n.fontSize : void 0,
-                textXAlignment: (0, e9.u)(n, "textXAlignment") ? n.textXAlignment : void 0
+    function bm(a) {
+        var b, c;
+        return null == (b = a) ? b : {
+            position: (0, a7.u)(b, "position") ? b.position : void 0,
+            rotation: (0, a7.u)(b, "rotation") ? b.rotation : void 0,
+            scale: (0, a7.u)(b, "scale") ? b.scale : void 0,
+            text: (0, a7.u)(b, "text") ? b.text : void 0,
+            textOverlayStyle: (0, a7.u)(b, "textOverlayStyle") ? null == (c = b.textOverlayStyle) ? c : {
+                font: (0, a7.u)(c, "font") ? c.font : void 0,
+                fontColor: (0, a7.u)(c, "fontColor") ? c.fontColor : void 0,
+                fontSize: (0, a7.u)(c, "fontSize") ? c.fontSize : void 0,
+                textXAlignment: (0, a7.u)(c, "textXAlignment") ? c.textXAlignment : void 0
             } : void 0,
-            zIndex: (0, e9.u)(t, "zIndex") ? t.zIndex : void 0
+            zIndex: (0, a7.u)(b, "zIndex") ? b.zIndex : void 0
         }
     }
 
-    function th(e) {
-        if (void 0 !== e) return null === e ? null : {
-            position: e.position,
-            rotation: e.rotation,
-            scale: e.scale,
-            text: e.text,
-            textOverlayStyle: function(e) {
-                if (void 0 !== e) return null === e ? null : {
-                    font: e.font,
-                    fontColor: e.fontColor,
-                    fontSize: e.fontSize,
-                    textXAlignment: e.textXAlignment
+    function bn(a) {
+        if (void 0 !== a) return null === a ? null : {
+            position: a.position,
+            rotation: a.rotation,
+            scale: a.scale,
+            text: a.text,
+            textOverlayStyle: function(a) {
+                if (void 0 !== a) return null === a ? null : {
+                    font: a.font,
+                    fontColor: a.fontColor,
+                    fontSize: a.fontSize,
+                    textXAlignment: a.textXAlignment
                 }
-            }(e.textOverlayStyle),
-            zIndex: e.zIndex
+            }(a.textOverlayStyle),
+            zIndex: a.zIndex
         }
     }
 
-    function tv(e) {
-        var t;
-        return null == (t = e) ? t : {
-            assetId: (0, e9.u)(t, "assetId") ? t.assetId : void 0,
-            startTime: (0, e9.u)(t, "startTime") ? t.startTime : void 0,
-            assetAccessContext: (0, e9.u)(t, "assetAccessContext") ? t.assetAccessContext : void 0
+    function bo(a) {
+        var b;
+        return null == (b = a) ? b : {
+            assetId: (0, a7.u)(b, "assetId") ? b.assetId : void 0,
+            startTime: (0, a7.u)(b, "startTime") ? b.startTime : void 0,
+            assetAccessContext: (0, a7.u)(b, "assetAccessContext") ? b.assetAccessContext : void 0
         }
     }
 
-    function tx(e) {
-        if (void 0 !== e) return null === e ? null : {
-            assetId: e.assetId,
-            startTime: e.startTime,
-            assetAccessContext: e.assetAccessContext
+    function bp(a) {
+        if (void 0 !== a) return null === a ? null : {
+            assetId: a.assetId,
+            startTime: a.startTime,
+            assetAccessContext: a.assetAccessContext
         }
     }
 
-    function ty(e) {
-        var t;
-        return null == (t = e) ? t : {
-            httpVerb: (0, e9.u)(t, "httpVerb") ? t.httpVerb : void 0,
-            url: (0, e9.u)(t, "url") ? t.url : void 0,
-            chunkNum: (0, e9.u)(t, "chunkNum") ? t.chunkNum : void 0,
-            contentStart: (0, e9.u)(t, "contentStart") ? t.contentStart : void 0,
-            contentLength: (0, e9.u)(t, "contentLength") ? t.contentLength : void 0,
-            expirationTimeMs: (0, e9.u)(t, "expirationTimeMs") ? t.expirationTimeMs : void 0
+    function bq(a) {
+        var b;
+        return null == (b = a) ? b : {
+            httpVerb: (0, a7.u)(b, "httpVerb") ? b.httpVerb : void 0,
+            url: (0, a7.u)(b, "url") ? b.url : void 0,
+            chunkNum: (0, a7.u)(b, "chunkNum") ? b.chunkNum : void 0,
+            contentStart: (0, a7.u)(b, "contentStart") ? b.contentStart : void 0,
+            contentLength: (0, a7.u)(b, "contentLength") ? b.contentLength : void 0,
+            expirationTimeMs: (0, a7.u)(b, "expirationTimeMs") ? b.expirationTimeMs : void 0
         }
     }
 
-    function tg(e) {
-        var t;
-        return null == (t = e) ? t : {
-            role: (0, e9.u)(t, "role") ? t.role : void 0,
-            operationId: (0, e9.u)(t, "operationId") ? t.operationId : void 0,
-            operationPath: (0, e9.u)(t, "operationPath") ? t.operationPath : void 0,
-            uploadUrls: (0, e9.u)(t, "uploadUrls") ? null === t.uploadUrls ? null : t.uploadUrls.map(ty) : void 0
+    function br(a) {
+        var b;
+        return null == (b = a) ? b : {
+            role: (0, a7.u)(b, "role") ? b.role : void 0,
+            operationId: (0, a7.u)(b, "operationId") ? b.operationId : void 0,
+            operationPath: (0, a7.u)(b, "operationPath") ? b.operationPath : void 0,
+            uploadUrls: (0, a7.u)(b, "uploadUrls") ? null === b.uploadUrls ? null : b.uploadUrls.map(bq) : void 0
         }
     }
 
-    function tb(e, t) {
-        var n, i, a;
-        return null == e ? e : {
-            assetId: (0, e9.u)(e, "assetId") ? e.assetId : void 0,
-            assetAccessContext: (0, e9.u)(e, "assetAccessContext") ? e.assetAccessContext : void 0,
-            assetTotalDuration: (0, e9.u)(e, "assetTotalDuration") ? e.assetTotalDuration : void 0,
-            caption: (0, e9.u)(e, "caption") ? e.caption : void 0,
-            videoContentLanguage: (0, e9.u)(e, "videoContentLanguage") ? e.videoContentLanguage : void 0,
-            partnerUploadType: (0, e9.u)(e, "partnerUploadType") ? e.partnerUploadType : void 0,
-            captureType: (0, e9.u)(e, "captureType") ? e.captureType : void 0,
-            editsType: (0, e9.u)(e, "editsType") ? e.editsType : void 0,
-            videoCaptureEdits: (0, e9.u)(e, "videoCaptureEdits") ? null == (n = e.videoCaptureEdits) ? n : {
-                trim: (0, e9.u)(n, "trim") ? null == (i = n.trim) ? i : {
-                    startTime: (0, e9.u)(i, "startTime") ? i.startTime : void 0,
-                    endTime: (0, e9.u)(i, "endTime") ? i.endTime : void 0
+    function bs(a, b) {
+        var c, d, e;
+        return null == a ? a : {
+            assetId: (0, a7.u)(a, "assetId") ? a.assetId : void 0,
+            assetAccessContext: (0, a7.u)(a, "assetAccessContext") ? a.assetAccessContext : void 0,
+            assetTotalDuration: (0, a7.u)(a, "assetTotalDuration") ? a.assetTotalDuration : void 0,
+            caption: (0, a7.u)(a, "caption") ? a.caption : void 0,
+            videoContentLanguage: (0, a7.u)(a, "videoContentLanguage") ? a.videoContentLanguage : void 0,
+            partnerUploadType: (0, a7.u)(a, "partnerUploadType") ? a.partnerUploadType : void 0,
+            captureType: (0, a7.u)(a, "captureType") ? a.captureType : void 0,
+            editsType: (0, a7.u)(a, "editsType") ? a.editsType : void 0,
+            videoCaptureEdits: (0, a7.u)(a, "videoCaptureEdits") ? null == (c = a.videoCaptureEdits) ? c : {
+                trim: (0, a7.u)(c, "trim") ? null == (d = c.trim) ? d : {
+                    startTime: (0, a7.u)(d, "startTime") ? d.startTime : void 0,
+                    endTime: (0, a7.u)(d, "endTime") ? d.endTime : void 0
                 } : void 0,
-                music: (0, e9.u)(n, "music") ? tc(n.music) : void 0,
-                textOverlays: (0, e9.u)(n, "textOverlays") ? null === n.textOverlays ? null : n.textOverlays.map(tf) : void 0,
-                stickerOverlays: (0, e9.u)(n, "stickerOverlays") ? null === n.stickerOverlays ? null : n.stickerOverlays.map(tm) : void 0,
-                ttsAudios: (0, e9.u)(n, "ttsAudios") ? null === n.ttsAudios ? null : n.ttsAudios.map(tv) : void 0
+                music: (0, a7.u)(c, "music") ? bj(c.music) : void 0,
+                textOverlays: (0, a7.u)(c, "textOverlays") ? null === c.textOverlays ? null : c.textOverlays.map(bm) : void 0,
+                stickerOverlays: (0, a7.u)(c, "stickerOverlays") ? null === c.stickerOverlays ? null : c.stickerOverlays.map(bk) : void 0,
+                ttsAudios: (0, a7.u)(c, "ttsAudios") ? null === c.ttsAudios ? null : c.ttsAudios.map(bo) : void 0
             } : void 0,
-            screenshotCaptureEdits: (0, e9.u)(e, "screenshotCaptureEdits") ? null == (a = e.screenshotCaptureEdits) ? a : {
-                music: (0, e9.u)(a, "music") ? tc(a.music) : void 0,
-                textOverlays: (0, e9.u)(a, "textOverlays") ? null === a.textOverlays ? null : a.textOverlays.map(tf) : void 0,
-                ttsAudios: (0, e9.u)(a, "ttsAudios") ? null === a.ttsAudios ? null : a.ttsAudios.map(tv) : void 0
+            screenshotCaptureEdits: (0, a7.u)(a, "screenshotCaptureEdits") ? null == (e = a.screenshotCaptureEdits) ? e : {
+                music: (0, a7.u)(e, "music") ? bj(e.music) : void 0,
+                textOverlays: (0, a7.u)(e, "textOverlays") ? null === e.textOverlays ? null : e.textOverlays.map(bm) : void 0,
+                ttsAudios: (0, a7.u)(e, "ttsAudios") ? null === e.ttsAudios ? null : e.ttsAudios.map(bo) : void 0
             } : void 0
         }
     }
 
-    function tI(e, t) {
-        var n;
-        return null == e ? e : {
-            status: (0, e9.u)(e, "status") ? e.status : void 0,
-            result: (0, e9.u)(e, "result") ? null == (n = e.result) ? n : {
-                assetId: (0, e9.u)(n, "assetId") ? n.assetId : void 0,
-                isApproved: (0, e9.u)(n, "isApproved") ? n.isApproved : void 0,
-                operationError: (0, e9.u)(n, "operationError") ? n.operationError : void 0
+    function bt(a, b) {
+        var c;
+        return null == a ? a : {
+            status: (0, a7.u)(a, "status") ? a.status : void 0,
+            result: (0, a7.u)(a, "result") ? null == (c = a.result) ? c : {
+                assetId: (0, a7.u)(c, "assetId") ? c.assetId : void 0,
+                isApproved: (0, a7.u)(c, "isApproved") ? c.isApproved : void 0,
+                operationError: (0, a7.u)(c, "operationError") ? c.operationError : void 0
             } : void 0
         }
     }
 
-    function tw(e) {
-        var t;
-        return null == (t = e) ? t : {
-            role: (0, e9.u)(t, "role") ? t.role : void 0,
-            operationId: (0, e9.u)(t, "operationId") ? t.operationId : void 0,
-            operationPath: (0, e9.u)(t, "operationPath") ? t.operationPath : void 0,
-            done: (0, e9.u)(t, "done") ? t.done : void 0
+    function bu(a) {
+        var b;
+        return null == (b = a) ? b : {
+            role: (0, a7.u)(b, "role") ? b.role : void 0,
+            operationId: (0, a7.u)(b, "operationId") ? b.operationId : void 0,
+            operationPath: (0, a7.u)(b, "operationPath") ? b.operationPath : void 0,
+            done: (0, a7.u)(b, "done") ? b.done : void 0
         }
     }
 
-    function tC(e, t) {
-        return null == e ? e : {
-            generationToken: (0, e9.u)(e, "generationToken") ? e.generationToken : void 0
+    function bv(a, b) {
+        return null == a ? a : {
+            generationToken: (0, a7.u)(a, "generationToken") ? a.generationToken : void 0
         }
     }
 
-    function tT(e, t) {
-        return null == e ? e : {
-            count: (0, e9.u)(e, "count") ? e.count : void 0,
-            countIsCapped: (0, e9.u)(e, "countIsCapped") ? e.countIsCapped : void 0,
-            creatorEnabled: (0, e9.u)(e, "creatorEnabled") ? e.creatorEnabled : void 0,
-            viewerCanRead: (0, e9.u)(e, "viewerCanRead") ? e.viewerCanRead : void 0,
-            viewerCanWrite: (0, e9.u)(e, "viewerCanWrite") ? e.viewerCanWrite : void 0
+    function bw(a, b) {
+        return null == a ? a : {
+            count: (0, a7.u)(a, "count") ? a.count : void 0,
+            countIsCapped: (0, a7.u)(a, "countIsCapped") ? a.countIsCapped : void 0,
+            creatorEnabled: (0, a7.u)(a, "creatorEnabled") ? a.creatorEnabled : void 0,
+            viewerCanRead: (0, a7.u)(a, "viewerCanRead") ? a.viewerCanRead : void 0,
+            viewerCanWrite: (0, a7.u)(a, "viewerCanWrite") ? a.viewerCanWrite : void 0
         }
     }
 
-    function tj(e, t) {
-        return null == e ? e : {
-            type: (0, e9.u)(e, "type") ? e.type : void 0,
-            id: (0, e9.u)(e, "id") ? e.id : void 0
+    function bx(a, b) {
+        return null == a ? a : {
+            type: (0, a7.u)(a, "type") ? a.type : void 0,
+            id: (0, a7.u)(a, "id") ? a.id : void 0
         }
     }
 
-    function tS(e, t) {
-        return null == e ? e : {
-            counts: (0, e9.u)(e, "counts") ? e.counts : void 0,
-            userReaction: (0, e9.u)(e, "userReaction") ? e.userReaction : void 0
+    function by(a, b) {
+        return null == a ? a : {
+            counts: (0, a7.u)(a, "counts") ? a.counts : void 0,
+            userReaction: (0, a7.u)(a, "userReaction") ? a.userReaction : void 0
         }
     }
 
-    function tM(e, t) {
-        return null == e ? e : {
-            shareCount: (0, e9.u)(e, "shareCount") ? e.shareCount : void 0
+    function bz(a, b) {
+        return null == a ? a : {
+            shareCount: (0, a7.u)(a, "shareCount") ? a.shareCount : void 0
         }
     }
 
-    function tE(e, t) {
-        var n;
-        return null == e ? e : {
-            type: (0, e9.u)(e, "type") ? e.type : void 0,
-            experienceCta: (0, e9.u)(e, "experienceCta") ? null == (n = e.experienceCta) ? n : {
-                experienceId: (0, e9.u)(n, "experienceId") ? n.experienceId : void 0,
-                placeId: (0, e9.u)(n, "placeId") ? n.placeId : void 0
+    function bA(a, b) {
+        var c;
+        return null == a ? a : {
+            type: (0, a7.u)(a, "type") ? a.type : void 0,
+            experienceCta: (0, a7.u)(a, "experienceCta") ? null == (c = a.experienceCta) ? c : {
+                experienceId: (0, a7.u)(c, "experienceId") ? c.experienceId : void 0,
+                placeId: (0, a7.u)(c, "placeId") ? c.placeId : void 0
             } : void 0
         }
     }
 
-    function tk(e) {
-        var t;
-        return null == (t = e) ? t : {
-            feedSessionId: (0, e9.u)(t, "feedSessionId") ? t.feedSessionId : void 0,
-            entityId: (0, e9.u)(t, "entityId") ? t.entityId : void 0,
-            entityType: (0, e9.u)(t, "entityType") ? t.entityType : void 0,
-            id: (0, e9.u)(t, "id") ? t.id : void 0,
-            feedItemId: (0, e9.u)(t, "feedItemId") ? t.feedItemId : void 0,
-            channelId: (0, e9.u)(t, "channelId") ? t.channelId : void 0,
-            type: (0, e9.u)(t, "type") ? t.type : void 0,
-            captionedAssetMoment: (0, e9.u)(t, "captionedAssetMoment") ? tb(t.captionedAssetMoment) : void 0,
-            primaryCta: (0, e9.u)(t, "primaryCta") ? tE(t.primaryCta) : void 0,
-            owner: (0, e9.u)(t, "owner") ? tj(t.owner) : void 0,
-            visibilityStatus: (0, e9.u)(t, "visibilityStatus") ? t.visibilityStatus : void 0,
-            reactions: (0, e9.u)(t, "reactions") ? tS(t.reactions) : void 0,
-            comments: (0, e9.u)(t, "comments") ? tT(t.comments) : void 0,
-            stats: (0, e9.u)(t, "stats") ? tM(t.stats) : void 0
+    function bB(a) {
+        var b;
+        return null == (b = a) ? b : {
+            feedSessionId: (0, a7.u)(b, "feedSessionId") ? b.feedSessionId : void 0,
+            entityId: (0, a7.u)(b, "entityId") ? b.entityId : void 0,
+            entityType: (0, a7.u)(b, "entityType") ? b.entityType : void 0,
+            id: (0, a7.u)(b, "id") ? b.id : void 0,
+            feedItemId: (0, a7.u)(b, "feedItemId") ? b.feedItemId : void 0,
+            channelId: (0, a7.u)(b, "channelId") ? b.channelId : void 0,
+            type: (0, a7.u)(b, "type") ? b.type : void 0,
+            captionedAssetMoment: (0, a7.u)(b, "captionedAssetMoment") ? bs(b.captionedAssetMoment) : void 0,
+            primaryCta: (0, a7.u)(b, "primaryCta") ? bA(b.primaryCta) : void 0,
+            owner: (0, a7.u)(b, "owner") ? bx(b.owner) : void 0,
+            visibilityStatus: (0, a7.u)(b, "visibilityStatus") ? b.visibilityStatus : void 0,
+            reactions: (0, a7.u)(b, "reactions") ? by(b.reactions) : void 0,
+            comments: (0, a7.u)(b, "comments") ? bw(b.comments) : void 0,
+            stats: (0, a7.u)(b, "stats") ? bz(b.stats) : void 0
         }
     }
 
-    function tP(e, t) {
-        return null == e ? e : {
-            feedItems: (0, e9.u)(e, "feedItems") ? e.feedItems : void 0,
-            loaded: (0, e9.u)(e, "loaded") ? e.loaded : void 0,
-            failed: (0, e9.u)(e, "failed") ? e.failed : void 0,
-            moderated: (0, e9.u)(e, "moderated") ? e.moderated : void 0
+    function bC(a, b) {
+        return null == a ? a : {
+            feedItems: (0, a7.u)(a, "feedItems") ? a.feedItems : void 0,
+            loaded: (0, a7.u)(a, "loaded") ? a.loaded : void 0,
+            failed: (0, a7.u)(a, "failed") ? a.failed : void 0,
+            moderated: (0, a7.u)(a, "moderated") ? a.moderated : void 0
         }
     }
 
-    function tA(e, t) {
-        return null == e ? e : {
-            items: (0, e9.u)(e, "items") ? null === e.items ? null : e.items.map(tk) : void 0,
-            paginationContext: (0, e9.u)(e, "paginationContext") ? e.paginationContext : void 0,
-            metadata: (0, e9.u)(e, "metadata") ? tP(e.metadata) : void 0
+    function bD(a, b) {
+        return null == a ? a : {
+            items: (0, a7.u)(a, "items") ? null === a.items ? null : a.items.map(bB) : void 0,
+            paginationContext: (0, a7.u)(a, "paginationContext") ? a.paginationContext : void 0,
+            metadata: (0, a7.u)(a, "metadata") ? bC(a.metadata) : void 0
         }
     }
 
-    function tL(e) {
-        var t;
-        return null == (t = e) ? t : {
-            id: (0, e9.u)(t, "id") ? t.id : void 0,
-            feedItemId: (0, e9.u)(t, "feedItemId") ? t.feedItemId : void 0,
-            channelId: (0, e9.u)(t, "channelId") ? t.channelId : void 0,
-            type: (0, e9.u)(t, "type") ? t.type : void 0,
-            captionedAssetMoment: (0, e9.u)(t, "captionedAssetMoment") ? tb(t.captionedAssetMoment) : void 0,
-            primaryCta: (0, e9.u)(t, "primaryCta") ? tE(t.primaryCta) : void 0,
-            owner: (0, e9.u)(t, "owner") ? tj(t.owner) : void 0,
-            visibilityStatus: (0, e9.u)(t, "visibilityStatus") ? t.visibilityStatus : void 0,
-            reactions: (0, e9.u)(t, "reactions") ? tS(t.reactions) : void 0,
-            comments: (0, e9.u)(t, "comments") ? tT(t.comments) : void 0,
-            stats: (0, e9.u)(t, "stats") ? tM(t.stats) : void 0
+    function bE(a) {
+        var b;
+        return null == (b = a) ? b : {
+            id: (0, a7.u)(b, "id") ? b.id : void 0,
+            feedItemId: (0, a7.u)(b, "feedItemId") ? b.feedItemId : void 0,
+            channelId: (0, a7.u)(b, "channelId") ? b.channelId : void 0,
+            type: (0, a7.u)(b, "type") ? b.type : void 0,
+            captionedAssetMoment: (0, a7.u)(b, "captionedAssetMoment") ? bs(b.captionedAssetMoment) : void 0,
+            primaryCta: (0, a7.u)(b, "primaryCta") ? bA(b.primaryCta) : void 0,
+            owner: (0, a7.u)(b, "owner") ? bx(b.owner) : void 0,
+            visibilityStatus: (0, a7.u)(b, "visibilityStatus") ? b.visibilityStatus : void 0,
+            reactions: (0, a7.u)(b, "reactions") ? by(b.reactions) : void 0,
+            comments: (0, a7.u)(b, "comments") ? bw(b.comments) : void 0,
+            stats: (0, a7.u)(b, "stats") ? bz(b.stats) : void 0
         }
     }
 
-    function tN(e) {
-        var t;
-        return null == (t = e) ? t : {
-            startSeconds: (0, e9.u)(t, "startSeconds") ? t.startSeconds : void 0,
-            endSeconds: (0, e9.u)(t, "endSeconds") ? t.endSeconds : void 0,
-            text: (0, e9.u)(t, "text") ? t.text : void 0
+    function bF(a) {
+        var b;
+        return null == (b = a) ? b : {
+            startSeconds: (0, a7.u)(b, "startSeconds") ? b.startSeconds : void 0,
+            endSeconds: (0, a7.u)(b, "endSeconds") ? b.endSeconds : void 0,
+            text: (0, a7.u)(b, "text") ? b.text : void 0
         }
     }
 
-    function tR(e, t) {
-        return null == e ? e : {
-            signingAlgorithmVersion: (0, e9.u)(e, "signingAlgorithmVersion") ? e.signingAlgorithmVersion : void 0,
-            signature: (0, e9.u)(e, "signature") ? e.signature : void 0
+    function bG(a, b) {
+        return null == a ? a : {
+            signingAlgorithmVersion: (0, a7.u)(a, "signingAlgorithmVersion") ? a.signingAlgorithmVersion : void 0,
+            signature: (0, a7.u)(a, "signature") ? a.signature : void 0
         }
     }
-    var tU = e9._;
+    var bH = a7._;
 
-    function tO() {
-        return null !== tU && tU.apply(this, arguments) || this
+    function bI() {
+        return null !== bH && bH.apply(this, arguments) || this
     }
-    tt(tO, tU), tO.prototype.backfillTriggerB1Raw = function(e, t) {
-        return tn(this, void 0, void 0, function() {
-            var n, i, a;
-            return ti(this, function(r) {
-                switch (r.label) {
+    a9(bI, bH), bI.prototype.backfillTriggerB1Raw = function(a, b) {
+        return ba(this, void 0, void 0, function() {
+            var c, d, e;
+            return bb(this, function(f) {
+                switch (f.label) {
                     case 0:
-                        return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                        return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                             path: "/internal/v1/backfill/trigger-b1",
                             schemaPath: "/internal/v1/backfill/trigger-b1",
                             method: "POST",
-                            headers: i,
-                            query: n,
-                            body: function(e) {
-                                if (void 0 !== e) return null === e ? null : {
-                                    momentId: e.momentId,
-                                    creatorId: e.creatorId
+                            headers: d,
+                            query: c,
+                            body: function(a) {
+                                if (void 0 !== a) return null === a ? null : {
+                                    momentId: a.momentId,
+                                    creatorId: a.creatorId
                                 }
-                            }(e.backfillTriggerB1Request)
-                        }, t)];
+                            }(a.backfillTriggerB1Request)
+                        }, b)];
                     case 1:
-                        return a = r.sent(), [2, new e9.V(a)]
+                        return e = f.sent(), [2, new a7.V(e)]
                 }
             })
         })
-    }, tO.prototype.backfillTriggerB1 = function() {
-        return tn(this, arguments, void 0, function(e, t) {
-            return void 0 === e && (e = {}), ti(this, function(n) {
-                switch (n.label) {
+    }, bI.prototype.backfillTriggerB1 = function() {
+        return ba(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bb(this, function(c) {
+                switch (c.label) {
                     case 0:
-                        return [4, this.backfillTriggerB1Raw(e, t)];
+                        return [4, this.backfillTriggerB1Raw(a, b)];
                     case 1:
-                        return n.sent(), [2]
+                        return c.sent(), [2]
                 }
             })
         })
     };
-    var t_ = function(e) {
-            function t() {
-                return null !== e && e.apply(this, arguments) || this
+    var bJ = function(a) {
+            function b() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return tt(t, e), t.prototype.contentCapturesBatchCheckExperienceUploadabilityRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            return a9(b, a), b.prototype.contentCapturesBatchCheckExperienceUploadabilityRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, void 0 !== e.contentType && (n.contentType = e.contentType), void 0 !== e.experienceIds && (n.experienceIds = e.experienceIds), void 0 !== e.allowExternalExperiences && (n.allowExternalExperiences = e.allowExternalExperiences), i = {}, [4, this.request({
+                                return c = {}, void 0 !== a.contentType && (c.contentType = a.contentType), void 0 !== a.experienceIds && (c.experienceIds = a.experienceIds), void 0 !== a.allowExternalExperiences && (c.allowExternalExperiences = a.allowExternalExperiences), d = {}, [4, this.request({
                                     path: "/v1/batch-check-experience-uploadability",
                                     schemaPath: "/v1/batch-check-experience-uploadability",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.V(a)]
+                                return e = f.sent(), [2, new a7.V(e)]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesBatchCheckExperienceUploadability = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.contentCapturesBatchCheckExperienceUploadability = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.contentCapturesBatchCheckExperienceUploadabilityRaw(e, t)];
+                                return [4, this.contentCapturesBatchCheckExperienceUploadabilityRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesCheckMomentsEligibilityRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.contentCapturesCheckMomentsEligibilityRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, void 0 !== e.experienceId && (n.experienceId = e.experienceId), void 0 !== e.contentType && (n.contentType = e.contentType), i = {}, [4, this.request({
+                                return c = {}, void 0 !== a.experienceId && (c.experienceId = a.experienceId), void 0 !== a.contentType && (c.contentType = a.contentType), d = {}, [4, this.request({
                                     path: "/v1/check-moments-eligibility",
                                     schemaPath: "/v1/check-moments-eligibility",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    return null == e ? e : {
-                                        isEligible: (0, e9.u)(e, "isEligible") ? e.isEligible : void 0
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    return null == a ? a : {
+                                        isEligible: (0, a7.u)(a, "isEligible") ? a.isEligible : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesCheckMomentsEligibility = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.contentCapturesCheckMomentsEligibility = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.contentCapturesCheckMomentsEligibilityRaw(e, t)];
+                                return [4, this.contentCapturesCheckMomentsEligibilityRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesCheckUploadStatusRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.contentCapturesCheckUploadStatusRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, void 0 !== e.token && (n.token = e.token), i = {}, [4, this.request({
+                                return c = {}, void 0 !== a.token && (c.token = a.token), d = {}, [4, this.request({
                                     path: "/v1/check-upload-status",
                                     schemaPath: "/v1/check-upload-status",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    return tI(e)
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    return bt(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesCheckUploadStatus = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.contentCapturesCheckUploadStatus = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.contentCapturesCheckUploadStatusRaw(e, t)];
+                                return [4, this.contentCapturesCheckUploadStatusRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesCheckUploadStatusRccRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.contentCapturesCheckUploadStatusRccRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, void 0 !== e.token && (n.token = e.token), i = {}, [4, this.request({
+                                return c = {}, void 0 !== a.token && (c.token = a.token), d = {}, [4, this.request({
                                     path: "/v1/check-upload-status-rcc",
                                     schemaPath: "/v1/check-upload-status-rcc",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    return tI(e)
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    return bt(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesCheckUploadStatusRcc = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.contentCapturesCheckUploadStatusRcc = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.contentCapturesCheckUploadStatusRccRaw(e, t)];
+                                return [4, this.contentCapturesCheckUploadStatusRccRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesCreateInfluencerMomentFromVideoRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a, r;
-                    return ti(this, function(o) {
-                        switch (o.label) {
+            }, b.prototype.contentCapturesCreateInfluencerMomentFromVideoRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e, f;
+                    return bb(this, function(g) {
+                        switch (g.label) {
                             case 0:
-                                return n = {}, i = {}, a = (0, e9.I)([{
+                                return c = {}, d = {}, e = (0, a7.I)([{
                                     contentType: "multipart/form-data"
-                                }]) ? new FormData : new URLSearchParams, e.files && e.files.forEach(function(e) {
-                                    a.append("files", e)
-                                }), void 0 !== e.name && a.append("name", e.name), void 0 !== e.description && a.append("description", e.description), void 0 !== e.universeId && a.append("universeId", e.universeId), void 0 !== e.momentPublishData && a.append("momentPublishData", e.momentPublishData), void 0 !== e.videoContentLanguage && a.append("videoContentLanguage", e.videoContentLanguage), [4, this.request({
+                                }]) ? new FormData : new URLSearchParams, a.files && a.files.forEach(function(a) {
+                                    e.append("files", a)
+                                }), void 0 !== a.name && e.append("name", a.name), void 0 !== a.description && e.append("description", a.description), void 0 !== a.universeId && e.append("universeId", a.universeId), void 0 !== a.momentPublishData && e.append("momentPublishData", a.momentPublishData), void 0 !== a.videoContentLanguage && e.append("videoContentLanguage", a.videoContentLanguage), [4, this.request({
                                     path: "/v1/create-influencer-moment-from-video",
                                     schemaPath: "/v1/create-influencer-moment-from-video",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: a
-                                }, t)];
+                                    headers: d,
+                                    query: c,
+                                    body: e
+                                }, b)];
                             case 1:
-                                return r = o.sent(), [2, new e9.H(r, function(e) {
-                                    return null == e ? e : {
-                                        operationId: (0, e9.u)(e, "operationId") ? e.operationId : void 0
+                                return f = g.sent(), [2, new a7.H(f, function(a) {
+                                    return null == a ? a : {
+                                        operationId: (0, a7.u)(a, "operationId") ? a.operationId : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesCreateInfluencerMomentFromVideo = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.contentCapturesCreateInfluencerMomentFromVideo = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.contentCapturesCreateInfluencerMomentFromVideoRaw(e, t)];
+                                return [4, this.contentCapturesCreateInfluencerMomentFromVideoRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesGrantExperiencePermissionsRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.contentCapturesGrantExperiencePermissionsRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/grant-experience-permissions",
                                     schemaPath: "/v1/grant-experience-permissions",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            assetId: e.assetId,
-                                            universeId: e.universeId
+                                    headers: d,
+                                    query: c,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            assetId: a.assetId,
+                                            universeId: a.universeId
                                         }
-                                    }(e.contentCapturesGrantExperiencePermissionsRequest)
-                                }, t)];
+                                    }(a.contentCapturesGrantExperiencePermissionsRequest)
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.V(a)]
+                                return e = f.sent(), [2, new a7.V(e)]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesGrantExperiencePermissions = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.contentCapturesGrantExperiencePermissions = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.contentCapturesGrantExperiencePermissionsRaw(e, t)];
+                                return [4, this.contentCapturesGrantExperiencePermissionsRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesSignContentAndMetadataRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.contentCapturesSignContentAndMetadataRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/sign-content-and-metadata",
                                     schemaPath: "/v1/sign-content-and-metadata",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            userId: e.userId,
-                                            content: e.content,
-                                            universeId: e.universeId,
-                                            placeId: e.placeId,
-                                            audioAssetIds: e.audioAssetIds
+                                    headers: d,
+                                    query: c,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            userId: a.userId,
+                                            content: a.content,
+                                            universeId: a.universeId,
+                                            placeId: a.placeId,
+                                            audioAssetIds: a.audioAssetIds
                                         }
-                                    }(e.contentCapturesSignContentAndMetadataRequest)
-                                }, t)];
+                                    }(a.contentCapturesSignContentAndMetadataRequest)
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    return tR(e)
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    return bG(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesSignContentAndMetadata = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.contentCapturesSignContentAndMetadata = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.contentCapturesSignContentAndMetadataRaw(e, t)];
+                                return [4, this.contentCapturesSignContentAndMetadataRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesSignFileAndMetadataInternalRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a, r;
-                    return ti(this, function(o) {
-                        switch (o.label) {
+            }, b.prototype.contentCapturesSignFileAndMetadataInternalRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e, f;
+                    return bb(this, function(g) {
+                        switch (g.label) {
                             case 0:
-                                return n = {}, i = {}, a = (0, e9.I)([{
+                                return c = {}, d = {}, e = (0, a7.I)([{
                                     contentType: "multipart/form-data"
-                                }]) ? new FormData : new URLSearchParams, e.files && e.files.forEach(function(e) {
-                                    a.append("files", e)
-                                }), void 0 !== e.userId && a.append("userId", e.userId), void 0 !== e.universeId && a.append("universeId", e.universeId), void 0 !== e.placeId && a.append("placeId", e.placeId), void 0 !== e.audioAssetIds && a.append("audioAssetIds", e.audioAssetIds), [4, this.request({
+                                }]) ? new FormData : new URLSearchParams, a.files && a.files.forEach(function(a) {
+                                    e.append("files", a)
+                                }), void 0 !== a.userId && e.append("userId", a.userId), void 0 !== a.universeId && e.append("universeId", a.universeId), void 0 !== a.placeId && e.append("placeId", a.placeId), void 0 !== a.audioAssetIds && e.append("audioAssetIds", a.audioAssetIds), [4, this.request({
                                     path: "/v1/sign-file-and-metadata-internal",
                                     schemaPath: "/v1/sign-file-and-metadata-internal",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: a
-                                }, t)];
+                                    headers: d,
+                                    query: c,
+                                    body: e
+                                }, b)];
                             case 1:
-                                return r = o.sent(), [2, new e9.H(r, function(e) {
-                                    return tR(e)
+                                return f = g.sent(), [2, new a7.H(f, function(a) {
+                                    return bG(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesSignFileAndMetadataInternal = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.contentCapturesSignFileAndMetadataInternal = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.contentCapturesSignFileAndMetadataInternalRaw(e, t)];
+                                return [4, this.contentCapturesSignFileAndMetadataInternalRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesUploadCaptureWithAssetRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.contentCapturesUploadCaptureWithAssetRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/upload-capture-with-asset",
                                     schemaPath: "/v1/upload-capture-with-asset",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            assetId: e.assetId,
-                                            operationId: e.operationId,
-                                            momentPublishData: function(e) {
-                                                if (void 0 !== e) return null === e ? null : {
-                                                    momentId: e.momentId,
-                                                    metadata: function(e) {
-                                                        if (void 0 !== e) return null === e ? null : {
-                                                            assetTotalDuration: e.assetTotalDuration,
-                                                            captureType: e.captureType,
-                                                            description: e.description,
-                                                            universeId: e.universeId,
-                                                            placeId: e.placeId,
-                                                            videoContentLanguage: e.videoContentLanguage,
-                                                            edits: function(e) {
-                                                                if (void 0 !== e) return null === e ? null : {
-                                                                    music: function(e) {
-                                                                        if (void 0 !== e) return null === e ? null : {
-                                                                            assetId: e.assetId,
-                                                                            startTime: e.startTime
+                                    headers: d,
+                                    query: c,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            assetId: a.assetId,
+                                            operationId: a.operationId,
+                                            momentPublishData: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    momentId: a.momentId,
+                                                    metadata: function(a) {
+                                                        if (void 0 !== a) return null === a ? null : {
+                                                            assetTotalDuration: a.assetTotalDuration,
+                                                            captureType: a.captureType,
+                                                            description: a.description,
+                                                            universeId: a.universeId,
+                                                            placeId: a.placeId,
+                                                            videoContentLanguage: a.videoContentLanguage,
+                                                            edits: function(a) {
+                                                                if (void 0 !== a) return null === a ? null : {
+                                                                    music: function(a) {
+                                                                        if (void 0 !== a) return null === a ? null : {
+                                                                            assetId: a.assetId,
+                                                                            startTime: a.startTime
                                                                         }
-                                                                    }(e.music),
-                                                                    trim: function(e) {
-                                                                        if (void 0 !== e) return null === e ? null : {
-                                                                            startTime: e.startTime,
-                                                                            endTime: e.endTime
+                                                                    }(a.music),
+                                                                    trim: function(a) {
+                                                                        if (void 0 !== a) return null === a ? null : {
+                                                                            startTime: a.startTime,
+                                                                            endTime: a.endTime
                                                                         }
-                                                                    }(e.trim),
-                                                                    textOverlays: void 0 === e.textOverlays ? void 0 : null === e.textOverlays ? null : e.textOverlays.map(th),
-                                                                    stickerOverlays: void 0 === e.stickerOverlays ? void 0 : null === e.stickerOverlays ? null : e.stickerOverlays.map(tp),
-                                                                    ttsAudios: void 0 === e.ttsAudios ? void 0 : null === e.ttsAudios ? null : e.ttsAudios.map(tx)
+                                                                    }(a.trim),
+                                                                    textOverlays: void 0 === a.textOverlays ? void 0 : null === a.textOverlays ? null : a.textOverlays.map(bn),
+                                                                    stickerOverlays: void 0 === a.stickerOverlays ? void 0 : null === a.stickerOverlays ? null : a.stickerOverlays.map(bl),
+                                                                    ttsAudios: void 0 === a.ttsAudios ? void 0 : null === a.ttsAudios ? null : a.ttsAudios.map(bp)
                                                                 }
-                                                            }(e.edits)
+                                                            }(a.edits)
                                                         }
-                                                    }(e.metadata),
-                                                    feedRegistrationInfo: function(e) {
-                                                        if (void 0 !== e) return null === e ? null : {
-                                                            attributes: void 0 === e.attributes ? void 0 : null === e.attributes ? null : e.attributes.map(td),
-                                                            contentType: e.contentType,
-                                                            customTags: e.customTags,
-                                                            duration: e.duration
+                                                    }(a.metadata),
+                                                    feedRegistrationInfo: function(a) {
+                                                        if (void 0 !== a) return null === a ? null : {
+                                                            attributes: void 0 === a.attributes ? void 0 : null === a.attributes ? null : a.attributes.map(bi),
+                                                            contentType: a.contentType,
+                                                            customTags: a.customTags,
+                                                            duration: a.duration
                                                         }
-                                                    }(e.feedRegistrationInfo)
+                                                    }(a.feedRegistrationInfo)
                                                 }
-                                            }(e.momentPublishData)
+                                            }(a.momentPublishData)
                                         }
-                                    }(e.contentCapturesUploadCaptureWithAssetRequest)
-                                }, t)];
+                                    }(a.contentCapturesUploadCaptureWithAssetRequest)
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.V(a)]
+                                return e = f.sent(), [2, new a7.V(e)]
                         }
                     })
                 })
-            }, t.prototype.contentCapturesUploadCaptureWithAsset = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.contentCapturesUploadCaptureWithAsset = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.contentCapturesUploadCaptureWithAssetRaw(e, t)];
+                                return [4, this.contentCapturesUploadCaptureWithAssetRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, t
-        }(e9._),
-        tD = (function(e) {
-            function t() {
-                return null !== e && e.apply(this, arguments) || this
+            }, b
+        }(a7._),
+        bK = (function(a) {
+            function b() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            tt(t, e), t.prototype.moderationApplyModerationDecisionRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            a9(b, a), b.prototype.moderationApplyModerationDecisionRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (i["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
+                                return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", void 0 !== a.robloxApiKey && null !== a.robloxApiKey && (d["Roblox-Api-Key"] = String(a.robloxApiKey)), [4, this.request({
                                     path: "/v1/moderate/decision",
                                     schemaPath: "/v1/moderate/decision",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            decision_id: e.decisionId,
-                                            content: function(e) {
-                                                if (void 0 !== e) return null === e ? null : {
-                                                    id: e.id,
-                                                    user_id: e.userId
+                                    headers: d,
+                                    query: c,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            decision_id: a.decisionId,
+                                            content: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    id: a.id,
+                                                    user_id: a.userId
                                                 }
-                                            }(e.content)
+                                            }(a.content)
                                         }
-                                    }(e.moderationApplyModerationDecisionRequest)
-                                }, t)];
+                                    }(a.moderationApplyModerationDecisionRequest)
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.V(a)]
+                                return e = f.sent(), [2, new a7.V(e)]
                         }
                     })
                 })
-            }, t.prototype.moderationApplyModerationDecision = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.moderationApplyModerationDecision = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.moderationApplyModerationDecisionRaw(e, t)];
+                                return [4, this.moderationApplyModerationDecisionRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, t.prototype.moderationReportMomentRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.moderationReportMomentRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.momentId || void 0 === e.momentId) throw new e9.w("momentId", "Required parameter requestParameters.momentId was null or undefined when calling moderationReportMoment.");
-                                return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                    path: "/v1/moderate/report/{momentId}".replace("{".concat("momentId", "}"), encodeURIComponent(String(e.momentId))),
+                                if (null === a.momentId || void 0 === a.momentId) throw new a7.w("momentId", "Required parameter requestParameters.momentId was null or undefined when calling moderationReportMoment.");
+                                return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v1/moderate/report/{momentId}".replace("{".concat("momentId", "}"), encodeURIComponent(String(a.momentId))),
                                     schemaPath: "/v1/moderate/report/{momentId}",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            momentId: e.momentId,
-                                            feedItemId: e.feedItemId,
-                                            reportType: e.reportType
+                                    headers: d,
+                                    query: c,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            momentId: a.momentId,
+                                            feedItemId: a.feedItemId,
+                                            reportType: a.reportType
                                         }
-                                    }(e.moderationReportMomentRequest)
-                                }, t)];
+                                    }(a.moderationReportMomentRequest)
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.V(a)]
+                                return e = f.sent(), [2, new a7.V(e)]
                         }
                     })
                 })
-            }, t.prototype.moderationReportMoment = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    return ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.moderationReportMoment = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    return bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.moderationReportMomentRaw(e, t)];
+                                return [4, this.moderationReportMomentRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
             }
-        }(e9._), function(e) {
-            function t() {
-                return null !== e && e.apply(this, arguments) || this
+        }(a7._), function(a) {
+            function b() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            tt(t, e), t.prototype.momentTextGenerationCreateMomentVideoUploadUrlRaw = function(e) {
-                return tn(this, void 0, void 0, function() {
-                    var t, n, i;
-                    return ti(this, function(a) {
-                        switch (a.label) {
+            a9(b, a), b.prototype.momentTextGenerationCreateMomentVideoUploadUrlRaw = function(a) {
+                return ba(this, void 0, void 0, function() {
+                    var b, c, d;
+                    return bb(this, function(e) {
+                        switch (e.label) {
                             case 0:
-                                return t = {}, n = {}, [4, this.request({
+                                return b = {}, c = {}, [4, this.request({
                                     path: "/v1/create-moment-video-upload-url",
                                     schemaPath: "/v1/create-moment-video-upload-url",
                                     method: "POST",
-                                    headers: n,
-                                    query: t
-                                }, e)];
+                                    headers: c,
+                                    query: b
+                                }, a)];
                             case 1:
-                                return i = a.sent(), [2, new e9.H(i, function(e) {
-                                    return null == e ? e : {
-                                        uploadUrl: (0, e9.u)(e, "uploadUrl") ? e.uploadUrl : void 0,
-                                        videoObjectKey: (0, e9.u)(e, "videoObjectKey") ? e.videoObjectKey : void 0
+                                return d = e.sent(), [2, new a7.H(d, function(a) {
+                                    return null == a ? a : {
+                                        uploadUrl: (0, a7.u)(a, "uploadUrl") ? a.uploadUrl : void 0,
+                                        videoObjectKey: (0, a7.u)(a, "videoObjectKey") ? a.videoObjectKey : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.momentTextGenerationCreateMomentVideoUploadUrl = function(e) {
-                return tn(this, void 0, void 0, function() {
-                    return ti(this, function(t) {
-                        switch (t.label) {
+            }, b.prototype.momentTextGenerationCreateMomentVideoUploadUrl = function(a) {
+                return ba(this, void 0, void 0, function() {
+                    return bb(this, function(b) {
+                        switch (b.label) {
                             case 0:
-                                return [4, this.momentTextGenerationCreateMomentVideoUploadUrlRaw(e)];
+                                return [4, this.momentTextGenerationCreateMomentVideoUploadUrlRaw(a)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, b.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, b.sent()]
                         }
                     })
                 })
-            }, t.prototype.momentTextGenerationGenerateMomentTextRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.momentTextGenerationGenerateMomentTextRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/generate-moment-text",
                                     schemaPath: "/v1/generate-moment-text",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            operationId: e.operationId,
-                                            assetId: e.assetId,
-                                            universeId: e.universeId,
-                                            placeId: e.placeId,
-                                            videoObjectKey: e.videoObjectKey,
-                                            tone: e.tone,
-                                            generateSegments: e.generateSegments,
-                                            testOverrideText: e.testOverrideText
+                                    headers: d,
+                                    query: c,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            operationId: a.operationId,
+                                            assetId: a.assetId,
+                                            universeId: a.universeId,
+                                            placeId: a.placeId,
+                                            videoObjectKey: a.videoObjectKey,
+                                            tone: a.tone,
+                                            generateSegments: a.generateSegments,
+                                            testOverrideText: a.testOverrideText
                                         }
-                                    }(e.momentTextGenerationGenerateMomentTextRequest)
-                                }, t)];
+                                    }(a.momentTextGenerationGenerateMomentTextRequest)
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    return tC(e)
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    return bv(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.momentTextGenerationGenerateMomentText = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentTextGenerationGenerateMomentText = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentTextGenerationGenerateMomentTextRaw(e, t)];
+                                return [4, this.momentTextGenerationGenerateMomentTextRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.momentTextGenerationGenerateMomentTextWithVideoRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.momentTextGenerationGenerateMomentTextWithVideoRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, void 0 !== e.captureType && (n.captureType = e.captureType), i = {}, [4, this.request({
+                                return c = {}, void 0 !== a.captureType && (c.captureType = a.captureType), d = {}, [4, this.request({
                                     path: "/v1/generate-moment-text-with-video",
                                     schemaPath: "/v1/generate-moment-text-with-video",
                                     method: "POST",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    return tC(e)
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    return bv(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.momentTextGenerationGenerateMomentTextWithVideo = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentTextGenerationGenerateMomentTextWithVideo = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentTextGenerationGenerateMomentTextWithVideoRaw(e, t)];
+                                return [4, this.momentTextGenerationGenerateMomentTextWithVideoRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.momentTextGenerationGetMomentTextGenerationStatusRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.momentTextGenerationGetMomentTextGenerationStatusRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, void 0 !== e.token && (n.token = e.token), i = {}, [4, this.request({
+                                return c = {}, void 0 !== a.token && (c.token = a.token), d = {}, [4, this.request({
                                     path: "/v1/moment-text-generation-status",
                                     schemaPath: "/v1/moment-text-generation-status",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    var t;
-                                    return null == e ? e : {
-                                        status: (0, e9.u)(e, "status") ? e.status : void 0,
-                                        result: (0, e9.u)(e, "result") ? null == (t = e.result) ? t : {
-                                            summary: (0, e9.u)(t, "summary") ? t.summary : void 0,
-                                            description: (0, e9.u)(t, "description") ? t.description : void 0,
-                                            error: (0, e9.u)(t, "error") ? t.error : void 0,
-                                            segments: (0, e9.u)(t, "segments") ? null === t.segments ? null : t.segments.map(tN) : void 0
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    var b;
+                                    return null == a ? a : {
+                                        status: (0, a7.u)(a, "status") ? a.status : void 0,
+                                        result: (0, a7.u)(a, "result") ? null == (b = a.result) ? b : {
+                                            summary: (0, a7.u)(b, "summary") ? b.summary : void 0,
+                                            description: (0, a7.u)(b, "description") ? b.description : void 0,
+                                            error: (0, a7.u)(b, "error") ? b.error : void 0,
+                                            segments: (0, a7.u)(b, "segments") ? null === b.segments ? null : b.segments.map(bF) : void 0
                                         } : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.momentTextGenerationGetMomentTextGenerationStatus = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentTextGenerationGetMomentTextGenerationStatus = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentTextGenerationGetMomentTextGenerationStatusRaw(e, t)];
+                                return [4, this.momentTextGenerationGetMomentTextGenerationStatusRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.momentTextGenerationSubmitMomentGeneratedTextFeedbackRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.momentTextGenerationSubmitMomentGeneratedTextFeedbackRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/moment-generated-text-feedback",
                                     schemaPath: "/v1/moment-generated-text-feedback",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            generationToken: e.generationToken,
-                                            reason: e.reason
+                                    headers: d,
+                                    query: c,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            generationToken: a.generationToken,
+                                            reason: a.reason
                                         }
-                                    }(e.momentTextGenerationSubmitMomentGeneratedTextFeedbackRequest)
-                                }, t)];
+                                    }(a.momentTextGenerationSubmitMomentGeneratedTextFeedbackRequest)
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.V(a)]
+                                return e = f.sent(), [2, new a7.V(e)]
                         }
                     })
                 })
-            }, t.prototype.momentTextGenerationSubmitMomentGeneratedTextFeedback = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentTextGenerationSubmitMomentGeneratedTextFeedback = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentTextGenerationSubmitMomentGeneratedTextFeedbackRaw(e, t)];
+                                return [4, this.momentTextGenerationSubmitMomentGeneratedTextFeedbackRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
             }
-        }(e9._), function(e) {
-            function t() {
-                return null !== e && e.apply(this, arguments) || this
+        }(a7._), function(a) {
+            function b() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return tt(t, e), t.prototype.momentsCleanUserDataRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            return a9(b, a), b.prototype.momentsCleanUserDataRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v2/moments/clean-user-data",
                                     schemaPath: "/v2/moments/clean-user-data",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            NotificationId: e.notificationId,
-                                            EventType: e.eventType,
-                                            EventTime: void 0 === e.eventTime ? void 0 : e.eventTime.toISOString(),
-                                            EventPayload: function(e) {
-                                                if (void 0 !== e) return null === e ? null : {
-                                                    UserId: e.userId,
-                                                    GameIds: e.gameIds
+                                    headers: d,
+                                    query: c,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            NotificationId: a.notificationId,
+                                            EventType: a.eventType,
+                                            EventTime: void 0 === a.eventTime ? void 0 : a.eventTime.toISOString(),
+                                            EventPayload: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    UserId: a.userId,
+                                                    GameIds: a.gameIds
                                                 }
-                                            }(e.eventPayload)
+                                            }(a.eventPayload)
                                         }
-                                    }(e.momentsCleanUserDataRequest)
-                                }, t)];
+                                    }(a.momentsCleanUserDataRequest)
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    var t;
-                                    return null == e ? e : {
-                                        notificationId: (0, e9.u)(e, "NotificationId") ? e.NotificationId : void 0,
-                                        eventType: (0, e9.u)(e, "EventType") ? e.EventType : void 0,
-                                        eventTime: (0, e9.u)(e, "EventTime") ? new Date(e.EventTime) : void 0,
-                                        eventPayload: (0, e9.u)(e, "EventPayload") ? null == (t = e.EventPayload) ? t : {
-                                            userId: (0, e9.u)(t, "UserId") ? t.UserId : void 0,
-                                            gameIds: (0, e9.u)(t, "GameIds") ? t.GameIds : void 0
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    var b;
+                                    return null == a ? a : {
+                                        notificationId: (0, a7.u)(a, "NotificationId") ? a.NotificationId : void 0,
+                                        eventType: (0, a7.u)(a, "EventType") ? a.EventType : void 0,
+                                        eventTime: (0, a7.u)(a, "EventTime") ? new Date(a.EventTime) : void 0,
+                                        eventPayload: (0, a7.u)(a, "EventPayload") ? null == (b = a.EventPayload) ? b : {
+                                            userId: (0, a7.u)(b, "UserId") ? b.UserId : void 0,
+                                            gameIds: (0, a7.u)(b, "GameIds") ? b.GameIds : void 0
                                         } : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.momentsCleanUserData = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentsCleanUserData = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentsCleanUserDataRaw(e, t)];
+                                return [4, this.momentsCleanUserDataRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.momentsDeleteMomentRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.momentsDeleteMomentRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.momentId || void 0 === e.momentId) throw new e9.w("momentId", "Required parameter requestParameters.momentId was null or undefined when calling momentsDeleteMoment.");
-                                return n = {}, i = {}, [4, this.request({
-                                    path: "/v2/moments/{momentId}".replace("{".concat("momentId", "}"), encodeURIComponent(String(e.momentId))),
+                                if (null === a.momentId || void 0 === a.momentId) throw new a7.w("momentId", "Required parameter requestParameters.momentId was null or undefined when calling momentsDeleteMoment.");
+                                return c = {}, d = {}, [4, this.request({
+                                    path: "/v2/moments/{momentId}".replace("{".concat("momentId", "}"), encodeURIComponent(String(a.momentId))),
                                     schemaPath: "/v2/moments/{momentId}",
                                     method: "DELETE",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.V(a)]
+                                return e = f.sent(), [2, new a7.V(e)]
                         }
                     })
                 })
-            }, t.prototype.momentsDeleteMoment = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    return ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentsDeleteMoment = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    return bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentsDeleteMomentRaw(e, t)];
+                                return [4, this.momentsDeleteMomentRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, t.prototype.momentsDeleteMomentByFeedItemRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.momentsDeleteMomentByFeedItemRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.feedItemId || void 0 === e.feedItemId) throw new e9.w("feedItemId", "Required parameter requestParameters.feedItemId was null or undefined when calling momentsDeleteMomentByFeedItem.");
-                                return n = {}, i = {}, [4, this.request({
-                                    path: "/v2/moments/by-feed-item/{feedItemId}".replace("{".concat("feedItemId", "}"), encodeURIComponent(String(e.feedItemId))),
+                                if (null === a.feedItemId || void 0 === a.feedItemId) throw new a7.w("feedItemId", "Required parameter requestParameters.feedItemId was null or undefined when calling momentsDeleteMomentByFeedItem.");
+                                return c = {}, d = {}, [4, this.request({
+                                    path: "/v2/moments/by-feed-item/{feedItemId}".replace("{".concat("feedItemId", "}"), encodeURIComponent(String(a.feedItemId))),
                                     schemaPath: "/v2/moments/by-feed-item/{feedItemId}",
                                     method: "DELETE",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.V(a)]
+                                return e = f.sent(), [2, new a7.V(e)]
                         }
                     })
                 })
-            }, t.prototype.momentsDeleteMomentByFeedItem = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    return ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentsDeleteMomentByFeedItem = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    return bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentsDeleteMomentByFeedItemRaw(e, t)];
+                                return [4, this.momentsDeleteMomentByFeedItemRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, t.prototype.momentsGetMomentRecommendationsRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.momentsGetMomentRecommendationsRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, void 0 !== e.paginationContext && (n.PaginationContext = e.paginationContext), void 0 !== e.locationId && (n.LocationId = e.locationId), void 0 !== e.count && (n.Count = e.count), void 0 !== e.signals && (n.Signals = e.signals), i = {}, [4, this.request({
+                                return c = {}, void 0 !== a.paginationContext && (c.PaginationContext = a.paginationContext), void 0 !== a.locationId && (c.LocationId = a.locationId), void 0 !== a.count && (c.Count = a.count), void 0 !== a.signals && (c.Signals = a.signals), d = {}, [4, this.request({
                                     path: "/v2/moments/get-moment-recommendations",
                                     schemaPath: "/v2/moments/get-moment-recommendations",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    return tA(e)
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    return bD(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.momentsGetMomentRecommendations = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentsGetMomentRecommendations = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentsGetMomentRecommendationsRaw(e, t)];
+                                return [4, this.momentsGetMomentRecommendationsRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.momentsGetMomentsRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.momentsGetMomentsRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, e.ids && (n.Ids = e.ids), void 0 !== e.type && (n.type = e.type), i = {}, [4, this.request({
+                                return c = {}, a.ids && (c.Ids = a.ids), void 0 !== a.type && (c.type = a.type), d = {}, [4, this.request({
                                     path: "/v2/moments/get-moments",
                                     schemaPath: "/v2/moments/get-moments",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    return null == e ? e : {
-                                        items: (0, e9.u)(e, "items") ? null === e.items ? null : e.items.map(tL) : void 0,
-                                        failedMomentIds: (0, e9.u)(e, "failedMomentIds") ? e.failedMomentIds : void 0,
-                                        moderatedMomentIds: (0, e9.u)(e, "moderatedMomentIds") ? e.moderatedMomentIds : void 0
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    return null == a ? a : {
+                                        items: (0, a7.u)(a, "items") ? null === a.items ? null : a.items.map(bE) : void 0,
+                                        failedMomentIds: (0, a7.u)(a, "failedMomentIds") ? a.failedMomentIds : void 0,
+                                        moderatedMomentIds: (0, a7.u)(a, "moderatedMomentIds") ? a.moderatedMomentIds : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.momentsGetMoments = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentsGetMoments = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentsGetMomentsRaw(e, t)];
+                                return [4, this.momentsGetMomentsRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.momentsGetUsersMomentsRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.momentsGetUsersMomentsRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, void 0 !== e.targetUserId && (n.TargetUserId = e.targetUserId), void 0 !== e.paginationContext && (n.PaginationContext = e.paginationContext), void 0 !== e.count && (n.Count = e.count), e.filterBy && (n.FilterBy = e.filterBy), i = {}, [4, this.request({
+                                return c = {}, void 0 !== a.targetUserId && (c.TargetUserId = a.targetUserId), void 0 !== a.paginationContext && (c.PaginationContext = a.paginationContext), void 0 !== a.count && (c.Count = a.count), a.filterBy && (c.FilterBy = a.filterBy), d = {}, [4, this.request({
                                     path: "/v2/moments/get-users-moments",
                                     schemaPath: "/v2/moments/get-users-moments",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    return null == e ? e : {
-                                        items: (0, e9.u)(e, "items") ? null === e.items ? null : e.items.map(tL) : void 0,
-                                        failedMomentIds: (0, e9.u)(e, "failedMomentIds") ? e.failedMomentIds : void 0,
-                                        moderatedMomentIds: (0, e9.u)(e, "moderatedMomentIds") ? e.moderatedMomentIds : void 0,
-                                        paginationContext: (0, e9.u)(e, "paginationContext") ? e.paginationContext : void 0,
-                                        metadata: (0, e9.u)(e, "metadata") ? tP(e.metadata) : void 0
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    return null == a ? a : {
+                                        items: (0, a7.u)(a, "items") ? null === a.items ? null : a.items.map(bE) : void 0,
+                                        failedMomentIds: (0, a7.u)(a, "failedMomentIds") ? a.failedMomentIds : void 0,
+                                        moderatedMomentIds: (0, a7.u)(a, "moderatedMomentIds") ? a.moderatedMomentIds : void 0,
+                                        paginationContext: (0, a7.u)(a, "paginationContext") ? a.paginationContext : void 0,
+                                        metadata: (0, a7.u)(a, "metadata") ? bC(a.metadata) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.momentsGetUsersMoments = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentsGetUsersMoments = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentsGetUsersMomentsRaw(e, t)];
+                                return [4, this.momentsGetUsersMomentsRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.momentsReactToFeedItemRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.momentsReactToFeedItemRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v2/moments/react-to-feed-item",
                                     schemaPath: "/v2/moments/react-to-feed-item",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            feedItemId: e.feedItemId,
-                                            entityType: e.entityType,
-                                            entityId: e.entityId,
-                                            reactionType: e.reactionType,
-                                            feedSessionId: e.feedSessionId
+                                    headers: d,
+                                    query: c,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            feedItemId: a.feedItemId,
+                                            entityType: a.entityType,
+                                            entityId: a.entityId,
+                                            reactionType: a.reactionType,
+                                            feedSessionId: a.feedSessionId
                                         }
-                                    }(e.momentsReactToFeedItemRequest)
-                                }, t)];
+                                    }(a.momentsReactToFeedItemRequest)
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.V(a)]
+                                return e = f.sent(), [2, new a7.V(e)]
                         }
                     })
                 })
-            }, t.prototype.momentsReactToFeedItem = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentsReactToFeedItem = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentsReactToFeedItemRaw(e, t)];
+                                return [4, this.momentsReactToFeedItemRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, t.prototype.momentsReactToFeedItemV2Raw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.momentsReactToFeedItemV2Raw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v2/moments/react-to-feed-item-v2",
                                     schemaPath: "/v2/moments/react-to-feed-item-v2",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            feedItemId: e.feedItemId,
-                                            reactionType: e.reactionType,
-                                            emoteId: e.emoteId,
-                                            feedSessionId: e.feedSessionId
+                                    headers: d,
+                                    query: c,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            feedItemId: a.feedItemId,
+                                            reactionType: a.reactionType,
+                                            emoteId: a.emoteId,
+                                            feedSessionId: a.feedSessionId
                                         }
-                                    }(e.momentsReactToFeedItemV2Request)
-                                }, t)];
+                                    }(a.momentsReactToFeedItemV2Request)
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.V(a)]
+                                return e = f.sent(), [2, new a7.V(e)]
                         }
                     })
                 })
-            }, t.prototype.momentsReactToFeedItemV2 = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentsReactToFeedItemV2 = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentsReactToFeedItemV2Raw(e, t)];
+                                return [4, this.momentsReactToFeedItemV2Raw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, t.prototype.momentsSearchMomentsRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.momentsSearchMomentsRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, void 0 !== e.q && (n.q = e.q), void 0 !== e.paginationContext && (n.paginationContext = e.paginationContext), void 0 !== e.locationId && (n.locationId = e.locationId), void 0 !== e.count && (n.count = e.count), i = {}, [4, this.request({
+                                return c = {}, void 0 !== a.q && (c.q = a.q), void 0 !== a.paginationContext && (c.paginationContext = a.paginationContext), void 0 !== a.locationId && (c.locationId = a.locationId), void 0 !== a.count && (c.count = a.count), d = {}, [4, this.request({
                                     path: "/v2/moments/search-moments",
                                     schemaPath: "/v2/moments/search-moments",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    return tA(e)
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    return bD(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.momentsSearchMoments = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.momentsSearchMoments = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.momentsSearchMomentsRaw(e, t)];
+                                return [4, this.momentsSearchMomentsRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.momentsTestSuppressOwnedFeedItemsRaw = function(e) {
-                return tn(this, void 0, void 0, function() {
-                    var t, n, i;
-                    return ti(this, function(a) {
-                        switch (a.label) {
+            }, b.prototype.momentsTestSuppressOwnedFeedItemsRaw = function(a) {
+                return ba(this, void 0, void 0, function() {
+                    var b, c, d;
+                    return bb(this, function(e) {
+                        switch (e.label) {
                             case 0:
-                                return t = {}, n = {}, [4, this.request({
+                                return b = {}, c = {}, [4, this.request({
                                     path: "/v2/moments/test/suppress-owned-feed-items",
                                     schemaPath: "/v2/moments/test/suppress-owned-feed-items",
                                     method: "POST",
-                                    headers: n,
-                                    query: t
-                                }, e)];
+                                    headers: c,
+                                    query: b
+                                }, a)];
                             case 1:
-                                return i = a.sent(), [2, new e9.V(i)]
+                                return d = e.sent(), [2, new a7.V(d)]
                         }
                     })
                 })
-            }, t.prototype.momentsTestSuppressOwnedFeedItems = function(e) {
-                return tn(this, void 0, void 0, function() {
-                    return ti(this, function(t) {
-                        switch (t.label) {
+            }, b.prototype.momentsTestSuppressOwnedFeedItems = function(a) {
+                return ba(this, void 0, void 0, function() {
+                    return bb(this, function(b) {
+                        switch (b.label) {
                             case 0:
-                                return [4, this.momentsTestSuppressOwnedFeedItemsRaw(e)];
+                                return [4, this.momentsTestSuppressOwnedFeedItemsRaw(a)];
                             case 1:
-                                return t.sent(), [2]
+                                return b.sent(), [2]
                         }
                     })
                 })
-            }, t
-        }(e9._)),
-        tq = function(e) {
-            function t() {
-                return null !== e && e.apply(this, arguments) || this
+            }, b
+        }(a7._)),
+        bL = function(a) {
+            function b() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return tt(t, e), t.prototype.postsCompletePostRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            return a9(b, a), b.prototype.postsCompletePostRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/complete-post",
                                     schemaPath: "/v1/complete-post",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            uploads: void 0 === e.uploads ? void 0 : null === e.uploads ? null : e.uploads.map(tr)
+                                    headers: d,
+                                    query: c,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            uploads: void 0 === a.uploads ? void 0 : null === a.uploads ? null : a.uploads.map(bd)
                                         }
-                                    }(e.postsCompletePostRequest)
-                                }, t)];
+                                    }(a.postsCompletePostRequest)
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    return null == e ? e : {
-                                        uploads: (0, e9.u)(e, "uploads") ? null === e.uploads ? null : e.uploads.map(tw) : void 0
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    return null == a ? a : {
+                                        uploads: (0, a7.u)(a, "uploads") ? null === a.uploads ? null : a.uploads.map(bu) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.postsCompletePost = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.postsCompletePost = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.postsCompletePostRaw(e, t)];
+                                return [4, this.postsCompletePostRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.postsCreatePostRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.postsCreatePostRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                     path: "/v1/create-post",
                                     schemaPath: "/v1/create-post",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            common: function(e) {
-                                                if (void 0 !== e) return null === e ? null : {
-                                                    commentsEnabled: e.commentsEnabled,
-                                                    caption: e.caption,
-                                                    primaryCta: function(e) {
-                                                        if (void 0 !== e) return null === e ? null : {
-                                                            experience: function(e) {
-                                                                if (void 0 !== e) return null === e ? null : {
-                                                                    universeId: e.universeId,
-                                                                    placeId: e.placeId
+                                    headers: d,
+                                    query: c,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            common: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    commentsEnabled: a.commentsEnabled,
+                                                    caption: a.caption,
+                                                    primaryCta: function(a) {
+                                                        if (void 0 !== a) return null === a ? null : {
+                                                            experience: function(a) {
+                                                                if (void 0 !== a) return null === a ? null : {
+                                                                    universeId: a.universeId,
+                                                                    placeId: a.placeId
                                                                 }
-                                                            }(e.experience)
+                                                            }(a.experience)
                                                         }
-                                                    }(e.primaryCta),
-                                                    music: function(e) {
-                                                        if (void 0 !== e) return null === e ? null : {
-                                                            assetId: e.assetId,
-                                                            startTime: e.startTime
+                                                    }(a.primaryCta),
+                                                    music: function(a) {
+                                                        if (void 0 !== a) return null === a ? null : {
+                                                            assetId: a.assetId,
+                                                            startTime: a.startTime
                                                         }
-                                                    }(e.music),
-                                                    textOverlays: void 0 === e.textOverlays ? void 0 : null === e.textOverlays ? null : e.textOverlays.map(ts),
-                                                    textToSpeech: void 0 === e.textToSpeech ? void 0 : null === e.textToSpeech ? null : e.textToSpeech.map(tu),
-                                                    contentLanguage: e.contentLanguage
+                                                    }(a.music),
+                                                    textOverlays: void 0 === a.textOverlays ? void 0 : null === a.textOverlays ? null : a.textOverlays.map(bg),
+                                                    textToSpeech: void 0 === a.textToSpeech ? void 0 : null === a.textToSpeech ? null : a.textToSpeech.map(bh),
+                                                    contentLanguage: a.contentLanguage
                                                 }
-                                            }(e.common),
-                                            videoPost: function(e) {
-                                                if (void 0 !== e) return null === e ? null : {
-                                                    video: to(e.video),
-                                                    durationSeconds: e.durationSeconds,
-                                                    trim: tl(e.trim)
+                                            }(a.common),
+                                            videoPost: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    video: be(a.video),
+                                                    durationSeconds: a.durationSeconds,
+                                                    trim: bf(a.trim)
                                                 }
-                                            }(e.videoPost),
-                                            screenshotPost: function(e) {
-                                                if (void 0 !== e) return null === e ? null : {
-                                                    screenshot: to(e.screenshot),
-                                                    widthPixels: e.widthPixels,
-                                                    heightPixels: e.heightPixels
+                                            }(a.videoPost),
+                                            screenshotPost: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    screenshot: be(a.screenshot),
+                                                    widthPixels: a.widthPixels,
+                                                    heightPixels: a.heightPixels
                                                 }
-                                            }(e.screenshotPost),
-                                            influencerVideoPost: function(e) {
-                                                if (void 0 !== e) return null === e ? null : {
-                                                    video: to(e.video),
-                                                    durationSeconds: e.durationSeconds,
-                                                    trim: tl(e.trim)
+                                            }(a.screenshotPost),
+                                            influencerVideoPost: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    video: be(a.video),
+                                                    durationSeconds: a.durationSeconds,
+                                                    trim: bf(a.trim)
                                                 }
-                                            }(e.influencerVideoPost)
+                                            }(a.influencerVideoPost)
                                         }
-                                    }(e.postsCreatePostRequest)
-                                }, t)];
+                                    }(a.postsCreatePostRequest)
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    var t;
-                                    return null == e ? e : {
-                                        post: (0, e9.u)(e, "post") ? null == (t = e.post) ? t : {
-                                            operationId: (0, e9.u)(t, "operationId") ? t.operationId : void 0
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    var b;
+                                    return null == a ? a : {
+                                        post: (0, a7.u)(a, "post") ? null == (b = a.post) ? b : {
+                                            operationId: (0, a7.u)(b, "operationId") ? b.operationId : void 0
                                         } : void 0,
-                                        uploads: (0, e9.u)(e, "uploads") ? null === e.uploads ? null : e.uploads.map(tg) : void 0
+                                        uploads: (0, a7.u)(a, "uploads") ? null === a.uploads ? null : a.uploads.map(br) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.postsCreatePost = function() {
-                return tn(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.postsCreatePost = function() {
+                return ba(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.postsCreatePostRaw(e, t)];
+                                return [4, this.postsCreatePostRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.postsGetPostOperationStatusRaw = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return ti(this, function(r) {
-                        switch (r.label) {
+            }, b.prototype.postsGetPostOperationStatusRaw = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return bb(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.operationId || void 0 === e.operationId) throw new e9.w("operationId", "Required parameter requestParameters.operationId was null or undefined when calling postsGetPostOperationStatus.");
-                                return n = {}, i = {}, [4, this.request({
-                                    path: "/v1/operations/{operationId}".replace("{".concat("operationId", "}"), encodeURIComponent(String(e.operationId))),
+                                if (null === a.operationId || void 0 === a.operationId) throw new a7.w("operationId", "Required parameter requestParameters.operationId was null or undefined when calling postsGetPostOperationStatus.");
+                                return c = {}, d = {}, [4, this.request({
+                                    path: "/v1/operations/{operationId}".replace("{".concat("operationId", "}"), encodeURIComponent(String(a.operationId))),
                                     schemaPath: "/v1/operations/{operationId}",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: d,
+                                    query: c
+                                }, b)];
                             case 1:
-                                return a = r.sent(), [2, new e9.H(a, function(e) {
-                                    return null == e ? e : {
-                                        path: (0, e9.u)(e, "path") ? e.path : void 0,
-                                        done: (0, e9.u)(e, "done") ? e.done : void 0
+                                return e = f.sent(), [2, new a7.H(e, function(a) {
+                                    return null == a ? a : {
+                                        path: (0, a7.u)(a, "path") ? a.path : void 0,
+                                        done: (0, a7.u)(a, "done") ? a.done : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.postsGetPostOperationStatus = function(e, t) {
-                return tn(this, void 0, void 0, function() {
-                    return ti(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.postsGetPostOperationStatus = function(a, b) {
+                return ba(this, void 0, void 0, function() {
+                    return bb(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.postsGetPostOperationStatusRaw(e, t)];
+                                return [4, this.postsGetPostOperationStatusRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t
-        }(e9._),
-        tz = e9._;
+            }, b
+        }(a7._),
+        bM = a7._;
 
-    function tV() {
-        return null !== tz && tz.apply(this, arguments) || this
+    function bN() {
+        return null !== bM && bM.apply(this, arguments) || this
     }
-    tt(tV, tz), tV.prototype.testSeedCreatePostAssetRaw = function(e, t) {
-        return tn(this, void 0, void 0, function() {
-            var n, i, a;
-            return ti(this, function(r) {
-                switch (r.label) {
+    a9(bN, bM), bN.prototype.testSeedCreatePostAssetRaw = function(a, b) {
+        return ba(this, void 0, void 0, function() {
+            var c, d, e;
+            return bb(this, function(f) {
+                switch (f.label) {
                     case 0:
-                        return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                        return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                             path: "/v2/moments/test/create-post-asset",
                             schemaPath: "/v2/moments/test/create-post-asset",
                             method: "POST",
-                            headers: i,
-                            query: n,
-                            body: function(e) {
-                                if (void 0 !== e) return null === e ? null : {
-                                    videoAssetId: e.videoAssetId,
-                                    imageAssetId: e.imageAssetId,
-                                    musicAssetId: e.musicAssetId,
-                                    caption: e.caption,
-                                    origin: e.origin,
-                                    durationSeconds: e.durationSeconds,
-                                    creatorUserId: e.creatorUserId,
-                                    experienceUniverseId: e.experienceUniverseId,
-                                    experiencePlaceId: e.experiencePlaceId
+                            headers: d,
+                            query: c,
+                            body: function(a) {
+                                if (void 0 !== a) return null === a ? null : {
+                                    videoAssetId: a.videoAssetId,
+                                    imageAssetId: a.imageAssetId,
+                                    musicAssetId: a.musicAssetId,
+                                    caption: a.caption,
+                                    origin: a.origin,
+                                    durationSeconds: a.durationSeconds,
+                                    creatorUserId: a.creatorUserId,
+                                    experienceUniverseId: a.experienceUniverseId,
+                                    experiencePlaceId: a.experiencePlaceId
                                 }
-                            }(e.testSeedCreatePostAssetRequest)
-                        }, t)];
+                            }(a.testSeedCreatePostAssetRequest)
+                        }, b)];
                     case 1:
-                        return a = r.sent(), [2, new e9.V(a)]
+                        return e = f.sent(), [2, new a7.V(e)]
                 }
             })
         })
-    }, tV.prototype.testSeedCreatePostAsset = function() {
-        return tn(this, arguments, void 0, function(e, t) {
-            return void 0 === e && (e = {}), ti(this, function(n) {
-                switch (n.label) {
+    }, bN.prototype.testSeedCreatePostAsset = function() {
+        return ba(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bb(this, function(c) {
+                switch (c.label) {
                     case 0:
-                        return [4, this.testSeedCreatePostAssetRaw(e, t)];
+                        return [4, this.testSeedCreatePostAssetRaw(a, b)];
                     case 1:
-                        return n.sent(), [2]
+                        return c.sent(), [2]
                 }
             })
         })
-    }, tV.prototype.testSeedInspectPostRaw = function(e, t) {
-        return tn(this, void 0, void 0, function() {
-            var n, i, a;
-            return ti(this, function(r) {
-                switch (r.label) {
+    }, bN.prototype.testSeedInspectPostRaw = function(a, b) {
+        return ba(this, void 0, void 0, function() {
+            var c, d, e;
+            return bb(this, function(f) {
+                switch (f.label) {
                     case 0:
-                        return n = {}, void 0 !== e.id && (n.id = e.id), void 0 !== e.type && (n.type = e.type), i = {}, [4, this.request({
+                        return c = {}, void 0 !== a.id && (c.id = a.id), void 0 !== a.type && (c.type = a.type), d = {}, [4, this.request({
                             path: "/v2/moments/test/inspect-post",
                             schemaPath: "/v2/moments/test/inspect-post",
                             method: "GET",
-                            headers: i,
-                            query: n
-                        }, t)];
+                            headers: d,
+                            query: c
+                        }, b)];
                     case 1:
-                        return a = r.sent(), [2, new e9.V(a)]
+                        return e = f.sent(), [2, new a7.V(e)]
                 }
             })
         })
-    }, tV.prototype.testSeedInspectPost = function() {
-        return tn(this, arguments, void 0, function(e, t) {
-            return void 0 === e && (e = {}), ti(this, function(n) {
-                switch (n.label) {
+    }, bN.prototype.testSeedInspectPost = function() {
+        return ba(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bb(this, function(c) {
+                switch (c.label) {
                     case 0:
-                        return [4, this.testSeedInspectPostRaw(e, t)];
+                        return [4, this.testSeedInspectPostRaw(a, b)];
                     case 1:
-                        return n.sent(), [2]
+                        return c.sent(), [2]
                 }
             })
         })
-    }, tV.prototype.testSeedListUserMomentsRaw = function(e) {
-        return tn(this, void 0, void 0, function() {
-            var t, n, i;
-            return ti(this, function(a) {
-                switch (a.label) {
+    }, bN.prototype.testSeedListUserMomentsRaw = function(a) {
+        return ba(this, void 0, void 0, function() {
+            var b, c, d;
+            return bb(this, function(e) {
+                switch (e.label) {
                     case 0:
-                        return t = {}, n = {}, [4, this.request({
+                        return b = {}, c = {}, [4, this.request({
                             path: "/v2/moments/test/list-user-moments",
                             schemaPath: "/v2/moments/test/list-user-moments",
                             method: "GET",
-                            headers: n,
-                            query: t
-                        }, e)];
+                            headers: c,
+                            query: b
+                        }, a)];
                     case 1:
-                        return i = a.sent(), [2, new e9.V(i)]
+                        return d = e.sent(), [2, new a7.V(d)]
                 }
             })
         })
-    }, tV.prototype.testSeedListUserMoments = function(e) {
-        return tn(this, void 0, void 0, function() {
-            return ti(this, function(t) {
-                switch (t.label) {
+    }, bN.prototype.testSeedListUserMoments = function(a) {
+        return ba(this, void 0, void 0, function() {
+            return bb(this, function(b) {
+                switch (b.label) {
                     case 0:
-                        return [4, this.testSeedListUserMomentsRaw(e)];
+                        return [4, this.testSeedListUserMomentsRaw(a)];
                     case 1:
-                        return t.sent(), [2]
+                        return b.sent(), [2]
                 }
             })
         })
-    }, tV.prototype.testSeedMomentToPostRaw = function(e, t) {
-        return tn(this, void 0, void 0, function() {
-            var n, i, a;
-            return ti(this, function(r) {
-                switch (r.label) {
+    }, bN.prototype.testSeedMomentToPostRaw = function(a, b) {
+        return ba(this, void 0, void 0, function() {
+            var c, d, e;
+            return bb(this, function(f) {
+                switch (f.label) {
                     case 0:
-                        return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                        return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                             path: "/v2/moments/test/moment-to-post",
                             schemaPath: "/v2/moments/test/moment-to-post",
                             method: "POST",
-                            headers: i,
-                            query: n,
-                            body: function(e) {
-                                if (void 0 !== e) return null === e ? null : {
-                                    type: e.type,
-                                    id: e.id,
-                                    targetUserId: e.targetUserId
+                            headers: d,
+                            query: c,
+                            body: function(a) {
+                                if (void 0 !== a) return null === a ? null : {
+                                    type: a.type,
+                                    id: a.id,
+                                    targetUserId: a.targetUserId
                                 }
-                            }(e.testSeedMomentToPostRequest)
-                        }, t)];
+                            }(a.testSeedMomentToPostRequest)
+                        }, b)];
                     case 1:
-                        return a = r.sent(), [2, new e9.V(a)]
+                        return e = f.sent(), [2, new a7.V(e)]
                 }
             })
         })
-    }, tV.prototype.testSeedMomentToPost = function() {
-        return tn(this, arguments, void 0, function(e, t) {
-            return void 0 === e && (e = {}), ti(this, function(n) {
-                switch (n.label) {
+    }, bN.prototype.testSeedMomentToPost = function() {
+        return ba(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bb(this, function(c) {
+                switch (c.label) {
                     case 0:
-                        return [4, this.testSeedMomentToPostRaw(e, t)];
+                        return [4, this.testSeedMomentToPostRaw(a, b)];
                     case 1:
-                        return n.sent(), [2]
+                        return c.sent(), [2]
                 }
             })
         })
-    }, tV.prototype.testSeedSeedBatchRaw = function(e, t) {
-        return tn(this, void 0, void 0, function() {
-            var n, i, a;
-            return ti(this, function(r) {
-                switch (r.label) {
+    }, bN.prototype.testSeedSeedBatchRaw = function(a, b) {
+        return ba(this, void 0, void 0, function() {
+            var c, d, e;
+            return bb(this, function(f) {
+                switch (f.label) {
                     case 0:
-                        return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                        return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                             path: "/v2/moments/test/seed-batch",
                             schemaPath: "/v2/moments/test/seed-batch",
                             method: "POST",
-                            headers: i,
-                            query: n,
-                            body: function(e) {
-                                if (void 0 !== e) return null === e ? null : {
-                                    count: e.count,
-                                    captureType: e.captureType
+                            headers: d,
+                            query: c,
+                            body: function(a) {
+                                if (void 0 !== a) return null === a ? null : {
+                                    count: a.count,
+                                    captureType: a.captureType
                                 }
-                            }(e.testSeedSeedBatchRequest)
-                        }, t)];
+                            }(a.testSeedSeedBatchRequest)
+                        }, b)];
                     case 1:
-                        return a = r.sent(), [2, new e9.V(a)]
+                        return e = f.sent(), [2, new a7.V(e)]
                 }
             })
         })
-    }, tV.prototype.testSeedSeedBatch = function() {
-        return tn(this, arguments, void 0, function(e, t) {
-            return void 0 === e && (e = {}), ti(this, function(n) {
-                switch (n.label) {
+    }, bN.prototype.testSeedSeedBatch = function() {
+        return ba(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bb(this, function(c) {
+                switch (c.label) {
                     case 0:
-                        return [4, this.testSeedSeedBatchRaw(e, t)];
+                        return [4, this.testSeedSeedBatchRaw(a, b)];
                     case 1:
-                        return n.sent(), [2]
+                        return c.sent(), [2]
                 }
             })
         })
-    }, tV.prototype.testSeedSeedMomentRaw = function(e, t) {
-        return tn(this, void 0, void 0, function() {
-            var n, i, a;
-            return ti(this, function(r) {
-                switch (r.label) {
+    }, bN.prototype.testSeedSeedMomentRaw = function(a, b) {
+        return ba(this, void 0, void 0, function() {
+            var c, d, e;
+            return bb(this, function(f) {
+                switch (f.label) {
                     case 0:
-                        return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                        return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                             path: "/v2/moments/test/seed",
                             schemaPath: "/v2/moments/test/seed",
                             method: "POST",
-                            headers: i,
-                            query: n,
-                            body: function(e) {
-                                if (void 0 !== e) return null === e ? null : {
-                                    momentId: e.momentId,
-                                    assetId: e.assetId,
-                                    captureType: e.captureType
+                            headers: d,
+                            query: c,
+                            body: function(a) {
+                                if (void 0 !== a) return null === a ? null : {
+                                    momentId: a.momentId,
+                                    assetId: a.assetId,
+                                    captureType: a.captureType
                                 }
-                            }(e.testSeedSeedMomentRequest)
-                        }, t)];
+                            }(a.testSeedSeedMomentRequest)
+                        }, b)];
                     case 1:
-                        return a = r.sent(), [2, new e9.V(a)]
+                        return e = f.sent(), [2, new a7.V(e)]
                 }
             })
         })
-    }, tV.prototype.testSeedSeedMoment = function() {
-        return tn(this, arguments, void 0, function(e, t) {
-            return void 0 === e && (e = {}), ti(this, function(n) {
-                switch (n.label) {
+    }, bN.prototype.testSeedSeedMoment = function() {
+        return ba(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bb(this, function(c) {
+                switch (c.label) {
                     case 0:
-                        return [4, this.testSeedSeedMomentRaw(e, t)];
+                        return [4, this.testSeedSeedMomentRaw(a, b)];
                     case 1:
-                        return n.sent(), [2]
+                        return c.sent(), [2]
                 }
             })
         })
-    }, tV.prototype.testSeedWirePostRaw = function(e, t) {
-        return tn(this, void 0, void 0, function() {
-            var n, i, a;
-            return ti(this, function(r) {
-                switch (r.label) {
+    }, bN.prototype.testSeedWirePostRaw = function(a, b) {
+        return ba(this, void 0, void 0, function() {
+            var c, d, e;
+            return bb(this, function(f) {
+                switch (f.label) {
                     case 0:
-                        return n = {}, (i = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                        return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                             path: "/v2/moments/test/wire-post",
                             schemaPath: "/v2/moments/test/wire-post",
                             method: "POST",
-                            headers: i,
-                            query: n,
-                            body: function(e) {
-                                if (void 0 !== e) return null === e ? null : {
-                                    postAssetId: e.postAssetId,
-                                    creatorUserId: e.creatorUserId,
-                                    captureType: e.captureType
+                            headers: d,
+                            query: c,
+                            body: function(a) {
+                                if (void 0 !== a) return null === a ? null : {
+                                    postAssetId: a.postAssetId,
+                                    creatorUserId: a.creatorUserId,
+                                    captureType: a.captureType
                                 }
-                            }(e.testSeedWirePostRequest)
-                        }, t)];
+                            }(a.testSeedWirePostRequest)
+                        }, b)];
                     case 1:
-                        return a = r.sent(), [2, new e9.V(a)]
+                        return e = f.sent(), [2, new a7.V(e)]
                 }
             })
         })
-    }, tV.prototype.testSeedWirePost = function() {
-        return tn(this, arguments, void 0, function(e, t) {
-            return void 0 === e && (e = {}), ti(this, function(n) {
-                switch (n.label) {
+    }, bN.prototype.testSeedWirePost = function() {
+        return ba(this, arguments, void 0, function(a, b) {
+            return void 0 === a && (a = {}), bb(this, function(c) {
+                switch (c.label) {
                     case 0:
-                        return [4, this.testSeedWirePostRaw(e, t)];
+                        return [4, this.testSeedWirePostRaw(a, b)];
                     case 1:
-                        return n.sent(), [2]
+                        return c.sent(), [2]
                 }
             })
         })
     };
-    var tF = e.i(272593);
-    let tG = (0, tF.f)("content-captures-api", "bedev2"),
-        tB = new t_(tG),
-        tK = new tD(tG),
-        tH = new tq(tG),
-        tW = Object.assign(tB, {
-            momentsGetUsersMoments: e => tK.momentsGetUsersMoments(e),
-            momentsDeleteMoment: e => tK.momentsDeleteMoment(e),
-            momentsDeleteMomentByFeedItem: e => tK.momentsDeleteMomentByFeedItem(e),
-            postsCreatePost: e => tH.postsCreatePost(e),
-            postsCompletePost: e => tH.postsCompletePost(e)
+    var bO = a.i(272593);
+    let bP = (0, bO.f)("content-captures-api", "bedev2"),
+        bQ = new bJ(bP),
+        bR = new bK(bP),
+        bS = new bL(bP),
+        bT = Object.assign(bQ, {
+            momentsGetUsersMoments: a => bR.momentsGetUsersMoments(a),
+            momentsDeleteMoment: a => bR.momentsDeleteMoment(a),
+            momentsDeleteMomentByFeedItem: a => bR.momentsDeleteMomentByFeedItem(a),
+            postsCreatePost: a => bS.postsCreatePost(a),
+            postsCompletePost: a => bS.postsCompletePost(a)
         });
-    var tX = e.i(773057),
-        tY = e.i(227987),
-        tJ = e.i(889311),
-        tZ = e.i(215955),
-        tQ = ((t = {}).ListMoments = "listMoments", t.FetchNextPage = "fetchNextPage", t.UploadVideo = "uploadVideo", t.ValidateVideo = "validateVideo", t.PersistLocalVideo = "persistLocalVideo", t.PublishMoment = "publishMoment", t.DeleteMoment = "deleteMoment", t.ResolveExperience = "resolveExperience", t.LoadLocalVideoMedia = "loadLocalVideoMedia", t.EnrichExperienceNames = "enrichExperienceNames", t.CopyShareLink = "copyShareLink", t.ListViolations = "listViolations", t);
-    let t$ = (e, t) => {
-            let n;
-            return null != t.momentId && (e.momentId = t.momentId), null != t.feedItemId && (e.feedItemId = t.feedItemId), null != t.draftId && (e.draftId = t.draftId), null != t.experienceId && (e.experienceId = String(t.experienceId)), null != t.placeId && (e.placeId = String(t.placeId)), null != t.fileCount && (e.fileCount = String(t.fileCount)), null != t.fileSize && (e.fileSize = String(t.fileSize)), null != t.fileType && t.fileType.length > 0 && (e.fileType = t.fileType), null != t.locale && t.locale.length > 0 && (e.locale = t.locale), null != t.inputValue && t.inputValue.length > 0 && (e.inputValue = (n = t.inputValue).length <= 200 ? n : n.slice(0, 200)), null != t.idType && (e.idType = t.idType), null != t.matchedId && (e.matchedId = String(t.matchedId)), null != t.isAmbiguousId && (e.isAmbiguousId = String(t.isAmbiguousId)), null != t.userId && (e.userId = String(t.userId)), null != t.pageCount && (e.pageCount = String(t.pageCount)), null != t.momentCount && (e.momentCount = String(t.momentCount)), null != t.persistedVideoCount && (e.persistedVideoCount = String(t.persistedVideoCount)), null != t.isLocalMoment && (e.isLocalMoment = String(t.isLocalMoment)), null != t.universeIdCount && (e.universeIdCount = String(t.universeIdCount)), e
+    var bU = a.i(773057),
+        bV = a.i(227987),
+        bW = a.i(889311),
+        bX = a.i(215955),
+        bY = ((b = {}).ListMoments = "listMoments", b.FetchNextPage = "fetchNextPage", b.UploadVideo = "uploadVideo", b.ValidateVideo = "validateVideo", b.PersistLocalVideo = "persistLocalVideo", b.PublishMoment = "publishMoment", b.DeleteMoment = "deleteMoment", b.ResolveExperience = "resolveExperience", b.LoadLocalVideoMedia = "loadLocalVideoMedia", b.EnrichExperienceNames = "enrichExperienceNames", b.CopyShareLink = "copyShareLink", b.ListViolations = "listViolations", b);
+    let bZ = (a, b) => {
+            let c;
+            return null != b.momentId && (a.momentId = b.momentId), null != b.feedItemId && (a.feedItemId = b.feedItemId), null != b.draftId && (a.draftId = b.draftId), null != b.experienceId && (a.experienceId = String(b.experienceId)), null != b.placeId && (a.placeId = String(b.placeId)), null != b.fileCount && (a.fileCount = String(b.fileCount)), null != b.fileSize && (a.fileSize = String(b.fileSize)), null != b.fileType && b.fileType.length > 0 && (a.fileType = b.fileType), null != b.locale && b.locale.length > 0 && (a.locale = b.locale), null != b.inputValue && b.inputValue.length > 0 && (a.inputValue = (c = b.inputValue).length <= 200 ? c : c.slice(0, 200)), null != b.idType && (a.idType = b.idType), null != b.matchedId && (a.matchedId = String(b.matchedId)), null != b.isAmbiguousId && (a.isAmbiguousId = String(b.isAmbiguousId)), null != b.userId && (a.userId = String(b.userId)), null != b.pageCount && (a.pageCount = String(b.pageCount)), null != b.momentCount && (a.momentCount = String(b.momentCount)), null != b.persistedVideoCount && (a.persistedVideoCount = String(b.persistedVideoCount)), null != b.isLocalMoment && (a.isLocalMoment = String(b.isLocalMoment)), null != b.universeIdCount && (a.universeIdCount = String(b.universeIdCount)), a
         },
-        t0 = async (e, t) => {
-            var n;
-            let i = await (0, tY.f)(e),
-                a = e instanceof Error ? e.message : "string" == typeof e ? e : "Unknown error";
-            return i ? {
-                reason: null != (n = null != t ? t : i.message) ? n : a,
-                httpStatus: i.status,
-                errorCode: i.code
-            } : {
-                reason: null != t ? t : a
-            }
-        }, t1 = function(e, t) {
-            let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
+        b$ = function(a, b) {
+            let c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
             return {
-                eventName: tJ.f.MomentsCreationsError,
-                parameters: t$({
-                    operation: e,
-                    reason: t.reason,
-                    ...null != t.httpStatus ? {
-                        httpStatus: String(t.httpStatus)
+                eventName: bW.f.MomentsCreationsError,
+                parameters: bZ({
+                    operation: a,
+                    reason: b.reason,
+                    ...null != b.httpStatus ? {
+                        httpStatus: String(b.httpStatus)
                     } : {},
-                    ...null != t.errorCode ? {
-                        errorCode: String(t.errorCode)
+                    ...null != b.errorCode ? {
+                        errorCode: String(b.errorCode)
                     } : {}
-                }, n)
+                }, c)
             }
-        }, t2 = async function(e, t) {
-            let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : tZ.f,
-                a = await t0(t, n.reason);
-            i.logErrorEvent(t1(e, a, n))
-        }, t4 = function(e, t) {
-            let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : tZ.f;
-            t2(e, t, n, i)
-        }, t5 = function(e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+        },
+        b_ = async function(a, b) {
+            let c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
+                d = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : bX.f,
+                e = await (async (a, b) => {
+                    var c;
+                    let d = await (0, bV.f)(a),
+                        e = a instanceof Error ? a.message : "string" == typeof a ? a : "Unknown error";
+                    return d ? {
+                        reason: null != (c = null != b ? b : d.message) ? c : e,
+                        httpStatus: d.status,
+                        errorCode: d.code
+                    } : {
+                        reason: null != b ? b : e
+                    }
+                })(b, c.reason);
+            d.logErrorEvent(b$(a, e, c))
+        }, b0 = function(a, b) {
+            let c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
+                d = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : bX.f;
+            b_(a, b, c, d)
+        }, b1 = function(a) {
+            let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
             return {
-                eventName: tJ.f.MomentsCreationsAttempt,
-                parameters: t$({
-                    operation: e
-                }, t)
+                eventName: bW.f.MomentsCreationsAttempt,
+                parameters: bZ({
+                    operation: a
+                }, b)
             }
-        }, t8 = function(e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+        }, b2 = function(a) {
+            let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
             return {
-                eventName: tJ.f.MomentsCreationsSuccess,
-                parameters: t$({
-                    operation: e
-                }, t)
+                eventName: bW.f.MomentsCreationsSuccess,
+                parameters: bZ({
+                    operation: a
+                }, b)
             }
-        }, t3 = function(e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : tZ.f;
-            n.logClickEvent(t5(e, t))
-        }, t7 = function(e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : tZ.f;
-            n.logImpressionEvent(t8(e, t))
+        }, b3 = function(a) {
+            let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+                c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : bX.f;
+            c.logClickEvent(b1(a, b))
+        }, b4 = function(a) {
+            let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+                c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : bX.f;
+            c.logImpressionEvent(b2(a, b))
         };
-    var t6 = e.i(773595);
-    let t9 = t6.W,
-        ne = new Set(t9),
-        nt = e => {
-            let t = e === f.v.SimplifiedChineseJV ? f.v.SimplifiedChinese : e;
-            return null != t && ne.has(t) ? t : f.v.English
+    var b5 = a.i(773595);
+    let b6 = b5.W,
+        b7 = new Set(b6),
+        b8 = a => {
+            let b = a === o.v.SimplifiedChineseJV ? o.v.SimplifiedChinese : a;
+            return null != b && b7.has(b) ? b : o.v.English
         },
-        nn = e => null != e ? (0, f.t)(e) : "-",
-        ni = {
-            active: eM,
-            captionedassetmoment: eM,
-            live: eM,
-            moderated: eP,
-            pending: eE,
-            published: eM
+        b9 = a => null != a ? (0, o.t)(a) : "-",
+        ca = {
+            active: aE,
+            captionedassetmoment: aE,
+            live: aE,
+            moderated: aH,
+            pending: aF,
+            published: aE
         },
-        na = new Date(0).toISOString(),
-        nr = function(e) {
-            var t, n, i, a, r, o, l, s;
-            let u = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-                d = null != (t = e.id) ? t : void 0,
-                c = null != (n = e.feedItemId) ? n : void 0,
-                m = u ? c : d;
+        cb = new Date(0).toISOString(),
+        cc = function(a) {
+            var b, c, d, e, f, g, h, i;
+            let j = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
+                k = null != (b = a.id) ? b : void 0,
+                l = null != (c = a.feedItemId) ? c : void 0,
+                m = j ? l : k;
             if (null == m || "" === m) return null;
-            let p = null != (i = null == (r = e.type) ? void 0 : r.toLowerCase()) ? i : "";
-            if ("draft" === p || p.includes("draft")) return null;
-            let f = e.captionedAssetMoment,
-                h = (e => {
-                    if (!e) return eM;
-                    let t = ni[e.toLowerCase()];
-                    if (t) return t;
-                    let n = e.toLowerCase();
-                    return n.includes("pending") ? eE : (n.includes("active") || n.includes("publish") || n.includes("live"), eM)
-                })(e.type);
-            if (h === eM && (null == f || null == (o = f.partnerUploadType) ? void 0 : o.toLowerCase()) !== "influencer") return null;
-            let v = null == (s = e.primaryCta) || null == (l = s.experienceCta) ? void 0 : l.experienceId,
-                x = (e => {
-                    if (null != e && "" !== e) return t6.D.get(e.toLowerCase())
-                })(null == f ? void 0 : f.videoContentLanguage);
+            let n = null != (d = null == (f = a.type) ? void 0 : f.toLowerCase()) ? d : "";
+            if ("draft" === n || n.includes("draft")) return null;
+            let o = a.captionedAssetMoment,
+                p = (a => {
+                    if (!a) return aE;
+                    let b = ca[a.toLowerCase()];
+                    if (b) return b;
+                    let c = a.toLowerCase();
+                    return c.includes("pending") ? aF : (c.includes("active") || c.includes("publish") || c.includes("live"), aE)
+                })(a.type);
+            if (p === aE && (null == o || null == (g = o.partnerUploadType) ? void 0 : g.toLowerCase()) !== "influencer") return null;
+            let q = null == (i = a.primaryCta) || null == (h = i.experienceCta) ? void 0 : h.experienceId,
+                r = (a => {
+                    if (null != a && "" !== a) return b5.D.get(a.toLowerCase())
+                })(null == o ? void 0 : o.videoContentLanguage);
             return {
-                momentId: d,
-                feedItemId: c,
-                assetId: null == f ? void 0 : f.assetId,
-                description: null != (a = null == f ? void 0 : f.caption) ? a : "",
+                momentId: k,
+                feedItemId: l,
+                assetId: null == o ? void 0 : o.assetId,
+                description: null != (e = null == o ? void 0 : o.caption) ? e : "",
                 experienceName: "",
-                modifiedAt: na,
-                status: h,
-                universeId: v,
-                ...null != x ? {
-                    locale: x
+                modifiedAt: cb,
+                status: p,
+                universeId: q,
+                ...null != r ? {
+                    locale: r
                 } : {}
             }
         },
-        no = function(e) {
-            var t;
-            let n = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-            return (null != (t = e.items) ? t : []).map(e => nr(e, n)).filter(e => null != e)
+        cd = function(a) {
+            var b;
+            let c = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
+            return (null != (b = a.items) ? b : []).map(a => cc(a, c)).filter(a => null != a)
         },
-        nl = async (e, t) => tW.momentsGetUsersMoments({
-            targetUserId: e,
-            paginationContext: null == t ? void 0 : t.paginationContext,
-            count: 25
-        }), ns = async e => {
-            let t = [...new Set(e.map(e => e.universeId).filter(e => null != e && e > 0))];
-            if (0 === t.length) return e;
-            try {
-                t3(tQ.EnrichExperienceNames, {
-                    universeIdCount: t.length
-                });
-                let {
-                    data: n = []
-                } = await tX.f.getUniversesDetails(t), i = new Map(n.filter(e => null != e.id && "string" == typeof e.name && e.name.length > 0).map(e => [e.id, e.name])), a = e.map(e => {
-                    var t;
-                    let n = null != e.universeId && null != (t = i.get(e.universeId)) ? t : "";
-                    return n === e.experienceName ? e : {
-                        ...e,
-                        experienceName: n
-                    }
-                });
-                return t7(tQ.EnrichExperienceNames, {
-                    universeIdCount: t.length
-                }), a
-            } catch (n) {
-                return t4(tQ.EnrichExperienceNames, n, {
-                    universeIdCount: t.length
-                }), e
-            }
-        }, nu = async function(e, t) {
-            var n, i;
-            let a = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-                r = (null == t ? void 0 : t.paginationContext) != null ? tQ.FetchNextPage : tQ.ListMoments;
-            t3(r, {
-                userId: e
+        ce = async function(a, b) {
+            var c, d;
+            let e = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
+                f = (null == b ? void 0 : b.paginationContext) != null ? bY.FetchNextPage : bY.ListMoments;
+            b3(f, {
+                userId: a
             });
-            let o = await nl(e, t),
-                l = no(o, a),
-                s = await ns(l);
-            return t7(r, {
-                userId: e,
-                pageCount: null != (n = null == t ? void 0 : t.pageNumber) ? n : 1,
-                momentCount: s.length
+            let g = await (async (a, b) => bT.momentsGetUsersMoments({
+                    targetUserId: a,
+                    paginationContext: null == b ? void 0 : b.paginationContext,
+                    count: 25
+                }))(a, b),
+                h = cd(g, e),
+                i = await (async a => {
+                    let b = [...new Set(a.map(a => a.universeId).filter(a => null != a && a > 0))];
+                    if (0 === b.length) return a;
+                    try {
+                        b3(bY.EnrichExperienceNames, {
+                            universeIdCount: b.length
+                        });
+                        let {
+                            data: c = []
+                        } = await bU.f.getUniversesDetails(b), d = new Map(c.filter(a => null != a.id && "string" == typeof a.name && a.name.length > 0).map(a => [a.id, a.name])), e = a.map(a => {
+                            var b;
+                            let c = null != a.universeId && null != (b = d.get(a.universeId)) ? b : "";
+                            return c === a.experienceName ? a : {
+                                ...a,
+                                experienceName: c
+                            }
+                        });
+                        return b4(bY.EnrichExperienceNames, {
+                            universeIdCount: b.length
+                        }), e
+                    } catch (c) {
+                        return b0(bY.EnrichExperienceNames, c, {
+                            universeIdCount: b.length
+                        }), a
+                    }
+                })(h);
+            return b4(f, {
+                userId: a,
+                pageCount: null != (c = null == b ? void 0 : b.pageNumber) ? c : 1,
+                momentCount: i.length
             }), {
-                moments: s,
-                paginationContext: null != (i = o.paginationContext) ? i : void 0
+                moments: i,
+                paginationContext: null != (d = g.paginationContext) ? d : void 0
             }
-        }, nd = async e => {
+        }, cf = async a => {
             let {
-                experienceId: t,
-                experienceName: n,
-                rootPlaceId: i,
-                locale: a,
-                onProgress: r
-            } = e;
-            for (let e = 1; e <= 10; e += 1) await new Promise(e => {
-                setTimeout(e, 100)
-            }), null == r || r(e / 10);
+                experienceId: b,
+                experienceName: c,
+                rootPlaceId: d,
+                locale: e,
+                onProgress: f
+            } = a;
+            for (let a = 1; a <= 10; a += 1) await new Promise(a => {
+                setTimeout(a, 100)
+            }), null == f || f(a / 10);
             return {
                 draftId: "u" > typeof crypto && "function" == typeof crypto.randomUUID ? crypto.randomUUID() : "moment-".concat(Date.now(), "-").concat(Math.random().toString(36).slice(2, 9)),
-                experienceId: t,
-                rootPlaceId: i,
-                experienceName: n,
+                experienceId: b,
+                rootPlaceId: d,
+                experienceName: c,
                 description: "",
                 modifiedAt: new Date().toISOString(),
-                status: ek,
-                ...null != a ? {
-                    locale: a
+                status: aG,
+                ...null != e ? {
+                    locale: e
                 } : {}
             }
         };
-    async function nc(e) {
-        let {
-            feedItemId: t,
-            momentId: n,
-            useFeedItemId: i = !1
-        } = e;
-        if (i) {
-            if (null == t || "" === t) throw Error("Moment feed item id is required before deleting");
-            await tW.momentsDeleteMomentByFeedItem({
-                feedItemId: t
-            });
-            return
-        }
-        if (null == n || "" === n) throw Error("Moment id is required before deleting");
-        await tW.momentsDeleteMoment({
-            momentId: n
-        })
-    }
-    var nm = e.i(805290),
-        np = function(e, t) {
-            return (np = Object.setPrototypeOf || ({
+    var cg = a.i(776203),
+        ch = function(a, b) {
+            return (ch = Object.setPrototypeOf || ({
                 __proto__: []
-            }) instanceof Array && function(e, t) {
-                e.__proto__ = t
-            } || function(e, t) {
-                for (var n in t) Object.prototype.hasOwnProperty.call(t, n) && (e[n] = t[n])
-            })(e, t)
+            }) instanceof Array && function(a, b) {
+                a.__proto__ = b
+            } || function(a, b) {
+                for (var c in b) Object.prototype.hasOwnProperty.call(b, c) && (a[c] = b[c])
+            })(a, b)
         },
-        nf = function() {
-            return (nf = Object.assign || function(e) {
-                for (var t, n = 1, i = arguments.length; n < i; n++)
-                    for (var a in t = arguments[n]) Object.prototype.hasOwnProperty.call(t, a) && (e[a] = t[a]);
-                return e
+        ci = function() {
+            return (ci = Object.assign || function(a) {
+                for (var b, c = 1, d = arguments.length; c < d; c++)
+                    for (var e in b = arguments[c]) Object.prototype.hasOwnProperty.call(b, e) && (a[e] = b[e]);
+                return a
             }).apply(this, arguments)
         };
 
-    function nh(e, t, n, i) {
-        return new(n || (n = Promise))(function(a, r) {
-            function o(e) {
+    function cj(a, b, c, d) {
+        return new(c || (c = Promise))(function(e, f) {
+            function g(a) {
                 try {
-                    s(i.next(e))
-                } catch (e) {
-                    r(e)
+                    i(d.next(a))
+                } catch (a) {
+                    f(a)
                 }
             }
 
-            function l(e) {
+            function h(a) {
                 try {
-                    s(i.throw(e))
-                } catch (e) {
-                    r(e)
+                    i(d.throw(a))
+                } catch (a) {
+                    f(a)
                 }
             }
 
-            function s(e) {
-                var t;
-                e.done ? a(e.value) : ((t = e.value) instanceof n ? t : new n(function(e) {
-                    e(t)
-                })).then(o, l)
+            function i(a) {
+                var b;
+                a.done ? e(a.value) : ((b = a.value) instanceof c ? b : new c(function(a) {
+                    a(b)
+                })).then(g, h)
             }
-            s((i = i.apply(e, t || [])).next())
+            i((d = d.apply(a, b || [])).next())
         })
     }
 
-    function nv(e, t) {
-        var n, i, a, r = {
+    function ck(a, b) {
+        var c, d, e, f = {
                 label: 0,
                 sent: function() {
-                    if (1 & a[0]) throw a[1];
-                    return a[1]
+                    if (1 & e[0]) throw e[1];
+                    return e[1]
                 },
                 trys: [],
                 ops: []
             },
-            o = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-        return o.next = l(0), o.throw = l(1), o.return = l(2), "function" == typeof Symbol && (o[Symbol.iterator] = function() {
+            g = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+        return g.next = h(0), g.throw = h(1), g.return = h(2), "function" == typeof Symbol && (g[Symbol.iterator] = function() {
             return this
-        }), o;
+        }), g;
 
-        function l(l) {
-            return function(s) {
-                var u = [l, s];
-                if (n) throw TypeError("Generator is already executing.");
-                for (; o && (o = 0, u[0] && (r = 0)), r;) try {
-                    if (n = 1, i && (a = 2 & u[0] ? i.return : u[0] ? i.throw || ((a = i.return) && a.call(i), 0) : i.next) && !(a = a.call(i, u[1])).done) return a;
-                    switch (i = 0, a && (u = [2 & u[0], a.value]), u[0]) {
+        function h(h) {
+            return function(i) {
+                var j = [h, i];
+                if (c) throw TypeError("Generator is already executing.");
+                for (; g && (g = 0, j[0] && (f = 0)), f;) try {
+                    if (c = 1, d && (e = 2 & j[0] ? d.return : j[0] ? d.throw || ((e = d.return) && e.call(d), 0) : d.next) && !(e = e.call(d, j[1])).done) return e;
+                    switch (d = 0, e && (j = [2 & j[0], e.value]), j[0]) {
                         case 0:
                         case 1:
-                            a = u;
+                            e = j;
                             break;
                         case 4:
-                            return r.label++, {
-                                value: u[1],
+                            return f.label++, {
+                                value: j[1],
                                 done: !1
                             };
                         case 5:
-                            r.label++, i = u[1], u = [0];
+                            f.label++, d = j[1], j = [0];
                             continue;
                         case 7:
-                            u = r.ops.pop(), r.trys.pop();
+                            j = f.ops.pop(), f.trys.pop();
                             continue;
                         default:
-                            if (!(a = (a = r.trys).length > 0 && a[a.length - 1]) && (6 === u[0] || 2 === u[0])) {
-                                r = 0;
+                            if (!(e = (e = f.trys).length > 0 && e[e.length - 1]) && (6 === j[0] || 2 === j[0])) {
+                                f = 0;
                                 continue
                             }
-                            if (3 === u[0] && (!a || u[1] > a[0] && u[1] < a[3])) {
-                                r.label = u[1];
+                            if (3 === j[0] && (!e || j[1] > e[0] && j[1] < e[3])) {
+                                f.label = j[1];
                                 break
                             }
-                            if (6 === u[0] && r.label < a[1]) {
-                                r.label = a[1], a = u;
+                            if (6 === j[0] && f.label < e[1]) {
+                                f.label = e[1], e = j;
                                 break
                             }
-                            if (a && r.label < a[2]) {
-                                r.label = a[2], r.ops.push(u);
+                            if (e && f.label < e[2]) {
+                                f.label = e[2], f.ops.push(j);
                                 break
                             }
-                            a[2] && r.ops.pop(), r.trys.pop();
+                            e[2] && f.ops.pop(), f.trys.pop();
                             continue
                     }
-                    u = t.call(e, r)
-                } catch (e) {
-                    u = [6, e], i = 0
+                    j = b.call(a, f)
+                } catch (a) {
+                    j = [6, a], d = 0
                 } finally {
-                    n = a = 0
+                    c = e = 0
                 }
-                if (5 & u[0]) throw u[1];
+                if (5 & j[0]) throw j[1];
                 return {
-                    value: u[0] ? u[1] : void 0,
+                    value: j[0] ? j[1] : void 0,
                     done: !0
                 }
             }
         }
     }
 
-    function nx(e) {
-        return e
+    function cl(a) {
+        return a
     }
     "function" == typeof SuppressedError && SuppressedError;
 
-    function ny(e) {
-        var t;
-        return null == (t = e) ? t : {
-            uid: t.uid,
-            create_time: new Date(t.create_time),
-            update_time: new Date(t.update_time),
-            name: t.name,
-            state: t.state,
-            abuse_type_keys: t.abuse_type_keys,
-            decision_time: (0, e9.u)(t, "decision_time") ? new Date(t.decision_time) : void 0,
-            message: t.message
+    function cm(a) {
+        var b;
+        return null == (b = a) ? b : {
+            uid: b.uid,
+            create_time: new Date(b.create_time),
+            update_time: new Date(b.update_time),
+            name: b.name,
+            state: b.state,
+            abuse_type_keys: b.abuse_type_keys,
+            decision_time: (0, a7.u)(b, "decision_time") ? new Date(b.decision_time) : void 0,
+            message: b.message
         }
     }
 
-    function ng(e) {
-        var t, n, i;
-        return null == (t = e) ? t : {
-            uid: t.uid,
-            create_time: new Date(t.create_time),
-            update_time: new Date(t.update_time),
-            name: t.name,
-            user: t.user,
-            content: (0, e9.u)(t, "content") ? function(e) {
-                var t, n, i, a, r, o;
-                if (null == e) return e;
-                switch (e.content_type) {
+    function cn(a) {
+        var b, c, d;
+        return null == (b = a) ? b : {
+            uid: b.uid,
+            create_time: new Date(b.create_time),
+            update_time: new Date(b.update_time),
+            name: b.name,
+            user: b.user,
+            content: (0, a7.u)(b, "content") ? function(a) {
+                var b, c, d, e, f, g;
+                if (null == a) return a;
+                switch (a.content_type) {
                     case "CONTENT_TYPE_ASSET":
-                        return nf(nf({}, null == (t = e) ? t : {
-                            content_type: t.content_type,
-                            asset_id: t.asset_id,
-                            name: t.name,
-                            display_name: (0, e9.u)(t, "display_name") ? t.display_name : void 0,
-                            description: (0, e9.u)(t, "description") ? t.description : void 0,
-                            asset_type: t.asset_type
+                        return ci(ci({}, null == (b = a) ? b : {
+                            content_type: b.content_type,
+                            asset_id: b.asset_id,
+                            name: b.name,
+                            display_name: (0, a7.u)(b, "display_name") ? b.display_name : void 0,
+                            description: (0, a7.u)(b, "description") ? b.description : void 0,
+                            asset_type: b.asset_type
                         }), {
                             content_type: "CONTENT_TYPE_ASSET"
                         });
                     case "CONTENT_TYPE_AVATAR":
-                        return nf(nf({}, null == (n = e) ? n : {
-                            content_type: n.content_type
+                        return ci(ci({}, null == (c = a) ? c : {
+                            content_type: c.content_type
                         }), {
                             content_type: "CONTENT_TYPE_AVATAR"
                         });
                     case "CONTENT_TYPE_BUNDLE":
-                        return nf(nf({}, null == (i = e) ? i : {
-                            content_type: i.content_type,
-                            bundle_id: i.bundle_id,
-                            name: i.name,
-                            display_name: (0, e9.u)(i, "display_name") ? i.display_name : void 0,
-                            description: (0, e9.u)(i, "description") ? i.description : void 0,
-                            bundle_type: i.bundle_type
+                        return ci(ci({}, null == (d = a) ? d : {
+                            content_type: d.content_type,
+                            bundle_id: d.bundle_id,
+                            name: d.name,
+                            display_name: (0, a7.u)(d, "display_name") ? d.display_name : void 0,
+                            description: (0, a7.u)(d, "description") ? d.description : void 0,
+                            bundle_type: d.bundle_type
                         }), {
                             content_type: "CONTENT_TYPE_BUNDLE"
                         });
                     case "CONTENT_TYPE_CHAT":
-                        return nf(nf({}, null == (a = e) ? a : {
-                            content_type: a.content_type,
-                            chatlines: a.chatlines,
-                            review_time: a.review_time,
-                            is_in_app_chat: a.is_in_app_chat,
-                            experience_name: (0, e9.u)(a, "experience_name") ? a.experience_name : void 0,
-                            username: a.username
+                        return ci(ci({}, null == (e = a) ? e : {
+                            content_type: e.content_type,
+                            chatlines: e.chatlines,
+                            review_time: e.review_time,
+                            is_in_app_chat: e.is_in_app_chat,
+                            experience_name: (0, a7.u)(e, "experience_name") ? e.experience_name : void 0,
+                            username: e.username
                         }), {
                             content_type: "CONTENT_TYPE_CHAT"
                         });
                     case "CONTENT_TYPE_LOOK":
-                        return nf(nf({}, null == (r = e) ? r : {
-                            content_type: r.content_type,
-                            id: r.id,
-                            name: (0, e9.u)(r, "name") ? r.name : void 0,
-                            description: (0, e9.u)(r, "description") ? r.description : void 0
+                        return ci(ci({}, null == (f = a) ? f : {
+                            content_type: f.content_type,
+                            id: f.id,
+                            name: (0, a7.u)(f, "name") ? f.name : void 0,
+                            description: (0, a7.u)(f, "description") ? f.description : void 0
                         }), {
                             content_type: "CONTENT_TYPE_LOOK"
                         });
                     case "CONTENT_TYPE_USER_PROFILE":
-                        return nf(nf({}, null == (o = e) ? o : {
-                            content_type: o.content_type
+                        return ci(ci({}, null == (g = a) ? g : {
+                            content_type: g.content_type
                         }), {
                             content_type: "CONTENT_TYPE_USER_PROFILE"
                         });
                     default:
-                        throw Error("No variant of Content exists with 'content_type=".concat(e.content_type, "'"))
+                        throw Error("No variant of Content exists with 'content_type=".concat(a.content_type, "'"))
                 }
-            }(t.content) : void 0,
-            abuse_type_keys: t.abuse_type_keys,
-            appeal_by_time: new Date(t.appeal_by_time),
-            remaining_appeal_attempts: t.remaining_appeal_attempts,
-            state: t.state,
-            appeals: t.appeals.map(ny),
-            allowed_appeal_types: t.allowed_appeal_types.map(nx),
-            evidence: (0, e9.u)(t, "evidence") ? null == (n = t.evidence) ? n : {
-                type: n.type,
-                elements: (0, e9.u)(n, "elements") ? n.elements : void 0,
-                elementsObj: (0, e9.u)(n, "elementsObj") ? n.elementsObj : void 0,
-                display_meta: null == (i = n.display_meta) ? i : {
-                    lowercase_key: (0, e9.u)(i, "lowercase_key") ? i.lowercase_key : void 0,
-                    capitalized_key: (0, e9.u)(i, "capitalized_key") ? i.capitalized_key : void 0,
-                    icon: (0, e9.u)(i, "icon") ? i.icon : void 0
+            }(b.content) : void 0,
+            abuse_type_keys: b.abuse_type_keys,
+            appeal_by_time: new Date(b.appeal_by_time),
+            remaining_appeal_attempts: b.remaining_appeal_attempts,
+            state: b.state,
+            appeals: b.appeals.map(cm),
+            allowed_appeal_types: b.allowed_appeal_types.map(cl),
+            evidence: (0, a7.u)(b, "evidence") ? null == (c = b.evidence) ? c : {
+                type: c.type,
+                elements: (0, a7.u)(c, "elements") ? c.elements : void 0,
+                elementsObj: (0, a7.u)(c, "elementsObj") ? c.elementsObj : void 0,
+                display_meta: null == (d = c.display_meta) ? d : {
+                    lowercase_key: (0, a7.u)(d, "lowercase_key") ? d.lowercase_key : void 0,
+                    capitalized_key: (0, a7.u)(d, "capitalized_key") ? d.capitalized_key : void 0,
+                    icon: (0, a7.u)(d, "icon") ? d.icon : void 0
                 }
             } : void 0,
-            user_note: (0, e9.u)(t, "user_note") ? t.user_note : void 0
+            user_note: (0, a7.u)(b, "user_note") ? b.user_note : void 0
         }
     }
-    var nb = function(e) {
-        function t() {
-            return null !== e && e.apply(this, arguments) || this
+    var co = function(a) {
+        function b() {
+            return null !== a && a.apply(this, arguments) || this
         }
-        return function(e, t) {
-            if ("function" != typeof t && null !== t) throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
+        return function(a, b) {
+            if ("function" != typeof b && null !== b) throw TypeError("Class extends value " + String(b) + " is not a constructor or null");
 
-            function n() {
-                this.constructor = e
+            function c() {
+                this.constructor = a
             }
-            np(e, t), e.prototype = null === t ? Object.create(t) : (n.prototype = t.prototype, new n)
-        }(t, e), t.prototype.listViolationsRaw = function(e, t) {
-            return nh(this, void 0, void 0, function() {
-                var n, i, a;
-                return nv(this, function(r) {
-                    switch (r.label) {
+            ch(a, b), a.prototype = null === b ? Object.create(b) : (c.prototype = b.prototype, new c)
+        }(b, a), b.prototype.listViolationsRaw = function(a, b) {
+            return cj(this, void 0, void 0, function() {
+                var c, d, e;
+                return ck(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.userId || void 0 === e.userId) throw new e9.w("userId", "Required parameter requestParameters.userId was null or undefined when calling listViolations.");
-                            return n = {}, void 0 !== e.pageSize && (n.page_size = e.pageSize), void 0 !== e.pageToken && (n.page_token = e.pageToken), i = {}, [4, this.request({
-                                path: "/v1/users/{user_id}/violations".replace("{".concat("user_id", "}"), encodeURIComponent(String(e.userId))),
+                            if (null === a.userId || void 0 === a.userId) throw new a7.w("userId", "Required parameter requestParameters.userId was null or undefined when calling listViolations.");
+                            return c = {}, void 0 !== a.pageSize && (c.page_size = a.pageSize), void 0 !== a.pageToken && (c.page_token = a.pageToken), d = {}, [4, this.request({
+                                path: "/v1/users/{user_id}/violations".replace("{".concat("user_id", "}"), encodeURIComponent(String(a.userId))),
                                 schemaPath: "/v1/users/{user_id}/violations",
                                 method: "GET",
-                                headers: i,
-                                query: n
-                            }, t)];
+                                headers: d,
+                                query: c
+                            }, b)];
                         case 1:
-                            return a = r.sent(), [2, new e9.H(a, function(e) {
-                                return null == e ? e : {
-                                    violations: e.violations.map(ng),
-                                    next_page_token: (0, e9.u)(e, "next_page_token") ? e.next_page_token : void 0
+                            return e = f.sent(), [2, new a7.H(e, function(a) {
+                                return null == a ? a : {
+                                    violations: a.violations.map(cn),
+                                    next_page_token: (0, a7.u)(a, "next_page_token") ? a.next_page_token : void 0
                                 }
                             })]
                     }
                 })
             })
-        }, t.prototype.listViolations = function(e, t) {
-            return nh(this, void 0, void 0, function() {
-                return nv(this, function(n) {
-                    switch (n.label) {
+        }, b.prototype.listViolations = function(a, b) {
+            return cj(this, void 0, void 0, function() {
+                return ck(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.listViolationsRaw(e, t)];
+                            return [4, this.listViolationsRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, t
-    }(e9._);
-    let nI = new class {
-            listViolationsRaw(e) {
-                return this.violationsApi.listViolationsRaw(e)
+        }, b
+    }(a7._);
+    let cp = new class {
+            listViolationsRaw(a) {
+                return this.violationsApi.listViolationsRaw(a)
             }
             constructor() {
-                (0, nm._)(this, "violationsApi", void 0), this.violationsApi = new nb((0, tF.f)("moderation-appeal-service", "bedev2"))
+                (0, cg._)(this, "violationsApi", void 0), this.violationsApi = new co((0, bO.f)("moderation-appeal-service", "bedev2"))
             }
         },
-        nw = e => "object" == typeof e && null !== e && !Array.isArray(e),
-        nC = function(e) {
-            for (var t = arguments.length, n = Array(t > 1 ? t - 1 : 0), i = 1; i < t; i++) n[i - 1] = arguments[i];
-            for (let t of n) {
-                let n = e[t];
-                if ("string" == typeof n && "" !== n) return n
+        cq = a => "object" == typeof a && null !== a && !Array.isArray(a),
+        cr = function(a) {
+            for (var b = arguments.length, c = Array(b > 1 ? b - 1 : 0), d = 1; d < b; d++) c[d - 1] = arguments[d];
+            for (let b of c) {
+                let c = a[b];
+                if ("string" == typeof c && "" !== c) return c
             }
         },
-        nT = function(e) {
-            for (var t = arguments.length, n = Array(t > 1 ? t - 1 : 0), i = 1; i < t; i++) n[i - 1] = arguments[i];
-            for (let t of n) {
-                let n = e[t];
-                if (nw(n)) return n
+        cs = function(a) {
+            for (var b = arguments.length, c = Array(b > 1 ? b - 1 : 0), d = 1; d < b; d++) c[d - 1] = arguments[d];
+            for (let b of c) {
+                let c = a[b];
+                if (cq(c)) return c
             }
         },
-        nj = e => {
-            var t;
-            if (!nw(e)) return !1;
-            let n = null != (t = nT(e, "evidence")) ? t : {},
-                i = nT(n, "display_meta", "displayMeta");
-            return null != i && ("Label.Type.Post" === nC(i, "capitalized_key", "capitalizedKey") || "Label.TypeLower.Post" === nC(i, "lowercase_key", "lowercaseKey"))
+        ct = a => {
+            var b;
+            if (!cq(a)) return !1;
+            let c = null != (b = cs(a, "evidence")) ? b : {},
+                d = cs(c, "display_meta", "displayMeta");
+            return null != d && ("Label.Type.Post" === cr(d, "capitalized_key", "capitalizedKey") || "Label.TypeLower.Post" === cr(d, "lowercase_key", "lowercaseKey"))
         },
-        nS = e => {
-            var t, n;
-            if (!nw(e)) return null;
-            let i = nC(e, "uid");
-            if (null == i) return null;
-            let a = null != (t = (e => {
-                    let t = nC(e, "create_time", "createTime");
-                    if (null == t) return;
-                    let n = new Date(t).getTime();
-                    return Number.isNaN(n) ? void 0 : new Date(n).toISOString()
-                })(e)) ? t : (e => {
-                    var t;
-                    let n = null == (t = nT(e, "evidence")) ? void 0 : t.elements;
-                    if (Array.isArray(n)) {
-                        for (let e of n)
-                            if (nw(e) && "Label.UploadTime" === e.labelKey && "number" == typeof e.unix && Number.isFinite(e.unix) && e.unix > 0) return new Date(1e3 * e.unix).toISOString()
+        cu = a => {
+            var b, c;
+            if (!cq(a)) return null;
+            let d = cr(a, "uid");
+            if (null == d) return null;
+            let e = null != (b = (a => {
+                    let b = cr(a, "create_time", "createTime");
+                    if (null == b) return;
+                    let c = new Date(b).getTime();
+                    return Number.isNaN(c) ? void 0 : new Date(c).toISOString()
+                })(a)) ? b : (a => {
+                    var b;
+                    let c = null == (b = cs(a, "evidence")) ? void 0 : b.elements;
+                    if (Array.isArray(c)) {
+                        for (let a of c)
+                            if (cq(a) && "Label.UploadTime" === a.labelKey && "number" == typeof a.unix && Number.isFinite(a.unix) && a.unix > 0) return new Date(1e3 * a.unix).toISOString()
                     }
-                })(e),
-                r = (e => {
-                    var t, n, i;
-                    let a = null == (t = nT(e, "evidence")) ? void 0 : t.elements;
-                    if (Array.isArray(a)) {
-                        for (let e of a)
-                            if (nw(e) && "Label.MomentDescription" === e.labelKey) {
-                                let t = null != (n = null == (i = nC(e, "text")) ? void 0 : i.trim()) ? n : "";
-                                return t.length > 0 ? t : void 0
+                })(a),
+                f = (a => {
+                    var b, c, d;
+                    let e = null == (b = cs(a, "evidence")) ? void 0 : b.elements;
+                    if (Array.isArray(e)) {
+                        for (let a of e)
+                            if (cq(a) && "Label.MomentDescription" === a.labelKey) {
+                                let b = null != (c = null == (d = cr(a, "text")) ? void 0 : d.trim()) ? c : "";
+                                return b.length > 0 ? b : void 0
                             }
                     }
-                })(e);
+                })(a);
             return {
-                uid: i,
-                abuseTypeLabelKeys: Object.values(null != (n = nT(e, "abuse_type_keys", "abuseTypeKeys")) ? n : {}).filter(e => "string" == typeof e && "" !== e),
-                ...null != a ? {
-                    uploadedAt: a
+                uid: d,
+                abuseTypeLabelKeys: Object.values(null != (c = cs(a, "abuse_type_keys", "abuseTypeKeys")) ? c : {}).filter(a => "string" == typeof a && "" !== a),
+                ...null != e ? {
+                    uploadedAt: e
                 } : {},
-                ...null != r ? {
-                    description: r
+                ...null != f ? {
+                    description: f
                 } : {}
             }
-        },
-        nM = async e => {
-            let t, n = [];
-            for (let i = 0; i < 20; i += 1) {
-                let i = await nI.listViolationsRaw({
-                        userId: String(e),
-                        pageSize: 10,
-                        pageToken: t
-                    }),
-                    a = await i.raw.json();
-                if (!nw(a)) break;
-                for (let e of Array.isArray(a.violations) ? a.violations : []) {
-                    if (!nj(e)) continue;
-                    let t = nS(e);
-                    null != t && n.push(t)
-                }
-                if (null == (t = nC(a, "next_page_token", "nextPageToken"))) break
-            }
-            return n
         };
-    var nE = e.i(11682);
-    async function nk(e) {
-        let t = URL.createObjectURL(e),
-            n = document.createElement("video");
-        try {
-            return await new Promise((e, i) => {
-                n.preload = "metadata", n.muted = !0, n.playsInline = !0, n.addEventListener("loadedmetadata", () => {
-                    let t = n.duration;
-                    !Number.isFinite(t) || t <= 0 ? i(Error("Video duration is unavailable")) : e(t)
-                }, {
-                    once: !0
-                }), n.addEventListener("error", () => {
-                    i(Error("Failed to load video duration"))
-                }, {
-                    once: !0
-                }), n.src = t
-            })
-        } finally {
-            URL.revokeObjectURL(t), n.removeAttribute("src"), n.load()
-        }
-    }
-    let nP = "influencerVideo";
-    async function nA(e) {
-        let t = nE.md5.create();
-        for (let n = 0; n < e.size; n += 5242880) {
-            let i = Math.min(n + 5242880, e.size);
-            t.update(await e.slice(n, i).arrayBuffer())
-        }
-        return t.hex()
-    }
-    async function nL(e, t) {
-        let n = [];
-        for (let [r, o] of e.entries()) {
-            var i, a;
-            let e = null != (i = o.chunkNum) ? i : r + 1;
-            if (!o.url) throw Error("Pre-signed upload URL is missing for video chunk ".concat(e));
-            let l = Number(o.contentStart),
-                s = Number(o.contentLength),
-                u = t.slice(l, l + s);
-            if (u.size !== s) throw Error("Video chunk ".concat(e, " size mismatch: expected ").concat(s, " bytes, got ").concat(u.size));
-            let d = await fetch(o.url, {
-                method: null != (a = o.httpVerb) ? a : "PUT",
-                body: u
-            });
-            if (!d.ok) throw Error("Failed to upload video chunk ".concat(e, ": ").concat(d.status, " ").concat(d.statusText));
-            let c = d.headers.get("ETag");
-            if (!c) throw Error("Missing ETag for video chunk ".concat(e));
-            n.push({
-                chunkNum: e,
-                eTag: c.replaceAll(/["']/g, "")
-            })
-        }
-        return n
-    }
-    async function nN(e) {
-        var t, n, i, a, r, o;
-        let {
-            moment: l,
-            file: s,
-            displayName: u,
-            uiLocale: d,
-            sendVideoContentLanguage: c = !0
-        } = e, m = await nk(s), p = await nA(s), f = {
-            caption: l.description,
-            ...c ? {
-                contentLanguage: (null != (o = l.locale) ? o : nt(d)).toLowerCase()
-            } : {},
-            primaryCta: {
-                experience: {
-                    universeId: l.experienceId,
-                    placeId: l.rootPlaceId
-                }
-            }
-        }, h = await tW.postsCreatePost({
-            postsCreatePostRequest: {
-                common: f,
-                influencerVideoPost: {
-                    video: {
-                        encryptedCreationContext: "",
-                        file: {
-                            contentType: "" !== s.type ? s.type : s.name.toLowerCase().endsWith(".mov") ? "video/quicktime" : "video/mp4",
-                            filesizeBytes: s.size,
-                            md5Checksum: p,
-                            chunkPlan: function(e) {
-                                let t = [];
-                                for (let n = 0; n < e; n += 5242880) t.push(Math.min(5242880, e - n));
-                                return t
-                            }(s.size)
-                        },
-                        displayName: u,
-                        description: l.description
-                    },
-                    durationSeconds: m
-                }
-            }
-        }), v = null == (i = h.post) ? void 0 : i.operationId;
-        if (null == v || "" === v) throw Error("Publish operation id is missing from the response");
-        let x = null != (t = null == (a = h.uploads) ? void 0 : a.find(e => e.role === nP)) ? t : null == (r = h.uploads) ? void 0 : r[0];
-        if (!(null == x ? void 0 : x.operationId)) throw Error("Create post response is missing the video upload target");
-        let y = null != (n = x.uploadUrls) ? n : [];
-        if (0 === y.length) throw Error("Create post response did not return any upload URLs");
-        let g = await nL(y, s);
-        return await tW.postsCompletePost({
-            postsCompletePostRequest: {
-                uploads: [{
-                    role: nP,
-                    operationId: x.operationId,
-                    parts: g
-                }]
-            }
-        }), {
-            operationId: v
-        }
-    }
-    async function nR(e) {
-        if (!e.moment.experienceId) throw Error("Moment experience is required before publishing");
-        if (0 === e.file.size) throw Error("Moment video file must not be empty");
-        return nN(e)
-    }
-    var nU = e9;
-    let nO = "/v2/get-or-create-static";
-    class n_ extends nU._ {
-        async createStaticLink(e) {
-            let t;
-            if ("" === e.feedItemId) throw Error("Moment feed item id is required before creating a share link");
-            let n = await this.request({
+    var cv = a.i(11682);
+    let cw = "influencerVideo";
+    var cx = a7;
+    let cy = "/v2/get-or-create-static";
+    class cz extends cx._ {
+        async createStaticLink(a) {
+            let b;
+            if ("" === a.feedItemId) throw Error("Moment feed item id is required before creating a share link");
+            let c = await this.request({
                     method: "POST",
-                    path: nO,
-                    schemaPath: nO,
+                    path: cy,
+                    schemaPath: cy,
                     headers: {
                         "Content-Type": "application/json"
                     },
                     body: {
                         linkType: 6,
-                        targetId: e.feedItemId,
+                        targetId: a.feedItemId,
                         customData: JSON.stringify({
-                            ...e.momentId ? {
-                                momentId: e.momentId
+                            ...a.momentId ? {
+                                momentId: a.momentId
                             } : {},
                             targetIdType: "feedItemId"
                         })
                     }
                 }),
-                i = await new nU.H(n).value();
-            if ("string" != typeof i.link || 0 === i.link.length) throw Error("Moments share-link response did not contain a link");
+                d = await new cx.H(c).value();
+            if ("string" != typeof d.link || 0 === d.link.length) throw Error("Moments share-link response did not contain a link");
             try {
-                t = new URL(i.link)
-            } catch (e) {
+                b = new URL(d.link)
+            } catch (a) {
                 throw Error("Moments share-link response contained an invalid URL")
             }
-            if ("https:" !== t.protocol && "http:" !== t.protocol) throw Error("Moments share-link response contained an invalid URL");
-            return i.link
+            if ("https:" !== b.protocol && "http:" !== b.protocol) throw Error("Moments share-link response contained an invalid URL");
+            return d.link
         }
     }
-    let nD = new n_((0, tF.f)("deeplinks", "bedev2")),
-        nq = () => {
+    let cA = new cz((0, bO.f)("deeplinks", "bedev2")),
+        cB = () => {
             let {
-                ready: e,
-                value: t
-            } = (0, p.f)(w.h);
-            return e && null != t && t
+                ready: a,
+                value: b
+            } = (0, n.f)(w.h);
+            return a && null != b && b
         },
-        nz = () => {
+        cC = () => {
             let {
-                ready: e,
-                value: t
-            } = (0, p.f)(w.M);
-            return e && null != t && t
+                ready: a,
+                value: b
+            } = (0, n.f)(w.M);
+            return a && null != b && b
         },
-        nV = e => {
-            var t, n;
-            return e.status === ek ? e.draftId : null != (t = null != (n = e.feedItemId) ? n : e.momentId) ? t : ""
+        cD = a => {
+            var b, c;
+            return a.status === aG ? a.draftId : null != (b = null != (c = a.feedItemId) ? c : a.momentId) ? b : ""
         },
-        nF = e => ["momentsCreations", e],
-        nG = function(e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-            return [...nF(e), t]
+        cE = a => ["momentsCreations", a],
+        cF = function(a) {
+            let b = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
+            return [...cE(a), b]
         },
-        nB = () => {
+        cG = () => {
             let {
-                ready: e,
-                value: t
-            } = (0, p.f)(w.q);
-            return e && null != t && t
+                ready: a,
+                value: b
+            } = (0, n.f)(w.q);
+            return a && null != b && b
         },
-        nK = () => {
-            let e, t, n, [{
-                    momentStatus: i
-                }, a] = (0, en.f)(["momentStatus"]),
-                r = (0, e5.d)(),
+        cH = () => {
+            let a, b, c, [{
+                    momentStatus: d
+                }, e] = (0, ac.f)(["momentStatus"]),
+                f = (0, a2.d)(),
                 {
-                    user: o
-                } = (0, G.f)(),
-                s = nB() ? eL : eA;
+                    user: g
+                } = (0, R.f)(),
+                i = cG() ? aJ : aI;
             return {
-                statusTab: (t = "moderated" === (e = null == i ? void 0 : Array.isArray(i) ? i[0] : i) ? eP : e, (n = s.find(e => e === t)) || ek),
-                statusTabs: s,
-                setStatusTab: (0, l.useCallback)(e => {
-                    a({
-                        momentStatus: e
-                    }), e === eM && r.invalidateQueries({
-                        queryKey: nF(null == o ? void 0 : o.id)
+                statusTab: (b = "moderated" === (a = null == d ? void 0 : Array.isArray(d) ? d[0] : d) ? aH : a, (c = i.find(a => a === b)) || aG),
+                statusTabs: i,
+                setStatusTab: (0, h.useCallback)(a => {
+                    e({
+                        momentStatus: a
+                    }), a === aE && f.invalidateQueries({
+                        queryKey: cE(null == g ? void 0 : g.id)
                     })
-                }, [r, a, null == o ? void 0 : o.id])
+                }, [f, e, null == g ? void 0 : g.id])
             }
         },
-        nH = async (e, t, n, i) => {
-            let a = {
-                draftId: t,
-                fileSize: n.size,
-                fileType: n.type
+        cI = async (a, b, c, d) => {
+            let e = {
+                draftId: b,
+                fileSize: c.size,
+                fileType: c.type
             };
-            t3(tQ.PersistLocalVideo, a);
+            b3(bY.PersistLocalVideo, e);
             try {
-                let r, o, {
-                    evictedMediaDraftIds: l
-                } = await eB(e, t, n, (r = e1(window.localStorage.getItem(ej(e))), o = new Set(i.map(e => e.draftId)), [...i, ...r.filter(e => !o.has(e.draftId))]));
-                return t7(tQ.PersistLocalVideo, a), {
+                let f, g, {
+                    evictedMediaDraftIds: h
+                } = await (async (a, b, c, d) => {
+                    let e = [],
+                        f = async () => {
+                            await (async (a, b, c) => {
+                                let d = await (async a => {
+                                        let b = URL.createObjectURL(a),
+                                            c = document.createElement("video");
+                                        try {
+                                            await new Promise((a, d) => {
+                                                c.preload = "metadata", c.muted = !0, c.playsInline = !0, c.addEventListener("loadeddata", () => {
+                                                    c.currentTime = .1
+                                                }), c.addEventListener("seeked", () => {
+                                                    a()
+                                                }, {
+                                                    once: !0
+                                                }), c.addEventListener("error", () => {
+                                                    d(Error("Failed to load video for thumbnail generation"))
+                                                }, {
+                                                    once: !0
+                                                }), c.src = b, c.load()
+                                            });
+                                            let a = document.createElement("canvas");
+                                            a.width = c.videoWidth || 1, a.height = c.videoHeight || 1;
+                                            let d = a.getContext("2d");
+                                            if (!d) throw Error("Failed to create canvas context for thumbnail generation");
+                                            return d.drawImage(c, 0, 0, a.width, a.height), await new Promise((b, c) => {
+                                                a.toBlob(a => {
+                                                    a ? b(a) : c(Error("Failed to encode video thumbnail"))
+                                                }, "image/jpeg", .82)
+                                            })
+                                        } finally {
+                                            URL.revokeObjectURL(b), c.removeAttribute("src"), c.load()
+                                        }
+                                    })(c),
+                                    e = {
+                                        momentId: b,
+                                        videoBlob: c,
+                                        thumbnailBlob: d,
+                                        fileName: c.name,
+                                        updatedAt: new Date().toISOString()
+                                    };
+                                aQ(a, b), await aO(a, "readwrite", a => a.put(e))
+                            })(a, b, c)
+                        };
+                    try {
+                        return await f(), {
+                            evictedMediaDraftIds: e
+                        }
+                    } catch (a) {
+                        if (!aS(a)) throw a
+                    }
+                    for (let c of [...d.filter(a => a.draftId !== b && !1 !== a.hasLocalVideo)].sort((a, b) => aK(a) - aK(b))) {
+                        await aT(a, [c.draftId]), e.includes(c.draftId) || e.push(c.draftId);
+                        try {
+                            return await f(), {
+                                evictedMediaDraftIds: e
+                            }
+                        } catch (a) {
+                            if (!aS(a)) throw a
+                        }
+                    }
+                    throw Error("Failed to store moment video locally")
+                })(a, b, c, (f = a_(window.localStorage.getItem(aC(a))), g = new Set(d.map(a => a.draftId)), [...d, ...f.filter(a => !g.has(a.draftId))]));
+                return b4(bY.PersistLocalVideo, e), {
                     hasLocalVideo: !0,
-                    storageEvictedMediaDraftIds: l
+                    storageEvictedMediaDraftIds: h
                 }
-            } catch (e) {
-                return t4(tQ.PersistLocalVideo, e, {
-                    draftId: t,
-                    fileSize: n.size,
-                    fileType: n.type
+            } catch (a) {
+                return b0(bY.PersistLocalVideo, a, {
+                    draftId: b,
+                    fileSize: c.size,
+                    fileType: c.type
                 }), {
                     hasLocalVideo: !1,
                     storageEvictedMediaDraftIds: []
                 }
             }
         };
-    var nW = e.i(137785);
-    let nX = (0, f.K)(e => {
+    var cJ = a.i(137785);
+    let cK = (0, o.K)(a => {
         let {
-            experience: t,
-            hideTitle: n = !1,
-            onChangeExperience: i
-        } = e, {
-            translate: a
-        } = (0, f.A)();
-        return (0, o.jsxs)("div", {
+            experience: b,
+            hideTitle: c = !1,
+            onChangeExperience: d
+        } = a, {
+            translate: e
+        } = (0, o.A)();
+        return (0, g.jsxs)("div", {
             className: "flex flex-col gap-y-xsmall width-full",
-            children: [n ? null : (0, o.jsxs)("div", {
+            children: [c ? null : (0, g.jsxs)("div", {
                 className: "flex flex-row items-center justify-between",
-                children: [(0, o.jsx)("span", {
+                children: [(0, g.jsx)("span", {
                     className: "text-body-small content-muted",
-                    children: a("CreateMomentModal.Preview.Title")
-                }), i && (0, o.jsx)(eb.f, {
+                    children: e("CreateMomentModal.Preview.Title")
+                }), d && (0, g.jsx)(ax.f, {
                     variant: "Link",
                     size: "Small",
-                    onClick: i,
-                    children: a("Action.EEChange")
+                    onClick: d,
+                    children: e("Action.EEChange")
                 })]
-            }), (0, o.jsx)("div", {
+            }), (0, g.jsx)("div", {
                 className: "padding-medium radius-medium bg-surface-200 width-full",
-                children: (0, o.jsx)(nW.f, {
+                children: (0, g.jsx)(cJ.f, {
                     disableLink: !0,
-                    target: t,
+                    target: b,
                     targetType: "Experience",
                     variant: "medium"
                 })
             })]
         })
-    }, [ei.f.Creations]);
-    var nY = e.i(151841),
-        nJ = e.i(392782);
-    let nZ = "UniverseId",
-        nQ = "PlaceId",
-        n$ = "UniverseOrPlaceId",
-        n0 = /(?:https?:\/\/)?create\.roblox\.com\/dashboard\/creations\/experiences\/(\d+)/,
-        n1 = /(?:https?:\/\/)?(?:www\.)?roblox\.com(?:\/[A-Za-z]{2}(?:-[A-Za-z0-9]{2,3})?)?\/games\/(\d+)/,
-        n2 = /^(\d+)$/,
-        n4 = [{
+    }, [ad.f.Creations]);
+    var cL = a.i(151841),
+        cM = a.i(392782);
+    let cN = "UniverseId",
+        cO = "PlaceId",
+        cP = "UniverseOrPlaceId",
+        cQ = /(?:https?:\/\/)?create\.roblox\.com\/dashboard\/creations\/experiences\/(\d+)/,
+        cR = /(?:https?:\/\/)?(?:www\.)?roblox\.com(?:\/[A-Za-z]{2}(?:-[A-Za-z0-9]{2,3})?)?\/games\/(\d+)/,
+        cS = /^(\d+)$/,
+        cT = [{
             regex: /(?:https?:\/\/)?create\.sitetest\d\.robloxlabs\.com\/dashboard\/creations\/experiences\/(\d+)/,
-            idType: nZ
+            idType: cN
         }, {
             regex: /(?:https?:\/\/)?(?:www\.)?sitetest\d\.robloxlabs\.com(?:\/[A-Za-z]{2}(?:-[A-Za-z0-9]{2,3})?)?\/games\/(\d+)/,
-            idType: nQ
+            idType: cO
         }],
-        n5 = async e => {
-            var t;
-            return null == (t = (await nJ.f.multigetPlaceDetails([e]))[0]) ? void 0 : t.universeId
-        }, n8 = async e => {
-            var t;
-            return null == (t = (await nJ.f.getDetails([e])).data) ? void 0 : t.find(t => t.id === e)
-        }, n3 = (0, f.K)(e => {
+        cU = async a => {
+            var b;
+            return null == (b = (await cM.f.multigetPlaceDetails([a]))[0]) ? void 0 : b.universeId
+        }, cV = async a => {
+            var b;
+            return null == (b = (await cM.f.getDetails([a])).data) ? void 0 : b.find(b => b.id === a)
+        }, cW = (0, o.K)(a => {
             let {
-                onExperienceResolved: t,
-                isDisabled: n = !1
-            } = e, {
-                translate: i
-            } = (0, f.A)(), {
-                ready: a,
-                value: r
-            } = (0, p.f)(w.G), [s, u] = (0, l.useState)(""), [d, c] = (0, l.useState)(!1), [m, h] = (0, l.useState)(), v = (0, l.useMemo)(() => [{
-                regex: n0,
-                idType: nZ
+                onExperienceResolved: b,
+                isDisabled: c = !1
+            } = a, {
+                translate: d
+            } = (0, o.A)(), {
+                ready: e,
+                value: f
+            } = (0, n.f)(w.G), [i, j] = (0, h.useState)(""), [k, l] = (0, h.useState)(!1), [m, p] = (0, h.useState)(), q = (0, h.useMemo)(() => [{
+                regex: cQ,
+                idType: cN
             }, {
-                regex: n1,
-                idType: nQ
-            }, ...a && null != r && r ? n4 : [], {
-                regex: n2,
-                idType: n$
-            }], [r, a]), x = (0, l.useMemo)(() => s.trim().length > 0 && v.some(e => {
+                regex: cR,
+                idType: cO
+            }, ...e && null != f && f ? cT : [], {
+                regex: cS,
+                idType: cP
+            }], [f, e]), r = (0, h.useMemo)(() => i.trim().length > 0 && q.some(a => {
                 let {
-                    regex: t
-                } = e;
-                return t.test(s.trim())
-            }), [v, s]), y = (0, l.useCallback)(async () => {
-                var e, n, a, r;
-                let o, l = s.trim(),
-                    d = v.find(e => {
+                    regex: b
+                } = a;
+                return b.test(i.trim())
+            }), [q, i]), s = (0, h.useCallback)(async () => {
+                var a, c, e, f;
+                let g, h = i.trim(),
+                    k = q.find(a => {
                         let {
-                            regex: t
-                        } = e;
-                        return t.test(l)
+                            regex: b
+                        } = a;
+                        return b.test(h)
                     });
-                if (!d) return;
-                let m = Number(null == (e = d.regex.exec(l)) ? void 0 : e[1]);
-                if (!Number.isSafeInteger(m) || m <= 0) return void h(i("Error.ExperienceNotFound"));
-                let p = {
-                    inputValue: l,
-                    idType: d.idType,
+                if (!k) return;
+                let m = Number(null == (a = k.regex.exec(h)) ? void 0 : a[1]);
+                if (!Number.isSafeInteger(m) || m <= 0) return void p(d("Error.ExperienceNotFound"));
+                let n = {
+                    inputValue: h,
+                    idType: k.idType,
                     matchedId: m
                 };
-                c(!0), h(void 0), t3(tQ.ResolveExperience, p);
+                l(!0), p(void 0), b3(bY.ResolveExperience, n);
                 try {
-                    let e, l;
-                    if (d.idType === nQ) {
-                        if (!(o = await n5(m))) {
-                            t4(tQ.ResolveExperience, "Experience not found", {
-                                ...p,
+                    let a, h;
+                    if (k.idType === cO) {
+                        if (!(g = await cU(m))) {
+                            b0(bY.ResolveExperience, "Experience not found", {
+                                ...n,
                                 placeId: m,
                                 reason: "ExperienceNotFound"
-                            }), h(i("Error.ExperienceNotFound")), c(!1);
+                            }), p(d("Error.ExperienceNotFound")), l(!1);
                             return
                         }
-                        e = await n8(o)
-                    } else if (d.idType === n$) {
-                        let [t, n] = await Promise.allSettled([n8(m), n5(m)]);
-                        if ("rejected" === t.status) throw t.reason;
-                        if (t.value) e = t.value, "fulfilled" === n.status && (l = null != n.value && n.value !== m);
+                        a = await cV(g)
+                    } else if (k.idType === cP) {
+                        let [b, c] = await Promise.allSettled([cV(m), cU(m)]);
+                        if ("rejected" === b.status) throw b.reason;
+                        if (b.value) a = b.value, "fulfilled" === c.status && (h = null != c.value && c.value !== m);
                         else {
-                            if ("rejected" === n.status) throw n.reason;
-                            (o = n.value) && o !== m && (e = await n8(o))
+                            if ("rejected" === c.status) throw c.reason;
+                            (g = c.value) && g !== m && (a = await cV(g))
                         }
-                    } else e = await n8(m);
-                    if (!(null == e ? void 0 : e.id)) {
-                        t4(tQ.ResolveExperience, "Experience not found", {
-                            ...p,
-                            experienceId: null != o ? o : m,
-                            placeId: null != o ? m : void 0,
+                    } else a = await cV(m);
+                    if (!(null == a ? void 0 : a.id)) {
+                        b0(bY.ResolveExperience, "Experience not found", {
+                            ...n,
+                            experienceId: null != g ? g : m,
+                            placeId: null != g ? m : void 0,
                             reason: "ExperienceNotFound"
-                        }), h(i("Error.ExperienceNotFound")), c(!1);
+                        }), p(d("Error.ExperienceNotFound")), l(!1);
                         return
                     }
-                    t({
-                        id: e.id,
-                        name: null != (n = e.name) ? n : void 0,
-                        description: null != (a = e.description) ? a : void 0,
-                        rootPlaceId: null != (r = e.rootPlaceId) ? r : void 0
-                    }), t7(tQ.ResolveExperience, {
-                        ...p,
-                        experienceId: e.id,
-                        placeId: e.id === o ? m : void 0,
-                        isAmbiguousId: l
-                    }), u("")
-                } catch (e) {
-                    t4(tQ.ResolveExperience, e, {
-                        ...p,
-                        experienceId: null != o ? o : d.idType !== nQ ? m : void 0,
-                        placeId: null != o || d.idType === nQ ? m : void 0
-                    }), h(i("Error.ExperienceNotFound"))
+                    b({
+                        id: a.id,
+                        name: null != (c = a.name) ? c : void 0,
+                        description: null != (e = a.description) ? e : void 0,
+                        rootPlaceId: null != (f = a.rootPlaceId) ? f : void 0
+                    }), b4(bY.ResolveExperience, {
+                        ...n,
+                        experienceId: a.id,
+                        placeId: a.id === g ? m : void 0,
+                        isAmbiguousId: h
+                    }), j("")
+                } catch (a) {
+                    b0(bY.ResolveExperience, a, {
+                        ...n,
+                        experienceId: null != g ? g : k.idType !== cO ? m : void 0,
+                        placeId: null != g || k.idType === cO ? m : void 0
+                    }), p(d("Error.ExperienceNotFound"))
                 } finally {
-                    c(!1)
+                    l(!1)
                 }
-            }, [t, v, i, s]), g = (0, l.useCallback)(e => {
-                "Enter" === e.key && x && (y(), e.preventDefault())
-            }, [x, y]);
-            return (0, o.jsxs)("div", {
+            }, [b, q, d, i]), t = (0, h.useCallback)(a => {
+                "Enter" === a.key && r && (s(), a.preventDefault())
+            }, [r, s]);
+            return (0, g.jsxs)("div", {
                 className: "flex flex-row gap-x-medium items-end width-full",
-                children: [(0, o.jsx)("div", {
+                children: [(0, g.jsx)("div", {
                     className: "grow-1 min-width-0",
-                    children: (0, o.jsx)(nY.f, {
-                        label: i("CreateMomentModal.ExperienceInput.Label"),
-                        placeholder: i("CreateMomentModal.ExperienceInput.Placeholder"),
-                        value: s,
-                        onChange: e => {
-                            u(e.target.value), h(void 0)
+                    children: (0, g.jsx)(cL.f, {
+                        label: d("CreateMomentModal.ExperienceInput.Label"),
+                        placeholder: d("CreateMomentModal.ExperienceInput.Placeholder"),
+                        value: i,
+                        onChange: a => {
+                            j(a.target.value), p(void 0)
                         },
-                        onKeyDown: g,
+                        onKeyDown: t,
                         hasError: null != m,
                         error: m,
-                        isDisabled: n || d,
+                        isDisabled: c || k,
                         size: "Medium"
                     })
-                }), (0, o.jsx)(eb.f, {
+                }), (0, g.jsx)(ax.f, {
                     variant: "Emphasis",
                     size: "Medium",
                     className: m ? "margin-bottom-[22px]" : void 0,
-                    isDisabled: !x || d,
-                    isLoading: d,
+                    isDisabled: !r || k,
+                    isLoading: k,
                     onClick: () => {
-                        y()
+                        s()
                     },
-                    children: i("Action.Add")
+                    children: d("Action.Add")
                 })]
             })
-        }, [ei.f.Creations, ei.f.Controls]);
-    var n7 = e.i(92578),
-        n6 = e.i(296699);
-    let n9 = (0, f.K)(e => {
+        }, [ad.f.Creations, ad.f.Controls]);
+    var cX = a.i(92578),
+        cY = a.i(296699);
+    let cZ = (0, o.K)(a => {
         let {
-            value: t,
-            onChange: n,
-            isDisabled: i = !1
-        } = e, {
-            translate: a
-        } = (0, f.A)(), r = a("CreateMomentModal.LanguageInput.Label"), s = a("CreateMomentModal.LanguageInput.Placeholder"), u = (0, l.useCallback)(e => {
-            ne.has(e) && n(e)
-        }, [n]);
-        return (0, o.jsx)("div", {
+            value: b,
+            onChange: c,
+            isDisabled: d = !1
+        } = a, {
+            translate: e
+        } = (0, o.A)(), f = e("CreateMomentModal.LanguageInput.Label"), i = e("CreateMomentModal.LanguageInput.Placeholder"), j = (0, h.useCallback)(a => {
+            b7.has(a) && c(a)
+        }, [c]);
+        return (0, g.jsx)("div", {
             className: "width-full",
             "data-testid": "moments-language-select",
-            children: (0, o.jsx)(n7.x, {
+            children: (0, g.jsx)(cX.x, {
                 className: "width-full [&_.content-system-alert]:text-caption-medium",
                 size: "Medium",
-                label: r,
-                ariaLabel: r,
-                placeholder: s,
-                value: t,
-                isDisabled: i,
-                onValueChange: u,
-                children: (0, o.jsx)(n6.k, {
-                    children: (0, o.jsx)(n6.T, {
-                        children: t9.map(e => (0, o.jsx)(n6.d, {
-                            value: e,
-                            title: (0, f.t)(e)
-                        }, e))
+                label: f,
+                ariaLabel: f,
+                placeholder: i,
+                value: b,
+                isDisabled: d,
+                onValueChange: j,
+                children: (0, g.jsx)(cY.k, {
+                    children: (0, g.jsx)(cY.T, {
+                        children: b6.map(a => (0, g.jsx)(cY.d, {
+                            value: a,
+                            title: (0, o.t)(a)
+                        }, a))
                     })
                 })
             })
         })
-    }, [ei.f.Creations]);
-    var ie = e.i(321211);
-    let it = ["mp4", "mov"],
-        ii = ["video/mp4", "video/quicktime"];
-    var ia = ((n = {}).FileTooBig = "FileTooBig", n.FileWrongType = "FileWrongType", n.DurationExceeded = "DurationExceeded", n.ResolutionExceeded = "ResolutionExceeded", n.MetadataUnavailable = "MetadataUnavailable", n);
-    let ir = e => {
-            var t, n;
-            let i;
-            return e.size > 0xc800000 ? "FileTooBig" : null != (i = null == (n = (t = e).name.split(".").pop()) ? void 0 : n.toLowerCase()) && it.some(e => e === i) && ("" === t.type || ii.includes(t.type)) ? null : "FileWrongType"
+    }, [ad.f.Creations]);
+    var c$ = a.i(321211);
+    let c_ = ["mp4", "mov"],
+        c0 = ["video/mp4", "video/quicktime"];
+    var c1 = ((c = {}).FileTooBig = "FileTooBig", c.FileWrongType = "FileWrongType", c.DurationExceeded = "DurationExceeded", c.ResolutionExceeded = "ResolutionExceeded", c.MetadataUnavailable = "MetadataUnavailable", c);
+    let c2 = a => {
+            var b, c;
+            let d;
+            return a.size > 0xc800000 ? "FileTooBig" : null != (d = null == (c = (b = a).name.split(".").pop()) ? void 0 : c.toLowerCase()) && c_.some(a => a === d) && ("" === b.type || c0.includes(b.type)) ? null : "FileWrongType"
         },
-        io = async e => {
+        c3 = async a => {
             try {
-                let t = await new Promise((t, n) => {
-                    let i = document.createElement("video");
-                    i.preload = "metadata", i.muted = !0, i.playsInline = !0;
-                    let a = URL.createObjectURL(e);
-                    i.addEventListener("loadedmetadata", () => {
-                        URL.revokeObjectURL(a);
-                        let e = i.duration;
-                        !Number.isFinite(e) || e <= 0 ? n(Error("Video duration is unavailable")) : t({
-                            duration: e,
-                            width: i.videoWidth,
-                            height: i.videoHeight
+                let b = await new Promise((b, c) => {
+                    let d = document.createElement("video");
+                    d.preload = "metadata", d.muted = !0, d.playsInline = !0;
+                    let e = URL.createObjectURL(a);
+                    d.addEventListener("loadedmetadata", () => {
+                        URL.revokeObjectURL(e);
+                        let a = d.duration;
+                        !Number.isFinite(a) || a <= 0 ? c(Error("Video duration is unavailable")) : b({
+                            duration: a,
+                            width: d.videoWidth,
+                            height: d.videoHeight
                         })
                     }, {
                         once: !0
-                    }), i.addEventListener("error", () => {
-                        URL.revokeObjectURL(a), n(Error("Failed to load video metadata"))
+                    }), d.addEventListener("error", () => {
+                        URL.revokeObjectURL(e), c(Error("Failed to load video metadata"))
                     }, {
                         once: !0
-                    }), i.src = a
+                    }), d.src = e
                 });
-                return (e => {
+                return (a => {
                     let {
-                        duration: t,
-                        width: n,
-                        height: i
-                    } = e;
-                    return t > 180.1 ? "DurationExceeded" : n > 4096 || i > 2160 ? "ResolutionExceeded" : null
-                })(t)
-            } catch (e) {
+                        duration: b,
+                        width: c,
+                        height: d
+                    } = a;
+                    return b > 180.1 ? "DurationExceeded" : c > 4096 || d > 2160 ? "ResolutionExceeded" : null
+                })(b)
+            } catch (a) {
                 return "MetadataUnavailable"
             }
-        }, il = async e => {
-            let t = [],
-                n = [];
-            for (let i of e) {
-                let e = ir(i);
-                if (null != e) {
-                    n.push({
-                        file: i,
-                        reason: e
-                    });
-                    continue
-                }
-                let a = await io(i);
-                if (null != a) {
-                    n.push({
-                        file: i,
-                        reason: a
-                    });
-                    continue
-                }
-                t.push(i)
-            }
-            return {
-                validFiles: t,
-                errors: n
-            }
-        }, is = it.map(e => e.toUpperCase()).join("/"), iu = (0, f.K)(e => {
+        }, c4 = c_.map(a => a.toUpperCase()).join("/"), c5 = (0, o.K)(a => {
             let {
-                hasSelectedExperience: t,
-                hasSelectedLanguage: n,
-                selectedFiles: i,
-                isUploading: a = !1,
-                onFilesChange: r,
-                onValidationErrorsChange: s
-            } = e, {
-                translate: u
-            } = (0, f.A)(), [d, c] = (0, l.useState)(!1), m = u("CreateMomentModal.DropTarget.UploadButton"), p = u("CreateMomentModal.DropTarget.NoExperienceAddedText"), h = u("CreateMomentModal.DropTarget.ExperienceAddedText"), [v, x] = (0, l.useState)(!1), y = t && n, g = t ? h : p, b = (0, l.useRef)(r), I = (0, l.useRef)(s), w = (0, l.useRef)(u);
-            b.current = r, I.current = s, w.current = u;
-            let C = (0, l.useCallback)(async e => {
-                    var t, n, i, r;
-                    if (x(!1), !y || a || d) return;
-                    let o = Array.from(null != e ? e : []);
-                    if (0 !== o.length) {
-                        null == (t = I.current) || t.call(I, []), c(!0);
+                hasSelectedExperience: b,
+                hasSelectedLanguage: c,
+                selectedFiles: d,
+                isUploading: e = !1,
+                onFilesChange: f,
+                onValidationErrorsChange: i
+            } = a, {
+                translate: j
+            } = (0, o.A)(), [k, l] = (0, h.useState)(!1), m = j("CreateMomentModal.DropTarget.UploadButton"), n = j("CreateMomentModal.DropTarget.NoExperienceAddedText"), p = j("CreateMomentModal.DropTarget.ExperienceAddedText"), [q, r] = (0, h.useState)(!1), s = b && c, t = b ? p : n, u = (0, h.useRef)(f), v = (0, h.useRef)(i), w = (0, h.useRef)(j);
+            u.current = f, v.current = i, w.current = j;
+            let x = (0, h.useCallback)(async a => {
+                    var b, c, d, f;
+                    if (r(!1), !s || e || k) return;
+                    let g = Array.from(null != a ? a : []);
+                    if (0 !== g.length) {
+                        null == (b = v.current) || b.call(v, []), l(!0);
                         try {
                             let {
-                                validFiles: e,
-                                errors: t
-                            } = await il(o);
-                            if (t.length > 0) {
-                                for (let {
-                                        file: e,
-                                        reason: n
+                                validFiles: a,
+                                errors: b
+                            } = await (async a => {
+                                let b = [],
+                                    c = [];
+                                for (let d of a) {
+                                    let a = c2(d);
+                                    if (null != a) {
+                                        c.push({
+                                            file: d,
+                                            reason: a
+                                        });
+                                        continue
                                     }
-                                    of t) t4(tQ.ValidateVideo, n, {
-                                    fileSize: e.size,
-                                    fileType: e.type,
-                                    reason: n
+                                    let e = await c3(d);
+                                    if (null != e) {
+                                        c.push({
+                                            file: d,
+                                            reason: e
+                                        });
+                                        continue
+                                    }
+                                    b.push(d)
+                                }
+                                return {
+                                    validFiles: b,
+                                    errors: c
+                                }
+                            })(g);
+                            if (b.length > 0) {
+                                for (let {
+                                        file: a,
+                                        reason: c
+                                    }
+                                    of b) b0(bY.ValidateVideo, c, {
+                                    fileSize: a.size,
+                                    fileType: a.type,
+                                    reason: c
                                 });
-                                null == (n = I.current) || n.call(I, (i = w.current, r = t.map(e => {
+                                null == (c = v.current) || c.call(v, (d = w.current, f = b.map(a => {
                                     let {
-                                        reason: t
-                                    } = e;
-                                    return t
-                                }), [...new Set(r)].map(e => ((e, t) => {
-                                    switch (t) {
-                                        case ia.FileTooBig:
-                                            return e("CreateMomentModal.Error.FileTooBigMegabytes", {
+                                        reason: b
+                                    } = a;
+                                    return b
+                                }), [...new Set(f)].map(a => ((a, b) => {
+                                    switch (b) {
+                                        case c1.FileTooBig:
+                                            return a("CreateMomentModal.Error.FileTooBigMegabytes", {
                                                 maxFileSizeMB: new Intl.NumberFormat().format(200)
                                             });
-                                        case ia.FileWrongType:
-                                            return e("CreateMomentModal.Error.FileWrongType", {
-                                                formats: is
+                                        case c1.FileWrongType:
+                                            return a("CreateMomentModal.Error.FileWrongType", {
+                                                formats: c4
                                             });
-                                        case ia.DurationExceeded:
-                                            return e("CreateMomentModal.Error.DurationExceeded", {
+                                        case c1.DurationExceeded:
+                                            return a("CreateMomentModal.Error.DurationExceeded", {
                                                 maxDurationMinutes: String(3)
                                             });
-                                        case ia.ResolutionExceeded:
-                                            return e("CreateMomentModal.Error.ResolutionExceeded", {
+                                        case c1.ResolutionExceeded:
+                                            return a("CreateMomentModal.Error.ResolutionExceeded", {
                                                 maxWidth: String(4096),
                                                 maxHeight: String(2160)
                                             });
-                                        case ia.MetadataUnavailable:
-                                            return e("CreateMomentModal.Error.MetadataUnavailable");
+                                        case c1.MetadataUnavailable:
+                                            return a("CreateMomentModal.Error.MetadataUnavailable");
                                         default:
-                                            throw Error("Unhandled Moments video reject reason: ".concat(String(t)))
+                                            throw Error("Unhandled Moments video reject reason: ".concat(String(b)))
                                     }
-                                })(i, e))))
+                                })(d, a))))
                             }
-                            e.length > 0 && b.current(e)
+                            a.length > 0 && u.current(a)
                         } finally {
-                            c(!1)
+                            l(!1)
                         }
                     }
-                }, [y, a, d]),
-                T = (0, l.useCallback)(() => {
-                    !y || a || d || x(!0)
-                }, [y, a, d]),
-                j = (0, l.useCallback)(() => {
-                    x(!1)
+                }, [s, e, k]),
+                y = (0, h.useCallback)(() => {
+                    !s || e || k || r(!0)
+                }, [s, e, k]),
+                z = (0, h.useCallback)(() => {
+                    r(!1)
                 }, []),
-                S = !y || a || d;
-            return (0, o.jsx)("div", {
+                A = !s || e || k;
+            return (0, g.jsx)("div", {
                 className: "flex flex-col gap-y-small width-full",
-                children: (0, o.jsx)(ie.f, {
+                children: (0, g.jsx)(c$.f, {
                     accept: "video/mp4,video/quicktime,.mp4,.mov",
                     multiple: !0,
                     size: 0xc800000,
-                    onChange: C,
-                    onDragActiveHandler: T,
-                    onDragLeaveHandler: j,
+                    onChange: x,
+                    onDragActiveHandler: y,
+                    onDragLeaveHandler: z,
                     className: "width-full",
-                    children: (e, t, n, r, l) => (0, o.jsxs)("div", {
+                    children: (a, b, c, f, h) => (0, g.jsxs)("div", {
                         role: "presentation",
-                        onKeyDown: t,
-                        onDrop: n,
-                        onDragOver: r,
-                        onDragLeave: l,
-                        className: "flex flex-col items-center justify-center gap-y-small padding-xlarge radius-medium stroke-standard width-full min-height-250 ".concat(v ? "bg-shift-200" : "bg-surface-100"),
-                        children: [(0, o.jsx)(eb.f, {
+                        onKeyDown: b,
+                        onDrop: c,
+                        onDragOver: f,
+                        onDragLeave: h,
+                        className: "flex flex-col items-center justify-center gap-y-small padding-xlarge radius-medium stroke-standard width-full min-height-250 ".concat(q ? "bg-shift-200" : "bg-surface-100"),
+                        children: [(0, g.jsx)(ax.f, {
                             variant: "Standard",
                             size: "Medium",
                             type: "button",
-                            icon: a || d ? void 0 : "icon-regular-arrow-up-from-line",
-                            isDisabled: S,
-                            onClick: e,
-                            children: a || d ? (0, o.jsxs)("span", {
+                            icon: e || k ? void 0 : "icon-regular-arrow-up-from-line",
+                            isDisabled: A,
+                            onClick: a,
+                            children: e || k ? (0, g.jsxs)("span", {
                                 className: "inline-flex items-center gap-xsmall",
-                                children: [(0, o.jsx)(Q.f, {
+                                children: [(0, g.jsx)($.f, {
                                     ariaLabel: m,
                                     size: "Small",
                                     variant: "Indeterminate"
                                 }), m]
                             }) : m
-                        }), (0, o.jsx)("span", {
+                        }), (0, g.jsx)("span", {
                             className: "text-body-small content-muted text-align-x-center",
-                            children: g
-                        }), i.map(e => (0, o.jsx)("span", {
+                            children: t
+                        }), d.map(a => (0, g.jsx)("span", {
                             className: "text-body-small content-muted text-align-x-center",
-                            children: e.name
-                        }, "".concat(e.name, "-").concat(e.lastModified)))]
+                            children: a.name
+                        }, "".concat(a.name, "-").concat(a.lastModified)))]
                     })
                 })
             })
-        }, [ei.f.Creations]), id = (0, f.K)(e => {
+        }, [ad.f.Creations]), c6 = (0, o.K)(a => {
             let {
-                open: t,
-                onOpenChange: n,
-                onMomentUploaded: i
-            } = e, {
-                addMoments: a
-            } = e4(), {
-                setStatusTab: r
-            } = nK(), s = nz(), {
-                translate: u
-            } = (0, f.A)(), {
-                locale: d
-            } = (0, f.z)(), c = nt(d), [m, p] = (0, l.useState)(), [h, v] = (0, l.useState)(), x = null != h ? h : c, [y, g] = (0, l.useState)([]), [b, I] = (0, l.useState)([]), w = (0, l.useRef)(0), {
-                uploadVideos: C,
-                isUploading: T
+                open: b,
+                onOpenChange: c,
+                onMomentUploaded: d
+            } = a, {
+                addMoments: e
+            } = a1(), {
+                setStatusTab: f
+            } = cH(), i = cC(), {
+                translate: j
+            } = (0, o.A)(), {
+                locale: k
+            } = (0, o.z)(), l = b8(k), [m, n] = (0, h.useState)(), [p, q] = (0, h.useState)(), r = null != p ? p : l, [s, t] = (0, h.useState)([]), [u, v] = (0, h.useState)([]), w = (0, h.useRef)(0), {
+                uploadVideos: x,
+                isUploading: y
             } = (() => {
                 let {
-                    user: e
-                } = (0, G.f)(), [t, n] = (0, l.useState)(!1), [i, a] = (0, l.useState)(0);
+                    user: a
+                } = (0, R.f)(), [b, c] = (0, h.useState)(!1), [d, e] = (0, h.useState)(0);
                 return {
-                    uploadVideo: (0, l.useCallback)(async t => {
+                    uploadVideo: (0, h.useCallback)(async b => {
                         let {
-                            experience: i,
-                            locale: r,
-                            file: o
-                        } = t, l = null == e ? void 0 : e.id;
-                        if (null == l) throw Error("Cannot upload Moments video without a signed-in user");
-                        n(!0), a(0);
+                            experience: d,
+                            locale: f,
+                            file: g
+                        } = b, h = null == a ? void 0 : a.id;
+                        if (null == h) throw Error("Cannot upload Moments video without a signed-in user");
+                        c(!0), e(0);
                         try {
-                            var s;
-                            let e = await nd({
-                                    experienceId: i.id,
-                                    experienceName: null != (s = i.name) ? s : "",
-                                    rootPlaceId: i.rootPlaceId,
-                                    ...null != r ? {
-                                        locale: r
+                            var i;
+                            let a = await cf({
+                                    experienceId: d.id,
+                                    experienceName: null != (i = d.name) ? i : "",
+                                    rootPlaceId: d.rootPlaceId,
+                                    ...null != f ? {
+                                        locale: f
                                     } : {},
-                                    file: o,
-                                    onProgress: a
+                                    file: g,
+                                    onProgress: e
                                 }),
                                 {
-                                    hasLocalVideo: t
-                                } = await nH(l, e.draftId, o, []);
+                                    hasLocalVideo: b
+                                } = await cI(h, a.draftId, g, []);
                             return {
-                                ...e,
-                                hasLocalVideo: t
+                                ...a,
+                                hasLocalVideo: b
                             }
                         } finally {
-                            n(!1), a(0)
+                            c(!1), e(0)
                         }
-                    }, [null == e ? void 0 : e.id]),
-                    uploadVideos: (0, l.useCallback)(async t => {
+                    }, [null == a ? void 0 : a.id]),
+                    uploadVideos: (0, h.useCallback)(async b => {
                         let {
-                            experience: i,
-                            locale: r,
-                            files: o
-                        } = t, l = null == e ? void 0 : e.id;
-                        if (null == l) throw Error("Cannot upload Moments video without a signed-in user");
-                        if (0 === o.length) return {
+                            experience: d,
+                            locale: f,
+                            files: g
+                        } = b, h = null == a ? void 0 : a.id;
+                        if (null == h) throw Error("Cannot upload Moments video without a signed-in user");
+                        if (0 === g.length) return {
                             moments: [],
                             storageEvictedMediaDraftIds: []
                         };
-                        n(!0), a(0);
+                        c(!0), e(0);
                         try {
-                            let e = [],
-                                t = [];
-                            for (let n of o) {
-                                var s;
-                                let o = await nd({
-                                        experienceId: i.id,
-                                        experienceName: null != (s = i.name) ? s : "",
-                                        rootPlaceId: i.rootPlaceId,
-                                        ...null != r ? {
-                                            locale: r
+                            let a = [],
+                                b = [];
+                            for (let c of g) {
+                                var i;
+                                let g = await cf({
+                                        experienceId: d.id,
+                                        experienceName: null != (i = d.name) ? i : "",
+                                        rootPlaceId: d.rootPlaceId,
+                                        ...null != f ? {
+                                            locale: f
                                         } : {},
-                                        file: n,
-                                        onProgress: a
+                                        file: c,
+                                        onProgress: e
                                     }),
                                     {
-                                        hasLocalVideo: u,
-                                        storageEvictedMediaDraftIds: d
-                                    } = await nH(l, o.draftId, n, e);
-                                t.push(...d), e.push({
-                                    ...o,
-                                    hasLocalVideo: u
+                                        hasLocalVideo: j,
+                                        storageEvictedMediaDraftIds: k
+                                    } = await cI(h, g.draftId, c, a);
+                                b.push(...k), a.push({
+                                    ...g,
+                                    hasLocalVideo: j
                                 })
                             }
                             return {
-                                moments: e,
-                                storageEvictedMediaDraftIds: [...new Set(t)]
+                                moments: a,
+                                storageEvictedMediaDraftIds: [...new Set(b)]
                             }
                         } finally {
-                            n(!1), a(0)
+                            c(!1), e(0)
                         }
-                    }, [null == e ? void 0 : e.id]),
-                    isUploading: t,
-                    uploadProgress: i
+                    }, [null == a ? void 0 : a.id]),
+                    isUploading: b,
+                    uploadProgress: d
                 }
-            })(), j = (0, l.useCallback)(() => {
-                p(void 0), v(void 0), g([]), I([])
-            }, []), S = (0, l.useCallback)(() => {
-                n(!1), j()
-            }, [n, j]), M = (0, l.useCallback)(e => {
-                p(e)
-            }, []), E = (0, l.useCallback)(e => {
-                v(e)
-            }, []), k = (0, l.useCallback)(() => {
-                w.current += 1, g([]), I([]), p(void 0)
-            }, []), P = (0, l.useCallback)(e => {
-                !T && (n(e), e || j())
-            }, [T, n, j]), A = (0, l.useCallback)(e => {
-                I(e)
-            }, []), L = (0, l.useCallback)(() => {
-                I([])
-            }, []), N = (0, l.useCallback)(async e => {
-                var t, n, o;
-                if (0 === e.length || (null == m ? void 0 : m.id) == null || s && null == x || T) return void g(e);
-                let l = w.current + 1;
-                w.current = l, g(e), t3(tQ.UploadVideo, {
+            })(), z = (0, h.useCallback)(() => {
+                n(void 0), q(void 0), t([]), v([])
+            }, []), A = (0, h.useCallback)(() => {
+                c(!1), z()
+            }, [c, z]), B = (0, h.useCallback)(a => {
+                n(a)
+            }, []), C = (0, h.useCallback)(a => {
+                q(a)
+            }, []), D = (0, h.useCallback)(() => {
+                w.current += 1, t([]), v([]), n(void 0)
+            }, []), E = (0, h.useCallback)(a => {
+                !y && (c(a), a || z())
+            }, [y, c, z]), F = (0, h.useCallback)(a => {
+                v(a)
+            }, []), G = (0, h.useCallback)(() => {
+                v([])
+            }, []), H = (0, h.useCallback)(async a => {
+                var b, c, g;
+                if (0 === a.length || (null == m ? void 0 : m.id) == null || i && null == r || y) return void t(a);
+                let h = w.current + 1;
+                w.current = h, t(a), b3(bY.UploadVideo, {
                     experienceId: m.id,
-                    fileCount: e.length,
-                    fileSize: e.reduce((e, t) => e + t.size, 0),
-                    fileType: null == (t = e[0]) ? void 0 : t.type,
-                    ...s ? {
-                        locale: x
+                    fileCount: a.length,
+                    fileSize: a.reduce((a, b) => a + b.size, 0),
+                    fileType: null == (b = a[0]) ? void 0 : b.type,
+                    ...i ? {
+                        locale: r
                     } : {}
                 });
                 try {
                     let {
-                        moments: t,
-                        storageEvictedMediaDraftIds: o
-                    } = await C({
+                        moments: b,
+                        storageEvictedMediaDraftIds: g
+                    } = await x({
                         experience: m,
-                        files: e,
-                        ...s ? {
-                            locale: x
+                        files: a,
+                        ...i ? {
+                            locale: r
                         } : {}
                     });
-                    if (w.current !== l) return;
-                    i ? t.forEach(e => {
-                        i(e)
-                    }) : a(t, {
-                        storageEvictedMediaDraftIds: o
-                    }), t7(tQ.UploadVideo, {
+                    if (w.current !== h) return;
+                    d ? b.forEach(a => {
+                        d(a)
+                    }) : e(b, {
+                        storageEvictedMediaDraftIds: g
+                    }), b4(bY.UploadVideo, {
                         experienceId: m.id,
-                        fileCount: t.length,
-                        persistedVideoCount: t.filter(e => e.hasLocalVideo).length,
-                        fileSize: e.reduce((e, t) => e + t.size, 0),
-                        fileType: null == (n = e[0]) ? void 0 : n.type,
-                        ...s ? {
-                            locale: x
+                        fileCount: b.length,
+                        persistedVideoCount: b.filter(a => a.hasLocalVideo).length,
+                        fileSize: a.reduce((a, b) => a + b.size, 0),
+                        fileType: null == (c = a[0]) ? void 0 : c.type,
+                        ...i ? {
+                            locale: r
                         } : {}
-                    }), r(ek), S()
-                } catch (t) {
-                    if (w.current !== l) return;
-                    t4(tQ.UploadVideo, t, {
+                    }), f(aG), A()
+                } catch (b) {
+                    if (w.current !== h) return;
+                    b0(bY.UploadVideo, b, {
                         experienceId: m.id,
-                        fileCount: e.length,
-                        fileSize: e.reduce((e, t) => e + t.size, 0),
-                        fileType: null == (o = e[0]) ? void 0 : o.type,
-                        ...s ? {
-                            locale: x
+                        fileCount: a.length,
+                        fileSize: a.reduce((a, b) => a + b.size, 0),
+                        fileType: null == (g = a[0]) ? void 0 : g.type,
+                        ...i ? {
+                            locale: r
                         } : {}
-                    }), g([])
+                    }), t([])
                 }
-            }, [a, S, s, T, i, m, x, r, C]), R = u("CreateMomentModal.Title"), U = b[0], O = b.length > 1 ? b.slice(1).join(" ") : void 0;
-            return (0, o.jsx)(ew.N, {
-                open: t,
-                onOpenChange: P,
+            }, [e, A, i, y, d, m, r, f, x]), I = j("CreateMomentModal.Title"), J = u[0], K = u.length > 1 ? u.slice(1).join(" ") : void 0;
+            return (0, g.jsx)(az.N, {
+                open: b,
+                onOpenChange: E,
                 size: "Large",
                 isModal: !0,
                 hasCloseAffordance: !0,
-                closeLabel: u("Action.Close"),
-                children: (0, o.jsx)(ew.d, {
+                closeLabel: j("Action.Close"),
+                children: (0, g.jsx)(az.d, {
                     className: "flex flex-col min-width-0 width-[min(720px,95vw)] !max-width-[min(720px,95vw)]",
-                    children: (0, o.jsxs)(ew.K, {
+                    children: (0, g.jsxs)(az.K, {
                         className: "flex flex-col gap-y-medium",
-                        children: [(0, o.jsx)(ew.F, {
+                        children: [(0, g.jsx)(az.F, {
                             className: "text-heading-small content-emphasis margin-none",
-                            children: R
-                        }), null != U ? (0, o.jsx)("div", {
+                            children: I
+                        }), null != J ? (0, g.jsx)("div", {
                             className: "width-full margin-top-small padding-bottom-small",
-                            children: (0, o.jsx)(eI.f, {
+                            children: (0, g.jsx)(ay.f, {
                                 className: "width-full",
                                 variant: "Feedback",
                                 severity: "Error",
                                 hasCloseAffordance: !0,
-                                onDismiss: L,
-                                closeLabel: u("Action.Close"),
+                                onDismiss: G,
+                                closeLabel: j("Action.Close"),
                                 "data-testid": "moments-video-validation-error-banner",
-                                children: (0, o.jsxs)("div", {
+                                children: (0, g.jsxs)("div", {
                                     className: "flex flex-col gap-xsmall",
-                                    children: [(0, o.jsx)("span", {
+                                    children: [(0, g.jsx)("span", {
                                         className: "text-label-medium content-emphasis",
-                                        children: U
-                                    }), null != O ? (0, o.jsx)("span", {
+                                        children: J
+                                    }), null != K ? (0, g.jsx)("span", {
                                         className: "text-body-medium content-default",
-                                        children: O
+                                        children: K
                                     }) : null]
                                 })
                             })
-                        }) : null, m ? (0, o.jsx)(nX, {
+                        }) : null, m ? (0, g.jsx)(cK, {
                             experience: m,
-                            onChangeExperience: k
-                        }) : (0, o.jsx)(n3, {
-                            onExperienceResolved: M,
-                            isDisabled: T
-                        }), s ? (0, o.jsx)(n9, {
-                            value: x,
-                            onChange: E,
-                            isDisabled: T
-                        }) : null, (0, o.jsx)(iu, {
+                            onChangeExperience: D
+                        }) : (0, g.jsx)(cW, {
+                            onExperienceResolved: B,
+                            isDisabled: y
+                        }), i ? (0, g.jsx)(cZ, {
+                            value: r,
+                            onChange: C,
+                            isDisabled: y
+                        }) : null, (0, g.jsx)(c5, {
                             hasSelectedExperience: (null == m ? void 0 : m.id) != null,
-                            hasSelectedLanguage: !s || null != x,
-                            selectedFiles: y,
-                            isUploading: T,
-                            onFilesChange: N,
-                            onValidationErrorsChange: A
+                            hasSelectedLanguage: !i || null != r,
+                            selectedFiles: s,
+                            isUploading: y,
+                            onFilesChange: H,
+                            onValidationErrorsChange: F
                         })]
                     })
                 })
             })
-        }, [ei.f.Creations, ei.f.Controls]);
+        }, [ad.f.Creations, ad.f.Controls]);
 
-    function ic() {
-        let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-        (0, eC.G)({
-            component: id,
-            props: e,
+    function c7() {
+        let a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+        (0, aA.G)({
+            component: c6,
+            props: a,
             options: {
                 mode: "standalone"
             }
         })
     }
-    let im = () => ic(),
-        ip = () => {
+    let c8 = () => c7(),
+        c9 = () => {
             let {
-                translate: e
-            } = (0, f.A)();
-            return (0, o.jsx)("div", {
+                translate: a
+            } = (0, o.A)();
+            return (0, g.jsx)("div", {
                 className: "flex max-width-full relative max-large:padding-top-[24px]",
-                children: (0, o.jsx)(eb.f, {
+                children: (0, g.jsx)(ax.f, {
                     variant: "Emphasis",
                     size: "Large",
                     type: "button",
-                    onClick: im,
-                    children: e("Action.CreateMoments")
+                    onClick: c8,
+                    children: a("Action.CreateMoments")
                 })
             })
         };
-    var ih = e.i(345187);
-    let iv = e => {
+    var da = a.i(345187);
+    let db = a => {
             let {
-                tabs: t = eA,
-                selected: n,
-                onChange: i,
-                labels: a,
-                groupLabel: r
-            } = e;
-            return (0, o.jsx)("div", {
+                tabs: b = aI,
+                selected: c,
+                onChange: d,
+                labels: e,
+                groupLabel: f
+            } = a;
+            return (0, g.jsx)("div", {
                 className: "inline-flex wrap items-center gap-small",
                 "data-testid": "moments-status-filter-pills",
                 role: "radiogroup",
-                "aria-label": r,
-                children: t.map(e => (0, o.jsx)(ih.f, {
-                    "data-testid": "moments-status-pill-".concat(e),
-                    isChecked: n === e,
+                "aria-label": f,
+                children: b.map(a => (0, g.jsx)(da.f, {
+                    "data-testid": "moments-status-pill-".concat(a),
+                    isChecked: c === a,
                     size: "Medium",
-                    text: a[e],
-                    onCheckedChange: t => {
-                        t && i(e)
+                    text: e[a],
+                    onCheckedChange: b => {
+                        b && d(a)
                     }
-                }, e))
+                }, a))
             })
         },
-        ix = () => {
+        dc = () => {
             let {
-                translate: e
-            } = (0, f.A)(), {
-                statusTab: t,
-                statusTabs: n,
-                setStatusTab: i
-            } = nK(), a = (0, l.useMemo)(() => ({
-                [eM]: e("MomentsTable.Pills.Active"),
-                [ek]: e("MomentsTable.Pills.Draft"),
-                [eP]: e("MomentsTable.Pills.Removed")
-            }), [e]);
-            return (0, o.jsx)("div", {
+                translate: a
+            } = (0, o.A)(), {
+                statusTab: b,
+                statusTabs: c,
+                setStatusTab: d
+            } = cH(), e = (0, h.useMemo)(() => ({
+                [aE]: a("MomentsTable.Pills.Active"),
+                [aG]: a("MomentsTable.Pills.Draft"),
+                [aH]: a("MomentsTable.Pills.Removed")
+            }), [a]);
+            return (0, g.jsx)("div", {
                 className: "flex max-width-full relative max-large:padding-top-[24px]",
-                children: (0, o.jsx)(iv, {
-                    groupLabel: e("MomentsTable.Header.Status"),
-                    tabs: n,
-                    labels: a,
-                    selected: t,
-                    onChange: i
+                children: (0, g.jsx)(db, {
+                    groupLabel: a("MomentsTable.Header.Status"),
+                    tabs: c,
+                    labels: e,
+                    selected: b,
+                    onChange: d
                 })
             })
         };
-    var iy = e.i(28918),
-        ig = e.i(253536),
-        ib = e.i(418564);
-    let iI = e => {
-            var t;
+    var dd = a.i(28918),
+        de = a.i(253536);
+    let df = a => {
+            var b;
             let {
-                data: n
-            } = e, {
-                translate: i
-            } = (0, f.A)(), a = (null == n ? void 0 : n.accessAllowed) === !1;
-            if (!a) return null;
-            let r = null != (t = null == n ? void 0 : n.daysToUnblock) ? t : 0,
-                l = a && -1 === r;
-            return (0, o.jsx)(ib.f, {
-                alertTitle: l ? i("Heading.PermanentlyCreationBanned") : i("Heading.TemporaryCreationBanned", {
-                    days: r.toString()
+                data: c
+            } = a, {
+                translate: d
+            } = (0, o.A)(), e = (null == c ? void 0 : c.accessAllowed) === !1;
+            if (!e) return null;
+            let f = null != (b = null == c ? void 0 : c.daysToUnblock) ? b : 0,
+                h = e && -1 === f;
+            return (0, g.jsx)(av.f, {
+                alertTitle: h ? d("Heading.PermanentlyCreationBanned") : d("Heading.TemporaryCreationBanned", {
+                    days: f.toString()
                 }),
-                alertDescription: i(l ? "Description.PermanentlyCreationBanned" : "Description.TemporaryCreationBanned"),
+                alertDescription: d(h ? "Description.PermanentlyCreationBanned" : "Description.TemporaryCreationBanned"),
                 severity: "warning",
-                externalLink: ig.P,
-                linkLabel: i("Label.MarketplacePolicy"),
+                externalLink: de.P,
+                linkLabel: d("Label.MarketplacePolicy"),
                 allowCloseDialog: !1
             })
         },
-        iw = () => {
+        dg = () => {
             let {
-                data: e,
-                isPending: t,
-                isError: n
+                data: a,
+                isPending: b,
+                isError: c
             } = (() => {
                 let {
-                    status: e,
-                    user: t
-                } = (0, G.f)(), n = "success" === e ? null == t ? void 0 : t.id : void 0;
-                return (0, e6.f)({
-                    queryKey: ["creations", "creationAccess", n],
-                    queryFn: () => iy.f.checkCreationAccess(),
-                    enabled: null != n,
+                    status: a,
+                    user: b
+                } = (0, R.f)(), c = "success" === a ? null == b ? void 0 : b.id : void 0;
+                return (0, a6.f)({
+                    queryKey: ["creations", "creationAccess", c],
+                    queryFn: () => dd.f.checkCreationAccess(),
+                    enabled: null != c,
                     staleTime: 3e5
                 })
             })();
-            return t || n && void 0 === e ? null : (0, o.jsx)(iI, {
-                data: e
+            return b || c && void 0 === a ? null : (0, g.jsx)(df, {
+                data: a
             })
         };
-    var iC = e.i(131385);
-    let iT = e => {
-        var t;
+    var dh = a.i(131385);
+    let di = a => {
+        var b;
         let {
-            showcases: n
-        } = e, {
-            translate: i
-        } = (0, f.A)(), [{
-            activeTab: a
-        }, r] = (0, en.f)(["activeTab", "filterIndex"]), {
-            l1Options: s,
-            activeL1Key: u,
-            isLoading: d
-        } = (0, iC.f)(!0), c = (0, ef.Y)(a), m = (0, ef.Z)(a), p = (0, l.useCallback)(e => {
-            e && r({
-                activeTab: (0, ef.c)(e),
+            showcases: c
+        } = a, {
+            translate: d
+        } = (0, o.A)(), [{
+            activeTab: e
+        }, f] = (0, ac.f)(["activeTab", "filterIndex"]), {
+            l1Options: i,
+            activeL1Key: j,
+            isLoading: k
+        } = (0, dh.f)(!0), l = (0, ao.Y)(e), m = (0, ao.Z)(e), n = (0, h.useCallback)(a => {
+            a && f({
+                activeTab: (0, ao.c)(a),
                 filterIndex: 0
             })
-        }, [r]), h = (0, l.useCallback)(() => {
-            r({
-                activeTab: (0, ef.c)(ef.X),
+        }, [f]), p = (0, h.useCallback)(() => {
+            f({
+                activeTab: (0, ao.c)(ao.X),
                 filterIndex: 0
             })
-        }, [r]), v = (0, l.useCallback)(() => {
-            r({
-                activeTab: (0, ef.c)(ef.w),
+        }, [f]), q = (0, h.useCallback)(() => {
+            f({
+                activeTab: (0, ao.c)(ao.w),
                 filterIndex: 0
             })
-        }, [r]), x = null != (t = null == n ? void 0 : n.isSelected) && t, y = null == n ? void 0 : n.onSelect, g = (0, l.useCallback)(() => {
-            x || null == y || y()
-        }, [x, y]), b = i("Label.Categories");
-        return !d || c || x ? (0, o.jsxs)("fieldset", {
+        }, [f]), r = null != (b = null == c ? void 0 : c.isSelected) && b, s = null == c ? void 0 : c.onSelect, t = (0, h.useCallback)(() => {
+            r || null == s || s()
+        }, [r, s]), u = d("Label.Categories");
+        return !k || l || r ? (0, g.jsxs)("fieldset", {
             className: "flex wrap items-center gap-small stroke-none margin-none padding-none [min-inline-size:auto]",
-            "aria-label": b,
-            children: [(0, o.jsx)(ih.f, {
-                text: i("Label.AllAssetTypes"),
+            "aria-label": u,
+            children: [(0, g.jsx)(da.f, {
+                text: d("Label.AllAssetTypes"),
                 size: "Medium",
                 variant: "Standard",
-                isChecked: c,
-                onCheckedChange: h
-            }), (0, o.jsx)(ih.f, {
-                text: i("Label.Avatars"),
+                isChecked: l,
+                onCheckedChange: p
+            }), (0, g.jsx)(da.f, {
+                text: d("Label.Avatars"),
                 size: "Medium",
                 variant: "Standard",
                 isChecked: m,
-                onCheckedChange: v
-            }), s.map(e => {
-                var t;
-                return (0, o.jsx)(ih.f, {
-                    text: (0, ep.s)(e, i),
+                onCheckedChange: q
+            }), i.map(a => {
+                var b;
+                return (0, g.jsx)(da.f, {
+                    text: (0, an.s)(a, d),
                     size: "Medium",
                     variant: "Standard",
-                    isChecked: e.taxonomyKey === u,
-                    onCheckedChange: () => p(e.taxonomyKey)
-                }, null != (t = e.taxonomyKey) ? t : e.nameKey)
-            }), n && (0, o.jsx)(ih.f, {
-                text: n.text,
+                    isChecked: a.taxonomyKey === j,
+                    onCheckedChange: () => n(a.taxonomyKey)
+                }, null != (b = a.taxonomyKey) ? b : a.nameKey)
+            }), c && (0, g.jsx)(da.f, {
+                text: c.text,
                 size: "Medium",
                 variant: "Standard",
-                isChecked: x,
-                onCheckedChange: g
+                isChecked: r,
+                onCheckedChange: t
             })]
         }) : null
     };
-    var ij = e.i(348558),
-        iS = e.i(100226);
-    let iM = e => {
+    var dj = a.i(348558),
+        dk = a.i(100226);
+    let dl = a => {
             let {
-                submenuItem: t,
-                isSelected: n,
-                onSelect: i
-            } = e, {
-                translate: a
-            } = (0, f.A)(), r = (0, l.useCallback)(() => {
-                n || i(t)
-            }, [n, i, t]);
-            return (0, o.jsx)(ih.f, {
-                text: a(t.nameKey),
+                submenuItem: b,
+                isSelected: c,
+                onSelect: d
+            } = a, {
+                translate: e
+            } = (0, o.A)(), f = (0, h.useCallback)(() => {
+                c || d(b)
+            }, [c, d, b]);
+            return (0, g.jsx)(da.f, {
+                text: e(b.nameKey),
                 size: "Medium",
                 variant: "Standard",
-                isChecked: n,
-                onCheckedChange: r
+                isChecked: c,
+                onCheckedChange: f
             })
         },
-        iE = e => {
+        dm = a => {
             let {
-                menuState: t,
-                onMenuStateChange: n,
-                group: i
-            } = e, {
-                translate: a
-            } = (0, f.A)(), {
-                menuItem: r,
-                submenuItem: s
-            } = t, u = (0, l.useCallback)(e => {
-                n({
-                    menuItem: r,
-                    submenuItem: e
+                menuState: b,
+                onMenuStateChange: c,
+                group: d
+            } = a, {
+                translate: e
+            } = (0, o.A)(), {
+                menuItem: f,
+                submenuItem: i
+            } = b, j = (0, h.useCallback)(a => {
+                c({
+                    menuItem: f,
+                    submenuItem: a
                 })
-            }, [r, n]), d = ((e, t) => {
-                let n = C(),
-                    i = (0, iS.f)(),
-                    a = (0, ij.f)(),
+            }, [f, c]), k = ((a, b) => {
+                let c = x(),
+                    d = (0, dk.f)(),
+                    e = (0, dj.f)(),
                     {
-                        data: r
-                    } = (0, e6.f)({
+                        data: f
+                    } = (0, a6.f)({
                         queryKey: ["avatar-items-entry-point-asset-types"],
-                        queryFn: b.X,
+                        queryFn: u.X,
                         staleTime: 3e5
                     });
-                return (0, l.useMemo)(() => {
-                    var o, l;
-                    return null != (o = null == (l = e.menuItem.submenuItems) ? void 0 : l.filter(o => I.f.isMenuItemEnabled(o, t, "Label.AvatarItems" === e.menuItem.nameKey ? null == r ? void 0 : r.has(o.type) : void 0, r, n, i, a))) ? o : []
-                }, [e.menuItem.submenuItems, e.menuItem.nameKey, t, r, n, i, a])
-            })(t, i), c = eu(I.f.getAssetType(t)), m = d.find(e => e.type === v.f.Showcase), p = (0, l.useMemo)(() => m && {
-                text: a(m.nameKey),
-                isSelected: s === m,
-                onSelect: () => u(m)
-            }, [m, s, u, a]);
-            return (0, o.jsx)("div", {
+                return (0, h.useMemo)(() => {
+                    var g, h;
+                    return null != (g = null == (h = a.menuItem.submenuItems) ? void 0 : h.filter(g => v.f.isMenuItemEnabled(g, b, "Label.AvatarItems" === a.menuItem.nameKey ? null == f ? void 0 : f.has(g.type) : void 0, f, c, d, e))) ? g : []
+                }, [a.menuItem.submenuItems, a.menuItem.nameKey, b, f, c, d, e])
+            })(b, d), l = aj(v.f.getAssetType(b)), m = k.find(a => a.type === q.f.Showcase), n = (0, h.useMemo)(() => m && {
+                text: e(m.nameKey),
+                isSelected: i === m,
+                onSelect: () => j(m)
+            }, [m, i, j, e]);
+            return (0, g.jsx)("div", {
                 className: "max-width-full max-large:padding-top-[24px]",
-                children: c ? (0, o.jsx)(iT, {
-                    showcases: p
-                }) : (0, o.jsx)("fieldset", {
+                children: l ? (0, g.jsx)(di, {
+                    showcases: n
+                }) : (0, g.jsx)("fieldset", {
                     className: "flex wrap items-center gap-small stroke-none margin-none padding-none [min-inline-size:auto]",
-                    "aria-label": a(r.nameKey),
-                    children: d.map(e => (0, o.jsx)(iM, {
-                        submenuItem: e,
-                        isSelected: s === e,
-                        onSelect: u
-                    }, e.type))
+                    "aria-label": e(f.nameKey),
+                    children: k.map(a => (0, g.jsx)(dl, {
+                        submenuItem: a,
+                        isSelected: i === a,
+                        onSelect: j
+                    }, a.type))
                 })
             })
         };
-    var ik = e.i(482979),
-        iP = e.i(437987),
-        iA = e.i(962310),
-        iL = e.i(943222),
-        iN = e.i(239328),
-        iR = e.i(823062),
-        iU = e.i(198528),
-        iO = e.i(638016),
-        i_ = e.i(704443),
-        iD = e.i(433285),
-        iq = e.i(148792),
-        iz = e.i(8994),
-        iV = e.i(402976),
-        iF = e.i(563947),
-        iG = e.i(397407),
-        iB = e.i(215680),
-        iK = e.i(828200),
-        iH = e.i(144512),
-        iW = e.i(391864),
-        iX = e.i(328678),
-        iY = e.i(455158),
-        iJ = e.i(626890),
-        iZ = e.i(779767),
-        iQ = e.i(47277),
-        i$ = e.i(12246),
-        i0 = e.i(913893),
-        i1 = e.i(185915);
+    var dn = a.i(482979),
+        dp = a.i(437987),
+        dq = a.i(962310),
+        dr = a.i(943222),
+        ds = a.i(823062),
+        dt = a.i(198528),
+        du = a.i(638016),
+        dv = a.i(704443),
+        dw = a.i(433285),
+        dx = a.i(148792),
+        dy = a.i(8994),
+        dz = a.i(402976),
+        dA = a.i(563947),
+        dB = a.i(397407),
+        dC = a.i(215680),
+        dD = a.i(828200),
+        dE = a.i(144512),
+        dF = a.i(391864),
+        dG = a.i(328678),
+        dH = a.i(455158),
+        dI = a.i(626890),
+        dJ = a.i(779767),
+        dK = a.i(47277),
+        dL = a.i(12246),
+        dM = a.i(913893),
+        dN = a.i(185915);
 
-    function i2(e) {
-        if (void 0 === e.id || void 0 === e.autoPublishEnabled) throw Error("Publishing preferences response was malformed");
-        return e
+    function dO(a) {
+        if (void 0 === a.id || void 0 === a.autoPublishEnabled) throw Error("Publishing preferences response was malformed");
+        return a
     }
-    async function i4(e) {
-        return i2(await i0.f.getPublishingPreferences(e))
-    }
-    async function i5(e) {
-        return i2(await i0.f.createPublishingPreferences(e))
-    }
-    var i8 = e.i(812141),
-        i3 = e.i(696564);
-    let i7 = e => {
+    var dP = a.i(812141),
+        dQ = a.i(696564);
+    let dR = a => {
         let {
-            label: t,
-            children: n,
-            className: i,
-            labelClassName: a
-        } = e;
-        return (0, o.jsxs)(o.Fragment, {
-            children: [(0, o.jsxs)("div", {
-                className: null != i ? i : "grid [grid-template-columns:175px_1fr] items-center padding-y-large",
-                children: [(0, o.jsx)("span", {
-                    className: "text-label-large ".concat(null != a ? a : ""),
-                    children: t
-                }), (0, o.jsx)("span", {
+            label: b,
+            children: c,
+            className: d,
+            labelClassName: e
+        } = a;
+        return (0, g.jsxs)(g.Fragment, {
+            children: [(0, g.jsxs)("div", {
+                className: null != d ? d : "grid [grid-template-columns:175px_1fr] items-center padding-y-large",
+                children: [(0, g.jsx)("span", {
+                    className: "text-label-large ".concat(null != e ? e : ""),
+                    children: b
+                }), (0, g.jsx)("span", {
                     className: "[display:contents]",
-                    children: n
+                    children: c
                 })]
-            }), (0, o.jsx)(iF.f, {})]
+            }), (0, g.jsx)(dA.f, {})]
         })
     };
 
-    function i6(e) {
-        return 4 === e || 2 === e
+    function dS(a) {
+        return 4 === a || 2 === a
     }
 
-    function i9(e, t, n) {
-        return e && t && "all" === n ? 1 : e && t && "specific" === n ? 4 : e && !t ? 3 : !e && t ? 2 : 0
+    function dT(a, b, c) {
+        return a && b && "all" === c ? 1 : a && b && "specific" === c ? 4 : a && !b ? 3 : !a && b ? 2 : 0
     }
-    let ae = e => {
-            var t;
+    let dU = a => {
+            var b;
             let {
-                open: n,
-                onClose: i
-            } = e, {
-                translate: a
-            } = (0, f.A)(), {
-                enqueue: r
-            } = (0, i$.J)(), {
-                user: s
-            } = (0, G.f)(), u = (0, g.W)(), d = null == u ? void 0 : u.id, {
-                data: c
-            } = (0, i8.U)(i0.f), m = null != (t = null == c ? void 0 : c.maxCollectiblePrice) ? t : i3.N, [p, h] = (0, l.useState)(!0), [v, x] = (0, l.useState)(!1), [y, b] = (0, l.useState)(""), [I, w] = (0, l.useState)(""), [C, T] = (0, l.useState)(!0), [j, S] = (0, l.useState)(!0), [M, E] = (0, l.useState)(!0), [k, P] = (0, l.useState)("all"), [A, L] = (0, l.useState)(""), [N, R] = (0, l.useState)(!1);
-            (0, l.useEffect)(() => {
-                n && i4(d).then(e => {
-                    b(String(e.priceOffset)), w(e.priceInRobux > 0 ? String(e.priceInRobux) : ""), T(e.enableRegionalPricing);
-                    let t = function(e) {
-                        switch (e) {
+                open: c,
+                onClose: d
+            } = a, {
+                translate: e
+            } = (0, o.A)(), {
+                enqueue: f
+            } = (0, dL.J)(), {
+                user: i
+            } = (0, R.f)(), j = (0, t.W)(), k = null == j ? void 0 : j.id, {
+                data: l
+            } = (0, dP.U)(dM.f), m = null != (b = null == l ? void 0 : l.maxCollectiblePrice) ? b : dQ.N, [n, p] = (0, h.useState)(!0), [q, r] = (0, h.useState)(!1), [s, u] = (0, h.useState)(""), [v, w] = (0, h.useState)(""), [x, y] = (0, h.useState)(!0), [z, A] = (0, h.useState)(!0), [B, C] = (0, h.useState)(!0), [D, E] = (0, h.useState)("all"), [F, G] = (0, h.useState)(""), [H, I] = (0, h.useState)(!1);
+            (0, h.useEffect)(() => {
+                c && (async function(a) {
+                    return dO(await dM.f.getPublishingPreferences(a))
+                })(k).then(a => {
+                    u(String(a.priceOffset)), w(a.priceInRobux > 0 ? String(a.priceInRobux) : ""), y(a.enableRegionalPricing);
+                    let b = function(a) {
+                        switch (a) {
                             case 3:
                                 return {
                                     sellInMarketplace: !0, sellInExperiences: !1, experienceLocationMode: "all"
@@ -4321,12 +4167,12 @@
                                     sellInMarketplace: !0, sellInExperiences: !0, experienceLocationMode: "all"
                                 }
                         }
-                    }(e.saleLocationType);
-                    S(t.sellInMarketplace), E(t.sellInExperiences), P(t.experienceLocationMode), e.places.length > 0 && L(e.places.join(","))
-                }).catch(e => {
-                    var t;
-                    (null == (t = (0, i1.f)(e)) ? void 0 : t.status) !== 404 && (R(!0), r({
-                        message: a("Message.ErrorProcessingRequest"),
+                    }(a.saleLocationType);
+                    A(b.sellInMarketplace), C(b.sellInExperiences), E(b.experienceLocationMode), a.places.length > 0 && G(a.places.join(","))
+                }).catch(a => {
+                    var b;
+                    (null == (b = (0, dN.f)(a)) ? void 0 : b.status) !== 404 && (I(!0), f({
+                        message: e("Message.ErrorProcessingRequest"),
                         autoHide: !0,
                         autoHideDuration: 3e3,
                         anchorOrigin: {
@@ -4334,39 +4180,41 @@
                             horizontal: "left"
                         }
                     }))
-                }).finally(() => h(!1))
-            }, [n, d, r, a]);
-            let U = (0, l.useCallback)(async () => {
-                    if (null == s ? void 0 : s.id) {
-                        x(!0);
+                }).finally(() => p(!1))
+            }, [c, k, f, e]);
+            let J = (0, h.useCallback)(async () => {
+                    if (null == i ? void 0 : i.id) {
+                        r(!0);
                         try {
-                            let e = i9(j, M, k),
-                                t = i6(e) ? A.split(",").filter(Boolean).map(e => Number(e)) : [];
-                            await i5({
-                                creatorUserId: s.id,
-                                creatorGroupId: d,
+                            let a = dT(z, B, D),
+                                b = dS(a) ? F.split(",").filter(Boolean).map(a => Number(a)) : [];
+                            await async function(a) {
+                                return dO(await dM.f.createPublishingPreferences(a))
+                            }({
+                                creatorUserId: i.id,
+                                creatorGroupId: k,
                                 publishingType: 2,
-                                saleLocationType: e,
-                                places: t,
-                                priceInRobux: Number(I) || 0,
-                                priceOffset: Number(y),
+                                saleLocationType: a,
+                                places: b,
+                                priceInRobux: Number(v) || 0,
+                                priceOffset: Number(s),
                                 isFree: !1,
-                                enableRegionalPricing: C,
+                                enableRegionalPricing: x,
                                 isRentalOptIn: !1,
                                 autoPublishEnabled: !0
-                            }), r({
-                                message: a("Message.PublishingDefaultsSaved"),
+                            }), f({
+                                message: e("Message.PublishingDefaultsSaved"),
                                 autoHide: !0,
                                 autoHideDuration: 3e3,
                                 anchorOrigin: {
                                     vertical: "bottom",
                                     horizontal: "left"
                                 }
-                            }), i()
-                        } catch (t) {
-                            let e = await (0, tY.f)(t);
-                            r({
-                                message: a((null == e ? void 0 : e.code) === 9 ? "Message.UserMissingGroupPermissions" : "Message.PublishingUnsuccessful"),
+                            }), d()
+                        } catch (b) {
+                            let a = await (0, bV.f)(b);
+                            f({
+                                message: e((null == a ? void 0 : a.code) === 9 ? "Message.UserMissingGroupPermissions" : "Message.PublishingUnsuccessful"),
                                 autoHide: !0,
                                 autoHideDuration: 3e3,
                                 anchorOrigin: {
@@ -4375,819 +4223,832 @@
                                 }
                             })
                         } finally {
-                            x(!1)
+                            r(!1)
                         }
                     }
-                }, [s, d, j, M, k, A, I, y, C, r, i, a]),
-                O = (0, l.useCallback)(() => {
-                    U()
-                }, [U]),
-                _ = (0, l.useCallback)(e => {
-                    let t = e.target.value.replaceAll(/[^0-9]/g, "").replace(/^0+(\d)/, "$1");
-                    ("" === t || +t <= m) && b(t)
+                }, [i, k, z, B, D, F, v, s, x, f, d, e]),
+                K = (0, h.useCallback)(() => {
+                    J()
+                }, [J]),
+                L = (0, h.useCallback)(a => {
+                    let b = a.target.value.replaceAll(/[^0-9]/g, "").replace(/^0+(\d)/, "$1");
+                    ("" === b || +b <= m) && u(b)
                 }, [m]),
-                D = (0, l.useCallback)(e => {
-                    let t = e.target.value.replaceAll(/[^0-9]/g, "").replace(/^0+(\d)/, "$1");
-                    ("" === t || +t <= m) && w(t)
+                M = (0, h.useCallback)(a => {
+                    let b = a.target.value.replaceAll(/[^0-9]/g, "").replace(/^0+(\d)/, "$1");
+                    ("" === b || +b <= m) && w(b)
                 }, [m]),
-                q = (0, l.useCallback)(e => {
-                    let t = e.target.value.replaceAll(/[^0-9,]/g, "").replaceAll(/,{2,}/g, ",").replace(/^,/, "").split(",").map(e => e.replace(/^0+(\d)/, "$1")).filter(e => "0" !== e).join(","),
-                        n = t.split(",").filter(Boolean);
-                    if (!(n.length > 5)) {
-                        if (5 === n.length && t.endsWith(",")) return void L(t.slice(0, -1));
-                        L(t)
+                N = (0, h.useCallback)(a => {
+                    let b = a.target.value.replaceAll(/[^0-9,]/g, "").replaceAll(/,{2,}/g, ",").replace(/^,/, "").split(",").map(a => a.replace(/^0+(\d)/, "$1")).filter(a => "0" !== a).join(","),
+                        c = b.split(",").filter(Boolean);
+                    if (!(c.length > 5)) {
+                        if (5 === c.length && b.endsWith(",")) return void G(b.slice(0, -1));
+                        G(b)
                     }
                 }, []),
-                z = p || v || N || !j && !M || "" === y || "" === I || 0 >= Number(I) || i6(i9(j, M, k)) && 0 === A.split(",").filter(Boolean).length;
-            return (0, o.jsxs)(iq.f, {
-                open: n,
-                onClose: i,
+                O = n || q || H || !z && !B || "" === s || "" === v || 0 >= Number(v) || dS(dT(z, B, D)) && 0 === F.split(",").filter(Boolean).length;
+            return (0, g.jsxs)(dx.f, {
+                open: c,
+                onClose: d,
                 maxWidth: "Medium",
                 color: "primaryBrand",
                 PaperProps: {
                     className: "[width:580px]"
                 },
-                children: [(0, o.jsx)(iV.f, {
+                children: [(0, g.jsx)(dz.f, {
                     className: "padding-bottom-none",
-                    children: (0, o.jsxs)("div", {
+                    children: (0, g.jsxs)("div", {
                         className: "flex justify-between items-start",
-                        children: [(0, o.jsx)("span", {
+                        children: [(0, g.jsx)("span", {
                             className: "text-heading-small",
-                            children: a("Heading.StudioPublishSettings")
-                        }), (0, o.jsx)(iB.f, {
+                            children: e("Heading.StudioPublishSettings")
+                        }), (0, g.jsx)(dC.f, {
                             "aria-label": "Close",
-                            onClick: i,
+                            onClick: d,
                             size: "small",
                             color: "inherit",
-                            children: (0, o.jsx)(iK.f, {})
+                            children: (0, g.jsx)(dD.f, {})
                         })]
                     })
-                }), (0, o.jsxs)(iz.f, {
+                }), (0, g.jsxs)(dy.f, {
                     className: "padding-top-small",
-                    children: [(0, o.jsx)(iQ.f, {
+                    children: [(0, g.jsx)(dK.f, {
                         variant: "body2",
                         className: "[opacity:0.7] padding-bottom-medium",
-                        children: a("Description.StudioPublishSettingsSubtitle")
-                    }), (0, o.jsx)(i7, {
-                        label: a("Label.Availability"),
-                        children: (0, o.jsx)("span", {
+                        children: e("Description.StudioPublishSettingsSubtitle")
+                    }), (0, g.jsx)(dR, {
+                        label: e("Label.Availability"),
+                        children: (0, g.jsx)("span", {
                             className: "text-label-large [margin-left:12px]",
-                            children: a("Label.NonLimited")
+                            children: e("Label.NonLimited")
                         })
-                    }), (0, o.jsx)(i7, {
-                        label: a("Label.PriceConfigurations"),
+                    }), (0, g.jsx)(dR, {
+                        label: e("Label.PriceConfigurations"),
                         className: "grid [grid-template-columns:175px_1fr] padding-y-large gap-xsmall",
                         labelClassName: "padding-top-small",
-                        children: (0, o.jsxs)("div", {
+                        children: (0, g.jsxs)("div", {
                             className: "flex flex-col [flex:1] gap-xsmall",
-                            children: [(0, o.jsxs)("div", {
+                            children: [(0, g.jsxs)("div", {
                                 className: "flex items-center gap-xsmall",
-                                children: [(0, o.jsx)(iJ.f, {
+                                children: [(0, g.jsx)(dI.f, {
                                     id: "price-offset",
                                     label: "",
-                                    placeholder: a("Placeholder.AmountAbovePriceFloor"),
+                                    placeholder: e("Placeholder.AmountAbovePriceFloor"),
                                     variant: "outlined",
                                     size: "small",
-                                    value: y,
-                                    onChange: _,
+                                    value: s,
+                                    onChange: L,
                                     fullWidth: !0
-                                }), (0, o.jsx)(iZ.f, {
-                                    title: a("Tooltip.AmountAbovePriceFloor"),
-                                    children: (0, o.jsx)(iB.f, {
+                                }), (0, g.jsx)(dJ.f, {
+                                    title: e("Tooltip.AmountAbovePriceFloor"),
+                                    children: (0, g.jsx)(dC.f, {
                                         "aria-label": "price offset info",
                                         size: "small",
-                                        children: (0, o.jsx)(iH.f, {})
+                                        children: (0, g.jsx)(dE.f, {})
                                     })
                                 })]
-                            }), (0, o.jsxs)("div", {
+                            }), (0, g.jsxs)("div", {
                                 className: "flex items-center gap-xsmall",
-                                children: [(0, o.jsx)(iJ.f, {
+                                children: [(0, g.jsx)(dI.f, {
                                     id: "price-floor-minimum",
                                     label: "",
-                                    placeholder: a("Placeholder.DoNotPriceBelow"),
+                                    placeholder: e("Placeholder.DoNotPriceBelow"),
                                     variant: "outlined",
                                     size: "small",
-                                    value: I,
-                                    onChange: D,
+                                    value: v,
+                                    onChange: M,
                                     fullWidth: !0
-                                }), (0, o.jsx)(iZ.f, {
-                                    title: a("Tooltip.MinimumPriceFloor"),
-                                    children: (0, o.jsx)(iB.f, {
+                                }), (0, g.jsx)(dJ.f, {
+                                    title: e("Tooltip.MinimumPriceFloor"),
+                                    children: (0, g.jsx)(dC.f, {
                                         "aria-label": "minimum price info",
                                         size: "small",
-                                        children: (0, o.jsx)(iH.f, {})
+                                        children: (0, g.jsx)(dE.f, {})
                                     })
                                 })]
                             })]
                         })
-                    }), (0, o.jsx)(i7, {
-                        label: a("Label.RegionalPricing"),
-                        children: (0, o.jsx)(iY.f, {
-                            checked: C,
-                            onChange: () => T(e => !e),
+                    }), (0, g.jsx)(dR, {
+                        label: e("Label.RegionalPricing"),
+                        children: (0, g.jsx)(dH.f, {
+                            checked: x,
+                            onChange: () => y(a => !a),
                             "aria-label": "Regional Pricing"
                         })
-                    }), (0, o.jsx)(i7, {
-                        label: a("Label.SellInMarketplace"),
-                        children: (0, o.jsx)(iY.f, {
-                            checked: j,
+                    }), (0, g.jsx)(dR, {
+                        label: e("Label.SellInMarketplace"),
+                        children: (0, g.jsx)(dH.f, {
+                            checked: z,
                             onChange: () => {
-                                let e = !j;
-                                e || P("specific"), S(e)
+                                let a = !z;
+                                a || E("specific"), A(a)
                             },
                             "aria-label": "Sell in Marketplace"
                         })
-                    }), (0, o.jsx)(i7, {
-                        label: a("Label.SellInExperiences"),
-                        children: (0, o.jsx)(iY.f, {
-                            checked: M,
-                            onChange: () => E(e => !e),
+                    }), (0, g.jsx)(dR, {
+                        label: e("Label.SellInExperiences"),
+                        children: (0, g.jsx)(dH.f, {
+                            checked: B,
+                            onChange: () => C(a => !a),
                             "aria-label": "Sell in experiences"
                         })
-                    }), M && (0, o.jsxs)(o.Fragment, {
-                        children: [(0, o.jsx)(iF.f, {}), (0, o.jsxs)("div", {
+                    }), B && (0, g.jsxs)(g.Fragment, {
+                        children: [(0, g.jsx)(dA.f, {}), (0, g.jsxs)("div", {
                             className: "padding-y-large",
-                            children: [(0, o.jsxs)("div", {
+                            children: [(0, g.jsxs)("div", {
                                 className: "grid [grid-template-columns:175px_1fr] items-center",
-                                children: [(0, o.jsx)("span", {
+                                children: [(0, g.jsx)("span", {
                                     className: "text-label-large",
-                                    children: a("Label.ExperienceLocations")
-                                }), (0, o.jsxs)(iX.f, {
+                                    children: e("Label.ExperienceLocations")
+                                }), (0, g.jsxs)(dG.f, {
                                     row: !0,
-                                    value: k,
-                                    onChange: e => {
-                                        let t = e.target.value;
-                                        ("all" === t || "specific" === t) && P(t)
+                                    value: D,
+                                    onChange: a => {
+                                        let b = a.target.value;
+                                        ("all" === b || "specific" === b) && E(b)
                                     },
                                     className: "flex flex-row no-wrap gap-xsmall [margin-left:12px]",
-                                    children: [(0, o.jsx)(iG.f, {
+                                    children: [(0, g.jsx)(dB.f, {
                                         value: "all",
-                                        disabled: !j,
-                                        control: (0, o.jsx)(iW.f, {
-                                            "aria-label": a("Label.AllGames"),
+                                        disabled: !z,
+                                        control: (0, g.jsx)(dF.f, {
+                                            "aria-label": e("Label.AllGames"),
                                             size: "small"
                                         }),
-                                        label: a("Label.AllGames"),
+                                        label: e("Label.AllGames"),
                                         className: "margin-right-medium"
-                                    }), (0, o.jsx)(iG.f, {
+                                    }), (0, g.jsx)(dB.f, {
                                         value: "specific",
-                                        control: (0, o.jsx)(iW.f, {
-                                            "aria-label": a("Label.SpecificExperiences"),
+                                        control: (0, g.jsx)(dF.f, {
+                                            "aria-label": e("Label.SpecificExperiences"),
                                             size: "small"
                                         }),
-                                        label: a("Label.SpecificExperiences")
+                                        label: e("Label.SpecificExperiences")
                                     })]
                                 })]
-                            }), "specific" === k && (0, o.jsxs)("div", {
+                            }), "specific" === D && (0, g.jsxs)("div", {
                                 className: "[margin-left:187px] [margin-top:10px]",
-                                children: [(0, o.jsx)(iJ.f, {
+                                children: [(0, g.jsx)(dI.f, {
                                     id: "place-ids",
                                     label: "",
-                                    placeholder: a("Placeholder.EnterExperienceIDs"),
+                                    placeholder: e("Placeholder.EnterExperienceIDs"),
                                     variant: "outlined",
                                     size: "small",
-                                    value: A,
-                                    onChange: q,
+                                    value: F,
+                                    onChange: N,
                                     fullWidth: !0
-                                }), (0, o.jsx)(iQ.f, {
+                                }), (0, g.jsx)(dK.f, {
                                     variant: "caption",
                                     className: "[opacity:0.6] block [margin-top:4px]",
-                                    children: (0, o.jsx)("span", {
-                                        children: "".concat(A ? A.split(",").filter(Boolean).length : 0, "/").concat(5, " ").concat(a("Label.ExperiencesCount"))
+                                    children: (0, g.jsx)("span", {
+                                        children: "".concat(F ? F.split(",").filter(Boolean).length : 0, "/").concat(5, " ").concat(e("Label.ExperiencesCount"))
                                     })
                                 })]
                             })]
                         })]
                     })]
-                }), (0, o.jsxs)("div", {
+                }), (0, g.jsxs)("div", {
                     className: "flex padding-x-large padding-y-medium gap-small",
-                    children: [(0, o.jsx)(iD.f, {
+                    children: [(0, g.jsx)(dw.f, {
                         variant: "contained",
                         color: "primaryBrand",
-                        onClick: O,
-                        disabled: z,
+                        onClick: K,
+                        disabled: O,
                         size: "large",
                         className: "[flex:1] radius-medium",
-                        children: a("Action.Save")
-                    }), (0, o.jsx)(iD.f, {
+                        children: e("Action.Save")
+                    }), (0, g.jsx)(dw.f, {
                         variant: "contained",
                         color: "secondary",
-                        onClick: i,
+                        onClick: d,
                         size: "large",
                         className: "[flex:1] radius-medium",
-                        children: a("Action.Cancel")
+                        children: e("Action.Cancel")
                     })]
                 })]
             })
         },
-        at = Object.values(J.V),
-        an = Object.values(ik.W),
-        ai = ["publishSettings"],
-        aa = e => {
+        dV = Object.values(Y.V),
+        dW = Object.values(dn.W),
+        dX = ["publishSettings"],
+        dY = a => {
             let {
-                menuState: t
-            } = e, {
-                translate: n
-            } = (0, f.A)(), {
-                unifiedLogger: i
-            } = (0, iR.X)(), {
-                ready: a,
-                value: r
-            } = (0, p.f)(iN.D), {
-                isFetched: s
-            } = (0, g._)(), [u, d] = (0, l.useState)(!1), [c, m] = (0, l.useState)(0), [h, x] = (0, l.useState)(!1), [y, w] = (0, l.useState)(!1), {
-                sort: C,
-                setSort: T,
-                sortOrder: j,
-                setSortOrder: S,
-                isArchived: M,
-                setIsArchived: E,
-                isAgeRestrictedCollaboration: k,
-                setIsAgeRestrictedCollaboration: P,
-                isPublicOnly: L,
-                setIsPublicOnly: N,
-                isOnMarketplace: R,
-                setIsOnMarketplace: U
-            } = (0, ey.f)(), [{
-                filterIndex: O,
-                publishSettings: _
-            }] = (0, en.f)(["filterIndex", "publishSettings"]), D = (0, l.useContext)(F).isResolving, [, q] = (0, en.f)(ai), z = (0, l.useMemo)(() => {
-                let e = I.f.getAssetType(t);
-                return e !== v.f.AllCatalogAsset || Number(O) > 0 ? e : ef.K
-            }, [t, O]), V = eu(I.f.getAssetType(t)), G = V && r, K = (0, iU.j)(_), H = !!G && s && !D && !h && ("true" === K || "1" === K);
-            (0, l.useEffect)(() => {
-                a && s && !D && void 0 !== K && (H || q({
+                menuState: b
+            } = a, {
+                translate: c
+            } = (0, o.A)(), {
+                unifiedLogger: d
+            } = (0, ds.X)(), {
+                ready: e,
+                value: f
+            } = (0, n.f)(au.D), {
+                isFetched: i
+            } = (0, t._)(), [j, k] = (0, h.useState)(!1), [l, m] = (0, h.useState)(0), [p, r] = (0, h.useState)(!1), [s, w] = (0, h.useState)(!1), {
+                sort: x,
+                setSort: y,
+                sortOrder: z,
+                setSortOrder: A,
+                isArchived: B,
+                setIsArchived: C,
+                isAgeRestrictedCollaboration: D,
+                setIsAgeRestrictedCollaboration: E,
+                isPublicOnly: G,
+                setIsPublicOnly: H,
+                isOnMarketplace: I,
+                setIsOnMarketplace: J
+            } = (0, as.f)(), [{
+                filterIndex: K,
+                publishSettings: L
+            }] = (0, ac.f)(["filterIndex", "publishSettings"]), M = (0, h.useContext)(Q).isResolving, [, N] = (0, ac.f)(dX), O = (0, h.useMemo)(() => {
+                let a = v.f.getAssetType(b);
+                return a !== q.f.AllCatalogAsset || Number(K) > 0 ? a : ao.K
+            }, [b, K]), P = aj(v.f.getAssetType(b)), R = P && f, T = (0, dt.j)(L), U = !!R && i && !M && !p && ("true" === T || "1" === T);
+            (0, h.useEffect)(() => {
+                e && i && !M && void 0 !== T && (U || N({
                     publishSettings: null
                 }, {
                     skipHistory: !0
                 }))
-            }, [a, D, s, H, K, q]);
-            let W = (0, l.useCallback)(() => {
-                    d(!1), H && (x(!0), q({
+            }, [e, M, i, U, T, N]);
+            let V = (0, h.useCallback)(() => {
+                    k(!1), U && (r(!0), N({
                         publishSettings: null
                     }, {
                         skipHistory: !0
                     }))
-                }, [H, q]),
+                }, [U, N]),
                 {
-                    isTaxonomyView: X,
-                    isAvatarLooksView: Y
-                } = (0, iO.f)(),
+                    isTaxonomyView: W,
+                    isAvatarLooksView: X
+                } = (0, du.f)(),
                 {
                     selection: Z
-                } = (0, iC.f)(X),
-                Q = Y || (null == Z ? void 0 : Z.lookType) !== void 0,
+                } = (0, dh.f)(W),
+                $ = X || (null == Z ? void 0 : Z.lookType) !== void 0,
                 {
-                    isSortable: $,
-                    isArchivable: ee
-                } = (0, l.useMemo)(() => ({
-                    isSortable: I.f.isAssetTypeSortable(z),
-                    isArchivable: !Q && (I.f.isAssetTypeArchivable(z) || I.f.isAssetTypeDirectlyArchivable(z))
-                }), [z, Q]),
-                et = ee || V;
-            (0, l.useEffect)(() => {
-                V && !ee && M && E(!1)
-            }, [V, ee, M, E]);
-            let ei = !$ && !et && z !== v.f.MyExperiences && z !== v.f.SharedExperiences,
-                ea = (0, l.useCallback)(e => {
-                    if (z === v.f.MyExperiences || z === v.f.SharedExperiences) at.includes(e) && T(t => ({
-                        ...t,
-                        [v.f.Place]: e
+                    isSortable: _,
+                    isArchivable: aa
+                } = (0, h.useMemo)(() => ({
+                    isSortable: v.f.isAssetTypeSortable(O),
+                    isArchivable: !$ && (v.f.isAssetTypeArchivable(O) || v.f.isAssetTypeDirectlyArchivable(O))
+                }), [O, $]),
+                ab = aa || P;
+            (0, h.useEffect)(() => {
+                P && !aa && B && C(!1)
+            }, [P, aa, B, C]);
+            let ad = !_ && !ab && O !== q.f.MyExperiences && O !== q.f.SharedExperiences,
+                ae = (0, h.useCallback)(a => {
+                    if (O === q.f.MyExperiences || O === q.f.SharedExperiences) dV.includes(a) && y(b => ({
+                        ...b,
+                        [q.f.Place]: a
                     }));
-                    else an.includes(e) && T(t => ({
-                        ...t,
-                        [z]: e
+                    else dW.includes(a) && y(b => ({
+                        ...b,
+                        [O]: a
                     }))
-                }, [T, z]),
-                er = (0, l.useCallback)(() => {
-                    S(e => e === B.f.Asc ? B.f.Desc : B.f.Asc)
-                }, [S]),
-                eo = (0, l.useCallback)(() => {
-                    let e = !k;
-                    i.logClickEvent({
-                        eventName: tJ.f.ImpactedExperiencesFilterClick,
+                }, [y, O]),
+                af = (0, h.useCallback)(() => {
+                    A(a => a === S.f.Asc ? S.f.Desc : S.f.Asc)
+                }, [A]),
+                ag = (0, h.useCallback)(() => {
+                    let a = !D;
+                    d.logClickEvent({
+                        eventName: bW.f.ImpactedExperiencesFilterClick,
                         parameters: {
                             page: "creations",
-                            action: e ? "enable" : "disable",
-                            assetType: z.toString()
+                            action: a ? "enable" : "disable",
+                            assetType: O.toString()
                         }
-                    }), P(e => !e)
-                }, [i, k, z, P]),
-                el = z === v.f.MyExperiences || z === v.f.SharedExperiences,
-                es = (0, l.useMemo)(() => el ? Object.values(J.V).map(e => ({
-                    value: e,
-                    labelKey: b.s[e]
-                })) : Object.values(ik.W).map(e => ({
-                    value: e,
-                    labelKey: b.R[e]
-                })), [el]),
-                ed = (0, l.useMemo)(() => el ? C[v.f.Place] : (0, i_.f)(z, C), [el, C, z]);
-            if (ei) return null;
-            let ec = z === v.f.MyExperiences || z === v.f.SharedExperiences || et || z === v.f.MeshPart,
-                em = z === v.f.MyExperiences || z === v.f.SharedExperiences,
-                ep = z === v.f.Decal || z === v.f.MeshPart,
-                eh = !!G,
-                ev = !eh && !!(z === v.f.MyExperiences || em || et && z);
-            return (0, o.jsxs)("div", {
+                    }), E(a => !a)
+                }, [d, D, O, E]),
+                ah = O === q.f.MyExperiences || O === q.f.SharedExperiences,
+                ai = (0, h.useMemo)(() => ah ? Object.values(Y.V).map(a => ({
+                    value: a,
+                    labelKey: u.s[a]
+                })) : Object.values(dn.W).map(a => ({
+                    value: a,
+                    labelKey: u.R[a]
+                })), [ah]),
+                ak = (0, h.useMemo)(() => ah ? x[q.f.Place] : (0, dv.f)(O, x), [ah, x, O]);
+            if (ad) return null;
+            let al = O === q.f.MyExperiences || O === q.f.SharedExperiences || ab || O === q.f.MeshPart,
+                am = O === q.f.MyExperiences || O === q.f.SharedExperiences,
+                an = O === q.f.Decal || O === q.f.MeshPart,
+                ap = !!R,
+                aq = !ap && !!(O === q.f.MyExperiences || am || ab && O);
+            return (0, g.jsxs)("div", {
                 className: "flex flex-row justify-start items-center gap-large [flex-wrap:wrap] padding-left-medium max-large:[flex-grow:1] max-large:justify-between",
-                children: [ec && (0, o.jsxs)("div", {
+                children: [al && (0, g.jsxs)("div", {
                     className: "flex flex-row items-center gap-medium",
-                    children: [ev && (0, o.jsx)("span", {
+                    children: [aq && (0, g.jsx)("span", {
                         className: "text-body-large margin-right-[16px]",
-                        children: n("Label.ShowPrefix")
-                    }), z === v.f.MyExperiences && (0, o.jsx)(iL.f, {
+                        children: c("Label.ShowPrefix")
+                    }), O === q.f.MyExperiences && (0, g.jsx)(dr.f, {
                         size: "Large",
                         placement: "Start",
-                        label: n("Label.Public"),
-                        isChecked: L,
-                        onCheckedChange: () => N(e => !e)
-                    }), em && (0, o.jsx)(iL.f, {
+                        label: c("Label.Public"),
+                        isChecked: G,
+                        onCheckedChange: () => H(a => !a)
+                    }), am && (0, g.jsx)(dr.f, {
                         size: "Large",
                         placement: "Start",
-                        label: n("Label.Impacted"),
-                        isChecked: k,
-                        onCheckedChange: eo
-                    }), et && z && (0, o.jsx)(iL.f, {
+                        label: c("Label.Impacted"),
+                        isChecked: D,
+                        onCheckedChange: ag
+                    }), ab && O && (0, g.jsx)(dr.f, {
                         size: "Large",
                         placement: "Start",
-                        label: G ? n("Action.ShowArchived") : n("Label.Archived"),
-                        isChecked: ee && M,
-                        isDisabled: !ee,
-                        onCheckedChange: () => E(e => !e)
-                    }), eh && (0, o.jsxs)(o.Fragment, {
-                        children: [(0, o.jsx)("span", {
+                        label: R ? c("Action.ShowArchived") : c("Label.Archived"),
+                        isChecked: aa && B,
+                        isDisabled: !aa,
+                        onCheckedChange: () => C(a => !a)
+                    }), ap && (0, g.jsxs)(g.Fragment, {
+                        children: [(0, g.jsx)("span", {
                             className: "flex [height:20px] margin-x-[12px]",
-                            children: (0, o.jsx)(iP.f, {
+                            children: (0, g.jsx)(dp.f, {
                                 orientation: "vertical"
                             })
-                        }), (0, o.jsxs)(iA.V, {
-                            open: y,
+                        }), (0, g.jsxs)(dq.V, {
+                            open: s,
                             onOpenChange: w,
-                            children: [(0, o.jsx)(iA.J, {
+                            children: [(0, g.jsx)(dq.J, {
                                 asChild: !0,
-                                children: (0, o.jsx)(A.f, {
+                                children: (0, g.jsx)(F.f, {
                                     as: "button",
                                     icon: "icon-filled-gear",
                                     size: "Medium",
                                     variant: "Utility",
                                     isCircular: !0,
-                                    ariaLabel: n("Label.Settings")
+                                    ariaLabel: c("Label.Settings")
                                 })
-                            }), (0, o.jsx)(iA.T, {
+                            }), (0, g.jsx)(dq.T, {
                                 side: "bottom",
                                 align: "end",
-                                ariaLabel: n("Label.Settings"),
-                                children: (0, o.jsx)(n6.k, {
+                                ariaLabel: c("Label.Settings"),
+                                children: (0, g.jsx)(cY.k, {
                                     size: "Medium",
-                                    children: (0, o.jsx)(n6.T, {
-                                        children: G && (0, o.jsx)(n6.d, {
+                                    children: (0, g.jsx)(cY.T, {
+                                        children: R && (0, g.jsx)(cY.d, {
                                             value: "publish-settings",
-                                            title: n("Action.StudioPublishSettings"),
+                                            title: c("Action.StudioPublishSettings"),
                                             onSelect: () => {
-                                                w(!1), m(e => e + 1), d(!0)
+                                                w(!1), m(a => a + 1), k(!0)
                                             }
                                         })
                                     })
                                 })
                             })]
                         })]
-                    }), ep && (0, o.jsx)(iL.f, {
+                    }), an && (0, g.jsx)(dr.f, {
                         size: "Large",
                         placement: "Start",
-                        label: n("Label.OnCreatorStore"),
-                        isChecked: R,
-                        onCheckedChange: () => U(e => !e)
+                        label: c("Label.OnCreatorStore"),
+                        isChecked: I,
+                        onCheckedChange: () => J(a => !a)
                     })]
-                }), $ && (0, o.jsxs)("div", {
+                }), _ && (0, g.jsxs)("div", {
                     className: "flex flex-row items-center gap-xsmall [flex-wrap:nowrap]",
-                    children: [(0, o.jsx)(n7.x, {
+                    children: [(0, g.jsx)(cX.x, {
                         size: "Medium",
-                        ariaLabel: n("Label.SortBy"),
-                        placeholder: n("Label.SortBy"),
-                        value: ed,
-                        onValueChange: ea,
-                        children: (0, o.jsx)(n6.k, {
-                            children: es.map(e => (0, o.jsx)(n6.d, {
-                                value: e.value,
-                                title: n("Label.SortByOption", {
-                                    sortOption: n(e.labelKey)
+                        ariaLabel: c("Label.SortBy"),
+                        placeholder: c("Label.SortBy"),
+                        value: ak,
+                        onValueChange: ae,
+                        children: (0, g.jsx)(cY.k, {
+                            children: ai.map(a => (0, g.jsx)(cY.d, {
+                                value: a.value,
+                                title: c("Label.SortByOption", {
+                                    sortOption: c(a.labelKey)
                                 })
-                            }, e.value))
+                            }, a.value))
                         })
-                    }), (0, o.jsx)(A.f, {
+                    }), (0, g.jsx)(F.f, {
                         as: "button",
                         size: "Medium",
                         variant: "Utility",
-                        icon: j === B.f.Asc ? "icon-regular-arrow-wide-up" : "icon-regular-arrow-wide-down",
-                        ariaLabel: n("Heading.SortOrder"),
-                        onClick: er
+                        icon: z === S.f.Asc ? "icon-regular-arrow-wide-up" : "icon-regular-arrow-wide-down",
+                        ariaLabel: c("Heading.SortOrder"),
+                        onClick: af
                     })]
-                }), (0, o.jsx)(ae, {
-                    open: u || H,
-                    onClose: W
-                }, c)]
+                }), (0, g.jsx)(dU, {
+                    open: j || U,
+                    onClose: V
+                }, l)]
             })
         },
-        ar = e => {
+        dZ = a => {
             let {
-                menuState: t,
-                onMenuStateChange: n,
-                group: i
-            } = e, a = [v.f.UpcomingEvent, v.f.PastEvent, v.f.DraftEvent], r = !!t.submenuItem && a.includes(t.submenuItem.type);
-            return (0, o.jsxs)("div", {
-                className: "flex justify-between padding-top-small",
-                children: [t.menuItem.type === v.f.TShirt && (0, o.jsx)(iw, {}), !r && (0, o.jsx)("div", {
-                    className: "flex width-full padding-bottom-large [align-content:flex-start] [row-gap:12px] justify-between flex-row items-center wrap",
-                    children: t.menuItem.type === v.f.Moments ? (0, o.jsxs)(o.Fragment, {
-                        children: [(0, o.jsx)(ix, {}), (0, o.jsx)(ip, {})]
-                    }) : (0, o.jsxs)(o.Fragment, {
-                        children: [t.submenuItem && (0, o.jsx)(iE, {
-                            menuState: t,
-                            onMenuStateChange: n,
-                            group: i
-                        }), (0, o.jsx)(aa, {
-                            menuState: t
-                        })]
-                    })
+                menuState: b,
+                onMenuStateChange: c,
+                group: d
+            } = a, e = [q.f.UpcomingEvent, q.f.PastEvent, q.f.DraftEvent], f = !!b.submenuItem && e.includes(b.submenuItem.type);
+            return (0, g.jsxs)(g.Fragment, {
+                children: [b.menuItem.type === q.f.TShirt && (0, g.jsx)(aw, {}), (0, g.jsxs)("div", {
+                    className: "flex justify-between padding-top-small",
+                    children: [b.menuItem.type === q.f.TShirt && (0, g.jsx)(dg, {}), !f && (0, g.jsx)("div", {
+                        className: "flex width-full padding-bottom-large [align-content:flex-start] [row-gap:12px] justify-between flex-row items-center wrap",
+                        children: b.menuItem.type === q.f.Moments ? (0, g.jsxs)(g.Fragment, {
+                            children: [(0, g.jsx)(dc, {}), (0, g.jsx)(c9, {})]
+                        }) : (0, g.jsxs)(g.Fragment, {
+                            children: [b.submenuItem && (0, g.jsx)(dm, {
+                                menuState: b,
+                                onMenuStateChange: c,
+                                group: d
+                            }), (0, g.jsx)(dY, {
+                                menuState: b
+                            })]
+                        })
+                    })]
                 })]
             })
         };
-    var ao = e.i(396875),
-        al = e.i(83560),
-        as = e.i(576069),
-        au = e.i(134817);
-    let ad = [],
-        ac = new Date(0).toISOString(),
-        am = e => e.startsWith("Label.AbuseType."),
-        ap = e => {
-            var t, n;
+    var d$ = a.i(396875),
+        d_ = a.i(83560),
+        d0 = a.i(576069),
+        d1 = a.i(134817);
+    let d2 = [],
+        d3 = new Date(0).toISOString(),
+        d4 = a => a.startsWith("Label.AbuseType."),
+        d5 = a => {
+            var b, c;
             return {
-                momentId: e.uid,
-                description: null != (t = e.description) ? t : "",
+                momentId: a.uid,
+                description: null != (b = a.description) ? b : "",
                 experienceName: "",
-                modifiedAt: null != (n = e.uploadedAt) ? n : ac,
-                status: eP,
+                modifiedAt: null != (c = a.uploadedAt) ? c : d3,
+                status: aH,
                 moderation: {
-                    violationUid: e.uid,
-                    abuseTypeLabelKeys: e.abuseTypeLabelKeys,
-                    ...null != e.uploadedAt ? {
-                        uploadedAt: e.uploadedAt
+                    violationUid: a.uid,
+                    abuseTypeLabelKeys: a.abuseTypeLabelKeys,
+                    ...null != a.uploadedAt ? {
+                        uploadedAt: a.uploadedAt
                     } : {}
                 }
             }
         };
 
-    function af(e) {
-        return null != e.universeId ? e.universeId : "experienceId" in e && "number" == typeof e.experienceId ? e.experienceId : void 0
+    function d6(a) {
+        return null != a.universeId ? a.universeId : "experienceId" in a && "number" == typeof a.experienceId ? a.experienceId : void 0
     }
-    var ah = e.i(423357),
-        av = e.i(613632);
-    let ax = (e, t) => {
+    var d7 = a.i(423357),
+        d8 = a.i(613632);
+    let d9 = (a, b) => {
             let {
-                user: n
-            } = (0, G.f)(), {
-                enabled: i,
-                thumbnailUrl: a,
-                videoUrl: r
-            } = t, o = null == n ? void 0 : n.id, s = (0, l.useMemo)(() => a || r ? {
-                thumbnailUrl: null != a ? a : "",
-                videoUrl: null != r ? r : ""
-            } : null, [a, r]), [u, d] = (0, l.useState)(null);
-            return ((0, l.useEffect)(() => {
-                if (s || null == o || !i || null == e || "" === e) return;
-                let t = !1;
+                user: c
+            } = (0, R.f)(), {
+                enabled: d,
+                thumbnailUrl: e,
+                videoUrl: f
+            } = b, g = null == c ? void 0 : c.id, i = (0, h.useMemo)(() => e || f ? {
+                thumbnailUrl: null != e ? e : "",
+                videoUrl: null != f ? f : ""
+            } : null, [e, f]), [j, k] = (0, h.useState)(null);
+            return ((0, h.useEffect)(() => {
+                if (i || null == g || !d || null == a || "" === a) return;
+                let b = !1;
                 return (async () => {
-                    let n = {
-                        draftId: e,
-                        userId: o
+                    let c = {
+                        draftId: a,
+                        userId: g
                     };
-                    t3(tQ.LoadLocalVideoMedia, n);
+                    b3(bY.LoadLocalVideoMedia, c);
                     try {
-                        let i = await eH(o, e);
-                        t || (d(i), null != i && t7(tQ.LoadLocalVideoMedia, n))
-                    } catch (n) {
-                        t4(tQ.LoadLocalVideoMedia, n, {
-                            draftId: e
-                        }), t || d(null)
+                        let d = await (async (a, b) => {
+                            let c = aN(a, b),
+                                d = aM.get(c);
+                            if (d) return d;
+                            let e = await aO(a, "readonly", a => a.get(b));
+                            if (!aP(e)) return null;
+                            let f = {
+                                thumbnailUrl: URL.createObjectURL(e.thumbnailBlob),
+                                videoUrl: URL.createObjectURL(e.videoBlob)
+                            };
+                            return aM.set(c, f), f
+                        })(g, a);
+                        b || (k(d), null != d && b4(bY.LoadLocalVideoMedia, c))
+                    } catch (c) {
+                        b0(bY.LoadLocalVideoMedia, c, {
+                            draftId: a
+                        }), b || k(null)
                     }
                 })(), () => {
-                    t = !0
+                    b = !0
                 }
-            }, [e, i, s, o]), s) ? s : i ? u : null
+            }, [a, d, i, g]), i) ? i : d ? j : null
         },
-        ay = "block width-full height-full max-w-full max-h-full object-contain",
-        ag = e => {
+        ea = "block width-full height-full max-w-full max-h-full object-contain",
+        eb = a => {
             let {
-                children: t
-            } = e;
-            return (0, o.jsx)("div", {
+                children: b
+            } = a;
+            return (0, g.jsx)("div", {
                 className: "flex items-center justify-center radius-medium bg-surface-200 width-full shrink-0 overflow-hidden h-[240px]",
                 "data-testid": "moments-video-preview-container",
-                children: t
+                children: b
             })
         },
-        ab = e => {
+        ec = a => {
             let {
-                thumbnailUrl: t,
-                videoUrl: n
-            } = e;
-            return n ? (0, o.jsx)(ag, {
-                children: (0, o.jsx)("video", {
+                thumbnailUrl: b,
+                videoUrl: c
+            } = a;
+            return c ? (0, g.jsx)(eb, {
+                children: (0, g.jsx)("video", {
                     "aria-label": "Moment video preview",
-                    className: "radius-medium ".concat(ay),
+                    className: "radius-medium ".concat(ea),
                     controls: !0,
                     playsInline: !0,
-                    poster: t,
-                    src: n,
-                    children: (0, o.jsx)("track", {
+                    poster: b,
+                    src: c,
+                    children: (0, g.jsx)("track", {
                         kind: "captions"
                     })
                 })
-            }) : t ? (0, o.jsx)(ag, {
-                children: (0, o.jsx)("img", {
+            }) : b ? (0, g.jsx)(eb, {
+                children: (0, g.jsx)("img", {
                     alt: "Moment thumbnail preview",
-                    className: "radius-medium ".concat(ay),
-                    src: t
+                    className: "radius-medium ".concat(ea),
+                    src: b
                 })
-            }) : (0, o.jsx)(ag, {})
+            }) : (0, g.jsx)(eb, {})
         },
-        aI = (0, f.K)(e => {
-            var t, n, i;
+        ed = (0, o.K)(a => {
+            var b, c, d;
             let {
-                moment: a,
-                open: r,
-                onOpenChange: s,
-                onMomentMetadataChange: u,
-                onPublish: d,
-                onDelete: c,
+                moment: e,
+                open: f,
+                onOpenChange: i,
+                onMomentMetadataChange: j,
+                onPublish: k,
+                onDelete: l,
                 publishingDraftId: m = null,
-                deletingMomentKey: p = null,
-                isPublishDisabled: h = !1
-            } = e, {
-                translate: v
-            } = (0, f.A)(), {
-                locale: x
-            } = (0, f.z)(), y = nz(), g = nt(x), [b, I] = (0, l.useState)(() => {
-                var e, t, n, i;
-                let r;
-                return a && ((r = {
-                    id: null != (i = af(n = a)) ? i : 0,
-                    name: n.experienceName
-                }).id > 0 || (null != (e = null == (t = r.name) ? void 0 : t.length) ? e : 0) > 0) ? r : void 0
-            }), [w, C] = (0, l.useState)(() => {
-                var e;
-                return null != (e = null == a ? void 0 : a.description) ? e : ""
-            }), [T, j] = (0, l.useState)(), S = null != (t = null != T ? T : null == a ? void 0 : a.locale) ? t : g, M = (null == a ? void 0 : a.status) === ek && !0 === a.hasLocalVideo, E = ax((null == a ? void 0 : a.status) === ek ? a.draftId : null, {
-                enabled: r && M,
-                thumbnailUrl: null == a ? void 0 : a.thumbnailUrl,
-                videoUrl: null == a ? void 0 : a.videoUrl
-            }), k = (0, l.useCallback)(() => {
-                a && !h && null == m && (null == d || d(a))
-            }, [h, a, d, m]), P = (0, l.useCallback)(() => {
-                a && p !== nV(a) && (null == c || c(a))
-            }, [p, a, c]), A = (0, l.useCallback)(e => {
-                a && e.id && e.name && (I(e), null == u || u(a, {
-                    experienceId: e.id,
-                    rootPlaceId: e.rootPlaceId,
-                    experienceName: e.name
+                deletingMomentKey: n = null,
+                isPublishDisabled: p = !1
+            } = a, {
+                translate: q
+            } = (0, o.A)(), {
+                locale: r
+            } = (0, o.z)(), s = cC(), t = b8(r), [u, v] = (0, h.useState)(() => {
+                var a, b, c, d;
+                let f;
+                return e && ((f = {
+                    id: null != (d = d6(c = e)) ? d : 0,
+                    name: c.experienceName
+                }).id > 0 || (null != (a = null == (b = f.name) ? void 0 : b.length) ? a : 0) > 0) ? f : void 0
+            }), [w, x] = (0, h.useState)(() => {
+                var a;
+                return null != (a = null == e ? void 0 : e.description) ? a : ""
+            }), [y, z] = (0, h.useState)(), A = null != (b = null != y ? y : null == e ? void 0 : e.locale) ? b : t, B = (null == e ? void 0 : e.status) === aG && !0 === e.hasLocalVideo, C = d9((null == e ? void 0 : e.status) === aG ? e.draftId : null, {
+                enabled: f && B,
+                thumbnailUrl: null == e ? void 0 : e.thumbnailUrl,
+                videoUrl: null == e ? void 0 : e.videoUrl
+            }), D = (0, h.useCallback)(() => {
+                e && !p && null == m && (null == k || k(e))
+            }, [p, e, k, m]), E = (0, h.useCallback)(() => {
+                e && n !== cD(e) && (null == l || l(e))
+            }, [n, e, l]), F = (0, h.useCallback)(a => {
+                e && a.id && a.name && (v(a), null == j || j(e, {
+                    experienceId: a.id,
+                    rootPlaceId: a.rootPlaceId,
+                    experienceName: a.name
                 }))
-            }, [a, u]), L = (0, l.useCallback)(e => {
-                C(e.target.value)
-            }, []), N = (0, l.useCallback)(e => {
-                j(e), a && e !== a.locale && (null == u || u(a, {
-                    locale: e
+            }, [e, j]), G = (0, h.useCallback)(a => {
+                x(a.target.value)
+            }, []), H = (0, h.useCallback)(a => {
+                z(a), e && a !== e.locale && (null == j || j(e, {
+                    locale: a
                 }))
-            }, [a, u]), R = (0, l.useCallback)(() => {
-                a && w !== a.description && (null == u || u(a, {
+            }, [e, j]), I = (0, h.useCallback)(() => {
+                e && w !== e.description && (null == j || j(e, {
                     description: w
                 }))
-            }, [w, a, u]), U = (0, l.useCallback)(() => {
-                R()
-            }, [R]), O = (0, l.useCallback)(e => {
-                e || R(), s(e)
-            }, [R, s]);
-            if (!a) return null;
-            let _ = nV(a),
-                D = null != m && m === _,
-                q = null != m,
-                z = null != p && p === _,
-                V = a.status === eM,
-                F = a.status === ek,
-                G = F && !D,
-                B = !V && null != d && (F && M || D),
-                K = null != c,
-                H = w.length >= 140;
-            return (0, o.jsx)(ah.q, {
-                open: r,
-                onOpenChange: O,
-                children: (0, o.jsxs)(ah.U, {
-                    closeLabel: v("Action.Close"),
+            }, [w, e, j]), J = (0, h.useCallback)(() => {
+                I()
+            }, [I]), K = (0, h.useCallback)(a => {
+                a || I(), i(a)
+            }, [I, i]);
+            if (!e) return null;
+            let L = cD(e),
+                M = null != m && m === L,
+                N = null != m,
+                O = null != n && n === L,
+                P = e.status === aE,
+                Q = e.status === aG,
+                R = Q && !M,
+                S = !P && null != k && (Q && B || M),
+                T = null != l,
+                U = w.length >= 140;
+            return (0, g.jsx)(d7.q, {
+                open: f,
+                onOpenChange: K,
+                children: (0, g.jsxs)(d7.U, {
+                    closeLabel: q("Action.Close"),
                     largeScreenVariant: "side",
-                    children: [(0, o.jsx)(ah.L, {
-                        children: v("Heading.EditMoment")
-                    }), (0, o.jsxs)(ah.O, {
+                    children: [(0, g.jsx)(d7.L, {
+                        children: q("Heading.EditMoment")
+                    }), (0, g.jsxs)(d7.O, {
                         className: "flex flex-col gap-y-medium padding-top-small padding-bottom-large",
-                        children: [(0, o.jsx)(ab, {
-                            thumbnailUrl: null != (n = null == E ? void 0 : E.thumbnailUrl) ? n : a.thumbnailUrl,
-                            videoUrl: null != (i = null == E ? void 0 : E.videoUrl) ? i : a.videoUrl
-                        }), G ? (0, o.jsx)(o.Fragment, {
-                            children: b ? (0, o.jsx)(nX, {
-                                experience: b,
-                                onChangeExperience: () => I(void 0)
-                            }) : (0, o.jsx)(n3, {
-                                onExperienceResolved: A
+                        children: [(0, g.jsx)(ec, {
+                            thumbnailUrl: null != (c = null == C ? void 0 : C.thumbnailUrl) ? c : e.thumbnailUrl,
+                            videoUrl: null != (d = null == C ? void 0 : C.videoUrl) ? d : e.videoUrl
+                        }), R ? (0, g.jsx)(g.Fragment, {
+                            children: u ? (0, g.jsx)(cK, {
+                                experience: u,
+                                onChangeExperience: () => v(void 0)
+                            }) : (0, g.jsx)(cW, {
+                                onExperienceResolved: F
                             })
-                        }) : b ? (0, o.jsxs)("div", {
+                        }) : u ? (0, g.jsxs)("div", {
                             className: "flex flex-col gap-y-xsmall width-full margin-top-small",
-                            children: [(0, o.jsx)("span", {
+                            children: [(0, g.jsx)("span", {
                                 className: "text-body-small content-muted",
-                                children: v("CreateMomentModal.ExperienceInput.Label")
-                            }), (0, o.jsx)(nX, {
-                                experience: b,
+                                children: q("CreateMomentModal.ExperienceInput.Label")
+                            }), (0, g.jsx)(cK, {
+                                experience: u,
                                 hideTitle: !0
                             })]
-                        }) : null, y ? (0, o.jsx)("div", {
+                        }) : null, s ? (0, g.jsx)("div", {
                             className: "flex flex-col gap-y-xsmall width-full padding-top-small",
-                            children: G ? (0, o.jsx)(n9, {
-                                value: S,
-                                onChange: N,
-                                isDisabled: D
-                            }) : (0, o.jsxs)(o.Fragment, {
-                                children: [(0, o.jsx)("span", {
+                            children: R ? (0, g.jsx)(cZ, {
+                                value: A,
+                                onChange: H,
+                                isDisabled: M
+                            }) : (0, g.jsxs)(g.Fragment, {
+                                children: [(0, g.jsx)("span", {
                                     className: "text-body-small content-muted",
-                                    children: v("CreateMomentModal.LanguageInput.Label")
-                                }), (0, o.jsx)("span", {
+                                    children: q("CreateMomentModal.LanguageInput.Label")
+                                }), (0, g.jsx)("span", {
                                     "data-testid": "edit-moment-content-language-readonly",
-                                    children: nn(a.locale)
+                                    children: b9(e.locale)
                                 })]
                             })
-                        }) : null, (0, o.jsx)("div", {
+                        }) : null, (0, g.jsx)("div", {
                             className: "flex flex-col gap-y-xsmall width-full padding-top-small",
-                            children: G ? (0, o.jsxs)(o.Fragment, {
-                                children: [(0, o.jsx)(av.f, {
-                                    id: "edit-moment-description-".concat(_),
-                                    label: v("MomentsTable.Header.Description"),
+                            children: R ? (0, g.jsxs)(g.Fragment, {
+                                children: [(0, g.jsx)(d8.f, {
+                                    id: "edit-moment-description-".concat(L),
+                                    label: q("MomentsTable.Header.Description"),
                                     rows: 3,
-                                    placeholder: v("MomentsTable.Placeholders.Description"),
+                                    placeholder: q("MomentsTable.Placeholders.Description"),
                                     size: "Small",
                                     value: w,
                                     maxLength: 140,
-                                    onBlur: U,
-                                    onChange: L
-                                }), (0, o.jsx)("span", {
+                                    onBlur: J,
+                                    onChange: G
+                                }), (0, g.jsx)("span", {
                                     "aria-live": "polite",
-                                    className: H ? "text-body-small content-system-alert text-align-x-right" : "text-body-small content-muted text-align-x-right",
+                                    className: U ? "text-body-small content-system-alert text-align-x-right" : "text-body-small content-muted text-align-x-right",
                                     "data-testid": "edit-moment-description-char-count",
                                     children: "".concat(w.length, "/").concat(140)
                                 })]
-                            }) : (0, o.jsxs)(o.Fragment, {
-                                children: [(0, o.jsx)("span", {
+                            }) : (0, g.jsxs)(g.Fragment, {
+                                children: [(0, g.jsx)("span", {
                                     className: "text-body-small content-muted",
-                                    children: v("MomentsTable.Header.Description")
-                                }), (0, o.jsx)("span", {
+                                    children: q("MomentsTable.Header.Description")
+                                }), (0, g.jsx)("span", {
                                     "data-testid": "edit-moment-description-readonly",
                                     children: w || "-"
                                 })]
                             })
                         })]
-                    }), (0, o.jsx)(ah.$, {
+                    }), (0, g.jsx)(d7.$, {
                         className: "width-full",
-                        children: (0, o.jsxs)("div", {
+                        children: (0, g.jsxs)("div", {
                             className: "flex gap-small width-full",
-                            children: [B ? (0, o.jsx)(eb.f, {
+                            children: [S ? (0, g.jsx)(ax.f, {
                                 variant: "Emphasis",
                                 size: "Medium",
                                 type: "button",
                                 className: "grow-1 basis-0 min-width-0",
-                                isDisabled: h || q,
-                                isLoading: D,
-                                onClick: k,
-                                children: v("Action.Publish")
-                            }) : null, K ? (0, o.jsx)(eb.f, {
+                                isDisabled: p || N,
+                                isLoading: M,
+                                onClick: D,
+                                children: q("Action.Publish")
+                            }) : null, T ? (0, g.jsx)(ax.f, {
                                 variant: "Standard",
                                 size: "Medium",
                                 type: "button",
                                 className: "grow-1 basis-0 min-width-0",
-                                isDisabled: z,
-                                isLoading: z,
-                                onClick: P,
-                                children: (0, o.jsx)("span", {
+                                isDisabled: O,
+                                isLoading: O,
+                                onClick: E,
+                                children: (0, g.jsx)("span", {
                                     className: "content-action-alert",
-                                    children: v("Action.Delete")
+                                    children: q("Action.Delete")
                                 })
                             }) : null]
                         })
                     })]
                 })
             })
-        }, [ei.f.Creations, ei.f.Controls]);
-    var aw = e.i(953271),
-        aC = e.i(493924);
-    let aT = e => {
+        }, [ad.f.Creations, ad.f.Controls]);
+    var ee = a.i(953271),
+        ef = a.i(493924);
+    let eg = a => {
         let {
-            onCreateClick: t
-        } = e, {
-            translate: n
-        } = (0, f.A)();
-        return (0, o.jsx)(aC.U, {
-            title: n("Heading.ReachPlayersDirectlyInMoments"),
+            onCreateClick: b
+        } = a, {
+            translate: c
+        } = (0, o.A)();
+        return (0, g.jsx)(ef.U, {
+            title: c("Heading.ReachPlayersDirectlyInMoments"),
             size: "large",
             illustration: "videos",
-            description: (0, o.jsxs)(o.Fragment, {
-                children: [n("Description.UploadExternalVideosToMoments"), " ", (0, o.jsx)(aw.f, {
-                    "aria-label": n("Label.LearnMore"),
-                    href: ig.T,
+            description: (0, g.jsxs)(g.Fragment, {
+                children: [c("Description.UploadExternalVideosToMoments"), " ", (0, g.jsx)(ee.f, {
+                    "aria-label": c("Label.LearnMore"),
+                    href: de.T,
                     target: "_blank",
                     rel: "noopener noreferrer",
                     variant: "Inline",
                     underline: "always",
                     isExternal: !1,
-                    children: n("Label.LearnMore")
+                    children: c("Label.LearnMore")
                 })]
             }),
-            children: (0, o.jsx)(eb.f, {
+            children: (0, g.jsx)(ax.f, {
                 variant: "Emphasis",
                 size: "Large",
                 type: "button",
-                onClick: t,
-                children: n("Action.CreateMoments")
+                onClick: b,
+                children: c("Action.CreateMoments")
             })
         })
     };
-    var aj = e.i(260022),
-        aS = e.i(829238),
-        aM = e.i(590404),
-        aE = e.i(125677),
-        ak = e.i(20227),
-        aP = e.i(494601);
-    let aA = "text/plain",
-        aL = async e => {
-            if ("u" < typeof ClipboardItem || "function" != typeof navigator.clipboard.write) return e.then(e => navigator.clipboard.writeText(e));
-            let t = e.then(e => new Blob([e], {
-                type: aA
-            }));
-            return t.catch(() => {}), navigator.clipboard.write([new ClipboardItem({
-                [aA]: t
-            })])
-        }, aN = e => {
+    var eh = a.i(260022),
+        ei = a.i(829238),
+        ej = a.i(590404),
+        ek = a.i(125677),
+        el = a.i(20227),
+        em = a.i(494601);
+    let en = "text/plain",
+        eo = a => {
             let {
-                moment: t
-            } = e, n = (() => {
+                moment: b
+            } = a, c = (() => {
                 let {
-                    ready: e,
-                    value: t
-                } = (0, p.f)(w.s);
-                return e && null != t && t
+                    ready: a,
+                    value: b
+                } = (0, n.f)(w.s);
+                return a && null != b && b
             })(), {
-                translate: i
-            } = (0, f.A)(), {
-                createMomentShareLink: a,
-                isCreatingMomentShareLink: r
+                translate: d
+            } = (0, o.A)(), {
+                createMomentShareLink: e,
+                isCreatingMomentShareLink: f
             } = function() {
                 let {
-                    mutateAsync: e,
-                    isPending: t
-                } = (0, e7.f)({
-                    mutationFn: e => nD.createStaticLink(e)
+                    mutateAsync: a,
+                    isPending: b
+                } = (0, a5.f)({
+                    mutationFn: a => cA.createStaticLink(a)
                 });
                 return {
-                    createMomentShareLink: (0, l.useCallback)(t => e(t), [e]),
-                    isCreatingMomentShareLink: t
+                    createMomentShareLink: (0, h.useCallback)(b => a(b), [a]),
+                    isCreatingMomentShareLink: b
                 }
-            }(), s = (0, l.useRef)(!1), u = i("Action.CopyMomentLink"), d = i("Message.MomentLinkCopied"), c = i("Message.MomentLinkCopyFailed"), m = (0, l.useCallback)(async () => {
-                if (s.current || t.status !== eM || !t.feedItemId) return;
-                s.current = !0;
-                let e = {
-                    momentId: t.momentId,
-                    feedItemId: t.feedItemId
+            }(), i = (0, h.useRef)(!1), j = d("Action.CopyMomentLink"), k = d("Message.MomentLinkCopied"), l = d("Message.MomentLinkCopyFailed"), m = (0, h.useCallback)(async () => {
+                if (i.current || b.status !== aE || !b.feedItemId) return;
+                i.current = !0;
+                let a = {
+                    momentId: b.momentId,
+                    feedItemId: b.feedItemId
                 };
-                t3(tQ.CopyShareLink, e);
+                b3(bY.CopyShareLink, a);
                 try {
                     if (!("clipboard" in navigator)) throw Error("Clipboard API is unavailable");
-                    let n = a({
-                        momentId: t.momentId,
-                        feedItemId: t.feedItemId
+                    let c = e({
+                        momentId: b.momentId,
+                        feedItemId: b.feedItemId
                     });
-                    await Promise.all([n, aL(n)]), t7(tQ.CopyShareLink, e), (0, al.c)({
-                        title: d
+                    await Promise.all([c, (async a => {
+                        if ("u" < typeof ClipboardItem || "function" != typeof navigator.clipboard.write) return a.then(a => navigator.clipboard.writeText(a));
+                        let b = a.then(a => new Blob([a], {
+                            type: en
+                        }));
+                        return b.catch(() => {}), navigator.clipboard.write([new ClipboardItem({
+                            [en]: b
+                        })])
+                    })(c)]), b4(bY.CopyShareLink, a), (0, d_.c)({
+                        title: k
                     })
-                } catch (t) {
-                    t4(tQ.CopyShareLink, t, e), (0, al.c)({
-                        title: c
+                } catch (b) {
+                    b0(bY.CopyShareLink, b, a), (0, d_.c)({
+                        title: l
                     })
                 } finally {
-                    s.current = !1
+                    i.current = !1
                 }
-            }, [a, d, c, t]);
-            return n && t.status === eM && t.feedItemId ? (0, o.jsx)(aM.W, {
+            }, [e, k, l, b]);
+            return c && b.status === aE && b.feedItemId ? (0, g.jsx)(ej.W, {
                 position: "top-center",
-                title: u,
-                children: (0, o.jsx)(aM.y, {
+                title: j,
+                children: (0, g.jsx)(ej.y, {
                     asChild: !0,
-                    children: (0, o.jsx)(A.f, {
-                        ariaLabel: u,
+                    children: (0, g.jsx)(F.f, {
+                        ariaLabel: j,
                         icon: "icon-regular-chain-link",
-                        isDisabled: r,
+                        isDisabled: f,
                         size: "Small",
                         type: "button",
                         variant: "Utility",
@@ -5195,97 +5056,99 @@
                     })
                 })
             }) : null
-        }, aR = {
-            [eM]: "bg-system-success",
-            [eE]: "bg-system-warning",
-            [ek]: "bg-surface-300",
-            [eP]: "bg-system-alert"
-        }, aU = e => {
+        },
+        ep = {
+            [aE]: "bg-system-success",
+            [aF]: "bg-system-warning",
+            [aG]: "bg-surface-300",
+            [aH]: "bg-system-alert"
+        },
+        eq = a => {
             let {
-                status: t,
-                label: n
-            } = e;
-            return (0, o.jsxs)("span", {
+                status: b,
+                label: c
+            } = a;
+            return (0, g.jsxs)("span", {
                 className: "inline-flex items-center gap-xsmall",
-                children: [(0, o.jsx)("span", {
+                children: [(0, g.jsx)("span", {
                     "aria-hidden": !0,
-                    className: "size-[8px] radius-circle shrink-0 ".concat(aR[t]),
-                    "data-testid": "moment-status-dot-".concat(t)
-                }), (0, o.jsx)("span", {
-                    children: n
+                    className: "size-[8px] radius-circle shrink-0 ".concat(ep[b]),
+                    "data-testid": "moment-status-dot-".concat(b)
+                }), (0, g.jsx)("span", {
+                    children: c
                 })]
             })
         };
-    var aO = e.i(458451),
-        a_ = e.i(218701),
-        aD = e.i(363717);
-    let aq = (0, f.K)(e => {
-            let t, {
-                    moment: n
-                } = e,
+    var er = a.i(458451),
+        es = a.i(218701),
+        et = a.i(363717);
+    let eu = (0, o.K)(a => {
+            let b, {
+                    moment: c
+                } = a,
                 {
-                    translate: i
-                } = (0, f.A)(),
+                    translate: d
+                } = (0, o.A)(),
                 {
-                    user: a
-                } = (0, aO.s)(),
-                r = n.status === ek,
-                s = r && !0 === n.hasLocalVideo,
-                u = ax(r ? n.draftId : null, {
-                    enabled: s,
-                    thumbnailUrl: n.thumbnailUrl,
-                    videoUrl: n.videoUrl
+                    user: e
+                } = (0, er.s)(),
+                f = c.status === aG,
+                i = f && !0 === c.hasLocalVideo,
+                j = d9(f ? c.draftId : null, {
+                    enabled: i,
+                    thumbnailUrl: c.thumbnailUrl,
+                    videoUrl: c.videoUrl
                 }),
                 {
-                    assetId: d
-                } = n,
-                [c, m] = (0, l.useState)(!1),
-                p = i("Label.MomentVideoPreview"),
-                h = !!(null == u ? void 0 : u.videoUrl) || null != d,
-                v = (0, l.useCallback)(() => {
-                    h && m(!0)
-                }, [h]),
-                x = (0, l.useCallback)(() => {
+                    assetId: k
+                } = c,
+                [l, m] = (0, h.useState)(!1),
+                n = d("Label.MomentVideoPreview"),
+                p = !!(null == j ? void 0 : j.videoUrl) || null != k,
+                q = (0, h.useCallback)(() => {
+                    p && m(!0)
+                }, [p]),
+                r = (0, h.useCallback)(() => {
                     m(!1)
                 }, []);
-            t = (null == u ? void 0 : u.thumbnailUrl) ? (0, o.jsx)("img", {
+            b = (null == j ? void 0 : j.thumbnailUrl) ? (0, g.jsx)("img", {
                 alt: "",
                 className: "radius-small [object-fit:cover]",
                 "data-testid": "moment-video-thumbnail-image",
                 height: 48,
-                src: u.thumbnailUrl,
+                src: j.thumbnailUrl,
                 width: 48
-            }) : null != d ? (0, o.jsx)("div", {
+            }) : null != k ? (0, g.jsx)("div", {
                 className: "radius-small clip size-[48px]",
                 "data-testid": "moment-video-thumbnail-image",
-                children: (0, o.jsx)(a_.x, {
+                children: (0, g.jsx)(es.x, {
                     alt: "",
                     containerClass: "block",
                     imgClassName: "[object-fit:cover]",
-                    returnPolicy: a_.X.PlaceHolder,
-                    targetId: d,
-                    type: a_.V.assetThumbnail
+                    returnPolicy: es.X.PlaceHolder,
+                    targetId: k,
+                    type: es.V.assetThumbnail
                 })
-            }) : (0, o.jsx)("div", {
+            }) : (0, g.jsx)("div", {
                 "aria-hidden": !0,
                 className: "radius-small bg-surface-200 size-[48px]"
             });
-            let y = null;
-            return ((null == u ? void 0 : u.videoUrl) ? y = (0, o.jsx)("video", {
-                "aria-label": p,
+            let s = null;
+            return ((null == j ? void 0 : j.videoUrl) ? s = (0, g.jsx)("video", {
+                "aria-label": n,
                 autoPlay: !0,
                 className: "radius-medium block max-width-[500px] max-height-[500px]",
                 loop: !0,
                 muted: !0,
                 playsInline: !0,
-                src: u.videoUrl
-            }) : null != d && (y = (0, o.jsx)("div", {
-                "aria-label": p,
+                src: j.videoUrl
+            }) : null != k && (s = (0, g.jsx)("div", {
+                "aria-label": n,
                 className: "radius-medium clip max-width-[500px] max-height-[500px] bg-surface-200",
-                children: (0, o.jsx)(aD.g, {
-                    cmcdInstanceType: aD.Q.CreatorDashboard,
-                    cmcdUserId: null == a ? void 0 : a.id,
-                    videoAssetId: String(d),
+                children: (0, g.jsx)(et.g, {
+                    cmcdInstanceType: et.Q.CreatorDashboard,
+                    cmcdUserId: null == e ? void 0 : e.id,
+                    videoAssetId: String(k),
                     environment: "production",
                     src: void 0,
                     autoPlay: !0,
@@ -5293,1234 +5156,1394 @@
                     loop: !0,
                     muted: !0
                 })
-            })), h) ? (0, o.jsxs)(iA.V, {
-                open: c,
+            })), p) ? (0, g.jsxs)(dq.V, {
+                open: l,
                 onOpenChange: m,
-                children: [(0, o.jsx)(iA.r, {
+                children: [(0, g.jsx)(dq.r, {
                     asChild: !0,
-                    children: (0, o.jsx)("button", {
-                        "aria-label": p,
+                    children: (0, g.jsx)("button", {
+                        "aria-label": n,
                         className: "padding-none bg-none stroke-none",
                         type: "button",
-                        onPointerEnter: v,
-                        onPointerLeave: x,
-                        onFocus: v,
-                        onBlur: x,
-                        children: t
+                        onPointerEnter: q,
+                        onPointerLeave: r,
+                        onFocus: q,
+                        onBlur: r,
+                        children: b
                     })
-                }), (0, o.jsx)(iA.T, {
+                }), (0, g.jsx)(dq.T, {
                     align: "start",
-                    ariaLabel: p,
+                    ariaLabel: n,
                     className: "outline-none",
                     side: "bottom",
-                    children: y
+                    children: s
                 })]
-            }) : t
-        }, [ei.f.Creations]),
-        az = [10, 25, 50],
-        aV = {
-            [eM]: "MomentsTable.NoActiveMoments",
-            [ek]: "MomentsTable.NoDraftMoments",
-            [eP]: "MomentsTable.NoRemovedMoments"
+            }) : b
+        }, [ad.f.Creations]),
+        ev = [10, 25, 50],
+        ew = {
+            [aE]: "MomentsTable.NoActiveMoments",
+            [aG]: "MomentsTable.NoDraftMoments",
+            [aH]: "MomentsTable.NoRemovedMoments"
         },
-        aF = e => {
+        ex = a => {
             let {
-                moment: t,
-                disabled: n,
-                onBlur: i
-            } = e, {
-                translate: a
-            } = (0, f.A)(), r = nV(t), [s, u] = (0, l.useState)(t.description), d = s.length >= 140, c = (0, l.useCallback)(e => {
-                u(e.target.value)
-            }, []), m = (0, l.useCallback)(e => {
-                i(t, e)
-            }, [t, i]);
-            return (0, o.jsxs)("div", {
+                moment: b,
+                disabled: c,
+                onBlur: d
+            } = a, {
+                translate: e
+            } = (0, o.A)(), f = cD(b), [i, j] = (0, h.useState)(b.description), k = i.length >= 140, l = (0, h.useCallback)(a => {
+                j(a.target.value)
+            }, []), m = (0, h.useCallback)(a => {
+                d(b, a)
+            }, [b, d]);
+            return (0, g.jsxs)("div", {
                 className: "flex width-full flex-col gap-y-xsmall",
-                children: [(0, o.jsx)(nY.f, {
-                    id: "moment-description-".concat(r),
-                    "aria-label": a("MomentsTable.Header.Description"),
-                    value: s,
-                    isDisabled: n,
+                children: [(0, g.jsx)(cL.f, {
+                    id: "moment-description-".concat(f),
+                    "aria-label": e("MomentsTable.Header.Description"),
+                    value: i,
+                    isDisabled: c,
                     maxLength: 140,
-                    placeholder: a("MomentsTable.Placeholders.Description"),
+                    placeholder: e("MomentsTable.Placeholders.Description"),
                     size: "Small",
                     onBlur: m,
-                    onChange: c
-                }), (0, o.jsx)("span", {
+                    onChange: l
+                }), (0, g.jsx)("span", {
                     "aria-live": "polite",
-                    className: d ? "text-body-small content-system-alert text-align-x-right" : "text-body-small content-muted text-align-x-right",
-                    "data-testid": "moment-description-char-count-".concat(r),
-                    children: "".concat(s.length, "/").concat(140)
+                    className: k ? "text-body-small content-system-alert text-align-x-right" : "text-body-small content-muted text-align-x-right",
+                    "data-testid": "moment-description-char-count-".concat(f),
+                    children: "".concat(i.length, "/").concat(140)
                 })]
             })
         },
-        aG = e => {
-            let t, {
-                    moment: n,
-                    editLabel: i,
-                    publishingDraftId: a,
-                    isPublishDisabled: r,
-                    showMomentDetailColumns: s,
-                    showContentLanguageColumn: u,
-                    showModerationColumns: d,
-                    moreDetailsLabel: c,
+        ey = a => {
+            let b, {
+                    moment: c,
+                    editLabel: d,
+                    publishingDraftId: e,
+                    isPublishDisabled: f,
+                    showMomentDetailColumns: i,
+                    showContentLanguageColumn: j,
+                    showModerationColumns: k,
+                    moreDetailsLabel: l,
                     reportAppealsUrl: m,
-                    statusLabel: p,
-                    onEditMoment: h,
-                    onDescriptionBlur: v,
-                    onPublishMoment: x
-                } = e,
+                    statusLabel: n,
+                    onEditMoment: p,
+                    onDescriptionBlur: q,
+                    onPublishMoment: r
+                } = a,
                 {
-                    translate: y,
-                    translateWithNamespace: g
-                } = (0, f.A)(),
+                    translate: s,
+                    translateWithNamespace: t
+                } = (0, o.A)(),
                 {
-                    locale: b
-                } = (0, f.z)(),
-                I = nV(n),
-                w = n.status === ek,
-                C = n.status === eP ? n.moderation : void 0,
-                T = (0, l.useCallback)(() => {
-                    h(n)
-                }, [n, h]),
-                j = (0, l.useCallback)(() => {
-                    n.status === ek && (null == x || x(n.draftId))
-                }, [n, x]),
-                S = (0, l.useMemo)(() => {
-                    var e;
-                    if (!d) return null;
-                    let t = (null != (e = null == C ? void 0 : C.abuseTypeLabelKeys) ? e : []).filter(am);
-                    return (t.length > 0 ? t : ["Label.AbuseType.Other"]).map(e => g(ei.f.NotApproved, e)).join(", ")
-                }, [C, d, g]),
-                M = null != C ? (t = C.violationUid, m ? "".concat(m, "#/v/").concat(encodeURIComponent(t)) : null) : null,
-                E = (0, o.jsx)(aS.d, {
-                    children: (0, o.jsx)(aU, {
-                        label: p,
-                        status: n.status
+                    locale: u
+                } = (0, o.z)(),
+                v = cD(c),
+                w = c.status === aG,
+                x = c.status === aH ? c.moderation : void 0,
+                y = (0, h.useCallback)(() => {
+                    p(c)
+                }, [c, p]),
+                z = (0, h.useCallback)(() => {
+                    c.status === aG && (null == r || r(c.draftId))
+                }, [c, r]),
+                A = (0, h.useMemo)(() => {
+                    var a;
+                    if (!k) return null;
+                    let b = (null != (a = null == x ? void 0 : x.abuseTypeLabelKeys) ? a : []).filter(d4);
+                    return (b.length > 0 ? b : ["Label.AbuseType.Other"]).map(a => t(ad.f.NotApproved, a)).join(", ")
+                }, [x, k, t]),
+                B = null != x ? (b = x.violationUid, m ? "".concat(m, "#/v/").concat(encodeURIComponent(b)) : null) : null,
+                C = (0, g.jsx)(ei.d, {
+                    children: (0, g.jsx)(eq, {
+                        label: n,
+                        status: c.status
                     })
                 });
-            return (0, o.jsxs)(aS.N, {
+            return (0, g.jsxs)(ei.N, {
                 isHoverable: !0,
-                "data-testid": "moment-row-".concat(I),
-                children: [(0, o.jsx)(aS.d, {
-                    children: (0, o.jsx)(aq, {
-                        moment: n
+                "data-testid": "moment-row-".concat(v),
+                children: [(0, g.jsx)(ei.d, {
+                    children: (0, g.jsx)(eu, {
+                        moment: c
                     })
-                }), s ? (0, o.jsxs)(o.Fragment, {
-                    children: [(0, o.jsx)(aS.d, {
-                        children: n.experienceName
-                    }), (0, o.jsx)(aS.d, {
-                        children: n.status === eM ? (0, o.jsx)("span", {
-                            "data-testid": "moment-description-".concat(I),
-                            children: n.description || "-"
-                        }) : (0, o.jsx)(aF, {
-                            moment: n,
-                            disabled: null != a && a === I,
-                            onBlur: v
-                        }, "moment-description-".concat(I, "-").concat(n.modifiedAt))
+                }), i ? (0, g.jsxs)(g.Fragment, {
+                    children: [(0, g.jsx)(ei.d, {
+                        children: c.experienceName
+                    }), (0, g.jsx)(ei.d, {
+                        children: c.status === aE ? (0, g.jsx)("span", {
+                            "data-testid": "moment-description-".concat(v),
+                            children: c.description || "-"
+                        }) : (0, g.jsx)(ex, {
+                            moment: c,
+                            disabled: null != e && e === v,
+                            onBlur: q
+                        }, "moment-description-".concat(v, "-").concat(c.modifiedAt))
                     })]
-                }) : null, u ? (0, o.jsx)(aS.d, {
-                    children: (0, o.jsx)("span", {
-                        "data-testid": "moment-content-language-".concat(I),
-                        children: nn(n.locale)
+                }) : null, j ? (0, g.jsx)(ei.d, {
+                    children: (0, g.jsx)("span", {
+                        "data-testid": "moment-content-language-".concat(v),
+                        children: b9(c.locale)
                     })
-                }) : null, d ? (0, o.jsxs)(o.Fragment, {
-                    children: [(0, o.jsx)(aS.d, {
-                        children: (0, o.jsx)("span", {
-                            "data-testid": "moment-description-".concat(I),
-                            children: n.description || "-"
+                }) : null, k ? (0, g.jsxs)(g.Fragment, {
+                    children: [(0, g.jsx)(ei.d, {
+                        children: (0, g.jsx)("span", {
+                            "data-testid": "moment-description-".concat(v),
+                            children: c.description || "-"
                         })
-                    }), (0, o.jsx)(aS.d, {
-                        children: (0, o.jsx)("span", {
-                            "data-testid": "moment-upload-time-".concat(I),
-                            children: (null == C ? void 0 : C.uploadedAt) != null && ((e, t) => {
-                                let n = new Date(e),
-                                    i = n.getTime();
-                                if (Number.isNaN(i) || 0 === i) return "";
-                                let a = Intl.DateTimeFormat().resolvedOptions().timeZone,
-                                    r = new Intl.DateTimeFormat(t.toString(), {
+                    }), (0, g.jsx)(ei.d, {
+                        children: (0, g.jsx)("span", {
+                            "data-testid": "moment-upload-time-".concat(v),
+                            children: (null == x ? void 0 : x.uploadedAt) != null && ((a, b) => {
+                                let c = new Date(a),
+                                    d = c.getTime();
+                                if (Number.isNaN(d) || 0 === d) return "";
+                                let e = Intl.DateTimeFormat().resolvedOptions().timeZone,
+                                    f = new Intl.DateTimeFormat(b.toString(), {
                                         weekday: "short",
                                         month: "short",
                                         day: "numeric",
                                         hour: "numeric",
                                         minute: "2-digit",
                                         hour12: !0,
-                                        timeZone: a
-                                    }).formatToParts(n),
-                                    o = e => {
-                                        var t, n;
-                                        return null != (t = null == (n = r.find(t => t.type === e)) ? void 0 : n.value) ? t : ""
+                                        timeZone: e
+                                    }).formatToParts(c),
+                                    g = a => {
+                                        var b, c;
+                                        return null != (b = null == (c = f.find(b => b.type === a)) ? void 0 : c.value) ? b : ""
                                     },
-                                    l = o("dayPeriod").toUpperCase();
-                                return "".concat(o("weekday"), ", ").concat(o("month"), " ").concat(o("day"), ", ").concat(o("hour"), ":").concat(o("minute")).concat(l)
-                            })(C.uploadedAt, null != b ? b : f.v.English) || "-"
+                                    h = g("dayPeriod").toUpperCase();
+                                return "".concat(g("weekday"), ", ").concat(g("month"), " ").concat(g("day"), ", ").concat(g("hour"), ":").concat(g("minute")).concat(h)
+                            })(x.uploadedAt, null != u ? u : o.v.English) || "-"
                         })
-                    }), (0, o.jsx)(aS.d, {
-                        children: (0, o.jsx)("span", {
-                            "data-testid": "moment-moderation-reason-".concat(I),
-                            children: S
+                    }), (0, g.jsx)(ei.d, {
+                        children: (0, g.jsx)("span", {
+                            "data-testid": "moment-moderation-reason-".concat(v),
+                            children: A
                         })
-                    }), E, (0, o.jsx)(aS.d, {
+                    }), C, (0, g.jsx)(ei.d, {
                         align: "end",
-                        children: null != M ? (0, o.jsx)(aM.W, {
+                        children: null != B ? (0, g.jsx)(ej.W, {
                             position: "top-center",
-                            title: c,
-                            children: (0, o.jsx)(aM.y, {
+                            title: l,
+                            children: (0, g.jsx)(ej.y, {
                                 asChild: !0,
-                                children: (0, o.jsx)(A.f, {
+                                children: (0, g.jsx)(F.f, {
                                     as: "a",
-                                    href: M,
+                                    href: B,
                                     target: "_blank",
                                     rel: "noopener noreferrer",
-                                    ariaLabel: c,
+                                    ariaLabel: l,
                                     icon: "icon-regular-arrow-up-right-from-square",
                                     size: "Small",
                                     variant: "Utility",
-                                    "data-testid": "moment-violation-details-".concat(I)
+                                    "data-testid": "moment-violation-details-".concat(v)
                                 })
                             })
                         }) : null
                     })]
-                }) : (0, o.jsxs)(o.Fragment, {
-                    children: [E, (0, o.jsx)(aS.d, {
+                }) : (0, g.jsxs)(g.Fragment, {
+                    children: [C, (0, g.jsx)(ei.d, {
                         align: "end",
-                        children: (0, o.jsxs)("div", {
+                        children: (0, g.jsxs)("div", {
                             className: "inline-flex items-center gap-xsmall",
-                            children: [(0, o.jsx)(aN, {
-                                moment: n
-                            }), (0, o.jsx)(aM.W, {
+                            children: [(0, g.jsx)(eo, {
+                                moment: c
+                            }), (0, g.jsx)(ej.W, {
                                 position: "top-center",
-                                title: i,
-                                children: (0, o.jsx)(aM.y, {
+                                title: d,
+                                children: (0, g.jsx)(ej.y, {
                                     asChild: !0,
-                                    children: (0, o.jsx)(A.f, {
-                                        ariaLabel: i,
+                                    children: (0, g.jsx)(F.f, {
+                                        ariaLabel: d,
                                         icon: "icon-regular-pencil",
                                         size: "Small",
                                         type: "button",
                                         variant: "Utility",
-                                        onClick: T
+                                        onClick: y
                                     })
                                 })
-                            }), w && !0 === n.hasLocalVideo && x ? (0, o.jsx)(eb.f, {
+                            }), w && !0 === c.hasLocalVideo && r ? (0, g.jsx)(ax.f, {
                                 size: "Small",
                                 type: "button",
                                 variant: "Standard",
-                                isDisabled: r || null != a,
-                                onClick: j,
-                                children: y("Action.Publish")
+                                isDisabled: f || null != e,
+                                onClick: z,
+                                children: s("Action.Publish")
                             }) : null]
                         })
                     })]
                 })]
             })
         },
-        aB = (0, f.K)(e => {
+        ez = (0, o.K)(a => {
             let {
-                moments: t,
-                onEditMoment: n,
-                onMomentMetadataChange: i,
-                onPublishMoment: a,
-                publishingDraftId: r = null,
-                isPublishDisabled: s = !1,
-                isLoadingMoreMoments: u = !1,
-                hasNextPage: d = !1,
-                fetchNextPage: c,
+                moments: b,
+                onEditMoment: c,
+                onMomentMetadataChange: d,
+                onPublishMoment: e,
+                publishingDraftId: f = null,
+                isPublishDisabled: i = !1,
+                isLoadingMoreMoments: j = !1,
+                hasNextPage: k = !1,
+                fetchNextPage: l,
                 serverPageSize: m = 25
-            } = e, {
-                translate: p,
-                translateWithNamespace: h
-            } = (0, f.A)(), {
+            } = a, {
+                translate: n,
+                translateWithNamespace: p
+            } = (0, o.A)(), {
                 classes: {
-                    gridContainer: v,
-                    createButtonContainer: x
+                    gridContainer: q,
+                    createButtonContainer: r
                 }
-            } = (0, aP.f)(), {
-                statusTab: y
-            } = nK(), g = nz(), b = (0, l.useCallback)(e => {
-                switch (e) {
-                    case eM:
-                        return p("MomentsTable.Pills.Active");
-                    case eE:
-                        return p("MomentsTable.Pills.Pending");
-                    case ek:
-                        return p("MomentsTable.Pills.Draft");
-                    case eP:
-                        return p("MomentsTable.Pills.Removed");
+            } = (0, em.f)(), {
+                statusTab: s
+            } = cH(), t = cC(), u = (0, h.useCallback)(a => {
+                switch (a) {
+                    case aE:
+                        return n("MomentsTable.Pills.Active");
+                    case aF:
+                        return n("MomentsTable.Pills.Pending");
+                    case aG:
+                        return n("MomentsTable.Pills.Draft");
+                    case aH:
+                        return n("MomentsTable.Pills.Removed");
                     default:
-                        return e
+                        return a
                 }
-            }, [p]), I = y === eM, w = y === eP, C = !w, T = g && !w, j = (0, l.useMemo)(() => y === ek ? t.filter(e => e.status === ek || e.status === eE) : t.filter(e => e.status === y), [t, y]), {
-                page: S,
-                rowsPerPage: M,
-                onPageChange: E,
-                onRowsPerPageChange: k
-            } = (0, ak.f)({
-                count: j.length,
+            }, [n]), v = s === aE, w = s === aH, x = !w, y = t && !w, z = (0, h.useMemo)(() => s === aG ? b.filter(a => a.status === aG || a.status === aF) : b.filter(a => a.status === s), [b, s]), {
+                page: A,
+                rowsPerPage: B,
+                onPageChange: C,
+                onRowsPerPageChange: D
+            } = (0, el.f)({
+                count: z.length,
                 initialRowsPerPage: 10,
-                resetKey: y
+                resetKey: s
             }), {
-                currentPage: P
-            } = (0, aE.f)(j, {
-                page: S,
-                rowsPerPage: M,
-                hasNextPage: !!I && d,
-                fetchNextPage: I ? c : void 0,
+                currentPage: E
+            } = (0, ek.f)(z, {
+                page: A,
+                rowsPerPage: B,
+                hasNextPage: !!v && k,
+                fetchNextPage: v ? l : void 0,
                 fetchLimit: m
-            }), A = (0, l.useCallback)((e, t) => {
-                let n = t.target.value;
-                n !== e.description && i(e, {
-                    description: n
+            }), F = (0, h.useCallback)((a, b) => {
+                let c = b.target.value;
+                c !== a.description && d(a, {
+                    description: c
                 })
-            }, [i]), L = (0, l.useCallback)(e => {
-                E(void 0, e)
-            }, [E]), R = p("Action.Edit"), U = h(ei.f.OAuth, "Label.OAuthMoreDetails"), O = (0, aj.h)("reportAppealsUrl", "production", "global"), _ = (0, o.jsx)(aS.U, {
-                children: p("MomentsTable.Header.Status")
-            }), D = 3 + 2 * !!C + +!!T + 3 * !!w;
-            return (0, o.jsx)("div", {
-                className: v,
-                children: (0, o.jsx)("div", {
-                    className: (0, N.q)(x, "flex flex-col gap-xlarge width-full self-stretch"),
-                    children: (0, o.jsxs)("div", {
+            }, [d]), G = (0, h.useCallback)(a => {
+                C(void 0, a)
+            }, [C]), I = n("Action.Edit"), J = p(ad.f.OAuth, "Label.OAuthMoreDetails"), K = (0, eh.h)("reportAppealsUrl", "production", "global"), L = (0, g.jsx)(ei.U, {
+                children: n("MomentsTable.Header.Status")
+            }), M = 3 + 2 * !!x + +!!y + 3 * !!w;
+            return (0, g.jsx)("div", {
+                className: q,
+                children: (0, g.jsx)("div", {
+                    className: (0, H.q)(r, "flex flex-col gap-xlarge width-full self-stretch"),
+                    children: (0, g.jsxs)("div", {
                         className: "flex flex-col gap-y-medium width-full",
-                        children: [(0, o.jsxs)(aS.s, {
+                        children: [(0, g.jsxs)(ei.s, {
                             className: "width-full",
                             variant: "Framed",
-                            children: [(0, o.jsx)(aS.E, {
-                                children: (0, o.jsxs)(aS.N, {
-                                    children: [(0, o.jsx)(aS.U, {
-                                        children: p("MomentsTable.Header.Moments")
-                                    }), C ? (0, o.jsxs)(o.Fragment, {
-                                        children: [(0, o.jsx)(aS.U, {
-                                            children: p("MomentsTable.Header.ExperienceName")
-                                        }), (0, o.jsx)(aS.U, {
-                                            children: p("MomentsTable.Header.Description")
+                            children: [(0, g.jsx)(ei.E, {
+                                children: (0, g.jsxs)(ei.N, {
+                                    children: [(0, g.jsx)(ei.U, {
+                                        children: n("MomentsTable.Header.Moments")
+                                    }), x ? (0, g.jsxs)(g.Fragment, {
+                                        children: [(0, g.jsx)(ei.U, {
+                                            children: n("MomentsTable.Header.ExperienceName")
+                                        }), (0, g.jsx)(ei.U, {
+                                            children: n("MomentsTable.Header.Description")
                                         })]
-                                    }) : null, T ? (0, o.jsx)(aS.U, {
-                                        children: p("CreateMomentModal.LanguageInput.Label")
-                                    }) : null, w ? (0, o.jsxs)(o.Fragment, {
-                                        children: [(0, o.jsx)(aS.U, {
-                                            children: p("MomentsTable.Header.Description")
-                                        }), (0, o.jsx)(aS.U, {
-                                            children: h(ei.f.AppealsPortal, "Label.UploadTime")
-                                        }), (0, o.jsx)(aS.U, {
-                                            children: p("TableHeader.Reason")
-                                        }), _, (0, o.jsx)(aS.U, {
+                                    }) : null, y ? (0, g.jsx)(ei.U, {
+                                        children: n("CreateMomentModal.LanguageInput.Label")
+                                    }) : null, w ? (0, g.jsxs)(g.Fragment, {
+                                        children: [(0, g.jsx)(ei.U, {
+                                            children: n("MomentsTable.Header.Description")
+                                        }), (0, g.jsx)(ei.U, {
+                                            children: p(ad.f.AppealsPortal, "Label.UploadTime")
+                                        }), (0, g.jsx)(ei.U, {
+                                            children: n("TableHeader.Reason")
+                                        }), L, (0, g.jsx)(ei.U, {
                                             align: "end",
                                             children: " "
                                         })]
-                                    }) : (0, o.jsxs)(o.Fragment, {
-                                        children: [_, (0, o.jsx)(aS.U, {
+                                    }) : (0, g.jsxs)(g.Fragment, {
+                                        children: [L, (0, g.jsx)(ei.U, {
                                             align: "end",
                                             children: " "
                                         })]
                                     })]
                                 })
-                            }), (0, o.jsx)(aS.z, {
-                                children: 0 === j.length ? (0, o.jsx)(aS.N, {
-                                    children: (0, o.jsx)(aS.d, {
-                                        colSpan: D,
+                            }), (0, g.jsx)(ei.z, {
+                                children: 0 === z.length ? (0, g.jsx)(ei.N, {
+                                    children: (0, g.jsx)(ei.d, {
+                                        colSpan: M,
                                         align: "center",
                                         className: "padding-y-xxlarge",
-                                        children: u && y !== eP ? (0, o.jsx)(Q.f, {
-                                            ariaLabel: p("Label.Loading"),
+                                        children: j && s !== aH ? (0, g.jsx)($.f, {
+                                            ariaLabel: n("Label.Loading"),
                                             size: "Medium",
                                             variant: "Indeterminate"
-                                        }) : (0, o.jsx)("span", {
+                                        }) : (0, g.jsx)("span", {
                                             className: "text-body-medium content-muted block padding-y-xxlarge",
                                             "data-testid": "moments-table-empty-filter-message",
-                                            children: p(aV[y])
+                                            children: n(ew[s])
                                         })
                                     })
-                                }) : P.map(e => (0, o.jsx)(aG, {
-                                    moment: e,
-                                    editLabel: R,
-                                    publishingDraftId: r,
-                                    isPublishDisabled: s,
-                                    showMomentDetailColumns: C,
-                                    showContentLanguageColumn: T,
+                                }) : E.map(a => (0, g.jsx)(ey, {
+                                    moment: a,
+                                    editLabel: I,
+                                    publishingDraftId: f,
+                                    isPublishDisabled: i,
+                                    showMomentDetailColumns: x,
+                                    showContentLanguageColumn: y,
                                     showModerationColumns: w,
-                                    moreDetailsLabel: U,
-                                    reportAppealsUrl: O,
-                                    statusLabel: b(e.status),
-                                    onEditMoment: n,
-                                    onDescriptionBlur: A,
-                                    onPublishMoment: a
-                                }, nV(e)))
+                                    moreDetailsLabel: J,
+                                    reportAppealsUrl: K,
+                                    statusLabel: u(a.status),
+                                    onEditMoment: c,
+                                    onDescriptionBlur: F,
+                                    onPublishMoment: e
+                                }, cD(a)))
                             })]
-                        }), j.length > 0 ? (0, o.jsx)(aS.c, {
+                        }), z.length > 0 ? (0, g.jsx)(ei.c, {
                             paginationAriaLabel: "Pagination",
-                            page: S,
-                            rowsPerPage: M,
-                            totalRows: j.length,
-                            rowsPerPageOptions: az,
-                            onPageChange: L,
-                            onRowsPerPageChange: k
+                            page: A,
+                            rowsPerPage: B,
+                            totalRows: z.length,
+                            rowsPerPageOptions: ev,
+                            onPageChange: G,
+                            onRowsPerPageChange: D
                         }) : null]
                     })
                 })
             })
-        }, [ei.f.Creations, ei.f.Controls, ei.f.NotApproved, ei.f.AppealsPortal, ei.f.OAuth]),
-        aK = (0, f.K)(e => {
+        }, [ad.f.Creations, ad.f.Controls, ad.f.NotApproved, ad.f.AppealsPortal, ad.f.OAuth]),
+        eA = (0, o.K)(a => {
             let {
-                onRetry: t
-            } = e, {
-                translate: n
-            } = (0, f.A)();
-            return (0, o.jsx)(eI.f, {
+                onRetry: b
+            } = a, {
+                translate: c
+            } = (0, o.A)();
+            return (0, g.jsx)(ay.f, {
                 className: "width-full",
                 variant: "Feedback",
                 severity: "Error",
                 hasCloseAffordance: !1,
-                primaryActionLabel: n("Action.FailedToLoadPage"),
-                onPrimaryAction: t,
+                primaryActionLabel: c("Action.FailedToLoadPage"),
+                onPrimaryAction: b,
                 "data-testid": "moments-creator-eligibility-error-banner",
-                children: (0, o.jsxs)("div", {
+                children: (0, g.jsxs)("div", {
                     className: "flex flex-col gap-xsmall",
-                    children: [(0, o.jsx)("span", {
+                    children: [(0, g.jsx)("span", {
                         className: "text-label-medium content-emphasis",
-                        children: n("Heading.GenericError")
-                    }), (0, o.jsx)("span", {
+                        children: c("Heading.GenericError")
+                    }), (0, g.jsx)("span", {
                         className: "text-body-medium content-default",
-                        children: n("Message.FailedToLoadPage")
+                        children: c("Message.FailedToLoadPage")
                     })]
                 })
             })
-        }, [ei.f.Error]);
-    var aH = e.i(917852);
-    let aW = () => {
-            window.open(aH.Y, "_blank", "noopener,noreferrer")
+        }, [ad.f.Error]);
+    var eB = a.i(917852);
+    let eC = () => {
+            window.open(eB.Y, "_blank", "noopener,noreferrer")
         },
-        aX = (0, f.K)(() => {
+        eD = (0, o.K)(() => {
             let {
-                translate: e
-            } = (0, f.A)();
-            return (0, o.jsx)(eI.f, {
+                translate: a
+            } = (0, o.A)();
+            return (0, g.jsx)(ay.f, {
                 className: "width-full",
                 variant: "Feedback",
                 severity: "Warning",
                 hasCloseAffordance: !1,
-                primaryActionLabel: e("Label.VerifyId"),
-                onPrimaryAction: aW,
+                primaryActionLabel: a("Label.VerifyId"),
+                onPrimaryAction: eC,
                 "data-testid": "moments-id-verification-banner",
-                children: (0, o.jsxs)("div", {
+                children: (0, g.jsxs)("div", {
                     className: "flex flex-col gap-xsmall",
-                    children: [(0, o.jsx)("span", {
+                    children: [(0, g.jsx)("span", {
                         className: "text-label-medium content-emphasis",
-                        children: e("Heading.MomentsIdVerificationRequired")
-                    }), (0, o.jsx)("span", {
+                        children: a("Heading.MomentsIdVerificationRequired")
+                    }), (0, g.jsx)("span", {
                         className: "text-body-medium content-default",
-                        children: e("Message.MomentsIdVerificationRequired")
+                        children: a("Message.MomentsIdVerificationRequired")
                     })]
                 })
             })
-        }, [ei.f.Creations]),
-        aY = () => {
-            var e;
+        }, [ad.f.Creations]),
+        eE = () => {
+            var a;
             (() => {
                 let {
-                    user: e
-                } = (0, G.f)(), t = null == e ? void 0 : e.id;
-                (0, l.useEffect)(() => () => {
-                    void 0 !== t && (() => {
-                        for (let e of eO.keys()) {
-                            let t = eO.get(e);
-                            t && (URL.revokeObjectURL(t.thumbnailUrl), URL.revokeObjectURL(t.videoUrl), eO.delete(e))
+                    user: a
+                } = (0, R.f)(), b = null == a ? void 0 : a.id;
+                (0, h.useEffect)(() => () => {
+                    void 0 !== b && (() => {
+                        for (let a of aM.keys()) {
+                            let b = aM.get(a);
+                            b && (URL.revokeObjectURL(b.thumbnailUrl), URL.revokeObjectURL(b.videoUrl), aM.delete(a))
                         }
                     })()
-                }, [t])
+                }, [b])
             })();
             let {
-                translate: t
-            } = (0, f.A)(), {
-                user: n
-            } = (0, G.f)(), i = null == n ? void 0 : n.id, {
-                data: a,
-                isLoading: r,
-                isError: s,
-                refetch: u
-            } = (0, as.C)(), d = null != (e = null == a ? void 0 : a.creatorEligibility.includes(ao._.IdVerified)) && e, c = r || s || !d, m = !r && !s && !d, p = (0, l.useCallback)(() => {
-                u()
-            }, [u]), [h, v] = (0, l.useState)(!1), [x, y] = (0, l.useState)(null), [g, b] = (0, l.useState)({}), {
-                moments: I,
+                translate: b
+            } = (0, o.A)(), {
+                user: c
+            } = (0, R.f)(), d = null == c ? void 0 : c.id, {
+                data: e,
+                isLoading: f,
+                isError: i,
+                refetch: j
+            } = (0, d0.C)(), k = null != (a = null == e ? void 0 : e.creatorEligibility.includes(d$._.IdVerified)) && a, l = f || i || !k, m = !f && !i && !k, n = (0, h.useCallback)(() => {
+                j()
+            }, [j]), [p, q] = (0, h.useState)(!1), [r, s] = (0, h.useState)(null), [t, u] = (0, h.useState)({}), {
+                moments: v,
                 updateMoment: w,
-                removeMoment: C
-            } = e4(), {
-                publishMoment: T,
-                publishingDraftId: j,
-                isPublishing: S
+                removeMoment: x
+            } = a1(), {
+                publishMoment: y,
+                publishingDraftId: z,
+                isPublishing: A
             } = function() {
-                var e;
+                var a;
                 let {
-                    translate: t
-                } = (0, f.A)(), {
-                    locale: n
-                } = (0, f.z)(), i = nz(), {
-                    user: a
-                } = (0, G.f)(), r = null == a ? void 0 : a.id, {
-                    mutateAsync: o,
-                    isPending: s,
-                    variables: u
-                } = (0, e7.f)({
-                    mutationFn: async e => {
+                    translate: b
+                } = (0, o.A)(), {
+                    locale: c
+                } = (0, o.z)(), d = cC(), {
+                    user: e
+                } = (0, R.f)(), f = null == e ? void 0 : e.id, {
+                    mutateAsync: g,
+                    isPending: i,
+                    variables: j
+                } = (0, a5.f)({
+                    mutationFn: async a => {
                         let {
-                            moment: a
-                        } = e;
-                        if (null == r) throw Error("Authenticated user is required to publish a moment");
-                        let o = await eK(r, a.draftId);
-                        if (!o) throw Error("Local moment video is required before publishing");
-                        return await nR({
-                            moment: a,
-                            file: o,
-                            userId: r,
-                            uiLocale: n,
-                            sendVideoContentLanguage: i,
-                            displayName: t("Label.PublishMomentDisplayName") || "Creator Hub Moment"
-                        }), a
+                            moment: e
+                        } = a;
+                        if (null == f) throw Error("Authenticated user is required to publish a moment");
+                        let g = await async function(a, b) {
+                            var c, d;
+                            let e, f = await aO(a, "readonly", a => a.get(b));
+                            if (!aP(f)) return null;
+                            let {
+                                videoBlob: g
+                            } = f;
+                            return new File([g], (e = null == (d = (c = f).fileName) ? void 0 : d.trim()) ? e : c.videoBlob.type.includes("quicktime") ? "moment.mov" : "moment.mp4", {
+                                type: g.type || "video/mp4"
+                            })
+                        }(f, e.draftId);
+                        if (!g) throw Error("Local moment video is required before publishing");
+                        return await async function(a) {
+                            if (!a.moment.experienceId) throw Error("Moment experience is required before publishing");
+                            if (0 === a.file.size) throw Error("Moment video file must not be empty");
+                            return async function(a) {
+                                var b, c, d, e, f, g;
+                                let {
+                                    moment: h,
+                                    file: i,
+                                    displayName: j,
+                                    uiLocale: k,
+                                    sendVideoContentLanguage: l = !0
+                                } = a, m = await async function(a) {
+                                    let b = URL.createObjectURL(a),
+                                        c = document.createElement("video");
+                                    try {
+                                        return await new Promise((a, d) => {
+                                            c.preload = "metadata", c.muted = !0, c.playsInline = !0, c.addEventListener("loadedmetadata", () => {
+                                                let b = c.duration;
+                                                !Number.isFinite(b) || b <= 0 ? d(Error("Video duration is unavailable")) : a(b)
+                                            }, {
+                                                once: !0
+                                            }), c.addEventListener("error", () => {
+                                                d(Error("Failed to load video duration"))
+                                            }, {
+                                                once: !0
+                                            }), c.src = b
+                                        })
+                                    } finally {
+                                        URL.revokeObjectURL(b), c.removeAttribute("src"), c.load()
+                                    }
+                                }(i), n = await async function(a) {
+                                    let b = cv.md5.create();
+                                    for (let c = 0; c < a.size; c += 5242880) {
+                                        let d = Math.min(c + 5242880, a.size);
+                                        b.update(await a.slice(c, d).arrayBuffer())
+                                    }
+                                    return b.hex()
+                                }(i), o = {
+                                    caption: h.description,
+                                    ...l ? {
+                                        contentLanguage: (null != (g = h.locale) ? g : b8(k)).toLowerCase()
+                                    } : {},
+                                    primaryCta: {
+                                        experience: {
+                                            universeId: h.experienceId,
+                                            placeId: h.rootPlaceId
+                                        }
+                                    }
+                                }, p = await bT.postsCreatePost({
+                                    postsCreatePostRequest: {
+                                        common: o,
+                                        influencerVideoPost: {
+                                            video: {
+                                                encryptedCreationContext: "",
+                                                file: {
+                                                    contentType: "" !== i.type ? i.type : i.name.toLowerCase().endsWith(".mov") ? "video/quicktime" : "video/mp4",
+                                                    filesizeBytes: i.size,
+                                                    md5Checksum: n,
+                                                    chunkPlan: function(a) {
+                                                        let b = [];
+                                                        for (let c = 0; c < a; c += 5242880) b.push(Math.min(5242880, a - c));
+                                                        return b
+                                                    }(i.size)
+                                                },
+                                                displayName: j,
+                                                description: h.description
+                                            },
+                                            durationSeconds: m
+                                        }
+                                    }
+                                }), q = null == (d = p.post) ? void 0 : d.operationId;
+                                if (null == q || "" === q) throw Error("Publish operation id is missing from the response");
+                                let r = null != (b = null == (e = p.uploads) ? void 0 : e.find(a => a.role === cw)) ? b : null == (f = p.uploads) ? void 0 : f[0];
+                                if (!(null == r ? void 0 : r.operationId)) throw Error("Create post response is missing the video upload target");
+                                let s = null != (c = r.uploadUrls) ? c : [];
+                                if (0 === s.length) throw Error("Create post response did not return any upload URLs");
+                                let t = await async function(a, b) {
+                                    let c = [];
+                                    for (let [f, g] of a.entries()) {
+                                        var d, e;
+                                        let a = null != (d = g.chunkNum) ? d : f + 1;
+                                        if (!g.url) throw Error("Pre-signed upload URL is missing for video chunk ".concat(a));
+                                        let h = Number(g.contentStart),
+                                            i = Number(g.contentLength),
+                                            j = b.slice(h, h + i);
+                                        if (j.size !== i) throw Error("Video chunk ".concat(a, " size mismatch: expected ").concat(i, " bytes, got ").concat(j.size));
+                                        let k = await fetch(g.url, {
+                                            method: null != (e = g.httpVerb) ? e : "PUT",
+                                            body: j
+                                        });
+                                        if (!k.ok) throw Error("Failed to upload video chunk ".concat(a, ": ").concat(k.status, " ").concat(k.statusText));
+                                        let l = k.headers.get("ETag");
+                                        if (!l) throw Error("Missing ETag for video chunk ".concat(a));
+                                        c.push({
+                                            chunkNum: a,
+                                            eTag: l.replaceAll(/["']/g, "")
+                                        })
+                                    }
+                                    return c
+                                }(s, i);
+                                return await bT.postsCompletePost({
+                                    postsCompletePostRequest: {
+                                        uploads: [{
+                                            role: cw,
+                                            operationId: r.operationId,
+                                            parts: t
+                                        }]
+                                    }
+                                }), {
+                                    operationId: q
+                                }
+                            }(a)
+                        }({
+                            moment: e,
+                            file: g,
+                            userId: f,
+                            uiLocale: c,
+                            sendVideoContentLanguage: d,
+                            displayName: b("Label.PublishMomentDisplayName") || "Creator Hub Moment"
+                        }), e
                     }
                 });
                 return {
-                    publishMoment: (0, l.useCallback)(e => o({
-                        moment: e
-                    }), [o]),
-                    publishingDraftId: s && null != (e = null == u ? void 0 : u.moment.draftId) ? e : null,
-                    isPublishing: s
+                    publishMoment: (0, h.useCallback)(a => g({
+                        moment: a
+                    }), [g]),
+                    publishingDraftId: i && null != (a = null == j ? void 0 : j.moment.draftId) ? a : null,
+                    isPublishing: i
                 }
-            }(), M = (0, l.useRef)(!1), {
-                deleteMoment: E,
-                deletingMomentKey: k
+            }(), B = (0, h.useRef)(!1), {
+                deleteMoment: C,
+                deletingMomentKey: D
             } = function() {
                 let {
-                    user: e
-                } = (0, G.f)(), t = (0, e5.d)(), n = null == e ? void 0 : e.id, i = nq(), {
-                    mutateAsync: a,
-                    isPending: r,
-                    variables: o
-                } = (0, e7.f)({
-                    mutationFn: e => {
+                    user: a
+                } = (0, R.f)(), b = (0, a2.d)(), c = null == a ? void 0 : a.id, d = cB(), {
+                    mutateAsync: e,
+                    isPending: f,
+                    variables: g
+                } = (0, a5.f)({
+                    mutationFn: a => {
                         let {
-                            moment: t
-                        } = e;
-                        return nc({
-                            momentId: t.momentId,
-                            feedItemId: t.feedItemId,
-                            useFeedItemId: i
+                            moment: b
+                        } = a;
+                        return async function(a) {
+                            let {
+                                feedItemId: b,
+                                momentId: c,
+                                useFeedItemId: d = !1
+                            } = a;
+                            if (d) {
+                                if (null == b || "" === b) throw Error("Moment feed item id is required before deleting");
+                                await bT.momentsDeleteMomentByFeedItem({
+                                    feedItemId: b
+                                });
+                                return
+                            }
+                            if (null == c || "" === c) throw Error("Moment id is required before deleting");
+                            await bT.momentsDeleteMoment({
+                                momentId: c
+                            })
+                        }({
+                            momentId: b.momentId,
+                            feedItemId: b.feedItemId,
+                            useFeedItemId: d
                         })
                     },
-                    onSuccess: (e, a) => {
+                    onSuccess: (a, e) => {
                         let {
-                            moment: r
-                        } = a;
-                        null != n && function(e, t, n) {
-                            let i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
-                            e.setQueryData(nG(t, i), e => (null == e ? void 0 : e.pages.length) ? {
-                                ...e,
-                                pages: e.pages.map(e => ({
-                                    ...e,
-                                    moments: e.moments.filter(e => nV(e) !== n)
+                            moment: f
+                        } = e;
+                        null != c && function(a, b, c) {
+                            let d = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
+                            a.setQueryData(cF(b, d), a => (null == a ? void 0 : a.pages.length) ? {
+                                ...a,
+                                pages: a.pages.map(a => ({
+                                    ...a,
+                                    moments: a.moments.filter(a => cD(a) !== c)
                                 }))
-                            } : e)
-                        }(t, n, nV(r), i)
+                            } : a)
+                        }(b, c, cD(f), d)
                     }
                 });
                 return {
-                    deleteMoment: (0, l.useCallback)(e => a({
-                        moment: e
-                    }), [a]),
-                    deletingMomentKey: r && null != o ? nV(o.moment) : null,
-                    isDeleting: r
+                    deleteMoment: (0, h.useCallback)(a => e({
+                        moment: a
+                    }), [e]),
+                    deletingMomentKey: f && null != g ? cD(g.moment) : null,
+                    isDeleting: f
                 }
             }(), {
-                statusTab: P
-            } = nK(), A = nB(), {
-                serverMoments: L,
-                isAllServerMomentsLoaded: N,
-                hasNextPage: R,
-                fetchNextPage: U,
-                error: O,
-                isPending: _,
-                isFetchingNextPage: D,
-                isFetchNextPageError: q,
-                errorUpdatedAt: z,
-                loadedPageCount: V,
-                refetch: F,
-                serverPageSize: B
+                statusTab: E
+            } = cH(), F = cG(), {
+                serverMoments: G,
+                isAllServerMomentsLoaded: H,
+                hasNextPage: I,
+                fetchNextPage: J,
+                error: K,
+                isPending: L,
+                isFetchingNextPage: M,
+                isFetchNextPageError: N,
+                errorUpdatedAt: O,
+                loadedPageCount: P,
+                refetch: Q,
+                serverPageSize: S
             } = function() {
-                var e;
-                let t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 25,
+                var a;
+                let b = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 25,
                     {
-                        data: n,
-                        error: i,
-                        isPending: a,
-                        refetch: r,
-                        fetchNextPage: o,
-                        hasNextPage: s,
-                        isFetchingNextPage: u,
-                        isFetchNextPageError: d,
-                        errorUpdatedAt: c
+                        data: c,
+                        error: d,
+                        isPending: e,
+                        refetch: f,
+                        fetchNextPage: g,
+                        hasNextPage: i,
+                        isFetchingNextPage: j,
+                        isFetchNextPageError: k,
+                        errorUpdatedAt: l
                     } = function() {
                         let {
-                            user: e
-                        } = (0, G.f)(), t = null == e ? void 0 : e.id, n = nq();
-                        return (0, e3.f)({
-                            queryKey: nG(t, n),
-                            queryFn: null != t ? e => {
+                            user: a
+                        } = (0, R.f)(), b = null == a ? void 0 : a.id, c = cB();
+                        return (0, a4.f)({
+                            queryKey: cF(b, c),
+                            queryFn: null != b ? a => {
                                 let {
-                                    pageParam: i
-                                } = e;
-                                return nu(t, i, n)
-                            } : e8.V,
+                                    pageParam: d
+                                } = a;
+                                return ce(b, d, c)
+                            } : a3.V,
                             initialPageParam: {
                                 pageNumber: 1
                             },
-                            getNextPageParam: (e, t) => e.paginationContext ? {
-                                paginationContext: e.paginationContext,
-                                pageNumber: t.length + 1
+                            getNextPageParam: (a, b) => a.paginationContext ? {
+                                paginationContext: a.paginationContext,
+                                pageNumber: b.length + 1
                             } : void 0,
-                            enabled: null != t
+                            enabled: null != b
                         })
                     }(),
-                    m = (0, l.useMemo)(() => n ? function(e) {
-                        let t = new Map;
-                        for (let n of e)
-                            for (let e of n.moments) t.set(nV(e), e);
-                        return [...t.values()]
-                    }(n.pages) : ad, [n]),
-                    p = null != (e = null == n ? void 0 : n.pages.length) ? e : 0,
-                    f = (0, l.useCallback)(() => {
-                        o({
+                    m = (0, h.useMemo)(() => c ? function(a) {
+                        let b = new Map;
+                        for (let c of a)
+                            for (let a of c.moments) b.set(cD(a), a);
+                        return [...b.values()]
+                    }(c.pages) : d2, [c]),
+                    n = null != (a = null == c ? void 0 : c.pages.length) ? a : 0,
+                    o = (0, h.useCallback)(() => {
+                        g({
                             cancelRefetch: !1,
                             throwOnError: !1
                         })
-                    }, [o]),
-                    h = s && !d;
-                (0, au.f)({
-                    hasNextPage: h,
-                    fetchNextPage: f,
-                    disabled: a
+                    }, [g]),
+                    p = i && !k;
+                (0, d1.f)({
+                    hasNextPage: p,
+                    fetchNextPage: o,
+                    disabled: e
                 });
-                let v = !h && !a && !u;
-                return (0, l.useMemo)(() => ({
+                let q = !p && !e && !j;
+                return (0, h.useMemo)(() => ({
                     serverMoments: m,
-                    isAllServerMomentsLoaded: v,
-                    hasNextPage: h,
-                    fetchNextPage: f,
-                    error: i,
-                    isPending: a,
-                    isFetchingNextPage: u,
-                    isFetchNextPageError: d,
-                    errorUpdatedAt: c,
-                    loadedPageCount: p,
-                    refetch: r,
-                    serverPageSize: t
-                }), [h, i, f, v, d, u, a, c, p, r, m, t])
-            }(), K = A && P === eP, {
-                data: H,
-                isPending: W,
-                error: X,
-                refetch: Y
-            } = function(e) {
+                    isAllServerMomentsLoaded: q,
+                    hasNextPage: p,
+                    fetchNextPage: o,
+                    error: d,
+                    isPending: e,
+                    isFetchingNextPage: j,
+                    isFetchNextPageError: k,
+                    errorUpdatedAt: l,
+                    loadedPageCount: n,
+                    refetch: f,
+                    serverPageSize: b
+                }), [p, d, o, q, k, j, e, l, n, f, m, b])
+            }(), T = F && E === aH, {
+                data: U,
+                isPending: V,
+                error: W,
+                refetch: X
+            } = function(a) {
                 let {
-                    enabled: t
-                } = e, {
-                    user: n
-                } = (0, G.f)(), i = null == n ? void 0 : n.id;
-                return (0, e6.f)({
-                    queryKey: ["userViolations", i],
-                    queryFn: null != i && t ? () => nM(i) : e8.V,
+                    enabled: b
+                } = a, {
+                    user: c
+                } = (0, R.f)(), d = null == c ? void 0 : c.id;
+                return (0, a6.f)({
+                    queryKey: ["userViolations", d],
+                    queryFn: null != d && b ? () => (async a => {
+                        let b, c = [];
+                        for (let d = 0; d < 20; d += 1) {
+                            let d = await cp.listViolationsRaw({
+                                    userId: String(a),
+                                    pageSize: 10,
+                                    pageToken: b
+                                }),
+                                e = await d.raw.json();
+                            if (!cq(e)) break;
+                            for (let a of Array.isArray(e.violations) ? e.violations : []) {
+                                if (!ct(a)) continue;
+                                let b = cu(a);
+                                null != b && c.push(b)
+                            }
+                            if (null == (b = cr(e, "next_page_token", "nextPageToken"))) break
+                        }
+                        return c
+                    })(d) : a3.V,
                     staleTime: 1 / 0,
                     retry: !1
                 })
             }({
-                enabled: K
-            }), J = (0, l.useMemo)(() => (null != H ? H : []).map(ap), [H]), Z = (0, l.useCallback)(() => {
-                Y()
-            }, [Y]);
-            (0, l.useEffect)(() => {
-                X && t4(tQ.ListViolations, X, {
-                    userId: i
+                enabled: T
+            }), Y = (0, h.useMemo)(() => (null != U ? U : []).map(d5), [U]), Z = (0, h.useCallback)(() => {
+                X()
+            }, [X]);
+            (0, h.useEffect)(() => {
+                W && b0(bY.ListViolations, W, {
+                    userId: d
                 })
-            }, [i, X]);
-            let $ = (0, l.useMemo)(() => [...L, ...I].map(e => {
-                    let t = g[nV(e)];
-                    return t ? {
-                        ...e,
-                        ...t
-                    } : e
-                }), [I, g, L]),
-                ee = (0, l.useMemo)(() => {
-                    let e = $.filter(e => e.status !== eP);
-                    return K ? [...e, ...J] : e
-                }, [K, J, $]),
-                en = ee.length > 0,
-                ei = (0, l.useRef)(0);
-            (0, l.useEffect)(() => {
-                !O || _ || q || z <= ei.current || (ei.current = z, t4(tQ.ListMoments, O, {
-                    userId: i,
-                    pageCount: V
+            }, [d, W]);
+            let _ = (0, h.useMemo)(() => {
+                    var a;
+                    return a = [...G, ...v], a.map(a => {
+                        let b = t[cD(a)];
+                        return b ? {
+                            ...a,
+                            ...b
+                        } : a
+                    })
+                }, [v, t, G]),
+                aa = (0, h.useMemo)(() => {
+                    let a = _.filter(a => a.status !== aH);
+                    return T ? [...a, ...Y] : a
+                }, [T, Y, _]),
+                ac = aa.length > 0,
+                ad = (0, h.useRef)(0);
+            (0, h.useEffect)(() => {
+                !K || L || N || O <= ad.current || (ad.current = O, b0(bY.ListMoments, K, {
+                    userId: d,
+                    pageCount: P
                 }))
-            }, [O, z, q, _, V, i]);
-            let ea = (0, l.useRef)(!1);
-            (0, l.useEffect)(() => {
-                if (!q || D) {
-                    ea.current = !1;
+            }, [K, O, N, L, P, d]);
+            let ae = (0, h.useRef)(!1);
+            (0, h.useEffect)(() => {
+                if (!N || M) {
+                    ae.current = !1;
                     return
                 }
-                O && !ea.current && (ea.current = !0, t4(tQ.FetchNextPage, O, {
-                    userId: i,
-                    pageCount: V
+                K && !ae.current && (ae.current = !0, b0(bY.FetchNextPage, K, {
+                    userId: d,
+                    pageCount: P
                 }))
-            }, [O, q, D, V, i]);
-            let er = (0, l.useMemo)(() => {
-                    var e;
-                    if (!x) return null;
-                    let t = nV(x);
-                    return null != (e = $.find(e => nV(e) === t)) ? e : x
-                }, [x, $]),
-                eo = (0, l.useCallback)(e => {
-                    y(e), v(!0)
+            }, [K, N, M, P, d]);
+            let af = (0, h.useMemo)(() => {
+                    var a;
+                    if (!r) return null;
+                    let b = cD(r);
+                    return null != (a = _.find(a => cD(a) === b)) ? a : r
+                }, [r, _]),
+                ag = (0, h.useCallback)(a => {
+                    s(a), q(!0)
                 }, []),
-                el = (0, l.useCallback)(e => {
-                    v(e), e || y(null)
+                ah = (0, h.useCallback)(a => {
+                    q(a), a || s(null)
                 }, []),
-                es = (0, l.useCallback)(() => {
-                    F()
-                }, [F]),
-                eu = (0, l.useCallback)(() => {
-                    (0, al.c)({
-                        title: t("Message.MomentPublishedError")
+                ai = (0, h.useCallback)(() => {
+                    Q()
+                }, [Q]),
+                aj = (0, h.useCallback)(() => {
+                    (0, d_.c)({
+                        title: b("Message.MomentPublishedError")
                     })
-                }, [t]),
-                ed = (0, l.useCallback)(() => {
-                    (0, al.c)({
-                        title: t("Message.MomentUploading")
+                }, [b]),
+                ak = (0, h.useCallback)(() => {
+                    (0, d_.c)({
+                        title: b("Message.MomentUploading")
                     })
-                }, [t]),
-                ec = (0, l.useCallback)(() => {
-                    (0, al.c)({
-                        title: t("Message.MomentProcessing")
+                }, [b]),
+                al = (0, h.useCallback)(() => {
+                    (0, d_.c)({
+                        title: b("Message.MomentProcessing")
                     })
-                }, [t]),
-                em = (0, l.useCallback)(() => {
-                    (0, al.c)({
-                        title: t("Message.MomentDeletedError")
+                }, [b]),
+                am = (0, h.useCallback)(() => {
+                    (0, d_.c)({
+                        title: b("Message.MomentDeletedError")
                     })
-                }, [t]),
-                ep = (0, l.useCallback)(async e => {
-                    let t = e.status === ek,
-                        n = nV(e),
-                        a = {
-                            ...t ? {
-                                draftId: e.draftId
+                }, [b]),
+                an = (0, h.useCallback)(async a => {
+                    let b = a.status === aG,
+                        c = cD(a),
+                        e = {
+                            ...b ? {
+                                draftId: a.draftId
                             } : {
-                                momentId: e.momentId,
-                                feedItemId: e.feedItemId
+                                momentId: a.momentId,
+                                feedItemId: a.feedItemId
                             },
-                            experienceId: af(e),
-                            isLocalMoment: t,
-                            userId: i
+                            experienceId: d6(a),
+                            isLocalMoment: b,
+                            userId: d
                         };
-                    t3(tQ.DeleteMoment, a);
+                    b3(bY.DeleteMoment, e);
                     try {
-                        e.status === ek ? C(e.draftId) : await E(e), b(e => {
-                            if (!(n in e)) return e;
+                        a.status === aG ? x(a.draftId) : await C(a), u(a => {
+                            if (!(c in a)) return a;
                             let {
-                                [n]: t, ...i
-                            } = e;
-                            return i
-                        }), v(!1), y(null), t7(tQ.DeleteMoment, a)
-                    } catch (e) {
-                        t4(tQ.DeleteMoment, e, a), em()
+                                [c]: b, ...d
+                            } = a;
+                            return d
+                        }), q(!1), s(null), b4(bY.DeleteMoment, e)
+                    } catch (a) {
+                        b0(bY.DeleteMoment, a, e), am()
                     }
-                }, [E, C, em, i]),
-                ef = (0, l.useCallback)((e, t) => {
-                    if (e.status === ek) return void w(e.draftId, t);
-                    let n = nV(e),
-                        i = new Date().toISOString();
-                    b(e => ({
-                        ...e,
-                        [n]: {
-                            ...e[n],
-                            ...null != t.description ? {
-                                description: t.description
+                }, [C, x, am, d]),
+                ao = (0, h.useCallback)((a, b) => {
+                    if (a.status === aG) return void w(a.draftId, b);
+                    let c = cD(a),
+                        d = new Date().toISOString();
+                    u(a => ({
+                        ...a,
+                        [c]: {
+                            ...a[c],
+                            ...null != b.description ? {
+                                description: b.description
                             } : {},
-                            ...null != t.experienceName ? {
-                                experienceName: t.experienceName
+                            ...null != b.experienceName ? {
+                                experienceName: b.experienceName
                             } : {},
-                            ...null != t.locale ? {
-                                locale: t.locale
+                            ...null != b.locale ? {
+                                locale: b.locale
                             } : {},
-                            modifiedAt: i
+                            modifiedAt: d
                         }
                     }))
                 }, [w]),
-                eh = (0, l.useCallback)(async e => {
-                    if (M.current || S || c) return;
-                    let t = I.find(t => t.draftId === e);
-                    if (!t) return;
-                    M.current = !0;
-                    let n = {
-                        draftId: e,
-                        experienceId: af(t),
+                ap = (0, h.useCallback)(async a => {
+                    if (B.current || A || l) return;
+                    let b = v.find(b => b.draftId === a);
+                    if (!b) return;
+                    B.current = !0;
+                    let c = {
+                        draftId: a,
+                        experienceId: d6(b),
                         isLocalMoment: !0,
-                        userId: i
+                        userId: d
                     };
-                    t3(tQ.PublishMoment, n), ed();
+                    b3(bY.PublishMoment, c), ak();
                     try {
-                        await T(t), C(e), v(!1), y(null), t7(tQ.PublishMoment, n), ec()
-                    } catch (e) {
-                        t4(tQ.PublishMoment, e, n), eu()
+                        await y(b), x(a), q(!1), s(null), b4(bY.PublishMoment, c), al()
+                    } catch (a) {
+                        b0(bY.PublishMoment, a, c), aj()
                     } finally {
-                        M.current = !1
+                        B.current = !1
                     }
-                }, [c, S, I, T, C, eu, ed, ec, i]),
-                ev = (0, l.useCallback)(e => {
-                    e.status === ek && eh(e.draftId)
-                }, [eh]);
-            return K && X ? (0, o.jsx)(et.f, {
+                }, [l, A, v, y, x, aj, ak, al, d]),
+                aq = (0, h.useCallback)(a => {
+                    a.status === aG && ap(a.draftId)
+                }, [ap]);
+            return T && W ? (0, g.jsx)(ab.f, {
                 onReload: Z
-            }) : K && W ? (0, o.jsx)("div", {
+            }) : T && V ? (0, g.jsx)("div", {
                 className: "flex grow-1 flex-col items-center justify-center self-stretch width-full",
-                children: (0, o.jsx)(Q.f, {
-                    ariaLabel: t("Label.Loading"),
+                children: (0, g.jsx)($.f, {
+                    ariaLabel: b("Label.Loading"),
                     size: "Large",
                     variant: "Indeterminate"
                 })
-            }) : !O || P === ek || K || en ? !_ || K || en ? (0, o.jsxs)("div", {
+            }) : !K || E === aG || T || ac ? !L || T || ac ? (0, g.jsxs)("div", {
                 className: "flex grow-1 flex-col gap-medium self-stretch width-full",
-                children: [s ? (0, o.jsx)(aK, {
-                    onRetry: p
-                }) : null, m ? (0, o.jsx)(aX, {}) : null, en || K || !N ? (0, o.jsx)(aB, {
-                    moments: ee,
-                    isLoadingMoreMoments: !N,
-                    hasNextPage: R,
-                    fetchNextPage: U,
-                    serverPageSize: B,
-                    onEditMoment: eo,
-                    onMomentMetadataChange: ef,
-                    onPublishMoment: eh,
-                    publishingDraftId: j,
-                    isPublishDisabled: c
-                }) : (0, o.jsx)("div", {
+                children: [i ? (0, g.jsx)(eA, {
+                    onRetry: n
+                }) : null, m ? (0, g.jsx)(eD, {}) : null, ac || T || !H ? (0, g.jsx)(ez, {
+                    moments: aa,
+                    isLoadingMoreMoments: !H,
+                    hasNextPage: I,
+                    fetchNextPage: J,
+                    serverPageSize: S,
+                    onEditMoment: ag,
+                    onMomentMetadataChange: ao,
+                    onPublishMoment: ap,
+                    publishingDraftId: z,
+                    isPublishDisabled: l
+                }) : (0, g.jsx)("div", {
                     className: "flex grow-1 flex-col items-center justify-center self-stretch width-full",
-                    children: (0, o.jsx)(aT, {
-                        onCreateClick: ic
+                    children: (0, g.jsx)(eg, {
+                        onCreateClick: c7
                     })
-                }), (0, o.jsx)(aI, {
-                    moment: er,
-                    open: h,
-                    onOpenChange: el,
-                    onMomentMetadataChange: ef,
-                    onDelete: er ? ep : void 0,
-                    onPublish: (null == er ? void 0 : er.status) === ek ? ev : void 0,
-                    publishingDraftId: j,
-                    deletingMomentKey: k,
-                    isPublishDisabled: c
-                }, er ? nV(er) : void 0)]
-            }) : (0, o.jsx)("div", {
+                }), (0, g.jsx)(ed, {
+                    moment: af,
+                    open: p,
+                    onOpenChange: ah,
+                    onMomentMetadataChange: ao,
+                    onDelete: af ? an : void 0,
+                    onPublish: (null == af ? void 0 : af.status) === aG ? aq : void 0,
+                    publishingDraftId: z,
+                    deletingMomentKey: D,
+                    isPublishDisabled: l
+                }, af ? cD(af) : void 0)]
+            }) : (0, g.jsx)("div", {
                 className: "flex grow-1 flex-col items-center justify-center self-stretch width-full",
-                children: (0, o.jsx)(Q.f, {
-                    ariaLabel: t("Label.Loading"),
+                children: (0, g.jsx)($.f, {
+                    ariaLabel: b("Label.Loading"),
                     size: "Large",
                     variant: "Indeterminate"
                 })
-            }) : (0, o.jsx)(et.f, {
-                onReload: es
+            }) : (0, g.jsx)(ab.f, {
+                onReload: ai
             })
         };
-    var aJ = e.i(67243);
-    let aZ = {
+    var eF = a.i(67243);
+    let eG = {
             width: "100%",
             height: "100%"
         },
-        aQ = (0, aJ.f)()(e => ({
+        eH = (0, eF.f)()(a => ({
             section: {
-                ...aZ
+                ...eG
             },
             container: {
-                ...aZ
+                ...eG
             },
             title: {
-                marginBottom: e.spacing(1),
-                [e.breakpoints.down("Medium")]: {
-                    padding: e.spacing(0, 1)
+                marginBottom: a.spacing(1),
+                [a.breakpoints.down("Medium")]: {
+                    padding: a.spacing(0, 1)
                 }
             },
             checkedDeleteIconContainer: {
-                marginLeft: e.spacing(.5),
-                marginRight: e.spacing(.25),
+                marginLeft: a.spacing(.5),
+                marginRight: a.spacing(.25),
                 padding: 0
             }
         })),
-        a$ = (0, Y.default)(() => e.A(202045), {
+        eI = (0, X.default)(() => a.A(202045), {
             loadableGenerated: {
                 modules: [623728]
             },
             ssr: !1
         }),
-        a0 = (0, Y.default)(() => e.A(378869), {
+        eJ = (0, X.default)(() => a.A(378869), {
             loadableGenerated: {
                 modules: [518808]
             },
             ssr: !1
         }),
-        a1 = (0, Y.default)(() => e.A(580854), {
+        eK = (0, X.default)(() => a.A(580854), {
             loadableGenerated: {
                 modules: [427685]
             },
             ssr: !1
         }),
-        a2 = (0, Y.default)(() => e.A(378864), {
+        eL = (0, X.default)(() => a.A(378864), {
             loadableGenerated: {
                 modules: [48220]
             },
             ssr: !1
         }),
-        a4 = (0, Y.default)(() => e.A(114198), {
+        eM = (0, X.default)(() => a.A(114198), {
             loadableGenerated: {
                 modules: [595604]
             },
             ssr: !1
         }),
-        a5 = (0, Y.default)(() => e.A(558217), {
+        eN = (0, X.default)(() => a.A(558217), {
             loadableGenerated: {
                 modules: [333771]
             },
             ssr: !1
         }),
-        a8 = (0, Y.default)(() => e.A(546234), {
+        eO = (0, X.default)(() => a.A(546234), {
             loadableGenerated: {
                 modules: [82873]
             },
             ssr: !1
         }),
-        a3 = (0, Y.default)(() => e.A(85397), {
+        eP = (0, X.default)(() => a.A(85397), {
             loadableGenerated: {
                 modules: [973472]
             },
             ssr: !1
         }),
-        a7 = (0, Y.default)(() => e.A(890748), {
+        eQ = (0, X.default)(() => a.A(890748), {
             loadableGenerated: {
                 modules: [835459]
             },
             ssr: !1
         }),
-        a6 = (0, Y.default)(() => e.A(68996), {
+        eR = (0, X.default)(() => a.A(68996), {
             loadableGenerated: {
                 modules: [565869]
             },
             ssr: !1
         }),
-        a9 = (0, Y.default)(() => e.A(441969), {
+        eS = (0, X.default)(() => a.A(441969), {
             loadableGenerated: {
                 modules: [415945]
             },
             ssr: !1
         }),
-        re = (0, Y.default)(() => e.A(481709), {
+        eT = (0, X.default)(() => a.A(481709), {
             loadableGenerated: {
                 modules: [947274]
             },
             ssr: !1
         }),
-        rt = (0, Y.default)(() => e.A(272047), {
+        eU = (0, X.default)(() => a.A(272047), {
             loadableGenerated: {
                 modules: [616027]
             },
             ssr: !1
         });
 
-    function rn(e) {
-        let t = (0, x.d)(e);
-        return void 0 === t ? v.f.MyExperiences : (0, ea.s)(v.f, t) ? t : v.f.MyExperiences
+    function eV(a) {
+        let b = (0, r.d)(a);
+        return void 0 === b ? q.f.MyExperiences : (0, ae.s)(q.f, b) ? b : q.f.MyExperiences
     }
-    let ri = (0, f.K)(e => {
+    let eW = (0, o.K)(a => {
             let {
-                creationsSection: t = T.R.Experiences,
-                currentGroup: n,
-                currentUser: i
-            } = e, a = (0, m.useRouter)(), [r, s] = (0, en.f)(["activeTab", "filterIndex"]), u = (0, l.useMemo)(() => {
-                var e;
+                creationsSection: b = y.R.Experiences,
+                currentGroup: c,
+                currentUser: d
+            } = a, e = (0, m.useRouter)(), [f, i] = (0, ac.f)(["activeTab", "filterIndex"]), j = (0, h.useMemo)(() => {
+                var a;
                 return {
-                    ...r,
-                    activeTab: null != (e = r.activeTab) ? e : (0, T.O)(t)
+                    ...f,
+                    activeTab: null != (a = f.activeTab) ? a : (0, y.O)(b)
                 }
-            }, [r, t]), d = (0, T.n)(r.activeTab), c = (0, l.useMemo)(() => {
-                if (void 0 !== d && d !== t) return {
-                    pathname: T.b[d],
-                    query: a.query
+            }, [f, b]), k = (0, y.n)(f.activeTab), l = (0, h.useMemo)(() => {
+                if (void 0 !== k && k !== b) return {
+                    pathname: y.b[k],
+                    query: e.query
                 };
-                let e = (0, T.f)(t);
-                if (null == r.activeTab && void 0 !== e.activeTab) return {
-                    pathname: T.b[t],
+                let a = (0, y.f)(b);
+                if (null == f.activeTab && void 0 !== a.activeTab) return {
+                    pathname: y.b[b],
                     query: {
-                        ...e,
-                        ...a.query
+                        ...a,
+                        ...e.query
                     }
                 }
-            }, [d, r.activeTab, a.query, t]), p = void 0 !== c;
-            (0, l.useEffect)(() => {
-                c && a.replace(c)
-            }, [c, a]);
-            let h = (0, l.useCallback)(e => {
-                    var n;
-                    if ((null != (n = (0, T.n)(e.activeTab)) ? n : t) === t) return void s(e);
-                    let i = (0, x.d)(a.query.groupId);
-                    a.push((0, T.p)({
-                        ...e,
-                        groupId: i
+            }, [k, f.activeTab, e.query, b]), n = void 0 !== l;
+            (0, h.useEffect)(() => {
+                l && e.replace(l)
+            }, [l, e]);
+            let p = (0, h.useCallback)(a => {
+                    var c;
+                    if ((null != (c = (0, y.n)(a.activeTab)) ? c : b) === b) return void i(a);
+                    let d = (0, r.d)(e.query.groupId);
+                    e.push((0, y.p)({
+                        ...a,
+                        groupId: d
                     }))
-                }, [a, t, s]),
+                }, [e, b, i]),
                 {
-                    resetAllFilters: y
-                } = (0, ey.f)(),
+                    resetAllFilters: s
+                } = (0, as.f)(),
                 {
                     isFetched: w
-                } = (0, g._)(),
+                } = (0, t._)(),
                 {
-                    isResolving: j
-                } = (0, l.useContext)(F),
-                S = C(),
-                M = (0, ij.f)(),
-                E = (0, iS.f)(),
+                    isResolving: z
+                } = (0, h.useContext)(Q),
+                A = x(),
+                B = (0, dj.f)(),
+                C = (0, dk.f)(),
                 {
-                    translate: k,
-                    ready: P
-                } = (0, f.A)(),
-                A = (0, l.useRef)(void 0),
-                L = (0, l.useMemo)(() => [], []),
-                N = (0, ef.z)(u.activeTab),
-                R = function(e) {
-                    let t = (0, x.d)(e);
-                    if (void 0 !== t && (0, ea.s)(v.f, t)) return t !== v.f.Showcase && eu(t) ? t : void 0
-                }(u.activeTab),
-                U = N || (0, ef.q)(u.activeTab) || void 0 !== R,
-                O = (0, l.useMemo)(() => I.f.getMenuState(U ? (0, ef.e)(u.activeTab) : rn(u.activeTab), L), [u.activeTab, L, U]);
-            (0, l.useEffect)(() => {
-                !p && (0, ef.q)(u.activeTab) && s({
-                    activeTab: (0, ef.c)(ef.X),
+                    translate: D,
+                    ready: E
+                } = (0, o.A)(),
+                F = (0, h.useRef)(void 0),
+                G = (0, h.useMemo)(() => [], []),
+                H = (0, ao.z)(j.activeTab),
+                I = function(a) {
+                    let b = (0, r.d)(a);
+                    if (void 0 !== b && (0, ae.s)(q.f, b)) return b !== q.f.Showcase && aj(b) ? b : void 0
+                }(j.activeTab),
+                J = H || (0, ao.q)(j.activeTab) || void 0 !== I,
+                K = (0, h.useMemo)(() => v.f.getMenuState(J ? (0, ao.e)(j.activeTab) : eV(j.activeTab), G), [j.activeTab, G, J]);
+            (0, h.useEffect)(() => {
+                !n && (0, ao.q)(j.activeTab) && i({
+                    activeTab: (0, ao.c)(ao.X),
                     filterIndex: 0
                 })
-            }, [p, u.activeTab, s]);
+            }, [n, j.activeTab, i]);
             let {
-                categories: _,
-                isLoading: D,
-                isError: q,
-                refetch: z
-            } = (0, el.U)(void 0 !== R);
-            (0, l.useEffect)(() => {
-                if (p || void 0 === R || D || q) return;
-                let e = (0, x.d)(u.filterIndex);
-                s(function(e, t, n) {
-                    var i;
-                    if (e === v.f.AvatarLooks) return {
-                        activeTab: (0, ef.c)(ef.w),
+                categories: L,
+                isLoading: M,
+                isError: N,
+                refetch: O
+            } = (0, ah.U)(void 0 !== I);
+            (0, h.useEffect)(() => {
+                if (n || void 0 === I || M || N) return;
+                let a = (0, r.d)(j.filterIndex);
+                i(function(a, b, c) {
+                    var d;
+                    if (a === q.f.AvatarLooks) return {
+                        activeTab: (0, ao.c)(ao.w),
                         filterIndex: 0
                     };
-                    if (e === v.f.AllCatalogAsset) return {
-                        activeTab: (0, ef.c)(ef.X),
-                        filterIndex: void 0 !== t && Number.isInteger(t) && t > 0 ? t : 0
+                    if (a === q.f.AllCatalogAsset) return {
+                        activeTab: (0, ao.c)(ao.X),
+                        filterIndex: void 0 !== b && Number.isInteger(b) && b > 0 ? b : 0
                     };
-                    let a = null != (i = ec.w[e]) ? i : [],
-                        r = a[(0, em.f)(t, a) && null != t ? t : 0],
-                        o = r ? void 0 !== r.lookType ? eh(r) : void 0 !== r.assetType ? r.assetType : void 0 !== r.bundleType ? (0, ed.L)(r.bundleType) : void 0 : void 0;
-                    if (void 0 === o) return ex;
-                    for (let e of n) {
-                        let t = (0, ep.R)(e);
-                        if (0 === t.length) {
-                            if (ev(e) === o) return {
-                                activeTab: (0, ef.c)(e.key),
+                    let e = null != (d = al.w[a]) ? d : [],
+                        f = e[(0, am.f)(b, e) && null != b ? b : 0],
+                        g = f ? void 0 !== f.lookType ? ap(f) : void 0 !== f.assetType ? f.assetType : void 0 !== f.bundleType ? (0, ak.L)(f.bundleType) : void 0 : void 0;
+                    if (void 0 === g) return ar;
+                    for (let a of c) {
+                        let b = (0, an.R)(a);
+                        if (0 === b.length) {
+                            if (aq(a) === g) return {
+                                activeTab: (0, ao.c)(a.key),
                                 filterIndex: 0
                             }
                         } else {
-                            let n = t.findIndex(t => (function(e, t) {
-                                if (void 0 !== t.lookType) return eh(t);
-                                let n = e.children.find(e => e.webStableId === t.taxonomy);
-                                return n ? (0, ed.T)(n) : void 0
-                            })(e, t) === o);
-                            if (n >= 0) return {
-                                activeTab: (0, ef.c)(e.key),
-                                filterIndex: n
+                            let c = b.findIndex(b => (function(a, b) {
+                                if (void 0 !== b.lookType) return ap(b);
+                                let c = a.children.find(a => a.webStableId === b.taxonomy);
+                                return c ? (0, ak.T)(c) : void 0
+                            })(a, b) === g);
+                            if (c >= 0) return {
+                                activeTab: (0, ao.c)(a.key),
+                                filterIndex: c
                             }
                         }
                     }
-                    return ex
-                }(R, void 0 === e ? void 0 : Number(e), _), {
+                    return ar
+                }(I, void 0 === a ? void 0 : Number(a), L), {
                     skipHistory: !0
                 })
-            }, [R, D, q, _, u.filterIndex, p, s]);
-            let V = (0, l.useMemo)(() => b.U.filter(e => !L.includes(e.type)), [L]),
+            }, [I, M, N, L, j.filterIndex, n, i]);
+            let P = (0, h.useMemo)(() => u.U.filter(a => !G.includes(a.type)), [G]),
                 {
                     classes: {
-                        section: G,
-                        container: B
+                        section: R,
+                        container: S
                     }
-                } = aQ(),
-                K = (0, l.useCallback)(e => {
-                    if (O.menuItem === e.menuItem && O.submenuItem === e.submenuItem) return;
-                    let t = I.f.getAssetType(e);
-                    O.menuItem !== e.menuItem && eu(t) ? h({
-                        activeTab: ef.a,
+                } = eH(),
+                T = (0, h.useCallback)(a => {
+                    if (K.menuItem === a.menuItem && K.submenuItem === a.submenuItem) return;
+                    let b = v.f.getAssetType(a);
+                    K.menuItem !== a.menuItem && aj(b) ? p({
+                        activeTab: ao.a,
                         filterIndex: 0
-                    }) : h({
-                        activeTab: t,
+                    }) : p({
+                        activeTab: b,
                         filterIndex: void 0
                     })
-                }, [O.menuItem, O.submenuItem, h]),
-                H = (0, l.useMemo)(() => {
-                    let e = rn(u.activeTab);
-                    if (void 0 === S && e === v.f.Moments || void 0 === E && e === v.f.Showcase || p) return O;
-                    let t = rn(u.activeTab) === v.f.TextDocument;
-                    if (void 0 === M && t) return O;
-                    let i = I.f.getValidMenuState(V, O, n, void 0, void 0, S, E, M);
-                    if (i !== O) {
-                        if (!N) {
-                            let e = I.f.getAssetType(i);
-                            h(eu(e) ? {
-                                activeTab: ef.a,
+                }, [K.menuItem, K.submenuItem, p]),
+                U = (0, h.useMemo)(() => {
+                    let a = eV(j.activeTab);
+                    if (void 0 === A && a === q.f.Moments || void 0 === C && a === q.f.Showcase || n) return K;
+                    let b = eV(j.activeTab) === q.f.TextDocument;
+                    if (void 0 === B && b) return K;
+                    let d = v.f.getValidMenuState(P, K, c, void 0, void 0, A, C, B);
+                    if (d !== K) {
+                        if (!H) {
+                            let a = v.f.getAssetType(d);
+                            p(aj(a) ? {
+                                activeTab: ao.a,
                                 filterIndex: 0
                             } : {
-                                activeTab: e,
+                                activeTab: a,
                                 filterIndex: void 0
                             })
                         }
-                        return i
+                        return d
                     }
-                    return O
-                }, [V, O, N, u.activeTab, n, S, M, E, p, h]),
-                W = (0, l.useMemo)(() => I.f.getAssetType(H), [H]);
-            (0, l.useEffect)(() => {
-                if (void 0 === A.current) {
-                    A.current = W;
+                    return K
+                }, [P, K, H, j.activeTab, c, A, B, C, n, p]),
+                V = (0, h.useMemo)(() => v.f.getAssetType(U), [U]);
+            (0, h.useEffect)(() => {
+                if (void 0 === F.current) {
+                    F.current = V;
                     return
                 }
-                let e = A.current;
-                e !== W && (A.current = W, (0, eg.c)(e, M) && (0, eg.c)(W, M) || y())
-            }, [W, M, y]);
-            let X = (0, eg.c)(W, M),
-                Y = (0, l.useMemo)(() => {
-                    var e, t;
-                    return X ? (0, o.jsx)(re, {
-                        groupId: null == n ? void 0 : n.id,
+                let a = F.current;
+                a !== V && (F.current = V, (0, at.c)(a, B) && (0, at.c)(V, B) || s())
+            }, [V, B, s]);
+            let W = (0, at.c)(V, B),
+                X = (0, h.useMemo)(() => {
+                    var a, b;
+                    return W ? (0, g.jsx)(eT, {
+                        groupId: null == c ? void 0 : c.id,
                         useTabNavigationSpacing: !1,
-                        userId: null == i ? void 0 : i.id
-                    }) : W === v.f.Decal ? (0, o.jsx)(a1, {
-                        groupId: null == n ? void 0 : n.id
-                    }) : W === v.f.Animation ? (0, o.jsx)(a0, {
-                        groupId: null == n ? void 0 : n.id
-                    }) : W === v.f.Audio || W === v.f.Video ? (0, o.jsx)(a2, {
-                        mediaAssetType: W,
-                        groupId: null == n ? void 0 : n.id
-                    }) : W === v.f.Plugin ? (0, o.jsx)(a8, {
-                        groupId: null == n ? void 0 : n.id
-                    }) : W === v.f.Model ? (0, o.jsx)(a5, {
-                        groupId: null == n ? void 0 : n.id
-                    }) : W === v.f.MeshPart ? (0, o.jsx)(a4, {
-                        groupId: null == n ? void 0 : n.id
-                    }) : W === v.f.TextDocument ? (0, o.jsx)("div", {
+                        userId: null == d ? void 0 : d.id
+                    }) : V === q.f.Decal ? (0, g.jsx)(eK, {
+                        groupId: null == c ? void 0 : c.id
+                    }) : V === q.f.Animation ? (0, g.jsx)(eJ, {
+                        groupId: null == c ? void 0 : c.id
+                    }) : V === q.f.Audio || V === q.f.Video ? (0, g.jsx)(eL, {
+                        mediaAssetType: V,
+                        groupId: null == c ? void 0 : c.id
+                    }) : V === q.f.Plugin ? (0, g.jsx)(eO, {
+                        groupId: null == c ? void 0 : c.id
+                    }) : V === q.f.Model ? (0, g.jsx)(eN, {
+                        groupId: null == c ? void 0 : c.id
+                    }) : V === q.f.MeshPart ? (0, g.jsx)(eM, {
+                        groupId: null == c ? void 0 : c.id
+                    }) : V === q.f.TextDocument ? (0, g.jsx)("div", {
                         className: "flex justify-center items-center padding-y-xxlarge",
-                        children: (0, o.jsx)(Q.f, {
-                            ariaLabel: k("Label.Loading"),
+                        children: (0, g.jsx)($.f, {
+                            ariaLabel: D("Label.Loading"),
                             size: "Large",
                             variant: "Indeterminate"
                         })
-                    }) : W === v.f.ShareLink ? (0, o.jsx)(a6, {}) : W === v.f.Moments ? (0, o.jsx)(aY, {}) : W === v.f.AssetPermissionRequests ? (0, o.jsx)(rt, {}) : W === v.f.Showcase ? (0, o.jsx)(a3, {
-                        groupId: null == n ? void 0 : n.id
-                    }) : eu(W) ? (0, o.jsx)(a$, {
-                        assetType: W,
-                        groupId: null == n ? void 0 : n.id
-                    }) : W === v.f.Image || W === v.f.Mesh ? (0, o.jsx)(a7, {
-                        primitiveAssetType: W,
-                        groupId: null == n ? void 0 : n.id
-                    }) : (0, o.jsx)(a9, {
-                        assetType: W,
-                        creatorType: (null == n ? void 0 : n.id) ? J.W.Group : J.W.User,
-                        creatorTargetId: null != (e = null != (t = null == n ? void 0 : n.id) ? t : null == i ? void 0 : i.id) ? e : 0,
-                        isTelemetryReady: w && P && !j && (null == i ? void 0 : i.id) !== void 0 && rn(u.activeTab) === W
+                    }) : V === q.f.ShareLink ? (0, g.jsx)(eR, {}) : V === q.f.Moments ? (0, g.jsx)(eE, {}) : V === q.f.AssetPermissionRequests ? (0, g.jsx)(eU, {}) : V === q.f.Showcase ? (0, g.jsx)(eP, {
+                        groupId: null == c ? void 0 : c.id
+                    }) : aj(V) ? (0, g.jsx)(eI, {
+                        assetType: V,
+                        groupId: null == c ? void 0 : c.id
+                    }) : V === q.f.Image || V === q.f.Mesh ? (0, g.jsx)(eQ, {
+                        primitiveAssetType: V,
+                        groupId: null == c ? void 0 : c.id
+                    }) : (0, g.jsx)(eS, {
+                        assetType: V,
+                        creatorType: (null == c ? void 0 : c.id) ? Y.W.Group : Y.W.User,
+                        creatorTargetId: null != (a = null != (b = null == c ? void 0 : c.id) ? b : null == d ? void 0 : d.id) ? a : 0,
+                        isTelemetryReady: w && E && !z && (null == d ? void 0 : d.id) !== void 0 && eV(j.activeTab) === V
                     })
-                }, [W, null == n ? void 0 : n.id, null == i ? void 0 : i.id, X, k, w, P, j, u.activeTab]);
-            return (0, o.jsxs)(eo.U, {
-                children: [(0, o.jsx)(Z.i, {
-                    title: (0, Z.t)(H.submenuItem ? k(H.submenuItem.nameKey) : k(H.menuItem.nameKey)),
-                    breadcrumb: (0, Z.A)(k("Heading.Creations"), k(H.menuItem.nameKey), H.submenuItem ? k(H.submenuItem.nameKey) : void 0)
-                }), (0, o.jsx)("section", {
-                    className: G,
-                    children: (0, o.jsxs)($.f, {
+                }, [V, null == c ? void 0 : c.id, null == d ? void 0 : d.id, W, D, w, E, z, j.activeTab]);
+            return (0, g.jsxs)(ag.U, {
+                children: [(0, g.jsx)(Z.i, {
+                    title: (0, Z.t)(U.submenuItem ? D(U.submenuItem.nameKey) : D(U.menuItem.nameKey)),
+                    breadcrumb: (0, Z.A)(D("Heading.Creations"), D(U.menuItem.nameKey), U.submenuItem ? D(U.submenuItem.nameKey) : void 0)
+                }), (0, g.jsx)("section", {
+                    className: R,
+                    children: (0, g.jsxs)(_.f, {
                         container: !0,
                         direction: "column",
-                        className: B,
-                        children: [(0, o.jsx)(er.f, {}), (0, o.jsx)(ee.J, {
-                            trackingPage: ee.e.Creations
-                        }), void 0 !== R && q && !p ? (0, o.jsx)(et.f, {
-                            onReload: z
-                        }) : void 0 !== R || p ? (0, o.jsx)("div", {
+                        className: S,
+                        children: [(0, g.jsx)(af.f, {}), (0, g.jsx)(aa.J, {
+                            trackingPage: aa.e.Creations
+                        }), void 0 !== I && N && !n ? (0, g.jsx)(ab.f, {
+                            onReload: O
+                        }) : void 0 !== I || n ? (0, g.jsx)("div", {
                             className: "flex justify-center items-center padding-y-xxlarge",
-                            children: (0, o.jsx)(Q.f, {
-                                ariaLabel: k("Label.Loading"),
+                            children: (0, g.jsx)($.f, {
+                                ariaLabel: D("Label.Loading"),
                                 size: "Large",
                                 variant: "Indeterminate"
                             })
-                        }) : (0, o.jsxs)(o.Fragment, {
-                            children: [!X && (0, o.jsx)(ar, {
-                                menuState: H,
-                                onMenuStateChange: K,
-                                group: n
-                            }), Y]
+                        }) : (0, g.jsxs)(g.Fragment, {
+                            children: [!W && (0, g.jsx)(dZ, {
+                                menuState: U,
+                                onMenuStateChange: T,
+                                group: c
+                            }), X]
                         })]
                     })
                 })]
             })
-        }, [ei.f.AssetTypes, ei.f.Controls, ei.f.Creations, ei.f.Error, ei.f.Navigation, ei.f.ShareLinksManagement, ei.f.ExperienceReleases, ei.f.Taxonomy]),
-        ra = e => {
+        }, [ad.f.AssetTypes, ad.f.Controls, ad.f.Creations, ad.f.Error, ad.f.Navigation, ad.f.ShareLinksManagement, ad.f.ExperienceReleases, ad.f.Taxonomy]),
+        eX = a => {
             let {
-                creationsSection: t
-            } = e, n = (0, g.W)(), {
-                user: i
-            } = (0, G.f)();
-            return (0, o.jsx)(X, {
-                children: (0, o.jsx)(ri, {
-                    creationsSection: t,
-                    currentGroup: n,
-                    currentUser: i
+                creationsSection: b
+            } = a, c = (0, t.W)(), {
+                user: d
+            } = (0, R.f)();
+            return (0, g.jsx)(W, {
+                children: (0, g.jsx)(eW, {
+                    creationsSection: b,
+                    currentGroup: c,
+                    currentUser: d
                 })
             })
         },
-        rr = e => {
+        eY = a => {
             let {
-                children: t
-            } = e;
-            return (0, o.jsx)(d.f, {
-                title: (0, o.jsx)(V, {}),
-                secondaryRail: (0, o.jsx)(k, {}),
+                children: b
+            } = a;
+            return (0, g.jsx)(k.f, {
+                title: (0, g.jsx)(P, {}),
+                secondaryRail: (0, g.jsx)(D, {}),
                 secondarySize: "small",
                 noBreadCrumbs: !0,
-                children: t
+                children: b
             })
         };
-    e.s(["U", 0, e => {
+    a.s(["U", 0, a => {
         let {
-            creationsSection: t
-        } = e, {
-            isResolving: n
-        } = (0, c.f)(), i = (0, l.useMemo)(() => ({
-            isResolving: n
-        }), [n]);
-        return (0, o.jsx)(u.f, {
-            children: (0, o.jsx)(s.U, {
-                children: (0, o.jsx)(F.Provider, {
-                    value: i,
-                    children: (0, o.jsx)(ra, {
-                        creationsSection: t
+            creationsSection: b
+        } = a, {
+            isResolving: c
+        } = (0, l.f)(), d = (0, h.useMemo)(() => ({
+            isResolving: c
+        }), [c]);
+        return (0, g.jsx)(j.f, {
+            children: (0, g.jsx)(i.U, {
+                children: (0, g.jsx)(Q.Provider, {
+                    value: d,
+                    children: (0, g.jsx)(eX, {
+                        creationsSection: b
                     })
                 })
             })
         })
-    }, "g", 0, e => (0, o.jsx)(rr, {
-        children: e
+    }, "g", 0, a => (0, g.jsx)(eY, {
+        children: a
     })], 869551)
 }]);
 
-//# debugId=8ed2083f-5a47-cac1-0abb-f187cac8eaa4
-//# sourceMappingURL=0rf9ru6r2ezax.js.map
+//# debugId=94a4d168-15e6-01b0-f8fe-3240a3148ccc
+//# sourceMappingURL=09fdzm8u5zr7o.js.map

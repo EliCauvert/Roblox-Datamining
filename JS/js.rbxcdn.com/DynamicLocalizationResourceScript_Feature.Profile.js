@@ -210,6 +210,7 @@ Roblox.LangDynamic["Feature.Profile"] = {
     "Heading.ProfilePictureSaved": "Profile picture saved successfully",
     "Title.DoMoreWithFriends": "Do more with friends",
     "Action.AddFriends": "Add friends",
-    "Action.ViewMarketplace": "View marketplace"
+    "Action.ViewMarketplace": "View marketplace",
+    "Label.InsigniaPlus": "Plus"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.Profile");

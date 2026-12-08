@@ -3420,17 +3420,6 @@ button.game-play-button-unplayable {
     border: none
 }
 
-.in-game-friend-card {
-    cursor: default;
-    -ms-flex-direction: row;
-    flex-direction: row;
-    -ms-flex-pack: start;
-    justify-content: flex-start;
-    padding: 10px;
-    display: -ms-flexbox;
-    display: flex
-}
-
 .in-game-friend-card--iarc {
     cursor: default
 }
@@ -3488,21 +3477,6 @@ button.game-play-button-unplayable {
 
 .dark-theme .friend-tile-dropdown-button:hover {
     background-color: var(--color-extended-white-10)
-}
-
-.friend-tile-non-styled-button {
-    text-align: left;
-    background-color: transparent;
-    border: 0;
-    padding: 0
-}
-
-.friend-tile-game-card,
-.thumbnail-2d-container.shimmer.friend-tile-game-card {
-    border-radius: 5px;
-    width: 100px;
-    height: 100px;
-    margin-right: 10px
 }
 
 .friend-tile-verified-badge {

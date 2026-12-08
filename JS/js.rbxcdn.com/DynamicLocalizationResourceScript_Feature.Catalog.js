@@ -530,6 +530,7 @@ Roblox.LangDynamic["Feature.Catalog"] = {
     "Label.LicensingOfficial": "Official",
     "Label.LicensingLicensed": "Licensed",
     "Label.LicensedBy": "Licensed by",
-    "Label.EndsDate": "Ends {date}"
+    "Label.EndsDate": "Ends {date}",
+    "LabelOffSale": "Offsale"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.Catalog");

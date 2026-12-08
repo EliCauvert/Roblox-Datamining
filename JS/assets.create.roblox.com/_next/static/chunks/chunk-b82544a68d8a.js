@@ -3,2316 +3,2318 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "8c92173e-45ea-348d-50ee-664c1e3b209c")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "707754d4-0cbc-ccc0-a77f-bd795eaa87aa")
     } catch (e) {}
 }();
-(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 678863, 434925, e => {
+(() => {
     "use strict";
-    var a = e.i(225226),
-        t = e.i(643766),
-        r = e.i(231543),
-        i = e.i(130933),
-        n = e.i(179183),
-        s = e.i(433659);
-    e.i(357159);
-    var d = e.i(365434),
-        l = e.i(266062),
-        o = e.i(785517),
-        c = e.i(927828),
-        u = e.i(677484),
-        m = e.i(422166),
-        p = e.i(268953),
-        y = e.i(908257);
-    e.i(59129);
-    var b = (0, l.c)((0, o.jsx)("path", {
-        d: "M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
-    }), "MoreHoriz");
-    let g = ["slots", "slotProps"],
-        f = (0, d.s)(c.B, {
-            name: "MuiBreadcrumbCollapsed"
-        })(e => {
-            let {
-                theme: a
-            } = e;
-            return (0, n._)({
-                display: "flex",
-                marginLeft: "calc(".concat(a.spacing(1), " * 0.5)"),
-                marginRight: "calc(".concat(a.spacing(1), " * 0.5)")
-            }, "light" === a.palette.mode ? {
-                backgroundColor: a.palette.grey[100],
-                color: a.palette.grey[700]
-            } : {
-                backgroundColor: a.palette.grey[700],
-                color: a.palette.grey[100]
-            }, {
-                borderRadius: 2,
-                "&:hover, &:focus": (0, n._)({}, "light" === a.palette.mode ? {
-                    backgroundColor: a.palette.grey[200]
+    (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 678863, 434925, a => {
+        var b = a.i(225226),
+            c = a.i(643766),
+            d = a.i(231543),
+            e = a.i(130933),
+            f = a.i(179183),
+            g = a.i(433659);
+        a.i(357159);
+        var h = a.i(365434),
+            i = a.i(266062),
+            j = a.i(785517),
+            k = a.i(927828),
+            l = a.i(677484),
+            m = a.i(422166),
+            n = a.i(268953),
+            o = a.i(908257);
+        a.i(59129);
+        var p = (0, i.c)((0, j.jsx)("path", {
+            d: "M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
+        }), "MoreHoriz");
+        let q = ["slots", "slotProps"],
+            r = (0, h.s)(k.B, {
+                name: "MuiBreadcrumbCollapsed"
+            })(a => {
+                let {
+                    theme: b
+                } = a;
+                return (0, f._)({
+                    display: "flex",
+                    marginLeft: "calc(".concat(b.spacing(1), " * 0.5)"),
+                    marginRight: "calc(".concat(b.spacing(1), " * 0.5)")
+                }, "light" === b.palette.mode ? {
+                    backgroundColor: b.palette.grey[100],
+                    color: b.palette.grey[700]
                 } : {
-                    backgroundColor: a.palette.grey[600]
-                }),
-                "&:active": (0, n._)({
-                    boxShadow: a.shadows[0]
-                }, "light" === a.palette.mode ? {
-                    backgroundColor: (0, s.n)(a.palette.grey[200], .12)
-                } : {
-                    backgroundColor: (0, s.n)(a.palette.grey[600], .12)
-                })
-            })
-        }),
-        h = (0, d.s)(b)({
-            width: 24,
-            height: 16
-        });
-
-    function k(e) {
-        let {
-            slots: a = {},
-            slotProps: t = {}
-        } = e, r = (0, s._)(e, g);
-        return (0, o.jsx)("li", {
-            children: (0, o.jsx)(f, (0, n._)({
-                focusRipple: !0
-            }, r, {
-                ownerState: e,
-                children: (0, o.jsx)(h, (0, n._)({
-                    as: a.CollapsedIcon,
-                    ownerState: e
-                }, t.collapsedIcon))
-            }))
-        })
-    }
-
-    function N(e) {
-        return (0, s.g)("MuiBreadcrumbs", e)
-    }
-    var T = (0, u.g)("MuiBreadcrumbs", ["root", "ol", "li", "separator"]);
-    let v = ["children", "className", "component", "slots", "slotProps", "expandText", "itemsAfterCollapse", "itemsBeforeCollapse", "maxItems", "separator"],
-        I = (0, d.s)(m.T, {
-            name: "MuiBreadcrumbs",
-            slot: "Root",
-            overridesResolver: (e, a) => [{
-                ["& .".concat(T.li)]: a.li
-            }, a.root]
-        })({}),
-        C = (0, d.s)("ol", {
-            name: "MuiBreadcrumbs",
-            slot: "Ol",
-            overridesResolver: (e, a) => a.ol
-        })({
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            padding: 0,
-            margin: 0,
-            listStyle: "none"
-        }),
-        x = (0, d.s)("li", {
-            name: "MuiBreadcrumbs",
-            slot: "Separator",
-            overridesResolver: (e, a) => a.separator
-        })({
-            display: "flex",
-            userSelect: "none",
-            marginLeft: 8,
-            marginRight: 8
-        }),
-        P = t.forwardRef(function(e, a) {
-            var r, i;
-            let l = (0, p.u)({
-                    props: e,
-                    name: "MuiBreadcrumbs"
-                }),
-                {
-                    children: c,
-                    className: u,
-                    component: m = "nav",
-                    slots: b = {},
-                    slotProps: g = {},
-                    expandText: f = "Show path",
-                    itemsAfterCollapse: h = 1,
-                    itemsBeforeCollapse: T = 1,
-                    maxItems: P = 8,
-                    separator: H = "/"
-                } = l,
-                A = (0, s._)(l, v),
-                [S, L] = t.useState(!1),
-                w = (0, n._)({}, l, {
-                    component: m,
-                    expanded: S,
-                    expandText: f,
-                    itemsAfterCollapse: h,
-                    itemsBeforeCollapse: T,
-                    maxItems: P,
-                    separator: H
-                }),
-                j = (e => {
-                    let {
-                        classes: a
-                    } = e;
-                    return (0, d.a)({
-                        root: ["root"],
-                        li: ["li"],
-                        ol: ["ol"],
-                        separator: ["separator"]
-                    }, N, a)
-                })(w),
-                M = (0, y.u)({
-                    elementType: b.CollapsedIcon,
-                    externalSlotProps: g.collapsedIcon,
-                    ownerState: w
-                }),
-                E = t.useRef(null),
-                D = t.Children.toArray(c).filter(e => t.isValidElement(e)).map((e, a) => (0, o.jsx)("li", {
-                    className: j.li,
-                    children: e
-                }, "child-".concat(a)));
-            return (0, o.jsx)(I, (0, n._)({
-                ref: a,
-                component: m,
-                color: "text.secondary",
-                className: (0, d.c)(j.root, u),
-                ownerState: w
-            }, A, {
-                children: (0, o.jsx)(C, {
-                    className: j.ol,
-                    ref: E,
-                    ownerState: w,
-                    children: (r = S || P && D.length <= P || T + h >= D.length ? D : [...D.slice(0, T), (0, o.jsx)(k, {
-                        "aria-label": f,
-                        slots: {
-                            CollapsedIcon: b.CollapsedIcon
-                        },
-                        slotProps: {
-                            collapsedIcon: M
-                        },
-                        onClick: () => {
-                            L(!0);
-                            let e = E.current.querySelector("a[href],button,[tabindex]");
-                            e && e.focus()
-                        }
-                    }, "ellipsis"), ...D.slice(D.length - h, D.length)], i = j.separator, r.reduce((e, a, t) => (t < r.length - 1 ? e = e.concat(a, (0, o.jsx)(x, {
-                        "aria-hidden": !0,
-                        className: i,
-                        ownerState: w,
-                        children: H
-                    }, "separator-".concat(t))) : e.push(a), e), []))
-                })
-            }))
-        });
-    var H = (0, r.f)({
-            name: "Breadcrumbs"
-        })(function(e) {
-            return {
-                root: (0, a._)((0, a._)({}, e.typography.body1), {
-                    color: e.palette.content.muted
-                })
-            }
-        }),
-        A = (0, t.forwardRef)(function(e, r) {
-            var n = e.classes,
-                s = e.className,
-                d = (0, a.a)(e, ["classes", "className"]),
-                l = H(void 0, {
-                    props: {
-                        classes: (0, i.f)(n, s)
-                    }
-                });
-            return t.default.createElement(P, (0, a._)({
-                classes: l.classes
-            }, d, {
-                ref: r
-            }))
-        });
-    e.s(["f", 0, A], 678863);
-    var S = e.i(97782),
-        L = e.i(475360),
-        w = e.i(759283),
-        j = e.i(767112),
-        M = e.i(726474),
-        E = e.i(86027),
-        D = e.i(128106);
-    let R = (e, a) => e.args && e.args.value ? a(e.key, {
-            [e.args.param]: a(e.args.value)
-        }) : a(e.key),
-        B = e => {
-            var a;
-            let t = parseInt(null != (a = e.developerItemId) ? a : "", 10);
-            return Number.isNaN(t) ? M.dashboard.configureCreatorStoreItemBasePath : M.dashboard.getConfigureCreatorStoreItemUrl(t)
-        },
-        z = {
-            analytics: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Analytics"
-                    }, a)
-                },
-                breadcrumbType: D.f.Catalog
-            },
-            observability: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Observability"
-                    }, a) || "Observability"
-                },
-                breadcrumbType: D.f.Observability
-            },
-            creations: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Creations"
-                    }, a)
-                },
-                breadcrumbType: D.f.Creations,
-                getLinkPath: e => (null == e ? void 0 : e.groupId) ? "/dashboard/creations?groupId=".concat(null == e ? void 0 : e.groupId) : "/dashboard/creations"
-            },
-            experiences: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Games"
-                    }, a)
-                },
-                breadcrumbType: D.f.Games,
-                withId: !0,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/overview")
-            },
-            collaborators: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Tab.Collaborators"
-                    }, a)
-                },
-                breadcrumbType: D.f.Collaborators,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/collaborators")
-            },
-            badges: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Badges"
-                    }, a)
-                },
-                breadcrumbType: D.f.Badge,
-                parentItemTypeName: "associated-items",
-                withId: !0,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/badges/").concat(e.badgeId, "/overview")
-            },
-            "referral-reward-details": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ReferralRewards"
-                    }, a)
-                },
-                breadcrumbType: D.f.ReferralRewards,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/referral-reward-details"),
-                parentItemTypeName: "referral-reward-details",
-                withId: !0
-            },
-            bundle: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Creations"
-                    }, a)
-                },
-                breadcrumbType: D.f.Bundle,
-                getLinkPath: e => "/dashboard/creations/bundle/".concat(e.bundleId, "/configure"),
-                withId: !0
-            },
-            "experience-subscriptions": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Subscriptions"
-                    }, a)
-                },
-                breadcrumbType: D.f.ExperienceSubscription,
-                parentItemTypeName: "associated-items",
-                withId: !0
-            },
-            "associated-items": {
-                displayName: e => {
-                    let {
-                        translate: a,
-                        itemType: t
-                    } = e;
-                    return t ? R({
-                        key: w.w[t]
-                    }, a) : R({
-                        key: "Heading.AssociatedItems"
-                    }, a)
-                },
-                breadcrumbType: D.f.AssociatedItems,
-                getLinkPath: e => (null == e ? void 0 : e.associatedItemType) === L.f.DeveloperProduct ? "/dashboard/creations/experiences/".concat(e.baseId, "/monetization/developer-products") : (null == e ? void 0 : e.associatedItemType) === L.f.ExperienceSubscription ? "/dashboard/creations/experiences/".concat(e.baseId, "/monetization/subscriptions") : (null == e ? void 0 : e.associatedItemType) === L.f.GamePass ? "/dashboard/creations/experiences/".concat(e.baseId, "/monetization/passes") : (null == e ? void 0 : e.associatedItemType) ? "/dashboard/creations/experiences/".concat(e.baseId, "/associated-items?activeTab=").concat(e.associatedItemType) : "/dashboard/creations/experiences/".concat(e.baseId, "/associated-items")
-            },
-            catalog: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Creations"
-                    }, a)
-                },
-                breadcrumbType: D.f.Catalog,
-                getLinkPath: e => "/dashboard/creations/catalog/".concat(e.assetId, "/configure"),
-                withId: !0
-            },
-            store: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Creations"
-                    }, a)
-                },
-                breadcrumbType: D.f.CreatorStore,
-                getLinkPath: B,
-                withId: !0
-            },
-            "version-history": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.VersionHistory"
-                    }, a)
-                },
-                breadcrumbType: D.f.CreatorStore,
-                getLinkPath: B,
-                withId: !1
-            },
-            dependencies: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Dependencies"
-                    }, a)
-                },
-                breadcrumbType: D.f.CreatorStore,
-                getLinkPath: B,
-                withId: !1
-            },
-            localization: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Localization"
-                    }, a)
-                },
-                breadcrumbType: D.f.Localization,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/localization")
-            },
-            "activity-history": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ActivityFeed"
-                    }, a)
-                },
-                breadcrumbType: D.f.ActivityHistory,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/activity-history")
-            },
-            activityFeed: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ActivityFeed"
-                    }, a)
-                },
-                breadcrumbType: D.f.ActivityHistory,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/activity-history")
-            },
-            notifications: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Notifications"
-                    }, a)
-                },
-                breadcrumbType: D.f.Notifications,
-                getLinkPath: e => e.baseId ? "/dashboard/creations/experiences/".concat(e.baseId, "/notifications") : "/settings/notifications"
-            },
-            update: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Notifications.UpdateContent"
-                    }, a)
-                },
-                breadcrumbType: D.f.Notifications
-            },
-            "social-links": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.SocialLinks"
-                    }, a)
-                },
-                breadcrumbType: D.f.SocialLinks,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/social-links")
-            },
-            updates: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Updates"
-                    }, a)
-                },
-                breadcrumbType: D.f.Updates,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/updates")
-            },
-            translation: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Translation"
-                    }, a)
-                },
-                breadcrumbType: D.f.Translation,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/associated-items")
-            },
-            overview: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Overview"
-                    }, a)
-                },
-                breadcrumbType: D.f.Overview
-            },
-            passes: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.GamePass"
-                    }, a)
-                },
-                breadcrumbType: D.f.GamePass,
-                parentItemTypeName: "associated-items",
-                withId: !0
-            },
-            "developer-products": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.DeveloperProduct"
-                    }, a)
-                },
-                breadcrumbType: D.f.DeveloperProduct,
-                withId: !0,
-                parentItemTypeName: "associated-items"
-            },
-            "external-purchase-settings": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ExternalPurchaseSettings"
-                    }, a)
-                },
-                breadcrumbType: D.f.ExternalPurchaseSettings
-            },
-            "avatar-items": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Label.ThirdPartyAvatarItemCommissions"
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsMonetization
-            },
-            "avatar-creation-tokens": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.AvatarCreationTokens"
-                    }, a)
-                },
-                getLinkPath: e => j.f.dashboard.getMonetizationAvatarCreationTokensUrl(Number(e.baseId)),
-                breadcrumbType: D.f.AnalyticsMonetization
-            },
-            subscriptions: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Label.Subscriptions"
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsMonetization
-            },
-            commerce: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Commerce"
-                    }, a)
-                },
-                getLinkPath: e => j.f.dashboard.getMonetizationCommerceUrl(Number(e.baseId)),
-                breadcrumbType: D.f.Commerce
-            },
-            "create-products": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.CreateProduct"
-                    }, a)
-                },
-                getLinkPath: e => j.f.dashboard.getMonetizationCommerceCreateProductUrl(Number(e.baseId)),
-                breadcrumbType: D.f.CreateProducts
-            },
-            eligibility: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Eligibility"
-                    }, a)
-                },
-                getLinkPath: () => "/settings/eligibility",
-                breadcrumbType: D.f.Eligibility
-            },
-            "priced-assets": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.PricedAssets"
-                    }, a)
-                },
-                breadcrumbType: D.f.PricedAssets
-            },
-            "audio-distribution": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.AudioDistribution"
-                    }, a)
-                },
-                breadcrumbType: D.f.AudioDistribution
-            },
-            "paid-access": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.PaidAccess"
-                    }, a)
-                },
-                breadcrumbType: D.f.PaidAccess
-            },
-            "extended-services": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ExtendedServices"
-                    }, a)
-                },
-                breadcrumbType: D.f.ExtendedServices
-            },
-            "public-publish": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.PublicPublish"
-                    }, a)
-                },
-                breadcrumbType: D.f.PublicPublish
-            },
-            "publishing-permissions": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.PublishingPermissions"
-                    }, a)
-                },
-                breadcrumbType: D.f.PublishingPermissions
-            },
-            "us-o18-devex-rate": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.DevExO18UsSettingsNav"
-                    }, a)
-                },
-                breadcrumbType: D.f.UsO18DevexRate
-            },
-            "contribution-report": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ContributionReports"
-                    }, a)
-                },
-                breadcrumbType: D.f.ContributionReport
-            },
-            acquisition: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Acquisition"
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsAcquisition
-            },
-            engagement: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Engagement"
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsEngagement
-            },
-            retention: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Retention"
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsRetention
-            },
-            monetization: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Monetization"
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsMonetization,
-                getLinkPath: e => j.f.dashboard.getMonetizationOverviewUrl(Number(e.baseId))
-            },
-            performance: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.Xe.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsPerformance
-            },
-            crashes: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.aQ.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsCrashes
-            },
-            audience: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.gX.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsAudience
-            },
-            economy: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.vH.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsEconomy
-            },
-            funnels: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.Ya.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsFunnels
-            },
-            journeys: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.rS.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsJourneys,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/analytics/journeys")
-            },
-            view: {
-                displayName: () => "",
-                withId: !0,
-                breadcrumbType: D.f.AnalyticsJourneyDetail
-            },
-            edit: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Action.Edit"
-                    }, a)
-                },
-                breadcrumbType: D.f.Create
-            },
-            preview: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Action.CustomDashboards.Preview"
-                    }, a)
-                },
-                breadcrumbType: D.f.Create
-            },
-            errors: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.Pu.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsErrorReport
-            },
-            "memory-stores": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.Bt.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsMemoryStores
-            },
-            "queue-service": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.IQ.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsQueueService
-            },
-            "data-stores": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.jc.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsDataStores
-            },
-            leaderboard: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Leaderboard"
-                    }, a)
-                },
-                breadcrumbType: D.f.Leaderboard
-            },
-            "http-service": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.jY.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsHttpServicce
-            },
-            "messaging-service": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.Vs.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsMessagingService
-            },
-            "speech-to-text": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.k7.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsSpeechToText
-            },
-            "text-to-speech": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.Cu.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsTextToSpeech
-            },
-            "video-service": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.D2.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsVideoService
-            },
-            "badge-service": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.md.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsBadgeService
-            },
-            "generative-ai": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.p_.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsGenerativeAI
-            },
-            custom: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.Np.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticCustomEvents
-            },
-            explore: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.Iv.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsExploreMode
-            },
-            dashboards: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.dX.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsCustomDashboards,
-                parentItemTypeName: "dashboards",
-                withId: !0,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/analytics/dashboards")
-            },
-            "managed-pricing": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ManagedPricing"
-                    }, a)
-                },
-                breadcrumbType: D.f.ManagedPricing,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/monetization/managed-pricing")
-            },
-            shop: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.PersonalizedShop"
-                    }, a)
-                },
-                breadcrumbType: D.f.PersonalizedShop,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/monetization/shop")
-            },
-            "developer-product-purchases-blocked": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.DeveloperProductPurchasesBlocked"
-                    }, a)
-                },
-                breadcrumbType: D.f.DeveloperProductPurchasesBlocked,
-                getLinkPath: e => M.dashboard.getDeveloperProductPurchasesBlockedUrl(Number(e.baseId))
-            },
-            "hard-coded-prices": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.HardCodedPrices"
-                    }, a)
-                },
-                breadcrumbType: D.f.HardCodedPrices,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/monetization/hard-coded-prices")
-            },
-            "price-optimization": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.PriceOptimization"
-                    }, a)
-                },
-                breadcrumbType: D.f.PriceOptimization,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/monetization/price-optimization")
-            },
-            "price-check": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.DynamicPriceCheck"
-                    }, a)
-                },
-                breadcrumbType: D.f.PriceCheck
-            },
-            "immersive-ads": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Ads"
-                    }, a)
-                },
-                breadcrumbType: D.f.ImmersiveAds,
-                getLinkPath: e => j.f.dashboard.getMonetizationImmersiveAdsUrl(Number(e.baseId))
-            },
-            "create-placement": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.AdsCreatePlacement"
-                    }, a)
-                },
-                breadcrumbType: D.f.ImmersiveAdsCreatePlacement
-            },
-            "creator-rewards": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.CreatorRewards"
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsMonetization,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/monetization/creator-rewards")
-            },
-            "roblox-plus": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.RobloxPlusDeveloperProgram"
-                    }, a)
-                },
-                breadcrumbType: D.f.AnalyticsMonetization,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/monetization/roblox-plus")
-            },
-            "experience-questionnaire": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ContentRating"
-                    }, a)
-                },
-                breadcrumbType: D.f.Questionnaire
-            },
-            guidelines: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Guidelines"
-                    }, a)
-                },
-                breadcrumbType: D.f.Questionnaire
-            },
-            configure: {
-                displayName: e => {
-                    let {
-                        translate: a,
-                        itemType: t
-                    } = e;
-                    return t === L.f.CatalogAsset || t === L.f.LibraryAsset || t === L.f.Bundle || t === L.f.Event || t === L.f.AvatarCreationToken || t === L.f.Environment || t === L.f.Look ? R({
-                        key: "Heading.Configure"
-                    }, a) : t === L.f.Game ? R({
-                        key: "Heading.ContentSettings"
-                    }, a) : t === L.f.ExperienceSubscription ? R({
-                        key: "Heading.UpdateSubscription"
-                    }, a) : t === L.f.Alert ? R({
-                        key: "Heading.ConfigureAlert"
-                    }, a) : R({
-                        key: "Heading.BasicSettings"
-                    }, a)
-                },
-                breadcrumbType: D.f.Configure
-            },
-            "communication-settings": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.CommunicationSettings"
-                    }, a)
-                },
-                breadcrumbType: D.f.CommunicationSettings,
-                getLinkPath: e => "/creations/experiences/".concat(e.baseId, "/communication-settings")
-            },
-            sales: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Sales"
-                    }, a)
-                },
-                breadcrumbType: D.f.Sales
-            },
-            promotions: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Promotions"
-                    }, a)
-                },
-                breadcrumbType: D.f.Promotions
-            },
-            create: {
-                displayName: e => {
-                    let {
-                        translate: a,
-                        itemType: t
-                    } = e;
-                    return t ? R({
-                        key: "Heading.Create",
-                        args: {
-                            param: "itemType",
-                            value: w.x[t]
-                        }
-                    }, a) : R({
-                        key: "Heading.Create"
-                    }, a)
-                },
-                breadcrumbType: D.f.Create
-            },
-            places: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Places"
-                    }, a)
-                },
-                breadcrumbType: D.f.Places,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/places"),
-                parentItemTypeName: "places",
-                withId: !0
-            },
-            environments: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Environments"
-                    }, a)
-                },
-                breadcrumbType: D.f.Environments,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/environments"),
-                parentItemTypeName: "environments",
-                withId: !0
-            },
-            new_environment: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Action.CreateEnvironment"
-                    }, a)
-                },
-                breadcrumbType: D.f.Environments,
-                parentItemTypeName: "environments"
-            },
-            manage: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Manage"
-                    }, a)
-                },
-                breadcrumbType: D.f.Manage
-            },
-            icon: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Icon"
-                    }, a)
-                },
-                breadcrumbType: D.f.Icon
-            },
-            events: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Events"
-                    }, a)
-                },
-                breadcrumbType: D.f.Event,
-                withId: !0,
-                parentItemTypeName: "events",
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/events")
-            },
-            "select-eligibility": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Title.SelectEligibility"
-                    }, a)
-                },
-                breadcrumbType: D.f.SelectEligibility
-            },
-            thumbnails: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.PlaceThumbnails"
-                    }, a)
-                },
-                breadcrumbType: D.f.Thumbnails
-            },
-            videos: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.PlaceVideos"
-                    }, a)
-                },
-                breadcrumbType: D.f.Videos
-            },
-            access: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.AccessSettings"
-                    }, a)
-                },
-                breadcrumbType: D.f.Access
-            },
-            secrets: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Secrets"
-                    }, a)
-                },
-                breadcrumbType: D.f.Secrets
-            },
-            matchmaking: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.CustomMatchmaking"
-                    }, a)
-                },
-                breadcrumbType: D.f.CustomMatchmaking,
-                getLinkPath: e => M.dashboard.getCustomMatchmakingDashboardUrl(Number(e.baseId))
-            },
-            "server-management": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ServerManagement"
-                    }, a)
-                },
-                breadcrumbType: D.f.ServerManagement,
-                getLinkPath: e => {
-                    var a;
-                    return M.dashboard.getServerManagementUrl(Number(e.baseId), (0, E.Y)(null != (a = e.pathname) ? a : ""))
-                }
-            },
-            "client-sessions": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ClientSessions"
-                    }, a)
-                },
-                breadcrumbType: D.f.ClientSessions,
-                getLinkPath: e => M.dashboard.getClientSessionsUrl(Number(e.baseId))
-            },
-            "[sessionId]": {
-                displayName: () => "",
-                breadcrumbType: D.f.ClientSession,
-                withId: !0
-            },
-            "compute-functions": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ComputeFunctions"
-                    }, a) || "Compute Functions"
-                },
-                breadcrumbType: D.f.ComputeFunctions,
-                getLinkPath: e => M.dashboard.getComputeFunctionsUrl(Number(e.baseId))
-            },
-            "create-compute-function": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.CreateComputeFunction"
-                    }, a) || "Create Compute Function"
-                },
-                breadcrumbType: D.f.CreateComputeFunction
-            },
-            "[assetId]": {
-                displayName: () => "",
-                breadcrumbType: D.f.ComputeFunction,
-                withId: !0,
-                getLinkPath: e => {
-                    let a = Number(e.computeFunctionAssetId);
-                    return M.dashboard.getComputeFunctionsUrl(Number(e.baseId), Number.isInteger(a) ? a : void 0)
-                }
-            },
-            invocations: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ComputeFunctionInvocations"
-                    }, a) || "Invocations"
-                },
-                breadcrumbType: D.f.ComputeFunctionInvocations,
-                getLinkPath: e => M.dashboard.getComputeFunctionInvocationsUrl(Number(e.baseId), Number(e.computeFunctionAssetId))
-            },
-            "[jobId]": {
-                displayName: () => "",
-                breadcrumbType: D.f.ComputeFunctionInvocation,
-                withId: !0
-            },
-            "data-captures": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.DataCaptures"
-                    }, a)
-                },
-                breadcrumbType: D.f.DataCaptures,
-                getLinkPath: e => M.dashboard.getObservabilityDataCapturesUrl(Number(e.baseId)),
-                parentItemTypeName: "data-captures",
-                withId: !0
-            },
-            "create-configuration": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.CreateConfiguration"
-                    }, a)
-                },
-                breadcrumbType: D.f.CreateMatchmakingConfiguration
-            },
-            "edit-configuration": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.EditConfiguration"
-                    }, a)
-                },
-                breadcrumbType: D.f.EditMatchmakingConfiguration
-            },
-            "create-attribute": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.CreateAttribute"
-                    }, a)
-                },
-                breadcrumbType: D.f.CreateMatchmakingAttribute,
-                getLinkPath: e => M.dashboard.getCustomMatchmakingAttributeCreationUrl(Number(e.baseId))
-            },
-            "edit-player-attribute": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.EditPlayerAttribute"
-                    }, a)
-                },
-                breadcrumbType: D.f.EditMatchmakingPlayerAttribute
-            },
-            "edit-server-attribute": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.EditServerAttribute"
-                    }, a)
-                },
-                breadcrumbType: D.f.EditMatchmakingServerAttribute
-            },
-            settings: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Settings"
-                    }, a)
-                },
-                breadcrumbType: D.f.Settings
-            },
-            permissions: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Permissions"
-                    }, a)
-                },
-                breadcrumbType: D.f.Permissions
-            },
-            webhooks: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Webhooks"
-                    }, a)
-                },
-                breadcrumbType: D.f.Webhooks
-            },
-            "data-collection": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.DataSharing"
-                    }, a)
-                },
-                breadcrumbType: D.f.DataSharing
-            },
-            "[notificationCategory]": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Notifications"
-                    }, a)
-                },
-                withId: !0,
-                breadcrumbType: D.f.Category
-            },
-            preferences: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Preferences"
-                    }, a)
-                },
-                breadcrumbType: D.f.Preferences
-            },
-            advanced: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Header.Title"
-                    }, a)
-                },
-                breadcrumbType: D.f.Advanced
-            },
-            bans: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Moderation"
-                    }, a)
-                },
-                breadcrumbType: D.f.Bans,
-                getLinkPath: e => j.f.dashboard.getUserBansUrl(Number(e.baseId))
-            },
-            "anti-cheat": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.AntiCheat"
-                    }, a)
-                },
-                breadcrumbType: D.f.AntiCheat,
-                getLinkPath: e => j.f.dashboard.getAntiCheatUrl(Number(e.baseId))
-            },
-            "issues-and-appeals": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.IssuesAndAppeals"
-                    }, a)
-                },
-                breadcrumbType: D.f.IssuesAndAppeals,
-                getLinkPath: e => j.f.dashboard.getIssuesAndAppealsUrl(Number(e.baseId))
-            },
-            "[violationId]": {
-                displayName: () => "",
-                breadcrumbType: D.f.GameViolation,
-                withId: !0
-            },
-            add: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.AddUsersToBan"
-                    }, a)
-                },
-                breadcrumbType: D.f.Add
-            },
-            reorder: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Reorder"
-                    }, a)
-                },
-                breadcrumbType: D.f.Reorder
-            },
-            feedback: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Feedback"
-                    }, a)
-                },
-                breadcrumbType: D.f.Feedback
-            },
-            "api-settings": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.APISettings"
-                    }, a)
-                },
-                breadcrumbType: D.f.ApiSettings
-            },
-            configs: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Configs"
-                    }, a)
-                },
-                breadcrumbType: D.f.Configs,
-                getLinkPath: e => j.f.dashboard.getAnalyticsConfigsUrl(Number(e.baseId))
-            },
-            experiments: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Experiments"
-                    }, a)
-                },
-                breadcrumbType: D.f.Experiments,
-                getLinkPath: e => j.f.dashboard.getExperimentsUrl(Number(e.baseId))
-            },
-            "experiment-create": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ExperimentCreate"
-                    }, a)
-                },
-                breadcrumbType: D.f.ExperimentCreate
-            },
-            "experiment-details": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ExperimentDetails"
-                    }, a)
-                },
-                breadcrumbType: D.f.ExperimentDetails,
-                withId: !0
-            },
-            alerts: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Alerts"
-                    }, a)
-                },
-                breadcrumbType: D.f.Alerts,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/alerts"),
-                parentItemTypeName: "alerts",
-                withId: !0
-            },
-            history: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ConfigsHistory"
-                    }, a)
-                },
-                breadcrumbType: D.f.ConfigsHistory
-            },
-            "config-create": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ConfigCreate"
-                    }, a)
-                },
-                breadcrumbType: D.f.ConfigCreate
-            },
-            variants: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Variants"
-                    }, a)
-                },
-                getLinkPath: e => "/dashboard/creations/catalog/".concat(e.assetId, "/variants"),
-                breadcrumbType: D.f.Catalog
-            },
-            look: {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.Creations"
-                    }, a)
-                },
-                breadcrumbType: D.f.Look,
-                getLinkPath: e => "/dashboard/creations/look/".concat(e.lookId, "/configure"),
-                withId: !0
-            },
-            "audience-reach": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.AudienceReach"
-                    }, a)
-                },
-                breadcrumbType: D.f.AudienceReach,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/audience-reach")
-            },
-            "game-details": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.GameDetails"
-                    }, a)
-                },
-                breadcrumbType: D.f.GameDetails
-            },
-            "content-rating": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ContentRating"
-                    }, a)
-                },
-                breadcrumbType: D.f.ContentRating
-            },
-            "advanced-settings": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.AdvancedSettings"
-                    }, a)
-                },
-                breadcrumbType: D.f.AdvancedSettings
-            },
-            "game-join": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.AdvancedSettings"
-                    }, a)
-                },
-                breadcrumbType: D.f.GameJoin
-            },
-            "manage-audience": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.ManageAudience"
-                    }, a)
-                },
-                breadcrumbType: D.f.Publishing
-            },
-            "player-support": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: "Heading.PlayerSupport"
-                    }, a)
-                },
-                breadcrumbType: D.f.PlayerSupport,
-                getLinkPath: e => "/dashboard/creations/experiences/".concat(e.baseId, "/player-support")
-            },
-            "[ticketId]": {
-                displayName: () => "",
-                breadcrumbType: D.f.PlayerSupportTicket
-            },
-            "recommendation-service": {
-                displayName: e => {
-                    let {
-                        translate: a
-                    } = e;
-                    return R({
-                        key: S.pj.title.key
-                    }, a)
-                },
-                breadcrumbType: D.f.RecommendationService
-            }
-        };
-    e.s(["f", 0, z], 434925)
-}, 177608, 966501, e => {
-    "use strict";
-    var a = e.i(785517),
-        t = e.i(643766),
-        r = e.i(37819),
-        i = e.i(602635),
-        n = e.i(79187),
-        s = e.i(649499),
-        d = e.i(458263),
-        l = e.i(260241),
-        o = e.i(887545),
-        c = e.i(47277),
-        u = e.i(870999),
-        m = e.i(581577),
-        p = e.i(894854),
-        y = e.i(881670),
-        b = e.i(174528),
-        g = e.i(918720),
-        f = e.i(341260),
-        h = e.i(678863),
-        k = e.i(446475),
-        N = e.i(350898),
-        T = e.i(114209),
-        v = e.i(434925),
-        I = e.i(128106),
-        C = e.i(509049),
-        x = e.i(634877);
-    let P = (0, e.i(67243).f)()(e => ({
-            linkStyle: {
-                fontWeight: e.typography.fontWeightRegular,
-                color: e.palette.content.muted
-            },
-            compactBreadCrumbLinkStyle: {
-                textDecoration: "none"
-            },
-            breadcrumb: {
-                [e.breakpoints.down("Medium")]: {
-                    display: "none"
-                }
-            },
-            breadcrumbBottomSpace: {
-                marginBottom: 48
-            },
-            compactBreadCrumb: {
-                paddingLeft: 12,
-                paddingRight: 12,
-                paddingBottom: 24,
-                paddingTop: 12
-            }
-        })),
-        H = (e, a) => a && e.replaceAll(/\[[^\]]*?\]/g, "") === (null == a ? void 0 : a.replaceAll(/\d+/g, "")) ? void 0 : a,
-        A = (0, n.K)(e => {
-            let {
-                inLayoutHeader: n = !1
-            } = e, {
-                pathname: s,
-                query: d
-            } = (0, f.useRouter)(), {
-                classes: {
-                    linkStyle: l,
-                    compactBreadCrumbLinkStyle: o,
-                    breadcrumb: m,
-                    breadcrumbBottomSpace: p,
-                    compactBreadCrumb: y
-                }
-            } = P(), {
-                insideTopNavigationDrawer: b
-            } = (0, x.f)(), A = (0, N.f)(e => e.breakpoints.down("Medium")), {
-                gameDetails: S
-            } = (0, T.i)(), L = (0, t.useMemo)(() => {
-                let e = s.includes("/analytics/dashboards/");
-                return s.split("/").filter(e => !!e).filter(a => "analytics" !== a || !e)
-            }, [s]), {
-                itemNameMapping: w,
-                pathLinkParams: j,
-                displayNameParam: M
-            } = (0, C.f)(), E = "string" == typeof d.dashboardId ? d.dashboardId : void 0, D = "string" == typeof d.id ? d.id : void 0, R = s.endsWith("/analytics/dashboards/[dashboardId]/edit") && D && E ? "/dashboard/creations/experiences/".concat(D, "/analytics/dashboards/").concat(E) : void 0, B = (0, t.useCallback)((e, t) => b ? t ? (0, a.jsx)(g.default, {
-                href: t,
-                passHref: !0,
-                legacyBehavior: !0,
-                children: (0, a.jsx)(k.f, {
-                    underline: "always",
-                    color: "inherit",
-                    children: (0, a.jsx)(c.f, {
-                        color: "primary",
-                        variant: "largeLabel1",
-                        children: e
+                    backgroundColor: b.palette.grey[700],
+                    color: b.palette.grey[100]
+                }, {
+                    borderRadius: 2,
+                    "&:hover, &:focus": (0, f._)({}, "light" === b.palette.mode ? {
+                        backgroundColor: b.palette.grey[200]
+                    } : {
+                        backgroundColor: b.palette.grey[600]
+                    }),
+                    "&:active": (0, f._)({
+                        boxShadow: b.shadows[0]
+                    }, "light" === b.palette.mode ? {
+                        backgroundColor: (0, g.n)(b.palette.grey[200], .12)
+                    } : {
+                        backgroundColor: (0, g.n)(b.palette.grey[600], .12)
                     })
                 })
-            }, e) : (0, a.jsx)(c.f, {
-                color: "primary",
-                variant: "largeLabel1",
-                children: e
-            }, e) : t ? (0, a.jsx)(g.default, {
-                href: t,
-                passHref: !0,
-                legacyBehavior: !0,
-                children: (0, a.jsx)(k.f, {
-                    classes: {
-                        root: l
-                    },
-                    children: e
-                })
-            }, e) : (0, a.jsx)(c.f, {
-                color: "secondary",
-                children: e
-            }, e), [b, l]), z = (0, t.useCallback)(e => {
-                var a, t;
-                let r = e.parentItemTypeName ? v.f[e.parentItemTypeName] : null,
-                    i = w[e.breadcrumbType],
-                    n = e.breadcrumbType === I.f.AnalyticsCustomDashboards && R ? R : void 0,
-                    d = null != n ? n : null == (a = e.getLinkPath) ? void 0 : a.call(e, j),
-                    l = void 0 !== n || null === r || e.breadcrumbType !== r.breadcrumbType;
-                return [r ? B(r.displayName(M), H(s, null == (t = r.getLinkPath) ? void 0 : t.call(r, j))) : null, i ? B(i, l ? H(s, d) : void 0) : null]
-            }, [w, j, B, M, s, R]), U = (0, t.useMemo)(() => {
-                var e;
-                let a;
-                return e = v.f, a = [], L.filter(a => e[a]).forEach(t => {
-                    let r = e[t],
-                        i = r.displayName(M);
-                    if (i && a.push(i), r.withId) {
-                        let e = w[r.breadcrumbType];
-                        e && a.push(e)
-                    }
-                }), a
-            }, [L, M, w]), F = (0, t.useMemo)(() => (function(e) {
-                if (e.length < 2) return;
-                let a = e[e.length - 1],
-                    t = e[e.length - 2];
-                if (a && t) return "".concat(t, " / ").concat(a)
-            })(U), [U]), O = (0, t.useMemo)(() => {
-                var e, a;
-                return s.includes("/experiences/") ? {
-                    description: null == S ? void 0 : S.name,
-                    author: null == S || null == (e = S.creator) ? void 0 : e.name,
-                    entityName: null == S ? void 0 : S.name,
-                    entityId: null == S || null == (a = S.id) ? void 0 : a.toString(),
-                    type: "experience"
-                } : {}
-            }, [s, S]), {
-                breadcrumbsContents: _,
-                breadcrumbNames: G
-            } = (0, t.useMemo)(() => {
-                let e = e => {
-                        if (e.withId) {
-                            var a;
-                            return null != (a = w[e.breadcrumbType]) ? a : e.displayName(M)
-                        }
-                        return e.displayName(M)
-                    },
-                    t = L.map(e => ({
-                        key: e,
-                        breadcrumbDetails: v.f[e]
-                    })).filter(e => e.breadcrumbDetails);
-                if (n && A) {
-                    var r;
-                    if (0 === t.length) return {
-                        breadcrumbsContents: [],
-                        breadcrumbNames: []
-                    };
-                    let {
-                        key: i,
-                        breadcrumbDetails: s
-                    } = t[0], d = t.map(a => {
+            }),
+            s = (0, h.s)(p)({
+                width: 24,
+                height: 16
+            });
+
+        function t(a) {
+            let {
+                slots: b = {},
+                slotProps: c = {}
+            } = a, d = (0, g._)(a, q);
+            return (0, j.jsx)("li", {
+                children: (0, j.jsx)(r, (0, f._)({
+                    focusRipple: !0
+                }, d, {
+                    ownerState: a,
+                    children: (0, j.jsx)(s, (0, f._)({
+                        as: b.CollapsedIcon,
+                        ownerState: a
+                    }, c.collapsedIcon))
+                }))
+            })
+        }
+
+        function u(a) {
+            return (0, g.g)("MuiBreadcrumbs", a)
+        }
+        var v = (0, l.g)("MuiBreadcrumbs", ["root", "ol", "li", "separator"]);
+        let w = ["children", "className", "component", "slots", "slotProps", "expandText", "itemsAfterCollapse", "itemsBeforeCollapse", "maxItems", "separator"],
+            x = (0, h.s)(m.T, {
+                name: "MuiBreadcrumbs",
+                slot: "Root",
+                overridesResolver: (a, b) => [{
+                    ["& .".concat(v.li)]: b.li
+                }, b.root]
+            })({}),
+            y = (0, h.s)("ol", {
+                name: "MuiBreadcrumbs",
+                slot: "Ol",
+                overridesResolver: (a, b) => b.ol
+            })({
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                padding: 0,
+                margin: 0,
+                listStyle: "none"
+            }),
+            z = (0, h.s)("li", {
+                name: "MuiBreadcrumbs",
+                slot: "Separator",
+                overridesResolver: (a, b) => b.separator
+            })({
+                display: "flex",
+                userSelect: "none",
+                marginLeft: 8,
+                marginRight: 8
+            }),
+            A = c.forwardRef(function(a, b) {
+                var d, e;
+                let i = (0, n.u)({
+                        props: a,
+                        name: "MuiBreadcrumbs"
+                    }),
+                    {
+                        children: k,
+                        className: l,
+                        component: m = "nav",
+                        slots: p = {},
+                        slotProps: q = {},
+                        expandText: r = "Show path",
+                        itemsAfterCollapse: s = 1,
+                        itemsBeforeCollapse: v = 1,
+                        maxItems: A = 8,
+                        separator: B = "/"
+                    } = i,
+                    C = (0, g._)(i, w),
+                    [D, E] = c.useState(!1),
+                    F = (0, f._)({}, i, {
+                        component: m,
+                        expanded: D,
+                        expandText: r,
+                        itemsAfterCollapse: s,
+                        itemsBeforeCollapse: v,
+                        maxItems: A,
+                        separator: B
+                    }),
+                    G = (a => {
                         let {
-                            breadcrumbDetails: t
+                            classes: b
                         } = a;
-                        return e(t)
-                    }), l = null == (r = s.getLinkPath) ? void 0 : r.call(s, j), u = (0, a.jsx)(c.f, {
-                        color: "primary",
-                        "aria-current": "page",
-                        variant: A && n ? "h3" : void 0,
-                        children: e(s)
-                    }, i);
-                    return l ? {
-                        breadcrumbsContents: [(0, a.jsx)(g.default, {
-                            href: l,
-                            className: o,
-                            children: u
-                        }, i)],
-                        breadcrumbNames: d
-                    } : {
-                        breadcrumbsContents: [u],
-                        breadcrumbNames: d
-                    }
+                        return (0, h.a)({
+                            root: ["root"],
+                            li: ["li"],
+                            ol: ["ol"],
+                            separator: ["separator"]
+                        }, u, b)
+                    })(F),
+                    H = (0, o.u)({
+                        elementType: p.CollapsedIcon,
+                        externalSlotProps: q.collapsedIcon,
+                        ownerState: F
+                    }),
+                    I = c.useRef(null),
+                    J = c.Children.toArray(k).filter(a => c.isValidElement(a)).map((a, b) => (0, j.jsx)("li", {
+                        className: G.li,
+                        children: a
+                    }, "child-".concat(b)));
+                return (0, j.jsx)(x, (0, f._)({
+                    ref: b,
+                    component: m,
+                    color: "text.secondary",
+                    className: (0, h.c)(G.root, l),
+                    ownerState: F
+                }, C, {
+                    children: (0, j.jsx)(y, {
+                        className: G.ol,
+                        ref: I,
+                        ownerState: F,
+                        children: (d = D || A && J.length <= A || v + s >= J.length ? J : [...J.slice(0, v), (0, j.jsx)(t, {
+                            "aria-label": r,
+                            slots: {
+                                CollapsedIcon: p.CollapsedIcon
+                            },
+                            slotProps: {
+                                collapsedIcon: H
+                            },
+                            onClick: () => {
+                                E(!0);
+                                let a = I.current.querySelector("a[href],button,[tabindex]");
+                                a && a.focus()
+                            }
+                        }, "ellipsis"), ...J.slice(J.length - s, J.length)], e = G.separator, d.reduce((a, b, c) => (c < d.length - 1 ? a = a.concat(b, (0, j.jsx)(z, {
+                            "aria-hidden": !0,
+                            className: e,
+                            ownerState: F,
+                            children: B
+                        }, "separator-".concat(c))) : a.push(b), a), []))
+                    })
+                }))
+            });
+        var B = (0, d.f)({
+                name: "Breadcrumbs"
+            })(function(a) {
+                return {
+                    root: (0, b._)((0, b._)({}, a.typography.body1), {
+                        color: a.palette.content.muted
+                    })
                 }
+            }),
+            C = (0, c.forwardRef)(function(a, d) {
+                var f = a.classes,
+                    g = a.className,
+                    h = (0, b.a)(a, ["classes", "className"]),
+                    i = B(void 0, {
+                        props: {
+                            classes: (0, e.f)(f, g)
+                        }
+                    });
+                return c.default.createElement(A, (0, b._)({
+                    classes: i.classes
+                }, h, {
+                    ref: d
+                }))
+            });
+        a.s(["f", 0, C], 678863);
+        var D = a.i(97782),
+            E = a.i(475360),
+            F = a.i(759283),
+            G = a.i(767112),
+            H = a.i(726474),
+            I = a.i(86027),
+            J = a.i(128106);
+        let K = (a, b) => a.args && a.args.value ? b(a.key, {
+                [a.args.param]: b(a.args.value)
+            }) : b(a.key),
+            L = a => {
+                var b;
+                let c = parseInt(null != (b = a.developerItemId) ? b : "", 10);
+                return Number.isNaN(c) ? H.dashboard.configureCreatorStoreItemBasePath : H.dashboard.getConfigureCreatorStoreItemUrl(c)
+            },
+            M = {
+                analytics: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Analytics"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Catalog
+                },
+                observability: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Observability"
+                        }, b) || "Observability"
+                    },
+                    breadcrumbType: J.f.Observability
+                },
+                creations: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Creations"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Creations,
+                    getLinkPath: a => (null == a ? void 0 : a.groupId) ? "/dashboard/creations?groupId=".concat(null == a ? void 0 : a.groupId) : "/dashboard/creations"
+                },
+                experiences: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Games"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Games,
+                    withId: !0,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/overview")
+                },
+                collaborators: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Tab.Collaborators"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Collaborators,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/collaborators")
+                },
+                badges: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Badges"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Badge,
+                    parentItemTypeName: "associated-items",
+                    withId: !0,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/badges/").concat(a.badgeId, "/overview")
+                },
+                "referral-reward-details": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ReferralRewards"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ReferralRewards,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/referral-reward-details"),
+                    parentItemTypeName: "referral-reward-details",
+                    withId: !0
+                },
+                bundle: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Creations"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Bundle,
+                    getLinkPath: a => "/dashboard/creations/bundle/".concat(a.bundleId, "/configure"),
+                    withId: !0
+                },
+                "experience-subscriptions": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Subscriptions"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ExperienceSubscription,
+                    parentItemTypeName: "associated-items",
+                    withId: !0
+                },
+                "associated-items": {
+                    displayName: a => {
+                        let {
+                            translate: b,
+                            itemType: c
+                        } = a;
+                        return c ? K({
+                            key: F.w[c]
+                        }, b) : K({
+                            key: "Heading.AssociatedItems"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AssociatedItems,
+                    getLinkPath: a => (null == a ? void 0 : a.associatedItemType) === E.f.DeveloperProduct ? "/dashboard/creations/experiences/".concat(a.baseId, "/monetization/developer-products") : (null == a ? void 0 : a.associatedItemType) === E.f.ExperienceSubscription ? "/dashboard/creations/experiences/".concat(a.baseId, "/monetization/subscriptions") : (null == a ? void 0 : a.associatedItemType) === E.f.GamePass ? "/dashboard/creations/experiences/".concat(a.baseId, "/monetization/passes") : (null == a ? void 0 : a.associatedItemType) ? "/dashboard/creations/experiences/".concat(a.baseId, "/associated-items?activeTab=").concat(a.associatedItemType) : "/dashboard/creations/experiences/".concat(a.baseId, "/associated-items")
+                },
+                catalog: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Creations"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Catalog,
+                    getLinkPath: a => "/dashboard/creations/catalog/".concat(a.assetId, "/configure"),
+                    withId: !0
+                },
+                store: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Creations"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.CreatorStore,
+                    getLinkPath: L,
+                    withId: !0
+                },
+                "version-history": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.VersionHistory"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.CreatorStore,
+                    getLinkPath: L,
+                    withId: !1
+                },
+                dependencies: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Dependencies"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.CreatorStore,
+                    getLinkPath: L,
+                    withId: !1
+                },
+                localization: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Localization"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Localization,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/localization")
+                },
+                "activity-history": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ActivityFeed"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ActivityHistory,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/activity-history")
+                },
+                activityFeed: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ActivityFeed"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ActivityHistory,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/activity-history")
+                },
+                notifications: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Notifications"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Notifications,
+                    getLinkPath: a => a.baseId ? "/dashboard/creations/experiences/".concat(a.baseId, "/notifications") : "/settings/notifications"
+                },
+                update: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Notifications.UpdateContent"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Notifications
+                },
+                "social-links": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.SocialLinks"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.SocialLinks,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/social-links")
+                },
+                updates: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Updates"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Updates,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/updates")
+                },
+                translation: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Translation"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Translation,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/associated-items")
+                },
+                overview: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Overview"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Overview
+                },
+                passes: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.GamePass"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.GamePass,
+                    parentItemTypeName: "associated-items",
+                    withId: !0
+                },
+                "developer-products": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.DeveloperProduct"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.DeveloperProduct,
+                    withId: !0,
+                    parentItemTypeName: "associated-items"
+                },
+                "external-purchase-settings": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ExternalPurchaseSettings"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ExternalPurchaseSettings
+                },
+                "avatar-items": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Label.ThirdPartyAvatarItemCommissions"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsMonetization
+                },
+                "avatar-creation-tokens": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.AvatarCreationTokens"
+                        }, b)
+                    },
+                    getLinkPath: a => G.f.dashboard.getMonetizationAvatarCreationTokensUrl(Number(a.baseId)),
+                    breadcrumbType: J.f.AnalyticsMonetization
+                },
+                subscriptions: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Label.Subscriptions"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsMonetization
+                },
+                commerce: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Commerce"
+                        }, b)
+                    },
+                    getLinkPath: a => G.f.dashboard.getMonetizationCommerceUrl(Number(a.baseId)),
+                    breadcrumbType: J.f.Commerce
+                },
+                "create-products": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.CreateProduct"
+                        }, b)
+                    },
+                    getLinkPath: a => G.f.dashboard.getMonetizationCommerceCreateProductUrl(Number(a.baseId)),
+                    breadcrumbType: J.f.CreateProducts
+                },
+                eligibility: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Eligibility"
+                        }, b)
+                    },
+                    getLinkPath: () => "/settings/eligibility",
+                    breadcrumbType: J.f.Eligibility
+                },
+                "priced-assets": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.PricedAssets"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.PricedAssets
+                },
+                "agentic-access": {
+                    displayName: () => "",
+                    breadcrumbType: J.f.AgenticAccess
+                },
+                "audio-distribution": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.AudioDistribution"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AudioDistribution
+                },
+                "paid-access": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.PaidAccess"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.PaidAccess
+                },
+                "extended-services": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ExtendedServices"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ExtendedServices
+                },
+                "public-publish": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.PublicPublish"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.PublicPublish
+                },
+                "publishing-permissions": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.PublishingPermissions"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.PublishingPermissions
+                },
+                "us-o18-devex-rate": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.DevExO18UsSettingsNav"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.UsO18DevexRate
+                },
+                "contribution-report": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ContributionReports"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ContributionReport
+                },
+                acquisition: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Acquisition"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsAcquisition
+                },
+                engagement: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Engagement"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsEngagement
+                },
+                retention: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Retention"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsRetention
+                },
+                monetization: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Monetization"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsMonetization,
+                    getLinkPath: a => G.f.dashboard.getMonetizationOverviewUrl(Number(a.baseId))
+                },
+                performance: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.Xe.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsPerformance
+                },
+                crashes: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.aQ.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsCrashes
+                },
+                audience: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.gX.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsAudience
+                },
+                economy: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.vH.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsEconomy
+                },
+                funnels: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.Ya.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsFunnels
+                },
+                journeys: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.rS.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsJourneys,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/analytics/journeys")
+                },
+                view: {
+                    displayName: () => "",
+                    withId: !0,
+                    breadcrumbType: J.f.AnalyticsJourneyDetail
+                },
+                edit: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Action.Edit"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Create
+                },
+                preview: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Action.CustomDashboards.Preview"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Create
+                },
+                errors: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.Pu.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsErrorReport
+                },
+                "memory-stores": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.Bt.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsMemoryStores
+                },
+                "queue-service": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.IQ.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsQueueService
+                },
+                "data-stores": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.jc.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsDataStores
+                },
+                leaderboard: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Leaderboard"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Leaderboard
+                },
+                "http-service": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.jY.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsHttpServicce
+                },
+                "messaging-service": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.Vs.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsMessagingService
+                },
+                "speech-to-text": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.k7.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsSpeechToText
+                },
+                "text-to-speech": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.Cu.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsTextToSpeech
+                },
+                "video-service": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.D2.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsVideoService
+                },
+                "badge-service": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.md.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsBadgeService
+                },
+                "generative-ai": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.p_.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsGenerativeAI
+                },
+                custom: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.Np.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticCustomEvents
+                },
+                explore: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.Iv.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsExploreMode
+                },
+                dashboards: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.dX.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsCustomDashboards,
+                    parentItemTypeName: "dashboards",
+                    withId: !0,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/analytics/dashboards")
+                },
+                "managed-pricing": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ManagedPricing"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ManagedPricing,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/monetization/managed-pricing")
+                },
+                shop: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.PersonalizedShop"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.PersonalizedShop,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/monetization/shop")
+                },
+                "developer-product-purchases-blocked": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.DeveloperProductPurchasesBlocked"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.DeveloperProductPurchasesBlocked,
+                    getLinkPath: a => H.dashboard.getDeveloperProductPurchasesBlockedUrl(Number(a.baseId))
+                },
+                "hard-coded-prices": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.HardCodedPrices"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.HardCodedPrices,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/monetization/hard-coded-prices")
+                },
+                "price-optimization": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.PriceOptimization"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.PriceOptimization,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/monetization/price-optimization")
+                },
+                "price-check": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.DynamicPriceCheck"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.PriceCheck
+                },
+                "immersive-ads": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Ads"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ImmersiveAds,
+                    getLinkPath: a => G.f.dashboard.getMonetizationImmersiveAdsUrl(Number(a.baseId))
+                },
+                "create-placement": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.AdsCreatePlacement"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ImmersiveAdsCreatePlacement
+                },
+                "creator-rewards": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.CreatorRewards"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsMonetization,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/monetization/creator-rewards")
+                },
+                "roblox-plus": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.RobloxPlusDeveloperProgram"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AnalyticsMonetization,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/monetization/roblox-plus")
+                },
+                "experience-questionnaire": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ContentRating"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Questionnaire
+                },
+                guidelines: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Guidelines"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Questionnaire
+                },
+                configure: {
+                    displayName: a => {
+                        let {
+                            translate: b,
+                            itemType: c
+                        } = a;
+                        return c === E.f.CatalogAsset || c === E.f.LibraryAsset || c === E.f.Bundle || c === E.f.Event || c === E.f.AvatarCreationToken || c === E.f.Environment || c === E.f.Look ? K({
+                            key: "Heading.Configure"
+                        }, b) : c === E.f.Game ? K({
+                            key: "Heading.ContentSettings"
+                        }, b) : c === E.f.ExperienceSubscription ? K({
+                            key: "Heading.UpdateSubscription"
+                        }, b) : c === E.f.Alert ? K({
+                            key: "Heading.ConfigureAlert"
+                        }, b) : K({
+                            key: "Heading.BasicSettings"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Configure
+                },
+                "communication-settings": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.CommunicationSettings"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.CommunicationSettings,
+                    getLinkPath: a => "/creations/experiences/".concat(a.baseId, "/communication-settings")
+                },
+                sales: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Sales"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Sales
+                },
+                promotions: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Promotions"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Promotions
+                },
+                create: {
+                    displayName: a => {
+                        let {
+                            translate: b,
+                            itemType: c
+                        } = a;
+                        return c ? K({
+                            key: "Heading.Create",
+                            args: {
+                                param: "itemType",
+                                value: F.x[c]
+                            }
+                        }, b) : K({
+                            key: "Heading.Create"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Create
+                },
+                places: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Places"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Places,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/places"),
+                    parentItemTypeName: "places",
+                    withId: !0
+                },
+                environments: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Environments"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Environments,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/environments"),
+                    parentItemTypeName: "environments",
+                    withId: !0
+                },
+                new_environment: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Action.CreateEnvironment"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Environments,
+                    parentItemTypeName: "environments"
+                },
+                manage: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Manage"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Manage
+                },
+                icon: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Icon"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Icon
+                },
+                events: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Events"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Event,
+                    withId: !0,
+                    parentItemTypeName: "events",
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/events")
+                },
+                "select-eligibility": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Title.SelectEligibility"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.SelectEligibility
+                },
+                thumbnails: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.PlaceThumbnails"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Thumbnails
+                },
+                videos: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.PlaceVideos"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Videos
+                },
+                access: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.AccessSettings"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Access
+                },
+                secrets: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Secrets"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Secrets
+                },
+                matchmaking: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.CustomMatchmaking"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.CustomMatchmaking,
+                    getLinkPath: a => H.dashboard.getCustomMatchmakingDashboardUrl(Number(a.baseId))
+                },
+                "server-management": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ServerManagement"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ServerManagement,
+                    getLinkPath: a => {
+                        var b;
+                        return H.dashboard.getServerManagementUrl(Number(a.baseId), (0, I.Y)(null != (b = a.pathname) ? b : ""))
+                    }
+                },
+                "client-sessions": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ClientSessions"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ClientSessions,
+                    getLinkPath: a => H.dashboard.getClientSessionsUrl(Number(a.baseId))
+                },
+                "[sessionId]": {
+                    displayName: () => "",
+                    breadcrumbType: J.f.ClientSession,
+                    withId: !0
+                },
+                "compute-functions": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ComputeFunctions"
+                        }, b) || "Compute Functions"
+                    },
+                    breadcrumbType: J.f.ComputeFunctions,
+                    getLinkPath: a => H.dashboard.getComputeFunctionsUrl(Number(a.baseId))
+                },
+                "create-compute-function": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.CreateComputeFunction"
+                        }, b) || "Create Compute Function"
+                    },
+                    breadcrumbType: J.f.CreateComputeFunction
+                },
+                "[assetId]": {
+                    displayName: () => "",
+                    breadcrumbType: J.f.ComputeFunction,
+                    withId: !0,
+                    getLinkPath: a => {
+                        let b = Number(a.computeFunctionAssetId);
+                        return H.dashboard.getComputeFunctionsUrl(Number(a.baseId), Number.isInteger(b) ? b : void 0)
+                    }
+                },
+                invocations: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ComputeFunctionInvocations"
+                        }, b) || "Invocations"
+                    },
+                    breadcrumbType: J.f.ComputeFunctionInvocations,
+                    getLinkPath: a => H.dashboard.getComputeFunctionInvocationsUrl(Number(a.baseId), Number(a.computeFunctionAssetId))
+                },
+                "[jobId]": {
+                    displayName: () => "",
+                    breadcrumbType: J.f.ComputeFunctionInvocation,
+                    withId: !0
+                },
+                "data-captures": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.DataCaptures"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.DataCaptures,
+                    getLinkPath: a => H.dashboard.getObservabilityDataCapturesUrl(Number(a.baseId)),
+                    parentItemTypeName: "data-captures",
+                    withId: !0
+                },
+                "create-configuration": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.CreateConfiguration"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.CreateMatchmakingConfiguration
+                },
+                "edit-configuration": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.EditConfiguration"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.EditMatchmakingConfiguration
+                },
+                "create-attribute": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.CreateAttribute"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.CreateMatchmakingAttribute,
+                    getLinkPath: a => H.dashboard.getCustomMatchmakingAttributeCreationUrl(Number(a.baseId))
+                },
+                "edit-player-attribute": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.EditPlayerAttribute"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.EditMatchmakingPlayerAttribute
+                },
+                "edit-server-attribute": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.EditServerAttribute"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.EditMatchmakingServerAttribute
+                },
+                settings: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Settings"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Settings
+                },
+                permissions: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Permissions"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Permissions
+                },
+                webhooks: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Webhooks"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Webhooks
+                },
+                "data-collection": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.DataSharing"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.DataSharing
+                },
+                "[notificationCategory]": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Notifications"
+                        }, b)
+                    },
+                    withId: !0,
+                    breadcrumbType: J.f.Category
+                },
+                preferences: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Preferences"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Preferences
+                },
+                advanced: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Header.Title"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Advanced
+                },
+                bans: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Moderation"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Bans,
+                    getLinkPath: a => G.f.dashboard.getUserBansUrl(Number(a.baseId))
+                },
+                "anti-cheat": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.AntiCheat"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AntiCheat,
+                    getLinkPath: a => G.f.dashboard.getAntiCheatUrl(Number(a.baseId))
+                },
+                "issues-and-appeals": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.IssuesAndAppeals"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.IssuesAndAppeals,
+                    getLinkPath: a => G.f.dashboard.getIssuesAndAppealsUrl(Number(a.baseId))
+                },
+                "[violationId]": {
+                    displayName: () => "",
+                    breadcrumbType: J.f.GameViolation,
+                    withId: !0
+                },
+                add: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.AddUsersToBan"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Add
+                },
+                reorder: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Reorder"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Reorder
+                },
+                feedback: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Feedback"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Feedback
+                },
+                "api-settings": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.APISettings"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ApiSettings
+                },
+                configs: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Configs"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Configs,
+                    getLinkPath: a => G.f.dashboard.getAnalyticsConfigsUrl(Number(a.baseId))
+                },
+                experiments: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Experiments"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Experiments,
+                    getLinkPath: a => G.f.dashboard.getExperimentsUrl(Number(a.baseId))
+                },
+                "experiment-create": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ExperimentCreate"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ExperimentCreate
+                },
+                "experiment-details": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ExperimentDetails"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ExperimentDetails,
+                    withId: !0
+                },
+                alerts: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Alerts"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Alerts,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/alerts"),
+                    parentItemTypeName: "alerts",
+                    withId: !0
+                },
+                history: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ConfigsHistory"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ConfigsHistory
+                },
+                "config-create": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ConfigCreate"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ConfigCreate
+                },
+                variants: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Variants"
+                        }, b)
+                    },
+                    getLinkPath: a => "/dashboard/creations/catalog/".concat(a.assetId, "/variants"),
+                    breadcrumbType: J.f.Catalog
+                },
+                look: {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.Creations"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Look,
+                    getLinkPath: a => "/dashboard/creations/look/".concat(a.lookId, "/configure"),
+                    withId: !0
+                },
+                "audience-reach": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.AudienceReach"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AudienceReach,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/audience-reach")
+                },
+                "game-details": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.GameDetails"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.GameDetails
+                },
+                "content-rating": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ContentRating"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.ContentRating
+                },
+                "advanced-settings": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.AdvancedSettings"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.AdvancedSettings
+                },
+                "game-join": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.AdvancedSettings"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.GameJoin
+                },
+                "manage-audience": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.ManageAudience"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.Publishing
+                },
+                "player-support": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: "Heading.PlayerSupport"
+                        }, b)
+                    },
+                    breadcrumbType: J.f.PlayerSupport,
+                    getLinkPath: a => "/dashboard/creations/experiences/".concat(a.baseId, "/player-support")
+                },
+                "[ticketId]": {
+                    displayName: () => "",
+                    breadcrumbType: J.f.PlayerSupportTicket
+                },
+                "recommendation-service": {
+                    displayName: a => {
+                        let {
+                            translate: b
+                        } = a;
+                        return K({
+                            key: D.pj.title.key
+                        }, b)
+                    },
+                    breadcrumbType: J.f.RecommendationService
+                }
+            };
+        a.s(["f", 0, M], 434925)
+    }, 177608, 966501, a => {
+        var b = a.i(785517),
+            c = a.i(643766),
+            d = a.i(37819),
+            e = a.i(602635),
+            f = a.i(79187),
+            g = a.i(649499),
+            h = a.i(637181),
+            i = a.i(260241),
+            j = a.i(887545),
+            k = a.i(47277),
+            l = a.i(870999),
+            m = a.i(581577),
+            n = a.i(894854),
+            o = a.i(881670),
+            p = a.i(174528),
+            q = a.i(220100),
+            r = a.i(128252),
+            s = a.i(678863),
+            t = a.i(446475),
+            u = a.i(350898),
+            v = a.i(114209),
+            w = a.i(434925),
+            x = a.i(128106),
+            y = a.i(509049),
+            z = a.i(634877);
+        let A = (0, a.i(67243).f)()(a => ({
+                linkStyle: {
+                    fontWeight: a.typography.fontWeightRegular,
+                    color: a.palette.content.muted
+                },
+                compactBreadCrumbLinkStyle: {
+                    textDecoration: "none"
+                },
+                breadcrumb: {
+                    [a.breakpoints.down("Medium")]: {
+                        display: "none"
+                    }
+                },
+                breadcrumbBottomSpace: {
+                    marginBottom: 48
+                },
+                compactBreadCrumb: {
+                    paddingLeft: 12,
+                    paddingRight: 12,
+                    paddingBottom: 24,
+                    paddingTop: 12
+                }
+            })),
+            B = (a, b) => b && a.replaceAll(/\[[^\]]*?\]/g, "") === (null == b ? void 0 : b.replaceAll(/\d+/g, "")) ? void 0 : b,
+            C = (0, f.K)(a => {
                 let {
-                    contents: i,
-                    names: d
-                } = t.reduce((r, i, d) => {
-                    var l, o;
+                    inLayoutHeader: f = !1
+                } = a, {
+                    pathname: g,
+                    query: h
+                } = (0, r.useRouter)(), {
+                    classes: {
+                        linkStyle: i,
+                        compactBreadCrumbLinkStyle: j,
+                        breadcrumb: m,
+                        breadcrumbBottomSpace: n,
+                        compactBreadCrumb: o
+                    }
+                } = A(), {
+                    insideTopNavigationDrawer: p
+                } = (0, z.f)(), C = (0, u.f)(a => a.breakpoints.down("Medium")), {
+                    gameDetails: D
+                } = (0, v.i)(), E = (0, c.useMemo)(() => {
+                    let a = g.includes("/analytics/dashboards/");
+                    return g.split("/").filter(a => !!a).filter(b => "analytics" !== b || !a)
+                }, [g]), {
+                    itemNameMapping: F,
+                    pathLinkParams: G,
+                    displayNameParam: H
+                } = (0, y.f)(), I = "string" == typeof h.dashboardId ? h.dashboardId : void 0, J = "string" == typeof h.id ? h.id : void 0, K = g.endsWith("/analytics/dashboards/[dashboardId]/edit") && J && I ? "/dashboard/creations/experiences/".concat(J, "/analytics/dashboards/").concat(I) : void 0, L = (0, c.useCallback)((a, c) => p ? c ? (0, b.jsx)(q.default, {
+                    href: c,
+                    passHref: !0,
+                    legacyBehavior: !0,
+                    children: (0, b.jsx)(t.f, {
+                        underline: "always",
+                        color: "inherit",
+                        children: (0, b.jsx)(k.f, {
+                            color: "primary",
+                            variant: "largeLabel1",
+                            children: a
+                        })
+                    })
+                }, a) : (0, b.jsx)(k.f, {
+                    color: "primary",
+                    variant: "largeLabel1",
+                    children: a
+                }, a) : c ? (0, b.jsx)(q.default, {
+                    href: c,
+                    passHref: !0,
+                    legacyBehavior: !0,
+                    children: (0, b.jsx)(t.f, {
+                        classes: {
+                            root: i
+                        },
+                        children: a
+                    })
+                }, a) : (0, b.jsx)(k.f, {
+                    color: "secondary",
+                    children: a
+                }, a), [p, i]), M = (0, c.useCallback)(a => {
+                    var b, c;
+                    let d = a.parentItemTypeName ? w.f[a.parentItemTypeName] : null,
+                        e = F[a.breadcrumbType],
+                        f = a.breadcrumbType === x.f.AnalyticsCustomDashboards && K ? K : void 0,
+                        h = null != f ? f : null == (b = a.getLinkPath) ? void 0 : b.call(a, G),
+                        i = void 0 !== f || null === d || a.breadcrumbType !== d.breadcrumbType;
+                    return [d ? L(d.displayName(H), B(g, null == (c = d.getLinkPath) ? void 0 : c.call(d, G))) : null, e ? L(e, i ? B(g, h) : void 0) : null]
+                }, [F, G, L, H, g, K]), N = (0, c.useMemo)(() => {
+                    var a;
+                    let b;
+                    return a = w.f, b = [], E.filter(b => a[b]).forEach(c => {
+                        let d = a[c],
+                            e = d.displayName(H) || !d.withId && F[d.breadcrumbType];
+                        if (e && b.push(e), d.withId) {
+                            let a = F[d.breadcrumbType];
+                            a && b.push(a)
+                        }
+                    }), b
+                }, [E, H, F]), O = (0, c.useMemo)(() => (function(a) {
+                    if (a.length < 2) return;
+                    let b = a[a.length - 1],
+                        c = a[a.length - 2];
+                    if (b && c) return "".concat(c, " / ").concat(b)
+                })(N), [N]), P = (0, c.useMemo)(() => {
+                    var a, b;
+                    return g.includes("/experiences/") ? {
+                        description: null == D ? void 0 : D.name,
+                        author: null == D || null == (a = D.creator) ? void 0 : a.name,
+                        entityName: null == D ? void 0 : D.name,
+                        entityId: null == D || null == (b = D.id) ? void 0 : b.toString(),
+                        type: "experience"
+                    } : {}
+                }, [g, D]), {
+                    breadcrumbsContents: Q,
+                    breadcrumbNames: R
+                } = (0, c.useMemo)(() => {
+                    let a = a => {
+                            let b = a.displayName(H),
+                                c = F[a.breadcrumbType];
+                            return a.withId ? null != c ? c : b : b || c || ""
+                        },
+                        c = E.map(a => ({
+                            key: a,
+                            breadcrumbDetails: w.f[a]
+                        })).filter(a => a.breadcrumbDetails);
+                    if (f && C) {
+                        var d;
+                        if (0 === c.length) return {
+                            breadcrumbsContents: [],
+                            breadcrumbNames: []
+                        };
+                        let {
+                            key: e,
+                            breadcrumbDetails: g
+                        } = c[0], h = c.map(b => {
+                            let {
+                                breadcrumbDetails: c
+                            } = b;
+                            return a(c)
+                        }), i = null == (d = g.getLinkPath) ? void 0 : d.call(g, G), l = (0, b.jsx)(k.f, {
+                            color: "primary",
+                            "aria-current": "page",
+                            variant: C && f ? "h3" : void 0,
+                            children: a(g)
+                        }, e);
+                        return i ? {
+                            breadcrumbsContents: [(0, b.jsx)(q.default, {
+                                href: i,
+                                className: j,
+                                children: l
+                            }, e)],
+                            breadcrumbNames: h
+                        } : {
+                            breadcrumbsContents: [l],
+                            breadcrumbNames: h
+                        }
+                    }
                     let {
-                        key: u,
-                        breadcrumbDetails: m
-                    } = i;
-                    if (!m) return r;
-                    if (d === t.length - 1) {
-                        let t = e(m);
-                        if (!t) return r;
-                        let i = m.parentItemTypeName ? v.f[m.parentItemTypeName] : null,
-                            d = w[m.breadcrumbType];
-                        if (m.withId && m.breadcrumbType === I.f.AnalyticsCustomDashboards && null !== i && void 0 !== d) {
-                            let e = i.displayName(M);
+                        contents: e,
+                        names: h
+                    } = c.reduce((d, e, h) => {
+                        var i, j;
+                        let {
+                            key: l,
+                            breadcrumbDetails: m
+                        } = e;
+                        if (!m) return d;
+                        if (h === c.length - 1) {
+                            let c = a(m);
+                            if (!c) return d;
+                            let e = m.parentItemTypeName ? w.f[m.parentItemTypeName] : null,
+                                h = F[m.breadcrumbType];
+                            if (m.withId && m.breadcrumbType === x.f.AnalyticsCustomDashboards && null !== e && void 0 !== h) {
+                                let a = e.displayName(H);
+                                return {
+                                    contents: [...d.contents, L(a, B(g, null == (j = e.getLinkPath) ? void 0 : j.call(e, G))), L(h, K)],
+                                    names: [...d.names, a, h]
+                                }
+                            }
                             return {
-                                contents: [...r.contents, B(e, H(s, null == (o = i.getLinkPath) ? void 0 : o.call(i, j))), B(d, R)],
-                                names: [...r.names, e, d]
+                                contents: [...d.contents, (0, b.jsx)(k.f, {
+                                    color: "primary",
+                                    "aria-current": "page",
+                                    variant: C && f ? "h3" : void 0,
+                                    children: c
+                                }, l)],
+                                names: [...d.names, c]
                             }
                         }
-                        return {
-                            contents: [...r.contents, (0, a.jsx)(c.f, {
-                                color: "primary",
-                                "aria-current": "page",
-                                variant: A && n ? "h3" : void 0,
-                                children: t
-                            }, u)],
-                            names: [...r.names, t]
+                        if (m.withId) {
+                            let a = m.parentItemTypeName ? w.f[m.parentItemTypeName] : null,
+                                b = F[m.breadcrumbType];
+                            return {
+                                contents: d.contents.concat(M(m)),
+                                names: [...d.names, ...a ? [a.displayName(H)] : [], ...b ? [b] : []]
+                            }
                         }
+                        let n = m.displayName(H);
+                        return n ? {
+                            contents: [...d.contents, L(n, null == (i = m.getLinkPath) ? void 0 : i.call(m, G))],
+                            names: [...d.names, n]
+                        } : d
+                    }, {
+                        contents: [],
+                        names: []
+                    });
+                    return {
+                        breadcrumbsContents: e,
+                        breadcrumbNames: h
                     }
-                    if (m.withId) {
-                        let e = m.parentItemTypeName ? v.f[m.parentItemTypeName] : null,
-                            a = w[m.breadcrumbType];
-                        return {
-                            contents: r.contents.concat(z(m)),
-                            names: [...r.names, ...e ? [e.displayName(M)] : [], ...a ? [a] : []]
-                        }
-                    }
-                    let p = m.displayName(M);
-                    return p ? {
-                        contents: [...r.contents, B(p, null == (l = m.getLinkPath) ? void 0 : l.call(m, j))],
-                        names: [...r.names, p]
-                    } : r
-                }, {
-                    contents: [],
-                    names: []
+                }, [E, f, C, H, F, G, j, L, K, M, g]), S = (0, c.useMemo)(() => R[R.length - 1], [R]), T = (0, c.useMemo)(() => (0, d.A)(...R), [R]), U = O && (0, b.jsx)(d.i, {
+                    title: S,
+                    breadcrumb: T,
+                    seoTitle: O,
+                    ...P
                 });
-                return {
-                    breadcrumbsContents: i,
-                    breadcrumbNames: d
-                }
-            }, [L, n, A, M, w, j, o, B, R, z, s]), V = (0, t.useMemo)(() => G[G.length - 1], [G]), q = (0, t.useMemo)(() => (0, r.A)(...G), [G]), W = F && (0, a.jsx)(r.i, {
-                title: V,
-                breadcrumb: q,
-                seoTitle: F,
-                ...O
-            });
-            return A ? (0, a.jsxs)(u.f, {
-                className: n ? void 0 : y,
-                children: [W, (0, a.jsx)(h.f, {
-                    id: "navigation-breadcrumbs",
-                    maxItems: 3,
-                    "aria-label": "breadcrumb",
-                    children: (n || _.length > 1) && _
-                })]
-            }) : b ? (0, a.jsxs)(u.f, {
-                children: [W, (0, a.jsxs)(h.f, {
-                    maxItems: 3,
-                    "aria-label": "breadcrumb",
-                    children: [(0, a.jsx)(c.f, {
-                        color: "primary",
-                        variant: "largeLabel1",
-                        children: (0, a.jsx)(i.$, {})
-                    }, "product-name"), _.slice(0, -1)]
-                })]
-            }) : (0, a.jsxs)(u.f, {
-                className: "".concat(m, " ").concat(_.length > 1 && !n ? p : ""),
-                children: [W, (0, a.jsx)(h.f, {
-                    id: "navigation-breadcrumbs",
-                    maxItems: 8,
-                    "aria-label": "breadcrumb",
-                    children: _.length > 1 && _
-                }), " "]
-            })
-        }, [y.f.Creations, y.f.AudienceReach, y.f.Features, y.f.AssetTypes, y.f.SendrNotificationPreferences, y.f.Advanced, y.f.OpenCloud, y.f.Error, y.f.DataCollectionSettings, y.f.UnifiedNavigation, y.f.Payouts, y.f.Matchmaking, y.f.Environments, y.f.Navigation, y.f.MarketplaceOnboarding, y.f.PublicPublish, y.f.ExperienceAlerts, y.f.PlayerFeedback, y.f.DevEx, y.f.Publishing]),
-        S = () => {
-            let {
-                currentItemType: e,
-                isCurrentItemLoading: a,
-                currentItemGroupId: r,
-                hasCurrentItemLoadError: n
-            } = (0, C.f)(), {
-                isLoading: s,
-                setWorkspaceByGroupId: d
-            } = (0, i.y)();
-            return (0, t.useEffect)(() => {
-                !e || a || n || s || d(null != r ? r : null)
-            }, [r, e, n, a, s, d]), null
-        },
-        L = "applayout-scroll-container",
-        w = (0, d.default)(() => Promise.resolve(b.default), {
-            ssr: !1
-        }),
-        j = (0, n.K)(e => {
-            var r;
-            let {
-                title: s,
-                beta: d = !1,
-                secondaryRail: y,
-                pageBanner: b,
-                useBreadcrumbs: g = !1,
-                secondarySize: f = "small",
-                omitPageTitle: h = !1,
-                PageProvider: k = t.Fragment,
-                children: N
-            } = e, {
-                open: T,
-                dialog: v
-            } = (0, p.f)(), {
-                translate: I
-            } = (0, n.A)(), C = (0, t.useCallback)(() => {
-                T({
-                    task: m.e.Default
+                return C ? (0, b.jsxs)(l.f, {
+                    className: f ? void 0 : o,
+                    children: [U, (0, b.jsx)(s.f, {
+                        id: "navigation-breadcrumbs",
+                        maxItems: 3,
+                        "aria-label": "breadcrumb",
+                        children: (f || Q.length > 1) && Q
+                    })]
+                }) : p ? (0, b.jsxs)(l.f, {
+                    children: [U, (0, b.jsxs)(s.f, {
+                        maxItems: 3,
+                        "aria-label": "breadcrumb",
+                        children: [(0, b.jsx)(k.f, {
+                            color: "primary",
+                            variant: "largeLabel1",
+                            children: (0, b.jsx)(e.$, {})
+                        }, "product-name"), Q.slice(0, -1)]
+                    })]
+                }) : (0, b.jsxs)(l.f, {
+                    className: "".concat(m, " ").concat(Q.length > 1 && !f ? n : ""),
+                    children: [U, (0, b.jsx)(s.f, {
+                        id: "navigation-breadcrumbs",
+                        maxItems: 8,
+                        "aria-label": "breadcrumb",
+                        children: Q.length > 1 && Q
+                    }), " "]
                 })
-            }, [T]), x = t.default.isValidElement(s) && s.type === n.c, P = "string" == typeof s ? (0, a.jsx)("h1", {
-                className: "text-heading-large margin-none",
-                children: I(s)
-            }) : x ? (0, a.jsx)("h1", {
-                className: "text-heading-large margin-none",
-                children: s
-            }) : null != s ? s : null;
-            return (0, a.jsxs)(i.p, {
-                children: [(0, a.jsx)(S, {}), v, (0, a.jsx)(i.p.Header, {
-                    children: g ? (0, a.jsx)(A, {
-                        inLayoutHeader: !0
-                    }) : (0, a.jsxs)(u.f, {
-                        container: !0,
-                        alignItems: "center",
-                        gap: "8px",
-                        children: [P, d && (0, a.jsx)(c.f, {
-                            children: (0, a.jsx)(o.f, {
-                                labelText: I("Label.Beta")
+            }, [o.f.Creations, o.f.AudienceReach, o.f.Features, o.f.AssetTypes, o.f.SendrNotificationPreferences, o.f.Advanced, o.f.OpenCloud, o.f.Error, o.f.DataCollectionSettings, o.f.UnifiedNavigation, o.f.Payouts, o.f.Matchmaking, o.f.Environments, o.f.Navigation, o.f.MarketplaceOnboarding, o.f.PublicPublish, o.f.ExperienceAlerts, o.f.PlayerFeedback, o.f.DevEx, o.f.Publishing]),
+            D = () => {
+                let {
+                    currentItemType: a,
+                    isCurrentItemLoading: b,
+                    currentItemGroupId: d,
+                    hasCurrentItemLoadError: f
+                } = (0, y.f)(), {
+                    isLoading: g,
+                    setWorkspaceByGroupId: h
+                } = (0, e.y)();
+                return (0, c.useEffect)(() => {
+                    !a || b || f || g || h(null != d ? d : null)
+                }, [d, a, f, b, g, h]), null
+            },
+            E = "applayout-scroll-container",
+            F = (0, h.default)(() => Promise.resolve(p.default), {
+                ssr: !1
+            }),
+            G = (0, f.K)(a => {
+                var d;
+                let {
+                    title: g,
+                    beta: h = !1,
+                    secondaryRail: o,
+                    pageBanner: p,
+                    useBreadcrumbs: q = !1,
+                    secondarySize: r = "small",
+                    omitPageTitle: s = !1,
+                    PageProvider: t = c.Fragment,
+                    children: u
+                } = a, {
+                    open: v,
+                    dialog: w
+                } = (0, n.f)(), {
+                    translate: x
+                } = (0, f.A)(), y = (0, c.useCallback)(() => {
+                    v({
+                        task: m.e.Default
+                    })
+                }, [v]), z = c.default.isValidElement(g) && g.type === f.c, A = "string" == typeof g ? (0, b.jsx)("h1", {
+                    className: "text-heading-large margin-none",
+                    children: x(g)
+                }) : z ? (0, b.jsx)("h1", {
+                    className: "text-heading-large margin-none",
+                    children: g
+                }) : null != g ? g : null;
+                return (0, b.jsxs)(e.p, {
+                    children: [(0, b.jsx)(D, {}), w, (0, b.jsx)(e.p.Header, {
+                        children: q ? (0, b.jsx)(C, {
+                            inLayoutHeader: !0
+                        }) : (0, b.jsxs)(l.f, {
+                            container: !0,
+                            alignItems: "center",
+                            gap: "8px",
+                            children: [A, h && (0, b.jsx)(k.f, {
+                                children: (0, b.jsx)(j.f, {
+                                    labelText: x("Label.Beta")
+                                })
+                            })]
+                        })
+                    }), (0, b.jsxs)(t, {
+                        children: [(0, b.jsx)(e.p.Rail, {
+                            openStudio: y,
+                            secondarySize: r,
+                            children: o
+                        }), (0, b.jsx)(e.p.PageContent, {
+                            id: E,
+                            banner: p,
+                            additionalLinks: (0, b.jsx)(F, {
+                                inline: !0
+                            }),
+                            children: (0, b.jsxs)("div", {
+                                className: "width-full height-full",
+                                children: [q && (null != (d = !s && A) ? d : h) && (0, b.jsxs)("div", {
+                                    className: "flex items-center gap-small padding-bottom-large",
+                                    children: [!s && A, h && (0, b.jsx)(k.f, {
+                                        children: (0, b.jsx)(j.f, {
+                                            labelText: x("Label.Beta")
+                                        })
+                                    })]
+                                }), u]
                             })
                         })]
-                    })
-                }), (0, a.jsxs)(k, {
-                    children: [(0, a.jsx)(i.p.Rail, {
-                        openStudio: C,
-                        secondarySize: f,
-                        children: y
-                    }), (0, a.jsx)(i.p.PageContent, {
-                        id: L,
-                        banner: b,
-                        additionalLinks: (0, a.jsx)(w, {
-                            inline: !0
-                        }),
-                        children: (0, a.jsxs)("div", {
-                            className: "width-full height-full",
-                            children: [g && (null != (r = !h && P) ? r : d) && (0, a.jsxs)("div", {
-                                className: "flex items-center gap-small padding-bottom-large",
-                                children: [!h && P, d && (0, a.jsx)(c.f, {
-                                    children: (0, a.jsx)(o.f, {
-                                        labelText: I("Label.Beta")
-                                    })
-                                })]
-                            }), N]
-                        })
-                    })]
-                }), (0, a.jsx)(l.n, {})]
-            })
-        }, [...i.d, y.f.RightsPortal, y.f.DeveloperProducts, y.f.Passes, y.f.Creations, y.f.PageTitles, y.f.Features, y.f.Privacy, y.f.Error, y.f.Analytics, y.f.TalentHubV2, y.f.Licenses, y.f.PlayerFeedback, y.f.RevenueShareAgreements, y.f.TaxDocumentation]);
-    e.s(["X", 0, L, "U", 0, j], 966501), e.s(["f", 0, e => {
-        let {
-            product: d,
-            children: l,
-            beta: o,
-            title: c,
-            secondarySize: u = "large",
-            secondaryRail: m,
-            pageBanner: p,
-            omitPageTitle: y,
-            PageProvider: b,
-            analyticsAssistantChatHref: g,
-            analyticsAssistantChatUniverseId: f,
-            ...h
-        } = e, {
-            noBreadCrumbs: k,
-            leftNavigationContents: N
-        } = h, {
-            translate: T
-        } = (0, n.A)(), v = "string" == typeof c ? T(c) : t.default.isValidElement(c) && c.type === n.c ? T(c.props.translationKey, c.props.args) : void 0;
-        return (0, a.jsxs)(s.f, {
-            children: [k && v && (0, a.jsx)(r.i, {
-                title: v
-            }), (0, a.jsx)(i.G, {
-                currentProduct: null != d ? d : "CreatorDashboard",
-                drawerVariant: "belowAppBar",
-                analyticsAssistantChatHref: g,
-                analyticsAssistantChatUniverseId: f,
-                children: (0, a.jsx)(j, {
-                    beta: o,
-                    title: c,
-                    secondaryRail: null != m ? m : N,
-                    pageBanner: p,
-                    useBreadcrumbs: !k,
-                    secondarySize: u,
-                    omitPageTitle: y,
-                    PageProvider: b,
-                    children: l
+                    }), (0, b.jsx)(i.n, {})]
                 })
-            })]
-        })
-    }], 177608)
-}, 634877, e => {
-    "use strict";
-    var a = e.i(643766);
-    let t = (0, a.createContext)({
-        insideTopNavigationDrawer: !1
-    });
-    t.displayName = "TopNavigationSidebarDrawerContext", e.s(["f", 0, function() {
-        return (0, a.useContext)(t)
-    }], 634877)
-}]);
+            }, [...e.d, o.f.RightsPortal, o.f.DeveloperProducts, o.f.Passes, o.f.Creations, o.f.PageTitles, o.f.Features, o.f.Privacy, o.f.Error, o.f.Analytics, o.f.TalentHubV2, o.f.Licenses, o.f.PlayerFeedback, o.f.RevenueShareAgreements, o.f.TaxDocumentation]);
+        a.s(["U", 0, G, "X", 0, E], 966501), a.s(["f", 0, a => {
+            let {
+                product: h,
+                children: i,
+                beta: j,
+                title: k,
+                secondarySize: l = "large",
+                secondaryRail: m,
+                pageBanner: n,
+                omitPageTitle: o,
+                PageProvider: p,
+                analyticsAssistantChatHref: q,
+                analyticsAssistantChatUniverseId: r,
+                ...s
+            } = a, {
+                noBreadCrumbs: t,
+                leftNavigationContents: u
+            } = s, {
+                translate: v
+            } = (0, f.A)(), w = "string" == typeof k ? v(k) : c.default.isValidElement(k) && k.type === f.c ? v(k.props.translationKey, k.props.args) : void 0;
+            return (0, b.jsxs)(g.f, {
+                children: [t && w && (0, b.jsx)(d.i, {
+                    title: w
+                }), (0, b.jsx)(e.G, {
+                    currentProduct: null != h ? h : "CreatorDashboard",
+                    drawerVariant: "belowAppBar",
+                    analyticsAssistantChatHref: q,
+                    analyticsAssistantChatUniverseId: r,
+                    children: (0, b.jsx)(G, {
+                        beta: j,
+                        title: k,
+                        secondaryRail: null != m ? m : u,
+                        pageBanner: n,
+                        useBreadcrumbs: !t,
+                        secondarySize: l,
+                        omitPageTitle: o,
+                        PageProvider: p,
+                        children: i
+                    })
+                })]
+            })
+        }], 177608)
+    }, 634877, a => {
+        var b = a.i(643766);
+        let c = (0, b.createContext)({
+            insideTopNavigationDrawer: !1
+        });
+        c.displayName = "TopNavigationSidebarDrawerContext", a.s(["f", 0, function() {
+            return (0, b.useContext)(c)
+        }], 634877)
+    }]);
+})()
 
-//# debugId=8c92173e-45ea-348d-50ee-664c1e3b209c
-//# sourceMappingURL=1fqk--0qj7sb2.js.map
+//# debugId=707754d4-0cbc-ccc0-a77f-bd795eaa87aa
+//# sourceMappingURL=3f0g5j64p5rl3.js.map

@@ -3,1346 +3,1345 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "d028e85f-c042-a5c4-7891-6918c1ff1d3a")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "80f212df-96b3-220f-96f7-9141bb6150f1")
     } catch (e) {}
 }();
-(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 6827, e => {
+(() => {
     "use strict";
-    var o = e.i(483789);
-    e.s(["f", () => o.W])
-}, 791540, e => {
-    "use strict";
-    var o = e.i(415858),
-        t = function(e, o) {
-            return (t = Object.setPrototypeOf || ({
-                __proto__: []
-            }) instanceof Array && function(e, o) {
-                e.__proto__ = o
-            } || function(e, o) {
-                for (var t in o) Object.prototype.hasOwnProperty.call(o, t) && (e[t] = o[t])
-            })(e, o)
-        };
+    (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 6827, a => {
+        var b = a.i(483789);
+        a.s(["f", () => b.W])
+    }, 791540, a => {
+        var b = a.i(415858),
+            c = function(a, b) {
+                return (c = Object.setPrototypeOf || ({
+                    __proto__: []
+                }) instanceof Array && function(a, b) {
+                    a.__proto__ = b
+                } || function(a, b) {
+                    for (var c in b) Object.prototype.hasOwnProperty.call(b, c) && (a[c] = b[c])
+                })(a, b)
+            };
 
-    function r(e, o) {
-        if ("function" != typeof o && null !== o) throw TypeError("Class extends value " + String(o) + " is not a constructor or null");
+        function d(a, b) {
+            if ("function" != typeof b && null !== b) throw TypeError("Class extends value " + String(b) + " is not a constructor or null");
 
-        function r() {
-            this.constructor = e
+            function d() {
+                this.constructor = a
+            }
+            c(a, b), a.prototype = null === b ? Object.create(b) : (d.prototype = b.prototype, new d)
         }
-        t(e, o), e.prototype = null === o ? Object.create(o) : (r.prototype = o.prototype, new r)
-    }
 
-    function n(e, o, t, r) {
-        return new(t || (t = Promise))(function(n, i) {
-            function u(e) {
-                try {
-                    a(r.next(e))
-                } catch (e) {
-                    i(e)
+        function e(a, b, c, d) {
+            return new(c || (c = Promise))(function(e, f) {
+                function g(a) {
+                    try {
+                        i(d.next(a))
+                    } catch (a) {
+                        f(a)
+                    }
                 }
-            }
 
-            function s(e) {
-                try {
-                    a(r.throw(e))
-                } catch (e) {
-                    i(e)
+                function h(a) {
+                    try {
+                        i(d.throw(a))
+                    } catch (a) {
+                        f(a)
+                    }
                 }
-            }
 
-            function a(e) {
-                var o;
-                e.done ? n(e.value) : ((o = e.value) instanceof t ? o : new t(function(e) {
-                    e(o)
-                })).then(u, s)
-            }
-            a((r = r.apply(e, o || [])).next())
-        })
-    }
+                function i(a) {
+                    var b;
+                    a.done ? e(a.value) : ((b = a.value) instanceof c ? b : new c(function(a) {
+                        a(b)
+                    })).then(g, h)
+                }
+                i((d = d.apply(a, b || [])).next())
+            })
+        }
 
-    function i(e, o) {
-        var t, r, n, i = {
-                label: 0,
-                sent: function() {
-                    if (1 & n[0]) throw n[1];
-                    return n[1]
+        function f(a, b) {
+            var c, d, e, f = {
+                    label: 0,
+                    sent: function() {
+                        if (1 & e[0]) throw e[1];
+                        return e[1]
+                    },
+                    trys: [],
+                    ops: []
                 },
-                trys: [],
-                ops: []
-            },
-            u = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-        return u.next = s(0), u.throw = s(1), u.return = s(2), "function" == typeof Symbol && (u[Symbol.iterator] = function() {
-            return this
-        }), u;
+                g = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+            return g.next = h(0), g.throw = h(1), g.return = h(2), "function" == typeof Symbol && (g[Symbol.iterator] = function() {
+                return this
+            }), g;
 
-        function s(s) {
-            return function(a) {
-                var l = [s, a];
-                if (t) throw TypeError("Generator is already executing.");
-                for (; u && (u = 0, l[0] && (i = 0)), i;) try {
-                    if (t = 1, r && (n = 2 & l[0] ? r.return : l[0] ? r.throw || ((n = r.return) && n.call(r), 0) : r.next) && !(n = n.call(r, l[1])).done) return n;
-                    switch (r = 0, n && (l = [2 & l[0], n.value]), l[0]) {
-                        case 0:
-                        case 1:
-                            n = l;
-                            break;
-                        case 4:
-                            return i.label++, {
-                                value: l[1],
-                                done: !1
-                            };
-                        case 5:
-                            i.label++, r = l[1], l = [0];
-                            continue;
-                        case 7:
-                            l = i.ops.pop(), i.trys.pop();
-                            continue;
-                        default:
-                            if (!(n = (n = i.trys).length > 0 && n[n.length - 1]) && (6 === l[0] || 2 === l[0])) {
-                                i = 0;
+            function h(h) {
+                return function(i) {
+                    var j = [h, i];
+                    if (c) throw TypeError("Generator is already executing.");
+                    for (; g && (g = 0, j[0] && (f = 0)), f;) try {
+                        if (c = 1, d && (e = 2 & j[0] ? d.return : j[0] ? d.throw || ((e = d.return) && e.call(d), 0) : d.next) && !(e = e.call(d, j[1])).done) return e;
+                        switch (d = 0, e && (j = [2 & j[0], e.value]), j[0]) {
+                            case 0:
+                            case 1:
+                                e = j;
+                                break;
+                            case 4:
+                                return f.label++, {
+                                    value: j[1],
+                                    done: !1
+                                };
+                            case 5:
+                                f.label++, d = j[1], j = [0];
+                                continue;
+                            case 7:
+                                j = f.ops.pop(), f.trys.pop();
+                                continue;
+                            default:
+                                if (!(e = (e = f.trys).length > 0 && e[e.length - 1]) && (6 === j[0] || 2 === j[0])) {
+                                    f = 0;
+                                    continue
+                                }
+                                if (3 === j[0] && (!e || j[1] > e[0] && j[1] < e[3])) {
+                                    f.label = j[1];
+                                    break
+                                }
+                                if (6 === j[0] && f.label < e[1]) {
+                                    f.label = e[1], e = j;
+                                    break
+                                }
+                                if (e && f.label < e[2]) {
+                                    f.label = e[2], f.ops.push(j);
+                                    break
+                                }
+                                e[2] && f.ops.pop(), f.trys.pop();
                                 continue
-                            }
-                            if (3 === l[0] && (!n || l[1] > n[0] && l[1] < n[3])) {
-                                i.label = l[1];
-                                break
-                            }
-                            if (6 === l[0] && i.label < n[1]) {
-                                i.label = n[1], n = l;
-                                break
-                            }
-                            if (n && i.label < n[2]) {
-                                i.label = n[2], i.ops.push(l);
-                                break
-                            }
-                            n[2] && i.ops.pop(), i.trys.pop();
-                            continue
+                        }
+                        j = b.call(a, f)
+                    } catch (a) {
+                        j = [6, a], d = 0
+                    } finally {
+                        c = e = 0
                     }
-                    l = o.call(e, i)
-                } catch (e) {
-                    l = [6, e], r = 0
-                } finally {
-                    t = n = 0
-                }
-                if (5 & l[0]) throw l[1];
-                return {
-                    value: l[0] ? l[1] : void 0,
-                    done: !0
+                    if (5 & j[0]) throw j[1];
+                    return {
+                        value: j[0] ? j[1] : void 0,
+                        done: !0
+                    }
                 }
             }
         }
-    }
-    "function" == typeof SuppressedError && SuppressedError;
+        "function" == typeof SuppressedError && SuppressedError;
 
-    function u(e, t) {
-        var r, n, i;
-        return null == e ? e : {
-            version: (0, o.u)(e, "version") ? e.version : void 0,
-            order: (0, o.u)(e, "order") ? e.order : void 0,
-            puffiness: (0, o.u)(e, "puffiness") ? e.puffiness : void 0,
-            position: (0, o.u)(e, "position") ? null == (r = e.position) ? r : {
-                x: (0, o.u)(r, "x") ? r.x : void 0,
-                y: (0, o.u)(r, "y") ? r.y : void 0,
-                z: (0, o.u)(r, "z") ? r.z : void 0
-            } : void 0,
-            rotation: (0, o.u)(e, "rotation") ? null == (n = e.rotation) ? n : {
-                x: (0, o.u)(n, "x") ? n.x : void 0,
-                y: (0, o.u)(n, "y") ? n.y : void 0,
-                z: (0, o.u)(n, "z") ? n.z : void 0
-            } : void 0,
-            scale: (0, o.u)(e, "scale") ? null == (i = e.scale) ? i : {
-                scale: (0, o.u)(i, "scale") ? i.scale : void 0,
-                x: (0, o.u)(i, "x") ? i.x : void 0,
-                y: (0, o.u)(i, "y") ? i.y : void 0,
-                z: (0, o.u)(i, "z") ? i.z : void 0
-            } : void 0,
-            headShape: (0, o.u)(e, "headShape") ? e.headShape : void 0
-        }
-    }
-
-    function s(e) {
-        var t;
-        return null == (t = e) ? t : {
-            id: (0, o.u)(t, "id") ? t.id : void 0,
-            bundleId: (0, o.u)(t, "bundleId") ? t.bundleId : void 0,
-            meta: (0, o.u)(t, "meta") ? u(t.meta) : void 0
-        }
-    }
-
-    function a(e) {
-        if (void 0 !== e) return null === e ? null : {
-            id: e.id,
-            bundleId: e.bundleId,
-            meta: function(e) {
-                if (void 0 !== e) return null === e ? null : {
-                    version: e.version,
-                    order: e.order,
-                    puffiness: e.puffiness,
-                    position: function(e) {
-                        if (void 0 !== e) return null === e ? null : {
-                            x: e.x,
-                            y: e.y,
-                            z: e.z
-                        }
-                    }(e.position),
-                    rotation: function(e) {
-                        if (void 0 !== e) return null === e ? null : {
-                            x: e.x,
-                            y: e.y,
-                            z: e.z
-                        }
-                    }(e.rotation),
-                    scale: function(e) {
-                        if (void 0 !== e) return null === e ? null : {
-                            scale: e.scale,
-                            x: e.x,
-                            y: e.y,
-                            z: e.z
-                        }
-                    }(e.scale),
-                    headShape: e.headShape
-                }
-            }(e.meta)
-        }
-    }
-
-    function l(e) {
-        var t;
-        return null == (t = e) ? t : {
-            lookId: (0, o.u)(t, "lookId") ? t.lookId : void 0,
-            success: (0, o.u)(t, "success") ? t.success : void 0,
-            errorMessage: (0, o.u)(t, "errorMessage") ? t.errorMessage : void 0
-        }
-    }
-
-    function d(e) {
-        return e
-    }
-
-    function c(e, t) {
-        return null == e ? e : {
-            backgroundType: (0, o.u)(e, "backgroundType") ? e.backgroundType : void 0,
-            backgroundValue: (0, o.u)(e, "backgroundValue") ? e.backgroundValue : void 0,
-            emoteAssetId: (0, o.u)(e, "emoteAssetId") ? e.emoteAssetId : void 0
-        }
-    }
-
-    function v(e) {
-        var t;
-        return null == (t = e) ? t : {
-            errorCode: (0, o.u)(t, "errorCode") ? t.errorCode : void 0,
-            errorDescription: (0, o.u)(t, "errorDescription") ? t.errorDescription : void 0,
-            warnings: (0, o.u)(t, "warnings") ? null === t.warnings ? null : t.warnings.map(v) : void 0
-        }
-    }
-
-    function p(e, t) {
-        return null == e ? e : {
-            type: (0, o.u)(e, "type") ? e.type : void 0,
-            id: (0, o.u)(e, "id") ? e.id : void 0,
-            name: (0, o.u)(e, "name") ? e.name : void 0,
-            hasVerifiedBadge: (0, o.u)(e, "hasVerifiedBadge") ? e.hasVerifiedBadge : void 0
-        }
-    }
-
-    function h(e) {
-        var t;
-        return null == (t = e) ? t : {
-            discountCampaign: (0, o.u)(t, "discountCampaign") ? t.discountCampaign : void 0,
-            robuxDiscountPercentage: (0, o.u)(t, "robuxDiscountPercentage") ? t.robuxDiscountPercentage : void 0,
-            robuxDiscountAmount: (0, o.u)(t, "robuxDiscountAmount") ? t.robuxDiscountAmount : void 0,
-            localizedDiscountAttribution: (0, o.u)(t, "localizedDiscountAttribution") ? t.localizedDiscountAttribution : void 0
-        }
-    }
-
-    function k(e, t) {
-        return null == e ? e : {
-            originalPrice: (0, o.u)(e, "originalPrice") ? e.originalPrice : void 0,
-            totalAmountSaved: (0, o.u)(e, "totalAmountSaved") ? e.totalAmountSaved : void 0,
-            discounts: (0, o.u)(e, "discounts") ? null === e.discounts ? null : e.discounts.map(h) : void 0
-        }
-    }
-
-    function f(e) {
-        var t;
-        return null == (t = e) ? t : {
-            sellerUserId: (0, o.u)(t, "sellerUserId") ? t.sellerUserId : void 0,
-            collectibleItemInstanceId: (0, o.u)(t, "collectibleItemInstanceId") ? t.collectibleItemInstanceId : void 0,
-            collectibleProductId: (0, o.u)(t, "collectibleProductId") ? t.collectibleProductId : void 0,
-            price: (0, o.u)(t, "price") ? t.price : void 0,
-            userAssetId: (0, o.u)(t, "userAssetId") ? t.userAssetId : void 0,
-            isOriginalSeller: (0, o.u)(t, "isOriginalSeller") ? t.isOriginalSeller : void 0
-        }
-    }
-
-    function m(e) {
-        var t;
-        return null == (t = e) ? t : {
-            id: (0, o.u)(t, "id") ? t.id : void 0,
-            name: (0, o.u)(t, "name") ? t.name : void 0,
-            description: (0, o.u)(t, "description") ? t.description : void 0,
-            priceInRobux: (0, o.u)(t, "priceInRobux") ? t.priceInRobux : void 0,
-            collectibleItemId: (0, o.u)(t, "collectibleItemId") ? t.collectibleItemId : void 0,
-            collectibleProductId: (0, o.u)(t, "collectibleProductId") ? t.collectibleProductId : void 0,
-            bundleIdToPurchaseFrom: (0, o.u)(t, "bundleIdToPurchaseFrom") ? t.bundleIdToPurchaseFrom : void 0,
-            isPurchasable: (0, o.u)(t, "isPurchasable") ? t.isPurchasable : void 0,
-            quantityOwned: (0, o.u)(t, "quantityOwned") ? t.quantityOwned : void 0,
-            shouldPurchaseFromOriginalStock: (0, o.u)(t, "shouldPurchaseFromOriginalStock") ? t.shouldPurchaseFromOriginalStock : void 0,
-            assetType: (0, o.u)(t, "assetType") ? t.assetType : void 0,
-            order: (0, o.u)(t, "order") ? t.order : void 0,
-            premiumPriceInRobux: (0, o.u)(t, "premiumPriceInRobux") ? t.premiumPriceInRobux : void 0,
-            resellers: (0, o.u)(t, "resellers") ? null === t.resellers ? null : t.resellers.map(f) : void 0,
-            catalogItemRestrictions: (0, o.u)(t, "catalogItemRestrictions") ? null === t.catalogItemRestrictions ? null : t.catalogItemRestrictions.map(d) : void 0
-        }
-    }
-
-    function y(e) {
-        var t;
-        return null == (t = e) ? t : {
-            id: (0, o.u)(t, "id") ? t.id : void 0,
-            assetType: (0, o.u)(t, "assetType") ? t.assetType : void 0,
-            isIncluded: (0, o.u)(t, "isIncluded") ? t.isIncluded : void 0,
-            meta: (0, o.u)(t, "meta") ? u(t.meta) : void 0,
-            supportsHeadShapes: (0, o.u)(t, "supportsHeadShapes") ? t.supportsHeadShapes : void 0
-        }
-    }
-
-    function I(e) {
-        var t;
-        return null == (t = e) ? t : {
-            days: (0, o.u)(t, "days") ? t.days : void 0,
-            price: (0, o.u)(t, "price") ? t.price : void 0,
-            discountInformation: (0, o.u)(t, "discountInformation") ? k(t.discountInformation) : void 0
-        }
-    }
-
-    function w(e) {
-        var t;
-        return null == (t = e) ? t : {
-            id: (0, o.u)(t, "id") ? t.id : void 0,
-            name: (0, o.u)(t, "name") ? t.name : void 0,
-            description: (0, o.u)(t, "description") ? t.description : void 0,
-            priceInRobux: (0, o.u)(t, "priceInRobux") ? t.priceInRobux : void 0,
-            discountInformation: (0, o.u)(t, "discountInformation") ? k(t.discountInformation) : void 0,
-            collectibleItemId: (0, o.u)(t, "collectibleItemId") ? t.collectibleItemId : void 0,
-            collectibleProductId: (0, o.u)(t, "collectibleProductId") ? t.collectibleProductId : void 0,
-            isPurchasable: (0, o.u)(t, "isPurchasable") ? t.isPurchasable : void 0,
-            quantityOwned: (0, o.u)(t, "quantityOwned") ? t.quantityOwned : void 0,
-            assetType: (0, o.u)(t, "assetType") ? t.assetType : void 0,
-            bundleType: (0, o.u)(t, "bundleType") ? t.bundleType : void 0,
-            creator: (0, o.u)(t, "creator") ? p(t.creator) : void 0,
-            assetsInBundle: (0, o.u)(t, "assetsInBundle") ? null === t.assetsInBundle ? null : t.assetsInBundle.map(y) : void 0,
-            noPriceStatus: (0, o.u)(t, "noPriceStatus") ? t.noPriceStatus : void 0,
-            itemRestrictions: (0, o.u)(t, "itemRestrictions") ? null === t.itemRestrictions ? null : t.itemRestrictions.map(d) : void 0,
-            itemType: (0, o.u)(t, "itemType") ? t.itemType : void 0,
-            meta: (0, o.u)(t, "meta") ? u(t.meta) : void 0,
-            supportsHeadShapes: (0, o.u)(t, "supportsHeadShapes") ? t.supportsHeadShapes : void 0,
-            timedOptions: (0, o.u)(t, "timedOptions") ? null === t.timedOptions ? null : t.timedOptions.map(I) : void 0
-        }
-    }
-
-    function g(e, t) {
-        var r, n, i, u;
-        return null == e ? e : {
-            look: (0, o.u)(e, "look") ? null == (r = e.look) ? r : {
-                lookId: (0, o.u)(r, "lookId") ? r.lookId : void 0,
-                items: (0, o.u)(r, "items") ? null === r.items ? null : r.items.map(w) : void 0,
-                curator: (0, o.u)(r, "curator") ? p(r.curator) : void 0,
-                totalValue: (0, o.u)(r, "totalValue") ? r.totalValue : void 0,
-                totalPrice: (0, o.u)(r, "totalPrice") ? r.totalPrice : void 0,
-                favoriteCount: (0, o.u)(r, "favoriteCount") ? r.favoriteCount : void 0,
-                avatarProperties: (0, o.u)(r, "avatarProperties") ? null == (n = r.avatarProperties) ? n : {
-                    playerAvatarType: (0, o.u)(n, "playerAvatarType") ? n.playerAvatarType : void 0,
-                    bodyColor3s: (0, o.u)(n, "bodyColor3s") ? null == (i = n.bodyColor3s) ? i : {
-                        headColor3: (0, o.u)(i, "headColor3") ? i.headColor3 : void 0,
-                        leftArmColor3: (0, o.u)(i, "leftArmColor3") ? i.leftArmColor3 : void 0,
-                        leftLegColor3: (0, o.u)(i, "leftLegColor3") ? i.leftLegColor3 : void 0,
-                        rightArmColor3: (0, o.u)(i, "rightArmColor3") ? i.rightArmColor3 : void 0,
-                        rightLegColor3: (0, o.u)(i, "rightLegColor3") ? i.rightLegColor3 : void 0,
-                        torsoColor3: (0, o.u)(i, "torsoColor3") ? i.torsoColor3 : void 0
-                    } : void 0,
-                    scale: (0, o.u)(n, "scale") ? null == (u = n.scale) ? u : {
-                        height: (0, o.u)(u, "height") ? u.height : void 0,
-                        width: (0, o.u)(u, "width") ? u.width : void 0,
-                        head: (0, o.u)(u, "head") ? u.head : void 0,
-                        proportion: (0, o.u)(u, "proportion") ? u.proportion : void 0,
-                        bodyType: (0, o.u)(u, "bodyType") ? u.bodyType : void 0,
-                        depth: (0, o.u)(u, "depth") ? u.depth : void 0
-                    } : void 0
+        function g(a, c) {
+            var d, e, f;
+            return null == a ? a : {
+                version: (0, b.u)(a, "version") ? a.version : void 0,
+                order: (0, b.u)(a, "order") ? a.order : void 0,
+                puffiness: (0, b.u)(a, "puffiness") ? a.puffiness : void 0,
+                position: (0, b.u)(a, "position") ? null == (d = a.position) ? d : {
+                    x: (0, b.u)(d, "x") ? d.x : void 0,
+                    y: (0, b.u)(d, "y") ? d.y : void 0,
+                    z: (0, b.u)(d, "z") ? d.z : void 0
                 } : void 0,
-                createdTime: (0, o.u)(r, "createdTime") ? new Date(r.createdTime) : void 0,
-                updatedTime: (0, o.u)(r, "updatedTime") ? new Date(r.updatedTime) : void 0,
-                lookType: (0, o.u)(r, "lookType") ? r.lookType : void 0,
-                moderationStatus: (0, o.u)(r, "moderationStatus") ? r.moderationStatus : void 0,
-                name: (0, o.u)(r, "name") ? r.name : void 0,
-                description: (0, o.u)(r, "description") ? r.description : void 0,
-                displayProperties: (0, o.u)(r, "displayProperties") ? c(r.displayProperties) : void 0,
-                creatingUniverseId: (0, o.u)(r, "creatingUniverseId") ? r.creatingUniverseId : void 0,
-                rootPlaceId: (0, o.u)(r, "rootPlaceId") ? r.rootPlaceId : void 0,
-                universeName: (0, o.u)(r, "universeName") ? r.universeName : void 0,
-                outfitId: (0, o.u)(r, "outfitId") ? r.outfitId : void 0
-            } : void 0,
-            errorCode: (0, o.u)(e, "errorCode") ? e.errorCode : void 0,
-            errorDescription: (0, o.u)(e, "errorDescription") ? e.errorDescription : void 0,
-            warnings: (0, o.u)(e, "warnings") ? null === e.warnings ? null : e.warnings.map(v) : void 0
+                rotation: (0, b.u)(a, "rotation") ? null == (e = a.rotation) ? e : {
+                    x: (0, b.u)(e, "x") ? e.x : void 0,
+                    y: (0, b.u)(e, "y") ? e.y : void 0,
+                    z: (0, b.u)(e, "z") ? e.z : void 0
+                } : void 0,
+                scale: (0, b.u)(a, "scale") ? null == (f = a.scale) ? f : {
+                    scale: (0, b.u)(f, "scale") ? f.scale : void 0,
+                    x: (0, b.u)(f, "x") ? f.x : void 0,
+                    y: (0, b.u)(f, "y") ? f.y : void 0,
+                    z: (0, b.u)(f, "z") ? f.z : void 0
+                } : void 0,
+                headShape: (0, b.u)(a, "headShape") ? a.headShape : void 0
+            }
         }
-    }
 
-    function b(e) {
-        var t;
-        return null == (t = e) ? t : {
-            id: (0, o.u)(t, "id") ? t.id : void 0
+        function h(a) {
+            var c;
+            return null == (c = a) ? c : {
+                id: (0, b.u)(c, "id") ? c.id : void 0,
+                bundleId: (0, b.u)(c, "bundleId") ? c.bundleId : void 0,
+                meta: (0, b.u)(c, "meta") ? g(c.meta) : void 0
+            }
         }
-    }
 
-    function P(e) {
-        var t;
-        return null == (t = e) ? t : {
-            lookId: (0, o.u)(t, "lookId") ? t.lookId : void 0,
-            moderationStatus: (0, o.u)(t, "moderationStatus") ? t.moderationStatus : void 0,
-            displayProperties: (0, o.u)(t, "displayProperties") ? c(t.displayProperties) : void 0,
-            lookType: (0, o.u)(t, "lookType") ? t.lookType : void 0,
-            assets: (0, o.u)(t, "assets") ? null === t.assets ? null : t.assets.map(b) : void 0,
-            bundles: (0, o.u)(t, "bundles") ? null === t.bundles ? null : t.bundles.map(b) : void 0,
-            totalValue: (0, o.u)(t, "totalValue") ? t.totalValue : void 0,
-            name: (0, o.u)(t, "name") ? t.name : void 0,
-            createdTime: (0, o.u)(t, "createdTime") ? new Date(t.createdTime) : void 0,
-            updatedTime: (0, o.u)(t, "updatedTime") ? new Date(t.updatedTime) : void 0,
-            outfitId: (0, o.u)(t, "outfitId") ? t.outfitId : void 0,
-            eligibleForFreeAvatar: (0, o.u)(t, "eligibleForFreeAvatar") ? t.eligibleForFreeAvatar : void 0
-        }
-    }
-
-    function T(e, t) {
-        return null == e ? e : {
-            data: (0, o.u)(e, "data") ? null === e.data ? null : e.data.map(P) : void 0,
-            nextCursor: (0, o.u)(e, "nextCursor") ? e.nextCursor : void 0,
-            previousCursor: (0, o.u)(e, "previousCursor") ? e.previousCursor : void 0
-        }
-    }
-
-    function C(e) {
-        if (void 0 !== e) return null === e ? null : {
-            id: e.id,
-            lookType: e.lookType
-        }
-    }
-
-    function L(e, t) {
-        return null == e ? e : {
-            isFavorited: (0, o.u)(e, "isFavorited") ? e.isFavorited : void 0
-        }
-    }
-
-    function S(e) {
-        if (void 0 !== e) return null === e ? null : {
-            itemType: e.itemType,
-            itemId: e.itemId,
-            days: e.days
-        }
-    }
-
-    function R(e) {
-        return e
-    }
-    var q = o._;
-
-    function A() {
-        return null !== q && q.apply(this, arguments) || this
-    }
-    r(A, q), A.prototype.avatarUniverseLinkGetLinkedAvatarsByUniverseRaw = function(e, t) {
-        return n(this, void 0, void 0, function() {
-            var r, n, u;
-            return i(this, function(i) {
-                switch (i.label) {
-                    case 0:
-                        if (null === e.universeId || void 0 === e.universeId) throw new o.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling avatarUniverseLinkGetLinkedAvatarsByUniverse.");
-                        return r = {}, n = {}, [4, this.request({
-                            path: "/v1/universes/{universeId}/avatars".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
-                            schemaPath: "/v1/universes/{universeId}/avatars",
-                            method: "GET",
-                            headers: n,
-                            query: r
-                        }, t)];
-                    case 1:
-                        return u = i.sent(), [2, new o.H(u, function(e) {
-                            return null == e ? e : {
-                                lookIds: (0, o.u)(e, "lookIds") ? e.lookIds : void 0
+        function i(a) {
+            if (void 0 !== a) return null === a ? null : {
+                id: a.id,
+                bundleId: a.bundleId,
+                meta: function(a) {
+                    if (void 0 !== a) return null === a ? null : {
+                        version: a.version,
+                        order: a.order,
+                        puffiness: a.puffiness,
+                        position: function(a) {
+                            if (void 0 !== a) return null === a ? null : {
+                                x: a.x,
+                                y: a.y,
+                                z: a.z
                             }
-                        })]
-                }
-            })
-        })
-    }, A.prototype.avatarUniverseLinkGetLinkedAvatarsByUniverse = function(e, o) {
-        return n(this, void 0, void 0, function() {
-            return i(this, function(t) {
-                switch (t.label) {
-                    case 0:
-                        return [4, this.avatarUniverseLinkGetLinkedAvatarsByUniverseRaw(e, o)];
-                    case 1:
-                        return [4, t.sent().value()];
-                    case 2:
-                        return [2, t.sent()]
-                }
-            })
-        })
-    }, A.prototype.avatarUniverseLinkLinkAvatarsToUniverseRaw = function(e, t) {
-        return n(this, void 0, void 0, function() {
-            var r, n, u;
-            return i(this, function(i) {
-                switch (i.label) {
-                    case 0:
-                        if (null === e.universeId || void 0 === e.universeId) throw new o.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling avatarUniverseLinkLinkAvatarsToUniverse.");
-                        return r = {}, (n = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                            path: "/v1/universes/{universeId}/avatars/link".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
-                            schemaPath: "/v1/universes/{universeId}/avatars/link",
-                            method: "POST",
-                            headers: n,
-                            query: r,
-                            body: function(e) {
-                                if (void 0 !== e) return null === e ? null : {
-                                    lookIds: e.lookIds
-                                }
-                            }(e.avatarUniverseLinkLinkAvatarsToUniverseRequest)
-                        }, t)];
-                    case 1:
-                        return u = i.sent(), [2, new o.H(u, function(e) {
-                            return null == e ? e : {
-                                success: (0, o.u)(e, "success") ? e.success : void 0,
-                                errorMessage: (0, o.u)(e, "errorMessage") ? e.errorMessage : void 0,
-                                results: (0, o.u)(e, "results") ? null === e.results ? null : e.results.map(l) : void 0
+                        }(a.position),
+                        rotation: function(a) {
+                            if (void 0 !== a) return null === a ? null : {
+                                x: a.x,
+                                y: a.y,
+                                z: a.z
                             }
-                        })]
-                }
-            })
-        })
-    }, A.prototype.avatarUniverseLinkLinkAvatarsToUniverse = function(e, o) {
-        return n(this, void 0, void 0, function() {
-            return i(this, function(t) {
-                switch (t.label) {
-                    case 0:
-                        return [4, this.avatarUniverseLinkLinkAvatarsToUniverseRaw(e, o)];
-                    case 1:
-                        return [4, t.sent().value()];
-                    case 2:
-                        return [2, t.sent()]
-                }
-            })
-        })
-    }, A.prototype.avatarUniverseLinkUnlinkAvatarsFromUniverseRaw = function(e, t) {
-        return n(this, void 0, void 0, function() {
-            var r, n, u;
-            return i(this, function(i) {
-                switch (i.label) {
-                    case 0:
-                        if (null === e.universeId || void 0 === e.universeId) throw new o.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling avatarUniverseLinkUnlinkAvatarsFromUniverse.");
-                        return r = {}, (n = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                            path: "/v1/universes/{universeId}/avatars/unlink".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
-                            schemaPath: "/v1/universes/{universeId}/avatars/unlink",
-                            method: "POST",
-                            headers: n,
-                            query: r,
-                            body: function(e) {
-                                if (void 0 !== e) return null === e ? null : {
-                                    lookIds: e.lookIds
-                                }
-                            }(e.avatarUniverseLinkUnlinkAvatarsFromUniverseRequest)
-                        }, t)];
-                    case 1:
-                        return u = i.sent(), [2, new o.H(u, function(e) {
-                            return null == e ? e : {
-                                success: (0, o.u)(e, "success") ? e.success : void 0,
-                                errorMessage: (0, o.u)(e, "errorMessage") ? e.errorMessage : void 0,
-                                results: (0, o.u)(e, "results") ? null === e.results ? null : e.results.map(l) : void 0
+                        }(a.rotation),
+                        scale: function(a) {
+                            if (void 0 !== a) return null === a ? null : {
+                                scale: a.scale,
+                                x: a.x,
+                                y: a.y,
+                                z: a.z
                             }
-                        })]
-                }
-            })
-        })
-    }, A.prototype.avatarUniverseLinkUnlinkAvatarsFromUniverse = function(e, o) {
-        return n(this, void 0, void 0, function() {
-            return i(this, function(t) {
-                switch (t.label) {
-                    case 0:
-                        return [4, this.avatarUniverseLinkUnlinkAvatarsFromUniverseRaw(e, o)];
-                    case 1:
-                        return [4, t.sent().value()];
-                    case 2:
-                        return [2, t.sent()]
-                }
-            })
-        })
-    };
-    var U = function(e) {
-        function t() {
-            return null !== e && e.apply(this, arguments) || this
+                        }(a.scale),
+                        headShape: a.headShape
+                    }
+                }(a.meta)
+            }
         }
-        return r(t, e), t.prototype.lookCreateLookRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            return r = {}, (n = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                path: "/v1/looks/create",
-                                schemaPath: "/v1/looks/create",
-                                method: "POST",
-                                headers: n,
-                                query: r,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        name: e.name,
-                                        description: e.description,
-                                        displayProperties: function(e) {
-                                            if (void 0 !== e) return null === e ? null : {
-                                                backgroundType: e.backgroundType,
-                                                backgroundValue: e.backgroundValue,
-                                                emoteAssetId: e.emoteAssetId
-                                            }
-                                        }(e.displayProperties),
-                                        avatarProperties: function(e) {
-                                            if (void 0 !== e) return null === e ? null : {
-                                                playerAvatarType: e.playerAvatarType,
-                                                bodyColor3s: function(e) {
-                                                    if (void 0 !== e) return null === e ? null : {
-                                                        headColor3: e.headColor3,
-                                                        leftArmColor3: e.leftArmColor3,
-                                                        leftLegColor3: e.leftLegColor3,
-                                                        rightArmColor3: e.rightArmColor3,
-                                                        rightLegColor3: e.rightLegColor3,
-                                                        torsoColor3: e.torsoColor3
-                                                    }
-                                                }(e.bodyColor3s),
-                                                scale: function(e) {
-                                                    if (void 0 !== e) return null === e ? null : {
-                                                        height: e.height,
-                                                        width: e.width,
-                                                        head: e.head,
-                                                        proportion: e.proportion,
-                                                        bodyType: e.bodyType,
-                                                        depth: e.depth
-                                                    }
-                                                }(e.scale)
-                                            }
-                                        }(e.avatarProperties),
-                                        assets: void 0 === e.assets ? void 0 : null === e.assets ? null : e.assets.map(a),
-                                        lookType: e.lookType,
-                                        validationType: e.validationType,
-                                        groupId: e.groupId
-                                    }
-                                }(e.lookCreateLookRequest)
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                return null == e ? e : {
-                                    id: (0, o.u)(e, "id") ? e.id : void 0,
-                                    errorCode: (0, o.u)(e, "errorCode") ? e.errorCode : void 0,
-                                    errorDescription: (0, o.u)(e, "errorDescription") ? e.errorDescription : void 0,
-                                    warnings: (0, o.u)(e, "warnings") ? null === e.warnings ? null : e.warnings.map(v) : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookCreateLook = function() {
-            return n(this, arguments, void 0, function(e, o) {
-                return void 0 === e && (e = {}), i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookCreateLookRaw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookCreateLookFavoriteRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            return r = {}, (n = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                path: "/v1/looks/favorite/create",
-                                schemaPath: "/v1/looks/favorite/create",
-                                method: "POST",
-                                headers: n,
-                                query: r,
-                                body: C(e.lookCreateLookFavoriteRequest)
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                return L(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookCreateLookFavorite = function() {
-            return n(this, arguments, void 0, function(e, o) {
-                return void 0 === e && (e = {}), i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookCreateLookFavoriteRaw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookDeleteAvatarRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            if (null === e.lookId || void 0 === e.lookId) throw new o.w("lookId", "Required parameter requestParameters.lookId was null or undefined when calling lookDeleteAvatar.");
-                            return r = {}, n = {}, [4, this.request({
-                                path: "/v1/looks/{lookId}".replace("{".concat("lookId", "}"), encodeURIComponent(String(e.lookId))),
-                                schemaPath: "/v1/looks/{lookId}",
-                                method: "DELETE",
-                                headers: n,
-                                query: r
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.V(u)]
-                    }
-                })
-            })
-        }, t.prototype.lookDeleteAvatar = function(e, o) {
-            return n(this, void 0, void 0, function() {
-                return i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookDeleteAvatarRaw(e, o)];
-                        case 1:
-                            return t.sent(), [2]
-                    }
-                })
-            })
-        }, t.prototype.lookDeleteLookFavoriteRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            return r = {}, (n = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                path: "/v1/looks/favorite/delete",
-                                schemaPath: "/v1/looks/favorite/delete",
-                                method: "POST",
-                                headers: n,
-                                query: r,
-                                body: C(e.lookCreateLookFavoriteRequest)
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                return L(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookDeleteLookFavorite = function() {
-            return n(this, arguments, void 0, function(e, o) {
-                return void 0 === e && (e = {}), i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookDeleteLookFavoriteRaw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookGetFavoriteLookRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            if (null === e.lookId || void 0 === e.lookId) throw new o.w("lookId", "Required parameter requestParameters.lookId was null or undefined when calling lookGetFavoriteLook.");
-                            return r = {}, n = {}, [4, this.request({
-                                path: "/v1/looks/{lookId}/favorite".replace("{".concat("lookId", "}"), encodeURIComponent(String(e.lookId))),
-                                schemaPath: "/v1/looks/{lookId}/favorite",
-                                method: "GET",
-                                headers: n,
-                                query: r
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                return L(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookGetFavoriteLook = function(e, o) {
-            return n(this, void 0, void 0, function() {
-                return i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookGetFavoriteLookRaw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookGetFavoritedLooksPagedRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            return r = {}, void 0 !== e.limit && (r.limit = e.limit), void 0 !== e.userId && (r.userId = e.userId), void 0 !== e.lookType && (r.lookType = e.lookType), void 0 !== e.cursor && (r.cursor = e.cursor), void 0 !== e.isPrevious && (r.isPrevious = e.isPrevious), n = {}, [4, this.request({
-                                path: "/v1/looks/favorites",
-                                schemaPath: "/v1/looks/favorites",
-                                method: "GET",
-                                headers: n,
-                                query: r
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                return null == e ? e : {
-                                    lookIds: (0, o.u)(e, "lookIds") ? e.lookIds : void 0,
-                                    previousPageCursor: (0, o.u)(e, "previousPageCursor") ? e.previousPageCursor : void 0,
-                                    nextPageCursor: (0, o.u)(e, "nextPageCursor") ? e.nextPageCursor : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookGetFavoritedLooksPaged = function() {
-            return n(this, arguments, void 0, function(e, o) {
-                return void 0 === e && (e = {}), i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookGetFavoritedLooksPagedRaw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookGetFeaturesEnabledRaw = function(e) {
-            return n(this, void 0, void 0, function() {
-                var t, r, n;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            return t = {}, r = {}, [4, this.request({
-                                path: "/v1/me/features",
-                                schemaPath: "/v1/me/features",
-                                method: "GET",
-                                headers: r,
-                                query: t
-                            }, e)];
-                        case 1:
-                            return n = i.sent(), [2, new o.H(n, function(e) {
-                                return null == e ? e : {
-                                    makeupLookStudioCreation: (0, o.u)(e, "makeupLookStudioCreation") ? e.makeupLookStudioCreation : void 0,
-                                    avatarLookStudioCreation: (0, o.u)(e, "avatarLookStudioCreation") ? e.avatarLookStudioCreation : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookGetFeaturesEnabled = function(e) {
-            return n(this, void 0, void 0, function() {
-                return i(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            return [4, this.lookGetFeaturesEnabledRaw(e)];
-                        case 1:
-                            return [4, o.sent().value()];
-                        case 2:
-                            return [2, o.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookGetLookDetailRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            if (null === e.lookId || void 0 === e.lookId) throw new o.w("lookId", "Required parameter requestParameters.lookId was null or undefined when calling lookGetLookDetail.");
-                            return r = {}, n = {}, [4, this.request({
-                                path: "/v1/looks/{LookId}".replace("{".concat("lookId", "}"), encodeURIComponent(String(e.lookId))),
-                                schemaPath: "/v1/looks/{LookId}",
-                                method: "GET",
-                                headers: n,
-                                query: r
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                var t;
-                                return null == e ? e : {
-                                    look: (0, o.u)(e, "look") ? null == (t = e.look) ? t : {
-                                        lookId: (0, o.u)(t, "lookId") ? t.lookId : void 0,
-                                        items: (0, o.u)(t, "items") ? null === t.items ? null : t.items.map(m) : void 0,
-                                        totalPrice: (0, o.u)(t, "totalPrice") ? t.totalPrice : void 0,
-                                        totalPremiumPrice: (0, o.u)(t, "totalPremiumPrice") ? t.totalPremiumPrice : void 0,
-                                        createdTime: (0, o.u)(t, "createdTime") ? new Date(t.createdTime) : void 0,
-                                        updatedTime: (0, o.u)(t, "updatedTime") ? new Date(t.updatedTime) : void 0
-                                    } : void 0,
-                                    errorCode: (0, o.u)(e, "errorCode") ? e.errorCode : void 0,
-                                    errorDescription: (0, o.u)(e, "errorDescription") ? e.errorDescription : void 0,
-                                    warnings: (0, o.u)(e, "warnings") ? null === e.warnings ? null : e.warnings.map(v) : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookGetLookDetail = function(e, o) {
-            return n(this, void 0, void 0, function() {
-                return i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookGetLookDetailRaw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookGetLooksByCuratorRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            if (null === e.curatorUserIdString || void 0 === e.curatorUserIdString) throw new o.w("curatorUserIdString", "Required parameter requestParameters.curatorUserIdString was null or undefined when calling lookGetLooksByCurator.");
-                            return r = {}, void 0 !== e.limit && (r.limit = e.limit), void 0 !== e.cursor && (r.cursor = e.cursor), void 0 !== e.isPrevious && (r.isPrevious = e.isPrevious), n = {}, [4, this.request({
-                                path: "/v1/users/{curatorUserIdString}/looks".replace("{".concat("curatorUserIdString", "}"), encodeURIComponent(String(e.curatorUserIdString))),
-                                schemaPath: "/v1/users/{curatorUserIdString}/looks",
-                                method: "GET",
-                                headers: n,
-                                query: r
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                return T(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookGetLooksByCurator = function(e, o) {
-            return n(this, void 0, void 0, function() {
-                return i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookGetLooksByCuratorRaw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookGetLooksByCuratorAndTypeRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            if (null === e.curatorUserIdString || void 0 === e.curatorUserIdString) throw new o.w("curatorUserIdString", "Required parameter requestParameters.curatorUserIdString was null or undefined when calling lookGetLooksByCuratorAndType.");
-                            if (null === e.lookType || void 0 === e.lookType) throw new o.w("lookType", "Required parameter requestParameters.lookType was null or undefined when calling lookGetLooksByCuratorAndType.");
-                            return r = {}, void 0 !== e.limit && (r.limit = e.limit), void 0 !== e.cursor && (r.cursor = e.cursor), void 0 !== e.isPrevious && (r.isPrevious = e.isPrevious), void 0 !== e.universeId && (r.universeId = e.universeId), n = {}, [4, this.request({
-                                path: "/v1/users/{curatorUserIdString}/looks/{lookType}".replace("{".concat("curatorUserIdString", "}"), encodeURIComponent(String(e.curatorUserIdString))).replace("{".concat("lookType", "}"), encodeURIComponent(String(e.lookType))),
-                                schemaPath: "/v1/users/{curatorUserIdString}/looks/{lookType}",
-                                method: "GET",
-                                headers: n,
-                                query: r
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                return T(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookGetLooksByCuratorAndType = function(e, o) {
-            return n(this, void 0, void 0, function() {
-                return i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookGetLooksByCuratorAndTypeRaw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookGetLooksByGroupCuratorAndTypeRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            if (null === e.curatorGroupIdString || void 0 === e.curatorGroupIdString) throw new o.w("curatorGroupIdString", "Required parameter requestParameters.curatorGroupIdString was null or undefined when calling lookGetLooksByGroupCuratorAndType.");
-                            if (null === e.lookType || void 0 === e.lookType) throw new o.w("lookType", "Required parameter requestParameters.lookType was null or undefined when calling lookGetLooksByGroupCuratorAndType.");
-                            return r = {}, void 0 !== e.limit && (r.limit = e.limit), void 0 !== e.cursor && (r.cursor = e.cursor), void 0 !== e.isPrevious && (r.isPrevious = e.isPrevious), void 0 !== e.universeId && (r.universeId = e.universeId), n = {}, [4, this.request({
-                                path: "/v1/groups/{curatorGroupIdString}/looks/{lookType}".replace("{".concat("curatorGroupIdString", "}"), encodeURIComponent(String(e.curatorGroupIdString))).replace("{".concat("lookType", "}"), encodeURIComponent(String(e.lookType))),
-                                schemaPath: "/v1/groups/{curatorGroupIdString}/looks/{lookType}",
-                                method: "GET",
-                                headers: n,
-                                query: r
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                return T(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookGetLooksByGroupCuratorAndType = function(e, o) {
-            return n(this, void 0, void 0, function() {
-                return i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookGetLooksByGroupCuratorAndTypeRaw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookPreviewLookRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            return r = {}, (n = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                path: "/v1/looks/preview",
-                                schemaPath: "/v1/looks/preview",
-                                method: "POST",
-                                headers: n,
-                                query: r,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        assets: void 0 === e.assets ? void 0 : null === e.assets ? null : e.assets.map(a),
-                                        lookType: e.lookType,
-                                        validationType: e.validationType,
-                                        groupId: e.groupId
-                                    }
-                                }(e.lookPreviewLookRequest)
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                var t;
-                                return null == e ? e : {
-                                    look: (0, o.u)(e, "look") ? null == (t = e.look) ? t : {
-                                        totalValue: (0, o.u)(t, "totalValue") ? t.totalValue : void 0,
-                                        totalPrice: (0, o.u)(t, "totalPrice") ? t.totalPrice : void 0,
-                                        items: (0, o.u)(t, "items") ? null === t.items ? null : t.items.map(w) : void 0
-                                    } : void 0,
-                                    errorCode: (0, o.u)(e, "errorCode") ? e.errorCode : void 0,
-                                    errorDescription: (0, o.u)(e, "errorDescription") ? e.errorDescription : void 0,
-                                    warnings: (0, o.u)(e, "warnings") ? null === e.warnings ? null : e.warnings.map(v) : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookPreviewLook = function() {
-            return n(this, arguments, void 0, function(e, o) {
-                return void 0 === e && (e = {}), i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookPreviewLookRaw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookPurchaseDetailsRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            return r = {}, (n = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                path: "/v1/looks/purchase-details",
-                                schemaPath: "/v1/looks/purchase-details",
-                                method: "POST",
-                                headers: n,
-                                query: r,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        assets: void 0 === e.assets ? void 0 : null === e.assets ? null : e.assets.map(a)
-                                    }
-                                }(e.lookPurchaseDetailsRequest)
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                return null == e ? e : {
-                                    assets: (0, o.u)(e, "assets") ? null === e.assets ? null : e.assets.map(s) : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookPurchaseDetails = function() {
-            return n(this, arguments, void 0, function(e, o) {
-                return void 0 === e && (e = {}), i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookPurchaseDetailsRaw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookUpdateLookRaw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            if (null === e.lookId || void 0 === e.lookId) throw new o.w("lookId", "Required parameter requestParameters.lookId was null or undefined when calling lookUpdateLook.");
-                            return r = {}, (n = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                path: "/v1/looks/{lookId}".replace("{".concat("lookId", "}"), encodeURIComponent(String(e.lookId))),
-                                schemaPath: "/v1/looks/{lookId}",
-                                method: "PATCH",
-                                headers: n,
-                                query: r,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        name: e.name,
-                                        description: e.description
-                                    }
-                                }(e.lookUpdateLookRequest)
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.V(u)]
-                    }
-                })
-            })
-        }, t.prototype.lookUpdateLook = function(e, o) {
-            return n(this, void 0, void 0, function() {
-                return i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookUpdateLookRaw(e, o)];
-                        case 1:
-                            return t.sent(), [2]
-                    }
-                })
-            })
-        }, t
-    }(o._);
-    (function(e) {
-        function t() {
-            return null !== e && e.apply(this, arguments) || this
-        }
-        r(t, e), t.prototype.lookV2GetLookDetailByOutfitIdV2Raw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            if (null === e.outfitId || void 0 === e.outfitId) throw new o.w("outfitId", "Required parameter requestParameters.outfitId was null or undefined when calling lookV2GetLookDetailByOutfitIdV2.");
-                            return r = {}, n = {}, [4, this.request({
-                                path: "/v2/looks/by-outfit/{outfitId}".replace("{".concat("outfitId", "}"), encodeURIComponent(String(e.outfitId))),
-                                schemaPath: "/v2/looks/by-outfit/{outfitId}",
-                                method: "GET",
-                                headers: n,
-                                query: r
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                return g(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookV2GetLookDetailByOutfitIdV2 = function(e, o) {
-            return n(this, void 0, void 0, function() {
-                return i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookV2GetLookDetailByOutfitIdV2Raw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookV2GetLookDetailV2Raw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            if (null === e.lookId || void 0 === e.lookId) throw new o.w("lookId", "Required parameter requestParameters.lookId was null or undefined when calling lookV2GetLookDetailV2.");
-                            return r = {}, n = {}, [4, this.request({
-                                path: "/v2/looks/{LookId}".replace("{".concat("lookId", "}"), encodeURIComponent(String(e.lookId))),
-                                schemaPath: "/v2/looks/{LookId}",
-                                method: "GET",
-                                headers: n,
-                                query: r
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                return g(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookV2GetLookDetailV2 = function(e, o) {
-            return n(this, void 0, void 0, function() {
-                return i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookV2GetLookDetailV2Raw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }, t.prototype.lookV2PurchaseLookV2Raw = function(e, t) {
-            return n(this, void 0, void 0, function() {
-                var r, n, u;
-                return i(this, function(i) {
-                    switch (i.label) {
-                        case 0:
-                            if (null === e.lookId || void 0 === e.lookId) throw new o.w("lookId", "Required parameter requestParameters.lookId was null or undefined when calling lookV2PurchaseLookV2.");
-                            return r = {}, (n = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                path: "/v2/looks/{LookId}/purchase".replace("{".concat("lookId", "}"), encodeURIComponent(String(e.lookId))),
-                                schemaPath: "/v2/looks/{LookId}/purchase",
-                                method: "POST",
-                                headers: n,
-                                query: r,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        id: e.id,
-                                        idempotencyKey: e.idempotencyKey,
-                                        expectedPrice: e.expectedPrice,
-                                        excludedAssets: void 0 === e.excludedAssets ? void 0 : null === e.excludedAssets ? null : Array.from(e.excludedAssets),
-                                        excludedBundles: void 0 === e.excludedBundles ? void 0 : null === e.excludedBundles ? null : Array.from(e.excludedBundles),
-                                        timedOptions: void 0 === e.timedOptions ? void 0 : null === e.timedOptions ? null : e.timedOptions.map(S)
-                                    }
-                                }(e.lookV2PurchaseLookV2Request)
-                            }, t)];
-                        case 1:
-                            return u = i.sent(), [2, new o.H(u, function(e) {
-                                return null == e ? e : {
-                                    purchaseLookStatus: (0, o.u)(e, "purchaseLookStatus") ? e.purchaseLookStatus : void 0,
-                                    assetPurchaseStatus: (0, o.u)(e, "assetPurchaseStatus") ? null === e.assetPurchaseStatus ? null : (0, o.A)(e.assetPurchaseStatus, R) : void 0,
-                                    bundlePurchaseStatus: (0, o.u)(e, "bundlePurchaseStatus") ? null === e.bundlePurchaseStatus ? null : (0, o.A)(e.bundlePurchaseStatus, R) : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.lookV2PurchaseLookV2 = function(e, o) {
-            return n(this, void 0, void 0, function() {
-                return i(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.lookV2PurchaseLookV2Raw(e, o)];
-                        case 1:
-                            return [4, t.sent().value()];
-                        case 2:
-                            return [2, t.sent()]
-                    }
-                })
-            })
-        }
-    })(o._), e.s(["V", 0, {
-        Invalid: "Invalid",
-        User: "User",
-        Group: "Group"
-    }, "B", 0, U, "L", 0, {
-        Free: "Free",
-        OffSale: "OffSale",
-        NoResellers: "NoResellers",
-        InExperience: "InExperience",
-        ContentDeleted: "ContentDeleted"
-    }, "W", 0, function(e) {
-        return !0
-    }])
-}, 322489, e => {
-    "use strict";
-    var o = e.i(805290),
-        t = e.i(791540),
-        r = e.i(415858),
-        n = e.i(272593),
-        i = e.i(185915);
-    async function u(e) {
-        let o = (0, i.f)(e);
-        if (o) try {
-            var r;
-            let e = await o.clone().json();
-            return "object" == typeof e && null !== e && (0, t.W)(e) && null != (r = e.errorCode) ? r : void 0
-        } catch (e) {
-            return
-        }
-    }
-    class s extends r._ {
-        getLookDetail(e) {
-            return this.request({
-                path: "/v2/looks/".concat(e),
-                schemaPath: "/v2/looks/{LookId}",
-                method: "GET",
-                headers: {}
-            }).then(e => e.json())
-        }
-        getLooksByCuratorAndType(e, o, t, r, n) {
-            return this.looksV1Api.lookGetLooksByCuratorAndType({
-                curatorUserIdString: e,
-                lookType: o,
-                limit: t,
-                cursor: r,
-                isPrevious: n
-            })
-        }
-        getLooksByGroupAndType(e, o, t, r, n) {
-            return this.looksV1Api.lookGetLooksByGroupCuratorAndType({
-                curatorGroupIdString: e,
-                lookType: o,
-                limit: t,
-                cursor: r,
-                isPrevious: n
-            })
-        }
-        deleteLook(e) {
-            return this.looksV1Api.lookDeleteAvatar({
-                lookId: e
-            })
-        }
-        updateLook(e, o, t) {
-            return this.looksV1Api.lookUpdateLook({
-                lookId: e,
-                lookUpdateLookRequest: {
-                    name: o,
-                    description: t
-                }
-            })
-        }
-        constructor() {
-            let e = (0, n.f)("look-api", "bedev2");
-            super(e), (0, o._)(this, "looksV1Api", void 0), this.looksV1Api = new t.B(e)
-        }
-    }
-    let a = new s;
-    e.s(["q", 0, {
-        ModeratedText: 8
-    }, "U", 0, a, "W", 0, u])
-}]);
 
-//# debugId=d028e85f-c042-a5c4-7891-6918c1ff1d3a
-//# sourceMappingURL=04oydrflcvo1j.js.map
+        function j(a) {
+            var c;
+            return null == (c = a) ? c : {
+                lookId: (0, b.u)(c, "lookId") ? c.lookId : void 0,
+                success: (0, b.u)(c, "success") ? c.success : void 0,
+                errorMessage: (0, b.u)(c, "errorMessage") ? c.errorMessage : void 0
+            }
+        }
+
+        function k(a) {
+            return a
+        }
+
+        function l(a, c) {
+            return null == a ? a : {
+                backgroundType: (0, b.u)(a, "backgroundType") ? a.backgroundType : void 0,
+                backgroundValue: (0, b.u)(a, "backgroundValue") ? a.backgroundValue : void 0,
+                emoteAssetId: (0, b.u)(a, "emoteAssetId") ? a.emoteAssetId : void 0
+            }
+        }
+
+        function m(a) {
+            var c;
+            return null == (c = a) ? c : {
+                errorCode: (0, b.u)(c, "errorCode") ? c.errorCode : void 0,
+                errorDescription: (0, b.u)(c, "errorDescription") ? c.errorDescription : void 0,
+                warnings: (0, b.u)(c, "warnings") ? null === c.warnings ? null : c.warnings.map(m) : void 0
+            }
+        }
+
+        function n(a, c) {
+            return null == a ? a : {
+                type: (0, b.u)(a, "type") ? a.type : void 0,
+                id: (0, b.u)(a, "id") ? a.id : void 0,
+                name: (0, b.u)(a, "name") ? a.name : void 0,
+                hasVerifiedBadge: (0, b.u)(a, "hasVerifiedBadge") ? a.hasVerifiedBadge : void 0
+            }
+        }
+
+        function o(a) {
+            var c;
+            return null == (c = a) ? c : {
+                discountCampaign: (0, b.u)(c, "discountCampaign") ? c.discountCampaign : void 0,
+                robuxDiscountPercentage: (0, b.u)(c, "robuxDiscountPercentage") ? c.robuxDiscountPercentage : void 0,
+                robuxDiscountAmount: (0, b.u)(c, "robuxDiscountAmount") ? c.robuxDiscountAmount : void 0,
+                localizedDiscountAttribution: (0, b.u)(c, "localizedDiscountAttribution") ? c.localizedDiscountAttribution : void 0
+            }
+        }
+
+        function p(a, c) {
+            return null == a ? a : {
+                originalPrice: (0, b.u)(a, "originalPrice") ? a.originalPrice : void 0,
+                totalAmountSaved: (0, b.u)(a, "totalAmountSaved") ? a.totalAmountSaved : void 0,
+                discounts: (0, b.u)(a, "discounts") ? null === a.discounts ? null : a.discounts.map(o) : void 0
+            }
+        }
+
+        function q(a) {
+            var c;
+            return null == (c = a) ? c : {
+                sellerUserId: (0, b.u)(c, "sellerUserId") ? c.sellerUserId : void 0,
+                collectibleItemInstanceId: (0, b.u)(c, "collectibleItemInstanceId") ? c.collectibleItemInstanceId : void 0,
+                collectibleProductId: (0, b.u)(c, "collectibleProductId") ? c.collectibleProductId : void 0,
+                price: (0, b.u)(c, "price") ? c.price : void 0,
+                userAssetId: (0, b.u)(c, "userAssetId") ? c.userAssetId : void 0,
+                isOriginalSeller: (0, b.u)(c, "isOriginalSeller") ? c.isOriginalSeller : void 0
+            }
+        }
+
+        function r(a) {
+            var c;
+            return null == (c = a) ? c : {
+                id: (0, b.u)(c, "id") ? c.id : void 0,
+                name: (0, b.u)(c, "name") ? c.name : void 0,
+                description: (0, b.u)(c, "description") ? c.description : void 0,
+                priceInRobux: (0, b.u)(c, "priceInRobux") ? c.priceInRobux : void 0,
+                collectibleItemId: (0, b.u)(c, "collectibleItemId") ? c.collectibleItemId : void 0,
+                collectibleProductId: (0, b.u)(c, "collectibleProductId") ? c.collectibleProductId : void 0,
+                bundleIdToPurchaseFrom: (0, b.u)(c, "bundleIdToPurchaseFrom") ? c.bundleIdToPurchaseFrom : void 0,
+                isPurchasable: (0, b.u)(c, "isPurchasable") ? c.isPurchasable : void 0,
+                quantityOwned: (0, b.u)(c, "quantityOwned") ? c.quantityOwned : void 0,
+                shouldPurchaseFromOriginalStock: (0, b.u)(c, "shouldPurchaseFromOriginalStock") ? c.shouldPurchaseFromOriginalStock : void 0,
+                assetType: (0, b.u)(c, "assetType") ? c.assetType : void 0,
+                order: (0, b.u)(c, "order") ? c.order : void 0,
+                premiumPriceInRobux: (0, b.u)(c, "premiumPriceInRobux") ? c.premiumPriceInRobux : void 0,
+                resellers: (0, b.u)(c, "resellers") ? null === c.resellers ? null : c.resellers.map(q) : void 0,
+                catalogItemRestrictions: (0, b.u)(c, "catalogItemRestrictions") ? null === c.catalogItemRestrictions ? null : c.catalogItemRestrictions.map(k) : void 0
+            }
+        }
+
+        function s(a) {
+            var c;
+            return null == (c = a) ? c : {
+                id: (0, b.u)(c, "id") ? c.id : void 0,
+                assetType: (0, b.u)(c, "assetType") ? c.assetType : void 0,
+                isIncluded: (0, b.u)(c, "isIncluded") ? c.isIncluded : void 0,
+                meta: (0, b.u)(c, "meta") ? g(c.meta) : void 0,
+                supportsHeadShapes: (0, b.u)(c, "supportsHeadShapes") ? c.supportsHeadShapes : void 0
+            }
+        }
+
+        function t(a) {
+            var c;
+            return null == (c = a) ? c : {
+                days: (0, b.u)(c, "days") ? c.days : void 0,
+                price: (0, b.u)(c, "price") ? c.price : void 0,
+                discountInformation: (0, b.u)(c, "discountInformation") ? p(c.discountInformation) : void 0
+            }
+        }
+
+        function u(a) {
+            var c;
+            return null == (c = a) ? c : {
+                id: (0, b.u)(c, "id") ? c.id : void 0,
+                name: (0, b.u)(c, "name") ? c.name : void 0,
+                description: (0, b.u)(c, "description") ? c.description : void 0,
+                priceInRobux: (0, b.u)(c, "priceInRobux") ? c.priceInRobux : void 0,
+                discountInformation: (0, b.u)(c, "discountInformation") ? p(c.discountInformation) : void 0,
+                collectibleItemId: (0, b.u)(c, "collectibleItemId") ? c.collectibleItemId : void 0,
+                collectibleProductId: (0, b.u)(c, "collectibleProductId") ? c.collectibleProductId : void 0,
+                isPurchasable: (0, b.u)(c, "isPurchasable") ? c.isPurchasable : void 0,
+                quantityOwned: (0, b.u)(c, "quantityOwned") ? c.quantityOwned : void 0,
+                assetType: (0, b.u)(c, "assetType") ? c.assetType : void 0,
+                bundleType: (0, b.u)(c, "bundleType") ? c.bundleType : void 0,
+                creator: (0, b.u)(c, "creator") ? n(c.creator) : void 0,
+                assetsInBundle: (0, b.u)(c, "assetsInBundle") ? null === c.assetsInBundle ? null : c.assetsInBundle.map(s) : void 0,
+                noPriceStatus: (0, b.u)(c, "noPriceStatus") ? c.noPriceStatus : void 0,
+                itemRestrictions: (0, b.u)(c, "itemRestrictions") ? null === c.itemRestrictions ? null : c.itemRestrictions.map(k) : void 0,
+                itemType: (0, b.u)(c, "itemType") ? c.itemType : void 0,
+                meta: (0, b.u)(c, "meta") ? g(c.meta) : void 0,
+                supportsHeadShapes: (0, b.u)(c, "supportsHeadShapes") ? c.supportsHeadShapes : void 0,
+                timedOptions: (0, b.u)(c, "timedOptions") ? null === c.timedOptions ? null : c.timedOptions.map(t) : void 0
+            }
+        }
+
+        function v(a, c) {
+            var d, e, f, g;
+            return null == a ? a : {
+                look: (0, b.u)(a, "look") ? null == (d = a.look) ? d : {
+                    lookId: (0, b.u)(d, "lookId") ? d.lookId : void 0,
+                    items: (0, b.u)(d, "items") ? null === d.items ? null : d.items.map(u) : void 0,
+                    curator: (0, b.u)(d, "curator") ? n(d.curator) : void 0,
+                    totalValue: (0, b.u)(d, "totalValue") ? d.totalValue : void 0,
+                    totalPrice: (0, b.u)(d, "totalPrice") ? d.totalPrice : void 0,
+                    favoriteCount: (0, b.u)(d, "favoriteCount") ? d.favoriteCount : void 0,
+                    avatarProperties: (0, b.u)(d, "avatarProperties") ? null == (e = d.avatarProperties) ? e : {
+                        playerAvatarType: (0, b.u)(e, "playerAvatarType") ? e.playerAvatarType : void 0,
+                        bodyColor3s: (0, b.u)(e, "bodyColor3s") ? null == (f = e.bodyColor3s) ? f : {
+                            headColor3: (0, b.u)(f, "headColor3") ? f.headColor3 : void 0,
+                            leftArmColor3: (0, b.u)(f, "leftArmColor3") ? f.leftArmColor3 : void 0,
+                            leftLegColor3: (0, b.u)(f, "leftLegColor3") ? f.leftLegColor3 : void 0,
+                            rightArmColor3: (0, b.u)(f, "rightArmColor3") ? f.rightArmColor3 : void 0,
+                            rightLegColor3: (0, b.u)(f, "rightLegColor3") ? f.rightLegColor3 : void 0,
+                            torsoColor3: (0, b.u)(f, "torsoColor3") ? f.torsoColor3 : void 0
+                        } : void 0,
+                        scale: (0, b.u)(e, "scale") ? null == (g = e.scale) ? g : {
+                            height: (0, b.u)(g, "height") ? g.height : void 0,
+                            width: (0, b.u)(g, "width") ? g.width : void 0,
+                            head: (0, b.u)(g, "head") ? g.head : void 0,
+                            proportion: (0, b.u)(g, "proportion") ? g.proportion : void 0,
+                            bodyType: (0, b.u)(g, "bodyType") ? g.bodyType : void 0,
+                            depth: (0, b.u)(g, "depth") ? g.depth : void 0
+                        } : void 0
+                    } : void 0,
+                    createdTime: (0, b.u)(d, "createdTime") ? new Date(d.createdTime) : void 0,
+                    updatedTime: (0, b.u)(d, "updatedTime") ? new Date(d.updatedTime) : void 0,
+                    lookType: (0, b.u)(d, "lookType") ? d.lookType : void 0,
+                    moderationStatus: (0, b.u)(d, "moderationStatus") ? d.moderationStatus : void 0,
+                    name: (0, b.u)(d, "name") ? d.name : void 0,
+                    description: (0, b.u)(d, "description") ? d.description : void 0,
+                    displayProperties: (0, b.u)(d, "displayProperties") ? l(d.displayProperties) : void 0,
+                    creatingUniverseId: (0, b.u)(d, "creatingUniverseId") ? d.creatingUniverseId : void 0,
+                    rootPlaceId: (0, b.u)(d, "rootPlaceId") ? d.rootPlaceId : void 0,
+                    universeName: (0, b.u)(d, "universeName") ? d.universeName : void 0,
+                    outfitId: (0, b.u)(d, "outfitId") ? d.outfitId : void 0
+                } : void 0,
+                errorCode: (0, b.u)(a, "errorCode") ? a.errorCode : void 0,
+                errorDescription: (0, b.u)(a, "errorDescription") ? a.errorDescription : void 0,
+                warnings: (0, b.u)(a, "warnings") ? null === a.warnings ? null : a.warnings.map(m) : void 0
+            }
+        }
+
+        function w(a) {
+            var c;
+            return null == (c = a) ? c : {
+                id: (0, b.u)(c, "id") ? c.id : void 0
+            }
+        }
+
+        function x(a) {
+            var c;
+            return null == (c = a) ? c : {
+                lookId: (0, b.u)(c, "lookId") ? c.lookId : void 0,
+                moderationStatus: (0, b.u)(c, "moderationStatus") ? c.moderationStatus : void 0,
+                displayProperties: (0, b.u)(c, "displayProperties") ? l(c.displayProperties) : void 0,
+                lookType: (0, b.u)(c, "lookType") ? c.lookType : void 0,
+                assets: (0, b.u)(c, "assets") ? null === c.assets ? null : c.assets.map(w) : void 0,
+                bundles: (0, b.u)(c, "bundles") ? null === c.bundles ? null : c.bundles.map(w) : void 0,
+                totalValue: (0, b.u)(c, "totalValue") ? c.totalValue : void 0,
+                name: (0, b.u)(c, "name") ? c.name : void 0,
+                createdTime: (0, b.u)(c, "createdTime") ? new Date(c.createdTime) : void 0,
+                updatedTime: (0, b.u)(c, "updatedTime") ? new Date(c.updatedTime) : void 0,
+                outfitId: (0, b.u)(c, "outfitId") ? c.outfitId : void 0,
+                eligibleForFreeAvatar: (0, b.u)(c, "eligibleForFreeAvatar") ? c.eligibleForFreeAvatar : void 0
+            }
+        }
+
+        function y(a, c) {
+            return null == a ? a : {
+                data: (0, b.u)(a, "data") ? null === a.data ? null : a.data.map(x) : void 0,
+                nextCursor: (0, b.u)(a, "nextCursor") ? a.nextCursor : void 0,
+                previousCursor: (0, b.u)(a, "previousCursor") ? a.previousCursor : void 0
+            }
+        }
+
+        function z(a) {
+            if (void 0 !== a) return null === a ? null : {
+                id: a.id,
+                lookType: a.lookType
+            }
+        }
+
+        function A(a, c) {
+            return null == a ? a : {
+                isFavorited: (0, b.u)(a, "isFavorited") ? a.isFavorited : void 0
+            }
+        }
+
+        function B(a) {
+            if (void 0 !== a) return null === a ? null : {
+                itemType: a.itemType,
+                itemId: a.itemId,
+                days: a.days
+            }
+        }
+
+        function C(a) {
+            return a
+        }
+        var D = b._;
+
+        function E() {
+            return null !== D && D.apply(this, arguments) || this
+        }
+        d(E, D), E.prototype.avatarUniverseLinkGetLinkedAvatarsByUniverseRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
+                        case 0:
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling avatarUniverseLinkGetLinkedAvatarsByUniverse.");
+                            return d = {}, e = {}, [4, this.request({
+                                path: "/v1/universes/{universeId}/avatars".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
+                                schemaPath: "/v1/universes/{universeId}/avatars",
+                                method: "GET",
+                                headers: e,
+                                query: d
+                            }, c)];
+                        case 1:
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    lookIds: (0, b.u)(a, "lookIds") ? a.lookIds : void 0
+                                }
+                            })]
+                    }
+                })
+            })
+        }, E.prototype.avatarUniverseLinkGetLinkedAvatarsByUniverse = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
+                        case 0:
+                            return [4, this.avatarUniverseLinkGetLinkedAvatarsByUniverseRaw(a, b)];
+                        case 1:
+                            return [4, c.sent().value()];
+                        case 2:
+                            return [2, c.sent()]
+                    }
+                })
+            })
+        }, E.prototype.avatarUniverseLinkLinkAvatarsToUniverseRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
+                        case 0:
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling avatarUniverseLinkLinkAvatarsToUniverse.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                path: "/v1/universes/{universeId}/avatars/link".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
+                                schemaPath: "/v1/universes/{universeId}/avatars/link",
+                                method: "POST",
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        lookIds: a.lookIds
+                                    }
+                                }(a.avatarUniverseLinkLinkAvatarsToUniverseRequest)
+                            }, c)];
+                        case 1:
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    success: (0, b.u)(a, "success") ? a.success : void 0,
+                                    errorMessage: (0, b.u)(a, "errorMessage") ? a.errorMessage : void 0,
+                                    results: (0, b.u)(a, "results") ? null === a.results ? null : a.results.map(j) : void 0
+                                }
+                            })]
+                    }
+                })
+            })
+        }, E.prototype.avatarUniverseLinkLinkAvatarsToUniverse = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
+                        case 0:
+                            return [4, this.avatarUniverseLinkLinkAvatarsToUniverseRaw(a, b)];
+                        case 1:
+                            return [4, c.sent().value()];
+                        case 2:
+                            return [2, c.sent()]
+                    }
+                })
+            })
+        }, E.prototype.avatarUniverseLinkUnlinkAvatarsFromUniverseRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
+                        case 0:
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling avatarUniverseLinkUnlinkAvatarsFromUniverse.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                path: "/v1/universes/{universeId}/avatars/unlink".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
+                                schemaPath: "/v1/universes/{universeId}/avatars/unlink",
+                                method: "POST",
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        lookIds: a.lookIds
+                                    }
+                                }(a.avatarUniverseLinkUnlinkAvatarsFromUniverseRequest)
+                            }, c)];
+                        case 1:
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    success: (0, b.u)(a, "success") ? a.success : void 0,
+                                    errorMessage: (0, b.u)(a, "errorMessage") ? a.errorMessage : void 0,
+                                    results: (0, b.u)(a, "results") ? null === a.results ? null : a.results.map(j) : void 0
+                                }
+                            })]
+                    }
+                })
+            })
+        }, E.prototype.avatarUniverseLinkUnlinkAvatarsFromUniverse = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
+                        case 0:
+                            return [4, this.avatarUniverseLinkUnlinkAvatarsFromUniverseRaw(a, b)];
+                        case 1:
+                            return [4, c.sent().value()];
+                        case 2:
+                            return [2, c.sent()]
+                    }
+                })
+            })
+        };
+        var F = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
+            }
+            return d(c, a), c.prototype.lookCreateLookRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v1/looks/create",
+                                    schemaPath: "/v1/looks/create",
+                                    method: "POST",
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            name: a.name,
+                                            description: a.description,
+                                            displayProperties: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    backgroundType: a.backgroundType,
+                                                    backgroundValue: a.backgroundValue,
+                                                    emoteAssetId: a.emoteAssetId
+                                                }
+                                            }(a.displayProperties),
+                                            avatarProperties: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    playerAvatarType: a.playerAvatarType,
+                                                    bodyColor3s: function(a) {
+                                                        if (void 0 !== a) return null === a ? null : {
+                                                            headColor3: a.headColor3,
+                                                            leftArmColor3: a.leftArmColor3,
+                                                            leftLegColor3: a.leftLegColor3,
+                                                            rightArmColor3: a.rightArmColor3,
+                                                            rightLegColor3: a.rightLegColor3,
+                                                            torsoColor3: a.torsoColor3
+                                                        }
+                                                    }(a.bodyColor3s),
+                                                    scale: function(a) {
+                                                        if (void 0 !== a) return null === a ? null : {
+                                                            height: a.height,
+                                                            width: a.width,
+                                                            head: a.head,
+                                                            proportion: a.proportion,
+                                                            bodyType: a.bodyType,
+                                                            depth: a.depth
+                                                        }
+                                                    }(a.scale)
+                                                }
+                                            }(a.avatarProperties),
+                                            assets: void 0 === a.assets ? void 0 : null === a.assets ? null : a.assets.map(i),
+                                            lookType: a.lookType,
+                                            validationType: a.validationType,
+                                            groupId: a.groupId
+                                        }
+                                    }(a.lookCreateLookRequest)
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        id: (0, b.u)(a, "id") ? a.id : void 0,
+                                        errorCode: (0, b.u)(a, "errorCode") ? a.errorCode : void 0,
+                                        errorDescription: (0, b.u)(a, "errorDescription") ? a.errorDescription : void 0,
+                                        warnings: (0, b.u)(a, "warnings") ? null === a.warnings ? null : a.warnings.map(m) : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookCreateLook = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookCreateLookRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookCreateLookFavoriteRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v1/looks/favorite/create",
+                                    schemaPath: "/v1/looks/favorite/create",
+                                    method: "POST",
+                                    headers: e,
+                                    query: d,
+                                    body: z(a.lookCreateLookFavoriteRequest)
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return A(a)
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookCreateLookFavorite = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookCreateLookFavoriteRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookDeleteAvatarRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                if (null === a.lookId || void 0 === a.lookId) throw new b.w("lookId", "Required parameter requestParameters.lookId was null or undefined when calling lookDeleteAvatar.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/looks/{lookId}".replace("{".concat("lookId", "}"), encodeURIComponent(String(a.lookId))),
+                                    schemaPath: "/v1/looks/{lookId}",
+                                    method: "DELETE",
+                                    headers: e,
+                                    query: d
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.V(g)]
+                        }
+                    })
+                })
+            }, c.prototype.lookDeleteAvatar = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookDeleteAvatarRaw(a, b)];
+                            case 1:
+                                return c.sent(), [2]
+                        }
+                    })
+                })
+            }, c.prototype.lookDeleteLookFavoriteRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v1/looks/favorite/delete",
+                                    schemaPath: "/v1/looks/favorite/delete",
+                                    method: "POST",
+                                    headers: e,
+                                    query: d,
+                                    body: z(a.lookCreateLookFavoriteRequest)
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return A(a)
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookDeleteLookFavorite = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookDeleteLookFavoriteRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetFavoriteLookRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                if (null === a.lookId || void 0 === a.lookId) throw new b.w("lookId", "Required parameter requestParameters.lookId was null or undefined when calling lookGetFavoriteLook.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/looks/{lookId}/favorite".replace("{".concat("lookId", "}"), encodeURIComponent(String(a.lookId))),
+                                    schemaPath: "/v1/looks/{lookId}/favorite",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return A(a)
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetFavoriteLook = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookGetFavoriteLookRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetFavoritedLooksPagedRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                return d = {}, void 0 !== a.limit && (d.limit = a.limit), void 0 !== a.userId && (d.userId = a.userId), void 0 !== a.lookType && (d.lookType = a.lookType), void 0 !== a.cursor && (d.cursor = a.cursor), void 0 !== a.isPrevious && (d.isPrevious = a.isPrevious), e = {}, [4, this.request({
+                                    path: "/v1/looks/favorites",
+                                    schemaPath: "/v1/looks/favorites",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        lookIds: (0, b.u)(a, "lookIds") ? a.lookIds : void 0,
+                                        previousPageCursor: (0, b.u)(a, "previousPageCursor") ? a.previousPageCursor : void 0,
+                                        nextPageCursor: (0, b.u)(a, "nextPageCursor") ? a.nextPageCursor : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetFavoritedLooksPaged = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookGetFavoritedLooksPagedRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetFeaturesEnabledRaw = function(a) {
+                return e(this, void 0, void 0, function() {
+                    var c, d, e;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                return c = {}, d = {}, [4, this.request({
+                                    path: "/v1/me/features",
+                                    schemaPath: "/v1/me/features",
+                                    method: "GET",
+                                    headers: d,
+                                    query: c
+                                }, a)];
+                            case 1:
+                                return e = f.sent(), [2, new b.H(e, function(a) {
+                                    return null == a ? a : {
+                                        makeupLookStudioCreation: (0, b.u)(a, "makeupLookStudioCreation") ? a.makeupLookStudioCreation : void 0,
+                                        avatarLookStudioCreation: (0, b.u)(a, "avatarLookStudioCreation") ? a.avatarLookStudioCreation : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetFeaturesEnabled = function(a) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(b) {
+                        switch (b.label) {
+                            case 0:
+                                return [4, this.lookGetFeaturesEnabledRaw(a)];
+                            case 1:
+                                return [4, b.sent().value()];
+                            case 2:
+                                return [2, b.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetLookDetailRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                if (null === a.lookId || void 0 === a.lookId) throw new b.w("lookId", "Required parameter requestParameters.lookId was null or undefined when calling lookGetLookDetail.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/looks/{LookId}".replace("{".concat("lookId", "}"), encodeURIComponent(String(a.lookId))),
+                                    schemaPath: "/v1/looks/{LookId}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    var c;
+                                    return null == a ? a : {
+                                        look: (0, b.u)(a, "look") ? null == (c = a.look) ? c : {
+                                            lookId: (0, b.u)(c, "lookId") ? c.lookId : void 0,
+                                            items: (0, b.u)(c, "items") ? null === c.items ? null : c.items.map(r) : void 0,
+                                            totalPrice: (0, b.u)(c, "totalPrice") ? c.totalPrice : void 0,
+                                            totalPremiumPrice: (0, b.u)(c, "totalPremiumPrice") ? c.totalPremiumPrice : void 0,
+                                            createdTime: (0, b.u)(c, "createdTime") ? new Date(c.createdTime) : void 0,
+                                            updatedTime: (0, b.u)(c, "updatedTime") ? new Date(c.updatedTime) : void 0
+                                        } : void 0,
+                                        errorCode: (0, b.u)(a, "errorCode") ? a.errorCode : void 0,
+                                        errorDescription: (0, b.u)(a, "errorDescription") ? a.errorDescription : void 0,
+                                        warnings: (0, b.u)(a, "warnings") ? null === a.warnings ? null : a.warnings.map(m) : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetLookDetail = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookGetLookDetailRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetLooksByCuratorRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                if (null === a.curatorUserIdString || void 0 === a.curatorUserIdString) throw new b.w("curatorUserIdString", "Required parameter requestParameters.curatorUserIdString was null or undefined when calling lookGetLooksByCurator.");
+                                return d = {}, void 0 !== a.limit && (d.limit = a.limit), void 0 !== a.cursor && (d.cursor = a.cursor), void 0 !== a.isPrevious && (d.isPrevious = a.isPrevious), e = {}, [4, this.request({
+                                    path: "/v1/users/{curatorUserIdString}/looks".replace("{".concat("curatorUserIdString", "}"), encodeURIComponent(String(a.curatorUserIdString))),
+                                    schemaPath: "/v1/users/{curatorUserIdString}/looks",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return y(a)
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetLooksByCurator = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookGetLooksByCuratorRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetLooksByCuratorAndTypeRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                if (null === a.curatorUserIdString || void 0 === a.curatorUserIdString) throw new b.w("curatorUserIdString", "Required parameter requestParameters.curatorUserIdString was null or undefined when calling lookGetLooksByCuratorAndType.");
+                                if (null === a.lookType || void 0 === a.lookType) throw new b.w("lookType", "Required parameter requestParameters.lookType was null or undefined when calling lookGetLooksByCuratorAndType.");
+                                return d = {}, void 0 !== a.limit && (d.limit = a.limit), void 0 !== a.cursor && (d.cursor = a.cursor), void 0 !== a.isPrevious && (d.isPrevious = a.isPrevious), void 0 !== a.universeId && (d.universeId = a.universeId), e = {}, [4, this.request({
+                                    path: "/v1/users/{curatorUserIdString}/looks/{lookType}".replace("{".concat("curatorUserIdString", "}"), encodeURIComponent(String(a.curatorUserIdString))).replace("{".concat("lookType", "}"), encodeURIComponent(String(a.lookType))),
+                                    schemaPath: "/v1/users/{curatorUserIdString}/looks/{lookType}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return y(a)
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetLooksByCuratorAndType = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookGetLooksByCuratorAndTypeRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetLooksByGroupCuratorAndTypeRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                if (null === a.curatorGroupIdString || void 0 === a.curatorGroupIdString) throw new b.w("curatorGroupIdString", "Required parameter requestParameters.curatorGroupIdString was null or undefined when calling lookGetLooksByGroupCuratorAndType.");
+                                if (null === a.lookType || void 0 === a.lookType) throw new b.w("lookType", "Required parameter requestParameters.lookType was null or undefined when calling lookGetLooksByGroupCuratorAndType.");
+                                return d = {}, void 0 !== a.limit && (d.limit = a.limit), void 0 !== a.cursor && (d.cursor = a.cursor), void 0 !== a.isPrevious && (d.isPrevious = a.isPrevious), void 0 !== a.universeId && (d.universeId = a.universeId), e = {}, [4, this.request({
+                                    path: "/v1/groups/{curatorGroupIdString}/looks/{lookType}".replace("{".concat("curatorGroupIdString", "}"), encodeURIComponent(String(a.curatorGroupIdString))).replace("{".concat("lookType", "}"), encodeURIComponent(String(a.lookType))),
+                                    schemaPath: "/v1/groups/{curatorGroupIdString}/looks/{lookType}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return y(a)
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookGetLooksByGroupCuratorAndType = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookGetLooksByGroupCuratorAndTypeRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookPreviewLookRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v1/looks/preview",
+                                    schemaPath: "/v1/looks/preview",
+                                    method: "POST",
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            assets: void 0 === a.assets ? void 0 : null === a.assets ? null : a.assets.map(i),
+                                            lookType: a.lookType,
+                                            validationType: a.validationType,
+                                            groupId: a.groupId
+                                        }
+                                    }(a.lookPreviewLookRequest)
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    var c;
+                                    return null == a ? a : {
+                                        look: (0, b.u)(a, "look") ? null == (c = a.look) ? c : {
+                                            totalValue: (0, b.u)(c, "totalValue") ? c.totalValue : void 0,
+                                            totalPrice: (0, b.u)(c, "totalPrice") ? c.totalPrice : void 0,
+                                            items: (0, b.u)(c, "items") ? null === c.items ? null : c.items.map(u) : void 0
+                                        } : void 0,
+                                        errorCode: (0, b.u)(a, "errorCode") ? a.errorCode : void 0,
+                                        errorDescription: (0, b.u)(a, "errorDescription") ? a.errorDescription : void 0,
+                                        warnings: (0, b.u)(a, "warnings") ? null === a.warnings ? null : a.warnings.map(m) : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookPreviewLook = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookPreviewLookRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookPurchaseDetailsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v1/looks/purchase-details",
+                                    schemaPath: "/v1/looks/purchase-details",
+                                    method: "POST",
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            assets: void 0 === a.assets ? void 0 : null === a.assets ? null : a.assets.map(i)
+                                        }
+                                    }(a.lookPurchaseDetailsRequest)
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        assets: (0, b.u)(a, "assets") ? null === a.assets ? null : a.assets.map(h) : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookPurchaseDetails = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookPurchaseDetailsRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookUpdateLookRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                if (null === a.lookId || void 0 === a.lookId) throw new b.w("lookId", "Required parameter requestParameters.lookId was null or undefined when calling lookUpdateLook.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v1/looks/{lookId}".replace("{".concat("lookId", "}"), encodeURIComponent(String(a.lookId))),
+                                    schemaPath: "/v1/looks/{lookId}",
+                                    method: "PATCH",
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            name: a.name,
+                                            description: a.description
+                                        }
+                                    }(a.lookUpdateLookRequest)
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.V(g)]
+                        }
+                    })
+                })
+            }, c.prototype.lookUpdateLook = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookUpdateLookRaw(a, b)];
+                            case 1:
+                                return c.sent(), [2]
+                        }
+                    })
+                })
+            }, c
+        }(b._);
+        (function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
+            }
+            d(c, a), c.prototype.lookV2GetLookDetailByOutfitIdV2Raw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                if (null === a.outfitId || void 0 === a.outfitId) throw new b.w("outfitId", "Required parameter requestParameters.outfitId was null or undefined when calling lookV2GetLookDetailByOutfitIdV2.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v2/looks/by-outfit/{outfitId}".replace("{".concat("outfitId", "}"), encodeURIComponent(String(a.outfitId))),
+                                    schemaPath: "/v2/looks/by-outfit/{outfitId}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return v(a)
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookV2GetLookDetailByOutfitIdV2 = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookV2GetLookDetailByOutfitIdV2Raw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookV2GetLookDetailV2Raw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                if (null === a.lookId || void 0 === a.lookId) throw new b.w("lookId", "Required parameter requestParameters.lookId was null or undefined when calling lookV2GetLookDetailV2.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v2/looks/{LookId}".replace("{".concat("lookId", "}"), encodeURIComponent(String(a.lookId))),
+                                    schemaPath: "/v2/looks/{LookId}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return v(a)
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookV2GetLookDetailV2 = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookV2GetLookDetailV2Raw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, c.prototype.lookV2PurchaseLookV2Raw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                if (null === a.lookId || void 0 === a.lookId) throw new b.w("lookId", "Required parameter requestParameters.lookId was null or undefined when calling lookV2PurchaseLookV2.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                    path: "/v2/looks/{LookId}/purchase".replace("{".concat("lookId", "}"), encodeURIComponent(String(a.lookId))),
+                                    schemaPath: "/v2/looks/{LookId}/purchase",
+                                    method: "POST",
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            id: a.id,
+                                            idempotencyKey: a.idempotencyKey,
+                                            expectedPrice: a.expectedPrice,
+                                            excludedAssets: void 0 === a.excludedAssets ? void 0 : null === a.excludedAssets ? null : Array.from(a.excludedAssets),
+                                            excludedBundles: void 0 === a.excludedBundles ? void 0 : null === a.excludedBundles ? null : Array.from(a.excludedBundles),
+                                            timedOptions: void 0 === a.timedOptions ? void 0 : null === a.timedOptions ? null : a.timedOptions.map(B)
+                                        }
+                                    }(a.lookV2PurchaseLookV2Request)
+                                }, c)];
+                            case 1:
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        purchaseLookStatus: (0, b.u)(a, "purchaseLookStatus") ? a.purchaseLookStatus : void 0,
+                                        assetPurchaseStatus: (0, b.u)(a, "assetPurchaseStatus") ? null === a.assetPurchaseStatus ? null : (0, b.A)(a.assetPurchaseStatus, C) : void 0,
+                                        bundlePurchaseStatus: (0, b.u)(a, "bundlePurchaseStatus") ? null === a.bundlePurchaseStatus ? null : (0, b.A)(a.bundlePurchaseStatus, C) : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, c.prototype.lookV2PurchaseLookV2 = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.lookV2PurchaseLookV2Raw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }
+        })(b._), a.s(["B", 0, F, "L", 0, {
+            Free: "Free",
+            OffSale: "OffSale",
+            NoResellers: "NoResellers",
+            InExperience: "InExperience",
+            ContentDeleted: "ContentDeleted"
+        }, "V", 0, {
+            Invalid: "Invalid",
+            User: "User",
+            Group: "Group"
+        }, "W", 0, function(a) {
+            return !0
+        }])
+    }, 322489, a => {
+        var b = a.i(776203),
+            c = a.i(791540),
+            d = a.i(415858),
+            e = a.i(272593),
+            f = a.i(185915);
+        class g extends d._ {
+            getLookDetail(a) {
+                return this.request({
+                    path: "/v2/looks/".concat(a),
+                    schemaPath: "/v2/looks/{LookId}",
+                    method: "GET",
+                    headers: {}
+                }).then(a => a.json())
+            }
+            getLooksByCuratorAndType(a, b, c, d, e) {
+                return this.looksV1Api.lookGetLooksByCuratorAndType({
+                    curatorUserIdString: a,
+                    lookType: b,
+                    limit: c,
+                    cursor: d,
+                    isPrevious: e
+                })
+            }
+            getLooksByGroupAndType(a, b, c, d, e) {
+                return this.looksV1Api.lookGetLooksByGroupCuratorAndType({
+                    curatorGroupIdString: a,
+                    lookType: b,
+                    limit: c,
+                    cursor: d,
+                    isPrevious: e
+                })
+            }
+            deleteLook(a) {
+                return this.looksV1Api.lookDeleteAvatar({
+                    lookId: a
+                })
+            }
+            updateLook(a, b, c) {
+                return this.looksV1Api.lookUpdateLook({
+                    lookId: a,
+                    lookUpdateLookRequest: {
+                        name: b,
+                        description: c
+                    }
+                })
+            }
+            constructor() {
+                let a = (0, e.f)("look-api", "bedev2");
+                super(a), (0, b._)(this, "looksV1Api", void 0), this.looksV1Api = new c.B(a)
+            }
+        }
+        let h = new g;
+        a.s(["U", 0, h, "W", 0, async function(a) {
+            let b = (0, f.f)(a);
+            if (b) try {
+                var d;
+                let a = await b.clone().json();
+                return "object" == typeof a && null !== a && (0, c.W)(a) && null != (d = a.errorCode) ? d : void 0
+            } catch (a) {
+                return
+            }
+        }, "q", 0, {
+            ModeratedText: 8
+        }])
+    }]);
+})()
+
+//# debugId=80f212df-96b3-220f-96f7-9141bb6150f1
+//# sourceMappingURL=0m3hycl1pybtj.js.map

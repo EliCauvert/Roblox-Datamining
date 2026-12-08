@@ -3,1444 +3,1444 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "1dc182da-8c62-2128-01ad-b9ab7e619390")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "2c607d75-e6ea-5eab-31f5-7236497a3e59")
     } catch (e) {}
 }();
-(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 392782, 73927, e => {
+(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 392782, 73927, a => {
     "use strict";
-    var r = e.i(415858),
-        t = function(e, r) {
-            return (t = Object.setPrototypeOf || ({
+    var b = a.i(415858),
+        c = function(a, b) {
+            return (c = Object.setPrototypeOf || ({
                 __proto__: []
-            }) instanceof Array && function(e, r) {
-                e.__proto__ = r
-            } || function(e, r) {
-                for (var t in r) Object.prototype.hasOwnProperty.call(r, t) && (e[t] = r[t])
-            })(e, r)
+            }) instanceof Array && function(a, b) {
+                a.__proto__ = b
+            } || function(a, b) {
+                for (var c in b) Object.prototype.hasOwnProperty.call(b, c) && (a[c] = b[c])
+            })(a, b)
         };
 
-    function n(e, r) {
-        if ("function" != typeof r && null !== r) throw TypeError("Class extends value " + String(r) + " is not a constructor or null");
+    function d(a, b) {
+        if ("function" != typeof b && null !== b) throw TypeError("Class extends value " + String(b) + " is not a constructor or null");
 
-        function n() {
-            this.constructor = e
+        function d() {
+            this.constructor = a
         }
-        t(e, r), e.prototype = null === r ? Object.create(r) : (n.prototype = r.prototype, new n)
+        c(a, b), a.prototype = null === b ? Object.create(b) : (d.prototype = b.prototype, new d)
     }
 
-    function i(e, r, t, n) {
-        return new(t || (t = Promise))(function(i, s) {
-            function a(e) {
+    function e(a, b, c, d) {
+        return new(c || (c = Promise))(function(e, f) {
+            function g(a) {
                 try {
-                    u(n.next(e))
-                } catch (e) {
-                    s(e)
+                    i(d.next(a))
+                } catch (a) {
+                    f(a)
                 }
             }
 
-            function o(e) {
+            function h(a) {
                 try {
-                    u(n.throw(e))
-                } catch (e) {
-                    s(e)
+                    i(d.throw(a))
+                } catch (a) {
+                    f(a)
                 }
             }
 
-            function u(e) {
-                var r;
-                e.done ? i(e.value) : ((r = e.value) instanceof t ? r : new t(function(e) {
-                    e(r)
-                })).then(a, o)
+            function i(a) {
+                var b;
+                a.done ? e(a.value) : ((b = a.value) instanceof c ? b : new c(function(a) {
+                    a(b)
+                })).then(g, h)
             }
-            u((n = n.apply(e, r || [])).next())
+            i((d = d.apply(a, b || [])).next())
         })
     }
 
-    function s(e, r) {
-        var t, n, i, s = {
+    function f(a, b) {
+        var c, d, e, f = {
                 label: 0,
                 sent: function() {
-                    if (1 & i[0]) throw i[1];
-                    return i[1]
+                    if (1 & e[0]) throw e[1];
+                    return e[1]
                 },
                 trys: [],
                 ops: []
             },
-            a = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-        return a.next = o(0), a.throw = o(1), a.return = o(2), "function" == typeof Symbol && (a[Symbol.iterator] = function() {
+            g = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+        return g.next = h(0), g.throw = h(1), g.return = h(2), "function" == typeof Symbol && (g[Symbol.iterator] = function() {
             return this
-        }), a;
+        }), g;
 
-        function o(o) {
-            return function(u) {
-                var d = [o, u];
-                if (t) throw TypeError("Generator is already executing.");
-                for (; a && (a = 0, d[0] && (s = 0)), s;) try {
-                    if (t = 1, n && (i = 2 & d[0] ? n.return : d[0] ? n.throw || ((i = n.return) && i.call(n), 0) : n.next) && !(i = i.call(n, d[1])).done) return i;
-                    switch (n = 0, i && (d = [2 & d[0], i.value]), d[0]) {
+        function h(h) {
+            return function(i) {
+                var j = [h, i];
+                if (c) throw TypeError("Generator is already executing.");
+                for (; g && (g = 0, j[0] && (f = 0)), f;) try {
+                    if (c = 1, d && (e = 2 & j[0] ? d.return : j[0] ? d.throw || ((e = d.return) && e.call(d), 0) : d.next) && !(e = e.call(d, j[1])).done) return e;
+                    switch (d = 0, e && (j = [2 & j[0], e.value]), j[0]) {
                         case 0:
                         case 1:
-                            i = d;
+                            e = j;
                             break;
                         case 4:
-                            return s.label++, {
-                                value: d[1],
+                            return f.label++, {
+                                value: j[1],
                                 done: !1
                             };
                         case 5:
-                            s.label++, n = d[1], d = [0];
+                            f.label++, d = j[1], j = [0];
                             continue;
                         case 7:
-                            d = s.ops.pop(), s.trys.pop();
+                            j = f.ops.pop(), f.trys.pop();
                             continue;
                         default:
-                            if (!(i = (i = s.trys).length > 0 && i[i.length - 1]) && (6 === d[0] || 2 === d[0])) {
-                                s = 0;
+                            if (!(e = (e = f.trys).length > 0 && e[e.length - 1]) && (6 === j[0] || 2 === j[0])) {
+                                f = 0;
                                 continue
                             }
-                            if (3 === d[0] && (!i || d[1] > i[0] && d[1] < i[3])) {
-                                s.label = d[1];
+                            if (3 === j[0] && (!e || j[1] > e[0] && j[1] < e[3])) {
+                                f.label = j[1];
                                 break
                             }
-                            if (6 === d[0] && s.label < i[1]) {
-                                s.label = i[1], i = d;
+                            if (6 === j[0] && f.label < e[1]) {
+                                f.label = e[1], e = j;
                                 break
                             }
-                            if (i && s.label < i[2]) {
-                                s.label = i[2], s.ops.push(d);
+                            if (e && f.label < e[2]) {
+                                f.label = e[2], f.ops.push(j);
                                 break
                             }
-                            i[2] && s.ops.pop(), s.trys.pop();
+                            e[2] && f.ops.pop(), f.trys.pop();
                             continue
                     }
-                    d = r.call(e, s)
-                } catch (e) {
-                    d = [6, e], n = 0
+                    j = b.call(a, f)
+                } catch (a) {
+                    j = [6, a], d = 0
                 } finally {
-                    t = i = 0
+                    c = e = 0
                 }
-                if (5 & d[0]) throw d[1];
+                if (5 & j[0]) throw j[1];
                 return {
-                    value: d[0] ? d[1] : void 0,
+                    value: j[0] ? j[1] : void 0,
                     done: !0
                 }
             }
         }
     }
 
-    function a(e) {
-        var t;
-        return null == (t = e) ? t : {
-            playerToken: (0, r.u)(t, "playerToken") ? t.playerToken : void 0,
-            id: (0, r.u)(t, "id") ? t.id : void 0,
-            name: (0, r.u)(t, "name") ? t.name : void 0,
-            displayName: (0, r.u)(t, "displayName") ? t.displayName : void 0
+    function g(a) {
+        var c;
+        return null == (c = a) ? c : {
+            playerToken: (0, b.u)(c, "playerToken") ? c.playerToken : void 0,
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            name: (0, b.u)(c, "name") ? c.name : void 0,
+            displayName: (0, b.u)(c, "displayName") ? c.displayName : void 0
         }
     }
 
-    function o(e) {
-        var t;
-        return null == (t = e) ? t : {
-            id: (0, r.u)(t, "id") ? t.id : void 0,
-            title: (0, r.u)(t, "title") ? t.title : void 0,
-            url: (0, r.u)(t, "url") ? t.url : void 0,
-            type: (0, r.u)(t, "type") ? t.type : void 0
+    function h(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            title: (0, b.u)(c, "title") ? c.title : void 0,
+            url: (0, b.u)(c, "url") ? c.url : void 0,
+            type: (0, b.u)(c, "type") ? c.type : void 0
         }
     }
 
-    function u(e) {
-        var t, n, i;
-        return null == (t = e) ? t : {
-            id: (0, r.u)(t, "id") ? t.id : void 0,
-            rootPlaceId: (0, r.u)(t, "rootPlaceId") ? t.rootPlaceId : void 0,
-            name: (0, r.u)(t, "name") ? t.name : void 0,
-            description: (0, r.u)(t, "description") ? t.description : void 0,
-            sourceName: (0, r.u)(t, "sourceName") ? t.sourceName : void 0,
-            sourceDescription: (0, r.u)(t, "sourceDescription") ? t.sourceDescription : void 0,
-            creator: (0, r.u)(t, "creator") ? null == (n = t.creator) ? n : {
-                id: (0, r.u)(n, "id") ? n.id : void 0,
-                name: (0, r.u)(n, "name") ? n.name : void 0,
-                type: (0, r.u)(n, "type") ? n.type : void 0,
-                isRNVAccount: (0, r.u)(n, "isRNVAccount") ? n.isRNVAccount : void 0,
-                hasVerifiedBadge: (0, r.u)(n, "hasVerifiedBadge") ? n.hasVerifiedBadge : void 0
+    function i(a) {
+        var c, d, e;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            rootPlaceId: (0, b.u)(c, "rootPlaceId") ? c.rootPlaceId : void 0,
+            name: (0, b.u)(c, "name") ? c.name : void 0,
+            description: (0, b.u)(c, "description") ? c.description : void 0,
+            sourceName: (0, b.u)(c, "sourceName") ? c.sourceName : void 0,
+            sourceDescription: (0, b.u)(c, "sourceDescription") ? c.sourceDescription : void 0,
+            creator: (0, b.u)(c, "creator") ? null == (d = c.creator) ? d : {
+                id: (0, b.u)(d, "id") ? d.id : void 0,
+                name: (0, b.u)(d, "name") ? d.name : void 0,
+                type: (0, b.u)(d, "type") ? d.type : void 0,
+                isRNVAccount: (0, b.u)(d, "isRNVAccount") ? d.isRNVAccount : void 0,
+                hasVerifiedBadge: (0, b.u)(d, "hasVerifiedBadge") ? d.hasVerifiedBadge : void 0
             } : void 0,
-            price: (0, r.u)(t, "price") ? t.price : void 0,
-            allowedGearGenres: (0, r.u)(t, "allowedGearGenres") ? t.allowedGearGenres : void 0,
-            allowedGearCategories: (0, r.u)(t, "allowedGearCategories") ? t.allowedGearCategories : void 0,
-            isGenreEnforced: (0, r.u)(t, "isGenreEnforced") ? t.isGenreEnforced : void 0,
-            copyingAllowed: (0, r.u)(t, "copyingAllowed") ? t.copyingAllowed : void 0,
-            playing: (0, r.u)(t, "playing") ? t.playing : void 0,
-            visits: (0, r.u)(t, "visits") ? t.visits : void 0,
-            maxPlayers: (0, r.u)(t, "maxPlayers") ? t.maxPlayers : void 0,
-            created: (0, r.u)(t, "created") ? new Date(t.created) : void 0,
-            updated: (0, r.u)(t, "updated") ? new Date(t.updated) : void 0,
-            studioAccessToApisAllowed: (0, r.u)(t, "studioAccessToApisAllowed") ? t.studioAccessToApisAllowed : void 0,
-            createVipServersAllowed: (0, r.u)(t, "createVipServersAllowed") ? t.createVipServersAllowed : void 0,
-            universeAvatarType: (0, r.u)(t, "universeAvatarType") ? t.universeAvatarType : void 0,
-            genre: (0, r.u)(t, "genre") ? t.genre : void 0,
-            genreL1: (0, r.u)(t, "genre_l1") ? t.genre_l1 : void 0,
-            genreL2: (0, r.u)(t, "genre_l2") ? t.genre_l2 : void 0,
-            isAllGenre: (0, r.u)(t, "isAllGenre") ? t.isAllGenre : void 0,
-            isFavoritedByUser: (0, r.u)(t, "isFavoritedByUser") ? t.isFavoritedByUser : void 0,
-            favoritedCount: (0, r.u)(t, "favoritedCount") ? t.favoritedCount : void 0,
-            licenseDescription: (0, r.u)(t, "licenseDescription") ? t.licenseDescription : void 0,
-            refundLink: (0, r.u)(t, "refundLink") ? t.refundLink : void 0,
-            localizedFiatPrice: (0, r.u)(t, "localizedFiatPrice") ? t.localizedFiatPrice : void 0,
-            refundPolicy: (0, r.u)(t, "refundPolicy") ? null == (i = t.refundPolicy) ? i : {
-                policyText: (0, r.u)(i, "policyText") ? i.policyText : void 0,
-                learnMoreBaseUrl: (0, r.u)(i, "learnMoreBaseUrl") ? i.learnMoreBaseUrl : void 0,
-                locale: (0, r.u)(i, "locale") ? i.locale : void 0,
-                articleId: (0, r.u)(i, "articleId") ? i.articleId : void 0
+            price: (0, b.u)(c, "price") ? c.price : void 0,
+            allowedGearGenres: (0, b.u)(c, "allowedGearGenres") ? c.allowedGearGenres : void 0,
+            allowedGearCategories: (0, b.u)(c, "allowedGearCategories") ? c.allowedGearCategories : void 0,
+            isGenreEnforced: (0, b.u)(c, "isGenreEnforced") ? c.isGenreEnforced : void 0,
+            copyingAllowed: (0, b.u)(c, "copyingAllowed") ? c.copyingAllowed : void 0,
+            playing: (0, b.u)(c, "playing") ? c.playing : void 0,
+            visits: (0, b.u)(c, "visits") ? c.visits : void 0,
+            maxPlayers: (0, b.u)(c, "maxPlayers") ? c.maxPlayers : void 0,
+            created: (0, b.u)(c, "created") ? new Date(c.created) : void 0,
+            updated: (0, b.u)(c, "updated") ? new Date(c.updated) : void 0,
+            studioAccessToApisAllowed: (0, b.u)(c, "studioAccessToApisAllowed") ? c.studioAccessToApisAllowed : void 0,
+            createVipServersAllowed: (0, b.u)(c, "createVipServersAllowed") ? c.createVipServersAllowed : void 0,
+            universeAvatarType: (0, b.u)(c, "universeAvatarType") ? c.universeAvatarType : void 0,
+            genre: (0, b.u)(c, "genre") ? c.genre : void 0,
+            genreL1: (0, b.u)(c, "genre_l1") ? c.genre_l1 : void 0,
+            genreL2: (0, b.u)(c, "genre_l2") ? c.genre_l2 : void 0,
+            isAllGenre: (0, b.u)(c, "isAllGenre") ? c.isAllGenre : void 0,
+            isFavoritedByUser: (0, b.u)(c, "isFavoritedByUser") ? c.isFavoritedByUser : void 0,
+            favoritedCount: (0, b.u)(c, "favoritedCount") ? c.favoritedCount : void 0,
+            licenseDescription: (0, b.u)(c, "licenseDescription") ? c.licenseDescription : void 0,
+            refundLink: (0, b.u)(c, "refundLink") ? c.refundLink : void 0,
+            localizedFiatPrice: (0, b.u)(c, "localizedFiatPrice") ? c.localizedFiatPrice : void 0,
+            refundPolicy: (0, b.u)(c, "refundPolicy") ? null == (e = c.refundPolicy) ? e : {
+                policyText: (0, b.u)(e, "policyText") ? e.policyText : void 0,
+                learnMoreBaseUrl: (0, b.u)(e, "learnMoreBaseUrl") ? e.learnMoreBaseUrl : void 0,
+                locale: (0, b.u)(e, "locale") ? e.locale : void 0,
+                articleId: (0, b.u)(e, "articleId") ? e.articleId : void 0
             } : void 0
         }
     }
 
-    function d(e) {
-        var t;
-        return null == (t = e) ? t : {
-            id: (0, r.u)(t, "id") ? t.id : void 0,
-            assetTypeId: (0, r.u)(t, "assetTypeId") ? t.assetTypeId : void 0,
-            assetType: (0, r.u)(t, "assetType") ? t.assetType : void 0,
-            imageId: (0, r.u)(t, "imageId") ? t.imageId : void 0,
-            videoHash: (0, r.u)(t, "videoHash") ? t.videoHash : void 0,
-            videoTitle: (0, r.u)(t, "videoTitle") ? t.videoTitle : void 0,
-            approved: (0, r.u)(t, "approved") ? t.approved : void 0,
-            altText: (0, r.u)(t, "altText") ? t.altText : void 0
+    function j(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            assetTypeId: (0, b.u)(c, "assetTypeId") ? c.assetTypeId : void 0,
+            assetType: (0, b.u)(c, "assetType") ? c.assetType : void 0,
+            imageId: (0, b.u)(c, "imageId") ? c.imageId : void 0,
+            videoHash: (0, b.u)(c, "videoHash") ? c.videoHash : void 0,
+            videoTitle: (0, b.u)(c, "videoTitle") ? c.videoTitle : void 0,
+            approved: (0, b.u)(c, "approved") ? c.approved : void 0,
+            altText: (0, b.u)(c, "altText") ? c.altText : void 0
         }
     }
     "function" == typeof SuppressedError && SuppressedError;
 
-    function v(e, t) {
-        return null == e ? e : {
-            localizedFiatPrice: (0, r.u)(e, "localizedFiatPrice") ? e.localizedFiatPrice : void 0,
-            basePriceId: (0, r.u)(e, "basePriceId") ? e.basePriceId : void 0
+    function k(a, c) {
+        return null == a ? a : {
+            localizedFiatPrice: (0, b.u)(a, "localizedFiatPrice") ? a.localizedFiatPrice : void 0,
+            basePriceId: (0, b.u)(a, "basePriceId") ? a.basePriceId : void 0
         }
     }
 
-    function c(e) {
-        var t;
-        return null == (t = e) ? t : {
-            universeId: (0, r.u)(t, "universeId") ? t.universeId : void 0,
-            isForSale: (0, r.u)(t, "isForSale") ? t.isForSale : void 0,
-            productId: (0, r.u)(t, "productId") ? t.productId : void 0,
-            price: (0, r.u)(t, "price") ? t.price : void 0,
-            sellerId: (0, r.u)(t, "sellerId") ? t.sellerId : void 0,
-            fiatPurchaseData: (0, r.u)(t, "fiatPurchaseData") ? v(t.fiatPurchaseData) : void 0
+    function l(a) {
+        var c;
+        return null == (c = a) ? c : {
+            universeId: (0, b.u)(c, "universeId") ? c.universeId : void 0,
+            isForSale: (0, b.u)(c, "isForSale") ? c.isForSale : void 0,
+            productId: (0, b.u)(c, "productId") ? c.productId : void 0,
+            price: (0, b.u)(c, "price") ? c.price : void 0,
+            sellerId: (0, b.u)(c, "sellerId") ? c.sellerId : void 0,
+            fiatPurchaseData: (0, b.u)(c, "fiatPurchaseData") ? k(c.fiatPurchaseData) : void 0
         }
     }
 
-    function l(e) {
-        var t;
-        return null == (t = e) ? t : {
-            creatorId: (0, r.u)(t, "creatorId") ? t.creatorId : void 0,
-            creatorName: (0, r.u)(t, "creatorName") ? t.creatorName : void 0,
-            creatorType: (0, r.u)(t, "creatorType") ? t.creatorType : void 0,
-            creatorHasVerifiedBadge: (0, r.u)(t, "creatorHasVerifiedBadge") ? t.creatorHasVerifiedBadge : void 0,
-            totalUpVotes: (0, r.u)(t, "totalUpVotes") ? t.totalUpVotes : void 0,
-            totalDownVotes: (0, r.u)(t, "totalDownVotes") ? t.totalDownVotes : void 0,
-            universeId: (0, r.u)(t, "universeId") ? t.universeId : void 0,
-            name: (0, r.u)(t, "name") ? t.name : void 0,
-            placeId: (0, r.u)(t, "placeId") ? t.placeId : void 0,
-            playerCount: (0, r.u)(t, "playerCount") ? t.playerCount : void 0,
-            imageToken: (0, r.u)(t, "imageToken") ? t.imageToken : void 0,
-            isSponsored: (0, r.u)(t, "isSponsored") ? t.isSponsored : void 0,
-            nativeAdData: (0, r.u)(t, "nativeAdData") ? t.nativeAdData : void 0,
-            isShowSponsoredLabel: (0, r.u)(t, "isShowSponsoredLabel") ? t.isShowSponsoredLabel : void 0,
-            price: (0, r.u)(t, "price") ? t.price : void 0,
-            analyticsIdentifier: (0, r.u)(t, "analyticsIdentifier") ? t.analyticsIdentifier : void 0,
-            gameDescription: (0, r.u)(t, "gameDescription") ? t.gameDescription : void 0,
-            genre: (0, r.u)(t, "genre") ? t.genre : void 0,
-            minimumAge: (0, r.u)(t, "minimumAge") ? t.minimumAge : void 0,
-            ageRecommendationDisplayName: (0, r.u)(t, "ageRecommendationDisplayName") ? t.ageRecommendationDisplayName : void 0
+    function m(a) {
+        var c;
+        return null == (c = a) ? c : {
+            creatorId: (0, b.u)(c, "creatorId") ? c.creatorId : void 0,
+            creatorName: (0, b.u)(c, "creatorName") ? c.creatorName : void 0,
+            creatorType: (0, b.u)(c, "creatorType") ? c.creatorType : void 0,
+            creatorHasVerifiedBadge: (0, b.u)(c, "creatorHasVerifiedBadge") ? c.creatorHasVerifiedBadge : void 0,
+            totalUpVotes: (0, b.u)(c, "totalUpVotes") ? c.totalUpVotes : void 0,
+            totalDownVotes: (0, b.u)(c, "totalDownVotes") ? c.totalDownVotes : void 0,
+            universeId: (0, b.u)(c, "universeId") ? c.universeId : void 0,
+            name: (0, b.u)(c, "name") ? c.name : void 0,
+            placeId: (0, b.u)(c, "placeId") ? c.placeId : void 0,
+            playerCount: (0, b.u)(c, "playerCount") ? c.playerCount : void 0,
+            imageToken: (0, b.u)(c, "imageToken") ? c.imageToken : void 0,
+            isSponsored: (0, b.u)(c, "isSponsored") ? c.isSponsored : void 0,
+            nativeAdData: (0, b.u)(c, "nativeAdData") ? c.nativeAdData : void 0,
+            isShowSponsoredLabel: (0, b.u)(c, "isShowSponsoredLabel") ? c.isShowSponsoredLabel : void 0,
+            price: (0, b.u)(c, "price") ? c.price : void 0,
+            analyticsIdentifier: (0, b.u)(c, "analyticsIdentifier") ? c.analyticsIdentifier : void 0,
+            gameDescription: (0, b.u)(c, "gameDescription") ? c.gameDescription : void 0,
+            genre: (0, b.u)(c, "genre") ? c.genre : void 0,
+            minimumAge: (0, b.u)(c, "minimumAge") ? c.minimumAge : void 0,
+            ageRecommendationDisplayName: (0, b.u)(c, "ageRecommendationDisplayName") ? c.ageRecommendationDisplayName : void 0
         }
     }
 
-    function p(e) {
-        var t;
-        return null == (t = e) ? t : {
-            id: (0, r.u)(t, "id") ? t.id : void 0,
-            upVotes: (0, r.u)(t, "upVotes") ? t.upVotes : void 0,
-            downVotes: (0, r.u)(t, "downVotes") ? t.downVotes : void 0
+    function n(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            upVotes: (0, b.u)(c, "upVotes") ? c.upVotes : void 0,
+            downVotes: (0, b.u)(c, "downVotes") ? c.downVotes : void 0
         }
     }
 
-    function h(e) {
-        var t, n;
-        return null == (t = e) ? t : {
-            id: (0, r.u)(t, "id") ? t.id : void 0,
-            maxPlayers: (0, r.u)(t, "maxPlayers") ? t.maxPlayers : void 0,
-            playing: (0, r.u)(t, "playing") ? t.playing : void 0,
-            playerTokens: (0, r.u)(t, "playerTokens") ? t.playerTokens : void 0,
-            players: (0, r.u)(t, "players") ? t.players.map(a) : void 0,
-            fps: (0, r.u)(t, "fps") ? t.fps : void 0,
-            ping: (0, r.u)(t, "ping") ? t.ping : void 0,
-            name: (0, r.u)(t, "name") ? t.name : void 0,
-            vipServerId: (0, r.u)(t, "vipServerId") ? t.vipServerId : void 0,
-            accessCode: (0, r.u)(t, "accessCode") ? t.accessCode : void 0,
-            owner: (0, r.u)(t, "owner") ? null == (n = t.owner) ? n : {
-                hasVerifiedBadge: (0, r.u)(n, "hasVerifiedBadge") ? n.hasVerifiedBadge : void 0,
-                id: (0, r.u)(n, "id") ? n.id : void 0,
-                name: (0, r.u)(n, "name") ? n.name : void 0,
-                displayName: (0, r.u)(n, "displayName") ? n.displayName : void 0
+    function o(a) {
+        var c, d;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            maxPlayers: (0, b.u)(c, "maxPlayers") ? c.maxPlayers : void 0,
+            playing: (0, b.u)(c, "playing") ? c.playing : void 0,
+            playerTokens: (0, b.u)(c, "playerTokens") ? c.playerTokens : void 0,
+            players: (0, b.u)(c, "players") ? c.players.map(g) : void 0,
+            fps: (0, b.u)(c, "fps") ? c.fps : void 0,
+            ping: (0, b.u)(c, "ping") ? c.ping : void 0,
+            name: (0, b.u)(c, "name") ? c.name : void 0,
+            vipServerId: (0, b.u)(c, "vipServerId") ? c.vipServerId : void 0,
+            accessCode: (0, b.u)(c, "accessCode") ? c.accessCode : void 0,
+            owner: (0, b.u)(c, "owner") ? null == (d = c.owner) ? d : {
+                hasVerifiedBadge: (0, b.u)(d, "hasVerifiedBadge") ? d.hasVerifiedBadge : void 0,
+                id: (0, b.u)(d, "id") ? d.id : void 0,
+                name: (0, b.u)(d, "name") ? d.name : void 0,
+                displayName: (0, b.u)(d, "displayName") ? d.displayName : void 0
             } : void 0
         }
     }
 
-    function m(e) {
-        var t;
-        return null == (t = e) ? t : {
-            active: (0, r.u)(t, "active") ? t.active : void 0,
-            universeId: (0, r.u)(t, "universeId") ? t.universeId : void 0,
-            placeId: (0, r.u)(t, "placeId") ? t.placeId : void 0,
-            name: (0, r.u)(t, "name") ? t.name : void 0,
-            ownerId: (0, r.u)(t, "ownerId") ? t.ownerId : void 0,
-            ownerName: (0, r.u)(t, "ownerName") ? t.ownerName : void 0,
-            priceInRobux: (0, r.u)(t, "priceInRobux") ? t.priceInRobux : void 0,
-            privateServerId: (0, r.u)(t, "privateServerId") ? t.privateServerId : void 0,
-            expirationDate: (0, r.u)(t, "expirationDate") ? new Date(t.expirationDate) : void 0,
-            willRenew: (0, r.u)(t, "willRenew") ? t.willRenew : void 0,
-            universeName: (0, r.u)(t, "universeName") ? t.universeName : void 0
+    function p(a) {
+        var c;
+        return null == (c = a) ? c : {
+            active: (0, b.u)(c, "active") ? c.active : void 0,
+            universeId: (0, b.u)(c, "universeId") ? c.universeId : void 0,
+            placeId: (0, b.u)(c, "placeId") ? c.placeId : void 0,
+            name: (0, b.u)(c, "name") ? c.name : void 0,
+            ownerId: (0, b.u)(c, "ownerId") ? c.ownerId : void 0,
+            ownerName: (0, b.u)(c, "ownerName") ? c.ownerName : void 0,
+            priceInRobux: (0, b.u)(c, "priceInRobux") ? c.priceInRobux : void 0,
+            privateServerId: (0, b.u)(c, "privateServerId") ? c.privateServerId : void 0,
+            expirationDate: (0, b.u)(c, "expirationDate") ? new Date(c.expirationDate) : void 0,
+            willRenew: (0, b.u)(c, "willRenew") ? c.willRenew : void 0,
+            universeName: (0, b.u)(c, "universeName") ? c.universeName : void 0
         }
     }
 
-    function f(e) {
-        var t;
-        return null == (t = e) ? t : {
-            placeId: (0, r.u)(t, "placeId") ? t.placeId : void 0,
-            name: (0, r.u)(t, "name") ? t.name : void 0,
-            description: (0, r.u)(t, "description") ? t.description : void 0,
-            sourceName: (0, r.u)(t, "sourceName") ? t.sourceName : void 0,
-            sourceDescription: (0, r.u)(t, "sourceDescription") ? t.sourceDescription : void 0,
-            url: (0, r.u)(t, "url") ? t.url : void 0,
-            builder: (0, r.u)(t, "builder") ? t.builder : void 0,
-            builderId: (0, r.u)(t, "builderId") ? t.builderId : void 0,
-            hasVerifiedBadge: (0, r.u)(t, "hasVerifiedBadge") ? t.hasVerifiedBadge : void 0,
-            isPlayable: (0, r.u)(t, "isPlayable") ? t.isPlayable : void 0,
-            reasonProhibited: (0, r.u)(t, "reasonProhibited") ? t.reasonProhibited : void 0,
-            universeId: (0, r.u)(t, "universeId") ? t.universeId : void 0,
-            universeRootPlaceId: (0, r.u)(t, "universeRootPlaceId") ? t.universeRootPlaceId : void 0,
-            price: (0, r.u)(t, "price") ? t.price : void 0,
-            imageToken: (0, r.u)(t, "imageToken") ? t.imageToken : void 0,
-            fiatPurchaseData: (0, r.u)(t, "fiatPurchaseData") ? v(t.fiatPurchaseData) : void 0
+    function q(a) {
+        var c;
+        return null == (c = a) ? c : {
+            placeId: (0, b.u)(c, "placeId") ? c.placeId : void 0,
+            name: (0, b.u)(c, "name") ? c.name : void 0,
+            description: (0, b.u)(c, "description") ? c.description : void 0,
+            sourceName: (0, b.u)(c, "sourceName") ? c.sourceName : void 0,
+            sourceDescription: (0, b.u)(c, "sourceDescription") ? c.sourceDescription : void 0,
+            url: (0, b.u)(c, "url") ? c.url : void 0,
+            builder: (0, b.u)(c, "builder") ? c.builder : void 0,
+            builderId: (0, b.u)(c, "builderId") ? c.builderId : void 0,
+            hasVerifiedBadge: (0, b.u)(c, "hasVerifiedBadge") ? c.hasVerifiedBadge : void 0,
+            isPlayable: (0, b.u)(c, "isPlayable") ? c.isPlayable : void 0,
+            reasonProhibited: (0, b.u)(c, "reasonProhibited") ? c.reasonProhibited : void 0,
+            universeId: (0, b.u)(c, "universeId") ? c.universeId : void 0,
+            universeRootPlaceId: (0, b.u)(c, "universeRootPlaceId") ? c.universeRootPlaceId : void 0,
+            price: (0, b.u)(c, "price") ? c.price : void 0,
+            imageToken: (0, b.u)(c, "imageToken") ? c.imageToken : void 0,
+            fiatPurchaseData: (0, b.u)(c, "fiatPurchaseData") ? k(c.fiatPurchaseData) : void 0
         }
     }
 
-    function w(e) {
-        var t;
-        return null == (t = e) ? t : {
-            playabilityStatus: (0, r.u)(t, "playabilityStatus") ? t.playabilityStatus : void 0,
-            isPlayable: (0, r.u)(t, "isPlayable") ? t.isPlayable : void 0,
-            universeId: (0, r.u)(t, "universeId") ? t.universeId : void 0,
-            unplayableDisplayText: (0, r.u)(t, "unplayableDisplayText") ? t.unplayableDisplayText : void 0
+    function r(a) {
+        var c;
+        return null == (c = a) ? c : {
+            playabilityStatus: (0, b.u)(c, "playabilityStatus") ? c.playabilityStatus : void 0,
+            isPlayable: (0, b.u)(c, "isPlayable") ? c.isPlayable : void 0,
+            universeId: (0, b.u)(c, "universeId") ? c.universeId : void 0,
+            unplayableDisplayText: (0, b.u)(c, "unplayableDisplayText") ? c.unplayableDisplayText : void 0
         }
     }
 
-    function I(e) {
-        var t;
-        return null == (t = e) ? t : {
-            id: (0, r.u)(t, "id") ? t.id : void 0,
-            name: (0, r.u)(t, "name") ? t.name : void 0,
-            displayName: (0, r.u)(t, "displayName") ? t.displayName : void 0
+    function s(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            name: (0, b.u)(c, "name") ? c.name : void 0,
+            displayName: (0, b.u)(c, "displayName") ? c.displayName : void 0
         }
     }
 
-    function y(e, t) {
-        return null == e ? e : {
-            clanAllowed: (0, r.u)(e, "clanAllowed") ? e.clanAllowed : void 0,
-            enemyClanId: (0, r.u)(e, "enemyClanId") ? e.enemyClanId : void 0,
-            friendsAllowed: (0, r.u)(e, "friendsAllowed") ? e.friendsAllowed : void 0,
-            users: (0, r.u)(e, "users") ? e.users.map(I) : void 0
+    function t(a, c) {
+        return null == a ? a : {
+            clanAllowed: (0, b.u)(a, "clanAllowed") ? a.clanAllowed : void 0,
+            enemyClanId: (0, b.u)(a, "enemyClanId") ? a.enemyClanId : void 0,
+            friendsAllowed: (0, b.u)(a, "friendsAllowed") ? a.friendsAllowed : void 0,
+            users: (0, b.u)(a, "users") ? a.users.map(s) : void 0
         }
     }
 
-    function g(e, t) {
-        return null == e ? e : {
-            active: (0, r.u)(e, "active") ? e.active : void 0,
-            expired: (0, r.u)(e, "expired") ? e.expired : void 0,
-            expirationDate: (0, r.u)(e, "expirationDate") ? new Date(e.expirationDate) : void 0,
-            price: (0, r.u)(e, "price") ? e.price : void 0,
-            canRenew: (0, r.u)(e, "canRenew") ? e.canRenew : void 0,
-            hasInsufficientFunds: (0, r.u)(e, "hasInsufficientFunds") ? e.hasInsufficientFunds : void 0,
-            hasRecurringProfile: (0, r.u)(e, "hasRecurringProfile") ? e.hasRecurringProfile : void 0,
-            hasPriceChanged: (0, r.u)(e, "hasPriceChanged") ? e.hasPriceChanged : void 0
+    function u(a, c) {
+        return null == a ? a : {
+            active: (0, b.u)(a, "active") ? a.active : void 0,
+            expired: (0, b.u)(a, "expired") ? a.expired : void 0,
+            expirationDate: (0, b.u)(a, "expirationDate") ? new Date(a.expirationDate) : void 0,
+            price: (0, b.u)(a, "price") ? a.price : void 0,
+            canRenew: (0, b.u)(a, "canRenew") ? a.canRenew : void 0,
+            hasInsufficientFunds: (0, b.u)(a, "hasInsufficientFunds") ? a.hasInsufficientFunds : void 0,
+            hasRecurringProfile: (0, b.u)(a, "hasRecurringProfile") ? a.hasRecurringProfile : void 0,
+            hasPriceChanged: (0, b.u)(a, "hasPriceChanged") ? a.hasPriceChanged : void 0
         }
     }
 
-    function P(e, t) {
-        return null == e ? e : {
-            enabled: (0, r.u)(e, "enabled") ? e.enabled : void 0
+    function v(a, c) {
+        return null == a ? a : {
+            enabled: (0, b.u)(a, "enabled") ? a.enabled : void 0
         }
     }
 
-    function G(e, t) {
-        var n, i;
-        return null == e ? e : {
-            id: (0, r.u)(e, "id") ? e.id : void 0,
-            name: (0, r.u)(e, "name") ? e.name : void 0,
-            game: (0, r.u)(e, "game") ? null == (n = e.game) ? n : {
-                id: (0, r.u)(n, "id") ? n.id : void 0,
-                name: (0, r.u)(n, "name") ? n.name : void 0,
-                rootPlace: (0, r.u)(n, "rootPlace") ? null == (i = n.rootPlace) ? i : {
-                    id: (0, r.u)(i, "id") ? i.id : void 0,
-                    name: (0, r.u)(i, "name") ? i.name : void 0
+    function w(a, c) {
+        var d, e;
+        return null == a ? a : {
+            id: (0, b.u)(a, "id") ? a.id : void 0,
+            name: (0, b.u)(a, "name") ? a.name : void 0,
+            game: (0, b.u)(a, "game") ? null == (d = a.game) ? d : {
+                id: (0, b.u)(d, "id") ? d.id : void 0,
+                name: (0, b.u)(d, "name") ? d.name : void 0,
+                rootPlace: (0, b.u)(d, "rootPlace") ? null == (e = d.rootPlace) ? e : {
+                    id: (0, b.u)(e, "id") ? e.id : void 0,
+                    name: (0, b.u)(e, "name") ? e.name : void 0
                 } : void 0
             } : void 0,
-            joinCode: (0, r.u)(e, "joinCode") ? e.joinCode : void 0,
-            active: (0, r.u)(e, "active") ? e.active : void 0,
-            subscription: (0, r.u)(e, "subscription") ? g(e.subscription) : void 0,
-            permissions: (0, r.u)(e, "permissions") ? y(e.permissions) : void 0,
-            voiceSettings: (0, r.u)(e, "voiceSettings") ? P(e.voiceSettings) : void 0,
-            link: (0, r.u)(e, "link") ? e.link : void 0
+            joinCode: (0, b.u)(a, "joinCode") ? a.joinCode : void 0,
+            active: (0, b.u)(a, "active") ? a.active : void 0,
+            subscription: (0, b.u)(a, "subscription") ? u(a.subscription) : void 0,
+            permissions: (0, b.u)(a, "permissions") ? t(a.permissions) : void 0,
+            voiceSettings: (0, b.u)(a, "voiceSettings") ? v(a.voiceSettings) : void 0,
+            link: (0, b.u)(a, "link") ? a.link : void 0
         }
-    }(function(e) {
-        function t() {
-            return null !== e && e.apply(this, arguments) || this
+    }(function(a) {
+        function c() {
+            return null !== a && a.apply(this, arguments) || this
         }
-        n(t, e), t.prototype.v1GamesUniverseIdFavoritesCountGetRaw = function(e, t) {
-            return i(this, void 0, void 0, function() {
-                var n, i, a;
-                return s(this, function(s) {
-                    switch (s.label) {
+        d(c, a), c.prototype.v1GamesUniverseIdFavoritesCountGetRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdFavoritesCountGet.");
-                            return n = {}, i = {}, [4, this.request({
-                                path: "/v1/games/{universeId}/favorites/count".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdFavoritesCountGet.");
+                            return d = {}, e = {}, [4, this.request({
+                                path: "/v1/games/{universeId}/favorites/count".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                 schemaPath: "/v1/games/{universeId}/favorites/count",
                                 method: "GET",
-                                headers: i,
-                                query: n
-                            }, t)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return a = s.sent(), [2, new r.H(a, function(e) {
-                                return null == e ? e : {
-                                    favoritesCount: (0, r.u)(e, "favoritesCount") ? e.favoritesCount : void 0
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    favoritesCount: (0, b.u)(a, "favoritesCount") ? a.favoritesCount : void 0
                                 }
                             })]
                     }
                 })
             })
-        }, t.prototype.v1GamesUniverseIdFavoritesCountGet = function(e, r) {
-            return i(this, void 0, void 0, function() {
-                return s(this, function(t) {
-                    switch (t.label) {
+        }, c.prototype.v1GamesUniverseIdFavoritesCountGet = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.v1GamesUniverseIdFavoritesCountGetRaw(e, r)];
+                            return [4, this.v1GamesUniverseIdFavoritesCountGetRaw(a, b)];
                         case 1:
-                            return [4, t.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, t.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, t.prototype.v1GamesUniverseIdFavoritesGetRaw = function(e, t) {
-            return i(this, void 0, void 0, function() {
-                var n, i, a;
-                return s(this, function(s) {
-                    switch (s.label) {
+        }, c.prototype.v1GamesUniverseIdFavoritesGetRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdFavoritesGet.");
-                            return n = {}, i = {}, [4, this.request({
-                                path: "/v1/games/{universeId}/favorites".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdFavoritesGet.");
+                            return d = {}, e = {}, [4, this.request({
+                                path: "/v1/games/{universeId}/favorites".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                 schemaPath: "/v1/games/{universeId}/favorites",
                                 method: "GET",
-                                headers: i,
-                                query: n
-                            }, t)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return a = s.sent(), [2, new r.H(a, function(e) {
-                                return null == e ? e : {
-                                    isFavorited: (0, r.u)(e, "isFavorited") ? e.isFavorited : void 0
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    isFavorited: (0, b.u)(a, "isFavorited") ? a.isFavorited : void 0
                                 }
                             })]
                     }
                 })
             })
-        }, t.prototype.v1GamesUniverseIdFavoritesGet = function(e, r) {
-            return i(this, void 0, void 0, function() {
-                return s(this, function(t) {
-                    switch (t.label) {
+        }, c.prototype.v1GamesUniverseIdFavoritesGet = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.v1GamesUniverseIdFavoritesGetRaw(e, r)];
+                            return [4, this.v1GamesUniverseIdFavoritesGetRaw(a, b)];
                         case 1:
-                            return [4, t.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, t.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, t.prototype.v1GamesUniverseIdFavoritesPostRaw = function(e, t) {
-            return i(this, void 0, void 0, function() {
-                var n, i, a;
-                return s(this, function(s) {
-                    switch (s.label) {
+        }, c.prototype.v1GamesUniverseIdFavoritesPostRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdFavoritesPost.");
-                            if (null === e.request || void 0 === e.request) throw new r.w("request", "Required parameter requestParameters.request was null or undefined when calling v1GamesUniverseIdFavoritesPost.");
-                            return n = {}, (i = {})["Content-Type"] = "application/json", [4, this.request({
-                                path: "/v1/games/{universeId}/favorites".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdFavoritesPost.");
+                            if (null === a.request || void 0 === a.request) throw new b.w("request", "Required parameter requestParameters.request was null or undefined when calling v1GamesUniverseIdFavoritesPost.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                path: "/v1/games/{universeId}/favorites".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                 schemaPath: "/v1/games/{universeId}/favorites",
                                 method: "POST",
-                                headers: i,
-                                query: n,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        isFavorited: e.isFavorited
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        isFavorited: a.isFavorited
                                     }
-                                }(e.request)
-                            }, t)];
+                                }(a.request)
+                            }, c)];
                         case 1:
-                            return a = s.sent(), [2, new r.H(a)]
+                            return g = f.sent(), [2, new b.H(g)]
                     }
                 })
             })
-        }, t.prototype.v1GamesUniverseIdFavoritesPost = function(e, r) {
-            return i(this, void 0, void 0, function() {
-                return s(this, function(t) {
-                    switch (t.label) {
+        }, c.prototype.v1GamesUniverseIdFavoritesPost = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.v1GamesUniverseIdFavoritesPostRaw(e, r)];
+                            return [4, this.v1GamesUniverseIdFavoritesPostRaw(a, b)];
                         case 1:
-                            return [4, t.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, t.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
         }
-    })(r._),
-    function(e) {
-        function t() {
-            return null !== e && e.apply(this, arguments) || this
+    })(b._),
+    function(a) {
+        function c() {
+            return null !== a && a.apply(this, arguments) || this
         }
-        n(t, e), t.prototype.v1GamesPlaceIdPrivateServersGetRaw = function(e, t) {
-            return i(this, void 0, void 0, function() {
-                var n, i, a;
-                return s(this, function(s) {
-                    switch (s.label) {
+        d(c, a), c.prototype.v1GamesPlaceIdPrivateServersGetRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.placeId || void 0 === e.placeId) throw new r.w("placeId", "Required parameter requestParameters.placeId was null or undefined when calling v1GamesPlaceIdPrivateServersGet.");
-                            return n = {}, void 0 !== e.limit && (n.limit = e.limit), void 0 !== e.cursor && (n.cursor = e.cursor), void 0 !== e.sortOrder && (n.sortOrder = e.sortOrder), i = {}, [4, this.request({
-                                path: "/v1/games/{placeId}/private-servers".replace("{".concat("placeId", "}"), encodeURIComponent(String(e.placeId))),
+                            if (null === a.placeId || void 0 === a.placeId) throw new b.w("placeId", "Required parameter requestParameters.placeId was null or undefined when calling v1GamesPlaceIdPrivateServersGet.");
+                            return d = {}, void 0 !== a.limit && (d.limit = a.limit), void 0 !== a.cursor && (d.cursor = a.cursor), void 0 !== a.sortOrder && (d.sortOrder = a.sortOrder), e = {}, [4, this.request({
+                                path: "/v1/games/{placeId}/private-servers".replace("{".concat("placeId", "}"), encodeURIComponent(String(a.placeId))),
                                 schemaPath: "/v1/games/{placeId}/private-servers",
                                 method: "GET",
-                                headers: i,
-                                query: n
-                            }, t)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return a = s.sent(), [2, new r.H(a, function(e) {
-                                return null == e ? e : {
-                                    gameJoinRestricted: (0, r.u)(e, "gameJoinRestricted") ? e.gameJoinRestricted : void 0,
-                                    previousPageCursor: (0, r.u)(e, "previousPageCursor") ? e.previousPageCursor : void 0,
-                                    nextPageCursor: (0, r.u)(e, "nextPageCursor") ? e.nextPageCursor : void 0,
-                                    data: (0, r.u)(e, "data") ? e.data.map(h) : void 0
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    gameJoinRestricted: (0, b.u)(a, "gameJoinRestricted") ? a.gameJoinRestricted : void 0,
+                                    previousPageCursor: (0, b.u)(a, "previousPageCursor") ? a.previousPageCursor : void 0,
+                                    nextPageCursor: (0, b.u)(a, "nextPageCursor") ? a.nextPageCursor : void 0,
+                                    data: (0, b.u)(a, "data") ? a.data.map(o) : void 0
                                 }
                             })]
                     }
                 })
             })
-        }, t.prototype.v1GamesPlaceIdPrivateServersGet = function(e, r) {
-            return i(this, void 0, void 0, function() {
-                return s(this, function(t) {
-                    switch (t.label) {
+        }, c.prototype.v1GamesPlaceIdPrivateServersGet = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.v1GamesPlaceIdPrivateServersGetRaw(e, r)];
+                            return [4, this.v1GamesPlaceIdPrivateServersGetRaw(a, b)];
                         case 1:
-                            return [4, t.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, t.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, t.prototype.v1GamesPlaceIdServersServerTypeGetRaw = function(e, t) {
-            return i(this, void 0, void 0, function() {
-                var n, i, a;
-                return s(this, function(s) {
-                    switch (s.label) {
+        }, c.prototype.v1GamesPlaceIdServersServerTypeGetRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.placeId || void 0 === e.placeId) throw new r.w("placeId", "Required parameter requestParameters.placeId was null or undefined when calling v1GamesPlaceIdServersServerTypeGet.");
-                            if (null === e.serverType || void 0 === e.serverType) throw new r.w("serverType", "Required parameter requestParameters.serverType was null or undefined when calling v1GamesPlaceIdServersServerTypeGet.");
-                            return n = {}, void 0 !== e.sortOrder && (n.sortOrder = e.sortOrder), void 0 !== e.excludeFullGames && (n.excludeFullGames = e.excludeFullGames), void 0 !== e.limit && (n.limit = e.limit), void 0 !== e.cursor && (n.cursor = e.cursor), i = {}, [4, this.request({
-                                path: "/v1/games/{placeId}/servers/{serverType}".replace("{".concat("placeId", "}"), encodeURIComponent(String(e.placeId))).replace("{".concat("serverType", "}"), encodeURIComponent(String(e.serverType))),
+                            if (null === a.placeId || void 0 === a.placeId) throw new b.w("placeId", "Required parameter requestParameters.placeId was null or undefined when calling v1GamesPlaceIdServersServerTypeGet.");
+                            if (null === a.serverType || void 0 === a.serverType) throw new b.w("serverType", "Required parameter requestParameters.serverType was null or undefined when calling v1GamesPlaceIdServersServerTypeGet.");
+                            return d = {}, void 0 !== a.sortOrder && (d.sortOrder = a.sortOrder), void 0 !== a.excludeFullGames && (d.excludeFullGames = a.excludeFullGames), void 0 !== a.limit && (d.limit = a.limit), void 0 !== a.cursor && (d.cursor = a.cursor), e = {}, [4, this.request({
+                                path: "/v1/games/{placeId}/servers/{serverType}".replace("{".concat("placeId", "}"), encodeURIComponent(String(a.placeId))).replace("{".concat("serverType", "}"), encodeURIComponent(String(a.serverType))),
                                 schemaPath: "/v1/games/{placeId}/servers/{serverType}",
                                 method: "GET",
-                                headers: i,
-                                query: n
-                            }, t)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return a = s.sent(), [2, new r.H(a, function(e) {
-                                return null == e ? e : {
-                                    previousPageCursor: (0, r.u)(e, "previousPageCursor") ? e.previousPageCursor : void 0,
-                                    nextPageCursor: (0, r.u)(e, "nextPageCursor") ? e.nextPageCursor : void 0,
-                                    data: (0, r.u)(e, "data") ? e.data.map(h) : void 0
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    previousPageCursor: (0, b.u)(a, "previousPageCursor") ? a.previousPageCursor : void 0,
+                                    nextPageCursor: (0, b.u)(a, "nextPageCursor") ? a.nextPageCursor : void 0,
+                                    data: (0, b.u)(a, "data") ? a.data.map(o) : void 0
                                 }
                             })]
                     }
                 })
             })
-        }, t.prototype.v1GamesPlaceIdServersServerTypeGet = function(e, r) {
-            return i(this, void 0, void 0, function() {
-                return s(this, function(t) {
-                    switch (t.label) {
+        }, c.prototype.v1GamesPlaceIdServersServerTypeGet = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.v1GamesPlaceIdServersServerTypeGetRaw(e, r)];
+                            return [4, this.v1GamesPlaceIdServersServerTypeGetRaw(a, b)];
                         case 1:
-                            return [4, t.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, t.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
         }
-    }(r._);
-    var R = function(e) {
-            function t() {
-                return null !== e && e.apply(this, arguments) || this
+    }(b._);
+    var x = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return n(t, e), t.prototype.v1GamesGamesProductInfoGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            return d(c, a), c.prototype.v1GamesGamesProductInfoGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeIds || void 0 === e.universeIds) throw new r.w("universeIds", "Required parameter requestParameters.universeIds was null or undefined when calling v1GamesGamesProductInfoGet.");
-                                return n = {}, e.universeIds && (n.universeIds = e.universeIds.join(r.G.csv)), i = {}, [4, this.request({
+                                if (null === a.universeIds || void 0 === a.universeIds) throw new b.w("universeIds", "Required parameter requestParameters.universeIds was null or undefined when calling v1GamesGamesProductInfoGet.");
+                                return d = {}, a.universeIds && (d.universeIds = a.universeIds.join(b.G.csv)), e = {}, [4, this.request({
                                     path: "/v1/games/games-product-info",
                                     schemaPath: "/v1/games/games-product-info",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return null == e ? e : {
-                                        data: (0, r.u)(e, "data") ? e.data.map(c) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        data: (0, b.u)(a, "data") ? a.data.map(l) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1GamesGamesProductInfoGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesGamesProductInfoGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesGamesProductInfoGetRaw(e, r)];
+                                return [4, this.v1GamesGamesProductInfoGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1GamesGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1GamesGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeIds || void 0 === e.universeIds) throw new r.w("universeIds", "Required parameter requestParameters.universeIds was null or undefined when calling v1GamesGet.");
-                                return n = {}, e.universeIds && (n.universeIds = e.universeIds.join(r.G.csv)), i = {}, [4, this.request({
+                                if (null === a.universeIds || void 0 === a.universeIds) throw new b.w("universeIds", "Required parameter requestParameters.universeIds was null or undefined when calling v1GamesGet.");
+                                return d = {}, a.universeIds && (d.universeIds = a.universeIds.join(b.G.csv)), e = {}, [4, this.request({
                                     path: "/v1/games",
                                     schemaPath: "/v1/games",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return null == e ? e : {
-                                        data: (0, r.u)(e, "data") ? e.data.map(u) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        data: (0, b.u)(a, "data") ? a.data.map(i) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1GamesGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesGetRaw(e, r)];
+                                return [4, this.v1GamesGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1GamesMultigetPlaceDetailsGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1GamesMultigetPlaceDetailsGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.placeIds || void 0 === e.placeIds) throw new r.w("placeIds", "Required parameter requestParameters.placeIds was null or undefined when calling v1GamesMultigetPlaceDetailsGet.");
-                                return n = {}, e.placeIds && (n.placeIds = e.placeIds), i = {}, [4, this.request({
+                                if (null === a.placeIds || void 0 === a.placeIds) throw new b.w("placeIds", "Required parameter requestParameters.placeIds was null or undefined when calling v1GamesMultigetPlaceDetailsGet.");
+                                return d = {}, a.placeIds && (d.placeIds = a.placeIds), e = {}, [4, this.request({
                                     path: "/v1/games/multiget-place-details",
                                     schemaPath: "/v1/games/multiget-place-details",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return e.map(f)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return a.map(q)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1GamesMultigetPlaceDetailsGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesMultigetPlaceDetailsGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesMultigetPlaceDetailsGetRaw(e, r)];
+                                return [4, this.v1GamesMultigetPlaceDetailsGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1GamesMultigetPlayabilityStatusGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1GamesMultigetPlayabilityStatusGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeIds || void 0 === e.universeIds) throw new r.w("universeIds", "Required parameter requestParameters.universeIds was null or undefined when calling v1GamesMultigetPlayabilityStatusGet.");
-                                return n = {}, e.universeIds && (n.universeIds = e.universeIds.join(r.G.csv)), i = {}, [4, this.request({
+                                if (null === a.universeIds || void 0 === a.universeIds) throw new b.w("universeIds", "Required parameter requestParameters.universeIds was null or undefined when calling v1GamesMultigetPlayabilityStatusGet.");
+                                return d = {}, a.universeIds && (d.universeIds = a.universeIds.join(b.G.csv)), e = {}, [4, this.request({
                                     path: "/v1/games/multiget-playability-status",
                                     schemaPath: "/v1/games/multiget-playability-status",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return e.map(w)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return a.map(r)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1GamesMultigetPlayabilityStatusGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesMultigetPlayabilityStatusGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesMultigetPlayabilityStatusGetRaw(e, r)];
+                                return [4, this.v1GamesMultigetPlayabilityStatusGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1GamesRecommendationsGameUniverseIdGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1GamesRecommendationsGameUniverseIdGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesRecommendationsGameUniverseIdGet.");
-                                if (null === e.paginationKey || void 0 === e.paginationKey) throw new r.w("paginationKey", "Required parameter requestParameters.paginationKey was null or undefined when calling v1GamesRecommendationsGameUniverseIdGet.");
-                                if (null === e.maxRows || void 0 === e.maxRows) throw new r.w("maxRows", "Required parameter requestParameters.maxRows was null or undefined when calling v1GamesRecommendationsGameUniverseIdGet.");
-                                if (null === e.isTruncatedResultsEnabled || void 0 === e.isTruncatedResultsEnabled) throw new r.w("isTruncatedResultsEnabled", "Required parameter requestParameters.isTruncatedResultsEnabled was null or undefined when calling v1GamesRecommendationsGameUniverseIdGet.");
-                                return n = {}, void 0 !== e.paginationKey && (n.PaginationKey = e.paginationKey), void 0 !== e.maxRows && (n.MaxRows = e.maxRows), void 0 !== e.isTruncatedResultsEnabled && (n.IsTruncatedResultsEnabled = e.isTruncatedResultsEnabled), i = {}, [4, this.request({
-                                    path: "/v1/games/recommendations/game/{universeId}".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                                if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesRecommendationsGameUniverseIdGet.");
+                                if (null === a.paginationKey || void 0 === a.paginationKey) throw new b.w("paginationKey", "Required parameter requestParameters.paginationKey was null or undefined when calling v1GamesRecommendationsGameUniverseIdGet.");
+                                if (null === a.maxRows || void 0 === a.maxRows) throw new b.w("maxRows", "Required parameter requestParameters.maxRows was null or undefined when calling v1GamesRecommendationsGameUniverseIdGet.");
+                                if (null === a.isTruncatedResultsEnabled || void 0 === a.isTruncatedResultsEnabled) throw new b.w("isTruncatedResultsEnabled", "Required parameter requestParameters.isTruncatedResultsEnabled was null or undefined when calling v1GamesRecommendationsGameUniverseIdGet.");
+                                return d = {}, void 0 !== a.paginationKey && (d.PaginationKey = a.paginationKey), void 0 !== a.maxRows && (d.MaxRows = a.maxRows), void 0 !== a.isTruncatedResultsEnabled && (d.IsTruncatedResultsEnabled = a.isTruncatedResultsEnabled), e = {}, [4, this.request({
+                                    path: "/v1/games/recommendations/game/{universeId}".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                     schemaPath: "/v1/games/recommendations/game/{universeId}",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return null == e ? e : {
-                                        games: (0, r.u)(e, "games") ? e.games.map(l) : void 0,
-                                        nextPaginationKey: (0, r.u)(e, "nextPaginationKey") ? e.nextPaginationKey : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        games: (0, b.u)(a, "games") ? a.games.map(m) : void 0,
+                                        nextPaginationKey: (0, b.u)(a, "nextPaginationKey") ? a.nextPaginationKey : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1GamesRecommendationsGameUniverseIdGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesRecommendationsGameUniverseIdGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesRecommendationsGameUniverseIdGetRaw(e, r)];
+                                return [4, this.v1GamesRecommendationsGameUniverseIdGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1GamesUniverseIdIconGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1GamesUniverseIdIconGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdIconGet.");
-                                return n = {}, i = {}, [4, this.request({
-                                    path: "/v1/games/{universeId}/icon".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                                if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdIconGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/games/{universeId}/icon".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                     schemaPath: "/v1/games/{universeId}/icon",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return null == e ? e : {
-                                        imageId: (0, r.u)(e, "imageId") ? e.imageId : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        imageId: (0, b.u)(a, "imageId") ? a.imageId : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1GamesUniverseIdIconGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesUniverseIdIconGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesUniverseIdIconGetRaw(e, r)];
+                                return [4, this.v1GamesUniverseIdIconGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1GamesUniverseIdMediaGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1GamesUniverseIdMediaGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdMediaGet.");
-                                return n = {}, i = {}, [4, this.request({
-                                    path: "/v1/games/{universeId}/media".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                                if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdMediaGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/games/{universeId}/media".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                     schemaPath: "/v1/games/{universeId}/media",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return null == e ? e : {
-                                        data: (0, r.u)(e, "data") ? e.data.map(d) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        data: (0, b.u)(a, "data") ? a.data.map(j) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1GamesUniverseIdMediaGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesUniverseIdMediaGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesUniverseIdMediaGetRaw(e, r)];
+                                return [4, this.v1GamesUniverseIdMediaGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t
-        }(r._),
-        b = function(e) {
-            function t() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._),
+        y = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return n(t, e), t.prototype.v1GamesUniverseIdSocialLinksListGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            return d(c, a), c.prototype.v1GamesUniverseIdSocialLinksListGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdSocialLinksListGet.");
-                                return n = {}, i = {}, [4, this.request({
-                                    path: "/v1/games/{universeId}/social-links/list".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                                if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdSocialLinksListGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/games/{universeId}/social-links/list".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                     schemaPath: "/v1/games/{universeId}/social-links/list",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return null == e ? e : {
-                                        data: (0, r.u)(e, "data") ? e.data.map(o) : void 0,
-                                        socialLinksVerificationStatus: (0, r.u)(e, "socialLinksVerificationStatus") ? e.socialLinksVerificationStatus : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        data: (0, b.u)(a, "data") ? a.data.map(h) : void 0,
+                                        socialLinksVerificationStatus: (0, b.u)(a, "socialLinksVerificationStatus") ? a.socialLinksVerificationStatus : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1GamesUniverseIdSocialLinksListGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesUniverseIdSocialLinksListGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesUniverseIdSocialLinksListGetRaw(e, r)];
+                                return [4, this.v1GamesUniverseIdSocialLinksListGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t
-        }(r._),
-        q = (function(e) {
-            function t() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._),
+        z = (function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            n(t, e), t.prototype.v1GamesVipServersUniverseIdPostRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            d(c, a), c.prototype.v1GamesVipServersUniverseIdPostRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesVipServersUniverseIdPost.");
-                                if (null === e.requestBody || void 0 === e.requestBody) throw new r.w("requestBody", "Required parameter requestParameters.requestBody was null or undefined when calling v1GamesVipServersUniverseIdPost.");
-                                return n = {}, (i = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/games/vip-servers/{universeId}".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                                if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesVipServersUniverseIdPost.");
+                                if (null === a.requestBody || void 0 === a.requestBody) throw new b.w("requestBody", "Required parameter requestParameters.requestBody was null or undefined when calling v1GamesVipServersUniverseIdPost.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/games/vip-servers/{universeId}".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                     schemaPath: "/v1/games/vip-servers/{universeId}",
                                     method: "POST",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            name: e.name,
-                                            expectedPrice: e.expectedPrice,
-                                            isPurchaseConfirmed: e.isPurchaseConfirmed
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            name: a.name,
+                                            expectedPrice: a.expectedPrice,
+                                            isPurchaseConfirmed: a.isPurchaseConfirmed
                                         }
-                                    }(e.requestBody)
-                                }, t)];
+                                    }(a.requestBody)
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return h(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return o(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1GamesVipServersUniverseIdPost = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesVipServersUniverseIdPost = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesVipServersUniverseIdPostRaw(e, r)];
+                                return [4, this.v1GamesVipServersUniverseIdPostRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1PrivateServersEnabledInUniverseUniverseIdGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1PrivateServersEnabledInUniverseUniverseIdGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1PrivateServersEnabledInUniverseUniverseIdGet.");
-                                return n = {}, i = {}, [4, this.request({
-                                    path: "/v1/private-servers/enabled-in-universe/{universeId}".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                                if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1PrivateServersEnabledInUniverseUniverseIdGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/private-servers/enabled-in-universe/{universeId}".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                     schemaPath: "/v1/private-servers/enabled-in-universe/{universeId}",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return null == e ? e : {
-                                        privateServersEnabled: (0, r.u)(e, "privateServersEnabled") ? e.privateServersEnabled : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        privateServersEnabled: (0, b.u)(a, "privateServersEnabled") ? a.privateServersEnabled : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1PrivateServersEnabledInUniverseUniverseIdGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1PrivateServersEnabledInUniverseUniverseIdGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1PrivateServersEnabledInUniverseUniverseIdGetRaw(e, r)];
+                                return [4, this.v1PrivateServersEnabledInUniverseUniverseIdGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1PrivateServersGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1PrivateServersGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.privateServerIds || void 0 === e.privateServerIds) throw new r.w("privateServerIds", "Required parameter requestParameters.privateServerIds was null or undefined when calling v1PrivateServersGet.");
-                                return n = {}, e.privateServerIds && (n.privateServerIds = e.privateServerIds.join(r.G.csv)), i = {}, [4, this.request({
+                                if (null === a.privateServerIds || void 0 === a.privateServerIds) throw new b.w("privateServerIds", "Required parameter requestParameters.privateServerIds was null or undefined when calling v1PrivateServersGet.");
+                                return d = {}, a.privateServerIds && (d.privateServerIds = a.privateServerIds.join(b.G.csv)), e = {}, [4, this.request({
                                     path: "/v1/private-servers",
                                     schemaPath: "/v1/private-servers",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return null == e ? e : {
-                                        privateServerResponses: (0, r.u)(e, "privateServerResponses") ? e.privateServerResponses.map(h) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        privateServerResponses: (0, b.u)(a, "privateServerResponses") ? a.privateServerResponses.map(o) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1PrivateServersGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1PrivateServersGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1PrivateServersGetRaw(e, r)];
+                                return [4, this.v1PrivateServersGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1PrivateServersMyPrivateServersGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1PrivateServersMyPrivateServersGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return n = {}, void 0 !== e.privateServersTab && (n.privateServersTab = e.privateServersTab), void 0 !== e.itemsPerPage && (n.itemsPerPage = e.itemsPerPage), void 0 !== e.cursor && (n.cursor = e.cursor), i = {}, [4, this.request({
+                                return d = {}, void 0 !== a.privateServersTab && (d.privateServersTab = a.privateServersTab), void 0 !== a.itemsPerPage && (d.itemsPerPage = a.itemsPerPage), void 0 !== a.cursor && (d.cursor = a.cursor), e = {}, [4, this.request({
                                     path: "/v1/private-servers/my-private-servers",
                                     schemaPath: "/v1/private-servers/my-private-servers",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return null == e ? e : {
-                                        nextPageCursor: (0, r.u)(e, "nextPageCursor") ? e.nextPageCursor : void 0,
-                                        previousPageCursor: (0, r.u)(e, "previousPageCursor") ? e.previousPageCursor : void 0,
-                                        data: (0, r.u)(e, "data") ? e.data.map(m) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        nextPageCursor: (0, b.u)(a, "nextPageCursor") ? a.nextPageCursor : void 0,
+                                        previousPageCursor: (0, b.u)(a, "previousPageCursor") ? a.previousPageCursor : void 0,
+                                        data: (0, b.u)(a, "data") ? a.data.map(p) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1PrivateServersMyPrivateServersGet = function() {
-                return i(this, arguments, void 0, function(e, r) {
-                    return void 0 === e && (e = {}), s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1PrivateServersMyPrivateServersGet = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1PrivateServersMyPrivateServersGetRaw(e, r)];
+                                return [4, this.v1PrivateServersMyPrivateServersGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1VipServerCanInviteUserIdGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1VipServerCanInviteUserIdGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.userId || void 0 === e.userId) throw new r.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1VipServerCanInviteUserIdGet.");
-                                return n = {}, i = {}, [4, this.request({
-                                    path: "/v1/vip-server/can-invite/{userId}".replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
+                                if (null === a.userId || void 0 === a.userId) throw new b.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1VipServerCanInviteUserIdGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/vip-server/can-invite/{userId}".replace("{".concat("userId", "}"), encodeURIComponent(String(a.userId))),
                                     schemaPath: "/v1/vip-server/can-invite/{userId}",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return null == e ? e : {
-                                        canInvite: (0, r.u)(e, "canInvite") ? e.canInvite : void 0,
-                                        doesOwnerPrivacyRestrictJoins: (0, r.u)(e, "doesOwnerPrivacyRestrictJoins") ? e.doesOwnerPrivacyRestrictJoins : void 0,
-                                        inviteResponseType: (0, r.u)(e, "inviteResponseType") ? e.inviteResponseType : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        canInvite: (0, b.u)(a, "canInvite") ? a.canInvite : void 0,
+                                        doesOwnerPrivacyRestrictJoins: (0, b.u)(a, "doesOwnerPrivacyRestrictJoins") ? a.doesOwnerPrivacyRestrictJoins : void 0,
+                                        inviteResponseType: (0, b.u)(a, "inviteResponseType") ? a.inviteResponseType : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1VipServerCanInviteUserIdGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1VipServerCanInviteUserIdGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1VipServerCanInviteUserIdGetRaw(e, r)];
+                                return [4, this.v1VipServerCanInviteUserIdGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1VipServersIdGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1VipServersIdGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.id || void 0 === e.id) throw new r.w("id", "Required parameter requestParameters.id was null or undefined when calling v1VipServersIdGet.");
-                                return n = {}, i = {}, [4, this.request({
-                                    path: "/v1/vip-servers/{id}".replace("{".concat("id", "}"), encodeURIComponent(String(e.id))),
+                                if (null === a.id || void 0 === a.id) throw new b.w("id", "Required parameter requestParameters.id was null or undefined when calling v1VipServersIdGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/vip-servers/{id}".replace("{".concat("id", "}"), encodeURIComponent(String(a.id))),
                                     schemaPath: "/v1/vip-servers/{id}",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return G(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return w(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1VipServersIdGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1VipServersIdGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1VipServersIdGetRaw(e, r)];
+                                return [4, this.v1VipServersIdGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1VipServersIdPatchRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1VipServersIdPatchRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.id || void 0 === e.id) throw new r.w("id", "Required parameter requestParameters.id was null or undefined when calling v1VipServersIdPatch.");
-                                if (null === e.request || void 0 === e.request) throw new r.w("request", "Required parameter requestParameters.request was null or undefined when calling v1VipServersIdPatch.");
-                                return n = {}, (i = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/vip-servers/{id}".replace("{".concat("id", "}"), encodeURIComponent(String(e.id))),
+                                if (null === a.id || void 0 === a.id) throw new b.w("id", "Required parameter requestParameters.id was null or undefined when calling v1VipServersIdPatch.");
+                                if (null === a.request || void 0 === a.request) throw new b.w("request", "Required parameter requestParameters.request was null or undefined when calling v1VipServersIdPatch.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/vip-servers/{id}".replace("{".concat("id", "}"), encodeURIComponent(String(a.id))),
                                     schemaPath: "/v1/vip-servers/{id}",
                                     method: "PATCH",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            name: e.name,
-                                            newJoinCode: e.newJoinCode,
-                                            active: e.active
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            name: a.name,
+                                            newJoinCode: a.newJoinCode,
+                                            active: a.active
                                         }
-                                    }(e.request)
-                                }, t)];
+                                    }(a.request)
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return G(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return w(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1VipServersIdPatch = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1VipServersIdPatch = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1VipServersIdPatchRaw(e, r)];
+                                return [4, this.v1VipServersIdPatchRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1VipServersIdPermissionsPatchRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1VipServersIdPermissionsPatchRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.id || void 0 === e.id) throw new r.w("id", "Required parameter requestParameters.id was null or undefined when calling v1VipServersIdPermissionsPatch.");
-                                if (null === e.request || void 0 === e.request) throw new r.w("request", "Required parameter requestParameters.request was null or undefined when calling v1VipServersIdPermissionsPatch.");
-                                return n = {}, (i = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/vip-servers/{id}/permissions".replace("{".concat("id", "}"), encodeURIComponent(String(e.id))),
+                                if (null === a.id || void 0 === a.id) throw new b.w("id", "Required parameter requestParameters.id was null or undefined when calling v1VipServersIdPermissionsPatch.");
+                                if (null === a.request || void 0 === a.request) throw new b.w("request", "Required parameter requestParameters.request was null or undefined when calling v1VipServersIdPermissionsPatch.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/vip-servers/{id}/permissions".replace("{".concat("id", "}"), encodeURIComponent(String(a.id))),
                                     schemaPath: "/v1/vip-servers/{id}/permissions",
                                     method: "PATCH",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            clanAllowed: e.clanAllowed,
-                                            enemyClanId: e.enemyClanId,
-                                            friendsAllowed: e.friendsAllowed,
-                                            usersToAdd: e.usersToAdd,
-                                            usersToRemove: e.usersToRemove
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            clanAllowed: a.clanAllowed,
+                                            enemyClanId: a.enemyClanId,
+                                            friendsAllowed: a.friendsAllowed,
+                                            usersToAdd: a.usersToAdd,
+                                            usersToRemove: a.usersToRemove
                                         }
-                                    }(e.request)
-                                }, t)];
+                                    }(a.request)
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return y(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return t(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1VipServersIdPermissionsPatch = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1VipServersIdPermissionsPatch = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1VipServersIdPermissionsPatchRaw(e, r)];
+                                return [4, this.v1VipServersIdPermissionsPatchRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1VipServersIdSubscriptionPatchRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1VipServersIdSubscriptionPatchRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.id || void 0 === e.id) throw new r.w("id", "Required parameter requestParameters.id was null or undefined when calling v1VipServersIdSubscriptionPatch.");
-                                if (null === e.request || void 0 === e.request) throw new r.w("request", "Required parameter requestParameters.request was null or undefined when calling v1VipServersIdSubscriptionPatch.");
-                                return n = {}, (i = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/vip-servers/{id}/subscription".replace("{".concat("id", "}"), encodeURIComponent(String(e.id))),
+                                if (null === a.id || void 0 === a.id) throw new b.w("id", "Required parameter requestParameters.id was null or undefined when calling v1VipServersIdSubscriptionPatch.");
+                                if (null === a.request || void 0 === a.request) throw new b.w("request", "Required parameter requestParameters.request was null or undefined when calling v1VipServersIdSubscriptionPatch.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/vip-servers/{id}/subscription".replace("{".concat("id", "}"), encodeURIComponent(String(a.id))),
                                     schemaPath: "/v1/vip-servers/{id}/subscription",
                                     method: "PATCH",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            active: e.active,
-                                            price: e.price
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            active: a.active,
+                                            price: a.price
                                         }
-                                    }(e.request)
-                                }, t)];
+                                    }(a.request)
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return g(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return u(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1VipServersIdSubscriptionPatch = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1VipServersIdSubscriptionPatch = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1VipServersIdSubscriptionPatchRaw(e, r)];
+                                return [4, this.v1VipServersIdSubscriptionPatchRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1VipServersIdVoicesettingsPatchRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1VipServersIdVoicesettingsPatchRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.id || void 0 === e.id) throw new r.w("id", "Required parameter requestParameters.id was null or undefined when calling v1VipServersIdVoicesettingsPatch.");
-                                if (null === e.request || void 0 === e.request) throw new r.w("request", "Required parameter requestParameters.request was null or undefined when calling v1VipServersIdVoicesettingsPatch.");
-                                return n = {}, (i = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/vip-servers/{id}/voicesettings".replace("{".concat("id", "}"), encodeURIComponent(String(e.id))),
+                                if (null === a.id || void 0 === a.id) throw new b.w("id", "Required parameter requestParameters.id was null or undefined when calling v1VipServersIdVoicesettingsPatch.");
+                                if (null === a.request || void 0 === a.request) throw new b.w("request", "Required parameter requestParameters.request was null or undefined when calling v1VipServersIdVoicesettingsPatch.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/vip-servers/{id}/voicesettings".replace("{".concat("id", "}"), encodeURIComponent(String(a.id))),
                                     schemaPath: "/v1/vip-servers/{id}/voicesettings",
                                     method: "PATCH",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            enabled: e.enabled
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            enabled: a.enabled
                                         }
-                                    }(e.request)
-                                }, t)];
+                                    }(a.request)
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return P(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return v(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1VipServersIdVoicesettingsPatch = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1VipServersIdVoicesettingsPatch = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1VipServersIdVoicesettingsPatchRaw(e, r)];
+                                return [4, this.v1VipServersIdVoicesettingsPatchRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
             }
-        }(r._), function(e) {
-            function t() {
-                return null !== e && e.apply(this, arguments) || this
+        }(b._), function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return n(t, e), t.prototype.v1GamesUniverseIdUserVotesPatchRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            return d(c, a), c.prototype.v1GamesUniverseIdUserVotesPatchRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdUserVotesPatch.");
-                                if (null === e.requestBody || void 0 === e.requestBody) throw new r.w("requestBody", "Required parameter requestParameters.requestBody was null or undefined when calling v1GamesUniverseIdUserVotesPatch.");
-                                return n = {}, (i = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/games/{universeId}/user-votes".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                                if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdUserVotesPatch.");
+                                if (null === a.requestBody || void 0 === a.requestBody) throw new b.w("requestBody", "Required parameter requestParameters.requestBody was null or undefined when calling v1GamesUniverseIdUserVotesPatch.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/games/{universeId}/user-votes".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                     schemaPath: "/v1/games/{universeId}/user-votes",
                                     method: "PATCH",
-                                    headers: i,
-                                    query: n,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            vote: e.vote
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            vote: a.vote
                                         }
-                                    }(e.requestBody)
-                                }, t)];
+                                    }(a.requestBody)
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a)]
+                                return g = f.sent(), [2, new b.H(g)]
                         }
                     })
                 })
-            }, t.prototype.v1GamesUniverseIdUserVotesPatch = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesUniverseIdUserVotesPatch = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesUniverseIdUserVotesPatchRaw(e, r)];
+                                return [4, this.v1GamesUniverseIdUserVotesPatchRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1GamesUniverseIdVotesGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1GamesUniverseIdVotesGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdVotesGet.");
-                                return n = {}, i = {}, [4, this.request({
-                                    path: "/v1/games/{universeId}/votes".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                                if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdVotesGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/games/{universeId}/votes".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                     schemaPath: "/v1/games/{universeId}/votes",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return p(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return n(a)
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1GamesUniverseIdVotesGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesUniverseIdVotesGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesUniverseIdVotesGetRaw(e, r)];
+                                return [4, this.v1GamesUniverseIdVotesGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1GamesUniverseIdVotesUserGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1GamesUniverseIdVotesUserGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeId || void 0 === e.universeId) throw new r.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdVotesUserGet.");
-                                return n = {}, i = {}, [4, this.request({
-                                    path: "/v1/games/{universeId}/votes/user".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                                if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling v1GamesUniverseIdVotesUserGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/games/{universeId}/votes/user".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                     schemaPath: "/v1/games/{universeId}/votes/user",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return null == e ? e : {
-                                        canVote: (0, r.u)(e, "canVote") ? e.canVote : void 0,
-                                        userVote: (0, r.u)(e, "userVote") ? e.userVote : void 0,
-                                        reasonForNotVoteable: (0, r.u)(e, "reasonForNotVoteable") ? e.reasonForNotVoteable : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        canVote: (0, b.u)(a, "canVote") ? a.canVote : void 0,
+                                        userVote: (0, b.u)(a, "userVote") ? a.userVote : void 0,
+                                        reasonForNotVoteable: (0, b.u)(a, "reasonForNotVoteable") ? a.reasonForNotVoteable : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1GamesUniverseIdVotesUserGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesUniverseIdVotesUserGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesUniverseIdVotesUserGetRaw(e, r)];
+                                return [4, this.v1GamesUniverseIdVotesUserGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t.prototype.v1GamesVotesGetRaw = function(e, t) {
-                return i(this, void 0, void 0, function() {
-                    var n, i, a;
-                    return s(this, function(s) {
-                        switch (s.label) {
+            }, c.prototype.v1GamesVotesGetRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.universeIds || void 0 === e.universeIds) throw new r.w("universeIds", "Required parameter requestParameters.universeIds was null or undefined when calling v1GamesVotesGet.");
-                                return n = {}, e.universeIds && (n.universeIds = e.universeIds.join(r.G.csv)), i = {}, [4, this.request({
+                                if (null === a.universeIds || void 0 === a.universeIds) throw new b.w("universeIds", "Required parameter requestParameters.universeIds was null or undefined when calling v1GamesVotesGet.");
+                                return d = {}, a.universeIds && (d.universeIds = a.universeIds.join(b.G.csv)), e = {}, [4, this.request({
                                     path: "/v1/games/votes",
                                     schemaPath: "/v1/games/votes",
                                     method: "GET",
-                                    headers: i,
-                                    query: n
-                                }, t)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return a = s.sent(), [2, new r.H(a, function(e) {
-                                    return null == e ? e : {
-                                        data: (0, r.u)(e, "data") ? e.data.map(p) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        data: (0, b.u)(a, "data") ? a.data.map(n) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1GamesVotesGet = function(e, r) {
-                return i(this, void 0, void 0, function() {
-                    return s(this, function(t) {
-                        switch (t.label) {
+            }, c.prototype.v1GamesVotesGet = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1GamesVotesGetRaw(e, r)];
+                                return [4, this.v1GamesVotesGetRaw(a, b)];
                             case 1:
-                                return [4, t.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, t.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t
-        }(r._));
-    e.s(["o", 0, R, "z", 0, {
+            }, c
+        }(b._));
+    a.s(["O", 0, y, "o", 0, x, "u", 0, z, "z", 0, {
         Facebook: "Facebook",
         Twitter: "Twitter",
         YouTube: "YouTube",
@@ -1449,57 +1449,57 @@
         Discord: "Discord",
         RobloxGroup: "RobloxGroup",
         Amazon: "Amazon"
-    }, "O", 0, b, "u", 0, q], 73927);
-    let S = (0, e.i(272593).f)("games", "bedev1"),
-        T = new R(S),
-        U = new b(S),
-        V = new q(S);
-    e.s(["f", 0, {
-        async getDetails(e) {
-            let r = [];
-            for (let t = 0; t < e.length; t += 50) r.push(e.slice(t, t + 50));
+    }], 73927);
+    let A = (0, a.i(272593).f)("games", "bedev1"),
+        B = new x(A),
+        C = new y(A),
+        D = new z(A);
+    a.s(["f", 0, {
+        async getDetails(a) {
+            let b = [];
+            for (let c = 0; c < a.length; c += 50) b.push(a.slice(c, c + 50));
             return {
-                data: (await Promise.all(r.map(e => T.v1GamesGet({
-                    universeIds: e
-                })))).flatMap(e => {
-                    var r;
-                    return null != (r = e.data) ? r : []
+                data: (await Promise.all(b.map(a => B.v1GamesGet({
+                    universeIds: a
+                })))).flatMap(a => {
+                    var b;
+                    return null != (b = a.data) ? b : []
                 })
             }
         },
-        async getSocialLinks(e) {
-            var r, t, n;
-            let i = await U.v1GamesUniverseIdSocialLinksListGet({
-                universeId: e
+        async getSocialLinks(a) {
+            var b, c, d;
+            let e = await C.v1GamesUniverseIdSocialLinksListGet({
+                universeId: a
             });
             return {
-                ...i,
-                socialLinksVerificationStatus: Number(null != (r = i.socialLinksVerificationStatus) ? r : 0),
-                data: null != (t = null == (n = i.data) ? void 0 : n.filter(e => ![e.id, e.title, e.type, e.url].includes(void 0)).map(e => ({
-                    linkId: e.id,
-                    title: e.title,
-                    url: e.url,
-                    linkType: e.type
-                }))) ? t : []
+                ...e,
+                socialLinksVerificationStatus: Number(null != (b = e.socialLinksVerificationStatus) ? b : 0),
+                data: null != (c = null == (d = e.data) ? void 0 : d.filter(a => ![a.id, a.title, a.type, a.url].includes(void 0)).map(a => ({
+                    linkId: a.id,
+                    title: a.title,
+                    url: a.url,
+                    linkType: a.type
+                }))) ? c : []
             }
         },
-        getGameMedia: e => T.v1GamesUniverseIdMediaGet({
-            universeId: e
+        getGameMedia: a => B.v1GamesUniverseIdMediaGet({
+            universeId: a
         }),
-        multigetPlaceDetails: e => T.v1GamesMultigetPlaceDetailsGet({
-            placeIds: e
+        multigetPlaceDetails: a => B.v1GamesMultigetPlaceDetailsGet({
+            placeIds: a
         }),
-        multigetGameVotes: e => V.v1GamesVotesGet({
-            universeIds: e
+        multigetGameVotes: a => D.v1GamesVotesGet({
+            universeIds: a
         }),
-        getGameRecommendations: (e, r) => T.v1GamesRecommendationsGameUniverseIdGet({
-            universeId: e,
-            paginationKey: null != r ? r : "",
+        getGameRecommendations: (a, b) => B.v1GamesRecommendationsGameUniverseIdGet({
+            universeId: a,
+            paginationKey: null != b ? b : "",
             maxRows: 18,
             isTruncatedResultsEnabled: !1
         })
     }], 392782)
 }]);
 
-//# debugId=1dc182da-8c62-2128-01ad-b9ab7e619390
-//# sourceMappingURL=35w-t3htxxocy.js.map
+//# debugId=2c607d75-e6ea-5eab-31f5-7236497a3e59
+//# sourceMappingURL=3288q5rep8p-i.js.map

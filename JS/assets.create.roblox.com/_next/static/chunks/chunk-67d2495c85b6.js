@@ -3,1279 +3,1274 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "40c23a25-47ba-6375-1e41-edc6e4c0290a")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "7541f5ff-d88a-da69-e2df-0b605ef96b5f")
     } catch (e) {}
 }();
-(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 80338, e => {
+(() => {
     "use strict";
-    var t = e.i(415858),
-        n = function(e, t) {
-            return (n = Object.setPrototypeOf || ({
-                __proto__: []
-            }) instanceof Array && function(e, t) {
-                e.__proto__ = t
-            } || function(e, t) {
-                for (var n in t) Object.prototype.hasOwnProperty.call(t, n) && (e[n] = t[n])
-            })(e, t)
-        };
+    (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 80338, a => {
+        var b = a.i(415858),
+            c = function(a, b) {
+                return (c = Object.setPrototypeOf || ({
+                    __proto__: []
+                }) instanceof Array && function(a, b) {
+                    a.__proto__ = b
+                } || function(a, b) {
+                    for (var c in b) Object.prototype.hasOwnProperty.call(b, c) && (a[c] = b[c])
+                })(a, b)
+            };
 
-    function i(e, t, n, i) {
-        return new(n || (n = Promise))(function(r, s) {
-            function o(e) {
-                try {
-                    u(i.next(e))
-                } catch (e) {
-                    s(e)
+        function d(a, b, c, d) {
+            return new(c || (c = Promise))(function(e, f) {
+                function g(a) {
+                    try {
+                        i(d.next(a))
+                    } catch (a) {
+                        f(a)
+                    }
                 }
-            }
 
-            function a(e) {
-                try {
-                    u(i.throw(e))
-                } catch (e) {
-                    s(e)
+                function h(a) {
+                    try {
+                        i(d.throw(a))
+                    } catch (a) {
+                        f(a)
+                    }
                 }
-            }
 
-            function u(e) {
-                var t;
-                e.done ? r(e.value) : ((t = e.value) instanceof n ? t : new n(function(e) {
-                    e(t)
-                })).then(o, a)
-            }
-            u((i = i.apply(e, t || [])).next())
-        })
-    }
+                function i(a) {
+                    var b;
+                    a.done ? e(a.value) : ((b = a.value) instanceof c ? b : new c(function(a) {
+                        a(b)
+                    })).then(g, h)
+                }
+                i((d = d.apply(a, b || [])).next())
+            })
+        }
 
-    function r(e, t) {
-        var n, i, r, s = {
-                label: 0,
-                sent: function() {
-                    if (1 & r[0]) throw r[1];
-                    return r[1]
+        function e(a, b) {
+            var c, d, e, f = {
+                    label: 0,
+                    sent: function() {
+                        if (1 & e[0]) throw e[1];
+                        return e[1]
+                    },
+                    trys: [],
+                    ops: []
                 },
-                trys: [],
-                ops: []
-            },
-            o = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-        return o.next = a(0), o.throw = a(1), o.return = a(2), "function" == typeof Symbol && (o[Symbol.iterator] = function() {
-            return this
-        }), o;
+                g = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+            return g.next = h(0), g.throw = h(1), g.return = h(2), "function" == typeof Symbol && (g[Symbol.iterator] = function() {
+                return this
+            }), g;
 
-        function a(a) {
-            return function(u) {
-                var c = [a, u];
-                if (n) throw TypeError("Generator is already executing.");
-                for (; o && (o = 0, c[0] && (s = 0)), s;) try {
-                    if (n = 1, i && (r = 2 & c[0] ? i.return : c[0] ? i.throw || ((r = i.return) && r.call(i), 0) : i.next) && !(r = r.call(i, c[1])).done) return r;
-                    switch (i = 0, r && (c = [2 & c[0], r.value]), c[0]) {
-                        case 0:
-                        case 1:
-                            r = c;
-                            break;
-                        case 4:
-                            return s.label++, {
-                                value: c[1],
-                                done: !1
-                            };
-                        case 5:
-                            s.label++, i = c[1], c = [0];
-                            continue;
-                        case 7:
-                            c = s.ops.pop(), s.trys.pop();
-                            continue;
-                        default:
-                            if (!(r = (r = s.trys).length > 0 && r[r.length - 1]) && (6 === c[0] || 2 === c[0])) {
-                                s = 0;
+            function h(h) {
+                return function(i) {
+                    var j = [h, i];
+                    if (c) throw TypeError("Generator is already executing.");
+                    for (; g && (g = 0, j[0] && (f = 0)), f;) try {
+                        if (c = 1, d && (e = 2 & j[0] ? d.return : j[0] ? d.throw || ((e = d.return) && e.call(d), 0) : d.next) && !(e = e.call(d, j[1])).done) return e;
+                        switch (d = 0, e && (j = [2 & j[0], e.value]), j[0]) {
+                            case 0:
+                            case 1:
+                                e = j;
+                                break;
+                            case 4:
+                                return f.label++, {
+                                    value: j[1],
+                                    done: !1
+                                };
+                            case 5:
+                                f.label++, d = j[1], j = [0];
+                                continue;
+                            case 7:
+                                j = f.ops.pop(), f.trys.pop();
+                                continue;
+                            default:
+                                if (!(e = (e = f.trys).length > 0 && e[e.length - 1]) && (6 === j[0] || 2 === j[0])) {
+                                    f = 0;
+                                    continue
+                                }
+                                if (3 === j[0] && (!e || j[1] > e[0] && j[1] < e[3])) {
+                                    f.label = j[1];
+                                    break
+                                }
+                                if (6 === j[0] && f.label < e[1]) {
+                                    f.label = e[1], e = j;
+                                    break
+                                }
+                                if (e && f.label < e[2]) {
+                                    f.label = e[2], f.ops.push(j);
+                                    break
+                                }
+                                e[2] && f.ops.pop(), f.trys.pop();
                                 continue
-                            }
-                            if (3 === c[0] && (!r || c[1] > r[0] && c[1] < r[3])) {
-                                s.label = c[1];
-                                break
-                            }
-                            if (6 === c[0] && s.label < r[1]) {
-                                s.label = r[1], r = c;
-                                break
-                            }
-                            if (r && s.label < r[2]) {
-                                s.label = r[2], s.ops.push(c);
-                                break
-                            }
-                            r[2] && s.ops.pop(), s.trys.pop();
-                            continue
+                        }
+                        j = b.call(a, f)
+                    } catch (a) {
+                        j = [6, a], d = 0
+                    } finally {
+                        c = e = 0
                     }
-                    c = t.call(e, s)
-                } catch (e) {
-                    c = [6, e], i = 0
-                } finally {
-                    n = r = 0
-                }
-                if (5 & c[0]) throw c[1];
-                return {
-                    value: c[0] ? c[1] : void 0,
-                    done: !0
+                    if (5 & j[0]) throw j[1];
+                    return {
+                        value: j[0] ? j[1] : void 0,
+                        done: !0
+                    }
                 }
             }
         }
-    }
-    "function" == typeof SuppressedError && SuppressedError;
+        "function" == typeof SuppressedError && SuppressedError;
 
-    function s(e) {
-        var n;
-        return null == (n = e) ? n : {
-            notificationChannel: (0, t.u)(n, "notificationChannel") ? n.notificationChannel : void 0,
-            status: (0, t.u)(n, "status") ? n.status : void 0
-        }
-    }
-
-    function o(e) {
-        if (void 0 !== e) return null === e ? null : {
-            notificationChannel: e.notificationChannel,
-            status: e.status
-        }
-    }
-
-    function a(e) {
-        var n;
-        return null == (n = e) ? n : {
-            notificationType: (0, t.u)(n, "notificationType") ? n.notificationType : void 0,
-            status: (0, t.u)(n, "status") ? n.status : void 0,
-            localizedNotificationTypeName: (0, t.u)(n, "localizedNotificationTypeName") ? n.localizedNotificationTypeName : void 0,
-            localizedNotificationTypeDescription: (0, t.u)(n, "localizedNotificationTypeDescription") ? n.localizedNotificationTypeDescription : void 0,
-            notificationChannelPreferences: (0, t.u)(n, "notificationChannelPreferences") ? n.notificationChannelPreferences.map(s) : void 0
-        }
-    }
-
-    function u(e) {
-        if (void 0 !== e) return null === e ? null : {
-            notificationType: e.notificationType,
-            status: e.status,
-            localizedNotificationTypeName: e.localizedNotificationTypeName,
-            localizedNotificationTypeDescription: e.localizedNotificationTypeDescription,
-            notificationChannelPreferences: void 0 === e.notificationChannelPreferences ? void 0 : e.notificationChannelPreferences.map(o)
-        }
-    }
-
-    function c(e) {
-        var n;
-        return null == (n = e) ? n : {
-            notificationCategoryName: (0, t.u)(n, "notificationCategoryName") ? n.notificationCategoryName : void 0,
-            localizedNotificationCategoryName: (0, t.u)(n, "localizedNotificationCategoryName") ? n.localizedNotificationCategoryName : void 0,
-            notifications: (0, t.u)(n, "notifications") ? n.notifications.map(a) : void 0
-        }
-    }
-
-    function l(e) {
-        var n;
-        return null == (n = e) ? n : {
-            settingType: (0, t.u)(n, "settingType") ? n.settingType : void 0,
-            settingValue: (0, t.u)(n, "settingValue") ? n.settingValue : void 0
-        }
-    }
-
-    function d(e, n) {
-        var i, r;
-        return null == e ? e : {
-            emailSettings: (0, t.u)(e, "emailSettings") ? null == (i = e.emailSettings) ? i : {
-                disableAllEmails: (0, t.u)(i, "disableAllEmails") ? i.disableAllEmails : void 0,
-                notifyJobApplication: (0, t.u)(i, "notifyJobApplication") ? i.notifyJobApplication : void 0,
-                notifyApplicantRescinded: (0, t.u)(i, "notifyApplicantRescinded") ? i.notifyApplicantRescinded : void 0,
-                notifyNewMessage: (0, t.u)(i, "notifyNewMessage") ? i.notifyNewMessage : void 0,
-                notifyApplicationStatus: (0, t.u)(i, "notifyApplicationStatus") ? i.notifyApplicationStatus : void 0,
-                notifyInviteToJob: (0, t.u)(i, "notifyInviteToJob") ? i.notifyInviteToJob : void 0
-            } : void 0,
-            privacySettings: (0, t.u)(e, "privacySettings") ? null == (r = e.privacySettings) ? r : {
-                talentHubRestrictions: (0, t.u)(r, "talentHubRestrictions") ? r.talentHubRestrictions : void 0
-            } : void 0
-        }
-    }
-    var p = function(e) {
-        function s() {
-            return null !== e && e.apply(this, arguments) || this
-        }
-        return function(e, t) {
-            if ("function" != typeof t && null !== t) throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
-
-            function i() {
-                this.constructor = e
+        function f(a) {
+            var c;
+            return null == (c = a) ? c : {
+                notificationChannel: (0, b.u)(c, "notificationChannel") ? c.notificationChannel : void 0,
+                status: (0, b.u)(c, "status") ? c.status : void 0
             }
-            n(e, t), e.prototype = null === t ? Object.create(t) : (i.prototype = t.prototype, new i)
-        }(s, e), s.prototype.v1NotificationsSettingsPatchRaw = function(e, n) {
-            return i(this, void 0, void 0, function() {
-                var i, s, o;
-                return r(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            return i = {}, (s = {})["Content-Type"] = "application/json", [4, this.request({
-                                path: "/v1/notifications/settings",
-                                schemaPath: "/v1/notifications/settings",
-                                method: "PATCH",
-                                headers: s,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        userId: e.userId,
-                                        notificationsSettings: void 0 === e.notificationsSettings ? void 0 : e.notificationsSettings.map(u)
-                                    }
-                                }(e.v1NotificationsSettingsPatchRequest)
-                            }, n)];
-                        case 1:
-                            return o = r.sent(), [2, new t.H(o)]
-                    }
-                })
-            })
-        }, s.prototype.v1NotificationsSettingsPatch = function() {
-            return i(this, arguments, void 0, function(e, t) {
-                return void 0 === e && (e = {}), r(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v1NotificationsSettingsPatchRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, s.prototype.v1NotificationsSettingsPostRaw = function(e, n) {
-            return i(this, void 0, void 0, function() {
-                var i, s, o;
-                return r(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            return i = {}, (s = {})["Content-Type"] = "application/json", [4, this.request({
-                                path: "/v1/notifications/settings",
-                                schemaPath: "/v1/notifications/settings",
-                                method: "POST",
-                                headers: s,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        userId: e.userId,
-                                        notificationChannels: e.notificationChannels
-                                    }
-                                }(e.v1NotificationsSettingsPostRequest)
-                            }, n)];
-                        case 1:
-                            return o = r.sent(), [2, new t.H(o, function(e) {
-                                return null == e ? e : {
-                                    categories: (0, t.u)(e, "categories") ? e.categories.map(c) : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, s.prototype.v1NotificationsSettingsPost = function() {
-            return i(this, arguments, void 0, function(e, t) {
-                return void 0 === e && (e = {}), r(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v1NotificationsSettingsPostRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, s.prototype.v1NotificationsUnsubscribePostRaw = function(e, n) {
-            return i(this, void 0, void 0, function() {
-                var i, s, o;
-                return r(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            return i = {}, (s = {})["Content-Type"] = "application/json", [4, this.request({
-                                path: "/v1/notifications/unsubscribe",
-                                schemaPath: "/v1/notifications/unsubscribe",
-                                method: "POST",
-                                headers: s,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        userId: e.userId,
-                                        hash: e.hash,
-                                        choice: e.choice,
-                                        notificationType: e.notificationType
-                                    }
-                                }(e.v1NotificationsUnsubscribePostRequest)
-                            }, n)];
-                        case 1:
-                            return o = r.sent(), [2, new t.H(o)]
-                    }
-                })
-            })
-        }, s.prototype.v1NotificationsUnsubscribePost = function() {
-            return i(this, arguments, void 0, function(e, t) {
-                return void 0 === e && (e = {}), r(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v1NotificationsUnsubscribePostRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, s.prototype.v1NotificationsValidatePostRaw = function(e, n) {
-            return i(this, void 0, void 0, function() {
-                var i, s, o;
-                return r(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            return i = {}, (s = {})["Content-Type"] = "application/json", [4, this.request({
-                                path: "/v1/notifications/validate",
-                                schemaPath: "/v1/notifications/validate",
-                                method: "POST",
-                                headers: s,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        userId: e.userId,
-                                        hash: e.hash,
-                                        notificationType: e.notificationType
-                                    }
-                                }(e.v1NotificationsValidatePostRequest)
-                            }, n)];
-                        case 1:
-                            return o = r.sent(), [2, new t.H(o)]
-                    }
-                })
-            })
-        }, s.prototype.v1NotificationsValidatePost = function() {
-            return i(this, arguments, void 0, function(e, t) {
-                return void 0 === e && (e = {}), r(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v1NotificationsValidatePostRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, s.prototype.v1SettingsPatchRaw = function(e, n) {
-            return i(this, void 0, void 0, function() {
-                var i, s, o;
-                return r(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            return i = {}, (s = {})["Content-Type"] = "application/json", [4, this.request({
-                                path: "/v1/settings",
-                                schemaPath: "/v1/settings",
-                                method: "PATCH",
-                                headers: s,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        userId: e.userId,
-                                        settingsType: e.settingsType,
-                                        talentHubSettings: function(e) {
-                                            if (void 0 !== e) return null === e ? null : {
-                                                emailSettings: function(e) {
-                                                    if (void 0 !== e) return null === e ? null : {
-                                                        disableAllEmails: e.disableAllEmails,
-                                                        notifyJobApplication: e.notifyJobApplication,
-                                                        notifyApplicantRescinded: e.notifyApplicantRescinded,
-                                                        notifyNewMessage: e.notifyNewMessage,
-                                                        notifyApplicationStatus: e.notifyApplicationStatus,
-                                                        notifyInviteToJob: e.notifyInviteToJob
-                                                    }
-                                                }(e.emailSettings),
-                                                privacySettings: function(e) {
-                                                    if (void 0 !== e) return null === e ? null : {
-                                                        talentHubRestrictions: e.talentHubRestrictions
-                                                    }
-                                                }(e.privacySettings)
-                                            }
-                                        }(e.talentHubSettings)
-                                    }
-                                }(e.updateCreatorSettingsByUserIdAndSettingsTypeRequest)
-                            }, n)];
-                        case 1:
-                            return o = r.sent(), [2, new t.H(o, function(e) {
-                                return null == e ? e : {
-                                    userId: (0, t.u)(e, "userId") ? e.userId : void 0,
-                                    settingsType: (0, t.u)(e, "settingsType") ? e.settingsType : void 0,
-                                    talentHubSettings: (0, t.u)(e, "talentHubSettings") ? d(e.talentHubSettings) : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, s.prototype.v1SettingsPatch = function() {
-            return i(this, arguments, void 0, function(e, t) {
-                return void 0 === e && (e = {}), r(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v1SettingsPatchRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, s.prototype.v1SettingsPostRaw = function(e, n) {
-            return i(this, void 0, void 0, function() {
-                var i, s, o;
-                return r(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            return i = {}, (s = {})["Content-Type"] = "application/json", [4, this.request({
-                                path: "/v1/settings",
-                                schemaPath: "/v1/settings",
-                                method: "POST",
-                                headers: s,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        userId: e.userId,
-                                        settingsType: e.settingsType
-                                    }
-                                }(e.getOrCreateCreatorSettingsByUserIdAndSettingsTypeRequest)
-                            }, n)];
-                        case 1:
-                            return o = r.sent(), [2, new t.H(o, function(e) {
-                                return null == e ? e : {
-                                    userId: (0, t.u)(e, "userId") ? e.userId : void 0,
-                                    settingsType: (0, t.u)(e, "settingsType") ? e.settingsType : void 0,
-                                    isCreated: (0, t.u)(e, "isCreated") ? e.isCreated : void 0,
-                                    talentHubSettings: (0, t.u)(e, "talentHubSettings") ? d(e.talentHubSettings) : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, s.prototype.v1SettingsPost = function() {
-            return i(this, arguments, void 0, function(e, t) {
-                return void 0 === e && (e = {}), r(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v1SettingsPostRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, s.prototype.v1SettingsUserIdUserIdSettingsTypeSettingsTypeDeleteRaw = function(e, n) {
-            return i(this, void 0, void 0, function() {
-                var i, s, o;
-                return r(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            if (null === e.userId || void 0 === e.userId) throw new t.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1SettingsUserIdUserIdSettingsTypeSettingsTypeDelete.");
-                            if (null === e.settingsType || void 0 === e.settingsType) throw new t.w("settingsType", "Required parameter requestParameters.settingsType was null or undefined when calling v1SettingsUserIdUserIdSettingsTypeSettingsTypeDelete.");
-                            return i = {}, s = {}, [4, this.request({
-                                path: "/v1/settings/user_id/{userId}/settings_type/{settingsType}".replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))).replace("{".concat("settingsType", "}"), encodeURIComponent(String(e.settingsType))),
-                                schemaPath: "/v1/settings/user_id/{userId}/settings_type/{settingsType}",
-                                method: "DELETE",
-                                headers: s,
-                                query: i
-                            }, n)];
-                        case 1:
-                            return o = r.sent(), [2, new t.H(o, function(e) {
-                                return null == e ? e : {
-                                    isSuccess: (0, t.u)(e, "isSuccess") ? e.isSuccess : void 0,
-                                    settingsType: (0, t.u)(e, "settingsType") ? e.settingsType : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, s.prototype.v1SettingsUserIdUserIdSettingsTypeSettingsTypeDelete = function(e, t) {
-            return i(this, void 0, void 0, function() {
-                return r(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v1SettingsUserIdUserIdSettingsTypeSettingsTypeDeleteRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, s.prototype.v1UnsubscribeUnsubscribePostRaw = function(e, n) {
-            return i(this, void 0, void 0, function() {
-                var i, s, o;
-                return r(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            return i = {}, (s = {})["Content-Type"] = "application/json", [4, this.request({
-                                path: "/v1/unsubscribe/unsubscribe",
-                                schemaPath: "/v1/unsubscribe/unsubscribe",
-                                method: "POST",
-                                headers: s,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        userId: e.userId,
-                                        hash: e.hash,
-                                        unsubscribeType: e.unsubscribeType
-                                    }
-                                }(e.v1UnsubscribeUnsubscribePostRequest)
-                            }, n)];
-                        case 1:
-                            return o = r.sent(), [2, new t.H(o, function(e) {
-                                return null == e ? e : {
-                                    isSuccess: (0, t.u)(e, "isSuccess") ? e.isSuccess : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, s.prototype.v1UnsubscribeUnsubscribePost = function() {
-            return i(this, arguments, void 0, function(e, t) {
-                return void 0 === e && (e = {}), r(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v1UnsubscribeUnsubscribePostRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, s.prototype.v1UnsubscribeValidatePostRaw = function(e, n) {
-            return i(this, void 0, void 0, function() {
-                var i, s, o;
-                return r(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            return i = {}, (s = {})["Content-Type"] = "application/json", [4, this.request({
-                                path: "/v1/unsubscribe/validate",
-                                schemaPath: "/v1/unsubscribe/validate",
-                                method: "POST",
-                                headers: s,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        userId: e.userId,
-                                        hash: e.hash,
-                                        unsubscribeType: e.unsubscribeType
-                                    }
-                                }(e.v1UnsubscribeValidatePostRequest)
-                            }, n)];
-                        case 1:
-                            return o = r.sent(), [2, new t.H(o, function(e) {
-                                return null == e ? e : {
-                                    isValid: (0, t.u)(e, "isValid") ? e.isValid : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, s.prototype.v1UnsubscribeValidatePost = function() {
-            return i(this, arguments, void 0, function(e, t) {
-                return void 0 === e && (e = {}), r(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v1UnsubscribeValidatePostRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, s.prototype.v2SettingsUserUserIdGetRaw = function(e, n) {
-            return i(this, void 0, void 0, function() {
-                var i, s, o;
-                return r(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            if (null === e.userId || void 0 === e.userId) throw new t.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v2SettingsUserUserIdGet.");
-                            return i = {}, void 0 !== e.maxPageSize && (i.maxPageSize = e.maxPageSize), void 0 !== e.pageToken && (i.pageToken = e.pageToken), s = {}, [4, this.request({
-                                path: "/v2/settings/user/{userId}".replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
-                                schemaPath: "/v2/settings/user/{userId}",
-                                method: "GET",
-                                headers: s,
-                                query: i
-                            }, n)];
-                        case 1:
-                            return o = r.sent(), [2, new t.H(o, function(e) {
-                                return null == e ? e : {
-                                    userId: (0, t.u)(e, "userId") ? e.userId : void 0,
-                                    settings: (0, t.u)(e, "settings") ? e.settings.map(l) : void 0,
-                                    nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, s.prototype.v2SettingsUserUserIdGet = function(e, t) {
-            return i(this, void 0, void 0, function() {
-                return r(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsUserUserIdGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, s.prototype.v2SettingsUserUserIdSettingSettingTypeGetRaw = function(e, n) {
-            return i(this, void 0, void 0, function() {
-                var i, s, o;
-                return r(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            if (null === e.userId || void 0 === e.userId) throw new t.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v2SettingsUserUserIdSettingSettingTypeGet.");
-                            if (null === e.settingType || void 0 === e.settingType) throw new t.w("settingType", "Required parameter requestParameters.settingType was null or undefined when calling v2SettingsUserUserIdSettingSettingTypeGet.");
-                            return i = {}, s = {}, [4, this.request({
-                                path: "/v2/settings/user/{userId}/setting/{settingType}".replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))).replace("{".concat("settingType", "}"), encodeURIComponent(String(e.settingType))),
-                                schemaPath: "/v2/settings/user/{userId}/setting/{settingType}",
-                                method: "GET",
-                                headers: s,
-                                query: i
-                            }, n)];
-                        case 1:
-                            return o = r.sent(), [2, new t.H(o, function(e) {
-                                return null == e ? e : {
-                                    userId: (0, t.u)(e, "userId") ? e.userId : void 0,
-                                    settingType: (0, t.u)(e, "settingType") ? e.settingType : void 0,
-                                    settingValue: (0, t.u)(e, "settingValue") ? e.settingValue : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, s.prototype.v2SettingsUserUserIdSettingSettingTypeGet = function(e, t) {
-            return i(this, void 0, void 0, function() {
-                return r(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsUserUserIdSettingSettingTypeGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, s.prototype.v2SettingsUserUserIdSettingSettingTypePatchRaw = function(e, n) {
-            return i(this, void 0, void 0, function() {
-                var i, s, o;
-                return r(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            if (null === e.userId || void 0 === e.userId) throw new t.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v2SettingsUserUserIdSettingSettingTypePatch.");
-                            if (null === e.settingType || void 0 === e.settingType) throw new t.w("settingType", "Required parameter requestParameters.settingType was null or undefined when calling v2SettingsUserUserIdSettingSettingTypePatch.");
-                            return i = {}, (s = {})["Content-Type"] = "application/json", [4, this.request({
-                                path: "/v2/settings/user/{userId}/setting/{settingType}".replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))).replace("{".concat("settingType", "}"), encodeURIComponent(String(e.settingType))),
-                                schemaPath: "/v2/settings/user/{userId}/setting/{settingType}",
-                                method: "PATCH",
-                                headers: s,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        userId: e.userId,
-                                        settingType: e.settingType,
-                                        settingValue: e.settingValue
-                                    }
-                                }(e.updateOrCreateGenericCreatorSettingsByUserIdAndSettingTypeRequest)
-                            }, n)];
-                        case 1:
-                            return o = r.sent(), [2, new t.H(o, function(e) {
-                                return null == e ? e : {
-                                    userId: (0, t.u)(e, "userId") ? e.userId : void 0,
-                                    settingType: (0, t.u)(e, "settingType") ? e.settingType : void 0,
-                                    settingValue: (0, t.u)(e, "settingValue") ? e.settingValue : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, s.prototype.v2SettingsUserUserIdSettingSettingTypePatch = function(e, t) {
-            return i(this, void 0, void 0, function() {
-                return r(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsUserUserIdSettingSettingTypePatchRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, s
-    }(t._);
-    e.s(["P", 0, p, "I", 0, {
-        Invalid: "GENERIC_CREATOR_SETTING_TYPE_INVALID",
-        Theme: "GENERIC_CREATOR_SETTING_TYPE_THEME",
-        HomeHomepageUpsell: "GENERIC_CREATOR_SETTING_TYPE_HOME_HOMEPAGE_UPSELL",
-        HomeStudioDocumentationUpsell: "GENERIC_CREATOR_SETTING_TYPE_HOME_STUDIO_DOCUMENTATION_UPSELL",
-        HomeShowTour: "GENERIC_CREATOR_SETTING_TYPE_HOME_SHOW_TOUR",
-        DataSharingDefaults: "GENERIC_CREATOR_SETTING_TYPE_DATA_SHARING_DEFAULTS",
-        ShowMinimumSpecBanner: "GENERIC_CREATOR_SETTING_TYPE_SHOW_MINIMUM_SPEC_BANNER",
-        HubHomeLastViewedDate: "GENERIC_CREATOR_SETTING_TYPE_HUB_HOME_LAST_VIEWED_DATE",
-        CoursesTakeSurveyBanner: "GENERIC_CREATOR_SETTING_TYPE_COURSES_TAKE_SURVEY_BANNER",
-        CoursesExploreCoursesBanner: "GENERIC_CREATOR_SETTING_TYPE_COURSES_EXPLORE_COURSES_BANNER",
-        HomeAgeVerificationUpsell: "GENERIC_CREATOR_SETTING_TYPE_HOME_AGE_VERIFICATION_UPSELL",
-        NotificationsM2Tooltip: "GENERIC_CREATOR_SETTING_TYPE_NOTIFICATIONS_M2_TOOLTIP",
-        GroupUnifiedAcknowledgement: "GENERIC_CREATOR_SETTING_TYPE_GROUP_UNIFIED_ACKNOWLEDGEMENT",
-        CreatorHubNavPin: "GENERIC_CREATOR_SETTING_TYPE_CREATOR_HUB_NAV_PIN",
-        PlayerSupportTranslateAll: "GENERIC_CREATOR_SETTING_TYPE_PLAYER_SUPPORT_TRANSLATE_ALL"
-    }, "S", 0, {
-        Invalid: "NOTIFICATION_PREFERENCE_STATUS_INVALID",
-        All: "NOTIFICATION_PREFERENCE_STATUS_ALL",
-        Personalized: "NOTIFICATION_PREFERENCE_STATUS_PERSONALIZED",
-        None: "NOTIFICATION_PREFERENCE_STATUS_NONE"
-    }, "t", 0, {
-        Invalid: "UNSUBSCRIBE_CHOICE_INVALID",
-        One: "UNSUBSCRIBE_CHOICE_ONE",
-        All: "UNSUBSCRIBE_CHOICE_ALL"
-    }])
-}, 628520, e => {
-    "use strict";
-    let t = e.i(643766).createContext({});
-    e.s(["D", 0, t])
-}, 246481, 693985, e => {
-    "use strict";
-    var t = e.i(225226),
-        n = e.i(643766),
-        i = e.i(231543),
-        r = e.i(130933),
-        s = e.i(433659),
-        o = e.i(179183),
-        a = e.i(365434),
-        u = e.i(677484),
-        c = e.i(628520),
-        l = e.i(657698),
-        d = e.i(785517),
-        p = e.i(379044),
-        f = e.i(364294),
-        v = e.i(274438),
-        h = e.i(268953),
-        g = e.i(144796),
-        y = e.i(347419);
+        }
 
-    function T(e) {
-        return (0, s.g)("MuiDialog", e)
-    }
-    var S = (0, u.g)("MuiDialog", ["root", "scrollPaper", "scrollBody", "container", "paper", "paperScrollPaper", "paperScrollBody", "paperWidthFalse", "paperWidthXs", "paperWidthSm", "paperWidthMd", "paperWidthLg", "paperWidthXl", "paperFullWidth", "paperFullScreen"]);
-    let m = ["aria-describedby", "aria-labelledby", "BackdropComponent", "BackdropProps", "children", "className", "disableEscapeKeyDown", "fullScreen", "fullWidth", "maxWidth", "onBackdropClick", "onClick", "onClose", "open", "PaperComponent", "PaperProps", "scroll", "TransitionComponent", "transitionDuration", "TransitionProps"],
-        b = (0, a.s)(p.M, {
-            name: "MuiDialog",
-            slot: "Backdrop",
-            overrides: (e, t) => t.backdrop
-        })({
-            zIndex: -1
-        }),
-        I = (0, a.s)(f.M, {
-            name: "MuiDialog",
-            slot: "Root",
-            overridesResolver: (e, t) => t.root
-        })({
-            "@media print": {
-                position: "absolute !important"
+        function g(a) {
+            if (void 0 !== a) return null === a ? null : {
+                notificationChannel: a.notificationChannel,
+                status: a.status
             }
-        }),
-        w = (0, a.s)("div", {
-            name: "MuiDialog",
-            slot: "Container",
-            overridesResolver: (e, t) => {
-                let {
-                    ownerState: n
-                } = e;
-                return [t.container, t["scroll".concat((0, s.a)(n.scroll))]]
+        }
+
+        function h(a) {
+            var c;
+            return null == (c = a) ? c : {
+                notificationType: (0, b.u)(c, "notificationType") ? c.notificationType : void 0,
+                status: (0, b.u)(c, "status") ? c.status : void 0,
+                localizedNotificationTypeName: (0, b.u)(c, "localizedNotificationTypeName") ? c.localizedNotificationTypeName : void 0,
+                localizedNotificationTypeDescription: (0, b.u)(c, "localizedNotificationTypeDescription") ? c.localizedNotificationTypeDescription : void 0,
+                notificationChannelPreferences: (0, b.u)(c, "notificationChannelPreferences") ? c.notificationChannelPreferences.map(f) : void 0
             }
-        })(e => {
-            let {
-                ownerState: t
-            } = e;
-            return (0, o._)({
-                height: "100%",
+        }
+
+        function i(a) {
+            if (void 0 !== a) return null === a ? null : {
+                notificationType: a.notificationType,
+                status: a.status,
+                localizedNotificationTypeName: a.localizedNotificationTypeName,
+                localizedNotificationTypeDescription: a.localizedNotificationTypeDescription,
+                notificationChannelPreferences: void 0 === a.notificationChannelPreferences ? void 0 : a.notificationChannelPreferences.map(g)
+            }
+        }
+
+        function j(a) {
+            var c;
+            return null == (c = a) ? c : {
+                notificationCategoryName: (0, b.u)(c, "notificationCategoryName") ? c.notificationCategoryName : void 0,
+                localizedNotificationCategoryName: (0, b.u)(c, "localizedNotificationCategoryName") ? c.localizedNotificationCategoryName : void 0,
+                notifications: (0, b.u)(c, "notifications") ? c.notifications.map(h) : void 0
+            }
+        }
+
+        function k(a) {
+            var c;
+            return null == (c = a) ? c : {
+                settingType: (0, b.u)(c, "settingType") ? c.settingType : void 0,
+                settingValue: (0, b.u)(c, "settingValue") ? c.settingValue : void 0
+            }
+        }
+
+        function l(a, c) {
+            var d, e;
+            return null == a ? a : {
+                emailSettings: (0, b.u)(a, "emailSettings") ? null == (d = a.emailSettings) ? d : {
+                    disableAllEmails: (0, b.u)(d, "disableAllEmails") ? d.disableAllEmails : void 0,
+                    notifyJobApplication: (0, b.u)(d, "notifyJobApplication") ? d.notifyJobApplication : void 0,
+                    notifyApplicantRescinded: (0, b.u)(d, "notifyApplicantRescinded") ? d.notifyApplicantRescinded : void 0,
+                    notifyNewMessage: (0, b.u)(d, "notifyNewMessage") ? d.notifyNewMessage : void 0,
+                    notifyApplicationStatus: (0, b.u)(d, "notifyApplicationStatus") ? d.notifyApplicationStatus : void 0,
+                    notifyInviteToJob: (0, b.u)(d, "notifyInviteToJob") ? d.notifyInviteToJob : void 0
+                } : void 0,
+                privacySettings: (0, b.u)(a, "privacySettings") ? null == (e = a.privacySettings) ? e : {
+                    talentHubRestrictions: (0, b.u)(e, "talentHubRestrictions") ? e.talentHubRestrictions : void 0
+                } : void 0
+            }
+        }
+        var m = function(a) {
+            function f() {
+                return null !== a && a.apply(this, arguments) || this
+            }
+            return function(a, b) {
+                if ("function" != typeof b && null !== b) throw TypeError("Class extends value " + String(b) + " is not a constructor or null");
+
+                function d() {
+                    this.constructor = a
+                }
+                c(a, b), a.prototype = null === b ? Object.create(b) : (d.prototype = b.prototype, new d)
+            }(f, a), f.prototype.v1NotificationsSettingsPatchRaw = function(a, c) {
+                return d(this, void 0, void 0, function() {
+                    var d, f, g;
+                    return e(this, function(e) {
+                        switch (e.label) {
+                            case 0:
+                                return d = {}, (f = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/notifications/settings",
+                                    schemaPath: "/v1/notifications/settings",
+                                    method: "PATCH",
+                                    headers: f,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            userId: a.userId,
+                                            notificationsSettings: void 0 === a.notificationsSettings ? void 0 : a.notificationsSettings.map(i)
+                                        }
+                                    }(a.v1NotificationsSettingsPatchRequest)
+                                }, c)];
+                            case 1:
+                                return g = e.sent(), [2, new b.H(g)]
+                        }
+                    })
+                })
+            }, f.prototype.v1NotificationsSettingsPatch = function() {
+                return d(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), e(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v1NotificationsSettingsPatchRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, f.prototype.v1NotificationsSettingsPostRaw = function(a, c) {
+                return d(this, void 0, void 0, function() {
+                    var d, f, g;
+                    return e(this, function(e) {
+                        switch (e.label) {
+                            case 0:
+                                return d = {}, (f = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/notifications/settings",
+                                    schemaPath: "/v1/notifications/settings",
+                                    method: "POST",
+                                    headers: f,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            userId: a.userId,
+                                            notificationChannels: a.notificationChannels
+                                        }
+                                    }(a.v1NotificationsSettingsPostRequest)
+                                }, c)];
+                            case 1:
+                                return g = e.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        categories: (0, b.u)(a, "categories") ? a.categories.map(j) : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, f.prototype.v1NotificationsSettingsPost = function() {
+                return d(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), e(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v1NotificationsSettingsPostRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, f.prototype.v1NotificationsUnsubscribePostRaw = function(a, c) {
+                return d(this, void 0, void 0, function() {
+                    var d, f, g;
+                    return e(this, function(e) {
+                        switch (e.label) {
+                            case 0:
+                                return d = {}, (f = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/notifications/unsubscribe",
+                                    schemaPath: "/v1/notifications/unsubscribe",
+                                    method: "POST",
+                                    headers: f,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            userId: a.userId,
+                                            hash: a.hash,
+                                            choice: a.choice,
+                                            notificationType: a.notificationType
+                                        }
+                                    }(a.v1NotificationsUnsubscribePostRequest)
+                                }, c)];
+                            case 1:
+                                return g = e.sent(), [2, new b.H(g)]
+                        }
+                    })
+                })
+            }, f.prototype.v1NotificationsUnsubscribePost = function() {
+                return d(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), e(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v1NotificationsUnsubscribePostRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, f.prototype.v1NotificationsValidatePostRaw = function(a, c) {
+                return d(this, void 0, void 0, function() {
+                    var d, f, g;
+                    return e(this, function(e) {
+                        switch (e.label) {
+                            case 0:
+                                return d = {}, (f = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/notifications/validate",
+                                    schemaPath: "/v1/notifications/validate",
+                                    method: "POST",
+                                    headers: f,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            userId: a.userId,
+                                            hash: a.hash,
+                                            notificationType: a.notificationType
+                                        }
+                                    }(a.v1NotificationsValidatePostRequest)
+                                }, c)];
+                            case 1:
+                                return g = e.sent(), [2, new b.H(g)]
+                        }
+                    })
+                })
+            }, f.prototype.v1NotificationsValidatePost = function() {
+                return d(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), e(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v1NotificationsValidatePostRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, f.prototype.v1SettingsPatchRaw = function(a, c) {
+                return d(this, void 0, void 0, function() {
+                    var d, f, g;
+                    return e(this, function(e) {
+                        switch (e.label) {
+                            case 0:
+                                return d = {}, (f = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/settings",
+                                    schemaPath: "/v1/settings",
+                                    method: "PATCH",
+                                    headers: f,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            userId: a.userId,
+                                            settingsType: a.settingsType,
+                                            talentHubSettings: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    emailSettings: function(a) {
+                                                        if (void 0 !== a) return null === a ? null : {
+                                                            disableAllEmails: a.disableAllEmails,
+                                                            notifyJobApplication: a.notifyJobApplication,
+                                                            notifyApplicantRescinded: a.notifyApplicantRescinded,
+                                                            notifyNewMessage: a.notifyNewMessage,
+                                                            notifyApplicationStatus: a.notifyApplicationStatus,
+                                                            notifyInviteToJob: a.notifyInviteToJob
+                                                        }
+                                                    }(a.emailSettings),
+                                                    privacySettings: function(a) {
+                                                        if (void 0 !== a) return null === a ? null : {
+                                                            talentHubRestrictions: a.talentHubRestrictions
+                                                        }
+                                                    }(a.privacySettings)
+                                                }
+                                            }(a.talentHubSettings)
+                                        }
+                                    }(a.updateCreatorSettingsByUserIdAndSettingsTypeRequest)
+                                }, c)];
+                            case 1:
+                                return g = e.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        userId: (0, b.u)(a, "userId") ? a.userId : void 0,
+                                        settingsType: (0, b.u)(a, "settingsType") ? a.settingsType : void 0,
+                                        talentHubSettings: (0, b.u)(a, "talentHubSettings") ? l(a.talentHubSettings) : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, f.prototype.v1SettingsPatch = function() {
+                return d(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), e(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v1SettingsPatchRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, f.prototype.v1SettingsPostRaw = function(a, c) {
+                return d(this, void 0, void 0, function() {
+                    var d, f, g;
+                    return e(this, function(e) {
+                        switch (e.label) {
+                            case 0:
+                                return d = {}, (f = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/settings",
+                                    schemaPath: "/v1/settings",
+                                    method: "POST",
+                                    headers: f,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            userId: a.userId,
+                                            settingsType: a.settingsType
+                                        }
+                                    }(a.getOrCreateCreatorSettingsByUserIdAndSettingsTypeRequest)
+                                }, c)];
+                            case 1:
+                                return g = e.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        userId: (0, b.u)(a, "userId") ? a.userId : void 0,
+                                        settingsType: (0, b.u)(a, "settingsType") ? a.settingsType : void 0,
+                                        isCreated: (0, b.u)(a, "isCreated") ? a.isCreated : void 0,
+                                        talentHubSettings: (0, b.u)(a, "talentHubSettings") ? l(a.talentHubSettings) : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, f.prototype.v1SettingsPost = function() {
+                return d(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), e(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v1SettingsPostRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, f.prototype.v1SettingsUserIdUserIdSettingsTypeSettingsTypeDeleteRaw = function(a, c) {
+                return d(this, void 0, void 0, function() {
+                    var d, f, g;
+                    return e(this, function(e) {
+                        switch (e.label) {
+                            case 0:
+                                if (null === a.userId || void 0 === a.userId) throw new b.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v1SettingsUserIdUserIdSettingsTypeSettingsTypeDelete.");
+                                if (null === a.settingsType || void 0 === a.settingsType) throw new b.w("settingsType", "Required parameter requestParameters.settingsType was null or undefined when calling v1SettingsUserIdUserIdSettingsTypeSettingsTypeDelete.");
+                                return d = {}, f = {}, [4, this.request({
+                                    path: "/v1/settings/user_id/{userId}/settings_type/{settingsType}".replace("{".concat("userId", "}"), encodeURIComponent(String(a.userId))).replace("{".concat("settingsType", "}"), encodeURIComponent(String(a.settingsType))),
+                                    schemaPath: "/v1/settings/user_id/{userId}/settings_type/{settingsType}",
+                                    method: "DELETE",
+                                    headers: f,
+                                    query: d
+                                }, c)];
+                            case 1:
+                                return g = e.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        isSuccess: (0, b.u)(a, "isSuccess") ? a.isSuccess : void 0,
+                                        settingsType: (0, b.u)(a, "settingsType") ? a.settingsType : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, f.prototype.v1SettingsUserIdUserIdSettingsTypeSettingsTypeDelete = function(a, b) {
+                return d(this, void 0, void 0, function() {
+                    return e(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v1SettingsUserIdUserIdSettingsTypeSettingsTypeDeleteRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, f.prototype.v1UnsubscribeUnsubscribePostRaw = function(a, c) {
+                return d(this, void 0, void 0, function() {
+                    var d, f, g;
+                    return e(this, function(e) {
+                        switch (e.label) {
+                            case 0:
+                                return d = {}, (f = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/unsubscribe/unsubscribe",
+                                    schemaPath: "/v1/unsubscribe/unsubscribe",
+                                    method: "POST",
+                                    headers: f,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            userId: a.userId,
+                                            hash: a.hash,
+                                            unsubscribeType: a.unsubscribeType
+                                        }
+                                    }(a.v1UnsubscribeUnsubscribePostRequest)
+                                }, c)];
+                            case 1:
+                                return g = e.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        isSuccess: (0, b.u)(a, "isSuccess") ? a.isSuccess : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, f.prototype.v1UnsubscribeUnsubscribePost = function() {
+                return d(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), e(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v1UnsubscribeUnsubscribePostRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, f.prototype.v1UnsubscribeValidatePostRaw = function(a, c) {
+                return d(this, void 0, void 0, function() {
+                    var d, f, g;
+                    return e(this, function(e) {
+                        switch (e.label) {
+                            case 0:
+                                return d = {}, (f = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/unsubscribe/validate",
+                                    schemaPath: "/v1/unsubscribe/validate",
+                                    method: "POST",
+                                    headers: f,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            userId: a.userId,
+                                            hash: a.hash,
+                                            unsubscribeType: a.unsubscribeType
+                                        }
+                                    }(a.v1UnsubscribeValidatePostRequest)
+                                }, c)];
+                            case 1:
+                                return g = e.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        isValid: (0, b.u)(a, "isValid") ? a.isValid : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, f.prototype.v1UnsubscribeValidatePost = function() {
+                return d(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), e(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v1UnsubscribeValidatePostRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, f.prototype.v2SettingsUserUserIdGetRaw = function(a, c) {
+                return d(this, void 0, void 0, function() {
+                    var d, f, g;
+                    return e(this, function(e) {
+                        switch (e.label) {
+                            case 0:
+                                if (null === a.userId || void 0 === a.userId) throw new b.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v2SettingsUserUserIdGet.");
+                                return d = {}, void 0 !== a.maxPageSize && (d.maxPageSize = a.maxPageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), f = {}, [4, this.request({
+                                    path: "/v2/settings/user/{userId}".replace("{".concat("userId", "}"), encodeURIComponent(String(a.userId))),
+                                    schemaPath: "/v2/settings/user/{userId}",
+                                    method: "GET",
+                                    headers: f,
+                                    query: d
+                                }, c)];
+                            case 1:
+                                return g = e.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        userId: (0, b.u)(a, "userId") ? a.userId : void 0,
+                                        settings: (0, b.u)(a, "settings") ? a.settings.map(k) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, f.prototype.v2SettingsUserUserIdGet = function(a, b) {
+                return d(this, void 0, void 0, function() {
+                    return e(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsUserUserIdGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, f.prototype.v2SettingsUserUserIdSettingSettingTypeGetRaw = function(a, c) {
+                return d(this, void 0, void 0, function() {
+                    var d, f, g;
+                    return e(this, function(e) {
+                        switch (e.label) {
+                            case 0:
+                                if (null === a.userId || void 0 === a.userId) throw new b.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v2SettingsUserUserIdSettingSettingTypeGet.");
+                                if (null === a.settingType || void 0 === a.settingType) throw new b.w("settingType", "Required parameter requestParameters.settingType was null or undefined when calling v2SettingsUserUserIdSettingSettingTypeGet.");
+                                return d = {}, f = {}, [4, this.request({
+                                    path: "/v2/settings/user/{userId}/setting/{settingType}".replace("{".concat("userId", "}"), encodeURIComponent(String(a.userId))).replace("{".concat("settingType", "}"), encodeURIComponent(String(a.settingType))),
+                                    schemaPath: "/v2/settings/user/{userId}/setting/{settingType}",
+                                    method: "GET",
+                                    headers: f,
+                                    query: d
+                                }, c)];
+                            case 1:
+                                return g = e.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        userId: (0, b.u)(a, "userId") ? a.userId : void 0,
+                                        settingType: (0, b.u)(a, "settingType") ? a.settingType : void 0,
+                                        settingValue: (0, b.u)(a, "settingValue") ? a.settingValue : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, f.prototype.v2SettingsUserUserIdSettingSettingTypeGet = function(a, b) {
+                return d(this, void 0, void 0, function() {
+                    return e(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsUserUserIdSettingSettingTypeGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, f.prototype.v2SettingsUserUserIdSettingSettingTypePatchRaw = function(a, c) {
+                return d(this, void 0, void 0, function() {
+                    var d, f, g;
+                    return e(this, function(e) {
+                        switch (e.label) {
+                            case 0:
+                                if (null === a.userId || void 0 === a.userId) throw new b.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v2SettingsUserUserIdSettingSettingTypePatch.");
+                                if (null === a.settingType || void 0 === a.settingType) throw new b.w("settingType", "Required parameter requestParameters.settingType was null or undefined when calling v2SettingsUserUserIdSettingSettingTypePatch.");
+                                return d = {}, (f = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v2/settings/user/{userId}/setting/{settingType}".replace("{".concat("userId", "}"), encodeURIComponent(String(a.userId))).replace("{".concat("settingType", "}"), encodeURIComponent(String(a.settingType))),
+                                    schemaPath: "/v2/settings/user/{userId}/setting/{settingType}",
+                                    method: "PATCH",
+                                    headers: f,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            userId: a.userId,
+                                            settingType: a.settingType,
+                                            settingValue: a.settingValue
+                                        }
+                                    }(a.updateOrCreateGenericCreatorSettingsByUserIdAndSettingTypeRequest)
+                                }, c)];
+                            case 1:
+                                return g = e.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        userId: (0, b.u)(a, "userId") ? a.userId : void 0,
+                                        settingType: (0, b.u)(a, "settingType") ? a.settingType : void 0,
+                                        settingValue: (0, b.u)(a, "settingValue") ? a.settingValue : void 0
+                                    }
+                                })]
+                        }
+                    })
+                })
+            }, f.prototype.v2SettingsUserUserIdSettingSettingTypePatch = function(a, b) {
+                return d(this, void 0, void 0, function() {
+                    return e(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsUserUserIdSettingSettingTypePatchRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, f
+        }(b._);
+        a.s(["I", 0, {
+            Invalid: "GENERIC_CREATOR_SETTING_TYPE_INVALID",
+            Theme: "GENERIC_CREATOR_SETTING_TYPE_THEME",
+            HomeHomepageUpsell: "GENERIC_CREATOR_SETTING_TYPE_HOME_HOMEPAGE_UPSELL",
+            HomeStudioDocumentationUpsell: "GENERIC_CREATOR_SETTING_TYPE_HOME_STUDIO_DOCUMENTATION_UPSELL",
+            HomeShowTour: "GENERIC_CREATOR_SETTING_TYPE_HOME_SHOW_TOUR",
+            DataSharingDefaults: "GENERIC_CREATOR_SETTING_TYPE_DATA_SHARING_DEFAULTS",
+            ShowMinimumSpecBanner: "GENERIC_CREATOR_SETTING_TYPE_SHOW_MINIMUM_SPEC_BANNER",
+            HubHomeLastViewedDate: "GENERIC_CREATOR_SETTING_TYPE_HUB_HOME_LAST_VIEWED_DATE",
+            CoursesTakeSurveyBanner: "GENERIC_CREATOR_SETTING_TYPE_COURSES_TAKE_SURVEY_BANNER",
+            CoursesExploreCoursesBanner: "GENERIC_CREATOR_SETTING_TYPE_COURSES_EXPLORE_COURSES_BANNER",
+            HomeAgeVerificationUpsell: "GENERIC_CREATOR_SETTING_TYPE_HOME_AGE_VERIFICATION_UPSELL",
+            NotificationsM2Tooltip: "GENERIC_CREATOR_SETTING_TYPE_NOTIFICATIONS_M2_TOOLTIP",
+            GroupUnifiedAcknowledgement: "GENERIC_CREATOR_SETTING_TYPE_GROUP_UNIFIED_ACKNOWLEDGEMENT",
+            CreatorHubNavPin: "GENERIC_CREATOR_SETTING_TYPE_CREATOR_HUB_NAV_PIN",
+            PlayerSupportTranslateAll: "GENERIC_CREATOR_SETTING_TYPE_PLAYER_SUPPORT_TRANSLATE_ALL"
+        }, "P", 0, m, "S", 0, {
+            Invalid: "NOTIFICATION_PREFERENCE_STATUS_INVALID",
+            All: "NOTIFICATION_PREFERENCE_STATUS_ALL",
+            Personalized: "NOTIFICATION_PREFERENCE_STATUS_PERSONALIZED",
+            None: "NOTIFICATION_PREFERENCE_STATUS_NONE"
+        }, "t", 0, {
+            Invalid: "UNSUBSCRIBE_CHOICE_INVALID",
+            One: "UNSUBSCRIBE_CHOICE_ONE",
+            All: "UNSUBSCRIBE_CHOICE_ALL"
+        }])
+    }, 628520, a => {
+        let b = a.i(643766).createContext({});
+        a.s(["D", 0, b])
+    }, 246481, 693985, a => {
+        var b = a.i(225226),
+            c = a.i(643766),
+            d = a.i(231543),
+            e = a.i(130933),
+            f = a.i(433659),
+            g = a.i(179183),
+            h = a.i(365434),
+            i = a.i(677484),
+            j = a.i(628520),
+            k = a.i(657698),
+            l = a.i(785517),
+            m = a.i(379044),
+            n = a.i(364294),
+            o = a.i(274438),
+            p = a.i(268953),
+            q = a.i(144796),
+            r = a.i(347419);
+
+        function s(a) {
+            return (0, f.g)("MuiDialog", a)
+        }
+        var t = (0, i.g)("MuiDialog", ["root", "scrollPaper", "scrollBody", "container", "paper", "paperScrollPaper", "paperScrollBody", "paperWidthFalse", "paperWidthXs", "paperWidthSm", "paperWidthMd", "paperWidthLg", "paperWidthXl", "paperFullWidth", "paperFullScreen"]);
+        let u = ["aria-describedby", "aria-labelledby", "BackdropComponent", "BackdropProps", "children", "className", "disableEscapeKeyDown", "fullScreen", "fullWidth", "maxWidth", "onBackdropClick", "onClick", "onClose", "open", "PaperComponent", "PaperProps", "scroll", "TransitionComponent", "transitionDuration", "TransitionProps"],
+            v = (0, h.s)(m.M, {
+                name: "MuiDialog",
+                slot: "Backdrop",
+                overrides: (a, b) => b.backdrop
+            })({
+                zIndex: -1
+            }),
+            w = (0, h.s)(n.M, {
+                name: "MuiDialog",
+                slot: "Root",
+                overridesResolver: (a, b) => b.root
+            })({
                 "@media print": {
-                    height: "auto"
-                },
-                outline: 0
-            }, "paper" === t.scroll && {
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center"
-            }, "body" === t.scroll && {
-                overflowY: "auto",
-                overflowX: "hidden",
-                textAlign: "center",
-                "&::after": {
-                    content: '""',
+                    position: "absolute !important"
+                }
+            }),
+            x = (0, h.s)("div", {
+                name: "MuiDialog",
+                slot: "Container",
+                overridesResolver: (a, b) => {
+                    let {
+                        ownerState: c
+                    } = a;
+                    return [b.container, b["scroll".concat((0, f.a)(c.scroll))]]
+                }
+            })(a => {
+                let {
+                    ownerState: b
+                } = a;
+                return (0, g._)({
+                    height: "100%",
+                    "@media print": {
+                        height: "auto"
+                    },
+                    outline: 0
+                }, "paper" === b.scroll && {
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center"
+                }, "body" === b.scroll && {
+                    overflowY: "auto",
+                    overflowX: "hidden",
+                    textAlign: "center",
+                    "&::after": {
+                        content: '""',
+                        display: "inline-block",
+                        verticalAlign: "middle",
+                        height: "100%",
+                        width: "0"
+                    }
+                })
+            }),
+            y = (0, h.s)(o.M, {
+                name: "MuiDialog",
+                slot: "Paper",
+                overridesResolver: (a, b) => {
+                    let {
+                        ownerState: c
+                    } = a;
+                    return [b.paper, b["scrollPaper".concat((0, f.a)(c.scroll))], b["paperWidth".concat((0, f.a)(String(c.maxWidth)))], c.fullWidth && b.paperFullWidth, c.fullScreen && b.paperFullScreen]
+                }
+            })(a => {
+                let {
+                    theme: b,
+                    ownerState: c
+                } = a;
+                return (0, g._)({
+                    margin: 32,
+                    position: "relative",
+                    overflowY: "auto",
+                    "@media print": {
+                        overflowY: "visible",
+                        boxShadow: "none"
+                    }
+                }, "paper" === c.scroll && {
+                    display: "flex",
+                    flexDirection: "column",
+                    maxHeight: "calc(100% - 64px)"
+                }, "body" === c.scroll && {
                     display: "inline-block",
                     verticalAlign: "middle",
-                    height: "100%",
-                    width: "0"
-                }
-            })
-        }),
-        E = (0, a.s)(v.M, {
-            name: "MuiDialog",
-            slot: "Paper",
-            overridesResolver: (e, t) => {
-                let {
-                    ownerState: n
-                } = e;
-                return [t.paper, t["scrollPaper".concat((0, s.a)(n.scroll))], t["paperWidth".concat((0, s.a)(String(n.maxWidth)))], n.fullWidth && t.paperFullWidth, n.fullScreen && t.paperFullScreen]
-            }
-        })(e => {
-            let {
-                theme: t,
-                ownerState: n
-            } = e;
-            return (0, o._)({
-                margin: 32,
-                position: "relative",
-                overflowY: "auto",
-                "@media print": {
-                    overflowY: "visible",
-                    boxShadow: "none"
-                }
-            }, "paper" === n.scroll && {
-                display: "flex",
-                flexDirection: "column",
-                maxHeight: "calc(100% - 64px)"
-            }, "body" === n.scroll && {
-                display: "inline-block",
-                verticalAlign: "middle",
-                textAlign: "left"
-            }, !n.maxWidth && {
-                maxWidth: "calc(100% - 64px)"
-            }, "xs" === n.maxWidth && {
-                maxWidth: "px" === t.breakpoints.unit ? Math.max(t.breakpoints.values.xs, 444) : "max(".concat(t.breakpoints.values.xs).concat(t.breakpoints.unit, ", 444px)"),
-                ["&.".concat(S.paperScrollBody)]: {
-                    [t.breakpoints.down(Math.max(t.breakpoints.values.xs, 444) + 64)]: {
-                        maxWidth: "calc(100% - 64px)"
-                    }
-                }
-            }, n.maxWidth && "xs" !== n.maxWidth && {
-                maxWidth: "".concat(t.breakpoints.values[n.maxWidth]).concat(t.breakpoints.unit),
-                ["&.".concat(S.paperScrollBody)]: {
-                    [t.breakpoints.down(t.breakpoints.values[n.maxWidth] + 64)]: {
-                        maxWidth: "calc(100% - 64px)"
-                    }
-                }
-            }, n.fullWidth && {
-                width: "calc(100% - 64px)"
-            }, n.fullScreen && {
-                margin: 0,
-                width: "100%",
-                maxWidth: "100%",
-                height: "100%",
-                maxHeight: "none",
-                borderRadius: 0,
-                ["&.".concat(S.paperScrollBody)]: {
-                    margin: 0,
-                    maxWidth: "100%"
-                }
-            })
-        }),
-        R = n.forwardRef(function(e, t) {
-            let i = (0, h.u)({
-                    props: e,
-                    name: "MuiDialog"
-                }),
-                r = (0, l.u)(),
-                u = {
-                    enter: r.transitions.duration.enteringScreen,
-                    exit: r.transitions.duration.leavingScreen
-                },
-                {
-                    "aria-describedby": p,
-                    "aria-labelledby": f,
-                    BackdropComponent: S,
-                    BackdropProps: R,
-                    children: _,
-                    className: N,
-                    disableEscapeKeyDown: P = !1,
-                    fullScreen: C = !1,
-                    fullWidth: U = !1,
-                    maxWidth: A = "sm",
-                    onBackdropClick: x,
-                    onClick: O,
-                    onClose: k,
-                    open: D,
-                    PaperComponent: H = v.M,
-                    PaperProps: G = {},
-                    scroll: q = "paper",
-                    TransitionComponent: W = y.F,
-                    transitionDuration: M = u,
-                    TransitionProps: B
-                } = i,
-                V = (0, s._)(i, m),
-                L = (0, o._)({}, i, {
-                    disableEscapeKeyDown: P,
-                    fullScreen: C,
-                    fullWidth: U,
-                    maxWidth: A,
-                    scroll: q
-                }),
-                F = (e => {
-                    let {
-                        classes: t,
-                        scroll: n,
-                        maxWidth: i,
-                        fullWidth: r,
-                        fullScreen: o
-                    } = e, u = {
-                        root: ["root"],
-                        container: ["container", "scroll".concat((0, s.a)(n))],
-                        paper: ["paper", "paperScroll".concat((0, s.a)(n)), "paperWidth".concat((0, s.a)(String(i))), r && "paperFullWidth", o && "paperFullScreen"]
-                    };
-                    return (0, a.a)(u, T, t)
-                })(L),
-                j = n.useRef(),
-                Y = (0, g.u)(f),
-                z = n.useMemo(() => ({
-                    titleId: Y
-                }), [Y]);
-            return (0, d.jsx)(I, (0, o._)({
-                className: (0, a.c)(F.root, N),
-                closeAfterTransition: !0,
-                components: {
-                    Backdrop: b
-                },
-                componentsProps: {
-                    backdrop: (0, o._)({
-                        transitionDuration: M,
-                        as: S
-                    }, R)
-                },
-                disableEscapeKeyDown: P,
-                onClose: k,
-                open: D,
-                ref: t,
-                onClick: e => {
-                    O && O(e), j.current && (j.current = null, x && x(e), k && k(e, "backdropClick"))
-                },
-                ownerState: L
-            }, V, {
-                children: (0, d.jsx)(W, (0, o._)({
-                    appear: !0,
-                    in: D,
-                    timeout: M,
-                    role: "presentation"
-                }, B, {
-                    children: (0, d.jsx)(w, {
-                        className: (0, a.c)(F.container),
-                        onMouseDown: e => {
-                            j.current = e.target === e.currentTarget
-                        },
-                        ownerState: L,
-                        children: (0, d.jsx)(E, (0, o._)({
-                            as: H,
-                            elevation: 24,
-                            role: "dialog",
-                            "aria-describedby": p,
-                            "aria-labelledby": Y
-                        }, G, {
-                            className: (0, a.c)(F.paper, G.className),
-                            ownerState: L,
-                            children: (0, d.jsx)(c.D.Provider, {
-                                value: z,
-                                children: _
-                            })
-                        }))
-                    })
-                }))
-            }))
-        });
-    e.s(["M", 0, R, "d", 0, S], 693985), e.i(860663);
-    var _ = (0, i.f)({
-            name: "Dialog"
-        })(function(e) {
-            return {
-                paper: (0, t._)({
-                    boxShadow: e.elevation.overlay,
-                    backgroundColor: e.palette.surface[300]
-                }, e.border.radius.large),
-                xsmallBreakpointWidthOverride: {}
-            }
-        }),
-        N = (0, n.forwardRef)(function(e, i) {
-            var s = e.classes,
-                o = e.children;
-            e.fullScreen;
-            var a = e.className,
-                u = e.maxWidth,
-                c = (0, t.a)(e, ["classes", "children", "fullScreen", "className", "maxWidth"]),
-                l = _(void 0, {
-                    props: {
-                        classes: (0, r.f)(s, a)
-                    }
-                });
-            return n.default.createElement(R, (0, t._)({}, c, {
-                fullScreen: !1,
-                classes: l.classes,
-                maxWidth: "XSmall" === u ? "Small" : u,
-                ref: i
-            }), o)
-        });
-    e.s(["f", 0, N], 246481)
-}, 148792, e => {
-    "use strict";
-    var t = e.i(246481);
-    e.s(["f", () => t.f])
-}, 973649, 197240, 272164, e => {
-    "use strict";
-    var t = e.i(225226),
-        n = e.i(643766),
-        i = e.i(231543),
-        r = e.i(130933),
-        s = e.i(433659),
-        o = e.i(179183),
-        a = e.i(365434),
-        u = e.i(677484),
-        c = (0, u.g)("MuiDialogTitle", ["root"]);
-    e.s(["d", 0, c, "g", 0, function(e) {
-        return (0, s.g)("MuiDialogTitle", e)
-    }], 197240);
-    var l = e.i(785517),
-        d = e.i(268953);
-
-    function p(e) {
-        return (0, s.g)("MuiDialogContent", e)
-    }
-    var f = (0, u.g)("MuiDialogContent", ["root", "dividers"]);
-    let v = ["className", "dividers"],
-        h = (0, a.s)("div", {
-            name: "MuiDialogContent",
-            slot: "Root",
-            overridesResolver: (e, t) => {
-                let {
-                    ownerState: n
-                } = e;
-                return [t.root, n.dividers && t.dividers]
-            }
-        })(e => {
-            let {
-                theme: t,
-                ownerState: n
-            } = e;
-            return (0, o._)({
-                flex: "1 1 auto",
-                WebkitOverflowScrolling: "touch",
-                overflowY: "auto",
-                padding: "20px 24px"
-            }, n.dividers ? {
-                padding: "16px 24px",
-                borderTop: "1px solid ".concat((t.vars || t).palette.divider),
-                borderBottom: "1px solid ".concat((t.vars || t).palette.divider)
-            } : {
-                [".".concat(c.root, " + &")]: {
-                    paddingTop: 0
-                }
-            })
-        }),
-        g = n.forwardRef(function(e, t) {
-            let n = (0, d.u)({
-                    props: e,
-                    name: "MuiDialogContent"
-                }),
-                {
-                    className: i,
-                    dividers: r = !1
-                } = n,
-                u = (0, s._)(n, v),
-                c = (0, o._)({}, n, {
-                    dividers: r
-                }),
-                f = (e => {
-                    let {
-                        classes: t,
-                        dividers: n
-                    } = e;
-                    return (0, a.a)({
-                        root: ["root", n && "dividers"]
-                    }, p, t)
-                })(c);
-            return (0, l.jsx)(h, (0, o._)({
-                className: (0, a.c)(f.root, i),
-                ownerState: c,
-                ref: t
-            }, u))
-        });
-    e.s(["D", 0, g, "d", 0, f], 272164);
-    var y = (0, i.f)({
-            name: "DialogContent"
-        })({
-            root: {
-                paddingLeft: 20,
-                paddingRight: 20,
-                paddingBottom: 12
-            },
-            dividers: {
-                margin: "0 24px",
-                padding: "16px 0"
-            }
-        }),
-        T = (0, n.forwardRef)(function(e, i) {
-            var s = e.classes,
-                o = e.children,
-                a = e.className,
-                u = (0, t.a)(e, ["classes", "children", "className"]),
-                c = y(void 0, {
-                    props: {
-                        classes: (0, r.f)(s, a)
-                    }
-                });
-            return n.default.createElement(g, (0, t._)({}, u, {
-                classes: c.classes,
-                ref: i
-            }), o)
-        });
-    e.s(["f", 0, T], 973649)
-}, 8994, e => {
-    "use strict";
-    var t = e.i(973649);
-    e.s(["f", () => t.f])
-}, 898012, e => {
-    "use strict";
-    var t = e.i(179183),
-        n = e.i(433659),
-        i = e.i(219155),
-        r = e.i(611785);
-    let s = ["className", "elementType", "ownerState", "externalForwardedProps", "getSlotOwnerState", "internalForwardedProps"],
-        o = ["component", "slots", "slotProps"],
-        a = ["component"];
-    e.s(["u", 0, function(e, u) {
-        let {
-            className: c,
-            elementType: l,
-            ownerState: d,
-            externalForwardedProps: p,
-            getSlotOwnerState: f,
-            internalForwardedProps: v
-        } = u, h = (0, n._)(u, s), {
-            component: g,
-            slots: y = {
-                [e]: void 0
-            },
-            slotProps: T = {
-                [e]: void 0
-            }
-        } = p, S = (0, n._)(p, o), m = y[e] || l, b = (0, i.r)(T[e], d), I = (0, i.m)((0, t._)({
-            className: c
-        }, h, {
-            externalForwardedProps: "root" === e ? S : void 0,
-            externalSlotProps: b
-        })), {
-            props: {
-                component: w
-            },
-            internalRef: E
-        } = I, R = (0, n._)(I.props, a), _ = (0, r.u)(E, null == b ? void 0 : b.ref, u.ref), N = f ? f(R) : {}, P = (0, t._)({}, d, N), C = "root" === e ? w || g : w, U = (0, i.a)(m, (0, t._)({}, "root" === e && !g && !y[e] && v, "root" !== e && !y[e] && v, R, C && {
-            as: C
-        }, {
-            ref: _
-        }), P);
-        return Object.keys(N).forEach(e => {
-            delete U[e]
-        }), [m, U]
-    }])
-}, 533414, e => {
-    "use strict";
-    var t = e.i(643766);
-    let n = t.useLayoutEffect,
-        i = (e, i) => (r, s) => {
-            var o;
-            let a, u = (0, t.useRef)(s),
-                c = (0, t.useCallback)(() => {
-                    try {
-                        let t = e().getItem(r);
-                        return t ? JSON.parse(t) : u.current
-                    } catch (e) {
-                        return console.warn("Error reading backingStorage (eventName: ".concat(i, ") key “").concat(r, "”:"), e), u.current
-                    }
-                }, [r]),
-                [l, d] = (0, t.useState)(() => c());
-            (0, t.useEffect)(() => {
-                d(c)
-            }, [c]);
-            let p = (o = t => {
-                try {
-                    let n = t instanceof Function ? t(l) : t,
-                        s = JSON.stringify(n),
-                        o = e().getItem(r);
-                    s !== o && (e().setItem(r, s), d(n), window.dispatchEvent(new CustomEvent(i, {
-                        detail: {
-                            key: r,
-                            newValue: n
+                    textAlign: "left"
+                }, !c.maxWidth && {
+                    maxWidth: "calc(100% - 64px)"
+                }, "xs" === c.maxWidth && {
+                    maxWidth: "px" === b.breakpoints.unit ? Math.max(b.breakpoints.values.xs, 444) : "max(".concat(b.breakpoints.values.xs).concat(b.breakpoints.unit, ", 444px)"),
+                    ["&.".concat(t.paperScrollBody)]: {
+                        [b.breakpoints.down(Math.max(b.breakpoints.values.xs, 444) + 64)]: {
+                            maxWidth: "calc(100% - 64px)"
                         }
-                    })))
-                } catch (e) {
-                    console.warn("Error setting backingStorage (eventName: ".concat(i, ") key “").concat(r, "”:"), e)
-                }
-            }, a = (0, t.useRef)(() => {
-                throw Error("Cannot call an event callback while rendering")
-            }), n(() => {
-                a.current = o
-            }, [o]), (0, t.useCallback)(function() {
-                for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                return a.current(...t)
-            }, [a]));
-            return (0, t.useEffect)(() => {
-                let t = e => {
-                        let {
-                            key: t,
-                            newValue: n
-                        } = e.detail;
-                        t === r && d(n)
+                    }
+                }, c.maxWidth && "xs" !== c.maxWidth && {
+                    maxWidth: "".concat(b.breakpoints.values[c.maxWidth]).concat(b.breakpoints.unit),
+                    ["&.".concat(t.paperScrollBody)]: {
+                        [b.breakpoints.down(b.breakpoints.values[c.maxWidth] + 64)]: {
+                            maxWidth: "calc(100% - 64px)"
+                        }
+                    }
+                }, c.fullWidth && {
+                    width: "calc(100% - 64px)"
+                }, c.fullScreen && {
+                    margin: 0,
+                    width: "100%",
+                    maxWidth: "100%",
+                    height: "100%",
+                    maxHeight: "none",
+                    borderRadius: 0,
+                    ["&.".concat(t.paperScrollBody)]: {
+                        margin: 0,
+                        maxWidth: "100%"
+                    }
+                })
+            }),
+            z = c.forwardRef(function(a, b) {
+                let d = (0, p.u)({
+                        props: a,
+                        name: "MuiDialog"
+                    }),
+                    e = (0, k.u)(),
+                    i = {
+                        enter: e.transitions.duration.enteringScreen,
+                        exit: e.transitions.duration.leavingScreen
                     },
-                    n = t => {
+                    {
+                        "aria-describedby": m,
+                        "aria-labelledby": n,
+                        BackdropComponent: t,
+                        BackdropProps: z,
+                        children: A,
+                        className: B,
+                        disableEscapeKeyDown: C = !1,
+                        fullScreen: D = !1,
+                        fullWidth: E = !1,
+                        maxWidth: F = "sm",
+                        onBackdropClick: G,
+                        onClick: H,
+                        onClose: I,
+                        open: J,
+                        PaperComponent: K = o.M,
+                        PaperProps: L = {},
+                        scroll: M = "paper",
+                        TransitionComponent: N = r.F,
+                        transitionDuration: O = i,
+                        TransitionProps: P
+                    } = d,
+                    Q = (0, f._)(d, u),
+                    R = (0, g._)({}, d, {
+                        disableEscapeKeyDown: C,
+                        fullScreen: D,
+                        fullWidth: E,
+                        maxWidth: F,
+                        scroll: M
+                    }),
+                    S = (a => {
                         let {
-                            key: n,
-                            newValue: i
-                        } = t;
-                        t.storageArea === e() && n === r && d(JSON.parse(i))
-                    };
-                return window.addEventListener("storage", n), window.addEventListener(i, t), () => {
-                    window.removeEventListener("storage", n), window.removeEventListener(i, t)
+                            classes: b,
+                            scroll: c,
+                            maxWidth: d,
+                            fullWidth: e,
+                            fullScreen: g
+                        } = a, i = {
+                            root: ["root"],
+                            container: ["container", "scroll".concat((0, f.a)(c))],
+                            paper: ["paper", "paperScroll".concat((0, f.a)(c)), "paperWidth".concat((0, f.a)(String(d))), e && "paperFullWidth", g && "paperFullScreen"]
+                        };
+                        return (0, h.a)(i, s, b)
+                    })(R),
+                    T = c.useRef(),
+                    U = (0, q.u)(n),
+                    V = c.useMemo(() => ({
+                        titleId: U
+                    }), [U]);
+                return (0, l.jsx)(w, (0, g._)({
+                    className: (0, h.c)(S.root, B),
+                    closeAfterTransition: !0,
+                    components: {
+                        Backdrop: v
+                    },
+                    componentsProps: {
+                        backdrop: (0, g._)({
+                            transitionDuration: O,
+                            as: t
+                        }, z)
+                    },
+                    disableEscapeKeyDown: C,
+                    onClose: I,
+                    open: J,
+                    ref: b,
+                    onClick: a => {
+                        H && H(a), T.current && (T.current = null, G && G(a), I && I(a, "backdropClick"))
+                    },
+                    ownerState: R
+                }, Q, {
+                    children: (0, l.jsx)(N, (0, g._)({
+                        appear: !0,
+                        in: J,
+                        timeout: O,
+                        role: "presentation"
+                    }, P, {
+                        children: (0, l.jsx)(x, {
+                            className: (0, h.c)(S.container),
+                            onMouseDown: a => {
+                                T.current = a.target === a.currentTarget
+                            },
+                            ownerState: R,
+                            children: (0, l.jsx)(y, (0, g._)({
+                                as: K,
+                                elevation: 24,
+                                role: "dialog",
+                                "aria-describedby": m,
+                                "aria-labelledby": U
+                            }, L, {
+                                className: (0, h.c)(S.paper, L.className),
+                                ownerState: R,
+                                children: (0, l.jsx)(j.D.Provider, {
+                                    value: V,
+                                    children: A
+                                })
+                            }))
+                        })
+                    }))
+                }))
+            });
+        a.s(["M", 0, z, "d", 0, t], 693985), a.i(860663);
+        var A = (0, d.f)({
+                name: "Dialog"
+            })(function(a) {
+                return {
+                    paper: (0, b._)({
+                        boxShadow: a.elevation.overlay,
+                        backgroundColor: a.palette.surface[300]
+                    }, a.border.radius.large),
+                    xsmallBreakpointWidthOverride: {}
                 }
-            }, [r]), [l, p]
-        };
-    e.s(["k", 0, (e, n) => {
-        let [i, r] = (0, t.useState)(e);
-        return (0, t.useEffect)(() => {
-            let t = setTimeout(() => {
-                r(e)
-            }, n);
-            return () => {
-                clearTimeout(t)
-            }
-        }, [e, n]), i
-    }, "y", 0, (e, n) => {
-        let i = (0, t.useRef)(e);
-        (0, t.useEffect)(() => {
-            i.current = e
-        }, [e]), (0, t.useEffect)(() => {
-            if (null === n) return;
-            let e = setInterval(() => i.current(), n);
-            return () => {
-                clearInterval(e)
-            }
-        }, [n])
-    }, "j", 0, (e, t) => i(() => window.localStorage, "local-storage")(e, t), "z", 0, e => {
-        let n = (0, t.useRef)(void 0);
-        return (0, t.useEffect)(() => {
-            n.current = e
-        }, [e]), n.current
-    }, "_", 0, (e, t) => i(() => window.sessionStorage, "session-storage")(e, t), "T", 0, e => {
-        let n = (0, t.useRef)(e);
-        return (0, t.useInsertionEffect)(() => {
-            n.current = e
-        }), (0, t.useCallback)(function() {
-            for (var e = arguments.length, t = Array(e), i = 0; i < e; i++) t[i] = arguments[i];
-            return n.current(...t)
-        }, [])
-    }])
-}]);
+            }),
+            B = (0, c.forwardRef)(function(a, d) {
+                var f = a.classes,
+                    g = a.children;
+                a.fullScreen;
+                var h = a.className,
+                    i = a.maxWidth,
+                    j = (0, b.a)(a, ["classes", "children", "fullScreen", "className", "maxWidth"]),
+                    k = A(void 0, {
+                        props: {
+                            classes: (0, e.f)(f, h)
+                        }
+                    });
+                return c.default.createElement(z, (0, b._)({}, j, {
+                    fullScreen: !1,
+                    classes: k.classes,
+                    maxWidth: "XSmall" === i ? "Small" : i,
+                    ref: d
+                }), g)
+            });
+        a.s(["f", 0, B], 246481)
+    }, 148792, a => {
+        var b = a.i(246481);
+        a.s(["f", () => b.f])
+    }, 973649, 197240, 272164, a => {
+        var b = a.i(225226),
+            c = a.i(643766),
+            d = a.i(231543),
+            e = a.i(130933),
+            f = a.i(433659),
+            g = a.i(179183),
+            h = a.i(365434),
+            i = a.i(677484),
+            j = (0, i.g)("MuiDialogTitle", ["root"]);
+        a.s(["d", 0, j, "g", 0, function(a) {
+            return (0, f.g)("MuiDialogTitle", a)
+        }], 197240);
+        var k = a.i(785517),
+            l = a.i(268953);
 
-//# debugId=40c23a25-47ba-6375-1e41-edc6e4c0290a
-//# sourceMappingURL=2z6zcd1ou3__b.js.map
+        function m(a) {
+            return (0, f.g)("MuiDialogContent", a)
+        }
+        var n = (0, i.g)("MuiDialogContent", ["root", "dividers"]);
+        let o = ["className", "dividers"],
+            p = (0, h.s)("div", {
+                name: "MuiDialogContent",
+                slot: "Root",
+                overridesResolver: (a, b) => {
+                    let {
+                        ownerState: c
+                    } = a;
+                    return [b.root, c.dividers && b.dividers]
+                }
+            })(a => {
+                let {
+                    theme: b,
+                    ownerState: c
+                } = a;
+                return (0, g._)({
+                    flex: "1 1 auto",
+                    WebkitOverflowScrolling: "touch",
+                    overflowY: "auto",
+                    padding: "20px 24px"
+                }, c.dividers ? {
+                    padding: "16px 24px",
+                    borderTop: "1px solid ".concat((b.vars || b).palette.divider),
+                    borderBottom: "1px solid ".concat((b.vars || b).palette.divider)
+                } : {
+                    [".".concat(j.root, " + &")]: {
+                        paddingTop: 0
+                    }
+                })
+            }),
+            q = c.forwardRef(function(a, b) {
+                let c = (0, l.u)({
+                        props: a,
+                        name: "MuiDialogContent"
+                    }),
+                    {
+                        className: d,
+                        dividers: e = !1
+                    } = c,
+                    i = (0, f._)(c, o),
+                    j = (0, g._)({}, c, {
+                        dividers: e
+                    }),
+                    n = (a => {
+                        let {
+                            classes: b,
+                            dividers: c
+                        } = a;
+                        return (0, h.a)({
+                            root: ["root", c && "dividers"]
+                        }, m, b)
+                    })(j);
+                return (0, k.jsx)(p, (0, g._)({
+                    className: (0, h.c)(n.root, d),
+                    ownerState: j,
+                    ref: b
+                }, i))
+            });
+        a.s(["D", 0, q, "d", 0, n], 272164);
+        var r = (0, d.f)({
+                name: "DialogContent"
+            })({
+                root: {
+                    paddingLeft: 20,
+                    paddingRight: 20,
+                    paddingBottom: 12
+                },
+                dividers: {
+                    margin: "0 24px",
+                    padding: "16px 0"
+                }
+            }),
+            s = (0, c.forwardRef)(function(a, d) {
+                var f = a.classes,
+                    g = a.children,
+                    h = a.className,
+                    i = (0, b.a)(a, ["classes", "children", "className"]),
+                    j = r(void 0, {
+                        props: {
+                            classes: (0, e.f)(f, h)
+                        }
+                    });
+                return c.default.createElement(q, (0, b._)({}, i, {
+                    classes: j.classes,
+                    ref: d
+                }), g)
+            });
+        a.s(["f", 0, s], 973649)
+    }, 8994, a => {
+        var b = a.i(973649);
+        a.s(["f", () => b.f])
+    }, 898012, a => {
+        var b = a.i(179183),
+            c = a.i(433659),
+            d = a.i(219155),
+            e = a.i(611785);
+        let f = ["className", "elementType", "ownerState", "externalForwardedProps", "getSlotOwnerState", "internalForwardedProps"],
+            g = ["component", "slots", "slotProps"],
+            h = ["component"];
+        a.s(["u", 0, function(a, i) {
+            let {
+                className: j,
+                elementType: k,
+                ownerState: l,
+                externalForwardedProps: m,
+                getSlotOwnerState: n,
+                internalForwardedProps: o
+            } = i, p = (0, c._)(i, f), {
+                component: q,
+                slots: r = {
+                    [a]: void 0
+                },
+                slotProps: s = {
+                    [a]: void 0
+                }
+            } = m, t = (0, c._)(m, g), u = r[a] || k, v = (0, d.r)(s[a], l), w = (0, d.m)((0, b._)({
+                className: j
+            }, p, {
+                externalForwardedProps: "root" === a ? t : void 0,
+                externalSlotProps: v
+            })), {
+                props: {
+                    component: x
+                },
+                internalRef: y
+            } = w, z = (0, c._)(w.props, h), A = (0, e.u)(y, null == v ? void 0 : v.ref, i.ref), B = n ? n(z) : {}, C = (0, b._)({}, l, B), D = "root" === a ? x || q : x, E = (0, d.a)(u, (0, b._)({}, "root" === a && !q && !r[a] && o, "root" !== a && !r[a] && o, z, D && {
+                as: D
+            }, {
+                ref: A
+            }), C);
+            return Object.keys(B).forEach(a => {
+                delete E[a]
+            }), [u, E]
+        }])
+    }, 533414, a => {
+        var b = a.i(643766);
+        let c = b.useLayoutEffect,
+            d = (a, d) => (e, f) => {
+                var g;
+                let h, i = (0, b.useRef)(f),
+                    j = (0, b.useCallback)(() => {
+                        try {
+                            let b = a().getItem(e);
+                            return b ? JSON.parse(b) : i.current
+                        } catch (a) {
+                            return console.warn("Error reading backingStorage (eventName: ".concat(d, ") key “").concat(e, "”:"), a), i.current
+                        }
+                    }, [e]),
+                    [k, l] = (0, b.useState)(() => j());
+                (0, b.useEffect)(() => {
+                    l(j)
+                }, [j]);
+                let m = (g = b => {
+                    try {
+                        let c = b instanceof Function ? b(k) : b,
+                            f = JSON.stringify(c),
+                            g = a().getItem(e);
+                        f !== g && (a().setItem(e, f), l(c), window.dispatchEvent(new CustomEvent(d, {
+                            detail: {
+                                key: e,
+                                newValue: c
+                            }
+                        })))
+                    } catch (a) {
+                        console.warn("Error setting backingStorage (eventName: ".concat(d, ") key “").concat(e, "”:"), a)
+                    }
+                }, h = (0, b.useRef)(() => {
+                    throw Error("Cannot call an event callback while rendering")
+                }), c(() => {
+                    h.current = g
+                }, [g]), (0, b.useCallback)(function() {
+                    for (var a = arguments.length, b = Array(a), c = 0; c < a; c++) b[c] = arguments[c];
+                    return h.current(...b)
+                }, [h]));
+                return (0, b.useEffect)(() => {
+                    let b = a => {
+                            let {
+                                key: b,
+                                newValue: c
+                            } = a.detail;
+                            b === e && l(c)
+                        },
+                        c = b => {
+                            let {
+                                key: c,
+                                newValue: d
+                            } = b;
+                            b.storageArea === a() && c === e && l(JSON.parse(d))
+                        };
+                    return window.addEventListener("storage", c), window.addEventListener(d, b), () => {
+                        window.removeEventListener("storage", c), window.removeEventListener(d, b)
+                    }
+                }, [e]), [k, m]
+            };
+        a.s(["T", 0, a => {
+            let c = (0, b.useRef)(a);
+            return (0, b.useInsertionEffect)(() => {
+                c.current = a
+            }), (0, b.useCallback)(function() {
+                for (var a = arguments.length, b = Array(a), d = 0; d < a; d++) b[d] = arguments[d];
+                return c.current(...b)
+            }, [])
+        }, "_", 0, (a, b) => d(() => window.sessionStorage, "session-storage")(a, b), "j", 0, (a, b) => d(() => window.localStorage, "local-storage")(a, b), "k", 0, (a, c) => {
+            let [d, e] = (0, b.useState)(a);
+            return (0, b.useEffect)(() => {
+                let b = setTimeout(() => {
+                    e(a)
+                }, c);
+                return () => {
+                    clearTimeout(b)
+                }
+            }, [a, c]), d
+        }, "y", 0, (a, c) => {
+            let d = (0, b.useRef)(a);
+            (0, b.useEffect)(() => {
+                d.current = a
+            }, [a]), (0, b.useEffect)(() => {
+                if (null === c) return;
+                let a = setInterval(() => d.current(), c);
+                return () => {
+                    clearInterval(a)
+                }
+            }, [c])
+        }, "z", 0, a => {
+            let c = (0, b.useRef)(void 0);
+            return (0, b.useEffect)(() => {
+                c.current = a
+            }, [a]), c.current
+        }])
+    }]);
+})()
+
+//# debugId=7541f5ff-d88a-da69-e2df-0b605ef96b5f
+//# sourceMappingURL=13x7diajk7xfs.js.map

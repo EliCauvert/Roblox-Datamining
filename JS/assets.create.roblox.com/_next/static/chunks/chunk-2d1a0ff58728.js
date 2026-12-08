@@ -3,125 +3,125 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "7946886e-d3bb-f2b0-c64f-ef04028b4918")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "f5b16c0b-ed08-e708-53b2-4595f127cb3a")
     } catch (e) {}
 }();
-(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 549643, e => {
+(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 549643, a => {
     "use strict";
-    var t = e.i(415858),
-        n = function(e, t) {
-            return (n = Object.setPrototypeOf || ({
+    var b = a.i(415858),
+        c = function(a, b) {
+            return (c = Object.setPrototypeOf || ({
                 __proto__: []
-            }) instanceof Array && function(e, t) {
-                e.__proto__ = t
-            } || function(e, t) {
-                for (var n in t) Object.prototype.hasOwnProperty.call(t, n) && (e[n] = t[n])
-            })(e, t)
+            }) instanceof Array && function(a, b) {
+                a.__proto__ = b
+            } || function(a, b) {
+                for (var c in b) Object.prototype.hasOwnProperty.call(b, c) && (a[c] = b[c])
+            })(a, b)
         };
 
-    function a(e, t) {
-        if ("function" != typeof t && null !== t) throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
+    function d(a, b) {
+        if ("function" != typeof b && null !== b) throw TypeError("Class extends value " + String(b) + " is not a constructor or null");
 
-        function a() {
-            this.constructor = e
+        function d() {
+            this.constructor = a
         }
-        n(e, t), e.prototype = null === t ? Object.create(t) : (a.prototype = t.prototype, new a)
+        c(a, b), a.prototype = null === b ? Object.create(b) : (d.prototype = b.prototype, new d)
     }
 
-    function r(e, t, n, a) {
-        return new(n || (n = Promise))(function(r, i) {
-            function o(e) {
+    function e(a, b, c, d) {
+        return new(c || (c = Promise))(function(e, f) {
+            function g(a) {
                 try {
-                    s(a.next(e))
-                } catch (e) {
-                    i(e)
+                    i(d.next(a))
+                } catch (a) {
+                    f(a)
                 }
             }
 
-            function c(e) {
+            function h(a) {
                 try {
-                    s(a.throw(e))
-                } catch (e) {
-                    i(e)
+                    i(d.throw(a))
+                } catch (a) {
+                    f(a)
                 }
             }
 
-            function s(e) {
-                var t;
-                e.done ? r(e.value) : ((t = e.value) instanceof n ? t : new n(function(e) {
-                    e(t)
-                })).then(o, c)
+            function i(a) {
+                var b;
+                a.done ? e(a.value) : ((b = a.value) instanceof c ? b : new c(function(a) {
+                    a(b)
+                })).then(g, h)
             }
-            s((a = a.apply(e, t || [])).next())
+            i((d = d.apply(a, b || [])).next())
         })
     }
 
-    function i(e, t) {
-        var n, a, r, i = {
+    function f(a, b) {
+        var c, d, e, f = {
                 label: 0,
                 sent: function() {
-                    if (1 & r[0]) throw r[1];
-                    return r[1]
+                    if (1 & e[0]) throw e[1];
+                    return e[1]
                 },
                 trys: [],
                 ops: []
             },
-            o = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-        return o.next = c(0), o.throw = c(1), o.return = c(2), "function" == typeof Symbol && (o[Symbol.iterator] = function() {
+            g = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+        return g.next = h(0), g.throw = h(1), g.return = h(2), "function" == typeof Symbol && (g[Symbol.iterator] = function() {
             return this
-        }), o;
+        }), g;
 
-        function c(c) {
-            return function(s) {
-                var u = [c, s];
-                if (n) throw TypeError("Generator is already executing.");
-                for (; o && (o = 0, u[0] && (i = 0)), i;) try {
-                    if (n = 1, a && (r = 2 & u[0] ? a.return : u[0] ? a.throw || ((r = a.return) && r.call(a), 0) : a.next) && !(r = r.call(a, u[1])).done) return r;
-                    switch (a = 0, r && (u = [2 & u[0], r.value]), u[0]) {
+        function h(h) {
+            return function(i) {
+                var j = [h, i];
+                if (c) throw TypeError("Generator is already executing.");
+                for (; g && (g = 0, j[0] && (f = 0)), f;) try {
+                    if (c = 1, d && (e = 2 & j[0] ? d.return : j[0] ? d.throw || ((e = d.return) && e.call(d), 0) : d.next) && !(e = e.call(d, j[1])).done) return e;
+                    switch (d = 0, e && (j = [2 & j[0], e.value]), j[0]) {
                         case 0:
                         case 1:
-                            r = u;
+                            e = j;
                             break;
                         case 4:
-                            return i.label++, {
-                                value: u[1],
+                            return f.label++, {
+                                value: j[1],
                                 done: !1
                             };
                         case 5:
-                            i.label++, a = u[1], u = [0];
+                            f.label++, d = j[1], j = [0];
                             continue;
                         case 7:
-                            u = i.ops.pop(), i.trys.pop();
+                            j = f.ops.pop(), f.trys.pop();
                             continue;
                         default:
-                            if (!(r = (r = i.trys).length > 0 && r[r.length - 1]) && (6 === u[0] || 2 === u[0])) {
-                                i = 0;
+                            if (!(e = (e = f.trys).length > 0 && e[e.length - 1]) && (6 === j[0] || 2 === j[0])) {
+                                f = 0;
                                 continue
                             }
-                            if (3 === u[0] && (!r || u[1] > r[0] && u[1] < r[3])) {
-                                i.label = u[1];
+                            if (3 === j[0] && (!e || j[1] > e[0] && j[1] < e[3])) {
+                                f.label = j[1];
                                 break
                             }
-                            if (6 === u[0] && i.label < r[1]) {
-                                i.label = r[1], r = u;
+                            if (6 === j[0] && f.label < e[1]) {
+                                f.label = e[1], e = j;
                                 break
                             }
-                            if (r && i.label < r[2]) {
-                                i.label = r[2], i.ops.push(u);
+                            if (e && f.label < e[2]) {
+                                f.label = e[2], f.ops.push(j);
                                 break
                             }
-                            r[2] && i.ops.pop(), i.trys.pop();
+                            e[2] && f.ops.pop(), f.trys.pop();
                             continue
                     }
-                    u = t.call(e, i)
-                } catch (e) {
-                    u = [6, e], a = 0
+                    j = b.call(a, f)
+                } catch (a) {
+                    j = [6, a], d = 0
                 } finally {
-                    n = r = 0
+                    c = e = 0
                 }
-                if (5 & u[0]) throw u[1];
+                if (5 & j[0]) throw j[1];
                 return {
-                    value: u[0] ? u[1] : void 0,
+                    value: j[0] ? j[1] : void 0,
                     done: !0
                 }
             }
@@ -129,4583 +129,4548 @@
     }
     "function" == typeof SuppressedError && SuppressedError;
 
-    function o(e) {
-        var n;
-        return null == (n = e) ? n : {
-            id: (0, t.u)(n, "id") ? n.id : void 0,
-            agreementId: (0, t.u)(n, "agreementId") ? n.agreementId : void 0,
-            transition: (0, t.u)(n, "transition") ? n.transition : void 0,
-            startStatus: (0, t.u)(n, "startStatus") ? n.startStatus : void 0,
-            endStatus: (0, t.u)(n, "endStatus") ? n.endStatus : void 0,
-            enableMonetization: (0, t.u)(n, "enableMonetization") ? n.enableMonetization : void 0,
-            notes: (0, t.u)(n, "notes") ? n.notes : void 0,
-            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0
+    function g(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            agreementId: (0, b.u)(c, "agreementId") ? c.agreementId : void 0,
+            transition: (0, b.u)(c, "transition") ? c.transition : void 0,
+            startStatus: (0, b.u)(c, "startStatus") ? c.startStatus : void 0,
+            endStatus: (0, b.u)(c, "endStatus") ? c.endStatus : void 0,
+            enableMonetization: (0, b.u)(c, "enableMonetization") ? c.enableMonetization : void 0,
+            notes: (0, b.u)(c, "notes") ? c.notes : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0
         }
     }
 
-    function c(e) {
-        var n;
-        return null == (n = e) ? n : {
-            id: (0, t.u)(n, "id") ? n.id : void 0,
-            accountId: (0, t.u)(n, "accountId") ? n.accountId : void 0,
-            ipFamilyId: (0, t.u)(n, "ipFamilyId") ? n.ipFamilyId : void 0,
-            agreementId: (0, t.u)(n, "agreementId") ? n.agreementId : void 0,
-            candidateId: (0, t.u)(n, "candidateId") ? n.candidateId : void 0,
-            candidateType: (0, t.u)(n, "candidateType") ? n.candidateType : void 0,
-            status: (0, t.u)(n, "status") ? n.status : void 0,
-            discoveredAt: (0, t.u)(n, "discoveredAt") ? new Date(n.discoveredAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0,
-            dau7DayBucket: (0, t.u)(n, "dau7DayBucket") ? n.dau7DayBucket : void 0,
-            universeContentMaturity: (0, t.u)(n, "universeContentMaturity") ? n.universeContentMaturity : void 0,
-            creatorLifetimeVisitBucket: (0, t.u)(n, "creatorLifetimeVisitBucket") ? n.creatorLifetimeVisitBucket : void 0,
-            creatorL90EarningsBucket: (0, t.u)(n, "creatorL90EarningsBucket") ? n.creatorL90EarningsBucket : void 0
+    function h(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            accountId: (0, b.u)(c, "accountId") ? c.accountId : void 0,
+            ipFamilyId: (0, b.u)(c, "ipFamilyId") ? c.ipFamilyId : void 0,
+            agreementId: (0, b.u)(c, "agreementId") ? c.agreementId : void 0,
+            candidateId: (0, b.u)(c, "candidateId") ? c.candidateId : void 0,
+            candidateType: (0, b.u)(c, "candidateType") ? c.candidateType : void 0,
+            status: (0, b.u)(c, "status") ? c.status : void 0,
+            discoveredAt: (0, b.u)(c, "discoveredAt") ? new Date(c.discoveredAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0,
+            dau7DayBucket: (0, b.u)(c, "dau7DayBucket") ? c.dau7DayBucket : void 0,
+            universeContentMaturity: (0, b.u)(c, "universeContentMaturity") ? c.universeContentMaturity : void 0,
+            creatorLifetimeVisitBucket: (0, b.u)(c, "creatorLifetimeVisitBucket") ? c.creatorLifetimeVisitBucket : void 0,
+            creatorL90EarningsBucket: (0, b.u)(c, "creatorL90EarningsBucket") ? c.creatorL90EarningsBucket : void 0
         }
     }
 
-    function s(e) {
-        if (void 0 !== e) return null === e ? null : {
-            contentId: e.contentId,
-            contentType: e.contentType
+    function i(a) {
+        if (void 0 !== a) return null === a ? null : {
+            contentId: a.contentId,
+            contentType: a.contentType
         }
     }
 
-    function u(e) {
-        var t;
-        return null == (t = e) ? t : {
-            contentId: t.contentId,
-            contentType: t.contentType
+    function j(a) {
+        var b;
+        return null == (b = a) ? b : {
+            contentId: b.contentId,
+            contentType: b.contentType
         }
     }
 
-    function d(e, n) {
-        return null == e ? e : {
-            changeRequestSubstatusType: (0, t.u)(e, "changeRequestSubstatusType") ? e.changeRequestSubstatusType : void 0,
-            expiresAtTime: (0, t.u)(e, "expiresAtTime") ? null === e.expiresAtTime ? null : new Date(e.expiresAtTime) : void 0
+    function k(a, c) {
+        return null == a ? a : {
+            changeRequestSubstatusType: (0, b.u)(a, "changeRequestSubstatusType") ? a.changeRequestSubstatusType : void 0,
+            expiresAtTime: (0, b.u)(a, "expiresAtTime") ? null === a.expiresAtTime ? null : new Date(a.expiresAtTime) : void 0
         }
     }
 
-    function l(e, n) {
-        return null == e ? e : {
-            changeRequestSubstatusType: (0, t.u)(e, "changeRequestSubstatusType") ? e.changeRequestSubstatusType : void 0,
-            expiresAtTime: (0, t.u)(e, "expiresAtTime") ? null === e.expiresAtTime ? null : new Date(e.expiresAtTime) : void 0
+    function l(a, c) {
+        return null == a ? a : {
+            changeRequestSubstatusType: (0, b.u)(a, "changeRequestSubstatusType") ? a.changeRequestSubstatusType : void 0,
+            expiresAtTime: (0, b.u)(a, "expiresAtTime") ? null === a.expiresAtTime ? null : new Date(a.expiresAtTime) : void 0
         }
     }
 
-    function g(e, n) {
-        return null == e ? e : {
-            ipRemovalAttestationStatus: (0, t.u)(e, "ipRemovalAttestationStatus") ? e.ipRemovalAttestationStatus : void 0,
-            expiresAtTime: (0, t.u)(e, "expiresAtTime") ? null === e.expiresAtTime ? null : new Date(e.expiresAtTime) : void 0
+    function m(a, c) {
+        return null == a ? a : {
+            ipRemovalAttestationStatus: (0, b.u)(a, "ipRemovalAttestationStatus") ? a.ipRemovalAttestationStatus : void 0,
+            expiresAtTime: (0, b.u)(a, "expiresAtTime") ? null === a.expiresAtTime ? null : new Date(a.expiresAtTime) : void 0
         }
     }
 
-    function m(e) {
-        return e
+    function n(a) {
+        return a
     }
 
-    function p(e) {
-        var n;
-        return null == (n = e) ? n : {
-            id: (0, t.u)(n, "id") ? n.id : void 0,
-            accountId: (0, t.u)(n, "accountId") ? n.accountId : void 0,
-            licenseId: (0, t.u)(n, "licenseId") ? n.licenseId : void 0,
-            targetAccountId: (0, t.u)(n, "targetAccountId") ? n.targetAccountId : void 0,
-            status: (0, t.u)(n, "status") ? n.status : void 0,
-            statusExpireAt: (0, t.u)(n, "statusExpireAt") ? null === n.statusExpireAt ? null : new Date(n.statusExpireAt) : void 0,
-            terminatesAt: (0, t.u)(n, "terminatesAt") ? null === n.terminatesAt ? null : new Date(n.terminatesAt) : void 0,
-            disputeReasons: (0, t.u)(n, "disputeReasons") ? null === n.disputeReasons ? null : n.disputeReasons.map(m) : void 0,
-            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0,
-            enableMonetization: (0, t.u)(n, "enableMonetization") ? n.enableMonetization : void 0,
-            creatorLifetimeVisitBucket: (0, t.u)(n, "creatorLifetimeVisitBucket") ? n.creatorLifetimeVisitBucket : void 0,
-            activeChangeRequest: (0, t.u)(n, "activeChangeRequest") ? d(n.activeChangeRequest) : void 0,
-            conditionalChangeRequest: (0, t.u)(n, "conditionalChangeRequest") ? l(n.conditionalChangeRequest) : void 0,
-            startTime: (0, t.u)(n, "startTime") ? null === n.startTime ? null : new Date(n.startTime) : void 0,
-            endTime: (0, t.u)(n, "endTime") ? null === n.endTime ? null : new Date(n.endTime) : void 0,
-            ipRemovalAttestation: (0, t.u)(n, "ipRemovalAttestation") ? g(n.ipRemovalAttestation) : void 0
+    function o(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            accountId: (0, b.u)(c, "accountId") ? c.accountId : void 0,
+            licenseId: (0, b.u)(c, "licenseId") ? c.licenseId : void 0,
+            targetAccountId: (0, b.u)(c, "targetAccountId") ? c.targetAccountId : void 0,
+            status: (0, b.u)(c, "status") ? c.status : void 0,
+            statusExpireAt: (0, b.u)(c, "statusExpireAt") ? null === c.statusExpireAt ? null : new Date(c.statusExpireAt) : void 0,
+            terminatesAt: (0, b.u)(c, "terminatesAt") ? null === c.terminatesAt ? null : new Date(c.terminatesAt) : void 0,
+            disputeReasons: (0, b.u)(c, "disputeReasons") ? null === c.disputeReasons ? null : c.disputeReasons.map(n) : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0,
+            enableMonetization: (0, b.u)(c, "enableMonetization") ? c.enableMonetization : void 0,
+            creatorLifetimeVisitBucket: (0, b.u)(c, "creatorLifetimeVisitBucket") ? c.creatorLifetimeVisitBucket : void 0,
+            activeChangeRequest: (0, b.u)(c, "activeChangeRequest") ? k(c.activeChangeRequest) : void 0,
+            conditionalChangeRequest: (0, b.u)(c, "conditionalChangeRequest") ? l(c.conditionalChangeRequest) : void 0,
+            startTime: (0, b.u)(c, "startTime") ? null === c.startTime ? null : new Date(c.startTime) : void 0,
+            endTime: (0, b.u)(c, "endTime") ? null === c.endTime ? null : new Date(c.endTime) : void 0,
+            ipRemovalAttestation: (0, b.u)(c, "ipRemovalAttestation") ? m(c.ipRemovalAttestation) : void 0
         }
     }
 
-    function v(e) {
-        var n;
-        return null == (n = e) ? n : {
-            id: (0, t.u)(n, "id") ? n.id : void 0,
-            agreementId: (0, t.u)(n, "agreementId") ? n.agreementId : void 0,
-            contentType: (0, t.u)(n, "contentType") ? n.contentType : void 0,
-            contentId: (0, t.u)(n, "contentId") ? n.contentId : void 0,
-            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0
+    function p(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            agreementId: (0, b.u)(c, "agreementId") ? c.agreementId : void 0,
+            contentType: (0, b.u)(c, "contentType") ? c.contentType : void 0,
+            contentId: (0, b.u)(c, "contentId") ? c.contentId : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0
         }
     }
 
-    function h(e, n) {
-        return null == e ? e : {
-            assetIds: (0, t.u)(e, "assetIds") ? e.assetIds : void 0,
-            accessContext: (0, t.u)(e, "accessContext") ? e.accessContext : void 0
+    function q(a, c) {
+        return null == a ? a : {
+            assetIds: (0, b.u)(a, "assetIds") ? a.assetIds : void 0,
+            accessContext: (0, b.u)(a, "accessContext") ? a.accessContext : void 0
         }
     }
 
-    function I(e) {
-        if (void 0 !== e) return null === e ? null : {
-            revenueTargetType: e.revenueTargetType,
-            revenueTargetId: e.revenueTargetId,
-            universeId: e.universeId
+    function r(a) {
+        if (void 0 !== a) return null === a ? null : {
+            revenueTargetType: a.revenueTargetType,
+            revenueTargetId: a.revenueTargetId,
+            universeId: a.universeId
         }
     }
 
-    function f(e) {
-        var n;
-        return null == (n = e) ? n : {
-            questionId: (0, t.u)(n, "questionId") ? n.questionId : void 0,
-            answer: (0, t.u)(n, "answer") ? n.answer : void 0
+    function s(a) {
+        var c;
+        return null == (c = a) ? c : {
+            questionId: (0, b.u)(c, "questionId") ? c.questionId : void 0,
+            answer: (0, b.u)(c, "answer") ? c.answer : void 0
         }
     }
 
-    function w(e, n) {
-        var a, r;
-        return null == e ? e : {
-            minMax: (0, t.u)(e, "minMax") ? null == (a = e.minMax) ? a : {
-                minDays: (0, t.u)(a, "minDays") ? a.minDays : void 0,
-                maxDays: (0, t.u)(a, "maxDays") ? a.maxDays : void 0
+    function t(a, c) {
+        var d, e;
+        return null == a ? a : {
+            minMax: (0, b.u)(a, "minMax") ? null == (d = a.minMax) ? d : {
+                minDays: (0, b.u)(d, "minDays") ? d.minDays : void 0,
+                maxDays: (0, b.u)(d, "maxDays") ? d.maxDays : void 0
             } : void 0,
-            dateRange: (0, t.u)(e, "dateRange") ? null == (r = e.dateRange) ? r : {
-                startTime: (0, t.u)(r, "startTime") ? null === r.startTime ? null : new Date(r.startTime) : void 0,
-                endTime: (0, t.u)(r, "endTime") ? null === r.endTime ? null : new Date(r.endTime) : void 0
+            dateRange: (0, b.u)(a, "dateRange") ? null == (e = a.dateRange) ? e : {
+                startTime: (0, b.u)(e, "startTime") ? null === e.startTime ? null : new Date(e.startTime) : void 0,
+                endTime: (0, b.u)(e, "endTime") ? null === e.endTime ? null : new Date(e.endTime) : void 0
             } : void 0
         }
     }
 
-    function y(e, n) {
-        return null == e ? e : {
-            durationType: (0, t.u)(e, "durationType") ? e.durationType : void 0,
-            timeBounds: (0, t.u)(e, "timeBounds") ? w(e.timeBounds) : void 0
+    function u(a, c) {
+        return null == a ? a : {
+            durationType: (0, b.u)(a, "durationType") ? a.durationType : void 0,
+            timeBounds: (0, b.u)(a, "timeBounds") ? t(a.timeBounds) : void 0
         }
     }
 
-    function A(e, n) {
-        return null == e ? e : {
-            reselling: (0, t.u)(e, "reselling") ? e.reselling : void 0,
-            minimumCreatorEarningsBucket: (0, t.u)(e, "minimumCreatorEarningsBucket") ? e.minimumCreatorEarningsBucket : void 0
+    function v(a, c) {
+        return null == a ? a : {
+            reselling: (0, b.u)(a, "reselling") ? a.reselling : void 0,
+            minimumCreatorEarningsBucket: (0, b.u)(a, "minimumCreatorEarningsBucket") ? a.minimumCreatorEarningsBucket : void 0
         }
     }
 
-    function R(e, n) {
-        return null == e ? e : {
-            name: (0, t.u)(e, "name") ? e.name : void 0,
-            description: (0, t.u)(e, "description") ? e.description : void 0,
-            contentStandardsDocumentId: (0, t.u)(e, "contentStandardsDocumentId") ? e.contentStandardsDocumentId : void 0,
-            contentStandardScope: (0, t.u)(e, "contentStandardScope") ? e.contentStandardScope : void 0,
-            submittedAt: (0, t.u)(e, "submittedAt") ? new Date(e.submittedAt) : void 0
+    function w(a, c) {
+        return null == a ? a : {
+            name: (0, b.u)(a, "name") ? a.name : void 0,
+            description: (0, b.u)(a, "description") ? a.description : void 0,
+            contentStandardsDocumentId: (0, b.u)(a, "contentStandardsDocumentId") ? a.contentStandardsDocumentId : void 0,
+            contentStandardScope: (0, b.u)(a, "contentStandardScope") ? a.contentStandardScope : void 0,
+            submittedAt: (0, b.u)(a, "submittedAt") ? new Date(a.submittedAt) : void 0
         }
     }
 
-    function C(e, n) {
-        return null == e ? e : {
-            id: (0, t.u)(e, "id") ? e.id : void 0,
-            accountId: (0, t.u)(e, "accountId") ? e.accountId : void 0,
-            listingId: (0, t.u)(e, "listingId") ? e.listingId : void 0,
-            listingName: (0, t.u)(e, "listingName") ? e.listingName : void 0,
-            name: (0, t.u)(e, "name") ? e.name : void 0,
-            description: (0, t.u)(e, "description") ? e.description : void 0,
-            royaltyRate: (0, t.u)(e, "royaltyRate") ? e.royaltyRate : void 0,
-            dau7DayThreshold: (0, t.u)(e, "dau7DayThreshold") ? e.dau7DayThreshold : void 0,
-            creatorDau7DayThreshold: (0, t.u)(e, "creatorDau7DayThreshold") ? e.creatorDau7DayThreshold : void 0,
-            maxAgeRating: (0, t.u)(e, "maxAgeRating") ? e.maxAgeRating : void 0,
-            countries: (0, t.u)(e, "countries") ? e.countries : void 0,
-            visibility: (0, t.u)(e, "visibility") ? e.visibility : void 0,
-            contentStandardsDocumentId: (0, t.u)(e, "contentStandardsDocumentId") ? e.contentStandardsDocumentId : void 0,
-            contentStandardsScope: (0, t.u)(e, "contentStandardsScope") ? e.contentStandardsScope : void 0,
-            contentStandardAnswers: (0, t.u)(e, "contentStandardAnswers") ? null === e.contentStandardAnswers ? null : e.contentStandardAnswers.map(f) : void 0,
-            createdAt: (0, t.u)(e, "createdAt") ? new Date(e.createdAt) : void 0,
-            updatedAt: (0, t.u)(e, "updatedAt") ? new Date(e.updatedAt) : void 0,
-            archived: (0, t.u)(e, "archived") ? e.archived : void 0,
-            enableMonetization: (0, t.u)(e, "enableMonetization") ? e.enableMonetization : void 0,
-            moderationStatus: (0, t.u)(e, "moderationStatus") ? e.moderationStatus : void 0,
-            licenseDuration: (0, t.u)(e, "licenseDuration") ? y(e.licenseDuration) : void 0,
-            licenseType: (0, t.u)(e, "licenseType") ? e.licenseType : void 0,
-            licenseTerms: (0, t.u)(e, "licenseTerms") ? A(e.licenseTerms) : void 0,
-            averageIphResponseTimeSeconds: (0, t.u)(e, "averageIphResponseTimeSeconds") ? e.averageIphResponseTimeSeconds : void 0,
-            pendingEdits: (0, t.u)(e, "pendingEdits") ? R(e.pendingEdits) : void 0,
-            hasPendingEdits: (0, t.u)(e, "hasPendingEdits") ? e.hasPendingEdits : void 0
+    function x(a, c) {
+        return null == a ? a : {
+            id: (0, b.u)(a, "id") ? a.id : void 0,
+            accountId: (0, b.u)(a, "accountId") ? a.accountId : void 0,
+            listingId: (0, b.u)(a, "listingId") ? a.listingId : void 0,
+            listingName: (0, b.u)(a, "listingName") ? a.listingName : void 0,
+            name: (0, b.u)(a, "name") ? a.name : void 0,
+            description: (0, b.u)(a, "description") ? a.description : void 0,
+            royaltyRate: (0, b.u)(a, "royaltyRate") ? a.royaltyRate : void 0,
+            dau7DayThreshold: (0, b.u)(a, "dau7DayThreshold") ? a.dau7DayThreshold : void 0,
+            creatorDau7DayThreshold: (0, b.u)(a, "creatorDau7DayThreshold") ? a.creatorDau7DayThreshold : void 0,
+            maxAgeRating: (0, b.u)(a, "maxAgeRating") ? a.maxAgeRating : void 0,
+            countries: (0, b.u)(a, "countries") ? a.countries : void 0,
+            visibility: (0, b.u)(a, "visibility") ? a.visibility : void 0,
+            contentStandardsDocumentId: (0, b.u)(a, "contentStandardsDocumentId") ? a.contentStandardsDocumentId : void 0,
+            contentStandardsScope: (0, b.u)(a, "contentStandardsScope") ? a.contentStandardsScope : void 0,
+            contentStandardAnswers: (0, b.u)(a, "contentStandardAnswers") ? null === a.contentStandardAnswers ? null : a.contentStandardAnswers.map(s) : void 0,
+            createdAt: (0, b.u)(a, "createdAt") ? new Date(a.createdAt) : void 0,
+            updatedAt: (0, b.u)(a, "updatedAt") ? new Date(a.updatedAt) : void 0,
+            archived: (0, b.u)(a, "archived") ? a.archived : void 0,
+            enableMonetization: (0, b.u)(a, "enableMonetization") ? a.enableMonetization : void 0,
+            moderationStatus: (0, b.u)(a, "moderationStatus") ? a.moderationStatus : void 0,
+            licenseDuration: (0, b.u)(a, "licenseDuration") ? u(a.licenseDuration) : void 0,
+            licenseType: (0, b.u)(a, "licenseType") ? a.licenseType : void 0,
+            licenseTerms: (0, b.u)(a, "licenseTerms") ? v(a.licenseTerms) : void 0,
+            averageIphResponseTimeSeconds: (0, b.u)(a, "averageIphResponseTimeSeconds") ? a.averageIphResponseTimeSeconds : void 0,
+            pendingEdits: (0, b.u)(a, "pendingEdits") ? w(a.pendingEdits) : void 0,
+            hasPendingEdits: (0, b.u)(a, "hasPendingEdits") ? a.hasPendingEdits : void 0
         }
     }
 
-    function T(e, n) {
-        return null == e ? e : {
-            avgResponseTimeSeconds90D: (0, t.u)(e, "avgResponseTimeSeconds90D") ? e.avgResponseTimeSeconds90D : void 0,
-            medianResponseTimeSeconds90D: (0, t.u)(e, "medianResponseTimeSeconds90D") ? e.medianResponseTimeSeconds90D : void 0,
-            responseCount90D: (0, t.u)(e, "responseCount90D") ? e.responseCount90D : void 0
+    function y(a, c) {
+        return null == a ? a : {
+            avgResponseTimeSeconds90D: (0, b.u)(a, "avgResponseTimeSeconds90D") ? a.avgResponseTimeSeconds90D : void 0,
+            medianResponseTimeSeconds90D: (0, b.u)(a, "medianResponseTimeSeconds90D") ? a.medianResponseTimeSeconds90D : void 0,
+            responseCount90D: (0, b.u)(a, "responseCount90D") ? a.responseCount90D : void 0
         }
     }
 
-    function q(e, n) {
-        return null == e ? e : {
-            id: (0, t.u)(e, "id") ? e.id : void 0,
-            accountId: (0, t.u)(e, "accountId") ? e.accountId : void 0,
-            ipFamilyId: (0, t.u)(e, "ipFamilyId") ? e.ipFamilyId : void 0,
-            name: (0, t.u)(e, "name") ? e.name : void 0,
-            description: (0, t.u)(e, "description") ? e.description : void 0,
-            status: (0, t.u)(e, "status") ? e.status : void 0,
-            statusReason: (0, t.u)(e, "statusReason") ? e.statusReason : void 0,
-            visibility: (0, t.u)(e, "visibility") ? e.visibility : void 0,
-            thumbnailAssetIds: (0, t.u)(e, "thumbnailAssetIds") ? e.thumbnailAssetIds : void 0,
-            createdAt: (0, t.u)(e, "createdAt") ? new Date(e.createdAt) : void 0,
-            updatedAt: (0, t.u)(e, "updatedAt") ? new Date(e.updatedAt) : void 0,
-            archived: (0, t.u)(e, "archived") ? e.archived : void 0,
-            responseTimeMetrics: (0, t.u)(e, "responseTimeMetrics") ? T(e.responseTimeMetrics) : void 0
+    function z(a, c) {
+        return null == a ? a : {
+            id: (0, b.u)(a, "id") ? a.id : void 0,
+            accountId: (0, b.u)(a, "accountId") ? a.accountId : void 0,
+            ipFamilyId: (0, b.u)(a, "ipFamilyId") ? a.ipFamilyId : void 0,
+            name: (0, b.u)(a, "name") ? a.name : void 0,
+            description: (0, b.u)(a, "description") ? a.description : void 0,
+            status: (0, b.u)(a, "status") ? a.status : void 0,
+            statusReason: (0, b.u)(a, "statusReason") ? a.statusReason : void 0,
+            visibility: (0, b.u)(a, "visibility") ? a.visibility : void 0,
+            thumbnailAssetIds: (0, b.u)(a, "thumbnailAssetIds") ? a.thumbnailAssetIds : void 0,
+            createdAt: (0, b.u)(a, "createdAt") ? new Date(a.createdAt) : void 0,
+            updatedAt: (0, b.u)(a, "updatedAt") ? new Date(a.updatedAt) : void 0,
+            archived: (0, b.u)(a, "archived") ? a.archived : void 0,
+            responseTimeMetrics: (0, b.u)(a, "responseTimeMetrics") ? y(a.responseTimeMetrics) : void 0
         }
     }
 
-    function S(e, n) {
-        return null == e ? e : {
-            revenueTargetsCount: (0, t.u)(e, "revenueTargetsCount") ? e.revenueTargetsCount : void 0,
-            maxRevenueTargets: (0, t.u)(e, "maxRevenueTargets") ? e.maxRevenueTargets : void 0
+    function A(a, c) {
+        return null == a ? a : {
+            revenueTargetsCount: (0, b.u)(a, "revenueTargetsCount") ? a.revenueTargetsCount : void 0,
+            maxRevenueTargets: (0, b.u)(a, "maxRevenueTargets") ? a.maxRevenueTargets : void 0
         }
     }
 
-    function P(e) {
-        var n, a;
-        return null == (n = e) ? n : {
-            id: (0, t.u)(n, "id") ? n.id : void 0,
-            accountId: (0, t.u)(n, "accountId") ? n.accountId : void 0,
-            licenseId: (0, t.u)(n, "licenseId") ? n.licenseId : void 0,
-            targetAccountId: (0, t.u)(n, "targetAccountId") ? n.targetAccountId : void 0,
-            status: (0, t.u)(n, "status") ? n.status : void 0,
-            statusExpireAt: (0, t.u)(n, "statusExpireAt") ? null === n.statusExpireAt ? null : new Date(n.statusExpireAt) : void 0,
-            terminatesAt: (0, t.u)(n, "terminatesAt") ? null === n.terminatesAt ? null : new Date(n.terminatesAt) : void 0,
-            disputeReasons: (0, t.u)(n, "disputeReasons") ? null === n.disputeReasons ? null : n.disputeReasons.map(m) : void 0,
-            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0,
-            enableMonetization: (0, t.u)(n, "enableMonetization") ? n.enableMonetization : void 0,
-            creatorLifetimeVisitBucket: (0, t.u)(n, "creatorLifetimeVisitBucket") ? n.creatorLifetimeVisitBucket : void 0,
-            activeChangeRequest: (0, t.u)(n, "activeChangeRequest") ? d(n.activeChangeRequest) : void 0,
-            conditionalChangeRequest: (0, t.u)(n, "conditionalChangeRequest") ? l(n.conditionalChangeRequest) : void 0,
-            startTime: (0, t.u)(n, "startTime") ? null === n.startTime ? null : new Date(n.startTime) : void 0,
-            endTime: (0, t.u)(n, "endTime") ? null === n.endTime ? null : new Date(n.endTime) : void 0,
-            ipRemovalAttestation: (0, t.u)(n, "ipRemovalAttestation") ? g(n.ipRemovalAttestation) : void 0,
-            license: (0, t.u)(n, "license") ? C(n.license) : void 0,
-            listing: (0, t.u)(n, "listing") ? q(n.listing) : void 0,
-            agreementTargets: (0, t.u)(n, "agreementTargets") ? null === n.agreementTargets ? null : n.agreementTargets.map(v) : void 0,
-            revenueTargetCounts: (0, t.u)(n, "revenueTargetCounts") ? S(n.revenueTargetCounts) : void 0,
-            contentBadgeCounts: (0, t.u)(n, "contentBadgeCounts") ? null == (a = n.contentBadgeCounts) ? a : {
-                officialCount: (0, t.u)(a, "officialCount") ? a.officialCount : void 0,
-                licensedCount: (0, t.u)(a, "licensedCount") ? a.licensedCount : void 0,
-                noBadgeCount: (0, t.u)(a, "noBadgeCount") ? a.noBadgeCount : void 0
+    function B(a) {
+        var c, d;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            accountId: (0, b.u)(c, "accountId") ? c.accountId : void 0,
+            licenseId: (0, b.u)(c, "licenseId") ? c.licenseId : void 0,
+            targetAccountId: (0, b.u)(c, "targetAccountId") ? c.targetAccountId : void 0,
+            status: (0, b.u)(c, "status") ? c.status : void 0,
+            statusExpireAt: (0, b.u)(c, "statusExpireAt") ? null === c.statusExpireAt ? null : new Date(c.statusExpireAt) : void 0,
+            terminatesAt: (0, b.u)(c, "terminatesAt") ? null === c.terminatesAt ? null : new Date(c.terminatesAt) : void 0,
+            disputeReasons: (0, b.u)(c, "disputeReasons") ? null === c.disputeReasons ? null : c.disputeReasons.map(n) : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0,
+            enableMonetization: (0, b.u)(c, "enableMonetization") ? c.enableMonetization : void 0,
+            creatorLifetimeVisitBucket: (0, b.u)(c, "creatorLifetimeVisitBucket") ? c.creatorLifetimeVisitBucket : void 0,
+            activeChangeRequest: (0, b.u)(c, "activeChangeRequest") ? k(c.activeChangeRequest) : void 0,
+            conditionalChangeRequest: (0, b.u)(c, "conditionalChangeRequest") ? l(c.conditionalChangeRequest) : void 0,
+            startTime: (0, b.u)(c, "startTime") ? null === c.startTime ? null : new Date(c.startTime) : void 0,
+            endTime: (0, b.u)(c, "endTime") ? null === c.endTime ? null : new Date(c.endTime) : void 0,
+            ipRemovalAttestation: (0, b.u)(c, "ipRemovalAttestation") ? m(c.ipRemovalAttestation) : void 0,
+            license: (0, b.u)(c, "license") ? x(c.license) : void 0,
+            listing: (0, b.u)(c, "listing") ? z(c.listing) : void 0,
+            agreementTargets: (0, b.u)(c, "agreementTargets") ? null === c.agreementTargets ? null : c.agreementTargets.map(p) : void 0,
+            revenueTargetCounts: (0, b.u)(c, "revenueTargetCounts") ? A(c.revenueTargetCounts) : void 0,
+            contentBadgeCounts: (0, b.u)(c, "contentBadgeCounts") ? null == (d = c.contentBadgeCounts) ? d : {
+                officialCount: (0, b.u)(d, "officialCount") ? d.officialCount : void 0,
+                licensedCount: (0, b.u)(d, "licensedCount") ? d.licensedCount : void 0,
+                noBadgeCount: (0, b.u)(d, "noBadgeCount") ? d.noBadgeCount : void 0
             } : void 0
         }
     }
 
-    function b(e) {
-        var n;
-        return null == (n = e) ? n : {
-            revenueTargetType: (0, t.u)(n, "revenueTargetType") ? n.revenueTargetType : void 0,
-            revenueTargetId: (0, t.u)(n, "revenueTargetId") ? n.revenueTargetId : void 0,
-            universeId: (0, t.u)(n, "universeId") ? n.universeId : void 0,
-            agreements: (0, t.u)(n, "agreements") ? null === n.agreements ? null : n.agreements.map(P) : void 0
+    function C(a) {
+        var c;
+        return null == (c = a) ? c : {
+            revenueTargetType: (0, b.u)(c, "revenueTargetType") ? c.revenueTargetType : void 0,
+            revenueTargetId: (0, b.u)(c, "revenueTargetId") ? c.revenueTargetId : void 0,
+            universeId: (0, b.u)(c, "universeId") ? c.universeId : void 0,
+            agreements: (0, b.u)(c, "agreements") ? null === c.agreements ? null : c.agreements.map(B) : void 0
         }
     }
 
-    function L(e) {
-        return e
+    function D(a) {
+        return a
     }
 
-    function B(e) {
-        return e
+    function E(a) {
+        return a
     }
 
-    function k(e) {
-        if (void 0 !== e) return null === e ? null : {
-            contentType: e.contentType,
-            contentId: e.contentId,
-            badges: e.badges.map(B)
+    function F(a) {
+        if (void 0 !== a) return null === a ? null : {
+            contentType: a.contentType,
+            contentId: a.contentId,
+            badges: a.badges.map(E)
         }
     }
 
-    function D(e) {
-        var n;
-        return null == (n = e) ? n : {
-            contentType: (0, t.u)(n, "contentType") ? n.contentType : void 0,
-            contentId: (0, t.u)(n, "contentId") ? n.contentId : void 0,
-            reason: (0, t.u)(n, "reason") ? n.reason : void 0
+    function G(a) {
+        var c;
+        return null == (c = a) ? c : {
+            contentType: (0, b.u)(c, "contentType") ? c.contentType : void 0,
+            contentId: (0, b.u)(c, "contentId") ? c.contentId : void 0,
+            reason: (0, b.u)(c, "reason") ? c.reason : void 0
         }
     }
 
-    function U(e) {
-        if (void 0 !== e) return null === e ? null : {
-            revenueTargetType: e.revenueTargetType,
-            revenueTargetId: e.revenueTargetId
+    function H(a) {
+        if (void 0 !== a) return null === a ? null : {
+            revenueTargetType: a.revenueTargetType,
+            revenueTargetId: a.revenueTargetId
         }
     }
 
-    function x(e) {
-        var n;
-        return null == (n = e) ? n : {
-            id: n.id,
-            agreementId: n.agreementId,
-            contentType: (0, t.u)(n, "contentType") ? n.contentType : void 0,
-            contentId: n.contentId,
-            contentVersion: (0, t.u)(n, "contentVersion") ? n.contentVersion : void 0,
-            contentBody: (0, t.u)(n, "contentBody") ? n.contentBody : void 0,
-            accountId: n.accountId,
-            targetAccountId: n.targetAccountId,
-            status: (0, t.u)(n, "status") ? n.status : void 0,
-            decisionNote: (0, t.u)(n, "decisionNote") ? n.decisionNote : void 0,
-            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0
+    function I(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: c.id,
+            agreementId: c.agreementId,
+            contentType: (0, b.u)(c, "contentType") ? c.contentType : void 0,
+            contentId: c.contentId,
+            contentVersion: (0, b.u)(c, "contentVersion") ? c.contentVersion : void 0,
+            contentBody: (0, b.u)(c, "contentBody") ? c.contentBody : void 0,
+            accountId: c.accountId,
+            targetAccountId: c.targetAccountId,
+            status: (0, b.u)(c, "status") ? c.status : void 0,
+            decisionNote: (0, b.u)(c, "decisionNote") ? c.decisionNote : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0
         }
     }
 
-    function E(e) {
-        var n, a, r;
-        return null == (n = e) ? n : {
-            value: (0, t.u)(n, "value") ? null == (a = n.value) ? a : {
-                agreementId: (0, t.u)(a, "agreementId") ? a.agreementId : void 0,
-                status: (0, t.u)(a, "status") ? a.status : void 0
+    function J(a) {
+        var c, d, e;
+        return null == (c = a) ? c : {
+            value: (0, b.u)(c, "value") ? null == (d = c.value) ? d : {
+                agreementId: (0, b.u)(d, "agreementId") ? d.agreementId : void 0,
+                status: (0, b.u)(d, "status") ? d.status : void 0
             } : void 0,
-            error: (0, t.u)(n, "error") ? null == (r = n.error) ? r : {
-                agreementId: (0, t.u)(r, "agreementId") ? r.agreementId : void 0,
-                code: (0, t.u)(r, "code") ? r.code : void 0,
-                message: (0, t.u)(r, "message") ? r.message : void 0
+            error: (0, b.u)(c, "error") ? null == (e = c.error) ? e : {
+                agreementId: (0, b.u)(e, "agreementId") ? e.agreementId : void 0,
+                code: (0, b.u)(e, "code") ? e.code : void 0,
+                message: (0, b.u)(e, "message") ? e.message : void 0
             } : void 0
         }
     }
 
-    function G(e) {
-        var n;
-        return null == (n = e) ? n : {
-            agreementCandidateId: (0, t.u)(n, "agreementCandidateId") ? n.agreementCandidateId : void 0,
-            outcome: (0, t.u)(n, "outcome") ? n.outcome : void 0,
-            error: (0, t.u)(n, "error") ? n.error : void 0,
-            retryable: (0, t.u)(n, "retryable") ? n.retryable : void 0,
-            agreementId: (0, t.u)(n, "agreementId") ? n.agreementId : void 0
+    function K(a) {
+        var c;
+        return null == (c = a) ? c : {
+            agreementCandidateId: (0, b.u)(c, "agreementCandidateId") ? c.agreementCandidateId : void 0,
+            outcome: (0, b.u)(c, "outcome") ? c.outcome : void 0,
+            error: (0, b.u)(c, "error") ? c.error : void 0,
+            retryable: (0, b.u)(c, "retryable") ? c.retryable : void 0,
+            agreementId: (0, b.u)(c, "agreementId") ? c.agreementId : void 0
         }
     }
 
-    function _(e) {
-        var n;
-        return null == (n = e) ? n : {
-            assetId: (0, t.u)(n, "assetId") ? n.assetId : void 0,
-            reason: (0, t.u)(n, "reason") ? n.reason : void 0,
-            message: (0, t.u)(n, "message") ? n.message : void 0
+    function L(a) {
+        var c;
+        return null == (c = a) ? c : {
+            assetId: (0, b.u)(c, "assetId") ? c.assetId : void 0,
+            reason: (0, b.u)(c, "reason") ? c.reason : void 0,
+            message: (0, b.u)(c, "message") ? c.message : void 0
         }
     }
 
-    function M(e) {
-        var n;
-        return null == (n = e) ? n : {
-            contentType: (0, t.u)(n, "contentType") ? n.contentType : void 0,
-            contentId: (0, t.u)(n, "contentId") ? n.contentId : void 0,
-            badges: (0, t.u)(n, "badges") ? null === n.badges ? null : n.badges.map(L) : void 0,
-            agreementId: (0, t.u)(n, "agreementId") ? n.agreementId : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? null === n.updatedAt ? null : new Date(n.updatedAt) : void 0
+    function M(a) {
+        var c;
+        return null == (c = a) ? c : {
+            contentType: (0, b.u)(c, "contentType") ? c.contentType : void 0,
+            contentId: (0, b.u)(c, "contentId") ? c.contentId : void 0,
+            badges: (0, b.u)(c, "badges") ? null === c.badges ? null : c.badges.map(D) : void 0,
+            agreementId: (0, b.u)(c, "agreementId") ? c.agreementId : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? null === c.updatedAt ? null : new Date(c.updatedAt) : void 0
         }
     }
 
-    function z(e) {
-        if (void 0 !== e) return null === e ? null : {
-            questionId: e.questionId,
-            answer: e.answer
+    function N(a) {
+        if (void 0 !== a) return null === a ? null : {
+            questionId: a.questionId,
+            answer: a.answer
         }
     }
 
-    function F(e) {
-        if (void 0 !== e) return null === e ? null : {
-            durationType: e.durationType,
-            timeBounds: function(e) {
-                if (void 0 !== e) return null === e ? null : {
-                    minMax: function(e) {
-                        if (void 0 !== e) return null === e ? null : {
-                            minDays: e.minDays,
-                            maxDays: e.maxDays
+    function O(a) {
+        if (void 0 !== a) return null === a ? null : {
+            durationType: a.durationType,
+            timeBounds: function(a) {
+                if (void 0 !== a) return null === a ? null : {
+                    minMax: function(a) {
+                        if (void 0 !== a) return null === a ? null : {
+                            minDays: a.minDays,
+                            maxDays: a.maxDays
                         }
-                    }(e.minMax)
+                    }(a.minMax)
                 }
-            }(e.timeBounds)
+            }(a.timeBounds)
         }
     }
 
-    function O(e, t) {
-        return null == e ? e : {
-            scopeId: e.scopeId,
-            scopeType: e.scopeType
+    function P(a, b) {
+        return null == a ? a : {
+            scopeId: a.scopeId,
+            scopeType: a.scopeType
         }
     }
 
-    function H(e, n) {
-        return null == e ? e : {
-            lifetimeVisitBucket: (0, t.u)(e, "lifetimeVisitBucket") ? e.lifetimeVisitBucket : void 0
+    function Q(a, c) {
+        return null == a ? a : {
+            lifetimeVisitBucket: (0, b.u)(a, "lifetimeVisitBucket") ? a.lifetimeVisitBucket : void 0
         }
     }
 
-    function j(e) {
-        var n;
-        return null == (n = e) ? n : {
-            key: (0, t.u)(n, "key") ? n.key : void 0,
-            title: (0, t.u)(n, "title") ? n.title : void 0,
-            text: (0, t.u)(n, "text") ? n.text : void 0
+    function R(a) {
+        var c;
+        return null == (c = a) ? c : {
+            key: (0, b.u)(c, "key") ? c.key : void 0,
+            title: (0, b.u)(c, "title") ? c.title : void 0,
+            text: (0, b.u)(c, "text") ? c.text : void 0
         }
     }
 
-    function N(e, n) {
-        return null == e ? e : {
-            counts: (0, t.u)(e, "counts") ? e.counts : void 0
+    function S(a, c) {
+        return null == a ? a : {
+            counts: (0, b.u)(a, "counts") ? a.counts : void 0
         }
     }
 
-    function V(e) {
-        var n;
-        return null == (n = e) ? n : {
-            id: (0, t.u)(n, "id") ? n.id : void 0,
-            accountId: (0, t.u)(n, "accountId") ? n.accountId : void 0,
-            listingId: (0, t.u)(n, "listingId") ? n.listingId : void 0,
-            listingName: (0, t.u)(n, "listingName") ? n.listingName : void 0,
-            name: (0, t.u)(n, "name") ? n.name : void 0,
-            description: (0, t.u)(n, "description") ? n.description : void 0,
-            royaltyRate: (0, t.u)(n, "royaltyRate") ? n.royaltyRate : void 0,
-            dau7DayThreshold: (0, t.u)(n, "dau7DayThreshold") ? n.dau7DayThreshold : void 0,
-            creatorDau7DayThreshold: (0, t.u)(n, "creatorDau7DayThreshold") ? n.creatorDau7DayThreshold : void 0,
-            maxAgeRating: (0, t.u)(n, "maxAgeRating") ? n.maxAgeRating : void 0,
-            countries: (0, t.u)(n, "countries") ? n.countries : void 0,
-            visibility: (0, t.u)(n, "visibility") ? n.visibility : void 0,
-            contentStandardsDocumentId: (0, t.u)(n, "contentStandardsDocumentId") ? n.contentStandardsDocumentId : void 0,
-            contentStandardsScope: (0, t.u)(n, "contentStandardsScope") ? n.contentStandardsScope : void 0,
-            contentStandardAnswers: (0, t.u)(n, "contentStandardAnswers") ? null === n.contentStandardAnswers ? null : n.contentStandardAnswers.map(f) : void 0,
-            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0,
-            archived: (0, t.u)(n, "archived") ? n.archived : void 0,
-            enableMonetization: (0, t.u)(n, "enableMonetization") ? n.enableMonetization : void 0,
-            moderationStatus: (0, t.u)(n, "moderationStatus") ? n.moderationStatus : void 0,
-            licenseDuration: (0, t.u)(n, "licenseDuration") ? y(n.licenseDuration) : void 0,
-            licenseType: (0, t.u)(n, "licenseType") ? n.licenseType : void 0,
-            licenseTerms: (0, t.u)(n, "licenseTerms") ? A(n.licenseTerms) : void 0,
-            averageIphResponseTimeSeconds: (0, t.u)(n, "averageIphResponseTimeSeconds") ? n.averageIphResponseTimeSeconds : void 0,
-            pendingEdits: (0, t.u)(n, "pendingEdits") ? R(n.pendingEdits) : void 0,
-            hasPendingEdits: (0, t.u)(n, "hasPendingEdits") ? n.hasPendingEdits : void 0
+    function T(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            accountId: (0, b.u)(c, "accountId") ? c.accountId : void 0,
+            listingId: (0, b.u)(c, "listingId") ? c.listingId : void 0,
+            listingName: (0, b.u)(c, "listingName") ? c.listingName : void 0,
+            name: (0, b.u)(c, "name") ? c.name : void 0,
+            description: (0, b.u)(c, "description") ? c.description : void 0,
+            royaltyRate: (0, b.u)(c, "royaltyRate") ? c.royaltyRate : void 0,
+            dau7DayThreshold: (0, b.u)(c, "dau7DayThreshold") ? c.dau7DayThreshold : void 0,
+            creatorDau7DayThreshold: (0, b.u)(c, "creatorDau7DayThreshold") ? c.creatorDau7DayThreshold : void 0,
+            maxAgeRating: (0, b.u)(c, "maxAgeRating") ? c.maxAgeRating : void 0,
+            countries: (0, b.u)(c, "countries") ? c.countries : void 0,
+            visibility: (0, b.u)(c, "visibility") ? c.visibility : void 0,
+            contentStandardsDocumentId: (0, b.u)(c, "contentStandardsDocumentId") ? c.contentStandardsDocumentId : void 0,
+            contentStandardsScope: (0, b.u)(c, "contentStandardsScope") ? c.contentStandardsScope : void 0,
+            contentStandardAnswers: (0, b.u)(c, "contentStandardAnswers") ? null === c.contentStandardAnswers ? null : c.contentStandardAnswers.map(s) : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0,
+            archived: (0, b.u)(c, "archived") ? c.archived : void 0,
+            enableMonetization: (0, b.u)(c, "enableMonetization") ? c.enableMonetization : void 0,
+            moderationStatus: (0, b.u)(c, "moderationStatus") ? c.moderationStatus : void 0,
+            licenseDuration: (0, b.u)(c, "licenseDuration") ? u(c.licenseDuration) : void 0,
+            licenseType: (0, b.u)(c, "licenseType") ? c.licenseType : void 0,
+            licenseTerms: (0, b.u)(c, "licenseTerms") ? v(c.licenseTerms) : void 0,
+            averageIphResponseTimeSeconds: (0, b.u)(c, "averageIphResponseTimeSeconds") ? c.averageIphResponseTimeSeconds : void 0,
+            pendingEdits: (0, b.u)(c, "pendingEdits") ? w(c.pendingEdits) : void 0,
+            hasPendingEdits: (0, b.u)(c, "hasPendingEdits") ? c.hasPendingEdits : void 0
         }
     }
 
-    function J(e) {
-        var n;
-        return null == (n = e) ? n : {
-            universeId: (0, t.u)(n, "universeId") ? n.universeId : void 0,
-            universeName: (0, t.u)(n, "universeName") ? n.universeName : void 0,
-            rootPlaceId: (0, t.u)(n, "rootPlaceId") ? n.rootPlaceId : void 0,
-            description: (0, t.u)(n, "description") ? n.description : void 0,
-            creatorType: (0, t.u)(n, "creatorType") ? n.creatorType : void 0,
-            creatorTargetId: (0, t.u)(n, "creatorTargetId") ? n.creatorTargetId : void 0
+    function U(a) {
+        var c;
+        return null == (c = a) ? c : {
+            universeId: (0, b.u)(c, "universeId") ? c.universeId : void 0,
+            universeName: (0, b.u)(c, "universeName") ? c.universeName : void 0,
+            rootPlaceId: (0, b.u)(c, "rootPlaceId") ? c.rootPlaceId : void 0,
+            description: (0, b.u)(c, "description") ? c.description : void 0,
+            creatorType: (0, b.u)(c, "creatorType") ? c.creatorType : void 0,
+            creatorTargetId: (0, b.u)(c, "creatorTargetId") ? c.creatorTargetId : void 0
         }
     }
 
-    function W(e) {
-        var n;
-        return null == (n = e) ? n : {
-            licenseId: (0, t.u)(n, "licenseId") ? n.licenseId : void 0,
-            listingId: (0, t.u)(n, "listingId") ? n.listingId : void 0,
-            listingName: (0, t.u)(n, "listingName") ? n.listingName : void 0,
-            creatorName: (0, t.u)(n, "creatorName") ? n.creatorName : void 0,
-            licenses: (0, t.u)(n, "licenses") ? null === n.licenses ? null : n.licenses.map(V) : void 0,
-            licenseName: (0, t.u)(n, "licenseName") ? n.licenseName : void 0,
-            ipFamilyName: (0, t.u)(n, "ipFamilyName") ? n.ipFamilyName : void 0,
-            recommendationReason: (0, t.u)(n, "recommendationReason") ? n.recommendationReason : void 0,
-            score: (0, t.u)(n, "score") ? n.score : void 0,
-            rank: (0, t.u)(n, "rank") ? n.rank : void 0,
-            thumbnailAssetIds: (0, t.u)(n, "thumbnailAssetIds") ? n.thumbnailAssetIds : void 0,
-            topUniverses: (0, t.u)(n, "topUniverses") ? null === n.topUniverses ? null : n.topUniverses.map(J) : void 0
+    function V(a) {
+        var c;
+        return null == (c = a) ? c : {
+            licenseId: (0, b.u)(c, "licenseId") ? c.licenseId : void 0,
+            listingId: (0, b.u)(c, "listingId") ? c.listingId : void 0,
+            listingName: (0, b.u)(c, "listingName") ? c.listingName : void 0,
+            creatorName: (0, b.u)(c, "creatorName") ? c.creatorName : void 0,
+            licenses: (0, b.u)(c, "licenses") ? null === c.licenses ? null : c.licenses.map(T) : void 0,
+            licenseName: (0, b.u)(c, "licenseName") ? c.licenseName : void 0,
+            ipFamilyName: (0, b.u)(c, "ipFamilyName") ? c.ipFamilyName : void 0,
+            recommendationReason: (0, b.u)(c, "recommendationReason") ? c.recommendationReason : void 0,
+            score: (0, b.u)(c, "score") ? c.score : void 0,
+            rank: (0, b.u)(c, "rank") ? c.rank : void 0,
+            thumbnailAssetIds: (0, b.u)(c, "thumbnailAssetIds") ? c.thumbnailAssetIds : void 0,
+            topUniverses: (0, b.u)(c, "topUniverses") ? null === c.topUniverses ? null : c.topUniverses.map(U) : void 0
         }
     }
 
-    function K(e) {
-        var n, a;
-        return null == (n = e) ? n : {
-            id: (0, t.u)(n, "id") ? n.id : void 0,
-            agreementId: (0, t.u)(n, "agreementId") ? n.agreementId : void 0,
-            contentType: (0, t.u)(n, "contentType") ? n.contentType : void 0,
-            contentId: (0, t.u)(n, "contentId") ? n.contentId : void 0,
-            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0,
-            universeMetrics: (0, t.u)(n, "universeMetrics") ? null == (a = n.universeMetrics) ? a : {
-                dau7DayBucket: (0, t.u)(a, "dau7DayBucket") ? a.dau7DayBucket : void 0,
-                creatorDau7DayBucket: (0, t.u)(a, "creatorDau7DayBucket") ? a.creatorDau7DayBucket : void 0,
-                universeContentMaturity: (0, t.u)(a, "universeContentMaturity") ? a.universeContentMaturity : void 0,
-                averageDau7Day: (0, t.u)(a, "averageDau7Day") ? a.averageDau7Day : void 0
+    function W(a) {
+        var c, d;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            agreementId: (0, b.u)(c, "agreementId") ? c.agreementId : void 0,
+            contentType: (0, b.u)(c, "contentType") ? c.contentType : void 0,
+            contentId: (0, b.u)(c, "contentId") ? c.contentId : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0,
+            universeMetrics: (0, b.u)(c, "universeMetrics") ? null == (d = c.universeMetrics) ? d : {
+                dau7DayBucket: (0, b.u)(d, "dau7DayBucket") ? d.dau7DayBucket : void 0,
+                creatorDau7DayBucket: (0, b.u)(d, "creatorDau7DayBucket") ? d.creatorDau7DayBucket : void 0,
+                universeContentMaturity: (0, b.u)(d, "universeContentMaturity") ? d.universeContentMaturity : void 0,
+                averageDau7Day: (0, b.u)(d, "averageDau7Day") ? d.averageDau7Day : void 0
             } : void 0
         }
     }
 
-    function Q(e, n) {
-        return null == e ? e : {
-            id: (0, t.u)(e, "id") ? e.id : void 0,
-            accountId: (0, t.u)(e, "accountId") ? e.accountId : void 0,
-            licenseId: (0, t.u)(e, "licenseId") ? e.licenseId : void 0,
-            targetAccountId: (0, t.u)(e, "targetAccountId") ? e.targetAccountId : void 0,
-            status: (0, t.u)(e, "status") ? e.status : void 0,
-            statusExpireAt: (0, t.u)(e, "statusExpireAt") ? null === e.statusExpireAt ? null : new Date(e.statusExpireAt) : void 0,
-            terminatesAt: (0, t.u)(e, "terminatesAt") ? null === e.terminatesAt ? null : new Date(e.terminatesAt) : void 0,
-            disputeReasons: (0, t.u)(e, "disputeReasons") ? null === e.disputeReasons ? null : e.disputeReasons.map(m) : void 0,
-            createdAt: (0, t.u)(e, "createdAt") ? new Date(e.createdAt) : void 0,
-            updatedAt: (0, t.u)(e, "updatedAt") ? new Date(e.updatedAt) : void 0,
-            enableMonetization: (0, t.u)(e, "enableMonetization") ? e.enableMonetization : void 0,
-            creatorLifetimeVisitBucket: (0, t.u)(e, "creatorLifetimeVisitBucket") ? e.creatorLifetimeVisitBucket : void 0,
-            activeChangeRequest: (0, t.u)(e, "activeChangeRequest") ? d(e.activeChangeRequest) : void 0,
-            conditionalChangeRequest: (0, t.u)(e, "conditionalChangeRequest") ? l(e.conditionalChangeRequest) : void 0,
-            startTime: (0, t.u)(e, "startTime") ? null === e.startTime ? null : new Date(e.startTime) : void 0,
-            endTime: (0, t.u)(e, "endTime") ? null === e.endTime ? null : new Date(e.endTime) : void 0,
-            ipRemovalAttestation: (0, t.u)(e, "ipRemovalAttestation") ? g(e.ipRemovalAttestation) : void 0,
-            license: (0, t.u)(e, "license") ? C(e.license) : void 0,
-            listing: (0, t.u)(e, "listing") ? q(e.listing) : void 0,
-            activityLog: (0, t.u)(e, "activityLog") ? null === e.activityLog ? null : e.activityLog.map(o) : void 0,
-            agreementTargets: (0, t.u)(e, "agreementTargets") ? null === e.agreementTargets ? null : e.agreementTargets.map(K) : void 0,
-            revenueTargetCounts: (0, t.u)(e, "revenueTargetCounts") ? S(e.revenueTargetCounts) : void 0
+    function X(a, c) {
+        return null == a ? a : {
+            id: (0, b.u)(a, "id") ? a.id : void 0,
+            accountId: (0, b.u)(a, "accountId") ? a.accountId : void 0,
+            licenseId: (0, b.u)(a, "licenseId") ? a.licenseId : void 0,
+            targetAccountId: (0, b.u)(a, "targetAccountId") ? a.targetAccountId : void 0,
+            status: (0, b.u)(a, "status") ? a.status : void 0,
+            statusExpireAt: (0, b.u)(a, "statusExpireAt") ? null === a.statusExpireAt ? null : new Date(a.statusExpireAt) : void 0,
+            terminatesAt: (0, b.u)(a, "terminatesAt") ? null === a.terminatesAt ? null : new Date(a.terminatesAt) : void 0,
+            disputeReasons: (0, b.u)(a, "disputeReasons") ? null === a.disputeReasons ? null : a.disputeReasons.map(n) : void 0,
+            createdAt: (0, b.u)(a, "createdAt") ? new Date(a.createdAt) : void 0,
+            updatedAt: (0, b.u)(a, "updatedAt") ? new Date(a.updatedAt) : void 0,
+            enableMonetization: (0, b.u)(a, "enableMonetization") ? a.enableMonetization : void 0,
+            creatorLifetimeVisitBucket: (0, b.u)(a, "creatorLifetimeVisitBucket") ? a.creatorLifetimeVisitBucket : void 0,
+            activeChangeRequest: (0, b.u)(a, "activeChangeRequest") ? k(a.activeChangeRequest) : void 0,
+            conditionalChangeRequest: (0, b.u)(a, "conditionalChangeRequest") ? l(a.conditionalChangeRequest) : void 0,
+            startTime: (0, b.u)(a, "startTime") ? null === a.startTime ? null : new Date(a.startTime) : void 0,
+            endTime: (0, b.u)(a, "endTime") ? null === a.endTime ? null : new Date(a.endTime) : void 0,
+            ipRemovalAttestation: (0, b.u)(a, "ipRemovalAttestation") ? m(a.ipRemovalAttestation) : void 0,
+            license: (0, b.u)(a, "license") ? x(a.license) : void 0,
+            listing: (0, b.u)(a, "listing") ? z(a.listing) : void 0,
+            activityLog: (0, b.u)(a, "activityLog") ? null === a.activityLog ? null : a.activityLog.map(g) : void 0,
+            agreementTargets: (0, b.u)(a, "agreementTargets") ? null === a.agreementTargets ? null : a.agreementTargets.map(W) : void 0,
+            revenueTargetCounts: (0, b.u)(a, "revenueTargetCounts") ? A(a.revenueTargetCounts) : void 0
         }
     }
 
-    function Y(e) {
-        var n;
-        return null == (n = e) ? n : {
-            id: (0, t.u)(n, "id") ? n.id : void 0,
-            accountId: (0, t.u)(n, "accountId") ? n.accountId : void 0,
-            ipFamilyId: (0, t.u)(n, "ipFamilyId") ? n.ipFamilyId : void 0,
-            ipFamilyName: (0, t.u)(n, "ipFamilyName") ? n.ipFamilyName : void 0,
-            candidateId: (0, t.u)(n, "candidateId") ? n.candidateId : void 0,
-            candidateType: (0, t.u)(n, "candidateType") ? n.candidateType : void 0,
-            assetId: (0, t.u)(n, "assetId") ? n.assetId : void 0,
-            bundleId: (0, t.u)(n, "bundleId") ? n.bundleId : void 0,
-            archived: (0, t.u)(n, "archived") ? n.archived : void 0,
-            status: (0, t.u)(n, "status") ? n.status : void 0,
-            discoveredAt: (0, t.u)(n, "discoveredAt") ? new Date(n.discoveredAt) : void 0,
-            agreementId: (0, t.u)(n, "agreementId") ? n.agreementId : void 0,
-            linkedAgreementStatus: (0, t.u)(n, "linkedAgreementStatus") ? n.linkedAgreementStatus : void 0,
-            dau7DayBucket: (0, t.u)(n, "dau7DayBucket") ? n.dau7DayBucket : void 0,
-            creatorLifetimeVisitBucket: (0, t.u)(n, "creatorLifetimeVisitBucket") ? n.creatorLifetimeVisitBucket : void 0,
-            contentMaturity: (0, t.u)(n, "contentMaturity") ? n.contentMaturity : void 0,
-            experienceName: (0, t.u)(n, "experienceName") ? n.experienceName : void 0,
-            experienceCreatorType: (0, t.u)(n, "experienceCreatorType") ? n.experienceCreatorType : void 0,
-            candidateContentCreatorType: (0, t.u)(n, "candidateContentCreatorType") ? n.candidateContentCreatorType : void 0,
-            creatorName: (0, t.u)(n, "creatorName") ? n.creatorName : void 0,
-            priceRobux: (0, t.u)(n, "priceRobux") ? n.priceRobux : void 0,
-            isOnSale: (0, t.u)(n, "isOnSale") ? n.isOnSale : void 0,
-            favoriteCount: (0, t.u)(n, "favoriteCount") ? n.favoriteCount : void 0,
-            saleCount: (0, t.u)(n, "saleCount") ? n.saleCount : void 0,
-            creatorEarningsBucket: (0, t.u)(n, "creatorEarningsBucket") ? n.creatorEarningsBucket : void 0,
-            avatarCategory: (0, t.u)(n, "avatarCategory") ? n.avatarCategory : void 0
+    function Y(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            accountId: (0, b.u)(c, "accountId") ? c.accountId : void 0,
+            ipFamilyId: (0, b.u)(c, "ipFamilyId") ? c.ipFamilyId : void 0,
+            ipFamilyName: (0, b.u)(c, "ipFamilyName") ? c.ipFamilyName : void 0,
+            candidateId: (0, b.u)(c, "candidateId") ? c.candidateId : void 0,
+            candidateType: (0, b.u)(c, "candidateType") ? c.candidateType : void 0,
+            assetId: (0, b.u)(c, "assetId") ? c.assetId : void 0,
+            bundleId: (0, b.u)(c, "bundleId") ? c.bundleId : void 0,
+            archived: (0, b.u)(c, "archived") ? c.archived : void 0,
+            status: (0, b.u)(c, "status") ? c.status : void 0,
+            discoveredAt: (0, b.u)(c, "discoveredAt") ? new Date(c.discoveredAt) : void 0,
+            agreementId: (0, b.u)(c, "agreementId") ? c.agreementId : void 0,
+            linkedAgreementStatus: (0, b.u)(c, "linkedAgreementStatus") ? c.linkedAgreementStatus : void 0,
+            dau7DayBucket: (0, b.u)(c, "dau7DayBucket") ? c.dau7DayBucket : void 0,
+            creatorLifetimeVisitBucket: (0, b.u)(c, "creatorLifetimeVisitBucket") ? c.creatorLifetimeVisitBucket : void 0,
+            contentMaturity: (0, b.u)(c, "contentMaturity") ? c.contentMaturity : void 0,
+            experienceName: (0, b.u)(c, "experienceName") ? c.experienceName : void 0,
+            experienceCreatorType: (0, b.u)(c, "experienceCreatorType") ? c.experienceCreatorType : void 0,
+            candidateContentCreatorType: (0, b.u)(c, "candidateContentCreatorType") ? c.candidateContentCreatorType : void 0,
+            creatorName: (0, b.u)(c, "creatorName") ? c.creatorName : void 0,
+            priceRobux: (0, b.u)(c, "priceRobux") ? c.priceRobux : void 0,
+            isOnSale: (0, b.u)(c, "isOnSale") ? c.isOnSale : void 0,
+            favoriteCount: (0, b.u)(c, "favoriteCount") ? c.favoriteCount : void 0,
+            saleCount: (0, b.u)(c, "saleCount") ? c.saleCount : void 0,
+            creatorEarningsBucket: (0, b.u)(c, "creatorEarningsBucket") ? c.creatorEarningsBucket : void 0,
+            avatarCategory: (0, b.u)(c, "avatarCategory") ? c.avatarCategory : void 0
         }
     }
 
-    function X(e, n) {
-        return null == e ? e : {
-            approvals: (0, t.u)(e, "approvals") ? null === e.approvals ? null : e.approvals.map(x) : void 0,
-            nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+    function Z(a, c) {
+        return null == a ? a : {
+            approvals: (0, b.u)(a, "approvals") ? null === a.approvals ? null : a.approvals.map(I) : void 0,
+            nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
         }
     }
 
-    function Z(e, n) {
-        return null == e ? e : {
-            agreements: (0, t.u)(e, "agreements") ? null === e.agreements ? null : e.agreements.map(P) : void 0,
-            nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+    function $(a, c) {
+        return null == a ? a : {
+            agreements: (0, b.u)(a, "agreements") ? null === a.agreements ? null : a.agreements.map(B) : void 0,
+            nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
         }
     }
 
-    function $(e, n) {
-        return null == e ? e : {
-            licenses: (0, t.u)(e, "licenses") ? null === e.licenses ? null : e.licenses.map(V) : void 0,
-            nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+    function _(a, c) {
+        return null == a ? a : {
+            licenses: (0, b.u)(a, "licenses") ? null === a.licenses ? null : a.licenses.map(T) : void 0,
+            nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
         }
     }
 
-    function ee(e) {
-        var n;
-        return null == (n = e) ? n : {
-            id: (0, t.u)(n, "id") ? n.id : void 0,
-            accountId: (0, t.u)(n, "accountId") ? n.accountId : void 0,
-            ipFamilyId: (0, t.u)(n, "ipFamilyId") ? n.ipFamilyId : void 0,
-            name: (0, t.u)(n, "name") ? n.name : void 0,
-            description: (0, t.u)(n, "description") ? n.description : void 0,
-            status: (0, t.u)(n, "status") ? n.status : void 0,
-            statusReason: (0, t.u)(n, "statusReason") ? n.statusReason : void 0,
-            visibility: (0, t.u)(n, "visibility") ? n.visibility : void 0,
-            thumbnailAssetIds: (0, t.u)(n, "thumbnailAssetIds") ? n.thumbnailAssetIds : void 0,
-            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0,
-            archived: (0, t.u)(n, "archived") ? n.archived : void 0,
-            responseTimeMetrics: (0, t.u)(n, "responseTimeMetrics") ? T(n.responseTimeMetrics) : void 0
+    function aa(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            accountId: (0, b.u)(c, "accountId") ? c.accountId : void 0,
+            ipFamilyId: (0, b.u)(c, "ipFamilyId") ? c.ipFamilyId : void 0,
+            name: (0, b.u)(c, "name") ? c.name : void 0,
+            description: (0, b.u)(c, "description") ? c.description : void 0,
+            status: (0, b.u)(c, "status") ? c.status : void 0,
+            statusReason: (0, b.u)(c, "statusReason") ? c.statusReason : void 0,
+            visibility: (0, b.u)(c, "visibility") ? c.visibility : void 0,
+            thumbnailAssetIds: (0, b.u)(c, "thumbnailAssetIds") ? c.thumbnailAssetIds : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0,
+            archived: (0, b.u)(c, "archived") ? c.archived : void 0,
+            responseTimeMetrics: (0, b.u)(c, "responseTimeMetrics") ? y(c.responseTimeMetrics) : void 0
         }
     }
 
-    function et(e, n) {
-        return null == e ? e : {
-            listings: (0, t.u)(e, "listings") ? null === e.listings ? null : e.listings.map(ee) : void 0,
-            nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+    function ab(a, c) {
+        return null == a ? a : {
+            listings: (0, b.u)(a, "listings") ? null === a.listings ? null : a.listings.map(aa) : void 0,
+            nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
         }
     }
 
-    function en(e) {
-        var n;
-        return null == (n = e) ? n : {
-            id: n.id,
-            accountId: n.accountId,
-            targetAccountId: n.targetAccountId,
-            ipFamilyId: n.ipFamilyId,
-            scope: O(n.scope),
-            status: (0, t.u)(n, "status") ? n.status : void 0,
-            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0
+    function ac(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: c.id,
+            accountId: c.accountId,
+            targetAccountId: c.targetAccountId,
+            ipFamilyId: c.ipFamilyId,
+            scope: P(c.scope),
+            status: (0, b.u)(c, "status") ? c.status : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0
         }
     }
 
-    function ea(e, n) {
-        return null == e ? e : {
-            officialAgreements: (0, t.u)(e, "officialAgreements") ? null === e.officialAgreements ? null : e.officialAgreements.map(en) : void 0,
-            nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+    function ad(a, c) {
+        return null == a ? a : {
+            officialAgreements: (0, b.u)(a, "officialAgreements") ? null === a.officialAgreements ? null : a.officialAgreements.map(ac) : void 0,
+            nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
         }
     }
 
-    function er(e) {
-        var n, a;
-        return null == (n = e) ? n : {
-            id: (0, t.u)(n, "id") ? n.id : void 0,
-            listingId: (0, t.u)(n, "listingId") ? n.listingId : void 0,
-            listingName: (0, t.u)(n, "listingName") ? n.listingName : void 0,
-            name: (0, t.u)(n, "name") ? n.name : void 0,
-            description: (0, t.u)(n, "description") ? n.description : void 0,
-            visibility: (0, t.u)(n, "visibility") ? n.visibility : void 0,
-            countries: (0, t.u)(n, "countries") ? n.countries : void 0,
-            licenseDuration: (0, t.u)(n, "licenseDuration") ? null == (a = n.licenseDuration) ? a : {
-                durationType: (0, t.u)(a, "durationType") ? a.durationType : void 0,
-                timeBounds: (0, t.u)(a, "timeBounds") ? w(a.timeBounds) : void 0
+    function ae(a) {
+        var c, d;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            listingId: (0, b.u)(c, "listingId") ? c.listingId : void 0,
+            listingName: (0, b.u)(c, "listingName") ? c.listingName : void 0,
+            name: (0, b.u)(c, "name") ? c.name : void 0,
+            description: (0, b.u)(c, "description") ? c.description : void 0,
+            visibility: (0, b.u)(c, "visibility") ? c.visibility : void 0,
+            countries: (0, b.u)(c, "countries") ? c.countries : void 0,
+            licenseDuration: (0, b.u)(c, "licenseDuration") ? null == (d = c.licenseDuration) ? d : {
+                durationType: (0, b.u)(d, "durationType") ? d.durationType : void 0,
+                timeBounds: (0, b.u)(d, "timeBounds") ? t(d.timeBounds) : void 0
             } : void 0,
-            maxAgeRating: (0, t.u)(n, "maxAgeRating") ? n.maxAgeRating : void 0,
-            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0,
-            licenseType: (0, t.u)(n, "licenseType") ? n.licenseType : void 0,
-            licenseTerms: (0, t.u)(n, "licenseTerms") ? A(n.licenseTerms) : void 0
+            maxAgeRating: (0, b.u)(c, "maxAgeRating") ? c.maxAgeRating : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0,
+            licenseType: (0, b.u)(c, "licenseType") ? c.licenseType : void 0,
+            licenseTerms: (0, b.u)(c, "licenseTerms") ? v(c.licenseTerms) : void 0
         }
     }
 
-    function ei(e, n) {
-        return null == e ? e : {
-            licenses: (0, t.u)(e, "licenses") ? null === e.licenses ? null : e.licenses.map(er) : void 0,
-            nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+    function af(a, c) {
+        return null == a ? a : {
+            licenses: (0, b.u)(a, "licenses") ? null === a.licenses ? null : a.licenses.map(ae) : void 0,
+            nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
         }
     }
 
-    function eo(e) {
-        var n;
-        return null == (n = e) ? n : {
-            id: (0, t.u)(n, "id") ? n.id : void 0,
-            name: (0, t.u)(n, "name") ? n.name : void 0,
-            description: (0, t.u)(n, "description") ? n.description : void 0,
-            status: (0, t.u)(n, "status") ? n.status : void 0,
-            visibility: (0, t.u)(n, "visibility") ? n.visibility : void 0,
-            thumbnailAssetIds: (0, t.u)(n, "thumbnailAssetIds") ? n.thumbnailAssetIds : void 0,
-            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0
+    function ag(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            name: (0, b.u)(c, "name") ? c.name : void 0,
+            description: (0, b.u)(c, "description") ? c.description : void 0,
+            status: (0, b.u)(c, "status") ? c.status : void 0,
+            visibility: (0, b.u)(c, "visibility") ? c.visibility : void 0,
+            thumbnailAssetIds: (0, b.u)(c, "thumbnailAssetIds") ? c.thumbnailAssetIds : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0
         }
     }
 
-    function ec(e) {
-        var n;
-        return null == (n = e) ? n : {
-            id: (0, t.u)(n, "id") ? n.id : void 0,
-            accountId: (0, t.u)(n, "accountId") ? n.accountId : void 0,
-            ipFamilyId: (0, t.u)(n, "ipFamilyId") ? n.ipFamilyId : void 0,
-            candidateId: (0, t.u)(n, "candidateId") ? n.candidateId : void 0,
-            candidateType: (0, t.u)(n, "candidateType") ? n.candidateType : void 0,
-            status: (0, t.u)(n, "status") ? n.status : void 0,
-            licenseId: (0, t.u)(n, "licenseId") ? n.licenseId : void 0,
-            agreementId: (0, t.u)(n, "agreementId") ? n.agreementId : void 0,
-            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0
+    function ah(a) {
+        var c;
+        return null == (c = a) ? c : {
+            id: (0, b.u)(c, "id") ? c.id : void 0,
+            accountId: (0, b.u)(c, "accountId") ? c.accountId : void 0,
+            ipFamilyId: (0, b.u)(c, "ipFamilyId") ? c.ipFamilyId : void 0,
+            candidateId: (0, b.u)(c, "candidateId") ? c.candidateId : void 0,
+            candidateType: (0, b.u)(c, "candidateType") ? c.candidateType : void 0,
+            status: (0, b.u)(c, "status") ? c.status : void 0,
+            licenseId: (0, b.u)(c, "licenseId") ? c.licenseId : void 0,
+            agreementId: (0, b.u)(c, "agreementId") ? c.agreementId : void 0,
+            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0
         }
     }
 
-    function es(e) {
-        var n;
-        return null == (n = e) ? n : {
-            revenueTargetType: (0, t.u)(n, "revenueTargetType") ? n.revenueTargetType : void 0,
-            revenueTargetId: (0, t.u)(n, "revenueTargetId") ? n.revenueTargetId : void 0,
-            iphEarningsRobux: (0, t.u)(n, "iphEarningsRobux") ? n.iphEarningsRobux : void 0,
-            creatorEarningsRobux: (0, t.u)(n, "creatorEarningsRobux") ? n.creatorEarningsRobux : void 0,
-            transactionCount: (0, t.u)(n, "transactionCount") ? n.transactionCount : void 0
+    function ai(a) {
+        var c;
+        return null == (c = a) ? c : {
+            revenueTargetType: (0, b.u)(c, "revenueTargetType") ? c.revenueTargetType : void 0,
+            revenueTargetId: (0, b.u)(c, "revenueTargetId") ? c.revenueTargetId : void 0,
+            iphEarningsRobux: (0, b.u)(c, "iphEarningsRobux") ? c.iphEarningsRobux : void 0,
+            creatorEarningsRobux: (0, b.u)(c, "creatorEarningsRobux") ? c.creatorEarningsRobux : void 0,
+            transactionCount: (0, b.u)(c, "transactionCount") ? c.transactionCount : void 0
         }
     }
 
-    function eu(e) {
-        var n;
-        return null == (n = e) ? n : {
-            revenueTargetType: (0, t.u)(n, "revenueTargetType") ? n.revenueTargetType : void 0,
-            revenueTargetId: (0, t.u)(n, "revenueTargetId") ? n.revenueTargetId : void 0
+    function aj(a) {
+        var c;
+        return null == (c = a) ? c : {
+            revenueTargetType: (0, b.u)(c, "revenueTargetType") ? c.revenueTargetType : void 0,
+            revenueTargetId: (0, b.u)(c, "revenueTargetId") ? c.revenueTargetId : void 0
         }
     }
 
-    function ed(e, n) {
-        return null == e ? e : {
-            revenueTargets: (0, t.u)(e, "revenueTargets") ? null === e.revenueTargets ? null : e.revenueTargets.map(eu) : void 0,
-            nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+    function ak(a, c) {
+        return null == a ? a : {
+            revenueTargets: (0, b.u)(a, "revenueTargets") ? null === a.revenueTargets ? null : a.revenueTargets.map(aj) : void 0,
+            nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
         }
     }
 
-    function el(e) {
-        var n;
-        return null == (n = e) ? n : {
-            contentType: (0, t.u)(n, "contentType") ? n.contentType : void 0,
-            contentId: (0, t.u)(n, "contentId") ? n.contentId : void 0
+    function al(a) {
+        var c;
+        return null == (c = a) ? c : {
+            contentType: (0, b.u)(c, "contentType") ? c.contentType : void 0,
+            contentId: (0, b.u)(c, "contentId") ? c.contentId : void 0
         }
     }
 
-    function eg(e, n) {
-        return null == e ? e : {
-            content: (0, t.u)(e, "content") ? null === e.content ? null : e.content.map(el) : void 0
+    function am(a, c) {
+        return null == a ? a : {
+            content: (0, b.u)(a, "content") ? null === a.content ? null : a.content.map(al) : void 0
         }
     }
 
-    function em(e) {
-        if (void 0 !== e) return null === e ? null : {
-            contentType: e.contentType,
-            contentId: e.contentId
+    function an(a) {
+        if (void 0 !== a) return null === a ? null : {
+            contentType: a.contentType,
+            contentId: a.contentId
         }
     }
-    var ep = function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+    var ao = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return a(n, e), n.prototype.agreementCandidatesBatchPromoteAgreementCandidatesRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.agreementCandidatesBatchPromoteAgreementCandidatesRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesBatchPromoteAgreementCandidates.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement_candidates:batchPromote".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesBatchPromoteAgreementCandidates.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement_candidates:batchPromote".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/agreement_candidates:batchPromote",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            licenseId: e.licenseId,
-                                            enableMonetization: e.enableMonetization,
-                                            agreementCandidateIds: e.agreementCandidateIds
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            licenseId: a.licenseId,
+                                            enableMonetization: a.enableMonetization,
+                                            agreementCandidateIds: a.agreementCandidateIds
                                         }
-                                    }(e.agreementCandidatesBatchPromoteAgreementCandidatesRequest)
-                                }, n)];
+                                    }(a.agreementCandidatesBatchPromoteAgreementCandidatesRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        results: (0, t.u)(e, "results") ? null === e.results ? null : e.results.map(G) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        results: (0, b.u)(a, "results") ? null === a.results ? null : a.results.map(K) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesBatchPromoteAgreementCandidates = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementCandidatesBatchPromoteAgreementCandidates = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementCandidatesBatchPromoteAgreementCandidatesRaw(e, t)];
+                                return [4, this.agreementCandidatesBatchPromoteAgreementCandidatesRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesGetAgreementCandidateByIdRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementCandidatesGetAgreementCandidateByIdRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesGetAgreementCandidateById.");
-                                if (null === e.agreementCandidateId || void 0 === e.agreementCandidateId) throw new t.w("agreementCandidateId", "Required parameter requestParameters.agreementCandidateId was null or undefined when calling agreementCandidatesGetAgreementCandidateById.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementCandidateId", "}"), encodeURIComponent(String(e.agreementCandidateId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesGetAgreementCandidateById.");
+                                if (null === a.agreementCandidateId || void 0 === a.agreementCandidateId) throw new b.w("agreementCandidateId", "Required parameter requestParameters.agreementCandidateId was null or undefined when calling agreementCandidatesGetAgreementCandidateById.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementCandidateId", "}"), encodeURIComponent(String(a.agreementCandidateId))),
                                     schemaPath: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return c(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return h(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesGetAgreementCandidateById = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementCandidatesGetAgreementCandidateById = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementCandidatesGetAgreementCandidateByIdRaw(e, t)];
+                                return [4, this.agreementCandidatesGetAgreementCandidateByIdRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesGetCreatorLifetimeMetricsForAgreementCandidateRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementCandidatesGetCreatorLifetimeMetricsForAgreementCandidateRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesGetCreatorLifetimeMetricsForAgreementCandidate.");
-                                if (null === e.agreementCandidateId || void 0 === e.agreementCandidateId) throw new t.w("agreementCandidateId", "Required parameter requestParameters.agreementCandidateId was null or undefined when calling agreementCandidatesGetCreatorLifetimeMetricsForAgreementCandidate.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement-candidate/{agreementCandidateId}/creator-lifetime-metrics".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementCandidateId", "}"), encodeURIComponent(String(e.agreementCandidateId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesGetCreatorLifetimeMetricsForAgreementCandidate.");
+                                if (null === a.agreementCandidateId || void 0 === a.agreementCandidateId) throw new b.w("agreementCandidateId", "Required parameter requestParameters.agreementCandidateId was null or undefined when calling agreementCandidatesGetCreatorLifetimeMetricsForAgreementCandidate.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement-candidate/{agreementCandidateId}/creator-lifetime-metrics".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementCandidateId", "}"), encodeURIComponent(String(a.agreementCandidateId))),
                                     schemaPath: "/v1/account/{accountId}/agreement-candidate/{agreementCandidateId}/creator-lifetime-metrics",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return H(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return Q(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesGetCreatorLifetimeMetricsForAgreementCandidate = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementCandidatesGetCreatorLifetimeMetricsForAgreementCandidate = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementCandidatesGetCreatorLifetimeMetricsForAgreementCandidateRaw(e, t)];
+                                return [4, this.agreementCandidatesGetCreatorLifetimeMetricsForAgreementCandidateRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesGetExperienceOverviewByAgreementCandidateRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementCandidatesGetExperienceOverviewByAgreementCandidateRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesGetExperienceOverviewByAgreementCandidate.");
-                                if (null === e.agreementCandidateId || void 0 === e.agreementCandidateId) throw new t.w("agreementCandidateId", "Required parameter requestParameters.agreementCandidateId was null or undefined when calling agreementCandidatesGetExperienceOverviewByAgreementCandidate.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}/experience_overview".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementCandidateId", "}"), encodeURIComponent(String(e.agreementCandidateId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesGetExperienceOverviewByAgreementCandidate.");
+                                if (null === a.agreementCandidateId || void 0 === a.agreementCandidateId) throw new b.w("agreementCandidateId", "Required parameter requestParameters.agreementCandidateId was null or undefined when calling agreementCandidatesGetExperienceOverviewByAgreementCandidate.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}/experience_overview".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementCandidateId", "}"), encodeURIComponent(String(a.agreementCandidateId))),
                                     schemaPath: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}/experience_overview",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        status: (0, t.u)(e, "status") ? e.status : void 0,
-                                        version: (0, t.u)(e, "version") ? e.version : void 0,
-                                        sections: (0, t.u)(e, "sections") ? null === e.sections ? null : e.sections.map(j) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        status: (0, b.u)(a, "status") ? a.status : void 0,
+                                        version: (0, b.u)(a, "version") ? a.version : void 0,
+                                        sections: (0, b.u)(a, "sections") ? null === a.sections ? null : a.sections.map(R) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesGetExperienceOverviewByAgreementCandidate = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementCandidatesGetExperienceOverviewByAgreementCandidate = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementCandidatesGetExperienceOverviewByAgreementCandidateRaw(e, t)];
+                                return [4, this.agreementCandidatesGetExperienceOverviewByAgreementCandidateRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesGetPlacefileImagesByAgreementCandidateRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementCandidatesGetPlacefileImagesByAgreementCandidateRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesGetPlacefileImagesByAgreementCandidate.");
-                                if (null === e.agreementCandidateId || void 0 === e.agreementCandidateId) throw new t.w("agreementCandidateId", "Required parameter requestParameters.agreementCandidateId was null or undefined when calling agreementCandidatesGetPlacefileImagesByAgreementCandidate.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}/placefile_images".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementCandidateId", "}"), encodeURIComponent(String(e.agreementCandidateId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesGetPlacefileImagesByAgreementCandidate.");
+                                if (null === a.agreementCandidateId || void 0 === a.agreementCandidateId) throw new b.w("agreementCandidateId", "Required parameter requestParameters.agreementCandidateId was null or undefined when calling agreementCandidatesGetPlacefileImagesByAgreementCandidate.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}/placefile_images".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementCandidateId", "}"), encodeURIComponent(String(a.agreementCandidateId))),
                                     schemaPath: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}/placefile_images",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        assetIds: (0, t.u)(e, "assetIds") ? e.assetIds : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        assetIds: (0, b.u)(a, "assetIds") ? a.assetIds : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesGetPlacefileImagesByAgreementCandidate = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementCandidatesGetPlacefileImagesByAgreementCandidate = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementCandidatesGetPlacefileImagesByAgreementCandidateRaw(e, t)];
+                                return [4, this.agreementCandidatesGetPlacefileImagesByAgreementCandidateRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesIgnoreAgreementCandidateRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementCandidatesIgnoreAgreementCandidateRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesIgnoreAgreementCandidate.");
-                                if (null === e.agreementCandidateId || void 0 === e.agreementCandidateId) throw new t.w("agreementCandidateId", "Required parameter requestParameters.agreementCandidateId was null or undefined when calling agreementCandidatesIgnoreAgreementCandidate.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}/ignore".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementCandidateId", "}"), encodeURIComponent(String(e.agreementCandidateId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesIgnoreAgreementCandidate.");
+                                if (null === a.agreementCandidateId || void 0 === a.agreementCandidateId) throw new b.w("agreementCandidateId", "Required parameter requestParameters.agreementCandidateId was null or undefined when calling agreementCandidatesIgnoreAgreementCandidate.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}/ignore".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementCandidateId", "}"), encodeURIComponent(String(a.agreementCandidateId))),
                                     schemaPath: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}/ignore",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            reason: e.reason
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            reason: a.reason
                                         }
-                                    }(e.agreementCandidatesIgnoreAgreementCandidateRequest)
-                                }, n)];
+                                    }(a.agreementCandidatesIgnoreAgreementCandidateRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return c(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return h(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesIgnoreAgreementCandidate = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementCandidatesIgnoreAgreementCandidate = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementCandidatesIgnoreAgreementCandidateRaw(e, t)];
+                                return [4, this.agreementCandidatesIgnoreAgreementCandidateRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesListAgreementCandidatesByAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementCandidatesListAgreementCandidatesByAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesListAgreementCandidatesByAccount.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.filter && (a.filter = e.filter), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement_candidates".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesListAgreementCandidatesByAccount.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.filter && (d.filter = a.filter), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement_candidates".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/agreement_candidates",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        agreementCandidates: (0, t.u)(e, "agreementCandidates") ? null === e.agreementCandidates ? null : e.agreementCandidates.map(c) : void 0,
-                                        nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        agreementCandidates: (0, b.u)(a, "agreementCandidates") ? null === a.agreementCandidates ? null : a.agreementCandidates.map(h) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesListAgreementCandidatesByAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementCandidatesListAgreementCandidatesByAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementCandidatesListAgreementCandidatesByAccountRaw(e, t)];
+                                return [4, this.agreementCandidatesListAgreementCandidatesByAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesListIndexedAgreementCandidatesByAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementCandidatesListIndexedAgreementCandidatesByAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesListIndexedAgreementCandidatesByAccount.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.archived && (a.archived = e.archived), void 0 !== e.ipFamilyId && (a.ipFamilyId = e.ipFamilyId), e.dau7DayBucket && (a.dau7DayBucket = e.dau7DayBucket), e.creatorLifetimeVisitBucket && (a.creatorLifetimeVisitBucket = e.creatorLifetimeVisitBucket), e.contentMaturity && (a.contentMaturity = e.contentMaturity), void 0 !== e.offerStatus && (a.offerStatus = e.offerStatus), void 0 !== e.sortBy && (a.sortBy = e.sortBy), void 0 !== e.sortDirection && (a.sortDirection = e.sortDirection), void 0 !== e.candidateType && (a.candidateType = e.candidateType), e.creatorEarningsBucket && (a.creatorEarningsBucket = e.creatorEarningsBucket), e.avatarCategory && (a.avatarCategory = e.avatarCategory), void 0 !== e.priceMin && (a.priceMin = e.priceMin), void 0 !== e.priceMax && (a.priceMax = e.priceMax), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/matches".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesListIndexedAgreementCandidatesByAccount.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.archived && (d.archived = a.archived), void 0 !== a.ipFamilyId && (d.ipFamilyId = a.ipFamilyId), a.dau7DayBucket && (d.dau7DayBucket = a.dau7DayBucket), a.creatorLifetimeVisitBucket && (d.creatorLifetimeVisitBucket = a.creatorLifetimeVisitBucket), a.contentMaturity && (d.contentMaturity = a.contentMaturity), void 0 !== a.offerStatus && (d.offerStatus = a.offerStatus), void 0 !== a.sortBy && (d.sortBy = a.sortBy), void 0 !== a.sortDirection && (d.sortDirection = a.sortDirection), void 0 !== a.candidateType && (d.candidateType = a.candidateType), a.creatorEarningsBucket && (d.creatorEarningsBucket = a.creatorEarningsBucket), a.avatarCategory && (d.avatarCategory = a.avatarCategory), void 0 !== a.priceMin && (d.priceMin = a.priceMin), void 0 !== a.priceMax && (d.priceMax = a.priceMax), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/matches".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/matches",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        agreementCandidates: (0, t.u)(e, "agreementCandidates") ? null === e.agreementCandidates ? null : e.agreementCandidates.map(Y) : void 0,
-                                        nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        agreementCandidates: (0, b.u)(a, "agreementCandidates") ? null === a.agreementCandidates ? null : a.agreementCandidates.map(Y) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesListIndexedAgreementCandidatesByAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementCandidatesListIndexedAgreementCandidatesByAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementCandidatesListIndexedAgreementCandidatesByAccountRaw(e, t)];
+                                return [4, this.agreementCandidatesListIndexedAgreementCandidatesByAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesPromoteAgreementCandidateRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementCandidatesPromoteAgreementCandidateRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesPromoteAgreementCandidate.");
-                                if (null === e.agreementCandidateId || void 0 === e.agreementCandidateId) throw new t.w("agreementCandidateId", "Required parameter requestParameters.agreementCandidateId was null or undefined when calling agreementCandidatesPromoteAgreementCandidate.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}/promote".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementCandidateId", "}"), encodeURIComponent(String(e.agreementCandidateId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementCandidatesPromoteAgreementCandidate.");
+                                if (null === a.agreementCandidateId || void 0 === a.agreementCandidateId) throw new b.w("agreementCandidateId", "Required parameter requestParameters.agreementCandidateId was null or undefined when calling agreementCandidatesPromoteAgreementCandidate.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}/promote".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementCandidateId", "}"), encodeURIComponent(String(a.agreementCandidateId))),
                                     schemaPath: "/v1/account/{accountId}/agreement_candidate/{agreementCandidateId}/promote",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            licenseId: e.licenseId,
-                                            enableMonetization: e.enableMonetization,
-                                            promotionType: e.promotionType,
-                                            feedbackText: e.feedbackText
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            licenseId: a.licenseId,
+                                            enableMonetization: a.enableMonetization,
+                                            promotionType: a.promotionType,
+                                            feedbackText: a.feedbackText
                                         }
-                                    }(e.agreementCandidatesPromoteAgreementCandidateRequest)
-                                }, n)];
+                                    }(a.agreementCandidatesPromoteAgreementCandidateRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return p(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return o(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementCandidatesPromoteAgreementCandidate = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementCandidatesPromoteAgreementCandidate = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementCandidatesPromoteAgreementCandidateRaw(e, t)];
+                                return [4, this.agreementCandidatesPromoteAgreementCandidateRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n
-        }(t._),
-        ev = function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._),
+        ap = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return a(n, e), n.prototype.agreementsAcceptAgreementDisputeRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.agreementsAcceptAgreementDisputeRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsAcceptAgreementDispute.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsAcceptAgreementDispute.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/accept_dispute".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsAcceptAgreementDispute.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsAcceptAgreementDispute.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/accept_dispute".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/accept_dispute",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsAcceptAgreementDispute = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsAcceptAgreementDispute = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsAcceptAgreementDisputeRaw(e, t)];
+                                return [4, this.agreementsAcceptAgreementDisputeRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsAcceptAgreementOfferRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsAcceptAgreementOfferRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsAcceptAgreementOffer.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsAcceptAgreementOffer.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/accept_offer".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsAcceptAgreementOffer.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsAcceptAgreementOffer.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/accept_offer".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/accept_offer",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsAcceptAgreementOffer = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsAcceptAgreementOffer = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsAcceptAgreementOfferRaw(e, t)];
+                                return [4, this.agreementsAcceptAgreementOfferRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsAcknowledgeCompletedChangeRequestRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsAcknowledgeCompletedChangeRequestRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsAcknowledgeCompletedChangeRequest.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsAcknowledgeCompletedChangeRequest.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/acknowledge_completed_change_request".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsAcknowledgeCompletedChangeRequest.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsAcknowledgeCompletedChangeRequest.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/acknowledge_completed_change_request".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/acknowledge_completed_change_request",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsAcknowledgeCompletedChangeRequest = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsAcknowledgeCompletedChangeRequest = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsAcknowledgeCompletedChangeRequestRaw(e, t)];
+                                return [4, this.agreementsAcknowledgeCompletedChangeRequestRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsActivateAcceptedAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsActivateAcceptedAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsActivateAcceptedAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsActivateAcceptedAgreement.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/activate".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsActivateAcceptedAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsActivateAcceptedAgreement.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/activate".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/activate",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsActivateAcceptedAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsActivateAcceptedAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsActivateAcceptedAgreementRaw(e, t)];
+                                return [4, this.agreementsActivateAcceptedAgreementRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsApproveConditionalChangeRequestRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsApproveConditionalChangeRequestRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsApproveConditionalChangeRequest.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsApproveConditionalChangeRequest.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/approve_conditional_change_request".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsApproveConditionalChangeRequest.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsApproveConditionalChangeRequest.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/approve_conditional_change_request".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/approve_conditional_change_request",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsApproveConditionalChangeRequest = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsApproveConditionalChangeRequest = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsApproveConditionalChangeRequestRaw(e, t)];
+                                return [4, this.agreementsApproveConditionalChangeRequestRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsApproveLicenseApplicationRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsApproveLicenseApplicationRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsApproveLicenseApplication.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsApproveLicenseApplication.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/approve".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsApproveLicenseApplication.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsApproveLicenseApplication.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/approve".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/approve",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsApproveLicenseApplication = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsApproveLicenseApplication = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsApproveLicenseApplicationRaw(e, t)];
+                                return [4, this.agreementsApproveLicenseApplicationRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsArchiveUnsuccessfulOfferRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsArchiveUnsuccessfulOfferRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsArchiveUnsuccessfulOffer.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsArchiveUnsuccessfulOffer.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/archive_unsuccessful_offer".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsArchiveUnsuccessfulOffer.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsArchiveUnsuccessfulOffer.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/archive_unsuccessful_offer".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/archive_unsuccessful_offer",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsArchiveUnsuccessfulOffer = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsArchiveUnsuccessfulOffer = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsArchiveUnsuccessfulOfferRaw(e, t)];
+                                return [4, this.agreementsArchiveUnsuccessfulOfferRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsAttestIpRemovalRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsAttestIpRemovalRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsAttestIpRemoval.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsAttestIpRemoval.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/attest_ip_removal".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsAttestIpRemoval.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsAttestIpRemoval.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/attest_ip_removal".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/attest_ip_removal",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsAttestIpRemoval = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsAttestIpRemoval = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsAttestIpRemovalRaw(e, t)];
+                                return [4, this.agreementsAttestIpRemovalRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsBatchGetAgreementStatusByIdsRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsBatchGetAgreementStatusByIdsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsBatchGetAgreementStatusByIds.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/agreements/ids".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsBatchGetAgreementStatusByIds.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/agreements/ids".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/agreements/ids",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            agreementIds: e.agreementIds
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            agreementIds: a.agreementIds
                                         }
-                                    }(e.agreementsBatchGetAgreementStatusByIdsRequest)
-                                }, n)];
+                                    }(a.agreementsBatchGetAgreementStatusByIdsRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        results: (0, t.u)(e, "results") ? null === e.results ? null : e.results.map(E) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        results: (0, b.u)(a, "results") ? null === a.results ? null : a.results.map(J) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsBatchGetAgreementStatusByIds = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsBatchGetAgreementStatusByIds = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsBatchGetAgreementStatusByIdsRaw(e, t)];
+                                return [4, this.agreementsBatchGetAgreementStatusByIdsRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsBatchGetAgreementsByRevenueTargetsForCreatorRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsBatchGetAgreementsByRevenueTargetsForCreatorRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.creatorType || void 0 === e.creatorType) throw new t.w("creatorType", "Required parameter requestParameters.creatorType was null or undefined when calling agreementsBatchGetAgreementsByRevenueTargetsForCreator.");
-                                if (null === e.creatorId || void 0 === e.creatorId) throw new t.w("creatorId", "Required parameter requestParameters.creatorId was null or undefined when calling agreementsBatchGetAgreementsByRevenueTargetsForCreator.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/creator_type/{creatorType}/creator_id/{creatorId}/agreements/by-revenue-targets".replace("{".concat("creatorType", "}"), encodeURIComponent(String(e.creatorType))).replace("{".concat("creatorId", "}"), encodeURIComponent(String(e.creatorId))),
+                                if (null === a.creatorType || void 0 === a.creatorType) throw new b.w("creatorType", "Required parameter requestParameters.creatorType was null or undefined when calling agreementsBatchGetAgreementsByRevenueTargetsForCreator.");
+                                if (null === a.creatorId || void 0 === a.creatorId) throw new b.w("creatorId", "Required parameter requestParameters.creatorId was null or undefined when calling agreementsBatchGetAgreementsByRevenueTargetsForCreator.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/creator_type/{creatorType}/creator_id/{creatorId}/agreements/by-revenue-targets".replace("{".concat("creatorType", "}"), encodeURIComponent(String(a.creatorType))).replace("{".concat("creatorId", "}"), encodeURIComponent(String(a.creatorId))),
                                     schemaPath: "/v1/creator_type/{creatorType}/creator_id/{creatorId}/agreements/by-revenue-targets",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            revenueTargets: e.revenueTargets.map(I)
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            revenueTargets: a.revenueTargets.map(r)
                                         }
-                                    }(e.agreementsBatchGetAgreementsByRevenueTargetsForCreatorRequest)
-                                }, n)];
+                                    }(a.agreementsBatchGetAgreementsByRevenueTargetsForCreatorRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        results: (0, t.u)(e, "results") ? null === e.results ? null : e.results.map(b) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        results: (0, b.u)(a, "results") ? null === a.results ? null : a.results.map(C) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsBatchGetAgreementsByRevenueTargetsForCreator = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsBatchGetAgreementsByRevenueTargetsForCreator = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsBatchGetAgreementsByRevenueTargetsForCreatorRaw(e, t)];
+                                return [4, this.agreementsBatchGetAgreementsByRevenueTargetsForCreatorRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsCancelAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsCancelAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsCancelAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsCancelAgreement.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/cancel".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsCancelAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsCancelAgreement.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/cancel".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/cancel",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            reason: e.reason
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            reason: a.reason
                                         }
-                                    }(e.agreementsCancelAgreementRequest)
-                                }, n)];
+                                    }(a.agreementsCancelAgreementRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsCancelAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsCancelAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsCancelAgreementRaw(e, t)];
+                                return [4, this.agreementsCancelAgreementRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsCompleteChangeRequestRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsCompleteChangeRequestRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsCompleteChangeRequest.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsCompleteChangeRequest.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/complete_change_request".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsCompleteChangeRequest.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsCompleteChangeRequest.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/complete_change_request".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/complete_change_request",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsCompleteChangeRequest = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsCompleteChangeRequest = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsCompleteChangeRequestRaw(e, t)];
+                                return [4, this.agreementsCompleteChangeRequestRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsCompleteConditionalChangeRequestRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsCompleteConditionalChangeRequestRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsCompleteConditionalChangeRequest.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsCompleteConditionalChangeRequest.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/complete_conditional_change_request".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsCompleteConditionalChangeRequest.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsCompleteConditionalChangeRequest.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/complete_conditional_change_request".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/complete_conditional_change_request",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsCompleteConditionalChangeRequest = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsCompleteConditionalChangeRequest = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsCompleteConditionalChangeRequestRaw(e, t)];
+                                return [4, this.agreementsCompleteConditionalChangeRequestRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsCreateInternalLicenseAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsCreateInternalLicenseAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsCreateInternalLicenseAgreement.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/internal_license_agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsCreateInternalLicenseAgreement.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/internal_license_agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/internal_license_agreements",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            ipFamilyId: e.ipFamilyId,
-                                            contentType: e.contentType,
-                                            contentId: e.contentId,
-                                            badges: e.badges.map(B)
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            ipFamilyId: a.ipFamilyId,
+                                            contentType: a.contentType,
+                                            contentId: a.contentId,
+                                            badges: a.badges.map(E)
                                         }
-                                    }(e.agreementsCreateInternalLicenseAgreementRequest)
-                                }, n)];
+                                    }(a.agreementsCreateInternalLicenseAgreementRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    var n, a;
-                                    return null == e ? e : {
-                                        agreement: (0, t.u)(e, "agreement") ? null == (n = e.agreement) ? n : {
-                                            id: (0, t.u)(n, "id") ? n.id : void 0,
-                                            accountId: (0, t.u)(n, "accountId") ? n.accountId : void 0,
-                                            licenseId: (0, t.u)(n, "licenseId") ? n.licenseId : void 0,
-                                            targetAccountId: (0, t.u)(n, "targetAccountId") ? n.targetAccountId : void 0,
-                                            status: (0, t.u)(n, "status") ? n.status : void 0,
-                                            statusExpireAt: (0, t.u)(n, "statusExpireAt") ? null === n.statusExpireAt ? null : new Date(n.statusExpireAt) : void 0,
-                                            terminatesAt: (0, t.u)(n, "terminatesAt") ? null === n.terminatesAt ? null : new Date(n.terminatesAt) : void 0,
-                                            disputeReasons: (0, t.u)(n, "disputeReasons") ? null === n.disputeReasons ? null : n.disputeReasons.map(m) : void 0,
-                                            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-                                            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0,
-                                            enableMonetization: (0, t.u)(n, "enableMonetization") ? n.enableMonetization : void 0,
-                                            creatorLifetimeVisitBucket: (0, t.u)(n, "creatorLifetimeVisitBucket") ? n.creatorLifetimeVisitBucket : void 0,
-                                            activeChangeRequest: (0, t.u)(n, "activeChangeRequest") ? d(n.activeChangeRequest) : void 0,
-                                            conditionalChangeRequest: (0, t.u)(n, "conditionalChangeRequest") ? l(n.conditionalChangeRequest) : void 0,
-                                            startTime: (0, t.u)(n, "startTime") ? null === n.startTime ? null : new Date(n.startTime) : void 0,
-                                            endTime: (0, t.u)(n, "endTime") ? null === n.endTime ? null : new Date(n.endTime) : void 0,
-                                            ipRemovalAttestation: (0, t.u)(n, "ipRemovalAttestation") ? g(n.ipRemovalAttestation) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    var c, d;
+                                    return null == a ? a : {
+                                        agreement: (0, b.u)(a, "agreement") ? null == (c = a.agreement) ? c : {
+                                            id: (0, b.u)(c, "id") ? c.id : void 0,
+                                            accountId: (0, b.u)(c, "accountId") ? c.accountId : void 0,
+                                            licenseId: (0, b.u)(c, "licenseId") ? c.licenseId : void 0,
+                                            targetAccountId: (0, b.u)(c, "targetAccountId") ? c.targetAccountId : void 0,
+                                            status: (0, b.u)(c, "status") ? c.status : void 0,
+                                            statusExpireAt: (0, b.u)(c, "statusExpireAt") ? null === c.statusExpireAt ? null : new Date(c.statusExpireAt) : void 0,
+                                            terminatesAt: (0, b.u)(c, "terminatesAt") ? null === c.terminatesAt ? null : new Date(c.terminatesAt) : void 0,
+                                            disputeReasons: (0, b.u)(c, "disputeReasons") ? null === c.disputeReasons ? null : c.disputeReasons.map(n) : void 0,
+                                            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+                                            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0,
+                                            enableMonetization: (0, b.u)(c, "enableMonetization") ? c.enableMonetization : void 0,
+                                            creatorLifetimeVisitBucket: (0, b.u)(c, "creatorLifetimeVisitBucket") ? c.creatorLifetimeVisitBucket : void 0,
+                                            activeChangeRequest: (0, b.u)(c, "activeChangeRequest") ? k(c.activeChangeRequest) : void 0,
+                                            conditionalChangeRequest: (0, b.u)(c, "conditionalChangeRequest") ? l(c.conditionalChangeRequest) : void 0,
+                                            startTime: (0, b.u)(c, "startTime") ? null === c.startTime ? null : new Date(c.startTime) : void 0,
+                                            endTime: (0, b.u)(c, "endTime") ? null === c.endTime ? null : new Date(c.endTime) : void 0,
+                                            ipRemovalAttestation: (0, b.u)(c, "ipRemovalAttestation") ? m(c.ipRemovalAttestation) : void 0
                                         } : void 0,
-                                        contentBadge: (0, t.u)(e, "contentBadge") ? null == (a = e.contentBadge) ? a : {
-                                            contentType: (0, t.u)(a, "contentType") ? a.contentType : void 0,
-                                            contentId: (0, t.u)(a, "contentId") ? a.contentId : void 0,
-                                            badges: (0, t.u)(a, "badges") ? null === a.badges ? null : a.badges.map(L) : void 0,
-                                            agreementId: (0, t.u)(a, "agreementId") ? a.agreementId : void 0,
-                                            updatedAt: (0, t.u)(a, "updatedAt") ? null === a.updatedAt ? null : new Date(a.updatedAt) : void 0
+                                        contentBadge: (0, b.u)(a, "contentBadge") ? null == (d = a.contentBadge) ? d : {
+                                            contentType: (0, b.u)(d, "contentType") ? d.contentType : void 0,
+                                            contentId: (0, b.u)(d, "contentId") ? d.contentId : void 0,
+                                            badges: (0, b.u)(d, "badges") ? null === d.badges ? null : d.badges.map(D) : void 0,
+                                            agreementId: (0, b.u)(d, "agreementId") ? d.agreementId : void 0,
+                                            updatedAt: (0, b.u)(d, "updatedAt") ? null === d.updatedAt ? null : new Date(d.updatedAt) : void 0
                                         } : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsCreateInternalLicenseAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsCreateInternalLicenseAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsCreateInternalLicenseAgreementRaw(e, t)];
+                                return [4, this.agreementsCreateInternalLicenseAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsDisputeAgreementOfferRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsDisputeAgreementOfferRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsDisputeAgreementOffer.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsDisputeAgreementOffer.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/dispute_offer".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsDisputeAgreementOffer.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsDisputeAgreementOffer.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/dispute_offer".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/dispute_offer",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            disputeReason: e.disputeReason
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            disputeReason: a.disputeReason
                                         }
-                                    }(e.agreementsDisputeAgreementOfferRequest)
-                                }, n)];
+                                    }(a.agreementsDisputeAgreementOfferRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsDisputeAgreementOffer = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsDisputeAgreementOffer = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsDisputeAgreementOfferRaw(e, t)];
+                                return [4, this.agreementsDisputeAgreementOfferRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsEnableMonetizationRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsEnableMonetizationRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsEnableMonetization.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsEnableMonetization.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/enable_monetization".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsEnableMonetization.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsEnableMonetization.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/enable_monetization".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/enable_monetization",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsEnableMonetization = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsEnableMonetization = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsEnableMonetizationRaw(e, t)];
+                                return [4, this.agreementsEnableMonetizationRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsGetAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsGetAgreement.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsGetAgreement.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return Q(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return X(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsGetAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsGetAgreementRaw(e, t)];
+                                return [4, this.agreementsGetAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetAgreementCountByStatusAndAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsGetAgreementCountByStatusAndAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetAgreementCountByStatusAndAccount.");
-                                return a = {}, void 0 !== e.statuses && (a.statuses = e.statuses), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreements/count".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetAgreementCountByStatusAndAccount.");
+                                return d = {}, void 0 !== a.statuses && (d.statuses = a.statuses), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreements/count".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/agreements/count",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return N(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return S(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetAgreementCountByStatusAndAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsGetAgreementCountByStatusAndAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsGetAgreementCountByStatusAndAccountRaw(e, t)];
+                                return [4, this.agreementsGetAgreementCountByStatusAndAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetAgreementCountByStatusAndTargetAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsGetAgreementCountByStatusAndTargetAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetAgreementCountByStatusAndTargetAccount.");
-                                return a = {}, void 0 !== e.statuses && (a.statuses = e.statuses), r = {}, [4, this.request({
-                                    path: "/v1/agreements/{accountId}/creator_agreements/count".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetAgreementCountByStatusAndTargetAccount.");
+                                return d = {}, void 0 !== a.statuses && (d.statuses = a.statuses), e = {}, [4, this.request({
+                                    path: "/v1/agreements/{accountId}/creator_agreements/count".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/agreements/{accountId}/creator_agreements/count",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return N(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return S(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetAgreementCountByStatusAndTargetAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsGetAgreementCountByStatusAndTargetAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsGetAgreementCountByStatusAndTargetAccountRaw(e, t)];
+                                return [4, this.agreementsGetAgreementCountByStatusAndTargetAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetCreatorAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsGetCreatorAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetCreatorAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsGetCreatorAgreement.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/creator_agreement/{agreementId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetCreatorAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsGetCreatorAgreement.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/creator_agreement/{agreementId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/creator_agreement/{agreementId}",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return Q(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return X(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetCreatorAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsGetCreatorAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsGetCreatorAgreementRaw(e, t)];
+                                return [4, this.agreementsGetCreatorAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetCreatorLifetimeMetricsForAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsGetCreatorLifetimeMetricsForAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetCreatorLifetimeMetricsForAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsGetCreatorLifetimeMetricsForAgreement.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/creator-lifetime-metrics".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetCreatorLifetimeMetricsForAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsGetCreatorLifetimeMetricsForAgreement.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/creator-lifetime-metrics".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/creator-lifetime-metrics",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return H(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return Q(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetCreatorLifetimeMetricsForAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsGetCreatorLifetimeMetricsForAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsGetCreatorLifetimeMetricsForAgreementRaw(e, t)];
+                                return [4, this.agreementsGetCreatorLifetimeMetricsForAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetCreatorPitchImagesByAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsGetCreatorPitchImagesByAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetCreatorPitchImagesByAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsGetCreatorPitchImagesByAgreement.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/creator_agreement/{agreementId}/pitch_images".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetCreatorPitchImagesByAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsGetCreatorPitchImagesByAgreement.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/creator_agreement/{agreementId}/pitch_images".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/creator_agreement/{agreementId}/pitch_images",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return h(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return q(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetCreatorPitchImagesByAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsGetCreatorPitchImagesByAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsGetCreatorPitchImagesByAgreementRaw(e, t)];
+                                return [4, this.agreementsGetCreatorPitchImagesByAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetPitchImagesByAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsGetPitchImagesByAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetPitchImagesByAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsGetPitchImagesByAgreement.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/pitch_images".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsGetPitchImagesByAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsGetPitchImagesByAgreement.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/pitch_images".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/pitch_images",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return h(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return q(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsGetPitchImagesByAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsGetPitchImagesByAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsGetPitchImagesByAgreementRaw(e, t)];
+                                return [4, this.agreementsGetPitchImagesByAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsInitiateChangeRequestRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsInitiateChangeRequestRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsInitiateChangeRequest.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsInitiateChangeRequest.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/initiate_change_request".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsInitiateChangeRequest.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsInitiateChangeRequest.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/initiate_change_request".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/initiate_change_request",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            changeRequestReason: e.changeRequestReason
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            changeRequestReason: a.changeRequestReason
                                         }
-                                    }(e.agreementsInitiateChangeRequestRequest)
-                                }, n)];
+                                    }(a.agreementsInitiateChangeRequestRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        status: (0, t.u)(e, "status") ? e.status : void 0,
-                                        reason: (0, t.u)(e, "reason") ? e.reason : void 0,
-                                        rejectionMessage: (0, t.u)(e, "rejectionMessage") ? e.rejectionMessage : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        status: (0, b.u)(a, "status") ? a.status : void 0,
+                                        reason: (0, b.u)(a, "reason") ? a.reason : void 0,
+                                        rejectionMessage: (0, b.u)(a, "rejectionMessage") ? a.rejectionMessage : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsInitiateChangeRequest = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsInitiateChangeRequest = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsInitiateChangeRequestRaw(e, t)];
+                                return [4, this.agreementsInitiateChangeRequestRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsListAgreementActivitiesByAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, c;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsListAgreementActivitiesByAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, h;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListAgreementActivitiesByAccount.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsListAgreementActivitiesByAccount.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/activities".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListAgreementActivitiesByAccount.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsListAgreementActivitiesByAccount.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/activities".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/activities",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return c = i.sent(), [2, new t.H(c, function(e) {
-                                    return null == e ? e : {
-                                        activities: (0, t.u)(e, "activities") ? null === e.activities ? null : e.activities.map(o) : void 0,
-                                        nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+                                return h = f.sent(), [2, new b.H(h, function(a) {
+                                    return null == a ? a : {
+                                        activities: (0, b.u)(a, "activities") ? null === a.activities ? null : a.activities.map(g) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsListAgreementActivitiesByAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsListAgreementActivitiesByAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsListAgreementActivitiesByAccountRaw(e, t)];
+                                return [4, this.agreementsListAgreementActivitiesByAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsListAgreementTargetsByAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsListAgreementTargetsByAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListAgreementTargetsByAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsListAgreementTargetsByAgreement.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/targets".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListAgreementTargetsByAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsListAgreementTargetsByAgreement.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/targets".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/targets",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        targets: (0, t.u)(e, "targets") ? null === e.targets ? null : e.targets.map(v) : void 0,
-                                        nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        targets: (0, b.u)(a, "targets") ? null === a.targets ? null : a.targets.map(p) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsListAgreementTargetsByAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsListAgreementTargetsByAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsListAgreementTargetsByAgreementRaw(e, t)];
+                                return [4, this.agreementsListAgreementTargetsByAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsListAgreementsByAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsListAgreementsByAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListAgreementsByAccount.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.filter && (a.filter = e.filter), void 0 !== e.licenseTypes && (a.licenseTypes = e.licenseTypes), void 0 !== e.statuses && (a.statuses = e.statuses), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListAgreementsByAccount.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.filter && (d.filter = a.filter), void 0 !== a.licenseTypes && (d.licenseTypes = a.licenseTypes), void 0 !== a.statuses && (d.statuses = a.statuses), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/agreements",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return Z(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return $(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsListAgreementsByAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsListAgreementsByAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsListAgreementsByAccountRaw(e, t)];
+                                return [4, this.agreementsListAgreementsByAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsListAgreementsByCreatorRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsListAgreementsByCreatorRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.creatorId || void 0 === e.creatorId) throw new t.w("creatorId", "Required parameter requestParameters.creatorId was null or undefined when calling agreementsListAgreementsByCreator.");
-                                if (null === e.creatorType || void 0 === e.creatorType) throw new t.w("creatorType", "Required parameter requestParameters.creatorType was null or undefined when calling agreementsListAgreementsByCreator.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.filter && (a.filter = e.filter), void 0 !== e.licenseTypes && (a.licenseTypes = e.licenseTypes), void 0 !== e.statuses && (a.statuses = e.statuses), r = {}, [4, this.request({
-                                    path: "/v1/creator_type/{creatorType}/creator_id/{creatorId}/agreements".replace("{".concat("creatorId", "}"), encodeURIComponent(String(e.creatorId))).replace("{".concat("creatorType", "}"), encodeURIComponent(String(e.creatorType))),
+                                if (null === a.creatorId || void 0 === a.creatorId) throw new b.w("creatorId", "Required parameter requestParameters.creatorId was null or undefined when calling agreementsListAgreementsByCreator.");
+                                if (null === a.creatorType || void 0 === a.creatorType) throw new b.w("creatorType", "Required parameter requestParameters.creatorType was null or undefined when calling agreementsListAgreementsByCreator.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.filter && (d.filter = a.filter), void 0 !== a.licenseTypes && (d.licenseTypes = a.licenseTypes), void 0 !== a.statuses && (d.statuses = a.statuses), e = {}, [4, this.request({
+                                    path: "/v1/creator_type/{creatorType}/creator_id/{creatorId}/agreements".replace("{".concat("creatorId", "}"), encodeURIComponent(String(a.creatorId))).replace("{".concat("creatorType", "}"), encodeURIComponent(String(a.creatorType))),
                                     schemaPath: "/v1/creator_type/{creatorType}/creator_id/{creatorId}/agreements",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return Z(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return $(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsListAgreementsByCreator = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsListAgreementsByCreator = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsListAgreementsByCreatorRaw(e, t)];
+                                return [4, this.agreementsListAgreementsByCreatorRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsListAgreementsByLicenseRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsListAgreementsByLicenseRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListAgreementsByLicense.");
-                                if (null === e.licenseId || void 0 === e.licenseId) throw new t.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling agreementsListAgreementsByLicense.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.filter && (a.filter = e.filter), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/license/{licenseId}/agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("licenseId", "}"), encodeURIComponent(String(e.licenseId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListAgreementsByLicense.");
+                                if (null === a.licenseId || void 0 === a.licenseId) throw new b.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling agreementsListAgreementsByLicense.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.filter && (d.filter = a.filter), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/license/{licenseId}/agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("licenseId", "}"), encodeURIComponent(String(a.licenseId))),
                                     schemaPath: "/v1/account/{accountId}/license/{licenseId}/agreements",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        agreements: (0, t.u)(e, "agreements") ? null === e.agreements ? null : e.agreements.map(p) : void 0,
-                                        nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        agreements: (0, b.u)(a, "agreements") ? null === a.agreements ? null : a.agreements.map(o) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsListAgreementsByLicense = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsListAgreementsByLicense = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsListAgreementsByLicenseRaw(e, t)];
+                                return [4, this.agreementsListAgreementsByLicenseRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsListAgreementsByTargetAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsListAgreementsByTargetAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListAgreementsByTargetAccount.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.filter && (a.filter = e.filter), void 0 !== e.licenseTypes && (a.licenseTypes = e.licenseTypes), void 0 !== e.statuses && (a.statuses = e.statuses), r = {}, [4, this.request({
-                                    path: "/v1/agreements/{accountId}/creator_agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListAgreementsByTargetAccount.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.filter && (d.filter = a.filter), void 0 !== a.licenseTypes && (d.licenseTypes = a.licenseTypes), void 0 !== a.statuses && (d.statuses = a.statuses), e = {}, [4, this.request({
+                                    path: "/v1/agreements/{accountId}/creator_agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/agreements/{accountId}/creator_agreements",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return Z(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return $(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsListAgreementsByTargetAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsListAgreementsByTargetAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsListAgreementsByTargetAccountRaw(e, t)];
+                                return [4, this.agreementsListAgreementsByTargetAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsListContentBadgesByAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsListContentBadgesByAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListContentBadgesByAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsListContentBadgesByAgreement.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/content-badges".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListContentBadgesByAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsListContentBadgesByAgreement.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/content-badges".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/content-badges",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        contentBadges: (0, t.u)(e, "contentBadges") ? null === e.contentBadges ? null : e.contentBadges.map(M) : void 0,
-                                        nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        contentBadges: (0, b.u)(a, "contentBadges") ? null === a.contentBadges ? null : a.contentBadges.map(M) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsListContentBadgesByAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsListContentBadgesByAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsListContentBadgesByAgreementRaw(e, t)];
+                                return [4, this.agreementsListContentBadgesByAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsListHydratedAgreementTargetsByAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsListHydratedAgreementTargetsByAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListHydratedAgreementTargetsByAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsListHydratedAgreementTargetsByAgreement.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/hydrated-targets".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListHydratedAgreementTargetsByAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsListHydratedAgreementTargetsByAgreement.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/hydrated-targets".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/hydrated-targets",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        targets: (0, t.u)(e, "targets") ? null === e.targets ? null : e.targets.map(K) : void 0,
-                                        nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        targets: (0, b.u)(a, "targets") ? null === a.targets ? null : a.targets.map(W) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsListHydratedAgreementTargetsByAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsListHydratedAgreementTargetsByAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsListHydratedAgreementTargetsByAgreementRaw(e, t)];
+                                return [4, this.agreementsListHydratedAgreementTargetsByAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsListRevenueTargetEarningsByAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsListRevenueTargetEarningsByAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListRevenueTargetEarningsByAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsListRevenueTargetEarningsByAgreement.");
-                                return a = {}, void 0 !== e.startDate && (a.startDate = e.startDate), void 0 !== e.endDate && (a.endDate = e.endDate), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/revenue-target-earnings".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListRevenueTargetEarningsByAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsListRevenueTargetEarningsByAgreement.");
+                                return d = {}, void 0 !== a.startDate && (d.startDate = a.startDate), void 0 !== a.endDate && (d.endDate = a.endDate), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/revenue-target-earnings".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/revenue-target-earnings",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        revenueTargetEarnings: (0, t.u)(e, "revenueTargetEarnings") ? null === e.revenueTargetEarnings ? null : e.revenueTargetEarnings.map(es) : void 0,
-                                        earningsDataThroughTime: (0, t.u)(e, "earningsDataThroughTime") ? null === e.earningsDataThroughTime ? null : new Date(e.earningsDataThroughTime) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        revenueTargetEarnings: (0, b.u)(a, "revenueTargetEarnings") ? null === a.revenueTargetEarnings ? null : a.revenueTargetEarnings.map(ai) : void 0,
+                                        earningsDataThroughTime: (0, b.u)(a, "earningsDataThroughTime") ? null === a.earningsDataThroughTime ? null : new Date(a.earningsDataThroughTime) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsListRevenueTargetEarningsByAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsListRevenueTargetEarningsByAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsListRevenueTargetEarningsByAgreementRaw(e, t)];
+                                return [4, this.agreementsListRevenueTargetEarningsByAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsListRevenueTargetsByAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsListRevenueTargetsByAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListRevenueTargetsByAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsListRevenueTargetsByAgreement.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/revenue-targets".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsListRevenueTargetsByAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsListRevenueTargetsByAgreement.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/revenue-targets".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/revenue-targets",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return ed(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return ak(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsListRevenueTargetsByAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsListRevenueTargetsByAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsListRevenueTargetsByAgreementRaw(e, t)];
+                                return [4, this.agreementsListRevenueTargetsByAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsRejectAgreementDisputeRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsRejectAgreementDisputeRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsRejectAgreementDispute.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsRejectAgreementDispute.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/reject_dispute".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsRejectAgreementDispute.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsRejectAgreementDispute.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/reject_dispute".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/reject_dispute",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsRejectAgreementDispute = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsRejectAgreementDispute = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsRejectAgreementDisputeRaw(e, t)];
+                                return [4, this.agreementsRejectAgreementDisputeRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsRejectConditionalChangeRequestRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsRejectConditionalChangeRequestRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsRejectConditionalChangeRequest.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsRejectConditionalChangeRequest.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/reject_conditional_change_request".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsRejectConditionalChangeRequest.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsRejectConditionalChangeRequest.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/reject_conditional_change_request".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/reject_conditional_change_request",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsRejectConditionalChangeRequest = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsRejectConditionalChangeRequest = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsRejectConditionalChangeRequestRaw(e, t)];
+                                return [4, this.agreementsRejectConditionalChangeRequestRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsRejectLicenseApplicationRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsRejectLicenseApplicationRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsRejectLicenseApplication.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsRejectLicenseApplication.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/reject".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsRejectLicenseApplication.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsRejectLicenseApplication.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/reject".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/reject",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            feedback: e.feedback
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            feedback: a.feedback
                                         }
-                                    }(e.agreementsRejectLicenseApplicationRequest)
-                                }, n)];
+                                    }(a.agreementsRejectLicenseApplicationRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsRejectLicenseApplication = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsRejectLicenseApplication = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsRejectLicenseApplicationRaw(e, t)];
+                                return [4, this.agreementsRejectLicenseApplicationRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsSetContentBadgesRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsSetContentBadgesRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsSetContentBadges.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsSetContentBadges.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/content-badges".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsSetContentBadges.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsSetContentBadges.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/content-badges".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/content-badges",
                                     method: "PUT",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            contentBadges: e.contentBadges.map(k)
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            contentBadges: a.contentBadges.map(F)
                                         }
-                                    }(e.agreementsSetContentBadgesRequest)
-                                }, n)];
+                                    }(a.agreementsSetContentBadgesRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        contentBadges: (0, t.u)(e, "contentBadges") ? null === e.contentBadges ? null : e.contentBadges.map(M) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        contentBadges: (0, b.u)(a, "contentBadges") ? null === a.contentBadges ? null : a.contentBadges.map(M) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsSetContentBadges = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsSetContentBadges = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsSetContentBadgesRaw(e, t)];
+                                return [4, this.agreementsSetContentBadgesRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.agreementsSubmitForApprovalRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsSubmitForApprovalRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsSubmitForApproval.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsSubmitForApproval.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/approvals".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsSubmitForApproval.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsSubmitForApproval.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/approvals".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/approvals",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            contentType: e.contentType,
-                                            contentId: e.contentId,
-                                            contentBody: e.contentBody,
-                                            publishType: e.publishType
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            contentType: a.contentType,
+                                            contentId: a.contentId,
+                                            contentBody: a.contentBody,
+                                            publishType: a.publishType
                                         }
-                                    }(e.agreementsSubmitForApprovalRequest)
-                                }, n)];
+                                    }(a.agreementsSubmitForApprovalRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.agreementsSubmitForApproval = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsSubmitForApproval = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsSubmitForApprovalRaw(e, t)];
+                                return [4, this.agreementsSubmitForApprovalRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.agreementsUpdateCreatorPitchImagesByAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.agreementsUpdateCreatorPitchImagesByAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsUpdateCreatorPitchImagesByAgreement.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsUpdateCreatorPitchImagesByAgreement.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/creator_agreement/{agreementId}/pitch_images".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling agreementsUpdateCreatorPitchImagesByAgreement.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling agreementsUpdateCreatorPitchImagesByAgreement.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/creator_agreement/{agreementId}/pitch_images".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/creator_agreement/{agreementId}/pitch_images",
                                     method: "PUT",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            pitchImageAssetIds: e.pitchImageAssetIds
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            pitchImageAssetIds: a.pitchImageAssetIds
                                         }
-                                    }(e.agreementsUpdateCreatorPitchImagesByAgreementRequest)
-                                }, n)];
+                                    }(a.agreementsUpdateCreatorPitchImagesByAgreementRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return h(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return q(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.agreementsUpdateCreatorPitchImagesByAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.agreementsUpdateCreatorPitchImagesByAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.agreementsUpdateCreatorPitchImagesByAgreementRaw(e, t)];
+                                return [4, this.agreementsUpdateCreatorPitchImagesByAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n
-        }(t._),
-        eh = function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._),
+        aq = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return a(n, e), n.prototype.approvalsCancelApprovalRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.approvalsCancelApprovalRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling approvalsCancelApproval.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling approvalsCancelApproval.");
-                                if (null === e.approvalId || void 0 === e.approvalId) throw new t.w("approvalId", "Required parameter requestParameters.approvalId was null or undefined when calling approvalsCancelApproval.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/approvals/{approvalId}/cancel".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))).replace("{".concat("approvalId", "}"), encodeURIComponent(String(e.approvalId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling approvalsCancelApproval.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling approvalsCancelApproval.");
+                                if (null === a.approvalId || void 0 === a.approvalId) throw new b.w("approvalId", "Required parameter requestParameters.approvalId was null or undefined when calling approvalsCancelApproval.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/approvals/{approvalId}/cancel".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))).replace("{".concat("approvalId", "}"), encodeURIComponent(String(a.approvalId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/approvals/{approvalId}/cancel",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return x(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return I(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.approvalsCancelApproval = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.approvalsCancelApproval = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.approvalsCancelApprovalRaw(e, t)];
+                                return [4, this.approvalsCancelApprovalRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.approvalsGetContentApprovalRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.approvalsGetContentApprovalRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling approvalsGetContentApproval.");
-                                if (null === e.contentType || void 0 === e.contentType) throw new t.w("contentType", "Required parameter requestParameters.contentType was null or undefined when calling approvalsGetContentApproval.");
-                                if (null === e.contentId || void 0 === e.contentId) throw new t.w("contentId", "Required parameter requestParameters.contentId was null or undefined when calling approvalsGetContentApproval.");
-                                return a = {}, void 0 !== e.contentType && (a.contentType = e.contentType), void 0 !== e.contentId && (a.contentId = e.contentId), void 0 !== e.agreementId && (a.agreementId = e.agreementId), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/content-approval".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling approvalsGetContentApproval.");
+                                if (null === a.contentType || void 0 === a.contentType) throw new b.w("contentType", "Required parameter requestParameters.contentType was null or undefined when calling approvalsGetContentApproval.");
+                                if (null === a.contentId || void 0 === a.contentId) throw new b.w("contentId", "Required parameter requestParameters.contentId was null or undefined when calling approvalsGetContentApproval.");
+                                return d = {}, void 0 !== a.contentType && (d.contentType = a.contentType), void 0 !== a.contentId && (d.contentId = a.contentId), void 0 !== a.agreementId && (d.agreementId = a.agreementId), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/content-approval".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/content-approval",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    var n, a, r;
-                                    return null == e ? e : {
-                                        id: e.id,
-                                        agreementId: e.agreementId,
-                                        contentType: (0, t.u)(e, "contentType") ? e.contentType : void 0,
-                                        contentId: e.contentId,
-                                        contentVersion: (0, t.u)(e, "contentVersion") ? e.contentVersion : void 0,
-                                        collectibleListing: null == (n = e.collectibleListing) ? n : {
-                                            name: (0, t.u)(n, "name") ? n.name : void 0,
-                                            description: (0, t.u)(n, "description") ? n.description : void 0,
-                                            collectibleItemType: (0, t.u)(n, "collectibleItemType") ? n.collectibleItemType : void 0,
-                                            priceConfiguration: null == (a = n.priceConfiguration) ? a : {
-                                                free: (0, t.u)(a, "free") ? a.free : void 0,
-                                                dynamicPrice: (0, t.u)(a, "dynamicPrice") ? null == (r = a.dynamicPrice) ? r : {
-                                                    minimumPrice: (0, t.u)(r, "minimumPrice") ? r.minimumPrice : void 0,
-                                                    priceOffset: (0, t.u)(r, "priceOffset") ? r.priceOffset : void 0,
-                                                    optOutFromRegionalPricing: (0, t.u)(r, "optOutFromRegionalPricing") ? r.optOutFromRegionalPricing : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    var c, d, e;
+                                    return null == a ? a : {
+                                        id: a.id,
+                                        agreementId: a.agreementId,
+                                        contentType: (0, b.u)(a, "contentType") ? a.contentType : void 0,
+                                        contentId: a.contentId,
+                                        contentVersion: (0, b.u)(a, "contentVersion") ? a.contentVersion : void 0,
+                                        collectibleListing: null == (c = a.collectibleListing) ? c : {
+                                            name: (0, b.u)(c, "name") ? c.name : void 0,
+                                            description: (0, b.u)(c, "description") ? c.description : void 0,
+                                            collectibleItemType: (0, b.u)(c, "collectibleItemType") ? c.collectibleItemType : void 0,
+                                            priceConfiguration: null == (d = c.priceConfiguration) ? d : {
+                                                free: (0, b.u)(d, "free") ? d.free : void 0,
+                                                dynamicPrice: (0, b.u)(d, "dynamicPrice") ? null == (e = d.dynamicPrice) ? e : {
+                                                    minimumPrice: (0, b.u)(e, "minimumPrice") ? e.minimumPrice : void 0,
+                                                    priceOffset: (0, b.u)(e, "priceOffset") ? e.priceOffset : void 0,
+                                                    optOutFromRegionalPricing: (0, b.u)(e, "optOutFromRegionalPricing") ? e.optOutFromRegionalPricing : void 0
                                                 } : void 0
                                             },
-                                            quantity: (0, t.u)(n, "quantity") ? n.quantity : void 0,
-                                            quantityLimitPerUser: (0, t.u)(n, "quantityLimitPerUser") ? n.quantityLimitPerUser : void 0,
-                                            resaleRestriction: (0, t.u)(n, "resaleRestriction") ? n.resaleRestriction : void 0,
-                                            saleLocationType: (0, t.u)(n, "saleLocationType") ? n.saleLocationType : void 0,
-                                            placeIds: (0, t.u)(n, "placeIds") ? n.placeIds : void 0
+                                            quantity: (0, b.u)(c, "quantity") ? c.quantity : void 0,
+                                            quantityLimitPerUser: (0, b.u)(c, "quantityLimitPerUser") ? c.quantityLimitPerUser : void 0,
+                                            resaleRestriction: (0, b.u)(c, "resaleRestriction") ? c.resaleRestriction : void 0,
+                                            saleLocationType: (0, b.u)(c, "saleLocationType") ? c.saleLocationType : void 0,
+                                            placeIds: (0, b.u)(c, "placeIds") ? c.placeIds : void 0
                                         },
-                                        accountId: e.accountId,
-                                        targetAccountId: e.targetAccountId,
-                                        status: (0, t.u)(e, "status") ? e.status : void 0,
-                                        decisionNote: (0, t.u)(e, "decisionNote") ? e.decisionNote : void 0,
-                                        createdAtTime: (0, t.u)(e, "createdAtTime") ? new Date(e.createdAtTime) : void 0,
-                                        updatedAtTime: (0, t.u)(e, "updatedAtTime") ? new Date(e.updatedAtTime) : void 0
+                                        accountId: a.accountId,
+                                        targetAccountId: a.targetAccountId,
+                                        status: (0, b.u)(a, "status") ? a.status : void 0,
+                                        decisionNote: (0, b.u)(a, "decisionNote") ? a.decisionNote : void 0,
+                                        createdAtTime: (0, b.u)(a, "createdAtTime") ? new Date(a.createdAtTime) : void 0,
+                                        updatedAtTime: (0, b.u)(a, "updatedAtTime") ? new Date(a.updatedAtTime) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.approvalsGetContentApproval = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.approvalsGetContentApproval = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.approvalsGetContentApprovalRaw(e, t)];
+                                return [4, this.approvalsGetContentApprovalRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.approvalsListApprovalsByAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.approvalsListApprovalsByAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling approvalsListApprovalsByAccount.");
-                                return a = {}, void 0 !== e.statuses && (a.statuses = e.statuses), void 0 !== e.agreementId && (a.agreementId = e.agreementId), void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/approvals".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling approvalsListApprovalsByAccount.");
+                                return d = {}, void 0 !== a.statuses && (d.statuses = a.statuses), void 0 !== a.agreementId && (d.agreementId = a.agreementId), void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/approvals".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/approvals",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return X(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return Z(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.approvalsListApprovalsByAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.approvalsListApprovalsByAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.approvalsListApprovalsByAccountRaw(e, t)];
+                                return [4, this.approvalsListApprovalsByAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.approvalsListApprovalsByTargetAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.approvalsListApprovalsByTargetAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling approvalsListApprovalsByTargetAccount.");
-                                if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling approvalsListApprovalsByTargetAccount.");
-                                return a = {}, void 0 !== e.status && (a.status = e.status), void 0 !== e.maxPageSize && (a.maxPageSize = e.maxPageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/agreement/{agreementId}/approvals".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling approvalsListApprovalsByTargetAccount.");
+                                if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling approvalsListApprovalsByTargetAccount.");
+                                return d = {}, void 0 !== a.status && (d.status = a.status), void 0 !== a.maxPageSize && (d.maxPageSize = a.maxPageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/agreement/{agreementId}/approvals".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                     schemaPath: "/v1/account/{accountId}/agreement/{agreementId}/approvals",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return X(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return Z(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.approvalsListApprovalsByTargetAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.approvalsListApprovalsByTargetAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.approvalsListApprovalsByTargetAccountRaw(e, t)];
+                                return [4, this.approvalsListApprovalsByTargetAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.approvalsProcessApprovalActionRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.approvalsProcessApprovalActionRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling approvalsProcessApprovalAction.");
-                                if (null === e.approvalId || void 0 === e.approvalId) throw new t.w("approvalId", "Required parameter requestParameters.approvalId was null or undefined when calling approvalsProcessApprovalAction.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/approval/{approvalId}/decision".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("approvalId", "}"), encodeURIComponent(String(e.approvalId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling approvalsProcessApprovalAction.");
+                                if (null === a.approvalId || void 0 === a.approvalId) throw new b.w("approvalId", "Required parameter requestParameters.approvalId was null or undefined when calling approvalsProcessApprovalAction.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/approval/{approvalId}/decision".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("approvalId", "}"), encodeURIComponent(String(a.approvalId))),
                                     schemaPath: "/v1/account/{accountId}/approval/{approvalId}/decision",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            action: e.action,
-                                            decisionNote: e.decisionNote
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            action: a.action,
+                                            decisionNote: a.decisionNote
                                         }
-                                    }(e.approvalsProcessApprovalActionRequest)
-                                }, n)];
+                                    }(a.approvalsProcessApprovalActionRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.approvalsProcessApprovalAction = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.approvalsProcessApprovalAction = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.approvalsProcessApprovalActionRaw(e, t)];
+                                return [4, this.approvalsProcessApprovalActionRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n
-        }(t._),
-        eI = function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._),
+        ar = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return a(n, e), n.prototype.creatorGetMarketplaceEarningsBucketRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.creatorGetMarketplaceEarningsBucketRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.creatorType || void 0 === e.creatorType) throw new t.w("creatorType", "Required parameter requestParameters.creatorType was null or undefined when calling creatorGetMarketplaceEarningsBucket.");
-                                if (null === e.creatorId || void 0 === e.creatorId) throw new t.w("creatorId", "Required parameter requestParameters.creatorId was null or undefined when calling creatorGetMarketplaceEarningsBucket.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/creator_type/{creatorType}/creator_id/{creatorId}/marketplace-earnings-bucket".replace("{".concat("creatorType", "}"), encodeURIComponent(String(e.creatorType))).replace("{".concat("creatorId", "}"), encodeURIComponent(String(e.creatorId))),
+                                if (null === a.creatorType || void 0 === a.creatorType) throw new b.w("creatorType", "Required parameter requestParameters.creatorType was null or undefined when calling creatorGetMarketplaceEarningsBucket.");
+                                if (null === a.creatorId || void 0 === a.creatorId) throw new b.w("creatorId", "Required parameter requestParameters.creatorId was null or undefined when calling creatorGetMarketplaceEarningsBucket.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/creator_type/{creatorType}/creator_id/{creatorId}/marketplace-earnings-bucket".replace("{".concat("creatorType", "}"), encodeURIComponent(String(a.creatorType))).replace("{".concat("creatorId", "}"), encodeURIComponent(String(a.creatorId))),
                                     schemaPath: "/v1/creator_type/{creatorType}/creator_id/{creatorId}/marketplace-earnings-bucket",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        creatorEarningsBucket: (0, t.u)(e, "creatorEarningsBucket") ? e.creatorEarningsBucket : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        creatorEarningsBucket: (0, b.u)(a, "creatorEarningsBucket") ? a.creatorEarningsBucket : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.creatorGetMarketplaceEarningsBucket = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.creatorGetMarketplaceEarningsBucket = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.creatorGetMarketplaceEarningsBucketRaw(e, t)];
+                                return [4, this.creatorGetMarketplaceEarningsBucketRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n
-        }(t._),
-        ef = function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._),
+        as = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return a(n, e), n.prototype.earningsExportEarningsRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.earningsExportEarningsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling earningsExportEarnings.");
-                                return a = {}, void 0 !== e.startDate && (a.startDate = e.startDate), void 0 !== e.endDate && (a.endDate = e.endDate), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/earnings/export".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling earningsExportEarnings.");
+                                return d = {}, void 0 !== a.startDate && (d.startDate = a.startDate), void 0 !== a.endDate && (d.endDate = a.endDate), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/earnings/export".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/earnings/export",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.y(o)]
+                                return g = f.sent(), [2, new b.y(g)]
                         }
                     })
                 })
-            }, n.prototype.earningsExportEarnings = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.earningsExportEarnings = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.earningsExportEarningsRaw(e, t)];
+                                return [4, this.earningsExportEarningsRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n
-        }(t._),
-        ew = (function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._),
+        at = (function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            a(n, e), n.prototype.ipInventoryAssetsBatchRegisterIpInventoryAssetsRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            d(c, a), c.prototype.ipInventoryAssetsBatchRegisterIpInventoryAssetsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling ipInventoryAssetsBatchRegisterIpInventoryAssets.");
-                                if (null === e.ipFamilyId || void 0 === e.ipFamilyId) throw new t.w("ipFamilyId", "Required parameter requestParameters.ipFamilyId was null or undefined when calling ipInventoryAssetsBatchRegisterIpInventoryAssets.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/ip_families/{ipFamilyId}/inventory_assets".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("ipFamilyId", "}"), encodeURIComponent(String(e.ipFamilyId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling ipInventoryAssetsBatchRegisterIpInventoryAssets.");
+                                if (null === a.ipFamilyId || void 0 === a.ipFamilyId) throw new b.w("ipFamilyId", "Required parameter requestParameters.ipFamilyId was null or undefined when calling ipInventoryAssetsBatchRegisterIpInventoryAssets.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/ip_families/{ipFamilyId}/inventory_assets".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("ipFamilyId", "}"), encodeURIComponent(String(a.ipFamilyId))),
                                     schemaPath: "/v1/account/{accountId}/ip_families/{ipFamilyId}/inventory_assets",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            assetIds: e.assetIds
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            assetIds: a.assetIds
                                         }
-                                    }(e.ipInventoryAssetsBatchRegisterIpInventoryAssetsRequest)
-                                }, n)];
+                                    }(a.ipInventoryAssetsBatchRegisterIpInventoryAssetsRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        successAssetIds: (0, t.u)(e, "successAssetIds") ? e.successAssetIds : void 0,
-                                        errors: (0, t.u)(e, "errors") ? null === e.errors ? null : e.errors.map(_) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        successAssetIds: (0, b.u)(a, "successAssetIds") ? a.successAssetIds : void 0,
+                                        errors: (0, b.u)(a, "errors") ? null === a.errors ? null : a.errors.map(L) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.ipInventoryAssetsBatchRegisterIpInventoryAssets = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.ipInventoryAssetsBatchRegisterIpInventoryAssets = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.ipInventoryAssetsBatchRegisterIpInventoryAssetsRaw(e, t)];
+                                return [4, this.ipInventoryAssetsBatchRegisterIpInventoryAssetsRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
             }
-        }(t._), function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+        }(b._), function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return a(n, e), n.prototype.lLMModerationModerateMessageRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.lLMModerationModerateMessageRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
                                     path: "/v1/llm-moderation/moderate-message",
                                     schemaPath: "/v1/llm-moderation/moderate-message",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            message: e.message
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            message: a.message
                                         }
-                                    }(e.lLMModerationModerateMessageRequest)
-                                }, n)];
+                                    }(a.lLMModerationModerateMessageRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        status: (0, t.u)(e, "status") ? e.status : void 0,
-                                        reason: (0, t.u)(e, "reason") ? e.reason : void 0,
-                                        rejectionMessage: (0, t.u)(e, "rejectionMessage") ? e.rejectionMessage : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        status: (0, b.u)(a, "status") ? a.status : void 0,
+                                        reason: (0, b.u)(a, "reason") ? a.reason : void 0,
+                                        rejectionMessage: (0, b.u)(a, "rejectionMessage") ? a.rejectionMessage : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.lLMModerationModerateMessage = function() {
-                return r(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.lLMModerationModerateMessage = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.lLMModerationModerateMessageRaw(e, t)];
+                                return [4, this.lLMModerationModerateMessageRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n
-        }(t._)),
-        ey = function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._)),
+        au = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return a(n, e), n.prototype.licensesApplyToLicenseRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.licensesApplyToLicenseRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.licenseId || void 0 === e.licenseId) throw new t.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling licensesApplyToLicense.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/license/{licenseId}/apply".replace("{".concat("licenseId", "}"), encodeURIComponent(String(e.licenseId))),
+                                if (null === a.licenseId || void 0 === a.licenseId) throw new b.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling licensesApplyToLicense.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/license/{licenseId}/apply".replace("{".concat("licenseId", "}"), encodeURIComponent(String(a.licenseId))),
                                     schemaPath: "/v1/license/{licenseId}/apply",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            enableMonetization: e.enableMonetization,
-                                            pitch: e.pitch,
-                                            targets: e.targets.map(s),
-                                            startTime: void 0 === e.startTime ? void 0 : null === e.startTime ? null : e.startTime.toISOString(),
-                                            endTime: void 0 === e.endTime ? void 0 : null === e.endTime ? null : e.endTime.toISOString(),
-                                            revenueTargets: void 0 === e.revenueTargets ? void 0 : null === e.revenueTargets ? null : e.revenueTargets.map(U),
-                                            pitchImageAssetIds: e.pitchImageAssetIds
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            enableMonetization: a.enableMonetization,
+                                            pitch: a.pitch,
+                                            targets: a.targets.map(i),
+                                            startTime: void 0 === a.startTime ? void 0 : null === a.startTime ? null : a.startTime.toISOString(),
+                                            endTime: void 0 === a.endTime ? void 0 : null === a.endTime ? null : a.endTime.toISOString(),
+                                            revenueTargets: void 0 === a.revenueTargets ? void 0 : null === a.revenueTargets ? null : a.revenueTargets.map(H),
+                                            pitchImageAssetIds: a.pitchImageAssetIds
                                         }
-                                    }(e.licensesApplyToLicenseRequest)
-                                }, n)];
+                                    }(a.licensesApplyToLicenseRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return p(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return o(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.licensesApplyToLicense = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensesApplyToLicense = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensesApplyToLicenseRaw(e, t)];
+                                return [4, this.licensesApplyToLicenseRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.licensesArchiveLicenseRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.licensesArchiveLicenseRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling licensesArchiveLicense.");
-                                if (null === e.licenseId || void 0 === e.licenseId) throw new t.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling licensesArchiveLicense.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/license/{licenseId}/archive".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("licenseId", "}"), encodeURIComponent(String(e.licenseId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling licensesArchiveLicense.");
+                                if (null === a.licenseId || void 0 === a.licenseId) throw new b.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling licensesArchiveLicense.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/license/{licenseId}/archive".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("licenseId", "}"), encodeURIComponent(String(a.licenseId))),
                                     schemaPath: "/v1/account/{accountId}/license/{licenseId}/archive",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.V(o)]
+                                return g = f.sent(), [2, new b.V(g)]
                         }
                     })
                 })
-            }, n.prototype.licensesArchiveLicense = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensesArchiveLicense = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensesArchiveLicenseRaw(e, t)];
+                                return [4, this.licensesArchiveLicenseRaw(a, b)];
                             case 1:
-                                return n.sent(), [2]
+                                return c.sent(), [2]
                         }
                     })
                 })
-            }, n.prototype.licensesCreateLicenseRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.licensesCreateLicenseRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling licensesCreateLicense.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/licenses".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling licensesCreateLicense.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/licenses".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/licenses",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            listingId: e.listingId,
-                                            name: e.name,
-                                            description: e.description,
-                                            royaltyRate: e.royaltyRate,
-                                            dau7DayThreshold: e.dau7DayThreshold,
-                                            creatorDau7DayThreshold: e.creatorDau7DayThreshold,
-                                            maxAgeRating: e.maxAgeRating,
-                                            countries: e.countries,
-                                            visibility: e.visibility,
-                                            enableMonetization: e.enableMonetization,
-                                            licenseDuration: F(e.licenseDuration),
-                                            contentStandardsDocumentId: e.contentStandardsDocumentId,
-                                            contentStandardScope: e.contentStandardScope,
-                                            contentStandardAnswers: void 0 === e.contentStandardAnswers ? void 0 : null === e.contentStandardAnswers ? null : e.contentStandardAnswers.map(z),
-                                            licenseType: e.licenseType,
-                                            licenseTerms: function(e) {
-                                                if (void 0 !== e) return null === e ? null : {
-                                                    reselling: e.reselling,
-                                                    minimumCreatorEarningsBucket: e.minimumCreatorEarningsBucket
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            listingId: a.listingId,
+                                            name: a.name,
+                                            description: a.description,
+                                            royaltyRate: a.royaltyRate,
+                                            dau7DayThreshold: a.dau7DayThreshold,
+                                            creatorDau7DayThreshold: a.creatorDau7DayThreshold,
+                                            maxAgeRating: a.maxAgeRating,
+                                            countries: a.countries,
+                                            visibility: a.visibility,
+                                            enableMonetization: a.enableMonetization,
+                                            licenseDuration: O(a.licenseDuration),
+                                            contentStandardsDocumentId: a.contentStandardsDocumentId,
+                                            contentStandardScope: a.contentStandardScope,
+                                            contentStandardAnswers: void 0 === a.contentStandardAnswers ? void 0 : null === a.contentStandardAnswers ? null : a.contentStandardAnswers.map(N),
+                                            licenseType: a.licenseType,
+                                            licenseTerms: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    reselling: a.reselling,
+                                                    minimumCreatorEarningsBucket: a.minimumCreatorEarningsBucket
                                                 }
-                                            }(e.licenseTerms)
+                                            }(a.licenseTerms)
                                         }
-                                    }(e.licensesCreateLicenseRequest)
-                                }, n)];
+                                    }(a.licensesCreateLicenseRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return V(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return T(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.licensesCreateLicense = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensesCreateLicense = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensesCreateLicenseRaw(e, t)];
+                                return [4, this.licensesCreateLicenseRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.licensesGetLicenseRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.licensesGetLicenseRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling licensesGetLicense.");
-                                if (null === e.licenseId || void 0 === e.licenseId) throw new t.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling licensesGetLicense.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/license/{licenseId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("licenseId", "}"), encodeURIComponent(String(e.licenseId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling licensesGetLicense.");
+                                if (null === a.licenseId || void 0 === a.licenseId) throw new b.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling licensesGetLicense.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/license/{licenseId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("licenseId", "}"), encodeURIComponent(String(a.licenseId))),
                                     schemaPath: "/v1/account/{accountId}/license/{licenseId}",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return V(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return T(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.licensesGetLicense = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensesGetLicense = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensesGetLicenseRaw(e, t)];
+                                return [4, this.licensesGetLicenseRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.licensesGetPublicLicenseRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.licensesGetPublicLicenseRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.licenseId || void 0 === e.licenseId) throw new t.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling licensesGetPublicLicense.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/license/{licenseId}".replace("{".concat("licenseId", "}"), encodeURIComponent(String(e.licenseId))),
+                                if (null === a.licenseId || void 0 === a.licenseId) throw new b.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling licensesGetPublicLicense.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/license/{licenseId}".replace("{".concat("licenseId", "}"), encodeURIComponent(String(a.licenseId))),
                                     schemaPath: "/v1/license/{licenseId}",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return V(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return T(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.licensesGetPublicLicense = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensesGetPublicLicense = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensesGetPublicLicenseRaw(e, t)];
+                                return [4, this.licensesGetPublicLicenseRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.licensesListEligibleContentsByLicenseRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.licensesListEligibleContentsByLicenseRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.licenseId || void 0 === e.licenseId) throw new t.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling licensesListEligibleContentsByLicense.");
-                                return a = {}, void 0 !== e.contentType && (a.contentType = e.contentType), void 0 !== e.creatorId && (a.creatorId = e.creatorId), void 0 !== e.creatorType && (a.creatorType = e.creatorType), void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
-                                    path: "/v1/license/{licenseId}/eligible_contents".replace("{".concat("licenseId", "}"), encodeURIComponent(String(e.licenseId))),
+                                if (null === a.licenseId || void 0 === a.licenseId) throw new b.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling licensesListEligibleContentsByLicense.");
+                                return d = {}, void 0 !== a.contentType && (d.contentType = a.contentType), void 0 !== a.creatorId && (d.creatorId = a.creatorId), void 0 !== a.creatorType && (d.creatorType = a.creatorType), void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
+                                    path: "/v1/license/{licenseId}/eligible_contents".replace("{".concat("licenseId", "}"), encodeURIComponent(String(a.licenseId))),
                                     schemaPath: "/v1/license/{licenseId}/eligible_contents",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        agreementContents: (0, t.u)(e, "agreementContents") ? null === e.agreementContents ? null : e.agreementContents.map(u) : void 0,
-                                        nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        agreementContents: (0, b.u)(a, "agreementContents") ? null === a.agreementContents ? null : a.agreementContents.map(j) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.licensesListEligibleContentsByLicense = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensesListEligibleContentsByLicense = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensesListEligibleContentsByLicenseRaw(e, t)];
+                                return [4, this.licensesListEligibleContentsByLicenseRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.licensesListLicensesByListingRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.licensesListLicensesByListingRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling licensesListLicensesByListing.");
-                                if (null === e.listingId || void 0 === e.listingId) throw new t.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling licensesListLicensesByListing.");
-                                return a = {}, void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.pageSize && (a.pageSize = e.pageSize), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/listing/{listingId}/licenses".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(e.listingId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling licensesListLicensesByListing.");
+                                if (null === a.listingId || void 0 === a.listingId) throw new b.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling licensesListLicensesByListing.");
+                                return d = {}, void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.pageSize && (d.pageSize = a.pageSize), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/listing/{listingId}/licenses".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(a.listingId))),
                                     schemaPath: "/v1/account/{accountId}/listing/{listingId}/licenses",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return $(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return _(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.licensesListLicensesByListing = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensesListLicensesByListing = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensesListLicensesByListingRaw(e, t)];
+                                return [4, this.licensesListLicensesByListingRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.licensesListPublicLicensesRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.licensesListPublicLicensesRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return a = {}, void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.filter && (a.filter = e.filter), r = {}, [4, this.request({
+                                return d = {}, void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.filter && (d.filter = a.filter), e = {}, [4, this.request({
                                     path: "/v1/licenses",
                                     schemaPath: "/v1/licenses",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return $(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return _(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.licensesListPublicLicenses = function() {
-                return r(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensesListPublicLicenses = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensesListPublicLicensesRaw(e, t)];
+                                return [4, this.licensesListPublicLicensesRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.licensesListPublicLicensesByListingRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.licensesListPublicLicensesByListingRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.listingId || void 0 === e.listingId) throw new t.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling licensesListPublicLicensesByListing.");
-                                return a = {}, void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.pageSize && (a.pageSize = e.pageSize), r = {}, [4, this.request({
-                                    path: "/v1/listing/{listingId}/licenses".replace("{".concat("listingId", "}"), encodeURIComponent(String(e.listingId))),
+                                if (null === a.listingId || void 0 === a.listingId) throw new b.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling licensesListPublicLicensesByListing.");
+                                return d = {}, void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.pageSize && (d.pageSize = a.pageSize), e = {}, [4, this.request({
+                                    path: "/v1/listing/{listingId}/licenses".replace("{".concat("listingId", "}"), encodeURIComponent(String(a.listingId))),
                                     schemaPath: "/v1/listing/{listingId}/licenses",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return $(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return _(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.licensesListPublicLicensesByListing = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensesListPublicLicensesByListing = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensesListPublicLicensesByListingRaw(e, t)];
+                                return [4, this.licensesListPublicLicensesByListingRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.licensesListPublicLicensesByListingUnauthenticatedRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.licensesListPublicLicensesByListingUnauthenticatedRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.listingId || void 0 === e.listingId) throw new t.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling licensesListPublicLicensesByListingUnauthenticated.");
-                                return a = {}, void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.pageSize && (a.pageSize = e.pageSize), r = {}, [4, this.request({
-                                    path: "/v1/listing/{listingId}/public-licenses".replace("{".concat("listingId", "}"), encodeURIComponent(String(e.listingId))),
+                                if (null === a.listingId || void 0 === a.listingId) throw new b.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling licensesListPublicLicensesByListingUnauthenticated.");
+                                return d = {}, void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.pageSize && (d.pageSize = a.pageSize), e = {}, [4, this.request({
+                                    path: "/v1/listing/{listingId}/public-licenses".replace("{".concat("listingId", "}"), encodeURIComponent(String(a.listingId))),
                                     schemaPath: "/v1/listing/{listingId}/public-licenses",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return ei(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return af(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.licensesListPublicLicensesByListingUnauthenticated = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensesListPublicLicensesByListingUnauthenticated = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensesListPublicLicensesByListingUnauthenticatedRaw(e, t)];
+                                return [4, this.licensesListPublicLicensesByListingUnauthenticatedRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.licensesListPublicLicensesUnauthenticatedRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.licensesListPublicLicensesUnauthenticatedRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return a = {}, void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.filter && (a.filter = e.filter), r = {}, [4, this.request({
+                                return d = {}, void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.filter && (d.filter = a.filter), e = {}, [4, this.request({
                                     path: "/v1/public-licenses",
                                     schemaPath: "/v1/public-licenses",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return ei(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return af(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.licensesListPublicLicensesUnauthenticated = function() {
-                return r(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensesListPublicLicensesUnauthenticated = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensesListPublicLicensesUnauthenticatedRaw(e, t)];
+                                return [4, this.licensesListPublicLicensesUnauthenticatedRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.licensesUpdateLicenseRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.licensesUpdateLicenseRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling licensesUpdateLicense.");
-                                if (null === e.licenseId || void 0 === e.licenseId) throw new t.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling licensesUpdateLicense.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/license/{licenseId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("licenseId", "}"), encodeURIComponent(String(e.licenseId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling licensesUpdateLicense.");
+                                if (null === a.licenseId || void 0 === a.licenseId) throw new b.w("licenseId", "Required parameter requestParameters.licenseId was null or undefined when calling licensesUpdateLicense.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/license/{licenseId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("licenseId", "}"), encodeURIComponent(String(a.licenseId))),
                                     schemaPath: "/v1/account/{accountId}/license/{licenseId}",
                                     method: "PUT",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            name: e.name,
-                                            description: e.description,
-                                            royaltyRate: e.royaltyRate,
-                                            dau7DayThreshold: e.dau7DayThreshold,
-                                            creatorDau7DayThreshold: e.creatorDau7DayThreshold,
-                                            maxAgeRating: e.maxAgeRating,
-                                            countries: e.countries,
-                                            visibility: e.visibility,
-                                            enableMonetization: e.enableMonetization,
-                                            licenseDuration: F(e.licenseDuration),
-                                            licenseTerms: function(e) {
-                                                if (void 0 !== e) return null === e ? null : {
-                                                    reselling: e.reselling,
-                                                    minimumCreatorEarningsBucket: e.minimumCreatorEarningsBucket
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            name: a.name,
+                                            description: a.description,
+                                            royaltyRate: a.royaltyRate,
+                                            dau7DayThreshold: a.dau7DayThreshold,
+                                            creatorDau7DayThreshold: a.creatorDau7DayThreshold,
+                                            maxAgeRating: a.maxAgeRating,
+                                            countries: a.countries,
+                                            visibility: a.visibility,
+                                            enableMonetization: a.enableMonetization,
+                                            licenseDuration: O(a.licenseDuration),
+                                            licenseTerms: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    reselling: a.reselling,
+                                                    minimumCreatorEarningsBucket: a.minimumCreatorEarningsBucket
                                                 }
-                                            }(e.licenseTerms),
-                                            contentStandardsDocumentId: e.contentStandardsDocumentId,
-                                            contentStandardScope: e.contentStandardScope,
-                                            contentStandardAnswers: void 0 === e.contentStandardAnswers ? void 0 : null === e.contentStandardAnswers ? null : e.contentStandardAnswers.map(z)
+                                            }(a.licenseTerms),
+                                            contentStandardsDocumentId: a.contentStandardsDocumentId,
+                                            contentStandardScope: a.contentStandardScope,
+                                            contentStandardAnswers: void 0 === a.contentStandardAnswers ? void 0 : null === a.contentStandardAnswers ? null : a.contentStandardAnswers.map(N)
                                         }
-                                    }(e.licensesUpdateLicenseRequest)
-                                }, n)];
+                                    }(a.licensesUpdateLicenseRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return V(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return T(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.licensesUpdateLicense = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensesUpdateLicense = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensesUpdateLicenseRaw(e, t)];
+                                return [4, this.licensesUpdateLicenseRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n
-        }(t._),
-        eA = function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._),
+        av = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return a(n, e), n.prototype.licensingDocumentsUploadLicensingDocumentRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o, c;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.licensingDocumentsUploadLicensingDocumentRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g, h;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling licensingDocumentsUploadLicensingDocument.");
-                                return a = {}, r = {}, o = (0, t.I)([{
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling licensingDocumentsUploadLicensingDocument.");
+                                return d = {}, e = {}, g = (0, b.I)([{
                                     contentType: "multipart/form-data"
-                                }]) ? new FormData : new URLSearchParams, void 0 !== e.file && o.append("file", e.file), [4, this.request({
-                                    path: "/v1/account/{accountId}/licensing_documents".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                }]) ? new FormData : new URLSearchParams, void 0 !== a.file && g.append("file", a.file), [4, this.request({
+                                    path: "/v1/account/{accountId}/licensing_documents".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/licensing_documents",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: o
-                                }, n)];
+                                    headers: e,
+                                    query: d,
+                                    body: g
+                                }, c)];
                             case 1:
-                                return c = i.sent(), [2, new t.H(c, function(e) {
-                                    return null == e ? e : {
-                                        id: (0, t.u)(e, "id") ? e.id : void 0
+                                return h = f.sent(), [2, new b.H(h, function(a) {
+                                    return null == a ? a : {
+                                        id: (0, b.u)(a, "id") ? a.id : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.licensingDocumentsUploadLicensingDocument = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.licensingDocumentsUploadLicensingDocument = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.licensingDocumentsUploadLicensingDocumentRaw(e, t)];
+                                return [4, this.licensingDocumentsUploadLicensingDocumentRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n
-        }(t._),
-        eR = function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._),
+        aw = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return a(n, e), n.prototype.listingsArchiveListingRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.listingsArchiveListingRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsArchiveListing.");
-                                if (null === e.listingId || void 0 === e.listingId) throw new t.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsArchiveListing.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/listing/{listingId}/archive".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(e.listingId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsArchiveListing.");
+                                if (null === a.listingId || void 0 === a.listingId) throw new b.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsArchiveListing.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/listing/{listingId}/archive".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(a.listingId))),
                                     schemaPath: "/v1/account/{accountId}/listing/{listingId}/archive",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return ee(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return aa(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsArchiveListing = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsArchiveListing = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsArchiveListingRaw(e, t)];
+                                return [4, this.listingsArchiveListingRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.listingsCreateListingRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.listingsCreateListingRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsCreateListing.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/listings".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsCreateListing.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/listings".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/listings",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            ipFamilyId: e.ipFamilyId,
-                                            name: e.name,
-                                            description: e.description,
-                                            thumbnailAssetIds: e.thumbnailAssetIds
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            ipFamilyId: a.ipFamilyId,
+                                            name: a.name,
+                                            description: a.description,
+                                            thumbnailAssetIds: a.thumbnailAssetIds
                                         }
-                                    }(e.listingsCreateListingRequest)
-                                }, n)];
+                                    }(a.listingsCreateListingRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return ee(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return aa(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsCreateListing = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsCreateListing = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsCreateListingRaw(e, t)];
+                                return [4, this.listingsCreateListingRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.listingsGetListingRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.listingsGetListingRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsGetListing.");
-                                if (null === e.listingId || void 0 === e.listingId) throw new t.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsGetListing.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/listing/{listingId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(e.listingId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsGetListing.");
+                                if (null === a.listingId || void 0 === a.listingId) throw new b.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsGetListing.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/listing/{listingId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(a.listingId))),
                                     schemaPath: "/v1/account/{accountId}/listing/{listingId}",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return ee(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return aa(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsGetListing = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsGetListing = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsGetListingRaw(e, t)];
+                                return [4, this.listingsGetListingRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.listingsGetListingShowcaseContentRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.listingsGetListingShowcaseContentRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsGetListingShowcaseContent.");
-                                if (null === e.listingId || void 0 === e.listingId) throw new t.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsGetListingShowcaseContent.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/listing/{listingId}/showcase-content".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(e.listingId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsGetListingShowcaseContent.");
+                                if (null === a.listingId || void 0 === a.listingId) throw new b.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsGetListingShowcaseContent.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/listing/{listingId}/showcase-content".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(a.listingId))),
                                     schemaPath: "/v1/account/{accountId}/listing/{listingId}/showcase-content",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return eg(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return am(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsGetListingShowcaseContent = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsGetListingShowcaseContent = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsGetListingShowcaseContentRaw(e, t)];
+                                return [4, this.listingsGetListingShowcaseContentRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.listingsGetPublicListingRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.listingsGetPublicListingRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.listingId || void 0 === e.listingId) throw new t.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsGetPublicListing.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/listing/{listingId}".replace("{".concat("listingId", "}"), encodeURIComponent(String(e.listingId))),
+                                if (null === a.listingId || void 0 === a.listingId) throw new b.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsGetPublicListing.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/listing/{listingId}".replace("{".concat("listingId", "}"), encodeURIComponent(String(a.listingId))),
                                     schemaPath: "/v1/listing/{listingId}",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return ee(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return aa(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsGetPublicListing = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsGetPublicListing = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsGetPublicListingRaw(e, t)];
+                                return [4, this.listingsGetPublicListingRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.listingsGetPublicListingShowcaseContentRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.listingsGetPublicListingShowcaseContentRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.listingId || void 0 === e.listingId) throw new t.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsGetPublicListingShowcaseContent.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/public-listing/{listingId}/showcase-content".replace("{".concat("listingId", "}"), encodeURIComponent(String(e.listingId))),
+                                if (null === a.listingId || void 0 === a.listingId) throw new b.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsGetPublicListingShowcaseContent.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/public-listing/{listingId}/showcase-content".replace("{".concat("listingId", "}"), encodeURIComponent(String(a.listingId))),
                                     schemaPath: "/v1/public-listing/{listingId}/showcase-content",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return eg(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return am(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsGetPublicListingShowcaseContent = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsGetPublicListingShowcaseContent = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsGetPublicListingShowcaseContentRaw(e, t)];
+                                return [4, this.listingsGetPublicListingShowcaseContentRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.listingsGetPublicListingUnauthenticatedRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.listingsGetPublicListingUnauthenticatedRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.listingId || void 0 === e.listingId) throw new t.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsGetPublicListingUnauthenticated.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/public-listing/{listingId}".replace("{".concat("listingId", "}"), encodeURIComponent(String(e.listingId))),
+                                if (null === a.listingId || void 0 === a.listingId) throw new b.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsGetPublicListingUnauthenticated.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/public-listing/{listingId}".replace("{".concat("listingId", "}"), encodeURIComponent(String(a.listingId))),
                                     schemaPath: "/v1/public-listing/{listingId}",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return eo(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return ag(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsGetPublicListingUnauthenticated = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsGetPublicListingUnauthenticated = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsGetPublicListingUnauthenticatedRaw(e, t)];
+                                return [4, this.listingsGetPublicListingUnauthenticatedRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.listingsListListingsByAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.listingsListListingsByAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsListListingsByAccount.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/listings".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsListListingsByAccount.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/listings".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/listings",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return et(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return ab(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsListListingsByAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsListListingsByAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsListListingsByAccountRaw(e, t)];
+                                return [4, this.listingsListListingsByAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.listingsListPublicListingsRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.listingsListPublicListingsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
                                     path: "/v1/listings",
                                     schemaPath: "/v1/listings",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return et(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return ab(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsListPublicListings = function() {
-                return r(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsListPublicListings = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsListPublicListingsRaw(e, t)];
+                                return [4, this.listingsListPublicListingsRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.listingsListPublicListingsUnauthenticatedRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.listingsListPublicListingsUnauthenticatedRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
                                     path: "/v1/public-listings",
                                     schemaPath: "/v1/public-listings",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        listings: (0, t.u)(e, "listings") ? null === e.listings ? null : e.listings.map(eo) : void 0,
-                                        nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        listings: (0, b.u)(a, "listings") ? null === a.listings ? null : a.listings.map(ag) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsListPublicListingsUnauthenticated = function() {
-                return r(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsListPublicListingsUnauthenticated = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsListPublicListingsUnauthenticatedRaw(e, t)];
+                                return [4, this.listingsListPublicListingsUnauthenticatedRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.listingsListShowcaseEligibleContentByListingRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.listingsListShowcaseEligibleContentByListingRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsListShowcaseEligibleContentByListing.");
-                                if (null === e.listingId || void 0 === e.listingId) throw new t.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsListShowcaseEligibleContentByListing.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/listing/{listingId}/showcase-eligible-content".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(e.listingId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsListShowcaseEligibleContentByListing.");
+                                if (null === a.listingId || void 0 === a.listingId) throw new b.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsListShowcaseEligibleContentByListing.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/listing/{listingId}/showcase-eligible-content".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(a.listingId))),
                                     schemaPath: "/v1/account/{accountId}/listing/{listingId}/showcase-eligible-content",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        content: (0, t.u)(e, "content") ? null === e.content ? null : e.content.map(el) : void 0,
-                                        nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        content: (0, b.u)(a, "content") ? null === a.content ? null : a.content.map(al) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsListShowcaseEligibleContentByListing = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsListShowcaseEligibleContentByListing = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsListShowcaseEligibleContentByListingRaw(e, t)];
+                                return [4, this.listingsListShowcaseEligibleContentByListingRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.listingsReplaceListingShowcaseContentRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.listingsReplaceListingShowcaseContentRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsReplaceListingShowcaseContent.");
-                                if (null === e.listingId || void 0 === e.listingId) throw new t.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsReplaceListingShowcaseContent.");
-                                if (null === e.ifMatch || void 0 === e.ifMatch) throw new t.w("ifMatch", "Required parameter requestParameters.ifMatch was null or undefined when calling listingsReplaceListingShowcaseContent.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", void 0 !== e.ifMatch && null !== e.ifMatch && (r["If-Match"] = String(e.ifMatch)), [4, this.request({
-                                    path: "/v1/account/{accountId}/listing/{listingId}/showcase-content".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(e.listingId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsReplaceListingShowcaseContent.");
+                                if (null === a.listingId || void 0 === a.listingId) throw new b.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsReplaceListingShowcaseContent.");
+                                if (null === a.ifMatch || void 0 === a.ifMatch) throw new b.w("ifMatch", "Required parameter requestParameters.ifMatch was null or undefined when calling listingsReplaceListingShowcaseContent.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", void 0 !== a.ifMatch && null !== a.ifMatch && (e["If-Match"] = String(a.ifMatch)), [4, this.request({
+                                    path: "/v1/account/{accountId}/listing/{listingId}/showcase-content".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(a.listingId))),
                                     schemaPath: "/v1/account/{accountId}/listing/{listingId}/showcase-content",
                                     method: "PUT",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            content: e.content.map(em)
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            content: a.content.map(an)
                                         }
-                                    }(e.listingsReplaceListingShowcaseContentRequest)
-                                }, n)];
+                                    }(a.listingsReplaceListingShowcaseContentRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return eg(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return am(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsReplaceListingShowcaseContent = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsReplaceListingShowcaseContent = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsReplaceListingShowcaseContentRaw(e, t)];
+                                return [4, this.listingsReplaceListingShowcaseContentRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.listingsUpdateListingRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.listingsUpdateListingRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsUpdateListing.");
-                                if (null === e.listingId || void 0 === e.listingId) throw new t.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsUpdateListing.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/listing/{listingId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(e.listingId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling listingsUpdateListing.");
+                                if (null === a.listingId || void 0 === a.listingId) throw new b.w("listingId", "Required parameter requestParameters.listingId was null or undefined when calling listingsUpdateListing.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/listing/{listingId}".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("listingId", "}"), encodeURIComponent(String(a.listingId))),
                                     schemaPath: "/v1/account/{accountId}/listing/{listingId}",
                                     method: "PUT",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            name: e.name,
-                                            description: e.description,
-                                            thumbnailAssetIds: e.thumbnailAssetIds
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            name: a.name,
+                                            description: a.description,
+                                            thumbnailAssetIds: a.thumbnailAssetIds
                                         }
-                                    }(e.listingsUpdateListingRequest)
-                                }, n)];
+                                    }(a.listingsUpdateListingRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return ee(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return aa(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.listingsUpdateListing = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.listingsUpdateListing = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.listingsUpdateListingRaw(e, t)];
+                                return [4, this.listingsUpdateListingRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n
-        }(t._),
-        eC = (function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._),
+        ax = (function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            a(n, e), n.prototype.officialAgreementsCancelOfficialAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            d(c, a), c.prototype.officialAgreementsCancelOfficialAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling officialAgreementsCancelOfficialAgreement.");
-                                if (null === e.officialAgreementId || void 0 === e.officialAgreementId) throw new t.w("officialAgreementId", "Required parameter requestParameters.officialAgreementId was null or undefined when calling officialAgreementsCancelOfficialAgreement.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/official_agreements/{officialAgreementId}/cancel".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("officialAgreementId", "}"), encodeURIComponent(String(e.officialAgreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling officialAgreementsCancelOfficialAgreement.");
+                                if (null === a.officialAgreementId || void 0 === a.officialAgreementId) throw new b.w("officialAgreementId", "Required parameter requestParameters.officialAgreementId was null or undefined when calling officialAgreementsCancelOfficialAgreement.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/official_agreements/{officialAgreementId}/cancel".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("officialAgreementId", "}"), encodeURIComponent(String(a.officialAgreementId))),
                                     schemaPath: "/v1/account/{accountId}/official_agreements/{officialAgreementId}/cancel",
                                     method: "POST",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return en(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return ac(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.officialAgreementsCancelOfficialAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.officialAgreementsCancelOfficialAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.officialAgreementsCancelOfficialAgreementRaw(e, t)];
+                                return [4, this.officialAgreementsCancelOfficialAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.officialAgreementsCreateOfficialAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.officialAgreementsCreateOfficialAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling officialAgreementsCreateOfficialAgreement.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/official_agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling officialAgreementsCreateOfficialAgreement.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/official_agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/official_agreements",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            ipFamilyId: e.ipFamilyId,
-                                            scope: function(e) {
-                                                if (void 0 !== e) return null === e ? null : {
-                                                    scopeId: e.scopeId,
-                                                    scopeType: e.scopeType
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            ipFamilyId: a.ipFamilyId,
+                                            scope: function(a) {
+                                                if (void 0 !== a) return null === a ? null : {
+                                                    scopeId: a.scopeId,
+                                                    scopeType: a.scopeType
                                                 }
-                                            }(e.scope)
+                                            }(a.scope)
                                         }
-                                    }(e.officialAgreementsCreateOfficialAgreementRequest)
-                                }, n)];
+                                    }(a.officialAgreementsCreateOfficialAgreementRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        id: e.id,
-                                        accountId: e.accountId,
-                                        targetAccountId: e.targetAccountId,
-                                        ipFamilyId: e.ipFamilyId,
-                                        scope: O(e.scope),
-                                        status: (0, t.u)(e, "status") ? e.status : void 0,
-                                        createdAt: (0, t.u)(e, "createdAt") ? new Date(e.createdAt) : void 0,
-                                        updatedAt: (0, t.u)(e, "updatedAt") ? new Date(e.updatedAt) : void 0,
-                                        result: (0, t.u)(e, "result") ? e.result : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        id: a.id,
+                                        accountId: a.accountId,
+                                        targetAccountId: a.targetAccountId,
+                                        ipFamilyId: a.ipFamilyId,
+                                        scope: P(a.scope),
+                                        status: (0, b.u)(a, "status") ? a.status : void 0,
+                                        createdAt: (0, b.u)(a, "createdAt") ? new Date(a.createdAt) : void 0,
+                                        updatedAt: (0, b.u)(a, "updatedAt") ? new Date(a.updatedAt) : void 0,
+                                        result: (0, b.u)(a, "result") ? a.result : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.officialAgreementsCreateOfficialAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.officialAgreementsCreateOfficialAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.officialAgreementsCreateOfficialAgreementRaw(e, t)];
+                                return [4, this.officialAgreementsCreateOfficialAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.officialAgreementsListOfficialAgreementsByAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.officialAgreementsListOfficialAgreementsByAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling officialAgreementsListOfficialAgreementsByAccount.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.status && (a.status = e.status), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/official_agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling officialAgreementsListOfficialAgreementsByAccount.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.status && (d.status = a.status), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/official_agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/official_agreements",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return ea(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return ad(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.officialAgreementsListOfficialAgreementsByAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.officialAgreementsListOfficialAgreementsByAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.officialAgreementsListOfficialAgreementsByAccountRaw(e, t)];
+                                return [4, this.officialAgreementsListOfficialAgreementsByAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.officialAgreementsListOfficialAgreementsByTargetAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.officialAgreementsListOfficialAgreementsByTargetAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling officialAgreementsListOfficialAgreementsByTargetAccount.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.status && (a.status = e.status), r = {}, [4, this.request({
-                                    path: "/v1/official_agreements/{accountId}/creator_agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling officialAgreementsListOfficialAgreementsByTargetAccount.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.status && (d.status = a.status), e = {}, [4, this.request({
+                                    path: "/v1/official_agreements/{accountId}/creator_agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/official_agreements/{accountId}/creator_agreements",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return ea(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return ad(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.officialAgreementsListOfficialAgreementsByTargetAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.officialAgreementsListOfficialAgreementsByTargetAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.officialAgreementsListOfficialAgreementsByTargetAccountRaw(e, t)];
+                                return [4, this.officialAgreementsListOfficialAgreementsByTargetAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.officialAgreementsRespondToOfficialAgreementRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.officialAgreementsRespondToOfficialAgreementRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling officialAgreementsRespondToOfficialAgreement.");
-                                if (null === e.officialAgreementId || void 0 === e.officialAgreementId) throw new t.w("officialAgreementId", "Required parameter requestParameters.officialAgreementId was null or undefined when calling officialAgreementsRespondToOfficialAgreement.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/official_agreements/{accountId}/creator_agreements/{officialAgreementId}/response".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("officialAgreementId", "}"), encodeURIComponent(String(e.officialAgreementId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling officialAgreementsRespondToOfficialAgreement.");
+                                if (null === a.officialAgreementId || void 0 === a.officialAgreementId) throw new b.w("officialAgreementId", "Required parameter requestParameters.officialAgreementId was null or undefined when calling officialAgreementsRespondToOfficialAgreement.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/official_agreements/{accountId}/creator_agreements/{officialAgreementId}/response".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("officialAgreementId", "}"), encodeURIComponent(String(a.officialAgreementId))),
                                     schemaPath: "/v1/official_agreements/{accountId}/creator_agreements/{officialAgreementId}/response",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            action: e.action,
-                                            disputeReason: e.disputeReason
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            action: a.action,
+                                            disputeReason: a.disputeReason
                                         }
-                                    }(e.officialAgreementsRespondToOfficialAgreementRequest)
-                                }, n)];
+                                    }(a.officialAgreementsRespondToOfficialAgreementRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    var n;
-                                    return null == e ? e : {
-                                        status: (0, t.u)(e, "status") ? e.status : void 0,
-                                        reason: (0, t.u)(e, "reason") ? e.reason : void 0,
-                                        rejectionMessage: (0, t.u)(e, "rejectionMessage") ? e.rejectionMessage : void 0,
-                                        officialAgreement: (0, t.u)(e, "officialAgreement") ? null == (n = e.officialAgreement) ? n : {
-                                            id: n.id,
-                                            accountId: n.accountId,
-                                            targetAccountId: n.targetAccountId,
-                                            ipFamilyId: n.ipFamilyId,
-                                            scope: O(n.scope),
-                                            status: (0, t.u)(n, "status") ? n.status : void 0,
-                                            createdAt: (0, t.u)(n, "createdAt") ? new Date(n.createdAt) : void 0,
-                                            updatedAt: (0, t.u)(n, "updatedAt") ? new Date(n.updatedAt) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    var c;
+                                    return null == a ? a : {
+                                        status: (0, b.u)(a, "status") ? a.status : void 0,
+                                        reason: (0, b.u)(a, "reason") ? a.reason : void 0,
+                                        rejectionMessage: (0, b.u)(a, "rejectionMessage") ? a.rejectionMessage : void 0,
+                                        officialAgreement: (0, b.u)(a, "officialAgreement") ? null == (c = a.officialAgreement) ? c : {
+                                            id: c.id,
+                                            accountId: c.accountId,
+                                            targetAccountId: c.targetAccountId,
+                                            ipFamilyId: c.ipFamilyId,
+                                            scope: P(c.scope),
+                                            status: (0, b.u)(c, "status") ? c.status : void 0,
+                                            createdAt: (0, b.u)(c, "createdAt") ? new Date(c.createdAt) : void 0,
+                                            updatedAt: (0, b.u)(c, "updatedAt") ? new Date(c.updatedAt) : void 0
                                         } : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.officialAgreementsRespondToOfficialAgreement = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.officialAgreementsRespondToOfficialAgreement = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.officialAgreementsRespondToOfficialAgreementRaw(e, t)];
+                                return [4, this.officialAgreementsRespondToOfficialAgreementRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
             }
-        }(t._), function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+        }(b._), function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return a(n, e), n.prototype.recommendationsGetLicenseRecommendationsRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.recommendationsGetLicenseRecommendationsRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
                                     path: "/v1/recommendations/license-recommendations",
                                     schemaPath: "/v1/recommendations/license-recommendations",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            creatorId: e.creatorId,
-                                            creatorType: e.creatorType,
-                                            universeIds: e.universeIds,
-                                            includeFeatured: e.includeFeatured
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            creatorId: a.creatorId,
+                                            creatorType: a.creatorType,
+                                            universeIds: a.universeIds,
+                                            includeFeatured: a.includeFeatured
                                         }
-                                    }(e.recommendationsGetLicenseRecommendationsRequest)
-                                }, n)];
+                                    }(a.recommendationsGetLicenseRecommendationsRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        requestId: (0, t.u)(e, "requestId") ? e.requestId : void 0,
-                                        recommendations: (0, t.u)(e, "recommendations") ? null === e.recommendations ? null : e.recommendations.map(W) : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        requestId: (0, b.u)(a, "requestId") ? a.requestId : void 0,
+                                        recommendations: (0, b.u)(a, "recommendations") ? null === a.recommendations ? null : a.recommendations.map(V) : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.recommendationsGetLicenseRecommendations = function() {
-                return r(this, arguments, void 0, function(e, t) {
-                    return void 0 === e && (e = {}), i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.recommendationsGetLicenseRecommendations = function() {
+                return e(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.recommendationsGetLicenseRecommendationsRaw(e, t)];
+                                return [4, this.recommendationsGetLicenseRecommendationsRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n
-        }(t._)),
-        eT = function(e) {
-            function n() {
-                return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._)),
+        ay = function(a) {
+            function c() {
+                return null !== a && a.apply(this, arguments) || this
             }
-            return a(n, e), n.prototype.requestedScanCandidatesCreateRequestedScanCandidateRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            return d(c, a), c.prototype.requestedScanCandidatesCreateRequestedScanCandidateRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling requestedScanCandidatesCreateRequestedScanCandidate.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/requested_scan_candidates".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling requestedScanCandidatesCreateRequestedScanCandidate.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/requested_scan_candidates".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/requested_scan_candidates",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            accountId: e.accountId,
-                                            ipFamilyId: e.ipFamilyId,
-                                            candidateId: e.candidateId,
-                                            candidateType: e.candidateType,
-                                            licenseId: e.licenseId
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            accountId: a.accountId,
+                                            ipFamilyId: a.ipFamilyId,
+                                            candidateId: a.candidateId,
+                                            candidateType: a.candidateType,
+                                            licenseId: a.licenseId
                                         }
-                                    }(e.requestedScanCandidatesCreateRequestedScanCandidateRequest)
-                                }, n)];
+                                    }(a.requestedScanCandidatesCreateRequestedScanCandidateRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return ec(e)
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return ah(a)
                                 })]
                         }
                     })
                 })
-            }, n.prototype.requestedScanCandidatesCreateRequestedScanCandidate = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.requestedScanCandidatesCreateRequestedScanCandidate = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.requestedScanCandidatesCreateRequestedScanCandidateRaw(e, t)];
+                                return [4, this.requestedScanCandidatesCreateRequestedScanCandidateRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.requestedScanCandidatesListRequestedScanCandidatesByAccountRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.requestedScanCandidatesListRequestedScanCandidatesByAccountRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling requestedScanCandidatesListRequestedScanCandidatesByAccount.");
-                                return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.filter && (a.filter = e.filter), r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/requested_scan_candidates".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling requestedScanCandidatesListRequestedScanCandidatesByAccount.");
+                                return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.filter && (d.filter = a.filter), e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/requested_scan_candidates".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/requested_scan_candidates",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        candidates: (0, t.u)(e, "candidates") ? null === e.candidates ? null : e.candidates.map(ec) : void 0,
-                                        nextPageToken: (0, t.u)(e, "nextPageToken") ? e.nextPageToken : void 0,
-                                        numScanRequestsToday: (0, t.u)(e, "numScanRequestsToday") ? e.numScanRequestsToday : void 0,
-                                        numScanRequestsLimit: (0, t.u)(e, "numScanRequestsLimit") ? e.numScanRequestsLimit : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        candidates: (0, b.u)(a, "candidates") ? null === a.candidates ? null : a.candidates.map(ah) : void 0,
+                                        nextPageToken: (0, b.u)(a, "nextPageToken") ? a.nextPageToken : void 0,
+                                        numScanRequestsToday: (0, b.u)(a, "numScanRequestsToday") ? a.numScanRequestsToday : void 0,
+                                        numScanRequestsLimit: (0, b.u)(a, "numScanRequestsLimit") ? a.numScanRequestsLimit : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.requestedScanCandidatesListRequestedScanCandidatesByAccount = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.requestedScanCandidatesListRequestedScanCandidatesByAccount = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.requestedScanCandidatesListRequestedScanCandidatesByAccountRaw(e, t)];
+                                return [4, this.requestedScanCandidatesListRequestedScanCandidatesByAccountRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.requestedScanCandidatesValidateIpFamilyRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.requestedScanCandidatesValidateIpFamilyRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling requestedScanCandidatesValidateIpFamily.");
-                                if (null === e.ipFamilyId || void 0 === e.ipFamilyId) throw new t.w("ipFamilyId", "Required parameter requestParameters.ipFamilyId was null or undefined when calling requestedScanCandidatesValidateIpFamily.");
-                                return a = {}, r = {}, [4, this.request({
-                                    path: "/v1/account/{accountId}/requested_scan_candidates/{ipFamilyId}/validate".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))).replace("{".concat("ipFamilyId", "}"), encodeURIComponent(String(e.ipFamilyId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling requestedScanCandidatesValidateIpFamily.");
+                                if (null === a.ipFamilyId || void 0 === a.ipFamilyId) throw new b.w("ipFamilyId", "Required parameter requestParameters.ipFamilyId was null or undefined when calling requestedScanCandidatesValidateIpFamily.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v1/account/{accountId}/requested_scan_candidates/{ipFamilyId}/validate".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))).replace("{".concat("ipFamilyId", "}"), encodeURIComponent(String(a.ipFamilyId))),
                                     schemaPath: "/v1/account/{accountId}/requested_scan_candidates/{ipFamilyId}/validate",
                                     method: "GET",
-                                    headers: r,
-                                    query: a
-                                }, n)];
+                                    headers: e,
+                                    query: d
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        validity: (0, t.u)(e, "validity") ? e.validity : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        validity: (0, b.u)(a, "validity") ? a.validity : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.requestedScanCandidatesValidateIpFamily = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.requestedScanCandidatesValidateIpFamily = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.requestedScanCandidatesValidateIpFamilyRaw(e, t)];
+                                return [4, this.requestedScanCandidatesValidateIpFamilyRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n.prototype.requestedScanCandidatesValidateRequestedScanRaw = function(e, n) {
-                return r(this, void 0, void 0, function() {
-                    var a, r, o;
-                    return i(this, function(i) {
-                        switch (i.label) {
+            }, c.prototype.requestedScanCandidatesValidateRequestedScanRaw = function(a, c) {
+                return e(this, void 0, void 0, function() {
+                    var d, e, g;
+                    return f(this, function(f) {
+                        switch (f.label) {
                             case 0:
-                                if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling requestedScanCandidatesValidateRequestedScan.");
-                                return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                    path: "/v1/account/{accountId}/requested_scan_candidates/validate".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                                if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling requestedScanCandidatesValidateRequestedScan.");
+                                return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                    path: "/v1/account/{accountId}/requested_scan_candidates/validate".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                     schemaPath: "/v1/account/{accountId}/requested_scan_candidates/validate",
                                     method: "POST",
-                                    headers: r,
-                                    query: a,
-                                    body: function(e) {
-                                        if (void 0 !== e) return null === e ? null : {
-                                            ipFamilyId: e.ipFamilyId,
-                                            candidateId: e.candidateId,
-                                            candidateType: e.candidateType
+                                    headers: e,
+                                    query: d,
+                                    body: function(a) {
+                                        if (void 0 !== a) return null === a ? null : {
+                                            ipFamilyId: a.ipFamilyId,
+                                            candidateId: a.candidateId,
+                                            candidateType: a.candidateType
                                         }
-                                    }(e.requestedScanCandidatesValidateRequestedScanRequest)
-                                }, n)];
+                                    }(a.requestedScanCandidatesValidateRequestedScanRequest)
+                                }, c)];
                             case 1:
-                                return o = i.sent(), [2, new t.H(o, function(e) {
-                                    return null == e ? e : {
-                                        validity: (0, t.u)(e, "validity") ? e.validity : void 0
+                                return g = f.sent(), [2, new b.H(g, function(a) {
+                                    return null == a ? a : {
+                                        validity: (0, b.u)(a, "validity") ? a.validity : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, n.prototype.requestedScanCandidatesValidateRequestedScan = function(e, t) {
-                return r(this, void 0, void 0, function() {
-                    return i(this, function(n) {
-                        switch (n.label) {
+            }, c.prototype.requestedScanCandidatesValidateRequestedScan = function(a, b) {
+                return e(this, void 0, void 0, function() {
+                    return f(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.requestedScanCandidatesValidateRequestedScanRaw(e, t)];
+                                return [4, this.requestedScanCandidatesValidateRequestedScanRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, n
-        }(t._);
-    (function(e) {
-        function n() {
-            return null !== e && e.apply(this, arguments) || this
+            }, c
+        }(b._);
+    (function(a) {
+        function c() {
+            return null !== a && a.apply(this, arguments) || this
         }
-        a(n, e), n.prototype.settingsGetFlagsRaw = function(e) {
-            return r(this, void 0, void 0, function() {
-                var n, a, r;
-                return i(this, function(i) {
-                    switch (i.label) {
+        d(c, a), c.prototype.settingsGetFlagsRaw = function(a) {
+            return e(this, void 0, void 0, function() {
+                var c, d, e;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            return n = {}, a = {}, [4, this.request({
+                            return c = {}, d = {}, [4, this.request({
                                 path: "/v1/flags",
                                 schemaPath: "/v1/flags",
                                 method: "GET",
-                                headers: a,
-                                query: n
-                            }, e)];
+                                headers: d,
+                                query: c
+                            }, a)];
                         case 1:
-                            return r = i.sent(), [2, new t.H(r)]
+                            return e = f.sent(), [2, new b.H(e)]
                     }
                 })
             })
-        }, n.prototype.settingsGetFlags = function(e) {
-            return r(this, void 0, void 0, function() {
-                return i(this, function(t) {
-                    switch (t.label) {
+        }, c.prototype.settingsGetFlags = function(a) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(b) {
+                    switch (b.label) {
                         case 0:
-                            return [4, this.settingsGetFlagsRaw(e)];
+                            return [4, this.settingsGetFlagsRaw(a)];
                         case 1:
-                            return [4, t.sent().value()];
+                            return [4, b.sent().value()];
                         case 2:
-                            return [2, t.sent()]
+                            return [2, b.sent()]
                     }
                 })
             })
         }
-    })(t._),
-    function(e) {
-        function n() {
-            return null !== e && e.apply(this, arguments) || this
+    })(b._),
+    function(a) {
+        function c() {
+            return null !== a && a.apply(this, arguments) || this
         }
-        a(n, e), n.prototype.toolboxInitiateAgreementTerminationRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var a, r, o;
-                return i(this, function(i) {
-                    switch (i.label) {
+        d(c, a), c.prototype.toolboxInitiateAgreementTerminationRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling toolboxInitiateAgreementTermination.");
-                            return a = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
-                                path: "/v1/agreement/{agreementId}/initiate_termination".replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                            if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling toolboxInitiateAgreementTermination.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
+                                path: "/v1/agreement/{agreementId}/initiate_termination".replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                 schemaPath: "/v1/agreement/{agreementId}/initiate_termination",
                                 method: "POST",
-                                headers: r,
-                                query: a,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        reason: e.reason
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        reason: a.reason
                                     }
-                                }(e.toolboxInitiateAgreementTerminationRequest)
-                            }, n)];
+                                }(a.toolboxInitiateAgreementTerminationRequest)
+                            }, c)];
                         case 1:
-                            return o = i.sent(), [2, new t.V(o)]
+                            return g = f.sent(), [2, new b.V(g)]
                     }
                 })
             })
-        }, n.prototype.toolboxInitiateAgreementTermination = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return i(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.toolboxInitiateAgreementTermination = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.toolboxInitiateAgreementTerminationRaw(e, t)];
+                            return [4, this.toolboxInitiateAgreementTerminationRaw(a, b)];
                         case 1:
-                            return n.sent(), [2]
+                            return c.sent(), [2]
                     }
                 })
             })
-        }, n.prototype.toolboxListAgreementsByAccountToolboxRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var a, r, o;
-                return i(this, function(i) {
-                    switch (i.label) {
+        }, c.prototype.toolboxListAgreementsByAccountToolboxRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.accountId || void 0 === e.accountId) throw new t.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling toolboxListAgreementsByAccountToolbox.");
-                            return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.filter && (a.filter = e.filter), r = {}, [4, this.request({
-                                path: "/v1/toolbox/account/{accountId}/agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(e.accountId))),
+                            if (null === a.accountId || void 0 === a.accountId) throw new b.w("accountId", "Required parameter requestParameters.accountId was null or undefined when calling toolboxListAgreementsByAccountToolbox.");
+                            return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.filter && (d.filter = a.filter), e = {}, [4, this.request({
+                                path: "/v1/toolbox/account/{accountId}/agreements".replace("{".concat("accountId", "}"), encodeURIComponent(String(a.accountId))),
                                 schemaPath: "/v1/toolbox/account/{accountId}/agreements",
                                 method: "GET",
-                                headers: r,
-                                query: a
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return o = i.sent(), [2, new t.H(o, function(e) {
-                                return Z(e)
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return $(a)
                             })]
                     }
                 })
             })
-        }, n.prototype.toolboxListAgreementsByAccountToolbox = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return i(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.toolboxListAgreementsByAccountToolbox = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.toolboxListAgreementsByAccountToolboxRaw(e, t)];
+                            return [4, this.toolboxListAgreementsByAccountToolboxRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.toolboxListAgreementsByContentRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var a, r, o;
-                return i(this, function(i) {
-                    switch (i.label) {
+        }, c.prototype.toolboxListAgreementsByContentRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.contentType || void 0 === e.contentType) throw new t.w("contentType", "Required parameter requestParameters.contentType was null or undefined when calling toolboxListAgreementsByContent.");
-                            if (null === e.contentId || void 0 === e.contentId) throw new t.w("contentId", "Required parameter requestParameters.contentId was null or undefined when calling toolboxListAgreementsByContent.");
-                            return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), void 0 !== e.filter && (a.filter = e.filter), r = {}, [4, this.request({
-                                path: "/v1/toolbox/content/{contentType}/{contentId}/agreements".replace("{".concat("contentType", "}"), encodeURIComponent(String(e.contentType))).replace("{".concat("contentId", "}"), encodeURIComponent(String(e.contentId))),
+                            if (null === a.contentType || void 0 === a.contentType) throw new b.w("contentType", "Required parameter requestParameters.contentType was null or undefined when calling toolboxListAgreementsByContent.");
+                            if (null === a.contentId || void 0 === a.contentId) throw new b.w("contentId", "Required parameter requestParameters.contentId was null or undefined when calling toolboxListAgreementsByContent.");
+                            return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), void 0 !== a.filter && (d.filter = a.filter), e = {}, [4, this.request({
+                                path: "/v1/toolbox/content/{contentType}/{contentId}/agreements".replace("{".concat("contentType", "}"), encodeURIComponent(String(a.contentType))).replace("{".concat("contentId", "}"), encodeURIComponent(String(a.contentId))),
                                 schemaPath: "/v1/toolbox/content/{contentType}/{contentId}/agreements",
                                 method: "GET",
-                                headers: r,
-                                query: a
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return o = i.sent(), [2, new t.H(o, function(e) {
-                                return Z(e)
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return $(a)
                             })]
                     }
                 })
             })
-        }, n.prototype.toolboxListAgreementsByContent = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return i(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.toolboxListAgreementsByContent = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.toolboxListAgreementsByContentRaw(e, t)];
+                            return [4, this.toolboxListAgreementsByContentRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.toolboxListRevenueTargetsByAgreementToolboxRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var a, r, o;
-                return i(this, function(i) {
-                    switch (i.label) {
+        }, c.prototype.toolboxListRevenueTargetsByAgreementToolboxRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.agreementId || void 0 === e.agreementId) throw new t.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling toolboxListRevenueTargetsByAgreementToolbox.");
-                            return a = {}, void 0 !== e.pageSize && (a.pageSize = e.pageSize), void 0 !== e.pageToken && (a.pageToken = e.pageToken), r = {}, [4, this.request({
-                                path: "/v1/toolbox/agreement/{agreementId}/revenue-targets".replace("{".concat("agreementId", "}"), encodeURIComponent(String(e.agreementId))),
+                            if (null === a.agreementId || void 0 === a.agreementId) throw new b.w("agreementId", "Required parameter requestParameters.agreementId was null or undefined when calling toolboxListRevenueTargetsByAgreementToolbox.");
+                            return d = {}, void 0 !== a.pageSize && (d.pageSize = a.pageSize), void 0 !== a.pageToken && (d.pageToken = a.pageToken), e = {}, [4, this.request({
+                                path: "/v1/toolbox/agreement/{agreementId}/revenue-targets".replace("{".concat("agreementId", "}"), encodeURIComponent(String(a.agreementId))),
                                 schemaPath: "/v1/toolbox/agreement/{agreementId}/revenue-targets",
                                 method: "GET",
-                                headers: r,
-                                query: a
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return o = i.sent(), [2, new t.H(o, function(e) {
-                                return ed(e)
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return ak(a)
                             })]
                     }
                 })
             })
-        }, n.prototype.toolboxListRevenueTargetsByAgreementToolbox = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return i(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.toolboxListRevenueTargetsByAgreementToolbox = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.toolboxListRevenueTargetsByAgreementToolboxRaw(e, t)];
+                            return [4, this.toolboxListRevenueTargetsByAgreementToolboxRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
         }
-    }(t._), e.s(["b", 0, {
-        NoOfferSent: "NoOfferSent",
-        HasAgreement: "HasAgreement"
-    }, "g", 0, {
-        DiscoveredAt: "DiscoveredAt",
-        Dau7DayBucket: "Dau7DayBucket",
-        CreatorLifetimeVisitBucket: "CreatorLifetimeVisitBucket",
-        ContentMaturity: "ContentMaturity",
-        Price: "Price",
-        FavoriteCount: "FavoriteCount",
-        SaleCount: "SaleCount"
-    }, "G", 0, {
-        Asc: "Asc",
-        Desc: "Desc"
-    }, "V", 0, {
-        Offer: "Offer",
-        Conditional: "Conditional"
-    }, "N", 0, {
-        Pending: "Pending",
-        Approved: "Approved",
-        Rejected: "Rejected"
-    }, "U", 0, {
-        Universe: "Universe",
-        Collectible: "Collectible"
-    }, "i", 0, ep, "Y", 0, {
-        Pending: "Pending",
-        Active: "Active",
-        Disputed: "Disputed",
-        Archived: "Archived",
-        Unsuccessful: "Unsuccessful",
-        Inquired: "Inquired",
-        Terminated: "Terminated",
-        None: "None",
-        Invalid: "Invalid",
-        Accepted: "Accepted",
-        Expired: "Expired",
-        Cancelled: "Cancelled",
-        ConditionalOffer: "ConditionalOffer",
-        Draft: "Draft"
+    }(b._), a.s(["$", 0, ap, "A", 0, {
+        IPNotUsed: "IPNotUsed",
+        IPRemoved: "IPRemoved",
+        FairUse: "FairUse"
     }, "D", 0, {
         ApproveApplication: "ApproveApplication",
         RejectApplication: "RejectApplication",
@@ -4748,15 +4713,7 @@
         ContentApproved: "ContentApproved",
         ContentRejected: "ContentRejected",
         ContentApprovalCancelled: "ContentApprovalCancelled"
-    }, "$", 0, ev, "W", 0, function(e) {
-        var n;
-        return null == (n = e) ? n : {
-            failureReason: (0, t.u)(n, "failureReason") ? n.failureReason : void 0,
-            errorMessage: (0, t.u)(n, "errorMessage") ? n.errorMessage : void 0,
-            errorCategory: (0, t.u)(n, "errorCategory") ? n.errorCategory : void 0,
-            rejectedContent: (0, t.u)(n, "rejectedContent") ? null === n.rejectedContent ? null : n.rejectedContent.map(D) : void 0
-        }
-    }, "T", 0, eh, "E", 0, {
+    }, "E", 0, {
         Invalid: "Invalid",
         Body: "Body",
         Clothing: "Clothing",
@@ -4841,77 +4798,21 @@
         DynamicHeadBundle: "DynamicHeadBundle",
         ShoesBundle: "ShoesBundle",
         AvatarAnimationsBundle: "AvatarAnimationsBundle"
-    }, "t", 0, {
-        Licensed: "Licensed",
-        Official: "Official"
-    }, "P", 0, {
-        Universe: "Universe",
-        Collectible: "Collectible"
+    }, "F", 0, {
+        Accepted: "Accepted",
+        Rejected: "Rejected"
+    }, "G", 0, {
+        Asc: "Asc",
+        Desc: "Desc"
     }, "H", 0, {
         None: "None",
         NoLongerPlanningToUseIp: "NoLongerPlanningToUseIp",
         NotReadyForProposedDates: "NotReadyForProposedDates"
-    }, "L", 0, {
-        None: "None",
-        CreatorActionRequired: "CreatorActionRequired",
-        IphActionRequired: "IphActionRequired"
-    }, "v", 0, {
-        Yes: "Yes",
-        No: "No",
-        NotApplicable: "NotApplicable"
-    }, "w", 0, function(e) {
-        return e
-    }, "l", 0, {
-        Universe: "Universe",
-        User: "User",
-        Group: "Group"
-    }, "r", 0, eI, "e", 0, {
+    }, "I", 0, {
         Invalid: "Invalid",
-        Small: "Small",
-        Medium: "Medium",
-        Large: "Large",
-        VeryLarge: "VeryLarge",
-        NotApplicable: "NotApplicable",
-        BelowMinimum: "BelowMinimum"
-    }, "X", 0, {
-        User: "User",
-        Group: "Group"
-    }, "h", 0, {
-        None: "None",
-        Small: "Small",
-        Large: "Large"
-    }, "A", 0, {
-        IPNotUsed: "IPNotUsed",
-        IPRemoved: "IPRemoved",
-        FairUse: "FairUse"
-    }, "Z", 0, ef, "M", 0, {
-        Ready: "Ready",
-        Unavailable: "Unavailable"
-    }, "k", 0, {
-        None: "None",
-        Pending: "Pending",
-        Attested: "Attested",
-        NotAttested: "NotAttested"
-    }, "j", 0, ew, "O", 0, {
-        Perpetual: "Perpetual",
-        TimeLimited: "TimeLimited"
-    }, "m", 0, {
-        Approved: "Approved",
-        Pending: "Pending",
-        Rejected: "Rejected",
-        Archived: "Archived"
-    }, "c", 0, {
-        FullExperience: "FullExperience",
-        CollaborationInExperienceSale: "CollaborationInExperienceSale",
-        MarketplaceSale: "MarketplaceSale",
-        InternalLicense: "InternalLicense"
-    }, "o", 0, {
-        Private: "Private",
-        Public: "Public"
-    }, "s", 0, ey, "n", 0, eA, "f", 0, {
-        Small: "Small",
-        Medium: "Medium",
-        Large: "Large"
+        Allowed: "Allowed",
+        Disallowed: "Disallowed",
+        NotApplicable: "NotApplicable"
     }, "J", 0, {
         Pending: "Pending",
         Approved: "Approved",
@@ -4919,14 +4820,7 @@
         Archived: "Archived",
         Invalid: "Invalid",
         Published: "Published"
-    }, "Q", 0, {
-        Private: "Private",
-        Public: "Public",
-        Unlisted: "Unlisted"
-    }, "u", 0, eR, "F", 0, {
-        Accepted: "Accepted",
-        Rejected: "Rejected"
-    }, "_", 0, eC, "K", 0, {
+    }, "K", 0, {
         None: "None",
         NegotiationIntent: "NegotiationIntent",
         FinancialRequest: "FinancialRequest",
@@ -4939,17 +4833,123 @@
         NotLicenseCompliance: "NotLicenseCompliance",
         RequiresCoreGameplayChange: "RequiresCoreGameplayChange",
         BugOrTechnicalIssue: "BugOrTechnicalIssue"
-    }, "p", 0, eT, "I", 0, {
+    }, "L", 0, {
+        None: "None",
+        CreatorActionRequired: "CreatorActionRequired",
+        IphActionRequired: "IphActionRequired"
+    }, "M", 0, {
+        Ready: "Ready",
+        Unavailable: "Unavailable"
+    }, "N", 0, {
+        Pending: "Pending",
+        Approved: "Approved",
+        Rejected: "Rejected"
+    }, "O", 0, {
+        Perpetual: "Perpetual",
+        TimeLimited: "TimeLimited"
+    }, "P", 0, {
+        Universe: "Universe",
+        Collectible: "Collectible"
+    }, "Q", 0, {
+        Private: "Private",
+        Public: "Public",
+        Unlisted: "Unlisted"
+    }, "T", 0, aq, "U", 0, {
+        Universe: "Universe",
+        Collectible: "Collectible"
+    }, "V", 0, {
+        Offer: "Offer",
+        Conditional: "Conditional"
+    }, "W", 0, function(a) {
+        var c;
+        return null == (c = a) ? c : {
+            failureReason: (0, b.u)(c, "failureReason") ? c.failureReason : void 0,
+            errorMessage: (0, b.u)(c, "errorMessage") ? c.errorMessage : void 0,
+            errorCategory: (0, b.u)(c, "errorCategory") ? c.errorCategory : void 0,
+            rejectedContent: (0, b.u)(c, "rejectedContent") ? null === c.rejectedContent ? null : c.rejectedContent.map(G) : void 0
+        }
+    }, "X", 0, {
+        User: "User",
+        Group: "Group"
+    }, "Y", 0, {
+        Pending: "Pending",
+        Active: "Active",
+        Disputed: "Disputed",
+        Archived: "Archived",
+        Unsuccessful: "Unsuccessful",
+        Inquired: "Inquired",
+        Terminated: "Terminated",
+        None: "None",
         Invalid: "Invalid",
-        Allowed: "Allowed",
-        Disallowed: "Disallowed",
-        NotApplicable: "NotApplicable"
-    }, "q", 0, {
+        Accepted: "Accepted",
+        Expired: "Expired",
+        Cancelled: "Cancelled",
+        ConditionalOffer: "ConditionalOffer",
+        Draft: "Draft"
+    }, "Z", 0, as, "_", 0, ax, "b", 0, {
+        NoOfferSent: "NoOfferSent",
+        HasAgreement: "HasAgreement"
+    }, "c", 0, {
+        FullExperience: "FullExperience",
+        CollaborationInExperienceSale: "CollaborationInExperienceSale",
+        MarketplaceSale: "MarketplaceSale",
+        InternalLicense: "InternalLicense"
+    }, "e", 0, {
+        Invalid: "Invalid",
+        Small: "Small",
+        Medium: "Medium",
+        Large: "Large",
+        VeryLarge: "VeryLarge",
+        NotApplicable: "NotApplicable",
+        BelowMinimum: "BelowMinimum"
+    }, "f", 0, {
+        Small: "Small",
+        Medium: "Medium",
+        Large: "Large"
+    }, "g", 0, {
+        DiscoveredAt: "DiscoveredAt",
+        Dau7DayBucket: "Dau7DayBucket",
+        CreatorLifetimeVisitBucket: "CreatorLifetimeVisitBucket",
+        ContentMaturity: "ContentMaturity",
+        Price: "Price",
+        FavoriteCount: "FavoriteCount",
+        SaleCount: "SaleCount"
+    }, "h", 0, {
+        None: "None",
+        Small: "Small",
+        Large: "Large"
+    }, "i", 0, ao, "j", 0, at, "k", 0, {
+        None: "None",
+        Pending: "Pending",
+        Attested: "Attested",
+        NotAttested: "NotAttested"
+    }, "l", 0, {
+        Universe: "Universe",
+        User: "User",
+        Group: "Group"
+    }, "m", 0, {
+        Approved: "Approved",
+        Pending: "Pending",
+        Rejected: "Rejected",
+        Archived: "Archived"
+    }, "n", 0, av, "o", 0, {
+        Private: "Private",
+        Public: "Public"
+    }, "p", 0, ay, "q", 0, {
         Universe: "Universe",
         GamePass: "GamePass",
         DeveloperProduct: "DeveloperProduct",
         Collectible: "Collectible",
         DeveloperSubscription: "DeveloperSubscription"
+    }, "r", 0, ar, "s", 0, au, "t", 0, {
+        Licensed: "Licensed",
+        Official: "Official"
+    }, "u", 0, aw, "v", 0, {
+        Yes: "Yes",
+        No: "No",
+        NotApplicable: "NotApplicable"
+    }, "w", 0, function(a) {
+        return a
     }, "x", 0, {
         None: "None",
         Minimal: "Minimal",
@@ -4959,5 +4959,5 @@
     }])
 }]);
 
-//# debugId=7946886e-d3bb-f2b0-c64f-ef04028b4918
-//# sourceMappingURL=1d1gtumfqpx1b.js.map
+//# debugId=f5b16c0b-ed08-e708-53b2-4595f127cb3a
+//# sourceMappingURL=0rhj8aa3xvfy-.js.map

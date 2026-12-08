@@ -3,125 +3,125 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "7beef93c-0311-feea-4983-7958d78b8309")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "2d86c59c-f8d0-47ef-e33d-83f33fd34962")
     } catch (e) {}
 }();
-(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 605050, 396875, e => {
+(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 605050, 396875, a => {
     "use strict";
-    var t = e.i(415858),
-        n = function(e, t) {
-            return (n = Object.setPrototypeOf || ({
+    var b = a.i(415858),
+        c = function(a, b) {
+            return (c = Object.setPrototypeOf || ({
                 __proto__: []
-            }) instanceof Array && function(e, t) {
-                e.__proto__ = t
-            } || function(e, t) {
-                for (var n in t) Object.prototype.hasOwnProperty.call(t, n) && (e[n] = t[n])
-            })(e, t)
+            }) instanceof Array && function(a, b) {
+                a.__proto__ = b
+            } || function(a, b) {
+                for (var c in b) Object.prototype.hasOwnProperty.call(b, c) && (a[c] = b[c])
+            })(a, b)
         };
 
-    function i(e, t) {
-        if ("function" != typeof t && null !== t) throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
+    function d(a, b) {
+        if ("function" != typeof b && null !== b) throw TypeError("Class extends value " + String(b) + " is not a constructor or null");
 
-        function i() {
-            this.constructor = e
+        function d() {
+            this.constructor = a
         }
-        n(e, t), e.prototype = null === t ? Object.create(t) : (i.prototype = t.prototype, new i)
+        c(a, b), a.prototype = null === b ? Object.create(b) : (d.prototype = b.prototype, new d)
     }
 
-    function r(e, t, n, i) {
-        return new(n || (n = Promise))(function(r, o) {
-            function s(e) {
+    function e(a, b, c, d) {
+        return new(c || (c = Promise))(function(e, f) {
+            function g(a) {
                 try {
-                    u(i.next(e))
-                } catch (e) {
-                    o(e)
+                    i(d.next(a))
+                } catch (a) {
+                    f(a)
                 }
             }
 
-            function l(e) {
+            function h(a) {
                 try {
-                    u(i.throw(e))
-                } catch (e) {
-                    o(e)
+                    i(d.throw(a))
+                } catch (a) {
+                    f(a)
                 }
             }
 
-            function u(e) {
-                var t;
-                e.done ? r(e.value) : ((t = e.value) instanceof n ? t : new n(function(e) {
-                    e(t)
-                })).then(s, l)
+            function i(a) {
+                var b;
+                a.done ? e(a.value) : ((b = a.value) instanceof c ? b : new c(function(a) {
+                    a(b)
+                })).then(g, h)
             }
-            u((i = i.apply(e, t || [])).next())
+            i((d = d.apply(a, b || [])).next())
         })
     }
 
-    function o(e, t) {
-        var n, i, r, o = {
+    function f(a, b) {
+        var c, d, e, f = {
                 label: 0,
                 sent: function() {
-                    if (1 & r[0]) throw r[1];
-                    return r[1]
+                    if (1 & e[0]) throw e[1];
+                    return e[1]
                 },
                 trys: [],
                 ops: []
             },
-            s = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-        return s.next = l(0), s.throw = l(1), s.return = l(2), "function" == typeof Symbol && (s[Symbol.iterator] = function() {
+            g = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+        return g.next = h(0), g.throw = h(1), g.return = h(2), "function" == typeof Symbol && (g[Symbol.iterator] = function() {
             return this
-        }), s;
+        }), g;
 
-        function l(l) {
-            return function(u) {
-                var a = [l, u];
-                if (n) throw TypeError("Generator is already executing.");
-                for (; s && (s = 0, a[0] && (o = 0)), o;) try {
-                    if (n = 1, i && (r = 2 & a[0] ? i.return : a[0] ? i.throw || ((r = i.return) && r.call(i), 0) : i.next) && !(r = r.call(i, a[1])).done) return r;
-                    switch (i = 0, r && (a = [2 & a[0], r.value]), a[0]) {
+        function h(h) {
+            return function(i) {
+                var j = [h, i];
+                if (c) throw TypeError("Generator is already executing.");
+                for (; g && (g = 0, j[0] && (f = 0)), f;) try {
+                    if (c = 1, d && (e = 2 & j[0] ? d.return : j[0] ? d.throw || ((e = d.return) && e.call(d), 0) : d.next) && !(e = e.call(d, j[1])).done) return e;
+                    switch (d = 0, e && (j = [2 & j[0], e.value]), j[0]) {
                         case 0:
                         case 1:
-                            r = a;
+                            e = j;
                             break;
                         case 4:
-                            return o.label++, {
-                                value: a[1],
+                            return f.label++, {
+                                value: j[1],
                                 done: !1
                             };
                         case 5:
-                            o.label++, i = a[1], a = [0];
+                            f.label++, d = j[1], j = [0];
                             continue;
                         case 7:
-                            a = o.ops.pop(), o.trys.pop();
+                            j = f.ops.pop(), f.trys.pop();
                             continue;
                         default:
-                            if (!(r = (r = o.trys).length > 0 && r[r.length - 1]) && (6 === a[0] || 2 === a[0])) {
-                                o = 0;
+                            if (!(e = (e = f.trys).length > 0 && e[e.length - 1]) && (6 === j[0] || 2 === j[0])) {
+                                f = 0;
                                 continue
                             }
-                            if (3 === a[0] && (!r || a[1] > r[0] && a[1] < r[3])) {
-                                o.label = a[1];
+                            if (3 === j[0] && (!e || j[1] > e[0] && j[1] < e[3])) {
+                                f.label = j[1];
                                 break
                             }
-                            if (6 === a[0] && o.label < r[1]) {
-                                o.label = r[1], r = a;
+                            if (6 === j[0] && f.label < e[1]) {
+                                f.label = e[1], e = j;
                                 break
                             }
-                            if (r && o.label < r[2]) {
-                                o.label = r[2], o.ops.push(a);
+                            if (e && f.label < e[2]) {
+                                f.label = e[2], f.ops.push(j);
                                 break
                             }
-                            r[2] && o.ops.pop(), o.trys.pop();
+                            e[2] && f.ops.pop(), f.trys.pop();
                             continue
                     }
-                    a = t.call(e, o)
-                } catch (e) {
-                    a = [6, e], i = 0
+                    j = b.call(a, f)
+                } catch (a) {
+                    j = [6, a], d = 0
                 } finally {
-                    n = r = 0
+                    c = e = 0
                 }
-                if (5 & a[0]) throw a[1];
+                if (5 & j[0]) throw j[1];
                 return {
-                    value: a[0] ? a[1] : void 0,
+                    value: j[0] ? j[1] : void 0,
                     done: !0
                 }
             }
@@ -129,1008 +129,1058 @@
     }
     "function" == typeof SuppressedError && SuppressedError;
 
-    function s(e) {
-        return e
+    function g(a) {
+        return a
     }
 
-    function l(e) {
-        return e
+    function h(a) {
+        return a
     }
 
-    function u(e) {
-        if (void 0 !== e) return null === e ? null : {
-            attributes: e.attributes,
-            from_name_ls: e.fromNameLs,
-            label_id: e.labelId,
-            omit_alignment: e.omitAlignment,
-            raw_ls: e.rawLs,
-            target_id: e.targetId,
-            target_type: e.targetType,
-            type_ls: e.typeLs,
-            values: e.values
+    function i(a) {
+        if (void 0 !== a) return null === a ? null : {
+            attributes: a.attributes,
+            from_name_ls: a.fromNameLs,
+            label_id: a.labelId,
+            omit_alignment: a.omitAlignment,
+            raw_ls: a.rawLs,
+            target_id: a.targetId,
+            target_type: a.targetType,
+            type_ls: a.typeLs,
+            values: a.values
         }
     }
 
-    function a(e) {
-        var n;
-        return null == (n = e) ? n : {
-            key: n.key,
-            metadata: (0, t.u)(n, "metadata") ? n.metadata : void 0
+    function j(a) {
+        var c;
+        return null == (c = a) ? c : {
+            key: c.key,
+            metadata: (0, b.u)(c, "metadata") ? c.metadata : void 0
         }
     }
 
-    function c(e) {
-        return e
+    function k(a) {
+        return a
     }
 
-    function d(e) {
-        var n;
-        return null == (n = e) ? n : {
-            selectStatus: n.selectStatus,
-            reasons: n.reasons.map(c),
-            indicator: (0, t.u)(n, "indicator") ? n.indicator : void 0,
-            engagedPlayersCount: (0, t.u)(n, "engagedPlayersCount") ? n.engagedPlayersCount : void 0,
-            engagedPlayersUpdatedAt: (0, t.u)(n, "engagedPlayersUpdatedAt") ? null === n.engagedPlayersUpdatedAt ? null : new Date(n.engagedPlayersUpdatedAt) : void 0,
-            thresholdTrigger: n.thresholdTrigger,
-            thresholdReset: n.thresholdReset,
-            gracePeriodDays: n.gracePeriodDays,
-            publishedToGatedAudience: n.publishedToGatedAudience,
-            reasonsMetadata: n.reasonsMetadata,
-            underReview: (0, t.u)(n, "underReview") ? n.underReview : void 0,
-            ownerEveryoneTierWithoutSubscription: n.ownerEveryoneTierWithoutSubscription,
-            activeAllowlists: (0, t.u)(n, "activeAllowlists") ? null === n.activeAllowlists ? null : n.activeAllowlists.map(s) : void 0
+    function l(a) {
+        var c;
+        return null == (c = a) ? c : {
+            selectStatus: c.selectStatus,
+            reasons: c.reasons.map(k),
+            indicator: (0, b.u)(c, "indicator") ? c.indicator : void 0,
+            engagedPlayersCount: (0, b.u)(c, "engagedPlayersCount") ? c.engagedPlayersCount : void 0,
+            engagedPlayersUpdatedAt: (0, b.u)(c, "engagedPlayersUpdatedAt") ? null === c.engagedPlayersUpdatedAt ? null : new Date(c.engagedPlayersUpdatedAt) : void 0,
+            thresholdTrigger: c.thresholdTrigger,
+            thresholdReset: c.thresholdReset,
+            gracePeriodDays: c.gracePeriodDays,
+            publishedToGatedAudience: c.publishedToGatedAudience,
+            reasonsMetadata: c.reasonsMetadata,
+            underReview: (0, b.u)(c, "underReview") ? c.underReview : void 0,
+            ownerEveryoneTierWithoutSubscription: c.ownerEveryoneTierWithoutSubscription,
+            activeAllowlists: (0, b.u)(c, "activeAllowlists") ? null === c.activeAllowlists ? null : c.activeAllowlists.map(g) : void 0
         }
     }
 
-    function v(e) {
-        return e
+    function m(a) {
+        return a
     }
 
-    function h(e) {
-        return e
+    function n(a) {
+        return a
     }
 
-    function p(e) {
-        var n;
-        return null == (n = e) ? n : {
-            key: n.key,
-            metadata: (0, t.u)(n, "metadata") ? n.metadata : void 0
+    function o(a) {
+        var c;
+        return null == (c = a) ? c : {
+            key: c.key,
+            metadata: (0, b.u)(c, "metadata") ? c.metadata : void 0
         }
     }
 
-    function w(e) {
-        return e
+    function p(a) {
+        return a
     }
 
-    function f(e) {
-        var t;
-        return null == (t = e) ? t : {
-            tier: w(t.tier),
-            isRequired: t.isRequired
-        }
-    }
-
-    function y(e) {
-        var t;
-        return null == (t = e) ? t : {
-            id: v(t.id),
-            isCompleted: t.isCompleted,
-            isEnabled: t.isEnabled,
-            tierRequirements: t.tierRequirements.map(f)
+    function q(a) {
+        var b;
+        return null == (b = a) ? b : {
+            tier: p(b.tier),
+            isRequired: b.isRequired
         }
     }
 
-    function C(e) {
-        var t;
-        return null == (t = e) ? t : {
-            id: t.id,
-            universeId: t.universeId,
-            allowlistType: s(t.allowlistType),
-            status: t.status,
-            createdTime: new Date(t.createdTime),
-            updatedTime: new Date(t.updatedTime)
+    function r(a) {
+        var b;
+        return null == (b = a) ? b : {
+            id: m(b.id),
+            isCompleted: b.isCompleted,
+            isEnabled: b.isEnabled,
+            tierRequirements: b.tierRequirements.map(q)
         }
     }
 
-    function b(e, t) {
-        return null == e ? e : {
-            universeId: e.universeId,
-            records: e.records.map(C)
+    function s(a) {
+        var b;
+        return null == (b = a) ? b : {
+            id: b.id,
+            universeId: b.universeId,
+            allowlistType: g(b.allowlistType),
+            status: b.status,
+            createdTime: new Date(b.createdTime),
+            updatedTime: new Date(b.updatedTime)
         }
     }
 
-    function g(e, n) {
-        return null == e ? e : {
-            status: e.status,
-            amount: (0, t.u)(e, "amount") ? e.amount : void 0,
-            paidAt: (0, t.u)(e, "paidAt") ? null === e.paidAt ? null : new Date(e.paidAt) : void 0,
-            refundAvailableAt: (0, t.u)(e, "refundAvailableAt") ? null === e.refundAvailableAt ? null : new Date(e.refundAvailableAt) : void 0,
-            refundPeriodDays: (0, t.u)(e, "refundPeriodDays") ? e.refundPeriodDays : void 0,
-            canView: e.canView,
-            canPay: e.canPay,
-            forceGroupFunds: e.forceGroupFunds
+    function t(a, b) {
+        return null == a ? a : {
+            universeId: a.universeId,
+            records: a.records.map(s)
         }
     }
-    var m = function(e) {
-        function n() {
-            return null !== e && e.apply(this, arguments) || this
+
+    function u(a, c) {
+        return null == a ? a : {
+            status: a.status,
+            amount: (0, b.u)(a, "amount") ? a.amount : void 0,
+            paidAt: (0, b.u)(a, "paidAt") ? null === a.paidAt ? null : new Date(a.paidAt) : void 0,
+            refundAvailableAt: (0, b.u)(a, "refundAvailableAt") ? null === a.refundAvailableAt ? null : new Date(a.refundAvailableAt) : void 0,
+            refundPeriodDays: (0, b.u)(a, "refundPeriodDays") ? a.refundPeriodDays : void 0,
+            canView: a.canView,
+            canPay: a.canPay,
+            forceGroupFunds: a.forceGroupFunds
         }
-        return i(n, e), n.prototype.coreContentBatchGetUniversePublishEligibilityRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+    }
+    var v = function(a) {
+        function c() {
+            return null !== a && a.apply(this, arguments) || this
+        }
+        return d(c, a), c.prototype.coreContentBatchGetUniversePublishEligibilityRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.coreContentBatchGetUniversePublishEligibilityRequest || void 0 === e.coreContentBatchGetUniversePublishEligibilityRequest) throw new t.w("coreContentBatchGetUniversePublishEligibilityRequest", "Required parameter requestParameters.coreContentBatchGetUniversePublishEligibilityRequest was null or undefined when calling coreContentBatchGetUniversePublishEligibility.");
-                            return i = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                            if (null === a.coreContentBatchGetUniversePublishEligibilityRequest || void 0 === a.coreContentBatchGetUniversePublishEligibilityRequest) throw new b.w("coreContentBatchGetUniversePublishEligibilityRequest", "Required parameter requestParameters.coreContentBatchGetUniversePublishEligibilityRequest was null or undefined when calling coreContentBatchGetUniversePublishEligibility.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                 path: "/v1/universe-eligibility/batch",
                                 schemaPath: "/v1/universe-eligibility/batch",
                                 method: "POST",
-                                headers: r,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        universeIds: e.universeIds
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        universeIds: a.universeIds
                                     }
-                                }(e.coreContentBatchGetUniversePublishEligibilityRequest)
-                            }, n)];
+                                }(a.coreContentBatchGetUniversePublishEligibilityRequest)
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return null == e ? e : {
-                                    universeEligibilities: (0, t.A)(e.universeEligibilities, d)
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    universeEligibilities: (0, b.A)(a.universeEligibilities, l)
                                 }
                             })]
                     }
                 })
             })
-        }, n.prototype.coreContentBatchGetUniversePublishEligibility = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.coreContentBatchGetUniversePublishEligibility = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.coreContentBatchGetUniversePublishEligibilityRaw(e, t)];
+                            return [4, this.coreContentBatchGetUniversePublishEligibilityRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.coreContentEnrollAllowlistSelfEnrollmentRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.coreContentEnrollAllowlistSelfEnrollmentRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.coreContentEnrollAllowlistSelfEnrollmentRequest || void 0 === e.coreContentEnrollAllowlistSelfEnrollmentRequest) throw new t.w("coreContentEnrollAllowlistSelfEnrollmentRequest", "Required parameter requestParameters.coreContentEnrollAllowlistSelfEnrollmentRequest was null or undefined when calling coreContentEnrollAllowlistSelfEnrollment.");
-                            return i = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                            if (null === a.coreContentEnrollAllowlistSelfEnrollmentRequest || void 0 === a.coreContentEnrollAllowlistSelfEnrollmentRequest) throw new b.w("coreContentEnrollAllowlistSelfEnrollmentRequest", "Required parameter requestParameters.coreContentEnrollAllowlistSelfEnrollmentRequest was null or undefined when calling coreContentEnrollAllowlistSelfEnrollment.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                 path: "/v1/allowlist-self-enrollment",
                                 schemaPath: "/v1/allowlist-self-enrollment",
                                 method: "POST",
-                                headers: r,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        universeId: e.universeId
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        universeId: a.universeId
                                     }
-                                }(e.coreContentEnrollAllowlistSelfEnrollmentRequest)
-                            }, n)];
+                                }(a.coreContentEnrollAllowlistSelfEnrollmentRequest)
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return b(e)
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return t(a)
                             })]
                     }
                 })
             })
-        }, n.prototype.coreContentEnrollAllowlistSelfEnrollment = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.coreContentEnrollAllowlistSelfEnrollment = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.coreContentEnrollAllowlistSelfEnrollmentRaw(e, t)];
+                            return [4, this.coreContentEnrollAllowlistSelfEnrollmentRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.coreContentGetAllowlistSelfEnrollmentEligibilityRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.coreContentGetAllowlistSelfEnrollmentEligibilityRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.universeId || void 0 === e.universeId) throw new t.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling coreContentGetAllowlistSelfEnrollmentEligibility.");
-                            return i = {}, void 0 !== e.universeId && (i.universeId = e.universeId), r = {}, [4, this.request({
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling coreContentGetAllowlistSelfEnrollmentEligibility.");
+                            return d = {}, void 0 !== a.universeId && (d.universeId = a.universeId), e = {}, [4, this.request({
                                 path: "/v1/allowlist-self-enrollment-eligibility",
                                 schemaPath: "/v1/allowlist-self-enrollment-eligibility",
                                 method: "GET",
-                                headers: r,
-                                query: i
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return null == e ? e : {
-                                    isEligible: e.isEligible
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    isEligible: a.isEligible
                                 }
                             })]
                     }
                 })
             })
-        }, n.prototype.coreContentGetAllowlistSelfEnrollmentEligibility = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.coreContentGetAllowlistSelfEnrollmentEligibility = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.coreContentGetAllowlistSelfEnrollmentEligibilityRaw(e, t)];
+                            return [4, this.coreContentGetAllowlistSelfEnrollmentEligibilityRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.coreContentGetCreatorEligibilityRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.coreContentGetCreatorEligibilityRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.userId || void 0 === e.userId) throw new t.w("userId", "Required parameter requestParameters.userId was null or undefined when calling coreContentGetCreatorEligibility.");
-                            return i = {}, r = {}, [4, this.request({
-                                path: "/v1/creator-eligibility/{userId}".replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
+                            if (null === a.userId || void 0 === a.userId) throw new b.w("userId", "Required parameter requestParameters.userId was null or undefined when calling coreContentGetCreatorEligibility.");
+                            return d = {}, e = {}, [4, this.request({
+                                path: "/v1/creator-eligibility/{userId}".replace("{".concat("userId", "}"), encodeURIComponent(String(a.userId))),
                                 schemaPath: "/v1/creator-eligibility/{userId}",
                                 method: "GET",
-                                headers: r,
-                                query: i
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return null == e ? e : {
-                                    creatorEligibility: e.creatorEligibility.map(v),
-                                    creatorTier: w(e.creatorTier),
-                                    ageBracket: e.ageBracket,
-                                    warnings: e.warnings.map(h),
-                                    warningMetadata: e.warningMetadata,
-                                    allowlistTier: e.allowlistTier.map(w),
-                                    everyoneTierWithoutSubscription: e.everyoneTierWithoutSubscription,
-                                    countryCode: e.countryCode
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    creatorEligibility: a.creatorEligibility.map(m),
+                                    creatorTier: p(a.creatorTier),
+                                    ageBracket: a.ageBracket,
+                                    warnings: a.warnings.map(n),
+                                    warningMetadata: a.warningMetadata,
+                                    allowlistTier: a.allowlistTier.map(p),
+                                    everyoneTierWithoutSubscription: a.everyoneTierWithoutSubscription,
+                                    countryCode: a.countryCode
                                 }
                             })]
                     }
                 })
             })
-        }, n.prototype.coreContentGetCreatorEligibility = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.coreContentGetCreatorEligibility = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.coreContentGetCreatorEligibilityRaw(e, t)];
+                            return [4, this.coreContentGetCreatorEligibilityRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.coreContentGetCreatorPublishPermissionsRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.coreContentGetCreatorPublishPermissionsRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.userId || void 0 === e.userId) throw new t.w("userId", "Required parameter requestParameters.userId was null or undefined when calling coreContentGetCreatorPublishPermissions.");
-                            return i = {}, r = {}, [4, this.request({
-                                path: "/v2/user/{userId}/publish-permissions".replace("{".concat("userId", "}"), encodeURIComponent(String(e.userId))),
+                            if (null === a.userId || void 0 === a.userId) throw new b.w("userId", "Required parameter requestParameters.userId was null or undefined when calling coreContentGetCreatorPublishPermissions.");
+                            return d = {}, e = {}, [4, this.request({
+                                path: "/v2/user/{userId}/publish-permissions".replace("{".concat("userId", "}"), encodeURIComponent(String(a.userId))),
                                 schemaPath: "/v2/user/{userId}/publish-permissions",
                                 method: "GET",
-                                headers: r,
-                                query: i
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return null == e ? e : {
-                                    currentTier: w(e.currentTier),
-                                    tierOrder: e.tierOrder.map(w),
-                                    requirements: e.requirements.map(y),
-                                    ageBracket: e.ageBracket,
-                                    countryCode: e.countryCode,
-                                    hasExemptSubscription: (0, t.u)(e, "hasExemptSubscription") ? e.hasExemptSubscription : void 0,
-                                    notices: e.notices.map(p)
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    currentTier: p(a.currentTier),
+                                    tierOrder: a.tierOrder.map(p),
+                                    requirements: a.requirements.map(r),
+                                    ageBracket: a.ageBracket,
+                                    countryCode: a.countryCode,
+                                    hasExemptSubscription: (0, b.u)(a, "hasExemptSubscription") ? a.hasExemptSubscription : void 0,
+                                    notices: a.notices.map(o)
                                 }
                             })]
                     }
                 })
             })
-        }, n.prototype.coreContentGetCreatorPublishPermissions = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.coreContentGetCreatorPublishPermissions = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.coreContentGetCreatorPublishPermissionsRaw(e, t)];
+                            return [4, this.coreContentGetCreatorPublishPermissionsRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.coreContentGetRealtimeSelectStatusForUniverseRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.coreContentGetRealtimeSelectStatusForUniverseRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.universeId || void 0 === e.universeId) throw new t.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling coreContentGetRealtimeSelectStatusForUniverse.");
-                            return i = {}, r = {}, [4, this.request({
-                                path: "/v1/universe-eligibility/{universeId}/realtime-select-status".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling coreContentGetRealtimeSelectStatusForUniverse.");
+                            return d = {}, e = {}, [4, this.request({
+                                path: "/v1/universe-eligibility/{universeId}/realtime-select-status".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                 schemaPath: "/v1/universe-eligibility/{universeId}/realtime-select-status",
                                 method: "GET",
-                                headers: r,
-                                query: i
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return null == e ? e : {
-                                    selectStatus: e.selectStatus,
-                                    reasons: e.reasons.map(c)
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    selectStatus: a.selectStatus,
+                                    reasons: a.reasons.map(k)
                                 }
                             })]
                     }
                 })
             })
-        }, n.prototype.coreContentGetRealtimeSelectStatusForUniverse = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.coreContentGetRealtimeSelectStatusForUniverse = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.coreContentGetRealtimeSelectStatusForUniverseRaw(e, t)];
+                            return [4, this.coreContentGetRealtimeSelectStatusForUniverseRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.coreContentGetUniverseAgeEstimationStatusRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.coreContentGetUniverseAgeEstimationStatusRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.universeId || void 0 === e.universeId) throw new t.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling coreContentGetUniverseAgeEstimationStatus.");
-                            return i = {}, r = {}, [4, this.request({
-                                path: "/v2/universe/{universeId}/age-estimation-status".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling coreContentGetUniverseAgeEstimationStatus.");
+                            return d = {}, e = {}, [4, this.request({
+                                path: "/v2/universe/{universeId}/age-estimation-status".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                 schemaPath: "/v2/universe/{universeId}/age-estimation-status",
                                 method: "GET",
-                                headers: r,
-                                query: i
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return null == e ? e : {
-                                    isAgeEstimationVerified: e.isAgeEstimationVerified,
-                                    canInvitePlaytesters: e.canInvitePlaytesters
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    isAgeEstimationVerified: a.isAgeEstimationVerified,
+                                    canInvitePlaytesters: a.canInvitePlaytesters
                                 }
                             })]
                     }
                 })
             })
-        }, n.prototype.coreContentGetUniverseAgeEstimationStatus = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.coreContentGetUniverseAgeEstimationStatus = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.coreContentGetUniverseAgeEstimationStatusRaw(e, t)];
+                            return [4, this.coreContentGetUniverseAgeEstimationStatusRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.coreContentGetUniverseAudienceReachRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.coreContentGetUniverseAudienceReachRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.universeId || void 0 === e.universeId) throw new t.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling coreContentGetUniverseAudienceReach.");
-                            return i = {}, r = {}, [4, this.request({
-                                path: "/v2/universe/{universeId}/audience-reach".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling coreContentGetUniverseAudienceReach.");
+                            return d = {}, e = {}, [4, this.request({
+                                path: "/v2/universe/{universeId}/audience-reach".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                 schemaPath: "/v2/universe/{universeId}/audience-reach",
                                 method: "GET",
-                                headers: r,
-                                query: i
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                var n, i, r;
-                                return null == e ? e : {
-                                    universeAudienceReach: e.universeAudienceReach,
-                                    creatorReach: null == (n = e.creatorReach) ? n : {
-                                        creatorTier: w(n.creatorTier),
-                                        isGroupOwned: n.isGroupOwned,
-                                        isCreator: n.isCreator,
-                                        canManage: n.canManage
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                var c, d, e;
+                                return null == a ? a : {
+                                    universeAudienceReach: a.universeAudienceReach,
+                                    creatorReach: null == (c = a.creatorReach) ? c : {
+                                        creatorTier: p(c.creatorTier),
+                                        isGroupOwned: c.isGroupOwned,
+                                        isCreator: c.isCreator,
+                                        canManage: c.canManage
                                     },
-                                    contentMaturity: null == (i = e.contentMaturity) ? i : {
-                                        displayName: (0, t.u)(i, "displayName") ? i.displayName : void 0,
-                                        minimumAge: i.minimumAge,
-                                        descriptors: i.descriptors,
-                                        contentMaturity: i.contentMaturity,
-                                        isUnrated: i.isUnrated
+                                    contentMaturity: null == (d = a.contentMaturity) ? d : {
+                                        displayName: (0, b.u)(d, "displayName") ? d.displayName : void 0,
+                                        minimumAge: d.minimumAge,
+                                        descriptors: d.descriptors,
+                                        contentMaturity: d.contentMaturity,
+                                        isUnrated: d.isUnrated
                                     },
-                                    refundablePublishingFee: g(e.refundablePublishingFee),
-                                    expeditedPublishingFee: g(e.expeditedPublishingFee),
-                                    highlyEngagedPlayers: null == (r = e.highlyEngagedPlayers) ? r : {
-                                        status: r.status,
-                                        engagedPlayersCount: r.engagedPlayersCount,
-                                        updatedAt: (0, t.u)(r, "updatedAt") ? null === r.updatedAt ? null : new Date(r.updatedAt) : void 0,
-                                        thresholdTrigger: r.thresholdTrigger,
-                                        thresholdReset: r.thresholdReset,
-                                        graceDeadline: (0, t.u)(r, "graceDeadline") ? null === r.graceDeadline ? null : new Date(r.graceDeadline) : void 0,
-                                        thresholdBarColor: r.thresholdBarColor
+                                    refundablePublishingFee: u(a.refundablePublishingFee),
+                                    expeditedPublishingFee: u(a.expeditedPublishingFee),
+                                    highlyEngagedPlayers: null == (e = a.highlyEngagedPlayers) ? e : {
+                                        status: e.status,
+                                        engagedPlayersCount: e.engagedPlayersCount,
+                                        updatedAt: (0, b.u)(e, "updatedAt") ? null === e.updatedAt ? null : new Date(e.updatedAt) : void 0,
+                                        thresholdTrigger: e.thresholdTrigger,
+                                        thresholdReset: e.thresholdReset,
+                                        graceDeadline: (0, b.u)(e, "graceDeadline") ? null === e.graceDeadline ? null : new Date(e.graceDeadline) : void 0,
+                                        thresholdBarColor: e.thresholdBarColor
                                     },
-                                    notices: e.notices.map(a)
+                                    notices: a.notices.map(j)
                                 }
                             })]
                     }
                 })
             })
-        }, n.prototype.coreContentGetUniverseAudienceReach = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.coreContentGetUniverseAudienceReach = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.coreContentGetUniverseAudienceReachRaw(e, t)];
+                            return [4, this.coreContentGetUniverseAudienceReachRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.coreContentGetUniverseChipStatusRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.coreContentGetUniverseChipStatusRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.universeId || void 0 === e.universeId) throw new t.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling coreContentGetUniverseChipStatus.");
-                            return i = {}, r = {}, [4, this.request({
-                                path: "/v2/universe/{universeId}/chip-status".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling coreContentGetUniverseChipStatus.");
+                            return d = {}, e = {}, [4, this.request({
+                                path: "/v2/universe/{universeId}/chip-status".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                 schemaPath: "/v2/universe/{universeId}/chip-status",
                                 method: "GET",
-                                headers: r,
-                                query: i
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return null == e ? e : {
-                                    chipStatus: e.chipStatus,
-                                    iconName: e.iconName,
-                                    translatedStatus: e.translatedStatus,
-                                    variant: e.variant
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    chipStatus: a.chipStatus,
+                                    iconName: a.iconName,
+                                    translatedStatus: a.translatedStatus,
+                                    variant: a.variant
                                 }
                             })]
                     }
                 })
             })
-        }, n.prototype.coreContentGetUniverseChipStatus = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.coreContentGetUniverseChipStatus = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.coreContentGetUniverseChipStatusRaw(e, t)];
+                            return [4, this.coreContentGetUniverseChipStatusRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.coreContentGetUniverseCreatorEligibilityRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.coreContentGetUniverseCreatorEligibilityRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.universeId || void 0 === e.universeId) throw new t.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling coreContentGetUniverseCreatorEligibility.");
-                            return i = {}, r = {}, [4, this.request({
-                                path: "/v1/universe-eligibility/{universeId}/creator-eligibility".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling coreContentGetUniverseCreatorEligibility.");
+                            return d = {}, e = {}, [4, this.request({
+                                path: "/v1/universe-eligibility/{universeId}/creator-eligibility".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                 schemaPath: "/v1/universe-eligibility/{universeId}/creator-eligibility",
                                 method: "GET",
-                                headers: r,
-                                query: i
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return null == e ? e : {
-                                    creatorTier: w(e.creatorTier)
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    creatorTier: p(a.creatorTier)
                                 }
                             })]
                     }
                 })
             })
-        }, n.prototype.coreContentGetUniverseCreatorEligibility = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.coreContentGetUniverseCreatorEligibility = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.coreContentGetUniverseCreatorEligibilityRaw(e, t)];
+                            return [4, this.coreContentGetUniverseCreatorEligibilityRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.coreContentNotifyUniversePublicPublishRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.coreContentNotifyUniversePublicPublishRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.coreContentNotifyUniversePublicPublishRequest || void 0 === e.coreContentNotifyUniversePublicPublishRequest) throw new t.w("coreContentNotifyUniversePublicPublishRequest", "Required parameter requestParameters.coreContentNotifyUniversePublicPublishRequest was null or undefined when calling coreContentNotifyUniversePublicPublish.");
-                            return i = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                            if (null === a.coreContentNotifyUniversePublicPublishRequest || void 0 === a.coreContentNotifyUniversePublicPublishRequest) throw new b.w("coreContentNotifyUniversePublicPublishRequest", "Required parameter requestParameters.coreContentNotifyUniversePublicPublishRequest was null or undefined when calling coreContentNotifyUniversePublicPublish.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                 path: "/v1/universe-eligibility/notify-public-publish",
                                 schemaPath: "/v1/universe-eligibility/notify-public-publish",
                                 method: "POST",
-                                headers: r,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        universeId: e.universeId
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        universeId: a.universeId
                                     }
-                                }(e.coreContentNotifyUniversePublicPublishRequest)
-                            }, n)];
+                                }(a.coreContentNotifyUniversePublicPublishRequest)
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.V(s)]
+                            return g = f.sent(), [2, new b.V(g)]
                     }
                 })
             })
-        }, n.prototype.coreContentNotifyUniversePublicPublish = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.coreContentNotifyUniversePublicPublish = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.coreContentNotifyUniversePublicPublishRaw(e, t)];
+                            return [4, this.coreContentNotifyUniversePublicPublishRaw(a, b)];
                         case 1:
-                            return n.sent(), [2]
+                            return c.sent(), [2]
                     }
                 })
             })
-        }, n
-    }(t._);
-    (function(e) {
-        function n() {
-            return null !== e && e.apply(this, arguments) || this
+        }, c
+    }(b._);
+    (function(a) {
+        function c() {
+            return null !== a && a.apply(this, arguments) || this
         }
-        i(n, e), n.prototype.internalCoreContentEnqueueSafetyCheckRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        d(c, a), c.prototype.internalCoreContentEnqueueSafetyCheckRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.internalCoreContentEnqueueSafetyCheckRequest || void 0 === e.internalCoreContentEnqueueSafetyCheckRequest) throw new t.w("internalCoreContentEnqueueSafetyCheckRequest", "Required parameter requestParameters.internalCoreContentEnqueueSafetyCheckRequest was null or undefined when calling internalCoreContentEnqueueSafetyCheck.");
-                            return i = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                            if (null === a.internalCoreContentEnqueueSafetyCheckRequest || void 0 === a.internalCoreContentEnqueueSafetyCheckRequest) throw new b.w("internalCoreContentEnqueueSafetyCheckRequest", "Required parameter requestParameters.internalCoreContentEnqueueSafetyCheckRequest was null or undefined when calling internalCoreContentEnqueueSafetyCheck.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                 path: "/v1/internal/safety-check/enqueue",
                                 schemaPath: "/v1/internal/safety-check/enqueue",
                                 method: "POST",
-                                headers: r,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        universeId: e.universeId,
-                                        sfcType: e.sfcType,
-                                        idempotencyToken: e.idempotencyToken
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        universeId: a.universeId,
+                                        sfcType: a.sfcType,
+                                        idempotencyToken: a.idempotencyToken
                                     }
-                                }(e.internalCoreContentEnqueueSafetyCheckRequest)
-                            }, n)];
+                                }(a.internalCoreContentEnqueueSafetyCheckRequest)
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.V(s)]
+                            return g = f.sent(), [2, new b.V(g)]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentEnqueueSafetyCheck = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.internalCoreContentEnqueueSafetyCheck = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.internalCoreContentEnqueueSafetyCheckRaw(e, t)];
+                            return [4, this.internalCoreContentEnqueueSafetyCheckRaw(a, b)];
                         case 1:
-                            return n.sent(), [2]
+                            return c.sent(), [2]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentGetUniverseAllowlistRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.internalCoreContentGetUniverseAllowlistRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.universeId || void 0 === e.universeId) throw new t.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling internalCoreContentGetUniverseAllowlist.");
-                            return i = {}, r = {}, [4, this.request({
-                                path: "/v1/internal/universe-allowlist/{universeId}".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling internalCoreContentGetUniverseAllowlist.");
+                            return d = {}, e = {}, [4, this.request({
+                                path: "/v1/internal/universe-allowlist/{universeId}".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                 schemaPath: "/v1/internal/universe-allowlist/{universeId}",
                                 method: "GET",
-                                headers: r,
-                                query: i
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return b(e)
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return t(a)
                             })]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentGetUniverseAllowlist = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.internalCoreContentGetUniverseAllowlist = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.internalCoreContentGetUniverseAllowlistRaw(e, t)];
+                            return [4, this.internalCoreContentGetUniverseAllowlistRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentHandleUniverseAllowlistDecisionWebhookRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.internalCoreContentHandleUniverseAllowlistDecisionWebhookRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            return i = {}, (r = {})["Content-Type"] = "application/json", [4, this.request({
+                            return d = {}, (e = {})["Content-Type"] = "application/json", [4, this.request({
                                 path: "/v1/internal/moderation/universe-allowlist/decision",
                                 schemaPath: "/v1/internal/moderation/universe-allowlist/decision",
                                 method: "POST",
-                                headers: r,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        annotations: void 0 === e.annotations ? void 0 : null === e.annotations ? null : e.annotations.map(u),
-                                        appeal: e.appeal,
-                                        associated_entity: e.associatedEntity,
-                                        category: e.category,
-                                        content: function(e) {
-                                            if (void 0 !== e) return null === e ? null : {
-                                                content_type: e.contentType,
-                                                custom: e.custom,
-                                                id: e.id,
-                                                locale: e.locale,
-                                                media_type: e.mediaType,
-                                                type: e.type,
-                                                update_time: void 0 === e.updateTime ? void 0 : null === e.updateTime ? null : e.updateTime.toISOString(),
-                                                user_id: e.userId
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        annotations: void 0 === a.annotations ? void 0 : null === a.annotations ? null : a.annotations.map(i),
+                                        appeal: a.appeal,
+                                        associated_entity: a.associatedEntity,
+                                        category: a.category,
+                                        content: function(a) {
+                                            if (void 0 !== a) return null === a ? null : {
+                                                content_type: a.contentType,
+                                                custom: a.custom,
+                                                id: a.id,
+                                                locale: a.locale,
+                                                media_type: a.mediaType,
+                                                type: a.type,
+                                                update_time: void 0 === a.updateTime ? void 0 : null === a.updateTime ? null : a.updateTime.toISOString(),
+                                                user_id: a.userId
                                             }
-                                        }(e.content),
-                                        correlation_id: e.correlationId,
-                                        custom: e.custom,
-                                        decider_id: e.deciderId,
-                                        decider_type: e.deciderType,
-                                        decision_event_id: e.decisionEventId,
-                                        decision_id: e.decisionId,
-                                        idempotency_key: e.idempotencyKey,
-                                        labels: e.labels,
-                                        media: e.media,
-                                        raw_ls: e.rawLs,
-                                        reasons: e.reasons,
-                                        report: e.report,
-                                        run_id: e.runId,
-                                        team: e.team,
-                                        ticket_id: e.ticketId,
-                                        ticket_priority: e.ticketPriority,
-                                        universe: e.universe,
-                                        user: e.user
+                                        }(a.content),
+                                        correlation_id: a.correlationId,
+                                        custom: a.custom,
+                                        decider_id: a.deciderId,
+                                        decider_type: a.deciderType,
+                                        decision_event_id: a.decisionEventId,
+                                        decision_id: a.decisionId,
+                                        idempotency_key: a.idempotencyKey,
+                                        labels: a.labels,
+                                        media: a.media,
+                                        raw_ls: a.rawLs,
+                                        reasons: a.reasons,
+                                        report: a.report,
+                                        run_id: a.runId,
+                                        team: a.team,
+                                        ticket_id: a.ticketId,
+                                        ticket_priority: a.ticketPriority,
+                                        universe: a.universe,
+                                        user: a.user
                                     }
-                                }(e.internalCoreContentHandleUniverseAllowlistDecisionWebhookRequest)
-                            }, n)];
+                                }(a.internalCoreContentHandleUniverseAllowlistDecisionWebhookRequest)
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return b(e)
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return t(a)
                             })]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentHandleUniverseAllowlistDecisionWebhook = function() {
-            return r(this, arguments, void 0, function(e, t) {
-                return void 0 === e && (e = {}), o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.internalCoreContentHandleUniverseAllowlistDecisionWebhook = function() {
+            return e(this, arguments, void 0, function(a, b) {
+                return void 0 === a && (a = {}), f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.internalCoreContentHandleUniverseAllowlistDecisionWebhookRaw(e, t)];
+                            return [4, this.internalCoreContentHandleUniverseAllowlistDecisionWebhookRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentInvestigateUniverseRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, l;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.internalCoreContentInvestigateUniverseRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, h;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.universeId || void 0 === e.universeId) throw new t.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling internalCoreContentInvestigateUniverse.");
-                            return i = {}, r = {}, [4, this.request({
-                                path: "/v1/internal/investigation/{universeId}".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling internalCoreContentInvestigateUniverse.");
+                            return d = {}, e = {}, [4, this.request({
+                                path: "/v1/internal/investigation/{universeId}".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                 schemaPath: "/v1/internal/investigation/{universeId}",
                                 method: "GET",
-                                headers: r,
-                                query: i
-                            }, n)];
+                                headers: e,
+                                query: d
+                            }, c)];
                         case 1:
-                            return l = o.sent(), [2, new t.H(l, function(e) {
-                                var n, i, r, o, l;
-                                return null == e ? e : {
-                                    universeEligibility: null == (n = e.universeEligibility) ? n : {
-                                        selectStatus: n.selectStatus,
-                                        reasons: n.reasons.map(c),
-                                        indicator: (0, t.u)(n, "indicator") ? n.indicator : void 0,
-                                        engagedPlayersCount: (0, t.u)(n, "engagedPlayersCount") ? n.engagedPlayersCount : void 0,
-                                        engagedPlayersUpdatedAt: (0, t.u)(n, "engagedPlayersUpdatedAt") ? null === n.engagedPlayersUpdatedAt ? null : new Date(n.engagedPlayersUpdatedAt) : void 0,
-                                        thresholdTrigger: n.thresholdTrigger,
-                                        thresholdReset: n.thresholdReset,
-                                        gracePeriodDays: n.gracePeriodDays,
-                                        publishedToGatedAudience: n.publishedToGatedAudience,
-                                        reasonsMetadata: n.reasonsMetadata,
-                                        underReview: (0, t.u)(n, "underReview") ? n.underReview : void 0,
-                                        ownerEveryoneTierWithoutSubscription: n.ownerEveryoneTierWithoutSubscription,
-                                        activeAllowlists: (0, t.u)(n, "activeAllowlists") ? null === n.activeAllowlists ? null : n.activeAllowlists.map(s) : void 0
+                            return h = f.sent(), [2, new b.H(h, function(a) {
+                                var c, d, e, f, h;
+                                return null == a ? a : {
+                                    universeEligibility: null == (c = a.universeEligibility) ? c : {
+                                        selectStatus: c.selectStatus,
+                                        reasons: c.reasons.map(k),
+                                        indicator: (0, b.u)(c, "indicator") ? c.indicator : void 0,
+                                        engagedPlayersCount: (0, b.u)(c, "engagedPlayersCount") ? c.engagedPlayersCount : void 0,
+                                        engagedPlayersUpdatedAt: (0, b.u)(c, "engagedPlayersUpdatedAt") ? null === c.engagedPlayersUpdatedAt ? null : new Date(c.engagedPlayersUpdatedAt) : void 0,
+                                        thresholdTrigger: c.thresholdTrigger,
+                                        thresholdReset: c.thresholdReset,
+                                        gracePeriodDays: c.gracePeriodDays,
+                                        publishedToGatedAudience: c.publishedToGatedAudience,
+                                        reasonsMetadata: c.reasonsMetadata,
+                                        underReview: (0, b.u)(c, "underReview") ? c.underReview : void 0,
+                                        ownerEveryoneTierWithoutSubscription: c.ownerEveryoneTierWithoutSubscription,
+                                        activeAllowlists: (0, b.u)(c, "activeAllowlists") ? null === c.activeAllowlists ? null : c.activeAllowlists.map(g) : void 0
                                     },
-                                    creatorPublishPermissions: null == (i = e.creatorPublishPermissions) ? i : {
-                                        currentTier: w(i.currentTier),
-                                        tierOrder: i.tierOrder.map(w),
-                                        requirements: i.requirements.map(y),
-                                        ageBracket: i.ageBracket,
-                                        countryCode: i.countryCode,
-                                        hasExemptSubscription: (0, t.u)(i, "hasExemptSubscription") ? i.hasExemptSubscription : void 0,
-                                        notices: i.notices.map(p)
+                                    creatorPublishPermissions: null == (d = a.creatorPublishPermissions) ? d : {
+                                        currentTier: p(d.currentTier),
+                                        tierOrder: d.tierOrder.map(p),
+                                        requirements: d.requirements.map(r),
+                                        ageBracket: d.ageBracket,
+                                        countryCode: d.countryCode,
+                                        hasExemptSubscription: (0, b.u)(d, "hasExemptSubscription") ? d.hasExemptSubscription : void 0,
+                                        notices: d.notices.map(o)
                                     },
-                                    effectiveCreatorTier: w(e.effectiveCreatorTier),
-                                    contentCatalog: null == (r = e.contentCatalog) ? r : {
-                                        hasQppEligibility: (0, t.u)(r, "hasQppEligibility") ? r.hasQppEligibility : void 0,
-                                        creatorPublishEligibility: (0, t.u)(r, "creatorPublishEligibility") ? r.creatorPublishEligibility : void 0
+                                    effectiveCreatorTier: p(a.effectiveCreatorTier),
+                                    contentCatalog: null == (e = a.contentCatalog) ? e : {
+                                        hasQppEligibility: (0, b.u)(e, "hasQppEligibility") ? e.hasQppEligibility : void 0,
+                                        creatorPublishEligibility: (0, b.u)(e, "creatorPublishEligibility") ? e.creatorPublishEligibility : void 0
                                     },
-                                    publishFee: null == (o = e.publishFee) ? o : {
-                                        hasDeposit: o.hasDeposit,
-                                        createdTime: (0, t.u)(o, "createdTime") ? null === o.createdTime ? null : new Date(o.createdTime) : void 0
+                                    publishFee: null == (f = a.publishFee) ? f : {
+                                        hasDeposit: f.hasDeposit,
+                                        createdTime: (0, b.u)(f, "createdTime") ? null === f.createdTime ? null : new Date(f.createdTime) : void 0
                                     },
-                                    expeditedFee: null == (l = e.expeditedFee) ? l : {
-                                        hasDeposit: l.hasDeposit,
-                                        createdTime: (0, t.u)(l, "createdTime") ? null === l.createdTime ? null : new Date(l.createdTime) : void 0
+                                    expeditedFee: null == (h = a.expeditedFee) ? h : {
+                                        hasDeposit: h.hasDeposit,
+                                        createdTime: (0, b.u)(h, "createdTime") ? null === h.createdTime ? null : new Date(h.createdTime) : void 0
                                     },
-                                    temporaryExpeditedFeeBypassStatus: (0, t.u)(e, "temporaryExpeditedFeeBypassStatus") ? e.temporaryExpeditedFeeBypassStatus : void 0
+                                    temporaryExpeditedFeeBypassStatus: (0, b.u)(a, "temporaryExpeditedFeeBypassStatus") ? a.temporaryExpeditedFeeBypassStatus : void 0
                                 }
                             })]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentInvestigateUniverse = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.internalCoreContentInvestigateUniverse = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.internalCoreContentInvestigateUniverseRaw(e, t)];
+                            return [4, this.internalCoreContentInvestigateUniverseRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentListAllowlistsRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.internalCoreContentListAllowlistsRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.internalCoreContentListAllowlistsRequest || void 0 === e.internalCoreContentListAllowlistsRequest) throw new t.w("internalCoreContentListAllowlistsRequest", "Required parameter requestParameters.internalCoreContentListAllowlistsRequest was null or undefined when calling internalCoreContentListAllowlists.");
-                            return i = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                            if (null === a.internalCoreContentListAllowlistsRequest || void 0 === a.internalCoreContentListAllowlistsRequest) throw new b.w("internalCoreContentListAllowlistsRequest", "Required parameter requestParameters.internalCoreContentListAllowlistsRequest was null or undefined when calling internalCoreContentListAllowlists.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                 path: "/v1/internal/universe-allowlist/list",
                                 schemaPath: "/v1/internal/universe-allowlist/list",
                                 method: "POST",
-                                headers: r,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        allowlistType: e.allowlistType,
-                                        status: e.status,
-                                        exclusiveStartTimeUtcMs: e.exclusiveStartTimeUtcMs,
-                                        inclusiveEndTimeUtcMs: e.inclusiveEndTimeUtcMs,
-                                        limit: e.limit,
-                                        cursor: e.cursor
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        allowlistType: a.allowlistType,
+                                        status: a.status,
+                                        exclusiveStartTimeUtcMs: a.exclusiveStartTimeUtcMs,
+                                        inclusiveEndTimeUtcMs: a.inclusiveEndTimeUtcMs,
+                                        limit: a.limit,
+                                        cursor: a.cursor
                                     }
-                                }(e.internalCoreContentListAllowlistsRequest)
-                            }, n)];
+                                }(a.internalCoreContentListAllowlistsRequest)
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return null == e ? e : {
-                                    records: e.records.map(C),
-                                    nextCursor: (0, t.u)(e, "nextCursor") ? e.nextCursor : void 0,
-                                    hasMore: e.hasMore
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return null == a ? a : {
+                                    records: a.records.map(s),
+                                    nextCursor: (0, b.u)(a, "nextCursor") ? a.nextCursor : void 0,
+                                    hasMore: a.hasMore
                                 }
                             })]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentListAllowlists = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.internalCoreContentListAllowlists = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.internalCoreContentListAllowlistsRaw(e, t)];
+                            return [4, this.internalCoreContentListAllowlistsRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentPromoteUniverseCreatorPublishEligibilityRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.internalCoreContentPromoteUniverseCreatorPublishEligibilityRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.internalCoreContentPromoteUniverseCreatorPublishEligibilityRequest || void 0 === e.internalCoreContentPromoteUniverseCreatorPublishEligibilityRequest) throw new t.w("internalCoreContentPromoteUniverseCreatorPublishEligibilityRequest", "Required parameter requestParameters.internalCoreContentPromoteUniverseCreatorPublishEligibilityRequest was null or undefined when calling internalCoreContentPromoteUniverseCreatorPublishEligibility.");
-                            return i = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                            if (null === a.internalCoreContentPromoteUniverseCreatorPublishEligibilityRequest || void 0 === a.internalCoreContentPromoteUniverseCreatorPublishEligibilityRequest) throw new b.w("internalCoreContentPromoteUniverseCreatorPublishEligibilityRequest", "Required parameter requestParameters.internalCoreContentPromoteUniverseCreatorPublishEligibilityRequest was null or undefined when calling internalCoreContentPromoteUniverseCreatorPublishEligibility.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                 path: "/v1/internal/universe-eligibility/promote-creator-publish-eligibility",
                                 schemaPath: "/v1/internal/universe-eligibility/promote-creator-publish-eligibility",
                                 method: "POST",
-                                headers: r,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        universeId: e.universeId
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        universeId: a.universeId
                                     }
-                                }(e.internalCoreContentPromoteUniverseCreatorPublishEligibilityRequest)
-                            }, n)];
+                                }(a.internalCoreContentPromoteUniverseCreatorPublishEligibilityRequest)
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.V(s)]
+                            return g = f.sent(), [2, new b.V(g)]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentPromoteUniverseCreatorPublishEligibility = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.internalCoreContentPromoteUniverseCreatorPublishEligibility = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.internalCoreContentPromoteUniverseCreatorPublishEligibilityRaw(e, t)];
+                            return [4, this.internalCoreContentPromoteUniverseCreatorPublishEligibilityRaw(a, b)];
                         case 1:
-                            return n.sent(), [2]
+                            return c.sent(), [2]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentRevokeUniverseAllowlistRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.internalCoreContentRevokeUniverseAllowlistRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.universeId || void 0 === e.universeId) throw new t.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling internalCoreContentRevokeUniverseAllowlist.");
-                            if (null === e.internalCoreContentRevokeUniverseAllowlistRequest || void 0 === e.internalCoreContentRevokeUniverseAllowlistRequest) throw new t.w("internalCoreContentRevokeUniverseAllowlistRequest", "Required parameter requestParameters.internalCoreContentRevokeUniverseAllowlistRequest was null or undefined when calling internalCoreContentRevokeUniverseAllowlist.");
-                            return i = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
-                                path: "/v1/internal/universe-allowlist/{universeId}".replace("{".concat("universeId", "}"), encodeURIComponent(String(e.universeId))),
+                            if (null === a.universeId || void 0 === a.universeId) throw new b.w("universeId", "Required parameter requestParameters.universeId was null or undefined when calling internalCoreContentRevokeUniverseAllowlist.");
+                            if (null === a.internalCoreContentRevokeUniverseAllowlistRequest || void 0 === a.internalCoreContentRevokeUniverseAllowlistRequest) throw new b.w("internalCoreContentRevokeUniverseAllowlistRequest", "Required parameter requestParameters.internalCoreContentRevokeUniverseAllowlistRequest was null or undefined when calling internalCoreContentRevokeUniverseAllowlist.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                                path: "/v1/internal/universe-allowlist/{universeId}".replace("{".concat("universeId", "}"), encodeURIComponent(String(a.universeId))),
                                 schemaPath: "/v1/internal/universe-allowlist/{universeId}",
                                 method: "PATCH",
-                                headers: r,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        allowlistTypes: e.allowlistTypes.map(l)
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        allowlistTypes: a.allowlistTypes.map(h)
                                     }
-                                }(e.internalCoreContentRevokeUniverseAllowlistRequest)
-                            }, n)];
+                                }(a.internalCoreContentRevokeUniverseAllowlistRequest)
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return b(e)
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return t(a)
                             })]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentRevokeUniverseAllowlist = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.internalCoreContentRevokeUniverseAllowlist = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.internalCoreContentRevokeUniverseAllowlistRaw(e, t)];
+                            return [4, this.internalCoreContentRevokeUniverseAllowlistRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentUpdateSelectEligibilityRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.internalCoreContentUpdateSelectEligibilityRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.internalCoreContentUpdateSelectEligibilityRequest || void 0 === e.internalCoreContentUpdateSelectEligibilityRequest) throw new t.w("internalCoreContentUpdateSelectEligibilityRequest", "Required parameter requestParameters.internalCoreContentUpdateSelectEligibilityRequest was null or undefined when calling internalCoreContentUpdateSelectEligibility.");
-                            return i = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                            if (null === a.internalCoreContentUpdateSelectEligibilityRequest || void 0 === a.internalCoreContentUpdateSelectEligibilityRequest) throw new b.w("internalCoreContentUpdateSelectEligibilityRequest", "Required parameter requestParameters.internalCoreContentUpdateSelectEligibilityRequest was null or undefined when calling internalCoreContentUpdateSelectEligibility.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                 path: "/v1/internal/universe-eligibility/select",
                                 schemaPath: "/v1/internal/universe-eligibility/select",
                                 method: "POST",
-                                headers: r,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        universeId: e.universeId,
-                                        qppHighWater: e.qppHighWater,
-                                        creatorEligibilityTier: e.creatorEligibilityTier,
-                                        forceUpsert: e.forceUpsert
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        universeId: a.universeId,
+                                        qppHighWater: a.qppHighWater,
+                                        creatorEligibilityTier: a.creatorEligibilityTier,
+                                        forceUpsert: a.forceUpsert
                                     }
-                                }(e.internalCoreContentUpdateSelectEligibilityRequest)
-                            }, n)];
+                                }(a.internalCoreContentUpdateSelectEligibilityRequest)
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.V(s)]
+                            return g = f.sent(), [2, new b.V(g)]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentUpdateSelectEligibility = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.internalCoreContentUpdateSelectEligibility = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.internalCoreContentUpdateSelectEligibilityRaw(e, t)];
+                            return [4, this.internalCoreContentUpdateSelectEligibilityRaw(a, b)];
                         case 1:
-                            return n.sent(), [2]
+                            return c.sent(), [2]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentUpsertUniverseAllowlistRaw = function(e, n) {
-            return r(this, void 0, void 0, function() {
-                var i, r, s;
-                return o(this, function(o) {
-                    switch (o.label) {
+        }, c.prototype.internalCoreContentUpsertUniverseAllowlistRaw = function(a, c) {
+            return e(this, void 0, void 0, function() {
+                var d, e, g;
+                return f(this, function(f) {
+                    switch (f.label) {
                         case 0:
-                            if (null === e.internalCoreContentUpsertUniverseAllowlistRequest || void 0 === e.internalCoreContentUpsertUniverseAllowlistRequest) throw new t.w("internalCoreContentUpsertUniverseAllowlistRequest", "Required parameter requestParameters.internalCoreContentUpsertUniverseAllowlistRequest was null or undefined when calling internalCoreContentUpsertUniverseAllowlist.");
-                            return i = {}, (r = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
+                            if (null === a.internalCoreContentUpsertUniverseAllowlistRequest || void 0 === a.internalCoreContentUpsertUniverseAllowlistRequest) throw new b.w("internalCoreContentUpsertUniverseAllowlistRequest", "Required parameter requestParameters.internalCoreContentUpsertUniverseAllowlistRequest was null or undefined when calling internalCoreContentUpsertUniverseAllowlist.");
+                            return d = {}, (e = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
                                 path: "/v1/internal/universe-allowlist",
                                 schemaPath: "/v1/internal/universe-allowlist",
                                 method: "POST",
-                                headers: r,
-                                query: i,
-                                body: function(e) {
-                                    if (void 0 !== e) return null === e ? null : {
-                                        universeId: e.universeId,
-                                        allowlistTypes: e.allowlistTypes.map(l)
+                                headers: e,
+                                query: d,
+                                body: function(a) {
+                                    if (void 0 !== a) return null === a ? null : {
+                                        universeId: a.universeId,
+                                        allowlistTypes: a.allowlistTypes.map(h)
                                     }
-                                }(e.internalCoreContentUpsertUniverseAllowlistRequest)
-                            }, n)];
+                                }(a.internalCoreContentUpsertUniverseAllowlistRequest)
+                            }, c)];
                         case 1:
-                            return s = o.sent(), [2, new t.H(s, function(e) {
-                                return b(e)
+                            return g = f.sent(), [2, new b.H(g, function(a) {
+                                return t(a)
                             })]
                     }
                 })
             })
-        }, n.prototype.internalCoreContentUpsertUniverseAllowlist = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
+        }, c.prototype.internalCoreContentUpsertUniverseAllowlist = function(a, b) {
+            return e(this, void 0, void 0, function() {
+                return f(this, function(c) {
+                    switch (c.label) {
                         case 0:
-                            return [4, this.internalCoreContentUpsertUniverseAllowlistRaw(e, t)];
+                            return [4, this.internalCoreContentUpsertUniverseAllowlistRaw(a, b)];
                         case 1:
-                            return [4, n.sent().value()];
+                            return [4, c.sent().value()];
                         case 2:
-                            return [2, n.sent()]
+                            return [2, c.sent()]
                     }
                 })
             })
         }
-    })(t._), e.s(["D", 0, {
+    })(b._), a.s(["$", 0, v, "A", 0, {
+        Eligible: "Eligible",
+        NotEligible: "NotEligible",
+        NotApplicable: "NotApplicable"
+    }, "D", 0, {
         Unknown: "Unknown",
         Under13: "Under13",
         Between13And18: "Between13And18",
         Over18: "Over18"
+    }, "F", 0, {
+        Playtest: "Playtest",
+        AllAges: "AllAges",
+        Ages5Plus: "Ages5Plus",
+        Ages9Plus: "Ages9Plus",
+        Ages13Plus: "Ages13Plus",
+        Ages16Plus: "Ages16Plus",
+        Ages17Plus: "Ages17Plus",
+        Ages18Plus: "Ages18Plus",
+        NeedsAttention: "NeedsAttention",
+        Unplayable: "Unplayable"
+    }, "P", 0, {
+        NotAvailable: "NotAvailable",
+        NotSubmitted: "NotSubmitted",
+        Paid: "Paid",
+        Exempt: "Exempt",
+        Refunded: "Refunded"
+    }, "T", 0, {
+        Blocked: "Blocked",
+        Private: "Private",
+        Trusted: "Trusted",
+        Everyone: "Everyone"
+    }, "V", 0, {
+        ParentLinkExpiration: "parentLinkExpiration",
+        PlusEligibility: "plusEligibility",
+        CurrentTierAllowlisted: "currentTierAllowlisted",
+        PlusGrantGracePeriod: "plusGrantGracePeriod",
+        PlusGrantEndingSoon: "plusGrantEndingSoon",
+        PlusGrantExpired: "plusGrantExpired"
+    }, "_", 0, {
+        AgeEstimationVerified: "AgeEstimationVerified",
+        IdVerified: "IdVerified",
+        HasRobloxPremium: "HasRobloxPremium",
+        Has2SvEnabled: "Has2SVEnabled",
+        ModerationStatusOk: "ModerationStatusOk",
+        HasActiveSubscription: "HasActiveSubscription",
+        PhoneVerified: "PhoneVerified"
+    }, "o", 0, {
+        Eligible: "Eligible",
+        NotEligible: "NotEligible",
+        NotApplicable: "NotApplicable",
+        Exempt: "Exempt"
+    }, "p", 0, {
+        Threshold: "Threshold",
+        CreatorEligibility: "CreatorEligibility",
+        Audience: "Audience"
     }, "q", 0, {
         UnderReview: "underReview",
         ExpeditedPending: "expeditedPending",
@@ -1144,56 +1194,6 @@
         ExpeditedUpsell: "expeditedUpsell",
         AllowlistSelfEnrollment: "allowlistSelfEnrollment",
         PublishingFeeUpsell: "publishingFeeUpsell"
-    }, "F", 0, {
-        Playtest: "Playtest",
-        AllAges: "AllAges",
-        Ages5Plus: "Ages5Plus",
-        Ages9Plus: "Ages9Plus",
-        Ages13Plus: "Ages13Plus",
-        Ages16Plus: "Ages16Plus",
-        Ages17Plus: "Ages17Plus",
-        Ages18Plus: "Ages18Plus",
-        NeedsAttention: "NeedsAttention",
-        Unplayable: "Unplayable"
-    }, "$", 0, m, "_", 0, {
-        AgeEstimationVerified: "AgeEstimationVerified",
-        IdVerified: "IdVerified",
-        HasRobloxPremium: "HasRobloxPremium",
-        Has2SvEnabled: "Has2SVEnabled",
-        ModerationStatusOk: "ModerationStatusOk",
-        HasActiveSubscription: "HasActiveSubscription",
-        PhoneVerified: "PhoneVerified"
-    }, "V", 0, {
-        ParentLinkExpiration: "parentLinkExpiration",
-        PlusEligibility: "plusEligibility",
-        CurrentTierAllowlisted: "currentTierAllowlisted",
-        PlusGrantGracePeriod: "plusGrantGracePeriod",
-        PlusGrantEndingSoon: "plusGrantEndingSoon",
-        PlusGrantExpired: "plusGrantExpired"
-    }, "T", 0, {
-        Blocked: "Blocked",
-        Private: "Private",
-        Trusted: "Trusted",
-        Everyone: "Everyone"
-    }, "o", 0, {
-        Eligible: "Eligible",
-        NotEligible: "NotEligible",
-        NotApplicable: "NotApplicable",
-        Exempt: "Exempt"
-    }, "P", 0, {
-        NotAvailable: "NotAvailable",
-        NotSubmitted: "NotSubmitted",
-        Paid: "Paid",
-        Exempt: "Exempt",
-        Refunded: "Refunded"
-    }, "p", 0, {
-        Threshold: "Threshold",
-        CreatorEligibility: "CreatorEligibility",
-        Audience: "Audience"
-    }, "A", 0, {
-        Eligible: "Eligible",
-        NotEligible: "NotEligible",
-        NotApplicable: "NotApplicable"
     }, "r", 0, {
         AllAges: "AllAges",
         Ages5Plus: "Ages5Plus",
@@ -1206,9 +1206,9 @@
         PersonalUse: "PersonalUse",
         Private: "Private"
     }], 396875);
-    let P = new m((0, e.i(272593).f)("core-content", "bedev2"));
-    e.s(["f", 0, P], 605050)
+    let w = new v((0, a.i(272593).f)("core-content", "bedev2"));
+    a.s(["f", 0, w], 605050)
 }]);
 
-//# debugId=7beef93c-0311-feea-4983-7958d78b8309
-//# sourceMappingURL=1ot4fvmtj5oyt.js.map
+//# debugId=2d86c59c-f8d0-47ef-e33d-83f33fd34962
+//# sourceMappingURL=3d-w_53h_i4hm.js.map

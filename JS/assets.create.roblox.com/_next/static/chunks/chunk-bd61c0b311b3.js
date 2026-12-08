@@ -3,1676 +3,1666 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "6d64c517-4334-76f6-dd12-237ea0def852")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "2aaaeb37-ac87-d57b-bb03-acd33b0d43b4")
     } catch (e) {}
 }();
-(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 294109, e => {
+(() => {
     "use strict";
-    var t = e.i(433659),
-        n = e.i(179183),
-        i = e.i(643766),
-        a = e.i(365434),
-        r = e.i(677484),
-        o = e.i(785517),
-        s = e.i(268953);
+    (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 294109, a => {
+        var b = a.i(433659),
+            c = a.i(179183),
+            d = a.i(643766),
+            e = a.i(365434),
+            f = a.i(677484),
+            g = a.i(785517),
+            h = a.i(268953);
 
-    function c(e) {
-        return (0, t.g)("MuiDialogActions", e)
-    }(0, r.g)("MuiDialogActions", ["root", "spacing"]);
-    let l = ["className", "disableSpacing"],
-        u = (0, a.s)("div", {
-            name: "MuiDialogActions",
-            slot: "Root",
-            overridesResolver: (e, t) => {
+        function i(a) {
+            return (0, b.g)("MuiDialogActions", a)
+        }(0, f.g)("MuiDialogActions", ["root", "spacing"]);
+        let j = ["className", "disableSpacing"],
+            k = (0, e.s)("div", {
+                name: "MuiDialogActions",
+                slot: "Root",
+                overridesResolver: (a, b) => {
+                    let {
+                        ownerState: c
+                    } = a;
+                    return [b.root, !c.disableSpacing && b.spacing]
+                }
+            })(a => {
                 let {
-                    ownerState: n
-                } = e;
-                return [t.root, !n.disableSpacing && t.spacing]
-            }
-        })(e => {
-            let {
-                ownerState: t
-            } = e;
-            return (0, n._)({
-                display: "flex",
-                alignItems: "center",
-                padding: 8,
-                justifyContent: "flex-end",
+                    ownerState: b
+                } = a;
+                return (0, c._)({
+                    display: "flex",
+                    alignItems: "center",
+                    padding: 8,
+                    justifyContent: "flex-end",
+                    flex: "0 0 auto"
+                }, !b.disableSpacing && {
+                    "& > :not(style) ~ :not(style)": {
+                        marginLeft: 8
+                    }
+                })
+            }),
+            l = d.forwardRef(function(a, d) {
+                let f = (0, h.u)({
+                        props: a,
+                        name: "MuiDialogActions"
+                    }),
+                    {
+                        className: l,
+                        disableSpacing: m = !1
+                    } = f,
+                    n = (0, b._)(f, j),
+                    o = (0, c._)({}, f, {
+                        disableSpacing: m
+                    }),
+                    p = (a => {
+                        let {
+                            classes: b,
+                            disableSpacing: c
+                        } = a;
+                        return (0, e.a)({
+                            root: ["root", !c && "spacing"]
+                        }, i, b)
+                    })(o);
+                return (0, g.jsx)(k, (0, c._)({
+                    className: (0, e.c)(p.root, l),
+                    ownerState: o,
+                    ref: d
+                }, n))
+            });
+        a.s(["D", 0, l])
+    }, 922471, a => {
+        var b = a.i(225226),
+            c = a.i(643766),
+            d = a.i(231543),
+            e = a.i(130933),
+            f = a.i(294109);
+        a.i(785517);
+        var g = (0, d.f)({
+                name: "DialogActions"
+            })({
+                root: {
+                    justifyContent: "flex-end",
+                    padding: 20
+                }
+            }),
+            h = (0, c.forwardRef)(function(a, d) {
+                var h = a.classes,
+                    i = a.children,
+                    j = a.className,
+                    k = (0, b.a)(a, ["classes", "children", "className"]),
+                    l = g(void 0, {
+                        props: {
+                            classes: (0, e.f)(h, j)
+                        }
+                    });
+                return c.default.createElement(f.D, (0, b._)({}, k, {
+                    classes: l.classes,
+                    ref: d
+                }), i)
+            });
+        a.s(["f", 0, h])
+    }, 811314, a => {
+        var b = a.i(922471);
+        a.s(["f", () => b.f])
+    }, 796866, a => {
+        var b = a.i(225226),
+            c = a.i(643766),
+            d = a.i(231543),
+            e = a.i(130933),
+            f = a.i(179183),
+            g = a.i(433659),
+            h = a.i(365434),
+            i = a.i(197240),
+            j = a.i(628520),
+            k = a.i(785517),
+            l = a.i(422166),
+            m = a.i(268953);
+        let n = ["className", "id"],
+            o = (0, h.s)(l.T, {
+                name: "MuiDialogTitle",
+                slot: "Root",
+                overridesResolver: (a, b) => b.root
+            })({
+                padding: "16px 24px",
                 flex: "0 0 auto"
-            }, !t.disableSpacing && {
-                "& > :not(style) ~ :not(style)": {
-                    marginLeft: 8
-                }
-            })
-        }),
-        p = i.forwardRef(function(e, i) {
-            let r = (0, s.u)({
-                    props: e,
-                    name: "MuiDialogActions"
-                }),
-                {
-                    className: p,
-                    disableSpacing: d = !1
-                } = r,
-                h = (0, t._)(r, l),
-                v = (0, n._)({}, r, {
-                    disableSpacing: d
-                }),
-                m = (e => {
-                    let {
-                        classes: t,
-                        disableSpacing: n
-                    } = e;
-                    return (0, a.a)({
-                        root: ["root", !n && "spacing"]
-                    }, c, t)
-                })(v);
-            return (0, o.jsx)(u, (0, n._)({
-                className: (0, a.c)(m.root, p),
-                ownerState: v,
-                ref: i
-            }, h))
-        });
-    e.s(["D", 0, p])
-}, 922471, e => {
-    "use strict";
-    var t = e.i(225226),
-        n = e.i(643766),
-        i = e.i(231543),
-        a = e.i(130933),
-        r = e.i(294109);
-    e.i(785517);
-    var o = (0, i.f)({
-            name: "DialogActions"
-        })({
-            root: {
-                justifyContent: "flex-end",
-                padding: 20
-            }
-        }),
-        s = (0, n.forwardRef)(function(e, i) {
-            var s = e.classes,
-                c = e.children,
-                l = e.className,
-                u = (0, t.a)(e, ["classes", "children", "className"]),
-                p = o(void 0, {
-                    props: {
-                        classes: (0, a.f)(s, l)
-                    }
-                });
-            return n.default.createElement(r.D, (0, t._)({}, u, {
-                classes: p.classes,
-                ref: i
-            }), c)
-        });
-    e.s(["f", 0, s])
-}, 811314, e => {
-    "use strict";
-    var t = e.i(922471);
-    e.s(["f", () => t.f])
-}, 796866, e => {
-    "use strict";
-    var t = e.i(225226),
-        n = e.i(643766),
-        i = e.i(231543),
-        a = e.i(130933),
-        r = e.i(179183),
-        o = e.i(433659),
-        s = e.i(365434),
-        c = e.i(197240),
-        l = e.i(628520),
-        u = e.i(785517),
-        p = e.i(422166),
-        d = e.i(268953);
-    let h = ["className", "id"],
-        v = (0, s.s)(p.T, {
-            name: "MuiDialogTitle",
-            slot: "Root",
-            overridesResolver: (e, t) => t.root
-        })({
-            padding: "16px 24px",
-            flex: "0 0 auto"
-        }),
-        m = n.forwardRef(function(e, t) {
-            let i = (0, d.u)({
-                    props: e,
-                    name: "MuiDialogTitle"
-                }),
-                {
-                    className: a,
-                    id: p
-                } = i,
-                m = (0, o._)(i, h),
-                f = (e => {
-                    let {
-                        classes: t
-                    } = e;
-                    return (0, s.a)({
-                        root: ["root"]
-                    }, c.g, t)
-                })(i),
-                {
-                    titleId: y = p
-                } = n.useContext(l.D);
-            return (0, u.jsx)(v, (0, r._)({
-                component: "h2",
-                className: (0, s.c)(f.root, a),
-                ownerState: i,
-                ref: t,
-                variant: "h6",
-                id: null != p ? p : y
-            }, m))
-        });
-    var f = (0, i.f)({
-            name: "DialogTitle"
-        })(function(e) {
-            return {
-                root: (0, t._)((0, t._)({}, e.typography.h4), {
-                    textAlign: "left",
-                    padding: 20,
-                    paddingBottom: 8
-                })
-            }
-        }),
-        y = (0, n.forwardRef)(function(e, i) {
-            var r = e.classes,
-                o = e.children,
-                s = e.className,
-                c = (0, t.a)(e, ["classes", "children", "className"]),
-                l = f(void 0, {
-                    props: {
-                        classes: (0, a.f)(r, s)
-                    }
-                });
-            return n.default.createElement(m, (0, t._)({}, c, {
-                classes: l.classes,
-                ref: i
-            }), o)
-        });
-    e.s(["f", 0, y])
-}, 402976, e => {
-    "use strict";
-    var t = e.i(796866);
-    e.s(["f", () => t.f])
-}, 639102, e => {
-    "use strict";
-    var t, n = e.i(415858),
-        i = function(e, t) {
-            return (i = Object.setPrototypeOf || ({
-                __proto__: []
-            }) instanceof Array && function(e, t) {
-                e.__proto__ = t
-            } || function(e, t) {
-                for (var n in t) Object.prototype.hasOwnProperty.call(t, n) && (e[n] = t[n])
-            })(e, t)
-        };
-
-    function a(e, t) {
-        if ("function" != typeof t && null !== t) throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
-
-        function n() {
-            this.constructor = e
-        }
-        i(e, t), e.prototype = null === t ? Object.create(t) : (n.prototype = t.prototype, new n)
-    }
-
-    function r(e, t, n, i) {
-        return new(n || (n = Promise))(function(a, r) {
-            function o(e) {
-                try {
-                    c(i.next(e))
-                } catch (e) {
-                    r(e)
-                }
-            }
-
-            function s(e) {
-                try {
-                    c(i.throw(e))
-                } catch (e) {
-                    r(e)
-                }
-            }
-
-            function c(e) {
-                var t;
-                e.done ? a(e.value) : ((t = e.value) instanceof n ? t : new n(function(e) {
-                    e(t)
-                })).then(o, s)
-            }
-            c((i = i.apply(e, t || [])).next())
-        })
-    }
-
-    function o(e, t) {
-        var n, i, a, r = {
-                label: 0,
-                sent: function() {
-                    if (1 & a[0]) throw a[1];
-                    return a[1]
-                },
-                trys: [],
-                ops: []
-            },
-            o = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-        return o.next = s(0), o.throw = s(1), o.return = s(2), "function" == typeof Symbol && (o[Symbol.iterator] = function() {
-            return this
-        }), o;
-
-        function s(s) {
-            return function(c) {
-                var l = [s, c];
-                if (n) throw TypeError("Generator is already executing.");
-                for (; o && (o = 0, l[0] && (r = 0)), r;) try {
-                    if (n = 1, i && (a = 2 & l[0] ? i.return : l[0] ? i.throw || ((a = i.return) && a.call(i), 0) : i.next) && !(a = a.call(i, l[1])).done) return a;
-                    switch (i = 0, a && (l = [2 & l[0], a.value]), l[0]) {
-                        case 0:
-                        case 1:
-                            a = l;
-                            break;
-                        case 4:
-                            return r.label++, {
-                                value: l[1],
-                                done: !1
-                            };
-                        case 5:
-                            r.label++, i = l[1], l = [0];
-                            continue;
-                        case 7:
-                            l = r.ops.pop(), r.trys.pop();
-                            continue;
-                        default:
-                            if (!(a = (a = r.trys).length > 0 && a[a.length - 1]) && (6 === l[0] || 2 === l[0])) {
-                                r = 0;
-                                continue
-                            }
-                            if (3 === l[0] && (!a || l[1] > a[0] && l[1] < a[3])) {
-                                r.label = l[1];
-                                break
-                            }
-                            if (6 === l[0] && r.label < a[1]) {
-                                r.label = a[1], a = l;
-                                break
-                            }
-                            if (a && r.label < a[2]) {
-                                r.label = a[2], r.ops.push(l);
-                                break
-                            }
-                            a[2] && r.ops.pop(), r.trys.pop();
-                            continue
-                    }
-                    l = t.call(e, r)
-                } catch (e) {
-                    l = [6, e], i = 0
-                } finally {
-                    n = a = 0
-                }
-                if (5 & l[0]) throw l[1];
+            }),
+            p = c.forwardRef(function(a, b) {
+                let d = (0, m.u)({
+                        props: a,
+                        name: "MuiDialogTitle"
+                    }),
+                    {
+                        className: e,
+                        id: l
+                    } = d,
+                    p = (0, g._)(d, n),
+                    q = (a => {
+                        let {
+                            classes: b
+                        } = a;
+                        return (0, h.a)({
+                            root: ["root"]
+                        }, i.g, b)
+                    })(d),
+                    {
+                        titleId: r = l
+                    } = c.useContext(j.D);
+                return (0, k.jsx)(o, (0, f._)({
+                    component: "h2",
+                    className: (0, h.c)(q.root, e),
+                    ownerState: d,
+                    ref: b,
+                    variant: "h6",
+                    id: null != l ? l : r
+                }, p))
+            });
+        var q = (0, d.f)({
+                name: "DialogTitle"
+            })(function(a) {
                 return {
-                    value: l[0] ? l[1] : void 0,
-                    done: !0
+                    root: (0, b._)((0, b._)({}, a.typography.h4), {
+                        textAlign: "left",
+                        padding: 20,
+                        paddingBottom: 8
+                    })
                 }
+            }),
+            r = (0, c.forwardRef)(function(a, d) {
+                var f = a.classes,
+                    g = a.children,
+                    h = a.className,
+                    i = (0, b.a)(a, ["classes", "children", "className"]),
+                    j = q(void 0, {
+                        props: {
+                            classes: (0, e.f)(f, h)
+                        }
+                    });
+                return c.default.createElement(p, (0, b._)({}, i, {
+                    classes: j.classes,
+                    ref: d
+                }), g)
+            });
+        a.s(["f", 0, r])
+    }, 402976, a => {
+        var b = a.i(796866);
+        a.s(["f", () => b.f])
+    }, 639102, a => {
+        var b, c = a.i(415858),
+            d = function(a, b) {
+                return (d = Object.setPrototypeOf || ({
+                    __proto__: []
+                }) instanceof Array && function(a, b) {
+                    a.__proto__ = b
+                } || function(a, b) {
+                    for (var c in b) Object.prototype.hasOwnProperty.call(b, c) && (a[c] = b[c])
+                })(a, b)
+            };
+
+        function e(a, b) {
+            if ("function" != typeof b && null !== b) throw TypeError("Class extends value " + String(b) + " is not a constructor or null");
+
+            function c() {
+                this.constructor = a
             }
+            d(a, b), a.prototype = null === b ? Object.create(b) : (c.prototype = b.prototype, new c)
         }
-    }
-    "function" == typeof SuppressedError && SuppressedError;
 
-    function s(e, t) {
-        return null == e ? e : {
-            applicationSettings: (0, n.u)(e, "applicationSettings") ? e.applicationSettings : void 0
-        }
-    }
-
-    function c(e, t) {
-        return null == e ? e : {
-            version: (0, n.u)(e, "version") ? e.version : void 0,
-            clientVersionUpload: (0, n.u)(e, "clientVersionUpload") ? e.clientVersionUpload : void 0,
-            bootstrapperVersion: (0, n.u)(e, "bootstrapperVersion") ? e.bootstrapperVersion : void 0,
-            nextClientVersionUpload: (0, n.u)(e, "nextClientVersionUpload") ? e.nextClientVersionUpload : void 0,
-            nextClientVersion: (0, n.u)(e, "nextClientVersion") ? e.nextClientVersion : void 0
-        }
-    }
-
-    function l(e) {
-        var t;
-        return null == (t = e) ? t : {
-            name: (0, n.u)(t, "name") ? t.name : void 0,
-            version: (0, n.u)(t, "version") ? t.version : void 0,
-            downloadUrl: (0, n.u)(t, "downloadUrl") ? t.downloadUrl : void 0,
-            isStandalone: (0, n.u)(t, "isStandalone") ? t.isStandalone : void 0,
-            assetId: (0, n.u)(t, "assetId") ? t.assetId : void 0,
-            assetVersion: (0, n.u)(t, "assetVersion") ? t.assetVersion : void 0,
-            maxAppVersion: (0, n.u)(t, "maxAppVersion") ? t.maxAppVersion : void 0,
-            tryoutName: (0, n.u)(t, "tryoutName") ? t.tryoutName : void 0,
-            localAssetURI: (0, n.u)(t, "localAssetURI") ? t.localAssetURI : void 0,
-            isForcedUpdate: (0, n.u)(t, "isForcedUpdate") ? t.isForcedUpdate : void 0,
-            appStorageResetId: (0, n.u)(t, "appStorageResetId") ? t.appStorageResetId : void 0,
-            isDevelopmentConfig: (0, n.u)(t, "isDevelopmentConfig") ? t.isDevelopmentConfig : void 0,
-            assetsManifest: (0, n.u)(t, "assetsManifest") ? t.assetsManifest : void 0,
-            versionV2: (0, n.u)(t, "versionV2") ? t.versionV2 : void 0
-        }
-    }
-
-    function u(e, t) {
-        var i;
-        return null == e ? e : {
-            channelName: (0, n.u)(e, "channelName") ? e.channelName : void 0,
-            channelAssignmentType: (0, n.u)(e, "channelAssignmentType") ? e.channelAssignmentType : void 0,
-            token: (0, n.u)(e, "token") ? e.token : void 0,
-            program: (0, n.u)(e, "program") ? null == (i = e.program) ? i : {
-                name: (0, n.u)(i, "name") ? i.name : void 0,
-                id: (0, n.u)(i, "id") ? i.id : void 0
-            } : void 0,
-            isFlagOnly: (0, n.u)(e, "isFlagOnly") ? e.isFlagOnly : void 0
-        }
-    }
-    var p = function(e) {
-        function t() {
-            return null !== e && e.apply(this, arguments) || this
-        }
-        return a(t, e), t.prototype.v2UserChannelGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            return i = {}, void 0 !== e.binaryType && (i.binaryType = e.binaryType), a = {}, [4, this.request({
-                                path: "/v2/user-channel",
-                                schemaPath: "/v2/user-channel",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                return u(e)
-                            })]
+        function f(a, b, c, d) {
+            return new(c || (c = Promise))(function(e, f) {
+                function g(a) {
+                    try {
+                        i(d.next(a))
+                    } catch (a) {
+                        f(a)
                     }
-                })
-            })
-        }, t.prototype.v2UserChannelGet = function() {
-            return r(this, arguments, void 0, function(e, t) {
-                return void 0 === e && (e = {}), o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2UserChannelGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, t.prototype.v2UserChannelInternalGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.userId || void 0 === e.userId) throw new n.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v2UserChannelInternalGet.");
-                            return i = {}, void 0 !== e.userId && (i.userId = e.userId), void 0 !== e.binaryType && (i.binaryType = e.binaryType), void 0 !== e.isLuobuUser && (i.isLuobuUser = e.isLuobuUser), void 0 !== e.isPcVngUser && (i.isPcVngUser = e.isPcVngUser), a = {}, [4, this.request({
-                                path: "/v2/user-channel-internal",
-                                schemaPath: "/v2/user-channel-internal",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                return u(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.v2UserChannelInternalGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2UserChannelInternalGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, t.prototype.v2UserPublicChannelInternalGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.userId || void 0 === e.userId) throw new n.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v2UserPublicChannelInternalGet.");
-                            if (null === e.binaryType || void 0 === e.binaryType) throw new n.w("binaryType", "Required parameter requestParameters.binaryType was null or undefined when calling v2UserPublicChannelInternalGet.");
-                            return i = {}, void 0 !== e.userId && (i.userId = e.userId), void 0 !== e.binaryType && (i.binaryType = e.binaryType), a = {}, [4, this.request({
-                                path: "/v2/user-public-channel-internal",
-                                schemaPath: "/v2/user-public-channel-internal",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                return u(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.v2UserPublicChannelInternalGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2UserPublicChannelInternalGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, t
-    }(n._);
-    (function(e) {
-        function t() {
-            return null !== e && e.apply(this, arguments) || this
-        }
-        a(t, e), t.prototype.v2CompressionDictionariesDictionarySha256GetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.dictionarySha256 || void 0 === e.dictionarySha256) throw new n.w("dictionarySha256", "Required parameter requestParameters.dictionarySha256 was null or undefined when calling v2CompressionDictionariesDictionarySha256Get.");
-                            return i = {}, a = {}, [4, this.request({
-                                path: "/v2/compression-dictionaries/{dictionarySha256}".replace("{".concat("dictionarySha256", "}"), encodeURIComponent(String(e.dictionarySha256))),
-                                schemaPath: "/v2/compression-dictionaries/{dictionarySha256}",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.V(r)]
-                    }
-                })
-            })
-        }, t.prototype.v2CompressionDictionariesDictionarySha256Get = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2CompressionDictionariesDictionarySha256GetRaw(e, t)];
-                        case 1:
-                            return n.sent(), [2]
-                    }
-                })
-            })
-        }, t.prototype.v2CompressionDictionariesGetRaw = function(e) {
-            return r(this, void 0, void 0, function() {
-                var t, i, a;
-                return o(this, function(r) {
-                    switch (r.label) {
-                        case 0:
-                            return t = {}, i = {}, [4, this.request({
-                                path: "/v2/compression-dictionaries",
-                                schemaPath: "/v2/compression-dictionaries",
-                                method: "GET",
-                                headers: i,
-                                query: t
-                            }, e)];
-                        case 1:
-                            return a = r.sent(), [2, new n.V(a)]
-                    }
-                })
-            })
-        }, t.prototype.v2CompressionDictionariesGet = function(e) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(t) {
-                    switch (t.label) {
-                        case 0:
-                            return [4, this.v2CompressionDictionariesGetRaw(e)];
-                        case 1:
-                            return t.sent(), [2]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsApplicationApplicationNameBucketBucketNameGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.applicationName || void 0 === e.applicationName) throw new n.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsApplicationApplicationNameBucketBucketNameGet.");
-                            if (null === e.bucketName || void 0 === e.bucketName) throw new n.w("bucketName", "Required parameter requestParameters.bucketName was null or undefined when calling v2SettingsApplicationApplicationNameBucketBucketNameGet.");
-                            return i = {}, a = {}, void 0 !== e.trueClientIP && null !== e.trueClientIP && (a["True-Client-IP"] = String(e.trueClientIP)), [4, this.request({
-                                path: "/v2/settings/application/{applicationName}/bucket/{bucketName}".replace("{".concat("applicationName", "}"), encodeURIComponent(String(e.applicationName))).replace("{".concat("bucketName", "}"), encodeURIComponent(String(e.bucketName))),
-                                schemaPath: "/v2/settings/application/{applicationName}/bucket/{bucketName}",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                return s(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsApplicationApplicationNameBucketBucketNameGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsApplicationApplicationNameBucketBucketNameGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsApplicationApplicationNameGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.applicationName || void 0 === e.applicationName) throw new n.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsApplicationApplicationNameGet.");
-                            return i = {}, a = {}, void 0 !== e.trueClientIP && null !== e.trueClientIP && (a["True-Client-IP"] = String(e.trueClientIP)), [4, this.request({
-                                path: "/v2/settings/application/{applicationName}".replace("{".concat("applicationName", "}"), encodeURIComponent(String(e.applicationName))),
-                                schemaPath: "/v2/settings/application/{applicationName}",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                return s(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsApplicationApplicationNameGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsApplicationApplicationNameGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsCompressedApplicationApplicationNameBucketBucketNameDictionarySha256DczGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.applicationName || void 0 === e.applicationName) throw new n.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsCompressedApplicationApplicationNameBucketBucketNameDictionarySha256DczGet.");
-                            if (null === e.dictionarySha256 || void 0 === e.dictionarySha256) throw new n.w("dictionarySha256", "Required parameter requestParameters.dictionarySha256 was null or undefined when calling v2SettingsCompressedApplicationApplicationNameBucketBucketNameDictionarySha256DczGet.");
-                            if (null === e.bucketName || void 0 === e.bucketName) throw new n.w("bucketName", "Required parameter requestParameters.bucketName was null or undefined when calling v2SettingsCompressedApplicationApplicationNameBucketBucketNameDictionarySha256DczGet.");
-                            return i = {}, a = {}, [4, this.request({
-                                path: "/v2/settings-compressed/application/{applicationName}/bucket/{bucketName}/{dictionarySha256}.dcz".replace("{".concat("applicationName", "}"), encodeURIComponent(String(e.applicationName))).replace("{".concat("dictionarySha256", "}"), encodeURIComponent(String(e.dictionarySha256))).replace("{".concat("bucketName", "}"), encodeURIComponent(String(e.bucketName))),
-                                schemaPath: "/v2/settings-compressed/application/{applicationName}/bucket/{bucketName}/{dictionarySha256}.dcz",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.V(r)]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsCompressedApplicationApplicationNameBucketBucketNameDictionarySha256DczGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsCompressedApplicationApplicationNameBucketBucketNameDictionarySha256DczGetRaw(e, t)];
-                        case 1:
-                            return n.sent(), [2]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsCompressedApplicationApplicationNameBucketBucketNameZstGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.applicationName || void 0 === e.applicationName) throw new n.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsCompressedApplicationApplicationNameBucketBucketNameZstGet.");
-                            if (null === e.bucketName || void 0 === e.bucketName) throw new n.w("bucketName", "Required parameter requestParameters.bucketName was null or undefined when calling v2SettingsCompressedApplicationApplicationNameBucketBucketNameZstGet.");
-                            return i = {}, a = {}, [4, this.request({
-                                path: "/v2/settings-compressed/application/{applicationName}/bucket/{bucketName}.zst".replace("{".concat("applicationName", "}"), encodeURIComponent(String(e.applicationName))).replace("{".concat("bucketName", "}"), encodeURIComponent(String(e.bucketName))),
-                                schemaPath: "/v2/settings-compressed/application/{applicationName}/bucket/{bucketName}.zst",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.V(r)]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsCompressedApplicationApplicationNameBucketBucketNameZstGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsCompressedApplicationApplicationNameBucketBucketNameZstGetRaw(e, t)];
-                        case 1:
-                            return n.sent(), [2]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsCompressedApplicationApplicationNameDictionarySha256DczGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.applicationName || void 0 === e.applicationName) throw new n.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsCompressedApplicationApplicationNameDictionarySha256DczGet.");
-                            if (null === e.dictionarySha256 || void 0 === e.dictionarySha256) throw new n.w("dictionarySha256", "Required parameter requestParameters.dictionarySha256 was null or undefined when calling v2SettingsCompressedApplicationApplicationNameDictionarySha256DczGet.");
-                            return i = {}, a = {}, void 0 !== e.trueClientIP && null !== e.trueClientIP && (a["True-Client-IP"] = String(e.trueClientIP)), [4, this.request({
-                                path: "/v2/settings-compressed/application/{applicationName}/{dictionarySha256}.dcz".replace("{".concat("applicationName", "}"), encodeURIComponent(String(e.applicationName))).replace("{".concat("dictionarySha256", "}"), encodeURIComponent(String(e.dictionarySha256))),
-                                schemaPath: "/v2/settings-compressed/application/{applicationName}/{dictionarySha256}.dcz",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.V(r)]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsCompressedApplicationApplicationNameDictionarySha256DczGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsCompressedApplicationApplicationNameDictionarySha256DczGetRaw(e, t)];
-                        case 1:
-                            return n.sent(), [2]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsCompressedApplicationApplicationNameZstGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.applicationName || void 0 === e.applicationName) throw new n.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsCompressedApplicationApplicationNameZstGet.");
-                            return i = {}, a = {}, void 0 !== e.trueClientIP && null !== e.trueClientIP && (a["True-Client-IP"] = String(e.trueClientIP)), [4, this.request({
-                                path: "/v2/settings-compressed/application/{applicationName}.zst".replace("{".concat("applicationName", "}"), encodeURIComponent(String(e.applicationName))),
-                                schemaPath: "/v2/settings-compressed/application/{applicationName}.zst",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.V(r)]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsCompressedApplicationApplicationNameZstGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsCompressedApplicationApplicationNameZstGetRaw(e, t)];
-                        case 1:
-                            return n.sent(), [2]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsSecuredSettingsApplicationNameBucketBucketNameGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.applicationName || void 0 === e.applicationName) throw new n.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsSecuredSettingsApplicationNameBucketBucketNameGet.");
-                            if (null === e.bucketName || void 0 === e.bucketName) throw new n.w("bucketName", "Required parameter requestParameters.bucketName was null or undefined when calling v2SettingsSecuredSettingsApplicationNameBucketBucketNameGet.");
-                            if (null === e.robloxApiKey || void 0 === e.robloxApiKey) throw new n.w("robloxApiKey", "Required parameter requestParameters.robloxApiKey was null or undefined when calling v2SettingsSecuredSettingsApplicationNameBucketBucketNameGet.");
-                            return i = {}, a = {}, void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (a["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
-                                path: "/v2/settings/secured-settings/{applicationName}/bucket/{bucketName}".replace("{".concat("applicationName", "}"), encodeURIComponent(String(e.applicationName))).replace("{".concat("bucketName", "}"), encodeURIComponent(String(e.bucketName))),
-                                schemaPath: "/v2/settings/secured-settings/{applicationName}/bucket/{bucketName}",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                return s(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsSecuredSettingsApplicationNameBucketBucketNameGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsSecuredSettingsApplicationNameBucketBucketNameGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsSecuredSettingsApplicationNameGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.applicationName || void 0 === e.applicationName) throw new n.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsSecuredSettingsApplicationNameGet.");
-                            if (null === e.robloxApiKey || void 0 === e.robloxApiKey) throw new n.w("robloxApiKey", "Required parameter requestParameters.robloxApiKey was null or undefined when calling v2SettingsSecuredSettingsApplicationNameGet.");
-                            return i = {}, a = {}, void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (a["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
-                                path: "/v2/settings/secured-settings/{applicationName}".replace("{".concat("applicationName", "}"), encodeURIComponent(String(e.applicationName))),
-                                schemaPath: "/v2/settings/secured-settings/{applicationName}",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                return s(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsSecuredSettingsApplicationNameGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsSecuredSettingsApplicationNameGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsSecuredSettingsInternalApplicationNameBucketBucketNameGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.applicationName || void 0 === e.applicationName) throw new n.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsSecuredSettingsInternalApplicationNameBucketBucketNameGet.");
-                            if (null === e.bucketName || void 0 === e.bucketName) throw new n.w("bucketName", "Required parameter requestParameters.bucketName was null or undefined when calling v2SettingsSecuredSettingsInternalApplicationNameBucketBucketNameGet.");
-                            if (null === e.robloxApiKey || void 0 === e.robloxApiKey) throw new n.w("robloxApiKey", "Required parameter requestParameters.robloxApiKey was null or undefined when calling v2SettingsSecuredSettingsInternalApplicationNameBucketBucketNameGet.");
-                            return i = {}, a = {}, void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (a["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
-                                path: "/v2/settings/secured-settings-internal/{applicationName}/bucket/{bucketName}".replace("{".concat("applicationName", "}"), encodeURIComponent(String(e.applicationName))).replace("{".concat("bucketName", "}"), encodeURIComponent(String(e.bucketName))),
-                                schemaPath: "/v2/settings/secured-settings-internal/{applicationName}/bucket/{bucketName}",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                return s(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsSecuredSettingsInternalApplicationNameBucketBucketNameGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsSecuredSettingsInternalApplicationNameBucketBucketNameGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsSecuredSettingsInternalApplicationNameGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.applicationName || void 0 === e.applicationName) throw new n.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsSecuredSettingsInternalApplicationNameGet.");
-                            if (null === e.robloxApiKey || void 0 === e.robloxApiKey) throw new n.w("robloxApiKey", "Required parameter requestParameters.robloxApiKey was null or undefined when calling v2SettingsSecuredSettingsInternalApplicationNameGet.");
-                            return i = {}, a = {}, void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (a["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
-                                path: "/v2/settings/secured-settings-internal/{applicationName}".replace("{".concat("applicationName", "}"), encodeURIComponent(String(e.applicationName))),
-                                schemaPath: "/v2/settings/secured-settings-internal/{applicationName}",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                return s(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.v2SettingsSecuredSettingsInternalApplicationNameGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2SettingsSecuredSettingsInternalApplicationNameGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }
-    })(n._),
-    function(e) {
-        function t() {
-            return null !== e && e.apply(this, arguments) || this
-        }
-        a(t, e), t.prototype.v2OtaVersionBinaryTypeGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.binaryType || void 0 === e.binaryType) throw new n.w("binaryType", "Required parameter requestParameters.binaryType was null or undefined when calling v2OtaVersionBinaryTypeGet.");
-                            return i = {}, void 0 !== e.channel && (i.channel = e.channel), void 0 !== e.version && (i.version = e.version), void 0 !== e.tag && (i.tag = e.tag), void 0 !== e.name && (i.name = e.name), a = {}, [4, this.request({
-                                path: "/v2/ota-version/{binaryType}".replace("{".concat("binaryType", "}"), encodeURIComponent(String(e.binaryType))),
-                                schemaPath: "/v2/ota-version/{binaryType}",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                return e.map(l)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.v2OtaVersionBinaryTypeGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2OtaVersionBinaryTypeGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }
-    }(n._),
-    function(e) {
-        function t() {
-            return null !== e && e.apply(this, arguments) || this
-        }
-        a(t, e), t.prototype.v2AndroidBinariesVersionChannelsChannelNameGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.version || void 0 === e.version) throw new n.w("version", "Required parameter requestParameters.version was null or undefined when calling v2AndroidBinariesVersionChannelsChannelNameGet.");
-                            if (null === e.channelName || void 0 === e.channelName) throw new n.w("channelName", "Required parameter requestParameters.channelName was null or undefined when calling v2AndroidBinariesVersionChannelsChannelNameGet.");
-                            return i = {}, a = {}, [4, this.request({
-                                path: "/v2/android-binaries/{version}/channels/{channelName}".replace("{".concat("version", "}"), encodeURIComponent(String(e.version))).replace("{".concat("channelName", "}"), encodeURIComponent(String(e.channelName))),
-                                schemaPath: "/v2/android-binaries/{version}/channels/{channelName}",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                var t;
-                                return null == e ? e : {
-                                    moduleName: (0, n.u)(e, "moduleName") ? e.moduleName : void 0,
-                                    libraryNames: (0, n.u)(e, "libraryNames") ? null == (t = e.libraryNames) ? t : {
-                                        engine: (0, n.u)(t, "engine") ? t.engine : void 0
-                                    } : void 0,
-                                    supportsAndroidBinaries: (0, n.u)(e, "supportsAndroidBinaries") ? e.supportsAndroidBinaries : void 0
-                                }
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.v2AndroidBinariesVersionChannelsChannelNameGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2AndroidBinariesVersionChannelsChannelNameGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, t.prototype.v2ClientVersionBinaryTypeChannelChannelNameGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.binaryType || void 0 === e.binaryType) throw new n.w("binaryType", "Required parameter requestParameters.binaryType was null or undefined when calling v2ClientVersionBinaryTypeChannelChannelNameGet.");
-                            if (null === e.channelName || void 0 === e.channelName) throw new n.w("channelName", "Required parameter requestParameters.channelName was null or undefined when calling v2ClientVersionBinaryTypeChannelChannelNameGet.");
-                            return i = {}, a = {}, [4, this.request({
-                                path: "/v2/client-version/{binaryType}/channel/{channelName}".replace("{".concat("binaryType", "}"), encodeURIComponent(String(e.binaryType))).replace("{".concat("channelName", "}"), encodeURIComponent(String(e.channelName))),
-                                schemaPath: "/v2/client-version/{binaryType}/channel/{channelName}",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                return c(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.v2ClientVersionBinaryTypeChannelChannelNameGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2ClientVersionBinaryTypeChannelChannelNameGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }, t.prototype.v2ClientVersionBinaryTypeGetRaw = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                var i, a, r;
-                return o(this, function(o) {
-                    switch (o.label) {
-                        case 0:
-                            if (null === e.binaryType || void 0 === e.binaryType) throw new n.w("binaryType", "Required parameter requestParameters.binaryType was null or undefined when calling v2ClientVersionBinaryTypeGet.");
-                            return i = {}, a = {}, [4, this.request({
-                                path: "/v2/client-version/{binaryType}".replace("{".concat("binaryType", "}"), encodeURIComponent(String(e.binaryType))),
-                                schemaPath: "/v2/client-version/{binaryType}",
-                                method: "GET",
-                                headers: a,
-                                query: i
-                            }, t)];
-                        case 1:
-                            return r = o.sent(), [2, new n.H(r, function(e) {
-                                return c(e)
-                            })]
-                    }
-                })
-            })
-        }, t.prototype.v2ClientVersionBinaryTypeGet = function(e, t) {
-            return r(this, void 0, void 0, function() {
-                return o(this, function(n) {
-                    switch (n.label) {
-                        case 0:
-                            return [4, this.v2ClientVersionBinaryTypeGetRaw(e, t)];
-                        case 1:
-                            return [4, n.sent().value()];
-                        case 2:
-                            return [2, n.sent()]
-                    }
-                })
-            })
-        }
-    }(n._);
-    let d = new p((0, e.i(272593).f)("clientsettings", "bedev1"));
-    var h = ((t = {}).RCCService = "RCCService", t.WindowsPlayer = "WindowsPlayer", t.WindowsStudio = "WindowsStudio64", t.MacPlayer = "MacPlayer", t.MacStudio = "MacStudio", t.WindowsStudioCJV = "WindowsStudio64CJV", t.MacStudioCJV = "MacStudioCJV", t.WindowsPlayerCJV = "WindowsPlayerCJV", t.MacPlayerCJV = "MacPlayerCJV", t);
-    e.s(["b", () => h, "s", 0, {
-        getUserChannel: e => d.v2UserChannelGet({
-            binaryType: e
-        })
-    }], 639102)
-}, 991707, e => {
-    "use strict";
-    var t = e.i(805290),
-        n = e.i(415858),
-        i = function(e, t) {
-            return (i = Object.setPrototypeOf || ({
-                __proto__: []
-            }) instanceof Array && function(e, t) {
-                e.__proto__ = t
-            } || function(e, t) {
-                for (var n in t) Object.prototype.hasOwnProperty.call(t, n) && (e[n] = t[n])
-            })(e, t)
-        };
-
-    function a(e, t, n, i) {
-        return new(n || (n = Promise))(function(a, r) {
-            function o(e) {
-                try {
-                    c(i.next(e))
-                } catch (e) {
-                    r(e)
                 }
-            }
 
-            function s(e) {
-                try {
-                    c(i.throw(e))
-                } catch (e) {
-                    r(e)
+                function h(a) {
+                    try {
+                        i(d.throw(a))
+                    } catch (a) {
+                        f(a)
+                    }
                 }
-            }
 
-            function c(e) {
-                var t;
-                e.done ? a(e.value) : ((t = e.value) instanceof n ? t : new n(function(e) {
-                    e(t)
-                })).then(o, s)
-            }
-            c((i = i.apply(e, t || [])).next())
-        })
-    }
+                function i(a) {
+                    var b;
+                    a.done ? e(a.value) : ((b = a.value) instanceof c ? b : new c(function(a) {
+                        a(b)
+                    })).then(g, h)
+                }
+                i((d = d.apply(a, b || [])).next())
+            })
+        }
 
-    function r(e, t) {
-        var n, i, a, r = {
-                label: 0,
-                sent: function() {
-                    if (1 & a[0]) throw a[1];
-                    return a[1]
+        function g(a, b) {
+            var c, d, e, f = {
+                    label: 0,
+                    sent: function() {
+                        if (1 & e[0]) throw e[1];
+                        return e[1]
+                    },
+                    trys: [],
+                    ops: []
                 },
-                trys: [],
-                ops: []
-            },
-            o = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-        return o.next = s(0), o.throw = s(1), o.return = s(2), "function" == typeof Symbol && (o[Symbol.iterator] = function() {
-            return this
-        }), o;
+                g = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+            return g.next = h(0), g.throw = h(1), g.return = h(2), "function" == typeof Symbol && (g[Symbol.iterator] = function() {
+                return this
+            }), g;
 
-        function s(s) {
-            return function(c) {
-                var l = [s, c];
-                if (n) throw TypeError("Generator is already executing.");
-                for (; o && (o = 0, l[0] && (r = 0)), r;) try {
-                    if (n = 1, i && (a = 2 & l[0] ? i.return : l[0] ? i.throw || ((a = i.return) && a.call(i), 0) : i.next) && !(a = a.call(i, l[1])).done) return a;
-                    switch (i = 0, a && (l = [2 & l[0], a.value]), l[0]) {
-                        case 0:
-                        case 1:
-                            a = l;
-                            break;
-                        case 4:
-                            return r.label++, {
-                                value: l[1],
-                                done: !1
-                            };
-                        case 5:
-                            r.label++, i = l[1], l = [0];
-                            continue;
-                        case 7:
-                            l = r.ops.pop(), r.trys.pop();
-                            continue;
-                        default:
-                            if (!(a = (a = r.trys).length > 0 && a[a.length - 1]) && (6 === l[0] || 2 === l[0])) {
-                                r = 0;
-                                continue
-                            }
-                            if (3 === l[0] && (!a || l[1] > a[0] && l[1] < a[3])) {
-                                r.label = l[1];
-                                break
-                            }
-                            if (6 === l[0] && r.label < a[1]) {
-                                r.label = a[1], a = l;
-                                break
-                            }
-                            if (a && r.label < a[2]) {
-                                r.label = a[2], r.ops.push(l);
-                                break
-                            }
-                            a[2] && r.ops.pop(), r.trys.pop();
-                            continue
-                    }
-                    l = t.call(e, r)
-                } catch (e) {
-                    l = [6, e], i = 0
-                } finally {
-                    n = a = 0
-                }
-                if (5 & l[0]) throw l[1];
-                return {
-                    value: l[0] ? l[1] : void 0,
-                    done: !0
-                }
-            }
-        }
-    }
-    "function" == typeof SuppressedError && SuppressedError;
-    var o = function(e) {
-            function t() {
-                return null !== e && e.apply(this, arguments) || this
-            }
-            return function(e, t) {
-                if ("function" != typeof t && null !== t) throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
-
-                function n() {
-                    this.constructor = e
-                }
-                i(e, t), e.prototype = null === t ? Object.create(t) : (n.prototype = t.prototype, new n)
-            }(t, e), t.prototype.v1PlacesAssetIdSafetyStatusGetRaw = function(e, t) {
-                return a(this, void 0, void 0, function() {
-                    var i, a, o;
-                    return r(this, function(r) {
-                        switch (r.label) {
+            function h(h) {
+                return function(i) {
+                    var j = [h, i];
+                    if (c) throw TypeError("Generator is already executing.");
+                    for (; g && (g = 0, j[0] && (f = 0)), f;) try {
+                        if (c = 1, d && (e = 2 & j[0] ? d.return : j[0] ? d.throw || ((e = d.return) && e.call(d), 0) : d.next) && !(e = e.call(d, j[1])).done) return e;
+                        switch (d = 0, e && (j = [2 & j[0], e.value]), j[0]) {
                             case 0:
-                                if (null === e.assetId || void 0 === e.assetId) throw new n.w("assetId", "Required parameter requestParameters.assetId was null or undefined when calling v1PlacesAssetIdSafetyStatusGet.");
-                                return i = {}, a = {}, void 0 !== e.robloxApiKey && null !== e.robloxApiKey && (a["Roblox-Api-Key"] = String(e.robloxApiKey)), [4, this.request({
-                                    path: "/v1/places/{assetId}/safety-status".replace("{".concat("assetId", "}"), encodeURIComponent(String(e.assetId))),
-                                    schemaPath: "/v1/places/{assetId}/safety-status",
-                                    method: "GET",
-                                    headers: a,
-                                    query: i
-                                }, t)];
                             case 1:
-                                return o = r.sent(), [2, new n.H(o, function(e) {
-                                    return null == e ? e : {
-                                        placeSafetyStatus: (0, n.u)(e, "placeSafetyStatus") ? e.placeSafetyStatus : void 0
+                                e = j;
+                                break;
+                            case 4:
+                                return f.label++, {
+                                    value: j[1],
+                                    done: !1
+                                };
+                            case 5:
+                                f.label++, d = j[1], j = [0];
+                                continue;
+                            case 7:
+                                j = f.ops.pop(), f.trys.pop();
+                                continue;
+                            default:
+                                if (!(e = (e = f.trys).length > 0 && e[e.length - 1]) && (6 === j[0] || 2 === j[0])) {
+                                    f = 0;
+                                    continue
+                                }
+                                if (3 === j[0] && (!e || j[1] > e[0] && j[1] < e[3])) {
+                                    f.label = j[1];
+                                    break
+                                }
+                                if (6 === j[0] && f.label < e[1]) {
+                                    f.label = e[1], e = j;
+                                    break
+                                }
+                                if (e && f.label < e[2]) {
+                                    f.label = e[2], f.ops.push(j);
+                                    break
+                                }
+                                e[2] && f.ops.pop(), f.trys.pop();
+                                continue
+                        }
+                        j = b.call(a, f)
+                    } catch (a) {
+                        j = [6, a], d = 0
+                    } finally {
+                        c = e = 0
+                    }
+                    if (5 & j[0]) throw j[1];
+                    return {
+                        value: j[0] ? j[1] : void 0,
+                        done: !0
+                    }
+                }
+            }
+        }
+        "function" == typeof SuppressedError && SuppressedError;
+
+        function h(a, b) {
+            return null == a ? a : {
+                applicationSettings: (0, c.u)(a, "applicationSettings") ? a.applicationSettings : void 0
+            }
+        }
+
+        function i(a, b) {
+            return null == a ? a : {
+                version: (0, c.u)(a, "version") ? a.version : void 0,
+                clientVersionUpload: (0, c.u)(a, "clientVersionUpload") ? a.clientVersionUpload : void 0,
+                bootstrapperVersion: (0, c.u)(a, "bootstrapperVersion") ? a.bootstrapperVersion : void 0,
+                nextClientVersionUpload: (0, c.u)(a, "nextClientVersionUpload") ? a.nextClientVersionUpload : void 0,
+                nextClientVersion: (0, c.u)(a, "nextClientVersion") ? a.nextClientVersion : void 0
+            }
+        }
+
+        function j(a) {
+            var b;
+            return null == (b = a) ? b : {
+                name: (0, c.u)(b, "name") ? b.name : void 0,
+                version: (0, c.u)(b, "version") ? b.version : void 0,
+                downloadUrl: (0, c.u)(b, "downloadUrl") ? b.downloadUrl : void 0,
+                isStandalone: (0, c.u)(b, "isStandalone") ? b.isStandalone : void 0,
+                assetId: (0, c.u)(b, "assetId") ? b.assetId : void 0,
+                assetVersion: (0, c.u)(b, "assetVersion") ? b.assetVersion : void 0,
+                maxAppVersion: (0, c.u)(b, "maxAppVersion") ? b.maxAppVersion : void 0,
+                tryoutName: (0, c.u)(b, "tryoutName") ? b.tryoutName : void 0,
+                localAssetURI: (0, c.u)(b, "localAssetURI") ? b.localAssetURI : void 0,
+                isForcedUpdate: (0, c.u)(b, "isForcedUpdate") ? b.isForcedUpdate : void 0,
+                appStorageResetId: (0, c.u)(b, "appStorageResetId") ? b.appStorageResetId : void 0,
+                isDevelopmentConfig: (0, c.u)(b, "isDevelopmentConfig") ? b.isDevelopmentConfig : void 0,
+                assetsManifest: (0, c.u)(b, "assetsManifest") ? b.assetsManifest : void 0,
+                versionV2: (0, c.u)(b, "versionV2") ? b.versionV2 : void 0
+            }
+        }
+
+        function k(a, b) {
+            var d;
+            return null == a ? a : {
+                channelName: (0, c.u)(a, "channelName") ? a.channelName : void 0,
+                channelAssignmentType: (0, c.u)(a, "channelAssignmentType") ? a.channelAssignmentType : void 0,
+                token: (0, c.u)(a, "token") ? a.token : void 0,
+                program: (0, c.u)(a, "program") ? null == (d = a.program) ? d : {
+                    name: (0, c.u)(d, "name") ? d.name : void 0,
+                    id: (0, c.u)(d, "id") ? d.id : void 0
+                } : void 0,
+                isFlagOnly: (0, c.u)(a, "isFlagOnly") ? a.isFlagOnly : void 0
+            }
+        }
+        var l = function(a) {
+            function b() {
+                return null !== a && a.apply(this, arguments) || this
+            }
+            return e(b, a), b.prototype.v2UserChannelGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                return d = {}, void 0 !== a.binaryType && (d.binaryType = a.binaryType), e = {}, [4, this.request({
+                                    path: "/v2/user-channel",
+                                    schemaPath: "/v2/user-channel",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    return k(a)
+                                })]
+                        }
+                    })
+                })
+            }, b.prototype.v2UserChannelGet = function() {
+                return f(this, arguments, void 0, function(a, b) {
+                    return void 0 === a && (a = {}), g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2UserChannelGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, b.prototype.v2UserChannelInternalGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.userId || void 0 === a.userId) throw new c.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v2UserChannelInternalGet.");
+                                return d = {}, void 0 !== a.userId && (d.userId = a.userId), void 0 !== a.binaryType && (d.binaryType = a.binaryType), void 0 !== a.isLuobuUser && (d.isLuobuUser = a.isLuobuUser), void 0 !== a.isPcVngUser && (d.isPcVngUser = a.isPcVngUser), e = {}, [4, this.request({
+                                    path: "/v2/user-channel-internal",
+                                    schemaPath: "/v2/user-channel-internal",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    return k(a)
+                                })]
+                        }
+                    })
+                })
+            }, b.prototype.v2UserChannelInternalGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2UserChannelInternalGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, b.prototype.v2UserPublicChannelInternalGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.userId || void 0 === a.userId) throw new c.w("userId", "Required parameter requestParameters.userId was null or undefined when calling v2UserPublicChannelInternalGet.");
+                                if (null === a.binaryType || void 0 === a.binaryType) throw new c.w("binaryType", "Required parameter requestParameters.binaryType was null or undefined when calling v2UserPublicChannelInternalGet.");
+                                return d = {}, void 0 !== a.userId && (d.userId = a.userId), void 0 !== a.binaryType && (d.binaryType = a.binaryType), e = {}, [4, this.request({
+                                    path: "/v2/user-public-channel-internal",
+                                    schemaPath: "/v2/user-public-channel-internal",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    return k(a)
+                                })]
+                        }
+                    })
+                })
+            }, b.prototype.v2UserPublicChannelInternalGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2UserPublicChannelInternalGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, b
+        }(c._);
+        (function(a) {
+            function b() {
+                return null !== a && a.apply(this, arguments) || this
+            }
+            e(b, a), b.prototype.v2CompressionDictionariesDictionarySha256GetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.dictionarySha256 || void 0 === a.dictionarySha256) throw new c.w("dictionarySha256", "Required parameter requestParameters.dictionarySha256 was null or undefined when calling v2CompressionDictionariesDictionarySha256Get.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v2/compression-dictionaries/{dictionarySha256}".replace("{".concat("dictionarySha256", "}"), encodeURIComponent(String(a.dictionarySha256))),
+                                    schemaPath: "/v2/compression-dictionaries/{dictionarySha256}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.V(f)]
+                        }
+                    })
+                })
+            }, b.prototype.v2CompressionDictionariesDictionarySha256Get = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2CompressionDictionariesDictionarySha256GetRaw(a, b)];
+                            case 1:
+                                return c.sent(), [2]
+                        }
+                    })
+                })
+            }, b.prototype.v2CompressionDictionariesGetRaw = function(a) {
+                return f(this, void 0, void 0, function() {
+                    var b, d, e;
+                    return g(this, function(f) {
+                        switch (f.label) {
+                            case 0:
+                                return b = {}, d = {}, [4, this.request({
+                                    path: "/v2/compression-dictionaries",
+                                    schemaPath: "/v2/compression-dictionaries",
+                                    method: "GET",
+                                    headers: d,
+                                    query: b
+                                }, a)];
+                            case 1:
+                                return e = f.sent(), [2, new c.V(e)]
+                        }
+                    })
+                })
+            }, b.prototype.v2CompressionDictionariesGet = function(a) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(b) {
+                        switch (b.label) {
+                            case 0:
+                                return [4, this.v2CompressionDictionariesGetRaw(a)];
+                            case 1:
+                                return b.sent(), [2]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsApplicationApplicationNameBucketBucketNameGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.applicationName || void 0 === a.applicationName) throw new c.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsApplicationApplicationNameBucketBucketNameGet.");
+                                if (null === a.bucketName || void 0 === a.bucketName) throw new c.w("bucketName", "Required parameter requestParameters.bucketName was null or undefined when calling v2SettingsApplicationApplicationNameBucketBucketNameGet.");
+                                return d = {}, e = {}, void 0 !== a.trueClientIP && null !== a.trueClientIP && (e["True-Client-IP"] = String(a.trueClientIP)), [4, this.request({
+                                    path: "/v2/settings/application/{applicationName}/bucket/{bucketName}".replace("{".concat("applicationName", "}"), encodeURIComponent(String(a.applicationName))).replace("{".concat("bucketName", "}"), encodeURIComponent(String(a.bucketName))),
+                                    schemaPath: "/v2/settings/application/{applicationName}/bucket/{bucketName}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    return h(a)
+                                })]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsApplicationApplicationNameBucketBucketNameGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsApplicationApplicationNameBucketBucketNameGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsApplicationApplicationNameGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.applicationName || void 0 === a.applicationName) throw new c.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsApplicationApplicationNameGet.");
+                                return d = {}, e = {}, void 0 !== a.trueClientIP && null !== a.trueClientIP && (e["True-Client-IP"] = String(a.trueClientIP)), [4, this.request({
+                                    path: "/v2/settings/application/{applicationName}".replace("{".concat("applicationName", "}"), encodeURIComponent(String(a.applicationName))),
+                                    schemaPath: "/v2/settings/application/{applicationName}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    return h(a)
+                                })]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsApplicationApplicationNameGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsApplicationApplicationNameGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsCompressedApplicationApplicationNameBucketBucketNameDictionarySha256DczGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.applicationName || void 0 === a.applicationName) throw new c.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsCompressedApplicationApplicationNameBucketBucketNameDictionarySha256DczGet.");
+                                if (null === a.dictionarySha256 || void 0 === a.dictionarySha256) throw new c.w("dictionarySha256", "Required parameter requestParameters.dictionarySha256 was null or undefined when calling v2SettingsCompressedApplicationApplicationNameBucketBucketNameDictionarySha256DczGet.");
+                                if (null === a.bucketName || void 0 === a.bucketName) throw new c.w("bucketName", "Required parameter requestParameters.bucketName was null or undefined when calling v2SettingsCompressedApplicationApplicationNameBucketBucketNameDictionarySha256DczGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v2/settings-compressed/application/{applicationName}/bucket/{bucketName}/{dictionarySha256}.dcz".replace("{".concat("applicationName", "}"), encodeURIComponent(String(a.applicationName))).replace("{".concat("dictionarySha256", "}"), encodeURIComponent(String(a.dictionarySha256))).replace("{".concat("bucketName", "}"), encodeURIComponent(String(a.bucketName))),
+                                    schemaPath: "/v2/settings-compressed/application/{applicationName}/bucket/{bucketName}/{dictionarySha256}.dcz",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.V(f)]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsCompressedApplicationApplicationNameBucketBucketNameDictionarySha256DczGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsCompressedApplicationApplicationNameBucketBucketNameDictionarySha256DczGetRaw(a, b)];
+                            case 1:
+                                return c.sent(), [2]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsCompressedApplicationApplicationNameBucketBucketNameZstGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.applicationName || void 0 === a.applicationName) throw new c.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsCompressedApplicationApplicationNameBucketBucketNameZstGet.");
+                                if (null === a.bucketName || void 0 === a.bucketName) throw new c.w("bucketName", "Required parameter requestParameters.bucketName was null or undefined when calling v2SettingsCompressedApplicationApplicationNameBucketBucketNameZstGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v2/settings-compressed/application/{applicationName}/bucket/{bucketName}.zst".replace("{".concat("applicationName", "}"), encodeURIComponent(String(a.applicationName))).replace("{".concat("bucketName", "}"), encodeURIComponent(String(a.bucketName))),
+                                    schemaPath: "/v2/settings-compressed/application/{applicationName}/bucket/{bucketName}.zst",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.V(f)]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsCompressedApplicationApplicationNameBucketBucketNameZstGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsCompressedApplicationApplicationNameBucketBucketNameZstGetRaw(a, b)];
+                            case 1:
+                                return c.sent(), [2]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsCompressedApplicationApplicationNameDictionarySha256DczGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.applicationName || void 0 === a.applicationName) throw new c.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsCompressedApplicationApplicationNameDictionarySha256DczGet.");
+                                if (null === a.dictionarySha256 || void 0 === a.dictionarySha256) throw new c.w("dictionarySha256", "Required parameter requestParameters.dictionarySha256 was null or undefined when calling v2SettingsCompressedApplicationApplicationNameDictionarySha256DczGet.");
+                                return d = {}, e = {}, void 0 !== a.trueClientIP && null !== a.trueClientIP && (e["True-Client-IP"] = String(a.trueClientIP)), [4, this.request({
+                                    path: "/v2/settings-compressed/application/{applicationName}/{dictionarySha256}.dcz".replace("{".concat("applicationName", "}"), encodeURIComponent(String(a.applicationName))).replace("{".concat("dictionarySha256", "}"), encodeURIComponent(String(a.dictionarySha256))),
+                                    schemaPath: "/v2/settings-compressed/application/{applicationName}/{dictionarySha256}.dcz",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.V(f)]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsCompressedApplicationApplicationNameDictionarySha256DczGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsCompressedApplicationApplicationNameDictionarySha256DczGetRaw(a, b)];
+                            case 1:
+                                return c.sent(), [2]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsCompressedApplicationApplicationNameZstGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.applicationName || void 0 === a.applicationName) throw new c.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsCompressedApplicationApplicationNameZstGet.");
+                                return d = {}, e = {}, void 0 !== a.trueClientIP && null !== a.trueClientIP && (e["True-Client-IP"] = String(a.trueClientIP)), [4, this.request({
+                                    path: "/v2/settings-compressed/application/{applicationName}.zst".replace("{".concat("applicationName", "}"), encodeURIComponent(String(a.applicationName))),
+                                    schemaPath: "/v2/settings-compressed/application/{applicationName}.zst",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.V(f)]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsCompressedApplicationApplicationNameZstGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsCompressedApplicationApplicationNameZstGetRaw(a, b)];
+                            case 1:
+                                return c.sent(), [2]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsSecuredSettingsApplicationNameBucketBucketNameGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.applicationName || void 0 === a.applicationName) throw new c.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsSecuredSettingsApplicationNameBucketBucketNameGet.");
+                                if (null === a.bucketName || void 0 === a.bucketName) throw new c.w("bucketName", "Required parameter requestParameters.bucketName was null or undefined when calling v2SettingsSecuredSettingsApplicationNameBucketBucketNameGet.");
+                                if (null === a.robloxApiKey || void 0 === a.robloxApiKey) throw new c.w("robloxApiKey", "Required parameter requestParameters.robloxApiKey was null or undefined when calling v2SettingsSecuredSettingsApplicationNameBucketBucketNameGet.");
+                                return d = {}, e = {}, void 0 !== a.robloxApiKey && null !== a.robloxApiKey && (e["Roblox-Api-Key"] = String(a.robloxApiKey)), [4, this.request({
+                                    path: "/v2/settings/secured-settings/{applicationName}/bucket/{bucketName}".replace("{".concat("applicationName", "}"), encodeURIComponent(String(a.applicationName))).replace("{".concat("bucketName", "}"), encodeURIComponent(String(a.bucketName))),
+                                    schemaPath: "/v2/settings/secured-settings/{applicationName}/bucket/{bucketName}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    return h(a)
+                                })]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsSecuredSettingsApplicationNameBucketBucketNameGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsSecuredSettingsApplicationNameBucketBucketNameGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsSecuredSettingsApplicationNameGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.applicationName || void 0 === a.applicationName) throw new c.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsSecuredSettingsApplicationNameGet.");
+                                if (null === a.robloxApiKey || void 0 === a.robloxApiKey) throw new c.w("robloxApiKey", "Required parameter requestParameters.robloxApiKey was null or undefined when calling v2SettingsSecuredSettingsApplicationNameGet.");
+                                return d = {}, e = {}, void 0 !== a.robloxApiKey && null !== a.robloxApiKey && (e["Roblox-Api-Key"] = String(a.robloxApiKey)), [4, this.request({
+                                    path: "/v2/settings/secured-settings/{applicationName}".replace("{".concat("applicationName", "}"), encodeURIComponent(String(a.applicationName))),
+                                    schemaPath: "/v2/settings/secured-settings/{applicationName}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    return h(a)
+                                })]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsSecuredSettingsApplicationNameGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsSecuredSettingsApplicationNameGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsSecuredSettingsInternalApplicationNameBucketBucketNameGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.applicationName || void 0 === a.applicationName) throw new c.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsSecuredSettingsInternalApplicationNameBucketBucketNameGet.");
+                                if (null === a.bucketName || void 0 === a.bucketName) throw new c.w("bucketName", "Required parameter requestParameters.bucketName was null or undefined when calling v2SettingsSecuredSettingsInternalApplicationNameBucketBucketNameGet.");
+                                if (null === a.robloxApiKey || void 0 === a.robloxApiKey) throw new c.w("robloxApiKey", "Required parameter requestParameters.robloxApiKey was null or undefined when calling v2SettingsSecuredSettingsInternalApplicationNameBucketBucketNameGet.");
+                                return d = {}, e = {}, void 0 !== a.robloxApiKey && null !== a.robloxApiKey && (e["Roblox-Api-Key"] = String(a.robloxApiKey)), [4, this.request({
+                                    path: "/v2/settings/secured-settings-internal/{applicationName}/bucket/{bucketName}".replace("{".concat("applicationName", "}"), encodeURIComponent(String(a.applicationName))).replace("{".concat("bucketName", "}"), encodeURIComponent(String(a.bucketName))),
+                                    schemaPath: "/v2/settings/secured-settings-internal/{applicationName}/bucket/{bucketName}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    return h(a)
+                                })]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsSecuredSettingsInternalApplicationNameBucketBucketNameGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsSecuredSettingsInternalApplicationNameBucketBucketNameGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsSecuredSettingsInternalApplicationNameGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.applicationName || void 0 === a.applicationName) throw new c.w("applicationName", "Required parameter requestParameters.applicationName was null or undefined when calling v2SettingsSecuredSettingsInternalApplicationNameGet.");
+                                if (null === a.robloxApiKey || void 0 === a.robloxApiKey) throw new c.w("robloxApiKey", "Required parameter requestParameters.robloxApiKey was null or undefined when calling v2SettingsSecuredSettingsInternalApplicationNameGet.");
+                                return d = {}, e = {}, void 0 !== a.robloxApiKey && null !== a.robloxApiKey && (e["Roblox-Api-Key"] = String(a.robloxApiKey)), [4, this.request({
+                                    path: "/v2/settings/secured-settings-internal/{applicationName}".replace("{".concat("applicationName", "}"), encodeURIComponent(String(a.applicationName))),
+                                    schemaPath: "/v2/settings/secured-settings-internal/{applicationName}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    return h(a)
+                                })]
+                        }
+                    })
+                })
+            }, b.prototype.v2SettingsSecuredSettingsInternalApplicationNameGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2SettingsSecuredSettingsInternalApplicationNameGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }
+        })(c._),
+        function(a) {
+            function b() {
+                return null !== a && a.apply(this, arguments) || this
+            }
+            e(b, a), b.prototype.v2OtaVersionBinaryTypeGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.binaryType || void 0 === a.binaryType) throw new c.w("binaryType", "Required parameter requestParameters.binaryType was null or undefined when calling v2OtaVersionBinaryTypeGet.");
+                                return d = {}, void 0 !== a.channel && (d.channel = a.channel), void 0 !== a.version && (d.version = a.version), void 0 !== a.tag && (d.tag = a.tag), void 0 !== a.name && (d.name = a.name), e = {}, [4, this.request({
+                                    path: "/v2/ota-version/{binaryType}".replace("{".concat("binaryType", "}"), encodeURIComponent(String(a.binaryType))),
+                                    schemaPath: "/v2/ota-version/{binaryType}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    return a.map(j)
+                                })]
+                        }
+                    })
+                })
+            }, b.prototype.v2OtaVersionBinaryTypeGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2OtaVersionBinaryTypeGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }
+        }(c._),
+        function(a) {
+            function b() {
+                return null !== a && a.apply(this, arguments) || this
+            }
+            e(b, a), b.prototype.v2AndroidBinariesVersionChannelsChannelNameGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.version || void 0 === a.version) throw new c.w("version", "Required parameter requestParameters.version was null or undefined when calling v2AndroidBinariesVersionChannelsChannelNameGet.");
+                                if (null === a.channelName || void 0 === a.channelName) throw new c.w("channelName", "Required parameter requestParameters.channelName was null or undefined when calling v2AndroidBinariesVersionChannelsChannelNameGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v2/android-binaries/{version}/channels/{channelName}".replace("{".concat("version", "}"), encodeURIComponent(String(a.version))).replace("{".concat("channelName", "}"), encodeURIComponent(String(a.channelName))),
+                                    schemaPath: "/v2/android-binaries/{version}/channels/{channelName}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    var b;
+                                    return null == a ? a : {
+                                        moduleName: (0, c.u)(a, "moduleName") ? a.moduleName : void 0,
+                                        libraryNames: (0, c.u)(a, "libraryNames") ? null == (b = a.libraryNames) ? b : {
+                                            engine: (0, c.u)(b, "engine") ? b.engine : void 0
+                                        } : void 0,
+                                        supportsAndroidBinaries: (0, c.u)(a, "supportsAndroidBinaries") ? a.supportsAndroidBinaries : void 0
                                     }
                                 })]
                         }
                     })
                 })
-            }, t.prototype.v1PlacesAssetIdSafetyStatusGet = function(e, t) {
-                return a(this, void 0, void 0, function() {
-                    return r(this, function(n) {
-                        switch (n.label) {
+            }, b.prototype.v2AndroidBinariesVersionChannelsChannelNameGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
                             case 0:
-                                return [4, this.v1PlacesAssetIdSafetyStatusGetRaw(e, t)];
+                                return [4, this.v2AndroidBinariesVersionChannelsChannelNameGetRaw(a, b)];
                             case 1:
-                                return [4, n.sent().value()];
+                                return [4, c.sent().value()];
                             case 2:
-                                return [2, n.sent()]
+                                return [2, c.sent()]
                         }
                     })
                 })
-            }, t
-        }(n._),
-        s = e.i(272593);
-    let c = new class {
-        getPlaceSafetyStatusById(e) {
-            return this.placeSafetyStatusApi.v1PlacesAssetIdSafetyStatusGet({
-                assetId: e
+            }, b.prototype.v2ClientVersionBinaryTypeChannelChannelNameGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.binaryType || void 0 === a.binaryType) throw new c.w("binaryType", "Required parameter requestParameters.binaryType was null or undefined when calling v2ClientVersionBinaryTypeChannelChannelNameGet.");
+                                if (null === a.channelName || void 0 === a.channelName) throw new c.w("channelName", "Required parameter requestParameters.channelName was null or undefined when calling v2ClientVersionBinaryTypeChannelChannelNameGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v2/client-version/{binaryType}/channel/{channelName}".replace("{".concat("binaryType", "}"), encodeURIComponent(String(a.binaryType))).replace("{".concat("channelName", "}"), encodeURIComponent(String(a.channelName))),
+                                    schemaPath: "/v2/client-version/{binaryType}/channel/{channelName}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    return i(a)
+                                })]
+                        }
+                    })
+                })
+            }, b.prototype.v2ClientVersionBinaryTypeChannelChannelNameGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2ClientVersionBinaryTypeChannelChannelNameGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }, b.prototype.v2ClientVersionBinaryTypeGetRaw = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    var d, e, f;
+                    return g(this, function(g) {
+                        switch (g.label) {
+                            case 0:
+                                if (null === a.binaryType || void 0 === a.binaryType) throw new c.w("binaryType", "Required parameter requestParameters.binaryType was null or undefined when calling v2ClientVersionBinaryTypeGet.");
+                                return d = {}, e = {}, [4, this.request({
+                                    path: "/v2/client-version/{binaryType}".replace("{".concat("binaryType", "}"), encodeURIComponent(String(a.binaryType))),
+                                    schemaPath: "/v2/client-version/{binaryType}",
+                                    method: "GET",
+                                    headers: e,
+                                    query: d
+                                }, b)];
+                            case 1:
+                                return f = g.sent(), [2, new c.H(f, function(a) {
+                                    return i(a)
+                                })]
+                        }
+                    })
+                })
+            }, b.prototype.v2ClientVersionBinaryTypeGet = function(a, b) {
+                return f(this, void 0, void 0, function() {
+                    return g(this, function(c) {
+                        switch (c.label) {
+                            case 0:
+                                return [4, this.v2ClientVersionBinaryTypeGetRaw(a, b)];
+                            case 1:
+                                return [4, c.sent().value()];
+                            case 2:
+                                return [2, c.sent()]
+                        }
+                    })
+                })
+            }
+        }(c._);
+        let m = new l((0, a.i(272593).f)("clientsettings", "bedev1"));
+        var n = ((b = {}).RCCService = "RCCService", b.WindowsPlayer = "WindowsPlayer", b.WindowsStudio = "WindowsStudio64", b.MacPlayer = "MacPlayer", b.MacStudio = "MacStudio", b.WindowsStudioCJV = "WindowsStudio64CJV", b.MacStudioCJV = "MacStudioCJV", b.WindowsPlayerCJV = "WindowsPlayerCJV", b.MacPlayerCJV = "MacPlayerCJV", b);
+        a.s(["b", 0, n, "s", 0, {
+            getUserChannel: a => m.v2UserChannelGet({
+                binaryType: a
+            })
+        }], 639102)
+    }, 991707, a => {
+        var b = a.i(776203),
+            c = a.i(415858),
+            d = function(a, b) {
+                return (d = Object.setPrototypeOf || ({
+                    __proto__: []
+                }) instanceof Array && function(a, b) {
+                    a.__proto__ = b
+                } || function(a, b) {
+                    for (var c in b) Object.prototype.hasOwnProperty.call(b, c) && (a[c] = b[c])
+                })(a, b)
+            };
+
+        function e(a, b, c, d) {
+            return new(c || (c = Promise))(function(e, f) {
+                function g(a) {
+                    try {
+                        i(d.next(a))
+                    } catch (a) {
+                        f(a)
+                    }
+                }
+
+                function h(a) {
+                    try {
+                        i(d.throw(a))
+                    } catch (a) {
+                        f(a)
+                    }
+                }
+
+                function i(a) {
+                    var b;
+                    a.done ? e(a.value) : ((b = a.value) instanceof c ? b : new c(function(a) {
+                        a(b)
+                    })).then(g, h)
+                }
+                i((d = d.apply(a, b || [])).next())
             })
         }
-        constructor() {
-            (0, t._)(this, "placeSafetyStatusApi", void 0);
-            let e = (0, s.f)("content-safety", "bedev2");
-            this.placeSafetyStatusApi = new o(e)
+
+        function f(a, b) {
+            var c, d, e, f = {
+                    label: 0,
+                    sent: function() {
+                        if (1 & e[0]) throw e[1];
+                        return e[1]
+                    },
+                    trys: [],
+                    ops: []
+                },
+                g = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+            return g.next = h(0), g.throw = h(1), g.return = h(2), "function" == typeof Symbol && (g[Symbol.iterator] = function() {
+                return this
+            }), g;
+
+            function h(h) {
+                return function(i) {
+                    var j = [h, i];
+                    if (c) throw TypeError("Generator is already executing.");
+                    for (; g && (g = 0, j[0] && (f = 0)), f;) try {
+                        if (c = 1, d && (e = 2 & j[0] ? d.return : j[0] ? d.throw || ((e = d.return) && e.call(d), 0) : d.next) && !(e = e.call(d, j[1])).done) return e;
+                        switch (d = 0, e && (j = [2 & j[0], e.value]), j[0]) {
+                            case 0:
+                            case 1:
+                                e = j;
+                                break;
+                            case 4:
+                                return f.label++, {
+                                    value: j[1],
+                                    done: !1
+                                };
+                            case 5:
+                                f.label++, d = j[1], j = [0];
+                                continue;
+                            case 7:
+                                j = f.ops.pop(), f.trys.pop();
+                                continue;
+                            default:
+                                if (!(e = (e = f.trys).length > 0 && e[e.length - 1]) && (6 === j[0] || 2 === j[0])) {
+                                    f = 0;
+                                    continue
+                                }
+                                if (3 === j[0] && (!e || j[1] > e[0] && j[1] < e[3])) {
+                                    f.label = j[1];
+                                    break
+                                }
+                                if (6 === j[0] && f.label < e[1]) {
+                                    f.label = e[1], e = j;
+                                    break
+                                }
+                                if (e && f.label < e[2]) {
+                                    f.label = e[2], f.ops.push(j);
+                                    break
+                                }
+                                e[2] && f.ops.pop(), f.trys.pop();
+                                continue
+                        }
+                        j = b.call(a, f)
+                    } catch (a) {
+                        j = [6, a], d = 0
+                    } finally {
+                        c = e = 0
+                    }
+                    if (5 & j[0]) throw j[1];
+                    return {
+                        value: j[0] ? j[1] : void 0,
+                        done: !0
+                    }
+                }
+            }
         }
-    };
-    e.s(["f", 0, c], 991707)
-}, 413019, 441182, e => {
-    "use strict";
-    var t, n = e.i(521811),
-        i = e.i(889311),
-        a = ((t = a || {}).LeftNavigation = "LeftNavigation", t.Landing = "Landing", t.LanguageTabSelectedRequest = "LanguageTabSelectedRequest", t.LocalizationAddSupportedLanguage = "LocalizationAddSupportedLanguage", t.LocalizationAutomaticQuotas = "LocalizationAutomaticQuotas", t.LocalizationAutoTranslationInfo = "LocalizationAutoTranslationInfo", t.LocalizationAutoTranslationStrings = "LocalizationAutoTranslationStrings", t.LocalizationAutoTranslationImage = "LocalizationAutoTranslationImage", t.LocalizationContributionReport = "LocalizationContributionReport", t.LocalizationSettingsTab = "LocalizationSettingsTab", t.LocalizationTranslatorTab = "LocalizationTranslatorTab", t.DevStats = "DevStats", t.DevStatsExportTab = "DevStats-Export", t.DocumentationLanguageSetting = "DocumentationLanguageSetting", t.AnalyticsOverview = "AnalyticsOverview", t.TranslationInformationTab = "TranslationInformationTab", t.TranslationProductsTab = "TranslationProductsTab", t.TranslationStringsTab = "TranslationStringsTab", t.NotificationContentOverview = "NotificationContentOverview", t.NotificationContentForm = "NotificationContentForm", t.NotificationAnalyticsOverview = "NotificationAnalyticsOverview", t);
-    e.s(["f", 0, a], 441182);
-    let r = {
-            eventType: i.f.ViewComputeTab,
-            context: n.f.Click
-        },
-        o = {
-            eventType: i.f.SelectInviteTranslators,
-            context: n.f.Click,
-            additionalProperties: {
-                Source: a.LocalizationTranslatorTab
+        "function" == typeof SuppressedError && SuppressedError;
+        var g = function(a) {
+                function b() {
+                    return null !== a && a.apply(this, arguments) || this
+                }
+                return function(a, b) {
+                    if ("function" != typeof b && null !== b) throw TypeError("Class extends value " + String(b) + " is not a constructor or null");
+
+                    function c() {
+                        this.constructor = a
+                    }
+                    d(a, b), a.prototype = null === b ? Object.create(b) : (c.prototype = b.prototype, new c)
+                }(b, a), b.prototype.v1PlacesAssetIdSafetyStatusGetRaw = function(a, b) {
+                    return e(this, void 0, void 0, function() {
+                        var d, e, g;
+                        return f(this, function(f) {
+                            switch (f.label) {
+                                case 0:
+                                    if (null === a.assetId || void 0 === a.assetId) throw new c.w("assetId", "Required parameter requestParameters.assetId was null or undefined when calling v1PlacesAssetIdSafetyStatusGet.");
+                                    return d = {}, e = {}, void 0 !== a.robloxApiKey && null !== a.robloxApiKey && (e["Roblox-Api-Key"] = String(a.robloxApiKey)), [4, this.request({
+                                        path: "/v1/places/{assetId}/safety-status".replace("{".concat("assetId", "}"), encodeURIComponent(String(a.assetId))),
+                                        schemaPath: "/v1/places/{assetId}/safety-status",
+                                        method: "GET",
+                                        headers: e,
+                                        query: d
+                                    }, b)];
+                                case 1:
+                                    return g = f.sent(), [2, new c.H(g, function(a) {
+                                        return null == a ? a : {
+                                            placeSafetyStatus: (0, c.u)(a, "placeSafetyStatus") ? a.placeSafetyStatus : void 0
+                                        }
+                                    })]
+                            }
+                        })
+                    })
+                }, b.prototype.v1PlacesAssetIdSafetyStatusGet = function(a, b) {
+                    return e(this, void 0, void 0, function() {
+                        return f(this, function(c) {
+                            switch (c.label) {
+                                case 0:
+                                    return [4, this.v1PlacesAssetIdSafetyStatusGetRaw(a, b)];
+                                case 1:
+                                    return [4, c.sent().value()];
+                                case 2:
+                                    return [2, c.sent()]
+                            }
+                        })
+                    })
+                }, b
+            }(c._),
+            h = a.i(272593);
+        let i = new class {
+            getPlaceSafetyStatusById(a) {
+                return this.placeSafetyStatusApi.v1PlacesAssetIdSafetyStatusGet({
+                    assetId: a
+                })
+            }
+            constructor() {
+                (0, b._)(this, "placeSafetyStatusApi", void 0);
+                let a = (0, h.f)("content-safety", "bedev2");
+                this.placeSafetyStatusApi = new g(a)
             }
         };
-    e.s(["C", 0, (e, t, r, o, s, c) => ({
-        eventType: i.f.AddTranslationEntry,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.TranslationStringsTab,
-            UserResponse: c,
-            OriginalString: null != e ? e : "",
-            Key: null != t ? t : "",
-            Context: null != r ? r : "",
-            Example: null != o ? o : "",
-            UniverseId: null != s ? s : ""
-        }
-    }), "v", 0, (e, t, r) => ({
-        eventType: i.f.ClearAutoCapturedTable,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.LocalizationSettingsTab,
-            SelectedTimeFrame: null != e ? e : "",
-            UniverseId: t,
-            StatusCode: r
-        }
-    }), "n", 0, (e, t, r, o, s, c) => ({
-        eventType: i.f.DownloadContributorReport,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.LocalizationContributionReport,
-            UniverseId: e,
-            StartDate: t.toISOString(),
-            EndDate: r.toISOString(),
-            ReportType: o,
-            ReportTargetId: s,
-            StatusCode: c
-        }
-    }), "U", 0, function() {
-        let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "";
-        return {
-            eventType: i.f.DownloadStudio,
-            context: n.f.Click,
-            additionalProperties: {
-                logic: "directDownload",
-                referralUrl: document.referrer,
-                downloadCode: e
-            }
-        }
-    }, "V", 0, function() {
-        let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "";
-        return {
-            eventType: i.f.DownloadStudio,
-            context: n.f.Click,
-            additionalProperties: {
-                logic: "openOrDownload",
-                referralUrl: document.referrer,
-                downloadCode: e
-            }
-        }
-    }, "Z", 0, (e, t) => ({
-        eventType: i.f.FilterTranslationProductList,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.TranslationProductsTab,
-            ProductType: t,
-            UniverseId: null != e ? e : ""
-        }
-    }), "i", 0, (e, t, r, o) => ({
-        eventType: i.f.InviteTranslatorsModel,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.LocalizationTranslatorTab,
-            AssigneeId: null != e ? e : "",
-            TranslatorType: null != r ? r : "",
-            InviteOptions: o,
-            UserResponse: t
-        }
-    }), "k", 0, (e, t, r) => ({
-        eventType: i.f.PageTabSelected,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.LanguageTabSelectedRequest,
-            UniverseId: null != e ? e : "",
-            CurrentTab: null != t ? t : "",
-            SelectedTab: null != r ? r : ""
-        }
-    }), "b", 0, e => ({
-        eventType: i.f.NotificationsSettingsCategoryLoad,
-        context: n.f.Load,
-        additionalProperties: {
-            category: e
-        }
-    }), "a", 0, () => ({
-        eventType: "loadPage",
-        context: n.f.Load,
-        additionalProperties: {
-            referralUrl: document.referrer
-        }
-    }), "o", 0, (e, t, i, r) => ({
-        eventType: e,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.LocalizationSettingsTab,
-            UniverseId: t,
-            UserResponse: i,
-            StatusCode: r
-        }
-    }), "Y", 0, (e, t, r, o) => ({
-        eventType: i.f.ManageSupportedLanguage,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.LocalizationAddSupportedLanguage,
-            LanguageCodes: e.toString(),
-            UniverseId: t,
-            UserResponse: r,
-            IsAddLanguage: o ? "true" : "false"
-        }
-    }), "F", 0, (e, t) => ({
-        eventType: i.f.NotificationsSettingsLeftNavClick,
-        context: n.f.Click,
-        additionalProperties: {
-            from: e,
-            to: t
-        }
-    }), "Q", 0, e => ({
-        eventType: i.f.NotificationsSettingsCategoryCancelClick,
-        context: n.f.Click,
-        additionalProperties: {
-            category: e
-        }
-    }), "j", 0, o, "x", 0, e => ({
-        eventType: i.f.StudioStartAttempt,
-        context: n.f.Click,
-        additionalProperties: {
-            task: e.toLowerCase(),
-            referralUrl: document.referrer
-        }
-    }), "c", 0, function(e) {
-        let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-            a = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
-        return {
-            eventType: i.f.StudioStartSuccess,
-            context: n.f.Click,
-            additionalProperties: {
-                task: e.toLowerCase(),
-                referralUrl: document.referrer,
-                hasAuthCode: String(t),
-                authCodeHash: a
-            }
-        }
-    }, "z", 0, (e, t, a, r) => ({
-        eventType: i.f.SwitchOffAutomaticTranslation,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: e,
-            LanguageCode: a,
-            UniverseId: null != t ? t : "",
-            UserResponse: r
-        }
-    }), "$", 0, (e, t, a) => ({
-        eventType: i.f.SwitchOnAutomaticTranslation,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: e,
-            LanguageCode: a,
-            UniverseId: null != t ? t : ""
-        }
-    }), "s", 0, (e, t, r, o) => ({
-        eventType: i.f.UpdateGameProductIcon,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.TranslationProductsTab,
-            ProductType: e,
-            ProductId: t,
-            UserResponse: r,
-            LanguageCode: o
-        }
-    }), "m", 0, (e, t, r, o, s) => ({
-        eventType: i.f.UpdateGameProductTranslation,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.TranslationProductsTab,
-            ProductType: e,
-            ProductId: t,
-            FieldType: r,
-            Translation: null != o ? o : "",
-            LanguageCode: s
-        }
-    }), "y", 0, (e, t, r, o, s) => ({
-        eventType: i.f.UpdateUniverseIconAndThumbnail,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.TranslationInformationTab,
-            UniverseId: null != e ? e : "",
-            Field: t,
-            LanguageCode: null != r ? r : "",
-            UserResponse: o,
-            StatusCode: s
-        }
-    }), "E", 0, (e, t, r, o, s) => ({
-        eventType: i.f.UpdateUniverseInformation,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.TranslationInformationTab,
-            Field: e,
-            OriginalString: t,
-            Translation: r,
-            LanguageCode: s,
-            UniverseId: null != o ? o : ""
-        }
-    }), "q", 0, r, "p", 0, (e, t) => ({
-        eventType: i.f.ViewNotifications,
-        context: n.f.Click,
-        additionalProperties: {
-            Source: a.LeftNavigation,
-            userId: e ? "".concat(e) : "unknown",
-            universeId: t ? "".concat(t) : "unknown"
-        }
-    })], 413019)
-}, 521811, e => {
-    "use strict";
-    var t, n = ((t = n || {}).Click = "click", t.Hover = "hover", t.Load = "load", t);
-    e.s(["f", 0, n])
-}, 709337, e => {
-    "use strict";
-    var t = e.i(785517),
-        n = e.i(643766);
-    let i = (0, n.createContext)(null);
-    e.s(["e", 0, e => {
-        let {
-            children: a,
-            trackerClient: r
-        } = e, o = (0, n.useMemo)(() => ({
-            trackerClient: r
-        }), [r]);
-        return (0, t.jsx)(i.Provider, {
-            value: o,
-            children: a
-        })
-    }, "l", 0, function() {
-        let e = (0, n.useContext)(i);
-        if (null === e) throw Error("useEventTrackerProvider must be used within a EventTrackerProvider");
-        return e
-    }])
-}, 877051, e => {
-    "use strict";
-    var t = e.i(785517),
-        n = e.i(79187),
-        i = e.i(148792),
-        a = e.i(402976),
-        r = e.i(8994),
-        o = e.i(811314),
-        s = e.i(433285),
-        c = e.i(870999),
-        l = e.i(446475),
-        u = e.i(47277),
-        p = e.i(775444),
-        d = e.i(215680),
-        h = e.i(828200),
-        v = e.i(67243);
-    let m = "https://www.".concat("roblox.com", "/info/terms"),
-        f = (0, v.f)()(() => ({
-            closeIcon: {
-                position: "absolute",
-                right: 8,
-                top: 8
+        a.s(["f", 0, i], 991707)
+    }, 413019, 441182, a => {
+        var b, c = a.i(521811),
+            d = a.i(889311),
+            e = ((b = e || {}).LeftNavigation = "LeftNavigation", b.Landing = "Landing", b.LanguageTabSelectedRequest = "LanguageTabSelectedRequest", b.LocalizationAddSupportedLanguage = "LocalizationAddSupportedLanguage", b.LocalizationAutomaticQuotas = "LocalizationAutomaticQuotas", b.LocalizationAutoTranslationInfo = "LocalizationAutoTranslationInfo", b.LocalizationAutoTranslationStrings = "LocalizationAutoTranslationStrings", b.LocalizationAutoTranslationImage = "LocalizationAutoTranslationImage", b.LocalizationContributionReport = "LocalizationContributionReport", b.LocalizationSettingsTab = "LocalizationSettingsTab", b.LocalizationTranslatorTab = "LocalizationTranslatorTab", b.DevStats = "DevStats", b.DevStatsExportTab = "DevStats-Export", b.DocumentationLanguageSetting = "DocumentationLanguageSetting", b.AnalyticsOverview = "AnalyticsOverview", b.TranslationInformationTab = "TranslationInformationTab", b.TranslationProductsTab = "TranslationProductsTab", b.TranslationStringsTab = "TranslationStringsTab", b.NotificationContentOverview = "NotificationContentOverview", b.NotificationContentForm = "NotificationContentForm", b.NotificationAnalyticsOverview = "NotificationAnalyticsOverview", b);
+        a.s(["f", 0, e], 441182);
+        let f = {
+                eventType: d.f.ViewComputeTab,
+                context: c.f.Click
             },
-            titleWrapper: {
-                position: "relative"
+            g = {
+                eventType: d.f.SelectInviteTranslators,
+                context: c.f.Click,
+                additionalProperties: {
+                    Source: e.LocalizationTranslatorTab
+                }
+            };
+        a.s(["$", 0, (a, b, e) => ({
+            eventType: d.f.SwitchOnAutomaticTranslation,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: a,
+                LanguageCode: e,
+                UniverseId: null != b ? b : ""
             }
-        }));
-    e.s(["f", 0, e => {
-        let {
-            open: v,
-            onClose: y
-        } = e, {
-            translate: g,
-            translateHTML: w
-        } = (0, n.A)(), {
-            classes: S
-        } = f();
-        return (0, t.jsxs)(i.f, {
-            open: v,
-            onClose: y,
-            maxWidth: "Medium",
-            children: [(0, t.jsxs)(a.f, {
-                className: S.titleWrapper,
-                children: [(0, t.jsx)(d.f, {
-                    className: S.closeIcon,
-                    color: "secondary",
-                    "aria-label": g("Action.Close"),
-                    onClick: y,
-                    size: "large",
-                    children: (0, t.jsx)(h.f, {})
-                }), (0, t.jsxs)(c.f, {
-                    container: !0,
-                    alignItems: "center",
-                    gap: 2,
-                    children: [(0, t.jsx)(p.f, {
-                        color: "warning",
-                        fontSize: "large"
-                    }), (0, t.jsx)(u.f, {
-                        variant: "h4",
-                        children: g("Heading.ExperienceLocked")
+        }), "C", 0, (a, b, f, g, h, i) => ({
+            eventType: d.f.AddTranslationEntry,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.TranslationStringsTab,
+                UserResponse: i,
+                OriginalString: null != a ? a : "",
+                Key: null != b ? b : "",
+                Context: null != f ? f : "",
+                Example: null != g ? g : "",
+                UniverseId: null != h ? h : ""
+            }
+        }), "E", 0, (a, b, f, g, h) => ({
+            eventType: d.f.UpdateUniverseInformation,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.TranslationInformationTab,
+                Field: a,
+                OriginalString: b,
+                Translation: f,
+                LanguageCode: h,
+                UniverseId: null != g ? g : ""
+            }
+        }), "F", 0, (a, b) => ({
+            eventType: d.f.NotificationsSettingsLeftNavClick,
+            context: c.f.Click,
+            additionalProperties: {
+                from: a,
+                to: b
+            }
+        }), "Q", 0, a => ({
+            eventType: d.f.NotificationsSettingsCategoryCancelClick,
+            context: c.f.Click,
+            additionalProperties: {
+                category: a
+            }
+        }), "U", 0, function() {
+            let a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "";
+            return {
+                eventType: d.f.DownloadStudio,
+                context: c.f.Click,
+                additionalProperties: {
+                    logic: "directDownload",
+                    referralUrl: document.referrer,
+                    downloadCode: a
+                }
+            }
+        }, "V", 0, function() {
+            let a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "";
+            return {
+                eventType: d.f.DownloadStudio,
+                context: c.f.Click,
+                additionalProperties: {
+                    logic: "openOrDownload",
+                    referralUrl: document.referrer,
+                    downloadCode: a
+                }
+            }
+        }, "Y", 0, (a, b, f, g) => ({
+            eventType: d.f.ManageSupportedLanguage,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.LocalizationAddSupportedLanguage,
+                LanguageCodes: a.toString(),
+                UniverseId: b,
+                UserResponse: f,
+                IsAddLanguage: g ? "true" : "false"
+            }
+        }), "Z", 0, (a, b) => ({
+            eventType: d.f.FilterTranslationProductList,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.TranslationProductsTab,
+                ProductType: b,
+                UniverseId: null != a ? a : ""
+            }
+        }), "a", 0, () => ({
+            eventType: "loadPage",
+            context: c.f.Load,
+            additionalProperties: {
+                referralUrl: document.referrer
+            }
+        }), "b", 0, a => ({
+            eventType: d.f.NotificationsSettingsCategoryLoad,
+            context: c.f.Load,
+            additionalProperties: {
+                category: a
+            }
+        }), "c", 0, function(a) {
+            let b = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
+                e = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
+            return {
+                eventType: d.f.StudioStartSuccess,
+                context: c.f.Click,
+                additionalProperties: {
+                    task: a.toLowerCase(),
+                    referralUrl: document.referrer,
+                    hasAuthCode: String(b),
+                    authCodeHash: e
+                }
+            }
+        }, "i", 0, (a, b, f, g) => ({
+            eventType: d.f.InviteTranslatorsModel,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.LocalizationTranslatorTab,
+                AssigneeId: null != a ? a : "",
+                TranslatorType: null != f ? f : "",
+                InviteOptions: g,
+                UserResponse: b
+            }
+        }), "j", 0, g, "k", 0, (a, b, f) => ({
+            eventType: d.f.PageTabSelected,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.LanguageTabSelectedRequest,
+                UniverseId: null != a ? a : "",
+                CurrentTab: null != b ? b : "",
+                SelectedTab: null != f ? f : ""
+            }
+        }), "m", 0, (a, b, f, g, h) => ({
+            eventType: d.f.UpdateGameProductTranslation,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.TranslationProductsTab,
+                ProductType: a,
+                ProductId: b,
+                FieldType: f,
+                Translation: null != g ? g : "",
+                LanguageCode: h
+            }
+        }), "n", 0, (a, b, f, g, h, i) => ({
+            eventType: d.f.DownloadContributorReport,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.LocalizationContributionReport,
+                UniverseId: a,
+                StartDate: b.toISOString(),
+                EndDate: f.toISOString(),
+                ReportType: g,
+                ReportTargetId: h,
+                StatusCode: i
+            }
+        }), "o", 0, (a, b, d, f) => ({
+            eventType: a,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.LocalizationSettingsTab,
+                UniverseId: b,
+                UserResponse: d,
+                StatusCode: f
+            }
+        }), "p", 0, (a, b) => ({
+            eventType: d.f.ViewNotifications,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.LeftNavigation,
+                userId: a ? "".concat(a) : "unknown",
+                universeId: b ? "".concat(b) : "unknown"
+            }
+        }), "q", 0, f, "s", 0, (a, b, f, g) => ({
+            eventType: d.f.UpdateGameProductIcon,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.TranslationProductsTab,
+                ProductType: a,
+                ProductId: b,
+                UserResponse: f,
+                LanguageCode: g
+            }
+        }), "v", 0, (a, b, f) => ({
+            eventType: d.f.ClearAutoCapturedTable,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.LocalizationSettingsTab,
+                SelectedTimeFrame: null != a ? a : "",
+                UniverseId: b,
+                StatusCode: f
+            }
+        }), "x", 0, a => ({
+            eventType: d.f.StudioStartAttempt,
+            context: c.f.Click,
+            additionalProperties: {
+                task: a.toLowerCase(),
+                referralUrl: document.referrer
+            }
+        }), "y", 0, (a, b, f, g, h) => ({
+            eventType: d.f.UpdateUniverseIconAndThumbnail,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: e.TranslationInformationTab,
+                UniverseId: null != a ? a : "",
+                Field: b,
+                LanguageCode: null != f ? f : "",
+                UserResponse: g,
+                StatusCode: h
+            }
+        }), "z", 0, (a, b, e, f) => ({
+            eventType: d.f.SwitchOffAutomaticTranslation,
+            context: c.f.Click,
+            additionalProperties: {
+                Source: a,
+                LanguageCode: e,
+                UniverseId: null != b ? b : "",
+                UserResponse: f
+            }
+        })], 413019)
+    }, 521811, a => {
+        var b, c = ((b = c || {}).Click = "click", b.Hover = "hover", b.Load = "load", b);
+        a.s(["f", 0, c])
+    }, 709337, a => {
+        var b = a.i(785517),
+            c = a.i(643766);
+        let d = (0, c.createContext)(null);
+        a.s(["e", 0, a => {
+            let {
+                children: e,
+                trackerClient: f
+            } = a, g = (0, c.useMemo)(() => ({
+                trackerClient: f
+            }), [f]);
+            return (0, b.jsx)(d.Provider, {
+                value: g,
+                children: e
+            })
+        }, "l", 0, function() {
+            let a = (0, c.useContext)(d);
+            if (null === a) throw Error("useEventTrackerProvider must be used within a EventTrackerProvider");
+            return a
+        }])
+    }, 877051, a => {
+        var b = a.i(785517),
+            c = a.i(79187),
+            d = a.i(148792),
+            e = a.i(402976),
+            f = a.i(8994),
+            g = a.i(811314),
+            h = a.i(433285),
+            i = a.i(870999),
+            j = a.i(446475),
+            k = a.i(47277),
+            l = a.i(775444),
+            m = a.i(215680),
+            n = a.i(828200),
+            o = a.i(67243);
+        let p = "https://www.".concat("roblox.com", "/info/terms"),
+            q = (0, o.f)()(() => ({
+                closeIcon: {
+                    position: "absolute",
+                    right: 8,
+                    top: 8
+                },
+                titleWrapper: {
+                    position: "relative"
+                }
+            }));
+        a.s(["f", 0, a => {
+            let {
+                open: o,
+                onClose: r
+            } = a, {
+                translate: s,
+                translateHTML: t
+            } = (0, c.A)(), {
+                classes: u
+            } = q();
+            return (0, b.jsxs)(d.f, {
+                open: o,
+                onClose: r,
+                maxWidth: "Medium",
+                children: [(0, b.jsxs)(e.f, {
+                    className: u.titleWrapper,
+                    children: [(0, b.jsx)(m.f, {
+                        className: u.closeIcon,
+                        color: "secondary",
+                        "aria-label": s("Action.Close"),
+                        onClick: r,
+                        size: "large",
+                        children: (0, b.jsx)(n.f, {})
+                    }), (0, b.jsxs)(i.f, {
+                        container: !0,
+                        alignItems: "center",
+                        gap: 2,
+                        children: [(0, b.jsx)(l.f, {
+                            color: "warning",
+                            fontSize: "large"
+                        }), (0, b.jsx)(k.f, {
+                            variant: "h4",
+                            children: s("Heading.ExperienceLocked")
+                        })]
                     })]
+                }), (0, b.jsx)(f.f, {
+                    children: (0, b.jsx)(k.f, {
+                        variant: "body1",
+                        component: "div",
+                        children: t("Description.ExperienceLockedTermsOfUse", [{
+                            opening: "linkStart",
+                            closing: "linkEnd",
+                            content: a => (0, b.jsx)(j.f, {
+                                href: p,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                children: a
+                            })
+                        }])
+                    })
+                }), (0, b.jsx)(g.f, {
+                    children: (0, b.jsx)(h.f, {
+                        variant: "contained",
+                        color: "primaryBrand",
+                        size: "large",
+                        onClick: r,
+                        children: s("Action.OK")
+                    })
                 })]
-            }), (0, t.jsx)(r.f, {
-                children: (0, t.jsx)(u.f, {
-                    variant: "body1",
-                    component: "div",
-                    children: w("Description.ExperienceLockedTermsOfUse", [{
-                        opening: "linkStart",
-                        closing: "linkEnd",
-                        content: e => (0, t.jsx)(l.f, {
-                            href: m,
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                            children: e
-                        })
-                    }])
-                })
-            }), (0, t.jsx)(o.f, {
-                children: (0, t.jsx)(s.f, {
-                    variant: "contained",
-                    color: "primaryBrand",
-                    size: "large",
-                    onClick: y,
-                    children: g("Action.OK")
-                })
-            })]
-        })
-    }])
-}, 893949, e => {
-    "use strict";
-    var t = e.i(785517),
-        n = e.i(643766),
-        i = e.i(209754),
-        a = e.i(79187),
-        r = e.i(921394),
-        o = e.i(581577),
-        s = e.i(814975),
-        c = e.i(639102),
-        l = e.i(413019),
-        u = e.i(709337),
-        p = e.i(877051),
-        d = e.i(392782),
-        h = e.i(991707);
-    async function v(e, t) {
-        var n;
-        let i = Number(e),
-            a = Number(t);
-        if (!Number.isFinite(i) || !Number.isFinite(a)) return !1;
-        let r = null == (n = (await d.f.getDetails([i])).data) ? void 0 : n[0],
-            o = null == r ? void 0 : r.rootPlaceId;
-        if (null == o) return !1;
-        let s = new Set([a, o]);
-        return (await Promise.all([...s].map(async e => {
-            var t;
-            return (null == (t = (await h.f.getPlaceSafetyStatusById(e)).placeSafetyStatus) ? void 0 : t.userPlayabilityRestrictions) !== "RestrictedForAll"
-        }))).every(Boolean)
-    }
-    var m = e.i(252842);
-    let {
-        getCurrentPlatform: f
-    } = m.E, y = {
-        light: "https://cdn.foundation.".concat("roblox.com", "/current/StudioLogo-Light.svg"),
-        dark: "https://cdn.foundation.".concat("roblox.com", "/current/StudioLogo-Dark.svg")
-    };
-    e.s(["L", 0, function(e) {
+            })
+        }])
+    }, 893949, a => {
+        var b = a.i(785517),
+            c = a.i(643766),
+            d = a.i(209754),
+            e = a.i(79187),
+            f = a.i(921394),
+            g = a.i(581577),
+            h = a.i(814975),
+            i = a.i(639102),
+            j = a.i(413019),
+            k = a.i(709337),
+            l = a.i(877051),
+            m = a.i(392782),
+            n = a.i(991707),
+            o = a.i(252842);
         let {
-            children: a
-        } = e, {
-            themeMode: s
-        } = (0, r.g)(), l = (0, n.useMemo)(() => (0, o.q)({
-            logoSrc: y[s],
-            target: "global",
-            environment: "production",
-            fetchers: {
-                userChannel: async () => (await c.s.getUserChannel(f() === m.o.macOS ? c.b.MacStudio : c.b.WindowsStudio)).channelName
-            },
-            errorHandler: e => (0, i.y)(e)
-        }), [s]);
-        return (0, t.jsx)(o.S, {
-            resources: l,
-            children: a
-        })
-    }, "U", 0, (e, i) => {
-        let {
-            user: r
-        } = (0, s.f)(), {
-            locale: c
-        } = (0, a.z)(), {
-            translate: d
-        } = (0, a.A)(), {
-            trackerClient: h
-        } = (0, u.l)(), m = null == i ? void 0 : i.onDialogClose, y = {
-            "Action.DownloadStudio": d("Action.DownloadStudio"),
-            "Message.CheckingStudio": d("Message.CheckingStudio"),
-            "Message.OpenStudioError": d("Message.OpenStudioError"),
-            "Message.StartYourCreation": d("Message.StartYourCreation")
-        }, {
-            isCompatible: g,
-            open: w,
-            dialog: S,
-            getStudioDownloadUrlAsync: b
-        } = (0, o.T)(null != e ? e : y, {
-            startAttempt: e => h.sendEvent((0, l.x)(e.task)),
-            startSuccess: (e, t) => h.sendEvent((0, l.c)(e.task, null == t ? void 0 : t.hasAuthCode, null == t ? void 0 : t.authCodeHash)),
-            download: (e, t) => {
-                (null == t ? void 0 : t.getDownloadCode) ? t.getDownloadCode().then(e => {
-                    void 0 !== e ? h.sendEvent((0, l.V)(e)) : h.sendEvent((0, l.V)())
-                }).catch(() => {
-                    h.sendEvent((0, l.V)())
-                }): h.sendEvent((0, l.V)())
-            },
-            close: () => null == m ? void 0 : m()
-        }), [N, C] = (0, n.useState)(!1), T = (0, n.useCallback)(() => {
-            C(!1), null == m || m()
-        }, [m]), A = (0, n.useCallback)((e, t) => w(e, t), [w]);
-        return {
-            isCompatible: g,
-            open: (0, n.useCallback)(e => {
-                let t = {
-                    userId: null == r ? void 0 : r.id,
-                    locale: null != c ? c : a.v.English,
-                    protocolScheme: (f(), "roblox-studio"),
-                    distributorType: "Global"
-                };
-                (async () => {
-                    if (e.task === o.e.EditPlace || e.task === o.e.EditPlaceRevision) try {
-                        if (!await v(e.universeId, e.placeId)) return void C(!0)
-                    } catch (e) {}
-                    A(e, t)
-                })().catch(() => {})
-            }, [null == r ? void 0 : r.id, c, A]),
-            dialog: (0, t.jsxs)(t.Fragment, {
-                children: [S, (0, t.jsx)(p.f, {
-                    open: N,
-                    onClose: T
-                })]
-            }),
-            getStudioDownloadUrlAsync: b
-        }
-    }], 893949)
-}]);
+            getCurrentPlatform: p
+        } = o.E, q = {
+            light: "https://cdn.foundation.".concat("roblox.com", "/current/StudioLogo-Light.svg"),
+            dark: "https://cdn.foundation.".concat("roblox.com", "/current/StudioLogo-Dark.svg")
+        };
+        a.s(["L", 0, function(a) {
+            let {
+                children: e
+            } = a, {
+                themeMode: h
+            } = (0, f.g)(), j = (0, c.useMemo)(() => (0, g.q)({
+                logoSrc: q[h],
+                target: "global",
+                environment: "production",
+                fetchers: {
+                    userChannel: async () => (await i.s.getUserChannel(p() === o.o.macOS ? i.b.MacStudio : i.b.WindowsStudio)).channelName
+                },
+                errorHandler: a => (0, d.y)(a)
+            }), [h]);
+            return (0, b.jsx)(g.S, {
+                resources: j,
+                children: e
+            })
+        }, "U", 0, (a, d) => {
+            let {
+                user: f
+            } = (0, h.f)(), {
+                locale: i
+            } = (0, e.z)(), {
+                translate: o
+            } = (0, e.A)(), {
+                trackerClient: q
+            } = (0, k.l)(), r = null == d ? void 0 : d.onDialogClose, s = {
+                "Action.DownloadStudio": o("Action.DownloadStudio"),
+                "Message.CheckingStudio": o("Message.CheckingStudio"),
+                "Message.OpenStudioError": o("Message.OpenStudioError"),
+                "Message.StartYourCreation": o("Message.StartYourCreation")
+            }, {
+                isCompatible: t,
+                open: u,
+                dialog: v,
+                getStudioDownloadUrlAsync: w
+            } = (0, g.T)(null != a ? a : s, {
+                startAttempt: a => q.sendEvent((0, j.x)(a.task)),
+                startSuccess: (a, b) => q.sendEvent((0, j.c)(a.task, null == b ? void 0 : b.hasAuthCode, null == b ? void 0 : b.authCodeHash)),
+                download: (a, b) => {
+                    (null == b ? void 0 : b.getDownloadCode) ? b.getDownloadCode().then(a => {
+                        void 0 !== a ? q.sendEvent((0, j.V)(a)) : q.sendEvent((0, j.V)())
+                    }).catch(() => {
+                        q.sendEvent((0, j.V)())
+                    }): q.sendEvent((0, j.V)())
+                },
+                close: () => null == r ? void 0 : r()
+            }), [x, y] = (0, c.useState)(!1), z = (0, c.useCallback)(() => {
+                y(!1), null == r || r()
+            }, [r]), A = (0, c.useCallback)((a, b) => u(a, b), [u]);
+            return {
+                isCompatible: t,
+                open: (0, c.useCallback)(a => {
+                    let b = {
+                        userId: null == f ? void 0 : f.id,
+                        locale: null != i ? i : e.v.English,
+                        protocolScheme: (p(), "roblox-studio"),
+                        distributorType: "Global"
+                    };
+                    (async () => {
+                        if (a.task === g.e.EditPlace || a.task === g.e.EditPlaceRevision) try {
+                            if (!await async function(a, b) {
+                                    var c;
+                                    let d = Number(a),
+                                        e = Number(b);
+                                    if (!Number.isFinite(d) || !Number.isFinite(e)) return !1;
+                                    let f = null == (c = (await m.f.getDetails([d])).data) ? void 0 : c[0],
+                                        g = null == f ? void 0 : f.rootPlaceId;
+                                    if (null == g) return !1;
+                                    let h = new Set([e, g]);
+                                    return (await Promise.all([...h].map(async a => {
+                                        var b;
+                                        return (null == (b = (await n.f.getPlaceSafetyStatusById(a)).placeSafetyStatus) ? void 0 : b.userPlayabilityRestrictions) !== "RestrictedForAll"
+                                    }))).every(Boolean)
+                                }(a.universeId, a.placeId)) return void y(!0)
+                        } catch (a) {}
+                        A(a, b)
+                    })().catch(() => {})
+                }, [null == f ? void 0 : f.id, i, A]),
+                dialog: (0, b.jsxs)(b.Fragment, {
+                    children: [v, (0, b.jsx)(l.f, {
+                        open: x,
+                        onClose: z
+                    })]
+                }),
+                getStudioDownloadUrlAsync: w
+            }
+        }], 893949)
+    }]);
+})()
 
-//# debugId=6d64c517-4334-76f6-dd12-237ea0def852
-//# sourceMappingURL=141gs-lwi8ui0.js.map
+//# debugId=2aaaeb37-ac87-d57b-bb03-acd33b0d43b4
+//# sourceMappingURL=2_bzqtrkf6-nl.js.map
