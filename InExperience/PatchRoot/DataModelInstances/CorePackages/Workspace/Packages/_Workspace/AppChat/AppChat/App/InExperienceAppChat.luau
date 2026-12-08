@@ -116,7 +116,7 @@ function InExperienceAppChat()
 			else
 				UseDispatchResult(SetAppLoadedModule(true))
 			end
-			UseDispatchResult(GetAllFriendsAsyncModule())
+			UseDispatchResult(GetAllFriendsAsyncModule(true))
 			
 			if PartyPageCarouselExperimentation.getPartyPageCarouselEnabled() then
 				UseDispatchResult(GetLocalUserFriendsCountModule())

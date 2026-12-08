@@ -36,14 +36,13 @@ local FFlagLuaAppLaunchWhenLoadingForce = require(Parent.SharedFlags).FFlagLuaAp
 local FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP = require(Parent.SharedFlags).FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP
 local FIntLuaAppPlayButtonSecondaryButtonGap = require(Parent.SharedFlags).FIntLuaAppPlayButtonSecondaryButtonGap
 local FFlagLuaAppPlayButtonPrivatePT = require(Parent.SharedFlags).FFlagLuaAppPlayButtonPrivatePT
-local FFlagLuaAppPlayButtonShowedMaturityRating = require(Parent.SharedFlags).FFlagLuaAppPlayButtonShowedMaturityRating
 local FStringR20UniverseIdModule = require(GamePlayButton.Flags.FStringR20UniverseId)
 local UsePlayOnReleaseAfterUnmountModule = require(script.Parent.usePlayOnReleaseAfterUnmount)
 
-local function v34() end
+local function v33() end
 
 return ReactModule.memo(function(Frame: Frame)
-	-- upvalues: ReactModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseSelectorFunction (copy), GamesProductInfoReducer (copy), TutilsModule (copy), FFlagLuaAppPlayButtonLoadingDurationTelemetry (copy), UseBreakpointXOrSmallerFunction (copy), ResponsiveModule (copy), UsePlayButtonStateModule (copy), FFlagEnableGameJoinEarlyAccess (copy), PlayButtonStatesModule (copy), UseEarlyAccessCaptionModule (copy), FFlagLuaAppLaunchWhenLoadingForce (copy), FFlagLuaAppLaunchWhenLoadingEdp (copy), UseOnPlayButtonCallbackModule (copy), LuaAppFixPlayButtonDefaultLaunchSource (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy), FFlagLuaAppUnifiedPlayButtonSquadMenuDirection (copy), MenuDirection (copy), UseOnPlaySquadButtonCallbackModule (copy), FFlagLuaAppPlayButtonLaunchOnReleaseAfterUnmountForce (copy), UsePlayOnReleaseAfterUnmountModule (copy), UseLocalizationFunction (copy), FFlagLuaAppUpdatePlayButtonText (copy), FFlagLuaAppPlayButtonPrivatePT (copy), FFlagLuaAppUnifyPlayButtonAllSurfacesIxp (copy), UseUserExperimentFunction (copy), AppUserLayers (copy), FFlagLuaAppLogExposurePlayButtonUX (copy), IXPService (copy), UseTokensFunction (copy), FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP (copy), FIntLuaAppPlayButtonSecondaryButtonGap (copy), LegacyPlayButtonModule (copy), GetFFlagIsSquadEnabledFunction (copy), v34 (copy), FStringR20UniverseIdModule (copy), LuaAppHidePlayButtonOptionalTextForDualButtons (copy), PlayButtonGroupViewModule (copy)
+	-- upvalues: ReactModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseSelectorFunction (copy), GamesProductInfoReducer (copy), TutilsModule (copy), FFlagLuaAppPlayButtonLoadingDurationTelemetry (copy), UseBreakpointXOrSmallerFunction (copy), ResponsiveModule (copy), UsePlayButtonStateModule (copy), FFlagEnableGameJoinEarlyAccess (copy), PlayButtonStatesModule (copy), UseEarlyAccessCaptionModule (copy), FFlagLuaAppLaunchWhenLoadingForce (copy), FFlagLuaAppLaunchWhenLoadingEdp (copy), UseOnPlayButtonCallbackModule (copy), LuaAppFixPlayButtonDefaultLaunchSource (copy), FFlagLuaAppUnifiedPlayButtonSquadMenuDirection (copy), MenuDirection (copy), UseOnPlaySquadButtonCallbackModule (copy), FFlagLuaAppPlayButtonLaunchOnReleaseAfterUnmountForce (copy), UsePlayOnReleaseAfterUnmountModule (copy), UseLocalizationFunction (copy), FFlagLuaAppUpdatePlayButtonText (copy), FFlagLuaAppPlayButtonPrivatePT (copy), FFlagLuaAppUnifyPlayButtonAllSurfacesIxp (copy), UseUserExperimentFunction (copy), AppUserLayers (copy), FFlagLuaAppLogExposurePlayButtonUX (copy), IXPService (copy), UseTokensFunction (copy), FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP (copy), FIntLuaAppPlayButtonSecondaryButtonGap (copy), LegacyPlayButtonModule (copy), GetFFlagIsSquadEnabledFunction (copy), v33 (copy), FStringR20UniverseIdModule (copy), LuaAppHidePlayButtonOptionalTextForDualButtons (copy), PlayButtonGroupViewModule (copy)
 	local UseRefResult = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy)
@@ -85,7 +84,7 @@ return ReactModule.memo(function(Frame: Frame)
 		IsIsPendingUnlock = if EarlyAccess then EarlyAccess.isPendingUnlock == true else false
 	end
 	local FFlagLuaAppLaunchWhenLoadingForce1 = FFlagLuaAppLaunchWhenLoadingForce or FFlagLuaAppLaunchWhenLoadingEdp and Frame.launchWhenLoading == true
-	local UseOnPlayButtonCallbackModuleResult = UseOnPlayButtonCallbackModule(Frame.universeId, Frame.referralSource, if FFlagLuaAppPlayButtonLoadingDurationTelemetry then EventContext else Frame.eventContext or "PlayButton", nil, Frame.launchSource or (if LuaAppFixPlayButtonDefaultLaunchSource then "UnknownLaunchSource" else "LuaGameCard"), Frame.experienceJoinData, Frame.placeId, if FFlagLuaAppLaunchWhenLoadingEdp or FFlagLuaAppLaunchWhenLoadingForce then Frame.launchWhenLoading else nil, if FFlagLuaAppPlayButtonShowedMaturityRating then Frame.hasShownCompleteIarcRating else nil)
+	local UseOnPlayButtonCallbackModuleResult = UseOnPlayButtonCallbackModule(Frame.universeId, Frame.referralSource, if FFlagLuaAppPlayButtonLoadingDurationTelemetry then EventContext else Frame.eventContext or "PlayButton", nil, Frame.launchSource or (if LuaAppFixPlayButtonDefaultLaunchSource then "UnknownLaunchSource" else "LuaGameCard"), Frame.experienceJoinData, Frame.placeId, if FFlagLuaAppLaunchWhenLoadingEdp or FFlagLuaAppLaunchWhenLoadingForce then Frame.launchWhenLoading else nil)
 	local SquadButtonMenuDirection = if FFlagLuaAppUnifiedPlayButtonSquadMenuDirection and Frame.squadButtonMenuDirection ~= nil then Frame.squadButtonMenuDirection else MenuDirection.Up
 	local UseOnPlaySquadButtonCallbackModuleResult = UseOnPlaySquadButtonCallbackModule(SquadButtonMenuDirection, PlayButtonState, Frame.referralSource, Frame.universeId)
 	local FFlagLuaAppPlayButtonLaunchOnReleaseAfterUnmountForce1 = FFlagLuaAppPlayButtonLaunchOnReleaseAfterUnmountForce or Frame.launchOnReleaseAfterUnmount == true
@@ -256,7 +255,7 @@ return ReactModule.memo(function(Frame: Frame)
 				playButtonState = SecondaryPlayButtonState,
 				price = Price,
 				localizedFiatPrice = LocalizedFiatPrice,
-				onPlayButtonActivated = UseResult2 or v34,
+				onPlayButtonActivated = UseResult2 or v33,
 				onPlaySquadButtonActivated = if GetFFlagIsSquadEnabledFunction() then UseResult3 else nil,
 				testId = if Frame.testId then `{Frame.testId}--secondary` else nil
 			})

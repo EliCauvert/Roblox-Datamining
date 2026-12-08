@@ -14,6 +14,7 @@ local BuildShopDataFromWidgetsModule = require(script.Parent.buildShopDataFromWi
 local ShopDebugLoggerModule = require(InExperienceShop.Internal.ShopDebugLogger)
 local FFlagUseShopRequestImplModule = require(InExperienceShop.Flags.FFlagUseShopRequestImpl)
 local FIntExperienceShopWidgetRequestPriorityModule = require(InExperienceShop.Flags.FIntExperienceShopWidgetRequestPriority)
+local FFlagSkipShopWidgetsCallInUnpublishedStudioModule = require(InExperienceShop.Flags.FFlagSkipShopWidgetsCallInUnpublishedStudio)
 local ROBUXCATEGORYNAME = require(InExperienceShop.Constants).ROBUX_CATEGORY_NAME
 local Text = Url.APIS_URL .. "marketplace-widgets/v1/widgets/robux-widget"
 local config = { categories = {}, sections = {}, failedItems = {} }
@@ -138,8 +139,8 @@ local function fetchViaRequestImpl(RequestId)
 end
 
 local function fetchRobuxWidget(RequestId)
-	-- upvalues: RunService (copy), ShopDebugLoggerModule (copy), PromiseModule (copy), FFlagUseShopRequestImplModule (copy), fetchViaRequestImpl (copy), fetchViaGetAsyncFullUrl (copy)
-	if RunService:IsStudio() and game.GameId == 0 then
+	-- upvalues: FFlagSkipShopWidgetsCallInUnpublishedStudioModule (copy), RunService (copy), ShopDebugLoggerModule (copy), PromiseModule (copy), FFlagUseShopRequestImplModule (copy), fetchViaRequestImpl (copy), fetchViaGetAsyncFullUrl (copy)
+	if FFlagSkipShopWidgetsCallInUnpublishedStudioModule and RunService:IsStudio() and game.GameId == 0 then
 		ShopDebugLoggerModule.logLazy(function(): string
 			-- upvalues: RequestId (copy)
 			return "fetchRobuxWidgetsAfterPurchase: skipped unpublished Studio requestId=" .. RequestId

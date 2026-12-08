@@ -9,9 +9,5 @@ return {
 	getDevices = function()
 		-- upvalues: InputDebugService (copy)
 		return InputDebugService:GetDevices()
-	end,
-	getStates = function()
-		-- upvalues: InputDebugService (copy)
-		return InputDebugService:GetDeviceStates()
 	end
 }

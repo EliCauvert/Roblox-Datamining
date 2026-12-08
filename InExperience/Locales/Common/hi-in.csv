@@ -4268,6 +4268,23 @@ Feature.Moments.Label.VoiceTimeoutBody,वॉइसओवर जेनरेश�
 Feature.Moments.Label.VoiceTooManyNumbersError,स्क्रिप्ट में बहुत ज़्यादा नंबर हैं
 Feature.Moments.Label.WriteComment,कमेंट लिखें
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,नज़दीक
+Feature.Moments.Reframe.Distance.Far,दूर
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,उलटी दिशा में चलाएँ
+Feature.Moments.Reframe.Editor.Section.Adjust,कैमरे में एडजस्टमेंट
+Feature.Moments.Reframe.Editor.Section.Camera,कोई कैमरा चुनें
+Feature.Moments.Reframe.Editor.Section.Distance,दूरी
+Feature.Moments.Reframe.Editor.Section.Frame,क्रॉप करें
+Feature.Moments.Reframe.Editor.Title,रीफ़्रेम करें
+Feature.Moments.Reframe.Preset.Above,ऊपर से
+Feature.Moments.Reframe.Preset.Action,ऐक्शन शॉट
+Feature.Moments.Reframe.Preset.Drone,ड्रोन से
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,सामने से
+Feature.Moments.Reframe.Preset.Orbit,चक्कर लगाना
+Feature.Moments.Reframe.Preset.YourCamera,आपका कैमरा
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,कमेंट्स
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ कमेंट्स
 Feature.Moments.Title.CommentsWithCount,{count} कमेंट्स
@@ -4460,7 +4477,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,नाम अपडेट किया गया.
-Feature.Profile.Heading.Bio,बायो
 Feature.Profile.Heading.DisplayName,डिसप्ले नाम
 Feature.Profile.Heading.DisplayNameUpdated,डिसप्ले नाम अपडेट किया गया
 Feature.Profile.Heading.EditAgedUpDisplayName,नाम एडिट करें

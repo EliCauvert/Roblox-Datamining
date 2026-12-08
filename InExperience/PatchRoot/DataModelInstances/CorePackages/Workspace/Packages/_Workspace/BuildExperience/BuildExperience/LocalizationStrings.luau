@@ -236,7 +236,6 @@ return {
 	AGENT_GAME_PASS_ACTIVATE = "Feature.Build.Description.ActivateGamePass",
 	AGENT_GAME_PASS_CREATE = "Feature.Build.Description.CreateGamePass",
 	AGENT_GAME_PASS_DEACTIVATE = "Feature.Build.Description.DeactivateGamePass",
-	AGENT_GAME_PASS_REMOVE_FROM_INVENTORY = "Feature.Build.Description.RemoveGamePassFromInventory",
 	AGENT_GAME_PASS_TITLE = "Feature.Build.Title.GamePass",
 	AGENT_GAME_PASS_UPDATE = "Feature.Build.Description.UpdateGamePass",
 	AGENT_MONETIZATION_CREATE_TITLE = "Feature.Build.Label.MonetizationCreateTitle",

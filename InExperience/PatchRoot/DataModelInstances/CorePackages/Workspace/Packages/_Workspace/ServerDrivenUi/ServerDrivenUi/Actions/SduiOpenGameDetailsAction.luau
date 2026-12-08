@@ -14,6 +14,7 @@ local SduiErrors = SduiCoreSystemModule.SduiErrors
 local FilterAndStringifyAnalyticsDataModule = require(ServerDrivenUi.Analytics.filterAndStringifyAnalyticsData)
 local FFlagEnableExperienceDetailsBottomSheet = require(Parent.SharedFlags).FFlagEnableExperienceDetailsBottomSheet
 local FFlagLuaAppEdpBottomSheetPeekViewEvents = require(Parent.SharedFlags).FFlagLuaAppEdpBottomSheetPeekViewEvents
+local FFlagLuaAppSduiEdpEnabled = require(Parent.SharedFlags).FFlagLuaAppSduiEdpEnabled
 local FFlagLuaAppSduiPassSortSubId = require(Parent.SharedFlags).FFlagLuaAppSduiPassSortSubId
 local FFlagSduiFixSearchTelemetry = require(Parent.SharedFlags).FFlagSduiFixSearchTelemetry
 local FFlagLuaAppSduiSponsoredTwoByOneTile = require(Parent.SharedFlags).FFlagLuaAppSduiSponsoredTwoByOneTile
@@ -21,7 +22,7 @@ local FFlagSduiForwardAnalyticsDataToGameClick = require(Parent.SharedFlags).FFl
 local t = {}
 
 return function(p1, p2, p3)
-	-- upvalues: SduiErrors (copy), GetInputModeStoreFunction (copy), t (copy), FindAnalyticsFieldInAncestorsFunction (copy), IntervalPerformanceTracker (copy), FFlagSduiFixSearchTelemetry (copy), SduiParsers (copy), FFlagLuaAppSduiSponsoredTwoByOneTile (copy), CryoModule (copy), SponsoredGamesRecordClickFunction (copy), CalculateRowPositionFieldsFunction (copy), FFlagLuaAppSduiPassSortSubId (copy), FFlagSduiForwardAnalyticsDataToGameClick (copy), FilterAndStringifyAnalyticsDataModule (copy), OpenGameDetailsFunction (copy), FFlagLuaAppEdpBottomSheetPeekViewEvents (copy), FFlagEnableExperienceDetailsBottomSheet (copy), AppPage (copy)
+	-- upvalues: SduiErrors (copy), GetInputModeStoreFunction (copy), t (copy), FindAnalyticsFieldInAncestorsFunction (copy), IntervalPerformanceTracker (copy), FFlagSduiFixSearchTelemetry (copy), SduiParsers (copy), FFlagLuaAppSduiSponsoredTwoByOneTile (copy), CryoModule (copy), SponsoredGamesRecordClickFunction (copy), CalculateRowPositionFieldsFunction (copy), FFlagLuaAppSduiPassSortSubId (copy), FFlagSduiForwardAnalyticsDataToGameClick (copy), FilterAndStringifyAnalyticsDataModule (copy), OpenGameDetailsFunction (copy), FFlagLuaAppEdpBottomSheetPeekViewEvents (copy), FFlagEnableExperienceDetailsBottomSheet (copy), AppPage (copy), FFlagLuaAppSduiEdpEnabled (copy)
 	p3.dependencies.logger.reportCounter(SduiErrors.SduiCounterName.OpenGameDetailsAction, {
 		name = GetInputModeStoreFunction(false).getLastInputType(false)
 	}, true)
@@ -91,7 +92,7 @@ return function(p1, p2, p3)
 		placeIdOverride = if FFlagLuaAppSduiSponsoredTwoByOneTile and PlaceIdOverride then PlaceIdOverride else nil,
 		experienceJoinData = if FFlagLuaAppSduiSponsoredTwoByOneTile and JoinResult then JoinResult else nil,
 		mountAsFullView = if FFlagLuaAppEdpBottomSheetPeekViewEvents then nil elseif FFlagEnableExperienceDetailsBottomSheet then p3.appPage == AppPage.GameDetail else nil
-	}, Dependencies.networking))
+	}, if FFlagLuaAppSduiEdpEnabled then Dependencies.networking else nil))
 	p3.dependencies.logger.reportCounter(SduiErrors.SduiCounterName.OpenGameDetailsActionFinish, {
 		name = GetInputModeStoreFunction(false).getLastInputType(false)
 	}, true)

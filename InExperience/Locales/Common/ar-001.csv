@@ -1744,7 +1744,6 @@ Feature.Avatar.Label.HeadSize,حجم الرأس
 Feature.Avatar.Label.Heads,رؤوس
 Feature.Avatar.Label.Idle,سكون
 Feature.Avatar.Label.IdleAnimations,هيئة سكون
-Feature.Avatar.Label.InspiredByRecentPurchases,مستوحاة من مشترياتك الأخيرة
 Feature.Avatar.Label.Jacket,جاكيت
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,
@@ -4222,6 +4221,23 @@ Feature.Moments.Label.VoiceTimeoutBody,انتهت المدة لإنشاء الت
 Feature.Moments.Label.VoiceTooManyNumbersError,يحتوي النص البرمجي على عدد كبير جدًا من الأرقام
 Feature.Moments.Label.WriteComment,اكتب تعليقًا
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,قريب
+Feature.Moments.Reframe.Distance.Far,بعيد
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,عكس الاتجاه
+Feature.Moments.Reframe.Editor.Section.Adjust,ضبط الكاميرا
+Feature.Moments.Reframe.Editor.Section.Camera,اختر كاميرا
+Feature.Moments.Reframe.Editor.Section.Distance,المسافة
+Feature.Moments.Reframe.Editor.Section.Frame,اقتصاص
+Feature.Moments.Reframe.Editor.Title,إعادة التأطير
+Feature.Moments.Reframe.Preset.Above,من الأعلى
+Feature.Moments.Reframe.Preset.Action,لقطة أكشن
+Feature.Moments.Reframe.Preset.Drone,درون
+Feature.Moments.Reframe.Preset.Follow,تتبُّع
+Feature.Moments.Reframe.Preset.Front,من الأمام
+Feature.Moments.Reframe.Preset.Orbit,دوران
+Feature.Moments.Reframe.Preset.YourCamera,كاميرتك
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,التعليقات
 Feature.Moments.Title.CommentsWithCappedCount,{count} فأكثر من التعليقات
 Feature.Moments.Title.CommentsWithCount,{count} من التعليقات
@@ -4414,7 +4430,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,تم تحديث الاسم.
-Feature.Profile.Heading.Bio,السيرة الذاتية
 Feature.Profile.Heading.DisplayName,اسم العرض
 Feature.Profile.Heading.DisplayNameUpdated,تم تحديث اسم العرض
 Feature.Profile.Heading.EditAgedUpDisplayName,تحرير الاسم

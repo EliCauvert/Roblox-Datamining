@@ -1,19 +1,22 @@
 ﻿local Parent = script.Parent.Parent.Parent.Parent
+local Parent1 = Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
+local NetworkingFriends = DependenciesModule.NetworkingFriends
 local _ = require(Parent.Common.LocalTypes)
 local NetworkingContacts = DependenciesModule.NetworkingContacts
 local RoduxContacts = DependenciesModule.RoduxContacts
 local Promise = DependenciesModule.Promise
 local Llama = DependenciesModule.llama
+local FFlagMigrateFriendshipStatusesRemainingActions = require(Parent1.SharedFlags).FFlagMigrateFriendshipStatusesRemainingActions
 local FriendsStoreChallengeNetworkModule = require(Parent.Networking.friendsStoreChallengeNetwork)
-local GetResult = require(Parent.Parent.DataHydration).Friends.FriendsStore.get()
+local GetResult = require(Parent1.DataHydration).Friends.FriendsStore.get()
 
 return function(Callback)
-	-- upvalues: GetResult (copy), FriendsStoreChallengeNetworkModule (copy), NetworkingContacts (copy), Llama (copy), Promise (copy), RoduxContacts (copy)
+	-- upvalues: FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), FriendsStoreChallengeNetworkModule (copy), NetworkingFriends (copy), NetworkingContacts (copy), Llama (copy), Promise (copy), RoduxContacts (copy)
 	return {
 		requestFriendship = function(p1)
-			-- upvalues: GetResult (upval), FriendsStoreChallengeNetworkModule (upval)
-			return GetResult.RequestFriendship(p1.contactId, nil, { isContact = true }, FriendsStoreChallengeNetworkModule)
+			-- upvalues: FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), FriendsStoreChallengeNetworkModule (upval), Callback (copy), NetworkingFriends (upval)
+			return if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.RequestFriendship(p1.contactId, nil, { isContact = true }, FriendsStoreChallengeNetworkModule) else Callback(NetworkingFriends.RequestFriendshipFromContactId.API(p1))
 		end,
 		findContacts = function()
 			-- upvalues: Callback (copy), NetworkingContacts (upval)

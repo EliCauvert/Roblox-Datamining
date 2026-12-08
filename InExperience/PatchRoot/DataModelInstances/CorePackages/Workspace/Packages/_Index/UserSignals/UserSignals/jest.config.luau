@@ -2,7 +2,6 @@
 
 return {
 	displayName = "UserSignals",
-	mockDataModel = true,
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.LogHandler,
 		JestConfigsModule.setupFiles.UIBloxInitializer,

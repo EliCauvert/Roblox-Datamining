@@ -10,6 +10,7 @@ local Constants = ChatLineReportingModule.Constants
 local UseInExperienceLocalizationFunction = require(Parent.ChatUIPrimitives).Hooks.useInExperienceLocalization
 local UseDismissOnEscapeOrMenuFunction = require(Parent.ChatUIPrimitives).Hooks.useDismissOnEscapeOrMenu
 local ReportMenuFocusRootModule = require(script.Parent.ReportMenuFocusRoot)
+local FFlagExpChatTextChannelWindowFocusNavModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowFocusNav)
 local config = {
 	SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
@@ -112,7 +113,7 @@ local function TopBannerFocusNav(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseInExperienceLocalizationFunction (copy), ReactModule (copy), UseEventConnectionFunction (copy), GuiService (copy), ChatLineReportRoot (copy), mapMessagesForReport (copy), IconName (copy), TopBannerFocusNav (copy)
+	-- upvalues: UseInExperienceLocalizationFunction (copy), ReactModule (copy), UseEventConnectionFunction (copy), GuiService (copy), ChatLineReportRoot (copy), mapMessagesForReport (copy), IconName (copy), FFlagExpChatTextChannelWindowFocusNavModule (copy), TopBannerFocusNav (copy), TopBannerView (copy)
 	local UseInExperienceLocalizationResult = UseInExperienceLocalizationFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	UseEventConnectionFunction(GuiService:GetPropertyChangedSignal("MenuIsOpen"), function()
@@ -123,37 +124,47 @@ return ReactModule.memo(function(p1)
 	end)
 	local FeatureReportAbuseActionEnterChatLineReporting = UseInExperienceLocalizationResult("Feature.ReportAbuse.Action.EnterChatLineReporting")
 	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy), UseStateResult (copy)
+		UseStateResult2(not UseStateResult)
+	end, { UseStateResult })
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy)
+		UseStateResult2(false)
+	end, {})
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), ChatLineReportRoot (upval), mapMessagesForReport (upval), UseStateResult2 (copy)
 		ChatLineReportRoot.initialize((mapMessagesForReport(if p1.messagesSignal then p1.messagesSignal(false) else {}, p1.targetChannel)))
 		UseStateResult2(false)
 	end, { p1.messagesSignal, p1.targetChannel })
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: IconName (upval), FeatureReportAbuseActionEnterChatLineReporting (copy), UseResult2 (copy)
+		return {
+			{
+				id = "report",
+				icon = IconName.SpeechBubbleExclamation,
+				text = FeatureReportAbuseActionEnterChatLineReporting,
+				onActivated = UseResult2
+			}
+		}
+	end, {
+		FeatureReportAbuseActionEnterChatLineReporting,
+		UseResult2
+	})
 	
-	return ReactModule.createElement(TopBannerFocusNav, {
+	return if FFlagExpChatTextChannelWindowFocusNavModule then ReactModule.createElement(TopBannerFocusNav, {
 		ZIndex = p1.ZIndex,
 		isOpen = UseStateResult,
-		items = ReactModule.useMemo(function()
-			-- upvalues: IconName (upval), FeatureReportAbuseActionEnterChatLineReporting (copy), UseResult (copy)
-			return {
-				{
-					id = "report",
-					icon = IconName.SpeechBubbleExclamation,
-					text = FeatureReportAbuseActionEnterChatLineReporting,
-					onActivated = UseResult
-				}
-			}
-		end, {
-			FeatureReportAbuseActionEnterChatLineReporting,
-			UseResult
-		}),
-		onTriggerActivated = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2 (copy), UseStateResult (copy)
-			UseStateResult2(not UseStateResult)
-		end, { UseStateResult }),
-		onPressedOutside = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2 (copy)
-			UseStateResult2(false)
-		end, {}),
+		items = UseMemoResult,
+		onTriggerActivated = UseResult,
+		onPressedOutside = UseResult1,
 		focusNavEnabled = p1.focusNavEnabled,
 		onOpenChanged = p1.onOpenChanged
+	}) else ReactModule.createElement(TopBannerView, {
+		ZIndex = p1.ZIndex,
+		isOpen = UseStateResult,
+		items = UseMemoResult,
+		onTriggerActivated = UseResult,
+		onPressedOutside = UseResult1,
+		focusNavEnabled = p1.focusNavEnabled
 	})
 end)

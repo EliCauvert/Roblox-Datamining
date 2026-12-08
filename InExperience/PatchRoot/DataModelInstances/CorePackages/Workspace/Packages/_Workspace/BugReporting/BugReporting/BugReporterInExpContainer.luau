@@ -11,7 +11,6 @@ local BugReporterCounterName = require(script.Parent.BugReporterTypes).BugReport
 local PostBugReportApiModule = require(script.Parent.api.postBugReportApi)
 local SharedConstantsModule = require(script.Parent.SharedConstants)
 local DependenciesModule = require(script.Parent.dependencies)
-local BugReportOmitDeviceLogUserId = game:DefineFastFlag("BugReportOmitDeviceLogUserId", false)
 local GuiService = DependenciesModule.guiService
 local RunService = DependenciesModule.runService
 local UserInputService = DependenciesModule.userInputService
@@ -26,10 +25,10 @@ local function _(p1, UserId)
 end
 
 local _ = function(p1, UserId, p2, p3)
-	-- upvalues: BugReportOmitDeviceLogUserId (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy)
+	-- upvalues: ReportDeviceLogsFunction (copy), MutedErrorFunction (copy)
 	local Success, Result = pcall(function()
-		-- upvalues: BugReportOmitDeviceLogUserId (upval), ReportDeviceLogsFunction (upval), p1 (copy), UserId (copy), p2 (copy), p3 (copy)
-		return (if BugReportOmitDeviceLogUserId then ReportDeviceLogsFunction(p1, UserId, p2, p3, { omitUserId = true }) else ReportDeviceLogsFunction(p1, UserId, p2, p3)).url
+		-- upvalues: ReportDeviceLogsFunction (upval), p1 (copy), UserId (copy), p2 (copy), p3 (copy)
+		return ReportDeviceLogsFunction(p1, UserId, p2, p3).url
 	end)
 	
 	if not Success then
@@ -39,7 +38,7 @@ local _ = function(p1, UserId, p2, p3)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), DependenciesModule (copy), AppCommonLibModule (copy), BugReporterCounterName (copy), ScreenshotManager (copy), SharedConstantsModule (copy), BugReportOmitDeviceLogUserId (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy), PostBugReportApiModule (copy), DashModule (copy), BugReporterInExpBackdropModule (copy), BugReporterModalContainerModule (copy), GuiService (copy), RunService (copy), UserInputService (copy)
+	-- upvalues: ReactModule (copy), DependenciesModule (copy), AppCommonLibModule (copy), BugReporterCounterName (copy), ScreenshotManager (copy), SharedConstantsModule (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy), PostBugReportApiModule (copy), DashModule (copy), BugReporterInExpBackdropModule (copy), BugReporterModalContainerModule (copy), GuiService (copy), RunService (copy), UserInputService (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local OnCloseFunction = p1.onClose
 	ReactModule.useEffect(function()
@@ -74,7 +73,7 @@ return function(p1)
 	end, {})
 	local OnReportCompleteFunction = p1.onReportComplete
 	local UseResult = ReactModule.useCallback(function(p2, p3)
-		-- upvalues: DependenciesModule (upval), BugReportOmitDeviceLogUserId (upval), ReportDeviceLogsFunction (upval), MutedErrorFunction (upval), BugReporterCounterName (upval), PostBugReportApiModule (upval), DashModule (upval), OnReportCompleteFunction (copy)
+		-- upvalues: DependenciesModule (upval), ReportDeviceLogsFunction (upval), MutedErrorFunction (upval), BugReporterCounterName (upval), PostBugReportApiModule (upval), DashModule (upval), OnReportCompleteFunction (copy)
 		local LocalPlayer = DependenciesModule.localPlayer
 		local UserId = LocalPlayer and LocalPlayer.UserId or 0
 		local DisplayName = LocalPlayer and LocalPlayer.DisplayName or ""
@@ -87,8 +86,8 @@ return function(p1)
 		end)
 		local Result1 = Success and Result
 		local Success1, Result2 = pcall(function()
-			-- upvalues: BugReportOmitDeviceLogUserId (upval), ReportDeviceLogsFunction (upval), LogReporterService (copy), UserId (copy), PlaceId (copy), Result1 (copy)
-			return (if BugReportOmitDeviceLogUserId then ReportDeviceLogsFunction(LogReporterService, UserId, PlaceId, Result1, { omitUserId = true }) else ReportDeviceLogsFunction(LogReporterService, UserId, PlaceId, Result1)).url
+			-- upvalues: ReportDeviceLogsFunction (upval), LogReporterService (copy), UserId (copy), PlaceId (copy), Result1 (copy)
+			return ReportDeviceLogsFunction(LogReporterService, UserId, PlaceId, Result1).url
 		end)
 		
 		if not Success1 then

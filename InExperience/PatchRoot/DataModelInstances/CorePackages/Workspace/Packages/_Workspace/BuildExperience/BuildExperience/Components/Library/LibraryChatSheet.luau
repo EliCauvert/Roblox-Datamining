@@ -8,8 +8,6 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local ChatSheetViewModule = require(BuildExperience.Components.ChatSheet.ChatSheetView)
 local _ = require(BuildExperience.Components.ChatSheet.useChatSheetViewModel)
 local GetLibraryStoreModule = require(BuildExperience.Stores.GetLibraryStore)
-local FFlagBuildExperienceLibraryAppTheme = require(Parent.SharedFlags).FFlagBuildExperienceLibraryAppTheme
-local GetLaunchFoundationThemeModule = if FFlagBuildExperienceLibraryAppTheme then require(script.Parent.getLaunchFoundationTheme) else nil
 local LibraryChatSheetOverlayModule = require(script.Parent.LibraryChatSheetOverlay)
 local UseLibraryChatSheetViewModelModule = require(script.Parent.useLibraryChatSheetViewModel)
 local TokenOverrides = { ["Color.Common.Backdrop"] = "Color.None" }
@@ -37,16 +35,14 @@ local function ViewportTopOverlay(Tbl)
 end
 
 return function(p1)
-	-- upvalues: RoactUtilsModule (copy), FoundationModule (copy), UseLibraryChatSheetViewModelModule (copy), FFlagBuildExperienceLibraryAppTheme (copy), GetLaunchFoundationThemeModule (copy), ReactModule (copy), TokenOverrides (copy), ViewportTopOverlay (copy), onBoundsChanged (copy), ChatSheetViewModule (copy)
+	-- upvalues: RoactUtilsModule (copy), FoundationModule (copy), UseLibraryChatSheetViewModelModule (copy), ReactModule (copy), TokenOverrides (copy), ViewportTopOverlay (copy), onBoundsChanged (copy), ChatSheetViewModule (copy)
 	local UseSelectedThemeResult = RoactUtilsModule.Hooks.useSelectedTheme()
 	local UseOverlayResult = FoundationModule.Hooks.useOverlay()
 	local ScreenGui = if UseOverlayResult == nil then nil else UseOverlayResult:FindFirstAncestorWhichIsA("ScreenGui")
 	local UseLibraryChatSheetViewModelModuleResult = UseLibraryChatSheetViewModelModule(p1)
-	local LaunchFoundationThemeModule = if FFlagBuildExperienceLibraryAppTheme then GetLaunchFoundationThemeModule(UseSelectedThemeResult) else nil
 	
 	return ReactModule.createElement(FoundationModule.FoundationProvider, {
-		colorMode = if LaunchFoundationThemeModule == nil then if UseSelectedThemeResult == "light" then FoundationModule.Enums.ColorMode.Light else FoundationModule.Enums.ColorMode.Dark else LaunchFoundationThemeModule.colorMode,
-		themeName = if LaunchFoundationThemeModule == nil then nil else LaunchFoundationThemeModule.themeName,
+		colorMode = if UseSelectedThemeResult == "light" then FoundationModule.Enums.ColorMode.Light else FoundationModule.Enums.ColorMode.Dark,
 		overlayGui = {
 			DisplayOrder = if ScreenGui == nil then nil else ScreenGui.DisplayOrder
 		},

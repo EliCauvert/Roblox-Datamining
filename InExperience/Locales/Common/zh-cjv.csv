@@ -4275,6 +4275,23 @@ Feature.Moments.Label.VoiceTimeoutBody,旁白生成超时。
 Feature.Moments.Label.VoiceTooManyNumbersError,脚本包含的数字过多
 Feature.Moments.Label.WriteComment,留下评论
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,
+Feature.Moments.Reframe.Distance.Far,远
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,反向
+Feature.Moments.Reframe.Editor.Section.Adjust,镜头调整
+Feature.Moments.Reframe.Editor.Section.Camera,选择镜头
+Feature.Moments.Reframe.Editor.Section.Distance,距离
+Feature.Moments.Reframe.Editor.Section.Frame,裁剪
+Feature.Moments.Reframe.Editor.Title,重新构图
+Feature.Moments.Reframe.Preset.Above,上方
+Feature.Moments.Reframe.Preset.Action,动作镜头
+Feature.Moments.Reframe.Preset.Drone,无人机
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,前方
+Feature.Moments.Reframe.Preset.Orbit,轨道
+Feature.Moments.Reframe.Preset.YourCamera,你的镜头
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,评论
 Feature.Moments.Title.CommentsWithCappedCount,超过 {count} 条评论
 Feature.Moments.Title.CommentsWithCount,{count} 条评论
@@ -4467,7 +4484,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,名称已更新。
-Feature.Profile.Heading.Bio,个人简介
 Feature.Profile.Heading.DisplayName,昵称
 Feature.Profile.Heading.DisplayNameUpdated,昵称已更新
 Feature.Profile.Heading.EditAgedUpDisplayName,编辑名称

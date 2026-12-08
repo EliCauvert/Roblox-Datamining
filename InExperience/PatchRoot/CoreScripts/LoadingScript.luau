@@ -6,9 +6,7 @@ local Selected: number = select("#", ...)
 if PlaceId <= 0 and Selected > 0 then
 	PlaceId = select(1, ...)
 end
-local FFlagLoadingScreenSharedUniverseId = require(CorePackages.Workspace.Packages.SharedFlags).FFlagLoadingScreenSharedUniverseId
-local IsSelected = if require(CorePackages.Workspace.Packages.ProgressLoading.FFlagGameJoinRatingDisplayController) then Selected >= 2 and select(2, ...) == true else nil
-local Selected1 = if FFlagLoadingScreenSharedUniverseId and Selected >= 3 then select(3, ...) else nil
+local Selected1 = if require(CorePackages.Workspace.Packages.SharedFlags).FFlagLoadingScreenSharedUniverseId and Selected >= 3 then select(3, ...) else nil
 local Selected2 = if type(Selected1) == "number" and Selected1 > 0 then Selected1 else nil
 
 if game:DefineFastFlag("EnableExperienceGenericChallengeRenderingOnLoadingScript", false) then
@@ -23,5 +21,5 @@ if require(CorePackages.Workspace.Packages.BuildExperiencePlaytestLaunch.teamCre
 	
 	return
 else
-	coroutine.wrap(require(CorePackages.Workspace.Packages.ExperienceLoadingScript).loadingScript)(PlaceId, 72, Selected2, IsSelected)
+	coroutine.wrap(require(CorePackages.Workspace.Packages.ExperienceLoadingScript).loadingScript)(PlaceId, 72, Selected2)
 end

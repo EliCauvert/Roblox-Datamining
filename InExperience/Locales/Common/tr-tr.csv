@@ -4242,6 +4242,23 @@ Feature.Moments.Label.VoiceTimeoutBody,Seslendirme oluşturma işlemi zaman aş�
 Feature.Moments.Label.VoiceTooManyNumbersError,Komut dosyası çok fazla sayıda rakam içeriyor
 Feature.Moments.Label.WriteComment,Yorum yaz
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,
+Feature.Moments.Reframe.Distance.Far,Uzak
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Yönü tersine çevir
+Feature.Moments.Reframe.Editor.Section.Adjust,Kamera ayarlaması
+Feature.Moments.Reframe.Editor.Section.Camera,Bir kamera seç
+Feature.Moments.Reframe.Editor.Section.Distance,Mesafe
+Feature.Moments.Reframe.Editor.Section.Frame,Kırp
+Feature.Moments.Reframe.Editor.Title,Yeniden çerçevele
+Feature.Moments.Reframe.Preset.Above,Üstten
+Feature.Moments.Reframe.Preset.Action,Aksiyon çekimi
+Feature.Moments.Reframe.Preset.Drone,Drone
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,Önden
+Feature.Moments.Reframe.Preset.Orbit,Yörünge
+Feature.Moments.Reframe.Preset.YourCamera,Kameran
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Yorumlar
 Feature.Moments.Title.CommentsWithCappedCount,En az {count} yorum
 Feature.Moments.Title.CommentsWithCount,{count} yorum
@@ -4434,7 +4451,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Ad Güncellendi.
-Feature.Profile.Heading.Bio,Biyografi
 Feature.Profile.Heading.DisplayName,Görünen Ad
 Feature.Profile.Heading.DisplayNameUpdated,Görünen Ad Güncellendi
 Feature.Profile.Heading.EditAgedUpDisplayName,Adı Düzenle

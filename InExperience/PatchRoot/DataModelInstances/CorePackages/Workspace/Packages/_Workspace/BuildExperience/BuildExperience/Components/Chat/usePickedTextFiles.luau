@@ -1,14 +1,11 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local _ = require(BuildExperience.Chat.chatTypes)
 local GetRemainingResourceAttachmentsModule = require(BuildExperience.Chat.getRemainingResourceAttachments)
-local GetTextFilePickerExtensionsModule = require(BuildExperience.FilePicker.getTextFilePickerExtensions)
 local UsePickFilesModule = require(script.Parent.usePickFiles)
 local FFlagBuildChatPickAnyTextFileTypeModule = require(BuildExperience.Flags.FFlagBuildChatPickAnyTextFileType)
-local FFlagBuildChatTextFilePickerExtraExtensionsModule = require(BuildExperience.Flags.FFlagBuildChatTextFilePickerExtraExtensions)
-local FFlagBuildChatCapturesMaxImagesMessageModule = require(BuildExperience.Flags.FFlagBuildChatCapturesMaxImagesMessage)
 local PickerOptions = {
 	Source = "Files",
-	Extensions = if FFlagBuildChatTextFilePickerExtraExtensionsModule then GetTextFilePickerExtensionsModule(game:GetService("UserInputService"):GetPlatform()) else { "txt", "md" },
+	Extensions = { "txt", "md" },
 	MimeTypes = if FFlagBuildChatPickAnyTextFileTypeModule then {
 		"text/*",
 		"application/json",
@@ -18,11 +15,10 @@ local PickerOptions = {
 }
 
 return function(p1)
-	-- upvalues: UsePickFilesModule (copy), PickerOptions (copy), GetRemainingResourceAttachmentsModule (copy), FFlagBuildChatCapturesMaxImagesMessageModule (copy)
+	-- upvalues: UsePickFilesModule (copy), PickerOptions (copy), GetRemainingResourceAttachmentsModule (copy)
 	return UsePickFilesModule({
 		pickerOptions = PickerOptions,
 		remainingCount = GetRemainingResourceAttachmentsModule(p1.resourceAttachments),
-		onAddPickedFiles = p1.onAddPickedTextFiles,
-		onPickAtLimit = if FFlagBuildChatCapturesMaxImagesMessageModule then p1.onPickAtLimit else nil
+		onAddPickedFiles = p1.onAddPickedTextFiles
 	})
 end

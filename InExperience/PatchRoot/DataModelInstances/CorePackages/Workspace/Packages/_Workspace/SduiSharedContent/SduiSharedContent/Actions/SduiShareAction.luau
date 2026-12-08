@@ -162,8 +162,7 @@ local function shareEntryImage(ConfigKey, ImageShareTemplate, ShareLinkData, Ent
 		local Flag = false
 		PromiseModule.all({
 			RequestTemplateImageFunction(ConfigKey, ImageShareTemplate, {
-				captureBackgroundColor = p2.captureBackgroundColor,
-				captureBackgroundImage = p2.captureBackgroundImage,
+				scrimOpacity = p2.scrimOpacity,
 				showCloseButton = p2.showCloseButton,
 				closeButtonCorner = p2.closeButtonCorner,
 				onDismissed = function()
@@ -225,13 +224,10 @@ return function(p1, p2, p3)
 	local ConfigKey = p3.configKey
 	
 	if FFlagSduiImageShare and ConfigKey ~= nil and typeof(ImageShareTemplate) == "string" and ImageShareTemplate ~= "" then
+		local PreviewScrimOpacity = ActionParams.previewScrimOpacity
 		local PreviewCloseButtonCorner = ActionParams.previewCloseButtonCorner
-		local CaptureBackgroundColor = ActionParams.captureBackgroundColor
-		local CaptureBackgroundColor1 = if typeof(CaptureBackgroundColor) == "Color3" then CaptureBackgroundColor elseif typeof(CaptureBackgroundColor) == "table" then CaptureBackgroundColor.Color3 else nil
-		local CaptureBackgroundImage = ActionParams.captureBackgroundImage
 		shareEntryImage(ConfigKey, ImageShareTemplate, ShareLinkData, EntryPointKey, p3, {
-			captureBackgroundColor = CaptureBackgroundColor1,
-			captureBackgroundImage = if type(CaptureBackgroundImage) == "string" and CaptureBackgroundImage ~= "" then CaptureBackgroundImage else nil,
+			scrimOpacity = if type(PreviewScrimOpacity) == "number" then PreviewScrimOpacity else nil,
 			showCloseButton = ActionParams.showPreviewCloseButton == true,
 			closeButtonCorner = if type(PreviewCloseButtonCorner) == "string" then PreviewCloseButtonCorner else nil
 		})
@@ -251,18 +247,18 @@ return function(p1, p2, p3)
 		elseif FFlagSduiImageShare and LinkType == "LandingPage" then
 			MissingUrlInShareLinkData = fetchLandingPageShareUrl(LinkType, LinkData)
 		elseif FFlagSduiImageShare then
-			local function v55(LinkId1, Stamp)
+			local function v53(LinkId1, Stamp)
 				-- upvalues: LinkId (ref), Text (ref)
 				LinkId = LinkId1
 				Text = Stamp
 			end
 			
 			MissingUrlInShareLinkData = fetchShareLinkId(LinkType, LinkData):andThen(function(Result)
-				-- upvalues: v55 (copy), UrlBuilder (upval), LinkType (copy)
+				-- upvalues: v53 (copy), UrlBuilder (upval), LinkType (copy)
 				local Text = tostring(DateTime.now().UnixTimestampMillis)
 				
-				if v55 then
-					v55(Result, Text)
+				if v53 then
+					v53(Result, Text)
 				end
 				return UrlBuilder.sharelinks.shortUrl({ linkId = Result, type = LinkType, stamp = Text })
 			end)

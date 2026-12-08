@@ -17,14 +17,44 @@ local UseStyleSheetFunction = FoundationModule.Hooks.useStyleSheet
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local config = {
 	TopLeft = {
-		anchor = Vector2.new(0, 0),
+		anchor = Vector2.new(1, 1),
 		position = Vector2.new(0, 0),
-		direction = Vector2.new(1, 1)
+		direction = Vector2.new(-1, -1)
 	},
 	TopRight = {
-		anchor = Vector2.new(1, 0),
+		anchor = Vector2.new(0, 1),
 		position = Vector2.new(1, 0),
+		direction = Vector2.new(1, -1)
+	},
+	BottomLeft = {
+		anchor = Vector2.new(1, 0),
+		position = Vector2.new(0, 1),
 		direction = Vector2.new(-1, 1)
+	},
+	BottomRight = {
+		anchor = Vector2.new(0, 0),
+		position = Vector2.new(1, 1),
+		direction = Vector2.new(1, 1)
+	},
+	AboveLeft = {
+		anchor = Vector2.new(0, 1),
+		position = Vector2.new(0, 0),
+		direction = Vector2.new(0, -1)
+	},
+	AboveRight = {
+		anchor = Vector2.new(1, 1),
+		position = Vector2.new(1, 0),
+		direction = Vector2.new(0, -1)
+	},
+	BelowLeft = {
+		anchor = Vector2.new(0, 0),
+		position = Vector2.new(0, 1),
+		direction = Vector2.new(0, 1)
+	},
+	BelowRight = {
+		anchor = Vector2.new(1, 0),
+		position = Vector2.new(1, 1),
+		direction = Vector2.new(0, 1)
 	}
 }
 
@@ -226,8 +256,7 @@ return ReactModule.memo(function(p1)
 					identifier = Identifier,
 					resolve = Resolve,
 					reject = Callback,
-					captureBackgroundColor = if Current == nil then nil else Current.captureBackgroundColor,
-					captureBackgroundImage = if Current == nil then nil else Current.captureBackgroundImage,
+					scrimOpacity = if Current == nil then nil else Current.scrimOpacity,
 					showCloseButton = Current ~= nil and Current.showCloseButton == true,
 					closeButtonCorner = if Current == nil then nil else Current.closeButtonCorner,
 					onDismissed = if Current == nil then nil else Current.onDismissed
@@ -360,6 +389,7 @@ return ReactModule.memo(function(p1)
 	if UseStateResult == nil then
 		return ReactModule.createElement(ReactModule.Fragment, nil, { RouteBlurWatcher = Element })
 	else
+		local Transparency = if UseStateResult1 and type(UseStateResult.scrimOpacity) == "number" then 1 - math.clamp(UseStateResult.scrimOpacity, 0, 1) else UseTokensResult.Color.Common.Scrim.Transparency
 		local ShowCloseButton = UseStateResult1 and UseStateResult.showCloseButton
 		local Entry = config[UseStateResult.closeButtonCorner or "TopLeft"] or config.TopLeft
 		local Small = UseTokensResult.Padding.Small
@@ -405,14 +435,12 @@ return ReactModule.memo(function(p1)
 						ZIndex = 0,
 						[ReactModule.Event.Activated] = dismissPreview
 					}) else nil,
-					Background = ReactModule.createElement("ImageLabel", {
-						BackgroundTransparency = 0,
+					Background = ReactModule.createElement("Frame", {
 						BorderSizePixel = 0,
 						ZIndex = 1,
 						Size = UDim2.fromScale(1, 1),
-						BackgroundColor3 = UseStateResult.captureBackgroundColor or UseTokensResult.Color.Surface.Surface_0.Color3,
-						Image = UseStateResult.captureBackgroundImage or "",
-						ScaleType = Enum.ScaleType.Crop
+						BackgroundColor3 = if UseStateResult1 then UseTokensResult.Color.Common.Scrim.Color3 else UseTokensResult.Color.Surface.Surface_0.Color3,
+						BackgroundTransparency = if UseStateResult1 then Transparency else 0
 					}, {
 						Layout = ReactModule.createElement("UIListLayout", {
 							FillDirection = Enum.FillDirection.Vertical,

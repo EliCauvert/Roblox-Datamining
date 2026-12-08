@@ -9,17 +9,18 @@ local EnumsModule = require(ProfilePlatform.Common.Enums)
 local _ = require(ProfilePlatform.Components.CTARow.Types)
 local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
 local ProfileTypes = EnumsModule.ProfileTypes
+local FFlagMigrateFriendshipStatusesRemainingActions = require(Parent.SharedFlags).FFlagMigrateFriendshipStatusesRemainingActions
 local GetResult = require(Parent.DataHydration).Friends.FriendsStore.get()
 
 return {
 	[EnumsModule.ProfileActions.AcceptFriendRequest] = function(p1)
-		-- upvalues: EnumsModule (copy), ButtonVariant (copy), ProfileTypes (copy), EventNamesModule (copy), GetResult (copy), SetCurrentToastMessageFunction (copy), Images (copy), RefreshProfilePlatformActionInfoModule (copy)
+		-- upvalues: EnumsModule (copy), ButtonVariant (copy), ProfileTypes (copy), EventNamesModule (copy), FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), NetworkingFriendsModule (copy), SetCurrentToastMessageFunction (copy), Images (copy), RefreshProfilePlatformActionInfoModule (copy)
 		return {
 			text = p1.localized[EnumsModule.ProfileActions.AcceptFriendRequest],
 			variant = ButtonVariant.Emphasis,
 			onActivated = {
 				[ProfileTypes.User] = function()
-					-- upvalues: p1 (copy), EventNamesModule (upval), EnumsModule (upval), GetResult (upval), SetCurrentToastMessageFunction (upval), Images (upval), RefreshProfilePlatformActionInfoModule (upval)
+					-- upvalues: p1 (copy), EventNamesModule (upval), EnumsModule (upval), FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), NetworkingFriendsModule (upval), SetCurrentToastMessageFunction (upval), Images (upval), RefreshProfilePlatformActionInfoModule (upval)
 					p1.analytics.fireAnalyticsEvent(EventNamesModule.CTAButtonAcceptFriendRequest, {
 						buttonSurface = p1.buttonSurface,
 						absolutePosition = p1.profileWrapperContext.sourceInfo.homepageCarouselAbsolutePosition,
@@ -32,7 +33,10 @@ return {
 						recommendationSessionId = p1.profileWrapperContext.sourceInfo.recommendationSessionId
 					})
 					
-					return GetResult.AcceptFriendRequest(p1.profileId):andThen(function()
+					return (if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.AcceptFriendRequest(p1.profileId) else p1.dispatch(NetworkingFriendsModule.AcceptFriendRequestFromUserId.API({
+						targetUserId = p1.profileId,
+						currentUserId = p1.localUserId
+					}))):andThen(function()
 						-- upvalues: p1 (upval), SetCurrentToastMessageFunction (upval), Images (upval), RefreshProfilePlatformActionInfoModule (upval)
 						p1.dispatch(SetCurrentToastMessageFunction({
 							isLocalized = true,

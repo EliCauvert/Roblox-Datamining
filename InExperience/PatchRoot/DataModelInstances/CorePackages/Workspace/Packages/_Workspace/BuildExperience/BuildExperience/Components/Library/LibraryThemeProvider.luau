@@ -2,8 +2,6 @@
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local UseSelectedThemeFunction = require(Parent.RoactUtils).Hooks.useSelectedTheme
-local FFlagBuildExperienceLibraryAppTheme = require(Parent.SharedFlags).FFlagBuildExperienceLibraryAppTheme
-local GetLaunchFoundationThemeModule = if FFlagBuildExperienceLibraryAppTheme then require(script.Parent.getLaunchFoundationTheme) else nil
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 
 local function useReducedMotion()
@@ -27,14 +25,11 @@ local function useReducedMotion()
 end
 
 return function(p1)
-	-- upvalues: UseSelectedThemeFunction (copy), useReducedMotion (copy), FFlagBuildExperienceLibraryAppTheme (copy), GetLaunchFoundationThemeModule (copy), ReactModule (copy), FoundationModule (copy)
+	-- upvalues: UseSelectedThemeFunction (copy), useReducedMotion (copy), ReactModule (copy), FoundationModule (copy)
 	local UseSelectedThemeResult = UseSelectedThemeFunction()
-	local IsKeepDark: boolean = FFlagBuildExperienceLibraryAppTheme and p1.keepDark == true
-	local LaunchFoundationThemeModule = if FFlagBuildExperienceLibraryAppTheme and not IsKeepDark then GetLaunchFoundationThemeModule(UseSelectedThemeResult) else nil
 	
 	return ReactModule.createElement(FoundationModule.FoundationProvider, {
-		colorMode = if IsKeepDark then FoundationModule.Enums.ColorMode.Dark elseif LaunchFoundationThemeModule == nil then if UseSelectedThemeResult == "light" then FoundationModule.Enums.ColorMode.Light else FoundationModule.Enums.ColorMode.Dark else LaunchFoundationThemeModule.colorMode,
-		themeName = if LaunchFoundationThemeModule == nil then nil else LaunchFoundationThemeModule.themeName,
+		colorMode = if UseSelectedThemeResult == "light" then FoundationModule.Enums.ColorMode.Light else FoundationModule.Enums.ColorMode.Dark,
 		overlayGui = { DisplayOrder = p1.displayOrder },
 		preferences = { reducedMotion = useReducedMotion() }
 	}, p1.children)

@@ -6,9 +6,7 @@ return {
 	testMatch = {
 		"**/AvatarModelPrefetch.test",
 		"**/DisplayBackground.test",
-		"**/DisplayBackgroundSeamlessOnly.test",
-		"**/EditProfileBackgroundPage.test",
-		"**/StandInAvatar.test"
+		"**/EditProfileBackgroundPage.test"
 	},
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.LogHandler,

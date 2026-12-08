@@ -4211,6 +4211,23 @@ Feature.Moments.Label.VoiceTimeoutBody,Zeitüberschreitung bei der Erstellung de
 Feature.Moments.Label.VoiceTooManyNumbersError,Das Skript enthält zu viele Ziffern
 Feature.Moments.Label.WriteComment,Verfasse einen Kommentar
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,Nah
+Feature.Moments.Reframe.Distance.Far,Fern
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Richtung umkehren
+Feature.Moments.Reframe.Editor.Section.Adjust,Kameraeinstellungen
+Feature.Moments.Reframe.Editor.Section.Camera,Wähle eine Kamera aus
+Feature.Moments.Reframe.Editor.Section.Distance,Entfernung
+Feature.Moments.Reframe.Editor.Section.Frame,Zuschneiden
+Feature.Moments.Reframe.Editor.Title,Neu ausrichten
+Feature.Moments.Reframe.Preset.Above,Oben
+Feature.Moments.Reframe.Preset.Action,Action-Aufnahme
+Feature.Moments.Reframe.Preset.Drone,Drohne
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,Vorne
+Feature.Moments.Reframe.Preset.Orbit,Orbit
+Feature.Moments.Reframe.Preset.YourCamera,Deine Kamera
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Kommentare
 Feature.Moments.Title.CommentsWithCappedCount,Über {count} Kommentare
 Feature.Moments.Title.CommentsWithCount,{count} Kommentare
@@ -4403,7 +4420,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,Store
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Name aktualisiert.
-Feature.Profile.Heading.Bio,Biografie
 Feature.Profile.Heading.DisplayName,Anzeigename
 Feature.Profile.Heading.DisplayNameUpdated,Anzeigename aktualisiert
 Feature.Profile.Heading.EditAgedUpDisplayName,Namen bearbeiten

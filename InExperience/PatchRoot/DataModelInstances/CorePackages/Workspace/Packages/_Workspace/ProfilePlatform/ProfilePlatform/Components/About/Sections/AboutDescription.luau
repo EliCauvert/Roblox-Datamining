@@ -7,16 +7,13 @@ local View = FoundationModule.View
 local Text = FoundationModule.Text
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FFlagProfileAboutDetailsUseSheet = require(Parent.SharedFlags).FFlagProfileAboutDetailsUseSheet
-local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
 
 return function(p1)
-	-- upvalues: FFlagTrustedFriendStarEnabled (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), View (copy), FFlagProfileAboutDetailsUseSheet (copy), Text (copy)
-	local TextTitleMedium: string = if FFlagTrustedFriendStarEnabled and p1.isUserProfile then "text-title-medium" else "text-heading-small"
+	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), View (copy), FFlagProfileAboutDetailsUseSheet (copy), Text (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		about = TextKeysModule.About,
 		aboutHeading = { TextKeysModule.AboutDetailsHeading, name = p1.name },
-		noBioYet = TextKeysModule.NoBioYet,
-		bio = if FFlagTrustedFriendStarEnabled then TextKeysModule.Bio else nil
+		noBioYet = TextKeysModule.NoBioYet
 	})
 	local Description = p1.description
 	
@@ -27,11 +24,7 @@ return function(p1)
 		tag = "col size-full-0 auto-y gap-small align-x-left",
 		LayoutOrder = p1.layoutOrder
 	}, {
-		AboutTitle = if FFlagProfileAboutDetailsUseSheet then if FFlagTrustedFriendStarEnabled and p1.isUserProfile then ReactModule.createElement(Text, {
-			LayoutOrder = 1,
-			tag = `size-full-0 auto-y text-align-x-left {TextTitleMedium}`,
-			Text = UseLocalizationResult.bio
-		}) else nil else ReactModule.createElement(Text, {
+		AboutTitle = if FFlagProfileAboutDetailsUseSheet then nil else ReactModule.createElement(Text, {
 			LayoutOrder = 1,
 			tag = "size-full-0 auto-y text-heading-small text-align-x-left",
 			Text = if p1.name then UseLocalizationResult.aboutHeading else UseLocalizationResult.about

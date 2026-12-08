@@ -5,7 +5,6 @@ local ReactModule = require(Parent.React)
 local _ = require(BuildExperience.Chat.chatTypes)
 local _ = require(BuildExperience.Stores.GetBuildOverflowMenuStore.createBuildOverflowMenuStore)
 local FFlagBuildExperienceMyCreationsLongPressMenuModule = require(BuildExperience.Flags.FFlagBuildExperienceMyCreationsLongPressMenu)
-local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
 local FFlagBuildExperienceUnreadServiceModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadService)
 local DescriptionWithGroupIconModule = require(BuildExperience.utils.descriptionWithGroupIcon)
 local ExperienceResultsLoadingSkeletonModule = require(script.Parent.ExperienceResultsLoadingSkeleton)
@@ -138,24 +137,12 @@ local MemoResult = ReactModule.memo(function(Frame)
 	})
 end)
 
-local function _(List, p1): boolean
-	if p1 == nil then
-		return false
-	end
-	for _, value in List do
-		if value.universeId == p1.target.universeId then
-			return value.hasPublishAttention == true
-		end
-	end
-	return false
-end
-
-return ReactModule.memo(function(p2)
-	-- upvalues: FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), useRowActionsMenu (copy), ReactModule (copy), MemoResult (copy), ExperienceResultsLoadingSkeletonModule (copy), List (copy), ExperienceRowActionsMenuModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), InputSize (copy)
-	local TestIdPrefix = p2.testIdPrefix or "MyCreationsTab"
-	local FirstResultLayoutOrder = p2.firstResultLayoutOrder or 1
-	local Copy = table.clone(p2.leadingItems or {})
-	local OnOpenConfigurationPage = p2.onOpenConfigurationPage
+return ReactModule.memo(function(p1)
+	-- upvalues: FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), useRowActionsMenu (copy), ReactModule (copy), MemoResult (copy), ExperienceResultsLoadingSkeletonModule (copy), List (copy), ExperienceRowActionsMenuModule (copy), InputSize (copy)
+	local TestIdPrefix = p1.testIdPrefix or "MyCreationsTab"
+	local FirstResultLayoutOrder = p1.firstResultLayoutOrder or 1
+	local Copy = table.clone(p1.leadingItems or {})
+	local OnOpenConfigurationPage = p1.onOpenConfigurationPage
 	local v1 = nil
 	
 	if FFlagBuildExperienceMyCreationsLongPressMenuModule then
@@ -167,8 +154,8 @@ return ReactModule.memo(function(p2)
 	end
 	local RowActions = if v1 == nil then nil else v1.rowActions
 	
-	if p2.hasDisplayedResult and p2.hasDisplayedItems then
-		for i, item in p2.items do
+	if p1.hasDisplayedResult and p1.hasDisplayedItems then
+		for i, item in p1.items do
 			Copy["U" .. item.universeId] = ReactModule.createElement(MemoResult, {
 				LayoutOrder = i + FirstResultLayoutOrder - 1,
 				sessionId = item.sessionId,
@@ -181,13 +168,13 @@ return ReactModule.memo(function(p2)
 				gameIcon = item.gameIcon,
 				isGroupGame = item.isGroupGame,
 				hasUnseenAttention = item.hasUnseenAttention,
-				onOpenChat = p2.onOpenChat,
-				onRowOpened = p2.onRowOpened,
+				onOpenChat = p1.onOpenChat,
+				onRowOpened = p1.onRowOpened,
 				onLongPress = if v1 == nil then nil else v1.open,
 				testIdPrefix = TestIdPrefix
 			})
 		end
-	elseif p2.listStatus == "NotReady" or p2.hasPendingSummary then
+	elseif p1.listStatus == "NotReady" or p1.hasPendingSummary then
 		for i1 = 1, 2 do
 			Copy[`Loading{i1}`] = ReactModule.createElement(ExperienceResultsLoadingSkeletonModule, {
 				LayoutOrder = i1 + FirstResultLayoutOrder - 1,
@@ -195,52 +182,29 @@ return ReactModule.memo(function(p2)
 				testIdPrefix = TestIdPrefix
 			})
 		end
-	elseif p2.listStatus == "Failed" then
+	elseif p1.listStatus == "Failed" then
 		Copy.Error = ReactModule.createElement(List.Item, {
 			LayoutOrder = FirstResultLayoutOrder,
-			title = p2.loadError
+			title = p1.loadError
 		})
 	end
-	if p2.failedLoadMore then
+	if p1.failedLoadMore then
 		Copy.LoadMoreError = ReactModule.createElement(List.Item, {
-			LayoutOrder = #p2.items + FirstResultLayoutOrder,
-			title = p2.loadError,
+			LayoutOrder = #p1.items + FirstResultLayoutOrder,
+			title = p1.loadError,
 			testId = `{TestIdPrefix}.LoadMoreError`,
-			onActivated = p2.retryLoadMore
+			onActivated = p1.retryLoadMore
 		})
 	end
 	if v1 ~= nil then
-		local CreateElementFunction = ReactModule.createElement
-		local config = {
+		Copy.RowActionsMenu = ReactModule.createElement(ExperienceRowActionsMenuModule, {
 			target = if RowActions == nil then nil else RowActions.target,
 			anchor = if RowActions == nil then nil else v1.anchor,
-			isAtPointer = if RowActions == nil then nil else RowActions.isAtPointer
-		}
-		local IsHasPublishAttention = nil
-		
-		if FFlagBuildExperienceSuggestedContentRatingModule then
-			local Items = p2.items
-			
-			if RowActions == nil then
-				IsHasPublishAttention = false
-			else
-				IsHasPublishAttention = false
-				
-				for _, item1 in Items do
-					if item1.universeId == RowActions.target.universeId then
-						IsHasPublishAttention = item1.hasPublishAttention == true
-						break
-					end
-				end
-			end
-		else
-			IsHasPublishAttention = nil
-		end
-		config.hasPublishAttention = IsHasPublishAttention
-		config.isOpen = v1.isOpen
-		config.onClose = v1.close
-		config.onOpenConfigurationPage = OnOpenConfigurationPage
-		Copy.RowActionsMenu = CreateElementFunction(ExperienceRowActionsMenuModule, config)
+			isAtPointer = if RowActions == nil then nil else RowActions.isAtPointer,
+			isOpen = v1.isOpen,
+			onClose = v1.close,
+			onOpenConfigurationPage = OnOpenConfigurationPage
+		})
 	end
 	return ReactModule.createElement(List.Root, {
 		hasDivider = false,

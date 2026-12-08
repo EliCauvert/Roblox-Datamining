@@ -13,11 +13,10 @@ local GetSduiFocusActivationStoreFunction = require(Parent.SduiSharedUtilities).
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local FFlagLuaAppLaunchWhenLoadingEdp = require(Parent.SharedFlags).FFlagLuaAppLaunchWhenLoadingEdp
 local FFlagEnableGameJoinEarlyAccess = require(Parent.SharedFlags).FFlagEnableGameJoinEarlyAccess
-local FFlagLuaAppPlayButtonShowedMaturityRating = require(Parent.SharedFlags).FFlagLuaAppPlayButtonShowedMaturityRating
 local FFlagLuaAppSduiGameTileLaunchData = require(Parent.SharedFlags).FFlagLuaAppSduiGameTileLaunchData
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), GetSduiActionHandlerRegistryFunction (copy), SduiActionType (copy), FFlagLuaAppSduiGameTileLaunchData (copy), FindAnalyticsFieldFunction (copy), UseSduiReportExperienceLaunchedModule (copy), ExecuteActionFunction (copy), GetSduiFocusActivationStoreFunction (copy), FFlagEnableGameJoinEarlyAccess (copy), AppPage (copy), PlayButton (copy), CryoModule (copy), FFlagLuaAppLaunchWhenLoadingEdp (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy)
+	-- upvalues: ReactModule (copy), GetSduiActionHandlerRegistryFunction (copy), SduiActionType (copy), FFlagLuaAppSduiGameTileLaunchData (copy), FindAnalyticsFieldFunction (copy), UseSduiReportExperienceLaunchedModule (copy), ExecuteActionFunction (copy), GetSduiFocusActivationStoreFunction (copy), FFlagEnableGameJoinEarlyAccess (copy), AppPage (copy), PlayButton (copy), CryoModule (copy), FFlagLuaAppLaunchWhenLoadingEdp (copy)
 	local AnalyticsContext = p1.analyticsContext
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: GetSduiActionHandlerRegistryFunction (upval), SduiActionType (upval), FFlagLuaAppSduiGameTileLaunchData (upval), p1 (copy)
@@ -69,7 +68,6 @@ return ReactModule.memo(function(p1)
 		launchWhenLoading = if FFlagLuaAppLaunchWhenLoadingEdp then p1.launchWhenLoading else nil,
 		launchOnReleaseAfterUnmount = p1.launchOnReleaseAfterUnmount,
 		enableEarlyAccessPlusTooltip = if FFlagEnableGameJoinEarlyAccess and IsAppPageMatch then true else nil,
-		enableEarlyAccessState = if FFlagEnableGameJoinEarlyAccess and p1.enableEarlyAccessState ~= nil then p1.enableEarlyAccessState elseif FFlagEnableGameJoinEarlyAccess and IsAppPageMatch then true else nil,
-		hasShownCompleteIarcRating = if FFlagLuaAppPlayButtonShowedMaturityRating then p1.hasShownCompleteIarcRating else CryoModule.None
+		enableEarlyAccessState = if FFlagEnableGameJoinEarlyAccess and p1.enableEarlyAccessState ~= nil then p1.enableEarlyAccessState elseif FFlagEnableGameJoinEarlyAccess and IsAppPageMatch then true else nil
 	}))
 end)

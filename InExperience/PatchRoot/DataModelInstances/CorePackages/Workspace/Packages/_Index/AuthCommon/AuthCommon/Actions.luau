@@ -1,1 +1,4 @@
-﻿return { SetCountryCodeList = require(script.SetCountryCodeList) }
+﻿return {
+	SetCountryCodeList = require(script.SetCountryCodeList),
+	SetBackNavigationDisabled = require(script.SetBackNavigationDisabled)
+}

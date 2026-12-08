@@ -1,9 +1,4 @@
-﻿local list = { "left", "right", "middle" }
-local list1 = {
-	"A", "B", "X", "Y", "Back", "Guide", "Start", "L3", "R3", "LB", "RB", "Up",
-	"Down", "Left", "Right", "Misc"
-}
-local InputDebugUtils = {
+﻿local InputDebugUtils = {
 	classifyDevice = function(p1): string
 		local Usage = p1.usage
 		
@@ -34,69 +29,18 @@ function InputDebugUtils.formatHex16(ProductId): string
 	return string.format("0x%04X", ProductId or 0)
 end
 
-function InputDebugUtils.formatHidUsage(HidUsage): string
-	local HidUsage1 = HidUsage or 0
-	
-	return string.format("0x%02X (%d)", HidUsage1, HidUsage1)
-end
-
-function InputDebugUtils.formatDeviceName(Source)
-	return if Source and Source.deviceName and Source.deviceName ~= "" then Source.deviceName else "Unknown"
-end
-
-function InputDebugUtils.formatSources(Sources): string
-	-- upvalues: InputDebugUtils (copy)
-	if type(Sources) ~= "table" or #Sources == 0 then
-		return "Unknown"
-	end
-	local List = {}
-	
-	for _, source in ipairs(Sources) do
-		table.insert(List, InputDebugUtils.formatDeviceName(source))
-	end
-	return table.concat(List, ", ")
-end
-
-local function formatButtons(List, p1): string
-	if type(List) ~= "table" then
-		return ""
-	end
-	local List1 = {}
-	
-	for i, value in ipairs(List) do
-		local v1 = p1[i] or tostring(i)
-		
-		if value then
-			table.insert(List1, string.format("[%s]", v1))
-		else
-			table.insert(List1, v1)
-		end
-	end
-	return table.concat(List1, " ")
-end
-
-function InputDebugUtils.formatMouseButtons(Buttons)
-	-- upvalues: formatButtons (copy), list (copy)
-	return formatButtons(Buttons, list)
-end
-
-function InputDebugUtils.formatGamepadButtons(Buttons)
-	-- upvalues: formatButtons (copy), list1 (copy)
-	return formatButtons(Buttons, list1)
-end
-
-local function formatDeviceCells(p2, p3)
+local function formatDeviceCells(p1, p2)
 	-- upvalues: InputDebugUtils (copy)
 	local List = {
-		p2.product or "",
-		p2.manufacturer or "",
-		InputDebugUtils.formatHex16(p2.vendorId),
-		InputDebugUtils.formatHex16(p2.productId)
+		p1.product or "",
+		p1.manufacturer or "",
+		InputDebugUtils.formatHex16(p1.vendorId),
+		InputDebugUtils.formatHex16(p1.productId)
 	}
 	
-	if p3 then
-		table.insert(List, (tostring(p2.usagePage or 0)))
-		table.insert(List, (tostring(p2.usage or 0)))
+	if p2 then
+		table.insert(List, (tostring(p1.usagePage or 0)))
+		table.insert(List, (tostring(p1.usage or 0)))
 	end
 	return List
 end
@@ -104,17 +48,6 @@ end
 local Headers = { "Product", "Manufacturer", "Vendor ID", "Product ID" }
 local Headers1 = {
 	"Product", "Manufacturer", "Vendor ID", "Product ID", "Usage Page", "Usage"
-}
-local KeyHeaders = {
-	"Key Name",
-	"HID Usage",
-	"Press Count",
-	"Source Device(s)"
-}
-local MouseHeaders = { "Device", "Delta", "Scroll", "Buttons" }
-local GamepadHeaders = {
-	"Device", "Vendor ID", "Product ID", "Left Stick", "Right Stick", "Triggers",
-	"Buttons"
 }
 
 local function mapDeviceRows(Devices, ShowUsage)
@@ -127,9 +60,9 @@ local function mapDeviceRows(Devices, ShowUsage)
 	return List
 end
 
-function InputDebugUtils.buildEnumerationDisplay(p2)
+function InputDebugUtils.buildEnumerationDisplay(p1)
 	-- upvalues: InputDebugUtils (copy), Headers1 (copy), Headers (copy), mapDeviceRows (copy)
-	local GroupDevicesResult = InputDebugUtils.groupDevices(p2)
+	local GroupDevicesResult = InputDebugUtils.groupDevices(p1)
 	
 	local function _(Title, Devices, ShowUsage)
 		-- upvalues: Headers1 (upval), Headers (upval), mapDeviceRows (upval)
@@ -149,7 +82,7 @@ function InputDebugUtils.buildEnumerationDisplay(p2)
 	local Other = GroupDevicesResult.other
 	
 	return {
-		header = string.format("Connected HID Devices: %d", #p2),
+		header = string.format("Connected HID Devices: %d", #p1),
 		sections = {
 			{
 				title = "Keyboards",
@@ -184,55 +117,6 @@ function InputDebugUtils.buildEnumerationDisplay(p2)
 				rows = mapDeviceRows(Other, true)
 			}
 		}
-	}
-end
-
-function InputDebugUtils.buildInspectionDisplay(List, List1, List2)
-	-- upvalues: InputDebugUtils (copy), KeyHeaders (copy), MouseHeaders (copy), GamepadHeaders (copy)
-	local KeyRows = {}
-	
-	for _, value in ipairs(List) do
-		table.insert(KeyRows, {
-			value.keyName or "Unknown",
-			InputDebugUtils.formatHidUsage(value.hidUsage),
-			tostring(value.pressCount or 0),
-			InputDebugUtils.formatSources(value.sources)
-		})
-	end
-	local MouseRows = {}
-	
-	for _, value1 in ipairs(List1) do
-		table.insert(MouseRows, {
-			InputDebugUtils.formatDeviceName(value1.source),
-			string.format("(%d, %d)", value1.deltaX or 0, value1.deltaY or 0),
-			string.format("(%d, %d)", value1.scrollDeltaX or 0, value1.scrollDeltaY or 0),
-			InputDebugUtils.formatMouseButtons(value1.buttons)
-		})
-	end
-	local GamepadRows = {}
-	
-	for _, value2 in ipairs(List2) do
-		table.insert(GamepadRows, {
-			InputDebugUtils.formatDeviceName(value2.source),
-			InputDebugUtils.formatHex16(value2.vendorId),
-			InputDebugUtils.formatHex16(value2.productId),
-			string.format("(%d, %d)", value2.leftX or 0, value2.leftY or 0),
-			string.format("(%d, %d)", value2.rightX or 0, value2.rightY or 0),
-			string.format("L=%d  R=%d", value2.triggerLeft or 0, value2.triggerRight or 0),
-			InputDebugUtils.formatGamepadButtons(value2.buttons)
-		})
-	end
-	return {
-		keyEmptyText = "No keys pressed",
-		miceEmptyText = "No mouse activity",
-		gamepadsEmptyText = "No gamepads connected",
-		keysPressed = string.format("Keys pressed: %d", #List),
-		keyHeaders = KeyHeaders,
-		keyRows = KeyRows,
-		mouseHeaders = MouseHeaders,
-		mouseRows = MouseRows,
-		gamepadHeaders = GamepadHeaders,
-		gamepadRows = GamepadRows
 	}
 end
 

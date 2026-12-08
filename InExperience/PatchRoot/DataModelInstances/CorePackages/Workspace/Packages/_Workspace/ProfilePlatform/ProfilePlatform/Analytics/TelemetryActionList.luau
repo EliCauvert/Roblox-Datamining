@@ -16,7 +16,6 @@ local FFlagProfilePlatformEnableTradeItemsModule = require(ProfilePlatform.Flags
 local FFlagProfileTradeItemsImpressionLoggingModule = require(ProfilePlatform.Flags.FFlagProfileTradeItemsImpressionLogging)
 local FFlagProfilePlatformEnableEditAppearanceMenuModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableEditAppearanceMenu)
 local FFlagProfilePlatformEditBackgroundMenuItemModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEditBackgroundMenuItem)
-local FFlagProfileAvatarLoadTelemetry = require(Parent.SharedFlags).FFlagProfileAvatarLoadTelemetry
 
 return {
 	defaults = {
@@ -52,41 +51,6 @@ return {
 			}
 		}
 	},
-	[EventNamesModule.ProfileAvatarLoaded] = if FFlagProfileAvatarLoadTelemetry then {
-		description = "Time from the profile's 3D avatar starting to load to it being ready, or failing to load",
-		lastUpdated = { 26, 12, 3 },
-		backendsList = {
-			{
-				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
-				dynamicCustomFields = {
-					status = function(p1)
-						return p1
-					end,
-					variant = function(p1)
-						return p1
-					end,
-					compositionTimedOut = function(p1)
-						return p1
-					end
-				}
-			},
-			{
-				type = SupportedTelemetryBackends.RobloxTelemetryStat,
-				overrideName = function(p1): string
-					-- upvalues: EventNamesModule (copy)
-					return EventNamesModule.ProfileAvatarLoaded .. "Time" .. p1.variant
-				end,
-				dynamicCustomFields = {
-					status = function(p1)
-						return p1
-					end,
-					variant = function(p1)
-						return p1
-					end
-				}
-			}
-		}
-	} else nil,
 	[EventNamesModule.ProfilePlatformPageReloaded] = {
 		description = "ReloadedProfilePlatform",
 		lastUpdated = { 25, 4, 25 },

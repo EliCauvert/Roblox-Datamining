@@ -110,6 +110,5 @@
 	OpenAccountSettings = "OpenAccountSettings",
 	ActionSequence = "ActionSequence",
 	SubmitCustomFormResponse = "SubmitCustomFormResponse",
-	RefreshCustomFormResults = "RefreshCustomFormResults",
-	SubmitInterestTags = "SubmitInterestTags"
+	RefreshCustomFormResults = "RefreshCustomFormResults"
 }

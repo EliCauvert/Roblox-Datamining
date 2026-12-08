@@ -19,6 +19,7 @@ local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRo
 local UseGetOneToOneFriendIdFromConversationIdModule = require(AppChat.Hooks.useGetOneToOneFriendIdFromConversationId)
 local UseConversationAvatarPresenceImageModule = require(AppChat.Hooks.useConversationAvatarPresenceImage)
 local PresenceBubbleCellStyledModule = require(script.Parent.PresenceBubbleCellStyled)
+local FFlagAppChatPresenceStoreMigrationModule = require(AppChat.Flags.FFlagAppChatPresenceStoreMigration)
 local FFlagAppChatServerSideConversationSearchModule = require(AppChat.Flags.FFlagAppChatServerSideConversationSearch)
 local config = {
 	messageUnavailableKey = "Feature.Chat.Message.MessageUnavailable",
@@ -31,14 +32,14 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseIsUserPendingModule (copy), UseIsInExperienceModule (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), UseConversationAvatarPresenceImageModule (copy), FocusNavigationUtilsModule (copy), UseNavigationFunction (copy), FFlagLuaAppEnablePageLoadTracker (copy), FFlagLuaAppEnableChatMilestones (copy), UsePageTrackerFunction (copy), ReactModule (copy), FFlagAppChatServerSideConversationSearchModule (copy), EnumScreensModule (copy), GetConversationTitleModule (copy), UseLocalizationFunction (copy), PresenceBubbleCellStyledModule (copy), Images (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseIsUserPendingModule (copy), UseIsInExperienceModule (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), FFlagAppChatPresenceStoreMigrationModule (copy), UseConversationAvatarPresenceImageModule (copy), FocusNavigationUtilsModule (copy), UseNavigationFunction (copy), FFlagLuaAppEnablePageLoadTracker (copy), FFlagLuaAppEnableChatMilestones (copy), UsePageTrackerFunction (copy), ReactModule (copy), FFlagAppChatServerSideConversationSearchModule (copy), EnumScreensModule (copy), GetConversationTitleModule (copy), UseLocalizationFunction (copy), PresenceBubbleCellStyledModule (copy), Images (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local Conversation = JoinResult.conversation
 	local UseIsUserPendingModuleResult = UseIsUserPendingModule(Conversation or {})
 	local UseIsInExperienceModuleResult = UseIsInExperienceModule()
 	local UseGetOneToOneFriendIdFromConversationIdModuleResult = UseGetOneToOneFriendIdFromConversationIdModule(Conversation and Conversation.id)
 	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(if FFlagEnableBlackbirdCheck then UseGetOneToOneFriendIdFromConversationIdModuleResult else nil)
-	local UseConversationAvatarPresenceImageModuleResult = UseConversationAvatarPresenceImageModule(UseGetOneToOneFriendIdFromConversationIdModuleResult)
+	local UseConversationAvatarPresenceImageModuleResult = if FFlagAppChatPresenceStoreMigrationModule then UseConversationAvatarPresenceImageModule(UseGetOneToOneFriendIdFromConversationIdModuleResult) else nil
 	local UseLastInputModeResult = FocusNavigationUtilsModule.useLastInputMode()
 	local UseNavigationResult = UseNavigationFunction()
 	local UsePageTrackerResult = if FFlagLuaAppEnablePageLoadTracker and FFlagLuaAppEnableChatMilestones then UsePageTrackerFunction() else nil
@@ -90,7 +91,7 @@ return ReactModule.memo(function(p1)
 		testId = if FFlagDebugAppChatEnableDomLocatorsModule then JoinResult.testId else nil,
 		Size = JoinResult.Size,
 		isLoading = JoinResult.isLoading,
-		avatarCirclePresenceImage = UseConversationAvatarPresenceImageModuleResult,
+		avatarCirclePresenceImage = if FFlagAppChatPresenceStoreMigrationModule then UseConversationAvatarPresenceImageModuleResult else Conversation.presenceImage,
 		titleText = ConversationTitleModule,
 		thumbnails = Conversation.thumbnails,
 		conversationId = Conversation.id,

@@ -22,9 +22,8 @@ local FFlagLuaAppPlayButtonLoadingDurationTelemetry = require(Parent.SharedFlags
 local FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP = require(Parent.SharedFlags).FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP
 local FIntLuaAppPlayButtonSecondaryButtonGap = require(Parent.SharedFlags).FIntLuaAppPlayButtonSecondaryButtonGap
 local FFlagLuaAppPlayButtonPrivatePT = require(Parent.SharedFlags).FFlagLuaAppPlayButtonPrivatePT
-local FFlagLuaAppPlayButtonShowedMaturityRating = require(Parent.SharedFlags).FFlagLuaAppPlayButtonShowedMaturityRating
 
-local function v22(Frame)
+local function v21(Frame)
 	-- upvalues: UseLocalizationFunction (copy), FFlagLuaAppPlayButtonPrivatePT (copy), UseTokensFunction (copy), RoactModule (copy), PlayButtonViewModule (copy), MenuDirection (copy), InputSize (copy)
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -69,7 +68,6 @@ PlayButtonContainer.validateProps = TModule.strictInterface({
 	placeId = TModule.optional(TModule.string),
 	testId = TModule.optional(TModule.string),
 	shouldUseUnifiedPlayButtonView = if FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP then TModule.optional(TModule.boolean) else nil,
-	hasShownCompleteIarcRating = if FFlagLuaAppPlayButtonShowedMaturityRating then TModule.optional(TModule.boolean) else nil,
 	onPlayButtonCallback = TModule.callback,
 	onPlaySquadButtonCallback = if GetFFlagIsSquadEnabledFunction() then TModule.callback else nil,
 	playButtonState = TModule.string,
@@ -118,7 +116,7 @@ function PlayButtonContainer.willUnmount(p1)
 end
 
 function PlayButtonContainer.render(p1)
-	-- upvalues: FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP (copy), FIntLuaAppPlayButtonSecondaryButtonGap (copy), RoactModule (copy), v22 (copy), LegacyPlayButtonModule (copy), GetFFlagIsSquadEnabledFunction (copy)
+	-- upvalues: FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP (copy), FIntLuaAppPlayButtonSecondaryButtonGap (copy), RoactModule (copy), v21 (copy), LegacyPlayButtonModule (copy), GetFFlagIsSquadEnabledFunction (copy)
 	local Size = p1.props.Size
 	local LayoutOrder = p1.props.LayoutOrder
 	local PlayButtonState = p1.props.playButtonState
@@ -127,7 +125,7 @@ function PlayButtonContainer.render(p1)
 	
 	if FFlagLuaAppMobileEdpPlayButtonPartialUnificationIXP and p1.props.shouldUseUnifiedPlayButtonView then
 		if p1.props.secondaryPlayButtonState == nil then
-			return RoactModule.createElement(v22, {
+			return RoactModule.createElement(v21, {
 				Size = Size,
 				LayoutOrder = LayoutOrder,
 				playButtonState = PlayButtonState,
@@ -150,7 +148,7 @@ function PlayButtonContainer.render(p1)
 					SortOrder = Enum.SortOrder.LayoutOrder,
 					Padding = UDim.new(0, FIntLuaAppPlayButtonSecondaryButtonGap)
 				}),
-				PlayButton = RoactModule.createElement(v22, {
+				PlayButton = RoactModule.createElement(v21, {
 					LayoutOrder = 1,
 					Size = _UDim2,
 					playButtonState = PlayButtonState,
@@ -159,7 +157,7 @@ function PlayButtonContainer.render(p1)
 					onPlaySquadButtonActivated = p1.onPlaySquadButtonActivated,
 					testId = p1.props.testId
 				}),
-				SecondaryPlayButton = RoactModule.createElement(v22, {
+				SecondaryPlayButton = RoactModule.createElement(v21, {
 					LayoutOrder = 2,
 					Size = _UDim2,
 					playButtonState = p1.props.secondaryPlayButtonState,
@@ -225,9 +223,9 @@ return (RoactRoduxModule.connect(function(p1, p2)
 		gameProductInfo = p1[GamesProductInfoReducer.key][p2.universeId]
 	}
 end)(function(p1)
-	-- upvalues: UseRoactService (copy), RoactNetworking (copy), UsePlayButtonStateModule (copy), FFlagLuaAppPlayButtonLoadingDurationTelemetry (copy), UseOnPlayButtonCallbackModule (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy), GetFFlagIsSquadEnabledFunction (copy), UseOnPlaySquadButtonCallbackModule (copy), MenuDirection (copy), PlayButtonStatesModule (copy), CryoModule (copy), RoactModule (copy), PlayButtonContainer (copy)
+	-- upvalues: UseRoactService (copy), RoactNetworking (copy), UsePlayButtonStateModule (copy), FFlagLuaAppPlayButtonLoadingDurationTelemetry (copy), UseOnPlayButtonCallbackModule (copy), GetFFlagIsSquadEnabledFunction (copy), UseOnPlaySquadButtonCallbackModule (copy), MenuDirection (copy), PlayButtonStatesModule (copy), CryoModule (copy), RoactModule (copy), PlayButtonContainer (copy)
 	local v1 = UsePlayButtonStateModule(UseRoactService(RoactNetworking), p1.universeId, nil, nil, if FFlagLuaAppPlayButtonLoadingDurationTelemetry then true else nil, if FFlagLuaAppPlayButtonLoadingDurationTelemetry then "PlayButton" else nil)
-	local PlayButton = UseOnPlayButtonCallbackModule(p1.universeId, p1.referralSource, "PlayButton", nil, "LuaGameCard", p1.experienceJoinData, p1.placeId, nil, if FFlagLuaAppPlayButtonShowedMaturityRating then p1.hasShownCompleteIarcRating else nil)
+	local PlayButton = UseOnPlayButtonCallbackModule(p1.universeId, p1.referralSource, "PlayButton", nil, "LuaGameCard", p1.experienceJoinData, p1.placeId)
 	local OnPlaySquadButtonCallback = if GetFFlagIsSquadEnabledFunction() then UseOnPlaySquadButtonCallbackModule(MenuDirection.Up, v1.playButtonState, p1.referralSource, p1.universeId) else nil
 	local PlayButtonState = v1.playButtonState
 	local SecondaryPlayButtonState = v1.secondaryPlayButtonState

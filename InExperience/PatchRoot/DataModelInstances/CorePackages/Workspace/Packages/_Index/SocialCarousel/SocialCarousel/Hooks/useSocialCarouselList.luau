@@ -16,8 +16,6 @@ local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelec
 local UsePreferredInputFunction = ResponsiveModule.usePreferredInput
 local UseIsSpatialFunction = ResponsiveModule.useIsSpatial
 local UseGetFriendsCountByUserIdFunction = require(Parent.FriendsHydrationReact).useGetFriendsCountByUserId
-local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
-local FriendsRequestsStore = require(Parent.DataHydration.FriendsRequests).FriendsRequestsStore
 local FIntSocialCarouselShowRecsLimit = require(SocialCarousel.Flags).FIntSocialCarouselShowRecsLimit
 local FFlagSocialCarouselShowLoadingSkeletonModule = require(SocialCarousel.Flags.FFlagSocialCarouselShowLoadingSkeleton)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -26,7 +24,6 @@ local FFlagSocialCarouselShareQREnabled = SharedFlagsModule.FFlagSocialCarouselS
 local FIntFriendsCarouselInitialFetchSize = SharedFlagsModule.FIntFriendsCarouselInitialFetchSize
 local PrefetchFriendGameMedia = game:DefineFastFlag("PrefetchFriendGameMedia", false)
 local FFlagSocialCarouselStableSelectorsModule = require(SocialCarousel.Flags.FFlagSocialCarouselStableSelectors)
-local FFlagSocialCarouselFriendRequestCountSignalsModule = require(SocialCarousel.Flags.FFlagSocialCarouselFriendRequestCountSignals)
 local Tile = EnumsModule.Tile
 local TileGroup = EnumsModule.TileGroup
 local List = {
@@ -40,7 +37,7 @@ end
 local config = { skipFetch = true }
 
 return function(p1, p2)
-	-- upvalues: List (copy), UseLocalUserIdFunction (copy), UseGetRecommendationsModule (copy), UseFriendsListOrderedByPresenceFunction (copy), FIntFriendsCarouselInitialFetchSize (copy), PrefetchFriendGameMedia (copy), UsePrefetchInGameFriendsMediaFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagSocialCarouselShareQREnabled (copy), UseIsSpatialFunction (copy), FFlagSocialCarouselFriendRequestCountSignalsModule (copy), ReactModule (copy), FriendsRequestsStore (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), ConstantsModule (copy), FFlagSocialCarouselStableSelectorsModule (copy), TutilsModule (copy), UseGetFriendsCountByUserIdFunction (copy), config (copy), FFlagShowRequestsInCarouselForAllUsers (copy), TileGroup (copy), UseGetFriendRequestsModule (copy), FIntSocialCarouselShowRecsLimit (copy), Tile (copy), CryoModule (copy), FFlagSocialCarouselShowLoadingSkeletonModule (copy)
+	-- upvalues: List (copy), UseLocalUserIdFunction (copy), UseGetRecommendationsModule (copy), UseFriendsListOrderedByPresenceFunction (copy), FIntFriendsCarouselInitialFetchSize (copy), PrefetchFriendGameMedia (copy), UsePrefetchInGameFriendsMediaFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagSocialCarouselShareQREnabled (copy), UseIsSpatialFunction (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), ConstantsModule (copy), FFlagSocialCarouselStableSelectorsModule (copy), TutilsModule (copy), UseGetFriendsCountByUserIdFunction (copy), config (copy), FFlagShowRequestsInCarouselForAllUsers (copy), ReactModule (copy), TileGroup (copy), UseGetFriendRequestsModule (copy), FIntSocialCarouselShowRecsLimit (copy), Tile (copy), CryoModule (copy), FFlagSocialCarouselShowLoadingSkeletonModule (copy)
 	local P1 = p2 or List
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseGetRecommendationsModuleResult = UseGetRecommendationsModule(UseLocalUserIdResult)
@@ -54,15 +51,12 @@ return function(p1, p2)
 	end
 	local IsUsePreferredInputResultMatch = UsePreferredInputFunction() == ResponsiveModule.Input.Directional
 	local UseIsSpatialResult = if FFlagSocialCarouselShareQREnabled then UseIsSpatialFunction() else false
-	local UseSignalStateResult = if FFlagSocialCarouselFriendRequestCountSignalsModule then UseSignalStateFunction(ReactModule.useMemo(function()
-		-- upvalues: FriendsRequestsStore (upval)
-		return FriendsRequestsStore.get().getFriendsRequestCount()
-	end, {}).data) or 0 else UseSelectorFunction(function(p3)
+	local UseSelectorResult = UseSelectorFunction(function(p3)
 		-- upvalues: GetDeepValueModule (upval), p1 (copy), ConstantsModule (upval)
 		return {
 			friendRequestCount = GetDeepValueModule(p3, string.format("%s.Friends.requests.receivedCount", p1 or ConstantsModule.RODUX_KEY)) or 0
 		}
-	end, if FFlagSocialCarouselStableSelectorsModule then TutilsModule.shallowEqual else nil).friendRequestCount
+	end, if FFlagSocialCarouselStableSelectorsModule then TutilsModule.shallowEqual else nil)
 	local UseGetFriendsCountByUserIdResult = UseGetFriendsCountByUserIdFunction(tostring(UseLocalUserIdResult or ""), config) or 0
 	local UseMemoResult = if FFlagShowRequestsInCarouselForAllUsers then ReactModule.useMemo(function(): boolean
 		-- upvalues: P1 (copy), TileGroup (upval)
@@ -202,7 +196,7 @@ return function(p1, p2)
 			return List
 		end, { UseMemoResult11, P1 }),
 		friendCount = UseGetFriendsCountByUserIdResult,
-		friendRequestCount = UseSignalStateResult,
+		friendRequestCount = UseSelectorResult.friendRequestCount,
 		friendRequests = if FFlagShowRequestsInCarouselForAllUsers then UseMemoResult1 else nil,
 		recommendationCount = #UseGetRecommendationsModuleResult,
 		refreshFriendsList = UseFriendsListOrderedByPresenceResult.refreshFriendsData,

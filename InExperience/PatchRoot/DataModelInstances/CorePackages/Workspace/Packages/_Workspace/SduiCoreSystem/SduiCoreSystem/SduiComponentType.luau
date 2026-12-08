@@ -110,7 +110,6 @@
 	ShimmerText = "ShimmerText",
 	SingleItemCollection = "SingleItemCollection",
 	SlotOverlay = "SlotOverlay",
-	SnappingFeed = "SnappingFeed",
 	SongTile = "SongTile",
 	SponsoredOneByTwoTile = "SponsoredOneByTwoTile",
 	SponsoredTwoByOneTile = "SponsoredTwoByOneTile",

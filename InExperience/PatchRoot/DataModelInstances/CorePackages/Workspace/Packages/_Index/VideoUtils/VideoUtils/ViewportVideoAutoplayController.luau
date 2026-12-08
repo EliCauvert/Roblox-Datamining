@@ -22,6 +22,7 @@ local ReadingOrderPositionModule = require(VideoUtils.ReadingOrderPosition)
 local FIntLuaAppGameTileVideoVisiblePercent = require(Parent.SharedFlags).FIntLuaAppGameTileVideoVisiblePercent
 local FIntLuaAppOneByTwoTileVideoVisiblePercent = require(Parent.SharedFlags).FIntLuaAppOneByTwoTileVideoVisiblePercent
 local FFlagLuaAppOneByTwoHoverIdleAutoplay = require(Parent.SharedFlags).FFlagLuaAppOneByTwoHoverIdleAutoplay
+local FFlagLuaAppHoverIdleAutoplayDuringScroll = require(Parent.SharedFlags).FFlagLuaAppHoverIdleAutoplayDuringScroll
 local FFlagLuaAppSuppressVideoDetectorDuringScroll = require(Parent.SharedFlags).FFlagLuaAppSuppressVideoDetectorDuringScroll
 local FFlagLuaAppSuppressOneByTwoVideoDetectorDuringScroll = require(Parent.SharedFlags).FFlagLuaAppSuppressOneByTwoVideoDetectorDuringScroll
 local FFlagLuaAppSduiSuppressVideoDetectorDuringScroll = require(Parent.SharedFlags).FFlagLuaAppSduiSuppressVideoDetectorDuringScroll
@@ -73,7 +74,7 @@ function ViewportVideoAutoplayController.new(Coordinator, Enabled, UserIntentWit
 	local v2 = nil
 	
 	if FFlagLuaAppSduiSuppressVideoDetectorDuringScroll then
-		v1, v37 = SignalsModule.createSignal(false)
+		v1, v38 = SignalsModule.createSignal(false)
 	end
 	local self = setmetatable({
 		isScrolling = false,
@@ -137,6 +138,7 @@ function ViewportVideoAutoplayController:isUserIntentWithSelectiveAutoplay(): bo
 end
 
 function ViewportVideoAutoplayController:setCandidateUserIntent(CurrentUserIntentCandidate, p1)
+	-- upvalues: FFlagLuaAppHoverIdleAutoplayDuringScroll (copy)
 	if not self:isUserIntentWithSelectiveAutoplay() then return end
 	if p1 then
 		if self.currentUserIntentCandidate == CurrentUserIntentCandidate then return end
@@ -145,7 +147,7 @@ function ViewportVideoAutoplayController:setCandidateUserIntent(CurrentUserInten
 		if self.currentUserIntentCandidate ~= CurrentUserIntentCandidate then return end
 		self.currentUserIntentCandidate = nil
 	end
-	if self.isScrolling then
+	if self.isScrolling and not FFlagLuaAppHoverIdleAutoplayDuringScroll then
 		self:_scheduleScrollUpdate()
 		
 		return
@@ -353,7 +355,7 @@ function ViewportVideoAutoplayController:setViewPortBounds(ViewPortBounds)
 		local Y = nil
 		
 		if FFlagLuaAppOneByTwoHoverIdleAutoplay and self:isUserIntentWithSelectiveAutoplay() then
-			Y, v59 = self:_selectUserIntentOrAutoplayWinner("Y", nil)
+			Y, v60 = self:_selectUserIntentOrAutoplayWinner("Y", nil)
 		else
 			Y = self:_selectWinner("Y", nil)
 		end
@@ -444,16 +446,17 @@ function ViewportVideoAutoplayController:_cancelScrollUpdate()
 end
 
 function ViewportVideoAutoplayController:_scheduleScrollUpdate()
-	-- upvalues: LuaAppVideoAutoplayScrollUpdateIntervalMs (copy)
+	-- upvalues: LuaAppVideoAutoplayScrollUpdateIntervalMs (copy), FFlagLuaAppHoverIdleAutoplayDuringScroll (copy)
 	if self.scrollUpdateTask == nil and self.isScrolling and self:isUserIntentWithSelectiveAutoplay() then
 		self.scrollUpdateTask = task.delay(LuaAppVideoAutoplayScrollUpdateIntervalMs / 1000, function()
-			-- upvalues: self (copy)
+			-- upvalues: self (copy), FFlagLuaAppHoverIdleAutoplayDuringScroll (upval)
 			self.scrollUpdateTask = nil
 			
-			if self.isScrolling then
-				self:_updateWinner("Y", nil, false)
-				
-				return
+			if not self.isScrolling then return end
+			self:_updateWinner("Y", nil, false)
+			
+			if FFlagLuaAppHoverIdleAutoplayDuringScroll then
+				self:_scheduleScrollUpdate()
 			end
 		end)
 		
@@ -462,12 +465,16 @@ function ViewportVideoAutoplayController:_scheduleScrollUpdate()
 end
 
 function ViewportVideoAutoplayController:onScrollStart()
-	-- upvalues: FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), FFlagLuaAppTileVideoKeepPlayingOnScroll (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (copy), FFlagLuaAppSduiSuppressVideoDetectorDuringScroll (copy), VideoEndReason (copy), FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback (copy), FFlagLuaAppSuppressOneByTwoVideoDetectorDuringScroll (copy)
+	-- upvalues: FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), FFlagLuaAppHoverIdleAutoplayDuringScroll (copy), FFlagLuaAppTileVideoKeepPlayingOnScroll (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (copy), FFlagLuaAppSduiSuppressVideoDetectorDuringScroll (copy), VideoEndReason (copy), FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback (copy), FFlagLuaAppSuppressOneByTwoVideoDetectorDuringScroll (copy)
 	self:_cancelPendingUpdate()
 	self.isScrolling = true
 	
-	if FFlagLuaAppOneByTwoHoverIdleAutoplay and self:isUserIntentWithSelectiveAutoplay() then return end
-	if not FFlagLuaAppTileVideoKeepPlayingOnScroll and (not FFlagLuaAppSuppressVideoDetectorDuringScroll and not FFlagLuaAppSduiSuppressVideoDetectorDuringScroll or not self.suppressDetectorsDuringScroll) then
+	if FFlagLuaAppOneByTwoHoverIdleAutoplay and self:isUserIntentWithSelectiveAutoplay() then
+		if FFlagLuaAppHoverIdleAutoplayDuringScroll then
+			self:_scheduleScrollUpdate()
+		end
+		return
+	elseif not FFlagLuaAppTileVideoKeepPlayingOnScroll and (not FFlagLuaAppSuppressVideoDetectorDuringScroll and not FFlagLuaAppSduiSuppressVideoDetectorDuringScroll or not self.suppressDetectorsDuringScroll) then
 		self.coordinator:reset(VideoEndReason.ScrollStart)
 		self.setWinnerState({ instance = nil, shouldUseDwell = false })
 		
@@ -796,7 +803,7 @@ function ViewportVideoAutoplayController:_selectAdsWinner()
 end
 
 function ViewportVideoAutoplayController:_selectUserIntentOrAutoplayWinner(p1, p2)
-	-- upvalues: FFlagLuaAppVideoAutoplayPause (copy), UserIntentModeAutoplayCandidateTagModule (copy)
+	-- upvalues: FFlagLuaAppVideoAutoplayPause (copy), FFlagLuaAppHoverIdleAutoplayDuringScroll (copy), UserIntentModeAutoplayCandidateTagModule (copy)
 	if FFlagLuaAppVideoAutoplayPause and self.isPaused then
 		return nil, false
 	end
@@ -809,7 +816,7 @@ function ViewportVideoAutoplayController:_selectUserIntentOrAutoplayWinner(p1, p
 	
 	if PlayingVideoKey ~= nil then
 		return self:_selectCurrentIdleWinner(PlayingVideoKey), false
-	elseif self.isScrolling then
+	elseif self.isScrolling and not FFlagLuaAppHoverIdleAutoplayDuringScroll then
 		return nil, false
 	else
 		return self:_selectWinner(p1, p2, UserIntentModeAutoplayCandidateTagModule, true), false

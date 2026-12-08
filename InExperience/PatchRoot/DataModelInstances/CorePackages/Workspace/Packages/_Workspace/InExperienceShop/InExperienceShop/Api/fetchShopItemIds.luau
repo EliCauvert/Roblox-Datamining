@@ -11,6 +11,7 @@ local ErrorsModule = require(script.Parent.Errors)
 local ShopDebugLoggerModule = require(InExperienceShop.Internal.ShopDebugLogger)
 local FFlagUseShopRequestImplModule = require(InExperienceShop.Flags.FFlagUseShopRequestImpl)
 local FIntExperienceShopWidgetRequestPriorityModule = require(InExperienceShop.Flags.FIntExperienceShopWidgetRequestPriority)
+local FFlagSkipShopWidgetsCallInUnpublishedStudioModule = require(InExperienceShop.Flags.FFlagSkipShopWidgetsCallInUnpublishedStudio)
 local RunService = game:GetService("RunService")
 local Text = Url.APIS_URL .. "marketplace-widgets/v1/widgets/shop-widgets"
 
@@ -134,8 +135,8 @@ local function fetchShopItemIdsViaRequestImpl(RequestId)
 end
 
 return function(RequestId)
-	-- upvalues: RunService (copy), ShopDebugLoggerModule (copy), PromiseModule (copy), FFlagUseShopRequestImplModule (copy), FIntExperienceShopWidgetRequestPriorityModule (copy), fetchShopItemIdsViaRequestImpl (copy), fetchShopItemIdsViaGetAsyncFullUrl (copy)
-	if RunService:IsStudio() and game.GameId == 0 then
+	-- upvalues: FFlagSkipShopWidgetsCallInUnpublishedStudioModule (copy), RunService (copy), ShopDebugLoggerModule (copy), PromiseModule (copy), FFlagUseShopRequestImplModule (copy), FIntExperienceShopWidgetRequestPriorityModule (copy), fetchShopItemIdsViaRequestImpl (copy), fetchShopItemIdsViaGetAsyncFullUrl (copy)
+	if FFlagSkipShopWidgetsCallInUnpublishedStudioModule and RunService:IsStudio() and game.GameId == 0 then
 		ShopDebugLoggerModule.logLazy(function(): string
 			-- upvalues: RequestId (copy)
 			return "fetchShopItemIds: skipped unpublished Studio experience requestId=" .. RequestId

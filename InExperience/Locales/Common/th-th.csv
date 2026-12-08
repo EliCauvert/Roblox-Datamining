@@ -4269,6 +4269,23 @@ Feature.Moments.Label.VoiceTimeoutBody,การสร้างเสียง�
 Feature.Moments.Label.VoiceTooManyNumbersError,สคริปต์มีตัวเลขมากเกินไป
 Feature.Moments.Label.WriteComment,เขียนความคิดเห็น
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,ใกล้
+Feature.Moments.Reframe.Distance.Far,ไกล
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,กลับทิศทาง
+Feature.Moments.Reframe.Editor.Section.Adjust,การปรับแต่งมุมกล้อง
+Feature.Moments.Reframe.Editor.Section.Camera,เลือกกล้อง
+Feature.Moments.Reframe.Editor.Section.Distance,ระยะทาง
+Feature.Moments.Reframe.Editor.Section.Frame,ครอบตัด
+Feature.Moments.Reframe.Editor.Title,ปรับเฟรม
+Feature.Moments.Reframe.Preset.Above,ด้านบน
+Feature.Moments.Reframe.Preset.Action,ตัดสลับมุมกล้อง
+Feature.Moments.Reframe.Preset.Drone,โดรน
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,
+Feature.Moments.Reframe.Preset.Orbit,ออร์บิต
+Feature.Moments.Reframe.Preset.YourCamera,กล้องของคุณ
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,ความคิดเห็น
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ ความคิดเห็น
 Feature.Moments.Title.CommentsWithCount,{count} ความคิดเห็น
@@ -4461,7 +4478,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,อัปเดตชื่อแล้ว
-Feature.Profile.Heading.Bio,
 Feature.Profile.Heading.DisplayName,ชื่อที่แสดง
 Feature.Profile.Heading.DisplayNameUpdated,อัปเดตชื่อที่แสดงแล้ว
 Feature.Profile.Heading.EditAgedUpDisplayName,แก้ไขชื่อ

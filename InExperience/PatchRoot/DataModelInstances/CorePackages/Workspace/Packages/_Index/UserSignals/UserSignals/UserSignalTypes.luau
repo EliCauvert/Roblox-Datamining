@@ -2,8 +2,7 @@
 	AssetType = {
 		Game = "Game",
 		SponsoredGame = "SponsoredGame",
-		PowerSearch = "PowerSearch",
-		InterestTag = "InterestTag"
+		PowerSearch = "PowerSearch"
 	},
 	NotInterestedFeedbackFormId = { NotInterestedFeedback1 = "NotInterestedFeedback1" },
 	NotInterestedFeedbackFormTitleId = { WhyHideExperience = "WhyHideExperience" },
@@ -18,9 +17,7 @@
 		NotInterested = "NotInterested",
 		NotInterestedFeedback = "NotInterestedFeedback",
 		AiOverviewSentiment = "AiOverviewSentiment",
-		AiOverviewExplicitFeedback = "AiOverviewExplicitFeedback",
-		InterestTagLike = "InterestTagLike",
-		InterestTagDislike = "InterestTagDislike"
+		AiOverviewExplicitFeedback = "AiOverviewExplicitFeedback"
 	},
 	SignalValueType = {
 		Unknown = "Unknown",

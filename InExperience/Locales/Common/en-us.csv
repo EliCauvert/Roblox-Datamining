@@ -660,7 +660,7 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,You're so close to earning y
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,This is a test ad. Real ads won’t be shown because your experience is not eligible.
 CoreScripts.Ads.Label.SkipAd,Skip ad
 CoreScripts.Ads.Label.SkipIn,Skip in {RBX_NUMBER}
-CoreScripts.Ads.Label.SkipToGameIn,Loading game {RBX_NUMBER}s
+CoreScripts.Ads.Label.SkipToGameIn,Skip to game in {RBX_NUMBER}s
 CoreScripts.Ads.Label.SponsoredAds,Sponsored
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Sponsored Experiences are paid for by Creators. For EU users, they may be shown to you based on general information about your device type, location, and demographics. Outside of the EU, ads may also be shown based on additional information."
 CoreScripts.Ads.Label.Teleporting,Teleporting...
@@ -2707,7 +2707,7 @@ Feature.Build.Message.PublishExpandAudience,Publish to expand your audience
 Feature.Build.Message.PublishNotReverted,Your publish wasn't reverted. Try again.
 Feature.Build.Message.PublishPromotionUpsell,Congratulations on publishing your game! You have {promotionCount} free ads to help more people find it.
 Feature.Build.Message.PublishPromotionUpsellSingular,Congratulations on publishing your game! You have 1 free ad to help more people find it.
-Feature.Build.Message.PublishedSuggestedRatingComing,Game published. We’ll check your rating and let you know if it should change.
+Feature.Build.Message.PublishedSuggestedRatingComing,Game published. We'll suggest a rating soon for you to review.
 Feature.Build.Message.QuestionnaireNeeded,This game was edited outside of Build. Complete the content questionnaire to publish.
 Feature.Build.Message.ReadyToPlay,Your game is ready to play on Roblox!
 Feature.Build.Message.ResetHours,Resets in {HOURS} hours
@@ -4286,6 +4286,23 @@ Feature.Moments.Label.VoiceTimeoutBody,Voiceover generation timed out.
 Feature.Moments.Label.VoiceTooManyNumbersError,Script contains too many numbers
 Feature.Moments.Label.WriteComment,Write a comment
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,
+Feature.Moments.Reframe.Distance.Far,Far
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Reverse direction
+Feature.Moments.Reframe.Editor.Section.Adjust,Camera adjustments
+Feature.Moments.Reframe.Editor.Section.Camera,Choose a camera
+Feature.Moments.Reframe.Editor.Section.Distance,Distance
+Feature.Moments.Reframe.Editor.Section.Frame,Crop
+Feature.Moments.Reframe.Editor.Title,Reframe
+Feature.Moments.Reframe.Preset.Above,Above
+Feature.Moments.Reframe.Preset.Action,Action shot
+Feature.Moments.Reframe.Preset.Drone,Drone
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,
+Feature.Moments.Reframe.Preset.Orbit,Orbit
+Feature.Moments.Reframe.Preset.YourCamera,Your camera
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Comments
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ comments
 Feature.Moments.Title.CommentsWithCount,{count} comments
@@ -4478,7 +4495,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Name Updated.
-Feature.Profile.Heading.Bio,Bio
 Feature.Profile.Heading.DisplayName,Display Name
 Feature.Profile.Heading.DisplayNameUpdated,Display Name Updated
 Feature.Profile.Heading.EditAgedUpDisplayName,Edit Name

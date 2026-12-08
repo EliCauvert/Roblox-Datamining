@@ -8,7 +8,6 @@ local FFlagBuildExperienceInGameShell1 = SharedFlagsModule.FFlagBuildExperienceI
 local IsImageAttachmentSupportedModule = if SharedFlagsModule.FFlagBuildExperienceInGameCaptureToChat then require(BuildExperience.utils.isImageAttachmentSupported) else nil
 local IsImageAttachmentSupportedModule1 = SharedFlagsModule.FFlagBuildExperienceInGameCaptureToChat and IsImageAttachmentSupportedModule()
 local FFlagBuildExperienceInGameShellComposer = SharedFlagsModule.FFlagBuildExperienceInGameShellComposer
-local FFlagBuildExperienceLibraryAppTheme = SharedFlagsModule.FFlagBuildExperienceLibraryAppTheme
 local DisplayModule = if FFlagBuildExperienceInGameShell then require(Parent.Display) else nil
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -32,7 +31,6 @@ local TrackBuildOpenSafetyServiceModule = require(BuildExperience.utils.trackBui
 local FFlagReportBuildUIVisibilityModule = require(BuildExperience.Flags.FFlagReportBuildUIVisibility)
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local IsDictationSupportedModule = require(BuildExperience.utils.isDictationSupported)
-local FFlagBuildExperiencePlaytestAppThemeModule = require(BuildExperience.Flags.FFlagBuildExperiencePlaytestAppTheme)
 local ClientLogsCollectorModule = require(BuildExperience.Chat.clientLogsCollector)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local LocalizationProvider = LocalizationModule.LocalizationProvider
@@ -98,7 +96,7 @@ local function ComposerPreviewShell(p1)
 end
 
 local function ConnectedChatSheet(p1)
-	-- upvalues: GetPlayButtonStoreModule (copy), IsImageAttachmentSupportedModule1 (copy), UseCaptureToChatModule (copy), TeamCreateUtilsModule (copy), BuildModeLaunchModule (copy), FFlagReportBuildUIVisibilityModule (copy), TrackBuildOpenSafetyServiceModule (copy), ReactModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceInGameShell1 (copy), InstanceSelectionProtocolModule (copy), ClientDataModelCollectorModule (copy), LibraryTypesModule (copy), IsDictationSupportedModule (copy), BuildExperience (copy), ChatSheetModule (copy), list (copy), list1 (copy), FFlagBuildExperienceInGameShell (copy), GetAssistantBuildStoreModule (copy), DisplayModule (copy), SignalsReactModule (copy), InGameBuildShellModule (copy), FFlagBuildExperienceLibraryAppTheme (copy), FFlagBuildExperiencePlaytestAppThemeModule (copy), beginInstanceSelection (copy), ComposerPreviewShell (copy)
+	-- upvalues: GetPlayButtonStoreModule (copy), IsImageAttachmentSupportedModule1 (copy), UseCaptureToChatModule (copy), TeamCreateUtilsModule (copy), BuildModeLaunchModule (copy), FFlagReportBuildUIVisibilityModule (copy), TrackBuildOpenSafetyServiceModule (copy), ReactModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceInGameShell1 (copy), InstanceSelectionProtocolModule (copy), ClientDataModelCollectorModule (copy), LibraryTypesModule (copy), IsDictationSupportedModule (copy), BuildExperience (copy), ChatSheetModule (copy), list (copy), list1 (copy), FFlagBuildExperienceInGameShell (copy), GetAssistantBuildStoreModule (copy), DisplayModule (copy), SignalsReactModule (copy), InGameBuildShellModule (copy), beginInstanceSelection (copy), ComposerPreviewShell (copy)
 	local PlayButtonStoreModule = GetPlayButtonStoreModule()
 	local UseIsActiveResult = PlayButtonStoreModule.useIsActive()
 	local UseCaptureToChatModuleResult = if IsImageAttachmentSupportedModule1 then UseCaptureToChatModule(function()
@@ -254,12 +252,11 @@ local function ConnectedChatSheet(p1)
 		end, { DisplayStore })
 		
 		local function renderShell(Composer)
-			-- upvalues: ReactModule (upval), InGameBuildShellModule (upval), UseSignalStateResult (copy), IsViewer (copy), FFlagBuildExperienceLibraryAppTheme (upval), FFlagBuildExperiencePlaytestAppThemeModule (upval), PlayButtonStoreModule (copy), OnComposerActivated (ref), FFlagBuildExperienceInGameShellComposer (upval), UseCaptureToChatModuleResult (ref), OnComposerSelectionActivated1 (ref), OnComposerDictationActivated (ref), UseResult1 (copy), FFlagBuildExperienceInGameShell1 (upval), beginInstanceSelection (upval)
+			-- upvalues: ReactModule (upval), InGameBuildShellModule (upval), UseSignalStateResult (copy), IsViewer (copy), PlayButtonStoreModule (copy), OnComposerActivated (ref), FFlagBuildExperienceInGameShellComposer (upval), UseCaptureToChatModuleResult (ref), OnComposerSelectionActivated1 (ref), OnComposerDictationActivated (ref), UseResult1 (copy), FFlagBuildExperienceInGameShell1 (upval), beginInstanceSelection (upval)
 			return ReactModule.createElement(InGameBuildShellModule, {
 				composer = Composer,
 				isVisible = UseSignalStateResult,
 				isLibraryMode = IsViewer,
-				keepToolbarDark = if FFlagBuildExperienceLibraryAppTheme and IsViewer then true else FFlagBuildExperiencePlaytestAppThemeModule and not IsViewer or nil,
 				onActivated = function()
 					-- upvalues: PlayButtonStoreModule (upval)
 					PlayButtonStoreModule.setIsActive(true)
@@ -289,7 +286,7 @@ local LazyComponent = require(Parent.RoactUtils).Components.createLazyComponent(
 end)
 
 return function(p1)
-	-- upvalues: ClientLogsCollectorModule (copy), FFlagBuildExperienceInGameShell (copy), CoreGui (copy), ReactRobloxModule (copy), LocalizationService (copy), Parent (copy), ReactModule (copy), BuildExperienceCompositionStyleSheetModule (copy), LazyComponent (copy), TeamCreateUtilsModule (copy), FFlagBuildExperiencePlaytestAppThemeModule (copy), LibraryThemeProviderModule (copy), FoundationModule (copy), AppInteractionFeedbackProvider (copy), LocalizationProvider (copy)
+	-- upvalues: ClientLogsCollectorModule (copy), FFlagBuildExperienceInGameShell (copy), CoreGui (copy), ReactRobloxModule (copy), LocalizationService (copy), Parent (copy), ReactModule (copy), BuildExperienceCompositionStyleSheetModule (copy), LazyComponent (copy), TeamCreateUtilsModule (copy), LibraryThemeProviderModule (copy), FoundationModule (copy), AppInteractionFeedbackProvider (copy), LocalizationProvider (copy)
 	ClientLogsCollectorModule.startServerLogCollection()
 	local BuildExperienceChatSheet = Instance.new("ScreenGui")
 	BuildExperienceChatSheet.Name = "BuildExperienceChatSheet"
@@ -313,7 +310,7 @@ return function(p1)
 		localization = require(Parent.InExperienceLocales).Localization.new(LocalizationService.RobloxLocaleId)
 	}, {
 		ChatSheet = ReactModule.createElement(AppInteractionFeedbackProvider, nil, {
-			FoundationProvider = if TeamCreateUtilsModule.isViewer() or FFlagBuildExperiencePlaytestAppThemeModule then ReactModule.createElement(LibraryThemeProviderModule, { displayOrder = 9 }, config) else ReactModule.createElement(FoundationModule.FoundationProvider, {
+			FoundationProvider = if TeamCreateUtilsModule.isViewer() then ReactModule.createElement(LibraryThemeProviderModule, { displayOrder = 9 }, config) else ReactModule.createElement(FoundationModule.FoundationProvider, {
 				colorMode = FoundationModule.Enums.ColorMode.Dark,
 				overlayGui = { DisplayOrder = 9 }
 			}, config)

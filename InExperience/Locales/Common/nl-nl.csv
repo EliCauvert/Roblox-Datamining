@@ -4268,6 +4268,23 @@ Feature.Moments.Label.VoiceTimeoutBody,De tijdslimiet voor het genereren van de 
 Feature.Moments.Label.VoiceTooManyNumbersError,Script bevat te veel getallen
 Feature.Moments.Label.WriteComment,Schrijf een reactie
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,Dichtbij
+Feature.Moments.Reframe.Distance.Far,Ver
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Richting omkeren
+Feature.Moments.Reframe.Editor.Section.Adjust,Camera-aanpassingen
+Feature.Moments.Reframe.Editor.Section.Camera,Een camera kiezen
+Feature.Moments.Reframe.Editor.Section.Distance,Afstand
+Feature.Moments.Reframe.Editor.Section.Frame,Bijsnijden
+Feature.Moments.Reframe.Editor.Title,Opnieuw kadreren
+Feature.Moments.Reframe.Preset.Above,Boven
+Feature.Moments.Reframe.Preset.Action,Actieshot
+Feature.Moments.Reframe.Preset.Drone,Drone
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,Voor
+Feature.Moments.Reframe.Preset.Orbit,Omloop
+Feature.Moments.Reframe.Preset.YourCamera,Jouw camera
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ reacties
 Feature.Moments.Title.CommentsWithCount,{count} reacties
@@ -4460,7 +4477,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Naam bijgewerkt.
-Feature.Profile.Heading.Bio,Biografie
 Feature.Profile.Heading.DisplayName,Schermnaam
 Feature.Profile.Heading.DisplayNameUpdated,Schermnaam bijgewerkt
 Feature.Profile.Heading.EditAgedUpDisplayName,Naam bewerken
